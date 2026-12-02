@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -2,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=a(x-2)^2-1",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-1",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "7",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "vAxis",
+          "from": "V",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "좌표평면에 주어진 꼭짓점 (2,-1)과 y절편 (0,7)을 나타낸다.",
+  "accessibilityDescription": "위로 열린 포물선의 꼭짓점 V(2,-1), y절편 I(0,7), 그리고 꼭짓점에서 x축으로 내린 수선이 표시되어 있다.",
+  "sourceQuote": "[서술형2] 이차함수 $y = ax^2 + bx + c$의",
+  "sourceConditions": [
+    {
+      "id": "vertex",
+      "condition": "그림에 주어진 꼭짓점 (2,−1)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "intercept",
+      "condition": "그림에 주어진 y절편 (0,7)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "parabola",
+      "condition": "위로 열린 이차함수의 그래프이며, 미지 계수는 식으로 표시하지 않는다.",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "axis",
+      "condition": "꼭짓점의 x좌표 2를 보여 주는 보조선",
+      "mappedTo": "graphPlan.overlays.guides[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "그래프의 꼭짓점·y절편·대칭축을 문제 풀이용으로 표시하며 최종 식은 숨김"
+  ]
+}

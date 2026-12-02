@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      6,
+      -15,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-4",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=-(x-3)^2+5",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "-4",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=-(x+2)^2-1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "-1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "y=-(x-3)²+5를 x축 방향 -5, y축 방향 -6만큼 옮기면 y=-(x+2)²-1이 된다.",
+  "accessibilityDescription": "두 포물선 y=-(x-3)²+5와 y=-(x+2)²-1의 꼭짓점은 각각 (3,5), (-2,-1)이다.",
+  "sourceQuote": "이차함수 $y = -(x - 3)^2 + 5$의 그래프를 ",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "평행이동 전 y=−(x−3)²+5",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "translated",
+      "condition": "평행이동 후 y=−(x+2)²−1",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "두 꼭짓점의 차는 (−5,−6)이다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "평행이동 전후 두 꼭짓점과 두 포물선의 위치 비교"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.5,
+      5.5,
+      -1,
+      11
+    ],
+    "curves": [
+      {
+        "id": "parabola",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-7/2",
+          "11/2"
+        ],
+        "color": "BLUE",
+        "label": "y=-x^2+2x+8"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        1,
+        4
+      ],
+      "y": [
+        8,
+        9
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "8"
+        },
+        {
+          "id": "V",
+          "x": "1",
+          "y": "9"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "해설: V=(1,9), A=(-2,0), B=(4,0), C=(0,8), 넓이=6×8/2=24.",
+  "accessibilityDescription": "아래로 열린 포물선의 꼭짓점은 (1,9)이며, 밑변 AB의 길이는 6, C에서 x축까지 높이는 8로 삼각형 넓이는 24이다.",
+  "sourceQuote": "꼭짓점의 좌표와 $\\triangle\\mathrm{ABC}$의 넓이를 구하시오",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=-(x-1)²+9",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[3]"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "A=(-2,0),B=(4,0),C=(0,8), AB=6, 높이=8",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정답 좌표·밑변과 높이를 동시에 배치해 삼각형 넓이를 보이는 해설"
+  ],
+  "labelHints": {
+    "tick-x--2-label": {
+      "prefer": "below-left"
+    },
+    "tick-x-4-label": {
+      "prefer": "below-right"
+    },
+    "tick-y-8-label": {
+      "prefer": "left"
+    }
+  }
+}

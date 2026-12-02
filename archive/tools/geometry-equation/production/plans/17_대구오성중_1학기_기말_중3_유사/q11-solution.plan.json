@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      6,
+      -6,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "label": "y=x^2/4"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/4"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "label": "y=-x^2/4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "K",
+          "x": "-4",
+          "y": "-4",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "x축 대칭인 두 포물선과 해를 결정하는 점.",
+  "accessibilityDescription": "y=x²/4와 y=-x²/4를 함께 보여 주고 점 (-4,-4)가 아래쪽 포물선 위에 있음을 표시한다.",
+  "sourceQuote": "이차함수 $y = \\dfrac{1}{4}x^2$의 그래프와 $x$축에",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "문제의 원 그래프 y=x²/4",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve2",
+      "condition": "x축 대칭 후 y=-x²/4",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "y=x²/4와 y=-x²/4를 함께 보여 주고 점 (-4,-4)가 아래쪽 포물선 위에 있음을 표시한다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "x축 대칭과 k<0인 교점 K(-4,-4)"
+  ],
+  "labelHints": {
+    "axis-x": {
+      "prefer": "below-right"
+    }
+  }
+}

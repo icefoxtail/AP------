@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -6,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=x^2-4x+1"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-11",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=2x-11"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "-3",
+          "coordinates": false
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "-3",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "포물선 위의 점 P와 직선 위의 점 Q를 같은 높이의 수평 선분으로 이은 그림이다.",
+  "accessibilityDescription": "포물선 y=x²-4x+1 위의 점 P와 직선 y=2x-11 위의 점 Q가 같은 높이에 있고, 선분 PQ는 수평이다.",
+  "sourceQuote": "아래 그림과 같이 이차함수 $y = x^2 - 4x + 1$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "주어진 이차함수 y=x²-4x+1",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve2",
+      "condition": "주어진 직선 y=2x-11",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "예시 P=(2,-3)은 f 위, Q=(4,-3)은 g 위이며 y좌표가 동일함",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "segments",
+      "condition": "x축과 평행한 수평 PQ, 최소 길이를 주는 t=3은 공개하지 않음",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선과 직선 사이의 양의 가로거리 PQ를 표현하되 최소시점 미노출"
+  ]
+}

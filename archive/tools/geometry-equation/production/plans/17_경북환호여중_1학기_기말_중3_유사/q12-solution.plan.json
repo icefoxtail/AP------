@@ -1,0 +1,78 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "5",
+      "49/5",
+      "-49/10"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        2
+      ]
+    },
+    "domain": [
+      0,
+      2
+    ],
+    "viewport": [
+      0,
+      2,
+      4,
+      11
+    ],
+    "applicationAxes": true,
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 1,
+        "y": 9.9
+      },
+      {
+        "id": "I",
+        "x": 0,
+        "y": 5
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2
+      ],
+      "y": [
+        5,
+        10
+      ]
+    },
+    "axisTitles": {
+      "x": "x(초)",
+      "y": "y(m)"
+    }
+  },
+  "figureRole": "solution",
+  "caption": "공의 높이는 y=-4.9x²+9.8x+5이고, x=1초에 최고 높이 9.9m에 도달한다.",
+  "accessibilityDescription": "가로축은 시간 x(초), 세로축은 높이 y(m)이다. 0초부터 2초까지 공의 높이를 나타내며, 1초에 9.9m로 가장 높다.",
+  "sourceQuote": "지상 $5,\\text{m}$의 높이에서 지면에 수직인 방향",
+  "sourceConditions": [
+    {
+      "id": "trajectory",
+      "condition": "시간 x(초), 높이 y(m), 0≤x≤2에서 y=-4.9x²+9.8x+5",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.applicationAxes",
+        "graphPlan.axisTitles"
+      ]
+    },
+    {
+      "id": "peak",
+      "condition": "x=1초, y=9.9m",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "시간-높이 관계의 최고점과 출발점"
+  ]
+}

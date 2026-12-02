@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -12,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-6",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "y=-3(x+1)^2+8",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-22",
+          "18",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "y=-3(x-3)^2+5",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "U",
+          "x": "-1",
+          "y": "8",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "3",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "y=-3(x+1)²+8을 (4,-3)만큼 평행이동하면 y=-3(x-3)²+5가 되고, 꼭짓점 (-1,8)은 (3,5)로 옮겨진다.",
+  "accessibilityDescription": "같은 폭으로 아래로 열린 두 포물선 y=-3(x+1)²+8, y=-3(x-3)²+5의 꼭짓점은 (-1,8), (3,5)이다.",
+  "sourceQuote": "이차함수 $y = a(x - 3)^2 + 5$의 그래프는 ",
+  "sourceConditions": [
+    {
+      "id": "origin",
+      "condition": "원래 함수 y=−3(x+1)²+8",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "shift",
+      "condition": "이동 후 함수 y=−3(x−3)²+5",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "꼭짓점 이동벡터는 (4,−3)",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "가로 4 오른쪽·세로 3 아래로 움직인 두 꼭짓점"
+  ]
+}

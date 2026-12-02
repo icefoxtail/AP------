@@ -1,0 +1,73 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      8,
+      20,
+      110
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "25",
+          "40",
+          "-5"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=-5x^2+40x+25",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "4",
+          "y": "105",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "25",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "물로켓의 높이는 y=-5x²+40x+25이고, 발사 후 x=4초에 최고 높이 105m에 도달한다.",
+  "accessibilityDescription": "가로축은 발사 후 시간 x(초), 세로축은 높이 y(m)이다. 포물선의 꼭짓점 V(4,105)는 최고점이다.",
+  "sourceQuote": "지면으로부터 $25,\\text{m}$ 높이의 건물 꼭대기에",
+  "sourceConditions": [
+    {
+      "id": "motion",
+      "condition": "높이 y=−5x²+40x+25",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "peak",
+      "condition": "4초에 최고 높이 105m",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "launch",
+      "condition": "출발 높이 25m",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "로켓의 최고 높이와 시각을 그래프 꼭짓점으로 표현"
+  ]
+}

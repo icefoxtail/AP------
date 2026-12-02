@@ -1,0 +1,134 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "a",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/3"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "a",
+        "color": "BLUE",
+        "style": "SOLID",
+        "weight": "BOLD"
+      },
+      {
+        "id": "b",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "label": "b",
+        "color": "GREEN",
+        "style": "SOLID",
+        "weight": "BOLD"
+      },
+      {
+        "id": "c",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "6"
+        ],
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "label": "c",
+        "color": "ROSE",
+        "style": "SOLID",
+        "weight": "BOLD"
+      },
+      {
+        "id": "d",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "d",
+        "color": "WARM",
+        "style": "SOLID",
+        "weight": "BOLD"
+      },
+      {
+        "id": "e",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "e",
+        "color": "VIOLET",
+        "style": "SOLID",
+        "weight": "BOLD"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": []
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "1/2"
+    },
+    "viewport": [
+      -2,
+      2,
+      -8,
+      6
+    ]
+  },
+  "caption": "원점을 지나는 다섯 포물선 a, b, c, d, e의 방향과 폭을 비교하는 문제 그림이다.",
+  "accessibilityDescription": "a, b, c는 위로 열리고 d, e는 아래로 열리는 다섯 포물선이 원점에서 만난다. 곡선에는 문자 이름만 표시한다.",
+  "sourceQuote": "기호가 바르게 연결된 것은?",
+  "sourceConditions": [
+    {
+      "id": "up",
+      "condition": "ㄱ~ㅁ 목록 중 양의 계수 세 곡선을 폭순 a,b,c에 대응",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.curves[2]"
+      ]
+    },
+    {
+      "id": "down",
+      "condition": "음의 계수 두 곡선 폭순 d,e",
+      "mappedTo": [
+        "graphPlan.curves[3]",
+        "graphPlan.curves[4]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "현행 문제 JS에서 사라진 a~e 식별 그래프를 원문 해설의 폭·방향 관계로 복원한 후보이다. 정답 연결을 그림에 문자식으로 노출하지 않는다."
+  ]
+}

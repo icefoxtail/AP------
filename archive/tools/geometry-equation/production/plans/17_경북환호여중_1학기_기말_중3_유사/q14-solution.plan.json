@@ -1,0 +1,69 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "-6",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "3-6*x-x^2",
+    "functionName": "m",
+    "nameVariable": "k",
+    "domain": [
+      -7,
+      1
+    ],
+    "viewport": [
+      -7,
+      1,
+      -4,
+      14
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -3,
+        "y": 12
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "k",
+      "y": "m"
+    }
+  },
+  "figureRole": "solution",
+  "caption": "m(k)=-(k+3)²+12의 그래프에서 꼭짓점은 k=-3, m=12이다.",
+  "accessibilityDescription": "가로축은 k, 세로축은 최솟값 m이다. m(k)=-(k+3)²+12의 최고점은 (-3,12)이다.",
+  "sourceQuote": "이차함수 $y = x^2 + 2kx - 6k + 3$의 최",
+  "sourceConditions": [
+    {
+      "id": "minimum",
+      "condition": "m(k)=-k²-6k+3",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients",
+        "graphPlan.formula"
+      ]
+    },
+    {
+      "id": "maximum",
+      "condition": "k=-3일 때 m=12",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "매개변수 k에 따른 최소값 m의 포물선 관계"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      2,
+      -1,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-4",
+          "-1"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "label": "y=-x^2-4x+5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BO",
+          "from": "B",
+          "to": "O"
+        },
+        {
+          "id": "OC",
+          "from": "O",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        },
+        {
+          "id": "AH",
+          "from": "A",
+          "to": "H"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "꼭짓점 A, 음의 x절편 B, y절편 C와 사각형 ABOC.",
+  "accessibilityDescription": "A(-2,9), B(-5,0), O(0,0), C(0,5)를 잇는 사각형의 넓이가 55/2가 된다.",
+  "sourceQuote": "이차함수 $y = -x^2 - 4x + 5$의 그래프에서 꼭짓점을 $",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "주어진 y=-x²-4x+5",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "A는 꼭짓점, B는 음의 x절편, C는 y절편, H는 수선의 발",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "segments",
+      "condition": "사각형 ABOC 경계와 수선 AH",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 ABH 넓이 27/2와 사다리꼴 AHOC 넓이 14의 분할"
+  ],
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "H": "H",
+    "O": "O"
+  }
+}
