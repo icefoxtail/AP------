@@ -17,29 +17,34 @@
           {
             "term": "삼각형",
             "src": "stem",
-            "quote": "두 삼각형"
+            "quote": "두 삼각형",
+            "termId": 158
           },
           {
             "term": "길이",
             "src": "stem",
-            "quote": "AB=10cm"
+            "quote": "AB=10cm",
+            "termId": 215
           },
           {
             "term": "변",
             "src": "stem",
-            "quote": "AC=12cm"
+            "quote": "AC=12cm",
+            "termId": 328
           }
         ],
         "goal": [
           {
             "term": "대응점",
             "src": "stem",
-            "quote": "대응하는 꼭짓점 순서"
+            "quote": "대응하는 꼭짓점 순서",
+            "termId": 613
           },
           {
             "term": "판정",
             "src": "stem",
-            "quote": "나타낸 것은"
+            "quote": "나타낸 것은",
+            "termId": 132
           }
         ],
         "method": [
@@ -47,32 +52,44 @@
             "term": "닮음",
             "src": "solution",
             "quote": "SSS 닮음",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 192
           },
           {
             "term": "비례식",
             "src": "solution",
             "quote": "AB:EF=10:15=2:3",
             "evidenceType": "IMPLIED",
-            "justification": "세 대응변의 비를 비교"
+            "justification": "세 대응변의 비를 비교",
+            "termId": 578
           },
           {
             "term": "SSS닮음",
             "src": "solution",
             "quote": "SSS 닮음",
             "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음조건",
+            "src": "solution",
+            "quote": "SSS 닮음으로",
+            "evidenceType": "IMPLIED",
+            "justification": "세 쌍의 대응변 비가 같은 닮음 조건을 적용한다.",
+            "termId": 439
           }
         ],
         "condition": [
           {
             "term": "닮음조건",
             "src": "stem",
-            "quote": "닮은 삼각형"
+            "quote": "닮은 삼각형",
+            "termId": 439
           },
           {
             "term": "순서",
             "src": "stem",
-            "quote": "대응하는 꼭짓점 순서"
+            "quote": "대응하는 꼭짓점 순서",
+            "termId": 29
           }
         ]
       },
@@ -80,7 +97,23 @@
         "method": "세 쌍의 대응변 비를 계산하고 SSS 닮음"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_e9774eda5127872077f0a9ec376f8e6b5e47ad244daaa8ea2a3a1bf9dbab8374",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5071cd586a0c7a9f778534bc0b0d5537633a89c2d9b93ac56fa3a02965694918"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4c1fc04bf6130afb19397a3f335ebd3774b4514dba0ca6c241d3b8bf944d7f01"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 2,
@@ -90,24 +123,28 @@
           {
             "term": "삼각형",
             "src": "stem",
-            "quote": "△ABC의 변 AB"
+            "quote": "△ABC의 변 AB",
+            "termId": 158
           },
           {
             "term": "평행",
             "src": "stem",
-            "quote": "DF∥BC, DE∥BF"
+            "quote": "DF∥BC, DE∥BF",
+            "termId": 180
           },
           {
             "term": "길이",
             "src": "stem",
-            "quote": "AF=12cm, EF=4cm"
+            "quote": "AF=12cm, EF=4cm",
+            "termId": 215
           }
         ],
         "goal": [
           {
             "term": "길이",
             "src": "stem",
-            "quote": "FC의 길이"
+            "quote": "FC의 길이",
+            "termId": 215
           }
         ],
         "method": [
@@ -116,33 +153,38 @@
             "src": "solution",
             "quote": "△ADE∽△ABF",
             "evidenceType": "IMPLIED",
-            "justification": "두 평행 관계에서 닮음을 활용"
+            "justification": "두 평행 관계에서 닮음을 활용",
+            "termId": 192
           },
           {
             "term": "평행선과선분의길이의비",
             "src": "solution",
             "quote": "AD:AB=AE:AF",
             "evidenceType": "IMPLIED",
-            "justification": "대응변의 비가 같다"
+            "justification": "대응변의 비가 같다",
+            "termId": 440
           },
           {
             "term": "비례식",
             "src": "solution",
             "quote": "AF:AC=2:3",
             "evidenceType": "IMPLIED",
-            "justification": "비례식으로 전체 길이 역산"
+            "justification": "비례식으로 전체 길이 역산",
+            "termId": 578
           }
         ],
         "condition": [
           {
             "term": "순서",
             "src": "stem",
-            "quote": "A, E, F, C 순"
+            "quote": "A, E, F, C 순",
+            "termId": 29
           },
           {
             "term": "평행",
             "src": "stem",
-            "quote": "DF∥BC, DE∥BF"
+            "quote": "DF∥BC, DE∥BF",
+            "termId": 180
           }
         ]
       },
@@ -150,7 +192,23 @@
         "method": "AE를 구하고 두 닮음비로 AC 역산"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_f176b3fd8a12b0a66c2fa7e309a76ff74297ec9d746dfeb6ec05790e2ad25657",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "821b3138924da6617f1800ebf6324027f96de6d89b50f9b91697885d683dce03"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "016e6bfc4c1c2bfeb73ca138c1c1b3333cbbfa54dbc65f1850e745b6963ad624"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 3,
@@ -160,24 +218,28 @@
           {
             "term": "직각삼각형",
             "src": "stem",
-            "quote": "∠A=90°인 △ABC"
+            "quote": "∠A=90°인 △ABC",
+            "termId": 161
           },
           {
             "term": "수선의발",
             "src": "stem",
-            "quote": "수선의 발을 D"
+            "quote": "수선의 발을 D",
+            "termId": 718
           },
           {
             "term": "길이",
             "src": "stem",
-            "quote": "BD=5cm, BC=20cm"
+            "quote": "BD=5cm, BC=20cm",
+            "termId": 215
           }
         ],
         "goal": [
           {
             "term": "길이",
             "src": "stem",
-            "quote": "AB의 길이"
+            "quote": "AB의 길이",
+            "termId": 215
           }
         ],
         "method": [
@@ -186,7 +248,8 @@
             "src": "solution",
             "quote": "△ABD∽△CBA",
             "evidenceType": "IMPLIED",
-            "justification": "공통각과 직각으로 닮음"
+            "justification": "공통각과 직각으로 닮음",
+            "termId": 192
           },
           {
             "term": "AA닮음",
@@ -200,24 +263,41 @@
             "src": "solution",
             "quote": "BD:AB=AB:BC",
             "evidenceType": "IMPLIED",
-            "justification": "대응변 비로 직각변 계산"
+            "justification": "대응변 비로 직각변 계산",
+            "termId": 578
+          },
+          {
+            "term": "닮음조건",
+            "src": "solution",
+            "quote": "∠B를 공유하고 각각 직각을 가진다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 각이 같은 닮음 조건을 적용한다.",
+            "termId": 439
           }
         ],
         "condition": [
           {
             "term": "직각",
             "src": "stem",
-            "quote": "∠A=90°"
+            "quote": "∠A=90°",
+            "termId": 344
           },
           {
-            "term": "빗변",
+            "term": "직각삼각형의빗변",
             "src": "stem",
             "quote": "빗변 BC"
           },
           {
             "term": "수선",
             "src": "stem",
-            "quote": "내린 수선"
+            "quote": "내린 수선",
+            "termId": 179
+          },
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "∠A=90°인 △ABC",
+            "termId": 161
           }
         ]
       },
@@ -225,7 +305,23 @@
         "method": "AA 닮음으로 AB²=BD·BC"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_97fa05524d8d6637fa910dff5482a44ce0855ec85629806aa4a87162931a495c",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "044261f2d94d7c1ba4181f7353a86d4762b76be98303c7d03fd3fff8bae907cd"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "159ea074f8fd83cebdb019d4003dd93480a698d2c1b0dd447bdba9f4f89a329e"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 4,
@@ -235,24 +331,28 @@
           {
             "term": "평행",
             "src": "stem",
-            "quote": "세 평행선"
+            "quote": "세 평행선",
+            "termId": 180
           },
           {
             "term": "직선",
             "src": "stem",
-            "quote": "n을 두 직선이 "
+            "quote": "n을 두 직선이 ",
+            "termId": 143
           },
           {
             "term": "길이",
             "src": "stem",
-            "quote": "길이는 15cm"
+            "quote": "길이는 15cm",
+            "termId": 215
           }
         ],
         "goal": [
           {
             "term": "길이",
             "src": "stem",
-            "quote": "m과 n 사이의 길이"
+            "quote": "m과 n 사이의 길이",
+            "termId": 215
           }
         ],
         "method": [
@@ -260,26 +360,30 @@
             "term": "평행선과선분의길이의비",
             "src": "solution",
             "quote": "평행선 사이의 대응 선분의 비",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 440
           },
           {
             "term": "비례식",
             "src": "solution",
             "quote": "9:6=12:x",
             "evidenceType": "IMPLIED",
-            "justification": "대응 길이로 비례식"
+            "justification": "대응 길이로 비례식",
+            "termId": 578
           }
         ],
         "condition": [
           {
             "term": "순서",
             "src": "stem",
-            "quote": "차례대로 가로지른다"
+            "quote": "차례대로 가로지른다",
+            "termId": 29
           },
           {
             "term": "평행",
             "src": "stem",
-            "quote": "세 평행선"
+            "quote": "세 평행선",
+            "termId": 180
           }
         ]
       },
@@ -287,7 +391,23 @@
         "method": "전체에서 부분을 빼고 대응비 이용"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_e57dda1cfb703e61a96419be9433319a765a4c369e9adb0c762f03b42d216fd5",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ae8bd4b1cee6b747eb6e9e819827f28476bf25e616920331cb2071f812d01b12"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ac3be6a08811ea2a7fee8ea5b3812ff58558cd3762bd735c50ae38bcba773367"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 5,
@@ -297,34 +417,40 @@
           {
             "term": "삼각형",
             "src": "stem",
-            "quote": "△ABC에서"
+            "quote": "△ABC에서",
+            "termId": 158
           },
           {
             "term": "중점",
             "src": "stem",
-            "quote": "중점을 각각 D, E"
+            "quote": "중점을 각각 D, E",
+            "termId": 188
           },
           {
             "term": "교점",
             "src": "stem",
-            "quote": "교점을 G"
+            "quote": "교점을 G",
+            "termId": 181
           },
           {
             "term": "평행",
             "src": "stem",
-            "quote": "BC에 평행한 직선"
+            "quote": "BC에 평행한 직선",
+            "termId": 180
           },
           {
             "term": "길이",
             "src": "stem",
-            "quote": "GH=8cm"
+            "quote": "GH=8cm",
+            "termId": 215
           }
         ],
         "goal": [
           {
             "term": "길이",
             "src": "stem",
-            "quote": "EF의 길이"
+            "quote": "EF의 길이",
+            "termId": 215
           }
         ],
         "method": [
@@ -332,7 +458,8 @@
             "term": "무게중심",
             "src": "solution",
             "quote": "G는 무게중심",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 186
           },
           {
             "term": "무게중심의중선분할",
@@ -346,26 +473,30 @@
             "src": "solution",
             "quote": "△AGH∽△ADB",
             "evidenceType": "IMPLIED",
-            "justification": "평행선으로 닮음"
+            "justification": "평행선으로 닮음",
+            "termId": 192
           },
           {
             "term": "중점연결정리",
             "src": "solution",
             "quote": "E는 AC의 중점이고 EF∥CD",
             "evidenceType": "IMPLIED",
-            "justification": "중점 연결의 절반 관계"
+            "justification": "중점 연결의 절반 관계",
+            "termId": 441
           }
         ],
         "condition": [
           {
             "term": "중점",
             "src": "stem",
-            "quote": "중점을 각각 D, E"
+            "quote": "중점을 각각 D, E",
+            "termId": 188
           },
           {
             "term": "평행",
             "src": "stem",
-            "quote": "BC에 평행한 직선"
+            "quote": "BC에 평행한 직선",
+            "termId": 180
           }
         ]
       },
@@ -373,7 +504,23 @@
         "method": "무게중심 2:3 비와 중점 연결"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_857e839fa9dccc754f6d942f165ab95947c6559033fb1ba3bf454c21e84959f0",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "054a09d7cb17bd90d91d2f98deeba611ef1a94ae4b2ebe6bfe3605df77e81a6c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c523dec23aef9a91c369f2c69e77cd3d21c7a61e2955db96ddde4caa26dab1c2"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 6,
@@ -383,29 +530,34 @@
           {
             "term": "삼각형",
             "src": "stem",
-            "quote": "△ABC의 세 변"
+            "quote": "△ABC의 세 변",
+            "termId": 158
           },
           {
             "term": "중점",
             "src": "stem",
-            "quote": "중점을 각각 D, E, F"
+            "quote": "중점을 각각 D, E, F",
+            "termId": 188
           },
           {
             "term": "둘레",
             "src": "stem",
-            "quote": "둘레가 36cm"
+            "quote": "둘레가 36cm",
+            "termId": 214
           },
           {
             "term": "길이",
             "src": "stem",
-            "quote": "DE=7cm, DF=5cm"
+            "quote": "DE=7cm, DF=5cm",
+            "termId": 215
           }
         ],
         "goal": [
           {
             "term": "길이",
             "src": "stem",
-            "quote": "AB의 길이"
+            "quote": "AB의 길이",
+            "termId": 215
           }
         ],
         "method": [
@@ -413,28 +565,32 @@
             "term": "중점연결정리",
             "src": "solution",
             "quote": "중점 연결 정리",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 441
           },
           {
             "term": "닮음비",
             "src": "solution",
             "quote": "둘레는 △ABC 둘레의 절반",
             "evidenceType": "IMPLIED",
-            "justification": "길이비 1대2"
+            "justification": "길이비 1대2",
+            "termId": 721
           },
           {
             "term": "둘레",
             "src": "solution",
             "quote": "DE+DF+EF=18cm",
             "evidenceType": "IMPLIED",
-            "justification": "둘레에서 두 변을 빼 나머지 계산"
+            "justification": "둘레에서 두 변을 빼 나머지 계산",
+            "termId": 214
           }
         ],
         "condition": [
           {
             "term": "중점",
             "src": "stem",
-            "quote": "세 변 AB, BC, CA의 중점"
+            "quote": "세 변 AB, BC, CA의 중점",
+            "termId": 188
           }
         ]
       },
@@ -442,7 +598,23 @@
         "method": "작은 둘레를 반으로 구해 나머지 변 역산"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_b9defaa38db386889d939cf0c73cff1c4ffeb183576374727bedb391141a4f08",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4b075df0e19f018edd331207b4f0f5ffa4b03648c7c9a5d47229cab3326e0601"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fa63d15b125fda93b53c00030ce254f3c62b5e818bb49e567a3e5139735ba5fe"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 7,
@@ -452,34 +624,40 @@
           {
             "term": "평행사변형",
             "src": "stem",
-            "quote": "평행사변형 ABCD"
+            "quote": "평행사변형 ABCD",
+            "termId": 163
           },
           {
             "term": "중점",
             "src": "stem",
-            "quote": "중점을 각각 M, N"
+            "quote": "중점을 각각 M, N",
+            "termId": 188
           },
           {
             "term": "대각선",
             "src": "stem",
-            "quote": "대각선 BD"
+            "quote": "대각선 BD",
+            "termId": 310
           },
           {
             "term": "교점",
             "src": "stem",
-            "quote": "교점을 각각 E, F"
+            "quote": "교점을 각각 E, F",
+            "termId": 181
           },
           {
             "term": "넓이",
             "src": "stem",
-            "quote": "넓이가 14cm²"
+            "quote": "넓이가 14cm²",
+            "termId": 213
           }
         ],
         "goal": [
           {
             "term": "넓이",
             "src": "stem",
-            "quote": "△DNF의 넓이"
+            "quote": "△DNF의 넓이",
+            "termId": 213
           }
         ],
         "method": [
@@ -488,14 +666,16 @@
             "src": "solution",
             "quote": "△BME∽△DAE",
             "evidenceType": "IMPLIED",
-            "justification": "두 평행 관계에서 닮음"
+            "justification": "두 평행 관계에서 닮음",
+            "termId": 192
           },
           {
             "term": "평행선과선분의길이의비",
             "src": "solution",
             "quote": "BE:ED=1:2",
             "evidenceType": "IMPLIED",
-            "justification": "대각선 분할비"
+            "justification": "대각선 분할비",
+            "termId": 440
           },
           {
             "term": "넓이비",
@@ -509,19 +689,30 @@
             "src": "solution",
             "quote": "높이는 A의 절반",
             "evidenceType": "IMPLIED",
-            "justification": "같은 밑변의 넓이는 높이에 비례"
+            "justification": "같은 밑변의 넓이는 높이에 비례",
+            "termId": 752
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "밑변이 같으므로 넓이가",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 밑변·높이의 넓이를 비교한다.",
+            "termId": 213
           }
         ],
         "condition": [
           {
             "term": "중점",
             "src": "stem",
-            "quote": "중점을 각각 M, N"
+            "quote": "중점을 각각 M, N",
+            "termId": 188
           },
           {
             "term": "대각선",
             "src": "stem",
-            "quote": "대각선 BD"
+            "quote": "대각선 BD",
+            "termId": 310
           }
         ]
       },
@@ -529,7 +720,23 @@
         "method": "대각선 등분과 공유 밑변의 높이비"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_b393b893afcd5a11c301bc3321aade428ed38f8aeb4fb77414c9650c20ffaa65",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ba79563823cdfd83def4c8797f69fb96510bfe9c4216d48b7754a124f52749bb"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b6b90f22b6dc36df39819650e11e570ffd332e0a1a8a1e5f37a6b453e3d52ed4"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 8,
@@ -539,29 +746,34 @@
           {
             "term": "원",
             "src": "stem",
-            "quote": "원 위에서"
+            "quote": "원 위에서",
+            "termId": 152
           },
           {
             "term": "지름",
             "src": "stem",
-            "quote": "원의 지름 AB"
+            "quote": "원의 지름 AB",
+            "termId": 708
           },
           {
             "term": "무게중심",
             "src": "stem",
-            "quote": "무게중심 G"
+            "quote": "무게중심 G",
+            "termId": 186
           },
           {
             "term": "길이",
             "src": "stem",
-            "quote": "OG=5cm, BC=24cm"
+            "quote": "OG=5cm, BC=24cm",
+            "termId": 215
           }
         ],
         "goal": [
           {
             "term": "길이",
             "src": "stem",
-            "quote": "AC의 길이"
+            "quote": "AC의 길이",
+            "termId": 215
           }
         ],
         "method": [
@@ -569,7 +781,8 @@
             "term": "중선",
             "src": "solution",
             "quote": "CO는 중선",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 191
           },
           {
             "term": "무게중심의중선분할",
@@ -582,37 +795,51 @@
             "term": "반지름",
             "src": "solution",
             "quote": "CO는 반지름",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 153
           },
           {
             "term": "이등변삼각형",
             "src": "solution",
             "quote": "이등변삼각형이다",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 159
           },
           {
             "term": "피타고라스정리",
             "src": "solution",
             "quote": "AC²=30²−24²",
             "evidenceType": "IMPLIED",
-            "justification": "직각삼각형 변 계산"
+            "justification": "직각삼각형 변 계산",
+            "termId": 195
+          },
+          {
+            "term": "무게중심",
+            "src": "solution",
+            "quote": "무게중심에서 CG:GO=2:1",
+            "evidenceType": "IMPLIED",
+            "justification": "무게중심의 중선 분할 성질을 적용한다.",
+            "termId": 186
           }
         ],
         "condition": [
           {
             "term": "지름",
             "src": "stem",
-            "quote": "원의 지름 AB"
+            "quote": "원의 지름 AB",
+            "termId": 708
           },
           {
             "term": "중점",
             "src": "stem",
-            "quote": "중점을 O"
+            "quote": "중점을 O",
+            "termId": 188
           },
           {
             "term": "무게중심",
             "src": "stem",
-            "quote": "무게중심 G"
+            "quote": "무게중심 G",
+            "termId": 186
           }
         ]
       },
@@ -620,7 +847,23 @@
         "method": "중선 길이→반지름→이등변 각→피타고라스"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_975cb48f31805628faabd617139eb4f417392f74800a91eccf0e71230a58d02a",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c60b9865f43fc92cedfb300d64fcf918012db714e1dab6dbb6e838e194836a1a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8abda8ed55597b9c322a07bdca1f3c0b58fce638ba29123b581e614620368f98"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 9,
@@ -630,24 +873,28 @@
           {
             "term": "삼각형",
             "src": "stem",
-            "quote": "△ABC의 무게중심"
+            "quote": "△ABC의 무게중심",
+            "termId": 158
           },
           {
             "term": "무게중심",
             "src": "stem",
-            "quote": "무게중심을 G"
+            "quote": "무게중심을 G",
+            "termId": 186
           },
           {
             "term": "넓이",
             "src": "stem",
-            "quote": "넓이가 27cm²"
+            "quote": "넓이가 27cm²",
+            "termId": 213
           }
         ],
         "goal": [
           {
             "term": "넓이",
             "src": "stem",
-            "quote": "△HBC의 넓이"
+            "quote": "△HBC의 넓이",
+            "termId": 213
           }
         ],
         "method": [
@@ -655,7 +902,8 @@
             "term": "무게중심",
             "src": "solution",
             "quote": "삼각형의 무게중심",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 186
           },
           {
             "term": "무게중심의넓이분할",
@@ -670,13 +918,22 @@
             "quote": "△GBC의 1/3",
             "evidenceType": "IMPLIED",
             "justification": "작은 삼각형 넓이비"
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "넓이가 같은 세 삼각형",
+            "evidenceType": "IMPLIED",
+            "justification": "등면적 관계를 반복 적용한다.",
+            "termId": 213
           }
         ],
         "condition": [
           {
             "term": "무게중심",
             "src": "stem",
-            "quote": "△GBC의 무게중심을 H"
+            "quote": "△GBC의 무게중심을 H",
+            "termId": 186
           }
         ]
       },
@@ -684,7 +941,23 @@
         "method": "무게중심의 3등분 넓이 관계 두 차례 적용"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_c706b793eeceb70e73aeb164f73454dfbd040b389411f5095572ef2a356d7b71",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3e5fe7cffcd9fc58407d89838b95f1cabf35f1f9caee52dc1370200c1b3a642b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fe5bf7034d9cb62791ca9f41719056957d5beaf560c744cdc05b0a5617fb16dd"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 10,
@@ -694,29 +967,34 @@
           {
             "term": "직각삼각형",
             "src": "stem",
-            "quote": "∠C=90°인 △ABC"
+            "quote": "∠C=90°인 △ABC",
+            "termId": 161
           },
           {
             "term": "정사각형",
             "src": "stem",
-            "quote": "정사각형을 삼각형 바깥"
+            "quote": "정사각형을 삼각형 바깥",
+            "termId": 166
           },
           {
             "term": "둘레",
             "src": "stem",
-            "quote": "둘레가 28cm"
+            "quote": "둘레가 28cm",
+            "termId": 214
           },
           {
             "term": "넓이",
             "src": "stem",
-            "quote": "넓이가 24cm²"
+            "quote": "넓이가 24cm²",
+            "termId": 213
           }
         ],
         "goal": [
           {
             "term": "넓이",
             "src": "stem",
-            "quote": "BC 위 정사각형의 넓이"
+            "quote": "BC 위 정사각형의 넓이",
+            "termId": 213
           }
         ],
         "method": [
@@ -725,32 +1003,37 @@
             "src": "solution",
             "quote": "AB=28÷4=7cm",
             "evidenceType": "IMPLIED",
-            "justification": "둘레를 변 길이로 환원"
+            "justification": "둘레를 변 길이로 환원",
+            "termId": 214
           },
           {
             "term": "피타고라스정리",
             "src": "solution",
             "quote": "피타고라스 정리",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 195
           },
           {
             "term": "넓이",
             "src": "solution",
             "quote": "BC²=49−24=25",
             "evidenceType": "IMPLIED",
-            "justification": "변의 제곱을 정사각형 넓이로 해석"
+            "justification": "변의 제곱을 정사각형 넓이로 해석",
+            "termId": 213
           }
         ],
         "condition": [
           {
             "term": "직각",
             "src": "stem",
-            "quote": "∠C=90°"
+            "quote": "∠C=90°",
+            "termId": 344
           },
           {
             "term": "정사각형",
             "src": "stem",
-            "quote": "한 변으로 하는 정사각형"
+            "quote": "한 변으로 하는 정사각형",
+            "termId": 166
           }
         ]
       },
@@ -758,7 +1041,23 @@
         "method": "둘레→한 변→피타고라스 제곱 관계"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_a7258290a753febc013fd095774956b584096e1db65cbe3466454d9747b66aa2",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9a77f569cd27d2260dc93b691a094ae1308231d99c79ddbcbee064839474fdbc"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4dc2d5a86718b52bb9fcc99f07ae3403662b8c2fdedfc0e716d1daf261078ac3"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 11,
@@ -768,24 +1067,28 @@
           {
             "term": "정사각형",
             "src": "stem",
-            "quote": "정사각형 ABCD와 CEFG"
+            "quote": "정사각형 ABCD와 CEFG",
+            "termId": 166
           },
           {
             "term": "길이",
             "src": "stem",
-            "quote": "12cm, 4cm"
+            "quote": "12cm, 4cm",
+            "termId": 215
           },
           {
             "term": "일직선",
             "src": "stem",
-            "quote": "한 직선 위"
+            "quote": "한 직선 위",
+            "termId": 627
           }
         ],
         "goal": [
           {
             "term": "길이",
             "src": "stem",
-            "quote": "AE의 길이"
+            "quote": "AE의 길이",
+            "termId": 215
           }
         ],
         "method": [
@@ -794,31 +1097,36 @@
             "src": "solution",
             "quote": "BE=12+4=16cm",
             "evidenceType": "IMPLIED",
-            "justification": "인접 길이의 합"
+            "justification": "인접 길이의 합",
+            "termId": 286
           },
           {
             "term": "피타고라스정리",
             "src": "solution",
             "quote": "AE²=12²+16²",
             "evidenceType": "IMPLIED",
-            "justification": "직각삼각형 빗변 계산"
+            "justification": "직각삼각형 빗변 계산",
+            "termId": 195
           }
         ],
         "condition": [
           {
             "term": "순서",
             "src": "stem",
-            "quote": "B,C,E가 이 순서로"
+            "quote": "B,C,E가 이 순서로",
+            "termId": 29
           },
           {
             "term": "일직선",
             "src": "stem",
-            "quote": "한 직선 위"
+            "quote": "한 직선 위",
+            "termId": 627
           },
           {
             "term": "배치",
             "src": "stem",
-            "quote": "직선의 같은 쪽"
+            "quote": "직선의 같은 쪽",
+            "termId": 315
           }
         ]
       },
@@ -826,7 +1134,23 @@
         "method": "BE 합과 피타고라스 정리"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_7fe4f8fb42c653bc41ead49bb06956485f34f126bcb4fe200c627965281f1f2d",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fa3b63bb672e67d12df434e287f6f16b2b41534c1bd81fee719682c190653033"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "53ede48783786cc2873ddf4665c5854c279654200cfaaf89289ab6a265a49e8c"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 12,
@@ -836,24 +1160,28 @@
           {
             "term": "직각삼각형",
             "src": "stem",
-            "quote": "직각삼각형을 만들려고"
+            "quote": "직각삼각형을 만들려고",
+            "termId": 161
           },
           {
             "term": "길이",
             "src": "stem",
-            "quote": "15cm인 변"
+            "quote": "15cm인 변",
+            "termId": 215
           },
           {
             "term": "직각",
             "src": "stem",
-            "quote": "직각을 끼고 있는 변"
+            "quote": "직각을 끼고 있는 변",
+            "termId": 344
           }
         ],
         "goal": [
           {
             "term": "판정",
             "src": "stem",
-            "quote": "길이 xcm, ycm의 조합"
+            "quote": "길이 xcm, ycm의 조합",
+            "termId": 132
           }
         ],
         "method": [
@@ -862,26 +1190,35 @@
             "src": "solution",
             "quote": "15²+8²=289=17²",
             "evidenceType": "IMPLIED",
-            "justification": "세 변의 제곱 관계 비교"
+            "justification": "세 변의 제곱 관계 비교",
+            "termId": 195
           },
           {
             "term": "역",
             "src": "solution",
             "quote": "조건을 만족한다",
             "evidenceType": "IMPLIED",
-            "justification": "제곱 관계의 역으로 직각 판정"
+            "justification": "제곱 관계의 역으로 직각 판정",
+            "termId": 239
           }
         ],
         "condition": [
           {
             "term": "직각",
             "src": "stem",
+            "quote": "직각을 끼고 있는 변",
+            "termId": 344
+          },
+          {
+            "term": "직각변",
+            "src": "stem",
             "quote": "직각을 끼고 있는 변"
           },
           {
-            "term": "빗변",
+            "term": "직각삼각형",
             "src": "stem",
-            "quote": "직각을 끼고 있는 변"
+            "quote": "직각삼각형을 만들려고",
+            "termId": 161
           }
         ]
       },
@@ -889,7 +1226,23 @@
         "method": "피타고라스 조건과 빗변 위치 확인"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_9b725fd6d7bde0c8bb6529ab9fb17daa7bf4660cce2dcb36551938a48ed6c0cc",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d3cf8c637b3cc4176ab34760a299e9068743ab5125e9bb02cf488a00cebb72e2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cd0e53414b187efc189a1cac7e6c662e68e08b85dcadc906cb035321f17ba40d"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 13,
@@ -899,19 +1252,22 @@
           {
             "term": "개수",
             "src": "stem",
-            "quote": "탄산음료 4종류"
+            "quote": "탄산음료 4종류",
+            "termId": 129
           },
           {
             "term": "분류",
             "src": "stem",
-            "quote": "차 음료 6종류"
+            "quote": "차 음료 6종류",
+            "termId": 320
           }
         ],
         "goal": [
           {
             "term": "개수",
             "src": "stem",
-            "quote": "고르는 경우의 수"
+            "quote": "고르는 경우의 수",
+            "termId": 129
           }
         ],
         "method": [
@@ -919,26 +1275,24 @@
             "term": "합의법칙",
             "src": "solution",
             "quote": "합의 법칙",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 372
           },
           {
             "term": "제외",
             "src": "solution",
             "quote": "과일음료가 아닌 것은",
             "evidenceType": "IMPLIED",
-            "justification": "제외한 분류를 세지 않는다"
+            "justification": "제외한 분류를 세지 않는다",
+            "termId": 323
           }
         ],
         "condition": [
           {
             "term": "제외",
             "src": "stem",
-            "quote": "과일음료가 아닌 병"
-          },
-          {
-            "term": "중복불허",
-            "src": "stem",
-            "quote": "한 병을 고를 때"
+            "quote": "과일음료가 아닌 병",
+            "termId": 323
           }
         ]
       },
@@ -946,7 +1300,23 @@
         "method": "겹치지 않는 두 분류를 더함"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_36c6029c2a8d2e41f3924d64e027cea2c0806a0c557d3de27423d2ad27d5c4fa",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bbb64074f43a679af6fbb9ac2268ae47d530b54177a494a53b372b4dd3dd330c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8f06f0066a7ca2b4ce74ea600e10d8a9cb0771e3dce559f2b7641f703193f1e6"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 14,
@@ -956,19 +1326,22 @@
           {
             "term": "자연수",
             "src": "stem",
-            "quote": "1부터 60까지의 자연수"
+            "quote": "1부터 60까지의 자연수",
+            "termId": 1
           },
           {
             "term": "배수",
             "src": "stem",
-            "quote": "4의 배수와 6의 배수"
+            "quote": "4의 배수와 6의 배수",
+            "termId": 12
           }
         ],
         "goal": [
           {
             "term": "개수",
             "src": "stem",
-            "quote": "수의 개수"
+            "quote": "수의 개수",
+            "termId": 129
           }
         ],
         "method": [
@@ -977,33 +1350,38 @@
             "src": "solution",
             "quote": "12의 배수로 5개",
             "evidenceType": "IMPLIED",
-            "justification": "최소공배수 12"
+            "justification": "최소공배수 12",
+            "termId": 16
           },
           {
             "term": "포함배제의원리",
             "src": "solution",
             "quote": "두 조건을 모두 만족",
             "evidenceType": "IMPLIED",
-            "justification": "공통 배수를 각각 제외"
+            "justification": "공통 배수를 각각 제외",
+            "termId": 472
           },
           {
             "term": "대칭차집합",
             "src": "solution",
             "quote": "15−5=10개",
             "evidenceType": "IMPLIED",
-            "justification": "정확히 하나에 속한 부분의 합"
+            "justification": "정확히 하나에 속한 부분의 합",
+            "termId": 647
           }
         ],
         "condition": [
           {
             "term": "제외",
             "src": "stem",
-            "quote": "정확히 한 조건만 만족"
+            "quote": "정확히 한 조건만 만족",
+            "termId": 323
           },
           {
             "term": "범위",
             "src": "stem",
-            "quote": "1부터 60까지"
+            "quote": "1부터 60까지",
+            "termId": 297
           }
         ]
       },
@@ -1011,7 +1389,23 @@
         "method": "공통 배수를 두 분류에서 각각 제거"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_5682ddf6b2d2c578cb786475357cbe39fefd259f7efb2ccc664c0bb70772ac04",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c62f21da490da43dfb357ee5ba58451edfd6e6450da6110313b78e541ade13a1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1288361a36b49a88ad2778dceb0d3aa35d4d569b8573eea9805cd3bea440afb5"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 15,
@@ -1021,24 +1415,28 @@
           {
             "term": "자릿수",
             "src": "stem",
-            "quote": "두 자리 홀수"
+            "quote": "두 자리 홀수",
+            "termId": 559
           },
           {
             "term": "홀수",
             "src": "stem",
-            "quote": "두 자리 홀수"
+            "quote": "두 자리 홀수",
+            "termId": 680
           },
           {
             "term": "자연수",
             "src": "stem",
-            "quote": "가능한 자연수"
+            "quote": "가능한 자연수",
+            "termId": 1
           }
         ],
         "goal": [
           {
             "term": "개수",
             "src": "stem",
-            "quote": "자연수의 개수"
+            "quote": "자연수의 개수",
+            "termId": 129
           }
         ],
         "method": [
@@ -1047,31 +1445,36 @@
             "src": "solution",
             "quote": "일의 자리는 1,3,5",
             "evidenceType": "IMPLIED",
-            "justification": "일의 자리부터 경우 분류"
+            "justification": "일의 자리부터 경우 분류",
+            "termId": 293
           },
           {
             "term": "곱의법칙",
             "src": "solution",
             "quote": "3×5=15개",
             "evidenceType": "IMPLIED",
-            "justification": "각 자리 선택 수의 곱"
+            "justification": "각 자리 선택 수의 곱",
+            "termId": 371
           }
         ],
         "condition": [
           {
             "term": "중복불허",
             "src": "stem",
-            "quote": "두 장을 골라 한 번씩"
+            "quote": "두 장을 골라 한 번씩",
+            "termId": 375
           },
           {
             "term": "자리제한",
             "src": "stem",
-            "quote": "두 자리 홀수"
+            "quote": "두 자리 홀수",
+            "termId": 377
           },
           {
             "term": "홀수",
             "src": "stem",
-            "quote": "두 자리 홀수"
+            "quote": "두 자리 홀수",
+            "termId": 680
           }
         ]
       },
@@ -1079,7 +1482,23 @@
         "method": "일의 자리 먼저 결정, 십의 자리 0과 중복 제외"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_11a697500cf4ce333bbdacfa96b0e3557d1bd332d81ba6265dea6acdea967d31",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "da10d80448e3b7b0360cc0327ebc3f2681f99c8d281d374c1cb37315254f6dee"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8cc1e3f28b6f706a71683ea685c3cbca124d53fa05335fc51f18c380ec19f4a0"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 16,
@@ -1089,19 +1508,22 @@
           {
             "term": "경로",
             "src": "stem",
-            "quote": "서로 다른 도로 3개"
+            "quote": "서로 다른 도로 3개",
+            "termId": 390
           },
           {
             "term": "개수",
             "src": "stem",
-            "quote": "방법이 모두 17가지"
+            "quote": "방법이 모두 17가지",
+            "termId": 129
           }
         ],
         "goal": [
           {
             "term": "개수",
             "src": "stem",
-            "quote": "도로는 몇 개인가"
+            "quote": "도로는 몇 개인가",
+            "termId": 129
           }
         ],
         "method": [
@@ -1110,40 +1532,46 @@
             "src": "solution",
             "quote": "B를 거치지 않고",
             "evidenceType": "IMPLIED",
-            "justification": "직행과 경유 분리"
+            "justification": "직행과 경유 분리",
+            "termId": 293
           },
           {
             "term": "합의법칙",
             "src": "solution",
             "quote": "17−2=15가지",
             "evidenceType": "IMPLIED",
-            "justification": "합의 법칙 역산"
+            "justification": "합의 법칙 역산",
+            "termId": 372
           },
           {
             "term": "곱의법칙",
             "src": "solution",
             "quote": "3×x=15",
             "evidenceType": "IMPLIED",
-            "justification": "구간 선택 수 곱"
+            "justification": "구간 선택 수 곱",
+            "termId": 371
           },
           {
             "term": "일차방정식",
             "src": "solution",
             "quote": "3×x=15",
             "evidenceType": "IMPLIED",
-            "justification": "미지수 일차방정식"
+            "justification": "미지수 일차방정식",
+            "termId": 64
           }
         ],
         "condition": [
           {
             "term": "재방문금지",
             "src": "stem",
-            "quote": "같은 마을을 두 번 지나지 않고"
+            "quote": "같은 마을을 두 번 지나지 않고",
+            "termId": 391
           },
           {
             "term": "경로",
             "src": "stem",
-            "quote": "다른 마을이나 교차점은 없다"
+            "quote": "다른 마을이나 교차점은 없다",
+            "termId": 390
           }
         ]
       },
@@ -1151,7 +1579,23 @@
         "method": "직행 제거 후 경유 곱을 역산"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_207369152b79644a27fcda8edb86083455b256c7b9ebaae23f9713a9841e728c",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "102019d68bfe38275b486d5423969b8817740a85f1c583a7d3f631d145cf7bf3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8e01e51fcb7b3cf1264ffe5cee9f89107a2d6bd0aaee49b1adee795401abf689"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 17,
@@ -1161,19 +1605,22 @@
           {
             "term": "개수",
             "src": "stem",
-            "quote": "메뉴판이다"
+            "quote": "메뉴판이다",
+            "termId": 129
           },
           {
             "term": "분류",
             "src": "stem",
-            "quote": "덮밥 또는 면"
+            "quote": "덮밥 또는 면",
+            "termId": 320
           }
         ],
         "goal": [
           {
             "term": "개수",
             "src": "stem",
-            "quote": "선택은 몇 가지"
+            "quote": "선택은 몇 가지",
+            "termId": 129
           }
         ],
         "method": [
@@ -1182,26 +1629,24 @@
             "src": "solution",
             "quote": "4+2=6가지",
             "evidenceType": "IMPLIED",
-            "justification": "겹치지 않는 식사 분류 합"
+            "justification": "겹치지 않는 식사 분류 합",
+            "termId": 372
           },
           {
             "term": "곱의법칙",
             "src": "solution",
             "quote": "6×3=18가지",
             "evidenceType": "IMPLIED",
-            "justification": "식사와 음료 선택 수 곱"
+            "justification": "식사와 음료 선택 수 곱",
+            "termId": 371
           }
         ],
         "condition": [
           {
             "term": "조건",
             "src": "stem",
-            "quote": "식사 한 종류"
-          },
-          {
-            "term": "중복불허",
-            "src": "stem",
-            "quote": "음료 한 종류"
+            "quote": "식사 한 종류",
+            "termId": 394
           }
         ]
       },
@@ -1209,7 +1654,23 @@
         "method": "식사 분류 합 후 음료 선택 곱"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_fc026d5c94293672a92eb3e20b4ba0fb81f2033669437238c08053c065b35157",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1c00c6260b876879e27fd5d894814ea40ffce39a616b747b016b15293f103680"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9e5a4d1881e0190a121174df8faa525b213a6fa836e869afab11ce50ba724051"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 18,
@@ -1219,19 +1680,22 @@
           {
             "term": "독립시행",
             "src": "stem",
-            "quote": "독립적으로 두 번"
+            "quote": "독립적으로 두 번",
+            "termId": 250
           },
           {
             "term": "합",
             "src": "stem",
-            "quote": "눈의 합이 7"
+            "quote": "눈의 합이 7",
+            "termId": 286
           }
         ],
         "goal": [
           {
             "term": "확률",
             "src": "stem",
-            "quote": "7일 확률은? ["
+            "quote": "7일 확률은? [",
+            "termId": 130
           }
         ],
         "method": [
@@ -1239,33 +1703,38 @@
             "term": "순서쌍",
             "src": "solution",
             "quote": "순서쌍은 6×6=36가지",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 402
           },
           {
             "term": "열거",
             "src": "solution",
             "quote": "(1,6),(2,5),(3,4)",
             "evidenceType": "IMPLIED",
-            "justification": "조건 만족 순서쌍 열거"
+            "justification": "조건 만족 순서쌍 열거",
+            "termId": 294
           },
           {
             "term": "수학적확률",
             "src": "solution",
             "quote": "6/36=1/6",
             "evidenceType": "IMPLIED",
-            "justification": "유리한 경우와 전체 경우의 비"
+            "justification": "유리한 경우와 전체 경우의 비",
+            "termId": 516
           }
         ],
         "condition": [
           {
             "term": "독립시행",
             "src": "stem",
-            "quote": "독립적으로 두 번"
+            "quote": "독립적으로 두 번",
+            "termId": 250
           },
           {
             "term": "합",
             "src": "stem",
-            "quote": "눈의 합이 7"
+            "quote": "눈의 합이 7",
+            "termId": 286
           }
         ]
       },
@@ -1273,7 +1742,23 @@
         "method": "순서쌍 36개 중 해당 6개 열거"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_d234f8d65a5b3b4ff0a61622241ad27c1e1773a6c4f03ef2eae1e5f0e1ae3f1f",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0f46d52432cb4e4f98653565dbeb03f0b8e190dc813a6d955ddb86b9eedf79c5"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5e41c0cf19bf158e9fbd5540925903665bd030e3350b666cf20bbd2a3bf0656f"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 19,
@@ -1283,19 +1768,22 @@
           {
             "term": "확률",
             "src": "stem",
-            "quote": "각각 1/4, 1/3"
+            "quote": "각각 1/4, 1/3",
+            "termId": 130
           },
           {
             "term": "독립사건",
             "src": "stem",
-            "quote": "서로 독립"
+            "quote": "서로 독립",
+            "termId": 633
           }
         ],
         "goal": [
           {
             "term": "확률",
             "src": "stem",
-            "quote": "늦을 확률은"
+            "quote": "늦을 확률은",
+            "termId": 130
           }
         ],
         "method": [
@@ -1304,40 +1792,46 @@
             "src": "solution",
             "quote": "A만 늦을 확률",
             "evidenceType": "IMPLIED",
-            "justification": "어느 학생만 늦는지 분류"
+            "justification": "어느 학생만 늦는지 분류",
+            "termId": 293
           },
           {
             "term": "여사건",
             "src": "solution",
             "quote": "1/4×2/3",
             "evidenceType": "IMPLIED",
-            "justification": "정시는 지각의 여사건"
+            "justification": "정시는 지각의 여사건",
+            "termId": 253
           },
           {
             "term": "확률의곱셈정리",
             "src": "solution",
             "quote": "3/4×1/3=1/4",
             "evidenceType": "IMPLIED",
-            "justification": "독립사건 확률 곱"
+            "justification": "독립사건 확률 곱",
+            "termId": 523
           },
           {
             "term": "확률의덧셈정리",
             "src": "solution",
             "quote": "1/6+1/4=5/12",
             "evidenceType": "IMPLIED",
-            "justification": "배반인 두 경우 확률 합"
+            "justification": "배반인 두 경우 확률 합",
+            "termId": 522
           }
         ],
         "condition": [
           {
             "term": "독립사건",
             "src": "stem",
-            "quote": "서로 독립"
+            "quote": "서로 독립",
+            "termId": 633
           },
           {
             "term": "배반사건",
             "src": "stem",
-            "quote": "정확히 한 학생만 늦을"
+            "quote": "정확히 한 학생만 늦을",
+            "termId": 521
           }
         ]
       },
@@ -1345,7 +1839,23 @@
         "method": "A만/B만의 서로 배반인 두 경로 합"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_b5b96437d160e4d1e92f51ea59ef4271185a8b8c6b00ce9a0284c86e8b7d1ed2",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bb0113da0dc192d74b3fd4483344dfb35a7e1eb30c2383ee1ae6c3e16fe06d6d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2535bedfa25449c23eef0b2ff6da3f8d2a21bd6b1a83256b4e125e26c7782a11"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 20,
@@ -1355,19 +1865,22 @@
           {
             "term": "확률",
             "src": "stem",
-            "quote": "확률은 3/5"
+            "quote": "확률은 3/5",
+            "termId": 130
           },
           {
             "term": "독립시행",
             "src": "stem",
-            "quote": "서로 독립인 두 번"
+            "quote": "서로 독립인 두 번",
+            "termId": 250
           }
         ],
         "goal": [
           {
             "term": "확률",
             "src": "stem",
-            "quote": "적어도 한 번 실패할 확률"
+            "quote": "적어도 한 번 실패할 확률",
+            "termId": 130
           }
         ],
         "method": [
@@ -1375,26 +1888,30 @@
             "term": "여사건",
             "src": "solution",
             "quote": "여사건은 두 번 모두 성공",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 253
           },
           {
             "term": "확률의곱셈정리",
             "src": "solution",
             "quote": "3/5×3/5=9/25",
             "evidenceType": "IMPLIED",
-            "justification": "독립인 두 성공 확률 곱"
+            "justification": "독립인 두 성공 확률 곱",
+            "termId": 523
           }
         ],
         "condition": [
           {
             "term": "독립시행",
             "src": "stem",
-            "quote": "서로 독립인 두 번"
+            "quote": "서로 독립인 두 번",
+            "termId": 250
           },
           {
             "term": "적어도",
             "src": "stem",
-            "quote": "적어도 한 번"
+            "quote": "적어도 한 번",
+            "termId": 361
           }
         ]
       },
@@ -1402,7 +1919,23 @@
         "method": "두 번 모두 성공의 여사건"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_d384d3c7afc4d7df06925e4b7e5753e7de22113b23a004c8c5b5449bbeaa3928",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "606a992b92e8130eb8e2e2fae0da84b91ea60ff589f02b6e4ff26b6468b1c2df"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "76314a24b299e04527428bd67e06dd5b9615f8f844a48e6eff21af78a56431e6"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 21,
@@ -1412,29 +1945,34 @@
           {
             "term": "삼각형",
             "src": "stem",
-            "quote": "△ABC에서"
+            "quote": "△ABC에서",
+            "termId": 158
           },
           {
             "term": "길이",
             "src": "stem",
-            "quote": "AB=8cm, AC=12cm"
+            "quote": "AB=8cm, AC=12cm",
+            "termId": 215
           },
           {
             "term": "끼인각",
             "src": "stem",
-            "quote": "∠BAC=60°"
+            "quote": "∠BAC=60°",
+            "termId": 609
           }
         ],
         "goal": [
           {
             "term": "대응점",
             "src": "stem",
-            "quote": "대응 꼭짓점의 순서"
+            "quote": "대응 꼭짓점의 순서",
+            "termId": 613
           },
           {
             "term": "닮음조건",
             "src": "stem",
-            "quote": "닮음 조건과 그 근거"
+            "quote": "닮음 조건과 그 근거",
+            "termId": 439
           }
         ],
         "method": [
@@ -1442,7 +1980,8 @@
             "term": "닮음",
             "src": "solution",
             "quote": "SAS 닮음",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 192
           },
           {
             "term": "SAS닮음",
@@ -1455,19 +1994,30 @@
             "src": "solution",
             "quote": "AB:DE=8:6=4:3",
             "evidenceType": "IMPLIED",
-            "justification": "대응변 길이비 비교"
+            "justification": "대응변 길이비 비교",
+            "termId": 578
+          },
+          {
+            "term": "닮음조건",
+            "src": "solution",
+            "quote": "SAS 닮음에 의해",
+            "evidenceType": "IMPLIED",
+            "justification": "두 변의 비와 끼인각이 같은 닮음 조건이다.",
+            "termId": 439
           }
         ],
         "condition": [
           {
             "term": "끼인각",
             "src": "stem",
-            "quote": "∠BAC=60°"
+            "quote": "∠BAC=60°",
+            "termId": 609
           },
           {
             "term": "순서",
             "src": "stem",
-            "quote": "대응 꼭짓점의 순서"
+            "quote": "대응 꼭짓점의 순서",
+            "termId": 29
           }
         ]
       },
@@ -1475,7 +2025,23 @@
         "method": "대응변 비와 끼인각의 SAS 확인"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_bb7f751d14327316ab50589aa65fb3100b415ef23628bc99903ed566b78c4438",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7d19291ff607d674ff5be4440b6a034fdcccd8dd972686366cbf74cd3d64c6a2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7434db90837113300edaaf3f84c6970304a3346e73f68c4fc85f5d9741b82bf1"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 22,
@@ -1485,29 +2051,34 @@
           {
             "term": "이등변삼각형",
             "src": "stem",
-            "quote": "이등변삼각형 ACD"
+            "quote": "이등변삼각형 ACD",
+            "termId": 159
           },
           {
             "term": "길이",
             "src": "stem",
-            "quote": "AC=AD=20cm, CD=24cm"
+            "quote": "AC=AD=20cm, CD=24cm",
+            "termId": 215
           },
           {
             "term": "평행",
             "src": "stem",
-            "quote": "BE∥CD"
+            "quote": "BE∥CD",
+            "termId": 180
           },
           {
             "term": "사다리꼴",
             "src": "stem",
-            "quote": "사다리꼴 BCDE"
+            "quote": "사다리꼴 BCDE",
+            "termId": 167
           }
         ],
         "goal": [
           {
             "term": "넓이",
             "src": "stem",
-            "quote": "사다리꼴 BCDE의 넓이"
+            "quote": "사다리꼴 BCDE의 넓이",
+            "termId": 213
           }
         ],
         "method": [
@@ -1516,21 +2087,24 @@
             "src": "solution",
             "quote": "AM²=20²−12²",
             "evidenceType": "IMPLIED",
-            "justification": "높이 계산"
+            "justification": "높이 계산",
+            "termId": 195
           },
           {
             "term": "삼각형넓이공식",
             "src": "solution",
             "quote": "24×16÷2=192cm²",
             "evidenceType": "IMPLIED",
-            "justification": "큰 삼각형 넓이"
+            "justification": "큰 삼각형 넓이",
+            "termId": 752
           },
           {
             "term": "닮음",
             "src": "solution",
             "quote": "△ABE∽△ACD",
             "evidenceType": "IMPLIED",
-            "justification": "평행선과 닮음"
+            "justification": "평행선과 닮음",
+            "termId": 192
           },
           {
             "term": "넓이비",
@@ -1542,19 +2116,30 @@
             "term": "닮음비",
             "src": "solution",
             "quote": "닮음비는 5:20=1:4",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 721
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "넓이비는 1:16",
+            "evidenceType": "IMPLIED",
+            "justification": "닮음비 제곱으로 넓이를 비교한다.",
+            "termId": 213
           }
         ],
         "condition": [
           {
             "term": "평행",
             "src": "stem",
-            "quote": "BE∥CD"
+            "quote": "BE∥CD",
+            "termId": 180
           },
           {
             "term": "이등변삼각형",
             "src": "stem",
-            "quote": "AC=AD=20cm"
+            "quote": "AC=AD=20cm",
+            "termId": 159
           }
         ]
       },
@@ -1562,7 +2147,23 @@
         "method": "높이 피타고라스, 닮음비 제곱, 넓이 차"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_e35cf22e69a2614448f29bc9cecede4c32ec97be4574f138a67f8dd9e03e995c",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d3b9bfeb93a135ad999be0437958610f46f353ea1d12b6ae2f58ec26155613d8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6ed1bb3887362f24e93f93cdc8652c9eda1c0056de78f99fe0cfdae287957be7"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 23,
@@ -1572,34 +2173,40 @@
           {
             "term": "자연수",
             "src": "stem",
-            "quote": "세 자리 자연수"
+            "quote": "세 자리 자연수",
+            "termId": 1
           },
           {
             "term": "짝수",
             "src": "stem",
-            "quote": "짝수인 자연수"
+            "quote": "짝수인 자연수",
+            "termId": 679
           },
           {
             "term": "배수",
             "src": "stem",
-            "quote": "5의 배수"
+            "quote": "5의 배수",
+            "termId": 12
           },
           {
             "term": "자릿수",
             "src": "stem",
-            "quote": "세 자리 자연수"
+            "quote": "세 자리 자연수",
+            "termId": 559
           }
         ],
         "goal": [
           {
             "term": "개수",
             "src": "stem",
-            "quote": "자연수의 개수"
+            "quote": "자연수의 개수",
+            "termId": 129
           },
           {
             "term": "합",
             "src": "stem",
-            "quote": "a+b를 구하고"
+            "quote": "a+b를 구하고",
+            "termId": 286
           }
         ],
         "method": [
@@ -1608,43 +2215,50 @@
             "src": "solution",
             "quote": "일의 자리가 0이면",
             "evidenceType": "IMPLIED",
-            "justification": "일의 자리 0과 비영 분리"
+            "justification": "일의 자리 0과 비영 분리",
+            "termId": 293
           },
           {
             "term": "곱의법칙",
             "src": "solution",
             "quote": "백의 자리 5가지, 십의 자리 4가지",
             "evidenceType": "IMPLIED",
-            "justification": "자리별 선택 수 곱"
+            "justification": "자리별 선택 수 곱",
+            "termId": 371
           },
           {
             "term": "합의법칙",
             "src": "solution",
             "quote": "a=20+16+16=52",
             "evidenceType": "IMPLIED",
-            "justification": "경우별 개수 합"
+            "justification": "경우별 개수 합",
+            "termId": 372
           }
         ],
         "condition": [
           {
             "term": "중복불허",
             "src": "stem",
-            "quote": "서로 다른 세 장"
+            "quote": "서로 다른 세 장",
+            "termId": 375
           },
           {
             "term": "자리제한",
             "src": "stem",
-            "quote": "세 자리 자연수"
+            "quote": "세 자리 자연수",
+            "termId": 377
           },
           {
             "term": "짝수",
             "src": "stem",
-            "quote": "짝수인 자연수"
+            "quote": "짝수인 자연수",
+            "termId": 679
           },
           {
             "term": "배수",
             "src": "stem",
-            "quote": "5의 배수"
+            "quote": "5의 배수",
+            "termId": 12
           }
         ]
       },
@@ -1652,7 +2266,23 @@
         "method": "일의 자리 0과 비영인 경우 분리해 곱"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_1025b1fcd484e7b18955d80df662c771539cc76b40739722bdd8a60c25de6d46",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "15753064fed28c2571d268eeb670e77374775f51b1d7fe469120cf49fca00adf"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8e926f5c614996d695ad3f92776672b9289746d9f757efb6ce336f42bb7aa745"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     },
     {
       "sourceOrdinal": 24,
@@ -1662,24 +2292,28 @@
           {
             "term": "독립시행",
             "src": "stem",
-            "quote": "서로 독립인 두"
+            "quote": "서로 독립인 두",
+            "termId": 250
           },
           {
             "term": "자연수",
             "src": "stem",
-            "quote": "1부터 6까지, 1부터 8까지"
+            "quote": "1부터 6까지, 1부터 8까지",
+            "termId": 1
           },
           {
             "term": "대소비교",
             "src": "stem",
-            "quote": "더 큰 수가 나오면"
+            "quote": "더 큰 수가 나오면",
+            "termId": 28
           }
         ],
         "goal": [
           {
             "term": "확률",
             "src": "stem",
-            "quote": "민수가 이길 확률"
+            "quote": "민수가 이길 확률",
+            "termId": 130
           }
         ],
         "method": [
@@ -1687,40 +2321,46 @@
             "term": "순서쌍",
             "src": "solution",
             "quote": "전체 순서쌍은 6×8=48가지",
-            "evidenceType": "NAMED"
+            "evidenceType": "NAMED",
+            "termId": 402
           },
           {
             "term": "경우분류",
             "src": "solution",
             "quote": "민수가 1을 내면",
             "evidenceType": "IMPLIED",
-            "justification": "첫째 눈별 승리 경우 분류"
+            "justification": "첫째 눈별 승리 경우 분류",
+            "termId": 293
           },
           {
             "term": "합의법칙",
             "src": "solution",
             "quote": "0+1+2+3+4+5=15가지",
             "evidenceType": "IMPLIED",
-            "justification": "첫째 눈별 경우 합"
+            "justification": "첫째 눈별 경우 합",
+            "termId": 372
           },
           {
             "term": "수학적확률",
             "src": "solution",
             "quote": "15/48=5/16",
             "evidenceType": "IMPLIED",
-            "justification": "유리한 경우의 비"
+            "justification": "유리한 경우의 비",
+            "termId": 516
           }
         ],
         "condition": [
           {
             "term": "독립사건",
             "src": "stem",
-            "quote": "서로 독립인 두"
+            "quote": "서로 독립인 두",
+            "termId": 633
           },
           {
             "term": "대소비교",
             "src": "stem",
-            "quote": "같은 수이면 무승부"
+            "quote": "같은 수이면 무승부",
+            "termId": 28
           }
         ]
       },
@@ -1728,7 +2368,23 @@
         "method": "직사각 순서쌍 표에서 작은 둘째 눈을 열거"
       },
       "steps": [],
-      "scenarioNote": ""
+      "scenarioNote": "",
+      "questionUid": "qid_v1_ce7c9bb8bd10c43bc13c17d7081ac140827d1ea369c6a39596da3f48edc17220",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fbc1d2c67b9a67bcc1aaf2af9cb0bf5f2956d16e811dc2ee9fa15f3422840c30"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ca3d5f28d9b41da784a96c05f0fa761c5e4028314d8eb21a8848fa6f675c2fe5"
+        }
+      ],
+      "review": {
+        "status": "UNREVIEWED"
+      }
     }
   ],
   "candidates": [
@@ -1765,19 +2421,6 @@
       "note": "두 대응변 비와 끼인각이 같은 닮음 조건",
       "usedIn": [
         21
-      ],
-      "status": "CANDIDATE"
-    },
-    {
-      "term": "빗변",
-      "en": "HYPOTENUSE",
-      "synonyms": [],
-      "kind": "대상",
-      "parent": "직각삼각형",
-      "note": "직각의 대변",
-      "usedIn": [
-        3,
-        12
       ],
       "status": "CANDIDATE"
     },
@@ -1819,33 +2462,61 @@
         9
       ],
       "status": "CANDIDATE"
+    },
+    {
+      "term": "직각삼각형의빗변",
+      "en": "HYPOTENUSE_SIDE",
+      "synonyms": [],
+      "kind": "대상",
+      "parent": "직각삼각형",
+      "note": "직각의 대변. 현행 id161의 빗변 동의어는 별개 개념이므로 사전 관리자가 분리 검토해야 한다.",
+      "usedIn": [
+        3
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "term": "직각변",
+      "en": "RIGHT_TRIANGLE_LEG",
+      "synonyms": [],
+      "kind": "대상",
+      "parent": "직각삼각형",
+      "note": "직각을 이루는 두 변 중 하나.",
+      "usedIn": [
+        12
+      ],
+      "status": "CANDIDATE"
     }
   ],
   "selfCheck": {
     "items": 24,
-    "quotesChecked": 227,
+    "quotesChecked": 234,
     "quotesNotFound": 0,
-    "notes": "Stage-local; 독립 검토·공식 import/compact 등록 미완료. 현행 사전 ID 투영은 비공식 stage-local이며 후보 ID 발급·독립 승인 없음.",
+    "notes": "現行 v1.6 사전의 빗변 오동의어 확인 및 분리 후보 작성. UID/QBODY/QFULL은 공식 소스식으로 V8 SHA-256 재계산(표준 빈 문자열/abc 검증). 실제 identity map 등록·독립 검토 및 공식 compact import 미완료.",
     "validator": {
       "kind": "OFFICIAL_SOURCE_V8_IN_MEMORY",
       "validatorGitBlobSha": "f475bcb009080160489e189aa9e920e9cabb7613",
       "dictionaryGitBlobSha": "07920194882d3924ac50e8bbffc5b723c3fc5e89",
       "fail": [],
       "warn": [
-        "candidate 빗변 is already in dictionary (직각삼각형)"
+        "#13 only 4 distinct terms"
       ],
       "stats": {
         "items": 24,
         "examItems": 24,
-        "quotes": 227
+        "quotes": 234
       },
       "nativeCLI": "NOT_RUN",
       "sourceBlobHashCheck": "NOT_RUN_NATIVE_FS"
-    }
+    },
+    "identityStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+    "sourceUidStatus": "ORIGINAL_JS_NOT_PRESENT",
+    "compactStatus": "NOT_IMPORTED"
   },
   "dictionaryIdProjection": [
     {
       "ordinal": 1,
+      "questionUid": "qid_v1_e9774eda5127872077f0a9ec376f8e6b5e47ad244daaa8ea2a3a1bf9dbab8374",
       "slots": {
         "given": [
           158,
@@ -1858,7 +2529,8 @@
         ],
         "method": [
           192,
-          578
+          578,
+          439
         ],
         "condition": [
           439,
@@ -1868,6 +2540,7 @@
     },
     {
       "ordinal": 2,
+      "questionUid": "qid_v1_f176b3fd8a12b0a66c2fa7e309a76ff74297ec9d746dfeb6ec05790e2ad25657",
       "slots": {
         "given": [
           158,
@@ -1890,6 +2563,7 @@
     },
     {
       "ordinal": 3,
+      "questionUid": "qid_v1_97fa05524d8d6637fa910dff5482a44ce0855ec85629806aa4a87162931a495c",
       "slots": {
         "given": [
           161,
@@ -1901,17 +2575,19 @@
         ],
         "method": [
           192,
-          578
+          578,
+          439
         ],
         "condition": [
           344,
-          161,
-          179
+          179,
+          161
         ]
       }
     },
     {
       "ordinal": 4,
+      "questionUid": "qid_v1_e57dda1cfb703e61a96419be9433319a765a4c369e9adb0c762f03b42d216fd5",
       "slots": {
         "given": [
           180,
@@ -1933,6 +2609,7 @@
     },
     {
       "ordinal": 5,
+      "questionUid": "qid_v1_857e839fa9dccc754f6d942f165ab95947c6559033fb1ba3bf454c21e84959f0",
       "slots": {
         "given": [
           158,
@@ -1957,6 +2634,7 @@
     },
     {
       "ordinal": 6,
+      "questionUid": "qid_v1_b9defaa38db386889d939cf0c73cff1c4ffeb183576374727bedb391141a4f08",
       "slots": {
         "given": [
           158,
@@ -1979,6 +2657,7 @@
     },
     {
       "ordinal": 7,
+      "questionUid": "qid_v1_b393b893afcd5a11c301bc3321aade428ed38f8aeb4fb77414c9650c20ffaa65",
       "slots": {
         "given": [
           163,
@@ -1993,7 +2672,8 @@
         "method": [
           192,
           440,
-          752
+          752,
+          213
         ],
         "condition": [
           188,
@@ -2003,6 +2683,7 @@
     },
     {
       "ordinal": 8,
+      "questionUid": "qid_v1_975cb48f31805628faabd617139eb4f417392f74800a91eccf0e71230a58d02a",
       "slots": {
         "given": [
           152,
@@ -2017,7 +2698,8 @@
           191,
           153,
           159,
-          195
+          195,
+          186
         ],
         "condition": [
           708,
@@ -2028,6 +2710,7 @@
     },
     {
       "ordinal": 9,
+      "questionUid": "qid_v1_c706b793eeceb70e73aeb164f73454dfbd040b389411f5095572ef2a356d7b71",
       "slots": {
         "given": [
           158,
@@ -2038,7 +2721,8 @@
           213
         ],
         "method": [
-          186
+          186,
+          213
         ],
         "condition": [
           186
@@ -2047,6 +2731,7 @@
     },
     {
       "ordinal": 10,
+      "questionUid": "qid_v1_a7258290a753febc013fd095774956b584096e1db65cbe3466454d9747b66aa2",
       "slots": {
         "given": [
           161,
@@ -2070,6 +2755,7 @@
     },
     {
       "ordinal": 11,
+      "questionUid": "qid_v1_7fe4f8fb42c653bc41ead49bb06956485f34f126bcb4fe200c627965281f1f2d",
       "slots": {
         "given": [
           166,
@@ -2092,6 +2778,7 @@
     },
     {
       "ordinal": 12,
+      "questionUid": "qid_v1_9b725fd6d7bde0c8bb6529ab9fb17daa7bf4660cce2dcb36551938a48ed6c0cc",
       "slots": {
         "given": [
           161,
@@ -2113,6 +2800,7 @@
     },
     {
       "ordinal": 13,
+      "questionUid": "qid_v1_36c6029c2a8d2e41f3924d64e027cea2c0806a0c557d3de27423d2ad27d5c4fa",
       "slots": {
         "given": [
           129,
@@ -2126,13 +2814,13 @@
           323
         ],
         "condition": [
-          323,
-          375
+          323
         ]
       }
     },
     {
       "ordinal": 14,
+      "questionUid": "qid_v1_5682ddf6b2d2c578cb786475357cbe39fefd259f7efb2ccc664c0bb70772ac04",
       "slots": {
         "given": [
           1,
@@ -2154,6 +2842,7 @@
     },
     {
       "ordinal": 15,
+      "questionUid": "qid_v1_11a697500cf4ce333bbdacfa96b0e3557d1bd332d81ba6265dea6acdea967d31",
       "slots": {
         "given": [
           559,
@@ -2176,6 +2865,7 @@
     },
     {
       "ordinal": 16,
+      "questionUid": "qid_v1_207369152b79644a27fcda8edb86083455b256c7b9ebaae23f9713a9841e728c",
       "slots": {
         "given": [
           390,
@@ -2198,6 +2888,7 @@
     },
     {
       "ordinal": 17,
+      "questionUid": "qid_v1_fc026d5c94293672a92eb3e20b4ba0fb81f2033669437238c08053c065b35157",
       "slots": {
         "given": [
           129,
@@ -2211,13 +2902,13 @@
           371
         ],
         "condition": [
-          394,
-          375
+          394
         ]
       }
     },
     {
       "ordinal": 18,
+      "questionUid": "qid_v1_d234f8d65a5b3b4ff0a61622241ad27c1e1773a6c4f03ef2eae1e5f0e1ae3f1f",
       "slots": {
         "given": [
           250,
@@ -2239,6 +2930,7 @@
     },
     {
       "ordinal": 19,
+      "questionUid": "qid_v1_b5b96437d160e4d1e92f51ea59ef4271185a8b8c6b00ce9a0284c86e8b7d1ed2",
       "slots": {
         "given": [
           130,
@@ -2261,6 +2953,7 @@
     },
     {
       "ordinal": 20,
+      "questionUid": "qid_v1_d384d3c7afc4d7df06925e4b7e5753e7de22113b23a004c8c5b5449bbeaa3928",
       "slots": {
         "given": [
           130,
@@ -2281,6 +2974,7 @@
     },
     {
       "ordinal": 21,
+      "questionUid": "qid_v1_bb7f751d14327316ab50589aa65fb3100b415ef23628bc99903ed566b78c4438",
       "slots": {
         "given": [
           158,
@@ -2293,7 +2987,8 @@
         ],
         "method": [
           192,
-          578
+          578,
+          439
         ],
         "condition": [
           609,
@@ -2303,6 +2998,7 @@
     },
     {
       "ordinal": 22,
+      "questionUid": "qid_v1_e35cf22e69a2614448f29bc9cecede4c32ec97be4574f138a67f8dd9e03e995c",
       "slots": {
         "given": [
           159,
@@ -2317,7 +3013,8 @@
           195,
           752,
           192,
-          721
+          721,
+          213
         ],
         "condition": [
           180,
@@ -2327,6 +3024,7 @@
     },
     {
       "ordinal": 23,
+      "questionUid": "qid_v1_1025b1fcd484e7b18955d80df662c771539cc76b40739722bdd8a60c25de6d46",
       "slots": {
         "given": [
           1,
@@ -2353,6 +3051,7 @@
     },
     {
       "ordinal": 24,
+      "questionUid": "qid_v1_ce7c9bb8bd10c43bc13c17d7081ac140827d1ea369c6a39596da3f48edc17220",
       "slots": {
         "given": [
           250,
