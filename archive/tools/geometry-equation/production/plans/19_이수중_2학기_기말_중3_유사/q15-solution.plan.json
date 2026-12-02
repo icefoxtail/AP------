@@ -1,0 +1,523 @@
+{
+  "capability": "composite-panels-v1",
+  "columns": 2,
+  "panels": [
+    {
+      "caption": {
+        "text": "왼쪽: 접선과 현 AP"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "T",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "H",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "circ",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "5"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "P",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "H"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "5"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "110"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "T",
+          "P"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "circ"
+        ],
+        "displaySegments": [
+          {
+            "id": "sOA",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "sOther",
+            "refs": [
+              "O",
+              "P"
+            ]
+          },
+          {
+            "id": "sChord",
+            "refs": [
+              "A",
+              "P"
+            ]
+          },
+          {
+            "id": "sAT",
+            "refs": [
+              "A",
+              "T"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "given55",
+              "refs": [
+                "T",
+                "A",
+                "P"
+              ],
+              "value": 55,
+              "label": "55",
+              "factRole": "GIVEN",
+              "style": "ARC",
+              "labelPlacement": "LEADER"
+            },
+            {
+              "id": "unknownX",
+              "refs": [
+                "A",
+                "O",
+                "P"
+              ],
+              "value": 110,
+              "label": "110",
+              "factRole": "CONCLUSION",
+              "style": "ARC"
+            }
+          ],
+          "expressionLabels": [],
+          "equalLengths": []
+        },
+        "rightAngles": [
+          {
+            "id": "tangentRight",
+            "refs": [
+              "O",
+              "A",
+              "T"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 392,
+          "height": 370
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "오른쪽: 접선과 현 AB"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "T",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "H",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "circ",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "5"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "H"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "5"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "140"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "T",
+          "B"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "circ"
+        ],
+        "displaySegments": [
+          {
+            "id": "sOA",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "sOther",
+            "refs": [
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "sChord",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sAT",
+            "refs": [
+              "A",
+              "T"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "given20",
+              "refs": [
+                "O",
+                "B",
+                "A"
+              ],
+              "value": 20,
+              "label": "20",
+              "factRole": "GIVEN",
+              "style": "ARC"
+            },
+            {
+              "id": "unknownY",
+              "refs": [
+                "T",
+                "A",
+                "B"
+              ],
+              "value": 70,
+              "label": "70",
+              "factRole": "CONCLUSION",
+              "style": "ARC"
+            }
+          ],
+          "expressionLabels": [],
+          "equalLengths": []
+        },
+        "rightAngles": [
+          {
+            "id": "tangentRight",
+            "refs": [
+              "O",
+              "A",
+              "T"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 392,
+          "height": 370
+        }
+      }
+    }
+  ],
+  "caption": "19_이수중_2학기_기말_중3_유사 15번 풀이 관계의 원과 선분 도식",
+  "accessibilityDescription": "15번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+  "sourceQuote": "직선 $AT$가 점 $A$에서 원 $O$에 접",
+  "newVisualInformation": [
+    "원의 직각·삼각형 또는 호의 관계를 풀이의 실제 각도·길이 라벨로 구분"
+  ],
+  "sourceConditions": [
+    {
+      "id": "q15_solution_1",
+      "condition": "displayCircles circ",
+      "mappedTo": "panels[0].plan.displayCircles[0]"
+    },
+    {
+      "id": "q15_solution_2",
+      "condition": "displaySegments sOA",
+      "mappedTo": "panels[0].plan.displaySegments[0]"
+    },
+    {
+      "id": "q15_solution_3",
+      "condition": "displaySegments sOther",
+      "mappedTo": "panels[0].plan.displaySegments[1]"
+    },
+    {
+      "id": "q15_solution_4",
+      "condition": "displaySegments sChord",
+      "mappedTo": "panels[0].plan.displaySegments[2]"
+    },
+    {
+      "id": "q15_solution_5",
+      "condition": "displaySegments sAT",
+      "mappedTo": "panels[0].plan.displaySegments[3]"
+    },
+    {
+      "id": "q15_solution_6",
+      "condition": "rightAngles tangentRight",
+      "mappedTo": "panels[0].plan.rightAngles[0]"
+    },
+    {
+      "id": "q15_solution_7",
+      "condition": "angles given55",
+      "mappedTo": "panels[0].plan.planeMarks.angles[0]"
+    },
+    {
+      "id": "q15_solution_8",
+      "condition": "angles unknownX",
+      "mappedTo": "panels[0].plan.planeMarks.angles[1]"
+    },
+    {
+      "id": "q15_solution_9",
+      "condition": "displayCircles circ",
+      "mappedTo": "panels[1].plan.displayCircles[0]"
+    },
+    {
+      "id": "q15_solution_10",
+      "condition": "displaySegments sOA",
+      "mappedTo": "panels[1].plan.displaySegments[0]"
+    },
+    {
+      "id": "q15_solution_11",
+      "condition": "displaySegments sOther",
+      "mappedTo": "panels[1].plan.displaySegments[1]"
+    },
+    {
+      "id": "q15_solution_12",
+      "condition": "displaySegments sChord",
+      "mappedTo": "panels[1].plan.displaySegments[2]"
+    },
+    {
+      "id": "q15_solution_13",
+      "condition": "displaySegments sAT",
+      "mappedTo": "panels[1].plan.displaySegments[3]"
+    },
+    {
+      "id": "q15_solution_14",
+      "condition": "rightAngles tangentRight",
+      "mappedTo": "panels[1].plan.rightAngles[0]"
+    },
+    {
+      "id": "q15_solution_15",
+      "condition": "angles given20",
+      "mappedTo": "panels[1].plan.planeMarks.angles[0]"
+    },
+    {
+      "id": "q15_solution_16",
+      "condition": "angles unknownY",
+      "mappedTo": "panels[1].plan.planeMarks.angles[1]"
+    }
+  ]
+}

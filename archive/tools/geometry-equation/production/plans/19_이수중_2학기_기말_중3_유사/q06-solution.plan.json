@@ -1,0 +1,214 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "5"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "given30",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 30,
+        "label": "30",
+        "factRole": "GIVEN",
+        "style": "ARC"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "givenBC",
+        "ownerSegment": "sBC",
+        "text": "15"
+      },
+      {
+        "id": "height",
+        "ownerSegment": "sAB",
+        "text": "5sqrt(3)",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "fallen",
+        "ownerSegment": "sAC",
+        "text": "10sqrt(3)",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "equalLengths": []
+  },
+  "rightAngles": [
+    {
+      "id": "rightB",
+      "refs": [
+        "C",
+        "B",
+        "A"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 440
+  },
+  "caption": "바닥에 닿은 꼭대기 A와 밑동 B, 부러진 지점 C",
+  "accessibilityDescription": "A는 바닥에 닿은 나무 꼭대기, B는 나무 밑동, C는 나무가 부러진 지점이다. AB=15 m이고 ∠BAC=30°이다. BC=5√3 m, AC=10√3 m이다.",
+  "sourceQuote": "지면에 수직으로 서 있던 나무가 부러져 꼭대기 ",
+  "newVisualInformation": [
+    "원의 직각·삼각형 또는 호의 관계를 풀이의 실제 각도·길이 라벨로 구분"
+  ],
+  "sourceConditions": [
+    {
+      "id": "q6_solution_1",
+      "condition": "displaySegments sAB",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "q6_solution_2",
+      "condition": "displaySegments sBC",
+      "mappedTo": "displaySegments[1]"
+    },
+    {
+      "id": "q6_solution_3",
+      "condition": "displaySegments sAC",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "q6_solution_4",
+      "condition": "rightAngles rightB",
+      "mappedTo": "rightAngles[0]"
+    },
+    {
+      "id": "q6_solution_5",
+      "condition": "angles given30",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "q6_solution_6",
+      "condition": "expressionLabels givenBC",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    },
+    {
+      "id": "q6_solution_7",
+      "condition": "expressionLabels height",
+      "mappedTo": "planeMarks.expressionLabels[1]"
+    },
+    {
+      "id": "q6_solution_8",
+      "condition": "expressionLabels fallen",
+      "mappedTo": "planeMarks.expressionLabels[2]"
+    }
+  ]
+}

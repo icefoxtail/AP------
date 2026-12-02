@@ -1,0 +1,110 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 6,
+        "depth": 6
+      },
+      "height": 4.242640687119285,
+      "names": "ABCDV",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "edge": [
+              "A",
+              "B"
+            ],
+            "t": "1/2"
+          }
+        },
+        {
+          "id": "N",
+          "at": {
+            "edge": [
+              "C",
+              "D"
+            ],
+            "t": "1/2"
+          }
+        },
+        {
+          "id": "H",
+          "at": {
+            "foot": {
+              "from": "V",
+              "to": [
+                "M",
+                "N"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "dims": [
+    {
+      "edge": "AB",
+      "side": "TOP"
+    }
+  ],
+  "segments": [
+    {
+      "from": "V",
+      "to": "M",
+      "style": "SOLID"
+    },
+    {
+      "from": "V",
+      "to": "N",
+      "style": "SOLID"
+    },
+    {
+      "from": "M",
+      "to": "N",
+      "style": "SOLID"
+    },
+    {
+      "from": "V",
+      "to": "H",
+      "style": "DASHED"
+    },
+    {
+      "from": "M",
+      "to": "H",
+      "style": "SOLID"
+    }
+  ],
+  "solidCaption": {
+    "text": "정사각뿔"
+  },
+  "caption": "해설 그림: VM=VN인 삼각형 VMN에서 H는 MN의 중점이고 VH가 높이인 직각삼각형 VMH를 표시한다.",
+  "accessibilityDescription": "VM과 VN이 같고 MN 길이가 6인 이등변삼각형에서 높이 VH가 밑변의 중점 H에 수직이므로 MH는 3이며 직각삼각형 VMH의 삼각비를 구한다.",
+  "sourceConditions": [
+    {
+      "id": "equilateral",
+      "condition": "한 변의 길이가 $6$인 정삼각형이므로",
+      "mappedTo": [
+        "solids",
+        "dims"
+      ]
+    },
+    {
+      "id": "foot",
+      "condition": "꼭짓점 $V$에서 $\\overline{MN}$에 내린 수선의 발을 $H$라 하면",
+      "mappedTo": [
+        "solids",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 VMN을 해설용 수직선 VH로 분할해 직각삼각형 VMH와 MH=3 관계를 표시한다."
+  ],
+  "sourceQuote": "한 변의 길이가 $6$인 정삼각형이므로"
+}
