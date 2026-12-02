@@ -818,7 +818,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-113",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "첫째 주사위 눈 a와 둘째 주사위 눈 b의 모든 36가지 경우에서 원 위의 A와 C에서 출발한 두 말의 도착점 일치 조건에 맞는 8칸을 강조한 표이다.",
+    "solutionImageCaption": "원 위의 A와 C에서 출발한 두 말의 도착점 일치 조건을 만족하는 순서쌍을 주사위 36칸 표에서 강조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
