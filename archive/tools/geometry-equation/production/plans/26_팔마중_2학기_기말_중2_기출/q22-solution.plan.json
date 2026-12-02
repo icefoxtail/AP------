@@ -1,0 +1,351 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "MIDPOINT",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "C",
+    "D",
+    "B",
+    "E",
+    "K"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sAK",
+      "refs": [
+        "A",
+        "K"
+      ]
+    },
+    {
+      "id": "sCK",
+      "refs": [
+        "C",
+        "K"
+      ]
+    },
+    {
+      "id": "sKD",
+      "refs": [
+        "K",
+        "D"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dAC",
+        "from": "A",
+        "to": "C",
+        "label": "15",
+        "unit": "cm",
+        "side": "AUTO",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dCK",
+        "from": "C",
+        "to": "K",
+        "label": "9",
+        "unit": "cm",
+        "side": "AUTO",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dKD",
+        "from": "K",
+        "to": "D",
+        "label": "9",
+        "unit": "cm",
+        "side": "AUTO",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dAK",
+        "from": "A",
+        "to": "K",
+        "label": "12",
+        "unit": "cm",
+        "side": "AUTO",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "5",
+        "unit": "cm",
+        "side": "AUTO",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "10",
+        "unit": "cm",
+        "side": "AUTO",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      }
+    ],
+    "rightAngles": [
+      {
+        "id": "rK",
+        "refs": [
+          "A",
+          "K",
+          "C"
+        ]
+      }
+    ],
+    "parallels": [
+      {
+        "id": "p1",
+        "count": 1,
+        "segments": [
+          "sBE",
+          "sCD"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "rgABE",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "E"
+            ]
+          }
+        ],
+        "label": "12",
+        "unit": "cm^2",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "rgBCDE",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "polygon": [
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ],
+        "label": "96",
+        "unit": "cm^2",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 520
+  },
+  "caption": "이등변삼각형의 높이와 닮음 넓이",
+  "accessibilityDescription": "밑변의 중점과 수선을 표시하고 작은 삼각형과 사다리꼴 영역을 분리한다.",
+  "sourceQuote": "A$에서 $CD$에 내린 수선의 발을 $K$라 하자.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수선과 직각",
+      "mappedTo": "planeMarks.rightAngles",
+      "sourceQuote": "A$에서 $CD$에 내린 수선의 발을 $K$라 하자."
+    },
+    {
+      "id": "c2",
+      "condition": "높이",
+      "mappedTo": "planeMarks.dimensions[3]",
+      "sourceQuote": "AK=12\\mathrm{cm}$이다."
+    },
+    {
+      "id": "c3",
+      "condition": "평행선",
+      "mappedTo": "planeMarks.parallels",
+      "sourceQuote": "BE\\parallel CD$이므로 $\\triangle ABE\\sim\\tr"
+    },
+    {
+      "id": "c4",
+      "condition": "두 넓이 분할",
+      "mappedTo": "planeMarks.regions",
+      "sourceQuote": "[BCDE]=108-12=96\\mathrm{cm}^2$이다."
+    }
+  ],
+  "newVisualInformation": [
+    "밑변의 중점과 수선을 표시하고 작은 삼각형과 사다리꼴 영역을 분리한다."
+  ]
+}

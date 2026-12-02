@@ -1,0 +1,55 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "faces": 8,
+    "cell": "NONE",
+    "highlightGroups": [
+      {
+        "highlight": {
+          "expr": "a-b",
+          "cmp": ">",
+          "value": 0
+        },
+        "tone": 2
+      },
+      {
+        "highlight": {
+          "expr": "a-b",
+          "in": [
+            0
+          ]
+        },
+        "tone": 1
+      }
+    ],
+    "colVar": "가희",
+    "rowVar": "나영"
+  },
+  "caption": "정팔면체 주사위 결과의 승패와 무승부",
+  "accessibilityDescription": "8 곱하기 8 결과표에서 가희가 이기는 영역과 대각선 무승부를 서로 다른 진하기로 나타낸다.",
+  "sourceQuote": "전체 경우의 수는 $8\\times8=64$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "전체 결과표",
+      "mappedTo": "chart.faces",
+      "sourceQuote": "전체 경우의 수는 $8\\times8=64$이다."
+    },
+    {
+      "id": "c2",
+      "condition": "대각선 무승부",
+      "mappedTo": "chart.highlightGroups[1]",
+      "sourceQuote": "같은 눈이 나오는 경우는 $(1,1),(2,2),\\ldots,(8,8)$"
+    },
+    {
+      "id": "c3",
+      "condition": "승리 영역",
+      "mappedTo": "chart.highlightGroups[0]",
+      "sourceQuote": "가희가 이기는 경우와 나영이가 이기는 경우가 일대일로 대응한다."
+    }
+  ],
+  "newVisualInformation": [
+    "8 곱하기 8 결과표에서 가희가 이기는 영역과 대각선 무승부를 서로 다른 진하기로 나타낸다."
+  ]
+}

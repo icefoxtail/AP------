@@ -1,0 +1,36 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "faces": 6,
+    "cell": "PAIR",
+    "highlight": {
+      "expr": "a-2*b",
+      "in": [
+        0
+      ]
+    },
+    "colVar": "a",
+    "rowVar": "b"
+  },
+  "caption": "두 주사위 순서쌍의 조건 비교",
+  "accessibilityDescription": "전체 순서쌍에서 첫째 눈이 둘째 눈의 두 배인 칸만 강조한다.",
+  "sourceQuote": "전체 경우의 수는 $6\\times6=36$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "전체 칸",
+      "mappedTo": "chart.faces",
+      "sourceQuote": "전체 경우의 수는 $6\\times6=36$이다."
+    },
+    {
+      "id": "c2",
+      "condition": "조건에 맞는 칸",
+      "mappedTo": "chart.highlight",
+      "sourceQuote": "조건을 만족하는 $(a,b)$는 $(2,1),(4,2),(6,3)$이다."
+    }
+  ],
+  "newVisualInformation": [
+    "전체 순서쌍에서 첫째 눈이 둘째 눈의 두 배인 칸만 강조한다."
+  ]
+}

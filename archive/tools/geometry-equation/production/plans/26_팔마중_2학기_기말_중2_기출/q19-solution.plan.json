@@ -1,0 +1,72 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "정시",
+          "p": "4/5",
+          "children": [
+            {
+              "label": "정시",
+              "p": "3/4"
+            },
+            {
+              "label": "늦음",
+              "p": "1/4"
+            }
+          ]
+        },
+        {
+          "label": "늦음",
+          "p": "1/5",
+          "children": [
+            {
+              "label": "정시",
+              "p": "3/4"
+            },
+            {
+              "label": "늦음",
+              "p": "1/4"
+            }
+          ]
+        }
+      ]
+    },
+    "highlightPaths": [
+      [
+        "늦음",
+        "늦음"
+      ]
+    ],
+    "showPathProbability": true,
+    "pathColumn": true
+  },
+  "caption": "두 학생의 여사건과 동시 사건 (서로 영향을 주지 않는다고 가정)",
+  "accessibilityDescription": "두 학생의 정시와 지각을 순서대로 분기하고 둘 다 지각하는 경로를 강조한다. 독립이라는 해설의 가정을 따른다.",
+  "sourceQuote": "A$가 늦을 확률은 $1-\\frac45=\\frac15$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째 분기",
+      "mappedTo": "chart.root.children[1]",
+      "sourceQuote": "A$가 늦을 확률은 $1-\\frac45=\\frac15$이다."
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 분기",
+      "mappedTo": "chart.root.children[1].children[1]",
+      "sourceQuote": "B$가 늦을 확률은 $1-\\frac34=\\frac14$이다."
+    },
+    {
+      "id": "c3",
+      "condition": "독립 가정의 동시 사건",
+      "mappedTo": "chart.highlightPaths",
+      "sourceQuote": "두 학생이 늦는 일이 서로 영향을 주지 않는다고 가정하면, 두 사건이 모"
+    }
+  ],
+  "newVisualInformation": [
+    "두 학생의 정시와 지각을 순서대로 분기하고 둘 다 지각하는 경로를 강조한다. 독립이라는 해설의 가정을 따른다."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "성공",
+          "p": "2/5",
+          "children": [
+            {
+              "label": "성공",
+              "p": "2/5"
+            },
+            {
+              "label": "실패",
+              "p": "3/5"
+            }
+          ]
+        },
+        {
+          "label": "실패",
+          "p": "3/5",
+          "children": [
+            {
+              "label": "성공",
+              "p": "2/5"
+            },
+            {
+              "label": "실패",
+              "p": "3/5"
+            }
+          ]
+        }
+      ]
+    },
+    "highlightPaths": [
+      [
+        "실패",
+        "실패"
+      ]
+    ],
+    "showPathProbability": true,
+    "pathColumn": true
+  },
+  "caption": "두 번 도전에서 여사건 분리 (서로 영향을 주지 않는다고 가정)",
+  "accessibilityDescription": "두 번의 성공과 실패를 나누고 둘 다 실패하는 경로를 강조한다. 각 시도의 독립 가정을 따른다.",
+  "sourceQuote": "적어도 한 번 성공하는 사건의 여사건은 두 번 모두 실패하는 사건이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "여사건 경로",
+      "mappedTo": "chart.highlightPaths",
+      "sourceQuote": "적어도 한 번 성공하는 사건의 여사건은 두 번 모두 실패하는 사건이다."
+    },
+    {
+      "id": "c2",
+      "condition": "실패 확률",
+      "mappedTo": "chart.root.children[1]",
+      "sourceQuote": "한 번 실패할 확률은 $1-\\frac25=\\frac35$이다."
+    },
+    {
+      "id": "c3",
+      "condition": "곱 계산",
+      "mappedTo": "chart.showPathProbability",
+      "sourceQuote": "두 번 모두 실패할 확률은"
+    }
+  ],
+  "newVisualInformation": [
+    "두 번의 성공과 실패를 나누고 둘 다 실패하는 경로를 강조한다. 각 시도의 독립 가정을 따른다."
+  ]
+}
