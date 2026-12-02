@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -6,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "label": "f",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "g",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-2",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "양의 기울기·음의 절편과 음의 기울기·원점 통과",
+  "accessibilityDescription": "첫 조건의 예시 y=x-2와 둘째 조건의 예시 y=-x를 비교한다. 계수는 개형 예시이다.",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "a>0,b<0",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]"
+      ],
+      "sourceQuote": "$a>0$, $b<0$이면 기울기가 양수이므로 오른쪽 위로 향하고"
+    },
+    {
+      "id": "second",
+      "condition": "a<0,b=0",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "$a<0$, $b=0$이면 기울기가 음수이므로 오른쪽 아래로 향하"
+    }
+  ],
+  "newVisualInformation": [
+    "여섯 후보에서 두 개형 분리"
+  ]
+}

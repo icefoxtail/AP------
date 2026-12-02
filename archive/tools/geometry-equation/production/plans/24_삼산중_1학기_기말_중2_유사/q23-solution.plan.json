@@ -1,0 +1,104 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      9,
+      -13,
+      19
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "2"
+        ],
+        "domain": [
+          "-5",
+          "8"
+        ],
+        "label": "y=2x+3",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "3"
+        ],
+        "domain": [
+          "-3",
+          "7"
+        ],
+        "label": "y=3x-3",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "2"
+        ],
+        "domain": [
+          "-4",
+          "9"
+        ],
+        "label": "y=2x-5",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "6",
+          "y": "15",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "-9",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 교점과 서로 평행한 두 직선",
+  "accessibilityDescription": "(가),(나)는 (6,15), (나),(다)는 (-2,-9)에서 만난다. (가),(다)는 기울기가 2로 같아 평행하다.",
+  "sourceConditions": [
+    {
+      "id": "lines",
+      "condition": "확정된 세 식",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.curves[2]"
+      ],
+      "sourceQuote": "세 직선의 방정식을 각각 구한다.  \n(가) 두 점 $(-2, -"
+    },
+    {
+      "id": "intersections",
+      "condition": "두 교점",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "한 점에서 만나는 두 직선과 교점은 다음과 같다.  \n(가)와 ("
+    }
+  ],
+  "newVisualInformation": [
+    "확정된 두 교점과 각 식"
+  ]
+}
