@@ -800,7 +800,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕의중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "두 경계 직선은 모두 (0,1)을 지나고 각각 A와 B를 지난다. 중간 기울기의 직선은 선분 내부와 만난다.",
+    "solutionImageCaption": "선분의 양 끝점을 지나는 경계 직선: a=1, a=4",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕의중_1학기_기말_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -850,7 +855,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕의중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "평행한 BP와 AD의 길이는 각각 10과 18이고 높이는 AB=10이다. 사다리꼴 넓이는 140이다.",
+    "solutionImageCaption": "사다리꼴 ABPD의 평행한 두 변 BP=10, AD=18",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕의중_1학기_기말_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -945,7 +955,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕의중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "x절편 (-2,0), (4,0)과 교점 (2,2)을 연결한 영역 및 높이 2를 표시한다.",
+    "solutionImageCaption": "두 직선과 x축으로 만든 삼각형: 밑변 6, 높이 2",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕의중_1학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -988,7 +1003,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕의중_1학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "음의 x절편과 y절편 사이 삼각형의 두 직각변 길이는 6이며 넓이는 18이다.",
+    "solutionImageCaption": "a=-1일 때 두 절편의 길이는 각각 6",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕의중_1학기_기말_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

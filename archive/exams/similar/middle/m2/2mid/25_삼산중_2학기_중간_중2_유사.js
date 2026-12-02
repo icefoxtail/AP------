@@ -236,7 +236,17 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_삼산중_2학기_중간_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "삼각형의 내심 I에서 세 변에 내린 수선과 각 AID 48도, BIE 60도, CIF 72도를 표시한다. B각은 60도이다.",
+    "solutionImageCaption": "AID+BIE+CIF=180°, 비 4:5:6이므로 BIE=60°이고 B=60°이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q05-solution.plan.json",
+    "image": "assets/images/25_삼산중_2학기_중간_중2_유사/q5-problem.svg",
+    "imageAlt": "삼각형의 내심 I와 세 수선발 D,E,F를 그려 직각 표시한다. 서로 다른 세 각의 비 4:5:6은 문제에 주어졌고 크기는 쓰지 않는다.",
+    "imageCaption": "내심 I의 세 수선발 D·E·F와 세 각 AID:BIE:CIF=4:5:6을 표시했다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q05-problem.plan.json"
   },
   {
     "id": 6,
@@ -332,7 +342,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_삼산중_2학기_중간_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "이등변삼각형 ABC에서 AD는 밑변 BC를 수직이등분하고 그 위의 P는 B, C까지 같은 거리에 있다. 조건 ㄷ의 두 C각이 같은 예시로 P가 내심임을 나타낸다.",
+    "solutionImageCaption": "AB=AC이므로 AD는 BC의 수직이등분선이고, ㄷ의 조건까지 성립하면 P는 내심이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -379,7 +394,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_삼산중_2학기_중간_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "첫 그림은 대각선이 만드는 두 쌍의 같은 엇각을 원호 개수로 구분한다. 둘째 그림은 AB와 CD의 평행 표식과 같은 길이 표식을 보인다.",
+    "solutionImageCaption": "ㄷ은 두 쌍의 엇각이 각각 같고, ㄹ은 AB∥CD이면서 AB=CD이므로 두 경우 모두 평행사변형이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -426,7 +447,17 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_삼산중_2학기_중간_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "B각 72도, C각 108도인 평행사변형에서 ACB와 CAD는 64도이며 AE가 CAD를 이등분해 E각은 32도이다.",
+    "solutionImageCaption": "C=108°, ACB=64°이고 AE가 CAD=64°를 이등분하므로 E=32°이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q09-solution.plan.json",
+    "image": "assets/images/25_삼산중_2학기_중간_중2_유사/q9-problem.svg",
+    "imageAlt": "평행사변형 ABCD에서 BC를 C 너머로 연장한 점 E가 AE 각 이등분선과 만난다. B각 72도, ACD각 44도만 표시한다.",
+    "imageCaption": "평행사변형 ABCD의 BC 연장점 E와 ∠CAD 이등분선 AE, ∠B=72°와 ∠ACD=44°를 표시했다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q09-problem.plan.json"
   },
   {
     "id": 10,
@@ -664,7 +695,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_삼산중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD의 변 AB 중점 M과 CD 중점 N을 표시한다. BNC각과 AMD각은 46도, ADM각 22도, M에서 이웃한 BMD각은 134도이다.",
+    "solutionImageCaption": "△AMD와 △CNB가 SAS로 합동이므로 AMD=46°이고, A-M-B가 일직선이어서 BMD=134°이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
