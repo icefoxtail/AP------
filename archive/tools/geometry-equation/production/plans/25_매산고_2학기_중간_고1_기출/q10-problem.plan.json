@@ -1,0 +1,239 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "earth",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "diameterCircle",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "M",
+          "O"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "tangentContacts",
+        "op": "INTERSECTION",
+        "inputs": [
+          "earth",
+          "diameterCircle"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T1",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "tangentContacts"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "A"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "T2",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "tangentContacts"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "A"
+          ],
+          "sign": -1
+        }
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "T1",
+    "T2"
+  ],
+  "hiddenPointNames": [
+    "T1",
+    "T2"
+  ],
+  "hiddenPointStyle": "DOT",
+  "displayCircles": [
+    "earth"
+  ],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "sAT1",
+      "refs": [
+        "A",
+        "T1"
+      ]
+    },
+    {
+      "id": "sAT2",
+      "refs": [
+        "A",
+        "T2"
+      ]
+    }
+  ],
+  "coordinateLabels": [
+    "A"
+  ],
+  "coordinatePlacement": "PANEL",
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 460
+  },
+  "planeMarks": {
+    "facts": [
+      {
+        "kind": "TANGENT_PERPENDICULAR",
+        "center": "O",
+        "contact": "T1",
+        "tangent": "sAT1"
+      },
+      {
+        "kind": "TANGENT_PERPENDICULAR",
+        "center": "O",
+        "contact": "T2",
+        "tangent": "sAT2"
+      }
+    ]
+  },
+  "sourceQuote": "인공위성을 점 $A(15,0)$으로 나타낸 것이다.",
+  "caption": "원점 중심 반지름 3인 원과 주어진 점 A에서 그은 두 접선",
+  "accessibilityDescription": "원점 O를 중심으로 하는 반지름 3의 원, A(15,0), A에서 원에 그은 위아래 두 접선을 보인 좌표 그림",
+  "sourceConditions": [
+    {
+      "id": "center-origin",
+      "condition": "지구의 중심은 원점 O(0,0)",
+      "mappedTo": [
+        "mathPlan.nodes[0].args.coordinates",
+        "mathPlan.nodes[2].inputs[0]"
+      ]
+    },
+    {
+      "id": "earth-circle",
+      "condition": "지구는 원 x^2+y^2=9, 반지름 3",
+      "mappedTo": [
+        "mathPlan.nodes[2].args.radius",
+        "displayCircles[0]"
+      ]
+    },
+    {
+      "id": "satellite-point",
+      "condition": "인공위성의 좌표 A(15,0); 기존 PNG의 A(13,0)는 발문과 불일치",
+      "mappedTo": [
+        "mathPlan.nodes[1].args.coordinates",
+        "coordinateLabels[0]"
+      ]
+    },
+    {
+      "id": "two-tangents",
+      "condition": "A에서 원에 접하는 서로 다른 두 접선, 접점에서는 반지름과 수직",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6].branch",
+        "mathPlan.nodes[7].branch",
+        "displaySegments",
+        "planeMarks.facts"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문제 PNG에 잘못 인쇄된 A(13,0) 대신 현행 문제 발문의 A(15,0)를 좌표축에서 정확히 표시한다.",
+    "원점 중심 반지름 3인 원과 A에서 원으로 그은 서로 다른 두 접선을 실제 접점에 닿는 선분으로 나타낸다.",
+    "접점의 좌표, 접선의 기울기와 그 곱, 정답의 a+b는 문제 그림에 공개하지 않는다."
+  ]
+}

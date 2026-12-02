@@ -1,0 +1,107 @@
+{
+  "capability": "rational-spike-v1",
+  "graphPlan": {
+    "family": "rational",
+    "numerator": [
+      "-1",
+      "-1"
+    ],
+    "denominator": [
+      "2",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -7,
+      -2.25
+    ],
+    "viewport": [
+      -7,
+      1,
+      -4,
+      1
+    ],
+    "axisTickValues": {
+      "x": [
+        -2
+      ],
+      "y": [
+        -1
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "-4"
+        },
+        {
+          "id": "Q",
+          "axis": "x",
+          "value": "-4"
+        },
+        {
+          "id": "R",
+          "axis": "y",
+          "value": "-3/2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "P": "P",
+    "Q": "Q",
+    "R": "R"
+  },
+  "caption": "x<−2인 가지의 대표점 P(−4,−3/2)를 택해 두 좌표축으로 내린 수선 PQ, PR을 그렸다. 최솟값이 얻어지는 점을 표시한 것은 아니다.",
+  "accessibilityDescription": "유리함수 y=1/(x+2)−1의 x가 −2보다 작은 가지 위 대표점 P(−4,−3/2)와 x축 위 Q(−4,0), y축 위 R(0,−3/2), 수직인 PQ 및 수평인 PR 선분이 실제로 그려져 있다.",
+  "sourceQuote": "그래프 위의 점 $P$에서 $x$축, $y$축에 내린",
+  "sourceConditions": [
+    {
+      "id": "function",
+      "condition": "y=1/(x+2)−1",
+      "mappedTo": [
+        "graphPlan.numerator",
+        "graphPlan.denominator"
+      ]
+    },
+    {
+      "id": "branch",
+      "condition": "x<−2인 가지를 표시",
+      "mappedTo": "graphPlan.domain"
+    },
+    {
+      "id": "point",
+      "condition": "곡선 위 대표점 P(−4,−3/2) (최적점 아님)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "feet",
+      "condition": "점 P에서 x축·y축에 내린 수선의 발 Q,R",
+      "mappedTo": [
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "문제의 두 거리 PQ와 PR이 각각 y좌표·x좌표의 절댓값임을 눈으로 확인할 수 있도록 두 수선을 실제 선분으로 표시한다.",
+    "문제가 묻는 미지 최솟값이나 그때의 좌표를 문제 그림에 노출하지 않는다."
+  ]
+}
