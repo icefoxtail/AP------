@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -8,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "12",
+          "-3"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=-3x+12",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "12",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "x절편 4와 y절편 12를 읽고, x가 4 늘 때 y가 12 줄어드는 직선의 기울기를 구한다.",
+  "accessibilityDescription": "두 절편과 감소 방향.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = -3x + 12$"
+    },
+    {
+      "id": "c2",
+      "condition": "x절편",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$x$절편: $4$"
+    },
+    {
+      "id": "c3",
+      "condition": "y절편",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "$y$절편: $12$"
+    }
+  ],
+  "newVisualInformation": [
+    "두 절편과 감소 방향."
+  ]
+}

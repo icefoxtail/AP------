@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -20,
+      1000,
+      -5,
+      110
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1/10"
+        ],
+        "domain": [
+          "0",
+          "950"
+        ],
+        "label": "y=1+x/10",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 8
+    },
+    "axisTitles": {
+      "x": "수심(m)",
+      "y": "압력(기압)"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P",
+          "x": "845",
+          "y": "171/2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gP",
+          "from": "P",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "caption": "가로축은 수심(m), 세로축은 압력(기압)이다. 수심 845m에서 85.5기압이며 두 축은 단위가 달라 세로 눈금을 확대한다.",
+  "accessibilityDescription": "해수면의 1기압과 수심 845m에서의 압력을 읽는 직선.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "일차 관계",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = 1 + \\dfrac{1}{10}x$"
+    },
+    {
+      "id": "c2",
+      "condition": "해수면",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "해수면에서 공기가 누르는 압력을 $1$기압"
+    },
+    {
+      "id": "c3",
+      "condition": "구한 값",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "1 + 84.5 = 85.5"
+    }
+  ],
+  "newVisualInformation": [
+    "해수면의 1기압과 수심 845m에서의 압력을 읽는 직선."
+  ]
+}

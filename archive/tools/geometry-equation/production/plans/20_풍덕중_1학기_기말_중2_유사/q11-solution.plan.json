@@ -1,0 +1,84 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "8",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "가능 범위",
+        "color": "BLUE"
+      },
+      {
+        "kind": "POINTS",
+        "label": "정수 경계",
+        "points": [
+          {
+            "id": "P0",
+            "value": "5",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P1",
+            "value": "6",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P2",
+            "value": "7",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P3",
+            "value": "8",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "양의 자연수 중 8 미만이 가능하며 8은 포함되지 않아 최대는 7이다.",
+  "accessibilityDescription": "열린 상한 8과 경계에 가까운 자연수.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "자연수",
+      "mappedTo": "numberLine.rows[0].pieces[0].lo",
+      "sourceQuote": "$x$는 자연수"
+    },
+    {
+      "id": "c2",
+      "condition": "상한",
+      "mappedTo": "numberLine.rows[0].pieces[0].hi",
+      "sourceQuote": "x &< 8"
+    },
+    {
+      "id": "c3",
+      "condition": "최대",
+      "mappedTo": "numberLine.rows[1].points[2]",
+      "sourceQuote": "최댓값은 $7$"
+    }
+  ],
+  "newVisualInformation": [
+    "열린 상한 8과 경계에 가까운 자연수."
+  ]
+}

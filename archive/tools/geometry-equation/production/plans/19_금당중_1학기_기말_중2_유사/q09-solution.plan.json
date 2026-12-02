@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -6,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=-x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "3",
+          "y": "-3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "k",
+          "x": "3",
+          "label": "x=3",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "caption": "절댓값이 3인 수는 3과 −3 두 개이므로 같은 입력에 두 출력이 생긴다.",
+  "accessibilityDescription": "x=3에서 두 점을 갖는 관계의 반례.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 출력",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$3$과 $-3$으로 $2$개"
+    },
+    {
+      "id": "c2",
+      "condition": "함수 아님",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "오직 하나로 정해지지 않는다."
+    }
+  ],
+  "newVisualInformation": [
+    "x=3에서 두 점을 갖는 관계의 반례."
+  ]
+}
