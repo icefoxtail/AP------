@@ -97,9 +97,10 @@
     "xTitle": "과학 성적",
     "yTitle": "수학 성적",
     "grid": true,
-    "equalUnits": true
+    "equalUnits": true,
+    "labelEvery": 2
   },
-  "caption": "문제 산점도: 20명 과학·수학 성적의 원본 산점도. 각 점과 축·눈금만 원본과 같이 표시한다.",
+  "caption": "학생 20명의 과학·수학 성적 산점도이다.",
   "sourceConditions": [
     {
       "id": "point-count",
@@ -116,6 +117,7 @@
     }
   ],
   "newVisualInformation": [
-    "해설용 분류 색·기준선·대각선·정답의 방향을 제거하고 원본 좌표 점과 축만 그린다."
-  ]
+    "원본의 10점 간격 격자선은 유지하고, 가까운 가로축 숫자 라벨은 한 칸씩 건너 표시한다."
+  ],
+  "accessibilityDescription": "가로축은 과학 성적, 세로축은 수학 성적이다. 격자선은 10점 간격이며 숫자는 두 칸마다 표시한다."
 }
