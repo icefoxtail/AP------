@@ -939,7 +939,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD에서 E는 BC 위, F는 CD 위의 수선의 발이다. AE는 AB에서 27도, AF는 AB와 직각이므로 EAF는 63도이다.",
+    "solutionImageCaption": "AB∥CD이고 AF⊥CD이므로 BAF=90°, 따라서 EAF=90°−27°=63°이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1072,7 +1077,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD의 변 위 P와 Q가 4초 동안 이동한 위치에서 사다리꼴 PCDQ를 색칠하고 두 평행변 12cm, 16cm, 높이 10cm를 표시한다.",
+    "solutionImageCaption": "x=4초일 때 PC=12cm, DQ=16cm, 높이 CD=10cm이므로 사다리꼴의 넓이는 140cm²이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

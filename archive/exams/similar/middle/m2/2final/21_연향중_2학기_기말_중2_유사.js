@@ -178,7 +178,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "무게중심의 내분과 중점연결정리로 DF=9cm를 나타낸다. D,E는 각각 BC,AC의 중점이고 G는 무게중심이다. BG=12, GE=6으로 BE=18이고 DF∥BE이다. F는 CE의 중점이고 DF=9이다.",
+    "solutionImageCaption": "무게중심의 내분과 중점연결정리를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -226,7 +231,12 @@ window.questionBank = [
     "image": "assets/images/21_연향중_2학기_기말_중2_유사/q5-problem.svg",
     "imageAlt": "AB=AC인 이등변삼각형 ABC. 밑변 BC=16cm, 넓이 48cm²이다.",
     "imageCaption": "AB=AC인 이등변삼각형 ABC. 밑변 BC=16cm, 넓이 48cm²이다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "수선 AM=6, BM=8에서 같은 변 10과 둘레 36을 얻는다. 이등변삼각형의 밑변 16cm와 넓이 48cm²를 만족한다. 수선 AM과 반밑변 BM, 두 빗변 10을 표시한다.",
+    "solutionImageCaption": "이등변삼각형의 수선과 같은 변의 길이 관계를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q05-solution.plan.json"
   },
   {
     "id": 6,

@@ -954,7 +954,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "ABE의 넓이는 21, ABC의 넓이는 9이므로 ACE의 넓이는 12이며, AC와 DE가 평행하여 ACD의 넓이도 같다.",
+    "solutionImageCaption": "넓이 차와 평행선에 따른 같은 높이",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_중간_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
