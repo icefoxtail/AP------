@@ -29,22 +29,22 @@
       },
       {
         "id": "X",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "10"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
+          "dx": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "O",
@@ -54,8 +54,14 @@
           "X"
         ],
         "args": {
-          "length": 10,
-          "angleDeg": 18,
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "18"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -162,9 +168,6 @@
       ],
       "factRole": "GIVEN"
     }
-  ],
-  "hiddenPointNames": [
-    "X"
   ],
   "planeMarks": {
     "equalLengths": [

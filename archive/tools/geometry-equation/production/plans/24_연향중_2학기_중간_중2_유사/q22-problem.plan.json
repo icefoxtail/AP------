@@ -97,22 +97,22 @@
       },
       {
         "id": "X",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "8"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
+          "dx": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "E",
@@ -122,8 +122,14 @@
           "X"
         ],
         "args": {
-          "length": 8,
-          "angleDeg": 20,
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "20"
+          },
           "turn": "CW"
         },
         "outputType": "POINT",
@@ -137,8 +143,14 @@
           "X"
         ],
         "args": {
-          "length": 8,
-          "angleDeg": 70,
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "70"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -392,9 +404,6 @@
       ],
       "factRole": "GIVEN"
     }
-  ],
-  "hiddenPointNames": [
-    "X"
   ],
   "planeMarks": {
     "regions": [

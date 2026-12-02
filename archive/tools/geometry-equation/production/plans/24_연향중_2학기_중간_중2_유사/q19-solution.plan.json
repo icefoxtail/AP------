@@ -295,9 +295,6 @@
       {
         "id": "rMQN",
         "fill": "LIGHT",
-        "label": "9",
-        "labelName": "△MQN",
-        "unit": "cm^2",
         "factRole": "GIVEN",
         "shapes": [
           {
@@ -336,23 +333,14 @@
         ]
       }
     ],
-    "textLabels": [
-      {
-        "id": "tArea",
-        "at": "D",
-        "anchor": "SW",
-        "text": "□ABCD=72cm²",
-        "labelKind": "TEXT",
-        "factRole": "CONCLUSION"
-      }
-    ]
+    "textLabels": []
   },
   "coordinateCanvas": {
     "width": 700,
     "height": 540
   },
-  "caption": "세 중점과 △MQN의 넓이 1대8 관계",
-  "accessibilityDescription": "평행사변형 ABCD에서 P,Q,R은 세 변 중점이고 M,N은 PR과 AQ,DQ의 교점이다. △MQN의 넓이 9는 전체 평행사변형 넓이의 8분의 1이어서 전체는 72제곱센티미터이다.",
+  "caption": "△MQN=9cm²는 전체 평행사변형의 1/8이므로 넓이는 72cm²다.",
+  "accessibilityDescription": "중점 P,Q,R로 PR∥BC가 되고 두 교점 M,N이 생긴다. △MQN을 색으로 표시하며 넓이 9cm²가 전체의 1/8임을 이용해 평행사변형 넓이 72cm²를 구한다.",
   "sourceQuote": "평행사변형 $ABCD$에서 세 변 $AB$, $BC$, $",
   "sourceConditions": [
     {
@@ -384,7 +372,8 @@
       "sourceQuote": "$\\triangle MQN=\\dfrac{1}{2}\\time",
       "mappedTo": [
         "planeMarks.parallels[0]",
-        "planeMarks.textLabels[0]"
+        "planeMarks.regions[0]",
+        "caption"
       ]
     }
   ],

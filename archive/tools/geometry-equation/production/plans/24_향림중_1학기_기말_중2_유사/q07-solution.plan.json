@@ -310,8 +310,8 @@
     "H"
   ],
   "hiddenPointStyle": "NONE",
-  "caption": "첫 장의 폭 8과 추가되는 폭 6",
-  "accessibilityDescription": "두 장을 예로 들어 첫 장의 폭은 8cm, 다음 장이 추가하는 폭은 6cm이며 높이는 8cm로 일정함을 보인다.",
+  "caption": "색종이 두 장을 2cm 겹치면, 다음 장부터 가로가 6cm씩 늘어나고 세로는 8cm로 유지됩니다.",
+  "accessibilityDescription": "한 장은 가로와 세로가 각각 8cm입니다. 두 장을 2cm 겹쳐 붙이면 새로 더해지는 가로 길이는 6cm이고, 세로 길이는 계속 8cm입니다. 이 규칙으로 필요한 장수를 구합니다.",
   "sourceConditions": [
     {
       "id": "width",
@@ -330,6 +330,7 @@
     }
   ],
   "newVisualInformation": [
-    "첫 장과 추가 폭을 구별하여 8+6(n-1)의 구조를 설명한다."
+    "겹치는 2cm를 빼서 다음 색종이가 더하는 가로 길이 6cm를 보여 준다.",
+    "색종이를 한 장 더 붙일 때마다 직사각형의 세로는 8cm로 유지된다."
   ]
 }
