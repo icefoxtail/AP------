@@ -950,7 +950,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "포물선의 x절편 A(−1,0), B(5,0), 꼭짓점 C(2,−9), y절편 D(0,−5), 반대쪽 점 E(0,5)를 표시해 공통 밑변 AB에 대한 높이를 비교한다.",
+    "solutionImageCaption": "C=(2,−9), D=(0,−5), E=(0,5)와 두 삼각형의 높이 비교",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
