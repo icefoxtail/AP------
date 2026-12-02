@@ -1,0 +1,324 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "9"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "135"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "135"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "outer",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "9"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "inner",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "oc",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "od",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "ca",
+      "refs": [
+        "C",
+        "A"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "db",
+      "refs": [
+        "D",
+        "B"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "outerArc",
+        "circle": "outer",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CCW",
+        "highlight": true
+      },
+      {
+        "id": "innerArc",
+        "circle": "inner",
+        "center": "O",
+        "from": "C",
+        "to": "D",
+        "side": "CCW",
+        "highlight": true
+      }
+    ],
+    "regions": [
+      {
+        "id": "ring",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "loop": {
+              "start": "A",
+              "steps": [
+                {
+                  "to": "B",
+                  "arc": {
+                    "center": "O",
+                    "side": "CCW"
+                  }
+                },
+                {
+                  "to": "D"
+                },
+                {
+                  "to": "C",
+                  "arc": {
+                    "center": "O",
+                    "side": "CW"
+                  }
+                },
+                {
+                  "to": "A"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "angle",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "value": 135,
+        "label": "135",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "innerR",
+        "from": "O",
+        "to": "C",
+        "label": "5",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "BELOW"
+      },
+      {
+        "id": "gap",
+        "from": "C",
+        "to": "A",
+        "label": "4",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "BELOW"
+      },
+      {
+        "id": "outerR",
+        "from": "O",
+        "to": "A",
+        "label": "9",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "BELOW",
+        "offset": 2
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 480
+  },
+  "caption": "두 호와 두 직선의 둘레 분해",
+  "accessibilityDescription": "두 호와 양쪽 두 곧은 경계를 강조하고 바깥 반지름 9와 안쪽 반지름 5를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "radii",
+      "condition": "안쪽 반지름 5와 반지름 차 4",
+      "mappedTo": "planeMarks.dimensions",
+      "sourceQuote": "두 원의 반지름의 차가 4cm이고 안쪽 반지름은"
+    },
+    {
+      "id": "angle",
+      "condition": "남은 중심각 135",
+      "mappedTo": "planeMarks.angles[0]",
+      "sourceQuote": "중심각이 135도인 부분만 남겼다."
+    },
+    {
+      "id": "ring",
+      "condition": "띠 모양 영역",
+      "mappedTo": "planeMarks.regions[0]",
+      "sourceQuote": "두 원 사이의 띠 모양 영역 중 중심각이"
+    },
+    {
+      "id": "outerR",
+      "condition": "계산된 바깥 반지름",
+      "mappedTo": "planeMarks.dimensions[2]",
+      "sourceQuote": "바깥 반지름은 5+4=9cm이다."
+    }
+  ],
+  "newVisualInformation": [
+    "전체 둘레가 두 호와 길이 4인 두 직선의 합이라는 관계를 표시한다."
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "hiddenPointStyle": "NONE"
+}
