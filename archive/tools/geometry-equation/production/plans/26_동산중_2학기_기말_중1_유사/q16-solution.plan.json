@@ -1,0 +1,46 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "STEM_LEAF",
+    "values": [
+      23,
+      25,
+      27,
+      28,
+      30,
+      32,
+      32,
+      34,
+      39,
+      41,
+      44,
+      47,
+      48
+    ],
+    "unitText": "쪽",
+    "marks": [
+      {
+        "rank": 7
+      }
+    ]
+  },
+  "caption": "작은 순서에서 일곱 번째 잎",
+  "accessibilityDescription": "작은 쪽부터 세어 일곱 번째 잎만 동그라미로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "data",
+      "condition": "줄기 2와 3 및 4의 자료",
+      "mappedTo": "chart.values",
+      "sourceQuote": "| 2 | 3 5 7 8 |\n| 3 | 0 2 2 4 9 |"
+    },
+    {
+      "id": "rank",
+      "condition": "찾을 순위",
+      "mappedTo": "chart.marks[0]",
+      "sourceQuote": "일곱 번째 자료는 32쪽이다."
+    }
+  ],
+  "newVisualInformation": [
+    "같은 값인 두 잎 중 일곱 번째 잎의 위치를 표시한다."
+  ]
+}
