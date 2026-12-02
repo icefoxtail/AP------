@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -8,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-11",
+          "4"
+        ],
+        "domain": [
+          "1",
+          "5"
+        ],
+        "label": "y=4x-11",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "-3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "세 점이 놓이는 하나의 직선",
+  "accessibilityDescription": "두 주어진 점의 기울기는 4이고 세 번째 점은 k=1일 때 (3,1)이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 주어진 점",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "두 점 $(2, -3)$, $(4, 5)$를 지나는 직선의 기"
+    },
+    {
+      "id": "c2",
+      "condition": "구한 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "y=4x-11$  \n점 $(3k, k)$가 이 직선 위에 있으"
+    },
+    {
+      "id": "c3",
+      "condition": "세 번째 점",
+      "mappedTo": "graphPlan.overlays.points[2]",
+      "sourceQuote": "plies k = 1$"
+    }
+  ],
+  "newVisualInformation": [
+    "세 점의 공선성을 보여 준다."
+  ]
+}
