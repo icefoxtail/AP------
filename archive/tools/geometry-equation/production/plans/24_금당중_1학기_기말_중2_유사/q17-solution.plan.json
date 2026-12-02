@@ -192,16 +192,6 @@
           "sCD"
         ]
       }
-    ],
-    "rightAngles": [
-      {
-        "id": "r1",
-        "refs": [
-          "A",
-          "O",
-          "B"
-        ]
-      }
     ]
   },
   "caption": "한 쌍의 대변 평행·같은 길이와 대각선 직교",
@@ -220,7 +210,9 @@
       "id": "right",
       "condition": "대각선 직교",
       "mappedTo": [
-        "planeMarks.rightAngles[0]",
+        "planeMarks.parallels[0]",
+        "planeMarks.equalLengths[0]",
+        "rightAngles[0]",
         "displaySegments[4]",
         "displaySegments[6]"
       ],
@@ -229,5 +221,15 @@
   ],
   "newVisualInformation": [
     "정답 조건을 만족하는 마름모"
+  ],
+  "rightAngles": [
+    {
+      "id": "r1",
+      "refs": [
+        "A",
+        "O",
+        "B"
+      ]
+    }
   ]
 }

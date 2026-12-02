@@ -395,7 +395,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "직각이등변삼각형 ABC에서 A가 직각이고 AB=AC이다. A를 지나는 직선 l에 B와 C에서 내린 수선의 발이 D와 E다. BD=9, CE=7이며 RHA 합동으로 AD=7, AE=9가 되어 DE는 16이다.",
+    "solutionImageCaption": "RHA 합동으로 AD=CE=7, AE=BD=9이므로 DE=16이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -790,7 +795,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "두 패널에 △ABC와 △CDA를 따로 그리고 대응하는 변을 파랑·주황·초록으로 표시한다. 평행선에서 생긴 엇각과 공통 AC로 ASA 합동을 비교한다.",
+    "solutionImageCaption": "파란 AB·CD, 주황 BC·DA, 초록 공통 대각선 AC가 대응한다. 평행선의 엇각과 AC로 △ABC≅△CDA(ASA)이고 AB=CD, BC=DA, ∠B=∠D이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q16-solution.plan.json"
   },
   {
     "id": 17,

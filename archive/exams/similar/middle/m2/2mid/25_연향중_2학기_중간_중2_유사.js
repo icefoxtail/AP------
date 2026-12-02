@@ -287,7 +287,12 @@ window.questionBank = [
     "solutionImageAlt": "두 직선은 (4,2)에서 만나고 y축 위의 절편은 6과 -6이다. 밑변 12, 높이 4로 삼각형 넓이는 24이다.",
     "solutionImageCaption": "세 교점 (0,6), (0,-6), (4,2)와 삼각형 넓이 24",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중2_유사/q06-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중2_유사/q06-solution.plan.json",
+    "image": "assets/images/25_연향중_2학기_중간_중2_유사/q6-problem.svg",
+    "imageAlt": "x=0, x+y=6, 2x−y=6의 세 경계선과 그 안쪽 삼각형 영역을 나타낸다.",
+    "imageCaption": "세 직선 x=0, x+y-6=0, 2x-y-6=0으로 둘러싸인 영역",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중2_유사/q06-problem.plan.json"
   },
   {
     "id": 7,
@@ -592,7 +597,13 @@ window.questionBank = [
     "imageAlt": "직각삼각형 ABC에 C의 직각, A에서 D까지의 각 이등분선, AB 20cm와 CD 5cm만을 표시하고 풀이의 수선발 H는 보이지 않는다.",
     "imageCaption": "직각 C, AB=20, CD=5와 A각의 이등분선 AD.",
     "imageSize": "full",
-    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중2_유사/q12-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중2_유사/q12-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "두 패널에 직각삼각형 ACD와 AHD를 따로 그리고 공통 AD, 같은 예각, 대응하는 5cm 변을 비교한다. AB=20cm와 높이 DH=5cm에서 △ABD 넓이는 50cm²이다.",
+    "solutionImageCaption": "△ACD와 △AHD는 공통 빗변 AD, CD=DH=5cm, 같은 예각으로 RHA 합동이다. AB=20cm, DH=5cm이므로 △ABD의 넓이는 50cm²이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -687,7 +698,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "C=116도에서 D=64도를 얻고 DE 이등분선으로 ADE=32도를 얻는다. A-E-D의 직각에서 DAE=58도가 된다.",
+    "solutionImageCaption": "평행사변형의 이웃각 64°, D의 반각 32°와 직각 E로 A각은 58°이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -1031,7 +1047,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "첫 패널은 두 고정 직선과 세 번째 직선이 평행해지는 두 조건 a=1, a=-2를 표시한다. 둘째 패널은 세 직선이 공통으로 점 (3,1)을 통과할 때 a=-4/3임을 보인다. 세 값을 더하면 -7/3이다.",
+    "solutionImageCaption": "삼각형이 생기지 않는 평행 두 경우 a=1, -2와 동시점 경우 a=-4/3",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

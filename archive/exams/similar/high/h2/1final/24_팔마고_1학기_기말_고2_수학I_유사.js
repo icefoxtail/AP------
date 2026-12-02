@@ -543,7 +543,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-012",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_팔마고_1학기_기말_고2_수학I_유사/q12-solution.svg",
+    "solutionImageAlt": "u=T(t)/16−√2/2로 정규화한 코사인 함수와 기준선 u=−√2/2를 나타낸다. 가로축 t는 월을 뜻하며, 1월부터 12월까지의 범위에서 해를 읽는다.",
+    "solutionImageCaption": "u=T(t)/16−√2/2=cos(π(t−1)/6)에서 u≤−√2/2인 달은 6, 7, 8월이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_팔마고_1학기_기말_고2_수학I_유사/q12-solution.plan.json"
   },
   {
     "id": 13,

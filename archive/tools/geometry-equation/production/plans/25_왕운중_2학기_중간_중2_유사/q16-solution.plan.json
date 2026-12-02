@@ -1,205 +1,305 @@
 {
-  "capability": "construction-spike-v1",
-  "mathPlan": {
-    "schemaVersion": "construction-spike-v1",
-    "realization": {
-      "recipeId": "PLANE_FIGURE_v1",
-      "unit": "source-length",
-      "reflectionEquivalent": false
-    },
-    "nodes": [
-      {
-        "id": "A",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "△ABC"
       },
-      {
-        "id": "B",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
             {
-              "kind": "integer",
-              "value": "10"
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
             },
             {
-              "kind": "integer",
-              "value": "0"
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "13"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
             }
           ]
         },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "C",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
+        "displayPoints": [
+          "A",
+          "B",
+          "C"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "segmentColors": [
             {
-              "kind": "integer",
-              "value": "13"
+              "segments": [
+                "sAB"
+              ],
+              "color": "BLUE"
             },
             {
-              "kind": "integer",
-              "value": "6"
+              "segments": [
+                "sBC"
+              ],
+              "color": "WARM"
+            },
+            {
+              "segments": [
+                "sAC"
+              ],
+              "color": "GREEN"
             }
           ]
         },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "D",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "3"
-            },
-            {
-              "kind": "integer",
-              "value": "6"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
       }
-    ]
-  },
-  "displayPoints": [
-    "A",
-    "B",
-    "C",
-    "D"
-  ],
-  "displayLines": [],
-  "displayCircles": [],
-  "displaySegments": [
-    {
-      "id": "sAB",
-      "refs": [
-        "A",
-        "B"
-      ]
     },
     {
-      "id": "sBC",
-      "refs": [
-        "B",
-        "C"
-      ]
-    },
-    {
-      "id": "sCD",
-      "refs": [
-        "C",
-        "D"
-      ]
-    },
-    {
-      "id": "sDA",
-      "refs": [
-        "D",
-        "A"
-      ]
-    },
-    {
-      "id": "sAC",
-      "refs": [
-        "A",
-        "C"
-      ]
+      "caption": {
+        "text": "△CDA"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "13"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "C",
+          "D",
+          "A"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "segmentColors": [
+            {
+              "segments": [
+                "sCD"
+              ],
+              "color": "BLUE"
+            },
+            {
+              "segments": [
+                "sDA"
+              ],
+              "color": "WARM"
+            },
+            {
+              "segments": [
+                "sAC"
+              ],
+              "color": "GREEN"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
+      }
     }
   ],
-  "planeMarks": {
-    "parallels": [
-      {
-        "id": "pABCD",
-        "count": 1,
-        "segments": [
-          "sAB",
-          "sCD"
-        ]
-      },
-      {
-        "id": "pADBC",
-        "count": 2,
-        "segments": [
-          "sDA",
-          "sBC"
-        ]
-      }
-    ],
-    "equalLengths": [
-      {
-        "id": "opp1",
-        "count": 1,
-        "segments": [
-          "sAB",
-          "sCD"
-        ]
-      },
-      {
-        "id": "opp2",
-        "count": 2,
-        "segments": [
-          "sDA",
-          "sBC"
-        ]
-      }
-    ]
-  },
-  "coordinateCanvas": {
-    "width": 620,
-    "height": 480
-  },
-  "caption": "대각선 AC가 두 ASA 합동 삼각형을 나누므로 대변과 대각이 같다.",
-  "accessibilityDescription": "AB∥CD와 AD∥BC를 평행 화살표 두 종류로 표시하고 공통 대각선 AC와 대변 AB=CD, AD=BC의 대응을 보인다.",
+  "caption": "파란 AB·CD, 주황 BC·DA, 초록 공통 대각선 AC가 대응한다. 평행선의 엇각과 AC로 △ABC≅△CDA(ASA)이고 AB=CD, BC=DA, ∠B=∠D이다.",
+  "accessibilityDescription": "두 패널에 △ABC와 △CDA를 따로 그리고 대응하는 변을 파랑·주황·초록으로 표시한다. 평행선에서 생긴 엇각과 공통 AC로 ASA 합동을 비교한다.",
   "sourceConditions": [
     {
       "id": "p1",
       "condition": "AB는 DC에 평행하다.",
       "sourceQuote": "\\overline{AB} \\parallel \\ov",
-      "mappedTo": "planeMarks.parallels[0]"
+      "mappedTo": [
+        "panels[0].plan.planeMarks.segmentColors[0]",
+        "caption"
+      ]
     },
     {
       "id": "p2",
       "condition": "AD는 BC에 평행하다.",
       "sourceQuote": "\\angle BCA = \\angle DAC$, ③",
-      "mappedTo": "planeMarks.parallels[1]"
+      "mappedTo": [
+        "panels[1].plan.planeMarks.segmentColors[1]",
+        "caption"
+      ]
     },
     {
       "id": "equal",
       "condition": "ASA 합동으로 두 쌍의 대변이 각각 같다.",
       "sourceQuote": "\\triangle ABC \\equiv \\tria",
       "mappedTo": [
-        "planeMarks.equalLengths[0]",
-        "planeMarks.equalLengths[1]"
+        "panels[0].plan.planeMarks.segmentColors[0]",
+        "panels[0].plan.planeMarks.segmentColors[1]",
+        "panels[1].plan.planeMarks.segmentColors[0]",
+        "panels[1].plan.planeMarks.segmentColors[1]",
+        "caption"
       ]
     }
   ],
   "newVisualInformation": [
-    "대각선 AC를 공유하는 두 삼각형의 평행·합동 관계를 표시한다.",
-    "잘못된 ④ B=C와 다른 올바른 대각 A=C 관계를 설명한다."
+    "△ABC와 △CDA를 분리하고 대응 변과 공통 대각선 AC를 색으로 연결한다."
   ]
 }

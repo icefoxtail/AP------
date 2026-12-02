@@ -221,25 +221,13 @@
         "count": 1,
         "segments": [
           "sAB",
-          "sCD",
-          {
-            "path": [
-              "sBF",
-              "sFE"
-            ]
-          },
-          {
-            "path": [
-              "sFE",
-              "sEC"
-            ]
-          }
+          "sCD"
         ]
       }
     ]
   },
-  "caption": "두 이등변삼각형의 겹치는 밑변 EF",
-  "accessibilityDescription": "예시 AB=5, AD=8에서 B-F-E-C 순서이다. BE=CF=x이므로 EF=2x-y이다.",
+  "caption": "BE=CF=AB=CD=x, AD=y, EF=2x−y이다.",
+  "accessibilityDescription": "AB와 CD의 길이는 x, AD의 길이는 y이다. 각 이등분선으로 BE=CF=x가 되고, 겹친 가운데 EF=2x−y를 나타낸다.",
   "sourceConditions": [
     {
       "id": "bisect",
@@ -255,7 +243,10 @@
     {
       "id": "equal",
       "condition": "BE=AB=CF=CD=x",
-      "mappedTo": "planeMarks.equalLengths[0]",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]",
+        "caption"
+      ],
       "sourceQuote": "이등변삼각형이므로 $\\overline{BE} = \\overline"
     },
     {
