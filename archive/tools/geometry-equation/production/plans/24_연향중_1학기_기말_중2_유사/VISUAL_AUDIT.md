@@ -33,3 +33,5 @@
 - 연향 q15 P는 BP=4의 예시 위치(정답 BP=8 아님), 구하는 시간·BP·PC 수치 미표기. 왕운 q20 P는 네 주어진 직선과 경계만, 중심·경계 기울기·면적 답 미표기. 왕운 q17 S b=0 누락 기록, 기존 JS 수정 범위 밖. 연향 q23 배수 중 최초 교점 명시; 이후 두 통이 빈 상태도 동일하므로 최초 시점 전제 주의. 왕운 q18은 풀이의 일정 속력 전제를 따른다.
 - 열린 PR 188건 제목·본문, 187건 변경경로 조회 성공, 두 대상 직접 충돌 0; #956은 직전 422 확인 기록으로 미조회(재시도 없음). 다른 WIP·OPEN·ENGINE_CAPABILITY_PENDING 보존.
 - sourceQuote 12~40자 원문 연속 부분 및 mappedTo 실제 경로 작성 시 검사. 공식 shallow/full lint, 관련 비렌더 테스트, 정규 로컬 diff, 실제 DRAWN_FEATURE_PARITY, 렌더/실물/화면/JS 연결 NOT_RUN; 후속 Codex. JS/PNG/SVG/메타/4slot/엔진 불변.
+
+- 최종 plan 원격 HEAD 52d87eb86093b7a86bf987bb713e882f8c3baf41 재독: JSON 12/12, sourceQuote 31/31(12~40자 연속 원문), mappedTo 67/67 실재 경로, 독립 산술 67/67 PASS. 원격 GitHub compare 변경 14개 모두 신규 plan 12개와 감사서 2개. 최신 main 6d606fe130d9195b6a9f1d4fb8a3b257799ffc91, 착수 이후 0커밋, 대상 직접 변경 0. 공식 lint·관련 비렌더 테스트·정규 로컬 diff·실물 검사 NOT_RUN. plan 보존 병합이며 출고 승인 아님.
