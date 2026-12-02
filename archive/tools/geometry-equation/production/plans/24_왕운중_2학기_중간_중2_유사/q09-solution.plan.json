@@ -10,22 +10,22 @@
     "nodes": [
       {
         "id": "O",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
+          "dx": {
+            "kind": "integer",
+            "value": "-10"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "A",
@@ -54,8 +54,14 @@
           "A"
         ],
         "args": {
-          "length": 10,
-          "angleDeg": 36,
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "36"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -69,8 +75,14 @@
           "A"
         ],
         "args": {
-          "length": 10,
-          "angleDeg": 72,
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "72"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -84,8 +96,14 @@
           "A"
         ],
         "args": {
-          "length": 10,
-          "angleDeg": 108,
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -99,8 +117,14 @@
           "A"
         ],
         "args": {
-          "length": 10,
-          "angleDeg": 144,
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "144"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -114,8 +138,14 @@
           "A"
         ],
         "args": {
-          "length": 10,
-          "angleDeg": 180,
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -129,8 +159,14 @@
           "A"
         ],
         "args": {
-          "length": 10,
-          "angleDeg": 216,
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "216"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -144,8 +180,14 @@
           "A"
         ],
         "args": {
-          "length": 10,
-          "angleDeg": 252,
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "252"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -159,8 +201,14 @@
           "A"
         ],
         "args": {
-          "length": 10,
-          "angleDeg": 288,
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "288"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -174,8 +222,14 @@
           "A"
         ],
         "args": {
-          "length": 10,
-          "angleDeg": 324,
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "324"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",

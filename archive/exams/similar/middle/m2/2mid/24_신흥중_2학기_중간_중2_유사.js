@@ -488,7 +488,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "O는 BC의 반대쪽에 있다. B의 전체 각 38°는 24°와 14°의 합이고, C에서 ∠ACO=66°는 ∠ACB 전체 각과 구별되도록 지시선으로 표시한다. OA=OB=OC에서 ∠BAC=104°가 된다.",
+    "solutionImageCaption": "외심의 같은 반지름과 분명히 구분한 각으로 ∠BAC=104°를 구한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,

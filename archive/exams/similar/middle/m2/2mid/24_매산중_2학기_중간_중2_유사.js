@@ -637,7 +637,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산중_2학기_중간_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "위 패널은 △ABE, 아래 패널은 △CDF다. 두 패널에서 파란 변 AB와 CD, 주황 변 AE와 CF가 각각 대응하며 끼인각은 직각이다. ∠AHD=73°, ∠HCD=45°에서 ∠CDH=28°이고 합동 대응각 ∠ABE도 28°다.",
+    "solutionImageCaption": "파란 AB=CD와 주황 AE=CF, 두 직각을 대응시켜 △ABE≡△CDF(SAS)로 본다. ∠CDH=28°이므로 ∠ABE=28°다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산중_2학기_중간_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,

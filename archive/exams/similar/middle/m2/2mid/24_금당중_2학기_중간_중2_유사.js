@@ -382,7 +382,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "중선 AD에서 AG=16cm, GD=8cm이므로 AD=24cm이다. DC의 중점 E를 지나는 EF는 AD의 절반이어서 12cm다.",
+    "solutionImageCaption": "AG=16cm에서 AD=24cm, 중점연결 EF=12cm를 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당중_2학기_중간_중2_유사/q08-solution.plan.json"
   },
   {
     "id": 9,

@@ -337,7 +337,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "한 장은 가로와 세로가 각각 8cm입니다. 두 장을 2cm 겹쳐 붙이면 새로 더해지는 가로 길이는 6cm이고, 세로 길이는 계속 8cm입니다. 이 규칙으로 필요한 장수를 구합니다.",
+    "solutionImageCaption": "색종이 두 장을 2cm 겹치면, 다음 장부터 가로가 6cm씩 늘어나고 세로는 8cm로 유지됩니다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_1학기_기말_중2_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
