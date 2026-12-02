@@ -69,7 +69,12 @@ window.questionBank = [
       "$(4\\pi-8)\\,\\mathrm{cm}^2$"
     ],
     answer: "①",
-    solution: "반원의 반지름은 $4$cm이므로 지름은 $8$cm예요.\n반원의 넓이는 $\\dfrac12\\times\\pi\\times4^2=8\\pi$예요.\n지름의 왼쪽 끝을 중심으로 한 반지름 $8$cm, 중심각 $45^\\circ$의 부채꼴 넓이도 $\\pi\\times8^2\\times\\dfrac{45}{360}=8\\pi$예요.\n두 도형에서 공통으로 겹친 부분을 빼면 왼쪽과 오른쪽 색칠 부분의 넓이는 같아요.\n왼쪽 색칠 부분은 반지름 $4$cm인 $90^\\circ$ 부채꼴에서 두 직각변이 $4$cm인 삼각형을 뺀 부분이에요.\n한쪽 넓이는 $\\pi\\times4^2\\times\\dfrac{90}{360}-\\dfrac{4\\times4}{2}=4\\pi-8$이에요.\n따라서 색칠한 전체 넓이는 $2(4\\pi-8)=8\\pi-16\\,\\mathrm{cm}^2$이므로 정답은 ①이에요."
+    solution: "반원의 반지름은 $4$cm이므로 지름은 $8$cm예요.\n반원의 넓이는 $\\dfrac12\\times\\pi\\times4^2=8\\pi$예요.\n지름의 왼쪽 끝을 중심으로 한 반지름 $8$cm, 중심각 $45^\\circ$의 부채꼴 넓이도 $\\pi\\times8^2\\times\\dfrac{45}{360}=8\\pi$예요.\n두 도형에서 공통으로 겹친 부분을 빼면 왼쪽과 오른쪽 색칠 부분의 넓이는 같아요.\n왼쪽 색칠 부분은 반지름 $4$cm인 $90^\\circ$ 부채꼴에서 두 직각변이 $4$cm인 삼각형을 뺀 부분이에요.\n한쪽 넓이는 $\\pi\\times4^2\\times\\dfrac{90}{360}-\\dfrac{4\\times4}{2}=4\\pi-8$이에요.\n따라서 색칠한 전체 넓이는 $2(4\\pi-8)=8\\pi-16\\,\\mathrm{cm}^2$이므로 정답은 ①이에요.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_기출/q3-solution.svg",
+    "solutionImageAlt": "반원(반지름 4센티미터)과 왼쪽 끝을 중심으로 하는 반지름 8센티미터의 45도 부채꼴이 겹친다. 반원 왼쪽 위와 부채꼴 오른쪽 위에 생긴 두 조각을 같은 색으로 나타냈다.",
+    "solutionImageCaption": "반원과 45° 부채꼴의 넓이가 모두 8π라서, 양쪽의 회색 활꼴 두 조각은 각각 4π−8이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_2학기_기말_중1_기출/q03-solution.plan.json"
   },
   {
     id: 4, category: "원과 부채꼴", standardCourse: "중1 수학", questionType: "객관식",
@@ -104,7 +109,12 @@ window.questionBank = [
     content: "다음 조건을 만족시키는 정다면체의 이름은? [3점]\n\n〈조건〉\n- 모든 면은 합동인 정삼각형이다.\n- 한 꼭짓점에 모인 면의 개수가 4개이다.",
     choices: ["정사면체", "정육면체", "정팔면체", "정십이면체", "정이십면체"],
     answer: "③",
-    solution: "조건에서 모든 면의 모양이 정삼각형인지 먼저 확인해요.\n정사면체는 한 꼭짓점에 정삼각형 $3$개가 모여요.\n정팔면체는 한 꼭짓점에 정삼각형 $4$개가 모여요.\n정이십면체는 한 꼭짓점에 정삼각형 $5$개가 모여요.\n따라서 두 조건에 모두 맞는 정다면체는 정팔면체이므로 정답은 ③이에요."
+    solution: "조건에서 모든 면의 모양이 정삼각형인지 먼저 확인해요.\n정사면체는 한 꼭짓점에 정삼각형 $3$개가 모여요.\n정팔면체는 한 꼭짓점에 정삼각형 $4$개가 모여요.\n정이십면체는 한 꼭짓점에 정삼각형 $5$개가 모여요.\n따라서 두 조건에 모두 맞는 정다면체는 정팔면체이므로 정답은 ③이에요.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_기출/q5-solution.svg",
+    "solutionImageAlt": "정팔면체의 위 꼭짓점에 이어지는 삼각형 네 면을 강조한다. 한 꼭짓점에 정삼각형 네 개가 모인다.",
+    "solutionImageCaption": "정팔면체에서 꼭짓점에 모인 삼각형 네 면",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_2학기_기말_중1_기출/q05-solution.plan.json"
   },
   {
     id: 6, category: "각뿔대", standardCourse: "중1 수학", questionType: "객관식",
@@ -148,7 +158,12 @@ window.questionBank = [
       "$156\\,\\mathrm{cm}^2$", "$160\\,\\mathrm{cm}^2$"
     ],
     answer: "④",
-    solution: "밑면은 한 변이 $6$cm인 정사각형이에요.\n밑넓이는 $6\\times6=36\\,\\mathrm{cm}^2$예요.\n한 옆면은 밑변이 $6$cm, 높이가 $10$cm인 삼각형이에요.\n한 옆면의 넓이는 $\\dfrac{6\\times10}{2}=30\\,\\mathrm{cm}^2$예요.\n옆면은 모두 $4$개이므로 옆넓이는 $30\\times4=120\\,\\mathrm{cm}^2$예요.\n겉넓이는 $36+120=156\\,\\mathrm{cm}^2$이므로 정답은 ④예요."
+    solution: "밑면은 한 변이 $6$cm인 정사각형이에요.\n밑넓이는 $6\\times6=36\\,\\mathrm{cm}^2$예요.\n한 옆면은 밑변이 $6$cm, 높이가 $10$cm인 삼각형이에요.\n한 옆면의 넓이는 $\\dfrac{6\\times10}{2}=30\\,\\mathrm{cm}^2$예요.\n옆면은 모두 $4$개이므로 옆넓이는 $30\\times4=120\\,\\mathrm{cm}^2$예요.\n겉넓이는 $36+120=156\\,\\mathrm{cm}^2$이므로 정답은 ④예요.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_기출/q7-solution.svg",
+    "solutionImageAlt": "원본 사각뿔을 펼쳐 생각하도록 왼쪽에는 한 변 6센티미터인 정사각형 밑면, 오른쪽에는 밑변 6센티미터와 삼각형 높이 10센티미터인 한 옆면을 나란히 그렸다.",
+    "solutionImageCaption": "사각뿔의 밑면은 6×6 정사각형이고 옆면은 밑변 6cm, 높이 10cm인 삼각형 네 장이므로 36+4×30=156이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_2학기_기말_중1_기출/q07-solution.plan.json"
   },
   {
     id: 8, category: "회전체", standardCourse: "중1 수학", questionType: "객관식",
@@ -226,7 +241,12 @@ window.questionBank = [
       "$70\\pi\\,\\mathrm{cm}^2$", "$74\\pi\\,\\mathrm{cm}^2$"
     ],
     answer: "①",
-    solution: "위쪽은 반지름 $3$cm인 반구이고 아래쪽은 높이 $5$cm인 원기둥이에요.\n반구의 굽은 면 넓이는 구의 겉넓이의 절반이므로 $2\\pi\\times3^2=18\\pi$예요.\n원기둥의 옆넓이는 $2\\pi\\times3\\times5=30\\pi$예요.\n아래쪽 밑면의 넓이는 $\\pi\\times3^2=9\\pi$예요.\n반구와 원기둥이 맞닿은 원은 겉에서 보이지 않으므로 더하지 않아요.\n겉넓이는 $18\\pi+30\\pi+9\\pi=57\\pi\\,\\mathrm{cm}^2$이므로 정답은 ①이에요."
+    solution: "위쪽은 반지름 $3$cm인 반구이고 아래쪽은 높이 $5$cm인 원기둥이에요.\n반구의 굽은 면 넓이는 구의 겉넓이의 절반이므로 $2\\pi\\times3^2=18\\pi$예요.\n원기둥의 옆넓이는 $2\\pi\\times3\\times5=30\\pi$예요.\n아래쪽 밑면의 넓이는 $\\pi\\times3^2=9\\pi$예요.\n반구와 원기둥이 맞닿은 원은 겉에서 보이지 않으므로 더하지 않아요.\n겉넓이는 $18\\pi+30\\pi+9\\pi=57\\pi\\,\\mathrm{cm}^2$이므로 정답은 ①이에요.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_기출/q11-solution.svg",
+    "solutionImageAlt": "아래에 반지름 3센티미터, 높이 5센티미터인 원기둥이 있고 그 위에 같은 반지름의 반구가 맞닿아 있다. 접합 원은 두 겉면에 포함되지 않는다.",
+    "solutionImageCaption": "반구와 원기둥의 겉면만 계산",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_2학기_기말_중1_기출/q11-solution.plan.json"
   },
   {
     id: 12, category: "원뿔", standardCourse: "중1 수학", questionType: "객관식",
@@ -380,7 +400,12 @@ window.questionBank = [
       "45세 이상 55세 미만", "55세 이상 65세 미만"
     ],
     answer: "②",
-    solution: "히스토그램에서 $15$세 이상 $25$세 미만의 도수는 $4$명이에요.\n그다음 $25$세 이상 $35$세 미만의 도수는 $6$명이에요.\n앞의 두 계급까지 누적한 인원은 $4+6=10$명이에요.\n따라서 열 번째로 나이가 적은 사람은 두 번째 계급에 속해요.\n그 계급은 $25$세 이상 $35$세 미만이므로 정답은 ②예요."
+    solution: "히스토그램에서 $15$세 이상 $25$세 미만의 도수는 $4$명이에요.\n그다음 $25$세 이상 $35$세 미만의 도수는 $6$명이에요.\n앞의 두 계급까지 누적한 인원은 $4+6=10$명이에요.\n따라서 열 번째로 나이가 적은 사람은 두 번째 계급에 속해요.\n그 계급은 $25$세 이상 $35$세 미만이므로 정답은 ②예요.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_기출/q19-solution.svg",
+    "solutionImageAlt": "첫 두 계급의 도수 4명과 6명을 합하면 10명이므로, 열 번째 사람은 두 번째 계급에 있다.",
+    "solutionImageCaption": "첫 두 계급의 도수 4명과 6명을 합하면 10명이므로, 열 번째 사람은 두 번째 계급에 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_2학기_기말_중1_기출/q19-solution.plan.json"
   },
   {
     id: 20, category: "도수분포다각형", standardCourse: "중1 수학", questionType: "객관식",
@@ -483,6 +508,11 @@ window.questionBank = [
     content: "〈서술형 3〉 다음은 어느 중학교 여학생과 남학생의 윗몸 일으키기 횟수를 조사하여 상대도수의 분포를 그래프로 나타낸 것이다. [7점, 부분 점수 있음]\n\n(1) 여학생 전체 수가 150명일 때, 윗몸 일으키기를 50회 이상 한 여학생의 수를 구하는 과정을 서술하시오. [2점]\n\n(2) 윗몸 일으키기를 50회 이상 한 남학생의 수가 52명일 때, 전체 남학생의 수를 구하는 과정을 서술하시오. [5점]",
     choices: [],
     answer: "(1) $18$명, (2) $200$명",
-    solution: "(1) [1점] 여학생 그래프에서 $50$회 이상인 계급의 상대도수는 $0.12$예요.\n(1) [1점] 전체 여학생이 $150$명이므로 구하는 학생 수는 $150\\times0.12=18$명이에요.\n(2) [1점] 남학생 그래프에서 $10$회 이상 $20$회 미만의 상대도수는 $0.02$, $20$회 이상 $30$회 미만은 $0.08$이에요.\n(2) [1점] $30$회 이상 $40$회 미만은 $0.26$, $40$회 이상 $50$회 미만은 $0.38$이에요.\n(2) [1점] 남학생 중 $50$회 미만의 상대도수 합은 $0.02+0.08+0.26+0.38=0.74$예요.\n(2) [1점] 전체 상대도수 합은 $1$이므로 $50$회 이상의 상대도수는 $1-0.74=0.26$이에요.\n(2) [1점] 이 구간의 남학생이 $52$명이므로 전체 남학생 수는 $52\\div0.26=200$명이에요."
+    solution: "(1) [1점] 여학생 그래프에서 $50$회 이상인 계급의 상대도수는 $0.12$예요.\n(1) [1점] 전체 여학생이 $150$명이므로 구하는 학생 수는 $150\\times0.12=18$명이에요.\n(2) [1점] 남학생 그래프에서 $10$회 이상 $20$회 미만의 상대도수는 $0.02$, $20$회 이상 $30$회 미만은 $0.08$이에요.\n(2) [1점] $30$회 이상 $40$회 미만은 $0.26$, $40$회 이상 $50$회 미만은 $0.38$이에요.\n(2) [1점] 남학생 중 $50$회 미만의 상대도수 합은 $0.02+0.08+0.26+0.38=0.74$예요.\n(2) [1점] 전체 상대도수 합은 $1$이므로 $50$회 이상의 상대도수는 $1-0.74=0.26$이에요.\n(2) [1점] 이 구간의 남학생이 $52$명이므로 전체 남학생 수는 $52\\div0.26=200$명이에요.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_기출/q24-solution.svg",
+    "solutionImageAlt": "여학생의 50회 이상 상대도수 0.12, 남학생의 50회 이상 상대도수 0.26을 강조한 두 집단의 분포다.",
+    "solutionImageCaption": "여학생의 50회 이상 상대도수 0.12, 남학생의 50회 이상 상대도수 0.26을 강조한 두 집단의 분포다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_2학기_기말_중1_기출/q24-solution.plan.json"
   }
 ];
