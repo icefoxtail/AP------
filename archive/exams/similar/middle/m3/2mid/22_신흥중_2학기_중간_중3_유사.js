@@ -186,7 +186,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "꼭짓점 (-2,-5)과 y절편 -2를 가진 포물선의 그래프.",
+    "solutionImageCaption": "해설 그래프: f(x)=3/4(x+2)^2-5. 꼭짓점 (-2,-5)와 y절편 -2를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_신흥중_2학기_중간_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,

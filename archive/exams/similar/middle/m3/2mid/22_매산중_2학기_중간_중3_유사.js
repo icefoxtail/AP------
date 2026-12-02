@@ -569,7 +569,12 @@ window.questionBank = [
     "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
     "solutionImageCaption": "직각 C, ∠A=30°, BC=8cm인 삼각형.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_매산중_2학기_중간_중3_유사/q12-problem.svg",
+    "imageAlt": "삼각형 ABC에서 C는 직각이고, A의 각은 30°, 변 BC는 8cm이다.",
+    "imageCaption": "직각 C, ∠A=30°, BC=8cm인 삼각형.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_매산중_2학기_중간_중3_유사/q12-problem.plan.json"
   },
   {
     "id": 13,
@@ -619,7 +624,12 @@ window.questionBank = [
     "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q13-solution.svg",
     "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
     "solutionImageCaption": "공통변 BC=12에 대한 45° 및 30°의 두 직각삼각형.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_매산중_2학기_중간_중3_유사/q13-problem.svg",
+    "imageAlt": "두 직각삼각형 ABC와 BCD를 나타낸다. 공통변 BC는 12이고, 각 ACB는 45°, 각 DBC는 30°이다.",
+    "imageCaption": "공통변 BC=12에 대한 45° 및 30°의 두 직각삼각형.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_매산중_2학기_중간_중3_유사/q13-problem.plan.json"
   },
   {
     "id": 14,
