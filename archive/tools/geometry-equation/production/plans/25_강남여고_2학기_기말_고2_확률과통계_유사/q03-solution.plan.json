@@ -43,13 +43,26 @@
   "caption": "표준정규분포 z=−1.5와 1.5 사이 대칭 두 영역 0.4332씩",
   "sourceConditions": [
     {
-      "id": "N3",
-      "condition": "표준정규분포 z=−1.5와 1.5 사이 대칭 두 영역 0.4332씩",
-      "mappedTo": "chart.curves,chart.ticks,chart.shades"
+      "id": "q3c1",
+      "condition": "표준정규분포 N(0,1)",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "q3c2",
+      "condition": "−1.5,0,1.5를 경계로 대칭 영역 두 곳 0.4332씩",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades.0",
+        "chart.shades.1",
+        "chart.areaLabels"
+      ]
     }
   ],
   "newVisualInformation": [
     "표준정규분포 z=−1.5와 1.5 사이 대칭 두 영역 0.4332씩"
   ],
-  "accessibilityDescription": "표준정규분포 z=−1.5와 1.5 사이 대칭 두 영역 0.4332씩"
+  "accessibilityDescription": "표준정규분포 z=−1.5와 1.5 사이 대칭 두 영역 0.4332씩",
+  "sourceQuote": "P(-1.5\\le Z\\le1.5)"
 }

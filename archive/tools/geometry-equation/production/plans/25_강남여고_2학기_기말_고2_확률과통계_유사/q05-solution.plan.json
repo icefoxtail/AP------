@@ -42,13 +42,26 @@
   "caption": "N(60,6²)의 확률 구간 [51,66]을 z=−1.5,0,1의 두 색으로 분리",
   "sourceConditions": [
     {
-      "id": "N5",
-      "condition": "N(60,6²)의 확률 구간 [51,66]을 z=−1.5,0,1의 두 색으로 분리",
-      "mappedTo": "chart.curves,chart.ticks,chart.shades"
+      "id": "q5c1",
+      "condition": "평균 60, 표준편차 6",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "q5c2",
+      "condition": "51,60,66→−1.5,0,1; 두 구간의 표 확률 0.4332,0.3413",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades",
+        "chart.areaLabels",
+        "chart.zAxis"
+      ]
     }
   ],
   "newVisualInformation": [
     "N(60,6²)의 확률 구간 [51,66]을 z=−1.5,0,1의 두 색으로 분리"
   ],
-  "accessibilityDescription": "N(60,6²)의 확률 구간 [51,66]을 z=−1.5,0,1의 두 색으로 분리"
+  "accessibilityDescription": "N(60,6²)의 확률 구간 [51,66]을 z=−1.5,0,1의 두 색으로 분리",
+  "sourceQuote": "P(51\\le X\\le66)"
 }
