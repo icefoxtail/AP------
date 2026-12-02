@@ -1,0 +1,59 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "10",
+      "14",
+      "18",
+      "22",
+      "26",
+      "30"
+    ],
+    "series": [
+      {
+        "name": "기록",
+        "frequencies": [
+          3,
+          8,
+          11,
+          6,
+          2
+        ]
+      }
+    ],
+    "xTitle": "기록(초)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "showEndValues": true,
+    "showValues": true
+  },
+  "caption": "각 계급의 도수와 양 끝 점",
+  "accessibilityDescription": "각 꼭짓점에 도수 값을 표시하고 양 끝의 0도 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "midpoints",
+      "condition": "계급값 간격 4초",
+      "mappedTo": "chart.boundaries",
+      "sourceQuote": "계급값 12, 16, 20, 24, 28초"
+    },
+    {
+      "id": "counts",
+      "condition": "도수 및 양 끝 점",
+      "mappedTo": [
+        "chart.series[0].frequencies",
+        "chart.showEndValues"
+      ],
+      "sourceQuote": "도수가 각각 3, 8, 11, 6, 2명이다."
+    },
+    {
+      "id": "sum",
+      "condition": "다섯 도수의 합을 읽는 근거",
+      "mappedTo": "chart.showValues",
+      "sourceQuote": "전체 학생 수는 3+8+11+6+2=30명이다."
+    }
+  ],
+  "newVisualInformation": [
+    "다섯 실제 계급의 도수와 양 끝 0을 함께 읽을 수 있다."
+  ]
+}
