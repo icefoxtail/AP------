@@ -155,7 +155,7 @@ export function monoSvg(svg){
 }
 
 const sha=text=>'sha256:'+createHash('sha256').update(Buffer.isBuffer(text)?text:Buffer.from(text,'utf8')).digest('hex');
-const PANEL_IMAGE=/(<image id="p(\d+)-panel"[^>]*\shref="data:image\/svg\+xml;base64,)([A-Za-z0-9+/=]+)(")/g;
+const PANEL_IMAGE=/<image\b[^>]*\bid="p(\d+)-panel"[^>]*>/g;
 
 /** Mono pass on a composed record (construction-candidate-svg-v1 or composite-candidate-svg-v1): the panels embedded as data: images are each made mono,
  *  and the lineage hashes (svgSha256, panelSvgSha256s) are those of the new bytes, so the Archive capture binds exactly what is written. */
@@ -163,12 +163,29 @@ export function monoComposed(composed){
   if(!composed||composed.status!=='COMPOSED'||typeof composed.svg!=='string')return composed;
   const hashFormat=composed.lineage?.svgSha256;const bare=typeof hashFormat==='string'&&!hashFormat.startsWith('sha256:');
   const h=bytes=>bare?sha(bytes).slice(7):sha(bytes);
+  const composite=composed.schemaVersion==='composite-candidate-svg-v1';
+  const panels=composed.panels;
+  if(composite&&(!Array.isArray(panels)||!panels.length||!Array.isArray(composed.lineage?.panelSvgSha256s)||panels.length!==composed.lineage.panelSvgSha256s.length||hashFormat!==h(composed.svg)))throw Error('MONO_COMPOSITE_LINEAGE_INVALID');
+  // Linked inverse-curve detail was independently observed against the original panel hashes.
+  // It is solution-only and must never be silently re-bound by a problem colour pass.
+  if(composite&&(Object.hasOwn(composed.lineage,'linkedDetailSha256')||Object.hasOwn(composed.layout??{},'linkedExpLogDetail')))throw Error('MONO_COMPOSITE_LINKED_DETAIL_UNSUPPORTED');
+  if(composite){
+    const tagged=[...composed.svg.matchAll(/<image\b[^>]*>/g)].filter(m=>getAttr(m[0],'data-panel')!==undefined||getAttr(m[0],'data-panel-svg-sha')!==undefined||/\bid="p\d+-panel"/.test(m[0]));
+    if(tagged.length!==panels.length)throw Error('MONO_COMPOSITE_PANEL_COUNT_INVALID');
+  }
   const panelShas=[];
-  let svg=composed.svg.replace(PANEL_IMAGE,(_m,head,panel,b64,tail)=>{
-    const bytes=Buffer.from(monoSvg(Buffer.from(b64,'base64').toString('utf8')),'utf8');
-    panelShas.push(h(bytes));
-    return head+bytes.toString('base64')+tail;
+  let svg=composed.svg.replace(PANEL_IMAGE,(tag,panel)=>{
+    const i=panelShas.length,href=getAttr(tag,'href'),prefix='data:image/svg+xml;base64,';
+    if(!href?.startsWith(prefix))throw Error('MONO_COMPOSITE_PANEL_INVALID');
+    const b64=href.slice(prefix.length),original=Buffer.from(b64,'base64'),old=h(original),attribute=getAttr(tag,'data-panel-svg-sha');
+    if(!b64||original.toString('base64')!==b64||panel!==String(i+1)||getAttr(tag,'data-panel')!==panel||!composite||composed.lineage.panelSvgSha256s[i]!==old||panels[i]?.lineage?.svgSha256!==old||attribute!==old)throw Error('MONO_COMPOSITE_PANEL_LINEAGE_INVALID');
+    const bytes=Buffer.from(monoSvg(original.toString('utf8')),'utf8'),nextSha=h(bytes);
+    panelShas.push(nextSha);
+    let updated=setAttr(tag,'href',prefix+bytes.toString('base64'));
+    updated=setAttr(updated,'data-panel-svg-sha',nextSha);
+    return updated;
   });
+  if(composite&&panelShas.length!==panels.length)throw Error('MONO_COMPOSITE_PANEL_COUNT_INVALID');
   svg=monoSvg(svg);
   const lineage=composed.lineage&&typeof composed.lineage==='object'?{...composed.lineage}:composed.lineage;
   if(lineage&&typeof lineage==='object'){
@@ -176,6 +193,7 @@ export function monoComposed(composed){
     if(Array.isArray(lineage.panelSvgSha256s)&&lineage.panelSvgSha256s.length===panelShas.length)lineage.panelSvgSha256s=panelShas;
   }
   const next={...composed,svg,lineage,problemMono:true};
+  if(composite)next.panels=panels.map((panel,i)=>({...panel,lineage:{...panel.lineage,svgSha256:panelShas[i]}}));
   if(typeof composed.outputSha256==='string')next.outputSha256=h(svg);
   if(typeof composed.svgSha256==='string')next.svgSha256=h(svg);
   return next;
