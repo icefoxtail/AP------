@@ -353,7 +353,9 @@
         "side": "LEFT",
         "style": "CURVE",
         "factRole": "GIVEN",
-        "unit": "cm"
+        "unit": "cm",
+        "offset": "AUTO",
+        "offsetPx": 56
       },
       {
         "id": "dAC",
@@ -364,7 +366,9 @@
         "side": "ABOVE",
         "style": "CURVE",
         "factRole": "GIVEN",
-        "unit": "cm"
+        "unit": "cm",
+        "offset": "AUTO",
+        "offsetPx": 56
       },
       {
         "id": "dBC",
@@ -375,7 +379,9 @@
         "side": "RIGHT",
         "style": "CURVE",
         "factRole": "DERIVED_INTERMEDIATE",
-        "unit": "cm"
+        "unit": "cm",
+        "offset": "AUTO",
+        "offsetPx": 56
       },
       {
         "id": "dDE",
@@ -386,7 +392,9 @@
         "side": "LEFT",
         "style": "CURVE",
         "factRole": "DERIVED_INTERMEDIATE",
-        "unit": "cm"
+        "unit": "cm",
+        "offset": "AUTO",
+        "offsetPx": 56
       },
       {
         "id": "dIH",
@@ -397,7 +405,9 @@
         "side": "BELOW",
         "style": "CURVE",
         "factRole": "DERIVED_INTERMEDIATE",
-        "unit": "cm"
+        "unit": "cm",
+        "offset": "AUTO",
+        "offsetPx": 56
       }
     ]
   },
@@ -459,5 +469,10 @@
       ],
       "factRole": "DERIVED_INTERMEDIATE"
     }
-  ]
+  ],
+  "labelHints": {
+    "I-name": {
+      "prefer": "E"
+    }
+  }
 }

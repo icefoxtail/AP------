@@ -35,11 +35,27 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "11"
+              "value": "5"
             },
             {
-              "kind": "integer",
-              "value": "0"
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -54,11 +70,27 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "11"
+              "value": "12"
             },
             {
-              "kind": "integer",
-              "value": "7"
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -73,11 +105,11 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "0"
+              "value": "7"
             },
             {
               "kind": "integer",
-              "value": "7"
+              "value": "0"
             }
           ]
         },
@@ -92,11 +124,27 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "11"
+              "value": "1"
             },
             {
-              "kind": "integer",
-              "value": "-4"
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -198,9 +246,11 @@
           "D",
           "E"
         ],
-        "value": 45,
-        "label": "45",
+        "value": 58.51784589470615,
+        "noLabel": true,
         "style": "ARC",
+        "arcs": 1,
+        "equalGroup": 1,
         "factRole": "GIVEN"
       },
       {
@@ -210,19 +260,35 @@
           "D",
           "C"
         ],
-        "value": 45,
+        "value": 58.51784589470615,
         "noLabel": true,
         "style": "ARC",
+        "arcs": 1,
+        "equalGroup": 1,
         "factRole": "GIVEN"
       }
     ],
     "dimensions": [
       {
+        "id": "dAD",
+        "from": "A",
+        "to": "D",
+        "label": "7",
+        "value": 7,
+        "side": "BELOW",
+        "style": "CURVE",
+        "factRole": "GIVEN",
+        "unit": "cm"
+      },
+      {
         "id": "dCE",
         "from": "C",
         "to": "E",
         "label": "11",
+        "value": 11,
+        "side": "ABOVE",
         "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE",
         "unit": "cm"
       }
     ]
@@ -249,12 +315,12 @@
     },
     {
       "id": "length",
-      "condition": "AD=BC=7, CD=CE=11, E-B-C 순서로 BE=4이다.",
+      "condition": "AD=BC=7, CD=CE=11이며 E-B-C 순서로 놓인다.",
       "sourceQuote": "$\\overline{AD}=7\\text{ cm}$, $\\over",
       "mappedTo": [
         "planeMarks.dimensions[0]",
         "planeMarks.dimensions[1]",
-        "planeMarks.dimensions[2]"
+        "planeMarks.equalLengths[0]"
       ]
     }
   ],
