@@ -94,3 +94,14 @@ The latest peer-final-b036 rerender report leaves 2 render failures and 13 visua
 ## 추가 플랜 재수리 (2026-12-03)
 
 - `16_환호여중_1학기_기말_중3_유사-q16-solution`: plan SHA-256 `a5aa27916ccd7d9cb4621dadb06b97a61fe4d135315f2bc6b7181cd08a32a82d`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.
+
+## 운영 병합 #4301
+
+독립 화면 검수 APPROVE, merge `927d8b0f558bebac2319dc4e1f94c49fea8d56b6`. 배포 결과 별도 확인.
+
+- `16_은계중_1학기_기말_중3_유사-q10-solution`: plan SHA-256 `e598af0907e0d962412be089c4c64060e02d65111887f21caac73a3ec1980879`; SVG SHA-256 `7bf7b488de507c26892985db11ed0d752c734f2a3d4a50d45c0373ffd455517f`.
+- `16_장흥중_1학기_기말_중3_유사-q20-solution`: plan SHA-256 `c0b00293a2e0e8ba1cf3d188a2aab8fb03138df36bc5d145a3dc4760dd930919`; SVG SHA-256 `d79c0ae530854faffd3db92ded308eb12201a19262081d3197b9934e686e0e84`.
+- `16_창포중_1학기_기말_중3_유사-q13-solution`: plan SHA-256 `def9940721f9d224c5b425202d37df6bb4405a6538ed108ebd54b080772e98f2`; SVG SHA-256 `3dbf8a7f7e71abd8162c752188f3e14f5c75ddadd6d07793b33db74f62e1ab6c`.
+- `16_창포중_1학기_기말_중3_유사-q14-solution`: plan SHA-256 `42566c0b213812f5b75034d25da74b192d827360bd457b469b941d497a7a8675`; SVG SHA-256 `df3206a988be6def776d644d472f5b8b3275e14dc53e2a3fe971a0309d74217d`.
+- `16_환호여중_1학기_기말_중3_유사-q11-solution`: plan SHA-256 `6cfbe1ee7139f1df238dfd8c19bed5fb9eea5b7da5a519a1c8b9e08fdbfff54e`; SVG SHA-256 `cd0bb4a369f7a576abeb13bb28f84d1cef74c2fbe1f76777aa604b2b8f7459b9`.
+- `16_환호여중_1학기_기말_중3_유사-q18-solution`: plan SHA-256 `e5b002b6edf33cdc8c844e7dde96b9265781dd457479ffa7175ac07ca106181e`; SVG SHA-256 `e6545a8ec0839a53c2bce7d13f315fe89f8120f32a26a2c81c831436087853c3`.

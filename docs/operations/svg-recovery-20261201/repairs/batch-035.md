@@ -127,3 +127,10 @@ The latest peer-j-b035 rerender report still has 11 render failures and 6 visual
 - `17_대구동도중_1학기_기말_중3_유사-q20-solution`: blob `05b8d0e8416937fc4755d049288258288d24ec39`, SHA-256 `3a87cf8ac2827e1ef8a33cb30df6ee39305bbd4b48017f05204c6c009a576246`. 재렌더 대기.
 - `17_대구동도중_1학기_기말_중3_유사-q21-solution`: blob `13eaaa2411db32796c3ade3aebd9efcd062bfdc6`, SHA-256 `5d46ac2a5f9a37a2792861501cb0436c45fe8f2968867f713617209da68a0b56`. 재렌더 대기.
 - `17_대구동도중_1학기_기말_중3_유사-q24-solution`: blob `48ddfb456b5b4c8964c0e9f8ee6f6fa573a3f4fe`, SHA-256 `6bb6c39eefb72cf85bf81d58e0582d44db62ef56d9c0659536a35adce9117021`. 재렌더 대기.
+
+## 운영 병합 #4301
+
+독립 화면 검수 APPROVE, merge `927d8b0f558bebac2319dc4e1f94c49fea8d56b6`. 배포 결과 별도 확인.
+
+- `17_대구오성중_1학기_기말_중3_유사-q9-solution`: plan SHA-256 `6cdca8e1d25b8d2a4fa999cbfbc77739f47569b0006281561b0411a50de2c26b`; SVG SHA-256 `4db9a92041618a9b6533356c63fc221869db37282951b267434a344bf0306fd2`.
+- `17_연향중_1학기_기말_중3_유사-q25-solution`: plan SHA-256 `ea9b31caccdde620e9e1283fdc234a177aab43a5ebcc8156b9635a8ca2f4d076`; SVG SHA-256 `2295163360cd961467275b69cb45a9e533ff84f1563a4f6851d7bb75d92438a2`.

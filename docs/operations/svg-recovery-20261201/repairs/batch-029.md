@@ -137,3 +137,9 @@
 - `20_신흥중_2학기_중간_중3_유사-q23-solution`: plan `7f787c5415f6e16a54f1218db2461ca7db95d913351f3a4141349a09304402d3`; SVG `a8622068f8f35514e0c432bbd95f6e658d3dc351b84dff9e6da4ef4bf79a7fe1`.
 - `20_연향중_2학기_기말_중2_유사-q16-solution`: plan `8bcfab9c240775fd226d6e87fd126e1b81071ca2c0b00d89dea463e6ce4221a4`; SVG `a8c7380be2325465daaeac89a8a4937bb362bdbcb6918578f734d90d8075c79d`.
 - `20_연향중_2학기_기말_중3_유사-q1-solution`: plan `16f39bb207bb20a5a77880c64432ff19eebbc2b33d9e3b98a31aa483d7c2ec1c`; SVG `935769602212b799d2fa7baef0e4be26acf61e77aaa45387e5af2d9b912ff16e`.
+
+## 운영 병합 #4301
+
+독립 화면 검수 APPROVE, merge `927d8b0f558bebac2319dc4e1f94c49fea8d56b6`. 배포 결과 별도 확인.
+
+- `20_연향중_2학기_기말_중3_유사-q5-solution`: plan SHA-256 `ce0685166272cdc11b1ee8d3a42c1b58c576fdeb4431c2a2bfe776da1aa60997`; SVG SHA-256 `4c68cb003207a49bc844b7666659d195f560aa7d10845848e35ef5f865ab472c`.

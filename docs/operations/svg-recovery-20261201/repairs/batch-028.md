@@ -116,3 +116,10 @@
 - `21_매산중_2학기_중간_중3_유사-q24-solution`: scratch 후보 full lint `DIMENSION_TOO_SHORT:kBF__l3` FAIL; 기존 plan 유지, 재수리 필요.
 
 - `21_매산중_2학기_중간_중3_유사-q24-solution` v2 SHA-256 `344800c17e9db520b2742742719d71dcebfd07fed264f6867729eea6f6bf6b36`: callout scale 보정, 5b9 shallow/full lint PASS. 앞선 full lint FAIL 후보 대체, 실제 렌더 및 화면 확인 대기.
+
+## 운영 병합 #4301
+
+독립 화면 검수 APPROVE, merge `927d8b0f558bebac2319dc4e1f94c49fea8d56b6`. 배포 결과 별도 확인.
+
+- `21_풍덕중_2학기_중간_중3_유사-q21-solution`: plan SHA-256 `beff2ce9a96485f92a1488bcd692a6c8380f56841ce8bd51bc55de6e057240c0`; SVG SHA-256 `92ee2714a8715b54e716b9d8fa7f037dfa05f7f8cb1c23989e1177fdf23ff8fc`.
+- `21_매산중_2학기_중간_중3_유사-q22-solution`: plan SHA-256 `5dbc86a3c95d94d0b09f53484928c8c018e33c5d56750f747eacb8c4d763a807`; SVG SHA-256 `79d3368780adebe94471e85ce6fed865d1fb04ecdbeb75648f3f7473541222a8`.
