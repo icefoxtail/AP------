@@ -122,3 +122,9 @@ Continue from the latest remote ledger. This receipt does not modify batch-043.m
 | `24_왕운중_1학기_기말_중2_유사-q20-solution` | Alternate text differed from the solution graph | Rewrote the alternate text to list the rectangle vertices, the three plotted lines, and M(3,5). | OK / OK | `archive/tools/geometry-equation/production/plans/24_왕운중_1학기_기말_중2_유사/q20-solution.plan.json` · `84ff0e28ae0e219e6d565b59bff89a9952ce43924c8d9e26320a44d61eea2ac9` | 재렌더 대기 |
 | `24_왕운중_2학기_중간_중2_유사-q17-problem` | 21-degree label appeared on DB-DC instead of DP-DB | Kept the source ray construction and moved the 21-degree text to a leader attached to angle PDB. | OK / OK | `archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q17-problem.plan.json` · `06be3dd205e7bef3c142ac9aaec74b72d341c076c2b1d67cd20cf7427f9b8661` | 재렌더 대기 |
 | `24_왕운중_2학기_중간_중2_유사-q24-solution` | Alternate text incorrectly said DE=AC=6 | Corrected the text to AE=AC=6 and DE=DC=3. | OK / OK | `archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q24-solution.plan.json` · `ee9646d7574dfa76061aa6bdb7490bc3e61fa74e9796c30c4baddab781516e38` | 재렌더 대기 |
+
+## 운영 병합 #4313
+
+독립 화면 검수 APPROVE, merge `2fb5307366c3c53a3e084a9bee18696915c40769`. 배포 결과 별도 확인.
+
+- `24_신흥중_2학기_중간_중2_유사-q11-solution`: plan SHA-256 `ce7596bcfb86314cf7049ce4d7dc4904ac8807c702a6530ac260f5fe680c4443`; SVG SHA-256 `2fba89c67d43ecf4e6183b99ec8a554cbf88caa444eb38b9cb4734011cde561a`.

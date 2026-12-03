@@ -80,3 +80,9 @@ Continue from the latest remote ledger. This receipt does not change batch-042.m
 - `24_승평중_1학기_기말_중2_유사-q22-solution`: plan SHA-256 `52d3efcaf69420b834974635695dd63de87d77b9a378466358f224126ec1e29b`; SVG SHA-256 `b643e7c29e812520d8bdec98a473b411bdecd10704b532b506e35ceb15385739`.
 - `24_연향중_1학기_기말_중2_유사-q23-solution`: plan SHA-256 `f42024796150beb38ed210500b39d7f280804b5830dac05f77f0cf5a27901a0f`; SVG SHA-256 `0e90527d05a04ea6ed999fa6ab97c0fd8182c3ed9c05f588febaf6fc1f163e5d`.
 - `25_왕운중_2학기_중간_중2_유사-q24-solution`: plan SHA-256 `6665d3c31476dd0fb87c26e25932a7cc4fed696842719ca301c59163f6029b7c`; SVG SHA-256 `2d80a0c95b7b305fb8d4998666f97c3cde4f6c89be6b6065a1b596f619ca7ce4`.
+
+## 운영 병합 #4313
+
+독립 화면 검수 APPROVE, merge `2fb5307366c3c53a3e084a9bee18696915c40769`. 배포 결과 별도 확인.
+
+- `25_왕운중_2학기_중간_중2_유사-q21-solution`: plan SHA-256 `6243d67a22b4e782bdeef2a152b2fb4d2c3d5a4649bd48f0344de0dc2391c3c2`; SVG SHA-256 `0db8bfc67d9da884dbf1d8445cb6c5c304e1128c0c60e0b5f529566a66648cfe`.
