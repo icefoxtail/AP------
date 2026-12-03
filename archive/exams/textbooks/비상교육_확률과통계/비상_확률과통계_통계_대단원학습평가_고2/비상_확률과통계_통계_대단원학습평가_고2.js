@@ -180,7 +180,12 @@ window.questionBank = [
       "standardUnit": "확률분포",
       "majorUnit": "통계"
     },
-    "majorUnit": "통계"
+    "majorUnit": "통계",
+    "solutionImage": "assets/images/비상_확률과통계_통계_대단원학습평가_고2/q5-solution.svg",
+    "solutionImageAlt": "삼각형 모양 확률밀도함수 아래에서 0≤x≤1에 해당하는 확률 1/10의 영역을 더 진하게 표시한다.",
+    "solutionImageCaption": "원본의 (0,0), (2,a), (5,0)을 지나도록 높이 a=2/5를 구한 뒤, 0부터 b=1까지 확률은 1/10임을 캡션과 음영으로 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_확률과통계_통계_대단원학습평가_고2/q05-solution.plan.json"
   },
   {
     "id": 6,
