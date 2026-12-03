@@ -752,12 +752,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_왕운중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_2학기_기말_중3_유사/q16-problem.plan.json",
     "solutionImage": "assets/images/19_왕운중_2학기_기말_중3_유사/q16-solution.svg",
     "solutionImageAlt": "같은 점에서 그은 접선의 길이가 같아 CE는 5, DE는 2이며 PB는 PD 9와 DB 2의 합 11이다.",
     "solutionImageCaption": "해설 그림: CE=5·ED=2를 구한 뒤 접선 길이 DB=DE를 이용해 PB=11을 얻는다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_2학기_기말_중3_유사/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_2학기_기말_중3_유사/q16-solution.plan.json",
+    "image": "assets/images/19_왕운중_2학기_기말_중3_유사/q16-problem.svg",
+    "imageAlt": "P에서 원에 그은 두 접선 PA와 PB, 그 사이의 접선 CD가 접점 E를 지나며 PC는 6 cm, PD는 9 cm, CD는 7 cm이다.",
+    "imageCaption": "문제 그림: 한 원의 세 접선 PA·PB·CD와 P,C,D의 주어진 길이를 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 17,
