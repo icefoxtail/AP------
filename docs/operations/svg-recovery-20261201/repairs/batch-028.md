@@ -72,3 +72,33 @@
 ### 수정한 실패·게시 보류의 화면 확인
 
 나머지 실패 17건과 게시 보류 15건은 plan-level 수정을 마쳤고 canonical 및 활성 참조 사본 39개가 shallow/full lint를 통과했다. 실제 화면 재검은 렌더 담당 후속이다. 특히 q24 solution은 정점 이름과 짧은 치수의 위치, q24 problem은 하단 도형 가독성, Hyanglim q14/q15의 MathJax page preflight, Maesan q12/q17/q18의 선·치수 소속을 렌더 단계에서 확인해야 한다. 이 항목들은 화면 확인 전까지 게시 가능으로 표시하지 않는다.
+
+## Round 2 후속 (2026-12-03, 최신 렌더 보고서와 재검)
+
+- 최신 렌더 장부: `peer-f-b028-rerender-final-20261203.md` (source `f9eea9817291d94ca1b94c0b359cea820380e0ad`, repair `d02f250777994b0264984ee398032ad914662de1`). 앞선 39개 판정과 별도인 이번 대상은 렌더 실패 11건 및 hold 4건이다. main 반영 17건은 제외했다.
+- 최종 린트 엔진 기준: 최신 fetch `origin/main` **`eba198e747136ec846c7ce4c46b80fe98488b89d`**. `c296f737bd6fa77e5b994eaf089205138e0d3c59` 뒤에 SVG 엔진 PR #4250 및 캡처 PR #4256이 병합된 것을 확인하고 lint checkout을 갱신했다. 최신 실제 AUTHOR_GUIDE의 `piecewise-discontinuous-spike-v1` 동일 축 `SHARED` 계약을 다시 읽었다. 이 변경은 이번 `construction-spike-v1` 계획에 영향을 주지 않지만 최종 린트는 최신 엔진에서 재실행했다. 공식 main `plan-lint.cjs` 결과는 **shallow 9/9 OK (FAIL 0, SKIP 0)**, **full 9/9 OK (FAIL 0, SKIP 0)**다. 화면 재렌더는 하지 않았다. 9개 모두 **재렌더 대기**다.
+
+| 문항·역할 | 기존 실패/보류 사유 | 수정 내용 | Shallow / Full | plan 경로 | SHA-256 | 상태 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `20_금당중_2학기_중간_중2_수학 q10 problem` | `LAYOUT_INVENTORY_INCOMPLETE`, unresolved `I-name` | I 이름의 위·왼쪽 배치 힌트를 추가 | OK / OK | `archive/tools/geometry-equation/production/plans/20_금당중_2학기_중간_중2_수학/q10-problem.plan.json` | `83DF411389D24CA9443D86A359081808DC67F17989DE82A3C5D68A1D604E3493` | 재렌더 대기 |
+| `20_연향중_2학기_기말_중2_유사 q16 problem` | 보류: 기존 캡처에서 AD=27cm 화살촉이 AB 쪽에 붙어 보임. 최신 main 발문은 AD=36cm이고 canonical problem plan이 없었음 | 현재 main의 AD=36cm, 중점 D, 무게중심 G·G′ 조건으로 새 엔진 plan 작성. 치수는 A→D에 직접 연결하고 답의 길이·분할비는 캡션/대체 설명에서 제외 | OK / OK | `archive/tools/geometry-equation/production/plans/20_연향중_2학기_기말_중2_유사/q16-problem.plan.json` | `1D3B8137E1F6DEE2BFEB05D16CB42C39791A6CC17FF300B5C94536FC618A98A7` | 재렌더 대기 |
+| `20_풍덕중_2학기_중간_중2_수학 q16 problem` | `LAYOUT_INVENTORY_INCOMPLETE`, unresolved `a5` | a5 라벨을 위·오른쪽으로 옮기는 힌트를 추가 | OK / OK | `archive/tools/geometry-equation/production/plans/20_풍덕중_2학기_중간_중2_수학/q16-problem.plan.json` | `207080E32863D007BFF7A5DB3DD1B626E6650E1400FB6F747177128CA9233BC4` | 재렌더 대기 |
+| `21_매산중_2학기_중간_중3_유사 q23 problem` | 복합 패널 0에서 `AC5-label` unresolved | AC=5 치수 방향을 오른쪽으로 두고 패널을 560×440으로 넓혀 위·왼쪽 힌트를 추가 | OK / OK | `archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q23-problem.plan.json` | `740C87F71A1DE53D3DFE3F1C1CA7FE083EA25E7D5A6979F62F2275B3947AE6B8` | 재렌더 대기 |
+| `21_매산중_2학기_중간_중3_유사 q23 solution` | 복합 패널 0에서 `AC5-label` unresolved | AC=5 치수 방향을 오른쪽으로 두고 패널을 560×440으로 넓혀 위·왼쪽 힌트를 추가 | OK / OK | `archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q23-solution.plan.json` | `63D9313F39550FB4076C94D584EC9E4C06094F7DFE190D75586CEB4A62665D56` | 재렌더 대기 |
+| `21_매산중_2학기_중간_중3_유사 q24 solution` | `LAYOUT_INVENTORY_INCOMPLETE`, unresolved `d7-label`, `E-name`, `l3` | 세 라벨에 서로 분리되는 방향 힌트를 추가 | OK / OK | `archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q24-solution.plan.json` | `CD0D9AF51FBA4678892E98068EDF5923D12D99263FB87AEA4F46D07ADCDCBBCD` | 재렌더 대기 |
+| `21_풍덕중_2학기_중간_중3_유사 q21 solution` | `ANGLE_SECTOR_NOT_BENEATH_STROKES:right_0` | 중복으로 그리던 합성 각 표시를 제거하고 기존 `rightAngles`의 M 직각 표시는 보존; 학생용 caption/alt를 실제 도형 관계에 맞게 수정 | OK / OK | `archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중3_유사/q21-solution.plan.json` | `BEFF2CE9A96485F92A1488BCD692A6C8380F56841CE8BD51BC55DE6E057240C0` | 재렌더 대기 |
+| `20_팔마중_2학기_기말_중2_기출 q8 problem` | 보류: 발문에 없는 파생 길이 AD=9cm가 그림에 주어짐 | AD=9 치수 표시를 지우고 조건 그림 설명을 중립적으로 교체 | OK / OK | `archive/tools/geometry-equation/production/plans/20_팔마중_2학기_기말_중2_기출/q8-problem.plan.json` | `49749D182EE44591DA919761A361EB471141F2D429739DB2AF4D519BE55B0E38` | 재렌더 대기 |
+| `21_매산중_2학기_중간_중3_유사 q22 solution` | 보류: B 부근에서 72°·36°·36°와 길이 8 표기가 밀집 | 기존 각 호 ring 분리를 유지하고 길이 `l1`을 아래·오른쪽으로 옮기는 힌트를 추가 | OK / OK | `archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q22-solution.plan.json` | `5DBC86A3C95D94D0B09F53484928C8C018E33C5D56750F747EACB8C4D763A807` | 재렌더 대기 |
+
+### 후속 보류 7건
+
+| 문항·역할 | 최신 근거와 필요한 후속 변경 |
+| --- | --- |
+| `21_팔마중_2학기_중간_중3_유사 q23 solution` | Archive page preflight가 `MATH_TYPESET_INCOMPLETE`로 종료. 최신 main의 같은 시험 JS에서 q1 및 q22의 `solutionImageAlt`/`solutionImageCaption` 문자열이 수식 중간에서 잘려 각각 홀수 개의 `$` 구분자(9개, 11개)를 갖는다. 이 문자열을 완결된 수식으로 복구한 뒤 페이지 preflight와 렌더를 재시도해야 한다. 문항 JS 필드 수정이 필요해 이번 범위에서는 보류. |
+| `21_향림중_2학기_중간_중3_유사 q04 solution` | 같은 시험 페이지 preflight가 `MATH_TYPESET_INCOMPLETE`. 최신 main의 q11·q14·q15·q17 `solutionImageAlt`/`solutionImageCaption`에 수식 중간 절단 및 홀수 `$` 구분자가 있다(각 11·5·11·5개). 이 필드들을 완결한 뒤 시험 페이지 preflight 및 렌더 재시도. 문항 JS 필드 수정이 필요해 보류. |
+| `21_향림중_2학기_중간_중3_유사 q14 problem` | 위와 같은 q11·q14·q15·q17 이미지 대체 텍스트/캡션의 불완전 수식 때문에 시험 페이지 preflight가 실패한다. 해당 JS 필드 복구 후 렌더 재시도. |
+| `21_향림중_2학기_중간_중3_유사 q15 problem` | 위와 같은 시험 페이지 preflight 실패. q11·q14·q15·q17 이미지 대체 텍스트/캡션의 불완전 수식 복구가 선행되어야 한다. |
+| `21_향림중_2학기_중간_중3_유사 q21 solution` | 위와 같은 시험 페이지 preflight 실패. q11·q14·q15·q17 이미지 대체 텍스트/캡션의 불완전 수식 복구가 선행되어야 한다. |
+| `20_풍덕중_2학기_기말_중2_기출 q8 problem` | 보류: 390px 화면에서 보기 다섯 그래프의 축 숫자와 보기 번호가 너무 작다. 현재 plan에는 모바일 breakpoint별 합성 패널 배치를 지정할 수 없어 plan-only 수정으로 보장할 수 없다. 엔진/페이지 표시 계층에서 모바일 확대 또는 세로 재배치를 지원하되 보기 5개와 축 라벨을 보존하는 변경이 필요하다. 업그레이드 후보 목록에도 등록했다. |
+
+이번 배치의 실제 Chromium 렌더·화면 검수는 하지 않았다. 위 9개는 린트 통과 후 **재렌더 대기**이며, 보류 6건은 선행 수식 데이터 복구 또는 모바일 레이아웃 지원 뒤 다시 확인한다.
