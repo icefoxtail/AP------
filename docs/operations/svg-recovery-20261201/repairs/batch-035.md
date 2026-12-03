@@ -110,3 +110,5 @@ The latest peer-j-b035 rerender report still has 11 render failures and 6 visual
 - `17_대구동도중_1학기_기말_중3_유사-q24-solution`: PB=7/2를 A-P-B 별도 선분 치수로 보존. plan SHA-256 `9a8560c5d1bd0b87ae52059baa28ddf4f1b06c7c24c066ac2d24d0c6422ba4d7`.
 - `17_대구오성중_1학기_기말_중3_유사-q11-solution`: 하단 경계를 확장하고 축 이름 강제 힌트 제거. plan SHA-256 `e1022566aea8f0944087d216ef4fa6efdd9a53353a0b89d325613617df6d3006`.
 - 5b9d259f 공식 shallow/full 각 7/7 OK. 재렌더·두 크기 학생 화면 및 점 이름 소유 확인 NOT_RUN.
+- 17 경북환호여 q9 해설: g 식 글자 잘림에 x 표시 창을 확장하고 두 곡선·꼭짓점·식을 보존. SHA-256 `2f207db5298973651628a13266907412122e9e369f2563589bd7449c61e0a942`.
+- 위 두 건은 5b9d259f 공식 shallow/full 각 2/2 OK. 재렌더·문제 슬롯 및 학생 화면 확인 NOT_RUN.
