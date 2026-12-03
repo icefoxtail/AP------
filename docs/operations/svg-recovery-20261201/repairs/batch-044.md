@@ -155,3 +155,10 @@
 
 - PR #4296 merge `71f9589cabb2e5918a8aed9f33841f115ea63fae`; 출고 영수증의 승인 plan·SVG SHA-256을 기록한다. CI·배포는 별도 확인.
 - `21_신흥중_2학기_기말_중2_유사-q9-solution`: plan `1f5e00fd690dc5ec29241282ceb109f1556e391e4504cece2a735e0c3b8108a8`; SVG `b2f6fc3e173bb376741a4d05bb2ce794dfdc9c7171ef8af9983e8aad9d588465`.
+
+## 운영 병합 #4299
+
+독립 화면 검수 APPROVE, merge `babf027ba121b78058c220246ac879027630424a`. 배포 결과 별도 확인.
+
+- `23_신흥중_2학기_중간_중2_유사-q7-problem`: plan SHA-256 `73069f794a45a9f11f34b83cb2c2690f07d04cab56c4e83daa4063172254e4b5`; SVG SHA-256 `9839fdc0ba591da30aafee373e4334e03390bf932da3cf30cf5fa6475c4b056d`.
+- `23_연향중_2학기_중간_중2_유사-q11-problem`: plan SHA-256 `fd05a91789cdfb236c2411f8c9dfc47832927de830046b19ff1cfbf32f3fa411`; SVG SHA-256 `79405999020867771712b0afd6e7b0701e10c414306cfb43ec2d953abe335fea`.

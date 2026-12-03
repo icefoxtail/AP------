@@ -427,26 +427,7 @@
     }
   ],
   "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "lBL",
-        "ownerSegment": "sBL",
-        "text": "7",
-        "unit": "cm",
-        "labelAt": "END",
-        "side": "LEFT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "sBC14",
-        "ownerSegment": "sBC",
-        "text": "14",
-        "labelAt": "END",
-        "side": "RIGHT",
-        "ownership": "NEAREST",
-        "factRole": "CONCLUSION"
-      }
-    ],
+    "expressionLabels": [],
     "equalLengths": [
       {
         "id": "e0",
@@ -466,6 +447,40 @@
           "A",
           "B",
           "C"
+        ]
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kBC",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "L",
+          "C"
+        ],
+        "at": "BELOW",
+        "dimensions": [
+          {
+            "id": "lBL",
+            "from": "B",
+            "to": "L",
+            "label": "7",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          },
+          {
+            "id": "sBC14",
+            "from": "B",
+            "to": "C",
+            "label": "14",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
         ]
       }
     ]
@@ -498,7 +513,7 @@
   ],
   "coordinateCanvas": {
     "width": 720,
-    "height": 560
+    "height": 600
   },
   "caption": "원 O에 내접하는 삼각형 ABC와, 중심 O에서 세 변 AB, BC, AC에 내린 수선의 발 M, L, N을 나타낸 그림",
   "accessibilityDescription": "15_신흥중_2학기_기말_중3_유사 11번 해설 그림. 원 O에 내접하는 삼각형 ABC와, 중심 O에서 세 변 AB, BC, AC에 내린 수선의 발 M, L, N을 나타낸 그림",

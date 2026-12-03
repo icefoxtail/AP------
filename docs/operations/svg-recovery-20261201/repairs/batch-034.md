@@ -135,3 +135,15 @@
 - `18_연향중_1학기_기말_중3_유사-q23-solution`: blob `ef8b163208f3b039fe50f4386596f73239a1730a`, SHA-256 `c506c5467fd3b6895587b1258ce1c993143072cebbbe904e063639f9c7155c3d`. 재렌더 대기.
 
 - `18_연향중_1학기_기말_중3_유사-q23-solution`: 좁은 꼭짓점 호만 보인 기존 화면 HOLD를 반영해 근 사이 전체 곡선을 표시하도록 변경. 실제 재렌더·독립 화면 확인 대기.
+
+## 운영 병합 #4299
+
+독립 화면 검수 APPROVE, merge `babf027ba121b78058c220246ac879027630424a`. 배포 결과 별도 확인.
+
+- `17_경북영신중_1학기_기말_중3_유사-q8-solution`: plan SHA-256 `da01adf961e57f03bc6b3d0c44757863960b98e1aa012082d2dafdacb9363197`; SVG SHA-256 `ee758a4a79207c2c0e817e9f5d50fbe3efb58952c85ce59c76229e31d6f24726`.
+- `17_경북영신중_1학기_기말_중3_유사-q18-solution`: plan SHA-256 `52b22cb03ccfda689e246c72677231cf4c53763fb98092394eb6373cbc850881`; SVG SHA-256 `11a5e39bf0a1a14594708b04cde9b5d5ccb49289e9cf41d323bb0b5be63f9429`.
+- `17_경북영신중_1학기_기말_중3_유사-q22-solution`: plan SHA-256 `15b9f7b9240755d49a34529f987a16b0e6e8dd9bb81e4c09aebe5fe4f2925cc0`; SVG SHA-256 `c1a5259904d1d2abc5de49ce643619c8607694d1ae9c9d41cf7dd61089829ffc`.
+- `17_경북창포중_1학기_기말_중3_유사-q10-solution`: plan SHA-256 `19d7829a57696c72de2e4f35ca413099a20d13eba004918d872b309772d6d23c`; SVG SHA-256 `59e706942ee961aa1c9a80f3ebe7fa10c5fffc6da8005c1c3fe7e4c3bea564f5`.
+- `17_경북창포중_1학기_기말_중3_유사-q19-solution`: plan SHA-256 `14ca0aa0317ac57029fbed767eb2560cb47a4e7324cc47b967848bda5d403383`; SVG SHA-256 `2972c4ec2eb2a334fdb3c0cabb75f42a87af981b0ea1030137f13ebce71eda88`.
+- `17_경북창포중_1학기_기말_중3_유사-q20-solution`: plan SHA-256 `c1026727c038b0f85a728069d37bbe164a2f0419ece5580a28f909c72db83436`; SVG SHA-256 `bc2d52bd1daf9584f87b5bbd868e36827269531e9387f28fcc676989736ae64a`.
+- `18_연향중_1학기_기말_중2_유사-q9-solution`: plan SHA-256 `35deb45c8ea8e1c413cadefb401cd80ab62e104708744a57a6e1f1bd66da83d0`; SVG SHA-256 `5f62fa5044669a328abd49b9879b07df268267b4ebf1025a846ba13cd031a476`.

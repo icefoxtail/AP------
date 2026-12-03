@@ -204,24 +204,37 @@
         "label": "x",
         "color": "VIOLET",
         "factRole": "CONCLUSION"
-      },
+      }
+    ],
+    "callouts": [
       {
-        "id": "derived16",
-        "refs": [
+        "id": "kT",
+        "kind": "ANGLE",
+        "vertex": "T",
+        "rays": [
           "A",
-          "T",
           "P"
         ],
-        "value": 42,
-        "label": "42",
-        "labelPlacement": "LEADER",
-        "factRole": "CONCLUSION"
+        "at": "RIGHT",
+        "angles": [
+          {
+            "id": "derived16",
+            "refs": [
+              "A",
+              "T",
+              "P"
+            ],
+            "value": 42,
+            "label": "42",
+            "factRole": "CONCLUSION"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
     "width": 720,
-    "height": 560
+    "height": 600
   },
   "hiddenPointNames": [
     "O"

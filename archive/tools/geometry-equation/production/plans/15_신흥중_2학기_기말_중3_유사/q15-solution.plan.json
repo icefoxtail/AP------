@@ -362,48 +362,91 @@
     }
   ],
   "planeMarks": {
-    "expressionLabels": [
+    "expressionLabels": [],
+    "callouts": [
       {
-        "id": "lAB",
-        "ownerSegment": "sAB",
-        "text": "8",
-        "unit": "cm",
-        "labelAt": "MID",
-        "side": "LEFT",
-        "factRole": "GIVEN"
+        "id": "kAB",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "F",
+          "B"
+        ],
+        "at": "LEFT",
+        "dimensions": [
+          {
+            "id": "lAB",
+            "from": "A",
+            "to": "B",
+            "label": "8",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
+        ]
       },
       {
-        "id": "lCA",
-        "ownerSegment": "sCA",
-        "text": "11",
-        "unit": "cm",
-        "labelAt": "MID",
-        "side": "RIGHT",
-        "factRole": "GIVEN"
+        "id": "kBC",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "D",
+          "T",
+          "C"
+        ],
+        "at": "BELOW",
+        "dimensions": [
+          {
+            "id": "lBC",
+            "from": "B",
+            "to": "C",
+            "label": "13",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
+        ]
       },
       {
-        "id": "lBC",
-        "ownerSegment": "sBC",
-        "text": "13",
-        "unit": "cm",
-        "labelAt": "START",
-        "side": "RIGHT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "ce8",
-        "ownerSegment": "sCE",
-        "text": "8",
-        "labelAt": "END",
-        "side": "LEFT",
-        "ownership": "NEAREST",
-        "factRole": "CONCLUSION"
+        "id": "kCA",
+        "kind": "SEGMENT",
+        "path": [
+          "C",
+          "S",
+          "E",
+          "A"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "ce8",
+            "from": "C",
+            "to": "E",
+            "label": "8",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          },
+          {
+            "id": "lCA",
+            "from": "C",
+            "to": "A",
+            "label": "11",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
     "width": 720,
-    "height": 560
+    "height": 600
   },
   "caption": "삼각형 ABC의 내심 O와 내접원, 세 변과의 접점 D, E, F, 그리고 내접원에 접하는 선분 ST를 나타낸 그림",
   "accessibilityDescription": "15_신흥중_2학기_기말_중3_유사 15번 해설 그림. 삼각형 ABC의 내심 O와 내접원, 세 변과의 접점 D, E, F, 그리고 내접원에 접하는 선분 ST를 나타낸 그림",
