@@ -34,7 +34,11 @@ for (const { slot, plan, typography } of config.figures) {
   if (!['set-diagram-figure-v1', 'composite-panels-v1', 'ellipse-figure-v1', 'solid-figure-v1', CLOCK_CAPABILITY].includes(plan.capability)
     && !isSourceSchematicCapability(plan.capability) && !plan.graphPlan && !plan.mathPlan) throw Error('Unsupported problem figure plan: ' + plan.capability);
   if (plan.capability === 'set-diagram-figure-v1') checkSetDiagramPlan(plan);
-  if (plan.capability === CLOCK_CAPABILITY) checkClockPlan(splitRoleFields(plan).plan);
+  if (plan.capability === CLOCK_CAPABILITY) {
+    const { plan: clockPlan, role } = splitRoleFields(plan);
+    if (role.figureRole !== undefined && role.figureRole !== 'problem') throw Error('CLOCK_PROBLEM_ROLE_INVALID');
+    checkClockPlan(clockPlan);
+  }
   if (isSourceSchematicCapability(plan.capability) && !['body', 'image'].includes(slot)) throw Error('Schematic requires a body image slot');
   if (typeof typography?.baseFontPx !== 'number' || typeof typography?.displayScale !== 'number') throw Error('Typography is required: ' + slot);
 }

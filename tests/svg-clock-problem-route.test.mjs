@@ -17,6 +17,18 @@ test('problem image dispatcher validates the clock before starting a browser',()
     const config={sourcePath,questionId:6,figures:[{slot:'image',plan:{capability:'analog-clock-figure-v1',clock},typography:{baseFontPx:20,displayScale:.5}}]};
     const run=()=>{fs.writeFileSync(configPath,JSON.stringify(config));return spawnSync(process.execPath,[script,configPath,out],{cwd:root,encoding:'utf8',timeout:60000});};
     const invalid=run();assert.equal(invalid.error,undefined);assert.equal(invalid.status,1);assert.match(invalid.stderr,/CLOCK_TIME_INVALID/);assert.equal(fs.existsSync(out),false);
+    // A valid model without typography stops after the role and clock checks, before browser launch.
+    config.figures[0].plan.clock.minute=20;
+    delete config.figures[0].typography;
+    for (const role of [undefined,'problem']) {
+      if (role === undefined) delete config.figures[0].plan.figureRole;
+      else config.figures[0].plan.figureRole=role;
+      const valid=run();assert.equal(valid.status,1);assert.match(valid.stderr,/Typography is required/);assert.equal(fs.existsSync(out),false);
+    }
+    for (const role of ['solution','nonsense']) {
+      config.figures[0].plan.figureRole=role;
+      const badRole=run();assert.equal(badRole.status,1);assert.match(badRole.stderr,/CLOCK_PROBLEM_ROLE_INVALID/);assert.equal(fs.existsSync(out),false);
+    }
     config.figures[0].plan={capability:'unknown-clock-kind'};
     const unsupported=run();assert.equal(unsupported.error,undefined);assert.equal(unsupported.status,1);assert.match(unsupported.stderr,/Unsupported problem figure plan/);assert.equal(fs.existsSync(out),false);
   }finally{
