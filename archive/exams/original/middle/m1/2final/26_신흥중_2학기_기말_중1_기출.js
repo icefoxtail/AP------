@@ -123,7 +123,7 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "rpmPrimaryRecordId": "M1-RPM-223",
     "problemTypeKey": "PT_M1_CENTRAL_TENDENCY",
-    "templateKey": "TPL_M1_CENTRAL_TENDENCY_MEDIAN_ORDER_STATISTIC",
+    "templateKey": "TPL_M1_CENTRAL_TENDENCY_CENTRAL_VALUES",
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
@@ -446,7 +446,7 @@ window.questionBank = [
       "$216\\text{ cm}^3$"
     ],
     "answer": "①",
-    "solution": "접으면 세 점 $B,C,D$가 한 꼭짓점에서 만나 삼각뿔이 돼요.\n밑면을 삼각형 $ECF$로 잡아요.\n$E,F$는 중점이므로 $EC=FC=6\\,\\mathrm{cm}$예요.\n밑넓이는 $\\dfrac12\\times6\\times6=18\\,\\mathrm{cm}^2$예요.\n접은 뒤 $AB$와 $AD$는 같은 모서리가 돼요.\n이 모서리는 밑면에서 서로 만나는 두 변 $CE,CF$에 각각 수직이에요.\n따라서 삼각뿔의 높이는 $12\\,\\mathrm{cm}$예요.\n부피는 $\\dfrac13\\times18\\times12=72\\,\\mathrm{cm}^3$예요.",
+    "solution": "접으면 세 점 $B,C,D$가 한 꼭짓점에서 만나 삼각뿔이 돼요.\n밑면을 삼각형 $ECF$로 잡아요.\n$E,F$는 중점이므로 $EC=FC=6\\,\\mathrm{cm}$예요.\n밑넓이는 $\\dfrac12\\times6\\times6=18\\,\\mathrm{cm}^2$예요.\n접은 뒤 $AB$와 $AD$는 같은 모서리가 돼요.\n접기 전 정사각형에서 $AB$와 $BE$, $AD$와 $DF$가 각각 직각으로 만나요.\n접어도 각각의 직각은 그대로 유지돼요.\n이 모서리는 밑면에서 서로 만나는 두 변 $CE,CF$에 각각 수직이에요.\n따라서 삼각뿔의 높이는 $12\\,\\mathrm{cm}$예요.\n부피는 $\\dfrac13\\times18\\times12=72\\,\\mathrm{cm}^3$예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [
@@ -467,12 +467,14 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "rpmPrimaryRecordId": "M1-RPM-215",
     "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
-    "templateKey": "TPL_M1_SOLID_FIGURE_NET_MEASURE",
-    "difficultyBucket": 3,
-    "difficultyConfidence": "high",
+    "templateKey": "TPL_M1_SOLID_FIGURE_STANDARD_MEASURE",
+    "difficultyBucket": 4,
+    "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_POLYHEDRON_NET"
+    ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL"
   },
@@ -662,7 +664,7 @@ window.questionBank = [
       "여름 방학 동안 읽은 책의 수가 $6$번째로 적은 학생이 속하는 계급은 $8$권 이상 $10$권 미만이다."
     ],
     "answer": "②",
-    "solution": "각 계급의 도수는 차례대로 $3,8,10,4,5$명이에요.\n① 전체는 $3+8+10+4+5=30$명이에요.\n② 도수가 $4$명 이하인 계급은 도수가 $3$명인 계급과 $4$명인 계급, 모두 두 개예요.\n③ 전체의 $20\\%$는 $6$명인데 $10$권 이상은 $5$명뿐이에요.\n④ $4$권 이상 $8$권 미만의 학생은 $8+10=18$명으로 $60\\%$예요. 그러나 $8$권 이하에는 $8$권을 읽은 학생도 포함돼요. 그 수는 히스토그램만으로 알 수 없어요.\n⑤ 여섯 번째로 적게 읽은 학생은 $4$권 이상 $6$권 미만 계급에 속해요.\n현재 보기의 문구대로 확실히 옳은 것은 ②예요.",
+    "solution": "각 계급의 도수는 차례대로 $3,8,10,4,5$명이에요.\n① 전체는 $3+8+10+4+5=30$명이에요.\n② 도수가 $4$명 이하인 계급은 도수가 $3$명인 계급과 $4$명인 계급, 모두 두 개예요.\n③ 전체의 $20\\%$는 $6$명인데 $10$권 이상은 $5$명뿐이에요.\n많이 읽은 순서로 여섯 번째 학생은 $8$권 이상 $10$권 미만 계급에 속하므로 ③은 옳지 않아요.\n④ $4$권 이상 $8$권 미만의 학생은 $8+10=18$명으로 $60\\%$예요. 그러나 $8$권 이하에는 $8$권을 읽은 학생도 포함돼요. 그 수는 히스토그램만으로 알 수 없어요.\n⑤ 여섯 번째로 적게 읽은 학생은 $4$권 이상 $6$권 미만 계급에 속해요.\n현재 보기의 문구대로 확실히 옳은 것은 ②예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [
@@ -683,7 +685,7 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "rpmPrimaryRecordId": "M1-RPM-231",
     "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
-    "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_FREQUENCY_AUDIT",
+    "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_READ",
     "difficultyBucket": 3,
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
@@ -815,7 +817,7 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "rpmPrimaryRecordId": "M1-RPM-219",
     "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
-    "templateKey": "TPL_M1_SOLID_FIGURE_FRUSTUM_SURFACE",
+    "templateKey": "TPL_M1_SOLID_FIGURE_VOLUME_DIFFERENCE",
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
@@ -988,7 +990,7 @@ window.questionBank = [
     "content": "다음 그래프는 어느 중학교 $1$학년 학생 $150$명과 $2$학년 학생 $200$명의 책가방 무게에 대한 상대도수의 분포를 나타낸 것이다. 다음 물음에 답하시오. [6점]\n(1) 두 학년 중 책가방의 무게가 $2\\text{ kg}$ 이상 $3\\text{ kg}$ 미만인 학생은 어느 학년이 더 많은지 말하고, 그 이유를 서술하시오. [3점]\n(2) 두 학년 중 학생들의 책가방이 상대적으로 더 무거운 학년은 어느 학년인지 말하고, 그 이유를 서술하시오. [3점]",
     "choices": [],
     "answer": "(1) 2학년 (2) 2학년",
-    "solution": "(1) $2\\,\\mathrm{kg}$ 이상 $3\\,\\mathrm{kg}$ 미만 계급의 상대도수는 1학년이 $0.12$, 2학년이 $0.1$이다.\n1학년의 해당 학생은 $150\\times0.12=18$명이다.\n2학년의 해당 학생은 $200\\times0.1=20$명이다.\n$20>18$이므로 2학년이 더 많다.\n(2) 2학년의 상대도수 분포가 1학년보다 오른쪽으로 치우쳐 있다.\n즉, 무게가 큰 계급에 속하는 학생의 비율이 상대적으로 높다.\n따라서 2학년 학생들의 책가방이 상대적으로 더 무겁다.",
+    "solution": "(1) $2\\,\\mathrm{kg}$ 이상 $3\\,\\mathrm{kg}$ 미만 계급의 상대도수는 1학년이 $0.12$, 2학년이 $0.1$이다.\n1학년의 해당 학생은 $150\\times0.12=18$명이다.\n2학년의 해당 학생은 $200\\times0.1=20$명이다.\n$20>18$이므로 2학년이 더 많다.\n(2) 2학년의 상대도수 분포가 1학년보다 오른쪽으로 치우쳐 있다.\n즉, 무게가 큰 계급에 속하는 학생의 비율이 상대적으로 높다.\n예를 들어 $5\\,\\mathrm{kg}$ 이상인 학생의 비율은\n1학년이 $0.24+0.04=0.28$로 $28\\%$,\n2학년이 $0.38+0.14=0.52$로 $52\\%$이다.\n따라서 2학년 학생들의 책가방이 상대적으로 더 무겁다.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [
@@ -1009,7 +1011,7 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "rpmPrimaryRecordId": "M1-RPM-232",
     "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
-    "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_GROUP_COUNT_COMPARISON",
+    "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_DISTRIBUTION_GRAPH_COMPARISON",
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
