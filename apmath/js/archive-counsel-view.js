@@ -1,0 +1,209 @@
+(function (root) {
+    'use strict';
+
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[ch]);
+    const pct = value => Number.isFinite(value) ? new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 }).format(value) + '%' : '—';
+    const rate = (n, d) => d ? 100 * n / d : null;
+    const stages = ['기초', '기본', '응용', '심화', '최상위'];
+    const symbols = { correct: 'O', wrong: '×', unchecked: '·' };
+    const marks = { correct: '정답', wrong: '오답', unchecked: '미확인' };
+
+    function paperHeader(title, kicker, meta, page) {
+        return '<header class="ac-paper-head"><div><p>' + esc(kicker) + '</p><h2>' + esc(title) +
+            '</h2></div><span>AP 수학학원<br>' + esc(page) + '</span></header><p class="ac-paper-meta">' + esc(meta) + '</p>';
+    }
+
+    function rowTitle(title, detail = '') {
+        return '<h3 class="ac-rule">' + esc(title) + (detail ? '<small>' + esc(detail) + '</small>' : '') + '</h3>';
+    }
+
+    function markChip(question, mark, interactive = false, difficulty = false) {
+        const stage = question.difficulty;
+        const data = interactive ? ' data-ac-question="' + question.no + '" aria-pressed="false"' : '';
+        const tag = interactive ? 'button type="button"' : 'span';
+        const closeTag = interactive ? 'button' : 'span';
+        const label = question.no + '번 ' + marks[mark] + (stage ? ', 난도 ' + stage + '단계' : '');
+        return '<' + tag + data + ' class="ac-chip ' + mark + (difficulty && stage ? ' ac-stage-' + stage : '') +
+            (question.essay ? ' ac-written' : '') + '" aria-label="' + label + '">' + question.no +
+            '<small aria-hidden="true">' + (difficulty ? (stage || '·') + ' ' : '') + symbols[mark] + '</small></' + closeTag + '>';
+    }
+
+    function levelRows(report) {
+        return report.byLevel.filter(group => group.total).map(group => {
+            const stage = Number(group.level ?? group.key);
+            if (!stages[stage - 1]) return '';
+            return '<div class="ac-stage-summary"><b>' + stage + '단계 <span>' + stages[stage - 1] +
+                '</span></b><strong>' + group.correct + ' <small>/ ' + group.total + '</small></strong>' +
+                '<span>' + (group.unchecked ? '미확인 ' + group.unchecked : group.total < 3 ? '문항 수 참고' : pct(rate(group.correct, group.total))) + '</span></div>';
+        }).join('');
+    }
+
+    function bars(groups) {
+        return groups.map(group => {
+            const known = group.correct + group.wrong;
+            return '<div class="ac-unit"><b>' + esc(group.key) + '</b><span class="ac-track"><i style="width:' +
+                (rate(group.correct, group.total) ?? 0) + '%"></i><i class="ac-wrong-bar" style="width:' +
+                (rate(group.wrong, group.total) ?? 0) + '%"></i></span><span><strong>' + group.correct + '</strong> / ' +
+                group.total + (known < group.total ? '<small>미확인 ' + (group.total - known) + '</small>' : '') + '</span></div>';
+        }).join('');
+    }
+
+    function matrix(report) {
+        const levels = report.byLevel.filter(group => group.total).map(group => group.key);
+        const units = report.levelByUnit.rows.filter(row => row.unit);
+        if (!units.length || !levels.length) return '';
+        return '<table class="ac-heat"><thead><tr><th scope="col">단원</th>' +
+            levels.map(level => '<th scope="col">' + level + '단계</th>').join('') + '</tr></thead><tbody>' +
+            units.map(unit => '<tr><th scope="row">' + esc(unit.unit) + '</th>' + levels.map(level => {
+                const { total, correct, unchecked } = unit.cells[level];
+                const color = total < 3 || unchecked ? '' : correct / total >= 0.7 ? 'ac-heat-good' : 'ac-heat-focus';
+                return '<td class="' + color + '">' + (total
+                    ? correct + ' / ' + total + (unchecked ? '<small>미확인 ' + unchecked + '</small>' : '')
+                    : '—') + '</td>';
+            }).join('') + '</tr>').join('') + '</tbody></table>';
+    }
+
+    function attemptPage(group, entry, memo, interactive) {
+        const { report, session, pack, questions, summary, types } = entry;
+        const totals = report.totals;
+        const known = totals.correct + totals.wrong;
+        const completeRate = totals.total && !totals.unchecked ? rate(totals.correct, totals.total) : null;
+        const blue = rate(totals.correct, totals.total) ?? 0;
+        const orange = blue + (rate(totals.wrong, totals.total) ?? 0);
+        const donut = 'conic-gradient(#245bc4 0 ' + blue + '%, #db771e ' + blue + '% ' + orange + '%, #edf2fb ' + orange + '% 100%)';
+        const comments = types.slice(0, 3).map(type => '<div><b>' + esc(type.label) + '</b><span>' +
+            esc(type.nos.map(no => no + '번').join(' · ')) + '</span></div>').join('');
+        const advice = String(memo || '').trim();
+        return '<article class="ac-paper ac-attempt">' +
+            paperHeader(group.title.includes('기말') ? '우리 아이의 기말 결과' : '우리 아이의 시험 결과',
+                group.title, session.name + ' · ' + pack.assignment.className + ' · ' + (session.date || pack.assignment.date), '1 / 2') +
+            (session.archived ? '<p class="ac-state">열람용 응시 · 집계 제외</p>' : '') +
+            '<div class="ac-highlight"><div class="ac-donut" style="background:' + donut + '"><div><strong>' +
+            totals.correct + '<small> / ' + totals.total + '</small></strong><span>' +
+            (completeRate !== null ? '정답률 ' + pct(completeRate) : known ? known + '문항 확인' : '정오 미확인') +
+            '</span></div></div><section><h3>학부모 상담 요약</h3><p>' + esc(summary) +
+            '</p><p class="ac-facts"><b>정답 ' + totals.correct + '</b><b class="ac-orange">오답 ' + totals.wrong +
+            '</b><span>미확인 ' + totals.unchecked + '</span></p></section></div>' +
+            (report.byLevel.some(row => row.total) ? '<section>' + rowTitle('난도별 결과', '현재 시험에서 확인한 성취') + '<div class="ac-stage-grid">' + levelRows(report) + '</div></section>' : '') +
+            '<section>' + rowTitle('문항별 정오', interactive ? '번호를 눌러 풀이 근거 보기' : '출제 순서 기준') +
+            '<div class="ac-chip-grid">' + questions.map((q, i) => markChip(q, entry.marks[i], interactive)).join('') +
+            '</div><p class="ac-key"><b>O</b> 정답 <b class="ac-orange">×</b> 오답 <b>·</b> 미확인 <span>점선: 서술형</span></p></section>' +
+            (report.byUnit.groups.length ? '<section class="ac-analysis-grid"><div>' + rowTitle('단원별 결과') +
+                bars(report.byUnit.groups) + '</div><div>' + rowTitle('단원 × 난도') + matrix(report) + '</div></section>' : '') +
+            '<section>' + rowTitle('다시 볼 유형', '이 시험에서 틀린 문항 기준') +
+            (comments ? '<div class="ac-type-grid">' + comments + '</div>' : '<p class="ac-muted">' +
+                (totals.unchecked ? '확인된 오답이 아직 없습니다.' : '확인된 오답이 없습니다.') + '</p>') + '</section>' +
+            (advice ? '<section>' + rowTitle('선생님 의견') + '<p class="ac-preserve">' + esc(advice) + '</p></section>' : '') +
+            '<footer>저장된 OMR의 문항별 정오 기준입니다. 배점이 반영된 학교 성적은 성적표에서 확인합니다.</footer></article>';
+    }
+
+    function compareBar(profile, label) {
+        if (!profile) return '';
+        const groups = [profile.stages[1] + profile.stages[2], profile.stages[3], profile.hard, profile.stages[0]];
+        const titles = ['기초·기본', '응용', '심화·최상위', '난도 미확인'];
+        return '<div class="ac-compare-row"><b>' + esc(label) + '</b><div class="ac-compare-track">' +
+            groups.map((n, i) => n ? '<span class="ac-band-' + i + '" style="flex:' + n + '" title="' + titles[i] + ' ' + n + '문항">' + n + '</span>' : '').join('') +
+            '</div><span>' + profile.total + '문항</span></div>';
+    }
+
+    function sourcePaper(group, bank, previous, labelFor) {
+        const model = root.ArchiveCounselModel;
+        const profile = model.profile(bank);
+        const before = model.profile(previous);
+        const questions = model.sourceQuestions(bank, labelFor);
+        const units = new Map();
+        for (const row of questions) {
+            const unit = row.unit || '단원 미등록';
+            units.set(unit, (units.get(unit) || 0) + 1);
+        }
+        const pointsCount = questions.filter(row => row.points !== null).length;
+        const points = questions.reduce((sum, row) => sum + (row.points ?? 0), 0);
+        const rows = questions.map(q => '<tr><th scope="row">' + esc(q.no) + '</th><td>' +
+            (q.difficulty ? '<span class="ac-source-level ac-level-' + q.difficulty + '">' + q.difficulty + '</span>' : '—') +
+            '</td><td>' + (q.points ?? '—') + '</td><td class="ac-source-topic"><strong>' + esc(q.unit || '—') + '</strong>' +
+            (q.type && q.type !== q.unit ? '<span>' + esc(q.type) + '</span>' : '') +
+            (q.form ? '<small>' + esc(q.form) + '</small>' : '') + '</td><td>' +
+            (q.decisive ? '<details><summary>' + esc(q.method || '핵심 풀이') + '</summary><p>' + esc(q.decisive) +
+                '</p></details>' : esc(q.method || '—')) + '</td></tr>').join('');
+        return '<article class="ac-paper ac-source-paper">' +
+            paperHeader('시험지별 분석', group.title, group.kind || '', '') +
+            '<div class="ac-group-facts"><div><span>문항 수</span><b>' + questions.length +
+            '</b></div><div><span>난도 확인</span><b>' + (profile.total - profile.stages[0]) +
+            '</b></div><div><span>배점 확인</span><b>' + pointsCount + ' / ' + profile.total + '</b></div>' +
+            (pointsCount === profile.total ? '<div><span>총 배점</span><b>' + esc(Number(points.toFixed(2))) + '</b></div>' : '') + '</div>' +
+            '<section>' + rowTitle(before ? '전년 같은 시험과 난도 비교' : '난도 분포', '4·5단계 ' + profile.hard + '문항') +
+            compareBar(before, (Number(group.year) - 1) + '년') + compareBar(profile, group.year ? group.year + '년' : '선택한 시험') +
+            '<p class="ac-key"><b>1·2 기초·기본</b><b>3 응용</b><b class="ac-orange">4·5 심화·최상위</b><span>회색: 난도 미등록</span></p></section>' +
+            '<section>' + rowTitle('단원별 문항 수') + '<ul class="ac-source-units">' + [...units].map(([unit, n]) =>
+                '<li>' + esc(unit) + ' <b>' + n + '</b></li>').join('') + '</ul></section>' +
+            '<section>' + rowTitle('문항별 분석', '시험지 순서') + '<table class="ac-source-table"><thead><tr>' +
+            '<th scope="col">번호</th><th scope="col">난도</th><th scope="col">배점</th><th scope="col">단원 · 유형</th>' +
+            '<th scope="col">풀이 근거</th></tr></thead><tbody>' + rows + '</tbody></table></section>' +
+            '<footer>등록된 시험지 JS 기준입니다. —는 미등록 항목입니다. 난도는 학원 문항 분석 기준입니다.</footer></article>';
+    }
+
+    function examPage(group, entry, bank, previous, interactive) {
+        const profile = root.ArchiveCounselModel.profile(bank);
+        const before = root.ArchiveCounselModel.profile(previous);
+        const knownProfile = profile && !profile.stages[0];
+        const comparison = knownProfile && before && !before.stages[0];
+        const hard = entry.questions.filter(q => q.difficulty >= 4);
+        const focused = hard.filter(q => entry.marks[q.no - 1] === 'wrong');
+        const focusRows = [...focused, ...hard.filter(q => entry.marks[q.no - 1] !== 'wrong')].slice(0, 7);
+        const first = hard.filter(q => q.no <= Math.ceil(entry.questions.length * 0.6));
+        const confirmed = entry.report.totals.correct + entry.report.totals.wrong;
+        const burden = hard.length && first.length > hard.length / 2
+            ? '고난도 ' + hard.length + '문항 중 ' + first.length + '문항이 ' + Math.ceil(entry.questions.length * 0.6) + '번 안에 나왔습니다. 이 구간에서 오래 막히면 뒤 문항의 풀이 시간이 줄어들 수 있습니다.'
+            : hard.length ? '고난도 문항은 ' + hard.map(q => q.no + '번').join(' · ') + '에 배치됐습니다. 각 문항의 풀이 단계와 서술 부담을 확인합니다.' : '';
+        const rows = focusRows.map(q => '<tr><th scope="row">' + q.no + '번</th><td>' + q.difficulty + '단계</td><td class="' +
+            (entry.marks[q.no - 1] === 'wrong' ? 'ac-orange' : '') + '">' + marks[entry.marks[q.no - 1]] +
+            '</td><td>' + esc(q.method || q.type || q.unit || '분류 미확인') + '</td></tr>').join('');
+        return '<article class="ac-paper ac-exam">' + paperHeader(group.title.includes('기말') ? '기말 시험지 분석' : '시험지 분석', group.title, entry.session.name + ' · ' + entry.pack.assignment.className, '2 / 2') +
+            '<section>' + rowTitle(comparison ? '전년 같은 시험과 비교' : '이번 시험 난도 분포', '학원 문항 분석 기준') +
+            (knownProfile ? '<div class="ac-compare-callout"><span>4·5단계 고난도</span><strong>' +
+                (comparison ? before.hard + ' / ' + before.total + ' → ' : '') + profile.hard + ' / ' + profile.total + '문항</strong><span>' +
+                (comparison ? pct(rate(before.hard, before.total)) + ' → ' : '') + pct(rate(profile.hard, profile.total)) + '</span></div>' : '') +
+            (profile ? compareBar(comparison ? before : null, (group.year - 1) + '년') + compareBar(profile, group.year ? group.year + '년' : '이번 시험') +
+                '<p class="ac-key"><b>기초·기본</b><b>응용</b><b class="ac-orange">심화·최상위</b><span>막대 숫자는 문항 수</span></p>'
+                : '<p class="ac-muted">시험지 난도 자료를 아직 확인하지 못했습니다.</p>') + '</section>' +
+            '<section>' + rowTitle('실제 시험 순서와 우리 아이의 결과', '번호 아래에 난도 단계와 정오 표시') +
+            '<div class="ac-chip-grid">' + entry.questions.map((q, i) => markChip(q, entry.marks[i], interactive, true)).join('') +
+            '</div><p class="ac-key"><b>O</b> 정답 <b class="ac-orange">×</b> 오답 <b>·</b> 미확인 <span>점선: 서술형</span></p></section>' +
+            (burden ? '<aside class="ac-burden"><b>풀이 부담이 컸던 구간</b><p>' + esc(burden) +
+                (confirmed && focused.length ? ' 이 학생은 고난도 문항 중 ' + focused.map(q => q.no + '번').join(' · ') + '에서 오답이 확인됐습니다.' : '') + '</p></aside>' : '') +
+            (rows ? '<section>' + rowTitle('고난도 문항 풀이 근거', '학생의 오답을 먼저 표시') +
+                '<table><thead><tr><th scope="col">문항</th><th scope="col">난도</th><th scope="col">결과</th><th scope="col">요구한 풀이</th></tr></thead><tbody>' +
+                rows + '</tbody></table></section>' : '') +
+            '<footer>시험 구성으로 풀이 부담을 설명합니다. 학생의 실제 시간 사용과 감점 이유는 답안·상담 기록에서 확인합니다.</footer></article>';
+    }
+
+    function groupPaper(group, type, caption, report, packs, bank, partial = false) {
+        const ranked = report.questions.filter(q => q.wrong > 0).sort((a, b) =>
+            a.correct / (a.correct + a.wrong) - b.correct / (b.correct + b.wrong) || (b.correct + b.wrong) - (a.correct + a.wrong) || a.no - b.no);
+        const rows = ranked.slice(0, 8).map(q => {
+            const question = bank?.[q.no - 1];
+            return '<tr><th scope="row">' + q.no + '번</th><td>' + esc(question?.subUnit || question?.category || '—') +
+                '</td><td>' + q.correct + ' / ' + (q.correct + q.wrong) + '명</td><td>' + pct(rate(q.correct, q.correct + q.wrong)) + '</td></tr>';
+        }).join('');
+        const strip = report.questions.map(q => '<span class="ac-cohort-chip' + (q.wrong ? ' has-wrongs' : '') + '"><b>' + q.no +
+            '번</b><small>' + (q.correct + q.wrong ? q.correct + ' / ' + (q.correct + q.wrong) : '—') + '</small></span>').join('');
+        return '<article class="ac-paper ac-group-paper">' +
+            paperHeader(type + ' 시험 결과', group.title, caption, '교사용') +
+            '<div class="ac-group-facts"><div><span>확인된 제출 학생</span><b>' + report.students + '명</b></div>' +
+            '<div><span>전체 정오 확인</span><b>' + report.completeCount + '명</b></div>' +
+            '<div><span>전체 정오 확인 학생의 평균 정답률</span><b>' + pct(report.average) + '</b></div></div>' +
+            (partial ? '<p class="ac-state">확인된 반의 결과입니다. 전체 반이 포함되지 않았습니다.</p>' : '') +
+            (report.duplicateCount ? '<p class="ac-state">복수 응시가 있는 학생 ' + report.duplicateCount + '명은 합계에서 제외했습니다.</p>' : '') +
+            (strip ? '<section>' + rowTitle('문항별 정답 인원', '정답 / 확인 인원 · 주황색은 오답이 있었던 문항') +
+                '<div class="ac-chip-grid">' + strip + '</div></section>' : '') +
+            '<section>' + rowTitle('함께 살펴볼 문항', '문항마다 확인된 학생 수가 다를 수 있습니다') +
+            (rows ? '<table><thead><tr><th scope="col">문항</th><th scope="col">유형</th><th scope="col">정답 / 확인</th><th scope="col">정답률</th></tr></thead><tbody>' + rows + '</tbody></table>'
+                : '<p class="ac-muted">확인된 오답이 없습니다.</p>') + '</section>' +
+            (type === '학년별' ? '<section>' + rowTitle('포함된 반') + '<p>' + esc(packs.map(pack => pack.assignment.className).join(' · ')) + '</p></section>' : '') +
+            '<footer>열람 권한 내 배정의 OMR 결과입니다. 학교 전체 성적 분포와 분모가 다릅니다.</footer></article>';
+    }
+
+    root.ArchiveCounselView = { esc, marks, attemptPage, sourcePaper, examPage, groupPaper };
+})(globalThis);

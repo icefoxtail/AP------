@@ -33,3 +33,12 @@
 - 2026-12-02 정적 수학·SVG XML·PNG 렌더·3종 시각 비교: 9/9 확인. **R2/Pages 실제 학생 배포 및 Chromium 학생 화면: NOT_VERIFIED**, 원격 CI: `CI_DEFERRED`(기존 PR 수행 당시).
 - 엔진 작업자는 기능 종류 3개로 묶어 예제 plan·테스트·골든 게이트를 추가한다. 엔진 그림의 P/S 수학 패리티와 모바일·인쇄 품질이 수동 그림 이상임을 확인한 다음 실제 학생 참조를 교체한다.
 - 교체 완료 시 해당 행의 상태를 `ENGINE_REPLACED`로 바꾸고 엔진 capability, 교체 PR·병합 SHA 및 자산 Readback을 함께 적는다. 그 전에는 SVG 파일과 JS 연결을 보존한다.
+
+## 2026 복성고 고1 2학기 기말 기출
+
+| 문항 | 축 | 대기 중인 엔진 기능 | 학생 그림 | 상태 |
+| --- | --- | --- | --- | --- |
+| 11 | P | 카드 앞면 네 장을 같은 크기와 간격으로 놓는 `CARD_ROW_ILLUSTRATION` | [q11.svg](../../archive/assets/images/26_복성고_2학기_기말_고1_기출/q11.svg) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+
+- [문항 JS](../../archive/exams/original/high/h1/2final/26_복성고_2학기_기말_고1_기출.js)와 [대기 plan](../../archive/tools/geometry-equation/production/plans/26_복성고_2학기_기말_고1_기출/q11-problem.pending.json). SVG 마커는 `20261203-bokseong-h1-q11-P`다.
+- 기존 카드 PNG와 320px 폭 Chromium PNG를 대조했다. 카드 네 장의 순서·외곽선·글자 대비를 확인했다. 같은 시험지의 공식 1번 문제 대응도와 흰 바탕·어두운 전경·균등 배치를 대조했다.
