@@ -1,6 +1,7 @@
 // Chrome-using (composes the figures): run with --test-concurrency=1.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
 import {renderPlan} from '../production/render-plan.mjs';
@@ -316,4 +317,37 @@ test('mapping preserves negative imaginary element as a mathematical label',()=>
   assert.equal(label.kind,'MATH'); assert.equal(label.tex,'-i');
   refuse({...diagram,columns:[{id:'X',elements:['-i','−i']},diagram.columns[1]]},'MAPPING_COLUMNS_INVALID');
   refuse({...diagram,columns:[{id:'X',elements:['-x']},diagram.columns[1]]},'MAPPING_ELEMENT_TEXT_UNSUPPORTED');
+});
+
+
+test('observer independently accepts both minus signs on imaginary unit and rejects other signed symbols',()=>{
+  const py=`import sys
+sys.path.insert(0,sys.argv[1])
+from set_diagram_observer import mapping_shown
+assert mapping_shown('-i') == '-i'
+assert mapping_shown('−i') == '-i'
+assert mapping_shown('-1/2') == '-1/2'
+for text in ('-x', '--i', '−−i'):
+    try: mapping_shown(text)
+    except ValueError as e: assert str(e) == 'SD_ELEMENT_TEXT_PLAN'
+    else: raise AssertionError(text)
+`;
+  const result=spawnSync(process.env.GEOMETRY_PYTHON||'python',['-X','utf8','-c',py,fileURLToPath(new URL('../production/',import.meta.url))],{encoding:'utf8',windowsHide:true});
+  assert.equal(result.status,0,result.stderr||result.error?.message);
+});
+
+test('negative imaginary mapping is independently observed in the composed SVG',{timeout:300000},async()=>{
+  const diagram={kind:'MAPPING',columns:[{id:'X',elements:['i','-i']},{id:'Y',elements:['i','−i']}],arrows:[{from:{column:0,element:0},to:{column:1,element:1}},{from:{column:0,element:1},to:{column:1,element:0}}]};
+  const browser=await launchBrowser();
+  try{
+    const composed=await composeSetDiagramFigure({plan:plan(diagram),model:solveDiagram(diagram),identity:assetIdentity('mapping-imaginary|1','SOLUTION_VISUAL','decisive-relation'),typographyPolicy:policy,browser});
+    assert.equal(composed.status,'COMPOSED',JSON.stringify(composed.detail));
+    assert.equal(composed.staticAudit.status,'PASS');assert.equal(composed.renderedLayout.status,'PASS');
+    const audited=(await pythonWorker({diagram,svg:composed.svg},{script:observer})).result;
+    assert.equal(audited.status,'PASS',JSON.stringify(audited.errors));
+    const altered=composed.svg.replace('data-tex="-i"','data-tex="i"');
+    assert.notEqual(altered,composed.svg);
+    const wrong=(await pythonWorker({diagram,svg:altered},{script:observer})).result;
+    assert.ok(wrong.errors.some(e=>e.startsWith('SD_ELEMENT_TEXT:')),JSON.stringify(wrong.errors));
+  }finally{await browser.close();}
 });
