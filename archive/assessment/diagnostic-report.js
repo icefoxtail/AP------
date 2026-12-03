@@ -11,7 +11,7 @@
   const Data = window.DiagnosticReportData;
   const View = window.DiagnosticReportView;
   const esc = View.esc;
-  const A4_FIT_PX = 1112; // 296mm(약 1118px)에서 여유 6px
+  const A4_FIT_PX = Math.floor((297 - 24) * 96 / 25.4) - 6; // 인쇄 상하 여백 각 12mm, 반올림 여유 6px
   const MAX_UIDS = 100;
   // 결과지 머리에 찍는 학원명. 입력·설정 없이 이 상수 한 곳에서만 정한다(2026-11-20 사용자 확정).
   const ORG_NAME = "AP 수학학원";
@@ -127,14 +127,14 @@
     $("orgLine2").textContent = [name, state.grade ? `${state.grade} 과정 종합 진단` : "종합 진단"].filter(Boolean).join(" · ");
   }
 
-  // ---- 쪽 맞춤: A4 폭(794px)으로 따로 재서, 한 쪽에 들어가는 가장 여유 있는 단계를 고른다 ----
+  // ---- 쪽 맞춤: 인쇄 본문 폭(182mm)으로 따로 재서 가장 여유 있는 단계를 고른다 ----
   // 단계 0~5(5가 가장 촘촘). 5단계로도 넘치면 마지막 수단으로 본문 전체를 비율(--shrink)로 줄여 쪽 아래 푸터가 잘리지 않게 한다.
   const MAX_LEVEL = 5;
   const MIN_SHRINK = 0.55; // 이보다 작으면 글자를 읽기 어려워 더 줄이지 않고 화면 경고만 남긴다
   function measureHeight(sheet, level, shrink) {
     const host = document.createElement("div");
-    host.className = "sheetbox";
-    host.style.cssText = "position:absolute;left:-10000px;top:0;width:794px;visibility:hidden;pointer-events:none;margin:0";
+    host.className = "sheetbox fit-measure";
+    host.style.cssText = "position:absolute;left:-10000px;top:0;visibility:hidden;pointer-events:none;margin:0";
     const clone = sheet.cloneNode(true);
     clone.removeAttribute("id");
     clone.setAttribute("data-fit", String(level));

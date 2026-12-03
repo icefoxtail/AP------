@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-5",
+          "3"
+        ],
+        "denominator": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-7",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "y=3-8/(x+1)"
+      },
+      {
+        "id": "g",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-6",
+          "-1"
+        ],
+        "denominator": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-7",
+          "8"
+        ],
+        "color": "WARM",
+        "label": "y=-1-8/(x-2)"
+      }
+    ],
+    "viewport": [
+      -7,
+      8,
+      -8,
+      9
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "C",
+          "x": "-1",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "2",
+          "y": "-1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "평행이동 전후의 유리함수와 점근선 교점",
+  "accessibilityDescription": "평행이동 전후의 유리함수와 점근선 교점",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "y=3-8/(x+1)",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "y=-1-8/(x-2)",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "완성된 해설의 함수식과 정의역에 대응하는 곡선·기준선을 보여 준다."
+  ]
+}

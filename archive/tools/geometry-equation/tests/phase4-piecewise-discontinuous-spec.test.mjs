@@ -61,3 +61,14 @@ test('spec: a step block expands to half-open constant pieces',async()=>{
   assert.deepEqual(spec.objects.filter(object=>object.kind==='FUNCTION_GRAPH').map(object=>[object.expression,object.domain]),[['1',[0,1]],['2',[1,2]],['1',[2,3]]]);
   assert.deepEqual(spec.displayFacts.discontinuousEndpointFeatures.markers.map(marker=>marker.state),['CLOSED','OPEN','CLOSED','CLOSED','OPEN','CLOSED']);
 });
+
+test('shared second quadratic retains its exact extremum in the figure spec',async()=>{
+  const source={family:'piecewise-discontinuous',functionName:'f',xWindow:[-1,3],pieces:[{coefficients:['-2'],domain:[-1,3]}],requiredPoints:[],axisTickValues:{x:[],y:[]},sharedCurve:{id:'g',style:'DASHED',pieces:[{coefficients:['1','-1','1'],domain:[-1,2]}],requiredPoints:[{id:'V',x:'1/2',y:'3/4'}]}};
+  const {plan,model}=await framed(source);
+  const spec=specFor(plan,model,'shared-extremum');
+  assert.deepEqual(spec.objects.find(row=>row.id==='g-required-point-1').at,[.5,.75]);
+  assert.deepEqual(spec.objects.find(row=>row.id==='g-required-point-1-coordinates').exact,['1/2','3/4']);
+  assert.ok(spec.objects.find(row=>row.id==='g-piece-1').criticalX.includes(.5));
+  const prepared=(await pythonWorker({action:'prepare',spec})).result;
+  assert.ok(prepared.prepared.primitives.some(row=>row.id==='g-required-point-1'));
+});

@@ -3241,6 +3241,16 @@ body[data-archive-view="compose"] .compose-step-number {
   font-size: 13px;
   overflow-wrap: anywhere;
 }
+.exam-row-analysis {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  min-height: 32px;
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+.exam-row-analysis:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
 .exam-row-actions {
   grid-area: actions;
   display: flex;

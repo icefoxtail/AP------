@@ -1,0 +1,69 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원뿔 아래쪽 단면"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 5,
+            "height": 8
+          }
+        ],
+        "section": {
+          "kind": "LEVEL",
+          "at": "1/4"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "원뿔 위쪽 단면"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 5,
+            "height": 8
+          }
+        ],
+        "section": {
+          "kind": "LEVEL",
+          "at": "3/4"
+        }
+      }
+    }
+  ],
+  "caption": "같은 원뿔에서도 자르는 높이에 따라 원 단면 크기가 달라지는 대표 예",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "동일한 원뿔을 두 높이에서 자름",
+      "mappedTo": [
+        "panels[0].plan.solids",
+        "panels[1].plan.solids"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "단면 높이 1/4와 3/4는 설명용 대표값",
+      "mappedTo": [
+        "panels[0].plan.section",
+        "panels[1].plan.section"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "회전축에 수직인 원 단면이 항상 합동은 아님"
+  ],
+  "sourceQuote": "① 구의 중심에서 자르는 평면이 멀어지면 단면인 원의 크기가 작아져요",
+  "accessibilityDescription": "같은 원뿔에서도 자르는 높이에 따라 원 단면 크기가 달라지는 대표 예"
+}
