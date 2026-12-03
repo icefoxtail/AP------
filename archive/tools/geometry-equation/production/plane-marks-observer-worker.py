@@ -473,9 +473,21 @@ def audit_arc_open_ends(row,root,elements,peer_point,forward,errors):
             except (TypeError,ValueError):overlaps=False
             if overlaps:errors.append('ARC_OPEN_END_SHARED_MARKER:'+str(pid))
 
-def audit_point_rings(marks,root,peer_point,forward,errors):
+def audit_point_rings(marks,root,peer_point,forward,errors,viewport=None):
     group=marks.get('pointRings') or {}; expected=group.get('points') or []
     rings=[n for n in root.iter() if n.get('data-role')=='point-ring']
+    bounds=None
+    if expected or rings:
+        try:
+            values=[float(x) for x in (root.get('viewBox') or '').replace(',',' ').split()]
+            width,height=float(viewport['width']),float(viewport['height'])
+            good=(len(values)==4 and all(math.isfinite(x) for x in values+[width,height]) and width>0 and height>0
+                  and all(abs(a-b)<=1e-6 for a,b in zip(values,[0,0,width,height]))
+                  and abs(float(root.get('width'))-width)<=1e-6 and abs(float(root.get('height'))-height)<=1e-6
+                  and root.get('preserveAspectRatio')=='xMidYMid meet')
+            if good:bounds=(width,height)
+        except (TypeError,ValueError,KeyError):good=False
+        if not good:errors.append('POINT_RING_VIEWPORT_INVALID')
     for pid in expected:
         point_nodes=[n for n in root.iter() if n.get('id')==pid and n.get('data-role')=='point']
         found=[n for n in rings if n.get('data-owner')==pid]; at=forward(peer_point(pid))
@@ -485,6 +497,7 @@ def audit_point_rings(marks,root,peer_point,forward,errors):
             dot=point_nodes[0];cx,cy,r,sw=[float(n.get(k) or 0) for k in ('cx','cy','r','stroke-width')]
             dx,dy,dr=[float(dot.get(k) or 0) for k in ('cx','cy','r')]
             good=(len(point_nodes)==1 and tag(n)=='circle' and all(math.isfinite(v) for v in (cx,cy,r,sw,dx,dy,dr))
+                  and bounds is not None and min(cx,cy,bounds[0]-cx,bounds[1]-cy)>=r+sw/2
                   and math.dist((cx,cy),at)<=0.5 and math.dist((dx,dy),at)<=0.5 and abs(r-7)<=0.1 and abs(sw-2)<=0.1
                   and dr>=3.2 and dot.get('data-state')!='OPEN' and (dot.get('fill') or '').lower() in ('#111','#000','#000000','black')
                   and (n.get('fill') or '').lower()=='none' and (n.get('stroke') or '').lower() in ('#111','#000','#000000','black')
@@ -523,7 +536,7 @@ def audit(p):
         n=elements.get(sid)
         if n is None or tag(n)!='line':errors.append('SEGMENT_MISSING:'+sid);return None
         return line_model(n)
-    audit_point_rings(marks,root,peer_point,forward,errors)
+    audit_point_rings(marks,root,peer_point,forward,errors,p.get('ringViewport'))
     by_mark={}
     for n in root.iter():
         if n.get('data-mark'):by_mark.setdefault((n.get('data-mark'),n.get('data-mark-id')),[]).append(n)

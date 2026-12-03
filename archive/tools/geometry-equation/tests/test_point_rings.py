@@ -18,7 +18,7 @@ def plan(rings=True):
 def observer(root,frame):
  errors=[];peer={'O':(0,0),'P10':(1,0),'P20':(2,0)}
  forward=lambda p:(frame['originX']+p[0]*frame['sx'],frame['originY']-p[1]*frame['sy'])
- obs.audit_point_rings({'pointRings':{'points':list(peer),'meaning':'반드시 포함'}},root,lambda p:peer[p],forward,errors)
+ obs.audit_point_rings({'pointRings':{'points':list(peer),'meaning':'반드시 포함'}},root,lambda p:peer[p],forward,errors,{'width':520,'height':480})
  return errors
 
 class RingTests(unittest.TestCase):
@@ -35,6 +35,10 @@ class RingTests(unittest.TestCase):
   root=ET.fromstring(self.out['svg']);n=next(n for n in root.iter() if n.get('data-role')=='point-ring' and n.get('data-owner')=='O');parents={c:p for p in root.iter() for c in p};parents[n].append(ET.fromstring(ET.tostring(n)));self.assertTrue(observer(root,self.frame))
   root=ET.fromstring(self.out['svg']);n=next(n for n in root.iter() if n.get('data-role')=='point-ring' and n.get('data-owner')=='O');parents={c:p for p in root.iter() for c in p};parents[n].set('opacity','0');self.assertTrue(observer(root,self.frame))
   root=ET.fromstring(self.out['svg']);n=next(n for n in root.iter() if n.get('data-role')=='point' and n.get('id')=='O');n.set('fill','#fff');self.assertTrue(observer(root,self.frame))
+ def test_viewport_tamper(self):
+  for attr,value in [('viewBox','1000 1000 520 480'),('width','1000'),('preserveAspectRatio','none')]:
+   root=ET.fromstring(self.out['svg']);root.set(attr,value);self.assertIn('POINT_RING_VIEWPORT_INVALID',observer(root,self.frame))
+  root=ET.fromstring(self.out['svg']);n=next(n for n in root.iter() if n.get('data-role')=='point-ring' and n.get('data-owner')=='O');n.set('cx','1');self.assertTrue(observer(root,self.frame))
  def test_neighbor_refused(self):
   p=plan();p['objects'][1]['at']=[0.0001,0];
   with self.assertRaisesRegex(ValueError,'POINT_RING_NEIGHBOR_TOO_CLOSE'):build(p)
