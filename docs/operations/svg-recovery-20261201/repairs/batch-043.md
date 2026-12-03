@@ -128,3 +128,7 @@ Continue from the latest remote ledger. This receipt does not modify batch-043.m
 독립 화면 검수 APPROVE, merge `2fb5307366c3c53a3e084a9bee18696915c40769`. 배포 결과 별도 확인.
 
 - `24_신흥중_2학기_중간_중2_유사-q11-solution`: plan SHA-256 `ce7596bcfb86314cf7049ce4d7dc4904ac8807c702a6530ac260f5fe680c4443`; SVG SHA-256 `2fba89c67d43ecf4e6183b99ec8a554cbf88caa444eb38b9cb4734011cde561a`.
+
+## 금당중 q5 문제 대체 설명 정리
+
+- `24_금당중_2학기_중간_중2_유사-q5-problem`: 기존 도형과 주어진 치수는 그대로, 대체 설명의 답 비표시 메타 문구를 실제 주어진 조건 서술로 교체. plan SHA-256 `f7c3f17f758f0a61b33d7b2a4128300e71428643066b1bc770997e8221a18bb7`, 300bc 공식 shallow/full PASS. `CLEAR_SOLUTION_CLUE` 영향 그림만 재렌더·문제 역할 preflight·학생 화면 확인 전 보류.
