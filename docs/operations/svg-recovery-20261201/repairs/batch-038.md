@@ -140,3 +140,9 @@
 독립 화면 검수 APPROVE, merge `d246e02bd857f2414cdf4be541fb043e2faaf118`. 배포 결과 별도 확인.
 
 - `비상_기하_이차곡선_익힘책_고2-q2-solution`: plan SHA-256 `458b082eb21724092227e60809d05eefd311d1a394f8c4f639aa6b5647ccc645`; SVG SHA-256 `0f94cd321bbdc4fb5bb18aac1fc52424b1123559dbff0a443fed03f8cb2b51c7`.
+
+## 운영 병합 #4309
+
+독립 화면 검수 APPROVE, merge `f5ce180af0e62007b4be4023564cc125d8fcab7c`. 배포 결과 별도 확인.
+
+- `비상_대수_지수함수와로그함수_중단원학습점검_고2-q5-solution`: plan SHA-256 `11008fc61adefb586d238b47f360d9ec01be549ded9c51d33a49e3efbfab7791`; SVG SHA-256 `3ed33285c18c1ec22ef40b3650e43a0a72e4672e4dab3186a0c36bfc761a540a`.

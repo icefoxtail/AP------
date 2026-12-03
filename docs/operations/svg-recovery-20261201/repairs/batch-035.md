@@ -134,3 +134,9 @@ The latest peer-j-b035 rerender report still has 11 render failures and 6 visual
 
 - `17_대구오성중_1학기_기말_중3_유사-q9-solution`: plan SHA-256 `6cdca8e1d25b8d2a4fa999cbfbc77739f47569b0006281561b0411a50de2c26b`; SVG SHA-256 `4db9a92041618a9b6533356c63fc221869db37282951b267434a344bf0306fd2`.
 - `17_연향중_1학기_기말_중3_유사-q25-solution`: plan SHA-256 `ea9b31caccdde620e9e1283fdc234a177aab43a5ebcc8156b9635a8ca2f4d076`; SVG SHA-256 `2295163360cd961467275b69cb45a9e533ff84f1563a4f6851d7bb75d92438a2`.
+
+## 운영 병합 #4309
+
+독립 화면 검수 APPROVE, merge `f5ce180af0e62007b4be4023564cc125d8fcab7c`. 배포 결과 별도 확인.
+
+- `17_대구동도중_1학기_기말_중3_유사-q21-solution`: plan SHA-256 `5d46ac2a5f9a37a2792861501cb0436c45fe8f2968867f713617209da68a0b56`; SVG SHA-256 `95ba3c3b7367b9f05fc4edb7613a61e219194fd8b574a0e0b5ee883654edd7d4`.

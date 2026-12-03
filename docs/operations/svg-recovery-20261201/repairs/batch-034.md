@@ -159,3 +159,9 @@
 967 공식 shallow/full PASS, 실제 재렌더·점 이름 소유 검수 대기.
 
 - `17_경북창포중_1학기_기말_중3_유사-q6-solution` plan SHA-256 `308c78123e23a4aeb669adefc6ee32d756d47f9d81b172a801332bd566170707`.
+
+## 운영 병합 #4309
+
+독립 화면 검수 APPROVE, merge `f5ce180af0e62007b4be4023564cc125d8fcab7c`. 배포 결과 별도 확인.
+
+- `17_경북대도중_1학기_기말_중3_유사-q11-solution`: plan SHA-256 `cb4eb90e4ea9dd908aa8aef634df421c00689dd50efa16de505bbf1fff453312`; SVG SHA-256 `d8152b8fd15fb9a58264dba47e820666544c72d3ae1de6fa8dba5a5fb6b8fdaf`.

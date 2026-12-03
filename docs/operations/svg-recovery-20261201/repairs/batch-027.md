@@ -125,3 +125,9 @@
 - `21_왕의중_2학기_기말_중3_유사-q2-problem`: 최신 plan SHA-256 `8ade1b2f3c972cc3b3cd7c09888eec8c0fad96c5a232c4d4ad715eb6b563fffe`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
 
 - 동산 q9의 원문에 없는 임의 반지름 8cm를 r로 교정; 연향 q20은 원문 반원을 A–B–C–D 세 호로 보존.
+
+## 운영 병합 #4309
+
+독립 화면 검수 APPROVE, merge `f5ce180af0e62007b4be4023564cc125d8fcab7c`. 배포 결과 별도 확인.
+
+- `21_팔마중_2학기_기말_중3_유사-q6-solution`: plan SHA-256 `2bf7e60f4796227b597b59c08e72fe7e2b2a58ea85df71af8b4d5de3c4dd230f`; SVG SHA-256 `853924b0691bc27320fe4514ff8fe0b183eb592978567bab2c2272feb8f8f014`.
