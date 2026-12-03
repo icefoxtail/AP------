@@ -1,9 +1,89 @@
 {
-  "capability":"multi-curve-figure-v1",
-  "graphPlan":{"family":"multi-curve","viewport":[-1,5,-6,25],"curves":[{"id":"f","kind":"Y_OF_X","coefficients":["0","0","3"],"domain":["-1","3"],"color":"BLUE","label":"y=3x^2"},{"id":"g","kind":"Y_OF_X","coefficients":["7","-12","3"],"domain":["0","5"],"color":"WARM","label":"y=3x^2-12x+7"}],"axisTickValues":{"x":["2"],"y":["-5"]},"overlays":{"points":[{"id":"O","x":"0","y":"0"},{"id":"V","x":"2","y":"-5"}]}},
-  "caption":"꼭짓점 (0,0)이 (2,-5)로 이동해 x방향 2, y방향 -5만큼 평행이동한다.",
-  "accessibilityDescription":"동일한 폭의 두 포물선이 서로 다른 꼭짓점을 가지며, 이동 후 꼭짓점은 (2,-5)이다.",
-  "sourceQuote":"평행이동한 것인지 구하여라.",
-  "sourceConditions":[{"id":"origin","condition":"기준 y=3x²","mappedTo":["graphPlan.curves[0]"]},{"id":"target","condition":"이동한 그래프 y=3x²-12x+7","mappedTo":["graphPlan.curves[1]","graphPlan.overlays.points[1]"]}],
-  "newVisualInformation":["같은 모양의 두 포물선을 비교하여 꼭짓점의 이동량을 확인한다."]
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -6,
+      25
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "y=3x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "-12",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "-5"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-5"
+        }
+      ]
+    }
+  },
+  "caption": "y=3x²를 오른쪽으로 2, 아래로 5만큼 옮기면 y=3(x-2)²-5가 된다. 두 그래프의 꼭짓점은 (0,0), (2,-5)이다.",
+  "accessibilityDescription": "같은 폭으로 위로 열린 두 포물선 y=3x²와 y=3(x-2)²-5의 꼭짓점은 각각 (0,0), (2,-5)이다.",
+  "sourceQuote": "평행이동한 것인지 구하여라.",
+  "sourceConditions": [
+    {
+      "id": "origin",
+      "condition": "기준 y=3x²",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "target",
+      "condition": "이동한 그래프 y=3x²-12x+7",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 모양의 두 포물선을 비교하여 꼭짓점의 이동량을 확인한다."
+  ]
 }
