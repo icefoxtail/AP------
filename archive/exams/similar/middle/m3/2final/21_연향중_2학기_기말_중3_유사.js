@@ -357,7 +357,13 @@ window.questionBank = [
     "image": "assets/images/21_연향중_2학기_기말_중3_유사/q7-problem.svg",
     "imageAlt": "지면 삼각형 BCD에 각 B 60도와 각 D 45도, 탑의 단면 ABC에 각 B 30도와 직각 C를 나눠 보여 준다.",
     "imageCaption": "지면 삼각형 BCD와 탑의 수직 단면 ABC에 주어진 길이와 각을 나누어 나타냈다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "지면 삼각형 BCD에 각 B 60도와 각 D 45도, 탑의 단면 ABC에 각 B 30도와 직각 C를 나눠 보여 준다.",
+    "solutionImageCaption": "해설 그림: 지면 수선 CE로 BC를 구한 뒤 직각삼각형 ABC에서 높이 AC를 구한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -1009,7 +1015,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075-S2P-B4CD",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "중심각 ∠AOB=80°, ∠COD=10°를 표시해 호 AB:CD=8:1, 호 AB=32cm를 설명한다.",
+    "solutionImageCaption": "해설 그림: 중심각 ∠AOB=80°, ∠COD=10°를 표시해 호 AB:CD=8:1, 호 AB=32cm를 설명한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

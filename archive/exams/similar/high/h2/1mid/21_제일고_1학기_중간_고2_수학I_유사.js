@@ -915,7 +915,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-038",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_제일고_1학기_중간_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "서로 역함수인 감소 지수곡선 f와 로그곡선 g, 증가 로그곡선 h 및 대칭축 y=x가 함께 표시된 비교 그림이다.",
+    "solutionImageCaption": "f와 g는 서로 역함수이므로 점선 y=x에 대칭이고 그들의 교점 A는 y=x 위에 있다. g와 h, f와 h의 교점 B,C를 함께 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_제일고_1학기_중간_고2_수학I_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

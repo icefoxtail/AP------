@@ -466,7 +466,13 @@ window.questionBank = [
     "originalSourceGitBlob": "3e6da5246093b39b3641701cb55bfbb414f12c98",
     "sourceAssetGitBlobs": [
       "677c8d918741cb75d1e24633e798174e9e893532"
-    ]
+    ],
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_수학/q6-solution.svg",
+    "solutionImageAlt": "cos50°, sin50°, tan50°에 대응하는 세 길이 0.64, 0.77, 1.19를 구분한다.",
+    "solutionImageCaption": "cos50°, sin50°, tan50°에 대응하는 세 길이 0.64, 0.77, 1.19를 구분한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_2학기_중간_중3_수학/q06-solution.plan.json"
   },
   {
     "id": 7,
