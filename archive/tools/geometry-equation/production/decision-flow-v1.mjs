@@ -47,6 +47,7 @@ export async function composeDecisionFlowFigure({plan,model,identity,typographyP
     const description=readAccessibilityDescription(plan)??'조건에 따라 예와 아니오로 나누어 결과에 이르는 순서도이다.';
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="visual-title visual-desc" data-decision-flowchart="${FIGURE_CAPABILITY}" data-publication-profile="fragment-publication-spike-v1" data-safe-margin="10" style="max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round"><title id="visual-title">조건 분기 순서도</title><desc id="visual-desc">${esc(description)}</desc>${body}</svg>`;
     lineage.svgSha256=bytesSha(Buffer.from(svg,'utf8'));
+    if(process.env.APMS_DRAFT_DIR)(await import('node:fs')).writeFileSync(process.env.APMS_DRAFT_DIR+'/'+(process.env.APMS_DRAFT_TAG||'draft')+'-decision-flow.svg',svg);
     let response;try{response=await pythonWorker({flow:plan.flow,svg,description},{script:OBSERVER});}catch(e){throw new Stop('WORKER_ERROR',{stage:'flowAudit',code:String(e?.message??e)});}
     if(response?.status!=='OK')throw new Stop('WORKER_ERROR',{stage:'flowAudit',code:response?.result?.code??null});
     const audit=response.result;lineage.staticAuditSha256=objectSha(audit);state.staticAudit={status:audit.status,errors:audit.errors};
