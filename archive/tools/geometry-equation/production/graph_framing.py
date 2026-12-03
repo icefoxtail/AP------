@@ -3142,7 +3142,7 @@ def piecewise_discontinuous_crossings(pieces,level,jump_values):
         if pp_same(y_value,level) and not any(pp_same(x_value,other) for other in found):found.append(x_value)
     return sorted(found,key=lambda value:float(value))
 
-PIECEWISE_SHARED_CURVE_FIELDS={'id','name','style','pieces','step','jumpValues','limitArrows','nameLabel','color'}
+PIECEWISE_SHARED_CURVE_FIELDS={'id','name','style','pieces','step','jumpValues','limitArrows','nameLabel','color','requiredPoints','exactCoordinates'}
 PIECEWISE_NAME_LABEL_FIELDS={'text','placement','anchorX'}
 PIECEWISE_SHARED_STYLES=('DASHED','ACCENT')
 PIECEWISE_SHARED_MIN_DOT_GAP_PX=4.0
@@ -3204,7 +3204,7 @@ def fit_piecewise_discontinuous_shared(plan):
     if plan.get('functionName')==shared['id']:raise ValueError('PAIR_SHARED_CURVE_INVALID')
     own={key:value for key,value in plan.items() if key not in ('sharedCurve','sharedFeatures','overlays','overlayAnchors')}
     name_label=_pd_name_label(plan,shared)
-    second={'family':plan['family'],'requiredPoints':[],'axisTickValues':{'x':[],'y':[]},'functionName':shared['id'],**{key:value for key,value in shared.items() if key in ('pieces','step','jumpValues','limitArrows')}}
+    second={'family':plan['family'],'requiredPoints':[],'axisTickValues':{'x':[],'y':[]},'functionName':shared['id'],**{key:value for key,value in shared.items() if key in ('pieces','step','jumpValues','limitArrows','requiredPoints','exactCoordinates')}}
     for key in ('xWindow','plotHeightLimit','axisTitles'):
         if key in plan:second[key]=plan[key]
     first_probe=fit_piecewise_discontinuous(own,probe=True);second_probe=fit_piecewise_discontinuous(second,probe=True)

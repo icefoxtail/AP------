@@ -237,6 +237,18 @@ class SharedAxes(unittest.TestCase):
         moved=re.sub(r'(<circle id="discontinuous-g-endpoint-1"[^>]*?cx=")([0-9.]+)',lambda m:m.group(1)+str(float(m.group(2))+12),svg)
         self.assertNotEqual(moved,svg);self.assertEqual(audit(g,moved,transform)['status'],'FAIL')
         missing=re.sub(r'<polyline id="curve-g-piece-2"[^>]*/>','',svg);self.assertEqual(audit(g,missing,transform)['status'],'FAIL')
+    def test_second_curve_extremum_is_required_and_independently_checked(self):
+        p=copy.deepcopy(SHARED_PLAN)
+        p['sharedCurve']={'id':'g','style':'DASHED','pieces':[{'coefficients':['1','-1','1'],'domain':['-1','2']}], 'requiredPoints':[{'id':'V','x':'1/2','y':'3/4'}]}
+        g,svg,transform=self.build(p)
+        self.assertEqual(g['sharedCurve']['exactCoordinates']['V'],['1/2','3/4'])
+        self.assertEqual(audit(g,svg,transform)['status'],'PASS')
+        missing=re.sub(r'<circle id="g-required-point-1"[^>]*/>','',svg)
+        self.assertIn('PIECEWISE_DISCONTINUOUS_KEY_POINT_DOT_MISSING:V',audit(g,missing,transform)['errors'])
+        no_point=copy.deepcopy(p);no_point['sharedCurve']['requiredPoints']=[]
+        self.assertTrue(refused(no_point).startswith('PIECEWISE_DISCONTINUOUS_EXTREMUM_NOT_IN_REQUIRED_POINTS'))
+        wrong=copy.deepcopy(p);wrong['sharedCurve']['requiredPoints'][0]['y']='1'
+        self.assertEqual(refused(wrong),'PIECEWISE_DISCONTINUOUS_REQUIRED_POINT_NOT_ON_CURVE:V')
     def test_reference_lines_are_not_supported_with_shared(self):
         p=copy.deepcopy(SHARED_PLAN);p['referenceLines']=[{'id':'k','y':'1','intersectionX':['0']}];self.assertEqual(refused(p),'PAIR_SHARED_REFERENCE_LINES_UNSUPPORTED')
 

@@ -1517,7 +1517,17 @@ function piecewiseDiscontinuousSpec(plan,id){
   if(sharedCurve!==undefined){
     const second=sharedCurve.piecewiseDiscontinuousFeatures;
     if(!second||second.schemaVersion!=='PIECEWISE_DISCONTINUOUS_FEATURES_v1'||!['DASHED','ACCENT'].includes(sharedCurve.style))throw Error('PIECEWISE_DISCONTINUOUS_FEATURE_INVENTORY_REQUIRED');
-    second.pieces.forEach((piece,i)=>objects.push({id:'g-piece-'+(i+1),kind:'FUNCTION_GRAPH',expression:piece.kind==='ARC'?arcExpression(piece):polyText(piece.coefficients),domain:piece.drawInterval,criticalX:[],branch:'G_PIECE_'+(i+1),curveStyle:sharedCurve.style,...(sharedCurve.color?{color:sharedCurve.color}:{})}));
+    second.pieces.forEach((piece,i)=>objects.push({id:'g-piece-'+(i+1),kind:'FUNCTION_GRAPH',expression:piece.kind==='ARC'?arcExpression(piece):polyText(piece.coefficients),domain:piece.drawInterval,criticalX:(sharedCurve.requiredPoints??[]).map(point=>point.x).filter(x=>piece.drawInterval[0]<=x&&x<=piece.drawInterval[1]),branch:'G_PIECE_'+(i+1),curveStyle:sharedCurve.style,...(sharedCurve.color?{color:sharedCurve.color}:{})}));
+    const gExact=sharedCurve.exactCoordinates??{};
+    if(!gExact||typeof gExact!=='object'||Array.isArray(gExact)||Object.keys(gExact).some(id=>!(sharedCurve.requiredPoints??[]).some(point=>point?.id===id)))throw Error('EXACT_COORDINATES_INVALID');
+    for(const [index,point] of (sharedCurve.requiredPoints??[]).entries()){
+      if(!point||typeof point.id!=='string'||!point.id||!Number.isFinite(point.x)||!Number.isFinite(point.y))throw Error('POLYNOMIAL_REQUIRED_POINT_INVALID');
+      const exact=gExact[point.id]??(integerKey(point)?[String(point.x),String(point.y)]:null);
+      if(exact&&(!Array.isArray(exact)||exact.length!==2||[point.x,point.y].some((value,k)=>Math.abs(exactValue(exact[k])-value)>1e-9*Math.max(1,Math.abs(value)))))throw Error('EXACT_COORDINATES_MISMATCH:'+point.id);
+      const markerId='g-required-point-'+(index+1);
+      objects.push({id:markerId,kind:'POINT',at:[point.x,point.y],name:null});
+      if(exact)objects.push({id:markerId+'-coordinates',kind:'COORDINATE_LABEL',target:markerId,exact});
+    }
     const gx=v[1]-spanX*.2,grow=anchorOnRows(second.pieces,gx);
     const gName=(sharedCurve.name??sharedCurve.id)+'('+axisLetter+')',nameLabel=sharedCurve.nameLabel;
     if(nameLabel?.placement==='LEADER'){
