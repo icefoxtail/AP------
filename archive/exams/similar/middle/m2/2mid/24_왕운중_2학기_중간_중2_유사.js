@@ -1173,6 +1173,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 AB=10cm, AC=6cm, BC=8cm이다. 합동인 삼각형에서 AE=AC=6cm이고 DE=DC=3cm임을 표시한다.",
+    "solutionImageCaption": "AB=10, AC=6, BC=8, BE=4와 합동으로 얻은 DC=3을 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q24-solution.plan.json"
   }
 ];
