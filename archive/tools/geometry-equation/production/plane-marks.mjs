@@ -73,7 +73,7 @@ const KEYS={planeMarks:['angles','equalLengths','parallels','expressionLabels','
   angles:['id','refs','side','arcs','ring','style','value','label','labelKind','labelPlacement','equalGroup','emphasisGroup','factRole','noLabel','straight','over','arcScale','angleDimension','color','fillColor'],
   equalLengths:['id','count','segments','pathMark','markStyle','color'],parallels:['id','count','segments','lines','color'],
   expressionLabels:['id','ownerSegment','text','factRole','labelKind','labelWeight','unit','labelAt','ownership','side'],
-  arcs:['id','circle','center','from','to','side','label','labelKind','labelWeight','unit','labelPlacement','highlight','factRole','color','dashed'],
+  arcs:['id','circle','center','from','to','side','label','labelKind','labelWeight','unit','labelPlacement','highlight','factRole','color','dashed','openEnds'],
   traces:['id','center','radius','through','spanDeg','span','labelAt','label','labelKind','labelWeight','unit','factRole'],
   facts:['kind','circle','points','center','contact','tangent']};
 const FACT_ROLES=['GIVEN','DERIVED_INTERMEDIATE','CONCLUSION'];
@@ -850,6 +850,7 @@ export function planeMarkSpec(plan,model,points,segmentIds){
   for(const row of list(marks.arcs,'arcs')){
     if(!row||typeof row!=='object'||Array.isArray(row))bad('MARK_FIELD_INVALID:arcs');
     keysOk(row,KEYS.arcs,'arcs');claim(row.id,'arcs');
+    if(row.openEnds!==undefined&&(!Array.isArray(row.openEnds)||!row.openEnds.length||new Set(row.openEnds).size!==row.openEnds.length||row.openEnds.some(end=>!['from','to'].includes(end))))bad('ARC_OPEN_ENDS_INVALID:'+row.id);
     const circle=model.circles?.[row.circle];if(!circle)bad('MARK_TARGET_UNKNOWN:'+row.circle);
     const [cx,cy,r]=circle.approximation,center=at(row.center),start=at(row.from),end=at(row.to);
     if(Math.hypot(center[0]-cx,center[1]-cy)>1e-6*Math.max(1,r))bad('ARC_CENTER_MISMATCH:'+row.id);
