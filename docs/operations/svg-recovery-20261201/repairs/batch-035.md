@@ -159,3 +159,8 @@ The latest peer-j-b035 rerender report still has 11 render failures and 6 visual
 - 대상: `archive/exams/similar/middle/m3/1final/17_경북환호여중_1학기_기말_중3_유사.js`, q23 `problem`
 - plan SHA-256: `413c265af972433172e77087af4b8b696a9f2ca7178a33fac20ab5f0b5fe6092`; SVG SHA-256: `50c23667236cb666e9fdee43e4b30325f19c00fe52d334f0fdeaf7bbd5309852`
 - PR #4315 merge: `02dd8aae8fe7255f22c0cea4ac2166c4fcc59ea4`; 문제 역할 화면 검수 및 연결 완료. CI·학생 배포 결과는 별도 확인 대상.
+
+## 2026-12-04 운영 반영 #4317
+
+- `archive/exams/similar/middle/m3/1final/17_경북환호여중_1학기_기말_중3_유사.js`, q9 `solution`: plan SHA-256 `c499b1e45c2fc0d5db3ee0c1ff4291e6bafee0490bc5e678b687ff8531a29324`; SVG SHA-256 `4ce442f278a9d94f215cbb3452884bc1b6eb68e63e3b9378f04342ccd504d79a`.
+- PR #4317 merge `6890878426b37a3e35dc03c7c59fbb62637583f0`. CI·학생 배포 결과는 별도 확인 대상.

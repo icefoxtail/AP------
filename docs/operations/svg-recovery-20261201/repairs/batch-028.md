@@ -160,3 +160,8 @@
 - plan 표식을 임의로 CE/CF로 옮기거나 JS/정답을 변경하지 않는다. 완전 원본 확보 또는 문제·정답 교정과 독립 검수 전 콘텐츠/증거 HOLD 유지.
 
 - 금당 q10 검수 대상 source SHA-256 `3bc3b18a60bc957ae81bff6673d2bf09c0a149100f310f130f03fce61313696b`, 해당 SVG SHA-256 `ce6572af215689cd3f79e626ffb360ce77b2d1b54daeced1898a8899b03ddd55`. 해당 SVG는 출고 HOLD.
+
+## 2026-12-04 운영 반영 #4317
+
+- `archive/exams/similar/middle/m3/2mid/21_금당중_2학기_중간_중3_유사.js`, q23 `solution`: plan SHA-256 `61072f25910f3bcf543b3a42335baef9ed32325fd64c108810d73adc3706595b`; SVG SHA-256 `a7e1a26d57f089ed6b8768524d1919f80091de3b6765d30263b341a3dce21fe2`.
+- PR #4317 merge `6890878426b37a3e35dc03c7c59fbb62637583f0`. CI·학생 배포 결과는 별도 확인 대상.

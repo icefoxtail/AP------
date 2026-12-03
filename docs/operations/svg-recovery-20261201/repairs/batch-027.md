@@ -138,3 +138,9 @@
 - `21_동산중_2학기_기말_중3_유사-q15-solution`: 이전 plan `26403a6a2df50e82027af2194a2177eb3222990aa64ed247d8c3da6c1935dace`; 후보 plan SHA-256 `daedc57f4451218c5215c1c2a9a9796d4070d3e4d3bc99277db71e9e2c33c26d`.
 - `21_동산중_2학기_기말_중3_유사-q3-solution`: 이전 plan `68919291d458107a0e636150fcbe1dd64a56c773c5878e344599123ada0142de`; 후보 plan SHA-256 `59952eae96b1ef48cbe497574be7b1e57f350e43a789e44d556a5768258f4a1e`.
 - `21_동산중_2학기_기말_중3_유사-q9-solution`: 이전 plan `c4a184603886e06936a0c213d908407d4a602cf1d9905858c776f60533d91ad2`; 후보 plan SHA-256 `eda05447a3b93e977ca4f995033d6e71b67deafda3a0f51bdd73b9a77ad8d859`.
+
+## 2026-12-04 운영 반영 #4317
+
+- `archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사.js`, q20 `solution`: plan SHA-256 `f43ffebb12d392e5979d6a2e7f306099f8a5b7f9394cc7ff3aeecca1d7f2d6c3`; SVG SHA-256 `b869733143a8c7a03b5f37bf6b0aae548a03a9a6ff6d2627ecf56085d32289f8`.
+- `archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사.js`, q7 `solution`: plan SHA-256 `d4d8058495c956bf2b92986c4b37b5f6a61b909778eed4ce77354bf1f1f6519d`; SVG SHA-256 `f1c67bdfe008aac34b6fa56711568ebf0d93ee9af4f1b28fcf6806e886445cf3`.
+- PR #4317 merge `6890878426b37a3e35dc03c7c59fbb62637583f0`. CI·학생 배포 결과는 별도 확인 대상.

@@ -96,3 +96,8 @@
 문제 역할 preflight 및 독립 화면 검수 확인, merge `e8c6c97419a1e7abbce9fa41aa19c5b3f327fe72`. 배포 결과 별도 확인.
 
 - `21_금당중_1학기_기말_중3_유사-q9-problem`: plan SHA-256 `540b60197780f4193f9db78375ffac28a793b9750a185e28e2fe6538fd747d7c`; SVG SHA-256 `08230deeac3c305d4b55b54391952ef080c15633dbd2f642a7911cb58aa4037d`.
+
+## 2026-12-04 운영 반영 #4317
+
+- `archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사.js`, q13 `solution`: plan SHA-256 `eb6f5269a006d9682e53687ea958b889dfe5d6d3a0ae7ca4b1912d1b58367e31`; SVG SHA-256 `cddb164e61a78ee312439dc259db0d3473014b0ed6aa608adc3362c509887c67`.
+- PR #4317 merge `6890878426b37a3e35dc03c7c59fbb62637583f0`. CI·학생 배포 결과는 별도 확인 대상.

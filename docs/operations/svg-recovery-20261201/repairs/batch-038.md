@@ -153,3 +153,8 @@
 
 - `비상_대수_삼각함수_중단원학습점검_고2-q16-solution`: plan SHA-256 `9cb3272f5715352987020a732016cb6049b80494c2ba49b38f1258e5470aa7ae`; SVG SHA-256 `23c21012c336d95a8abbd589e892ec6b4728a50369150115c7f08fe9e456ca57`.
 - `비상_대수_지수함수와로그함수_익힘책_고2-q25-solution`: plan SHA-256 `93740d60ea36a83e1475a1862921a4c52b01075bc0265aafa7729d62051aa03e`; SVG SHA-256 `32337a9c6eba836dc9b3c23e7b4e22902ad9a304dccaf4c2ab4c373300b306a7`.
+
+## 2026-12-04 운영 반영 #4317
+
+- `archive/exams/textbooks/비상교육_기하/비상_기하_이차곡선_대단원학습평가_고2/비상_기하_이차곡선_대단원학습평가_고2.js`, q5 `solution`: plan SHA-256 `924955ca2e938b1ca9258731e3f82a8f45e12859ba43dbd70f4cf878a1222fc6`; SVG SHA-256 `6f6842263a949072e33a8f6794671ed5559ce3dab1e29f6636188c716882c139`.
+- PR #4317 merge `6890878426b37a3e35dc03c7c59fbb62637583f0`. CI·학생 배포 결과는 별도 확인 대상.
