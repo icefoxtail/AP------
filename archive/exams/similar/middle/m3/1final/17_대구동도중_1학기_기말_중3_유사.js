@@ -1163,6 +1163,12 @@ window.questionBank = [
     "image": "assets/images/17_대구동도중_1학기_기말_중3_유사/q24-problem.svg",
     "imageAlt": "직사각형 ABCD에서 AB=6cm, AD=12cm, BE=2cm이고 P,Q가 각 변 위에서 움직이는 대표 예시.",
     "imageCaption": "t=2초의 예시 배치: P는 A에서 B 방향, Q는 E에서 C 방향으로 움직인다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD와 t=5/2초의 P,Q, 최대 넓이를 갖는 직각삼각형 PBQ.",
+    "solutionImageCaption": "최대 넓이를 주는 t=5/2초에 PB=7/2, BQ=7이어서 삼각형 넓이는 49/4이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q24-solution.plan.json"
   }
 ];
