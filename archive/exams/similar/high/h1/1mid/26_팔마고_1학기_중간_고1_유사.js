@@ -506,7 +506,12 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/1mid/26_팔마고_1학기_중간_고1_기출_c.js#q9",
     "problemPlanRef": "archive/exams/similar/high/h1/1mid/26_팔마고_1학기_중간_고1_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1mid/26_팔마고_1학기_중간_고1_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h1/1mid/26_팔마고_1학기_중간_고1_유사_plans/q09-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_중간_고1_유사/q9-solution.svg",
+    "solutionImageAlt": "둘레 P(t)=12+4t−3t²가 최대일 때 t=2/3, 가로 4/3, 세로 16/3인 직사각형을 보여 준다.",
+    "solutionImageCaption": "둘레 P(t)=12+4t−3t²가 최대일 때 t=2/3, 가로 4/3, 세로 16/3인 직사각형을 보여 준다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 10,
