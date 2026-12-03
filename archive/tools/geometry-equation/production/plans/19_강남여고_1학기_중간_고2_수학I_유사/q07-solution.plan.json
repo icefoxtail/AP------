@@ -45,7 +45,22 @@
     "axisTickValues": {
       "x": [],
       "y": [
-        "-3"
+        "-3",
+        "4"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "asymptoteF",
+          "slope": "0",
+          "intercept": "-3"
+        },
+        {
+          "id": "asymptoteG",
+          "slope": "0",
+          "intercept": "4"
+        }
       ]
     }
   },
@@ -60,6 +75,11 @@
         "graphPlan.curves",
         "graphPlan.axisTickValues"
       ]
+    },
+    {
+      "id": "asymptotes",
+      "condition": "두 지수함수의 수평점근선 y=-3, y=4",
+      "mappedTo": "graphPlan.overlays.lines"
     }
   ],
   "newVisualInformation": [

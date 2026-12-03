@@ -68,3 +68,47 @@
 ### 발견된 원문 값 모순
 
 19_동산중_2학기_중간_중2_수학 q15 발문은 평행사변형에서 AC=8, BD=12, BC=10을 동시에 준다. 대각선 반쪽 길이 4와 6의 합이 BC=10과 같아 삼각형 BOC가 퇴화하므로 비퇴화 평행사변형과 양립하지 않는다. plan의 치수 배치 오류는 고쳤지만 원문 문항/해설 정합성은 이 작업의 plan 범위 밖이라 source 담당 확인이 필요하다. 학생 그림 렌더 완료로 보지 않는다.
+
+## 2026-12-03 최신 재렌더 판정과 round 2
+
+- 최신 기준 `origin/main`: `3ecab8242eaa363f5a6dd8af00e30cfef086df73`. 이 기준의 추가 커밋은 팔마고·복성고 기출과 자산을 추가했으며, 아래 문항 JS, plan, AUTHOR_GUIDE, SVG 운영 지침 또는 plan-lint에는 변경이 없었다. 최신 문항 내용은 기존 main plan/source 대조 결과를 유지한다.
+- 최신 판정 원본: `peer-h-b031-rerender-final-20261203.md`. 26건 중 렌더 실패 12건을 다시 처리했다. 기존 그림 유지 2건(q25 동산중, q5 신흥중)은 요청에 따라 제외했다.
+- 공식 검사기: 최신 main의 `archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs`; 후보 플랜은 이 작업 브랜치 파일을 대상으로 `--engine`을 최신 main 체크아웃에 지정했다.
+  - shallow: 12개 중 OK 12, FAIL 0, SKIP 0 (exit 0).
+  - full(기본 실행): 12개 중 OK 12, FAIL 0, SKIP 0 (exit 0).
+- 아래 12개는 린트 통과 상태 `재렌더 대기`. Chromium 재렌더·PNG 확인·JS 연결·main 병합은 이 작업 범위에서 실행하지 않음 (`NOT_RUN`).
+
+| 문항·역할 | 원래 최신 실패 사유 | 수정 내용 | shallow / full | 플랜 경로 | SHA-256 |
+|---|---|---|---|---|---|
+| 19_신흥중_2학기_중간_중2_수학 q10 문제 | `LAYOUT_INVENTORY_INCOMPLETE: D-name` | 캔버스를 720×560으로 넓히고 D 이름표를 위·왼쪽으로 유도. 직각 조건과 반지름 3 cm·1 cm, 접점 D/E/F는 유지하고 문제 그림에 넓이 답은 넣지 않음. | PASS / PASS | `archive/tools/geometry-equation/production/plans/19_신흥중_2학기_중간_중2_수학/q10-problem.plan.json` | `ADAE86947F2AD4F7CBEA8E858E8CBE49D8F18C37B9A74B927A1A78C8B424227F` |
+| 19_신흥중_2학기_중간_중2_수학 q10 해설 | `LAYOUT_INVENTORY_INCOMPLETE: D-name` | 캔버스와 D 이름표 위치를 조정. 접점·반지름 조건과 해설의 넓이 7 cm²는 캡션/설명에 유지. | PASS / PASS | `archive/tools/geometry-equation/production/plans/19_신흥중_2학기_중간_중2_수학/q10-solution.plan.json` | `1727B990B252DF714EC3F907F00929F71A042F3F496B28AA6613EAD64B0A8B10` |
+| 19_신흥중_2학기_중간_중2_수학 q20 문제 | `LAYOUT_INVENTORY_INCOMPLETE: E-name` | 캔버스를 720×560으로 넓히고 E 이름표를 아래·오른쪽으로 유도. 원문 길이와 평행 관계는 유지. | PASS / PASS | `archive/tools/geometry-equation/production/plans/19_신흥중_2학기_중간_중2_수학/q20-problem.plan.json` | `90E7ED8E2D3A23B26923EF63FC367B9F24B663CE1077A24817857F612BA432EB` |
+| 19_신흥중_2학기_중간_중2_수학 q23 문제 | `LAYOUT_INVENTORY_INCOMPLETE: D-name, l0` | 캔버스를 넓히고 D 이름표 위치를 조정. 필요 없는 l0 식 라벨은 빼되 AD=2, DC=6, EC=4와 ∠A=∠DEC 조건은 보존. | PASS / PASS | `archive/tools/geometry-equation/production/plans/19_신흥중_2학기_중간_중2_수학/q23-problem.plan.json` | `F9B734A9F9A4980D3F72D7FA83425D3BA8824112E509CED657B2393012F21D2F` |
+| 19_연향중_2학기_중간_중2_수학 q19 문제 | `LAYOUT_INVENTORY_INCOMPLETE: parallel-name-2` | 평행선 이름을 교점·연장선과 떨어진 좌표로 옮기고 캔버스를 넓힘. 네 평행선과 x, 3, 6 및 6, y, 4 구간 표시는 유지. | PASS / PASS | `archive/tools/geometry-equation/production/plans/19_연향중_2학기_중간_중2_수학/q19-problem.plan.json` | `20557740B0B0A7CF659A7534077B09EEE22651974A5CD83F8F9759013B7F34C9` |
+| 19_연향중_2학기_중간_중2_수학 q19 해설 | `LAYOUT_INVENTORY_INCOMPLETE: parallel-name-2` | 평행선 이름을 겹침 없는 위치로 옮기고 캔버스를 넓힘. 비 2:3, x=9, y=2, x+y=11은 해설 그림 설명에 유지. | PASS / PASS | `archive/tools/geometry-equation/production/plans/19_연향중_2학기_중간_중2_수학/q19-solution.plan.json` | `53EDEF4070121EFAC03BD8F1CBA198B5552D2BDE50B8DB1D32FC35082E4BCC6D` |
+| 19_연향중_2학기_중간_중2_수학 q6 해설 | `LAYOUT_INVENTORY_INCOMPLETE: I-name` | 캔버스를 넓히고 내심 I 이름표를 아래·오른쪽으로 유도. 110°, 120°, 130° 중심각과 ∠ABC=80°를 설명에 보존. | PASS / PASS | `archive/tools/geometry-equation/production/plans/19_연향중_2학기_중간_중2_수학/q06-solution.plan.json` | `AEB35B5A0696ABCAD8B14B4C79FD04B30CC5EC0032E43A9617183B930CD2E724` |
+| 19_연향중_2학기_중간_중2_수학 q7 해설 | `LAYOUT_INVENTORY_INCOMPLETE: a3-label` | 캔버스를 넓히고 세 번째 각 라벨을 위·오른쪽으로 유도. 20°, 35°, 15° 및 합 70°를 유지. | PASS / PASS | `archive/tools/geometry-equation/production/plans/19_연향중_2학기_중간_중2_수학/q07-solution.plan.json` | `042713AC3442516C6AD1FCA85165766C105C922CE4CFE0F3B7168D8D6280C280` |
+| 19_매산고_1학기_중간_고2_수학I_유사 q19 해설 | `LAYOUT_INVENTORY_INCOMPLETE: tick-x-2-label` | x=2 경계 눈금은 유지하고 그 숫자 라벨만 오른쪽 아래로 유도해 곡선과 겹치지 않게 함. | PASS / PASS | `archive/tools/geometry-equation/production/plans/19_매산고_1학기_중간_고2_수학I_유사/q19-solution.plan.json` | `4F94B966E7EFCB8AB99ED820D43AD1AB24EDC1FBDBEB601D3F192D91599E657C` |
+| 19_연향중_2학기_기말_중2_유사 q21 해설 | `NL_POINT_VALUE_SHOWN:G` | 같은 수직선의 G·H 값 중복 라벨만 숨김. A=0, D=27, G=18, H=24인 내분 관계와 설명은 보존. | PASS / PASS | `archive/tools/geometry-equation/production/plans/19_연향중_2학기_기말_중2_유사/q21-solution.plan.json` | `3ADCC8A0BA9A971F260E7A8B5405DDDB3A7CCE70DECB7687F532F1572ED29D23` |
+| 19_강남여고_1학기_중간_고2_수학I_유사 q7 해설 | HOLD: y=4 점근선 누락, g가 거의 수평으로만 보여 평행이동 관계가 안 읽힘 | 두 함수의 수평점근선 y=−3, y=4를 점선으로 추가하고 sourceConditions에 대응시킴. | PASS / PASS | `archive/tools/geometry-equation/production/plans/19_강남여고_1학기_중간_고2_수학I_유사/q07-solution.plan.json` | `AD21278A1D9DE221EBF4F65925CDFFABD35F130900F46D452915AE28BBE1D1FF` |
+| 19_매산여고_1학기_중간_고2_수학I_유사 q6 해설 | HOLD: 다섯 점 A–E와 곡선 f–k 사이에 보기의 좌표가 없어 비교가 불분명 | A(1,4), B(1,2), C(2,9), D(−1,3), E(1,1/5) 좌표를 각 점에 표시하고 라벨 위치를 나눔. 이는 해설용 그림이며 문제 정답을 새로 노출하지 않음. | PASS / PASS | `archive/tools/geometry-equation/production/plans/19_매산여고_1학기_중간_고2_수학I_유사/q06-solution.plan.json` | `C5C8FDA750689D8FED77D6B5C9A7F12BD73A71F267F80D5B7AD2AFD421646123` |
+
+### 최신 판정에 따른 제외·보류
+
+| 문항·역할 | 판정 | 원래 사유와 처리 |
+|---|---|---|
+| 19_동산중_2학기_중간_중2_수학 q15 문제 | 보류 | `DIMENSION_LABEL_AMBIGUOUS_OWNER` 수정만으로 해결되지 않는다. AC=8, BD=12에서 대각선 반쪽이 4와 6이고 BC=10이므로 삼각형 BOC가 퇴화한다. 원문 수치/정답 근거를 바로잡아야 하며 plan만으로는 사실에 맞는 비퇴화 그림을 만들 수 없다. 문항 본문 수정 권한 밖. |
+| 19_동산중_2학기_중간_중2_수학 q23 해설 | 최신 main 수정으로 이전 실패 대체 | 이전 `ang0_1-label` 배치 실패는 구 plan 판정. 최신 main plan에서 강제 LEADER 설정이 제거되어 같은 실패 대상이 아니다. 이번 플랜 수정·린트는 하지 않았으며 재렌더는 후속 확인. |
+| 19_동산중_1학기_기말_중3_유사 q21 문제 | 최신 main 수정으로 이전 HOLD 대체 | 이전 plan은 위로 열린 제4사분면 꼭짓점 V(1,−2)를 그려 제시된 제2사분면 꼭짓점·아래로 열린 포물선과 모순됐다. 최신 main plan은 계수 −1, −4, −1(상수항 우선 표기)에 맞는 아래로 열린 포물선과 V(−2,3)을 사용한다. 이번 라운드에서 변경하지 않음. |
+| 19_동산중_1학기_기말_중3_유사 q19 해설 | 보류 | 두 화면 폭에서 해설 본문이 여러 칸으로 겹쳐 읽기 어렵다는 HOLD. JS/문항 본문 줄바꿈·레이아웃 수정이 필요해 plan-only 범위에서 보류. |
+| 19_신흥중_2학기_중간_중2_수학 q5 문제 | 제외·기존 그림 유지 | 기존 q05.png가 읽히고 교체 결함이 확인되지 않았다는 유지 판정. |
+| 19_동산중_2학기_중간_중2_수학 q25 문제 | 제외·기존 그림 유지 | 현행 HTML의 s04.png 원본을 런타임에서 확인할 수 없어 교체 필요성·정보 동등성을 판단할 근거가 없음. |
+| 19_신흥중_2학기_중간_중2_수학 q14 문제 | 보류 | `TARGET_HORIZONTAL_OVERFLOW`(390 px, outsideScreenPx=0). plan 밖 Archive phone/page target 판정이 원인으로 기록됨. 렌더 담당이 target template/status 계산을 확인해야 함. |
+| 19_연향중_2학기_중간_중2_수학 q14 문제·해설 | 보류 2건 | `POLICY_PROVENANCE_MISMATCH: POLICY_NOT_DERIVED_FROM_EVIDENCE`. capture/provenance가 실제 evidence에서 도출되도록 렌더 증거 결속 수정이 필요. |
+| 19_이수중_2학기_중간_중2_유사 q23 문제 | 보류 | `POLICY_PROVENANCE_MISMATCH: COMPOSITE_PANEL_SVG_MISMATCH`. composite SVG와 capture fingerprint/provenance 대조가 필요. |
+| 19_이수중_2학기_중간_중2_유사 q24 문제 | 보류 | `TARGET_HORIZONTAL_OVERFLOW`(390 px, outsideScreenPx=0). Archive phone/page target 판정 확인이 필요. |
+| 19_금당고_1학기_중간_고2_수학I_유사 q9 문제 | 보류 | cone net 기본 부채꼴 채움을 끌 plan 옵션이 없음. 원뿔 전개도 채움 제어 엔진 기능이 필요. |
+| 19_동산중_1학기_기말_중3_유사 q20 문제 | 보류 | 현재 두 영역 plan은 AUTHOR_GUIDE 조건대로 교차 x=0에서 나눴다. 렌더에서 색 영역이 원점 부근으로 줄어드는 현상은 엔진 영역 경계/채움 처리 수정이 필요. |
+| 19_풍덕중_2학기_기말_중2_기출 q21·q23 문제 | 보류 2건 | `EXISTING_VISUAL_OR_MULTIIMAGE_MAPPING`. 기존 이미지·복수 그림 연결을 확인할 때까지 교체 plan을 연결하거나 수정하지 않는다. 유지 판정이 아직 없어 이번 장부에는 보류로 남김. |
+
+**요약:** 12 플랜 수정, shallow/full 각각 12건 통과(12건 재렌더 대기), 최신 기준 보류 11건, 기존 그림 유지 제외 2건. 이전 실패 1건(q23 해설)과 HOLD 1건(q21 문제)은 최신 main plan 수정으로 대체되어 이번 수정 대상에서 제외.

@@ -166,14 +166,7 @@
     "height": 560
   },
   "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "l0",
-        "ownerSegment": "sDC",
-        "text": "6",
-        "labelAt": 0.7
-      }
-    ],
+    "expressionLabels": [],
     "dimensions": [
       {
         "id": "dim0",
@@ -188,6 +181,14 @@
         "to": "C",
         "label": "4",
         "side": "ABOVE"
+      },
+      {
+        "id": "dc6-full",
+        "from": "D",
+        "to": "C",
+        "label": "6",
+        "side": "RIGHT",
+        "style": "CURVE"
       }
     ],
     "angles": [
@@ -217,8 +218,8 @@
       }
     ]
   },
-  "caption": "23번 문제: 삼각형 ABC 내부 선분 DE, 같은 각 A와 DEC, AD2·DC6·EC4.",
-  "accessibilityDescription": "23번 문제 그림: 삼각형 ABC 내부 선분 DE, 같은 각 A와 DEC, AD2·DC6·EC4.",
+  "caption": "문제 그림: 삼각형 ABC 안의 선분 DE와 주어진 길이 AD=2 cm, DC=6 cm, EC=4 cm를 나타낸다.",
+  "accessibilityDescription": "삼각형 ABC에서 D는 AC 위, E는 BC 위에 있다. AD=2 cm, DC=6 cm, EC=4 cm이고 ∠A=∠DEC이다.",
   "sourceConditions": [
     {
       "id": "src-q23",
@@ -233,5 +234,14 @@
   ],
   "newVisualInformation": [
     "삼각형 ABC 내부 선분 DE, 같은 각 A와 DEC, AD2·DC6·EC4"
-  ]
+  ],
+  "labelHints": {
+    "D-name": {
+      "prefer": "above-right",
+      "nudge": [
+        8,
+        -8
+      ]
+    }
+  }
 }
