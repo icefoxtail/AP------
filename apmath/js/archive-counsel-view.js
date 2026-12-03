@@ -10,6 +10,56 @@
     const symbols = { correct: 'O', wrong: '×', unchecked: '·' };
     const marks = { correct: '정답', wrong: '오답', unchecked: '미확인' };
 
+    const saveLabels = {
+        clean: '저장 전', dirty: '변경 사항 저장 전', loading: '저장한 상담을 불러오는 중',
+        saving: '상담 저장 중', saved: '상담 저장됨', publishing: '발행본 보관 중', published: '발행본 보관됨',
+        error: '저장 상태를 확인하지 못했습니다.', conflict: '다른 화면에서 상담 내용이 변경됐습니다.'
+    };
+
+    function toolButton(action, label, disabled = false, attrs = '') {
+        return '<button type="button" class="ac-tool" data-ac-action="' + action + '"' +
+            (disabled ? ' disabled' : '') + attrs + '>' + label + '</button>';
+    }
+
+    function counselToolbar({ status = 'clean', historyOpen = false, canSave = true, canPublish = true, message, subtext } = {}) {
+        const busy = ['loading', 'saving', 'publishing'].includes(status);
+        const blocked = busy || status === 'conflict';
+        return '<section class="ac-counsel-tools" aria-label="현재 상담">' +
+            '<p role="status" data-ac-save-status data-state="' + esc(status) + '">' + esc(message || saveLabels[status] || '') + '</p>' +
+            (subtext ? '<p class="ac-muted">' + esc(subtext) + '</p>' : '') +
+            (status === 'conflict' ? toolButton('reload-draft', '저장된 의견 확인') : '') +
+            '<div class="ac-tool-row"><div class="ac-tool-group">' + toolButton('save', '상담 저장', blocked || !canSave) +
+            toolButton('publish', '발행본 보관', blocked || !canPublish) +
+            toolButton('history', '이전 발행본', busy, ' aria-expanded="' + Boolean(historyOpen) + '"') + '</div>' +
+            '<div class="ac-tool-group">' + toolButton('copy', '문구 복사') + toolButton('print', '인쇄') + '</div></div></section>';
+    }
+
+    const publicationClock = new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    });
+
+    function publicationTime(value) {
+        if (!value) return '';
+        const date = new Date(value);
+        return Number.isFinite(date.getTime())
+            ? '<time datetime="' + esc(date.toISOString()) + '">' + esc(publicationClock.format(date)) + '</time>' : '';
+    }
+
+    function publicationList(rows = []) {
+        return '<section class="ac-publications" aria-label="이전 발행본"><h3>이전 발행본</h3>' +
+            (rows.length ? '<ul>' + rows.map(row => '<li><button type="button" class="ac-publication-row" data-ac-action="open-publication" data-value="' +
+                esc(row.id) + '"><strong>' + (row.version ? esc(row.version) + '차 발행본' : '발행본') + '</strong>' + publicationTime(row.createdAt) +
+                '<span>열기</span></button></li>').join('') + '</ul>' : '<p class="ac-muted">이 응시에 보관한 발행본이 없습니다.</p>') + '</section>';
+    }
+
+    function publicationToolbar({ version, createdAt, canRestore = true }) {
+        return '<section class="ac-counsel-tools" aria-label="보관한 상담"><h3>' + (version ? esc(version) + '차 발행본' : '발행본') + '</h3>' +
+            publicationTime(createdAt) + '<div class="ac-tool-row"><div class="ac-tool-group">' +
+            toolButton('current', '현재 상담으로') + toolButton('restore', '의견을 가져와 새로 작성', !canRestore) +
+            '</div><div class="ac-tool-group">' + toolButton('copy', '문구 복사') + toolButton('print', '인쇄') + '</div></div></section>';
+    }
+
     function paperHeader(title, kicker, meta, page) {
         return '<header class="ac-paper-head"><div><p>' + esc(kicker) + '</p><h2>' + esc(title) +
             '</h2></div><span>AP 수학학원<br>' + esc(page) + '</span></header><p class="ac-paper-meta">' + esc(meta) + '</p>';
@@ -144,9 +194,9 @@
             '<footer>등록된 시험지 JS 기준입니다. —는 미등록 항목입니다. 난도는 학원 문항 분석 기준입니다.</footer></article>';
     }
 
-    function examPage(group, entry, bank, previous, interactive) {
-        const profile = root.ArchiveCounselModel.profile(bank);
-        const before = root.ArchiveCounselModel.profile(previous);
+    function examPage(group, entry, bank, previous, interactive, profiles) {
+        const profile = profiles ? profiles.current : root.ArchiveCounselModel.profile(bank);
+        const before = profiles ? profiles.previous : root.ArchiveCounselModel.profile(previous);
         const knownProfile = profile && !profile.stages[0];
         const comparison = knownProfile && before && !before.stages[0];
         const hard = entry.questions.filter(q => q.difficulty >= 4);
@@ -205,5 +255,5 @@
             '<footer>열람 권한 내 배정의 OMR 결과입니다. 학교 전체 성적 분포와 분모가 다릅니다.</footer></article>';
     }
 
-    root.ArchiveCounselView = { esc, marks, attemptPage, sourcePaper, examPage, groupPaper };
+    root.ArchiveCounselView = { esc, marks, attemptPage, sourcePaper, examPage, groupPaper, counselToolbar, publicationList, publicationToolbar };
 })(globalThis);

@@ -1,0 +1,181 @@
+import { canAccessClass, isStaffUser } from '../helpers/foundation-db.js';
+import { jsonResponse } from '../helpers/response.js';
+
+export const COUNSEL_DRAFT = 'archive_counsel_draft_v1';
+export const COUNSEL_PUBLICATION = 'archive_counsel_publication_v1';
+export const isCounselReportType = value => value === COUNSEL_DRAFT || value === COUNSEL_PUBLICATION;
+
+const MAX_BYTES = 1_500_000;
+const error = (status, code, message) => jsonResponse({ success: false, code, message }, status);
+const conflict = () => error(409, 'conflict', '저장된 내용이 바뀌었습니다. 최신 내용을 다시 확인해 주세요.');
+const invalid = () => error(400, 'invalid', '응시 정보 또는 상담 자료가 올바르지 않습니다.');
+const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const id = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 180;
+const number = value => Number.isInteger(value) && value >= 0 && value <= 300;
+const memoText = value => typeof value === 'string' && value.length <= 180;
+const fields = (row, keys) => object(row) && Object.keys(row).every(k => keys.includes(k));
+const normalizedFile = file => String(file || '').trim().replace(/^\.?\//, '').replace(/^archive\//, '').replace(/^exams\//, '');
+
+async function readBody(request) {
+  if (Number(request.headers.get('Content-Length')) > MAX_BYTES) throw new RangeError();
+  const reader = request.body?.getReader();
+  if (!reader) return null;
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = '';
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_BYTES) { await reader.cancel(); throw new RangeError(); }
+      text += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(text + decoder.decode());
+  } finally { reader.releaseLock(); }
+}
+
+// Published documents contain only data. The renderer uses numeric mark, count
+// and difficulty values directly, so those fields must keep their concrete types.
+function safeTree(value, depth = 0) {
+  if (depth > 16) return false;
+  if (Array.isArray(value)) return value.length <= 300 && value.every(item => safeTree(item, depth + 1));
+  if (object(value)) return Object.entries(value).every(([key, item]) =>
+    !['__proto__', 'constructor', 'prototype', 'html', 'innerHTML', 'outerHTML', 'content'].includes(key) &&
+    !/[<>]/.test(key) && safeTree(item, depth + 1));
+  if (typeof value === 'string') return value.length <= 8192 && !/<\/?[A-Za-z][\w:-]*(?:\s[^>]*|\/?)>/u.test(value);
+  return value === null || typeof value === 'boolean' || Number.isFinite(value);
+}
+
+function validCounts(row) {
+  return object(row) && ['total', 'correct', 'wrong', 'unchecked'].every(key => number(row[key])) &&
+    row.correct + row.wrong + row.unchecked === row.total;
+}
+
+function validProfile(row) {
+  return row === null || (object(row) && number(row.total) && number(row.hard) &&
+    Array.isArray(row.stages) && row.stages.length === 6 && row.stages.every(number) &&
+    row.stages.reduce((sum, n) => sum + n, 0) === row.total && row.hard === row.stages[4] + row.stages[5]);
+}
+
+function validSnapshot(s, source) {
+  if (!safeTree(s) || !fields(s, ['schema_version', 'group', 'entry', 'profiles', 'memo']) ||
+      s.schema_version !== 1 || !memoText(s.memo) || !fields(s.group, ['file', 'title', 'year', 'kind', 'previousFile']) ||
+      typeof s.group.title !== 'string' || s.group.file !== normalizedFile(source.archive_file) ||
+      !fields(s.entry, ['session', 'pack', 'questions', 'marks', 'report', 'types', 'summary', 'next'])) return false;
+  const { session, pack, questions, marks, report, types, summary, next } = s.entry;
+  if (!fields(session, ['id', 'studentId', 'name', 'date', 'archived']) ||
+      session.id !== source.session_id || session.studentId !== source.student_id || typeof session.name !== 'string' ||
+      !fields(pack, ['assignment']) || !fields(pack.assignment, ['id', 'classId', 'file', 'className', 'date', 'count']) ||
+      pack.assignment.id !== source.assignment_id || pack.assignment.classId !== source.class_id ||
+      pack.assignment.file !== s.group.file || !number(pack.assignment.count) ||
+      !Array.isArray(questions) || !Array.isArray(marks) || marks.length !== questions.length ||
+      !marks.every(mark => ['correct', 'wrong', 'unchecked'].includes(mark)) ||
+      !questions.every((q, i) => fields(q, ['no', 'questionUid', 'unit', 'difficulty', 'essay', 'problemTypeKey', 'type', 'method', 'sourceMatched']) &&
+        q.no === i + 1 && (q.difficulty === null || (Number.isInteger(q.difficulty) && q.difficulty >= 1 && q.difficulty <= 5)))) return false;
+  if (source.question_count && Number(source.question_count) !== questions.length) return false;
+  return typeof summary === 'string' && typeof next === 'string' &&
+    Array.isArray(types) && types.every(t => object(t) && typeof t.label === 'string' && Array.isArray(t.nos) &&
+      t.nos.every(n => Number.isInteger(n) && n > 0 && n <= questions.length)) &&
+    validCounts(report?.totals) && report.totals.total === questions.length &&
+    report.totals.correct === marks.filter(m => m === 'correct').length &&
+    report.totals.wrong === marks.filter(m => m === 'wrong').length &&
+    Array.isArray(report.byLevel) && report.byLevel.length === 5 && report.byLevel.every((g, i) => validCounts(g) && g.key === i + 1) &&
+    Array.isArray(report.byUnit?.groups) && report.byUnit.groups.every(validCounts) &&
+    Array.isArray(report.levelByUnit?.rows) && report.levelByUnit.rows.every(r =>
+      object(r) && [1, 2, 3, 4, 5].every(level => validCounts(r.cells?.[level]))) &&
+    fields(s.profiles, ['current', 'previous']) && validProfile(s.profiles.current) && validProfile(s.profiles.previous);
+}
+
+const draftOf = row => row && { memo: row.final_message, version: JSON.parse(row.payload_json).version, updated_at: row.updated_at };
+const publishedOf = row => ({ id: row.id, created_at: row.created_at, snapshot: JSON.parse(row.payload_json).snapshot });
+const success = data => jsonResponse({ success: true, ...data });
+
+export async function handleCounselReports(request, env, teacher, path, url) {
+  if (!teacher) return error(401, 'unauthorized', '로그인이 필요합니다.');
+  if (!isStaffUser(teacher)) return error(403, 'forbidden', '교사 권한이 필요합니다.');
+  const action = path[2];
+  const get = request.method === 'GET';
+  if (!(get && ((!action && !path[3]) || (action === 'published' && path[3] && !path[4]))) &&
+      !(request.method === 'POST' && ['draft', 'publish'].includes(action) && !path[3])) {
+    return error(405, 'method', '지원하지 않는 요청입니다.');
+  }
+  let body;
+  try { body = get ? Object.fromEntries(url.searchParams) : await readBody(request); }
+  catch (e) { return e instanceof RangeError ? error(413, 'too_large', '상담 자료의 크기를 줄여 주세요.') : invalid(); }
+  if (!object(body) || ![body.session_id, body.assignment_id, body.student_id].every(id)) return invalid();
+  const db = env.DB;
+  const source = await db.prepare(`
+    SELECT s.id AS session_id, s.student_id, s.assignment_id, s.class_id, a.archive_file, a.question_count, a.cancelled_at,
+      EXISTS (SELECT 1 FROM class_exam_assignment_exclusions x WHERE x.assignment_id=a.id AND x.student_id=s.student_id)
+      OR EXISTS (SELECT 1 FROM class_exam_assignment_lifecycle_events e WHERE e.related_assignment_id=a.id
+                 AND e.operation='REPLACEMENT_ASSIGNMENT') AS review_only
+    FROM exam_sessions s JOIN class_exam_assignments a ON a.id=s.assignment_id AND a.class_id=s.class_id
+    WHERE s.id=? AND a.id=? AND s.student_id=?
+  `).bind(body.session_id, body.assignment_id, body.student_id).first();
+  if (!source) return error(404, 'not_found', '응시를 찾을 수 없습니다.');
+  if (!await canAccessClass(teacher, source.class_id, env)) return error(403, 'forbidden', '이 반의 상담 기록을 열 수 없습니다.');
+  const identity = [source.session_id, source.assignment_id, source.student_id, source.class_id];
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(identity)));
+  const prefix = 'counsel_' + Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('') + '_';
+  const draftId = prefix + 'draft';
+  const readRecord = (key, type) => db.prepare(`SELECT * FROM student_report_archives
+    WHERE id=? AND student_id=? AND system_type='apmath' AND report_type=?`).bind(key, source.student_id, type).first();
+  if (get && action === 'published') {
+    if (!path[3].startsWith(prefix + 'pub_')) return error(404, 'not_found', '발행본을 찾을 수 없습니다.');
+    const row = await readRecord(path[3], COUNSEL_PUBLICATION);
+    return row ? success({ published: publishedOf(row) }) : error(404, 'not_found', '발행본을 찾을 수 없습니다.');
+  }
+  if (get) {
+    const draft = await readRecord(draftId, COUNSEL_DRAFT);
+    const list = await db.prepare(`SELECT id,created_at FROM student_report_archives
+      WHERE system_type='apmath' AND student_id=? AND report_type=? AND substr(id,1,?)=?
+      ORDER BY created_at DESC,id DESC`).bind(source.student_id, COUNSEL_PUBLICATION, prefix.length, prefix).all();
+    return success({ draft: draftOf(draft), published: list.results || [] });
+  }
+  const readOnly = source.cancelled_at || source.review_only;
+  const reviewOnlyError = () => error(403, 'review_only', '열람용 응시는 수정할 수 없습니다.');
+  const version = body.expected_version;
+  if (!Number.isSafeInteger(version) || version < 0) return invalid();
+  const timestamp = new Date().toISOString();
+  if (action === 'draft') {
+    if (readOnly) return reviewOnlyError();
+    if (!memoText(body.memo)) return invalid();
+    const payload = JSON.stringify({ version: version + 1 });
+    let row;
+    if (version === 0) {
+      row = await db.prepare(`INSERT INTO student_report_archives
+        (id,system_type,student_id,report_type,title,payload_json,final_message,created_by,created_at,updated_at)
+        VALUES (?,'apmath',?,?,'상담 초안',?,?,?,?,?) ON CONFLICT(id) DO NOTHING RETURNING *
+      `).bind(draftId, source.student_id, COUNSEL_DRAFT, payload, body.memo, teacher.id, timestamp, timestamp).first();
+    } else {
+      row = await db.prepare(`UPDATE student_report_archives SET payload_json=?,final_message=?,updated_at=?
+        WHERE id=? AND system_type='apmath' AND student_id=? AND report_type=? AND json_extract(payload_json,'$.version')=?
+        AND final_message<>? RETURNING *
+      `).bind(payload, body.memo, timestamp, draftId, source.student_id, COUNSEL_DRAFT, version, body.memo).first();
+    }
+    row ||= await readRecord(draftId, COUNSEL_DRAFT);
+    const draft = draftOf(row);
+    return draft && draft.memo === body.memo && [version, version + 1].includes(draft.version) ? success({ draft }) : conflict();
+  }
+  if (!version || !/^[A-Za-z0-9_-]{12,80}$/.test(typeof body.request_id === 'string' ? body.request_id : '')) return invalid();
+  const pubId = prefix + 'pub_' + body.request_id;
+  const payload = JSON.stringify({ version, snapshot: body.snapshot });
+  // Replaying a committed publication is a read of its immutable snapshot.
+  // Class authorization above still applies after the source changes.
+  const existing = await readRecord(pubId, COUNSEL_PUBLICATION);
+  if (existing) return existing.payload_json === payload ? success({ published: publishedOf(existing) }) : conflict();
+  if (readOnly) return reviewOnlyError();
+  if (!validSnapshot(body.snapshot, source)) return invalid();
+  // The draft check and insertion share a single SQLite statement, even when
+  // another teacher saves between the request's initial read and publication.
+  const inserted = await db.prepare(`INSERT INTO student_report_archives
+    (id,system_type,student_id,report_type,title,payload_json,final_message,created_by,created_at,updated_at)
+    SELECT ?,'apmath',?,?,?, ?,?,?,?,? FROM student_report_archives
+    WHERE id=? AND system_type='apmath' AND student_id=? AND report_type=? AND json_extract(payload_json,'$.version')=?
+    AND final_message=? ON CONFLICT(id) DO NOTHING RETURNING *
+  `).bind(pubId, source.student_id, COUNSEL_PUBLICATION, body.snapshot.group.title, payload, body.snapshot.entry.summary,
+    teacher.id, timestamp, timestamp, draftId, source.student_id, COUNSEL_DRAFT, version, body.snapshot.memo).first();
+  const row = inserted || await readRecord(pubId, COUNSEL_PUBLICATION);
+  return row?.payload_json === payload ? success({ published: publishedOf(row) }) : conflict();
+}
