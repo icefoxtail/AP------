@@ -1657,7 +1657,7 @@ function solveSolids(plan){
   // axial section of a round solid
   let section=null;
   if(plan.section!==undefined){
-    onlyKeys(plan.section,['solid','kind','at','fill'],'SOLID_SECTION_INVALID');
+    onlyKeys(plan.section,['solid','kind','at','fill','triangle'],'SOLID_SECTION_INVALID');
     if(plan.section.kind!=='AXIAL'&&plan.section.kind!=='LEVEL')bad('SOLID_SECTION_UNSUPPORTED');
     // a plane perpendicular to the axis (LEVEL) may also cut a whole sphere or a hemisphere that stands alone: with no rotation solid in the plan it takes the first one
     const sphereOk=s=>s.category==='SPHERE'&&!s.cut&&!s.inside&&s.orientation!=='APEX_DOWN'&&plan.section.kind==='LEVEL';
@@ -1666,7 +1666,7 @@ function solveSolids(plan){
     if(!solid||(solid.category!=='REV'&&!sphereOk(solid)))bad('SOLID_SECTION_UNSUPPORTED');
     if(solid.on!==undefined||solids.some(x=>x.on===solid.id))bad('SOLID_STACK_UNSUPPORTED:SECTION');
     if(solid.bore)bad('SOLID_SECTION_UNSUPPORTED');
-    if(plan.section.kind==='AXIAL'){if(plan.section.at!==undefined||plan.section.fill!==undefined)bad('SOLID_SECTION_INVALID');section={solid:solid.id,kind:'AXIAL'};}
+    if(plan.section.kind==='AXIAL'){if(plan.section.at!==undefined||plan.section.fill!==undefined||plan.section.triangle!==undefined)bad('SOLID_SECTION_INVALID');section={solid:solid.id,kind:'AXIAL'};}
     else{
       // a plane parallel to the base at the fraction `at` ("1/3") of the height: the water level of a vessel
       const m=/^([1-9]\d?)\/([1-9]\d?)$/.exec(plan.section.at??'');
@@ -1683,7 +1683,16 @@ function solveSolids(plan){
         if(solid.category==='SPHERE')bad('SOLID_SECTION_FILL_UNSUPPORTED:'+solid.kind);
         if(solid.orientation==='APEX_DOWN')bad('SOLID_SECTION_FILL_UNSUPPORTED:APEX_DOWN');
       }
-      section={solid:solid.id,kind:'LEVEL',at:plan.section.at,z:r6(z),r:r6(r),...(fill!==undefined?{fill}:{})};
+      let triangle;
+      if(plan.section.triangle!==undefined){
+        const t=plan.section.triangle;
+        if(!isPlain(t))bad('SOLID_SPHERE_SECTION_TRIANGLE_INVALID');
+        onlyKeys(t,['center','foot','rim','distance'],'SOLID_SPHERE_SECTION_TRIANGLE_INVALID');
+        if(solid.kind!=='SPHERE'||solids.length!==1||plan.space!==undefined||plan.dims!==undefined||plan.segments!==undefined||plan.marks!==undefined||plan.highlights!==undefined||plan.labels!==undefined||plan.view!==undefined||fill!==undefined||solid.points.some(p=>p.name))bad('SOLID_SPHERE_SECTION_TRIANGLE_UNSUPPORTED');
+        if(![t.center,t.foot,t.rim].every(v=>typeof v==='string'&&/^[A-Z]$/.test(v))||new Set([t.center,t.foot,t.rim]).size!==3||!Number.isInteger(t.distance)||t.distance<=0||Math.abs(t.distance-Math.abs(z-solid.radius))>1e-8*Math.max(1,solid.radius))bad('SOLID_SPHERE_SECTION_TRIANGLE_INVALID');
+        triangle={center:t.center,foot:t.foot,rim:t.rim,distance:t.distance};
+      }
+      section={solid:solid.id,kind:'LEVEL',at:plan.section.at,z:r6(z),r:r6(r),...(fill!==undefined?{fill}:{}),...(triangle?{triangle}:{})};
     }
   }
   // dimensions
@@ -2534,7 +2543,7 @@ function spec3d(plan,model,ctx){
   }else if(model.section?.kind==='LEVEL'){
     const solid=model.solids.find(s=>s.id===model.section.solid),e=ellipseOf(S,solid,model.section.r,model.section.z);
     if(model.section.fill)prims.push({t:'poly',id:'body-'+solid.id,role:'body-fill',solid:solid.id,side:model.section.fill,points:bodyHull(solid,model.section).map(pt)});
-    prims.push({t:'ellipse',id:'level-'+solid.id,role:'level-fill',solid:solid.id,cx:X(e.cx),cy:Y(e.cy),rx:r6(S*e.a),ry:r6(S*e.b)});
+    prims.push({t:'ellipse',id:'level-'+solid.id,role:'level-fill',solid:solid.id,cx:X(e.cx),cy:Y(e.cy),rx:r6(S*e.a),ry:r6(S*e.b),...(model.section.triangle?{outlineOnly:true}:{})});
     if(solid.orientation==='APEX_DOWN'){
       // The liquid fills the similar (smaller) vessel below the level: its projected outline is shaded and its two inner sides are drawn, so the
       // smaller cone/frustum inside the vessel is visible.
@@ -2544,6 +2553,21 @@ function spec3d(plan,model,ctx){
     }
     arcPrim(solid.id+'-level-back','ellipse-arc',e,0,Math.PI,'solid',{solid:solid.id,circle:'level',half:'BACK'});
     arcPrim(solid.id+'-level-front','ellipse-arc',e,Math.PI,2*Math.PI,'solid',{solid:solid.id,circle:'level',half:'FRONT'});
+  }
+  if(model.section?.triangle){
+    const sec=model.section,t=sec.triangle,solid=model.solids.find(s=>s.id===sec.solid),sh=mulv(EX,solid.offset??0);
+    const O=pt(project(add([0,0,solid.radius],sh))),H=pt(project(add([0,0,sec.z],sh))),A=pt(project(add(add([0,0,sec.z],mulv(EX,sec.r)),sh)));
+    const seg=(id,a,b)=>line('sphere-section-'+id,'sphere-section-guide',a,b,{solid:solid.id,vis:'hidden'});
+    seg('distance',O,H);seg('section-radius',H,A);seg('sphere-radius',O,A);
+    for(const [key,name,pos,dir] of [['center',t.center,O,[-1,-1]],['foot',t.foot,H,[-1,1]],['rim',t.rim,A,[1,0]]]){
+      prims.push({t:'dot',id:'sphere-section-point-'+key,role:'sphere-section-point',solid:solid.id,point:key,cx:pos[0],cy:pos[1],r:2.4});
+      labels.push({id:'sphere-section-name-'+key,role:'sphere-section-name',owner:'sphere-section-'+key,kind:'MATH',tex:name,plain:name,value:name,place:'VERTEX',anchor:pos,dir,noLeader:true});
+    }
+    const sign=O[1]>H[1]?1:-1,k=Math.min(9,Math.abs(O[1]-H[1])/4,Math.abs(A[0]-H[0])/4);
+    if(k<3)bad('SOLID_SPHERE_SECTION_TRIANGLE_TOO_SMALL');
+    prims.push({t:'polyline',id:'sphere-section-right-angle',role:'sphere-section-right-angle',points:[[H[0],H[1]+sign*k],[H[0]+k,H[1]+sign*k],[H[0]+k,H[1]]].map(q=>q.map(r6))});
+    const dim=(id,tex,segment)=>labels.push({id:'sphere-section-label-'+id,role:'sphere-section-label',owner:'sphere-section-'+id,kind:'MATH',tex,plain:tex,value:tex,place:'SEGMENT',segment,noLeader:true});
+    dim('distance',dimLabel(undefined,t.distance,model.unit,'sphere-section-distance').tex,[O,H]);
   }
   // dimension lines (radius, height) are drawn; segment dims label an existing segment
   for(const d of model.dims){
@@ -3217,7 +3241,7 @@ function obstacleSegments(spec){
     else if(p.t==='poly'&&(p.role==='net-face'||p.role==='liquid-region'||p.role==='body-fill'||p.role==='space-plane'))poly(p.points,true);
     else if(p.t==='polyline')poly(p.points,false);
     // the dot of a point of the space is geometry a name keeps off (the polygon of its disc and a little air; a leader may still end on its centre)
-    else if(p.t==='dot'&&p.role==='space-point'){const first=segs.length;poly([...Array(10).keys()].map(k=>[p.cx+(p.r+1.4)*Math.cos(2*Math.PI*k/10),p.cy-(p.r+1.4)*Math.sin(2*Math.PI*k/10)]),true);for(let k=first;k<segs.length;k++)segs[k].push('dot');}
+    else if(p.t==='dot'&&(p.role==='space-point'||p.role==='sphere-section-point')){const first=segs.length;poly([...Array(10).keys()].map(k=>[p.cx+(p.r+1.4)*Math.cos(2*Math.PI*k/10),p.cy-(p.r+1.4)*Math.sin(2*Math.PI*k/10)]),true);for(let k=first;k<segs.length;k++)segs[k].push('dot');}
     else if(p.t==='earc')poly(p.samples,false);
     // the outline of a filled cut face is geometry the rendered layout check keeps labels off
     else if(p.t==='cutface')poly(p.points,true);
@@ -3370,7 +3394,7 @@ function placeLabelsOnce(spec,fragments,order){
         chosen=box;leader=[[r6(nx),r6(ny)],[r6(end[0]),r6(end[1])]];obstacles.push(leader);break search;
       }
     }
-    if(!chosen&&(label.role==='dim'||label.place==='SEGMENT'||label.place==='VERTEX')){
+    if(!chosen&&!label.noLeader&&(label.role==='dim'||label.place==='SEGMENT'||label.place==='VERTEX')){
       // no room beside the segment (or the vertex): the label goes to the nearest free place and a thin leader line joins it to the middle of its segment (to the vertex)
       const [a,b]=label.place==='VERTEX'?[label.anchor,label.anchor]:label.segment,mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
       search:for(const dist of [24,34,46,60,76])for(let k=0;k<16;k++){
@@ -3413,7 +3437,7 @@ function renderPrims(spec,model){
   }
   for(const p of spec.prims.filter(p=>p.t==='poly'&&p.role==='body-fill'))body+=`<g data-layer="20"><polygon id="${p.id}" data-role="body-fill" data-solid="${p.solid}" data-side="${p.side}" fill="#7fa6e8" fill-opacity="0.32" stroke="none" points="${p.points.map(q=>q.join(',')).join(' ')}"/></g>`;
   for(const p of spec.prims.filter(p=>p.t==='poly'&&p.role==='liquid-region'))body+=`<g data-layer="20"><polygon id="${p.id}" data-role="liquid-region" data-solid="${p.solid}" fill="#7fa6e8" fill-opacity="0.32" stroke="none" points="${p.points.map(q=>q.join(',')).join(' ')}"/></g>`;
-  for(const p of spec.prims.filter(p=>p.t==='ellipse'))body+=`<g data-layer="20"><ellipse id="${p.id}" data-role="level-fill" data-solid="${p.solid}" fill="#7fa6e8" fill-opacity="0.32" stroke="none" cx="${p.cx}" cy="${p.cy}" rx="${p.rx}" ry="${p.ry}"/></g>`;
+  for(const p of spec.prims.filter(p=>p.t==='ellipse'))body+=`<g data-layer="20"><ellipse id="${p.id}" data-role="level-fill" data-solid="${p.solid}" ${p.outlineOnly?'fill="none"':'fill="#7fa6e8" fill-opacity="0.32"'} stroke="none" cx="${p.cx}" cy="${p.cy}" rx="${p.rx}" ry="${p.ry}"/></g>`;
   for(const p of spec.prims.filter(p=>p.t==='cutface'))body+=`<g data-layer="20"><path id="${p.id}" data-role="cut-face" data-solid="${p.solid}" data-faces="${p.faces}" fill="#7fa6e8" fill-opacity="0.32" stroke="none" d="M ${p.points.map(q=>q.join(' ')).join(' L ')} Z"/></g>`;
   for(const p of spec.prims.filter(p=>p.t==='poly'&&p.role==='section'))body+=`<g data-layer="20"><polygon id="${p.id}" data-role="section" data-section="axial" data-solid="${p.solid}" fill="#7fa6e8" fill-opacity="0.32" stroke="#2457b8" stroke-width="1.6" stroke-dasharray="6 3" points="${p.points.map(q=>q.join(',')).join(' ')}"/></g>`;
   const prismUnion=model.solids?.[0]?.kind===PRISM_UNION_KIND;

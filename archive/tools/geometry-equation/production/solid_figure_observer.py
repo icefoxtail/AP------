@@ -10,6 +10,7 @@ import hashlib
 import math
 import re
 import xml.etree.ElementTree as ET
+from sphere_section_glyphs import verify_sphere_label
 
 NS = '{http://www.w3.org/2000/svg}'
 DEFAULT_YAW_DEG = 28
@@ -967,6 +968,114 @@ def _stroke_ok(el, expect_dashed, errors, ident):
     if vis is not None and (vis == 'hidden') != _dashed(el): errors.append('SOLID_VIS_ATTRIBUTE_INCONSISTENT:' + ident)
 
 
+def audit_sphere_section_triangle(plan, ctx, solids, frames, scale):
+    """Reconstruct the sphere-section triangle and read all visible objects from SVG."""
+    root, errors = ctx['root'], ctx['errors']
+    section = plan.get('section') or {}
+    tri = section.get('triangle')
+    roles = [e for e in root.iter() if (e.get('data-role') or '').startswith('sphere-section-') or (e.get('data-label-role') or '').startswith('sphere-section-')]
+    if tri is None:
+        if roles: errors.append('SPHERE_SECTION_TRIANGLE_UNDECLARED')
+        return
+    if not isinstance(tri,dict) or set(tri) != {'center','foot','rim','distance'}: raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_INVALID')
+    names = [tri['center'],tri['foot'],tri['rim']]
+    if any(not isinstance(n,str) or not re.fullmatch(r'[A-Z]',n) for n in names) or len(set(names)) != 3: raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_INVALID')
+    if len(solids)!=1 or solids[0]['kind']!='SPHERE' or section.get('kind')!='LEVEL' or any(k in plan for k in ('space','dims','segments','marks','highlights','labels','view')) or 'fill' in section: raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_UNSUPPORTED')
+    spec = (plan.get('solids') or [None])[0]
+    if (spec.get('names') or {}): raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_UNSUPPORTED')
+    solid=solids[0]; sid=solid['id']; radius=solid['r0']; m=re.fullmatch(r'([1-9]\d?)/([1-9]\d?)',section.get('at') or '')
+    if not m: raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_INVALID')
+    n,d=map(int,m.groups())
+    if n>=d: raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_INVALID')
+    z=2*radius*n/d; delta=abs(z-radius); rad=math.sqrt(radius*radius-delta*delta)
+    dist=tri['distance']
+    if type(dist) is not int or dist<=0 or abs(dist-delta)>1e-8*max(1,radius): raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_INVALID')
+    Tx,Ty=frames[sid]
+    def px(point):
+        q=project(point);return (Tx+scale*q[0],Ty-scale*q[1])
+    O,H=px((0,0,radius)),px((0,0,z))
+    A=px((SCREEN_X[0]*rad,SCREEN_X[1]*rad,z))
+    points={'center':O,'foot':H,'rim':A}
+    def close(a,b): return math.hypot(a[0]-b[0],a[1]-b[1])<=POS_TOL
+    ell=[e for e in root.iter(NS+'ellipse') if e.get('data-role')=='level-fill']
+    if len(ell)!=1 or ell[0].get('fill')!='none' or ell[0].get('fill-opacity') is not None: errors.append('SPHERE_SECTION_TRIANGLE_FILL_MISMATCH')
+    # The exposed circular section has a solid front and back; its internal triangle stays dashed.
+    for half in ('front','back'):
+        matches=[e for e in root.iter(NS+'path') if e.get('id')==sid+'-level-'+half]
+        if len(matches)!=1 or matches[0].get('data-circle')!='level' or matches[0].get('data-half')!=half.upper() or matches[0].get('data-vis')!='solid' or matches[0].get('stroke-dasharray') is not None: errors.append('SPHERE_SECTION_TRIANGLE_RIM_VISIBILITY:'+half)
+    circles=[e for e in root.iter(NS+'circle') if e.get('data-role')=='sphere-section-point']
+    if sorted(e.get('id') for e in circles)!=sorted('sphere-section-point-'+k for k in points): errors.append('SPHERE_SECTION_TRIANGLE_POINT_SET')
+    for e in circles:
+        key=(e.get('id') or '').removeprefix('sphere-section-point-')
+        if key not in points or e.get('data-solid')!=sid or e.get('data-point')!=key or not close((_num(e,'cx'),_num(e,'cy')),points[key]) or e.get('fill')!='#111' or abs(_num(e,'r')-2.4)>0.01: errors.append('SPHERE_SECTION_TRIANGLE_POINT_MISMATCH:'+key)
+    expected={'distance':(O,H),'section-radius':(H,A),'sphere-radius':(O,A)}
+    lines=[e for e in root.iter(NS+'line') if e.get('data-role')=='sphere-section-guide']
+    if sorted(e.get('id') for e in lines)!=sorted('sphere-section-'+k for k in expected): errors.append('SPHERE_SECTION_TRIANGLE_GUIDE_SET')
+    for e in lines:
+        key=(e.get('id') or '').removeprefix('sphere-section-')
+        if key not in expected: continue
+        a,b=expected[key]; got=((_num(e,'x1'),_num(e,'y1')),(_num(e,'x2'),_num(e,'y2')))
+        if not close(a,got[0]) or not close(b,got[1]) or e.get('data-solid')!=sid or e.get('stroke')!='#111' or e.get('stroke-width')!='1.6' or e.get('stroke-dasharray')!='5 4' or e.get('data-vis')!='hidden': errors.append('SPHERE_SECTION_TRIANGLE_GUIDE_MISMATCH:'+key)
+    markers=[e for e in root.iter(NS+'polyline') if e.get('data-role')=='sphere-section-right-angle']
+    if len(markers)!=1 or markers[0].get('id')!='sphere-section-right-angle': errors.append('SPHERE_SECTION_TRIANGLE_RIGHT_ANGLE_SET')
+    else:
+        got=_points(markers[0].get('points')); k=min(9,abs(O[1]-H[1])/4,abs(A[0]-H[0])/4); sign=1 if O[1]>H[1] else -1
+        want=[(H[0],H[1]+sign*k),(H[0]+k,H[1]+sign*k),(H[0]+k,H[1])]
+        if len(got)!=3 or any(not close(a,b) for a,b in zip(got,want)) or markers[0].get('stroke')!='#111' or markers[0].get('stroke-width')!='1.2' or markers[0].get('fill')!='none': errors.append('SPHERE_SECTION_TRIANGLE_RIGHT_ANGLE_MISMATCH')
+    expected_labels={'sphere-section-name-center':('name',names[0],O),'sphere-section-name-foot':('name',names[1],H),'sphere-section-name-rim':('name',names[2],A),'sphere-section-label-distance':('number',dist,(O,H))}
+    actual=[g for g in ctx['labels'] if (g.get('data-label-role') or '').startswith('sphere-section-')]
+    if sorted(g.get('id') for g in actual)!=sorted(expected_labels): errors.append('SPHERE_SECTION_TRIANGLE_LABEL_SET')
+    for g in actual:
+        ident=g.get('id'); entry=expected_labels.get(ident); box=ctx['boxes'].get(ident)
+        if entry is None or box is None: continue
+        typ,value,target=entry; tex=g.get('data-tex') or ''
+        owner='sphere-section-'+ident.rsplit('-',1)[-1]
+        if g.get('data-owner')!=owner or g.get('data-label-role')!=('sphere-section-name' if typ=='name' else 'sphere-section-label') or not verify_sphere_label(g,value,plan.get('unit') if typ=='number' else None): errors.append('SPHERE_SECTION_TRIANGLE_GLYPH_MISMATCH:'+ident)
+        if typ=='number':
+            parsed=label_number(tex)
+            if parsed is None or abs(parsed-value)>1e-6*max(1,abs(value)): errors.append('SPHERE_SECTION_TRIANGLE_LABEL_VALUE:'+ident)
+        elif tex!=value: errors.append('SPHERE_SECTION_TRIANGLE_LABEL_VALUE:'+ident)
+        if typ=='name':
+            c=(box[0]+box[2]/2,box[1]+box[3]/2)
+            own=math.hypot(c[0]-target[0],c[1]-target[1])
+            if own>48 or _box_seg_dist(box,target,target)<1.5 or any(own+2>=math.hypot(c[0]-q[0],c[1]-q[1]) for q in points.values() if q!=target): errors.append('SPHERE_SECTION_TRIANGLE_NAME_PLACEMENT:'+ident)
+        else:
+            if _box_seg_dist(box,*target)>48: errors.append('SPHERE_SECTION_TRIANGLE_LABEL_PLACEMENT:'+ident)
+    # Only the sphere, its two section arcs and the declared guides may be painted outside label fragments.
+    expected_paint={
+        'level-'+sid:('ellipse','level-fill','20'),
+        sid+'-outline-upper':('path','sphere-outline','40'), sid+'-outline-lower':('path','sphere-outline','40'),
+        sid+'-equator-front':('path','ellipse-arc','40'), sid+'-equator-back':('path','ellipse-arc','40'),
+        sid+'-level-front':('path','ellipse-arc','40'), sid+'-level-back':('path','ellipse-arc','40'),
+        'sphere-section-distance':('line','sphere-section-guide','40'), 'sphere-section-section-radius':('line','sphere-section-guide','40'),
+        'sphere-section-point-center':('circle','sphere-section-point','45'), 'sphere-section-point-foot':('circle','sphere-section-point','45'), 'sphere-section-point-rim':('circle','sphere-section-point','45'),
+        'sphere-section-right-angle':('polyline','sphere-section-right-angle','55')}
+    expected_paint['sphere-section-sphere-radius']=('line','sphere-section-guide','40')
+    painted=[]
+    for layer in [e for e in root if e.tag==NS+'g']:
+        if layer.get('data-layer')=='90':
+            if len(layer)!=1 or layer[0].tag!=NS+'g' or layer[0].get('id') not in expected_labels: errors.append('SPHERE_SECTION_TRIANGLE_UNDECLARED_PAINT')
+            continue
+        if len(layer)!=1: errors.append('SPHERE_SECTION_TRIANGLE_UNDECLARED_PAINT');continue
+        e=layer[0];ident=e.get('id');expected=expected_paint.get(ident)
+        if expected is None or (e.tag.removeprefix(NS),e.get('data-role'),layer.get('data-layer'))!=expected: errors.append('SPHERE_SECTION_TRIANGLE_UNDECLARED_PAINT')
+        if 'transform' in e.attrib or (e.tag==NS+'path' and (e.get('stroke')!='#111' or e.get('stroke-width')!='1.6' or e.get('fill')!='none')): errors.append('SPHERE_SECTION_TRIANGLE_PAINT_UNSUPPORTED')
+        painted.append(ident)
+    if sorted(painted)!=sorted(expected_paint): errors.append('SPHERE_SECTION_TRIANGLE_PAINT_SET')
+    # Invisible styles or an additional background must not hide a correct triangle.
+    children=[e for e in root if e.tag not in (NS+'title',NS+'desc')]
+    if not children or children[0].tag!=NS+'rect' or children[0].attrib!={'width':root.get('width'),'height':root.get('height'),'fill':'#fff'} or sum(1 for e in root.iter(NS+'rect'))!=1: errors.append('SPHERE_SECTION_TRIANGLE_BACKGROUND_INVALID')
+    root_attrs={'viewBox','width','height','preserveAspectRatio','role','aria-labelledby','data-solid-figure','data-mode','data-scale','data-origin','data-yaw','data-pitch','data-unit','data-publication-profile','data-safe-margin','style'}
+    if set(root.attrib)-root_attrs or root.get('style')!='max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round': errors.append('SPHERE_SECTION_TRIANGLE_PAINT_UNSUPPORTED')
+    for e in root.iter():
+        if any(k in e.attrib for k in ('opacity','stroke-opacity','fill-opacity','filter','mask','clip-path','display','visibility')) or (e is not root and 'style' in e.attrib): errors.append('SPHERE_SECTION_TRIANGLE_PAINT_UNSUPPORTED');break
+        if e.tag==NS+'g' and e.get('data-layer') is not None and (set(e.attrib)!={'data-layer'} or e.get('data-layer') not in ('20','40','45','55','90')): errors.append('SPHERE_SECTION_TRIANGLE_PAINT_UNSUPPORTED');break
+    try:
+        view=[float(v) for v in (root.get('viewBox') or '').split()];w,h=float(root.get('width')),float(root.get('height'))
+        if view != [0,0,w,h] or not (scale*radius < O[0] < w-scale*radius and scale*radius < O[1] < h-scale*radius) or any(not (0 < q[0] < w and 0 < q[1] < h) for q in points.values()): errors.append('SPHERE_SECTION_TRIANGLE_OUTSIDE_VIEWBOX')
+    except (ValueError,TypeError): errors.append('SPHERE_SECTION_TRIANGLE_OUTSIDE_VIEWBOX')
+
+
 def audit_solids(plan, ctx):
     root, errors = ctx['root'], ctx['errors']
     if any(isinstance(spec, dict) and spec.get('kind') == PRISM_UNION_KIND for spec in plan.get('solids') or []):
@@ -1201,6 +1310,7 @@ def audit_solids(plan, ctx):
     check_angle_labels(plan, ctx)
     check_axes_and_text_labels(plan, ctx)
     check_slant_marks(plan, ctx)
+    audit_sphere_section_triangle(plan, ctx, solids, frames, scale)
 
 
 MAX_BALLS = 6
