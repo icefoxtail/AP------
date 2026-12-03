@@ -111,3 +111,9 @@ The latest peer-final-b036 rerender report leaves 2 render failures and 13 visua
 300bc 공식 shallow/full 각 PASS, 렌더·독립 학생 화면 미확인.
 
 - `16_환호여중_1학기_기말_중3_유사-q16-solution`: plan SHA-256 `c786bee33cebe610b8b27facb0b92e9bf40eaa8de2856f5ad6d509f235d0f065`.
+
+## 2026-12-04 운영 반영 #4315
+
+- 대상: `archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사.js`, q5 `problem`
+- plan SHA-256: `0f4d7495255f70e2b05d891aa0b5e5e3609975a6c228ae9fe689b2ad73a2e70d`; SVG SHA-256: `3a704edffad1bf89719cbfcba95390bc58d2f041f98dcafd16063488c28408f4`
+- PR #4315 merge: `02dd8aae8fe7255f22c0cea4ac2166c4fcc59ea4`; 문제 역할 화면 검수 및 연결 완료. CI·학생 배포 결과는 별도 확인 대상.
