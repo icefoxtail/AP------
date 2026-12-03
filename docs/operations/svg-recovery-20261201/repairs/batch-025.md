@@ -95,3 +95,14 @@
 - `21_매산여고_1학기_중간_고1_유사-q13-solution` plan SHA-256 `e0850b4778f0cde74287773b6169045b58d3aa5c99017dcbf02e40a7f3b74510`.
 
 - 금당고 q20 solution: 숨겨진 B 점명과 별도 임의 텍스트를 공식 점명으로 복원, 720×600 적용. plan SHA-256 `d8afb5a8a02387fc9d799349a0c48522fc025352e5d6120e916788b8286ce7ed`; 927d shallow/full PASS, 재렌더 및 점·치수 소유 검수 대기.
+
+## Round2 추가 수리 2차 (2026-12-04)
+
+현행 main 927d8b0f55 공식 shallow/full 각 6/6 PASS. 실제 렌더·학생 화면 및 문제 답 누출 검수 대기.
+
+- `21_풍덕중_2학기_중간_중2_수학-q15-solution` plan SHA-256 `ad3a5ff9c1af6d752be3f0030a24769ef1c606ee6e92ee0878843bc89a4e1009`.
+- `21_풍덕중_2학기_중간_중2_수학-q20-solution` plan SHA-256 `e0a3ff4320ba94d1a9c0c88b76505451120ec4bc3d39259363a711bb399e07f8`.
+- `21_풍덕중_2학기_중간_중2_수학-q24-solution` plan SHA-256 `a75362b933bb61f45039ca34dafbd07600ec4d8bfaca65d423d4805f340b4820`.
+- `21_풍덕중_2학기_중간_중3_수학-q11-solution` plan SHA-256 `d865503b997b5aa0101b2249e2130189751ad0e4c8594aef2eac2a8c38f7071c`.
+- `21_향림중_2학기_중간_중2_수학-q18-solution` plan SHA-256 `da01a31284c221d99c5557769879d4917391f3586b930e9d28a7a2875ea7a271`.
+- `21_금당중_2학기_중간_중3_수학-q7-problem` plan SHA-256 `990b50961f09374500a52affa64bf716bdd0565adfb737ce4e064726abc83006`.

@@ -177,45 +177,50 @@
         "unit": "cm",
         "style": "ARROW",
         "factRole": "GIVEN"
-      },
-      {
-        "id": "AC",
-        "from": "A",
-        "to": "C",
-        "label": "8",
-        "side": "RIGHT",
-        "unit": "cm",
-        "style": "ARROW",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "AD",
-        "from": "A",
-        "to": "D",
-        "label": "9/2",
-        "side": "RIGHT",
-        "unit": "cm",
-        "style": "ARROW",
-        "factRole": "GIVEN"
       }
     ],
-    "textLabels": [
+    "callouts": [
       {
-        "id": "repairAName",
-        "at": "A",
-        "text": "A",
-        "labelKind": "MATH",
-        "anchor": "NW",
-        "factRole": "GIVEN"
+        "id": "kAC",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "D",
+          "C"
+        ],
+        "at": "RIGHT",
+        "scale": 1,
+        "dimensions": [
+          {
+            "id": "cAC",
+            "from": "A",
+            "to": "C",
+            "label": "8",
+            "unit": "cm",
+            "side": "ABOVE",
+            "style": "ARROW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "cAD",
+            "from": "A",
+            "to": "D",
+            "label": "9/2",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "ARROW",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 620,
-    "height": 480
+    "width": 720,
+    "height": 540
   },
   "caption": "닮음으로 구한 대응변의 길이 9/2 cm와 두 같은 각을 표시한다.",
-  "accessibilityDescription": "두 닮은 직각삼각형의 대응변과 같은 각, 계산으로 얻은 9/2 cm 길이를 표시했다.",
+  "accessibilityDescription": "삼각형 ABD와 ACB의 같은 각과 대응변 AB=6 cm, AC=8 cm, AD=9/2 cm를 표시한다.",
   "sourceConditions": [
     {
       "id": "f1",
@@ -227,7 +232,7 @@
       "id": "f2",
       "sourceQuote": "AC=8 cm",
       "condition": "AC=8 cm",
-      "mappedTo": "planeMarks.dimensions[AC]"
+      "mappedTo": "planeMarks.callouts[kAC]"
     },
     {
       "id": "f3",
@@ -245,7 +250,7 @@
       "id": "f5",
       "sourceQuote": "AD=9/2 cm",
       "condition": "AD=9/2 cm",
-      "mappedTo": "planeMarks.dimensions[AD]"
+      "mappedTo": "planeMarks.callouts[kAC]"
     }
   ],
   "newVisualInformation": [
@@ -257,8 +262,5 @@
   ],
   "sourceFile": "archive/exams/original/middle/m2/2mid/21_풍덕중_2학기_중간_중2_수학.js",
   "sourceQid": "q15",
-  "targetAxis": "solution",
-  "hiddenPointNames": [
-    "A"
-  ]
+  "targetAxis": "solution"
 }

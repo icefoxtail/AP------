@@ -234,8 +234,7 @@
   "displayCircles": [],
   "hiddenPointNames": [
     "X",
-    "Y",
-    "B"
+    "Y"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {
@@ -275,30 +274,12 @@
         "side": "MINOR"
       }
     ],
-    "textLabels": [
-      {
-        "id": "repairBName",
-        "at": "B",
-        "text": "B",
-        "labelKind": "MATH",
-        "anchor": "SW",
-        "factRole": "GIVEN"
-      }
-    ],
     "dimensions": [
       {
         "id": "lbl0",
         "from": "O",
         "to": "A",
         "label": "cos(a)",
-        "style": "CURVE",
-        "side": "AUTO"
-      },
-      {
-        "id": "lbl1",
-        "from": "A",
-        "to": "B",
-        "label": "sin(a)",
         "style": "CURVE",
         "side": "AUTO"
       },
@@ -310,14 +291,21 @@
         "style": "CURVE",
         "side": "AUTO"
       }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lbl1",
+        "ownerSegment": "sAB1",
+        "text": "sin(a)"
+      }
     ]
   },
   "coordinateCanvas": {
-    "width": 620,
-    "height": 460
+    "width": 720,
+    "height": 540
   },
-  "caption": "단위원 안의 두 각 a,b와 삼각비로 표시한 세 길이를 비교한다.",
-  "accessibilityDescription": "단위원 안의 두 각 a,b와 두 직각삼각형에서 삼각비로 나타낸 세 길이를 표시했다.",
+  "caption": "반지름 OB=1인 사분원에서 OA=cos a°=sin b°, AB=sin a°이므로 B=(sin b°, sin a°)이다.",
+  "accessibilityDescription": "반지름 OB=1인 사분원에서 OA=cos a°=sin b°, AB=sin a°이므로 B=(sin b°, sin a°)이다.",
   "sourceQuote": "오른쪽 그림과 같이 반지름의 길이가 $1$인 사분원을 좌표평면 위에 나타낼 때, 다음 중에서 점 $\\mathrm{B}$의 좌표를 나타내는 것은? (4점)",
   "sourceConditions": [
     {
