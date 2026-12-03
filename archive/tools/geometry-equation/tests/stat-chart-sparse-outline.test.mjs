@@ -37,19 +37,21 @@ function staticSvg(){
   const spec=statChartSpec(plan,solveStatChart(chart),{fontPx:30}),t=typesetter();
   const styles={axis:'stroke="#111" stroke-width="1.2" fill="none"',arrow:'fill="#111" stroke="none"',markRing:'fill="none" stroke="#111" stroke-width="1.8"',sparseBar:'fill="none" stroke="#111" stroke-width="2"'};
   let body='<rect width="720" height="500" fill="#fff"/>';
-  for(const p of spec.prims){
+  for(const p of [...spec.prims].sort((a,b)=>a.layer-b.layer)){
     const data=Object.entries(p.data??{}).map(([k,v])=>` data-${k}="${v}"`).join(''), head=`id="${p.id}" data-role="${p.role}"${data}`,style=styles[p.cls];
+    body+='<g data-layer="'+p.layer+'">';
     if(p.t==='rect')body+=`<rect ${head} x="${p.x}" y="${p.y}" width="${p.width}" height="${p.height}" ${style}/>`;
     else if(p.t==='line')body+=`<line ${head} x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" ${style}/>`;
     else if(p.t==='circle')body+=`<circle ${head} cx="${p.cx}" cy="${p.cy}" r="${p.r}" ${style}/>`;
     else if(p.t==='polygon')body+=`<polygon ${head} points="${p.points.map(([x,y])=>`${x},${y}`).join(' ')}" ${style}/>`;
     else throw Error('unexpected primitive');
+    body+='</g>';
   }
   for(const l of spec.labels){
     const f=t({id:l.id,owner:l.owner,factRole:'DERIVED_INTERMEDIATE',fontPx:30,panelId:'stat-chart',kind:'MATH',tex:l.tex},identity),{width,height}=f.intrinsic;
     const x=l.anchor.ax==='end'?l.anchor.x-width:l.anchor.ax==='center'?l.anchor.x-width/2:l.anchor.x;
     const y=l.anchor.ay==='middle'?l.anchor.y-height/2:l.anchor.y;
-    body+=`<g id="${l.id}" data-label-role="${l.role}" data-owner="${l.owner}" data-tex="${l.tex}" data-box="${x},${y},${width},${height}" transform="translate(${x} ${y})">${f.svg}</g>`;
+    body+=`<g data-layer="90"><g id="${l.id}" data-font-px="30" data-label-role="${l.role}" data-owner="${l.owner}" data-tex="${l.tex}" data-box="${x},${y},${width},${height}" transform="translate(${x} ${y})">${f.svg}</g></g>`;
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" role="img" aria-labelledby="visual-title visual-desc" data-stat-chart="stat-chart-figure-v1" data-kind="SPARSE_OUTLINE_BARS"><title id="visual-title">막대 분포 비교</title><desc id="visual-desc">다섯 분포의 상대적 막대 높이를 빈 막대로 비교하는 그림이다.</desc>${body}</svg>`;
 }
@@ -67,6 +69,25 @@ test('independent sparse-bar observer rejects fill, relative height, missing and
   assert.ok((await audit(extra)).errors.includes('SC_SPARSE_UNDECLARED_PRIMITIVE'));
   const transformed=svg.replace('id="sparse-bar-0-0"','transform="translate(15 0)" id="sparse-bar-0-0"');
   assert.ok((await audit(transformed)).errors.includes('SC_SPARSE_UNDECLARED_STYLE'));
+  const hiddenRoot=svg.replace('<svg xmlns=', '<svg opacity="0" xmlns=');
+  assert.ok((await audit(hiddenRoot)).errors.includes('SC_SPARSE_ROOT_STYLE'));
+  const shiftedView=svg.replace('viewBox="0 0 720 500"','viewBox="1000 1000 720 500"');
+  assert.ok((await audit(shiftedView)).errors.includes('SC_SPARSE_ROOT_VIEWBOX'));
+  const hiddenLabel=svg.replace('id="sparse-option-0"','visibility="hidden" id="sparse-option-0"');
+  assert.ok((await audit(hiddenLabel)).errors.includes('SC_SPARSE_LABEL_PAINT'));
+  const hiddenBar=svg.replace('id="sparse-bar-0-0"','visibility="hidden" id="sparse-bar-0-0"');
+  assert.ok((await audit(hiddenBar)).errors.includes('SC_SPARSE_UNDECLARED_STYLE'));
+  const d1=svg.match(/<path data-c="31" d="([^"]+)"/)[1],d2=svg.match(/<path data-c="32" d="([^"]+)"/)[1];
+  for(const wrong of [svg.replace(d1,'M0 0'),svg.replace(d1,d2)]){
+    const result=await audit(wrong);assert.ok(result.errors.some(e=>e.startsWith('SC_SPARSE_DIGIT_OUTLINE:')),JSON.stringify(result.errors));
+  }
+  const hiddenInk=svg.replace('<path data-c="31"','<path opacity="0" data-c="31"');
+  assert.ok((await audit(hiddenInk)).errors.includes('SC_SPARSE_LABEL_PAINT'));
+  const bg='<rect width="720" height="500" fill="#fff"/>';
+  const movedBg=svg.replace(bg,'').replace(/<\/svg>$/,bg+'</svg>');
+  assert.ok((await audit(movedBg)).errors.includes('SC_SPARSE_GROUP_STRUCTURE'));
+
+
 });
 
 test('five sparse panels compose and pass the real observer and layout',{timeout:300000},async()=>{
