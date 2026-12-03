@@ -163,7 +163,12 @@ window.questionBank = [
       "standardUnit": "이차곡선",
       "majorUnit": "이차곡선"
     },
-    "majorUnit": "이차곡선"
+    "majorUnit": "이차곡선",
+    "solutionImage": "assets/images/비상_기하_이차곡선_대단원학습평가_고2/q4-solution.svg",
+    "solutionImageAlt": "타원의 두 초점 F(5,0),F′(-5,0) 및 단축 위 꼭짓점 B를 연결한다. OB의 길이는 4, OF의 길이는 5이다.",
+    "solutionImageCaption": "초점거리 5, 단반지름 4로 정해지는 가로 장축 타원",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_기하_이차곡선_대단원학습평가_고2/q04-solution.plan.json"
   },
   {
     "id": 5,

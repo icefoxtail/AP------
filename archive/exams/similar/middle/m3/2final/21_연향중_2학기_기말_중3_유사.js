@@ -144,7 +144,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-063",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "두 시선의 30°·45°를 동일한 높이 h의 직각삼각형으로 묶어 h=30(√3+1)m을 설명한다.",
+    "solutionImageCaption": "해설 그림: 두 시선의 30°·45°를 동일한 높이 h의 직각삼각형으로 묶어 h=30(√3+1)m을 설명한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
