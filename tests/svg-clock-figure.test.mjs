@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {FIGURE_CAPABILITY,checkClockPlan,composeClockFigure} from '../archive/tools/geometry-equation/production/clock-figure-v1.mjs';
+const plan={capability:FIGURE_CAPABILITY,clock:{hour:8,minute:20,pClockDegrees:22,names:{center:'O',hour:'A',minute:'B',p:'P'}}};
+test('clock plan advances the hour hand and does not expose the calculated angle',()=>{
+  assert.deepEqual(checkClockPlan(plan).angles,{hour:250,minute:120,p:22});
+  assert.throws(()=>checkClockPlan({...plan,caption:'정답은 65도'}),/CLOCK_TEXT_UNSUPPORTED/);
+});
+test('incomplete composition explicitly refuses publication',async()=>{
+  const out=await composeClockFigure();
+  assert.equal(out.status,'CLOCK_COMPOSITION_NOT_READY');assert.equal(out.svg,null);assert.equal(out.productionAuthorized,false);
+});
