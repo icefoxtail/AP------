@@ -203,7 +203,12 @@ window.questionBank = [
     "image": "assets/images/비상_미적분1_도함수의활용_중단원학습점검_고2/q7-problem.svg",
     "imageAlt": "최고차항 계수가 −1인 삼차함수의 도함수 그래프. x=0과 2를 지나는 아래로 열린 포물선이다.",
     "imageCaption": "최고차항 계수가 −1인 삼차함수의 도함수 그래프. x=0과 2를 지나는 아래로 열린 포물선이다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/비상_미적분1_도함수의활용_중단원학습점검_고2/q7-solution.svg",
+    "solutionImageAlt": "삼차함수의 x=0인 극소점 높이 3과 x=2인 극대점 높이 7을 함께 표시한 그래프.",
+    "solutionImageCaption": "도함수의 영점 x=0에서 극솟값 f(0)=3, x=2에서 극댓값 f(2)=7을 갖는 원함수 y=-x³+3x²+3.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_미적분1_도함수의활용_중단원학습점검_고2/q07-solution.plan.json"
   },
   {
     "id": 8,
