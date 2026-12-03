@@ -13,238 +13,43 @@
         "id": "O1",
         "op": "SOURCE_POINT",
         "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "6"
-            },
-            {
-              "kind": "integer",
-              "value": "4"
-            }
-          ]
-        },
+        "args": { "coordinates": [
+          { "kind": "integer", "value": "3" },
+          { "kind": "integer", "value": "4" }
+        ] },
         "outputType": "POINT",
         "factRole": "GIVEN"
       },
       {
-        "id": "O2",
+        "id": "B",
         "op": "SOURCE_POINT",
         "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "5"
-            },
-            {
-              "kind": "integer",
-              "value": "-6"
-            }
-          ]
-        },
+        "args": { "coordinates": [
+          { "kind": "integer", "value": "6" },
+          { "kind": "integer", "value": "0" }
+        ] },
         "outputType": "POINT",
         "factRole": "GIVEN"
       },
       {
-        "id": "K1",
+        "id": "K",
         "op": "CIRCLE_CENTER_RADIUS",
-        "inputs": [
-          "O1"
-        ],
-        "args": {
-          "radius": {
-            "kind": "integer",
-            "value": "2"
-          }
-        },
+        "inputs": ["O1"],
+        "args": { "radius": { "kind": "integer", "value": "1" } },
         "outputType": "CIRCLE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "K2",
-        "op": "CIRCLE_CENTER_RADIUS",
-        "inputs": [
-          "O2"
-        ],
-        "args": {
-          "radius": {
-            "kind": "integer",
-            "value": "2"
-          }
-        },
-        "outputType": "CIRCLE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "X",
-        "op": "SOURCE_LINE",
-        "inputs": [],
-        "args": {
-          "a": {
-            "kind": "integer",
-            "value": "0"
-          },
-          "b": {
-            "kind": "integer",
-            "value": "1"
-          },
-          "c": {
-            "kind": "integer",
-            "value": "0"
-          }
-        },
-        "outputType": "LINE",
         "factRole": "GIVEN"
       },
       {
-        "id": "D",
-        "op": "SOURCE_LINE",
-        "inputs": [],
-        "args": {
-          "a": {
-            "kind": "integer",
-            "value": "1"
-          },
-          "b": {
-            "kind": "integer",
-            "value": "-1"
-          },
-          "c": {
-            "kind": "integer",
-            "value": "0"
-          }
-        },
-        "outputType": "LINE",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "U1",
-        "op": "LINE_REFLECTION",
-        "inputs": [
-          "O1",
-          "X"
-        ],
-        "args": {},
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "U2",
-        "op": "LINE_REFLECTION",
-        "inputs": [
-          "O2",
-          "D"
-        ],
-        "args": {},
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "R1",
-        "op": "CIRCLE_CENTER_RADIUS",
-        "inputs": [
-          "U1"
-        ],
-        "args": {
-          "radius": {
-            "kind": "integer",
-            "value": "2"
-          }
-        },
-        "outputType": "CIRCLE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "R2",
-        "op": "CIRCLE_CENTER_RADIUS",
-        "inputs": [
-          "U2"
-        ],
-        "args": {
-          "radius": {
-            "kind": "integer",
-            "value": "2"
-          }
-        },
-        "outputType": "CIRCLE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "J1",
+        "id": "A",
         "op": "DIVISION_POINT",
-        "inputs": [
-          "U1",
-          "U2"
-        ],
+        "inputs": ["O1", "B"],
         "args": {
-          "m": {
-            "kind": "integer",
-            "value": "2"
-          },
-          "n": {
-            "kind": "integer",
-            "value": "13"
-          },
+          "m": { "kind": "integer", "value": "1" },
+          "n": { "kind": "integer", "value": "4" },
           "mode": "INTERNAL"
         },
         "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "J2",
-        "op": "DIVISION_POINT",
-        "inputs": [
-          "U1",
-          "U2"
-        ],
-        "args": {
-          "m": {
-            "kind": "integer",
-            "value": "13"
-          },
-          "n": {
-            "kind": "integer",
-            "value": "2"
-          },
-          "mode": "INTERNAL"
-        },
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "T",
-        "op": "LINE_THROUGH",
-        "inputs": [
-          "U1",
-          "U2"
-        ],
-        "args": {},
-        "outputType": "LINE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "P",
-        "op": "LINE_INTERSECTION",
-        "inputs": [
-          "T",
-          "X"
-        ],
-        "args": {},
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "Q",
-        "op": "LINE_INTERSECTION",
-        "inputs": [
-          "T",
-          "D"
-        ],
-        "args": {},
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "CONCLUSION"
       },
       {
         "id": "O",
@@ -258,152 +63,82 @@
         "id": "U",
         "op": "NORMALIZATION_AXIS",
         "inputs": [],
-        "args": {
-          "length": {
-            "kind": "integer",
-            "value": "1"
-          }
-        },
+        "args": { "length": { "kind": "integer", "value": "1" } },
         "outputType": "POINT",
         "factRole": "GIVEN"
       }
     ]
   },
-  "displayPoints": [
-    "O1",
-    "O2",
-    "U1",
-    "U2",
-    "J1",
-    "J2",
-    "P",
-    "Q"
-  ],
-  "displayCircles": [
-    "K1",
-    "K2",
-    "R1",
-    "R2"
-  ],
-  "displayLines": [
-    "D",
-    "X"
-  ],
+  "displayPoints": ["O1", "A", "B"],
+  "displayCircles": ["K"],
   "displaySegments": [
-    {
-      "id": "r1",
-      "refs": [
-        "U1",
-        "J1"
-      ]
-    },
-    {
-      "id": "closest",
-      "refs": [
-        "J1",
-        "J2"
-      ]
-    },
-    {
-      "id": "r2",
-      "refs": [
-        "J2",
-        "U2"
-      ]
-    }
+    { "id": "sOA", "refs": ["O1", "A"] },
+    { "id": "sAB", "refs": ["A", "B"] },
+    { "id": "sOB", "refs": ["O1", "B"] }
   ],
-  "pointNames": {
-    "O1": "O₁",
-    "O2": "O₂",
-    "U1": "M′",
-    "U2": "N′",
-    "J1": "A′",
-    "J2": "B′"
-  },
-  "coordinateLabels": [
-    "U1",
-    "U2"
-  ],
+  "pointNames": { "O1": "O", "A": "A", "B": "B" },
+  "coordinateLabels": ["O1", "B"],
   "coordinatePlacement": "PANEL",
-  "lineLabels": [
-    {
-      "nodeId": "D",
-      "form": "SLOPE_INTERCEPT"
-    }
-  ],
+  "axisTickValues": { "x": [3, 6], "y": [4] },
   "planeMarks": {
+    "facts": [
+      { "kind": "ON_CIRCLE", "circle": "K", "points": ["A"] }
+    ],
     "expressionLabels": [
       {
-        "id": "rad1",
-        "ownerSegment": "r1",
-        "text": "2",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "id": "lengthOA",
+        "ownerSegment": "sOA",
+        "text": "1",
+        "labelAt": "MID",
+        "side": "LEFT",
+        "ownership": "NEAREST",
+        "factRole": "GIVEN"
       },
       {
-        "id": "gap",
-        "ownerSegment": "closest",
-        "text": "11",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "id": "lengthAB",
+        "ownerSegment": "sAB",
+        "text": "4",
+        "labelAt": "MID",
+        "side": "LEFT",
+        "ownership": "NEAREST",
+        "factRole": "CONCLUSION"
       },
       {
-        "id": "rad2",
-        "ownerSegment": "r2",
-        "text": "2",
+        "id": "lengthOB",
+        "ownerSegment": "sOB",
+        "text": "5",
+        "labelAt": "MID",
+        "side": "RIGHT",
+        "ownership": "NEAREST",
         "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
-  "caption": "반사된 두 원의 중심 연결선과 경유 교점 P,Q",
-  "accessibilityDescription": "첫째 원을 x축에, 둘째 원을 y=x에 반사한 뒤 두 반사 원의 가까운 원주점 A′,B′를 이었다. 중심거리 15, 반지름 2 두 개와 경유점 P,Q의 순서를 보여 준다.",
+  "caption": "중심과 원 위의 점 및 외부점을 잇는 선분",
+  "accessibilityDescription": "중심 O(3,4), 원 위의 점 A, 점 B(6,0)와 선분 OA, AB, OB를 나타낸 좌표 그림이다.",
   "sourceConditions": [
     {
-      "id": "ref1",
-      "condition": "첫째 원 중심 6,4를 x축에 반사",
-      "mappedTo": [
-        "U1",
-        "R1"
-      ]
+      "id": "circle",
+      "condition": "원 C: (x−3)²+(y−4)²=1",
+      "mappedTo": ["O1", "K", "A"]
     },
     {
-      "id": "ref2",
-      "condition": "둘째 원 중심 5,-6를 y=x에 반사",
-      "mappedTo": [
-        "U2",
-        "R2",
-        "D"
-      ]
+      "id": "externalPoint",
+      "condition": "점 B(6,0)",
+      "mappedTo": "B"
     },
     {
-      "id": "radii",
-      "condition": "반사한 원의 반지름 각각 2",
-      "mappedTo": [
-        "r1",
-        "r2",
-        "rad1",
-        "rad2"
-      ]
+      "id": "nearestPoint",
+      "condition": "O에서 B 쪽의 원주점에서 최솟값이 달성된다",
+      "mappedTo": ["A", "sOA", "sAB", "sOB"]
     },
     {
-      "id": "nearest",
-      "condition": "중심거리 15에서 반지름 둘을 뺀 11",
-      "mappedTo": [
-        "J1",
-        "J2",
-        "closest",
-        "gap"
-      ]
-    },
-    {
-      "id": "crossings",
-      "condition": "P는 x축, Q는 y=x와 중심선의 교점이고 A′–P–Q–B′ 순서",
-      "mappedTo": [
-        "P",
-        "Q",
-        "D"
-      ]
+      "id": "distances",
+      "condition": "OB=5, OA=1이므로 AB=4",
+      "mappedTo": ["lengthOA", "lengthAB", "lengthOB"]
     }
   ],
   "newVisualInformation": [
-    "두 반사 원, 두 원주점, 경유축 교점 P와 Q, 중심선의 반지름·원 사이 길이를 그려 등호 성립 순서를 확인한다."
+    "내분점 A를 원 위에 두고 OB, OA, AB를 구분해 중심거리 5와 반지름 1, 최단거리 4의 관계를 보여 준다."
   ]
 }

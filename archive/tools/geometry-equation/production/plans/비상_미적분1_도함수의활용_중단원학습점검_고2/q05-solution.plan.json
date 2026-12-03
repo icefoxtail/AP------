@@ -1,10 +1,11 @@
 {
   "capability": "polynomial-spike-v1",
+  "coordinateLeader": ["C"],
   "graphPlan": {
     "family": "polynomial", "coefficients": ["1", "1", "0", "1"],
     "sourceDomain": {"kind": "ALL_REALS"},
-    "domain": [-1.8, 2.8], "viewport": [-2, 3, -6, 19],
-    "axisTickValues": {"x": [-1, 2], "y": [-1, 11]},
+    "domain": [-1.8, 2.8], "requiredPoints": [{"id": "C", "x": 1, "y": 3}], "viewport": [-2, 3, -6, 19],
+    "axisTickValues": {"x": [], "y": []},
     "overlays": {
       "lines": [
         {"id": "secant", "slope": "4", "intercept": "3", "label": "y=4x+3"},
@@ -12,8 +13,7 @@
       ],
       "points": [
         {"id": "A", "curveX": "-1", "coordinates": true},
-        {"id": "B", "curveX": "2", "coordinates": true},
-        {"id": "C", "curveX": "1", "coordinates": true, "labelDirection": "NE"}
+        {"id": "B", "curveX": "2", "coordinates": true}
       ]
     }
   },
@@ -24,7 +24,7 @@
   "sourceConditions": [
     {"id": "c1", "condition": "f(x)=x³+x+1", "mappedTo": "graphPlan.coefficients"},
     {"id": "c2", "condition": "a>1, 풀이로 구한 a=2", "mappedTo": "graphPlan.overlays.points[A,B]"},
-    {"id": "c3", "condition": "c=1, f'(1)=4", "mappedTo": "graphPlan.overlays.points[C],graphPlan.overlays.lines[tangent]"},
+    {"id": "c3", "condition": "c=1, f'(1)=4", "mappedTo": "graphPlan.requiredPoints[C],graphPlan.overlays.lines[tangent]"},
     {"id": "c4", "condition": "평균변화율 4", "mappedTo": "graphPlan.overlays.lines[secant]"}
   ],
   "newVisualInformation": ["구간 할선과 중간 접선을 실제 동일한 기울기로 그린다."]

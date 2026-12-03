@@ -109,3 +109,52 @@
 - 전체 문항 상태·기존 수정: `repairs/batch-037-terra-all-rows-20261202.md` 및 해당 `batch-037-terra-*.md` 기록.
 - 재렌더 결과: `repairs/batch-037-rerender-final-20261203.md` (PR #4191, merge `ecedad59f4d4c787abe573d3275c1d439f2d4376`).
 - 원격 수리 계획 원본·lint 근거의 provenance: handoff ref `codex/svg-recovery-handoff`; 최신 main lint worktree.
+
+
+## Round 2 재수리 결과 (2026-12-03, latest main def20c5957a003b1f41329a88895b20924a281e7)
+
+검토 기준은 최신 origin/main 발문·보기·정답·해설과 현재 AUTHOR_GUIDE 및 docs/agents/visual-svg.md이다. 대상 역할 28개 실패 플랜과, 같은 문항의 문제 플랜에서 확인한 source mismatch 1개를 포함해 플랜 29개를 수정했다. 공식 production plan lint는 최신 main의 archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs를 사용했다. 수정 플랜 전체가 shallow 29/29 PASS, full 29/29 PASS다. 문제/해설 SVG 재렌더는 이 단계에서 실행하지 않았다.
+
+| 문항·역할 | 원래 실패·보류 사유 | 수정 또는 필요한 후속 | shallow / full | 판정 | 수정 플랜 경로 · SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| 15_신흥중 q11 해설 | LAYOUT_INVENTORY_INCOMPLETE | 겹치던 두 선분 라벨을 서로 다른 끝점·측면으로 옮김 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/15_신흥중_2학기_기말_중3_유사/q11-solution.plan.json · b45d9ea21c2e716c772279a36e8d32d3474721f47b6d6d0aff8de69f4e9341d7 |
+| 15_신흥중 q15 해설 | LAYOUT_INVENTORY_INCOMPLETE | 선분·원주각 라벨을 각각 다른 위치로 분리 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/15_신흥중_2학기_기말_중3_유사/q15-solution.plan.json · 02a78158ef14c679ed9864f3c0b8b03cc026ed0d5c748de00cec89eb9383a4f9 |
+| 15_신흥중 q16 해설 | LAYOUT_INVENTORY_INCOMPLETE | 유도된 각 42°를 지원되는 LEADER 배치로 전환 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/15_신흥중_2학기_기말_중3_유사/q16-solution.plan.json · 94f36606cf16f034666f57196fba1f90775b04843e4402acd5e0591eb8ea10a7 |
+| 15_왕의중 q03 문제 | LAYOUT_INVENTORY_INCOMPLETE | 겹치는 길이 라벨 위치를 분리하고 단위·삼각비 조건 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/15_왕의중_2학기_기말_중3_유사/q03-problem.plan.json · e81cdd460b349e540608032bf22a4fdda0f00464537ad898bc0b4de79244eece |
+| 15_왕의중 q03 해설 | LAYOUT_INVENTORY_INCOMPLETE | 겹치는 길이·cos x 라벨 위치를 분리하고 조건 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/15_왕의중_2학기_기말_중3_유사/q03-solution.plan.json · a758888810dbca4cebb62eb9a06bba7c48ee8a653ed6412e0db1c31d780ae760 |
+| 15_왕의중 q21 해설 | LAYOUT_INVENTORY_INCOMPLETE | 유도된 선분 길이 라벨을 별도 끝·측면으로 배치 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/15_왕의중_2학기_기말_중3_유사/q21-solution.plan.json · aa79d8fc0a3bc3529bef2daf385e8f15c502cfa03a5355e40c9ba3cf20ac053b |
+| 15_왕의중 q25 문제 | LAYOUT_INVENTORY_INCOMPLETE | 주어진 길이와 미지수 라벨을 다른 선분 끝으로 분리 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/15_왕의중_2학기_기말_중3_유사/q25-problem.plan.json · 5a628f7db1582d65bcd95a1adf2093443b8ceaefccd8d9770cd1a474efaeef04 |
+| 15_왕의중 q25 해설 | LAYOUT_INVENTORY_INCOMPLETE | 유도된 BP 길이와 주어진 길이·미지수 라벨 분리 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/15_왕의중_2학기_기말_중3_유사/q25-solution.plan.json · b8990e0e120ffafe7b32ecd4661ef223e1a633dd0cec45ed9356f31f8113d641 |
+| AP 모의고사 1회 q24 해설 | COORDINATE_PANEL_TOO_TALL | 미지원 coordinateLeader 제거, 캔버스 높이 540 복원 및 지원 labelDirections 적용; 최신 JS 해설 불일치와 D 이름 배치 기능은 별도 보류 | PASS / PASS | 본문·엔진 보류 | archive/tools/geometry-equation/production/plans/AP수학학원_1학기_기말_중1_모의고사_1회/q24-solution.plan.json · 78660d8848deae66132dcee0197075ab6b63d006672851aaf8b201a56c268b11 |
+| AP 모의고사 4회 q15 문제 | LAYOUT_INVENTORY_INCOMPLETE | 동생 callout 방향을 NW에서 N으로 옮김 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/AP수학학원_1학기_기말_중1_모의고사_4회/q15-problem.plan.json · 9997886a242dcd6e6694748fcd12729a6b81014f305cba245e48c98237f23686 |
+| AP 모의고사 4회 q15 해설 | LAYOUT_INVENTORY_INCOMPLETE | 동생 callout 방향을 N으로 변경; 최신 JS 해설 본문이 그래프 상황과 불일치해 보류 | PASS / PASS | 본문 수정 보류 | archive/tools/geometry-equation/production/plans/AP수학학원_1학기_기말_중1_모의고사_4회/q15-solution.plan.json · 24743972b3a2725b4292f675b434469e0d4cbe9ead857f6366ad8a3b9771f6df |
+| AP 모의고사 5회 q15 문제 | LAYOUT_INVENTORY_INCOMPLETE | x 표시 범위를 9~17.5로 넓히고 10~16 눈금 전부 보존; 단위는 축 제목 대신 캡션에 둠 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/AP수학학원_1학기_기말_중1_모의고사_5회/q15-problem.plan.json · fb71b44ea087836d971d8b7c3506c3cb26d72fe511fa3b9de6e7a7239e704b47 |
+| 동아 공통수학1 이차방정식 q01 해설 | COMPOSITE_CAPTION_TOO_LARGE | 각 패널 캡션을 번호만 남겨 수식과의 폭 초과 제거; 상단 전체 설명은 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/동아_공통수학1_이차방정식과이차함수_중단원연습_고1/q01-solution.plan.json · 7daa912d79bc339284587db4e167a103c6a054faf48f9f2cb6f51462e3f57e1f |
+| 미래엔 공통수학1 복소수 q04 해설 | COMPOSITE_CAPTION_TOO_LARGE | 패널별 긴 캡션을 번호로 축약하고 상단 전체 설명 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/미래엔_공통수학1_복소수와이차방정식_중단원마무리_고1/q04-solution.plan.json · b525fe442db66bea6af9c64304a7de7e0709458b6d21c067493d161577ef1a19 |
+| 미래엔 공통수학1 이차방정식 q01 해설 | COMPOSITE_CAPTION_TOO_LARGE | 패널별 긴 설명을 번호만으로 축약하고 전체 캡션 보존 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/미래엔_공통수학1_이차방정식과이차함수_중단원마무리_고1/q01-solution.plan.json · 185fbe4e418b63ce415bfbb311733c721dc8eec29e095c4c233986f78eeb97cc |
+| 미래엔 공통수학1 이차방정식 q03 해설 | COMPOSITE_CAPTION_TOO_LARGE | 패널별 긴 설명을 번호만으로 축약하고 전체 캡션 보존 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/미래엔_공통수학1_이차방정식과이차함수_중단원마무리_고1/q03-solution.plan.json · 03a7aef9d65a815a44a50f22eba676142e8a10fdafef3a87764feac133b0ae2b |
+| 미래엔 대수 지수로그 중단원 q01 해설 | LAYOUT_INVENTORY_INCOMPLETE | 점 P와 겹치던 y=−1 눈금 라벨 충돌을 없애고 P의 좌표를 보존 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/미래엔_대수_지수함수와로그함수_중단원마무리_고2/q01-solution.plan.json · 5c7d4e9246a1b2f1b1a3334a98767b3eba8b7da28c3409f901eaa3e9092bb9cf |
+| 백발백중 도형의이동 q01 해설 | LAYOUT_INVENTORY_INCOMPLETE | 자동 눈금 대신 출처가 있는 x=3,6 및 y=−6,2 눈금만 명시 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_집합_P102-105_20261023_유사50/q01-solution.plan.json · 6a00699f14ec2ea262bc1487465b5e6539dd343ff4479349e0612119d890608f |
+| 백발백중 도형의이동 q03 문제 | LAYOUT_INVENTORY_INCOMPLETE 및 최신 발문 대조 중 구도 불일치 확인 | 두 낡은 원 대신 최신 문제의 원 C 중심 O(3,4), 반지름 1, B(6,0)만 표시; A와 최솟값은 문제 그림에서 제외 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_집합_P102-105_20261023_유사50/q03-problem.plan.json · 31cfb163631d411786553e02f87d43248a50fceb28f10b8a8a5c2aac36494171 |
+| 백발백중 도형의이동 q03 해설 | LAYOUT_INVENTORY_INCOMPLETE 및 구 plan의 다른 문항 반사원 불일치 | 최신 원·외부점에서 분할점 A를 구성하고 원 위·OB 길이 관계를 표시 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_집합_P102-105_20261023_유사50/q03-solution.plan.json · a5a4c69a0bcb5c94322dca0a2e64a14903aff6ce339c5e057363af70af04ab8b |
+| 백발백중 집합과명제 q42 문제 | LAYOUT_INVENTORY_INCOMPLETE | 캔버스 높이 600으로 넓히고 source에 있는 x=4,6,8 눈금만 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/백발백중_공통수학2_집합과명제_P142-145_20261023_유사50/q42-problem.plan.json · 7d2ac12abe2a22c7a9b0104a55cd303abb43f329b24fdc6d770ad28aed7f083f |
+| 비상 공통수학1 방정식 q07 해설 | NUMBER_LINE_LABEL_TOO_LARGE | 중복 안내 문장을 숨기고 짧은 설명으로 바꾸되 전체 범위·답은 캡션/대체 설명에 보존 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/비상_공통수학1_여러가지방정식과부등식_중단원학습점검_고1/q07-solution.plan.json · af0bae080c23f2eac76938d4777f0b3b0e283a6bb0394447476005dd727d7a63 |
+| 비상 공통수학1 이차방정식 q03 해설 | COMPOSITE_CAPTION_TOO_LARGE | 패널 캡션만 번호로 축약하고 상단 전체 설명 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/비상_공통수학1_이차방정식과이차함수_중단원학습점검_고1/q03-solution.plan.json · 984c0c35ec82f49b4c4f6856d2b1901e73cae50dee739d91ae705e7995cc0a31 |
+| 비상 공통수학2 도형의이동 q08 문제 | COORDINATE_PANEL_TOO_TALL | 지원되지 않는 coordinateLeader를 뺀 뒤 축·원·±2 눈금 유지하고 labelDirections를 씀 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/비상_공통수학2_도형의이동_중단원학습점검_고1/q08-problem.plan.json · 852ec0bc999330ac0039ce2144fb502bc16c2a429a1f705502c479074ad60803 |
+| 비상 미적분1 도함수 활용 q03 해설 | OVERLAY_COORDINATES_LABEL_AMBIGUOUS_OWNER | T를 requiredPoints로 선언해 좌표 라벨 소유자를 고정 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/비상_미적분1_도함수의활용_중단원학습점검_고2/q03-solution.plan.json · 675b0590d62e6bf38053b6f386bc88f053fb657775378579b298f4777df3c70e |
+| 비상 미적분1 도함수 활용 q05 해설 | OVERLAY_COORDINATES_LABEL_AMBIGUOUS_OWNER | C를 requiredPoints로 승격해 좌표 라벨 소유자를 고정 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/비상_미적분1_도함수의활용_중단원학습점검_고2/q05-solution.plan.json · 0409ef47a64798316a79638728a1ffd452e125155809dfd815b79bb0d2f8f133 |
+| 비상 미적분1 도함수 활용 q07 해설 | 시각 HOLD: 극소점 P(0,3)이 x축에 2~3px로 붙음 | 화면 영역을 좁혀 x축 간격을 키우고 중복 x=2 눈금 제거, Q 좌표는 보존 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/비상_미적분1_도함수의활용_중단원학습점검_고2/q07-solution.plan.json · b99614bf3d9a8dada9e77e597002bd059e33fca134a93de4261921933b31e33b |
+| 비상 미적분1 도함수 활용 q09 해설 | LAYOUT_INVENTORY_INCOMPLETE | 경계선 y=0과 y=−4 라벨을 START/END로 나눠 보존 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/비상_미적분1_도함수의활용_중단원학습점검_고2/q09-solution.plan.json · 6897bf727935bb01681a7d22d31914382bc59bdacb880949f68a1dc580b6455e |
+| 비상 미적분1 미분 q12 해설 | 시각 HOLD: y=0,10,27 경계가 겹쳐 판독 어려움 | 표시 범위를 넓히고 중복 tick·축선을 줄여 꼭짓점과 y=27,10 조건선을 보존 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/비상_미적분1_미분_대단원학습평가_고2/q12-solution.plan.json · 5f5ad92458cae5f5ac4ad38c6ab39ec2f513a7c99b7b00ab5fd827470dcf28f5 |
+
+### 수정하지 않은 현재 배치37 항목
+
+| 문항·역할 | 최신 사유 | 필요한 후속 및 근거 | shallow / full | plan 경로 |
+| --- | --- | --- | --- | --- |
+| AP수학학원 1학기 기말 중1 모의고사 1회 q19 문제 | LAYOUT_INVENTORY_INCOMPLETE: tick-y-20-label | 주어진 y=20 값을 지우거나 바꾸면 안 된다. tick/label placement가 분리되는 엔진 배치 지원 후 같은 조건으로 재렌더해야 한다. | NOT_RUN / NOT_RUN | archive/tools/geometry-equation/production/plans/AP수학학원_1학기_기말_중1_기말고사/q19-problem.plan.json |
+| 동아 공통수학1 나머지정리 q12 문제 | LAYOUT_INVENTORY_INCOMPLETE: topA, topX, bottomP | 원문 직사각형 안의 점 이름과 다항식을 모두 보존할 라벨 배치가 필요하다. 현 계약에 자리 지정으로 해결됐다는 근거가 없어 엔진/진단 후속으로 보류한다. | NOT_RUN / NOT_RUN | archive/tools/geometry-equation/production/plans/동아_공통수학1_나머지정리와인수분해_중단원연습_고1/q12-problem.plan.json |
+| 동아 공통수학1 이차방정식 q02 해설 | 실물 HOLD: 3개 그래프가 1440·390 화면 모두에서 작아 식·좌표·교점 관계 판독 불가 | composite renderer의 그래프 단일열/세로 배치 지원이 필요하다. 현재 2열 강제 레이아웃에서 캔버스 조정만으로 해결됐다는 근거가 없어 보류한다. | NOT_RUN / NOT_RUN | archive/tools/geometry-equation/production/plans/동아_공통수학1_이차방정식과이차함수_중단원연습_고1/q02-solution.plan.json |
+
+- #4247·#4248 병합 대기 28건은 이 작업에서 제외했다. 유지 판정된 기존 그림도 재작업하지 않았다.
+- 장부의 앞 절에 있는 기존 보류 17건은 과거 사유와 근거를 유지한다. 이번 배치37 수정 대상이 아니며 이 실행의 lint는 NOT_RUN이다.
+- 판정 PASS는 두 공식 plan lint만 뜻하며, 재렌더·학생 화면 검수·JS 연결은 아직이다.
