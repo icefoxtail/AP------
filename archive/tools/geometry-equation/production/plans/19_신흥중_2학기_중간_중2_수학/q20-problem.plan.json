@@ -210,22 +210,6 @@
         "text": "6"
       }
     ],
-    "dimensions": [
-      {
-        "id": "dim0",
-        "from": "A",
-        "to": "E",
-        "label": "4",
-        "side": "ABOVE"
-      },
-      {
-        "id": "dim1",
-        "from": "E",
-        "to": "C",
-        "label": "5",
-        "side": "ABOVE"
-      }
-    ],
     "parallels": [
       {
         "id": "par0",
@@ -241,6 +225,38 @@
         "segments": [
           "sAB",
           "sDF"
+        ]
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kAC",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "E",
+          "C"
+        ],
+        "at": "BELOW",
+        "dimensions": [
+          {
+            "id": "dim0",
+            "from": "A",
+            "to": "E",
+            "label": "4",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          },
+          {
+            "id": "dim1",
+            "from": "E",
+            "to": "C",
+            "label": "5",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
         ]
       }
     ]
