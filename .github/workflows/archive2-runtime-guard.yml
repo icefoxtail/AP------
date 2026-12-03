@@ -112,14 +112,33 @@ jobs:
           --scope "$RUNNER_TEMP/archive-ci-scope.json"
           --output "$RUNNER_TEMP/reviewed-problem-ui-plan.json"
 
+      # The existing scope uses git diff --no-renames and is revalidated on this checkout.
+      # On unavailable or ambiguous evidence leave the normal checks enabled.
+      - name: Identify proven visual-audit-only change
+        id: audit_only
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' && steps.plan.outcome == 'success' && steps.plan.outputs.required == 'false' }}
+        continue-on-error: true
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {readScope,isAuditOnlyGuardScope} from './tools/ci/archive-ci-scope.mjs';
+          let skip = false;
+          try {
+            const scope = readScope(process.env.RUNNER_TEMP + '/archive-ci-scope.json', process.cwd(), process.env.GITHUB_EVENT_NAME);
+            skip = isAuditOnlyGuardScope(scope, file => {try{return fs.lstatSync(file).isFile();}catch{return false;}});
+          } catch { /* keep the normal runtime checks */ }
+          if (skip) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, 'Runtime and browser checks NOT_APPLICABLE: proven visual-audit-only changes; lightweight UI contract and plan still run.\n');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `skip=${skip}\n`);
+          NODE
+
       # --- Shared browser tooling, installed once for every check below that needs a browser ---
       - uses: browser-actions/setup-chrome@v1
-        if: ${{ !cancelled() && (steps.scope.outputs.runtime_chrome == 'true' || steps.scope.outputs.solution_browser == 'true' || steps.scope.outputs.mode == 'archive-content' || steps.scope.outputs.scoped_browser_changed == 'true' || steps.plan.outputs.required == 'true') }}
+        if: ${{ !cancelled() && !(steps.audit_only.outcome == 'success' && steps.audit_only.outputs.skip == 'true') && (steps.scope.outputs.runtime_chrome == 'true' || steps.scope.outputs.solution_browser == 'true' || steps.scope.outputs.mode == 'archive-content' || steps.scope.outputs.scoped_browser_changed == 'true' || steps.plan.outputs.required == 'true') }}
         id: chrome
         with:
           chrome-version: stable
       - name: Install the pinned browser driver outside the checkout
-        if: ${{ !cancelled() && (steps.scope.outputs.solution_browser == 'true' || steps.scope.outputs.mode == 'archive-content' || steps.scope.outputs.scoped_browser_changed == 'true' || steps.plan.outputs.required == 'true') }}
+        if: ${{ !cancelled() && !(steps.audit_only.outcome == 'success' && steps.audit_only.outputs.skip == 'true') && (steps.scope.outputs.solution_browser == 'true' || steps.scope.outputs.mode == 'archive-content' || steps.scope.outputs.scoped_browser_changed == 'true' || steps.plan.outputs.required == 'true') }}
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
         run: npm install --prefix "$RUNNER_TEMP/archive-solution-browser" --no-save --package-lock=false --no-audit --no-fund playwright@1.62.1
@@ -137,7 +156,7 @@ jobs:
       # --- Archive2 50-question solution Chrome ---
       - name: Verify image deadlines and render feedback regressions
         id: solution_tests
-        if: ${{ !cancelled() && steps.scope.outputs.solution_browser == 'true' }}
+        if: ${{ !cancelled() && !(steps.audit_only.outcome == 'success' && steps.audit_only.outputs.skip == 'true') && steps.scope.outputs.solution_browser == 'true' }}
         timeout-minutes: 5
         run: >-
           node --test
@@ -148,7 +167,7 @@ jobs:
           tests/archive-question-image-map-regression.test.js
       - name: Compare 50 real solutions and verify asset failures in actual Chrome
         id: solution_50
-        if: ${{ !cancelled() && steps.scope.outputs.solution_browser == 'true' }}
+        if: ${{ !cancelled() && !(steps.audit_only.outcome == 'success' && steps.audit_only.outputs.skip == 'true') && steps.scope.outputs.solution_browser == 'true' }}
         timeout-minutes: 8
         # Current code only: no baseline commit is rendered or compared.
         env:
@@ -159,7 +178,7 @@ jobs:
         run: node tests/archive2-solution-loading-browser.cjs
       - name: Workspace preview and print window show the same pages in actual Chrome
         id: preview_print_parity
-        if: ${{ !cancelled() && steps.scope.outputs.solution_browser == 'true' }}
+        if: ${{ !cancelled() && !(steps.audit_only.outcome == 'success' && steps.audit_only.outputs.skip == 'true') && steps.scope.outputs.solution_browser == 'true' }}
         timeout-minutes: 4
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
@@ -186,7 +205,7 @@ jobs:
         run: node --test tests/archive2-preview-responsive.test.cjs
       - name: Load and print the changed original sources in actual Chrome
         id: content_browser
-        if: ${{ !cancelled() && steps.scope.outputs.mode == 'archive-content' }}
+        if: ${{ !cancelled() && !(steps.audit_only.outcome == 'success' && steps.audit_only.outputs.skip == 'true') && steps.scope.outputs.mode == 'archive-content' }}
         timeout-minutes: 6
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
@@ -195,7 +214,7 @@ jobs:
         run: node tools/check-archive-content-browser.mjs --scope "$RUNNER_TEMP/archive-ci-scope.json"
       - name: Verify the changed scoped browser checker on one existing original
         id: scoped_checker
-        if: ${{ !cancelled() && steps.scope.outputs.scoped_browser_changed == 'true' }}
+        if: ${{ !cancelled() && !(steps.audit_only.outcome == 'success' && steps.audit_only.outputs.skip == 'true') && steps.scope.outputs.scoped_browser_changed == 'true' }}
         timeout-minutes: 4
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
@@ -236,14 +255,14 @@ jobs:
           echo 'CI executes the selected source, Meta/Consumer, or registration fixtures. Existing Shared Meta Chrome checks retain their own policies.' >> "$GITHUB_STEP_SUMMARY"
       - name: Verify original routes, response budgets, and storage failures
         id: runtime_contract
-        if: ${{ !cancelled() && steps.scope.outputs.runtime_contract == 'true' }}
+        if: ${{ !cancelled() && !(steps.audit_only.outcome == 'success' && steps.audit_only.outputs.skip == 'true') && steps.scope.outputs.runtime_contract == 'true' }}
         timeout-minutes: 8
         env:
           SVG_ACCESSIBILITY_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: node tools/check-archive2-runtime.cjs
       - name: Verify finder and current middle RPM selection in actual Chrome
         id: finder_browser
-        if: ${{ !cancelled() && steps.scope.outputs.runtime_chrome == 'true' }}
+        if: ${{ !cancelled() && !(steps.audit_only.outcome == 'success' && steps.audit_only.outputs.skip == 'true') && steps.scope.outputs.runtime_chrome == 'true' }}
         timeout-minutes: 5
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
