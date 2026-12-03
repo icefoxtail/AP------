@@ -455,7 +455,13 @@ window.questionBank = [
     "integrationPattern": "CONGRUENCE_PLUS_SIMILARITY",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_2학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "첫 패널에는 마름모와 풀이의 보조선이 있다. 둘째 패널에는 같은 방향으로 놓인 △ABF와 △CBF가 있으며, 대응하는 AB와 CB는 15cm, BF는 10cm이고 B의 각은 같다.",
+    "solutionImageCaption": "마름모의 대각선으로 △ABF와 △CBF를 나란히 비교한다. AB=CB=15cm, BF는 공통으로 10cm이고 ∠ABF=∠CBF이므로 두 삼각형은 SAS로 합동이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_2학기_기말_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
