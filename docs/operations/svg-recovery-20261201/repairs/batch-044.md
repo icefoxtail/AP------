@@ -150,3 +150,8 @@
 - `23_강남여고_1학기_중간_고2_수학I_유사-q6-solution`: plan `de84cb17738ba71740bd515493118d524dc3697f0429fa5011b6bbc3146fe008`; SVG `09a0184b43e0089c656f7b0cd46bc9278f0e716c17e84ce4bc72c2a357486dd3`.
 - `23_향림중_2학기_중간_중2_유사-q24-solution`: plan `4349ba48da310e15152d596493ae8757976623657463f81a0f151a45d7ad5c0b`; SVG `55940e54e83f10179199e709968a86fca3d8efc769597a5ab7ce98154edc6ed7`.
 - q6은 이전 phone 눈금 관측 오류 뒤 새 plan `de84cb17738ba71740bd515493118d524dc3697f0429fa5011b6bbc3146fe008`이 출고된 최신 판정으로 위 과거 HOLD를 대체한다.
+
+### #4296 운영 반영 확인 (2026-12-03)
+
+- PR #4296 merge `71f9589cabb2e5918a8aed9f33841f115ea63fae`; 출고 영수증의 승인 plan·SVG SHA-256을 기록한다. CI·배포는 별도 확인.
+- `21_신흥중_2학기_기말_중2_유사-q9-solution`: plan `1f5e00fd690dc5ec29241282ceb109f1556e391e4504cece2a735e0c3b8108a8`; SVG `b2f6fc3e173bb376741a4d05bb2ce794dfdc9c7171ef8af9983e8aad9d588465`.

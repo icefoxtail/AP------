@@ -112,3 +112,10 @@ The latest peer-j-b035 rerender report still has 11 render failures and 6 visual
 - 5b9d259f 공식 shallow/full 각 7/7 OK. 재렌더·두 크기 학생 화면 및 점 이름 소유 확인 NOT_RUN.
 - 17 경북환호여 q9 해설: g 식 글자 잘림에 x 표시 창을 확장하고 두 곡선·꼭짓점·식을 보존. SHA-256 `2f207db5298973651628a13266907412122e9e369f2563589bd7449c61e0a942`.
 - 위 두 건은 5b9d259f 공식 shallow/full 각 2/2 OK. 재렌더·문제 슬롯 및 학생 화면 확인 NOT_RUN.
+
+### #4296 운영 반영 확인 (2026-12-03)
+
+- PR #4296 merge `71f9589cabb2e5918a8aed9f33841f115ea63fae`; 출고 영수증의 승인 plan·SVG SHA-256을 기록한다. CI·배포는 별도 확인.
+- `17_대구동도중_1학기_기말_중3_유사-q15-solution`: plan `8f773032ed4e4489de9b95be00d685eec0b8f8fe129996a21f3c96dc370895dd`; SVG `b1046c9c2a5bec36a5bf2a36d3cc112d617b564dcd57c069d7d628a54d48efda`.
+- `17_대구동도중_1학기_기말_중3_유사-q18-solution`: plan `588f0b0b69ec3fdac3b2c498928a2070f3000f5e3265fb32cc00993101d74419`; SVG `b9a08130a50eae3a27845b621f4e2f582256996a4b9e001e3e1b7ac8699ba9b6`.
+- `17_대구오성중_1학기_기말_중3_유사-q14-solution`: plan `238fa92d70b8ed1fe727d5445b03940c148010508497628053e39fa45104b5fe`; SVG `625e568a59d578d0e74311554757cd46e48bfd1d653167d9a9539b7f6fccb6ae`.

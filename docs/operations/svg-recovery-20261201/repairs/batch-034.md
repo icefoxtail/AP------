@@ -121,3 +121,8 @@
 - 5b9d259f 공식 shallow/full 각 7/7 OK. 재렌더·두 크기 학생 화면 및 점 이름 소유 확인 NOT_RUN.
 - 18 연향 2기말 q3 문제: P 이름 미배치에 정사각형 네 기준점을 90° 강체 회전해 각·호·수선 관계 보존(4/4 좌표 대조), 답은 미표기. SHA-256 `5ca5091cd956199f12b1251e51c0401b7ea67a96581deb6e34691f1da1b05225`.
 - 17 경북대도 q9 해설: 독립 화면 검수에서 정상 입력 domain [0,6]이 piecewise OVERVIEW 단계에서 약 [2.553,3.447]로 바뀌어 포물선이 꼭짓점의 짧은 조각만 보였다. 같은 식·시간축·V(3,105)를 공식 multi-curve plan의 [0,6] 구간으로 재구성했다. SHA-256 `66bb38edc68c5681c75b4e3316fbb54bf1b7cdd80fd49542e2d8c419f058fde9`, 5b9d259f 공식 shallow/full 각 1/1 OK. 실제 상승·하강 곡선 및 점 위치 화면 재검 NOT_RUN.
+
+### #4296 운영 반영 확인 (2026-12-03)
+
+- PR #4296 merge `71f9589cabb2e5918a8aed9f33841f115ea63fae`; 출고 영수증의 승인 plan·SVG SHA-256을 기록한다. CI·배포는 별도 확인.
+- `18_연향중_2학기_기말_중2_유사-q10-solution`: plan `abda3d80fd7ee394d4dc1acb4a775829c7c5a102a15d660465ae5f7e77e760f7`; SVG `ab429d7b07484fdc4d43d2808f42ee883aaa1dec3be657ed9e020a7272a0ebd6`.
