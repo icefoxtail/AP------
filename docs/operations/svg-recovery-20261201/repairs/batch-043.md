@@ -143,3 +143,9 @@ Continue from the latest remote ledger. This receipt does not modify batch-043.m
 - `24_왕운중_2학기_중간_중2_유사-q15-problem`: 이전 plan `97b2d7bde8c1024220ffc0ffe90d63d432984dbd2ea99d92dc4d09cfb80a785a`; 후보 plan SHA-256 `5044caabbb6edffdbc1f9f75603f5d891609c3060c3818c42dec4ede7555ac9c`.
 - `24_왕운중_2학기_중간_중2_유사-q18-solution`: 이전 plan `508effd7c57d641a9cb17a01369468ec806b29ecce50f49c937eab202b1a8202`; 후보 plan SHA-256 `d84fcf193ebd3e68b760c6ad28d096bc8354c9e4c86fa0ef3230d5b17bef78bb`.
 - `24_향림중_2학기_중간_중2_유사-q14-solution`: 이전 plan `5db417a75d431e34e3ae6678c91c3739707aa3e994d7b9ecf9179941cde8a525`; 후보 plan SHA-256 `2258ea5f6778bda2be27aa0cd6cd4557e801a7a8b061e237f91a729da8eccd1d`.
+
+## 2026-12-04 운영 반영 #4316
+
+- `archive/exams/similar/middle/m2/1final/24_왕운중_1학기_기말_중2_유사.js`, q20 `solution`: plan SHA-256 `84ff0e28ae0e219e6d565b59bff89a9952ce43924c8d9e26320a44d61eea2ac9`; SVG SHA-256 `453e2ae2c7157c11dcf7547fafba6f19f4f7b9f6faa3f8a33053866ea9d5fe43`.
+- `archive/exams/similar/middle/m2/2mid/24_왕운중_2학기_중간_중2_유사.js`, q24 `solution`: plan SHA-256 `ee9646d7574dfa76061aa6bdb7490bc3e61fa74e9796c30c4baddab781516e38`; SVG SHA-256 `750c91335d7ccf337876ed817bbb63565ac0acee65f7c2e7a3210d55cce7c6da`.
+- PR #4316 merge `afe67ddc89157139b4165f7f342bb2485fe1d9c2`. CI·학생 배포 결과는 별도 확인 대상.
