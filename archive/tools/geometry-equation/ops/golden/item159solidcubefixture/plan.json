@@ -1,0 +1,70 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원래 정육면체"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 12,
+              "depth": 12
+            },
+            "height": 12,
+            "names": "........",
+            "lattice": {
+              "order": 12,
+              "thickness": 1,
+              "part": "WHOLE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "한 층을 벗긴 내부"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 10,
+              "depth": 10
+            },
+            "height": 10,
+            "names": "........",
+            "lattice": {
+              "order": 12,
+              "thickness": 1,
+              "part": "CORE"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "기술 검증용: 한 변에 작은 정육면체 12개인 전체와 바깥 한 층을 벗긴 내부",
+  "accessibilityDescription": "가로 세로 높이가 각각 12칸인 정육면체와 바깥 한 층을 벗겨 각각 10칸이 된 내부 정육면체를 비교한 그림.",
+  "sourceConditions": [
+    {
+      "id": "fixture",
+      "condition": "12칸 정육면체에서 각 면의 한 층을 벗긴 기술 검증 표본",
+      "mappedTo": [
+        "panels[0].plan.solids[0].lattice",
+        "panels[1].plan.solids[0].lattice"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "전체와 내부의 보이는 세 면에 작은 정육면체 격자를 표시한다."
+  ]
+}
