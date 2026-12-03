@@ -611,7 +611,7 @@ window.questionBank = [
     crossConceptKeys: [],
     conditionKeys: [],
     integrationPattern: "NONE",
-    difficultyBucket: 4,
+    difficultyBucket: 3,
     difficultyConfidence: "medium",
     difficultyBoundaryFlag: "B34",
     legacyLevelCompatibility: "NORMAL",
