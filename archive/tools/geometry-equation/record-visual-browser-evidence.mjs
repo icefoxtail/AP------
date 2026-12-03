@@ -4,6 +4,7 @@ import path from 'node:path';
 import http from 'node:http';
 import {fileURLToPath} from 'node:url';
 import {repoRoot,assertOutput,launchBrowser,sameOriginExamImageUrl,captureTimeoutMs} from './visual-browser-runtime.mjs';
+import {captureExamOutputKey} from './production/capture-exam-output-key.mjs';
 import {sha256} from './verify-visual-engine-static.mjs';
 import {captureAtDisplaySize,analyzeRenderedLayout} from './verify-rendered-layout.mjs';
 import {acceptArchiveViolations} from './production/score-candidate.mjs';// score gate: answers true only in a scored re-render (render-plan --accept-scored), else false
@@ -364,9 +365,9 @@ export async function measureArchiveDisplayEnvelopeBatch({requests,blockExternal
     });
     if(valid.length<2)return answers;
     const sourceBytes=readBoundFile(repoRoot,first),bank=loadBank(sourceBytes.toString('utf8'));
-    const examUid=path.basename(first.path,'.js'),batchId='bm-'+crypto.randomUUID().slice(0,8);
+    const outputExamUid=captureExamOutputKey(first.path),batchId='bm-'+crypto.randomUUID().slice(0,8);
     batchRoot=path.join(repoRoot,'.tmp/archive',batchId);
-    const batchRun=assertOutput(path.join(batchRoot,examUid,'pre'));fs.mkdirSync(batchRun,{recursive:true});
+    const batchRun=assertOutput(path.join(batchRoot,outputExamUid,'pre'));fs.mkdirSync(batchRun,{recursive:true});
     const targets=[],used=new Set();
     for(const index of valid){
       const {sourceOrdinal,targetId,intrinsicSvg,sizeClasses=['full'],sourceAuthorityStatus='MEASUREMENT_ONLY',solutionImageScale}=requests[index];
