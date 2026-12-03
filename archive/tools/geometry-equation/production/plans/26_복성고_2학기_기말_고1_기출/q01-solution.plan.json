@@ -3,7 +3,70 @@
   "panels": [
     {
       "caption": {
-        "text": "그림1의 대응"
+        "text": "그림1 원래 대응"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "MAPPING",
+          "columns": [
+            {
+              "id": "X",
+              "elements": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            {
+              "id": "Y",
+              "elements": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ]
+            }
+          ],
+          "arrows": [
+            {
+              "from": {
+                "column": 0,
+                "element": 0
+              },
+              "to": {
+                "column": 1,
+                "element": 1
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 1
+              },
+              "to": {
+                "column": 1,
+                "element": 3
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 2
+              },
+              "to": {
+                "column": 1,
+                "element": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "4에서 c로 대응 추가"
       },
       "plan": {
         "capability": "set-diagram-figure-v1",
@@ -148,39 +211,38 @@
                 "element": 3
               }
             }
-          ],
-          "highlight": {
-            "arrows": [
-              0,
-              1
-            ]
-          }
+          ]
         }
       }
     }
   ],
-  "caption": "그림1의 일대일대응과 그림2의 치역 비교",
-  "accessibilityDescription": "그림1은 네 원소가 각각 다른 원소에 대응한다. 그림2에서는 1과 2가 모두 c에 대응한다.",
+  "caption": "원래 대응, 화살표 추가 후 대응, 그림2 비교",
+  "accessibilityDescription": "원래 대응, 화살표 추가 후 대응, 그림2 비교",
   "sourceQuote": "[키포인트] 함수는 정의역의 모든 원소에 공역의 원소가 하나씩 대",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "그림1의 네 대응 중 4→c 강조",
+      "condition": "4에 대응 원소 없음",
       "mappedTo": [
-        "panels[0].plan.diagram.arrows",
-        "panels[0].plan.diagram.highlight"
+        "panels[0].plan.diagram.arrows"
       ]
     },
     {
       "id": "c2",
+      "condition": "4→c를 추가한 경우",
+      "mappedTo": [
+        "panels[1].plan.diagram.arrows"
+      ]
+    },
+    {
+      "id": "c3",
       "condition": "그림2에서 중복되는 함숫값",
       "mappedTo": [
-        "panels[1].plan.diagram.arrows",
-        "panels[1].plan.diagram.highlight"
+        "panels[2].plan.diagram.arrows"
       ]
     }
   ],
   "newVisualInformation": [
-    "그림1에서 네 대응의 도착점을 비교하고 그림2에서 중복되는 함숫값을 찾는다."
+    "추가 전후 모든 정의역 원소의 대응을 비교하고 중복되는 치역을 확인"
   ]
 }
