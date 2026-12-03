@@ -152,3 +152,9 @@
 문제 역할 preflight 및 독립 화면 검수 확인, merge `e8c6c97419a1e7abbce9fa41aa19c5b3f327fe72`. 배포 결과 별도 확인.
 
 - `20_연향중_2학기_기말_중2_유사-q16-problem`: plan SHA-256 `ced9ba8bdedefe2a4e31ed80acd48a2a1c513916fbb1d1335a1aca15156cfe8b`; SVG SHA-256 `6c5371534c21192cdb6b5ebf5b9a016bfdc50c0a0e9624d7b61703bf469f2fdf`.
+
+## 금당중 q10 문제 도형·정답 불일치 HOLD
+
+- `20_금당중_2학기_중간_중2_수학-q10-problem`: 현 plan SHA-256 `48e0d544aef9be825eb963afa613beef8cfa67e9b8eb891bf81812e26fa427fb`은 ID=4cm로 표시한다. 내심에서 ID=IE이므로 이 표식이 맞다면 보기 ④도 참인데 현 JS 정답은 ①②이고 해설은 CE 또는 CF가 4cm라고 설명한다.
+- 원 JS의 `q10.png` Git blob `7b3f76a4b520d63f5113619ec84c8d36bf81e893`, SHA-256 `2f4dc8640874ca90521233db261a23c90630f54ea39f66446c05072607173d38`를 직접 열었다. 원 PNG 자체의 하단이 잘려 C/E/F가 보이지 않고 4cm가 D–I 부근에 놓여 있어 ID에 가까워 보이나, 전체 원본 없이는 표식 소유를 확정할 수 없다. 발문 텍스트에는 4cm의 소유가 명시되지 않는다.
+- plan 표식을 임의로 CE/CF로 옮기거나 JS/정답을 변경하지 않는다. 완전 원본 확보 또는 문제·정답 교정과 독립 검수 전 콘텐츠/증거 HOLD 유지.
