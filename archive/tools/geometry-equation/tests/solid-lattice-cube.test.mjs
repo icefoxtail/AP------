@@ -29,5 +29,6 @@ test('independent observer detects missing, displaced and covered grid lines',as
   const hidden=svg.replace('<g data-layer="40"><line id="s1-grid-', '<g opacity="0" data-layer="40"><line id="s1-grid-');assert.notEqual(hidden,svg);assert.equal((await audit(p,hidden)).status,'FAIL');
   const whiteEdge=svg.replace(/(<line id="s1-edge-[^>]* stroke=")#111/,'$1#fff');assert.notEqual(whiteEdge,svg);assert.equal((await audit(p,whiteEdge)).status,'FAIL');
   const shiftedView=svg.replace('viewBox="0 0 ', 'viewBox="50 0 ');assert.notEqual(shiftedView,svg);assert.equal((await audit(p,shiftedView)).status,'FAIL');
+  const offscreen=svg.replace(/( x[12]=")([\d.]+)(")/g,(_,a,n,b)=>a+(Number(n)+1000)+b);assert.notEqual(offscreen,svg);const offAudit=await audit(p,offscreen);assert.equal(offAudit.status,'FAIL');assert.ok(offAudit.errors.includes('SOLID_LATTICE_OUTSIDE_VIEWBOX'));
  }
 });

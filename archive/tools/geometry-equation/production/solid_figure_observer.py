@@ -1007,6 +1007,9 @@ def audit_lattice_cube(plan, solid, root, px, errors):
         width, height = float(root.get('width')), float(root.get('height'))
         box = [float(x) for x in (root.get('viewBox') or '').split()]
         if width <= 0 or height <= 0 or box != [0,0,width,height]: errors.append('SOLID_LATTICE_VIEWBOX_MISMATCH')
+        for e in root.iter(NS+'line'):
+            if e.get('data-role') not in ('edge','lattice-grid'): continue
+            if any(not math.isfinite(v) for v in (_num(e,'x1'),_num(e,'x2'),_num(e,'y1'),_num(e,'y2'))) or not all(0 <= _num(e,k) <= width for k in ('x1','x2')) or not all(0 <= _num(e,k) <= height for k in ('y1','y2')): errors.append('SOLID_LATTICE_OUTSIDE_VIEWBOX'); break
     except (TypeError,ValueError): errors.append('SOLID_LATTICE_VIEWBOX_MISMATCH')
     children = [e for e in root if e.tag not in (NS+'title',NS+'desc')]
     backgrounds = [e for e in root.iter(NS+'rect')]
