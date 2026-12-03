@@ -310,7 +310,7 @@ test('a partial receipt cannot lend native approval to a UID outside its selecte
   const before=JSON.stringify({current:f.current,identity:f.identity,runtime:f.nativeSource.runtimeRecord});
   const r=planQuestion(f);
   assert.equal(r.status,'SUPPLEMENT_PENDING',JSON.stringify(r));assert.equal(r.nativeReviewReceipt,undefined);
-  assert.equal(r.final,undefined);assert.ok(r.reasons.includes('DIFFICULTY_INCOMPLETE'));
+  assert.equal(r.final,undefined);assert.deepEqual(r.reasons,['NATIVE_REVIEW_RECEIPT_REVALIDATION_FAILED']);
   assert.equal(JSON.stringify({current:f.current,identity:f.identity,runtime:f.nativeSource.runtimeRecord}),before);
 });
 test('partial native reuse rejects malformed scope and tampering in any selected row',async t=>{
