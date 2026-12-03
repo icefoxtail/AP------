@@ -4581,7 +4581,7 @@ def _overlay_anchor_points(plan):
 # (vertical squeeze at most 1/2), freezes every branch's exact x interval and sampling expression, and refuses a
 # curve it cannot represent. The independent observer recomputes every branch from the same coefficients and reads
 # the final SVG; it never trusts a frozen expression.
-MULTI_CURVE_FIELDS={'family','curves','axisTickValues','domain','viewport','plotCanvas','axisSqueeze','plotHeightLimit','overlays','overlayAnchors','axisTitles','axisTickLabels','regions','axisScale'}
+MULTI_CURVE_FIELDS={'family','curves','axisTickValues','domain','viewport','plotCanvas','axisSqueeze','plotHeightLimit','overlays','overlayAnchors','axisTitles','axisTickLabels','regions','axisScale','namedIntersections'}
 # G18a: besides the two quadratic kinds a curve may be LINE (y=c0+c1*x), RATIONAL (y=(a0+a1*x)/(d0+d1*x)) or SQRT (y=offset+amplitude*sqrt(c0+c1*x)), each with
 # its own look (color, weight, style, label, hideLabels), or the inverse of another curve (inverseOf). These kinds are not bounded by their own shape, so the
 # author names the window (graphPlan.viewport = [xmin,xmax,ymin,ymax]) and a curve is clipped to the frame built around that window.
@@ -5360,6 +5360,19 @@ def fit_multi_curve(plan):
     else:raise ValueError('MULTI_CURVE_TOO_NARROW')
     rows=[_mc_row(curve) for curve in curves]
     features={'schemaVersion':'MULTI_CURVE_FEATURES_v1','curves':rows}
+    if 'namedIntersections' in plan:
+        from named_curve_intersections import solve
+        raw=plan['namedIntersections']
+        if not isinstance(raw,list) or not 1<=len(raw)<=6 or window is None:raise ValueError('INTERSECTION_LIST_INVALID')
+        named=[];seen=set();pairs=set(); curve_map={c['id']:c for c in curves}
+        existing={entry.get('id') for entry in (plan.get('overlays') or {}).get('points',[]) if isinstance(entry,dict)}
+        for spec in raw:
+            point=solve(curve_map,spec,(window[0],window[1]));name=point['id']
+            pair=frozenset(point['curves'])
+            if name in seen or name in existing or name in curve_map or pair in pairs:raise ValueError('INTERSECTION_ID_DUPLICATE')
+            if not (float(window[0])<point['x']<float(window[1]) and float(window[2])<point['y']<float(window[3]) and viewport[0]<point['x']<viewport[1] and viewport[2]<point['y']<viewport[3]):raise ValueError('INTERSECTION_OUTSIDE_VIEWPORT')
+            seen.add(name);pairs.add(pair);named.append(point)
+        features['namedIntersections']=named
     regions=_mc_regions(plan,curves,viewport)
     if regions:features['regions']=regions
     fitted={key:value for key,value in plan.items() if key not in ('domain','viewport')}
