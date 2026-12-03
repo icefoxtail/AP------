@@ -106,3 +106,7 @@
 - `21_풍덕중_2학기_중간_중3_수학-q11-solution` plan SHA-256 `d865503b997b5aa0101b2249e2130189751ad0e4c8594aef2eac2a8c38f7071c`.
 - `21_향림중_2학기_중간_중2_수학-q18-solution` plan SHA-256 `da01a31284c221d99c5557769879d4917391f3586b930e9d28a7a2875ea7a271`.
 - `21_금당중_2학기_중간_중3_수학-q7-problem` plan SHA-256 `990b50961f09374500a52affa64bf716bdd0565adfb737ce4e064726abc83006`.
+
+- 연향 q2 문제·해설: 원 그림의 0.82·0.57·0.70과 단위 눈금을 표시하고 A 정식 이름을 복구. 927d shallow/full 각 2/2 PASS; 해당 눈금 및 문제 화면 실제 가독성/답 노출 재검 대기.
+  - q2 problem plan SHA-256 `c9f08d1b38eb0fcea3889dab0d4b3c16184e896a980393ca89238f63a0bb75c9`.
+  - q2 solution plan SHA-256 `7a03a8efa9d7071fbeacd4e1b6aff1b60ea2ac75c077681a4374ca160c56ca2f`.
