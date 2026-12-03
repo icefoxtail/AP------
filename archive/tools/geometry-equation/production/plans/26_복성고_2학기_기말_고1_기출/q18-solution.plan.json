@@ -1,0 +1,66 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "S"
+      }
+    ],
+    "elements": [
+      {
+        "text": "1",
+        "in": []
+      },
+      {
+        "text": "2",
+        "in": [
+          "S"
+        ]
+      },
+      {
+        "text": "3",
+        "in": [
+          "S"
+        ]
+      },
+      {
+        "text": "4",
+        "in": []
+      },
+      {
+        "text": "5",
+        "in": []
+      }
+    ]
+  },
+  "caption": "A에 넣을 수 있는 원소의 범위 S={2,3}",
+  "accessibilityDescription": "A에 넣을 수 있는 원소의 범위 S={2,3}",
+  "sourceQuote": "[키포인트] 두 명제를 각각 부정한 뒤 가능한 $A$를 먼저 정하",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "U={1,2,3,4,5}",
+      "mappedTo": [
+        "diagram.elements"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "2≤x≤3인 원소를 모은 집합 S",
+      "mappedTo": [
+        "diagram.sets"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "2와 3만 S에 속한다",
+      "mappedTo": [
+        "diagram.elements"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A가 비어 있지 않은 S의 부분집합이어야 함을 구별"
+  ]
+}

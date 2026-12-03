@@ -1,0 +1,126 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "left",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "33/4",
+          "-3/2",
+          "1/4"
+        ],
+        "domain": [
+          "2",
+          "5"
+        ],
+        "color": "BLUE",
+        "domainStates": [
+          "CLOSED",
+          "OPEN"
+        ],
+        "label": "y=(x-3)^2/4+6"
+      },
+      {
+        "id": "right",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-8",
+          "5",
+          "1"
+        ],
+        "denominator": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "5",
+          "33/4"
+        ],
+        "color": "WARM",
+        "domainStates": [
+          "CLOSED",
+          "OPEN"
+        ],
+        "label": "y=x+4-12/(x+1)"
+      },
+      {
+        "id": "n6",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "0"
+        ],
+        "domain": [
+          "2",
+          "33/4"
+        ],
+        "color": "GREEN",
+        "label": "y=6"
+      },
+      {
+        "id": "n7",
+        "kind": "LINE",
+        "coefficients": [
+          "7",
+          "0"
+        ],
+        "domain": [
+          "2",
+          "33/4"
+        ],
+        "color": "VIOLET",
+        "label": "y=7"
+      }
+    ],
+    "viewport": [
+      1,
+      9,
+      5,
+      13
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "3",
+        "5",
+        "33/4"
+      ],
+      "y": [
+        "6",
+        "7",
+        "12"
+      ]
+    }
+  },
+  "caption": "h(t)+t와 n=6,7의 교점 비교",
+  "accessibilityDescription": "h(t)+t와 n=6,7의 교점 비교",
+  "sourceQuote": "[키포인트] $h(x)=t$로 치환한다. 가능한 $t$를 먼저 찾",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "2≤t<5: (t−3)²/4+6",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "5≤t<33/4: t+4−12/(t+1)",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "n=6,7의 수평선",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "n=6일 때 t=3, n=7일 때 t=5만 가능함을 확인"
+  ]
+}

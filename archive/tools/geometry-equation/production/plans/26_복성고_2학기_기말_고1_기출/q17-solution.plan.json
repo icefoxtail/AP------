@@ -1,0 +1,50 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A",
+        "count": "4"
+      },
+      {
+        "id": "Y",
+        "count": "7"
+      }
+    ],
+    "subset": [
+      "A",
+      "Y"
+    ],
+    "showUniverse": false
+  },
+  "caption": "합성함수가 정의되기 위한 A의 포함 관계",
+  "accessibilityDescription": "합성함수가 정의되기 위한 A의 포함 관계",
+  "sourceQuote": "[키포인트] 역함수가 존재하려면 일대일대응이어야 하고, 합성하려면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "n(A)=4",
+      "mappedTo": [
+        "diagram.sets[0].count"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "n(Y)=7",
+      "mappedTo": [
+        "diagram.sets[1].count"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "A⊆Y",
+      "mappedTo": [
+        "diagram.subset"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "선택할 네 원소가 일곱 원소 집합 안에 있어야 한다"
+  ]
+}

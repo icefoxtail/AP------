@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "1",
+          "-3/4"
+        ],
+        "domain": [
+          "0",
+          "7/4"
+        ],
+        "color": "BLUE",
+        "domainStates": [
+          "CLOSED",
+          "NONE"
+        ],
+        "label": "y=-3/4*x^2+x+7"
+      },
+      {
+        "id": "lower",
+        "kind": "LINE",
+        "coefficients": [
+          "7",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "7/4"
+        ],
+        "color": "GREEN",
+        "label": "y=7"
+      },
+      {
+        "id": "middle",
+        "kind": "LINE",
+        "coefficients": [
+          "43/6",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "7/4"
+        ],
+        "color": "WARM",
+        "label": "y=43/6"
+      },
+      {
+        "id": "upper",
+        "kind": "LINE",
+        "coefficients": [
+          "22/3",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "7/4"
+        ],
+        "color": "VIOLET",
+        "label": "y=22/3"
+      }
+    ],
+    "viewport": [
+      -0.1,
+      1.8,
+      6.5,
+      7.6
+    ],
+    "axisTickValues": {
+      "x": [
+        "2/3",
+        "4/3"
+      ],
+      "y": [
+        "7",
+        "22/3"
+      ]
+    }
+  },
+  "caption": "치환한 k 그래프와 수평선의 교점 수",
+  "accessibilityDescription": "치환한 k 그래프와 수평선의 교점 수",
+  "sourceQuote": "[키포인트] 근호 전체를 치환하면 제곱으로 인한 무연근 없이 교점",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "t≥0",
+      "mappedTo": [
+        "graphPlan.curves[0].domain"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "k=−3/4 t²+t+7",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "k=7은 포함, k=22/3은 제외",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "중간 높이의 예 k=43/6",
+      "mappedTo": [
+        "graphPlan.curves[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "시작점 포함, 꼭짓점 제외, 두 교점이 생기는 중간 높이 비교"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "0",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "a 음수"
+      },
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "O",
+            "value": "0",
+            "hideName": true
+          }
+        ],
+        "band": false,
+        "label": "a=0"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "3/2",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "a 양수"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "3/2",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "전체 범위"
+      }
+    ]
+  },
+  "caption": "매개변수 부호에 따른 세 경우의 합집합",
+  "accessibilityDescription": "매개변수 부호에 따른 세 경우의 합집합",
+  "sourceQuote": "[키포인트] $p$가 $\\sim q$의 필요조건이면 $\\sim q",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "−1≤a<0",
+      "mappedTo": [
+        "numberLine.rows[0].pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "a=0 가능",
+      "mappedTo": [
+        "numberLine.rows[1].points"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "0<a≤3/2",
+      "mappedTo": [
+        "numberLine.rows[2].pieces"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "전체 −1≤a≤3/2",
+      "mappedTo": [
+        "numberLine.rows[3].pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "음수·0·양수 경우가 빠짐없이 이어진다"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "capability": "quadratic-inequality-chain-v1",
+  "inequality": {
+    "coefficients": [
+      "-4",
+      "0",
+      "1"
+    ],
+    "comparator": "<=",
+    "variable": "a",
+    "integerPoints": true
+  },
+  "graphCaption": {
+    "text": "판별식 D/4"
+  },
+  "numberLineCaption": {
+    "text": "정수 a의 범위"
+  },
+  "caption": "판별식이 0 이하인 a의 범위",
+  "accessibilityDescription": "판별식이 0 이하인 a의 범위",
+  "sourceQuote": "[키포인트] '어떤'의 부정은 '모든'이고, $<$의 부정은 $\\",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "D/4=a²−4",
+      "mappedTo": [
+        "inequality.coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "D/4≤0",
+      "mappedTo": [
+        "inequality.comparator"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "정수 a",
+      "mappedTo": [
+        "inequality.integerPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "판별식의 음수·0 구간과 정수점을 대응"
+  ]
+}

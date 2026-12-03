@@ -1,0 +1,72 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-9",
+          "2"
+        ],
+        "denominator": [
+          "3",
+          "1"
+        ],
+        "domain": [
+          "-10",
+          "9"
+        ],
+        "color": "BLUE",
+        "label": "y=(2*x-9)/(x+3)"
+      },
+      {
+        "id": "g",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-20",
+          "5"
+        ],
+        "denominator": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "-10",
+          "9"
+        ],
+        "color": "WARM",
+        "label": "y=-15/(x-1)+5"
+      }
+    ],
+    "viewport": [
+      -10,
+      9,
+      -10,
+      14
+    ]
+  },
+  "caption": "평행이동 전후 유리함수의 점근선 비교",
+  "accessibilityDescription": "평행이동 전후 유리함수의 점근선 비교",
+  "sourceQuote": "[키포인트] 그래프를 $x$축 방향으로 $a$, $y$축 방향으로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원래 식 (2x−9)/(x+3)",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "이동한 식 −15/(x−1)+5",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점근선 교차 위치가 (−3,2)에서 (1,5)로 이동한다"
+  ]
+}
