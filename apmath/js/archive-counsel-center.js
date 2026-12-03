@@ -4,10 +4,30 @@
     const Model = root.ArchiveCounselModel;
     const View = root.ArchiveCounselView;
     const { esc } = View;
-    const tabs = { student: '학생별', class: '반별', grade: '학년별' };
+    const tabs = { analysis: '시험지 분석', student: '학생별', class: '반별', grade: '학년별' };
     const tabKeys = Object.keys(tabs);
     const grades = ['중1', '중2', '중3', '고1', '고2', '고3'];
+    const pageSize = 60;
     let taxonomy;
+    let examList;
+
+    function registeredExams() {
+        if (!examList) {
+            const url = new URL('../archive/data/exam-list-v1.json', document.baseURI);
+            examList = fetch(url, { cache: 'no-cache' }).then(async response => {
+                if (!response.ok) throw new Error('시험지 목록 조회 실패');
+                const data = await response.json();
+                if (data.schemaVersion !== 'archive2-exam-list-v1' || !Array.isArray(data.exams) || !data.exams.length) {
+                    throw new Error('등록 시험지 목록 확인 실패');
+                }
+                return data.exams;
+            }).catch(error => {
+                examList = null;
+                throw error;
+            });
+        }
+        return examList;
+    }
 
     const action = (label, name, value = '', emphasis = false) => '<button type="button" class="ac-button' +
         (emphasis ? ' ac-primary' : '') + '" data-ac-action="' + name + '" data-value="' + esc(value) + '">' + esc(label) + '</button>';
@@ -54,10 +74,13 @@
         const gradeChoices = new Map();
         const gradeDates = new Set();
         let groups = [];
+        let catalog = [];
+        let catalogError = false;
+        let limit = pageSize;
         let group = null;
         let assignment = null;
         let sessionId = '';
-        let tab = 'student';
+        let tab = 'analysis';
         let questionNo = 0;
         let selectedBank = null;
         let previousBank = null;
@@ -69,7 +92,7 @@
         let gradeRequest = 0;
         let paperRequest = 0;
         let starting = true;
-        const filters = { grade: '', school: '', year: '' };
+        const filters = { grade: '', school: '', year: '', kind: '' };
 
         host.innerHTML = '<section class="ac-finder find-panel" aria-label="상담할 시험 찾기">' +
             '<div class="find-search-row"><input type="search" data-ac-search aria-label="시험 검색" placeholder="학교명 또는 시험 이름 검색" autocomplete="off"></div>' +
@@ -78,9 +101,10 @@
                 '" aria-pressed="' + !grade + '">' + (grade || '전체') + '</button>').join('') + '</div>' +
             '<div class="find-more-fields">' +
             '<label class="finder-field"><span>학교</span><select data-ac-select="school"></select></label>' +
-            '<label class="finder-field"><span>연도</span><select data-ac-select="year"></select></label></div>' +
-            '<div class="find-resultbar"><h2>출제 시험</h2><span data-ac-count role="status"></span></div>' +
-            '<div class="exam-rows" data-ac-exams aria-label="출제 시험 목록"></div>' +
+            '<label class="finder-field"><span>연도</span><select data-ac-select="year"></select></label>' +
+            '<label class="finder-field"><span>자료 구분</span><select data-ac-select="kind"></select></label></div>' +
+            '<div class="find-resultbar"><h2>등록 시험지</h2><span data-ac-count role="status"></span></div>' +
+            '<div class="exam-rows" data-ac-exams aria-label="등록 시험지 목록"></div>' +
             '<label class="finder-field" data-ac-assignment-label hidden><span>반 · 출제 회차</span><select data-ac-select="assignment"></select></label></section>' +
             '<div class="ac-tabs" role="tablist" aria-label="결과 보기" hidden>' +
             tabKeys.map(key => '<button type="button" role="tab" id="ac-tab-' + key + '" aria-controls="ac-panel" data-ac-action="tab" data-value="' +
@@ -94,9 +118,14 @@
         const live = find('.ac-live');
 
         function updateGroups() {
-            groups = Model.examGroups([...raw.values()], db.classes);
-            if (group) group = groups.find(row => row.file === group.file) || group;
+            groups = Model.examGroups([...raw.values()], db.classes, catalog);
+            if (group) {
+                group = groups.find(row => row.file === group.file) || group;
+                assignment = group.assignments.find(row => row.id === assignment?.id) || group.assignments[0] || null;
+                if (!assignment) tab = 'analysis';
+            }
             updateExamOptions();
+            updateAssignmentOptions();
         }
 
         function setFilterOptions(key, rows, all, format, sort) {
@@ -110,32 +139,36 @@
         }
 
         function updateExamOptions() {
-            const byGrade = groups.filter(row => !filters.grade || row.grade === filters.grade);
+            setFilterOptions('kind', groups, '전체 자료', value => value, (a, b) => a.localeCompare(b, 'ko'));
+            const byGrade = groups.filter(row => (!filters.grade || row.grade === filters.grade) &&
+                (!filters.kind || row.kind === filters.kind));
             setFilterOptions('school', byGrade, '전체 학교', value => value, (a, b) => a.localeCompare(b, 'ko'));
             const bySchool = byGrade.filter(row => !filters.school || row.school === filters.school);
             setFilterOptions('year', bySchool, '전체 연도', value => value + '년', (a, b) => Number(b) - Number(a));
             const tokens = find('[data-ac-search]').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
             const filtered = bySchool.filter(row => (!filters.year || String(row.year) === filters.year) &&
-                tokens.every(token => (row.title + ' ' + row.assignments.map(item => item.title + ' ' + item.className).join(' ')).toLowerCase().includes(token)));
+                tokens.every(token => ([row.year, row.title, row.school, row.grade, row.subject, row.kind].join(' ') + ' ' + row.assignments.map(item => item.title + ' ' + item.className).join(' ')).toLowerCase().includes(token)));
             if (group && !filtered.some(row => row.file === group.file)) chooseExam('');
             find('[data-ac-count]').textContent = starting && !groups.length ? '' : filtered.length + '개';
             const list = find('[data-ac-exams]');
             const offset = group ? list.scrollTop : 0;
-            list.innerHTML = filtered.map(row => {
+            list.innerHTML = filtered.slice(0, limit).map(row => {
                 const selected = row.file === group?.file;
                 return '<button type="button" class="exam-row' + (selected ? ' selected' : '') +
                     '" data-grade="' + esc(row.grade) + '" data-ac-action="exam" data-value="' + esc(row.file) + '" aria-pressed="' + selected +
                     '"><span class="exam-row-spine"><span class="exam-row-year">' + esc(row.year || '–') + '</span><span class="exam-row-grade">' +
                     esc(row.grade || '학년 미상') + '</span></span><span class="exam-row-main"><b class="exam-row-title">' + esc(row.year ? row.title.replace(/^\d{4}년 /, '') : row.title) +
-                    '</b><span class="exam-row-meta">최근 출제 ' + esc(row.assignments[0].date || '날짜 미상') + ' · ' + row.assignments.length +
-                    '회</span></span><span class="exam-row-state">' + (selected ? '선택됨' : '선택') + '</span></button>';
-            }).join('') || '<p class="ac-empty">' + (starting ? '출제 시험을 불러오는 중입니다.' :
-                groups.length ? '조건에 맞는 출제 시험이 없습니다.' : '확인할 수 있는 출제 시험이 없습니다.') + '</p>';
+                    '</b><span class="exam-row-meta">' + esc([row.kind, row.count ? row.count + '문항' : '',
+                        row.assignments.length ? '출제 ' + row.assignments.length + '회' : ''].filter(Boolean).join(' · ')) +
+                    '</span></span><span class="exam-row-state">' + (selected ? '선택됨' : '분석 보기') + '</span></button>';
+            }).join('') || '<p class="ac-empty">' + (starting ? '등록 시험지를 불러오는 중입니다.' :
+                groups.length ? '조건에 맞는 시험지가 없습니다.' : '확인할 수 있는 시험지가 없습니다.') + '</p>';
+            if (filtered.length > limit) list.insertAdjacentHTML('beforeend', action('시험지 더 보기', 'more'));
             list.scrollTop = offset;
         }
 
         function updateAssignmentOptions() {
-            find('[data-ac-assignment-label]').hidden = !group;
+            find('[data-ac-assignment-label]').hidden = !assignment || tab === 'analysis';
             valueOf('assignment').innerHTML = group ? group.assignments.map(row => '<option value="' + esc(row.id) + '">' +
                 esc(row.className + ' · ' + (row.date || '날짜 미상') + (row.stamp ? ' · ' + row.stamp.replace('T', ' ').slice(5, 16) : '')) +
                 '</option>').join('') : '';
@@ -177,7 +210,6 @@
                 raw.set(id, { ...raw.get(id), ...row });
             }
             updateGroups();
-            updateAssignmentOptions();
             return true;
         }
 
@@ -188,7 +220,7 @@
             previousBank = null;
             bankStatus = '';
             gradeChoices.clear();
-            tab = 'student';
+            tab = group?.file.startsWith('MIXED:') ? 'student' : 'analysis';
             chooseAssignment(group?.assignments[0]?.id);
             if (!group) return;
             const key = group.file;
@@ -197,7 +229,7 @@
             readBank(key).then(bank => {
                 if (!host.isConnected || paperRequest !== requestId) return;
                 selectedBank = bank;
-                bankStatus = bank || key.startsWith('MIXED:') ? '' : '문항 원본을 불러오지 못했습니다. 저장된 정오를 표시합니다.';
+                bankStatus = bank || key.startsWith('MIXED:') ? '' : '문항 원본을 불러오지 못했습니다.';
                 render();
             });
             if (group.previousFile) readBank(group.previousFile).then(bank => {
@@ -220,17 +252,24 @@
             sessionId = '';
             questionNo = 0;
             gradeChoices.clear();
-            if (assignment && tab !== 'grade') void loadPack(assignment);
+            if (assignment && (tab === 'student' || tab === 'class')) void loadPack(assignment);
             updateAssignmentOptions();
             render();
         }
 
+        function visibleTabs() {
+            if (!group) return [];
+            if (group.file.startsWith('MIXED:')) return tabKeys.slice(1);
+            return assignment ? tabKeys : ['analysis'];
+        }
+
         function showTab(key) {
-            if (!tabKeys.includes(key)) return;
+            if (!visibleTabs().includes(key)) return;
             tab = key;
-            render();
+            updateAssignmentOptions();
             if (tab === 'grade') void loadGrade();
-            else if (assignment && !selectedPack() && !failures.has(assignment.id)) void loadPack(assignment);
+            else if (tab !== 'analysis' && assignment && !selectedPack() && !failures.has(assignment.id)) void loadPack(assignment);
+            render();
         }
 
         async function loadGrade(refresh = false) {
@@ -359,16 +398,30 @@
 
         function render() {
             if (!host.isConnected) return;
-            find('.ac-tabs').hidden = panel.hidden = !assignment;
+            const available = visibleTabs();
+            find('.ac-tabs').hidden = !available.length;
+            panel.hidden = !group;
             for (const button of host.querySelectorAll('[role="tab"]')) {
+                button.hidden = !available.includes(button.dataset.value);
                 const active = button.dataset.value === tab;
                 button.setAttribute('aria-selected', String(active));
                 button.tabIndex = active ? 0 : -1;
             }
             panel.setAttribute('aria-labelledby', 'ac-tab-' + tab);
-            if (!assignment) {
-                live.textContent = refreshError ? '최신 출제 목록을 불러오지 못했습니다. 이전에 받은 목록을 표시합니다.' : '';
+            if (catalogError) live.innerHTML = '등록 시험지 목록을 불러오지 못했습니다. ' + action('목록 다시 불러오기', 'catalog');
+            else live.textContent = '';
+            if (!group) {
+                if (!catalogError && refreshError) live.textContent = '최신 출제 이력을 불러오지 못했습니다.';
                 panel.replaceChildren();
+                return;
+            }
+            if (tab === 'analysis') {
+                panel.innerHTML = selectedBank
+                    ? '<div class="ac-actions"><a target="_blank" rel="noopener" href="' + esc(sourceUrl(group.file, 'exam')) +
+                        '">시험지 열기</a>' + action('분석표 인쇄', 'print', '', true) + '</div>' +
+                        View.sourcePaper(group, selectedBank, previousBank, labels ? key => labels.get(key) : null)
+                    : '<div class="ac-empty" role="status">' + esc(bankStatus || '시험지 분석을 불러오는 중입니다.') +
+                        (bankStatus.includes('못했습니다') ? ' ' + action('재시도', 'reload-exam') : '') + '</div>';
                 return;
             }
             const pack = selectedPack();
@@ -399,8 +452,9 @@
             page.id = 'ac-print-root';
             page.className = 'ac-center';
             page.innerHTML = entry ? View.attemptPage(group, entry, memo.get(sessionId), false) +
-                View.examPage(group, entry, selectedBank, previousBank, false) : panel.querySelector('.ac-group-paper')?.outerHTML || '';
+                View.examPage(group, entry, selectedBank, previousBank, false) : panel.querySelector('.ac-group-paper, .ac-source-paper')?.outerHTML || '';
             if (!page.innerHTML) return;
+            page.querySelectorAll('details').forEach(detail => { detail.open = true; });
             function clear() {
                 page.remove();
                 document.body.classList.remove('ac-printing');
@@ -413,14 +467,18 @@
         }
 
         host.addEventListener('input', event => {
-            if (event.target.matches('[data-ac-search]')) updateExamOptions();
+            if (event.target.matches('[data-ac-search]')) {
+                limit = pageSize;
+                updateExamOptions();
+            }
             if (event.target.matches('[data-ac-memo]') && sessionId) memo.set(sessionId, event.target.value);
         });
         host.addEventListener('change', event => {
             const select = event.target;
             const key = select.dataset.acSelect;
-            if (key === 'school' || key === 'year') {
+            if (Object.hasOwn(filters, key)) {
                 filters[key] = select.value;
+                limit = pageSize;
                 updateExamOptions();
             }
             if (select.dataset.acSelect === 'assignment') {
@@ -438,9 +496,10 @@
         host.addEventListener('keydown', event => {
             if (event.target.getAttribute('role') !== 'tab' || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
             event.preventDefault();
-            const i = tabKeys.indexOf(tab);
+            const available = visibleTabs();
+            const i = available.indexOf(tab);
             const offset = event.key === 'ArrowLeft' ? -1 : 1;
-            const target = event.key === 'Home' ? tabKeys[0] : event.key === 'End' ? tabKeys.at(-1) : tabKeys[(i + offset + tabKeys.length) % tabKeys.length];
+            const target = event.key === 'Home' ? available[0] : event.key === 'End' ? available.at(-1) : available[(i + offset + available.length) % available.length];
             showTab(target);
             find('#ac-tab-' + target).focus();
         });
@@ -458,17 +517,27 @@
             if (!button) return;
             const { acAction, value } = button.dataset;
             if (acAction === 'legacy') openReportCenterHome();
+            if (acAction === 'catalog') void loadCatalog();
+            if (acAction === 'reload-exam') chooseExam(group.file);
+            if (acAction === 'more') {
+                const next = limit;
+                limit += pageSize;
+                updateExamOptions();
+                find('[data-ac-exams]').querySelectorAll('[data-ac-action="exam"]')[next]?.focus();
+            }
             if (acAction === 'grade') {
+                limit = pageSize;
                 filters.grade = value === filters.grade ? '' : value;
                 for (const chip of host.querySelectorAll('[data-ac-action="grade"]')) {
                     chip.setAttribute('aria-pressed', String(chip.dataset.value === filters.grade));
                 }
                 updateExamOptions();
             }
-            if (acAction === 'exam' && value !== group?.file) {
-                chooseExam(value);
+            if (acAction === 'exam') {
+                if (value !== group?.file) chooseExam(value);
+                else if (tab !== 'analysis') showTab('analysis');
                 updateExamOptions();
-                [...host.querySelectorAll('[data-ac-action="exam"]')].find(row => row.dataset.value === value)?.focus({ preventScroll: true });
+                find('.ac-tabs button[aria-selected="true"]')?.focus();
             }
             if (acAction === 'tab') showTab(value);
             if (acAction === 'student') {
@@ -495,14 +564,28 @@
             }
             if (acAction === 'print') print();
         });
+        async function loadCatalog() {
+            starting = true;
+            catalogError = false;
+            try {
+                catalog = await registeredExams();
+            } catch {
+                catalogError = true;
+            } finally {
+                starting = false;
+                if (host.isConnected) {
+                    const prior = group?.previousFile;
+                    updateGroups();
+                    if (group?.previousFile && prior !== group.previousFile && tab === 'analysis') chooseExam(group.file);
+                    render();
+                }
+            }
+        }
+
         updateGroups();
         render();
-        discover().then(ok => { refreshError = !ok; }).catch(() => { refreshError = true; }).finally(() => {
-            if (!host.isConnected) return;
-            starting = false;
-            updateExamOptions();
-            render();
-        });
+        void loadCatalog();
+        discover().then(ok => { refreshError = !ok; }).catch(() => { refreshError = true; }).finally(render);
     }
 
     root.ArchiveCounselCenter = { open };
