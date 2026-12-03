@@ -22,7 +22,7 @@ async function withGitHubEnvironment(values, action) {
     }
   }
 }
-function fixture(t,{count=3,max=1,pending=ordinal=>ordinal===1}={}) {
+function fixture(t,{count=3,max=1,pending=ordinal=>ordinal===1,sourceOverrides={},omitFields=[]}={}) {
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'auto-meta-batch-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
@@ -33,7 +33,8 @@ function fixture(t,{count=3,max=1,pending=ordinal=>ordinal===1}={}) {
   const bank=Array.from({length:count},(_,n)=>({id:n+1,content:'Fixture '+(n+1),choices:['1','2'],answer:'1',solution:'Definition.',
     curriculum:'2015',standardCourse:'중3 수학',standardUnitKey:'M3-01',subUnitKey:'M3-01-ROOT',
     problemTypeKey:pending(n+1)?null:'PT_ROOT',templateKey:pending(n+1)?null:'TPL_ROOT',
-    crossConceptKeys:[],conditionKeys:[],integrationPattern:'NONE',difficultyBucket:2,difficultyConfidence:'high',difficultyBoundaryFlag:'NONE',legacyLevelCompatibility:'NORMAL',level:'중',primaryMethod:'Definition',decisiveStep:'Positive root'}));
+    crossConceptKeys:[],conditionKeys:[],integrationPattern:'NONE',difficultyBucket:2,difficultyConfidence:'high',difficultyBoundaryFlag:'NONE',legacyLevelCompatibility:'NORMAL',level:'중',primaryMethod:'Definition',decisiveStep:'Positive root',...sourceOverrides}));
+  for(const q of bank)for(const field of omitFields)delete q[field];
   put('archive/exams/'+source,'window.questionBank='+JSON.stringify(bank)+';\n');
   put(metaPath,{records:bank.map((q,i)=>({...q,questionUid:uid(i+1),sourceArchiveFile:source,sourceOrdinal:i+1,sourceQuestionNo:i+1,
     problemTypeKey:'',templateKey:'',sourceFingerprint:sourceFingerprint(q),contentFingerprint:contentFingerprint(q),metadataStatus:'registration_pending_semantic_review',reviewStatus:'review_required',fieldStatus:{problemType:'manual_review_pending'}}))});
@@ -77,6 +78,37 @@ test('the production writer rejects an explicit PR ref before changing any fixtu
   assert.equal(fs.existsSync(f.reportPath),false);
   assert.equal((await f.first()).applied,1,'the same isolated fixture runs under explicit main authority');
   assert.deepEqual({GITHUB_ACTIONS:process.env.GITHUB_ACTIONS,GITHUB_REF:process.env.GITHUB_REF},environment);
+});
+
+test('the writer registers an integer difficulty bucket with or without legacy comparison data',async t=>{
+  for(const legacyLevelCompatibility of [undefined,'UNKNOWN','historical value'])await t.test(String(legacyLevelCompatibility),async t=>{
+    const f=fixture(t,{count:1,pending:()=>false,sourceOverrides:{legacyLevelCompatibility},
+      omitFields:['difficultyConfidence','difficultyBoundaryFlag','level',...(legacyLevelCompatibility===undefined?['legacyLevelCompatibility']:[])]});
+    const result=await f.first();
+    assert.equal(result.applied,1);
+    const row=f.read(metaPath).records[0];
+    assert.equal(row.difficultyBucket,2);
+    assert.equal(row.legacyLevelCompatibility,legacyLevelCompatibility);
+    assert.equal(Object.hasOwn(row,'difficultyConfidence'),false);
+    assert.equal(Object.hasOwn(row,'difficultyBoundaryFlag'),false);
+    assert.equal((await f.replay()).replayVerified,true);
+  });
+});
+
+test('a legacy difficulty refusal is retried once with identical inputs',async t=>{
+  const f=fixture(t,{count:1,pending:()=>false,sourceOverrides:{difficultyBucket:6}});
+  const key=source+'#1';
+  const first=await f.first();
+  assert.ok(first.results[0].reasons.includes('DIFFICULTY_INCOMPLETE'));
+  const state=f.read(statePath);
+  const signature=state.pending[key].attemptSignature;
+  delete state.pending[key].difficultyRule;
+  state.pending[key].lastReasons=['DIFFICULTY_INCOMPLETE'];
+  f.put(statePath,state);
+  const retried=await f.first();
+  assert.equal(retried.results[0].status,'SUPPLEMENT_PENDING');
+  assert.equal(f.read(statePath).pending[key].attemptSignature,signature);
+  assert.equal((await f.first()).results[0].status,'SUPPLEMENT_PENDING_UNCHANGED');
 });
 
 test('a pending bounded batch replays itself while the next ready batch stays queued',async t=>{

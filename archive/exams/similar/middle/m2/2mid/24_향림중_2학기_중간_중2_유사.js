@@ -891,7 +891,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "AD=BC=7cm, CD=CE=11cm이고 E-B-C 순서이므로 BE=4cm이다.",
+    "solutionImageCaption": "평행사변형의 각 이등분선과 평행선이 만드는 삼각형의 길이 관계를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,

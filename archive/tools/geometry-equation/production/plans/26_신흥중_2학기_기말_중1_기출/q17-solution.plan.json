@@ -1,0 +1,52 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "net": {
+    "kind": "CONE",
+    "radius": 3,
+    "slant": 12,
+    "dims": [
+      {
+        "part": "slant"
+      },
+      {
+        "part": "arc"
+      },
+      {
+        "part": "radius"
+      },
+      {
+        "part": "angle"
+      }
+    ]
+  },
+  "caption": "반지름 3, 모선 12인 원뿔의 전개도",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "밑면 반지름 3과 모선 12",
+      "mappedTo": [
+        "net.radius",
+        "net.slant"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "부채꼴 호와 밑면 둘레가 같다",
+      "mappedTo": [
+        "net.dims[1]",
+        "net.dims[2]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "구한 중심각 90도",
+      "mappedTo": "net.dims[3]"
+    }
+  ],
+  "newVisualInformation": [
+    "모선이 부채꼴 반지름으로, 밑면 둘레가 부채꼴 호로 바뀌는 관계"
+  ],
+  "sourceQuote": "원뿔의 밑면의 반지름은 $3\\,\\mathrm{cm}$예요.",
+  "accessibilityDescription": "반지름 3, 모선 12인 원뿔의 전개도"
+}

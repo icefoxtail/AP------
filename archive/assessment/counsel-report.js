@@ -52,7 +52,8 @@
     return body;
   }
 
-  // 유형 키 → 이름. 진단평가 결과표와 같은 JSON 4개와 같은 키 해석기를 쓴다. 못 읽으면 이름 없이(모두 "유형 정보 없음") 그린다.
+  // 유형 이름은 진단평가 결과표와 같은 이름표와 공통 해석기를 쓴다.
+  // 이름표를 못 읽어도 문항에 저장된 자연어 유형 정보는 그대로 활용한다.
   async function loadLabelOf() {
     const getJson = async (rel) => {
       const response = await fetch(new URL(rel, new URL("../", location.href)), { cache: "no-cache" });
@@ -60,15 +61,11 @@
       return response.json();
     };
     try {
-      const [taxonomy, concepts, conditions, extensions] = await Promise.all([
-        getJson("data/meta-foundation/compiled/taxonomy_registry.json"),
-        getJson("data/meta-foundation/compiled/concept_registry.json"),
-        getJson("data/meta-foundation/compiled/condition_registry.json"),
-        getJson("data/archive2-extension-keys.json"),
-      ]);
-      return Diagnostic.createLabelOf({ taxonomy, concepts, conditions, extensions }, window.Archive2KeyResolver);
+      const loaded = await window.Archive2KeyResolver.load({ fetchJson: getJson });
+      return { labelOf: Diagnostic.createLabelOfFromResolver(loaded.resolver),
+        note: loaded.failedSources.length ? "유형 이름표 일부를 불러오지 못했습니다. 확인된 유형 정보만 표시합니다." : "" };
     } catch (error) {
-      return null;
+      return { labelOf: null, note: "유형 이름표를 불러오지 못했습니다. 문항에 기록된 유형 정보만 표시합니다." };
     }
   }
 
@@ -86,14 +83,14 @@
     }
     setState("결과를 불러오고 있습니다.");
     let response;
-    let labelOf;
+    let labels;
     try {
-      [response, labelOf] = await Promise.all([fetchByClass(ids, session), loadLabelOf()]);
+      [response, labels] = await Promise.all([fetchByClass(ids, session), loadLabelOf()]);
     } catch (error) {
       setState(error && error.message ? error.message : "결과를 불러오지 못했습니다.", true);
       return;
     }
-    const model = Data.buildModel(response, ids, labelOf);
+    const model = Data.buildModel(response, ids, labels.labelOf);
     if (!model.ok) {
       setState(model.message, true);
       return;
@@ -101,7 +98,7 @@
     $("sheet").innerHTML = View.render(model).html;
     $("sheetbox").hidden = false;
     $("printBtn").disabled = false;
-    setState("");
+    setState(labels.note);
   }
   main();
 })();

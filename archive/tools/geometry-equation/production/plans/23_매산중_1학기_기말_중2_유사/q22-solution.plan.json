@@ -633,8 +633,8 @@
     "V14"
   ],
   "hiddenPointStyle": "NONE",
-  "caption": "수준별 2-②: 한 변씩 공유하는 정육각형 세 개",
-  "accessibilityDescription": "세 정육각형의 성냥개비는 공유 변을 한 번만 세면 16개이다. 처음 6개 이후 한 육각형마다 5개씩 추가된다. 수준별 2-①은 계산만으로 충분하다. 공통 성냥개비 길이를 a로 둔 모식도이다.",
+  "caption": "한 변씩 공유하는 정육각형 세 개의 배열을 나타낸다.",
+  "accessibilityDescription": "정육각형 한 개는 6개, 두 개는 11개, 세 개는 16개 성냥개비를 쓴다. 새 육각형을 붙일 때 기존 변 하나를 공유한다.",
   "sourceConditions": [
     {
       "id": "chain",
@@ -645,7 +645,10 @@
     {
       "id": "count",
       "condition": "6+5+5개의 선분",
-      "mappedTo": "mathPlan.nodes",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.textLabels[0]"
+      ],
       "sourceQuote": "1$개 추가할 때마다 $5$개씩 늘어나므로  \n$y = 6 + 5"
     }
   ],
@@ -653,11 +656,17 @@
     "공유 변을 중복 세지 않는 실제 육각형 연결 구조를 보여 준다."
   ],
   "planeMarks": {
-    "expressionLabels": [
+    "expressionLabels": [],
+    "textLabels": [
       {
-        "id": "stick",
-        "ownerSegment": "e0",
-        "text": "a"
+        "id": "count3",
+        "at": [
+          4.8,
+          1.5
+        ],
+        "text": "세 육각형 16개",
+        "labelKind": "TEXT",
+        "factRole": "CONCLUSION"
       }
     ]
   }

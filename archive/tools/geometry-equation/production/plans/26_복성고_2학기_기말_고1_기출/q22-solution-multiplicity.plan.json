@@ -1,0 +1,128 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "left",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "33/4",
+          "-5/2",
+          "1/4"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=(x-5)^2/4+2",
+        "emphasis": [
+          {
+            "fromState": "OPEN",
+            "toState": "OPEN",
+            "color": "BLUE"
+          }
+        ]
+      },
+      {
+        "id": "right",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-8",
+          "4"
+        ],
+        "denominator": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "5",
+          "15"
+        ],
+        "color": "WARM",
+        "domainStates": [
+          "CLOSED",
+          "NONE"
+        ],
+        "hideLabels": [
+          "formula"
+        ]
+      },
+      {
+        "id": "t3",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "15"
+        ],
+        "color": "GREEN",
+        "label": "y=3"
+      },
+      {
+        "id": "t5",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "15"
+        ],
+        "color": "VIOLET",
+        "label": "y=5"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      15.5,
+      0,
+      9
+    ],
+    "axisTickValues": {
+      "x": [
+        "5",
+        "11"
+      ],
+      "y": [
+        "2",
+        "4",
+        "33/4"
+      ]
+    }
+  },
+  "caption": "h(x)의 치역 및 t=3,5에 대한 원상 개수",
+  "accessibilityDescription": "h(x)의 치역 및 t=3,5에 대한 원상 개수",
+  "sourceQuote": "[키포인트] $h(x)=t$로 치환한다. 가능한 $t$를 먼저 찾",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "0<x<5: (x−5)²/4+2",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "x≥5: 4−12/(x+1)",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "t=3이면 원상 2개, t=5이면 원상 1개",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수평선 높이에 따라 원상의 개수가 달라짐"
+  ]
+}

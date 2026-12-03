@@ -151,7 +151,7 @@ dl, dd, p, h1, h2 { margin: 0; }
 .legend span { display: inline-flex; gap: 5px; align-items: center; }
 .legend .g { width: 1.5px; height: 13px; background: var(--guide); display: inline-block; }
 .legend .sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
 .two > * { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 svg { display: block; width: 100%; height: auto; overflow: visible; }
 svg text { font-family: var(--body); fill: var(--ink3); font-size: 10px; }
@@ -195,7 +195,7 @@ tr.rest td { color: var(--ink3); }
 .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); }
 .dots i.x { background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--warn); }
 .nos { color: var(--ink3); margin-left: 4px; }
-.two-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.two-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .plan { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); }
 .plan > div { padding: 10px 12px 12px; border-left: 1px solid var(--rule); min-width: 0; }
 .plan > div:first-child { border-left: 0; }
@@ -238,16 +238,26 @@ tr.rest td { color: var(--ink3); }
   .layout { grid-template-columns: minmax(0, 794px); }
 }
 
-/* ---- 인쇄: A4 두 장, 쪽 나눔 고정 ---- */
-@page { size: A4; margin: 0; }
+/* 화면 밖에서 재는 쪽도 인쇄와 같은 본문 너비를 쓴다. */
+.sheetbox.fit-measure { width: 182mm; }
+.fit-measure .sheet { padding: 0; }
+.fit-measure table { table-layout: fixed; }
+.fit-measure :is(th, td) { white-space: normal; overflow-wrap: anywhere; }
+
+/* ---- 인쇄: 앞·뒤 분석 각각 새 용지에서 시작 ---- */
+@page { size: A4; margin: 12mm 14mm; }
 @media print {
   html, body { background: #fff; padding: 0; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .screen-only, .topbar, .panel, .state { display: none !important; }
   .layout { display: block; max-width: none; padding: 0; margin: 0; }
-  .sheetbox { width: 210mm; max-width: none; margin: 0; break-after: page; page-break-after: always; }
-  .sheetbox:last-child { break-after: auto; page-break-after: auto; }
-  .sheet { width: 210mm; height: 296mm; min-height: 0; box-shadow: none; }
+  .sheetbox { width: 100%; max-width: none; margin: 0; break-after: page; }
+  .sheetbox:last-child { break-after: auto; }
+  .sheet { width: 100%; min-height: 270mm; padding: 0; box-shadow: none; }
+  .sheet table { table-layout: fixed; }
+  .sheet :is(th, td) { white-space: normal; overflow-wrap: anywhere; }
+  .sheet thead { display: table-header-group; }
+  .sheet tr { break-inside: avoid; }
 }
 
 [hidden] { display: none !important; }
@@ -255,3 +265,5 @@ tr.rest td { color: var(--ink3); }
 .half { font-size: 11.5px; }
 .half td .sub { display: inline; margin-left: 6px; font-size: 10.5px; }
 .sheet th.n { white-space: nowrap; }
+.fit-measure .sheet th.n { white-space: normal; }
+@media print { .sheet th.n { white-space: normal; } }
