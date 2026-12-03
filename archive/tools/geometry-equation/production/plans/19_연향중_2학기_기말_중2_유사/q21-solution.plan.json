@@ -13,15 +13,16 @@
             "showValue": false
           },
           {
-            "id": "D",
+            "id": "J",
             "value": "27",
-            "showValue": false
+            "showValue": false,
+            "hideName": true
           },
           {
             "id": "G",
             "divides": {
               "from": "A",
-              "to": "D",
+              "to": "J",
               "ratio": [
                 "2",
                 "1"
@@ -35,6 +36,18 @@
             "showValue": false
           }
         ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "D 위치",
+        "band": false,
+        "points": [
+          {
+            "id": "D",
+            "value": "27",
+            "showValue": false
+          }
+        ]
       }
     ]
   },
@@ -42,7 +55,7 @@
     "H": "G'"
   },
   "caption": "AG=18이므로 GD=9, AD=27이다. G'은 GD를 G에서부터 2:1로 나누어 GG'=6, 따라서 AG'=24이다.",
-  "accessibilityDescription": "선분 AD 위의 위치 A, G, G프라임, D를 순서대로 나타내어 AG 18, GG프라임 6, G프라임D 3의 길이 관계를 보여 주는 해설 수직선이다.",
+  "accessibilityDescription": "같은 눈금의 두 줄에서 A, G, G프라임을 위에, D를 아래에 표시한다. D는 위 줄 맨 오른쪽 점과 같은 위치이며 AG=18, GG프라임=6, G프라임D=3이다.",
   "sourceConditions": [
     {
       "id": "given",
@@ -54,7 +67,8 @@
       "condition": "G는 ABC의 무게중심이므로 AG:GD=2:1, AD=27",
       "mappedTo": [
         "numberLine.rows[0].points[1].value",
-        "numberLine.rows[0].points[2].divides"
+        "numberLine.rows[0].points[2].divides",
+        "numberLine.rows[1].points[0].value"
       ]
     },
     {
