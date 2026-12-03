@@ -123,6 +123,32 @@ async function lintPlan(plan, ctx) {
     if (cap === M.scf.FIGURE_CAPABILITY) { stage = 'stat-chart'; M.scf.checkStatChartPlan(authored); return deepStandalone(M, authored, identity, 'scf', ctx); }
     if (cap === M.cfv.FIGURE_CAPABILITY) { stage = 'container-fill'; M.cfv.checkContainerFillPlan(authored); return { status: 'OK' }; }
     if (cap === M.lpf.FIGURE_CAPABILITY) { stage = 'lattice-path'; M.lpf.checkLatticePathPlan(authored); return deepStandalone(M, authored, identity, 'lpf', ctx); }
+    if (cap === 'decision-flowchart-figure-v1') {
+      stage = 'decision-flow';
+      // Role/paint fields are consumed by render-plan before the standalone checker.
+      const { figureRole, keepProblemColor, ...visual } = authored;
+      if (figureRole !== undefined && !['problem', 'solution'].includes(figureRole)) throw new Refusal('INVALID_FIGURE_ROLE', stage);
+      if (keepProblemColor !== undefined && typeof keepProblemColor !== 'boolean') throw new Refusal('INVALID_KEEP_PROBLEM_COLOR', stage);
+      const flow = await E.imp('decision-flow-v1.mjs');
+      const model = flow.checkDecisionFlowPlan(visual);
+      if (ctx.deep) {
+        stage = 'compose';
+        // This is only the minimum intrinsic font size. Browser measurement and rendered layout remain separate gates.
+        const type = M.typo.typesetter();
+        for (const node of model.nodes) {
+          const id = 'lint-' + node.id;
+          const f = type({id, owner:id, factRole:'DERIVED_INTERMEDIATE', fontPx:20, panelId:'decision-flow', kind:'TEXT', text:node.label}, identity);
+          const width = node.type === 'DECISION' ? 79.2 : 198, height = node.type === 'DECISION' ? 33.6 : 56;
+          if (f.intrinsic.width > width || f.intrinsic.height > height) throw new Refusal('FLOW_LABEL_NO_ROOM', stage, {labelId:id});
+        }
+        for (const answer of ['예', '아니오']) {
+          const f = type({id:'lint-answer', owner:'lint-answer', factRole:'DERIVED_INTERMEDIATE', fontPx:20, panelId:'decision-flow', kind:'TEXT', text:answer}, identity);
+          if (f.intrinsic.width > 70 || f.intrinsic.height > 40) throw new Refusal('FLOW_LABEL_NO_ROOM', stage, {labelId:'lint-answer'});
+        }
+      }
+      return { status: 'OK' };
+    }
+
     if (cap === M.ell.FIGURE_CAPABILITY) {
       stage = 'ellipse';
       const model = await M.ell.solveEllipseFigure(authored);
