@@ -1,0 +1,75 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-3/2",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "a 음수"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "label": "a 양수"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-3/2",
+              "state": "CLOSED"
+            }
+          },
+          {
+            "lo": {
+              "value": "3",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "label": "전체 범위"
+      }
+    ]
+  },
+  "caption": "매개변수의 부호에 따라 얻은 범위를 합친다.",
+  "accessibilityDescription": "매개변수의 부호에 따라 얻은 범위를 합친다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a>0: [-2a,a] ⊇ [-1,3]",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "a<0: [a,-2a] ⊇ [-1,3]",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "끝점의 포함 여부와 구간의 겹침을 같은 눈금에서 비교한다."
+  ]
+}

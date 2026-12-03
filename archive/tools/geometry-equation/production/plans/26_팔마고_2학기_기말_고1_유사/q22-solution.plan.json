@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "base",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "11/3",
+          "2/3",
+          "-1/3"
+        ],
+        "domain": [
+          "1",
+          "5"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "inv",
+        "inverseOf": "base",
+        "label": "y=f^(-1)(x)",
+        "color": "WARM",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -2,
+      6,
+      -2,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "(-1+3*sqrt(5))/2",
+          "y": "(-1+3*sqrt(5))/2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "대각교점 하나와 좌표를 맞바꾼 두교점",
+  "accessibilityDescription": "감소함수에서는 y=x 밖의 두 교점도 존재함을 드러내고 실근 누락을 예방한다.",
+  "sourceQuote": "$f(x)=4-\\dfrac{(x-1)^2}{3}$",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$f(x)=4-\\dfrac{(x-1)^2}{3}$",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    },
+    {
+      "id": "derived",
+      "condition": "대각교점 하나와 좌표를 맞바꾼 두교점",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "감소함수에서는 y=x 밖의 두 교점도 존재함을 드러내고 실근 누락을 예방한다."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-5",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "계수의 범위"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-3",
+              "state": "CLOSED"
+            }
+          },
+          {
+            "lo": {
+              "value": "3",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "label": "부정이 참인 범위"
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true,
+        "label": "정수 후보"
+      }
+    ]
+  },
+  "caption": "두 허용 구간 안의 정수 계수를 센다.",
+  "accessibilityDescription": "두 허용 구간 안의 정수 계수를 센다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "계수의 범위",
+      "mappedTo": [
+        "numberLine.rows[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "부정이 참인 범위",
+      "mappedTo": [
+        "numberLine.rows[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "정수 후보",
+      "mappedTo": [
+        "numberLine.rows[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "끝점의 포함 여부와 구간의 겹침을 같은 눈금에서 비교한다."
+  ]
+}

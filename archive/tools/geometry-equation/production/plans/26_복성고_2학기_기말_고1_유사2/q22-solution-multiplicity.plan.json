@@ -1,0 +1,131 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "left",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "29/2",
+          "-5",
+          "1/2"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=(x-5)^2/2+2",
+        "emphasis": [
+          {
+            "fromState": "OPEN",
+            "toState": "OPEN",
+            "color": "BLUE"
+          }
+        ]
+      },
+      {
+        "id": "right",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-8",
+          "4"
+        ],
+        "denominator": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "5",
+          "18"
+        ],
+        "color": "WARM",
+        "label": "y=4-12/(x+1)",
+        "domainStates": [
+          "CLOSED",
+          "NONE"
+        ]
+      },
+      {
+        "id": "h0",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "18"
+        ],
+        "color": "GREEN",
+        "label": "y=2"
+      },
+      {
+        "id": "h1",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "18"
+        ],
+        "color": "VIOLET",
+        "label": "y=4"
+      }
+    ],
+    "viewport": [
+      -1,
+      18,
+      0,
+      15.5
+    ],
+    "axisTickValues": {
+      "x": [
+        "5"
+      ],
+      "y": [
+        "2",
+        "4",
+        "29/2"
+      ]
+    }
+  },
+  "caption": "원래 h의 치역과 수평선의 교점 수를 비교한다.",
+  "accessibilityDescription": "원래 h의 치역과 수평선의 교점 수를 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "y=(x-5)^2/2+2",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "y=4-12/(x+1)",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "y=2",
+      "mappedTo": [
+        "graphPlan.curves[2]"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "y=4",
+      "mappedTo": [
+        "graphPlan.curves[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "완성된 해설의 함수식과 정의역에 대응하는 곡선·기준선을 보여 준다."
+  ]
+}

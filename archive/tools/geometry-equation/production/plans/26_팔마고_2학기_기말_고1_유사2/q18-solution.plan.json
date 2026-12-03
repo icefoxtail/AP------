@@ -1,0 +1,63 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "9/4",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "첫째식은 실근 없음"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "25/4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "둘째식은 두 실근"
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true,
+        "label": "가능한 정수"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 판별식의 부호와 정수 조건"
+  },
+  "caption": "두 판별식의 부호가 다른 정수 범위",
+  "accessibilityDescription": "두 판별식이 각각0이 되는 경계 사이에서만 둘째방정식의 두근이 남는다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$f(x)=x^2-6x+2$",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    },
+    {
+      "id": "derived",
+      "condition": "두 판별식의 부호가 다른 정수 범위",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 판별식이 각각0이 되는 경계 사이에서만 둘째방정식의 두근이 남는다."
+  ]
+}
