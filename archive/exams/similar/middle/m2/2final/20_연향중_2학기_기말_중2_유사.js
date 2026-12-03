@@ -721,7 +721,12 @@ window.questionBank = [
     "solutionImageAlt": "수직선에 A=0, G=24, G′=32, D=36을 표시했다. G는 AD를, G′은 GD를 각각 2:1로 나누고 GG′=8 cm이다.",
     "solutionImageCaption": "AD=36 cm에서 G가 AD를 2:1로 나누어 G=24, GD=12이다. G′이 GD를 2:1로 나누어 G′=32이며 GG′=8 cm이다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_2학기_기말_중2_유사/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_2학기_기말_중2_유사/q16-solution.plan.json",
+    "image": "assets/images/20_연향중_2학기_기말_중2_유사/q16-problem.svg",
+    "imageAlt": "삼각형 ABC에서 D는 BC의 중점이고 AD의 길이는 36 cm이다. AD 위에 두 삼각형의 무게중심 G와 G′이 표시되어 있다.",
+    "imageCaption": "발문 그림: AD는 36 cm인 중선이고 D는 BC의 중점이다. G와 G′은 각각 삼각형 ABC와 삼각형 GBC의 무게중심이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_2학기_기말_중2_유사/q16-problem.plan.json"
   },
   {
     "id": 17,
