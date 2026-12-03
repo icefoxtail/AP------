@@ -24,7 +24,7 @@ export async function composeStateTransitionFigure({plan,model,identity,typograp
   // WIP fail-closed: render-plan currently always assigns SOLUTION_VISUAL, even for a problem.
   // Do not remove this refusal until a trusted solution role rejects contradictory P metadata.
   throw new Stop('STATE_TRUSTED_ROLE_REQUIRED');
-  if(!typographyPolicy||!Number.isFinite(typographyPolicy.baseFontPx)||typographyPolicy.baseFontPx<29||typographyPolicy.baseFontPx>40||!(typographyPolicy.displayScale>0))throw new Stop('STATE_TYPOGRAPHY_UNSUPPORTED');
+  if(!typographyPolicy||!Number.isFinite(typographyPolicy.baseFontPx)||typographyPolicy.baseFontPx<11||typographyPolicy.baseFontPx>120||!Number.isFinite(typographyPolicy.displayScale)||!(typographyPolicy.displayScale>0))throw new Stop('STATE_TYPOGRAPHY_UNSUPPORTED');
   const fresh=checkStateTransitionPlan(plan);if(objectSha(fresh)!==objectSha(model))throw new Stop('STATE_MODEL_MISMATCH');
   const layout=layoutRecurrence(model.model,model.positions,model.sides);Object.assign(lineage,{planSha256:objectSha(plan),modelSha256:objectSha(model),typographyPolicySha256:objectSha(typographyPolicy),specSha256:objectSha(layout)});
   const svg=candidateSvg(model.model,layout,typesetter(),identity,typographyPolicy.baseFontPx,readAccessibilityDescription(plan)??'조건에 따른 수의 이동과 순환을 나타낸 그림이다.');lineage.svgSha256=bytesSha(Buffer.from(svg,'utf8'));

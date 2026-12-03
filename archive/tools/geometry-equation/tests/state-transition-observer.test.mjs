@@ -8,3 +8,7 @@ test('independent observer accepts source and rejects altered arrow, text, glyph
  const bad=[svg.replace('id="arrow-6"','id="removed"'),svg.replace('data-text="÷3"','data-text="+2"'),svg.replace(d,'M0 0'),svg.replace('<svg ','<svg opacity="0" '),svg.replace('viewBox="0 0 1000 600"','viewBox="9000 9000 1000 600"'),svg.replace('</svg>','<rect width="1000" height="600" fill="white"/></svg>')];
  for(const value of bad)assert.equal(audit(value).status,'FAIL');
 });
+
+test('a smaller valid authored font remains subject to geometric and independent glyph checks',()=>{const v=candidateSvg(m.model,layout,typesetter(),assetIdentity('25_테스트|17','SOLUTION_VISUAL','decisive-relation'),19,desc);assert.deepEqual(audit(v).errors,[]);const d=v.match(/<g id="op-6"[\s\S]*?<path d="([^"]+)"/)[1];assert.equal(audit(v.replace(d,'M0 0')).status,'FAIL');});
+
+test('a real edge-label collision is still refused independently',()=>{const e=layout.edges.find(x=>x.from===6),match=svg.match(/(<g id="op-6"[^>]*data-box=")([^"]+)(" transform=")([^"]+)(")/);assert.ok(match);const [,,w,h]=match[2].split(',').map(Number),x=(e.x1+e.x2)/2-w/2,y=(e.y1+e.y2)/2-h/2;const replacement=match[1]+[x,y,w,h].join(',')+match[3]+`translate(${x} ${y})`+match[5];const changed=svg.replace(match[0],replacement);assert.ok(audit(changed).errors.includes('EDGE_LABEL_OVERLAP'));});
