@@ -29,7 +29,7 @@ test('real produced cells pass the independent SVG observer before the browser s
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'lattice-cells-')),previous=process.env.APMS_DRAFT_DIR;
   process.env.APMS_DRAFT_DIR=dir;
   try{
-    const lattice=mk([[0,0],[1,1]],'DIAGONAL'),plan=makePlan(lattice),model=solveLattice(lattice);
+    const lattice={...mk([[0,0],[1,1]],'DIAGONAL'),points:{A:[0,0],B:[4,5]}},plan=makePlan(lattice),model=solveLattice(lattice);
     const browser={newPage:async()=>{throw Error('BROWSER_STAGE_NOT_RUN');}};
     await assert.rejects(()=>composeLatticePathFigure({plan,model,identity:assetIdentity('18_테스트|1','SOLUTION_VISUAL','decisive-relation'),typographyPolicy:{baseFontPx:20,displayScale:1,fontFloorCssPx:11},browser}),/BROWSER_STAGE_NOT_RUN/);
     const files=fs.readdirSync(dir);assert.equal(files.length,1);

@@ -77,6 +77,9 @@ class CellPairObserver(unittest.TestCase):
             for corrupt in (svg.replace('width="56"','width="60"',1),svg.replace('fill="#d4d4d4"','fill="#fff"',1),svg.replace('data-cell="0,0"','data-cell="3,4"',1)):
                 if corrupt != svg: self.assertEqual(O.audit(lat,corrupt)['status'],'FAIL')
             self.assertEqual(O.audit(lat,svg.replace('data-layer="10"','data-layer="10" transform="translate(2 0)"',1))['status'],'FAIL')
+            self.assertEqual(O.audit(lat,svg.replace('<svg ','<svg opacity="0" ',1))['status'],'FAIL')
+            overlay='<g data-layer="99"><rect data-role="road" x="48" y="284" width="56" height="56" fill="#fff"/></g>'
+            self.assertEqual(O.audit(lat,svg.replace('</svg>',overlay+'</svg>'))['status'],'FAIL')
         with self.assertRaises(ValueError): O.Plan({'grid':{'cols':4,'rows':5},'cellPair':{'cells':[[0,0],[1,1]],'relation':'HORIZONTAL'}})
 
 

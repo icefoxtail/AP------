@@ -186,6 +186,32 @@ def audit(lat, svg, surface=None, accessibility_description=None):
     if plan.start is not None and plan.total == 0: fail('LP_NO_VALID_PATH')
     errors = []
     root = ET.fromstring(svg)
+    if plan.cell_pair is not None:
+        # In a cell example no extra painting or inherited visibility/transform can hide the selected fills.
+        allowed_root = {'viewBox','width','height','preserveAspectRatio','role','aria-labelledby','data-lattice-path','data-cols','data-rows','data-publication-profile','data-safe-margin','style'}
+        if set(root.attrib) - allowed_root or root.get('style') not in (None,'max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round'):
+            errors.append('LP_CELL_ROOT_STYLE_INVALID')
+        role_tags = {'road':('line','30'),'road-forbidden':('line','30'),'road-via':('line','35'),'path':('polyline','40'),'point':('circle','70'),'cell-highlight':('rect','10')}
+        for group in root:
+            if group.tag in (NS+'title',NS+'desc',NS+'rect'): continue
+            if group.tag != NS+'g' or set(group.attrib) != {'data-layer'} or len(group) != 1:
+                errors.append('LP_CELL_PAINT_STRUCTURE_INVALID'); continue
+            child = group[0]
+            role = child.get('data-role')
+            label_role = child.get('data-label-role')
+            if label_role in ('point-name','count'):
+                if child.tag != NS+'g' or group.get('data-layer') != '90': errors.append('LP_CELL_PAINT_STRUCTURE_INVALID')
+                if any(e.tag not in (NS+'g',NS+'svg',NS+'path') or any(k in e.attrib for k in ('style','opacity','visibility','display','clip-path','mask','filter')) or e.get('fill') not in (None,'currentColor') or e.get('stroke') not in (None,'currentColor') for e in child.iter()): errors.append('LP_CELL_LABEL_PAINT_INVALID')
+            elif role not in role_tags or child.tag != NS+role_tags[role][0] or group.get('data-layer') != role_tags[role][1]:
+                errors.append('LP_CELL_PAINT_STRUCTURE_INVALID')
+            elif role in ROAD_ROLES:
+                allowed = {'id','data-role','data-edge','x1','y1','x2','y2','stroke','stroke-width','fill','stroke-dasharray'}
+                expected_style = {'road':('#555','1.6',None),'road-forbidden':('#8a8a8a','1.6','2 5'),'road-via':('#111','4',None)}[role]
+                if set(child.attrib)-allowed or (child.get('stroke'),child.get('stroke-width'),child.get('stroke-dasharray')) != expected_style or child.get('fill') != 'none': errors.append('LP_CELL_ROAD_PAINT_INVALID')
+            elif role in ('path','point'):
+                allowed = {'id','data-role','data-vertices','points','stroke','stroke-width','fill','stroke-dasharray'} if role == 'path' else {'id','data-role','data-name','data-node','cx','cy','r','fill','stroke'}
+                style_ok = (child.get('stroke'),child.get('stroke-width'),child.get('fill'),child.get('stroke-dasharray')) == ('#111','3','none','9 5') if role == 'path' else (child.get('fill'),child.get('stroke'),child.get('r')) == ('#111','none','3.6')
+                if set(child.attrib)-allowed or not style_ok: errors.append('LP_CELL_PAINT_STRUCTURE_INVALID')
     errors.extend(audit_accessible_name(root, accessibility_description, forbid_when_absent=True))
     if root.get('data-lattice-path') != CAPABILITY: errors.append('LP_SVG_NOT_A_LATTICE_PATH')
     if root.get('data-cols') != str(plan.cols) or root.get('data-rows') != str(plan.rows): errors.append('LP_GRID_SIZE')
@@ -301,6 +327,12 @@ def audit(lat, svg, surface=None, accessibility_description=None):
         w, h = num(root, 'width'), num(root, 'height')
         safe = float(root.get('data-safe-margin') or 12)
         boxes = [(g, box_of(g)) for g in labels]
+        if plan.cell_pair is not None:
+            cell_boxes = [(x0+x*u+2, y0-(y+1)*u+2, u-4, u-4) for x,y in plan.cell_pair]
+            for g,(x,y,bw,bh) in boxes:
+                m = re.fullmatch(r'translate\(([-+0-9.]+) ([-+0-9.]+)\)',g.get('transform',''))
+                if not m or abs(float(m.group(1))-x)>TOL or abs(float(m.group(2))-y)>TOL: errors.append('LP_CELL_LABEL_TRANSFORM_INVALID')
+                if any(x < cx+cw and cx < x+bw and y < cy+ch and cy < y+bh for cx,cy,cw,ch in cell_boxes): errors.append('LP_CELL_LABEL_COVERS_CELL')
         for g, (x, y, bw, bh) in boxes:
             if x < safe or y < safe or x + bw > w - safe or y + bh > h - safe: errors.append('LP_LABEL_OUT_OF_BOUNDS:' + str(g.get('id')))
         for i in range(len(boxes)):
