@@ -13,6 +13,7 @@
 // To add a kind (see ops/golden-gate/README.md "새 종류를 표에 더하는 법"): write the figure module, add its row below, list it in ops/golden-gate/lib/kinds.mjs,
 // add an example plan and a guide section.
 import * as cap from './construction-archive-capture-v1.mjs';
+import {settleCappedTreeSize} from './tree-capped-size-settle.mjs';
 import * as sdg from './set-diagram-v1.mjs';
 import * as scf from './stat-chart-v1.mjs';
 import * as ell from './ellipse-figure-v1.mjs';
@@ -62,7 +63,7 @@ const statSettle = async (c, rc = null, tag = '') => {
     composed = await c.compose(measured, {minSize: size, rowScale, ...(rc ?? {})});
     composed.settledScale = rowScale;
   }
-  return {measured, composed};
+  return settleCappedTreeSize({model:c.model,size,measured,composed,rc,tag,sizeOf:scf.statChartSize,measure:c.measure,compose:c.compose});
 };
 const statPolicy = c => statSettle(c);
 
