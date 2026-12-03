@@ -270,4 +270,3 @@ class SharedAxes(unittest.TestCase):
         p=copy.deepcopy(SHARED_PLAN);p['referenceLines']=[{'id':'k','y':'1','intersectionX':['0']}];self.assertEqual(refused(p),'PAIR_SHARED_REFERENCE_LINES_UNSUPPORTED')
 
 if __name__=='__main__':unittest.main()
-
