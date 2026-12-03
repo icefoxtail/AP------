@@ -670,7 +670,12 @@ window.questionBank = [
     "image": "assets/images/20_이수중_2학기_기말_중3_유사/q14-problem.svg",
     "imageAlt": "원에 내접하는 사각형 ABCD의 두 대각선 AC와 BD, 각 CAD 105도와 ADC 45도가 표시되어 있으며 ABD는 미지각이다.",
     "imageCaption": "문제 그림: 원주 위 A,B,C,D 순서와 주어진 105° 및 45°를 표시한다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/20_이수중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼각형 ACD에서 30°를 구한 뒤 같은 현 AD의 원주각 ABD=30°를 대응한다.",
+    "solutionImageCaption": "해설 그림: 삼각형 ACD에서 30°를 구한 뒤 같은 현 AD의 원주각 ABD=30°를 대응한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 15,
