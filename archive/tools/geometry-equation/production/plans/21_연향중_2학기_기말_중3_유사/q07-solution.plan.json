@@ -231,16 +231,31 @@
               "factRole": "DERIVED_INTERMEDIATE"
             }
           ],
-          "dimensions": [
+          "dimensions": [],
+          "callouts": [
             {
-              "id": "CEheight",
-              "from": "C",
-              "to": "E",
-              "label": "60sqrt(6)",
-              "unit": "m",
-              "style": "CURVE",
-              "side": "RIGHT",
-              "offsetPx": 40
+              "id": "height1",
+              "kind": "SEGMENT",
+              "path": [
+                "C",
+                "E"
+              ],
+              "at": "RIGHT",
+              "orientation": "VERTICAL",
+              "scale": 1.5,
+              "link": "ENDS",
+              "dimensions": [
+                {
+                  "id": "CEheight",
+                  "from": "C",
+                  "to": "E",
+                  "label": "60sqrt(6)",
+                  "unit": "m",
+                  "side": "RIGHT",
+                  "style": "ARROW",
+                  "offset": "AUTO"
+                }
+              ]
             }
           ]
         },

@@ -12,3 +12,8 @@
 
 - 최종 fetch는 `origin/main` **`eba198e747136ec846c7ce4c46b80fe98488b89d`**다. `c296f737bd6fa77e5b994eaf089205138e0d3c59` 이후 PR #4250 `svg-shared-pair-extremum`과 PR #4256 `svg-capture-output-key`가 병합됐다. 최신 `AUTHOR_GUIDE.md`는 `piecewise-discontinuous-spike-v1`에서 두 곡선을 같은 축에 그리는 `layout:"SHARED"`, 둘째 함수의 DASHED/ACCENT 표기와 각 함수 내부 극점 검증을 추가한다. 실제 최신 가이드를 확인하고 B28의 9개 plan을 eba198e에서 다시 shallow/full lint했다(각 9/9 OK). 이 추가 capability는 B28의 그래프 선택지 모바일 가독성 문제를 해결하지 않는다.
 - `docs/agents/visual-svg.md`는 이번 fetch 구간에서 변경되지 않았다. `MATH_TYPESET_INCOMPLETE` 보류는 최신 main 시험 JS의 이미지 alt/caption에 수식 구분자가 닫히지 않은 근거가 있어 엔진 후보로 올리지 않았다. 해당 JS 필드 복구는 별도 데이터 작업이다.
+
+## 후속 main 재확인 (2026-12-03)
+
+- main은 이후 `5f873d98075811186659e4eadc966267008a6afe`를 거쳐 **`d41efbc08dbce98be89c841778f7f0ec50e7591e`**로 갱신됐다. PR #4295는 `docs/agents/visual-svg.md`에 좌표 라벨 겹침 시 `coordinatePlacement:"PANEL"`/`coordinatePanel`을 쓰는 지침을 추가했지만, geometry engine·AUTHOR_GUIDE·plan-lint에는 변화가 없었다. 현재 AUTHOR_GUIDE SHA는 `4097697b1e8b9b359d68a2109cc32a91d58e3da278a2eeeb0663fef46b336a17`이다.
+- 이 지침은 기존 B28 모바일 합성 그래프 가독성 후보를 대체하지 않는다. B27의 좌표 치수·각·대체 텍스트 오류에도 적용되지 않았다. B28의 마지막 9/9 shallow/full lint 결과는 코드 변경이 없어 계속 유효하다.

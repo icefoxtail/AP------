@@ -192,6 +192,22 @@
         "coordinateCanvas": {
           "width": 520,
           "height": 420
+        },
+        "labelHints": {
+          "AB18-label": {
+            "prefer": "below-left",
+            "nudge": [
+              -8,
+              8
+            ]
+          },
+          "AHx-label": {
+            "prefer": "above-left",
+            "nudge": [
+              -8,
+              -8
+            ]
+          }
         }
       }
     },
@@ -426,6 +442,13 @@
               "ownerSegment": "sOM",
               "text": "5",
               "unit": "cm"
+            },
+            {
+              "id": "xlen",
+              "ownerSegment": "sCD",
+              "text": "x",
+              "unit": "cm",
+              "factRole": "GIVEN"
             }
           ]
         },
@@ -452,11 +475,34 @@
         "coordinateCanvas": {
           "width": 520,
           "height": 420
+        },
+        "labelHints": {
+          "len-label": {
+            "prefer": "above-left",
+            "nudge": [
+              -8,
+              -8
+            ]
+          },
+          "dist-label": {
+            "prefer": "below-left",
+            "nudge": [
+              -8,
+              8
+            ]
+          },
+          "xlen-label": {
+            "prefer": "below-right",
+            "nudge": [
+              8,
+              8
+            ]
+          }
         }
       }
     }
   ],
-  "caption": "문항 23 문제: 현과 중심에서 현에 내린 수선, 중심과 현 사이의 거리를 나타낸다.",
+  "caption": "문제 그림: (1) 현 AB=18 cm와 AH=x, (2) 중심 O에서 같은 거리 5 cm인 두 현 중 하나가 7 cm이고 다른 하나가 x이다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -464,7 +510,7 @@
       "mappedTo": "PRESERVED_ARCHIVE_BANK"
     }
   ],
-  "accessibilityDescription": "두 현과 중심에서 내린 수선, 주어진 현의 길이와 중심에서 현까지의 거리를 나타낸 그림이다.",
+  "accessibilityDescription": "첫 도형은 길이 18 cm인 현 AB와 수선의 발 H에서 한쪽 길이 AH=x를 나타낸다. 둘째 도형은 중심 O에서 각각 5 cm 떨어진 두 현을 나타내며, 한 현은 7 cm이고 다른 현은 x cm이다.",
   "newVisualInformation": [
     "문제에 주어진 점·선·각·길이 관계를 나타낸 실제 도형"
   ]

@@ -259,8 +259,7 @@
         "center": "O",
         "from": "A",
         "to": "B",
-        "side": "MINOR",
-        "label": "u"
+        "side": "MINOR"
       },
       {
         "id": "arcCD",
@@ -268,13 +267,12 @@
         "center": "O",
         "from": "C",
         "to": "D",
-        "side": "MINOR",
-        "label": "4u"
+        "side": "MINOR"
       }
     ]
   },
-  "caption": "현 AD와 BC가 원 안의 P에서 만나고, ∠CPD=75°, 호 CD는 호 AB의 4배이며 ∠PBD=x°이다.",
-  "accessibilityDescription": "원 안에서 현 AD와 BC가 P에서 만나며, ∠CPD=75°, 호 CD는 호 AB의 4배이고 구할 각 ∠PBD를 x°로 나타낸다.",
+  "caption": "원 안에서 현 AD와 BC가 P에서 만나며, ∠CPD=75°이고 호 CD는 호 AB의 4배이다.",
+  "accessibilityDescription": "원 안의 두 현 AD와 BC가 P에서 만나고, ∠CPD=75°이다. 호 CD의 길이는 호 AB의 4배이며, 구할 각 ∠PBD는 x로 표시한다.",
   "newVisualInformation": [
     "교차 현의 두 호 비 1:4와 교각 75°",
     "발문의 구조적 조건만 표시하고 구하는 정답·풀이값은 제시하지 않음"
@@ -316,5 +314,21 @@
       "mappedTo": "planeMarks.arcs[1]"
     }
   ],
-  "sourceQuote": "원 $O$에서 두 현 $\\overline{AD}$와 $\\overline{BC}$가 원 내부의 점 $P$에서 만나고 $\\angle CPD = 75^\\circ$이다. 호 $\\wideparen{CD}$의 길이가 호 $\\wideparen{AB}$의 길이의 $4$배일 때, $\\angle PBD$의 크기는?"
+  "sourceQuote": "원 $O$에서 두 현 $\\overline{AD}$와 $\\overline{BC}$가 원 내부의 점 $P$에서 만나고 $\\angle CPD = 75^\\circ$이다. 호 $\\wideparen{CD}$의 길이가 호 $\\wideparen{AB}$의 길이의 $4$배일 때, $\\angle PBD$의 크기는?",
+  "labelHints": {
+    "aCPD-label": {
+      "prefer": "above-right",
+      "nudge": [
+        8,
+        -8
+      ]
+    },
+    "aPBD-label": {
+      "prefer": "below-left",
+      "nudge": [
+        -8,
+        8
+      ]
+    }
+  }
 }

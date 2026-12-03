@@ -118,8 +118,8 @@
             },
             {
               "kind": "rational",
-              "numerator": "900000000000",
-              "denominator": "1000000000000"
+              "numerator": "4",
+              "denominator": "3"
             }
           ]
         },
@@ -162,13 +162,6 @@
       ]
     },
     {
-      "id": "sOA",
-      "refs": [
-        "O",
-        "A"
-      ]
-    },
-    {
       "id": "sAB",
       "refs": [
         "A",
@@ -187,6 +180,13 @@
       "refs": [
         "O",
         "B"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
       ]
     }
   ],
@@ -275,10 +275,16 @@
       "id": "source",
       "condition": "아래 그림과 같이 반지름의 길이가 $1$인 사분원에서 $\\angle\\text{AOB}=x^\\circ$, $\\angle\\text{OAB}=y^\\circ$, $\\overline{\\text{AB}}\\perp\\overline{\\text{OD}}$, $\\overline{\\text{CD}}\\perp\\overline{\\text{OD}}$일 때, 다음 중 옳은 것은?",
       "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "collinear_OAC",
+      "condition": "원문 그림에서 O, A, C가 일직선이고 C는 OA의 연장선 위에 있다.",
+      "mappedTo": "mathPlan.nodes.A;mathPlan.nodes.C;displaySegments.sOC"
     }
   ],
   "accessibilityDescription": "반지름이 1인 사분원에서 AB와 CD가 반지름 OD에 수직이고, ∠AOB=x°, ∠OAB=y°이다.",
   "newVisualInformation": [
-    "문제에 주어진 점·선·각·길이 관계를 나타낸 실제 도형"
+    "문제에 주어진 점·선·각·길이 관계를 나타낸 실제 도형",
+    "O, A, C가 한 직선 위에 놓이도록 하고 CD와 OD의 수직 관계를 표시한다."
   ]
 }

@@ -268,8 +268,9 @@
         "to": "T",
         "label": "30(sqrt(3)+1)",
         "unit": "m",
+        "side": "LEFT",
         "style": "CURVE",
-        "side": "RIGHT"
+        "offsetPx": 60
       }
     ]
   },
@@ -311,5 +312,14 @@
       ]
     }
   ],
-  "sourceQuote": "송전탑의 높이를 $h\\text{ m}$, 송전탑 바로 아래"
+  "sourceQuote": "송전탑의 높이를 $h\\text{ m}$, 송전탑 바로 아래",
+  "labelHints": {
+    "ETheight-label": {
+      "prefer": "above-left",
+      "nudge": [
+        -8,
+        -8
+      ]
+    }
+  }
 }

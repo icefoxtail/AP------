@@ -66,10 +66,23 @@
         },
         "outputType": "POINT",
         "factRole": "GIVEN"
+      },
+      {
+        "id": "lineAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "GIVEN"
       }
     ]
   },
-  "displayLines": [],
+  "displayLines": [
+    "lineAB"
+  ],
   "displayCircles": [],
   "displayPoints": [
     "A",
@@ -77,13 +90,6 @@
     "O"
   ],
   "displaySegments": [
-    {
-      "id": "sAB",
-      "refs": [
-        "A",
-        "B"
-      ]
-    },
     {
       "id": "sAO",
       "refs": [
@@ -133,7 +139,7 @@
     "width": 500,
     "height": 430
   },
-  "caption": "직선 y=4x/3+4와 두 축의 교점 A, B, 원점 O 및 두 각의 위치를 나타낸다.",
+  "caption": "발문 그림: 일차함수 그래프가 두 축과 만나는 A, B, 원점 O와 각 a, b를 나타낸다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -141,7 +147,7 @@
       "mappedTo": "PRESERVED_ARCHIVE_BANK"
     }
   ],
-  "accessibilityDescription": "직선 y=4x/3+4가 두 축과 만나는 점 A, B와 원점 O, 각 a와 b의 위치를 나타낸다.",
+  "accessibilityDescription": "일차함수의 전체 직선과 x축·y축의 교점 A, B, 원점 O를 그렸다. 각 a는 A, 각 b는 B에 표시되어 있다.",
   "newVisualInformation": [
     "문제에 주어진 점·선·각·길이 관계를 나타낸 실제 도형"
   ]
