@@ -158,3 +158,12 @@
 
 - `archive/exams/textbooks/비상교육_기하/비상_기하_이차곡선_대단원학습평가_고2/비상_기하_이차곡선_대단원학습평가_고2.js`, q5 `solution`: plan SHA-256 `924955ca2e938b1ca9258731e3f82a8f45e12859ba43dbd70f4cf878a1222fc6`; SVG SHA-256 `6f6842263a949072e33a8f6794671ed5559ce3dab1e29f6636188c716882c139`.
 - PR #4317 merge `6890878426b37a3e35dc03c7c59fbb62637583f0`. CI·학생 배포 결과는 별도 확인 대상.
+
+## 2026-12-04 운영 반영 #4318
+
+- `archive/exams/textbooks/비상교육_미적분1/비상_미적분1_적분_대단원학습평가_고2/비상_미적분1_적분_대단원학습평가_고2.js`, q7 `solution`: plan SHA-256 `12fe352f95ff471d532371d91ed97d370d9ddb8498fb794c246a3e03914c7a73`; SVG SHA-256 `f82904ed928c1769747b0de0f06516f3859ffb8b31716d43516ddf3397a9d70e`.
+- `archive/exams/textbooks/비상교육_미적분1/비상_미적분1_적분_익힘책_고2/비상_미적분1_적분_익힘책_고2.js`, q14 `solution`: plan SHA-256 `9091f01903c0ddef3ca9d18a4e5bea52768986e298f7d4a0b201e057b9ff5d46`; SVG SHA-256 `9123a5dbfb4a5f8093ad4449e8021869b1f03c4e805c9f5999253356c0f7fbe2`.
+- `archive/exams/textbooks/비상교육_미적분1/비상_미적분1_정적분의활용_중단원학습점검_고2/비상_미적분1_정적분의활용_중단원학습점검_고2.js`, q11 `solution`: plan SHA-256 `c59d5e6d9072c76f67d7e3a630a81f0e924ba253868a05a449cbaf028c8fd41b`; SVG SHA-256 `33529a05f796ecb3ce98405ac3c9e23ccc6d204f0b6f563d61fc9f4e82da4566`.
+- `archive/exams/textbooks/비상교육_확률과통계/비상_확률과통계_통계_대단원학습평가_고2/비상_확률과통계_통계_대단원학습평가_고2.js`, q5 `solution`: plan SHA-256 `9f15c13f9e9fa2b76233f549380bd91312ad97c127850c07ff8e3d346521927c`; SVG SHA-256 `3ccbd704c77d0bf889b41fe173b823143deee2b701414037aa04df3e8d63c288`.
+- `archive/exams/textbooks/비상교육_확률과통계/비상_확률과통계_통계_익힘책_고2/비상_확률과통계_통계_익힘책_고2.js`, q7 `solution`: plan SHA-256 `db3bcb3e62a2b50943a9536641d7f31d4a67675675c20f9f4b3aa886f9fe2e87`; SVG SHA-256 `630ae46a771f98827d184323251c0e118fc07f882382414c02fb66c2d3d1e488`.
+- PR #4318 merge `813f2e64d4c976f1861b059606b86c60de586f67`. CI·학생 배포 결과는 별도 확인 대상.
