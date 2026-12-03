@@ -537,16 +537,19 @@
     // 문항 결과 기록(result_items·assignment_questions)에 UID가 없는 응시는 시험 파일 + 문항 번호로
     // exam_blueprints의 source_question_uid를 찾아 "같은 문항인지" 집계 키에만 쓴다.
     // 문항의 출처 기록(sourceQuestionUid 등)은 얼린 결과만 쓰는 계약 그대로 두고 바꾸지 않는다.
-    function getBlueprintIndex(ctx) {
-        const rows = dbOf(ctx).exam_blueprints || [];
+    function getBlueprintIndex(rows) {
+        if (!Array.isArray(rows)) return new Map();
         const cache = getBlueprintIndex.cache || (getBlueprintIndex.cache = new WeakMap());
         if (rows && typeof rows === 'object' && cache.has(rows)) return cache.get(rows);
         const index = new Map();
-        (Array.isArray(rows) ? rows : []).forEach(row => {
+        rows.forEach(row => {
             const uid = String(row?.source_question_uid || '').trim();
             const file = normalizeArchiveFile(row?.archive_file || '');
             const no = Number(row?.question_no);
-            if (uid && file && no > 0) index.set(`${file}#${no}`, uid);
+            if (!uid || !file || !(no > 0)) return;
+            const key = `${file}#${no}`;
+            if (!index.has(key)) index.set(key, uid);
+            else if (index.get(key) !== uid) index.set(key, '');
         });
         if (rows && typeof rows === 'object') cache.set(rows, index);
         return index;
@@ -557,7 +560,12 @@
         if (uid || !ctx) return uid;
         const file = normalizeArchiveFile(item?.archiveFile || item?.displayArchiveFile || '');
         const no = Number(item?.questionNo || item?.displayQuestionNo || 0);
-        return file && no > 0 ? (getBlueprintIndex(ctx).get(`${file}#${no}`) || '') : '';
+        if (!file || !(no > 0)) return '';
+        const key = `${file}#${no}`;
+        const db = dbOf(ctx);
+        const blueprint = getBlueprintIndex(db.exam_blueprints);
+        if (blueprint.has(key)) return blueprint.get(key);
+        return getBlueprintIndex(ctx.assessmentSources || db.clinic_assessment_sources).get(key) || '';
     }
 
     function buildWrongItemFromSession(ctx, session, examKey, questionNo, gradeData = null) {
@@ -611,7 +619,8 @@
             else {
                 const refs = new Map((existing.sourceOriginRefs || []).map(ref => [`${ref.assignmentId || ''}|${ref.sessionId || ''}|${ref.orderNo || ''}`, ref]));
                 (item.sourceOriginRefs || []).forEach(ref => refs.set(`${ref.assignmentId || ''}|${ref.sessionId || ''}|${ref.orderNo || ''}`, ref));
-                existing.sourceOriginRefs = [...refs.values()];
+                const representative = !existing.sourceQuestionUid && item.sourceQuestionUid ? item : existing;
+                byKey.set(key, { ...representative, sourceOriginRefs: [...refs.values()] });
             }
         });
         return [...byKey.values()];
