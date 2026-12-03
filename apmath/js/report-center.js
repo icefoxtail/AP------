@@ -337,6 +337,8 @@ function reportCenterBuildQuestionStats(session) {
     const classSessionIds = new Set(classSessions.map(e => String(e.id)));
     const allWrongRows = (state.db.wrong_answers || []).filter(w => allSessionIds.has(String(w.session_id)));
     const classWrongRows = (state.db.wrong_answers || []).filter(w => classSessionIds.has(String(w.session_id)));
+    const sessionArchive = session.archive_file || session.archiveFile || '';
+    const isMixed = /^MIXED:/i.test(String(sessionArchive));
 
     const rows = [];
     for (let i = 1; i <= maxQuestionNo; i++) {
@@ -350,8 +352,13 @@ function reportCenterBuildQuestionStats(session) {
             : (allSessions.length ? Math.round(((allSessions.length - wrongCount) / allSessions.length) * 100) : null);
         const classCorrectRate = classSessions.length ? Math.round(((classSessions.length - classWrongCount) / classSessions.length) * 100) : null;
         const bp = reportCenterFindBlueprint(session, i);
+        const source = isMixed ? reportCenterGetBlueprintSource(session, i) : null;
+        const archiveFile = source?.sourceArchiveFile || sessionArchive;
+        const archiveQuestion = reportCenterGetCachedArchiveQuestion(archiveFile, source?.sourceQuestionNo || i);
+        const typeFields = reportCenterQuestionTypeFields(archiveQuestion, { ...bp, sourceArchiveFile: archiveFile });
         const isStudentWrong = studentWrongSet.has(q);
         rows.push({
+            ...typeFields,
             questionNo: i,
             isStudentWrong,
             wrongCount,
@@ -361,7 +368,7 @@ function reportCenterBuildQuestionStats(session) {
             difficulty: reportCenterGetQuestionDifficultyLabel(correctRate),
             meaning: reportCenterGetWrongMeaning(correctRate, isStudentWrong),
             unitKey: bp?.standard_unit_key || '',
-            unit: bp?.standard_unit || '',
+            unit: typeFields.unit || bp?.standard_unit || '',
             course: bp?.standard_course || '',
             cluster: bp?.concept_cluster_key || ''
         });
@@ -469,6 +476,125 @@ function reportCenterArchiveCache() {
 function reportCenterArchiveBankCache() {
     window.AP_REPORT_ARCHIVE_BANK_CACHE = window.AP_REPORT_ARCHIVE_BANK_CACHE || {};
     return window.AP_REPORT_ARCHIVE_BANK_CACHE;
+}
+
+// All assessment surfaces use the same registered question-type labels. Load lazily
+// with the exam source, and share the lookup with the archive consultation centre.
+let reportCenterQuestionTypeLabels = null;
+let reportCenterQuestionTypeLabelsRequest = null;
+let reportCenterQuestionTypeLabelsComplete = false;
+
+function reportCenterLoadQuestionTypeLabels() {
+    if (reportCenterQuestionTypeLabels && reportCenterQuestionTypeLabelsComplete) return Promise.resolve(reportCenterQuestionTypeLabels);
+    if (reportCenterQuestionTypeLabelsRequest) return reportCenterQuestionTypeLabelsRequest;
+    const data = globalThis.DiagnosticReportData;
+    if (!data?.createTypeLabelOf || typeof fetch !== 'function') return Promise.resolve(null);
+    const base = new URL('../archive/', document.baseURI).href;
+    const fetchJson = async url => {
+        const response = await fetch(url, { cache: 'no-cache' });
+        if (!response.ok) throw new Error('유형 사전 조회 실패');
+        return response.json();
+    };
+    reportCenterQuestionTypeLabelsRequest = Promise.resolve().then(async () => {
+        const keys = globalThis.Archive2KeyResolver;
+        if (keys?.load && data.createLabelOfFromResolver) {
+            try {
+                const loaded = await keys.load({ base, fetchJson, force: Boolean(reportCenterQuestionTypeLabels) });
+                if (loaded.failedSources?.length) throw new Error('일부 유형 사전 조회 실패');
+                reportCenterQuestionTypeLabels = data.createLabelOfFromResolver(loaded.resolver);
+                reportCenterQuestionTypeLabelsComplete = true;
+                return reportCenterQuestionTypeLabels;
+            } catch {
+                // A temporary extension lookup failure must not hide the usable canonical types.
+                // Keep the result retryable so a later call can restore the complete lookup.
+            }
+        }
+        const taxonomy = await fetchJson(base + 'data/meta-foundation/compiled/taxonomy_registry.json');
+        if (!Array.isArray(taxonomy?.problemTypes) || !Array.isArray(taxonomy?.templates)) {
+            throw new Error('유형 사전 형식 확인 실패');
+        }
+        reportCenterQuestionTypeLabels = data.createTypeLabelOf(taxonomy);
+        reportCenterQuestionTypeLabelsComplete = !keys?.load;
+        return reportCenterQuestionTypeLabels;
+    }).catch(() => null).finally(() => {
+        if (!reportCenterQuestionTypeLabelsComplete) reportCenterQuestionTypeLabelsRequest = null;
+    });
+    return reportCenterQuestionTypeLabelsRequest;
+}
+
+function reportCenterQuestionTypeMetadata(question = {}, fallback = {}) {
+    const sources = row => {
+        const rows = row && typeof row === 'object' ? [row] : [];
+        const seen = new Set(rows);
+        for (let index = 0; index < rows.length; index++) {
+            for (const key of ['metadata', 'meta', 'archiveMetadata', 'canonicalMeta', 'authoringMeta', 'facets', 'metadata_json']) {
+                let item = rows[index][key];
+                if (key === 'metadata_json' && typeof item === 'string') {
+                    try { item = JSON.parse(item); } catch { item = null; }
+                }
+                if (item && typeof item === 'object' && !Array.isArray(item) && !seen.has(item)) {
+                    seen.add(item);
+                    rows.push(item);
+                }
+            }
+        }
+        return rows;
+    };
+    const first = (rows, keys) => {
+        for (const row of rows) for (const key of keys) {
+            if (typeof row[key] === 'string' && row[key].trim()) return row[key].trim();
+        }
+        return '';
+    };
+    const primary = sources(question), secondary = sources(fallback);
+    const ptKeys = ['problemTypeKey', 'problem_type_key', 'typeKey', 'type_key', 'pt'];
+    const tplKeys = ['templateKey', 'template_key', 'tpl'];
+    const pt = first(primary, ptKeys), fallbackPt = first(secondary, ptKeys);
+    const tpl = first(primary, tplKeys), fallbackTpl = first(secondary, tplKeys);
+    const compatible = (!pt || !fallbackPt || pt === fallbackPt) && (!tpl || !fallbackTpl || tpl === fallbackTpl);
+    // Normalize aliases within each source before filling gaps from a blueprint or
+    // saved result. A fallback camelCase key must never override a source snake_case key.
+    const source = {
+        problemTypeKey: pt || (compatible ? fallbackPt : ''),
+        templateKey: tpl || (compatible ? fallbackTpl : ''),
+        tags: primary.find(row => Array.isArray(row.tags))?.tags ||
+            (compatible ? secondary.find(row => Array.isArray(row.tags))?.tags : []) || [],
+        primaryMethod: first(primary, ['primaryMethod', 'primary_method', 'method']) ||
+            (compatible ? first(secondary, ['primaryMethod', 'primary_method', 'method']) : '')
+    };
+    const aliases = {
+        type: ['typeLabel', 'type', 'problemTypeLabel', 'type_label'],
+        subUnit: ['subUnit', 'sub_unit', 'subUnitLabel', 'category'],
+        unit: ['unit', 'standardUnit', 'standard_unit', 'majorUnit', 'unitLabel'],
+        standardCourse: ['standardCourse', 'standard_course'],
+        questionType: ['questionType', 'question_type'],
+        sourceFile: ['sourceFile', '_sourceFile', 'sourceArchiveFile', 'source_archive_file', '_archiveFile', 'archiveFile', 'archive_file', 'source_file', 'file'],
+        sourceKind: ['sourceKind'], generatedUid: ['generatedUid'], questionUid: ['questionUid', 'uid']
+    };
+    for (const [field, keys] of Object.entries(aliases)) {
+        const provenance = ['sourceFile', 'sourceKind', 'questionUid', 'generatedUid'].includes(field);
+        source[field] = first(primary, keys) || (compatible || provenance ? first(secondary, keys) : '');
+    }
+    return source;
+}
+
+function reportCenterQuestionTypeLabel(question, fallback) {
+    const source = reportCenterQuestionTypeMetadata(question, fallback);
+    const data = globalThis.DiagnosticReportData;
+    return data?.getQuestionTypeLabel
+        ? data.getQuestionTypeLabel(source, reportCenterQuestionTypeLabels)
+        : '유형 미분류';
+}
+
+function reportCenterQuestionTypeFields(question, fallback) {
+    const source = reportCenterQuestionTypeMetadata(question, fallback);
+    const fields = {};
+    for (const key of ['problemTypeKey', 'templateKey', 'tags', 'primaryMethod', 'subUnit', 'unit',
+        'standardCourse', 'sourceFile', 'sourceKind', 'generatedUid', 'questionUid']) {
+        if (source[key] != null) fields[key] = source[key];
+    }
+    return { ...fields, type: reportCenterQuestionTypeLabel(source),
+        questionType: source.questionType || source.question_type || '' };
 }
 
 function reportCenterGetCachedArchiveDetails(sessionId) {
@@ -641,12 +767,18 @@ function reportCenterBuildExamAnalysisFallbackOverview(archiveFile, rows = []) {
     return `${count}개 문항 기준으로 정리했습니다. ${rateText}${hardText}${unitText}`;
 }
 
+function reportCenterGetExamAnalysisBlueprints(archiveFile) {
+    const candidates = new Set(reportCenterArchiveKeyCandidates(archiveFile));
+    return (Array.isArray(state?.db?.exam_blueprints) ? state.db.exam_blueprints : [])
+        .filter(row => candidates.has(String(row?.archive_file || '').trim()) || candidates.has(reportCenterNormalizeExamAnalysisArchiveKey(row?.archive_file || '')))
+        .sort((a, b) => Number(a.question_no || a.questionNo || 0) - Number(b.question_no || b.questionNo || 0));
+}
+
 function reportCenterBuildExamAnalysisArticle(archiveFile, opts = {}) {
     const archiveKey = reportCenterNormalizeExamAnalysisArchiveKey(archiveFile);
     const candidates = new Set(reportCenterArchiveKeyCandidates(archiveFile));
-    const blueprints = (Array.isArray(state?.db?.exam_blueprints) ? state.db.exam_blueprints : [])
-        .filter(row => candidates.has(String(row?.archive_file || '').trim()) || candidates.has(reportCenterNormalizeExamAnalysisArchiveKey(row?.archive_file || '')))
-        .sort((a, b) => Number(a.question_no || a.questionNo || 0) - Number(b.question_no || b.questionNo || 0));
+    const blueprints = reportCenterGetExamAnalysisBlueprints(archiveFile);
+    const isMixed = reportCenterNormalizeArchiveFile(archiveFile).type === 'mixed';
     const sessions = (Array.isArray(state?.db?.exam_sessions) ? state.db.exam_sessions : [])
         .filter(session => candidates.has(String(session?.archive_file || '').trim()) || candidates.has(reportCenterNormalizeExamAnalysisArchiveKey(session?.archive_file || '')));
     const wrongs = Array.isArray(state?.db?.wrong_answers) ? state.db.wrong_answers : [];
@@ -657,7 +789,11 @@ function reportCenterBuildExamAnalysisArticle(archiveFile, opts = {}) {
         const wrongCount = wrongs.filter(w => sessions.some(s => String(s.id) === String(w.session_id)) && String(w.question_id ?? w.question_no ?? w.questionNo) === qNo).length;
         const correctRate = total ? Math.round(((total - wrongCount) / total) * 100) : null;
         const saved = store.byQuestion.get(qNo) || null;
+        const sourceFile = isMixed ? bp.source_archive_file || '' : archiveKey;
+        const sourceNo = isMixed ? bp.source_question_no : qNo;
+        const archiveQuestion = reportCenterGetCachedArchiveQuestion(sourceFile, sourceNo);
         return {
+            ...reportCenterQuestionTypeFields(archiveQuestion, { ...bp, sourceArchiveFile: sourceFile }),
             questionNo: qNo,
             unit: bp.standard_unit || bp.unit || bp.unit_name || bp.standardUnit || '',
             level: bp.level || bp.difficulty || '',
@@ -705,6 +841,12 @@ function reportCenterBuildExamAnalysisArticle(archiveFile, opts = {}) {
 }
 
 async function reportCenterCopyExamAnalysisArticle(archiveFile) {
+    const archiveInfo = reportCenterNormalizeArchiveFile(archiveFile);
+    const files = [...new Set(archiveInfo.type === 'mixed'
+        ? reportCenterGetExamAnalysisBlueprints(archiveFile).map(row => row.source_archive_file).filter(Boolean)
+        : [archiveFile])];
+    await reportCenterLoadQuestionTypeLabels();
+    await Promise.allSettled(files.map(file => reportCenterFetchArchiveBankByFile(file, { retry: true })));
     const html = reportCenterBuildExamAnalysisArticle(archiveFile);
     await reportCenterCopyText(html, '시험지 분석 HTML을 복사했습니다.');
     return html;
@@ -813,6 +955,7 @@ function reportCenterNormalizeQuestionDetail(question, questionNo, statRow = nul
     const archiveFile = statRow?._archiveFile || statRow?.archiveFile || statRow?.sourceArchiveFile || statRow?.archive_file || '';
     if (!question) {
         return {
+            ...reportCenterQuestionTypeFields(null, statRow),
             questionNo,
             found: false,
             content: '',
@@ -844,6 +987,7 @@ function reportCenterNormalizeQuestionDetail(question, questionNo, statRow = nul
     const solutionRich = question.solution || question.explanation || question.commentary || '';
 
     return {
+        ...reportCenterQuestionTypeFields(question, { ...statRow, sourceArchiveFile: archiveFile }),
         questionNo,
         found: true,
         content: contentRich,
@@ -866,7 +1010,7 @@ function reportCenterNormalizeQuestionDetail(question, questionNo, statRow = nul
     };
 }
 
-async function reportCenterFetchArchiveBankByFile(rawArchiveFile) {
+async function reportCenterFetchArchiveBankByFile(rawArchiveFile, options = {}) {
     const archiveInfo = reportCenterNormalizeArchiveFile(rawArchiveFile || '');
     if (!archiveInfo.ok) {
         return {
@@ -877,9 +1021,10 @@ async function reportCenterFetchArchiveBankByFile(rawArchiveFile) {
         };
     }
 
+    await reportCenterLoadQuestionTypeLabels();
     const cacheKey = archiveInfo.url || archiveInfo.path || archiveInfo.original;
     const cached = reportCenterArchiveBankCache()[cacheKey];
-    if (cached) return cached;
+    if (cached && (cached.ok || !options.retry)) return cached;
 
     try {
         const res = await fetch(archiveInfo.url, { cache: 'force-cache' });
@@ -955,13 +1100,13 @@ async function reportCenterBuildMixedArchiveQuestionDetails(session, wrongRows, 
     };
 }
 
-async function reportCenterFetchArchiveQuestionDetails(session) {
+async function reportCenterFetchArchiveQuestionDetails(session, options = {}) {
     if (!session) {
         return { ok: false, status: 'no-session', message: '평가 기록을 찾을 수 없습니다.', details: [] };
     }
 
     const cached = reportCenterGetCachedArchiveDetails(session.id);
-    if (cached) return cached;
+    if (cached && !options.refresh) return cached;
 
     const archiveInfo = reportCenterNormalizeArchiveFile(session.archive_file || '');
     const stats = reportCenterBuildQuestionStats(session);
@@ -1211,6 +1356,45 @@ async function reportCenterPreloadArchiveQuestionDetails(studentId, sessionId) {
     } catch (e) {
         console.warn('[reportCenterPreloadArchiveQuestionDetails] failed:', e);
         return null;
+    }
+}
+
+async function reportCenterPrepareExamReportPrint(studentId, sessionId = '') {
+    const initial = reportCenterGetExamReportData(studentId, sessionId);
+    if (!initial.student || !initial.session) return initial;
+    const session = initial.session;
+    const archiveFile = session.archive_file || session.archiveFile || '';
+    const archiveInfo = reportCenterNormalizeArchiveFile(archiveFile);
+    const sourceRows = archiveInfo.type === 'mixed'
+        ? (initial.stats?.rows || []).map(row => reportCenterGetBlueprintSource(session, row.questionNo))
+        : [];
+    const files = [...new Set(archiveInfo.type === 'mixed'
+        ? sourceRows.filter(Boolean).map(source => source.sourceArchiveFile)
+        : archiveInfo.ok ? [archiveFile] : [])];
+    let incomplete = archiveInfo.type === 'mixed' ? sourceRows.some(source => !source) : !archiveInfo.ok;
+    try {
+        const labels = await reportCenterLoadQuestionTypeLabels();
+        const loaded = await Promise.allSettled(files.map(file => reportCenterFetchArchiveBankByFile(file, { retry: true })));
+        incomplete = incomplete || !labels || loaded.some(result => result.status !== 'fulfilled' || !result.value?.ok);
+        // Refresh only the runtime detail cache. Saved reports and issued HTML are
+        // separate records, and are never rebuilt by this current-exam print path.
+        await reportCenterFetchArchiveQuestionDetails(session, { refresh: true });
+    } catch (error) {
+        incomplete = true;
+        console.warn('[reportCenterPrepareExamReportPrint] metadata preload failed:', error);
+    }
+    if (incomplete) toast('일부 문항의 유형 자료를 확인하지 못했습니다. 확인 가능한 정보로 표시하며, 다시 열면 재시도합니다.', 'warn');
+    return reportCenterGetExamReportData(studentId, session.id);
+}
+
+function reportCenterShowPrintLoading(win) {
+    try {
+        win.opener = null;
+        win.document.open();
+        win.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AP Math 평가 리포트</title><style>body{margin:0;padding:32px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8fafc;color:#334155;text-align:center;} .box{max-width:420px;margin:12vh auto;padding:24px;border:1px solid #e5e7eb;border-radius:18px;background:#fff;} b{display:block;color:#0f172a;font-size:17px;margin-bottom:8px;}</style></head><body><div class="box"><b>리포트를 생성 중입니다.</b><div>잠시만 기다려 주세요.</div></div></body></html>`);
+        win.document.close();
+    } catch (error) {
+        console.warn('[reportCenterShowPrintLoading] failed:', error);
     }
 }
 
@@ -1712,9 +1896,9 @@ function reportCenterEnsureWideOverlay() {
         .aprc-exam-card__chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; }
         .aprc-chip { padding:5px 8px; border-radius:999px; background:var(--bg); color:var(--secondary); font-size:11px; font-weight:800; white-space:nowrap; }
         .aprc-qtable-wrap { width:100%; overflow:auto; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
-        .aprc-qtable { width:100%; min-width:920px; border-collapse:separate; border-spacing:0; table-layout:fixed; font-size:12px; color:var(--text); }
+        .aprc-qtable { width:100%; min-width:1020px; border-collapse:separate; border-spacing:0; table-layout:fixed; font-size:12px; color:var(--text); }
         .aprc-qtable th:nth-child(1) { width:44px; }
-        .aprc-qtable th:nth-child(2) { width:76px; }
+        .aprc-qtable th:nth-child(2) { width:176px; }
         .aprc-qtable th:nth-child(3) { width:78px; }
         .aprc-qtable th:nth-child(4) { width:130px; }
         .aprc-qtable th:nth-child(6) { width:62px; }
@@ -1723,6 +1907,8 @@ function reportCenterEnsureWideOverlay() {
         .aprc-qtable th:nth-child(9) { width:92px; }
         .aprc-qtable th { position:sticky; top:0; z-index:1; padding:9px 8px; background:var(--surface-2); color:var(--secondary); font-size:11px; font-weight:900; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
         .aprc-qtable td { padding:8px; border-bottom:1px solid var(--border); vertical-align:middle; line-height:1.35; }
+        .aprc-qtable-type { display:block; font-weight:800; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+        .aprc-qtable-format { display:block; margin-top:3px; font-size:10px; color:var(--secondary); }
         .aprc-qtable-row { cursor:pointer; transition:background 180ms ease, border-color 180ms ease; }
         .aprc-qtable-row:hover { background:var(--surface-2); }
         .aprc-qtable-row:focus-within { box-shadow:inset 0 0 0 3px rgba(var(--primary-rgb),0.14); }
@@ -2242,8 +2428,24 @@ function reportCenterReadCachedArchiveBank(archiveFile) {
 
 function reportCenterGetCachedArchiveQuestion(archiveFile, questionNo) {
     const payload = reportCenterReadCachedArchiveBank(archiveFile);
-    const qNo = String(questionNo ?? '').trim();
-    return (payload?.list || []).find(row => String(row?.questionNo ?? row?.question_no ?? row?.no ?? '').trim() === qNo) || null;
+    return reportCenterFindQuestionInBank(payload?.list || [], questionNo);
+}
+
+function reportCenterEnsureQuestionTypeMetadataLoaded(archiveFile) {
+    if (!globalThis.DiagnosticReportData?.getQuestionTypeLabel || typeof fetch !== 'function') return;
+    const archiveKey = reportCenterNormalizeExamAnalysisArchiveKey(archiveFile);
+    if (!archiveKey || (reportCenterReadCachedArchiveBank(archiveKey)?.ok && reportCenterQuestionTypeLabels)) return;
+    const loads = window.AP_REPORT_QUESTION_TYPE_LOADS || (window.AP_REPORT_QUESTION_TYPE_LOADS = {});
+    if (loads[archiveKey]) return;
+    loads[archiveKey] = 'loading';
+    void reportCenterFetchArchiveBankByFile(archiveKey).then(payload => {
+        loads[archiveKey] = payload?.ok ? 'ready' : 'error';
+        const nav = reportCenterNavState();
+        if (payload?.ok && nav.level === 'exam' &&
+            reportCenterNormalizeExamAnalysisArchiveKey(nav.archiveFile) === archiveKey) {
+            openReportCenterRefresh();
+        }
+    }).catch(() => { loads[archiveKey] = 'error'; });
 }
 
 function reportCenterExtractQuestionPoints(bp = {}, archiveQuestion = null) {
@@ -2256,6 +2458,8 @@ function reportCenterExtractQuestionPoints(bp = {}, archiveQuestion = null) {
 
 function reportCenterLevelClass(level) {
     const value = String(level || '').trim();
+    const bucket = /^([1-5])단계$/.exec(value);
+    if (bucket) return ['low', 'midlow', 'mid', 'high', 'top'][Number(bucket[1]) - 1];
     if (/최상|매우\s*어려|top/i.test(value)) return 'top';
     if (/상|어려|high/i.test(value)) return 'high';
     if (/중하|mid\s*low/i.test(value)) return 'midlow';
@@ -2325,6 +2529,9 @@ function reportCenterBuildExamAnalysisTableRows(archiveFile, opts = {}) {
     });
     ratesByQuestion.forEach((_, qNo) => questionNos.add(qNo));
     reviews.byQuestion.forEach((_, qNo) => questionNos.add(qNo));
+    (reportCenterReadCachedArchiveBank(archiveKey)?.list || []).forEach((question, index) => {
+        questionNos.add(String(reportCenterGetQuestionNoValue(question, index)));
+    });
     return Array.from(questionNos).sort(reportCenterQuestionNoCompare).map(questionNo => {
         const bp = blueprints.find(row => String(row.question_no ?? row.questionNo ?? row.no ?? '').trim() === questionNo) || {};
         const review = reviews.byQuestion.get(questionNo) || null;
@@ -2333,17 +2540,24 @@ function reportCenterBuildExamAnalysisTableRows(archiveFile, opts = {}) {
         const archiveQuestion = reportCenterGetCachedArchiveQuestion(archiveKey, questionNo);
         const hasReview = !!String(review?.review_text || review?.reviewText || '').trim();
         const concept = reviewData.concept || reportCenterFirstSentence(reviewData.asks) || bp.concept || bp.concept_text || bp.standard_unit || bp.standardUnit || '';
-        const level = reviewData.level || reviewData.difficulty || bp.level || bp.difficulty || bp.question_level || reportCenterGetQuestionDifficultyLabel(Number(rate.correctRate));
-        const questionType = bp.questionType || bp.question_type || reviewData.type || reviewData.questionType || '객관식';
+        const typeFields = reportCenterQuestionTypeFields(archiveQuestion, { ...bp, sourceArchiveFile: archiveKey });
+        const questionType = typeFields.questionType || reviewData.questionType || '';
         const classRate = classRates.get(questionNo) || null;
-        const correctRate = Number(rate.correctRate);
-        const classCorrectRate = Number(classRate?.correctRate);
+        const percent = value => value == null || String(value).trim() === '' || !Number.isFinite(Number(value))
+            ? null : Math.round(Number(value));
+        const correctRate = percent(rate.correctRate);
+        const classCorrectRate = percent(classRate?.correctRate);
+        const sourceBucket = Number(archiveQuestion?.difficultyBucket ?? bp.difficultyBucket);
+        const level = Number.isInteger(sourceBucket) && sourceBucket >= 1 && sourceBucket <= 5 ? `${sourceBucket}단계`
+            : archiveQuestion?.level || archiveQuestion?.difficulty || reviewData.level || reviewData.difficulty ||
+                bp.level || bp.difficulty || bp.question_level || reportCenterGetQuestionDifficultyLabel(correctRate);
         return {
+            ...typeFields,
             questionNo,
             questionType,
             level,
             levelClass: reportCenterLevelClass(level),
-            unit: bp.standard_unit || bp.standardUnit || bp.unit || bp.unit_name || bp.chapter || '단원 미지정',
+            unit: archiveQuestion?.standardUnit || bp.standard_unit || bp.standardUnit || bp.unit || bp.unit_name || bp.chapter || '단원 미지정',
             concept,
             points: reportCenterExtractQuestionPoints(bp, archiveQuestion),
             correctRate: Number.isFinite(correctRate) ? correctRate : null,
@@ -2421,14 +2635,14 @@ function reportCenterBuildExamAnalysisTableHtml(archiveFile, opts = {}) {
                 </thead>
                 <tbody>
                     ${rows.map(row => {
-                        const rate = row.correctRate === null ? '-' : `${row.correctRate}%`;
+                        const rate = row.correctRate == null ? '—' : `${Math.round(row.correctRate)}%`;
                         const barWidth = row.correctRate === null ? 0 : Math.round(Math.max(0, Math.min(100, row.correctRate)) / 5) * 5;
                         const classLine = row.classCorrectRate === null ? '' : `<span class="aprc-qtable-rate-sub">우리 반 ${row.classCorrectRate}%</span>`;
                         const concept = row.hasReview ? (row.concept || '분석 대기') : '분석 대기';
                         return `
                             <tr class="aprc-qtable-row ${row.needsClassBoost ? 'aprc-qtable-row--boost' : ''}" data-qtable-row="${reportCenterAttr(row.questionNo)}">
                                 <td><button type="button" class="aprc-qtable-toggle" data-qtable-toggle aria-expanded="${opts.expandAll ? 'true' : 'false'}" aria-label="${reportCenterAttr(row.questionNo)}번 분석 펼치기">▶</button> ${reportCenterEscape(row.questionNo)}</td>
-                                <td><span class="aprc-qtable-chip">${reportCenterEscape(row.questionType || '-')}</span></td>
+                                <td><span class="aprc-qtable-type">${reportCenterEscape(reportCenterQuestionTypeLabel(row))}</span>${row.questionType ? `<span class="aprc-qtable-format">${reportCenterEscape(row.questionType)}</span>` : ''}</td>
                                 <td><span class="aprc-qtable-chip aprc-qtable-level--${reportCenterAttr(row.levelClass)}">${reportCenterEscape(row.level || '-')}</span></td>
                                 <td><span class="aprc-qtable-concept-text">${reportCenterEscape(row.unit || '-')}</span></td>
                                 <td><span class="aprc-qtable-concept"><span class="aprc-qtable-concept-text ${row.hasReview ? '' : 'aprc-qtable-muted'}">${reportCenterArchiveTextToHtml(reportCenterNormalizeMathText(concept))}</span>${row.isAi ? '<span class="aprc-qtable-ai">AI</span>' : ''}${row.needsClassBoost ? '<span class="aprc-qtable-ai">수업 보강</span>' : ''}</span></td>
@@ -2507,13 +2721,23 @@ function reportCenterBuildExamAnalysisPrintShell(bodyHtml) {
     .aprc-qtable-wrap { overflow:visible; border:0; }
     .aprc-qtable { width:100%; border-collapse:collapse; table-layout:fixed; font-size:9.5px; }
     .aprc-qtable th { padding:2mm 1.2mm; border:1px solid #cbd5e1; background:#f1f5f9; color:#334155; text-align:left; font-weight:900; }
+    .aprc-qtable th:nth-child(1) { width:6%; }
+    .aprc-qtable th:nth-child(2) { width:23%; }
+    .aprc-qtable th:nth-child(3) { width:9%; }
+    .aprc-qtable th:nth-child(4) { width:13%; }
+    .aprc-qtable th:nth-child(6) { width:6%; }
+    .aprc-qtable th:nth-child(7) { width:11%; }
+    .aprc-qtable th:nth-child(8) { width:6%; }
+    .aprc-qtable th:nth-child(9) { width:8%; }
     .aprc-qtable td { padding:1.8mm 1.2mm; border:1px solid #dbe3ef; vertical-align:top; }
+    .aprc-qtable-type { display:block; font-weight:800; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+    .aprc-qtable-format { display:block; margin-top:1mm; color:#64748b; }
     .aprc-qtable thead { display:table-header-group; }
     .aprc-qtable tbody { display:table-row-group; }
     .aprc-qtable tr, .aprc-qtable-detail, .aprc-qtable-detail-panel, .aprc-qtable-detail-item { break-inside:avoid; page-break-inside:avoid; }
     .aprc-qtable-toggle { display:none; }
     .aprc-qtable-concept { display:flex; gap:1.5mm; align-items:center; }
-    .aprc-qtable-concept-text { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; }
+    .aprc-qtable-concept-text { white-space:normal; word-break:keep-all; overflow-wrap:anywhere; font-weight:800; }
     .aprc-qtable-rate-text, .aprc-qtable-rate-sub { display:block; font-weight:900; white-space:nowrap; }
     .aprc-qtable-rate-sub { color:#64748b; font-size:9px; }
     .aprc-qtable-bar { display:block; height:1.3mm; margin-top:1mm; border-radius:999px; background:#e2e8f0; overflow:hidden; }
@@ -2555,16 +2779,15 @@ ${bodyHtml}
 }
 
 async function reportCenterOpenExamAnalysisPrintView(archiveFile, options = {}) {
-    const includeContent = !!options.includeContent;
     const archiveKey = reportCenterNormalizeExamAnalysisArchiveKey(archiveFile);
-    if (includeContent) {
-        try { await reportCenterFetchArchiveBankByFile(archiveKey); } catch (e) { console.warn('[reportCenterOpenExamAnalysisPrintView] archive preload failed:', e); }
-    }
-    const win = window.open('', '_blank', 'noopener,noreferrer');
+    const win = window.open('', '_blank');
     if (!win) {
         toast('팝업 차단을 해제한 뒤 다시 시도하세요.', 'warn');
         return null;
     }
+    win.opener = null;
+    // Open during the click, then wait for the type metadata even without question text.
+    try { await reportCenterFetchArchiveBankByFile(archiveKey); } catch (e) { console.warn('[reportCenterOpenExamAnalysisPrintView] archive preload failed:', e); }
     const html = reportCenterBuildExamAnalysisPrintShell(reportCenterBuildExamAnalysisPrintDocument(archiveKey, options));
     win.document.open();
     win.document.write(html);
@@ -2820,6 +3043,7 @@ function reportCenterBuildExamDashboard(studentId, archiveFile) {
     const sessions = group?.sessions || (Array.isArray(state?.db?.exam_sessions) ? state.db.exam_sessions : [])
         .filter(session => reportCenterNormalizeExamAnalysisArchiveKey(session.archive_file || session.archiveFile || '') === archiveKey);
     reportCenterEnsureExamBlueprintsLoaded(archiveKey, sessions);
+    reportCenterEnsureQuestionTypeMetadataLoaded(archiveKey);
     const wrongRows = Array.isArray(state?.db?.wrong_answers) ? state.db.wrong_answers : [];
     const rates = reportCenterBuildCohortRates(archiveKey);
     const rateScopeLabel = rates.source === 'cohort' ? '학원 전체' : '담당 반 기준';
@@ -4483,7 +4707,9 @@ function reportCenterBuildParentWrongQuestionCard(row, detail = null, options = 
     const reviewData = reportCenterParseReviewJson?.(row?.reviewText || row?.review_text || detail?.reviewText || detail?.review_text || '') || {};
     const qNo = row?.questionNo ?? row?.question_no ?? detail?.questionNo ?? detail?.question_no ?? '';
     const unit = reviewData.concept || row?.unit || row?.unitKey || row?.concept || detail?.unit || detail?.concept || '단원 확인';
-    const type = row?.type || row?.questionType || row?.kind || detail?.type || detail?.questionType || '유형 확인';
+    const type = reportCenterQuestionTypeLabel(detail, row);
+    const format = detail?.questionType || row?.questionType ||
+        (/^(객관식|서술형|주관식|단답형)$/.test(row?.type || '') ? row.type : '');
     const point = row?.point ?? row?.points ?? row?.score ?? detail?.point ?? detail?.points ?? '';
     const level = row?.level || row?.difficulty || detail?.level || detail?.difficulty || reportCenterGetQuestionDifficultyLabel(Number(row?.correctRate));
     const correctRate = reportCenterFormatParentQuestionRate(row?.correctRate ?? detail?.correctRate);
@@ -4507,6 +4733,7 @@ function reportCenterBuildParentWrongQuestionCard(row, detail = null, options = 
     const metaPlaceholders = new Set(['유형 확인', '단원 확인', '자료 부족', '유형 미상', '난도 미상', '확인']);
     const meta = [
         type,
+        format,
         point ? `${point}점` : '',
         level,
         correctRate !== '-' ? `전체 정답률 ${correctRate}` : '',
@@ -4638,7 +4865,7 @@ function reportCenterGetPremiumTableMeta(data) {
     };
 }
 
-// 상세형 전용: 우선 문항별 짧은 코멘트 카드 묶음.
+// 표준·상세 PDF가 공유하는 문항별 코멘트 카드.
 function reportCenterBuildQuestionCommentCards(data, limit = 5) {
     const wrongRows = data?.stats?.wrongRows || [];
     if (!wrongRows.length) return '';
@@ -4647,10 +4874,14 @@ function reportCenterBuildQuestionCommentCards(data, limit = 5) {
     return rows.map((row, index) => {
         const detail = detailMap.get(String(row.questionNo));
         const insight = reportCenterBuildParentSafeQuestionComment(row, detail, { mode: 'full', index });
+        const type = reportCenterQuestionTypeLabel(detail, row);
         return `
             <div class="aprc-qcomment">
                 <div class="aprc-qcomment-no">${reportCenterEscape(row.questionNo)}번<span>${reportCenterEscape(row.unit || row.unitKey || '')}</span></div>
-                <p>${reportCenterEscape(insight)}</p>
+                <div class="aprc-qcomment-text">
+                    <p class="aprc-qcomment-type">${reportCenterEscape(type)}</p>
+                    <p>${reportCenterEscape(insight)}</p>
+                </div>
             </div>
         `;
     }).join('');
@@ -6973,22 +7204,16 @@ function reportCenterResetStudioChartData(studentId, sessionId) {
     reportCenterRerenderPrintShell(studentId, sessionId);
 }
 
-function reportCenterPrintPremiumExamReport(studentId, sessionId = '') {
-    const win = window.open('', '_blank', 'noopener,noreferrer');
+async function reportCenterPrintPremiumExamReport(studentId, sessionId = '') {
+    const win = window.open('', '_blank');
     if (!win) {
         toast('팝업 차단을 해제한 뒤 다시 시도하세요.', 'warn');
         return;
     }
 
-    try {
-        win.document.open();
-        win.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AP Math 평가 리포트</title><style>body{margin:0;padding:32px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8fafc;color:#334155;text-align:center;} .box{max-width:420px;margin:12vh auto;padding:24px;border:1px solid #e5e7eb;border-radius:18px;background:#fff;} b{display:block;color:#0f172a;font-size:17px;margin-bottom:8px;}</style></head><body><div class="box"><b>리포트를 생성 중입니다.</b><div>잠시만 기다려 주세요.</div></div></body></html>`);
-        win.document.close();
-    } catch (e) {
-        console.error('[reportCenterPrintPremiumExamReport] pre-open write failed:', e);
-    }
+    reportCenterShowPrintLoading(win);
 
-    const data = reportCenterGetExamReportData(studentId, sessionId);
+    const data = await reportCenterPrepareExamReportPrint(studentId, sessionId);
     if (!data.student || !data.session) {
         try {
             win.document.open();
@@ -6998,6 +7223,7 @@ function reportCenterPrintPremiumExamReport(studentId, sessionId = '') {
         toast('출력할 평가 기록이 없습니다.', 'warn');
         return;
     }
+    sessionId = data.session.id;
 
     const teacherMemo = reportCenterGetExamReportTeacherMemo();
     const html = reportCenterBuildPrintDocument(studentId, sessionId, teacherMemo);
@@ -7015,14 +7241,18 @@ function reportCenterPrintPremiumExamReport(studentId, sessionId = '') {
     }
 }
 
-function reportCenterOpenPrintView(studentId, sessionId = '', event = null) {
+async function reportCenterOpenPrintView(studentId, sessionId = '', event = null) {
     if (event && typeof event.preventDefault === 'function') event.preventDefault();
     if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
-    const data = reportCenterGetExamReportData(studentId, sessionId);
+    const requestId = (window.AP_REPORT_PRINT_VIEW_REQUEST || 0) + 1;
+    window.AP_REPORT_PRINT_VIEW_REQUEST = requestId;
+    const data = await reportCenterPrepareExamReportPrint(studentId, sessionId);
+    if (window.AP_REPORT_PRINT_VIEW_REQUEST !== requestId) return;
     if (!data.student || !data.session) {
         toast('출력할 평가 기록이 없습니다.', 'warn');
         return;
     }
+    sessionId = data.session.id;
 
     const teacherMemo = reportCenterGetExamReportTeacherMemo();
     reportCenterEnsurePremiumReportStyle();

@@ -459,7 +459,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "두 무게중심으로 넓이가 72에서 24, 다시 8이 되는 분할을 나타낸다. 두 무게중심 G,G′를 각각 원문 삼각형에서 작도한다. GG′C의 실제 영역과 넓이 8을 표시한다.",
+    "solutionImageCaption": "두 무게중심이 만드는 삼각형들의 넓이 분할을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -549,7 +555,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-101",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "중선 AD=15와 빗변 BC=30에서 직각변 AB=18을 구한다. A의 직각, D의 빗변 중점과 G의 무게중심 조건을 작도한다. GD=5에서 AG=10, 빗변 30 및 AB=18의 치수를 표시한다.",
+    "solutionImageCaption": "중선과 빗변 중점의 외심 성질을 이용한 직각변 길이 관계를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,

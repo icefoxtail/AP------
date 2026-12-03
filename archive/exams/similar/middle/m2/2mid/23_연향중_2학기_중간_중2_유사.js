@@ -97,7 +97,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_연향중_2학기_중간_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "같은 길이인 선분과 삼각형에 나타난 여러 각의 관계를 보여 준다.",
+    "solutionImageCaption": "같은 길이인 선분들이 만든 이등변삼각형의 각 관계를 차례로 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_중간_중2_유사/q02-solution.plan.json"
   },
   {
     "id": 3,

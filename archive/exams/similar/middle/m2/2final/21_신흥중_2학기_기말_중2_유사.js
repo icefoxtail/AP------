@@ -329,7 +329,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-101",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "합동인 5-12-13 삼각형 두 개에서 AC=CE=13이고 ∠ACE=90°이다. 따라서 삼각형 ACE의 넓이는 169/2 cm²이다.",
+    "solutionImageCaption": "두 합동 직각삼각형과 그 사이에 생긴 직각이등변삼각형 ACE를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q07-solution.plan.json"
   },
   {
     "id": 8,

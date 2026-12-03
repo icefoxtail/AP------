@@ -8,7 +8,7 @@
 - **작성자가 고르는 것:** `curriculum`(2015/2022), `standardUnitKey`·`subUnitKey`, `rpmPrimaryRecordId`(단수), `problemTypeKey`·`templateKey`, `difficultyBucket`(정수 1~5), `crossConceptKeys`·`conditionKeys`·`integrationPattern`, 4칸(`item-4slot/**` 별도 파일). 식별자와 결속 지문(발문+보기)은 기계가 만든다.
 - **도구가 채우는 것:** `rpmL1~rpmL4`는 등록기가 번호의 크로스워크 행에서 채운다(아래 "등록기 최소 한 벌"). 단원·소단원 라벨·순서는 키에서 정해지는 값이므로 마스터 글자를 바꾸지 않는다(하네스가 채우고, 하네스가 없는 라인은 마스터 글자를 그대로 옮긴다).
 - **쓰지 않는 것(요청에도 원본 JS에도):** `rpmPrimaryL1~L4`, `rpmPrimary{}`, `rpmPrimaryRecordIds`, `curriculumKey`(=`curriculum`), 맨 `L1~L4`, `ptTplCandidate`, `difficultyBasis`·`levelBasis`, `level`. `originalCategory`는 원본 기출에 적힌 글자만 적고 새 유사·생성 문항은 비운다. 원본 JS에 `level`·`L3` 같은 사본을 쓰면 파생 라벨과 달라 등록기 parity 검사로 거부된다.
-- **아직 남은 관문(쓰지 않으면 문제없음):** CI 후보 검사(`tools/ci/archive-reviewed-source-candidate.mjs`)는 허용 목록 밖 필드를 아직 `UNKNOWN_METADATA_FIELD`로 거부한다. 스테이지 검증기는 난이도 보조 3칸(`difficultyConfidence`·`difficultyBoundaryFlag`·`legacyLevelCompatibility`)을 아직 요구하므로 이 셋은 계속 적는다.
+- **main 자동 등록기의 난이도 조건(2026-12-03 사용자 결정):** `difficultyBucket` 정수 1~5가 필요하다. `difficultyConfidence`·`difficultyBoundaryFlag`는 선택이며, 예전 하·중·상과의 비교값(`legacyLevelCompatibility`)은 자동 등록 판정에 쓰지 않는다. 기존 비교 기록은 읽을 수 있다. CI 후보의 허용 목록과 독립 검수 기준은 각 경로의 규칙을 따른다.
 - **허용 목록 안 필드를 `after`에 새로 넣을 때는 `before`에 `null`을 같이 쓴다**(CAS 규칙 그대로).
 - **금지:** 경로→번호 역산, 번호→TPL 계산, 소단원→L1·L2 계산. 맨 `L1~L4`는 RPM 값과 PT·TPL 라벨이 섞인 칸이므로 기존 값을 비교해 지우거나 옮기지 않는다.
 - **받는 쪽과 기존 값은 그대로다.** 화면·빌더·등록기는 옛 이름으로 들어온 값도 계속 받고, 기존 문항 값은 지우지 않는다.

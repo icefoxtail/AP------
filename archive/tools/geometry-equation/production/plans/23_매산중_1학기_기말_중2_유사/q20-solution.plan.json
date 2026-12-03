@@ -20,7 +20,7 @@
           "0",
           "180"
         ],
-        "label": "y=5x+300",
+        "label": "f",
         "color": "BLUE"
       },
       {
@@ -34,7 +34,7 @@
           "0",
           "150"
         ],
-        "label": "y=8x",
+        "label": "g",
         "color": "WARM"
       }
     ],
@@ -62,7 +62,6 @@
           "id": "C",
           "x": "150",
           "y": "1200",
-          "coordinates": true,
           "unnamed": true
         },
         {
@@ -79,6 +78,18 @@
           "x": "100",
           "style": "DASHED"
         }
+      ],
+      "guides": [
+        {
+          "id": "finishC",
+          "from": "C",
+          "axis": "x"
+        },
+        {
+          "id": "finishB",
+          "from": "B",
+          "axis": "x"
+        }
       ]
     },
     "axisScale": {
@@ -90,8 +101,8 @@
       "y": "거리(m)"
     }
   },
-  "caption": "추월이 시작되는 교점 (100,800)",
-  "accessibilityDescription": "동생의 시작점 300m 및 두 결승점과 100초,800m에서의 교점을 표시한다. 각 직선은 해당 결승 시각까지만 그린다.",
+  "caption": "동생의 거리 f(x)=5x+300, 형의 거리 g(x)=8x와 출발·결승 시각 및 추월 지점을 나타낸다.",
+  "accessibilityDescription": "동생의 거리 f(x)=5x+300, 형의 거리 g(x)=8x이다. 동생의 시작점은 (0,300), 결승점은 (180,1200)이고 형의 결승점 C는 (150,1200)이다. 두 직선은 (100,800)에서 만난다.",
   "sourceConditions": [
     {
       "id": "sibling",

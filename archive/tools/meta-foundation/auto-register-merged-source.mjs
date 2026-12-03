@@ -40,12 +40,19 @@ const RUNTIME = 'archive/data/meta-foundation/runtime';
 const STATE = `${AUTO}/state.json`;
 const CONFIG = `${AUTO}/config.json`;
 const REPLAY_VERSION = 'archive-main-merge-meta-batch-replay-v1';
+const RETIRED_DIFFICULTY_BLOCKERS = new Set([
+  'DIFFICULTY_INCOMPLETE', 'ADVANCED_META_FIELD_MISSING:difficultyConfidence',
+  'ADVANCED_META_FIELD_MISSING:difficultyBoundaryFlag', 'ADVANCED_META_FIELD_MISSING:legacyLevelCompatibility',
+  'ADVANCED_META_FIELD_TYPE_INVALID:legacyLevelCompatibility', 'ADVANCED_META_LEGACY_COMPATIBILITY_INVALID',
+]);
+const needsDifficultyRetry = entry => entry?.difficultyRule !== 'CURRENT_BUCKET' &&
+  entry?.lastReasons?.some(reason => RETIRED_DIFFICULTY_BLOCKERS.has(reason));
 const NATIVE_RECEIPTS = 'archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const FIELDS = ['standardCourse','standardUnitKey','standardUnit','subUnitKey','subUnit',
   'curriculum','curriculumKey','courseKey','problemTypeKey','templateKey','crossConceptKeys',
   'conditionKeys','integrationPattern','difficultyBucket','difficultyConfidence',
-  'difficultyBoundaryFlag','legacyLevelCompatibility','level','primaryMethod','decisiveStep',
+  'difficultyBoundaryFlag','level','primaryMethod','decisiveStep',
   'rpmPrimaryId','rpmPrimaryPath','rpmL1','rpmL2','rpmL3','rpmL4','secondaryConceptKeys'];
 const CORE = ['content','choices','answer','image','images','figureSvg'];
 const STUDENT = [...CORE, 'solution','solutionImage','solutionFigureSvg','questionType','layoutTag','wide'];
@@ -357,7 +364,7 @@ export function planQuestion({question:q, previous, current, identity, registry,
     const supplied={...current,sourceArchiveFile:source};
     if(supplied.integrationPattern===null&&supplied.fieldStatus?.integrationPattern==='EVIDENCE_DEBT'&&
       supplied.integrationPatternEvidenceDebt?.status==='EVIDENCE_DEBT')delete supplied.integrationPattern;
-    const check=validate(supplied,registry,{requireFields:false});
+    const check=validate(supplied,registry,{requireFields:false,currentDifficultyOnly:true});
     if(check.status==='VALIDATED'&&check.activeBinding) {
       const context=activeBindingContext({candidate:current,check,registry,runtimeOwner});
       if(!context.reason) {
@@ -379,7 +386,8 @@ export function planQuestion({question:q, previous, current, identity, registry,
   }
   if(!candidate.problemTypeKey||!candidate.templateKey) return reject('DECLARED_PT_TPL_MISSING');
   const parentRetryInput=canonicalParentRetry?{requestSha256:canonicalParentRetry.requestSha256,masterSha256:canonicalParentRetry.request.masterRef.sha256}:null;
-  const inputHash=hash({source,ordinal,student:pick(q,STUDENT),metadata:semantic(q),registry:registry.registrySha,...(parentRetryInput?{canonicalParentRetry:parentRetryInput}:{})});
+  const hashInput={source,ordinal,student:pick(q,STUDENT),metadata:semantic(q),registry:registry.registrySha,...(parentRetryInput?{canonicalParentRetry:parentRetryInput}:{})};
+  const inputHash=hash(hashInput);
   const hasSourceRationale=!sourceMetaChanged||Boolean(String(q.primaryMethod||'').trim()&&String(q.decisiveStep||'').trim());
   // Reusing an existing byte-bound native approval does not produce new metadata.
   // Validate every supplied field, ACTIVE key/binding/owner and source rationale,
@@ -392,7 +400,7 @@ export function planQuestion({question:q, previous, current, identity, registry,
     // runtime may carry a restarted display number; the receipt binds both lanes.
     if(identity.sourceQuestionNo==null||current.sourceQuestionNo==null
       ||String(identity.sourceQuestionNo)!==String(current.sourceQuestionNo))return reject('SOURCE_ORDINAL_CHANGED');
-    const supplied=validate({...candidate,sourceArchiveFile:source},registry,{requireFields:false});
+    const supplied=validate({...candidate,sourceArchiveFile:source},registry,{requireFields:false,currentDifficultyOnly:true});
     if(supplied.status==='VALIDATED'&&supplied.activeBinding) {
       const context=activeBindingContext({candidate,check:supplied,registry,runtimeOwner});
       if(!context.reason) {
@@ -414,7 +422,7 @@ export function planQuestion({question:q, previous, current, identity, registry,
   // All new registrations and missing/stale/incompatible native evidence retain
   // the original strict producer validation, including difficulty completeness.
   if (identity.sourceQuestionNo!=null && String(identity.sourceQuestionNo)!==questionNo) return reject('SOURCE_ORDINAL_CHANGED');
-  const check=validate({...candidate,sourceArchiveFile:source},registry,{requireFields:true});
+  const check=validate({...candidate,sourceArchiveFile:source},registry,{requireFields:true,currentDifficultyOnly:true});
   if(check.status!=='VALIDATED'||!check.activeBinding||!check.difficultyComplete) return reject(...check.errors, ...(!check.difficultyComplete?['DIFFICULTY_INCOMPLETE']:[]), ...(!check.activeBinding?['ACTIVE_BINDING_MISSING']:[]));
   const context=activeBindingContext({candidate,check,registry,runtimeOwner});
   if(context.reason)return reject(context.reason);
@@ -454,7 +462,7 @@ export function planQuestion({question:q, previous, current, identity, registry,
     final.tagStatus='review_required';
     final.metadataApprovalType='MAIN_MERGE';
     final.fieldStatus={...current.fieldStatus};
-    const groups={standardUnit:['standardCourse','standardUnitKey','standardUnit'],subUnit:['subUnitKey','subUnit'],concept:['L1','L2','L3','L4'],problemType:['problemTypeKey'],template:['templateKey'],crossConcept:['crossConceptKeys'],condition:['conditionKeys'],integrationPattern:['integrationPattern'],difficulty:['difficultyBucket','difficultyConfidence','difficultyBoundaryFlag','legacyLevelCompatibility']};
+    const groups={standardUnit:['standardCourse','standardUnitKey','standardUnit'],subUnit:['subUnitKey','subUnit'],concept:['L1','L2','L3','L4'],problemType:['problemTypeKey'],template:['templateKey'],crossConcept:['crossConceptKeys'],condition:['conditionKeys'],integrationPattern:['integrationPattern'],difficulty:['difficultyBucket','difficultyConfidence','difficultyBoundaryFlag']};
     for(const [field,keys] of Object.entries(groups))if(keys.some(k=>!equal(current[k],final[k])))final.fieldStatus[field]='registered_main_merge';
     // 발문·보기가 바뀌었고 재결속으로 확인되지 않은 문항은 다시 판정할 대상이다: 행의 contentFingerprint가 위에서 현재 지문으로 덮이므로
     // 단원 칸 승인이 남아 있으면 카탈로그가 "지금 발문·보기에 묶인 승인된 단원"으로 오해한다. 단원·소단원 승인도 함께 내린다.
@@ -466,7 +474,11 @@ export function planQuestion({question:q, previous, current, identity, registry,
   }
   // A rerun after a build can canonicalize summary fields; compare actual registered values, not wall-clock data.
   const effectiveFields=[...FIELDS.filter(k=>Object.hasOwn(final,k)), 'sourceFingerprint','contentFingerprint','L1','L2','L3','L4'];
-  if(priorReceipt?.inputHash===inputHash&&priorReceipt.metadataRegistrationStatus==='REGISTERED'&&effectiveFields.every(k=>equal(current[k],final[k]))) return {status:'ALREADY_REGISTERED',questionUid:identity.questionUid,sourceArchiveFile:source,sourceOrdinal:ordinal,inputHash,...(parentRetry?{canonicalParentRetry:parentRetry.proof}:{})};
+  if(priorReceipt?.metadataRegistrationStatus==='REGISTERED'&&effectiveFields.every(k=>equal(current[k],final[k]))) {
+    // An issued receipt keeps its original identity after the retired field is dropped.
+    const previousInputHash=hash({...hashInput,metadata:{...hashInput.metadata,legacyLevelCompatibility:q.legacyLevelCompatibility??null}});
+    if(priorReceipt.inputHash===inputHash||priorReceipt.inputHash===previousInputHash) return {status:'ALREADY_REGISTERED',questionUid:identity.questionUid,sourceArchiveFile:source,sourceOrdinal:ordinal,inputHash:priorReceipt.inputHash,...(parentRetry?{canonicalParentRetry:parentRetry.proof}:{})};
+  }
   return {status:'APPLY',questionUid:identity.questionUid,sourceArchiveFile:source,sourceOrdinal:ordinal,inputHash,ownerPack,final,
     changedFields:effectiveFields.filter(k=>!equal(current[k],final[k])),preserveReview,coreChanged,sourceMetaChanged,
     studentPayloadHash:hash(pick(q,STUDENT)),sourceQuestionNo:questionNo,...(parentRetry?{canonicalParentRetry:parentRetry.proof}:{})};
@@ -578,8 +590,12 @@ export function selectTargets(root, state, config, head, stats, mode='digest') {
     const key=`${sourcePath(seed.sourceArchiveFile)}#${seed.sourceOrdinal}`;
     if(!state.completedPilots?.includes(key)){if(stats)stats.pilotKeys.add(key);selected.set(key,{...seed,baseCommit:seed.baseCommit||base,pilot:true});}
   }
-  // Digest runs try the merge-originated leftovers before the older backlog; without markers the order is unchanged.
-  const rank=([,t])=>t?.origin==='merge'&&mode==='digest'?0:1;
+  // Revisit isolated failures from the retired difficulty rule before the ordinary digest queue.
+  const rank=([,t])=>{
+    if(mode!=='digest')return 0;
+    if(needsDifficultyRetry(t)&&t.lastReasons.every(reason=>RETIRED_DIFFICULTY_BLOCKERS.has(reason)))return 0;
+    return t?.origin==='merge'?1:2;
+  };
   return [...selected.entries()].sort((x,y)=>rank(x)-rank(y)||x[0].localeCompare(y[0],'en'));
 }
 
@@ -734,7 +750,7 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
       if(priorPath&&!new RegExp('^\\.archive-meta-register/auto/receipts/[A-Za-z0-9_-]+\\.json$').test(priorPath))throw Error('RECEIPT_PATH_INVALID');
       const prior=priorPath?read(root,priorPath):null;
       const attemptSignature=hash({source:sourceHashes.get(rel),metadata:current,registry:c.registry.registrySha,...(parentRetry?{canonicalParentRetry:{requestSha256:parentRetry.requestSha256,masterSha256:parentRetry.request.masterRef.sha256}}:{})});
-      if(!replay&&state.pending?.[key]?.attemptSignature===attemptSignature) {
+      if(!replay&&state.pending?.[key]?.attemptSignature===attemptSignature&&!needsDifficultyRetry(state.pending[key])) {
         report.results.push({status:'SUPPLEMENT_PENDING_UNCHANGED',sourceArchiveFile:source,sourceOrdinal:ordinal,reasons:state.pending[key].lastReasons});
         tally.unchangedSkipped++;count(originOf(key),'unchangedSkipped');fileRow(unchangedFiles,source).total++;
         // An entry that was already attempted is no longer an unvisited merge leftover (an older writer keeps stale marks).
@@ -781,7 +797,8 @@ export async function registerMergedSource({root=ROOT,write:doWrite=false,report
       if(['APPLY','ALREADY_REGISTERED'].includes(result.status)) {
         delete nextState.pending[key];
         if(target.pilot&&!nextState.completedPilots.includes(key))nextState.completedPilots.push(key);
-      } else nextState.pending[key]={...settled(target),lastReasons:result.reasons};
+      } else nextState.pending[key]={...settled(target),lastReasons:result.reasons,
+        ...(result.reasons.includes('DIFFICULTY_INCOMPLETE')?{difficultyRule:'CURRENT_BUCKET'}:{})};
     }catch(e) { if(!attempted)acted++;result={status:'SUPPLEMENT_PENDING',sourceArchiveFile:source,sourceOrdinal:ordinal,reasons:[String(e.message)]};nextState.pending[key]={...settled(target),lastReasons:result.reasons}; }
     tally.attempted++;count(originOf(key),'attempted');
     {const row=fileRow(fileTally,source);row.total++;
