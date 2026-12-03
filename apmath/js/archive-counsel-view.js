@@ -318,10 +318,10 @@
                 '시험 구성으로 풀이 부담을 설명합니다. 학생의 실제 시간 사용과 감점 이유는 답안·상담 기록에서 확인합니다.') + '</footer></article>';
     }
 
-    function groupPaper(group, type, caption, report, packs, bank, partial = false, labelOf) {
+    function groupPaper(group, type, caption, report, pack, bank, labelOf) {
         const model = root.ArchiveCounselModel;
-        const items = (packs[0]?.submitted || []).filter(row => row.count === report.questions.length).flatMap(row => row.items || []);
-        const questions = packs[0] ? model.questionsFor(packs[0], bank, report.questions.length, items, labelOf)
+        const items = (pack?.submitted || []).filter(row => row.count === report.questions.length).flatMap(row => row.items || []);
+        const questions = pack ? model.questionsFor(pack, bank, report.questions.length, items, labelOf)
             : model.sourceQuestions(bank, labelOf, group.file);
         const ranked = report.questions.filter(q => q.wrong > 0).sort((a, b) =>
             a.correct / (a.correct + a.wrong) - b.correct / (b.correct + b.wrong) || (b.correct + b.wrong) - (a.correct + a.wrong) || a.no - b.no);
@@ -337,15 +337,14 @@
             '<div class="ac-group-facts"><div><span>확인된 제출 학생</span><b>' + report.students + '명</b></div>' +
             '<div><span>전체 정오 확인</span><b>' + report.completeCount + '명</b></div>' +
             '<div><span>전체 정오 확인 학생의 평균 정답률</span><b>' + pct(report.average) + '</b></div></div>' +
-            (partial ? '<p class="ac-state">확인된 반의 결과입니다. 전체 반이 포함되지 않았습니다.</p>' : '') +
             (report.duplicateCount ? '<p class="ac-state">복수 응시가 있는 학생 ' + report.duplicateCount + '명은 합계에서 제외했습니다.</p>' : '') +
             (strip ? '<section>' + rowTitle('문항별 정답 인원', '정답 / 확인 인원 · 주황색은 오답이 있었던 문항') +
                 '<div class="ac-chip-grid">' + strip + '</div></section>' : '') +
             '<section>' + rowTitle('함께 살펴볼 문항', '문항마다 확인된 학생 수가 다를 수 있습니다') +
             (rows ? '<table class="ac-cohort-table"><thead><tr><th scope="col">문항</th><th scope="col">유형</th><th scope="col">정답 / 확인</th><th scope="col">정답률</th></tr></thead><tbody>' + rows + '</tbody></table>'
                 : '<p class="ac-muted">확인된 오답이 없습니다.</p>') + '</section>' +
-            (type === '학년별' ? '<section>' + rowTitle('포함된 반') + '<p>' + esc(packs.map(pack => pack.assignment.className).join(' · ')) + '</p></section>' : '') +
-            '<footer>열람 권한 내 배정의 OMR 결과입니다. 학교 전체 성적 분포와 분모가 다릅니다.</footer></article>';
+            '<footer>' + (type === '학년별' ? 'APMS 전체에서 같은 시험지를 본 해당 학년의 결과입니다. 여러 번 응시한 학생은 가장 최근 회차를 반영했습니다.' :
+                '열람 권한 내 배정의 OMR 결과입니다. 학교 전체 성적 분포와 분모가 다릅니다.') + '</footer></article>';
     }
 
     root.ArchiveCounselView = { esc, marks, attemptPage, sourcePaper, analysisAppendix, examPage, groupPaper, counselToolbar, publicationList, publicationToolbar };

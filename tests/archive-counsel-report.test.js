@@ -21,7 +21,7 @@ const payload = (assignment, sessions, items = [], wrongs = [], exclusions = [])
 });
 const makePack = (row, response) => model.buildPack(response, model.examGroups([row])[0].assignments[0]);
 
-test('학교·학년도·학년·학기·기말로 찾고, 학년 집계의 재배정은 회차를 명시해 고른다', () => {
+test('학교·학년도·학년·학기·기말로 시험지를 찾고 출제 회차를 구분한다', () => {
     const a = assignmentRow('a', 'A');
     const b = assignmentRow('b', 'B');
     const b2 = assignmentRow('b2', 'B');
@@ -32,11 +32,29 @@ test('학교·학년도·학년·학기·기말로 찾고, 학년 집계의 재�
     assert.deepEqual([group.grade, group.school, group.year], ['중1', '왕운중', 2026]);
     assert.equal(group.previousFile, file.replace('/26_', '/25_'));
     assert.equal(group.assignments.length, 4);
-    const selected = group.assignments.find(row => row.id === 'a');
-    const grade = model.gradeAssignments(group, selected, new Map());
-    assert.deepEqual(grade.map(entry => [entry.classId, entry.picked?.id]), [['A', 'a'], ['B', undefined]]);
-    const exact = model.gradeAssignments(group, selected, new Map([['B', 'b2']]));
-    assert.deepEqual(exact.map(entry => entry.picked?.id), ['a', 'b2']);
+    assert.deepEqual(group.assignments.filter(row => row.classId === 'B').map(row => row.id).sort(), ['b', 'b2']);
+});
+
+test('학생별 명단은 선택한 반의 해당 학년 재원생을 제출 전에도 보여주고 기존 결과를 유지한다', () => {
+    const a = assignmentRow('a', 'A', { class_grade: '중1' });
+    const pack = makePack(a, payload(a, [session(a, 'a1', 's1', 100), session(a, 'a2', 's1', 75),
+        session(a, 'a3', 'old', 50)]));
+    const db = {
+        students: [
+            { id: 's1', name: '가학생', grade: '중1' },
+            { id: 's2', name: '나학생', grade: '중학교 1학년', status: '재원' },
+            { id: 's3', name: '다학생', grade: '중1', status: '재원' },
+            { id: 's4', name: '라마', grade: '중2' },
+            { id: 's5', name: '마학생', grade: '중1', status: '휴원' },
+            { id: 'old', name: '바학생' }
+        ],
+        class_students: ['s1', 's2', 's4', 's5'].map(student_id => ({ class_id: 'A', student_id }))
+            .concat({ class_id: 'B', student_id: 's3' })
+    };
+    assert.deepEqual(model.studentRoster(pack.assignment, db, pack).map(row => [row.studentId, row.sessions.map(r => r.id)]),
+        [['s1', ['a1', 'a2']], ['s2', []], ['old', ['a3']]]);
+    const empty = makePack(a, payload(a, []));
+    assert.deepEqual(model.studentRoster(empty.assignment, db, empty).map(row => row.studentId), ['s1', 's2']);
 });
 
 test('같은 파일·학생이라도 다른 배정 자료를 섞지 않고 0점과 부분 결과를 구별한다', () => {
@@ -149,7 +167,7 @@ test('옛 OMR은 저장된 문항 수와 점수, 오답 수가 맞을 때만 나
     assert.deepEqual(model.marksFor({ ...row, recordedCount: 0 }, 4), ['unchecked', 'wrong', 'unchecked', 'unchecked']);
 });
 
-test('학년은 중복 응시자를 빼고 문항마다 확인된 정오만 분모에 넣는다', () => {
+test('반별 집계는 중복 응시자를 빼고 문항마다 확인된 정오만 분모에 넣는다', () => {
     const a = assignmentRow('a', 'A');
     const b = assignmentRow('b', 'B');
     const a1 = session(a, 'a1', 's1', 0);
@@ -286,7 +304,7 @@ test('모든 자료 종류의 원본·학생·부록·반·학년표가 같은 �
         }
         for (const label of expected.slice(0, 3)) assert.ok(studentHtml.includes(label));
         for (const view of ['반별', '학년별']) {
-            const html = ctx.ArchiveCounselView.groupPaper(group, view, '', model.aggregate([pack]), [pack], bank, false, labelOf);
+            const html = ctx.ArchiveCounselView.groupPaper(group, view, '', model.aggregate([pack]), pack, bank, labelOf);
             for (const label of expected) assert.ok(html.includes(label), kind + ' ' + view + ' ' + label);
         }
     }
@@ -318,7 +336,7 @@ test('편집 시험지는 보관 메타의 세부 유형을 쓰고 발행본은 
     assert.ok(entry.questions.every(q => q.templateKey === 'TPL_SECTOR' && !q.sourceMatched));
     const ctx = vm.createContext({ ArchiveCounselModel: model });
     vm.runInContext(readFileSync(require.resolve('../apmath/js/archive-counsel-view.js'), 'utf8'), ctx);
-    const groupHtml = ctx.ArchiveCounselView.groupPaper(group, '반별', '', model.aggregate([pack]), [pack], unrelated, false, labelOf);
+    const groupHtml = ctx.ArchiveCounselView.groupPaper(group, '반별', '', model.aggregate([pack]), pack, unrelated, labelOf);
     assert.match(groupHtml, /부채꼴 넓이 · 호의 길이/);
     assert.match(groupHtml, /부채꼴의 측정/);
     assert.doesNotMatch(groupHtml, /다른 시험 유형/);

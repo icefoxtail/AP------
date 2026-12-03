@@ -104,10 +104,14 @@ const draftOf = row => row && { memo: row.final_message, version: JSON.parse(row
 const publishedOf = row => ({ id: row.id, created_at: row.created_at, snapshot: JSON.parse(row.payload_json).snapshot });
 const success = data => jsonResponse({ success: true, ...data });
 
+function examPaths(file) {
+  return [file, 'exams/' + file, 'archive/exams/' + file, './exams/' + file, './archive/exams/' + file, './' + file];
+}
+
 async function readAcademyRates(db, source) {
   const file = normalizedFile(source.archive_file);
   if (!/^(original|similar|types|textbooks)\//.test(file) || !number(source.question_count) || !source.question_count) return [];
-  const paths = [file, 'exams/' + file, 'archive/exams/' + file, './exams/' + file, './archive/exams/' + file, './' + file];
+  const paths = examPaths(file);
   const marks = paths.map(() => '?').join(',');
   // Keep the latest explicit mark per student and problem. Return the rates only.
   const result = await db.prepare(`
@@ -133,11 +137,92 @@ async function readAcademyRates(db, source) {
   return result.results || [];
 }
 
+async function readGradeAnalysis(db, assignmentId, teacher, env) {
+  if (!id(assignmentId)) return invalid();
+  const schoolGrade = column => `REPLACE(REPLACE(REPLACE(TRIM(${column}), '학교',''), '학년',''), ' ','')`;
+  const source = await db.prepare(`
+    SELECT a.class_id, a.archive_file, a.question_count, ${schoolGrade('c.grade')} AS grade
+    FROM class_exam_assignments a JOIN classes c ON c.id=a.class_id
+    WHERE a.id=? AND a.cancelled_at IS NULL
+  `).bind(assignmentId).first();
+  if (!source) return error(404, 'not_found', '출제 회차를 찾을 수 없습니다.');
+  if (!await canAccessClass(teacher, source.class_id, env)) return error(403, 'forbidden', '이 반의 출제 결과를 열 수 없습니다.');
+  const file = normalizedFile(source.archive_file);
+  const count = source.question_count;
+  if (!/^[중고][123]$/u.test(source.grade) || !file || !number(count) || !count) return invalid();
+  const mixed = file.startsWith('MIXED:');
+  const paths = mixed ? [file] : examPaths(file);
+  const placeholders = paths.map(() => '?').join(',');
+  const result = await db.prepare(`
+    WITH attempts AS (
+      SELECT s.id, s.class_id, s.score, s.question_count,
+        ROW_NUMBER() OVER (
+          PARTITION BY s.student_id ORDER BY s.exam_date DESC, s.created_at DESC, s.id DESC
+        ) AS attempt_rank
+      FROM class_exam_assignments a
+      JOIN classes c ON c.id=a.class_id
+      JOIN exam_sessions s ON s.assignment_id=a.id AND s.class_id=a.class_id
+      LEFT JOIN students pupil ON pupil.id=s.student_id
+      WHERE a.archive_file IN (${placeholders}) AND a.question_count=?
+        AND CASE WHEN ${schoolGrade('pupil.grade')} GLOB '[중고][123]' THEN ${schoolGrade('pupil.grade')}
+                 ELSE ${schoolGrade('c.grade')} END=?
+        AND a.cancelled_at IS NULL AND COALESCE(NULLIF(s.question_count,0),a.question_count)=a.question_count
+        AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_exclusions x WHERE x.assignment_id=a.id AND x.student_id=s.student_id)
+        AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_lifecycle_events e WHERE e.related_assignment_id=a.id AND e.operation='REPLACEMENT_ASSIGNMENT')
+    )
+    SELECT s.class_id, s.score, s.question_count,
+      (SELECT json_group_array(json_array(i.order_no,
+        CASE WHEN ${mixed ? '1' : `COALESCE(i.source_archive_file,'')='' OR i.source_archive_file IN (${placeholders})`}
+          THEN i.result_status ELSE 'unchecked' END))
+       FROM assessment_result_items i WHERE i.session_id=s.id) AS items,
+      (SELECT json_group_array(w.question_id) FROM wrong_answers w WHERE w.session_id=s.id) AS wrongs
+    FROM attempts s WHERE s.attempt_rank=1
+  `).bind(...paths, count, source.grade, ...(mixed ? [] : paths)).all();
+  const questions = Array.from({ length: count }, (_, index) => ({ no: index + 1, correct: 0, wrong: 0 }));
+  const classes = new Set();
+  let completeCount = 0;
+  let correctSum = 0;
+  const rows = result.results || [];
+  for (const row of rows) {
+    classes.add(row.class_id);
+    const marks = new Map();
+    const items = JSON.parse(row.items);
+    for (const [ordinal, mark] of items) {
+      const no = Number(ordinal);
+      if (Number.isInteger(no) && no >= 1 && no <= count) marks.set(no, marks.has(no) ? 'unchecked' : mark);
+    }
+    if (!items.length) {
+      const wrongs = JSON.parse(row.wrongs).map(value => String(value).trim().replace(/^q0*/i, ''));
+      const wrong = new Set(wrongs.filter(value => /^\d+$/.test(value)).map(Number).filter(no => no >= 1 && no <= count));
+      const complete = Number(row.question_count) === count && wrong.size === wrongs.length &&
+        row.score != null && String(row.score).trim() !== '' && Number(row.score) === Math.round(100 * (count - wrong.size) / count);
+      for (const { no } of questions) if (wrong.has(no) || complete) marks.set(no, wrong.has(no) ? 'wrong' : 'correct');
+    }
+    let correct = 0;
+    let checked = 0;
+    for (const { no } of questions) {
+      const mark = marks.get(no);
+      if (mark !== 'correct' && mark !== 'wrong') continue;
+      questions[no - 1][mark]++;
+      checked++;
+      if (mark === 'correct') correct++;
+    }
+    if (checked === count) { completeCount++; correctSum += correct; }
+  }
+  return success({ grade: source.grade, classCount: classes.size, report: {
+    students: rows.length, duplicateCount: 0, completeCount,
+    average: completeCount ? 100 * correctSum / (completeCount * count) : null, questions
+  } });
+}
+
 export async function handleCounselReports(request, env, teacher, path, url) {
   if (!teacher) return error(401, 'unauthorized', '로그인이 필요합니다.');
   if (!isStaffUser(teacher)) return error(403, 'forbidden', '교사 권한이 필요합니다.');
   const action = path[2];
   const get = request.method === 'GET';
+  if (get && action === 'grade-analysis' && !path[3]) {
+    return readGradeAnalysis(env.DB, url.searchParams.get('assignment_id'), teacher, env);
+  }
   if (!(get && (((!action || action === 'academy-rates') && !path[3]) || (action === 'published' && path[3] && !path[4]))) &&
       !(request.method === 'POST' && ['draft', 'publish'].includes(action) && !path[3])) {
     return error(405, 'method', '지원하지 않는 요청입니다.');
