@@ -55,3 +55,20 @@
 ## Next
 
 Continue from the latest remote ledger. This receipt does not change batch-042.md, exam JS, engine code or main.
+
+
+## Round 2 latest rerender repairs (2026-12-03)
+
+- 대상: latest second-b042 rerender report의 미해결 6건(실패 2, 게시 보류 4). 본문 비교는 latest origin/main `3cdb6c2d4663bc6763b27f8ee71c51eee338efa8`의 발문·보기·정답·해설을 사용했다.
+- AUTHOR_GUIDE SHA-256: `1d23daf14d7333dc43c5a48b0d405d4f320499eb21c5fa3ddcef52307b794a57`; visual-svg SHA-256: `196f1cd9973eb4a9331be4eac4619993b5a7dc2da14171a8774a7288e1ee6900`.
+- 공식 lint는 latest main의 `archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs` (SHA-256 `bd0d82ee2fba9d5b9a528cfc4344a5dadf01a71a4252a52b521237bf48d585d7`)로 실행했다. Shallow 6/6 OK, FAIL 0, SKIP 0; full 6/6 OK, FAIL 0, SKIP 0. Full은 잠금 NotoSansKR SHA-256 `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`와 고정 Node/Python 의존성을 사용했다.
+- 수정 6건 전부 상태는 `재렌더 대기`. 렌더·PNG/브라우저 확인, 문항 JS·엔진 수정, main 병합은 NOT_RUN. 남은 본문/엔진 보류 0건. 원본 batch-042.md는 보존했다.
+
+| 문항·역할 | 원래 실패·보류 사유 | 수정 | shallow / full | 플랜 경로 · SHA-256 | 상태 |
+| --- | --- | --- | --- | --- | --- |
+| `25_삼산중_2학기_중간_중2_유사-q22-solution` | LAYOUT_INVENTORY_INCOMPLETE: panel 0 dAO-label unresolved | Changed dAO=5 cm to a BAR dimension below AO, removed extensions, and enlarged the panel to 560x400. | OK / OK | `archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q22-solution.plan.json` · `67b97edd4b3f6b5477f5b18dbb3848831034602611cc1eeb6d4781b021483517` | 재렌더 대기 |
+| `25_연향중_2학기_중간_중2_유사-q23-solution` | Latest rerender: LAYOUT_INVENTORY_INCOMPLETE O-name; preceding run had UNVERIFIED_SEMANTIC_MARK rO | Added an O-name placement hint and enlarged the canvas while retaining the exact diagonal midpoint and source geometry. | OK / OK | `archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중2_유사/q23-solution.plan.json` · `445b7259322cb2baf88d867f4905abccb5772efe84a57b5ae334f6e11c9df96e` | 재렌더 대기 |
+| `25_왕운중_2학기_중간_중2_유사-q21-solution` | The second square used O although the source names its diagonal intersection O′ | Renamed the second-panel point with pointNames and updated that panel caption, alt text, and condition to EO′=7. | OK / OK | `archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q21-solution.plan.json` · `6243d67a22b4e782bdeef2a152b2fb4d2c3d5a4649bd48f0344de0dc2391c3c2` | 재렌더 대기 |
+| `25_왕운중_2학기_중간_중2_유사-q24-solution` | LANG_OR_ALT_FAIL | Rewrote the accessibility text in natural Korean with the given right angles and verified congruence lengths. | OK / OK | `archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q24-solution.plan.json` · `6665d3c31476dd0fb87c26e25932a7cc4fed696842719ca301c59163f6029b7c` | 재렌더 대기 |
+| `24_연향중_1학기_기말_중2_유사-q23-solution` | AXIS_TITLE_NOT_AT_AXIS_END:x | Set the horizontal title to x(분) and corrected the alt text to describe only the stated time/volume graph and its plotted intersection. | OK / OK | `archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q23-solution.plan.json` · `f42024796150beb38ed210500b39d7f280804b5830dac05f77f0cf5a27901a0f` | 재렌더 대기 |
+| `24_승평중_1학기_기말_중2_유사-q22-solution` | A and C point names absent; BC=20 label appeared to belong to only the left subinterval | Added coordinates/direction for A and C and replaced the endpoint callout with a length mark on the full B-C segment. | OK / OK | `archive/tools/geometry-equation/production/plans/24_승평중_1학기_기말_중2_유사/q22-solution.plan.json` · `52d3efcaf69420b834974635695dd63de87d77b9a378466358f224126ec1e29b` | 재렌더 대기 |
