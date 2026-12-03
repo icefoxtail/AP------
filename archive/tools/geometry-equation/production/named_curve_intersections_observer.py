@@ -39,7 +39,7 @@ def _visible(node,parent,allow_self_transform=False):
   for key in ('opacity','fill-opacity'):
    raw=attrs.get(key,style.get(key,'1'))
    try:
-    if float(raw)<=0 or not math.isfinite(float(raw)):return False
+    if not math.isfinite(float(raw)) or float(raw)!=1:return False
    except ValueError:return False
   first=False
   node=parent.get(node)
