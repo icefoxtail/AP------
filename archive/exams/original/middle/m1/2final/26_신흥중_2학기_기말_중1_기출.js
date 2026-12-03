@@ -130,7 +130,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q3-solution.svg",
+    "solutionImageAlt": "중앙값 62와 두 번 나타나는 최빈값 73",
+    "solutionImageCaption": "중앙값 62와 두 번 나타나는 최빈값 73",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -301,7 +305,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q7-solution.svg",
+    "solutionImageAlt": "정팔면체의 위 꼭짓점에 모이는 네 삼각형",
+    "solutionImageCaption": "정팔면체의 위 꼭짓점에 모이는 네 삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -344,7 +352,12 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q8-solution.svg",
+    "solutionImageAlt": "같은 원뿔에서도 자르는 높이에 따라 원 단면 크기가 달라지는 대표 예",
+    "solutionImageCaption": "같은 원뿔에서도 자르는 높이에 따라 원 단면 크기가 달라지는 대표 예",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 9,
@@ -387,7 +400,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q9-solution.svg",
+    "solutionImageAlt": "사다리꼴 밑면과 각기둥 높이를 구분한 그림",
+    "solutionImageCaption": "사다리꼴 밑면과 각기둥 높이를 구분한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -430,7 +447,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q10-solution.svg",
+    "solutionImageAlt": "큰 원뿔에서 작은 원뿔을 빼고 원기둥을 더하는 분해도",
+    "solutionImageCaption": "큰 원뿔에서 작은 원뿔을 빼고 원기둥을 더하는 분해도",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -476,7 +497,11 @@ window.questionBank = [
       "CC_POLYHEDRON_NET"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q11-solution.svg",
+    "solutionImageAlt": "접은 후 B, C, D가 만나는 삼각뿔에서 밑면 ECF와 높이 CA",
+    "solutionImageCaption": "접은 후 B, C, D가 만나는 삼각뿔에서 밑면 ECF와 높이 CA",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -518,7 +543,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q12-solution.svg",
+    "solutionImageAlt": "반지름이 3배인 두 구의 크기 비교",
+    "solutionImageCaption": "반지름이 3배인 두 구의 크기 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -562,7 +591,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q13-solution.svg",
+    "solutionImageAlt": "가운데 두 잎 28과 32를 강조한 줄기와 잎 그림",
+    "solutionImageCaption": "가운데 두 잎 28과 32를 강조한 줄기와 잎 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -648,7 +681,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q15-solution.svg",
+    "solutionImageAlt": "35명 중 40%인 계급 도수와 나머지 미지 도수 복원",
+    "solutionImageCaption": "35명 중 40%인 계급 도수와 나머지 미지 도수 복원",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -692,7 +729,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q16-solution.svg",
+    "solutionImageAlt": "현재 보기 문구에서 도수가 4명 이하인 두 계급을 강조",
+    "solutionImageCaption": "현재 보기 문구에서 도수가 4명 이하인 두 계급을 강조",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -737,7 +778,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q17-solution.svg",
+    "solutionImageAlt": "반지름 3, 모선 12인 원뿔의 전개도",
+    "solutionImageCaption": "반지름 3, 모선 12인 원뿔의 전개도",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -824,7 +869,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q19-solution.svg",
+    "solutionImageAlt": "큰 원뿔을 작은 원뿔과 남은 원뿔대로 구분",
+    "solutionImageCaption": "큰 원뿔을 작은 원뿔과 남은 원뿔대로 구분",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -867,7 +916,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q20-solution.svg",
+    "solutionImageAlt": "전체 인원 복원에 쓰는 0.4와 비교 계급의 0.35, 0.2",
+    "solutionImageCaption": "전체 인원 복원에 쓰는 0.4와 비교 계급의 0.35, 0.2",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -904,7 +957,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q21-solution.svg",
+    "solutionImageAlt": "세로축 한 눈금이 4명인 도수분포다각형 복원",
+    "solutionImageCaption": "세로축 한 눈금이 4명인 도수분포다각형 복원",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -942,7 +999,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q22-solution.svg",
+    "solutionImageAlt": "두 단면으로 식별한 원기둥의 축단면",
+    "solutionImageCaption": "두 단면으로 식별한 원기둥의 축단면",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -980,7 +1041,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q23-solution.svg",
+    "solutionImageAlt": "회전체를 이루는 반지름 4와 8의 두 반구를 분리해 나타낸 보조도",
+    "solutionImageCaption": "회전체를 이루는 반지름 4와 8의 두 반구를 분리해 나타낸 보조도",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1018,6 +1083,10 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중1_기출/q24-solution.svg",
+    "solutionImageAlt": "첫 계급에서 0.12와 0.10 비교 및 두 분포의 위치 차이",
+    "solutionImageCaption": "첫 계급에서 0.12와 0.10 비교 및 두 분포의 위치 차이",
+    "solutionImageSize": "full"
   }
 ];
