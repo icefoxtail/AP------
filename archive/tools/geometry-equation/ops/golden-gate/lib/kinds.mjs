@@ -55,7 +55,7 @@ export const KIND_FILES = {
   // composite-candidate-svg-v1.mjs also validates every composite caption with number-line-v1.mjs, so these move together.
   ...k(['number-line', 'chain', 'composite', 'solid'], ['number-line-v1.mjs', 'number_line_observer.py', 'number-line-observer-worker.py', 'point_names.py', 'composite-candidate-svg-v1.mjs']),
   // graph python path (worker.py lazily imports graph_spike); the observer files are called by phase2.mjs, which is shared, so they stay SHARED.
-  ...k(['graph'], ['graph_spike.py', 'graph_framing.py', 'linear_text.py', 'discontinuous-pair-v1.mjs']),
+  ...k(['graph'], ['graph_spike.py', 'graph_framing.py', 'linear_text.py', 'discontinuous-pair-v1.mjs', 'trig_shared_frame.py', 'trig_shared_model.py']),
   ...k(['construction'], ['construction.py'])
 };
 
@@ -87,7 +87,7 @@ const SHARED_PRODUCTION = [
   'point-names.mjs', 'display-envelope.mjs', 'display-profile-audit.mjs', 'construction-archive-capture-v1.mjs', 'construction-candidate-svg-v1.mjs',
   'quadratic-inequality-chain-v1.mjs', // imported by every standalone kind as a frame helper
   'plane-marks.mjs', 'plane-regions.mjs', 'plane-vectors.mjs', 'plane-callouts.mjs', 'plane_regions_observer.py', 'plane-marks-observer-worker.py', 'primitive-observer-worker.py',
-  'graph_observer.py', 'graph-observer-worker.py', 'linked_exp_log_detail_observer.py', 'linear-text.mjs', 'polynomial-notation.mjs', 'cindy-observer.mjs',
+  'graph_observer.py', 'graph-observer-worker.py', 'trig_shared_observer.py', 'linked_exp_log_detail_observer.py', 'linear-text.mjs', 'polynomial-notation.mjs', 'cindy-observer.mjs',
   'layout-repair.mjs', 'layout-repair-audit.mjs', 'native-solution-overlay.mjs', 'fact-display-map-v1.mjs', 'repair-budget.mjs', 'source-policy.mjs',
   'blinded-review.mjs', 'resolve-request.mjs', 'encoding-adjudication.mjs', 'archive-inverse-observation-v1.mjs',
   // exam batch (the Archive page shared by the figures of one exam): imported by render-plan.mjs and construction-archive-capture-v1.mjs

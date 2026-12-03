@@ -118,7 +118,7 @@ def _produce(plan):
         critical.extend(float(Fraction(row['x']))*factor for row in features.get('keyPoints',[]))
         poles=features.get('poles',[])
         pole_xs=[float(Fraction(row['x']))*factor for row in poles]
-        if any('boundary' in row for row in poles):breaks=pole_xs
+        if any('boundary' in row for row in poles) or plan.get('_sharedExactPoleBreaks') is True:breaks=pole_xs
         else:critical.extend(pole_xs)
         critical.extend(float(Fraction(row['x']))*factor for row in features.get('cusps',[]))
     result=sample(expression(plan),plan['domain'],vp,critical_x=critical,breaks=breaks,clip_refine=bool(breaks) or plan.get('clipRefine') is True)
@@ -932,6 +932,9 @@ def _overlay_model_svg(plan,transform):
     return ''.join(parts)
 
 def produce(plan):
+    if plan.get('overviewPolicy')=='TRIG_SHARED_TAN_SIN_v1':
+        from trig_shared_model import produce_shared
+        return produce_shared(plan['trigSharedFrames'])
     result=_produce(plan)
     extra=_overlay_model_svg(plan,result['transform'])
     if extra:
