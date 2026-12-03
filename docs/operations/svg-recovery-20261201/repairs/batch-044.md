@@ -121,3 +121,4 @@
   - 이수중 q23 해설: AB=8과 BH=7을 각각 별도 선분으로 표시. SHA-256 `d570f38d745b74b3b20b65dd95e22a539afcddacce7e871fc6a44a27fae81249`.
   - 향림중 2023 q24 해설: B-E-F-C 별도 선분에 BF=7, CE=7, EF=3을 보존. SHA-256 `b8b0766d95b883b85daea5665d1e17bde60c6e8905b6feef3f51d1be779b91b3`.
   - 향림중 2024 q17 해설: 좁은 영역의 값 6을 유지하고 캔버스 확대. SHA-256 `f56917b4f4ad69859897fb8b6e35de74d60d348e54f2999bd439de3267c3abfb`.
+- 강남여고 q20 해설 후보 `bc0d52c2...`는 공식 재렌더에서 `overlay-line-lone-equation` 미배치가 재발했다. 두 점근선은 l1·l2로 짧게 표시하고 정확한 x=1/216, x=1/24 식을 캡션과 대체 설명에 남겼다. 원본 SHA-256 `8ee854d124ff1e82859b181e4fa3b4ef331dd8a2bff2bf4191777af6f93fb57a`; 5b9d259f 공식 shallow/full 각 1/1 OK. 재렌더·화면 확인 NOT_RUN.
