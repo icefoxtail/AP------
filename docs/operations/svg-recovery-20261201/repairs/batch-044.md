@@ -104,3 +104,4 @@
 
 - `23_강남여고_1학기_중간_고2_수학I_유사-q19-solution`: 직전 plan SHA-256 `e454c93aa2e59dc52c9ae9d0f720aca6c4bb9b43d98e9db4d072cf62d0f9e8c8`의 공식 재렌더가 `LAYOUT_INVENTORY_INCOMPLETE:tick-x-10-label`로 실패했다. x 표시 창을 `[-0.5,12.5]`로 좁히고 효과가 없던 라벨 힌트를 제거했다. 눈금 6·8·10·12와 세 점·두 곡선은 보존했다. 변경 plan 원본 SHA-256 `a4c238067690c9658c619fdfa265c3d2ebd45c97f2118612b62c0b927bd128e9`.
 - 현행 엔진 `5b9d259f3dbb54182b1e1dfefa7480b23b7add49`의 공식 plan-lint shallow / full 각각 1/1 OK, FAIL 0, SKIP 0. 재렌더·실물·학생 화면 검수는 **NOT_RUN**, 이 후보는 통과나 게시 판정이 아니다.
+- q19 후보 `a4c238067690c9658c619fdfa265c3d2ebd45c97f2118612b62c0b927bd128e9` 재렌더에서 눈금 배치는 통과했으나 `OVERLAY_LABEL_TEXT_MISMATCH:h`가 발생했다. 수평선의 식을 발문 그대로 `y=-b/2`로 표기해 실제 값 `b=3√3`과 동일한 선을 보존했다. 새 원본 SHA-256 `a9cf88406bf14c82ce35d178ea155e652ee97495fd16ad8b82f4c355d59b99c9`; 공식 shallow/full 각 1/1 OK. 재렌더·화면 확인 NOT_RUN.
