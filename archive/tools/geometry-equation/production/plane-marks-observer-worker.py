@@ -435,34 +435,35 @@ def expand_callouts(p,elements,inverse,errors,observations):
     marks['dimensions']=dims;marks['equalLengths']=equal;marks['expressionLabels']=labels;marks['angles']=angles
     return points,marks,segments
 
-def audit_arc_open_ends(row,root,elements,peer_point,forward,errors):
+def marker_visible(node,root):
     parents={child:parent for parent in root.iter() for child in parent}
-    def visible(node):
-        while node is not None:
-            style={}
-            for declaration in (node.get('style') or '').split(';'):
-                if ':' in declaration:
-                    key,value=declaration.split(':',1);style[key.strip().lower()]=value.strip().lower()
-            # Inline styling of geometry is not emitted by the engine; refuse it
-            # when it can override the inspected presentation attributes.
-            if any(key in style for key in ('fill','stroke','stroke-width','opacity','fill-opacity','stroke-opacity','display','visibility','clip-path','mask')):return False
-            if any(node.get(key) not in (None,'','none') for key in ('clip-path','mask')):return False
-            if (node.get('display') or '').strip().lower()=='none' or (node.get('visibility') or '').strip().lower() in ('hidden','collapse'):return False
-            for key in ('opacity','fill-opacity','stroke-opacity'):
-                value=node.get(key)
-                if value is not None:
-                    try:
-                        if not math.isfinite(float(value)) or float(value)<1:return False
-                    except ValueError:return False
-            node=parents.get(node)
-        return True
+    while node is not None:
+        style={}
+        for declaration in (node.get('style') or '').split(';'):
+            if ':' in declaration:
+                key,value=declaration.split(':',1);style[key.strip().lower()]=value.strip().lower()
+        # Inline styling of geometry is not emitted by the engine; refuse it
+        # when it can override the inspected presentation attributes.
+        if any(key in style for key in ('fill','stroke','stroke-width','opacity','fill-opacity','stroke-opacity','display','visibility','clip-path','mask','transform')):return False
+        if node.get('transform') or any(node.get(key) not in (None,'','none') for key in ('clip-path','mask')):return False
+        if (node.get('display') or '').strip().lower()=='none' or (node.get('visibility') or '').strip().lower() in ('hidden','collapse'):return False
+        for key in ('opacity','fill-opacity','stroke-opacity'):
+            value=node.get(key)
+            if value is not None:
+                try:
+                    if not math.isfinite(float(value)) or float(value)<1:return False
+                except ValueError:return False
+        node=parents.get(node)
+    return True
+
+def audit_arc_open_ends(row,root,elements,peer_point,forward,errors):
     for end in row.get('openEnds',[]):
         pid=row[end]; node=elements.get(pid); expected=forward(peer_point(pid))
         try:
             good=(node is not None and tag(node)=='circle' and node.get('data-role')=='point' and node.get('data-state')=='OPEN'
                   and node.get('fill') in ('#fff','#ffffff','white') and node.get('stroke') in ('#111','#000','#000000','black')
                       and math.isfinite(float(node.get('stroke-width') or 0)) and float(node.get('stroke-width') or 0)>=1.8
-                      and math.isfinite(float(node.get('r') or 0)) and float(node.get('r') or 0)>=3.2 and visible(node)
+                      and math.isfinite(float(node.get('r') or 0)) and float(node.get('r') or 0)>=3.2 and marker_visible(node,root)
                   and math.dist((float(node.get('cx')),float(node.get('cy'))),expected)<=0.5)
         except (TypeError,ValueError):good=False
         if not good:errors.append('ARC_OPEN_END_MARKER_MISMATCH:'+str(pid))
@@ -471,6 +472,34 @@ def audit_arc_open_ends(row,root,elements,peer_point,forward,errors):
             try:overlaps=math.dist((float(other.get('cx')),float(other.get('cy'))),expected)<=0.5
             except (TypeError,ValueError):overlaps=False
             if overlaps:errors.append('ARC_OPEN_END_SHARED_MARKER:'+str(pid))
+
+def audit_point_rings(marks,root,peer_point,forward,errors):
+    group=marks.get('pointRings') or {}; expected=group.get('points') or []
+    rings=[n for n in root.iter() if n.get('data-role')=='point-ring']
+    for pid in expected:
+        point_nodes=[n for n in root.iter() if n.get('id')==pid and n.get('data-role')=='point']
+        found=[n for n in rings if n.get('data-owner')==pid]; at=forward(peer_point(pid))
+        if len(found)!=1:errors.append('POINT_RING_COUNT:'+str(pid));continue
+        n=found[0];dot=None
+        try:
+            dot=point_nodes[0];cx,cy,r,sw=[float(n.get(k) or 0) for k in ('cx','cy','r','stroke-width')]
+            dx,dy,dr=[float(dot.get(k) or 0) for k in ('cx','cy','r')]
+            good=(len(point_nodes)==1 and tag(n)=='circle' and all(math.isfinite(v) for v in (cx,cy,r,sw,dx,dy,dr))
+                  and math.dist((cx,cy),at)<=0.5 and math.dist((dx,dy),at)<=0.5 and abs(r-7)<=0.1 and abs(sw-2)<=0.1
+                  and dr>=3.2 and dot.get('data-state')!='OPEN' and (dot.get('fill') or '').lower() in ('#111','#000','#000000','black')
+                  and (n.get('fill') or '').lower()=='none' and (n.get('stroke') or '').lower() in ('#111','#000','#000000','black')
+                  and marker_visible(n,root) and marker_visible(dot,root))
+        except (IndexError,TypeError,ValueError):good=False
+        if not good:errors.append('POINT_RING_LOOK:'+str(pid))
+        for other in root.iter():
+            if other is dot or other.get('data-role')!='point':continue
+            try:
+                distance=math.dist((float(other.get('cx')),float(other.get('cy'))),at)
+                other_radius=7 if other.get('id') in expected else float(other.get('r') or 0)
+            except (TypeError,ValueError):continue
+            if distance<7+other_radius+2:errors.append('POINT_RING_NEIGHBOR_TOO_CLOSE:'+str(pid)+':'+str(other.get('id')))
+    for n in rings:
+        if n.get('data-owner') not in expected:errors.append('POINT_RING_UNDECLARED:'+str(n.get('data-owner')))
 
 def audit(p):
     root=ET.fromstring(p['svg']);errors=[];observations=[]
@@ -494,6 +523,7 @@ def audit(p):
         n=elements.get(sid)
         if n is None or tag(n)!='line':errors.append('SEGMENT_MISSING:'+sid);return None
         return line_model(n)
+    audit_point_rings(marks,root,peer_point,forward,errors)
     by_mark={}
     for n in root.iter():
         if n.get('data-mark'):by_mark.setdefault((n.get('data-mark'),n.get('data-mark-id')),[]).append(n)
