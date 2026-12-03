@@ -18,6 +18,7 @@ import * as scf from './stat-chart-v1.mjs';
 import * as ell from './ellipse-figure-v1.mjs';
 import * as cfv from './container-fill-v1.mjs';
 import * as lpf from './lattice-path-v1.mjs';
+import * as clk from './clock-figure-v1.mjs';
 import {runRoomLadder,degradeCollector,bestEffortRecord,marginNeeded} from './label-room.mjs';
 
 // ---- measure/compose policies ----------------------------------------------------------------------------------------------
@@ -171,6 +172,7 @@ export const STANDALONE_KINDS = [
   {name: 'stat', capability: scf.FIGURE_CAPABILITY, stage: 'stat-chart', check: scf.checkStatChartPlan, compose: scf.composeStatChartFigure, settle: statPolicy, room: statRoom},
   {name: 'container', capability: cfv.FIGURE_CAPABILITY, stage: 'container-fill', check: cfv.checkContainerFillPlan, compose: cfv.composeContainerFillFigure, settle: sameSizePolicy(cfv.containerFillSize)},
   {name: 'lattice', capability: lpf.FIGURE_CAPABILITY, stage: 'lattice-path', check: lpf.checkLatticePathPlan, compose: lpf.composeLatticePathFigure, settle: onceSizePolicy(lpf.latticePathSize)},
+  {name: 'clock', capability: clk.FIGURE_CAPABILITY, stage: 'clock-figure', check: clk.checkClockPlan, compose: clk.composeClockFigure, settle: onceSizePolicy(clk.clockFigureSize)},
   {name: 'ellipse', capability: ell.FIGURE_CAPABILITY, stage: 'ellipse', check: ell.solveEllipseFigure, compose: ell.composeEllipseFigure, settle: ellipsePolicy, room: ellipseRoom}
 ];
 
