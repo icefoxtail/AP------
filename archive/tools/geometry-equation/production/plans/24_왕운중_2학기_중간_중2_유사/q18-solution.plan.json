@@ -306,18 +306,6 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "aOCA",
-        "refs": [
-          "O",
-          "C",
-          "A"
-        ],
-        "value": 22,
-        "label": "22",
-        "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
         "id": "aBAC",
         "refs": [
           "B",
@@ -328,49 +316,78 @@
         "label": "44",
         "style": "ARC",
         "factRole": "DERIVED_INTERMEDIATE"
-      },
+      }
+    ],
+    "callouts": [
       {
-        "id": "aACB",
-        "refs": [
+        "id": "kC",
+        "kind": "ANGLE",
+        "vertex": "C",
+        "rays": [
           "A",
-          "C",
+          "O",
+          "I",
           "B"
         ],
-        "value": 68,
-        "label": "68",
-        "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aACI",
-        "refs": [
-          "A",
-          "C",
-          "I"
-        ],
-        "value": 34,
-        "label": "34",
-        "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aOCI",
-        "refs": [
-          "O",
-          "C",
-          "I"
-        ],
-        "value": 12,
-        "label": "12",
-        "style": "ARC",
-        "factRole": "CONCLUSION",
-        "labelPlacement": "LEADER"
+        "at": "RIGHT",
+        "link": "VERTEX",
+        "angles": [
+          {
+            "id": "aOCA",
+            "refs": [
+              "O",
+              "C",
+              "A"
+            ],
+            "value": 22,
+            "label": "22",
+            "style": "ARC",
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "aACB",
+            "refs": [
+              "A",
+              "C",
+              "B"
+            ],
+            "value": 68,
+            "label": "68",
+            "style": "ARC",
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "aACI",
+            "refs": [
+              "A",
+              "C",
+              "I"
+            ],
+            "value": 34,
+            "label": "34",
+            "style": "ARC",
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "aOCI",
+            "refs": [
+              "O",
+              "C",
+              "I"
+            ],
+            "value": 12,
+            "label": "12",
+            "style": "ARC",
+            "factRole": "CONCLUSION",
+            "labelPlacement": "LEADER"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 700,
-    "height": 540
+    "width": 720,
+    "height": 600
   },
   "caption": "이등변삼각형의 외심 O와 내심 I로 구한 12도",
   "accessibilityDescription": "외심 O와 내심 I를 각각 정확한 수직이등분선과 각 이등분선의 교점으로 표시한다. A각은 44도, C각은 68도이며 OCI는 34도에서 22도를 뺀 12도이다.",
@@ -384,7 +401,7 @@
         "mathPlan.nodes[10]",
         "planeMarks.equalLengths[1]",
         "planeMarks.angles[0]",
-        "planeMarks.angles[1]"
+        "planeMarks.callouts[0].angles[0]"
       ]
     },
     {
@@ -392,8 +409,8 @@
       "condition": "꼭짓각 A는 44도이고 C는 68도이다.",
       "sourceQuote": "\\angle A=2\\times 22^\\circ=44^\\circ",
       "mappedTo": [
-        "planeMarks.angles[2]",
-        "planeMarks.angles[3]"
+        "planeMarks.angles[1]",
+        "planeMarks.callouts[0].angles[1]"
       ]
     },
     {
@@ -404,8 +421,8 @@
         "mathPlan.nodes[11]",
         "mathPlan.nodes[12]",
         "mathPlan.nodes[13]",
-        "planeMarks.angles[4]",
-        "planeMarks.angles[5]"
+        "planeMarks.callouts[0].angles[2]",
+        "planeMarks.callouts[0].angles[3]"
       ]
     }
   ],

@@ -218,16 +218,9 @@
       ]
     },
     {
-      "id": "sPO",
+      "id": "sPQ",
       "refs": [
         "P",
-        "O"
-      ]
-    },
-    {
-      "id": "sOQ",
-      "refs": [
-        "O",
         "Q"
       ]
     }
@@ -284,24 +277,37 @@
         "value": 7.5,
         "style": "CURVE",
         "factRole": "DERIVED_INTERMEDIATE"
-      },
+      }
+    ],
+    "callouts": [
       {
-        "id": "dAP",
-        "from": "A",
-        "to": "P",
-        "label": "75/8",
-        "unit": "cm",
-        "value": 9.375,
-        "style": "BAR",
-        "side": "BELOW",
-        "factRole": "CONCLUSION",
-        "extension": "NONE"
+        "id": "kAP",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "P"
+        ],
+        "at": "BELOW",
+        "scale": 1,
+        "dimensions": [
+          {
+            "id": "dAP",
+            "from": "A",
+            "to": "P",
+            "label": "75/8",
+            "unit": "cm",
+            "value": 9.375,
+            "style": "BAR",
+            "side": "BELOW",
+            "factRole": "CONCLUSION"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 650,
-    "height": 480
+    "width": 720,
+    "height": 600
   },
   "caption": "AC의 수직이등분선 PQ와 직각삼각형 AOP, CBA의 대응 길이",
   "accessibilityDescription": "직사각형 ABCD에서 대각선 AC의 중점 O를 지나며 AC에 수직인 직선이 AD와 P, BC와 Q에서 만난다. AO와 OC는 같고 AO는 15/2센티미터, BC는 12센티미터, 구한 AP는 75/8센티미터이다.",
@@ -347,10 +353,5 @@
   "newVisualInformation": [
     "AC의 중점 O·수직선 PQ·같은 길이 AO=OC·직각 AOP를 보인다.",
     "닮음비 AP:CA=AO:CB에서 얻은 해설 결론 AP=75/8cm를 수치 길이로 표기한다."
-  ],
-  "labelHints": {
-    "O-name": {
-      "prefer": "above-right"
-    }
-  }
+  ]
 }

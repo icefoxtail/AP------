@@ -329,20 +329,24 @@
         "factRole": "DERIVED_INTERMEDIATE"
       }
     ],
-    "textLabels": [
+    "pathLabels": [
       {
-        "id": "tSum",
-        "at": "D",
-        "anchor": "SE",
-        "text": "DB+DE=12cm",
-        "labelKind": "TEXT",
+        "id": "sum",
+        "points": [
+          "B",
+          "D",
+          "E"
+        ],
+        "label": "12",
+        "unit": "cm",
+        "value": 12,
         "factRole": "CONCLUSION"
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 700,
-    "height": 540
+    "width": 720,
+    "height": 600
   },
   "caption": "RHS 합동으로 얻은 두 6cm 선분과 합계 12cm",
   "accessibilityDescription": "△ACE와 △ADE는 빗변 AE와 한 변 AC=AD가 같아 합동이다. 따라서 DE=EC=6이고 △BDE도 직각이등변이어서 DB=6, DB+DE=12센티미터이다.",
@@ -396,10 +400,5 @@
   "newVisualInformation": [
     "AC=AD와 CE=DE의 합동 대응을 표시한다.",
     "해설 결론 DB=DE=6과 합 12cm를 단계적으로 보여 준다."
-  ],
-  "labelHints": {
-    "tSum": {
-      "prefer": "above-left"
-    }
-  }
+  ]
 }

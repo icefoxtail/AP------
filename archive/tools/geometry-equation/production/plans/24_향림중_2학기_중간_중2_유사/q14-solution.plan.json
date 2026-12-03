@@ -195,42 +195,58 @@
         "label": "34",
         "style": "ARC",
         "factRole": "GIVEN"
-      },
+      }
+    ],
+    "callouts": [
       {
-        "id": "aAOB",
-        "refs": [
+        "id": "kO",
+        "kind": "ANGLE",
+        "vertex": "O",
+        "rays": [
           "A",
-          "O",
-          "B"
-        ],
-        "value": 144,
-        "label": "144",
-        "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aAOC",
-        "refs": [
-          "A",
-          "O",
-          "C"
-        ],
-        "value": 112,
-        "label": "112",
-        "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aBOC",
-        "refs": [
           "B",
-          "O",
           "C"
         ],
-        "value": 104,
-        "label": "104",
-        "style": "ARC",
-        "factRole": "CONCLUSION"
+        "at": "RIGHT",
+        "link": "VERTEX",
+        "angles": [
+          {
+            "id": "aAOB",
+            "refs": [
+              "A",
+              "O",
+              "B"
+            ],
+            "value": 144,
+            "label": "144",
+            "style": "ARC",
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "aAOC",
+            "refs": [
+              "A",
+              "O",
+              "C"
+            ],
+            "value": 112,
+            "label": "112",
+            "style": "ARC",
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "aBOC",
+            "refs": [
+              "B",
+              "O",
+              "C"
+            ],
+            "value": 104,
+            "label": "104",
+            "style": "ARC",
+            "factRole": "CONCLUSION"
+          }
+        ]
       }
     ]
   },
@@ -267,30 +283,22 @@
       "id": "derived144",
       "condition": "OA=OB이므로 ∠AOB=180−36=144°",
       "sourceQuote": "$\\angle AOB=180^\\circ-2\\times 18^\\circ",
-      "mappedTo": "planeMarks.angles[2]"
+      "mappedTo": "planeMarks.callouts[0].angles[0]"
     },
     {
       "id": "derived112",
       "condition": "OA=OC이므로 ∠AOC=180−68=112°",
       "sourceQuote": "$\\angle AOC=180^\\circ-2\\times 34^\\circ",
-      "mappedTo": "planeMarks.angles[3]"
+      "mappedTo": "planeMarks.callouts[0].angles[1]"
     },
     {
       "id": "remaining104",
       "condition": "∠BOC=360−144−112=104°",
       "sourceQuote": "144^\\circ-112^\\circ=104^\\circ$",
-      "mappedTo": "planeMarks.angles[4]"
+      "mappedTo": "planeMarks.callouts[0].angles[2]"
     }
   ],
   "newVisualInformation": [
     "반지름 OA·OB·OC의 같음과 18°·34°로부터 구한 세 중심각 144°·112°·104°를 실제 원·선분·같은 길이·각 호로 표시한다."
-  ],
-  "labelHints": {
-    "aAOB-label": {
-      "prefer": "above-right"
-    },
-    "O-name": {
-      "prefer": "above-left"
-    }
-  }
+  ]
 }

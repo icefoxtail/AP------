@@ -132,3 +132,14 @@ Continue from the latest remote ledger. This receipt does not modify batch-043.m
 ## 금당중 q5 문제 대체 설명 정리
 
 - `24_금당중_2학기_중간_중2_유사-q5-problem`: 기존 도형과 주어진 치수는 그대로, 대체 설명의 답 비표시 메타 문구를 실제 주어진 조건 서술로 교체. plan SHA-256 `f7c3f17f758f0a61b33d7b2a4128300e71428643066b1bc770997e8221a18bb7`, 300bc 공식 shallow/full PASS. `CLEAR_SOLUTION_CLUE` 영향 그림만 재렌더·문제 역할 preflight·학생 화면 확인 전 보류.
+
+## 2026-12-04 seventh 재시도 후보
+
+공식 엔진 `300bc6f91b9808b3c28d1f2766822d31cc607cfc` shallow/full lint 각 PASS. 렌더·학생 화면 검수 및 문제 역할 증명은 대기 중이다.
+- `24_연향중_2학기_중간_중2_유사-q13-solution`: 이전 plan `79f90c9bff8eedb6c83cefe46e6b1ee689ea693910025c873d857b960680675c`; 후보 plan SHA-256 `3ff5bd8d05ffc668406e1aa310e9c92256b78c639a69e7d0986e1732de79c9be`.
+- `24_연향중_2학기_중간_중2_유사-q16-solution`: 이전 plan `f9ba03131e9a0a2df278ec7f090f821cde500b18c283be1dca3b4e2f0f86ed4f`; 후보 plan SHA-256 `127a1862af546af8a694db1b21bd1e44064ad7ab5894cc6b80454d40bc330fdb`.
+- `24_연향중_2학기_중간_중2_유사-q21-solution`: 이전 plan `42644545a2d70e931f39c4a9a97f9f7ee84c0ead1dd476d0982161d7d42d4f8f`; 후보 plan SHA-256 `0320112550c43286995aa69a64681f7e4eb71f2f074257c9eb5eb438b10cd44a`.
+- `24_연향중_2학기_중간_중2_유사-q22-solution`: 이전 plan `508ad7f2827a97338f00f0c32e5f72962c52a05c3cf1e8b3d5841a5661396d57`; 후보 plan SHA-256 `4fd829c4541212bf2b3248b8ebe0651a15be111b9543e2b7159736de8a3af5a8`.
+- `24_왕운중_2학기_중간_중2_유사-q15-problem`: 이전 plan `97b2d7bde8c1024220ffc0ffe90d63d432984dbd2ea99d92dc4d09cfb80a785a`; 후보 plan SHA-256 `5044caabbb6edffdbc1f9f75603f5d891609c3060c3818c42dec4ede7555ac9c`.
+- `24_왕운중_2학기_중간_중2_유사-q18-solution`: 이전 plan `508effd7c57d641a9cb17a01369468ec806b29ecce50f49c937eab202b1a8202`; 후보 plan SHA-256 `d84fcf193ebd3e68b760c6ad28d096bc8354c9e4c86fa0ef3230d5b17bef78bb`.
+- `24_향림중_2학기_중간_중2_유사-q14-solution`: 이전 plan `5db417a75d431e34e3ae6678c91c3739707aa3e994d7b9ecf9179941cde8a525`; 후보 plan SHA-256 `2258ea5f6778bda2be27aa0cd6cd4557e801a7a8b061e237f91a729da8eccd1d`.
