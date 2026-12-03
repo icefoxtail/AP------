@@ -25,7 +25,7 @@
     function fileKey(value) {
         const path = text(value).replace(/^\.?\//, '').replace(/^archive\//, '').replace(/^exams\//, '');
         if (/^MIXED:[\w.-]+$/i.test(path)) return path;
-        return /^(?:original|similar)\/[\p{L}\p{N}_+./ -]+\.js$/u.test(path) && !path.split('/').includes('..') ? path : '';
+        return /^(?:original|similar|types|textbooks)\/[^\\%?#\x00-\x1f]+\.js$/u.test(path) && path.split('/').every(part => part && part !== '.' && part !== '..') ? path : '';
     }
 
     function examIdentity(file) {
@@ -35,10 +35,13 @@
         const [, yearText, school, semester, term, grade] = match;
         const year = Number(yearText) + (yearText.length === 2 ? 2000 : 0);
         const prefix = yearText.length === 2 ? String(year - 1).slice(-2) : String(year - 1);
-        return { title: year + '년 ' + school + ' ' + grade + ' ' + semester + '학기 ' + term, grade, year, previousFile: file.replace('/' + yearText + '_', '/' + prefix + '_') };
+        return { title: year + '년 ' + school + ' ' + grade + ' ' + semester + '학기 ' + term, school, grade, year, previousFile: file.replace('/' + yearText + '_', '/' + prefix + '_') };
     }
 
-    function examGroups(rows, classes = []) {
+    const kinds = { original: '학교 기출', similar: '유사 시험지', types: '유형 자료', textbooks: '교재 평가' };
+    const examKind = file => kinds[file.split('/')[0]] || '편집 시험지';
+
+    function examGroups(rows, classes = [], catalog = []) {
         const classById = new Map(list(classes).map(row => [text(row.id), row]));
         const assignments = new Map();
         for (const row of list(rows)) {
@@ -54,16 +57,34 @@
                 grade: text(row.class_grade || cls?.grade), title: text(row.exam_title) || '아카이브 출제 시험'
             });
         }
+        const byFile = by([...assignments.values()], row => row.file);
+        const indexed = new Map(catalog.map(row => [fileKey(row.file), row]).filter(([file]) => file));
+        const originalKey = (row, year = row.year) =>
+            JSON.stringify([year, row.school, row.grade, row.semester, row.examType, row.subject]);
+        const comparable = by([...indexed.values()].filter(row => row.file.startsWith('original/') && row.school &&
+            row.grade && row.semester && ['mid', 'final'].includes(row.examType)), row => originalKey(row));
         const groups = [];
-        for (const [file, members] of by([...assignments.values()], row => row.file)) {
+        for (const file of new Set([...indexed.keys(), ...byFile.keys()])) {
+            const members = byFile.get(file) || [];
+            const source = indexed.get(file);
             members.sort((a, b) => b.date.localeCompare(a.date) || b.stamp.localeCompare(a.stamp) || a.className.localeCompare(b.className, 'ko'));
             const exam = examIdentity(file);
+            const previous = source && file.startsWith('original/') && source.year
+                ? comparable.get(originalKey(source, Number(source.year) - 1)) : null;
+            const previousFile = indexed.has(exam?.previousFile) ? exam.previousFile
+                : previous?.length === 1 ? previous[0].file : indexed.size ? '' : exam?.previousFile || '';
+            const title = text(source?.identityTitle).replaceAll('_', ' ') || file.split('/').at(-1).replace(/\.js$/, '').replaceAll('_', ' ');
+            const subject = text(source?.subject);
             groups.push({
-                file, title: exam?.title || members[0].title, grade: exam?.grade || members[0].grade,
-                previousFile: exam?.previousFile || '', year: exam?.year || null, assignments: members
+                file, kind: examKind(file), title: exam ? [exam.title, exam.grade.startsWith('고') ? subject : ''].filter(Boolean).join(' · ')
+                    : (members[0]?.title || title),
+                grade: text(source?.effectiveBrowseGrade || exam?.grade || source?.grade || members[0]?.grade),
+                school: text(source?.school || exam?.school), subject, year: source?.year || exam?.year || null,
+                previousFile, count: count(source?.qCount), assignments: members
             });
         }
-        return groups.sort((a, b) => b.assignments[0].date.localeCompare(a.assignments[0].date) || a.title.localeCompare(b.title, 'ko'));
+        return groups.sort((a, b) => (b.assignments[0]?.date || '').localeCompare(a.assignments[0]?.date || '') ||
+            Number(b.year) - Number(a.year) || a.title.localeCompare(b.title, 'ko'));
     }
 
     function gradeAssignments(group, selected, overrides) {
@@ -220,9 +241,28 @@
     function profile(bank) {
         if (!Array.isArray(bank) || !bank.length) return null;
         const stages = [0, 0, 0, 0, 0, 0];
-        for (const row of bank) stages[level(row.difficultyBucket) || 0]++;
+        for (const row of bank) stages[level(row?.difficultyBucket) || 0]++;
         return { total: bank.length, stages, hard: stages[4] + stages[5] };
     }
 
-    return { examGroups, examIdentity, gradeAssignments, buildPack, questionsFor, marksFor, analyzeStudent, aggregate, profile };
+    function sourceQuestions(bank, labelFor) {
+        return list(bank).map((row, index) => {
+            const metadata = row || {};
+            const statedPoints = metadata.points ?? metadata.point ?? metadata.score ?? metadata.allocation;
+            const inlinePoints = text(metadata.content || metadata.question).match(/(?:\(|\[)\s*(\d+(?:\.\d+)?)\s*점\s*(?:\)|\])\s*$/u);
+            const points = Number(statedPoints ?? inlinePoints?.[1]);
+            const id = text(metadata.questionNo ?? metadata.no ?? metadata.number ?? metadata.id);
+            const simpleNumber = /^(?:Q)?(\d+)(?:번)?$/i.exec(id);
+            const typeKey = text(metadata.problemTypeKey);
+            return {
+                no: simpleNumber ? String(Number(simpleNumber[1])) : id || String(index + 1),
+                difficulty: level(metadata.difficultyBucket), points: Number.isFinite(points) && points > 0 ? points : null,
+                form: text(metadata.questionType), unit: text(metadata.standardUnit || metadata.standard_unit || metadata.unit),
+                type: (typeKey && labelFor?.(typeKey)) || text(metadata.subUnit || metadata.category || typeKey),
+                method: text(metadata.primaryMethod), decisive: text(metadata.decisiveStep)
+            };
+        });
+    }
+
+    return { examGroups, examIdentity, sourceQuestions, gradeAssignments, buildPack, questionsFor, marksFor, analyzeStudent, aggregate, profile };
 });
