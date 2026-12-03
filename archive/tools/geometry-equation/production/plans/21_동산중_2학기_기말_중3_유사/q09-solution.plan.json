@@ -129,13 +129,6 @@
   ],
   "displaySegments": [
     {
-      "id": "AB",
-      "refs": [
-        "A",
-        "B"
-      ]
-    },
-    {
       "id": "OH",
       "refs": [
         "O",
@@ -147,6 +140,20 @@
       "refs": [
         "O",
         "A"
+      ]
+    },
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "id": "sHB",
+      "refs": [
+        "H",
+        "B"
       ]
     }
   ],
@@ -161,6 +168,12 @@
         "id": "radiusR",
         "ownerSegment": "OA",
         "text": "R"
+      },
+      {
+        "id": "AH6",
+        "ownerSegment": "sAH",
+        "text": "6",
+        "unit": "cm"
       }
     ],
     "regions": [
@@ -206,38 +219,35 @@
     "dimensions": [],
     "callouts": [
       {
-        "id": "chord1",
+        "id": "kAB",
         "kind": "SEGMENT",
         "path": [
           "A",
-          "H",
           "B"
         ],
         "at": "RIGHT",
-        "orientation": "HORIZONTAL",
-        "scale": 1.6,
-        "link": "ENDS",
+        "scale": 1.2,
         "dimensions": [
           {
-            "id": "AH6",
-            "from": "A",
-            "to": "H",
-            "label": "6",
-            "unit": "cm",
-            "side": "BELOW",
-            "style": "ARROW",
-            "offset": "AUTO"
-          },
-          {
-            "id": "AB12",
+            "id": "ab12",
             "from": "A",
             "to": "B",
             "label": "12",
             "unit": "cm",
-            "side": "ABOVE",
+            "side": "BELOW",
             "style": "ARROW",
             "offset": "AUTO"
           }
+        ]
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eAHHB",
+        "count": 1,
+        "segments": [
+          "sAH",
+          "sHB"
         ]
       }
     ]
@@ -267,17 +277,17 @@
     {
       "id": "ANGLE0",
       "condition": "그림에서 대응하는 원주각·중심각·접현각",
-      "mappedTo": "planeMarks.angles[0]"
+      "mappedTo": "rightAngles"
     },
     {
       "id": "LEN0",
       "condition": "선분에 놓인 주어진 값 또는 해설에서 얻은 길이",
-      "mappedTo": "planeMarks.dimensions[0]"
+      "mappedTo": "planeMarks.callouts"
     },
     {
       "id": "LEN1",
       "condition": "선분에 놓인 주어진 값 또는 해설에서 얻은 길이",
-      "mappedTo": "planeMarks.dimensions[1]"
+      "mappedTo": "planeMarks.expressionLabels"
     },
     {
       "id": "REGION0",

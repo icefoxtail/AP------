@@ -193,38 +193,72 @@
     }
   ],
   "planeMarks": {
-    "dimensions": [
+    "dimensions": [],
+    "expressionLabels": [
       {
-        "id": "AB",
-        "from": "A",
-        "to": "B",
-        "label": "6sqrt(3)",
-        "side": "BELOW",
-        "style": "BAR"
+        "id": "rOA",
+        "ownerSegment": "sOA",
+        "text": "6",
+        "unit": "cm"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kAB",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "H",
+          "B"
+        ],
+        "at": "RIGHT",
+        "scale": 1,
+        "dimensions": [
+          {
+            "id": "dAB",
+            "from": "A",
+            "to": "B",
+            "label": "6sqrt(3)",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "ARROW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "dAH",
+            "from": "A",
+            "to": "H",
+            "label": "3sqrt(3)",
+            "unit": "cm",
+            "side": "ABOVE",
+            "style": "ARROW",
+            "offset": "AUTO"
+          }
+        ]
       },
       {
-        "id": "AH",
-        "from": "A",
-        "to": "H",
-        "label": "3sqrt(3)",
-        "side": "ABOVE",
-        "style": "BAR"
-      },
-      {
-        "id": "OA",
-        "from": "O",
-        "to": "A",
-        "label": "6",
-        "side": "LEFT",
-        "style": "BAR"
-      },
-      {
-        "id": "OH",
-        "from": "O",
-        "to": "H",
-        "label": "3",
-        "side": "RIGHT",
-        "style": "CURVE"
+        "id": "kOC",
+        "kind": "SEGMENT",
+        "path": [
+          "O",
+          "H",
+          "C"
+        ],
+        "at": "LEFT",
+        "scale": 1,
+        "orientation": "VERTICAL",
+        "dimensions": [
+          {
+            "id": "dOH",
+            "from": "O",
+            "to": "H",
+            "label": "3",
+            "unit": "cm",
+            "side": "LEFT",
+            "style": "ARROW",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
@@ -253,27 +287,27 @@
     {
       "id": "ANGLE0",
       "condition": "그림에서 대응하는 원주각·중심각·접현각",
-      "mappedTo": "planeMarks.angles[0]"
+      "mappedTo": "rightAngles"
     },
     {
       "id": "LEN0",
       "condition": "선분에 놓인 주어진 값 또는 해설에서 얻은 길이",
-      "mappedTo": "planeMarks.dimensions[0]"
+      "mappedTo": "planeMarks.callouts"
     },
     {
       "id": "LEN1",
       "condition": "선분에 놓인 주어진 값 또는 해설에서 얻은 길이",
-      "mappedTo": "planeMarks.dimensions[1]"
+      "mappedTo": "planeMarks.callouts"
     },
     {
       "id": "LEN2",
       "condition": "선분에 놓인 주어진 값 또는 해설에서 얻은 길이",
-      "mappedTo": "planeMarks.dimensions[2]"
+      "mappedTo": "planeMarks.expressionLabels"
     },
     {
       "id": "LEN3",
       "condition": "선분에 놓인 주어진 값 또는 해설에서 얻은 길이",
-      "mappedTo": "planeMarks.dimensions[3]"
+      "mappedTo": "planeMarks.callouts"
     }
   ],
   "sourceQuote": "원 $O$의 반지름의 길이를 $r$라 하자. 현 $\\overline{AB}$와 반지름 $\\overline{OC}$의 교점을 $H$라 하면, $\\overline{AB}$가 $\\overline{OC}$의 수직이등분선이므로 $$\\overline{OH} = \\dfrac{r}{2}$$ 또한 중심에서 현에 내린 수선은 현을 이등분하므로 $$\\overline{AH} = \\dfrac{1}{2}\\overline{AB} = \\dfrac{1}{2} \\times 6\\sqrt{3} = 3\\sqrt{3}\\rm,cm$$ 직각삼각형 $OHA$에서 $\\overline{OA} = r$이므로 피타고라스 정리에 의해 $$\\overline{OA}^2 = \\overline{OH}^2 + \\overline{AH}^2$$ $$r^2 = \\left(\\dfrac{r}{2}\\right)^2 + (3\\sqrt{3})^2$$ $$r^2 = \\dfrac{r^2}{4} + 27$$ $$\\dfrac{3}{4}r^2 = 27 \\implies r^2 = 36$$ $r > 0$이므로 $r = 6\\rm,cm$이다. 따라서 정답은 ③이다.",

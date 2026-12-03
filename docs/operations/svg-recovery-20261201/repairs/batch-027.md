@@ -131,3 +131,10 @@
 독립 화면 검수 APPROVE, merge `f5ce180af0e62007b4be4023564cc125d8fcab7c`. 배포 결과 별도 확인.
 
 - `21_팔마중_2학기_기말_중3_유사-q6-solution`: plan SHA-256 `2bf7e60f4796227b597b59c08e72fe7e2b2a58ea85df71af8b4d5de3c4dd230f`; SVG SHA-256 `853924b0691bc27320fe4514ff8fe0b183eb592978567bab2c2272feb8f8f014`.
+
+## 2026-12-04 seventh 재시도 후보
+
+공식 엔진 `300bc6f91b9808b3c28d1f2766822d31cc607cfc` shallow/full lint 각 PASS. 렌더·학생 화면 검수 및 문제 역할 증명은 대기 중이다.
+- `21_동산중_2학기_기말_중3_유사-q15-solution`: 이전 plan `26403a6a2df50e82027af2194a2177eb3222990aa64ed247d8c3da6c1935dace`; 후보 plan SHA-256 `daedc57f4451218c5215c1c2a9a9796d4070d3e4d3bc99277db71e9e2c33c26d`.
+- `21_동산중_2학기_기말_중3_유사-q3-solution`: 이전 plan `68919291d458107a0e636150fcbe1dd64a56c773c5878e344599123ada0142de`; 후보 plan SHA-256 `59952eae96b1ef48cbe497574be7b1e57f350e43a789e44d556a5768258f4a1e`.
+- `21_동산중_2학기_기말_중3_유사-q9-solution`: 이전 plan `c4a184603886e06936a0c213d908407d4a602cf1d9905858c776f60533d91ad2`; 후보 plan SHA-256 `eda05447a3b93e977ca4f995033d6e71b67deafda3a0f51bdd73b9a77ad8d859`.
