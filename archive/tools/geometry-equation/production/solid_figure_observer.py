@@ -967,6 +967,64 @@ def _stroke_ok(el, expect_dashed, errors, ident):
     if vis is not None and (vis == 'hidden') != _dashed(el): errors.append('SOLID_VIS_ATTRIBUTE_INCONSISTENT:' + ident)
 
 
+def audit_lattice_cube(plan, solid, root, px, errors):
+    """Independently enumerate visible cell boundaries of the axis-aligned cube."""
+    spec = (plan.get('solids') or [None])[0]
+    grid = spec.get('lattice') if isinstance(spec, dict) else None
+    if grid is None:
+        if any(e.get('data-role') == 'lattice-grid' for e in root.iter()): errors.append('SOLID_LATTICE_UNDECLARED')
+        return
+    if len(plan.get('solids') or []) != 1 or any(k in plan for k in ('unit','space','dims','highlights','segments','section','marks','labels','view')): raise ValueError('SOLID_LATTICE_CONTEXT_UNSUPPORTED')
+    if not isinstance(grid, dict) or set(grid) != {'order','thickness','part'}: raise ValueError('SOLID_LATTICE_INVALID')
+    n, t, part = grid['order'], grid['thickness'], grid['part']
+    if type(n) is not int or type(t) is not int or not 3 <= n <= 12 or t < 1 or 2*t >= n or part not in ('WHOLE','CORE'): raise ValueError('SOLID_LATTICE_INVALID')
+    side = n if part == 'WHOLE' else n-2*t
+    if set(spec) - {'id','kind','base','height','names','lattice'}: raise ValueError('SOLID_LATTICE_CONTEXT_UNSUPPORTED')
+    if spec.get('kind') != 'PRISM' or spec.get('base') != {'kind':'RECT','width':side,'depth':side} or spec.get('height') != side or spec.get('names') != '........' or any(k in spec for k in ('cuts','bore','count')): raise ValueError('SOLID_LATTICE_CONTEXT_UNSUPPORTED')
+    # Count independently by enumerating all unit positions, not the producer's formula.
+    core = sum(1 for x in range(n) for y in range(n) for z in range(n) if all(t <= c < n-t for c in (x,y,z)))
+    if core != (n-2*t)**3 or n**3-core < 0: errors.append('SOLID_LATTICE_COUNT_MISMATCH')
+    expected = []
+    for k in range(1, side):
+        expected += [((k,0,side),(k,side,side)),((0,k,side),(side,k,side)),
+                     ((k,0,0),(k,0,side)),((0,0,k),(side,0,k)),
+                     ((side,k,0),(side,k,side)),((side,0,k),(side,side,k))]
+    lines = [e for e in root.iter(NS+'line') if e.get('data-role') == 'lattice-grid']
+    if len(lines) != len(expected): errors.append('SOLID_LATTICE_GRID_COUNT_MISMATCH')
+    remaining = list(expected)
+    for e in lines:
+        if e.get('data-solid') != solid['id'] or (e.get('stroke') or '').lower() != '#111' or e.get('stroke-width') != '1.6' or e.get('stroke-dasharray') is not None: errors.append('SOLID_LATTICE_GRID_STYLE_MISMATCH')
+        a, b = (_num(e,'x1'),_num(e,'y1')), (_num(e,'x2'),_num(e,'y2'))
+        def close(u,v): return math.hypot(u[0]-v[0],u[1]-v[1]) <= POS_TOL
+        matches = [i for i,(x,y) in enumerate(remaining) if (close(a,px(x)) and close(b,px(y))) or (close(a,px(y)) and close(b,px(x)))]
+        if len(matches) != 1: errors.append('SOLID_LATTICE_GRID_GEOMETRY_MISMATCH')
+        else: remaining.pop(matches[0])
+    if remaining: errors.append('SOLID_LATTICE_GRID_MISSING')
+    # Reject additional paint or inherited styling that could hide the boundaries.
+    attrs = {'viewBox','width','height','preserveAspectRatio','role','aria-labelledby','data-solid-figure','data-mode','data-scale','data-origin','data-yaw','data-pitch','data-publication-profile','data-safe-margin','style'}
+    if set(root.attrib) - attrs or root.get('style') != 'max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round': errors.append('SOLID_LATTICE_ROOT_STYLE_UNSUPPORTED')
+    try:
+        width, height = float(root.get('width')), float(root.get('height'))
+        box = [float(x) for x in (root.get('viewBox') or '').split()]
+        if width <= 0 or height <= 0 or box != [0,0,width,height]: errors.append('SOLID_LATTICE_VIEWBOX_MISMATCH')
+    except (TypeError,ValueError): errors.append('SOLID_LATTICE_VIEWBOX_MISMATCH')
+    children = [e for e in root if e.tag not in (NS+'title',NS+'desc')]
+    backgrounds = [e for e in root.iter(NS+'rect')]
+    if len(backgrounds) != 1 or not children or children[0] is not backgrounds[0] or backgrounds[0].attrib != {'width':root.get('width'),'height':root.get('height'),'fill':'#fff'}: errors.append('SOLID_LATTICE_BACKGROUND_INVALID')
+    for e in root.iter():
+        if e is root: continue
+        if e.tag == NS+'g':
+            if set(e.attrib) != {'data-layer'} or e.get('data-layer') != '40': errors.append('SOLID_LATTICE_PAINT_UNSUPPORTED'); break
+            continue
+        if e.tag in (NS+'title',NS+'desc'): continue
+        if backgrounds and e is backgrounds[0]: continue
+        if e.tag == NS+'line' and e.get('data-role') in ('edge','lattice-grid') and e.get('data-solid') == solid['id']:
+            if set(e.attrib) - {'id','data-role','data-solid','data-edge','data-vis','data-t0','data-t1','stroke','stroke-width','stroke-dasharray','fill','x1','y1','x2','y2'} or e.get('fill') != 'none' or e.get('stroke') != '#111' or e.get('stroke-width') != '1.6': errors.append('SOLID_LATTICE_PAINT_UNSUPPORTED')
+            continue
+        errors.append('SOLID_LATTICE_UNDECLARED_PRIMITIVE'); break
+
+
+
 def audit_solids(plan, ctx):
     root, errors = ctx['root'], ctx['errors']
     if any(isinstance(spec, dict) and spec.get('kind') == PRISM_UNION_KIND for spec in plan.get('solids') or []):
@@ -1049,6 +1107,7 @@ def audit_solids(plan, ctx):
                 else:
                     for key in vertex_keys(solid, i): named[key] = (sid, px(p), p)
             check_poly_edges(solid, root, px, scale, errors)
+            audit_lattice_cube(plan, solid, root, px, errors)
             if solid.get('bore'): check_poly_bore(solid, root, px, scale, errors, ctx['segments'])
             audit_aux_points((specs_by_id.get(sid) or {}).get('points'), solid, named, px, root, errors)
             audit_counts(solid, (specs_by_id.get(sid) or {}).get('count') or {}, px, ctx)
