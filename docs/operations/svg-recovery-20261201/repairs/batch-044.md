@@ -106,3 +106,7 @@
 - 현행 엔진 `5b9d259f3dbb54182b1e1dfefa7480b23b7add49`의 공식 plan-lint shallow / full 각각 1/1 OK, FAIL 0, SKIP 0. 재렌더·실물·학생 화면 검수는 **NOT_RUN**, 이 후보는 통과나 게시 판정이 아니다.
 - q19 후보 `a4c238067690c9658c619fdfa265c3d2ebd45c97f2118612b62c0b927bd128e9` 재렌더에서 눈금 배치는 통과했으나 `OVERLAY_LABEL_TEXT_MISMATCH:h`가 발생했다. 수평선의 식을 발문 그대로 `y=-b/2`로 표기해 실제 값 `b=3√3`과 동일한 선을 보존했다. 새 원본 SHA-256 `a9cf88406bf14c82ce35d178ea155e652ee97495fd16ad8b82f4c355d59b99c9`; 공식 shallow/full 각 1/1 OK. 재렌더·화면 확인 NOT_RUN.
 - q06 해설: 실제 렌더의 수평 점선은 보이는 y축이 아니라 왼쪽 테두리에서 끝난다. 대체 설명과 계획 설명의 y축 언급을 고쳤다. 원본 SHA-256 `8af4d27a8316e24dbdbad9d98128d23240820b1b10dc53de899079b1c0d3952d`; 5b9d259f 엔진 shallow/full 각 1/1 OK. 재렌더 및 화면 가독성 재검 NOT_RUN.
+- 강남여고 q20 해설: `overlay-line-lone-equation` 실패에 점근선 x=1/216 라벨의 시작점 배치를 지정했다. SHA-256 `bc0d52c2a58416a8b23a6da8a593c9b3c6fafba302194d36a815c705e6dc0796`.
+- 금당고 q16 해설: `overlay-callout-cZ` 실패에 교육용 예시를 a=36/25, k=2로 다시 계산하고 창과 callout을 조정했다. 네 지수값과 비교는 유지한다. SHA-256 `e742598d6fa6a2420fd9151477ec82a06d5e47f90b0353c85d688b1b1fde6525`.
+- 매산중 q20 해설: `LABEL_NEAREST_CURVE_MISMATCH:curve-f-equation` 실패에 곡선 표시를 f,g로 단축하고 f(x)=5x+300, g(x)=8x와 각 사람의 대응을 캡션·대체 설명에 유지했다. SHA-256 `63943353fcfb5914f228fcc599ea43e5a272cf81283ddca6b45384b2ae5d0810`.
+- 위 3건 5b9d259f 공식 lint shallow/full 각 3/3 OK, FAIL/SKIP 0. 실제 재렌더·학생 화면 검수 NOT_RUN.
