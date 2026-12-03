@@ -139,8 +139,14 @@ function buildPolyhedron(spec){
   const kind=spec.kind;
   if(kind==='REGULAR_POLYHEDRON')return buildRegular(spec);
   if(kind==='BIPYRAMID')return buildBipyramid(spec);
-  const allowed={PRISM:['id','kind','base','height','names','count','cuts','bore'],PYRAMID:['id','kind','base','height','apex','names','count','cuts'],FRUSTUM:['id','kind','base','height','topScale','foot','names','count','cuts']}[kind];
+  const allowed={PRISM:['id','kind','base','height','names','count','cuts','bore','lattice'],PYRAMID:['id','kind','base','height','apex','names','count','cuts'],FRUSTUM:['id','kind','base','height','topScale','foot','names','count','cuts']}[kind];
   onlyKeys(spec,allowed,'SOLID_PARAM_INVALID');
+  if(spec.lattice!==undefined){
+    const q=spec.lattice;
+    if(!isPlain(q))bad('SOLID_LATTICE_INVALID');
+    onlyKeys(q,['order','thickness','part'],'SOLID_LATTICE_INVALID');
+    if(!Number.isInteger(q.order)||q.order<3||q.order>12||!Number.isInteger(q.thickness)||q.thickness<1||2*q.thickness>=q.order||!['WHOLE','CORE'].includes(q.part))bad('SOLID_LATTICE_INVALID');
+  }
   const {points,plane}=basePolygon(spec.base);
   const n=points.length,height=pos(spec.height,'SOLID_PARAM_INVALID');
   let bottom,top,apex=null,E;
@@ -204,6 +210,17 @@ function buildPolyhedron(spec){
     const pts=face.idx.map(i=>vertices[i].p),nrm=faceNormal(pts);
     if(pts.some(p=>Math.abs(dot(nrm,sub(p,pts[0])))>1e-6))bad('SOLID_FACE_NOT_PLANAR');
   }
+  let lattice;
+  if(spec.lattice!==undefined){
+    const q=spec.lattice;
+    if(!isPlain(q))bad('SOLID_LATTICE_INVALID');
+    onlyKeys(q,['order','thickness','part'],'SOLID_LATTICE_INVALID');
+    const {order,thickness,part}=q;
+    if(!Number.isInteger(order)||order<3||order>12||!Number.isInteger(thickness)||thickness<1||2*thickness>=order||!['WHOLE','CORE'].includes(part))bad('SOLID_LATTICE_INVALID');
+    const side=part==='WHOLE'?order:order-2*thickness;
+    if(kind!=='PRISM'||spec.base.kind!=='RECT'||Object.keys(spec.base).sort().join(',')!=='depth,kind,width'||plane!=='XY'||spec.base.width!==side||spec.base.depth!==side||height!==side||spec.names!=='........'||spec.cuts!==undefined||spec.bore!==undefined||spec.count!==undefined)bad('SOLID_LATTICE_CONTEXT_UNSUPPORTED');
+    lattice={order,thickness,part,side,total:order**3,core:(order-2*thickness)**3,shell:order**3-(order-2*thickness)**3};
+  }
   if(spec.cuts!==undefined){
     // planes that cut convex parts off the polyhedron: the solid that remains is what is drawn (its own vertices, faces and edges)
     if(spec.count!==undefined)bad('SOLID_COUNT_UNSUPPORTED:CUT');
@@ -230,7 +247,7 @@ function buildPolyhedron(spec){
     if(!(bore.radius<inR-1e-9))bad('SOLID_BORE_TOO_WIDE');
     if(height*cP/sP<outR+bore.radius)bad('SOLID_BORE_HOST_TOO_LOW');
   }
-  return {id:spec.id,kind,category:'POLY',vertices,faces,edges,height,...(count?{count}:{}),...(bore?{bore}:{})};
+  return {id:spec.id,kind,category:'POLY',vertices,faces,edges,height,...(count?{count}:{}),...(bore?{bore}:{}),...(lattice?{lattice}:{})};
 }
 
 // --- regular polyhedra and bipyramids (E29) ---------------------------------------------------------------------------------------------------------
@@ -1424,6 +1441,10 @@ function solveSolids(plan){
     // This is one connected body in one panel, with just its external boundary.
     if(solidSpecs.length!==1||['unit','space','dims','highlights','segments','section','marks','labels'].some(key=>plan[key]!==undefined))bad('SOLID_UNION_CONTEXT_UNSUPPORTED');
   }
+  if(solidSpecs.some(spec=>spec?.lattice!==undefined)){
+    if(solidSpecs.length!==1||['unit','space','dims','highlights','segments','section','marks','labels','view'].some(key=>plan[key]!==undefined))bad('SOLID_LATTICE_CONTEXT_UNSUPPORTED');
+    onlyKeys(solidSpecs[0],['id','kind','base','height','names','lattice'],'SOLID_LATTICE_CONTEXT_UNSUPPORTED');
+  }
   const solids=expandBalls(solidSpecs).map((spec,i)=>{
     if(!isPlain(spec))bad('SOLID_PARAM_INVALID');
     const withId={...spec,id:spec.id??'s'+(i+1)};
@@ -2299,7 +2320,10 @@ export function figureFrame(model){
   const tiers=model.mode==='SOLIDS'?outsideTiers(model):new Map(),tierRoom=side=>OUTSIDE_STEP*Math.max(0,...[...tiers].filter(([id])=>outsideSide(model.dims.find(d=>d.id===id))===side).map(([,t])=>t));
   const lineRoom=side=>{const ts=model.mode==='SOLIDS'?model.dims.filter(d=>d.type==='SEGMENT'&&d.line&&d.side===side).map(d=>d.line):[];return ts.length?SIDE_DIM_ROOM+8+OUTSIDE_STEP*(Math.max(...ts)-1):0;};
   const roomL=Math.max(model.mode==='SOLIDS'&&(model.dims.some(d=>d.side==='LEFT')||model.dims.some(d=>outsideSide(d)==='LEFT'))?SIDE_DIM_ROOM+tierRoom('LEFT'):0,lineRoom('LEFT')),roomR=Math.max(model.mode==='SOLIDS'&&(model.dims.some(d=>d.side==='RIGHT')||model.dims.some(d=>outsideSide(d)==='RIGHT'))?SIDE_DIM_ROOM+tierRoom('RIGHT'):0,lineRoom('RIGHT'));
-  const scale=r6(Math.min((W-2*MX-roomL-roomR)/bw,MAX_FIG_H/bh,MAX_SCALE));
+  // The CORE panel uses the WHOLE cube's unit scale, so 10 units remain smaller than 12 units when panels are compared.
+  const lattice=model.mode==='SOLIDS'?model.solids[0]?.lattice:null;
+  const virtualExtent=lattice?.part==='CORE'?lattice.order/lattice.side:1;
+  const scale=r6(Math.min((W-2*MX-roomL-roomR)/(bw*virtualExtent),MAX_FIG_H/(bh*virtualExtent),MAX_SCALE));
   // a diameter written outside (diameter with side TOP|BOTTOM) takes room above or below the solid for its line and its label
   const roomT=model.mode==='SOLIDS'&&model.dims.some(d=>d.diameter&&d.side==='TOP')?DIAMETER_ROOM:0,roomB=model.mode==='SOLIDS'&&model.dims.some(d=>d.diameter&&d.side==='BOTTOM')?DIAMETER_ROOM:0;
   const height=Math.ceil(bh*scale+2*MARGIN_Y+roomT+roomB);
@@ -2423,6 +2447,19 @@ function spec3d(plan,model,ctx){
     const sid=solid.id;
     if(solid.category==='POLY'){
       if(solid.bore)specBore(solid,ctx,arcPrim);
+      if(solid.lattice){
+        const n=solid.lattice.side;
+        for(const face of solid.faces){
+          const pts=face.idx.map(i=>solid.vertices[i].p);
+          if(dot(faceNormal(pts),VIEW)<=0.02)continue;
+          for(let k=1;k<n;k++){
+            const t=k/n;
+            line(`${sid}-grid-${face.id}-a${k}`,'lattice-grid',pt(project(lerp(pts[0],pts[1],t))),pt(project(lerp(pts[3],pts[2],t))),{solid:sid});
+            line(`${sid}-grid-${face.id}-b${k}`,'lattice-grid',pt(project(lerp(pts[0],pts[3],t))),pt(project(lerp(pts[1],pts[2],t))),{solid:sid});
+          }
+        }
+      }
+
       for(const {a,b,runs} of solid.runs){
         const va=solid.vertices[a],vb=solid.vertices[b];
         const nm=(v,i)=>v.name??('v'+i);
@@ -3390,7 +3427,7 @@ function placeLabelsOnce(spec,fragments,order){
   return {placed,failed:failedIds};
 }
 const strokeFor=p=>p.vis==='hidden'?' stroke-dasharray="5 4"':p.role==='axis-line'?' stroke-dasharray="10 3 2 3"':'';
-function renderPrims(spec,model){
+export function renderPrims(spec,model){
   let body='';
   const f=spec.frame;
   // fills first
