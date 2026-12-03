@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {checkClockPlan,FIGURE_CAPABILITY,buildClockStaticCandidate} from '../archive/tools/geometry-equation/production/clock-figure-v1.mjs';
+import {checkClockPlan,FIGURE_CAPABILITY,buildClockStaticCandidate,clockLabelSpec} from '../archive/tools/geometry-equation/production/clock-figure-v1.mjs';
 import {clockStaticSvg} from '../archive/tools/geometry-equation/production/clock-static-v1.mjs';
 import {auditClockStatic} from '../archive/tools/geometry-equation/production/clock-static-audit-v1.mjs';
 import {assetIdentity} from '../archive/tools/geometry-equation/production/contracts.mjs';
@@ -17,12 +17,19 @@ test('clock static candidate ties final glyphs and geometry to the supplied time
     const f=fragments['clock-numeral-12'].svg;
     const damaged=f.replace(/(<path data-c="[^"]+" d=")[^"]+("[^>]*>)/u,'$1M0 0$2');
     const end=svg.lastIndexOf('</svg>');
+    const nominal=id=>{
+      const item=clockLabelSpec(checkClockPlan(plan)).find(x=>x.id===id),frag=fragments[id];
+      const pos=`${item.point[0]-frag.intrinsic.width/2} ${item.point[1]-frag.intrinsic.height/2}`;
+      return svg.replace(new RegExp(`(<g id="${id}"[^>]* transform=")translate\\([^"]+\\)(")`,'u'),(_,a,b)=>`${a}translate(${pos})${b}`);
+    };
     const cases=[
       ['numeric',svg.replace(/(<line data-role="hour-hand"[^>]* x2=")[^"]+/u,(_,prefix)=>prefix+'250'),'CLOCK_LINE:hour-hand'],
       ['glyph',svg.replace(f,damaged),'ACTUAL_GLYPH_TREE_MISMATCH:clock-numeral-12'],
       ['numeric',svg.replace(/<line data-role="tick-4"[^>]*\/>/u,''),'CLOCK_ROLE_INVENTORY'],
       ['numeric',svg.replace('viewBox="0 0 500 440"','viewBox="0 0 1 1"'),'CLOCK_ROOT'],
-      ['numeric',svg.slice(0,end)+'<text>65</text>'+svg.slice(end),'CLOCK_RAW_TEXT']
+      ['numeric',svg.slice(0,end)+'<text>65</text>'+svg.slice(end),'CLOCK_RAW_TEXT'],
+      ['numeric',nominal('clock-numeral-4'),'CLOCK_LABEL_LINE_COLLISION:clock-numeral-4:minute-hand'],
+      ['numeric',nominal('clock-label-center'),'CLOCK_LABEL_LINE_COLLISION:clock-label-center:minute-hand']
     ];
     for(const [observer,bad,code] of cases){
       assert.notEqual(bad,svg,'mutation must apply');

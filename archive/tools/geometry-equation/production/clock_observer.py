@@ -56,6 +56,7 @@ def audit(clock,svg):
             end=angle_point(deg,155*length);line(k+'-hand',points['center'],end,width);line(k+'-extension',end,points[k],1.5,True)
         anchors={f'clock-numeral-{i}':angle_point(i*30,117) for i in range(1,13)}
         anchors.update({'clock-label-hour':angle_point(hour,177),'clock-label-minute':angle_point(minute,177),'clock-label-p':angle_point(p,177),'clock-label-center':(264,235)})
+        boxes=[]
         for key,value in label_values.items():
             e=role[key]
             if e.tag!=NS+'g' or set(e.attrib)!={'id','data-role','data-label-kind','data-owner','data-fragment-sha','transform'} or e.get('id')!=key or e.get('data-owner')!=key or e.get('data-label-kind')!='COORDINATE_LABEL' or len(e)!=1:fail('CLOCK_LABEL:'+key)
@@ -65,7 +66,39 @@ def audit(clock,svg):
             inner=e[0];mt=re.fullmatch(r'translate\(([-\d.eE+]+) ([-\d.eE+]+)\)',e.get('transform') or '')
             if inner.tag!=NS+'svg' or not mt:fail('CLOCK_LABEL_TRANSFORM:'+key)
             center=(float(mt.group(1))+float(inner.get('width'))/2,float(mt.group(2))+float(inner.get('height'))/2)
-            if not pair(center,anchors[key]):fail('CLOCK_LABEL_POSITION:'+key)
+            if math.dist(center,anchors[key])>32.01:fail('CLOCK_LABEL_POSITION:'+key)
+            if key.startswith('clock-numeral-') and any(math.dist(center,other)<math.dist(center,anchors[key])-0.01 for name,other in anchors.items() if name.startswith('clock-numeral-') and name!=key):fail('CLOCK_LABEL_WRONG_HOUR:'+key)
+            width,height=float(inner.get('width')),float(inner.get('height'))
+            box=(float(mt.group(1))-1.5,float(mt.group(2))-1.5,width+3,height+3)
+            if box[0]<12 or box[1]<12 or box[0]+box[2]>488 or box[1]+box[3]>428:fail('CLOCK_LABEL_OUT_OF_BOUNDS:'+key)
+            boxes.append((key,box))
+        def intersects(a,b):return a[0]<b[0]+b[2] and a[0]+a[2]>b[0] and a[1]<b[1]+b[3] and a[1]+a[3]>b[1]
+        def crosses(box,a,b,pad):
+            x,y,w,h=box;x-=pad;y-=pad;w+=pad*2;h+=pad*2
+            def code(p):return (1 if p[0]<x else 2 if p[0]>x+w else 0) | (4 if p[1]<y else 8 if p[1]>y+h else 0)
+            a=list(a);b=list(b)
+            while True:
+                ca,cb=code(a),code(b)
+                if not(ca|cb):return True
+                if ca&cb:return False
+                c=ca or cb
+                if c&8:z=(a[0]+(b[0]-a[0])*(y+h-a[1])/(b[1]-a[1]),y+h)
+                elif c&4:z=(a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]),y)
+                elif c&2:z=(x+w,a[1]+(b[1]-a[1])*(x+w-a[0])/(b[0]-a[0]))
+                else:z=(x,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]))
+                if ca:a=list(z)
+                else:b=list(z)
+        def circle_hit(box,c,r,outline=False):
+            x,y,w,h=box;nearx=max(x,min(c[0],x+w));neary=max(y,min(c[1],y+h));small=math.hypot(nearx-c[0],neary-c[1])
+            far=max(math.hypot(px-c[0],py-c[1]) for px,py in ((x,y),(x+w,y),(x,y+h),(x+w,y+h)))
+            return small<=r+1.5 and (not outline or far>=r-1.5)
+        for i,(key,box) in enumerate(boxes):
+            if any(intersects(box,other) for _,other in boxes[:i]):fail('CLOCK_LABEL_OVERLAP:'+key)
+            if circle_hit(box,points['center'],155,True) or any(circle_hit(box,v,3.5) for v in points.values()):fail('CLOCK_LABEL_CIRCLE_COLLISION:'+key)
+            for name,e in role.items():
+                if e.tag==NS+'line':
+                    a,b=endpoints(e)
+                    if crosses(box,a,b,float(e.get('stroke-width'))/2):fail('CLOCK_LABEL_LINE_COLLISION:'+key+':'+name)
         return {'status':'PASS','errors':[],'finalSvgSha256':'sha256:'+hashlib.sha256(svg.encode()).hexdigest()}
     except (ValueError,KeyError,TypeError,IndexError,ET.ParseError) as exc:
         return {'status':'FAIL','errors':[str(exc)],'finalSvgSha256':'sha256:'+hashlib.sha256(svg.encode()).hexdigest()}
