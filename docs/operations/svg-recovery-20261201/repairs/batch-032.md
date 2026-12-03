@@ -76,3 +76,8 @@
 - `19_연향중_2학기_기말_중3_유사 q3 solution` — 이전 실패 `SOLID_LABELS_NO_ROOM:dim-4-label`은 최신 main plan에서 AG 치수의 강제 `side:TOP`이 제거된 판본으로 바뀌었다. 그 실패 입력 판본이 supersede되어 추가 수리하지 않았으며, 최신 plan 렌더 확인만 대기.
 
 - 재렌더·PNG 확인·JS/본문 수정·engine 변경·게시·main 병합: NOT_RUN.
+
+## 후속 재렌더 보정 후보 (2026-12-03)
+
+- 19 동산여중 q23 해설: A 이름·각 라벨·h2 미배치에 캔버스 확대와 이름 힌트 제거. OT와 OB가 같은 반직선이므로 중복된 42° 표기 하나만 정리하고 나머지 동일 각·좌표·높이를 보존했다. SHA-256 `7d40368e039931a9e511f1e66ca3e899e0d2fdf527720efd6041e18613da5f0e`.
+- 위 건과 batch31 q7은 5b9d259f 공식 lint shallow/full 각 2/2 OK. 실제 재렌더·학생 화면 확인 NOT_RUN.
