@@ -88,15 +88,15 @@
   },
   "counts": {
     "canonicalAssignments": 704,
-    "records": 1279,
+    "records": 1280,
     "taxonomyRows": 145,
-    "defaultSelectable": 1250,
+    "defaultSelectable": 1251,
     "bindingGap": 0,
     "sourceRepairPending": 0,
     "difficultyReviewed": 704,
     "catalogUidDirectJoin": 704,
     "catalogSourceIdentityRepairJoin": 0,
-    "automaticEligibleExpected": 871,
+    "automaticEligibleExpected": 872,
     "catalogJoinMismatch": 0,
     "sourceHold": 0,
     "supplementary": 0
@@ -1253,7 +1253,7 @@
       "templateKey": "TPL_EVENT_INDEPENDENCE_JUDGMENT",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 20
+      "supportingItemCount": 21
     },
     {
       "curriculumKey": "2015",
@@ -26214,7 +26214,7 @@
         "condition": "approved_review2",
         "integrationPattern": "approved_review2"
       },
-      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.5:exam-review2-v2:luna-cls-356b7960b6c9-b2415c03",
+      "metadataRevision": "archive-main-merge-meta-v1:main-4b551490585584f7-55d2d41b4e3d06c7edc74cda",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-356b7960b6c9-b2415c03.json"
@@ -26233,12 +26233,24 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "PROBABILITY_STATISTICS",
-      "metaFoundationPackVersion": "1.0.5",
+      "metaFoundationPackVersion": "1.0.9",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "primaryMethod": "독립사건에서 정확히 하나 발생",
+      "decisiveStep": "A만+B만 확률 계산",
+      "rpmL3": "사건의 독립",
+      "rpmL4": "독립사건의 확률",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-4b551490585584f7-55d2d41b4e3d06c7edc74cda.json"
+      ],
       "sourceIdentity": "original/high/h2/2mid/20_매산여고_1학기_기말_고2_확률과통계.js#14",
       "approvedSourceFingerprint": "4b98ef8401822f1b90558b1e5a35d775175df66627185c23d43d6f8326765ab2",
       "legacyLevel": "중",
@@ -26476,6 +26488,74 @@
       "sourceIdentity": "original/high/h2/1mid/25_효천고_1학기_중간_고2_확률과통계.js#22",
       "approvedSourceFingerprint": "84bc7b068fca57ac7a95b25bbdb1538bf709677dc3216708248c9b40225c828e",
       "legacyLevel": "상",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_4ba6c38e55418b3be36eb1cd81c52a168e7bad1cc0c85adbb1743d662d2e3c26",
+      "sourceArchiveFile": "original/high/h2/2final/22_복성고_2학기_기말_고2_확률과통계.js",
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "sourceFingerprint": "f0a34d4f27149632cfc217e955570acd04448d90bc78fede496558c7bcc2606c",
+      "contentFingerprint": "926960ca5d4d3162b244b18c125bb0bdd355e4e066b9c611b1d1722f9bef823d",
+      "standardCourse": "확률과 통계",
+      "standardUnitKey": "H15-PS-04",
+      "standardUnit": "확률",
+      "subUnitKey": "H15-PS-04-INDEPENDENCE",
+      "subUnit": "사건의 독립",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_EVENT_INDEPENDENCE",
+      "templateKey": "TPL_EVENT_INDEPENDENCE_JUDGMENT",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "CASE_BRANCH",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-4ba6c38e55418b3b-d2154c0b9690111185e4ecf7",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "하",
+      "primaryMethod": "사건의 독립",
+      "decisiveStep": "독립사건의 확률",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "확률과 통계",
+      "L1": "확률",
+      "L2": "조건부확률",
+      "L3": "사건의 독립과 종속",
+      "L4": "독립·종속 판정",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.9",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-4ba6c38e55418b3b-d2154c0b9690111185e4ecf7.json"
+      ],
+      "sourceIdentity": "original/high/h2/2final/22_복성고_2학기_기말_고2_확률과통계.js#10",
+      "approvedSourceFingerprint": "f0a34d4f27149632cfc217e955570acd04448d90bc78fede496558c7bcc2606c",
+      "legacyLevel": "하",
       "runtimeSelectable": true
     },
     {
@@ -56717,7 +56797,7 @@
         "condition": "approved_review2",
         "integrationPattern": "approved_review2"
       },
-      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.5:exam-review2-v2:luna-cls-356b7960b6c9-b2415c03",
+      "metadataRevision": "archive-main-merge-meta-v1:main-a5c7fe5e2aad8ce5-befdaa1f0ca288555d226d58",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-356b7960b6c9-b2415c03.json"
@@ -56736,12 +56816,24 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "PROBABILITY_STATISTICS",
-      "metaFoundationPackVersion": "1.0.5",
+      "metaFoundationPackVersion": "1.0.9",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "primaryMethod": "표본 분할 후 독립 등식 수립",
+      "decisiveStep": "60/(120+x)=100(60+x)/(120+x)^2",
+      "rpmL3": "사건의 독립",
+      "rpmL4": "독립 판정",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-a5c7fe5e2aad8ce5-befdaa1f0ca288555d226d58.json"
+      ],
       "sourceIdentity": "original/high/h2/2mid/20_매산여고_1학기_기말_고2_확률과통계.js#16",
       "approvedSourceFingerprint": "3f8d02654fbf607c88ee719a55b44a70025f7eefd70a1c6f7e30fc0703a116fb",
       "legacyLevel": "상",
@@ -65326,7 +65418,7 @@
         "condition": "approved_review2",
         "integrationPattern": "approved_review2"
       },
-      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.5:exam-review2-v2:luna-cls-356b7960b6c9-b2415c03",
+      "metadataRevision": "archive-main-merge-meta-v1:main-c3ed1600bfb2f275-9bf64f8957cba48dec9d3794",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-356b7960b6c9-b2415c03.json"
@@ -65345,12 +65437,24 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "PROBABILITY_STATISTICS",
-      "metaFoundationPackVersion": "1.0.5",
+      "metaFoundationPackVersion": "1.0.9",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "primaryMethod": "먼저 7승하는 정지조건의 독립시행",
+      "decisiveStep": "BBB와 한 번 A승 포함 BBB 경로",
+      "rpmL3": "독립시행",
+      "rpmL4": "반복 시행의 확률",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-c3ed1600bfb2f275-9bf64f8957cba48dec9d3794.json"
+      ],
       "sourceIdentity": "original/high/h2/2mid/20_매산여고_1학기_기말_고2_확률과통계.js#18",
       "approvedSourceFingerprint": "e0eefc517d1a267c527e414e28ce2d86c3b5fadba4362309f3f85dd0ddea2974",
       "legacyLevel": "상",
@@ -65500,7 +65604,7 @@
         "condition": "approved_review2",
         "integrationPattern": "approved_review2"
       },
-      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.5:exam-review2-v2:luna-cls-356b7960b6c9-b2415c03",
+      "metadataRevision": "archive-main-merge-meta-v1:main-c40a2fc3d8e565f8-ebe47a5468114538b472d1f5",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-356b7960b6c9-b2415c03.json"
@@ -65519,12 +65623,24 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "PROBABILITY_STATISTICS",
-      "metaFoundationPackVersion": "1.0.5",
+      "metaFoundationPackVersion": "1.0.9",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "primaryMethod": "독립사건의 확률 등식 판정",
+      "decisiveStep": "P(A∩B)=P(A)P(B) 직접 비교",
+      "rpmL3": "사건의 독립",
+      "rpmL4": "독립 판정",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-c40a2fc3d8e565f8-ebe47a5468114538b472d1f5.json"
+      ],
       "sourceIdentity": "original/high/h2/2mid/20_매산여고_1학기_기말_고2_확률과통계.js#8",
       "approvedSourceFingerprint": "2e6e53972ab50a514ccd0758fe5e9a548e8cebff05222957df217a5a5a662137",
       "legacyLevel": "중",
@@ -86741,7 +86857,7 @@
   ],
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1279,
+    "records": 1280,
     "problemTypes": [
       {
         "key": "PT_BINOMIAL_DISTRIBUTION",
@@ -87389,7 +87505,7 @@
       },
       {
         "key": "PT_EVENT_INDEPENDENCE",
-        "count": 31,
+        "count": 32,
         "questionUids": [
           "qid_v1_007ed12116b318085f75318ffce9b8be76da687037e1bf909a59ec2b6385407f",
           "qid_v1_14104c62b8e963581f9d376248790fe449ae5367c58684e32526e3fc93ae33e6",
@@ -87401,6 +87517,7 @@
           "qid_v1_3ffd2eb6026988619453d852bca444100737ea979df8bfbaf451f4b4193a84cf",
           "qid_v1_47e8fb36993ca7a34811a77e05c36ae90042cb9e550e615ddb5e75937e184f22",
           "qid_v1_4b551490585584f7cabf3a21ba1002f8e7a1748194a4fa26ae5db8a28c6ca832",
+          "qid_v1_4ba6c38e55418b3be36eb1cd81c52a168e7bad1cc0c85adbb1743d662d2e3c26",
           "qid_v1_59848dc81f3f9c20248b8bb7a96870facf103ff9badfc630a337fb7cf92a7ee7",
           "qid_v1_5f1fb6e4f7c964ec6a1c8497926cd5c23b7273b6555b386b914f47e24c95a456",
           "qid_v1_6314738cb591fc0d5b1fa11c16aa237dc753f2f0a49b302f1fd0464c1467efdb",
@@ -88717,7 +88834,7 @@
       },
       {
         "key": "TPL_EVENT_INDEPENDENCE_JUDGMENT",
-        "count": 31,
+        "count": 32,
         "questionUids": [
           "qid_v1_007ed12116b318085f75318ffce9b8be76da687037e1bf909a59ec2b6385407f",
           "qid_v1_14104c62b8e963581f9d376248790fe449ae5367c58684e32526e3fc93ae33e6",
@@ -88729,6 +88846,7 @@
           "qid_v1_3ffd2eb6026988619453d852bca444100737ea979df8bfbaf451f4b4193a84cf",
           "qid_v1_47e8fb36993ca7a34811a77e05c36ae90042cb9e550e615ddb5e75937e184f22",
           "qid_v1_4b551490585584f7cabf3a21ba1002f8e7a1748194a4fa26ae5db8a28c6ca832",
+          "qid_v1_4ba6c38e55418b3be36eb1cd81c52a168e7bad1cc0c85adbb1743d662d2e3c26",
           "qid_v1_59848dc81f3f9c20248b8bb7a96870facf103ff9badfc630a337fb7cf92a7ee7",
           "qid_v1_5f1fb6e4f7c964ec6a1c8497926cd5c23b7273b6555b386b914f47e24c95a456",
           "qid_v1_6314738cb591fc0d5b1fa11c16aa237dc753f2f0a49b302f1fd0464c1467efdb",
