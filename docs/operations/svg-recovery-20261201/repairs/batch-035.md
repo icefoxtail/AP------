@@ -140,3 +140,9 @@ The latest peer-j-b035 rerender report still has 11 render failures and 6 visual
 독립 화면 검수 APPROVE, merge `f5ce180af0e62007b4be4023564cc125d8fcab7c`. 배포 결과 별도 확인.
 
 - `17_대구동도중_1학기_기말_중3_유사-q21-solution`: plan SHA-256 `5d46ac2a5f9a37a2792861501cb0436c45fe8f2968867f713617209da68a0b56`; SVG SHA-256 `95ba3c3b7367b9f05fc4edb7613a61e219194fd8b574a0e0b5ee883654edd7d4`.
+
+## 운영 병합 #4310
+
+독립 화면 검수 APPROVE, merge `ac12306105bc72a69a354666daa00d0d7f277b5a`. 배포 결과 별도 확인.
+
+- `17_대구동도중_1학기_기말_중3_유사-q24-solution`: plan SHA-256 `6bb6c39eefb72cf85bf81d58e0582d44db62ef56d9c0659536a35adce9117021`; SVG SHA-256 `779fc3fd423f71bb530d0601f9fb73d9dc20f4ba6e511de15056cca712532125`.
