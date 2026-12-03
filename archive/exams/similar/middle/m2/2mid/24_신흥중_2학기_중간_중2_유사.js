@@ -543,7 +543,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "내심과 외심의 반직선 사이 ∠IBO는 6°다. 그림에는 해당 호를 표시하고, 중심각 ∠AOB=104°와 나머지 각은 라벨로 구분한다.",
+    "solutionImageCaption": "∠IBO=6°를 각도 라벨 대신 호로 보이고, 각의 이등분과 중심각 관계를 설명한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중2_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
