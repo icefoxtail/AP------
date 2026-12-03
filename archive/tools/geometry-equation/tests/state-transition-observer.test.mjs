@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {spawnSync} from 'node:child_process';
+import {typesetter} from '../production/typography.mjs';import {assetIdentity} from '../production/contracts.mjs';import {checkStateTransitionPlan} from '../production/state-transition-v1.mjs';import {layoutRecurrence} from '../production/state-transition-layout.mjs';import {candidateSvg} from '../production/state-transition-svg.mjs';
+const plan=JSON.parse(fs.readFileSync(new URL('../ops/golden/item160statetransition/plan.json',import.meta.url),'utf8'));const m=checkStateTransitionPlan(plan),layout=layoutRecurrence(m.model,m.positions,m.sides);const desc='조건에 따른 수의 이동과 순환을 나타낸 그림이다.';
+const svg=candidateSvg(m.model,layout,typesetter(),assetIdentity('25_테스트|17','SOLUTION_VISUAL','decisive-relation'),30,desc);
+function audit(v){const code="import json,sys;from state_transition_observer import audit;x=json.loads(sys.stdin.buffer.read().decode('utf8'));print(json.dumps(audit(x['svg'],x['source'],x['positions'],x['sides'],x['description'])))";const r=spawnSync('python',['-c',code],{input:JSON.stringify({svg:v,source:m.source,positions:m.positions,sides:m.sides,description:desc}),encoding:'utf8',env:{...process.env,PYTHONPATH:[fileURLToPath(new URL('../production',import.meta.url)),process.env.PYTHONPATH].filter(Boolean).join(path.delimiter)}});assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);}
+test('independent observer accepts source and rejects altered arrow, text, glyph, visibility, and viewport',()=>{
+ assert.deepEqual(audit(svg).errors,[]);const d=svg.match(/<g id="op-6"[\s\S]*?<path d="([^"]+)"/)[1];
+ const bad=[svg.replace('id="arrow-6"','id="removed"'),svg.replace('data-text="÷3"','data-text="+2"'),svg.replace(d,'M0 0'),svg.replace('<svg ','<svg opacity="0" '),svg.replace('viewBox="0 0 1000 600"','viewBox="9000 9000 1000 600"'),svg.replace('</svg>','<rect width="1000" height="600" fill="white"/></svg>')];
+ for(const value of bad)assert.equal(audit(value).status,'FAIL');
+});
