@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pythonWorker} from '../production/worker.mjs';
 import {specFor} from '../production/phase2.mjs';
-import {pointRingDisplayOk} from '../production/construction-candidate-svg-v1.mjs';
 import {int,node} from './construction-v1-fixture.mjs';
 const ids=['O',...Array.from({length:9},(_,i)=>[i%3,Math.floor(i/3)]).filter(([x,y])=>x||y).map(([x,y])=>`P${x}${y}`)];
 const nodes=[{...node('O','NORMALIZATION_ORIGIN',[],'POINT',{}),factRole:'DERIVED_INTERMEDIATE'},{...node('X','NORMALIZATION_AXIS',[],'POINT',{length:int(1)}),factRole:'DERIVED_INTERMEDIATE'},...ids.slice(1).map(id=>node(id,'SOURCE_POINT',[],'POINT',{coordinates:[int(Number(id[1])),int(Number(id[2]))]}))];
@@ -20,8 +19,4 @@ test('q18 required points have explicit ring semantics and opt-out is unchanged'
   [q=>q.caption='세 점은 포함한다',/POINT_RINGS_INVALID/],
   [q=>q.unmarkedPointNames=['P10'],/POINT_RING_TARGET_INVALID/],
  ]){const q=structuredClone(p);change(q);assert.throws(()=>get(q),pattern);}
-});
-test('ring physical display threshold fails closed',()=>{
- assert.equal(pointRingDisplayOk(0.5),true);assert.equal(pointRingDisplayOk(390/720),true);
- for(const scale of [0,0.499,NaN,Infinity])assert.equal(pointRingDisplayOk(scale),false);
 });

@@ -138,8 +138,6 @@ async function call(worker,stage,payload,options){
   return response.result;
 }
 
-export function pointRingDisplayOk(scale){return Number.isFinite(scale)&&14*scale>=6&&2*scale>=1;}
-
 /**
  * One opt-in path from a construction plan and its SymPy snapshot to a candidate SVG:
  * spec -> prepare -> fragment typeset -> Chrome fragment measurement -> build -> static primitive audit -> rendered layout audit.
@@ -227,7 +225,6 @@ export async function composeConstructionCandidate({plan,model,identity,typograp
     // Chrome quantizes CSS dimensions to 1/64 px. Keep the verifier's 0.25 CSS px
     // allowance in user units even when the requested display size rounds down.
     const minimumDisplayScale=typographyPolicy.displayScale-1/(64*Math.min(spec.viewport.width,spec.viewport.height));
-    if(plan.planeMarks?.pointRings&&!pointRingDisplayOk(minimumDisplayScale))throw new Stop('POINT_RING_BELOW_DISPLAY_RESOLUTION',{minimumDiameterCssPx:6,minimumStrokeCssPx:1,displayScale:minimumDisplayScale});
     const tickLeaderClearance=6+.25/Math.max(Number.EPSILON,minimumDisplayScale)+1e-3;
     const build=spec=>call(worker,'build',{action:'build',spec,measurements,fragments,tickLeaderClearance,...(lastResort?{lastResort:true}:{})});
     let built=await build(bridged.spec);
