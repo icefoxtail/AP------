@@ -708,7 +708,9 @@ function reportCenterPremiumReportStyle() {
             .aprc-qcomment { display:flex; gap:3mm; padding:3mm 3.5mm; border:1px solid #e5e7eb; border-radius:10px; background:#f8fafc; break-inside:avoid; page-break-inside:avoid; }
             .aprc-qcomment-no { flex:0 0 auto; min-width:14mm; font-size:11.5px; font-weight:850; color:#1d4ed8; line-height:1.3; }
             .aprc-qcomment-no span { display:block; margin-top:1px; font-size:9.5px; font-weight:700; color:#94a3b8; }
-            .aprc-qcomment p { margin:0; flex:1 1 auto; color:#334155; font-size:11px; font-weight:650; line-height:1.55; word-break:keep-all; overflow-wrap:break-word; }
+            .aprc-qcomment-text { flex:1 1 auto; min-width:0; }
+            .aprc-qcomment p { margin:0; color:#334155; font-size:11px; font-weight:650; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere; }
+            .aprc-qcomment .aprc-qcomment-type { margin-bottom:2px; color:#1e3a5f; font-weight:800; }
             .aprc-qreview-card { break-inside:avoid; page-break-inside:avoid; border:1px solid #dbeafe; border-radius:12px; background:#ffffff; padding:3.5mm; color:#111827; }
             .aprc-qreview-list { display:flex; flex-direction:column; gap:3mm; }
             .aprc-qreview-card + .aprc-qreview-card { margin-top:3mm; }

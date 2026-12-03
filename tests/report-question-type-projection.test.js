@@ -86,6 +86,11 @@ test('문항 통계·상세의 메타 투영 뒤에도 method 별칭으로 확�
         }, true, false);
         assert.ok(card.includes(expected));
         assert.ok(rows.includes(expected));
+        const comments = c.reportCenterBuildQuestionCommentCards({
+            stats: { wrongRows: [{ ...fields, questionNo: 1, unit: '평면도형' }] },
+            archiveDetails: { details: [detail] }
+        });
+        assert.ok(comments.includes('class="aprc-qcomment-type">' + expected + '</p>'));
         assert.equal(JSON.stringify(source), original);
     }
 });

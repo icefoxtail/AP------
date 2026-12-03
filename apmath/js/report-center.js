@@ -4865,7 +4865,7 @@ function reportCenterGetPremiumTableMeta(data) {
     };
 }
 
-// 상세형 전용: 우선 문항별 짧은 코멘트 카드 묶음.
+// 표준·상세 PDF가 공유하는 문항별 코멘트 카드.
 function reportCenterBuildQuestionCommentCards(data, limit = 5) {
     const wrongRows = data?.stats?.wrongRows || [];
     if (!wrongRows.length) return '';
@@ -4874,10 +4874,14 @@ function reportCenterBuildQuestionCommentCards(data, limit = 5) {
     return rows.map((row, index) => {
         const detail = detailMap.get(String(row.questionNo));
         const insight = reportCenterBuildParentSafeQuestionComment(row, detail, { mode: 'full', index });
+        const type = reportCenterQuestionTypeLabel(detail, row);
         return `
             <div class="aprc-qcomment">
                 <div class="aprc-qcomment-no">${reportCenterEscape(row.questionNo)}번<span>${reportCenterEscape(row.unit || row.unitKey || '')}</span></div>
-                <p>${reportCenterEscape(insight)}</p>
+                <div class="aprc-qcomment-text">
+                    <p class="aprc-qcomment-type">${reportCenterEscape(type)}</p>
+                    <p>${reportCenterEscape(insight)}</p>
+                </div>
             </div>
         `;
     }).join('');
