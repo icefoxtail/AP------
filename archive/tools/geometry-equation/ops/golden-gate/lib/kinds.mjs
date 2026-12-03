@@ -21,7 +21,6 @@ export const CAPABILITY_KIND = {
   'ellipse-figure-v1': 'ellipse',
   'container-fill-figure-v1': 'container',
   'lattice-path-figure-v1': 'lattice',
-  'decision-flowchart-figure-v1': 'decision-flow',
   'analog-clock-figure-v1': 'clock',
   'polynomial-spike-v1': 'graph',
   'rational-spike-v1': 'graph',
@@ -49,7 +48,6 @@ export const KIND_FILES = {
   ...k(['set'], ['set-diagram-v1.mjs', 'set_diagram_observer.py', 'set-diagram-observer-worker.py']),
   ...k(['ellipse'], ['ellipse-figure-v1.mjs', 'ellipse_figure.py', 'ellipse_figure_observer.py', 'conic_figure.py', 'conic_figure_observer.py']),
   ...k(['lattice'], ['lattice-path-v1.mjs', 'lattice_path_observer.py', 'lattice-path-observer-worker.py']),
-  ...k(['decision-flow'], ['decision-flow-v1.mjs', 'decision-flow-model.mjs', 'decision-flow-layout.mjs', 'decision_flow_observer.py', 'decision_flow_glyph_observer.py', 'decision-flow-observer-worker.py']),
   ...k(['clock'], ['clock-figure-v1.mjs', 'clock-model-v1.mjs', 'clock-labels-v1.mjs', 'clock-static-v1.mjs', 'clock-static-audit-v1.mjs', 'clock-observer-worker.py', 'clock_observer.py']),
   // lattice_path_observer.py imports container_fill_observer.py, so a container observer change reaches lattice plans too
   ...k(['container', 'lattice'], ['container_fill_observer.py']),
