@@ -99,3 +99,8 @@
 | `23_매산중_1학기_기말_중2_유사-q20-solution` | 게시 보류: 동생의 결승점 (180,1200)과 달리 형의 결승점 C(150,1200)은 점만 있어 두 사람의 결승 시각을 그림에서 비교하기 어렵다. | 형·동생 결승점 C(150,1200), B(180,1200)에서 시간축까지 각각 점선을 내려 두 결승 시각을 모두 비교하게 함. | PASS / PASS | `archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q20-solution.plan.json` | `5ea9a65bed3efa819ff3e3668220288f5a19f735f6d00ed943cdcd3e2098b642` | 재렌더 대기 |
 | `23_연향중_2학기_중간_중2_유사-q2-solution` | 게시 보류: LANG_OR_ALT_FAIL | LANG_OR_ALT_FAIL에 맞춰 대체 설명을 한 줄의 쉬운 한국어로 다듬음. | PASS / PASS | `archive/tools/geometry-equation/production/plans/23_연향중_2학기_중간_중2_유사/q02-solution.plan.json` | `76ff693b79807f54cf4485964d588a2610ef3ca13ffd14ee0e92cc14a6cc8da8` | 재렌더 대기 |
 | `23_강남여고_1학기_중간_고2_수학I_유사-q6-solution` | 게시 보류: 대체 텍스트는 수평 점선이 x=2/3에서 끝나고 y축까지 이어지지 않는다고 하나 실물 점선은 x=2/3을 지나 왼쪽으로 이어진다. 표시와 설명을 일치시켜야 한다. | 실제 수평 점선이 P에서 y축까지 이어지는 것에 맞춰 대체 설명을 수정함. | PASS / PASS | `archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q06-solution.plan.json` | `66929fa502b7f3bab64975302641293f6d4f6e180f2dd1266a8d462a64729159` | 재렌더 대기 |
+
+## 후속 재렌더 보정 후보 (2026-12-03)
+
+- `23_강남여고_1학기_중간_고2_수학I_유사-q19-solution`: 직전 plan SHA-256 `e454c93aa2e59dc52c9ae9d0f720aca6c4bb9b43d98e9db4d072cf62d0f9e8c8`의 공식 재렌더가 `LAYOUT_INVENTORY_INCOMPLETE:tick-x-10-label`로 실패했다. x 표시 창을 `[-0.5,12.5]`로 좁히고 효과가 없던 라벨 힌트를 제거했다. 눈금 6·8·10·12와 세 점·두 곡선은 보존했다. 변경 plan 원본 SHA-256 `a4c238067690c9658c619fdfa265c3d2ebd45c97f2118612b62c0b927bd128e9`.
+- 현행 엔진 `5b9d259f3dbb54182b1e1dfefa7480b23b7add49`의 공식 plan-lint shallow / full 각각 1/1 OK, FAIL 0, SKIP 0. 재렌더·실물·학생 화면 검수는 **NOT_RUN**, 이 후보는 통과나 게시 판정이 아니다.
