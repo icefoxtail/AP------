@@ -225,7 +225,8 @@
         "label": "26",
         "style": "ARC",
         "ring": 1,
-        "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelPlacement": "LEADER"
       },
       {
         "id": "aIBO",
@@ -235,11 +236,10 @@
           "I"
         ],
         "value": 6,
-        "label": "6",
         "style": "ARC",
         "ring": 2,
-        "labelPlacement": "LEADER",
-        "factRole": "CONCLUSION"
+        "factRole": "CONCLUSION",
+        "noLabel": true
       },
       {
         "id": "aIBC",
@@ -276,8 +276,8 @@
     "width": 720,
     "height": 540
   },
-  "caption": "∠C=52°인 이등변삼각형에서 외심 O와 내심 I를 연결하면 ∠OBC=26°, ∠IBC=32°, ∠IBO=6°이다.",
-  "accessibilityDescription": "AC와 BC의 길이가 같은 삼각형 ABC에서 C의 각은 52도이며 I는 내심, O는 외심이다. B에서 O와 I로 그은 반직선 사이의 좁은 각은 6도이고, BC와 두 반직선 사이 각은 각각 26도와 32도이다.",
+  "caption": "∠IBO=6°를 각도 라벨 대신 호로 보이고, 각의 이등분과 중심각 관계를 설명한다.",
+  "accessibilityDescription": "내심과 외심의 반직선 사이 ∠IBO는 6°다. 그림에는 해당 호를 표시하고, 중심각 ∠AOB=104°와 나머지 각은 라벨로 구분한다.",
   "sourceConditions": [
     {
       "id": "equalSides",

@@ -1049,7 +1049,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "첫 패널은 마름모의 대각선 직교와 54°, 36°를 보이고 둘째 패널은 정사각형의 두 대각선과 14의 반인 7을 보인다.",
+    "solutionImageCaption": "마름모에서 x=36, 정사각형에서 y=7이므로 x+y=43이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
