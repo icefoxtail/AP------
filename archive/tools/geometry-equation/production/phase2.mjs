@@ -739,7 +739,7 @@ function specForFamily(plan,model,id){
     b.id='sin';b.branch='REF_SIN';b.curveStyle='DASHED';
     tan.objects.push(b,
       {id:'trig-shared-intersection',kind:'POINT',at:[Math.PI/3,Math.sqrt(3)],name:null},
-      {id:'trig-shared-intersection-coordinates',kind:'COORDINATE_LABEL',target:'trig-shared-intersection',exact:['pi/3','sqrt(3)']},
+      {id:'trig-shared-intersection-coordinates',kind:'COORDINATE_LABEL',target:'trig-shared-intersection',exact:['pi/3','sqrt(3)'],ringLeader:true},
       {id:'tan-label',kind:'EQUATION_LABEL',text:'y=tan(x)',at:[1.2,Math.tan(1.2)],math:true,priority:0,nearCurve:'tan',nearAtFirst:true,nearPoint:[1.2,Math.tan(1.2)]},
       {id:'sin-label',kind:'EQUATION_LABEL',text:'y=2*sin(x)',at:[2*Math.PI/3,Math.sqrt(3)],math:true,priority:0,nearCurve:'sin',nearAtFirst:true,nearPoint:[2*Math.PI/3,Math.sqrt(3)]});
     return tan;
