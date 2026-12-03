@@ -28,6 +28,9 @@
     pick: null, // { classId, students:Set, exams:Set, mode, showMore, title, titleEdited, previewId, previewOpen, busy, error }
   };
   const Core = () => window.ClinicIssueCore;
+  const assessmentSources = (sessions = []) => window.AssessmentPackCore?.loadAssignedSourceRows(
+    sessions.map(Core().getSessionArchiveFile), window, new URL("./", location.href).href
+  ) || [];
 
   const remember = (key, value) => { try { if (value) localStorage.setItem(key, value); } catch { /* 저장이 막힌 환경 */ } };
   const recall = (key) => { try { return localStorage.getItem(key) || ""; } catch { return ""; } };
@@ -268,6 +271,7 @@
     try {
       const res = await request(`/exam-sessions/by-class?class=${encodeURIComponent(classId)}`);
       entry.db = Model.buildIssueDb({ classId, classes: S.classes, byClass: res });
+      entry.db.clinic_assessment_sources = await assessmentSources(entry.db.exam_sessions);
       entry.state = "ready";
     } catch (error) {
       entry.state = "error";
@@ -293,7 +297,10 @@
       try {
         const res = await request(Model.gradeRoute(classId, cls.grade, range), "GET", { timeoutMs: 60000 });
         if (S.gradeData.get(classId) !== entry) return;
-        S.gradeData.set(classId, { ...Model.buildGradeData(res, range), more: Boolean(more), kind: "" });
+        const gradeData = Model.buildGradeData(res, range);
+        const sources = await assessmentSources(gradeData.sessions);
+        if (S.gradeData.get(classId) !== entry) return;
+        S.gradeData.set(classId, { ...gradeData, assessmentSources: sources, more: Boolean(more), kind: "" });
       } catch (error) {
         if (S.gradeData.get(classId) !== entry) return;
         Object.assign(entry, { status: "error", kind: error?.badResponse ? "failed" : Model.errorKind(error) });
@@ -314,7 +321,8 @@
   function issueCtx(entry) {
     if (pick().mode !== "grade") return { db: entry.db, now: () => new Date() };
     const g = gradeEntry() || { status: "loading" };
-    return { db: Model.withGradeClasses(entry.db, g, S.classId), gradeData: new Map([[S.classId, g]]), now: () => new Date() };
+    return { db: Model.withGradeClasses(entry.db, g, S.classId), gradeData: new Map([[S.classId, g]]),
+      assessmentSources: g?.assessmentSources, now: () => new Date() };
   }
 
   let recommendationCatalogPromise = null;

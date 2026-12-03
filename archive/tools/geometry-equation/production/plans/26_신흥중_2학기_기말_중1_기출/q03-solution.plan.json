@@ -1,0 +1,50 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      17,
+      48,
+      56,
+      62,
+      73,
+      73,
+      75
+    ],
+    "xTitle": "자료의 값",
+    "axisBreak": {
+      "from": 17,
+      "to": 48
+    },
+    "marks": {
+      "medianLine": {
+        "value": "62"
+      },
+      "highlight": [
+        {
+          "value": 73,
+          "color": "BLUE"
+        }
+      ]
+    }
+  },
+  "caption": "중앙값 62와 두 번 나타나는 최빈값 73",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "일곱 자료를 오름차순으로 배열",
+      "mappedTo": "chart.values"
+    },
+    {
+      "id": "c2",
+      "condition": "중앙값 62와 최빈값 73을 표시",
+      "mappedTo": [
+        "chart.marks.medianLine",
+        "chart.marks.highlight"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "중앙값 위치와 최빈값의 반복을 한눈에 구별"
+  ]
+}

@@ -146,6 +146,47 @@ function inspect(page) {
 }
 const keyOf = entries => entries.map(({ student, questionNo, sourceNo, part, code }) => `${student}|${questionNo}|${sourceNo}|${part}|${code}`).sort();
 
+test('교사용 오답지는 기출과 출제 키가 일치하는 평가팩을 함께 복원한다', async t => {
+  const launched = await launch();
+  if (!launched.browser) {
+    assert.ok(process.env.ARCHIVE_ONE_ITEM_REQUIRE_BROWSER !== '1', 'Chrome required: ' + launched.reason);
+    t.skip('NOT_RUN: ' + launched.reason);
+    return;
+  }
+  const { browser } = launched;
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const { assignKey } = require('../archive/assessment/assessment-pack-core.js');
+  const packWindow = {};
+  vm.runInNewContext(read('archive/assessment/assessment-packs-2sem-final-mock.generated.js'), { window: packWindow });
+  const [first, second] = packWindow.APMATH_ASSESSMENT_PACKS_MOCK_2SEM_FINAL.packs
+    .filter(pack => pack.id.startsWith('MOCK_2026_2SEM_FINAL_M2_'));
+  assert.ok(first && second);
+  const item = (archiveFile, questionNo) => ({ archiveFile, questionNo, examTitle: '시험' });
+  const exact = item(`MIXED:${assignKey(first)}`, 2);
+  const secondFile = `MIXED:${assignKey(second)}`;
+  const payload = items => ({ mode: 'student', students: [{ studentName: '가상 학생', wrongItems: items }] });
+  try {
+    for (const mode of ['exam', 'sol', 'ans']) {
+      const result = await open(browser, origin, payload([item(FAULT, 1), exact, item(secondFile, 4)]), mode);
+      assert.equal(result.outcome.ok, true, mode);
+      assert.equal(await result.page.locator('#print-area .sol-load-warn').count(), 0, mode);
+      assert.equal((await inspect(result.page)).printDisabled, false, mode);
+      if (mode === 'exam') assert.equal((await inspect(result.page)).boxes, 3);
+      await result.context.close();
+    }
+    const badKey = secondFile.replace(/_[a-f0-9]{8}$/, '_00000000');
+    const invalid = await open(browser, origin, payload([exact, item(badKey, 4)]), 'exam');
+    assert.equal((await inspect(invalid.page)).status, 'partial');
+    assert.equal(await invalid.page.locator('#print-area .sol-load-warn').count(), 1);
+    assert.equal((await inspect(invalid.page)).printDisabled, true);
+    await invalid.context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
 test('오류 수식 하나가 있어도 오답 엔진이 시험지·해설지·복습지를 연다 (학생·원본 문항 식별, 인쇄 준비까지)', async t => {
   const launched = await launch();
   if (!launched.browser) {

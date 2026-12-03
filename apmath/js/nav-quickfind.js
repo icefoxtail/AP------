@@ -35,7 +35,7 @@ const APMS_QF_FEATURES = Object.freeze([
     { id: 'vault',      label: '시험지 보관함',    hint: '시험지 만들기·보관',     roles: ['teacher'],          markers: ['assessment-mvp.html'],     keywords: ['시험지', '시험지보관함', '보관함', '출제', '출력'] },
     { id: 'archive',    label: '아카이브',         hint: '기출 자료실',            roles: ['admin'],            markers: ['openDashboardArchiveWindow'], keywords: ['아카이브', '기출', '기출문제', '자료실'] },
     { id: 'playground', label: '도형·함수 실험실', hint: '도형 실험',              roles: ['admin', 'teacher'], markers: ['playground/index.html'],   keywords: ['도형', '함수', '실험실', '도형실험실', '그래프'] },
-    { id: 'report',     label: '리포트 센터',      hint: '학부모 리포트',          roles: ['teacher'],          markers: ['openReportCenterHome'],    keywords: ['리포트', '리포트센터', '보고서', '학부모리포트'] },
+    { id: 'report',     label: '출제 결과 상담',     hint: '시험별 학생 상담지', roles: ['admin', 'teacher'], markers: ['ArchiveCounselCenter.open'], keywords: ['출제결과', '시험상담', '리포트', '리포트센터', '기말 상담'] },
     { id: 'school',     label: '학교성적',         hint: '학교 시험 성적',         roles: ['teacher'],          markers: ['openSchoolExamLedger'],    keywords: ['학교성적', '내신', '학교시험', '성적표'] },
     { id: 'diagnostic', label: '진단평가',         hint: '진단평가 관리',          roles: ['admin'],            markers: ['openAdminDiagnosticPanel'], keywords: ['진단평가', '진단', '레벨테스트'] },
     { id: 'manage',     label: '관리',             hint: '운영 관리 메뉴',         roles: ['admin'],            markers: ['openAdminOperationMenu'],  keywords: ['관리', '운영', '운영관리', '설정'] },
@@ -313,7 +313,11 @@ const APMS_QF_RUNNERS = {
         : '../archive/assessment/assessment-mvp.html', '_blank', 'noopener'),
     archive: () => apmsQfCall('openDashboardArchiveWindow', [], '아카이브'),
     playground: () => window.open('./playground/index.html', '_blank', 'noopener'),
-    report: () => apmsQfCall('openReportCenterHome', [], '리포트 센터'),
+    report: () => {
+        if (window.ArchiveCounselCenter) return window.ArchiveCounselCenter.open();
+        if (typeof toast === 'function') toast('출제 결과 상담을 불러오지 못했습니다.', 'warn');
+        return null;
+    },
     school: () => (typeof openSchoolExamLedger === 'function'
         ? openSchoolExamLedger()
         : apmsQfCall('openCumulativeOpsModal', ['school'], '학교성적')),

@@ -1,0 +1,46 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          3,
+          7,
+          null,
+          null,
+          4
+        ]
+      }
+    ],
+    "xTitle": "교통비(만원)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "total": 35
+  },
+  "caption": "두 계급이 가려진 원본 도수분포다각형의 재조판",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "알려진 도수 3,7,4와 가려진 두 계급",
+      "mappedTo": "chart.series[0].frequencies"
+    },
+    {
+      "id": "c2",
+      "condition": "학생 35명",
+      "mappedTo": "chart.total"
+    }
+  ],
+  "newVisualInformation": [
+    "미지 도수는 복원하지 않고 빈 구간으로 유지"
+  ]
+}
