@@ -131,3 +131,14 @@
 - `21_향림중_2학기_중간_중3_수학-q3-solution` plan SHA-256 `1f5cbfffb9d4b5683f530cfec1e8c27f2c7bbfa4a67a9a90d8cee5da13a1158f`.
 
 - 순천고 q4 solution 기존 plan SHA-256 `7bccf4839caa75b8062844c2f4e6edb5b4161ebc8fc6f40dca9c69d5058e2ab8`는 현 927d shallow/full PASS. 이전 엔진의 x=±1 눈금 레이아웃 실패가 현재 tick leader에서 해소되는지 기존 plan 그대로 재렌더 대기. 눈금 삭제 안 함.
+
+## 39행 범위 및 판정 정산 (2026-12-04)
+
+최신 원 보고 `peer-e-b025-rerender-final-20261203.md`: source pin `f9eea9817291d94ca1b94c0b359cea820380e0ad`, repair pin `d02f250777994b0264984ee398032ad914662de1`, 4건 운영 merge `e6b0b87eba888e7e764561e261f9a67afe4761e6`. 현 문항·엔진 기준 `927d8b0f558bebac2319dc4e1f94c49fea8d56b6`. sourcePath·문항 ordinal·problem/solution 역할로 39행 모두 고유하며, 아래 범주는 서로 겹치지 않는다.
+
+- 최신 렌더 실패 25 중 24: 새 plan 수리 23, 기존 plan 유지·927d 재렌더 대기 1(순천고 q4). 24건 모두 927d shallow/full lint PASS이며 실제 compose·학생 화면·운영 병합은 아직 확인 전이다.
+- 현재 HOLD 6: 실패 중 팔마중 중2 q24 solution phone `TARGET_HORIZONTAL_OVERFLOW` 1건(영상 상자 outsideScreenPx=0과 판정 불일치 확인 필요); 별도 기존 그림/근거 HOLD 5건은 신흥중 q9 solution 문제 이미지 확인, 제일고 q20 problem·solution 초월 교점 소유, 향림중 q3·q14 problem 기존 이미지/슬롯 확인이다. 제일고 2건은 엔진 지원 인계.
+- 기존 그림 유지 3: 매산고 q20 solution-k11 및 신흥중 기출 q19·q20 problem. 원 보고에서 기존 그림 교체 필요성이 확인되지 않은 상태다.
+- 이전 main 반영 4, EXEMPT 2. 위 24+6+3+4+2=39이며 보류 6에는 overflow가 이미 포함되어 있다. CI/학생 배포는 별도 확인.
+
+이 정산은 pinned 원 보고의 상태와 현재까지의 plan/lint를 기록한다. 이후 실제 재렌더 또는 이미지/엔진 증거가 나오면 해당 행만 다시 판정한다.
