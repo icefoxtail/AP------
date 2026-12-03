@@ -392,30 +392,6 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "aACD",
-        "refs": [
-          "A",
-          "C",
-          "D"
-        ],
-        "value": 50,
-        "label": "50",
-        "style": "ARC",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "aACE",
-        "refs": [
-          "A",
-          "C",
-          "E"
-        ],
-        "value": 100,
-        "label": "100",
-        "style": "ARC",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "aBDC",
         "refs": [
           "B",
@@ -438,6 +414,45 @@
         "label": "40",
         "style": "ARC",
         "factRole": "CONCLUSION"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "angleC",
+        "kind": "ANGLE",
+        "vertex": "C",
+        "rays": [
+          "A",
+          "D",
+          "E"
+        ],
+        "at": "RIGHT",
+        "angles": [
+          {
+            "id": "aACD",
+            "refs": [
+              "A",
+              "C",
+              "D"
+            ],
+            "value": 50,
+            "label": "50",
+            "style": "ARC",
+            "factRole": "GIVEN"
+          },
+          {
+            "id": "aACE",
+            "refs": [
+              "A",
+              "C",
+              "E"
+            ],
+            "value": 100,
+            "label": "100",
+            "style": "ARC",
+            "factRole": "GIVEN"
+          }
+        ]
       }
     ]
   },
@@ -464,8 +479,7 @@
       "mappedTo": [
         "planeMarks.angles[1]",
         "planeMarks.angles[2]",
-        "planeMarks.angles[3]",
-        "planeMarks.angles[4]"
+        "planeMarks.callouts[0]"
       ]
     },
     {
@@ -473,8 +487,8 @@
       "condition": "내각합으로 BDC는 80도, BEC는 40도이다.",
       "sourceQuote": "$\\angle BDC$와 $\\angle BEC$의 크기를 구하",
       "mappedTo": [
-        "planeMarks.angles[5]",
-        "planeMarks.angles[6]"
+        "planeMarks.angles[3]",
+        "planeMarks.angles[4]"
       ]
     }
   ],

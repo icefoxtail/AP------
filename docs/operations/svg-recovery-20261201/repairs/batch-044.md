@@ -113,3 +113,6 @@
 - 신흥중 q7 해설: 교차·클리핑 실패에 AC·CE 13cm 치수를 각각 별도 선분 callout으로 옮기고 캔버스를 확장했다. 원래 선분·합동·직각 표식은 유지한다. 원본 SHA-256 `9cc6b2bd4af8f31a4cbc9507fd6635dac733ee0b680d3009b9fb27af81a9d24d`.
 - 연향중 q10 해설: 영역 값 target-label 배치 실패에 720×600 캔버스로 넓혔다. 영역과 값은 보존한다. 원본 SHA-256 `91da813b3fc1eb1cf3e7f49fd31592e4cf812e10c185523b63e202597c1bdc70`.
 - 위 2건 5b9d259f 공식 lint shallow/full 각 2/2 OK, FAIL/SKIP 0. 재렌더·학생 화면 확인 NOT_RUN.
+- 향림중 q23 해설: aACD 각 라벨 배치 실패에 C에서 50°·100°를 같은 반직선 관계의 별도 각 callout으로 옮겼다. SHA-256 `83d858d665a158087c022c7b2a1a8018b3def0dded57137a1245e65b621bdd7f`.
+- 신흥중 q9 해설: 네 치수 라벨 미배치에 BC=12, DE=8, IH=3을 해당 점을 보존한 선분 callout으로 옮기고 AB·AC는 원 그림에 유지했다. SHA-256 `9e6b49a2774652c407ae48c92c5f7e4d7f0de3fddf8e3f19187b3e4e7f700af4`.
+- 위 2건과 batch45 q12는 5b9d259f 공식 lint shallow/full 각 3/3 OK, FAIL/SKIP 0. 재렌더·화면 확인 NOT_RUN.
