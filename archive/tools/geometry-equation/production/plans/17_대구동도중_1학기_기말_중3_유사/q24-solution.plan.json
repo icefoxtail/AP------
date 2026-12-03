@@ -231,17 +231,6 @@
         "value": "12"
       },
       {
-        "id": "dBE",
-        "from": "B",
-        "to": "E",
-        "label": "2",
-        "unit": "cm",
-        "style": "CURVE",
-        "side": "ABOVE",
-        "value": "2",
-        "offset": "AUTO"
-      },
-      {
         "id": "dBQ",
         "from": "B",
         "to": "Q",
@@ -276,6 +265,29 @@
             "factRole": "DERIVED_INTERMEDIATE"
           }
         ]
+      },
+      {
+        "id": "kBE",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "E",
+          "Q"
+        ],
+        "at": "BELOW",
+        "dimensions": [
+          {
+            "id": "dBE",
+            "from": "B",
+            "to": "E",
+            "label": "2",
+            "unit": "cm",
+            "style": "CURVE",
+            "side": "BELOW",
+            "value": "2",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
@@ -307,7 +319,10 @@
     {
       "id": "lengths",
       "condition": "AB=6, AD=12, BE=2 주어진 길이",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": [
+        "planeMarks.dimensions",
+        "planeMarks.callouts[1].dimensions[0]"
+      ]
     },
     {
       "id": "paths",

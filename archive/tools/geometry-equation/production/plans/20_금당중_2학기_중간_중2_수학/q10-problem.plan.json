@@ -303,14 +303,28 @@
         "factRole": "GIVEN"
       }
     ],
-    "dimensions": [
+    "dimensions": [],
+    "callouts": [
       {
-        "id": "d1",
-        "from": "I",
-        "to": "D",
-        "label": "4",
-        "side": "LEFT",
-        "unit": "cm"
+        "id": "kID",
+        "kind": "SEGMENT",
+        "path": [
+          "I",
+          "D"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "d1",
+            "from": "I",
+            "to": "D",
+            "label": "4",
+            "side": "BELOW",
+            "unit": "cm",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
@@ -357,14 +371,5 @@
       "condition": "그림의 위치·길이는 원문에서 수치가 확정된 경우 외에는 조건을 만족하는 대표 배치이며, 해설의 최종 관계는 문제 그림에 미노출한다.",
       "mappedTo": "mathPlan.nodes and planeMarks"
     }
-  ],
-  "labelHints": {
-    "I-name": {
-      "prefer": "above-left",
-      "nudge": [
-        -8,
-        -8
-      ]
-    }
-  }
+  ]
 }
