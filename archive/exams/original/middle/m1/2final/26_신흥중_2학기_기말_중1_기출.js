@@ -1,7 +1,7 @@
 // 2026 순천신흥중학교 제1학년 2학기 2차시험 / 2026-12-03
 // 발문·보기 단계: 사용자 제공 작성본을 정본으로 변환. Q17 겉넓이 → 옆넓이 교정.
 // Q16 ② 인쇄 숫자는 필기 중첩으로 판독 미확정: 사용자 작성값 유지, 후속 확인 필요.
-// 정답·작은 칠판·메타는 후속 단계. 운영병합 전 공식 검사 필요.
+// 정답·작은 칠판 작성 완료. Q16 현행 보기 기준 ②; 원출제 의도 ④ 추정, 보기 판독/경계 조건 별도 확인 필요. 메타·공식 검사 후속.
 window.examTitle = "26_신흥중_2학기_기말_중1_기출";
 window.questionBank = [
   {
@@ -17,8 +17,8 @@ window.questionBank = [
       "원기둥",
       "정팔면체"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "⑤",
+    "solution": "다면체는 다각형인 면으로만 둘러싸인 입체도형이에요.\n① 원뿔, ② 원뿔대, ③ 구, ④ 원기둥은 모두 곡면을 포함해요.\n⑤ 정팔면체는 합동인 정삼각형 $8$개로만 둘러싸여 있어요.\n따라서 정답은 ⑤예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": []
@@ -36,8 +36,8 @@ window.questionBank = [
       "칠면체",
       "팔면체"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "④",
+    "solution": "직육면체의 한 꼭짓점을 비스듬히 잘라 낸 모양이에요.\n원래의 면 $6$개는 모두 남아 있어요.\n잘라 낸 곳에 삼각형인 면 $1$개가 새로 생겨요.\n면의 개수는 $6+1=7$개이므로 칠면체예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -56,8 +56,8 @@ window.questionBank = [
       "$15$",
       "$17$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "②",
+    "solution": "자료를 작은 값부터 나열해요.\n$17,48,56,62,73,73,75$\n자료가 $7$개이므로 가운데인 네 번째 값이 중앙값이에요.\n$a=62$\n두 번 나타나는 $73$이 최빈값이므로 $b=73$이에요.\n따라서 $b-a=73-62=11$이에요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": []
@@ -75,8 +75,8 @@ window.questionBank = [
       "$9\\pi\\text{ cm}$",
       "$10\\pi\\text{ cm}$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "③",
+    "solution": "부채꼴의 반지름은 $12\\,\\mathrm{cm}$예요.\n호의 길이를 $l\\,\\mathrm{cm}$라 하면 넓이는 $\\dfrac12\\times12\\times l$이에요.\n$\\dfrac12\\times12\\times l=48\\pi$\n$6l=48\\pi$\n따라서 $l=8\\pi$이므로 호의 길이는 $8\\pi\\,\\mathrm{cm}$예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -95,8 +95,8 @@ window.questionBank = [
       "$17$",
       "$18$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "④",
+    "solution": "$14$가 이미 세 번 나오므로 최빈값은 $14$예요.\n평균도 $14$여야 해요.\n$\\dfrac{10+14+9+14+20+14+A}{7}=14$\n$\\dfrac{81+A}{7}=14$\n$81+A=98$\n따라서 $A=17$이에요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": []
@@ -114,8 +114,8 @@ window.questionBank = [
       "각뿔의 면의 개수와 꼭짓점의 개수는 같다.",
       "각뿔대의 두 밑면은 서로 평행하고 합동이다."
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "⑤",
+    "solution": "① 팔각기둥의 면은 $8+2=10$개예요.\n② 각뿔대의 옆면은 사다리꼴이에요.\n③ 칠각뿔의 모서리는 $7\\times2=14$개예요.\n④ $n$각뿔의 면과 꼭짓점은 각각 $n+1$개예요.\n⑤ 각뿔대의 두 밑면은 서로 평행하지만 합동은 아니에요.\n따라서 옳지 않은 것은 ⑤예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": []
@@ -133,8 +133,8 @@ window.questionBank = [
       "$20$",
       "$22$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "③",
+    "solution": "한 꼭짓점에 정삼각형인 면이 네 개 모이는 정다면체는 정팔면체예요.\n정팔면체의 모서리는 $12$개이므로 $a=12$예요.\n꼭짓점은 $6$개이므로 $b=6$이에요.\n따라서 $a+b=12+6=18$이에요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": []
@@ -152,8 +152,8 @@ window.questionBank = [
       "원뿔을 회전축을 포함한 평면으로 자를 때 생기는 단면은 이등변삼각형이다.",
       "회전체를 회전축을 포함하는 평면으로 자를 때 생기는 단면은 회전축에 대하여 선대칭도형이다."
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "①, ③",
+    "solution": "① 구의 중심에서 자르는 평면이 멀어지면 단면인 원의 크기가 작아져요. 항상 합동은 아니에요.\n② 교과서에서 다루는 회전체를 회전축에 수직으로 자른 단면은 원이에요.\n③ 원뿔처럼 자르는 위치에 따라 단면의 크기가 달라지는 회전체가 있어요.\n④ 원뿔을 회전축을 포함하는 평면으로 자르면 이등변삼각형이 생겨요.\n⑤ 회전축을 포함하는 단면은 그 회전축에 대해 선대칭이에요.\n따라서 옳지 않은 것은 ①, ③이에요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": []
@@ -171,8 +171,8 @@ window.questionBank = [
       "$364\\text{ cm}^2$",
       "$368\\text{ cm}^2$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "①",
+    "solution": "밑면은 윗변 $6\\,\\mathrm{cm}$, 아랫변 $12\\,\\mathrm{cm}$, 높이 $4\\,\\mathrm{cm}$인 사다리꼴이에요.\n밑면의 넓이는 $\\dfrac{(12+6)\\times4}{2}=36\\,\\mathrm{cm}^2$예요.\n두 밑면의 넓이 합은 $36\\times2=72\\,\\mathrm{cm}^2$예요.\n밑면의 둘레는 $12+5+6+5=28\\,\\mathrm{cm}$예요.\n각기둥의 높이는 $10\\,\\mathrm{cm}$이므로 옆넓이는 $28\\times10=280\\,\\mathrm{cm}^2$예요.\n따라서 겉넓이는 $72+280=352\\,\\mathrm{cm}^2$예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -191,8 +191,8 @@ window.questionBank = [
       "$204\\pi\\text{ m}^3$",
       "$212\\pi\\text{ m}^3$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "②",
+    "solution": "우주선은 원뿔대와 원기둥으로 이루어져 있어요.\n큰 원뿔의 부피는 $\\dfrac13\\pi\\times4^2\\times6=32\\pi\\,\\mathrm{m}^3$예요.\n작은 원뿔의 부피는 $\\dfrac13\\pi\\times2^2\\times3=4\\pi\\,\\mathrm{m}^3$예요.\n원뿔대의 부피는 $32\\pi-4\\pi=28\\pi\\,\\mathrm{m}^3$예요.\n원기둥의 부피는 $\\pi\\times4^2\\times10=160\\pi\\,\\mathrm{m}^3$예요.\n따라서 전체 부피는 $28\\pi+160\\pi=188\\pi\\,\\mathrm{m}^3$예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -211,8 +211,8 @@ window.questionBank = [
       "$180\\text{ cm}^3$",
       "$216\\text{ cm}^3$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "①",
+    "solution": "접으면 세 점 $B,C,D$가 한 꼭짓점에서 만나 삼각뿔이 돼요.\n밑면을 삼각형 $ECF$로 잡아요.\n$E,F$는 중점이므로 $EC=FC=6\\,\\mathrm{cm}$예요.\n밑넓이는 $\\dfrac12\\times6\\times6=18\\,\\mathrm{cm}^2$예요.\n접은 뒤 $AB$와 $AD$는 같은 모서리가 돼요.\n이 모서리는 밑면에서 서로 만나는 두 변 $CE,CF$에 각각 수직이에요.\n따라서 삼각뿔의 높이는 $12\\,\\mathrm{cm}$예요.\n부피는 $\\dfrac13\\times18\\times12=72\\,\\mathrm{cm}^3$예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -231,8 +231,8 @@ window.questionBank = [
       "$27$개",
       "$33$개"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "④",
+    "solution": "쇠공을 녹여도 전체 부피는 같아요.\n큰 구의 부피는 $\\dfrac43\\pi\\times9^3=972\\pi\\,\\mathrm{cm}^3$예요.\n작은 구 한 개의 부피는 $\\dfrac43\\pi\\times3^3=36\\pi\\,\\mathrm{cm}^3$예요.\n따라서 만들 수 있는 개수는 $\\dfrac{972\\pi}{36\\pi}=27$개예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": []
@@ -250,8 +250,8 @@ window.questionBank = [
       "이모티콘 사용 건수가 $40$건 이상인 학생 수는 전체의 $25\\%$이다.",
       "이모티콘을 $4$번째로 많이 사용한 학생의 사용 건수는 $43$건이다."
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "②",
+    "solution": "① 잎의 총개수는 $4+6+5+3+2=20$개예요.\n② 작은 값부터 열 번째는 $28$, 열한 번째는 $32$예요.\n중앙값은 $\\dfrac{28+32}{2}=30$건이에요.\n③ $30$건 미만은 $4+6=10$명이에요.\n④ $40$건 이상은 $3+2=5$명이므로 $\\dfrac5{20}\\times100=25\\%$예요.\n⑤ 큰 값부터 $57,53,45,43$이므로 네 번째는 $43$건이에요.\n따라서 옳지 않은 것은 ②예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -270,8 +270,8 @@ window.questionBank = [
       "$13$",
       "$14$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "③",
+    "solution": "전체 학생은 $40$명이에요.\n$16$시간 이상인 학생은 $40\\times\\dfrac{30}{100}=12$명이에요.\n따라서 $B+4=12$예요.\n도수의 합이 $40$이므로 $3+A+13+12=40$이에요.\n$28+A=40$\n따라서 $A=12$예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -290,8 +290,8 @@ window.questionBank = [
       "$9$명",
       "$10$명"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "②",
+    "solution": "$3$만 원 이상 $4$만 원 미만인 학생은 $35\\times\\dfrac{40}{100}=14$명이에요.\n그래프에서 $1$만 원 이상 $2$만 원 미만은 $3$명이에요.\n$2$만 원 이상 $3$만 원 미만은 $7$명이에요.\n$5$만 원 이상 $6$만 원 미만은 $4$명이에요.\n구하는 도수를 $x$명이라 하면 $3+7+14+x+4=35$예요.\n$28+x=35$\n따라서 $x=7$명이에요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -310,8 +310,8 @@ window.questionBank = [
       "책을 $4$권 이상 $8$권 이하 읽은 학생은 전체의 $60\\%$이다.",
       "여름 방학 동안 읽은 책의 수가 $6$번째로 적은 학생이 속하는 계급은 $8$권 이상 $10$권 미만이다."
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "②",
+    "solution": "각 계급의 도수는 차례대로 $3,8,10,4,5$명이에요.\n① 전체는 $3+8+10+4+5=30$명이에요.\n② 도수가 $4$명 이하인 계급은 도수가 $3$명인 계급과 $4$명인 계급, 모두 두 개예요.\n③ 전체의 $20\\%$는 $6$명인데 $10$권 이상은 $5$명뿐이에요.\n④ $4$권 이상 $8$권 미만의 학생은 $8+10=18$명으로 $60\\%$예요. 그러나 $8$권 이하에는 $8$권을 읽은 학생도 포함돼요. 그 수는 히스토그램만으로 알 수 없어요.\n⑤ 여섯 번째로 적게 읽은 학생은 $4$권 이상 $6$권 미만 계급에 속해요.\n현재 보기의 문구대로 확실히 옳은 것은 ②예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -330,8 +330,8 @@ window.questionBank = [
       "$75^\\circ$",
       "$90^\\circ$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "⑤",
+    "solution": "원뿔의 밑면의 반지름은 $3\\,\\mathrm{cm}$예요.\n모선의 길이를 $l\\,\\mathrm{cm}$라 하면 옆넓이는 $\\pi\\times3\\times l$이에요.\n$3\\pi l=36\\pi$\n$l=12$\n전개도의 부채꼴의 반지름은 $12\\,\\mathrm{cm}$이고 호의 길이는 밑면의 둘레와 같아요.\n중심각을 $x^\\circ$라 하면 $\\dfrac{x}{360}=\\dfrac{3}{12}=\\dfrac14$이에요.\n따라서 $x=90$이므로 중심각은 $90^\\circ$예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -350,8 +350,8 @@ window.questionBank = [
       "$33$",
       "$34$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "③",
+    "solution": "정이십면체의 꼭짓점은 $12$개, 면은 $20$개예요.\n각 꼭짓점에는 정삼각형 다섯 개가 모여요.\n꼭짓점을 자르면 그 자리마다 정오각형이 하나씩 생겨요.\n따라서 $a=12$예요.\n원래의 정삼각형 면은 세 꼭짓점이 잘려 정육각형이 돼요.\n따라서 $b=20$이에요.\n$a+b=12+20=32$예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -370,8 +370,8 @@ window.questionBank = [
       "$48\\pi$",
       "$52\\pi$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "①",
+    "solution": "큰 원뿔의 반지름, 모선, 높이는 각각 $9,15,12\\,\\mathrm{cm}$예요.\n작은 원뿔의 반지름, 모선, 높이는 각각 $6,10,8\\,\\mathrm{cm}$예요.\n원뿔대의 윗면과 아랫면의 넓이 합은 $\\pi\\times6^2+\\pi\\times9^2=117\\pi$예요.\n옆넓이는 $\\pi\\times9\\times15-\\pi\\times6\\times10=75\\pi$예요.\n따라서 $a=117\\pi+75\\pi=192\\pi$예요.\n큰 원뿔의 부피는 $\\dfrac13\\pi\\times9^2\\times12=324\\pi$예요.\n작은 원뿔의 부피는 $\\dfrac13\\pi\\times6^2\\times8=96\\pi$예요.\n따라서 $b=324\\pi-96\\pi=228\\pi$예요.\n구하는 값은 $b-a=228\\pi-192\\pi=36\\pi$예요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -390,8 +390,8 @@ window.questionBank = [
       "$120$명",
       "$100$명"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "②",
+    "solution": "누리집 B에서 $20$세 이상 $30$세 미만의 상대도수는 $0.4$예요.\n누리집 B의 전체 가입자는 $240\\div0.4=600$명이에요.\n누리집 A의 전체 가입자는 $600\\times\\dfrac43=800$명이에요.\n$40$세 이상 $50$세 미만의 상대도수는 A가 $0.35$, B가 $0.2$예요.\nA의 해당 가입자는 $800\\times0.35=280$명이에요.\nB의 해당 가입자는 $600\\times0.2=120$명이에요.\n따라서 차이는 $280-120=160$명이에요.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -404,8 +404,8 @@ window.questionBank = [
     "questionType": "서술형",
     "content": "다음은 어느 중학교 학생 $140$명의 수학 수행평가 점수를 조사하여 나타낸 도수분포다각형의 일부인데 세로축이 지워져서 보이지 않는다. 도수가 가장 큰 계급의 도수를 구하고, 그 과정을 서술하시오. [4점]",
     "choices": [],
-    "answer": "",
-    "solution": "",
+    "answer": "$40$명",
+    "solution": "세로축 한 눈금의 크기를 $k$명이라 하자.\n그래프에서 각 계급의 도수는 차례대로 $3k,5k,10k,7k,6k,4k$이다.\n전체 학생 수는 $140$명이므로 $(3+5+10+7+6+4)k=140$이다.\n$35k=140$\n$k=4$\n도수가 가장 큰 계급은 $70$점 이상 $75$점 미만이다.\n그 도수는 $10k=10\\times4=40$명이다.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -418,8 +418,8 @@ window.questionBank = [
     "questionType": "서술형",
     "content": "다음 그림은 어떤 회전체를 회전축에 수직인 평면으로 자른 단면과 회전축을 포함하는 평면으로 자른 단면을 각각 그린 것이다. 이 회전체의 겉넓이를 구하고, 그 과정을 서술하시오. [5점]",
     "choices": [],
-    "answer": "",
-    "solution": "",
+    "answer": "$112\\pi\\,\\mathrm{cm}^2$",
+    "solution": "회전축에 수직인 단면은 반지름 $4\\,\\mathrm{cm}$인 원이다.\n회전축을 포함하는 단면은 가로 $8\\,\\mathrm{cm}$, 세로 $10\\,\\mathrm{cm}$인 직사각형이다.\n따라서 회전체는 반지름 $4\\,\\mathrm{cm}$, 높이 $10\\,\\mathrm{cm}$인 원기둥이다.\n두 밑면의 넓이 합은 $2\\times\\pi\\times4^2=32\\pi\\,\\mathrm{cm}^2$이다.\n옆넓이는 $2\\pi\\times4\\times10=80\\pi\\,\\mathrm{cm}^2$이다.\n따라서 겉넓이는 $32\\pi+80\\pi=112\\pi\\,\\mathrm{cm}^2$이다.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -432,8 +432,8 @@ window.questionBank = [
     "questionType": "서술형",
     "content": "다음 그림과 같은 평면도형을 직선 $l$을 회전축으로 하여 $1$회전 시킬 때 생기는 회전체의 겉넓이와 부피를 구하고, 그 과정을 서술하시오. [6점]",
     "choices": [],
-    "answer": "",
-    "solution": "",
+    "answer": "겉넓이 $208\\pi\\,\\mathrm{cm}^2$, 부피 $384\\pi\\,\\mathrm{cm}^3$",
+    "solution": "회전시키면 위쪽에 반지름 $4\\,\\mathrm{cm}$인 반구, 아래쪽에 반지름 $8\\,\\mathrm{cm}$인 반구가 생긴다.\n작은 반구의 곡면 넓이는 $\\dfrac12\\times4\\pi\\times4^2=32\\pi$이다.\n큰 반구의 곡면 넓이는 $\\dfrac12\\times4\\pi\\times8^2=128\\pi$이다.\n두 반구가 맞닿는 곳의 바깥쪽 평면 넓이는 $\\pi\\times8^2-\\pi\\times4^2=48\\pi$이다.\n따라서 겉넓이는 $32\\pi+128\\pi+48\\pi=208\\pi\\,\\mathrm{cm}^2$이다.\n작은 반구의 부피는 $\\dfrac23\\pi\\times4^3=\\dfrac{128}{3}\\pi$이다.\n큰 반구의 부피는 $\\dfrac23\\pi\\times8^3=\\dfrac{1024}{3}\\pi$이다.\n따라서 부피는 $\\dfrac{128+1024}{3}\\pi=384\\pi\\,\\mathrm{cm}^3$이다.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
@@ -446,8 +446,8 @@ window.questionBank = [
     "questionType": "서술형",
     "content": "다음 그래프는 어느 중학교 $1$학년 학생 $150$명과 $2$학년 학생 $200$명의 책가방 무게에 대한 상대도수의 분포를 나타낸 것이다. 다음 물음에 답하시오. [6점]\n(1) 두 학년 중 책가방의 무게가 $2\\text{ kg}$ 이상 $3\\text{ kg}$ 미만인 학생은 어느 학년이 더 많은지 말하고, 그 이유를 서술하시오. [3점]\n(2) 두 학년 중 학생들의 책가방이 상대적으로 더 무거운 학년은 어느 학년인지 말하고, 그 이유를 서술하시오. [3점]",
     "choices": [],
-    "answer": "",
-    "solution": "",
+    "answer": "(1) 2학년 (2) 2학년",
+    "solution": "(1) $2\\,\\mathrm{kg}$ 이상 $3\\,\\mathrm{kg}$ 미만 계급의 상대도수는 1학년이 $0.12$, 2학년이 $0.1$이다.\n1학년의 해당 학생은 $150\\times0.12=18$명이다.\n2학년의 해당 학생은 $200\\times0.1=20$명이다.\n$20>18$이므로 2학년이 더 많다.\n(2) 2학년의 상대도수 분포가 1학년보다 오른쪽으로 치우쳐 있다.\n즉, 무게가 큰 계급에 속하는 학생의 비율이 상대적으로 높다.\n따라서 2학년 학생들의 책가방이 상대적으로 더 무겁다.",
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
