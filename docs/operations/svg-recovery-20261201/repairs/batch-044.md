@@ -110,3 +110,6 @@
 - 금당고 q16 해설: `overlay-callout-cZ` 실패에 교육용 예시를 a=36/25, k=2로 다시 계산하고 창과 callout을 조정했다. 네 지수값과 비교는 유지한다. SHA-256 `e742598d6fa6a2420fd9151477ec82a06d5e47f90b0353c85d688b1b1fde6525`.
 - 매산중 q20 해설: `LABEL_NEAREST_CURVE_MISMATCH:curve-f-equation` 실패에 곡선 표시를 f,g로 단축하고 f(x)=5x+300, g(x)=8x와 각 사람의 대응을 캡션·대체 설명에 유지했다. SHA-256 `63943353fcfb5914f228fcc599ea43e5a272cf81283ddca6b45384b2ae5d0810`.
 - 위 3건 5b9d259f 공식 lint shallow/full 각 3/3 OK, FAIL/SKIP 0. 실제 재렌더·학생 화면 검수 NOT_RUN.
+- 신흥중 q7 해설: 교차·클리핑 실패에 AC·CE 13cm 치수를 각각 별도 선분 callout으로 옮기고 캔버스를 확장했다. 원래 선분·합동·직각 표식은 유지한다. 원본 SHA-256 `9cc6b2bd4af8f31a4cbc9507fd6635dac733ee0b680d3009b9fb27af81a9d24d`.
+- 연향중 q10 해설: 영역 값 target-label 배치 실패에 720×600 캔버스로 넓혔다. 영역과 값은 보존한다. 원본 SHA-256 `91da813b3fc1eb1cf3e7f49fd31592e4cf812e10c185523b63e202597c1bdc70`.
+- 위 2건 5b9d259f 공식 lint shallow/full 각 2/2 OK, FAIL/SKIP 0. 재렌더·학생 화면 확인 NOT_RUN.
