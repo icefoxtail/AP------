@@ -52,3 +52,22 @@
 | `21_풍덕중_1학기_기말_중3_유사-q20-problem` | `archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q20-problem.plan.json` | 원 hold가 `USER_DECISION_REQUIRED`로 지정되어 있어 결정 전에는 보류한다. plan 미수정, lint `NOT_RUN`. |
 
 - `21_연향중_1학기_기말_중3_유사-q18-problem`, `21_풍덕중_1학기_기말_중3_유사-q19-problem`, `21_금당중_1학기_기말_중3_유사-q9-problem`은 plan과 현행 JS 참조 복제본을 고쳤다. 렌더·학생 화면 확인은 수행하지 않았으므로 실제 가독성 확정은 렌더 담당이 한다.
+
+## Round2 최신 미해결 판정 (2026-12-03)
+
+- 최신 기준 `origin/main`: `2d44846a5b45f97146cb1b71645dc35493c16475`. #4296 이후 다시 fetch해도 geometry engine, 실제 `AUTHOR_GUIDE.md`, 공식 `plan-lint.cjs`, `docs/agents/visual-svg.md`, 아래 대상 시험 JS에는 추가 변경이 없었다. 실제 AUTHOR_GUIDE SHA-256은 `4097697b1e8b9b359d68a2109cc32a91d58e3da278a2eeeb0663fef46b336a17`.
+- 최신 main JS 원문과 발문·보기·정답·해설을 직접 대조했다. 관련 blob: 금당중 `12bb4dcab76bad53076a7a6462404a86be286370`, 신흥중 `a828e94889cde8be38a6a6bb99141019dd5ec6e3`, 팔마중 `5d908f6a7b2242cff54f0c67c64aa8569af40ba2`, 매산중 `a0d0358ab93785396d347d39e4338f8f32788b71`, 왕운중 `a362b40ecbe7f52513a95f4e782ebd6dc8c201b1`, 풍덕중 `bdf7cb8fdb41d811a4eb7013cc2f013935098125`, 연향중 `e285fe9f0f19f9866a5223dd911c935e9594c270`.
+- 최신 재렌더 판정의 미해결 8건(실패 3·보류 5)을 처리했다. main 반영 8건과 기존 그림 유지 판정은 건드리지 않았다. 수정 플랜 7개는 공식 main `plan-lint.cjs`의 shallow `7/7 OK` 및 full `7/7 OK` (각 `FAIL 0`, `SKIP 0`, 종료 코드 0). 엔진 기준은 최신 `origin/main` `2d44846a5b45f97146cb1b71645dc35493c16475`. 렌더는 요청 범위에서 제외해 `NOT_RUN`.
+
+| 문항·역할 | 원래 최신 실패·보류 사유 | 수정 내용 / 남은 조치 | shallow / full | 수정 plan 경로 · SHA-256 | 상태 |
+| --- | --- | --- | --- | --- | --- |
+| `21_금당중_1학기_기말_중3_유사 q11 solution` | `LAYOUT_INVENTORY_INCOMPLETE`, unresolved `O-name` | `labelHints`에서 O 이름을 위쪽 왼편으로 이동 | PASS / PASS | `archive/tools/geometry-equation/production/plans/21_금당중_1학기_기말_중3_유사/q11-solution.plan.json` · `05E18C17F11FBB56541F1E09B6CFDBD8E6F90B93AB14A38D4FE7D92CAEE9A178` | 재렌더 대기 |
+| `21_신흥중_1학기_기말_중3_유사 q13 solution` | `LAYOUT_INVENTORY_INCOMPLETE`, unresolved `C-coordinates`, `D-coordinates` | A·B 좌표 패널은 유지하고 C·D의 겹치는 그래프 좌표 글자는 빼는 대신 네 꼭짓점의 정확한 좌표를 해설 caption에 모두 보존; 점 이름·정사각형 변은 유지 | PASS / PASS | `archive/tools/geometry-equation/production/plans/21_신흥중_1학기_기말_중3_유사/q13-solution.plan.json` · `3A122D7C53F984BAE6793BD22AF2223B16A78599EC84B4FD9C0F84802398BD5D` | 재렌더 대기 |
+| `21_팔마중_1학기_기말_중3_유사 q23 solution` | `LAYOUT_INVENTORY_INCOMPLETE`, unresolved `baseH` | 7cm 밑면 변 라벨에 공식 `labelHints`와 지시선을 지정; 2cm 절단·11cm 세로·12×7cm 밑면은 그대로 유지 | PASS / PASS | `archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q23-solution.plan.json` · `39BA37406486585F5B819815DEADB2F67DFFB15AD4B9031491D1905391DE5F5B` | 재렌더 대기 |
+| `21_금당중_1학기_기말_중3_유사 q9 problem` | `LANG_OR_ALT_FAIL` (원 판정에 세부 오류 코드 없음) | 캡션·대체 설명을 달력의 위 날짜 `x−7`, 아래 날짜 `x`, 곱 260의 자연스러운 설명으로 정리; 답 20은 넣지 않음 | PASS / PASS | `archive/tools/geometry-equation/production/plans/21_금당중_1학기_기말_중3_유사/q09-problem.plan.json` · `540B60197780F4193F9DB78375FFAC28A793B9750A185E28E2FE6538FD747D7C` | 재렌더 대기 |
+| `21_매산중_1학기_기말_중3_유사 q9 solution` | `LANG_OR_ALT_FAIL` (원 판정에 세부 오류 코드 없음) | caption을 조건을 만족하는 도로 폭 4m로 간결하게 고치고 대체 설명은 그림의 16m·12m·x·96m² 표지만 묘사 | PASS / PASS | `archive/tools/geometry-equation/production/plans/21_매산중_1학기_기말_중3_유사/q09-solution.plan.json` · `86D2846B32634EE12CE28792FAD7B4C307C67C7ABEC8875BED3D229A66E26BB3` | 재렌더 대기 |
+| `21_왕운중_1학기_기말_중3_유사 q19 solution` | 200m 교점 A·B와 2–8초 구간이 그래프에서 좁게 보여 구간이 불명확; 원 판정은 해설 수식의 화면 줄바꿈 붕괴도 보고 | 창을 `t=0…12`, `y=0…260`으로 지정하고 2·8초, 120m 눈금을 표시해 구간을 펼침. 최신 main 해설 본문의 수식 화면 조판 교정/확인은 이 플랜 작업에 포함하지 않아 문항은 게시 보류 | PASS / PASS | `archive/tools/geometry-equation/production/plans/21_왕운중_1학기_기말_중3_유사/q19-solution.plan.json` · `09076FD77E9FC7CDFDC71088323FD088D8B20864AD0966E3FE281B14E3443A93` | 재렌더 대기; 본문 조판 후속 보류 |
+| `21_풍덕중_1학기_기말_중3_유사 q19 problem` | `HOLD`: 주어진 점 C(5,0)의 이름이 그래프에서 빠짐 | C 좌표 패널 계약은 유지하고 `C-name` 위치 힌트를 추가 | PASS / PASS | `archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q19-problem.plan.json` · `437309D0FC421AFF3DA53B18BAC93C021AE8E25088143CA87103F7D5F97D6535` | 재렌더 대기 |
+| `21_연향중_1학기_기말_중3_유사 q18 problem` | `HOLD`: 삼각형·포물선이 작고 B 이름도 빠짐. 최신 main 발문·선택지·정답에서 A는 정답 좌표 `(2,12)`임을 확인했는데 현행 plan도 문제 그림에 A를 정확히 `(2,12)`에 두어 답을 드러냄 | 계획은 수정하지 않음. 필요한 엔진 기능과 근거를 `engine-upgrade-candidates-20261203.md`에 등록. 현재 plan lint `NOT_RUN` | NOT_RUN / NOT_RUN | `archive/tools/geometry-equation/production/plans/21_연향중_1학기_기말_중3_유사/q18-problem.plan.json` · 기존본 유지, SHA 기록 생략 | 보류 · 엔진 후보 |
+
+- 플랜 상태는 7건 모두 `재렌더 대기`(shallow/full 통과)다. 문항 게시상 후속 보류 2건은 q18 problem의 엔진 기능 공백과 q19 solution의 해설 본문 화면 조판 확인이다. Chromium 재렌더 및 PNG 확인은 `NOT_RUN`.

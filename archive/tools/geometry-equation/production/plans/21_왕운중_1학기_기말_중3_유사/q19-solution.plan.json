@@ -2,6 +2,7 @@
   "capability": "piecewise-polynomial-spike-v1",
   "graphPlan": {
     "family": "piecewise-polynomial",
+    "viewport": [0, 12, 0, 260],
     "pieces": [
       {
         "coefficients": [
@@ -52,10 +53,8 @@
       }
     ],
     "axisTickValues": {
-      "x": [],
-      "y": [
-        "120"
-      ]
+      "x": ["2", "8"],
+      "y": ["120"]
     }
   },
   "caption": "해설: 높이 200m 이상인 구간은 t=2초에서 t=8초까지다.",
@@ -85,9 +84,5 @@
   ],
   "newVisualInformation": [
     "문턱선 200m와 두 교점을 실제 엔진 그리기 요소에 결속한다."
-  ],
-  "coordinatePanel": [
-    "A",
-    "B"
   ]
 }
