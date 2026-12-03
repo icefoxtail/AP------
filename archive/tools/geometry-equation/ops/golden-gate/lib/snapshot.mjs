@@ -213,13 +213,22 @@ export function describeSnapshot(dir, id, target) {
   const files = walkFiles(dir, {skip: rel => rel.startsWith('.tmp/') || rel.startsWith('.snapshot')});
   const classified = files.map(f => [f, classifyFile(f, {renderReachable: reachable, items})]);
   if (!keys) {
-    const common = classified.filter(([, c]) => c.effect === 'ALL' || c.effect === 'KINDS').map(([f]) => f + '\0' + sha256(fs.readFileSync(path.join(dir, f))));
+    // A committed snapshot is immutable during this description; one path may belong to
+    // many items and also appear in the asset list. Keep all key lines and ordering.
+    const digests = target?.type === 'commit' ? new Map() : null;
+    const fileDigest = f => {
+      if (digests?.has(f)) return digests.get(f);
+      const value = sha256(fs.readFileSync(path.join(dir, f)));
+      digests?.set(f, value);
+      return value;
+    };
+    const common = classified.filter(([, c]) => c.effect === 'ALL' || c.effect === 'KINDS').map(([f]) => f + '\0' + fileDigest(f));
     const itemFiles = {};
-    for (const [f, c] of classified) if (c.effect === 'ITEM') for (const it of c.items) (itemFiles[it] ??= []).push(f + '\0' + sha256(fs.readFileSync(path.join(dir, f))));
+    for (const [f, c] of classified) if (c.effect === 'ITEM') for (const it of c.items) (itemFiles[it] ??= []).push(f + '\0' + fileDigest(f));
     // every asset the exam needs counts for the keys of its items, whatever the extension or folder
     for (const it of items) for (const p of assets.bySource[it.sourcePath] ?? []) {
       if (!fs.existsSync(path.join(dir, p))) continue;
-      const line = p + String.fromCharCode(0) + sha256(fs.readFileSync(path.join(dir, p)));
+      const line = p + String.fromCharCode(0) + fileDigest(p);
       const list = (itemFiles[it.dir] ??= []);
       if (!list.includes(line)) list.push(line);
     }
