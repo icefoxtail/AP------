@@ -295,29 +295,19 @@
         "id": "bc4",
         "ownerSegment": "sBC",
         "text": "4"
+      },
+      {
+        "id": "ab12",
+        "ownerSegment": "sAB",
+        "text": "12"
+      },
+      {
+        "id": "dc13",
+        "ownerSegment": "sDC",
+        "text": "13"
       }
     ],
     "dimensions": [
-      {
-        "id": "ab12-full",
-        "from": "A",
-        "to": "B",
-        "label": "12",
-        "unit": "cm",
-        "side": "BELOW",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
-      },
-      {
-        "id": "dc13-full",
-        "from": "D",
-        "to": "C",
-        "label": "13",
-        "unit": "cm",
-        "side": "ABOVE",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
-      },
       {
         "id": "dh5-full",
         "from": "D",
@@ -367,6 +357,11 @@
         "displaySegments",
         "rightAngles"
       ]
+    },
+    {
+      "id": "dh-ch-lengths",
+      "condition": "DH=5 cm and CH=12 cm",
+      "mappedTo": "planeMarks.dimensions"
     }
   ],
   "newVisualInformation": [

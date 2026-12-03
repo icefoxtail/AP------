@@ -342,18 +342,11 @@
         "ownerSegment": "sED",
         "text": "2",
         "labelAt": 0.7
-      }
-    ],
-    "dimensions": [
+      },
       {
-        "id": "pb11-full",
-        "from": "P",
-        "to": "B",
-        "label": "11",
-        "unit": "cm",
-        "side": "RIGHT",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
+        "id": "pb11",
+        "ownerSegment": "sPB",
+        "text": "11"
       }
     ]
   },
@@ -378,7 +371,7 @@
     {
       "id": "answer",
       "condition": "PB=PD+DB=11 cm",
-      "mappedTo": "planeMarks.dimensions[0]"
+      "mappedTo": "planeMarks.expressionLabels[4]"
     }
   ],
   "newVisualInformation": [

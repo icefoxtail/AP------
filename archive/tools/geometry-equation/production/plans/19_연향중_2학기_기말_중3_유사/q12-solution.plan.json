@@ -300,9 +300,20 @@
     "angles": [],
     "expressionLabels": [
       {
+        "id": "givenWidth",
+        "ownerSegment": "sAD",
+        "text": "18"
+      },
+      {
         "id": "givenHeight",
         "ownerSegment": "sAB",
         "text": "12"
+      },
+      {
+        "id": "tangentDT",
+        "ownerSegment": "sDT",
+        "text": "12",
+        "factRole": "CONCLUSION"
       },
       {
         "id": "tangentEP",
@@ -310,41 +321,15 @@
         "text": "3",
         "factRole": "CONCLUSION",
         "labelAt": "START"
+      },
+      {
+        "id": "answerDE",
+        "ownerSegment": "sDE",
+        "text": "15",
+        "factRole": "CONCLUSION"
       }
     ],
-    "equalLengths": [],
-    "dimensions": [
-      {
-        "id": "givenWidth-full",
-        "from": "A",
-        "to": "D",
-        "label": "18",
-        "unit": "cm",
-        "side": "ABOVE",
-        "style": "CURVE",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "tangentDT-full",
-        "from": "D",
-        "to": "T",
-        "label": "12",
-        "unit": "cm",
-        "side": "BELOW",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
-      },
-      {
-        "id": "answerDE-full",
-        "from": "D",
-        "to": "E",
-        "label": "15",
-        "unit": "cm",
-        "side": "LEFT",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
-      }
-    ]
+    "equalLengths": []
   },
   "rightAngles": [
     {
@@ -437,28 +422,28 @@
     },
     {
       "id": "q12_solution_13",
-      "condition": "직사각형의 가로 AD=18 cm",
-      "mappedTo": "planeMarks.dimensions[0]"
+      "condition": "expressionLabels givenWidth",
+      "mappedTo": "planeMarks.expressionLabels[0]"
     },
     {
       "id": "q12_solution_14",
-      "condition": "직사각형의 높이 AB=12 cm",
-      "mappedTo": "planeMarks.expressionLabels[0]"
+      "condition": "expressionLabels givenHeight",
+      "mappedTo": "planeMarks.expressionLabels[1]"
     },
     {
       "id": "q12_solution_15",
       "condition": "expressionLabels tangentDT",
-      "mappedTo": "planeMarks.dimensions[1]"
+      "mappedTo": "planeMarks.expressionLabels[2]"
     },
     {
       "id": "q12_solution_16",
       "condition": "expressionLabels tangentEP",
-      "mappedTo": "planeMarks.expressionLabels[1]"
+      "mappedTo": "planeMarks.expressionLabels[3]"
     },
     {
       "id": "q12_solution_17",
       "condition": "expressionLabels answerDE",
-      "mappedTo": "planeMarks.dimensions[2]"
+      "mappedTo": "planeMarks.expressionLabels[4]"
     }
   ]
 }

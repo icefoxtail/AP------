@@ -318,7 +318,13 @@
     }
   ],
   "planeMarks": {
-    "expressionLabels": [],
+    "expressionLabels": [
+      {
+        "id": "pbx",
+        "ownerSegment": "sPB",
+        "text": "x"
+      }
+    ],
     "dimensions": [
       {
         "id": "pc6-full",
@@ -349,19 +355,11 @@
         "side": "LEFT",
         "style": "CURVE",
         "factRole": "GIVEN"
-      },
-      {
-        "id": "pbx-full",
-        "from": "P",
-        "to": "B",
-        "label": "x",
-        "side": "RIGHT",
-        "style": "CURVE"
       }
     ]
   },
   "caption": "문제 그림: 한 원의 세 접선 PA·PB·CD와 P,C,D의 주어진 길이를 나타낸다.",
-  "accessibilityDescription": "P에서 원에 그은 두 접선 PA와 PB, 그 사이의 접선 CD가 접점 E를 지나며 PC는 6, PD는 9, CD는 7이다.",
+  "accessibilityDescription": "P에서 원에 그은 두 접선 PA와 PB, 그 사이의 접선 CD가 접점 E를 지나며 PC는 6 cm, PD는 9 cm, CD는 7 cm이다.",
   "sourceConditions": [
     {
       "id": "tan",
@@ -383,9 +381,7 @@
     {
       "id": "lengths",
       "condition": "$\\overline{PC} = 6\\text{ cm}$, $\\overline{PD} = 9\\text{ cm}$, $\\overline{CD} = 7\\text{ cm}$",
-      "mappedTo": [
-        "planeMarks.dimensions"
-      ]
+      "mappedTo": "planeMarks.dimensions"
     }
   ],
   "newVisualInformation": [
