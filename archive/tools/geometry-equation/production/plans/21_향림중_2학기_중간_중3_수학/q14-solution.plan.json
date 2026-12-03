@@ -280,8 +280,7 @@
   "displayCircles": [],
   "hiddenPointNames": [
     "T",
-    "Y",
-    "A"
+    "Y"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {
@@ -290,11 +289,6 @@
         "id": "lbl3",
         "ownerSegment": "sCD3",
         "text": "1.11"
-      },
-      {
-        "id": "lbl6",
-        "ownerSegment": "sTA6",
-        "text": "0.75"
       }
     ],
     "angles": [
@@ -308,7 +302,8 @@
         "value": 48,
         "label": "48",
         "style": "ARC",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "labelPlacement": "LEADER"
       },
       {
         "id": "a1",
@@ -320,7 +315,8 @@
         "value": 42,
         "label": "42",
         "style": "ARC",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "labelPlacement": "LEADER"
       }
     ],
     "arcs": [
@@ -331,16 +327,6 @@
         "from": "Y",
         "to": "D",
         "side": "MINOR"
-      }
-    ],
-    "textLabels": [
-      {
-        "id": "repairAName",
-        "at": "A",
-        "text": "A",
-        "labelKind": "MATH",
-        "anchor": "N",
-        "factRole": "GIVEN"
       }
     ],
     "dimensions": [
@@ -374,8 +360,8 @@
     ]
   },
   "coordinateCanvas": {
-    "width": 620,
-    "height": 460
+    "width": 720,
+    "height": 560
   },
   "caption": "tan48°와 sin42°를 각각 대응하는 수선·반지름의 비로 나타낸다.",
   "accessibilityDescription": "tan48°=CD/OD=1.11, sin42°=OB/OA=0.67의 대상을 좌표축과 보조선에 표시",

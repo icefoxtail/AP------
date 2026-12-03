@@ -243,24 +243,13 @@
         "label": "10",
         "side": "ABOVE",
         "style": "BAR"
-      },
-      {
-        "id": "ic",
-        "from": "I",
-        "to": "T",
-        "label": "4",
-        "side": "AUTO",
-        "style": "CURVE"
       }
     ],
-    "textLabels": [
+    "expressionLabels": [
       {
-        "id": "repairOName",
-        "at": "O",
-        "text": "O",
-        "labelKind": "MATH",
-        "anchor": "N",
-        "factRole": "GIVEN"
+        "id": "ic",
+        "ownerSegment": "IT",
+        "text": "4"
       }
     ]
   },
@@ -306,10 +295,13 @@
     "inner"
   ],
   "hiddenPointNames": [
-    "T",
-    "O"
+    "T"
   ],
   "unmarkedPointNames": [
     "T"
-  ]
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 560
+  }
 }

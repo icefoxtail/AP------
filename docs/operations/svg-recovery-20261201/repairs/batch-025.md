@@ -110,3 +110,14 @@
 - 연향 q2 문제·해설: 원 그림의 0.82·0.57·0.70과 단위 눈금을 표시하고 A 정식 이름을 복구. 927d shallow/full 각 2/2 PASS; 해당 눈금 및 문제 화면 실제 가독성/답 노출 재검 대기.
   - q2 problem plan SHA-256 `c9f08d1b38eb0fcea3889dab0d4b3c16184e896a980393ca89238f63a0bb75c9`.
   - q2 solution plan SHA-256 `7a03a8efa9d7071fbeacd4e1b6aff1b60ea2ac75c077681a4374ca160c56ca2f`.
+
+## Round2 추가 수리 3차 (2026-12-04)
+
+현행 main 927d8b0f55 공식 shallow/full 각 6/6 PASS. 팔마 원본 q20/q22 답·해설 공란, 새 그림 수학·가독성은 독립 확인 필요. 전체 실제 렌더 및 학생 화면 대기.
+
+- `21_팔마중_2학기_중간_중2_수학-q20-solution` plan SHA-256 `89a46664616006ecc3a5da20aa689bbfa2e90d7dc1d4a57eceabc8002cf7d1b2`.
+- `21_팔마중_2학기_중간_중2_수학-q22-solution` plan SHA-256 `51d285bf1a48710c8fbba5727218fa3c4d6f36534b72bb0174c36f1600e373df`.
+- `21_풍덕중_1학기_중간_중2_유사-q13-solution` plan SHA-256 `95b11fbd21964f27e03746f589ad4c8bce19dc1771add617fda9ce518c3567d9`.
+- `21_풍덕중_1학기_중간_중2_유사-q20-solution` plan SHA-256 `02e7577d2b382733bce6d1560744ab044505def7883ccee243ee6a2767609a07`.
+- `21_풍덕중_1학기_중간_중2_유사-q24-solution` plan SHA-256 `37b283619156c6212660a4e48b311ccd4daff3bc59dbcb829c0a82a237681fa3`.
+- `21_향림중_2학기_중간_중3_수학-q14-solution` plan SHA-256 `e5bccb6824d1181644eac9ac099d1408280da9d317780bc433d5802f24263824`.
