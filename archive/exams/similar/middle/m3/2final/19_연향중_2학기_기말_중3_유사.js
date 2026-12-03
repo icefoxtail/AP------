@@ -605,7 +605,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "가로 18 cm, 세로 12 cm인 직사각형에 반지름 6 cm인 원이 접하고, D에서 E로 그은 접선의 접점 P를 나타낸다. 해설에서 DP=DT=12 cm, EP=EL=3 cm, DE=15 cm를 확인한다.",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 12번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_2학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -1141,6 +1147,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "AB를 지름으로 하는 반원과 두 할선의 교점을 나타낸다. 주어진 ∠COD=44°에서 해설로 계산한 ∠APB=68°를 표시한다.",
+    "solutionImageCaption": "해설 그림: AB가 지름인 반원에서 ∠COD=44°이고, 해설에서 ∠APB=68°를 얻는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_2학기_기말_중3_유사/q23-solution.plan.json"
   }
 ];
