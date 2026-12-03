@@ -146,3 +146,10 @@
 독립 화면 검수 APPROVE, merge `f5ce180af0e62007b4be4023564cc125d8fcab7c`. 배포 결과 별도 확인.
 
 - `비상_대수_지수함수와로그함수_중단원학습점검_고2-q5-solution`: plan SHA-256 `11008fc61adefb586d238b47f360d9ec01be549ded9c51d33a49e3efbfab7791`; SVG SHA-256 `3ed33285c18c1ec22ef40b3650e43a0a72e4672e4dab3186a0c36bfc761a540a`.
+
+## 운영 병합 #4311
+
+원문 이미지 경로 및 독립 화면 검수 확인, merge `300bc6f91b9808b3c28d1f2766822d31cc607cfc`. 배포 결과 별도 확인.
+
+- `비상_대수_삼각함수_중단원학습점검_고2-q16-solution`: plan SHA-256 `9cb3272f5715352987020a732016cb6049b80494c2ba49b38f1258e5470aa7ae`; SVG SHA-256 `23c21012c336d95a8abbd589e892ec6b4728a50369150115c7f08fe9e456ca57`.
+- `비상_대수_지수함수와로그함수_익힘책_고2-q25-solution`: plan SHA-256 `93740d60ea36a83e1475a1862921a4c52b01075bc0265aafa7729d62051aa03e`; SVG SHA-256 `32337a9c6eba836dc9b3c23e7b4e22902ad9a304dccaf4c2ab4c373300b306a7`.
