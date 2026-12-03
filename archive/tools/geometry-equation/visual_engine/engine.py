@@ -570,6 +570,18 @@ def prepare(spec):
     if isinstance(axis_option,bool) and axis_option:critical.extend([(0,0)] if spec['viewport'].get('declaredScale') is True else [(0,0),(1,0),(0,1)])   # (G18c) an author-declared axisScale frame keeps its proportion: no 8 % widening for the unit points (0,1) / (1,0) that the window may not reach
     vp=for_spec(spec,critical)
     if not vp.equal and any(isinstance(v,(Circle,CircularArc)) for v in geometry.values()):raise ValueError('CIRCLE_REQUIRES_EQUAL_UNITS')
+    # Rings must remain distinct from every other visible point and inside the canvas.
+    ring_points=[o for o in spec['objects'] if o['kind']=='POINT' and o.get('pointRing') is True]
+    visible_points=[o for o in spec['objects'] if o['kind']=='POINT' and o.get('marker') not in ('NONE','NO_DOT')]
+    for ring in ring_points:
+        x,y=vp.screen(geometry[ring['id']])
+        if min(x,y,vp.width-x,vp.height-y)<8:raise ValueError('POINT_RING_OUT_OF_BOUNDS:'+ring['id'])
+        for other in visible_points:
+            if other['id']==ring['id']:continue
+            distance=math.dist((x,y),vp.screen(geometry[other['id']]))
+            other_radius=7 if other.get('pointRing') else other.get('markerRadius',tokens['criticalPoint'] if other.get('priority')==0 else tokens['point'])
+            min_distance=7+float(other_radius)+2
+            if distance<min_distance:raise ValueError('POINT_RING_NEIGHBOR_TOO_CLOSE:'+ring['id']+':'+other['id'])
     primitives=[];labels=[];obstacles=[];sampling=[]
     def primitive(p,obstacle=None):
         primitives.append(p)
@@ -941,6 +953,7 @@ def prepare(spec):
             dot_line=PALETTE[obj['color']]['line'] if obj.get('color') else None
             dot_look=({'fill':'#fff','stroke':dot_line or '#111','strokeWidth':OPEN_POINT_STROKE_WIDTH,'state':'OPEN'} if obj.get('markerState')=='OPEN' else {'fill':dot_line,'stroke':dot_line} if dot_line else {})
             primitive({'id':oid,'kind':'circle','at':vp.screen(value),'radius':obj['markerRadius'] if obj.get('markerRadius') is not None else tokens['criticalPoint'] if obj.get('priority')==0 else tokens['point'],'layer':70,'role':'point','token':'indicator',**dot_look},'point')
+            if obj.get('pointRing') is True:primitive({'id':oid+'-ring','kind':'circle','at':vp.screen(value),'radius':7,'layer':71,'role':'point-ring','owner':oid,'stroke':'#111','strokeWidth':2,'fill':'none','token':'indicator'},'circle')
             point_names=semantic.get('publication',{}).get('sourcePointLabels',{})
             point_name=point_names.get(oid,obj.get('name',oid))
             if oid not in named and point_name is not None:labels.append({'id':oid+'-name','kind':'POINT_NAME','target':oid,'text':point_name,'at':vp.screen(value),'font':tokens['pointName'],'priority':obj.get('priority',1)})
