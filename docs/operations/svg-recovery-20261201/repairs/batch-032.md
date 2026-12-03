@@ -98,3 +98,4 @@
 
 - `19_왕운중_1학기_기말_중3_유사-q15-solution`: 실물 검수에서 P가 A 근처로 오독되는 문제에 실제 P(0,6)에서 출발하는 좌표 지시선 적용. plan SHA-256 `f17f13f3d4dc1f6c58a59a3ece5398bb060a036a29171a600e4e62b6f938981c`.
 - 5b9d259f 공식 shallow/full 각 7/7 OK. 재렌더·두 크기 학생 화면 및 점 이름 소유 확인 NOT_RUN.
+- 왕운 q15 해설의 A/P 점 이름 오소유 HOLD에 대해 최신 좌표 띠 지시를 적용했다. 다항 graph의 named requiredPoints A(−2,4), B(3,9)를 `coordinatePlacement:PANEL`로 보존하고 P(0,6)는 실제 점에 닿는 지시선으로 표시한다. 기존 삼각형 영역은 같은 좌표의 이름 없는 보조점을 참조한다. plan SHA-256 `619d54117de0c65a2665e0b373fd4f11e1b195999b40405c9b0fbfb3c3253564`; 5b9d259f 공식 shallow/full 각 1/1 OK. 좌표 띠·중복 점·점 이름 소유 및 두 크기 화면 재렌더 확인 NOT_RUN.
