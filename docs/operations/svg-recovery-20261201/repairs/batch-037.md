@@ -175,3 +175,9 @@
 - `미래엔_공통수학1_이차방정식과이차함수_중단원마무리_고1-q3-solution` 원 plan SHA `03a7aef9d65a815a44a50f22eba676142e8a10fdafef3a87764feac133b0ae2b`: 패널 ⑴ 실제 프레임에서 두 교점 중 왼쪽 교점이 잘려 화면 HOLD.
 - `비상_공통수학1_이차방정식과이차함수_중단원학습점검_고1-q3-solution` 원 plan SHA `984c0c35ec82f49b4c4f6856d2b1901e73cae50dee739d91ae705e7995cc0a31`: 패널 ⑵ 실제 프레임에서 두 교점 중 왼쪽 교점이 잘려 화면 HOLD.
 - 두 원 plan은 이미 넓은 domain을 명시하지만 composite polynomial 자동 프레이밍이 곡선 표시 구간을 줄인다. 정확 무리수 교점을 requiredPoints로 지정한 초안은 공식 shallow lint `INVALID_REQUIRED_GRAPH_POINT`, 수치 좌표+exactCoordinates 초안은 `EQUAL_UNIT_PARABOLA_TOO_NARROW`로 실패했다. 두 초안 모두 채택하지 않음. 엔진 프레이밍 및 공식 지원 범위 확인 후 재수리·실화면 검수 필요.
+
+## 교과서 추가 플랜 재수리 (2026-12-03)
+
+- `미래엔_대수_지수함수와로그함수_중단원마무리_고2-q1-solution`: plan `b6706fefbc`, SHA-256 `624e43a0e710680f4a59fa1331bb773b660b0241098f2786c32e2a048d1eb13a`; 5b9 shallow/full PASS, 점 지시선·눈금 재렌더 대기.
+- `비상_공통수학1_여러가지방정식과부등식_중단원학습점검_고1-q7-solution`: plan `a691967822`, SHA-256 `e7ec748bfb564a4f473b4e57ba935a401662a367ced8528ba85c2efdb472046a`; 5b9 shallow/full PASS, a=11 예시 가독성 재렌더 대기.
+- `비상_공통수학2_도형의이동_중단원학습점검_고1-q8-problem`: plan `a691967822`, SHA-256 `5deec8810f106d216b427239b2251020356ab56158e21ee1e1ac2d3f79c03616`; 5b9 shallow/full PASS, 좌표 PANEL과 답 누출 방지 실화면 확인 대기.
