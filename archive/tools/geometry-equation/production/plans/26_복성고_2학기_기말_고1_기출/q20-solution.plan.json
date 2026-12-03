@@ -16,11 +16,14 @@
           "7/4"
         ],
         "color": "BLUE",
-        "domainStates": [
-          "CLOSED",
-          "NONE"
-        ],
-        "label": "y=-3/4*x^2+x+7"
+        "label": "k=-3/4*t^2+t+7",
+        "emphasis": [
+          {
+            "fromState": "CLOSED",
+            "toState": "NONE",
+            "color": "BLUE"
+          }
+        ]
       },
       {
         "id": "lower",
@@ -34,7 +37,7 @@
           "7/4"
         ],
         "color": "GREEN",
-        "label": "y=7"
+        "label": "k=7"
       },
       {
         "id": "middle",
@@ -48,7 +51,7 @@
           "7/4"
         ],
         "color": "WARM",
-        "label": "y=43/6"
+        "label": "k=43/6"
       },
       {
         "id": "upper",
@@ -62,7 +65,7 @@
           "7/4"
         ],
         "color": "VIOLET",
-        "label": "y=22/3"
+        "label": "k=22/3"
       }
     ],
     "viewport": [
@@ -76,10 +79,11 @@
         "2/3",
         "4/3"
       ],
-      "y": [
-        "7",
-        "22/3"
-      ]
+      "y": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "k"
     }
   },
   "caption": "치환한 k 그래프와 수평선의 교점 수",

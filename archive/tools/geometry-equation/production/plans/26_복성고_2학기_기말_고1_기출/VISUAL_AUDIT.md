@@ -1,10 +1,10 @@
-# 2026 복성고 고1 기말 P/S 44축 PLAN_ONLY
+# 2026 복성고 고1 기말 P/S 44축 SVG 실행
 
 REQUIRED 2 / BENEFICIAL 14 / EXEMPT 28. 엔진 후보 JSON 16개(서3 보조 1개 포함), 수동 폴백 명세 1개.
 
 | 문항 | P | S |
 |---|---|---|
-| 1 | REQUIRED — 원본 PNG 흐림 및 학생 추가 화살표 의심. MD의 그림1 2,3 대응이 해설과 달라 원본 확인 전 렌더·연결 승인 금지. (q01-problem.plan.json) | BENEFICIAL — 원본 PNG 및 발문복원 해설 기준. 1-P 원본 확정 후 동일 관계 검증. (q01-solution.plan.json) |
+| 1 | REQUIRED — 기존 PNG 확대와 사용자 확인에 따라 그림1의 4→c를 반영했다. (q01-problem.plan.json) | BENEFICIAL — 그림1의 4→c를 강조하고 그림2의 중복 대응을 비교한다. (q01-solution.plan.json) |
 | 2 | EXEMPT — 발문·보기 텍스트로 모든 주어진 조건 제공; 별도 문제 그림은 불필요하거나 정답 노출 위험. | EXEMPT — 역함숫값은 일차방정식 대입으로 충분 |
 | 3 | EXEMPT — 발문·보기 텍스트로 모든 주어진 조건 제공; 별도 문제 그림은 불필요하거나 정답 노출 위험. | EXEMPT — 통분과 합차 공식의 순수 계산 |
 | 4 | EXEMPT — 발문·보기 텍스트로 모든 주어진 조건 제공; 별도 문제 그림은 불필요하거나 정답 노출 위험. | EXEMPT — 각 명제의 반례는 텍스트로 충분 |
@@ -27,10 +27,10 @@ REQUIRED 2 / BENEFICIAL 14 / EXEMPT 28. 엔진 후보 JSON 16개(서3 보조 1�
 | 21 | EXEMPT — 발문·보기 텍스트로 모든 주어진 조건 제공; 별도 문제 그림은 불필요하거나 정답 노출 위험. | BENEFICIAL — 매개변수 부호에 따른 세 경우의 합집합 (q21-solution.plan.json) |
 | 22 | EXEMPT — 발문·보기 텍스트로 모든 주어진 조건 제공; 별도 문제 그림은 불필요하거나 정답 노출 위험. | BENEFICIAL — 가로축은 h(x)=t. 별도 보조 plan에서 원상 개수를 나타냄. (q22-solution.plan.json, q22-solution-multiplicity.plan.json) |
 
-## 검수 및 제한
-- 출처는 발문복원 JS. 최신 3단계 메타 파일 미확보. JS 변경 없음.
-- q01 원본 MD/해설 화살표 불일치: 원본 대조로 확인 전 문제·해설 렌더/교체 승인 금지. 현재 plan은 PNG/해설 기준 잠정 후보.
-- q11 수동 SVG marker 추가, 기존 시안 보존. 현행 엔진 출력 스타일 대조·학생 화면 확인·운영 폴백 장부 반영·JS 연결 미실행.
-- JSON 구문, sourceQuote 정확한 문자열 일치, mappedTo 실제 경로 확인. 공식 shallow/full lint 및 엔진 렌더 미실행.
-- 서3은 기본 plan 및 원상 개수 보조 plan의 두 개를 사용. 보조 파일의 운영 선택·배치는 렌더 담당자가 확인.
-- 표시 창 범위, 색 및 예시 높이는 도식 편집 선택으로 원문 조건이 아님.
+## 실행 결과
+
+- 공식 plan-lint shallow/full 각 16개 통과. 공식 Geometry-Equation 엔진 출력 16개와 수동 SVG 1개를 Chromium PNG로 확인했다.
+- 1번의 4→c를 문제와 해설에 함께 반영했다. 정답은 ㄴ·ㄷ인 ④다. 11번은 카드 앞면 T, O, 2, 9만 표시한 수동 폴백으로 연결했다.
+- 서술형 3번 해설에는 원상 개수와 두 수평선의 교점 비교를 순서대로 연결했다.
+- 최신 인계 JS와 원래 plan의 sourceQuote 17개를 대조했다. stage-draft 3개는 입력 JS Blob에 결속된 판본을 보존했다.
+- 그래프에 사용한 표시 창과 예시 높이는 도식 편집값이다. 그림이 필요 없는 28축의 EXEMPT 판정은 인계 기록을 유지했다.

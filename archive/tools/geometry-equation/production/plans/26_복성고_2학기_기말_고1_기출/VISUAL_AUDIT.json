@@ -11,13 +11,10 @@
   },
   "engineCandidateFiles": 16,
   "manualPending": 1,
-  "sourceConflictAxes": [
-    "q01-P",
-    "q01-S"
-  ],
-  "lintShallow": "NOT_RUN",
-  "lintFull": "NOT_RUN",
-  "render": "NOT_RUN",
+  "sourceConflictAxes": [],
+  "lintShallow": "PASS",
+  "lintFull": "PASS",
+  "render": "ARCHIVE_BOUND_16_MANUAL_PNG_CHECKED_1",
   "remoteUpload": "NOT_RUN",
   "axisLedger": [
     {
@@ -27,10 +24,13 @@
       "plans": [
         "q01-problem.plan.json"
       ],
-      "reason": "원본 PNG 흐림 및 학생 추가 화살표 의심. MD의 그림1 2,3 대응이 해설과 달라 원본 확인 전 렌더·연결 승인 금지.",
-      "planStatus": "EVIDENCE_DEBT_SOURCE_ARROW_CONFLICT",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "reason": "기존 PNG 확대와 사용자 확인에 따라 그림1의 4→c 화살표를 반영했다.",
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q01-problem.svg"
+      ]
     },
     {
       "qid": 1,
@@ -39,10 +39,13 @@
       "plans": [
         "q01-solution.plan.json"
       ],
-      "reason": "원본 PNG 및 발문복원 해설 기준. 1-P 원본 확정 후 동일 관계 검증.",
-      "planStatus": "EVIDENCE_DEBT_SOURCE_ARROW_CONFLICT",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "reason": "그림1의 4→c와 그림2에서 c로 모이는 두 화살표를 강조했다.",
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q01-solution.svg"
+      ]
     },
     {
       "qid": 2,
@@ -142,9 +145,12 @@
         "q06-solution.plan.json"
       ],
       "reason": "평행이동 전후 유리함수의 점근선 비교",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q06-solution.svg"
+      ]
     },
     {
       "qid": 7,
@@ -164,9 +170,12 @@
         "q07-solution.plan.json"
       ],
       "reason": "분자와 분모의 실수 조건의 교집합",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q07-solution.svg"
+      ]
     },
     {
       "qid": 8,
@@ -186,9 +195,12 @@
         "q08-solution.plan.json"
       ],
       "reason": "판별식이 0 이하인 a의 범위",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q08-solution.svg"
+      ]
     },
     {
       "qid": 9,
@@ -239,8 +251,11 @@
       ],
       "reason": "사용자 승인 수동 SVG 폴백. 엔진 전용 카드 capability 미지원으로 기록.",
       "planStatus": "ENGINE_CAPABILITY_PENDING",
-      "render": "MANUAL_PREVIEW_ONLY",
-      "connection": "NOT_RUN"
+      "render": "MANUAL_PNG_CHECKED",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q11.svg"
+      ]
     },
     {
       "qid": 11,
@@ -270,9 +285,12 @@
         "q12-solution.plan.json"
       ],
       "reason": "진리집합이 한 점일 때 이차함수는 x축에 접한다",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q12-solution.svg"
+      ]
     },
     {
       "qid": 13,
@@ -332,9 +350,12 @@
         "q15-solution.plan.json"
       ],
       "reason": "역함수가 자기 자신이어도 항등함수가 아닌 반례",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q15-solution.svg"
+      ]
     },
     {
       "qid": 16,
@@ -354,9 +375,12 @@
         "q16-solution.plan.json"
       ],
       "reason": "최댓값 달성 경우를 그린다. a<3/2의 불가능성은 해설 본문으로 설명.",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q16-solution.svg"
+      ]
     },
     {
       "qid": 17,
@@ -376,9 +400,12 @@
         "q17-solution.plan.json"
       ],
       "reason": "합성함수가 정의되기 위한 A의 포함 관계",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q17-solution.svg"
+      ]
     },
     {
       "qid": 18,
@@ -398,9 +425,12 @@
         "q18-solution.plan.json"
       ],
       "reason": "S는 해설용 보조 이름이며 A 자체를 고정하지 않는다. B 개수는 본문에서 계산.",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q18-solution.svg"
+      ]
     },
     {
       "qid": 19,
@@ -410,9 +440,12 @@
         "q19-problem.plan.json"
       ],
       "reason": "조판용 선택 후보. 점 P의 위치를 임의로 고정하지 않으며 최솟값 관련 표시 없음.",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q19-problem.svg"
+      ]
     },
     {
       "qid": 19,
@@ -422,9 +455,12 @@
         "q19-solution.plan.json"
       ],
       "reason": "가로축은 치환 변수 t(엔진 좌표 변수 x에 대응).",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q19-solution.svg"
+      ]
     },
     {
       "qid": 20,
@@ -444,9 +480,12 @@
         "q20-solution.plan.json"
       ],
       "reason": "가로축은 t, 세로축은 k. 중간 높이 43/6은 해설용 대표 예이며 원문 추가 조건이 아님.",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q20-solution.svg"
+      ]
     },
     {
       "qid": 21,
@@ -466,9 +505,12 @@
         "q21-solution.plan.json"
       ],
       "reason": "매개변수 부호에 따른 세 경우의 합집합",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q21-solution.svg"
+      ]
     },
     {
       "qid": 22,
@@ -489,9 +531,13 @@
         "q22-solution-multiplicity.plan.json"
       ],
       "reason": "가로축은 h(x)=t. 별도 보조 plan에서 원상 개수를 나타냄.",
-      "planStatus": "DRAFT_NOT_LINTED",
-      "render": "NOT_RUN",
-      "connection": "NOT_RUN"
+      "planStatus": "LINT_SHALLOW_FULL_PASS",
+      "render": "ARCHIVE_BOUND",
+      "connection": "LINKED",
+      "assets": [
+        "assets/images/26_복성고_2학기_기말_고1_기출/q22-solution-multiplicity.svg",
+        "assets/images/26_복성고_2학기_기말_고1_기출/q22-solution.svg"
+      ]
     }
   ],
   "sourceQuoteIndex": {
@@ -591,5 +637,10 @@
       "sourceField": "solution",
       "sourceQuote": "[키포인트] $h(x)=t$로 치환한다. 가능한 $t$를 먼저 찾"
     }
+  },
+  "executedSource": {
+    "path": "archive/exams/original/high/h1/2final/26_복성고_2학기_기말_고1_기출.js",
+    "inputGitBlobSha": "8fc5cc8d3463c1e8530c9bcc5f8a7f70b8dfca47",
+    "outputSha256": "73365219e3c54be06066231c54dcc01dfa84e596a24c4a49dbd9114ec0d2cc4c"
   }
 }

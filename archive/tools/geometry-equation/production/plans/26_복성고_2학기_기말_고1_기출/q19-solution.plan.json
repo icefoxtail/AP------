@@ -16,11 +16,14 @@
           "4"
         ],
         "color": "BLUE",
-        "domainStates": [
-          "CLOSED",
-          "NONE"
-        ],
-        "label": "y=x^2-2*x+5"
+        "label": "y=t^2-2*t+5",
+        "emphasis": [
+          {
+            "fromState": "CLOSED",
+            "toState": "NONE",
+            "color": "BLUE"
+          }
+        ]
       },
       {
         "id": "min",
@@ -62,9 +65,14 @@
         {
           "id": "M",
           "x": "1",
-          "y": "4"
+          "y": "4",
+          "unnamed": true,
+          "coordinates": true
         }
       ]
+    },
+    "axisTitles": {
+      "x": "t"
     }
   },
   "caption": "근호 치환 뒤 완전제곱식의 최솟값",

@@ -16,11 +16,14 @@
           "5"
         ],
         "color": "BLUE",
-        "domainStates": [
-          "OPEN",
-          "OPEN"
-        ],
-        "label": "y=(x-5)^2/4+2"
+        "label": "y=(x-5)^2/4+2",
+        "emphasis": [
+          {
+            "fromState": "OPEN",
+            "toState": "OPEN",
+            "color": "BLUE"
+          }
+        ]
       },
       {
         "id": "right",
@@ -42,7 +45,9 @@
           "CLOSED",
           "NONE"
         ],
-        "label": "y=4-12/(x+1)"
+        "hideLabels": [
+          "formula"
+        ]
       },
       {
         "id": "t3",
@@ -86,9 +91,7 @@
       ],
       "y": [
         "2",
-        "3",
         "4",
-        "5",
         "33/4"
       ]
     }
