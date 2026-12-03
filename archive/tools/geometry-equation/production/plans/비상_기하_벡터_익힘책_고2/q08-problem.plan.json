@@ -239,21 +239,43 @@
     "inc"
   ],
   "planeMarks": {
-    "dimensions": [],
+    "dimensions": [
+      {
+        "id": "dab",
+        "from": "A",
+        "to": "B",
+        "label": "6",
+        "side": "LEFT",
+        "style": "ARROW"
+      },
+      {
+        "id": "dac",
+        "from": "A",
+        "to": "C",
+        "label": "9",
+        "side": "RIGHT",
+        "style": "ARROW"
+      },
+      {
+        "id": "dbc",
+        "from": "B",
+        "to": "C",
+        "label": "10",
+        "side": "BELOW",
+        "style": "ARROW"
+      }
+    ],
     "vectors": [
       {
         "id": "vai",
         "from": "A",
         "to": "I",
         "label": "vec(AI)",
-        "side": "LEFT",
-        "emphasis": "ACCENT"
+        "side": "RIGHT",
+        "emphasis": "ACCENT",
+        "labelAt": 0.28,
+        "ownership": "NEAREST"
       }
-    ],
-    "callouts": [
-      {"id":"ab","kind":"SEGMENT","path":["A","B"],"at":"LEFT","link":"ENDS","dimensions":[{"id":"dabCallout","from":"A","to":"B","label":"6","value":"6","side":"BELOW","style":"BRACE"}]},
-      {"id":"ac","kind":"SEGMENT","path":["A","C"],"at":"RIGHT","link":"ENDS","dimensions":[{"id":"dacCallout","from":"A","to":"C","label":"9","value":"9","side":"BELOW","style":"BRACE"}]},
-      {"id":"bc","kind":"SEGMENT","path":["B","C"],"at":"BELOW","link":"ENDS","dimensions":[{"id":"dbcCallout","from":"B","to":"C","label":"10","value":"10","side":"BELOW","style":"BRACE"}]}
     ]
   },
   "coordinateCanvas": {
@@ -268,9 +290,7 @@
       "mappedTo": [
         "mathPlan.nodes.cB",
         "mathPlan.nodes.cC",
-        "planeMarks.callouts[0].dimensions",
-        "planeMarks.callouts[1].dimensions",
-        "planeMarks.callouts[2].dimensions"
+        "planeMarks.dimensions"
       ]
     },
     {
@@ -286,8 +306,8 @@
     }
   ],
   "newVisualInformation": [
-    "삼각형 ABC의 세 변 AB=6, AC=9, BC=10을 각각 연결된 선분 설명에 표시",
+    "삼각형 ABC의 세 변 AB=6, AC=9, BC=10을 표시",
     "삼각형의 내접원과 벡터 AI"
   ],
-  "accessibilityDescription": "삼각형 ABC와 내심 I, 내접원, A에서 I로 향하는 벡터 AI가 표시되어 있다. 세 변의 길이 AB=6, AC=9, BC=10은 각각 연결된 선분 설명 그림에 적혀 있다."
+  "accessibilityDescription": "삼각형 ABC와 내심 I, 내접원 및 A에서 I로 향하는 벡터 AI를 표시한다. 세 변의 길이는 AB=6, AC=9, BC=10이다."
 }

@@ -123,3 +123,14 @@
 
 - `21_풍덕중_2학기_중간_중3_유사-q21-solution`: plan SHA-256 `beff2ce9a96485f92a1488bcd692a6c8380f56841ce8bd51bc55de6e057240c0`; SVG SHA-256 `92ee2714a8715b54e716b9d8fa7f037dfa05f7f8cb1c23989e1177fdf23ff8fc`.
 - `21_매산중_2학기_중간_중3_유사-q22-solution`: plan SHA-256 `5dbc86a3c95d94d0b09f53484928c8c018e33c5d56750f747eacb8c4d763a807`; SVG SHA-256 `79d3368780adebe94471e85ce6fed865d1fb04ecdbeb75648f3f7473541222a8`.
+
+## Fourth 967 실렌더 실패 후 재수리 (2026-12-04)
+
+현 967139ee1d 공식 shallow/full lint 각 PASS, 폰트 SHA-256 `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`. 결과는 실제 compose·학생 화면 재검 대기이며 lint만으로 성공이 아니다.
+
+- `21_금당중_2학기_중간_중3_유사-q23-problem`: 최신 plan SHA-256 `e5deeee8c896837b4c166ab0f292765eff8fbee011aba03cd343725f067b7962`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_금당중_2학기_중간_중3_유사-q23-solution`: 최신 plan SHA-256 `61072f25910f3bcf543b3a42335baef9ed32325fd64c108810d73adc3706595b`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `20_풍덕중_2학기_중간_중2_수학-q16-problem`: 최신 plan SHA-256 `2667e6bb8ddffc3a29134f33d3d0cfc89ff93c9821f69dc09ce2aa805e1f46b7`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_매산중_2학기_중간_중3_유사-q23-problem`: 최신 plan SHA-256 `22ec6433ff48bcdc11818ca4c7bd6ce2ad9ca65a0d53939ba784f6add2c990d9`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_매산중_2학기_중간_중3_유사-q23-solution`: 최신 plan SHA-256 `a0b815259e77dc548ad704187ec1ce17b57f47b93164377dae1d329fb3360e7f`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_매산중_2학기_중간_중3_유사-q24-solution`: 최신 plan SHA-256 `91a5b60c2dec43215f32200ac73a96bcfc302034db2276a93913278d623f7a5f`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.

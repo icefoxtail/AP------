@@ -212,7 +212,8 @@
               ],
               "value": 45,
               "label": "45",
-              "factRole": "GIVEN"
+              "factRole": "GIVEN",
+              "labelPlacement": "LEADER"
             }
           ],
           "expressionLabels": [
@@ -229,35 +230,16 @@
               "text": "120sqrt(2)",
               "unit": "m",
               "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "CEheight",
+              "ownerSegment": "sCE",
+              "text": "60sqrt(6)",
+              "unit": "m",
+              "factRole": "DERIVED_INTERMEDIATE"
             }
           ],
-          "dimensions": [],
-          "callouts": [
-            {
-              "id": "height1",
-              "kind": "SEGMENT",
-              "path": [
-                "C",
-                "E"
-              ],
-              "at": "RIGHT",
-              "orientation": "VERTICAL",
-              "scale": 1.5,
-              "link": "ENDS",
-              "dimensions": [
-                {
-                  "id": "CEheight",
-                  "from": "C",
-                  "to": "E",
-                  "label": "60sqrt(6)",
-                  "unit": "m",
-                  "side": "RIGHT",
-                  "style": "ARROW",
-                  "offset": "AUTO"
-                }
-              ]
-            }
-          ]
+          "dimensions": []
         },
         "rightAngles": [
           {

@@ -15,8 +15,14 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "0"
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              ]
             },
             {
               "kind": "integer",
@@ -34,12 +40,18 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "0"
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "24"
+                }
+              ]
             },
             {
               "kind": "integer",
-              "value": "24"
+              "value": "0"
             }
           ]
         },
@@ -53,12 +65,18 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "7"
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              ]
             },
             {
               "kind": "integer",
-              "value": "0"
+              "value": "7"
             }
           ]
         },
@@ -72,8 +90,14 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "3"
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              ]
             },
             {
               "kind": "integer",
@@ -91,12 +115,18 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "0"
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              ]
             },
             {
               "kind": "integer",
-              "value": "3"
+              "value": "0"
             }
           ]
         },
@@ -110,12 +140,18 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "3"
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              ]
             },
             {
               "kind": "integer",
-              "value": "0"
+              "value": "3"
             }
           ]
         },
@@ -130,15 +166,21 @@
           "coordinates": [
             {
               "kind": "expression",
-              "op": "div",
+              "op": "neg",
               "args": [
                 {
-                  "kind": "integer",
-                  "value": "4032"
-                },
-                {
-                  "kind": "integer",
-                  "value": "625"
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "1176"
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "625"
+                    }
+                  ]
                 }
               ]
             },
@@ -148,7 +190,7 @@
               "args": [
                 {
                   "kind": "integer",
-                  "value": "1176"
+                  "value": "4032"
                 },
                 {
                   "kind": "integer",

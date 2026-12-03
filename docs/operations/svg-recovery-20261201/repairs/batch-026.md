@@ -79,3 +79,14 @@
 독립 화면 검수 APPROVE, merge `7f43954400c6705d8b36e49b8ad3ba37d4f9a1d0`. 배포 결과 별도 확인.
 
 - `21_매산중_1학기_기말_중3_유사-q9-solution`: plan SHA-256 `86d2846b32634ee12ce28792fad7b4c307c67c7abec8875bed3d229a66e26bb3`; SVG SHA-256 `919c4a2a339d67edd9d75bc7de8bea0a40b89e37baeaa4c3f9494305ce7f507b`.
+
+## Fourth 967 실렌더 실패 후 재수리 (2026-12-04)
+
+현 967139ee1d 공식 shallow/full lint 각 PASS, 폰트 SHA-256 `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`. 결과는 실제 compose·학생 화면 재검 대기이며 lint만으로 성공이 아니다.
+
+- `21_금당중_1학기_기말_중3_유사-q11-solution`: 최신 plan SHA-256 `8724035582b9b37c32f721cd36f601a00c8ce0b66810e6640a2210058c89cd82`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_팔마중_1학기_기말_중3_유사-q23-solution`: 최신 plan SHA-256 `8e4c602ccaa8c2f6c741edcfd9310c4fe47be1750418c8f1a0b7338a9908794d`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_풍덕중_1학기_기말_중3_유사-q19-problem`: 최신 plan SHA-256 `8e3cee2ab8db8914a1ff4e364be4af5d1336386f347b357813a169d1a3070953`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_신흥중_1학기_기말_중3_유사-q13-solution`: 최신 plan SHA-256 `eb6f5269a006d9682e53687ea958b889dfe5d6d3a0ae7ca4b1912d1b58367e31`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+
+- 신흥 q13은 SHARED overlay 점 네 개 전체를 requiredPoints PANEL로 올릴 공식 계약이 없어 이름은 그림에, 정확 좌표는 caption에 보존. 실제 caption과 소유 확인 필요.

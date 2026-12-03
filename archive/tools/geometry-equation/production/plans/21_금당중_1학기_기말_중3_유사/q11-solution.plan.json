@@ -48,10 +48,19 @@
           "id": "O",
           "x": "0",
           "y": "0",
-          "coordinates": false
+          "coordinates": false,
+          "unnamed": true
         }
       ],
-      "lines": []
+      "lines": [],
+      "callouts": [
+        {
+          "id": "originName",
+          "point": "O",
+          "text": "O(0,0)",
+          "labelKind": "MATH"
+        }
+      ]
     }
   },
   "caption": "y=4x²과 y=−9x²/2는 축이 y축, 꼭짓점이 원점이다. |4|<|−9/2|이므로 첫 곡선의 폭이 더 넓다.",
@@ -76,11 +85,5 @@
       "condition": "공통 꼭짓점(0,0)",
       "mappedTo": "graphPlan.overlays.points[0]"
     }
-  ],
-  "labelHints": {
-    "O-name": {
-      "prefer": "above-left",
-      "nudge": [-8, -8]
-    }
-  }
+  ]
 }

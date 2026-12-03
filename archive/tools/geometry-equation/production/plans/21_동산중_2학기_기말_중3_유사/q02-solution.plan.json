@@ -263,30 +263,6 @@
           "sON"
         ]
       }
-    ],
-    "angles": [
-      {
-        "id": "rM",
-        "refs": [
-          "O",
-          "M",
-          "A"
-        ],
-        "value": 90,
-        "label": "90",
-        "labelPlacement": "LEADER"
-      },
-      {
-        "id": "rN",
-        "refs": [
-          "O",
-          "N",
-          "A"
-        ],
-        "value": 90,
-        "label": "90",
-        "labelPlacement": "LEADER"
-      }
     ]
   },
   "caption": "동산중 중3 2학기 기말 02번 해설: 원의 중심에서 같은 거리에 있는 두 현의 중점과 중점 연결선",
@@ -352,27 +328,22 @@
     "width": 720,
     "height": 600
   },
-  "labelHints": {
-    "M-name": {
-      "prefer": "above-left",
-      "nudge": [
-        -8,
-        -8
+  "rightAngles": [
+    {
+      "id": "rM",
+      "refs": [
+        "O",
+        "M",
+        "A"
       ]
     },
-    "rM-label": {
-      "prefer": "below-left",
-      "nudge": [
-        -8,
-        8
-      ]
-    },
-    "rN-label": {
-      "prefer": "below-right",
-      "nudge": [
-        8,
-        8
+    {
+      "id": "rN",
+      "refs": [
+        "O",
+        "N",
+        "A"
       ]
     }
-  }
+  ]
 }

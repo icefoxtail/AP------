@@ -120,9 +120,18 @@
     }
   ],
   "planeMarks": {
-    "dimensions": [],
-    "expressionLabels": [],
-    "callouts": [{"id":"ab","kind":"SEGMENT","path":["A","B"],"at":"RIGHT","link":"ENDS","dimensions":[{"id":"dABCallout","from":"A","to":"B","label":"5","value":"5","side":"BELOW","style":"BRACE"}]}]
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "5",
+        "value": "5",
+        "side": "RIGHT",
+        "style": "CURVE"
+      }
+    ],
+    "expressionLabels": []
   },
   "caption": "대표 배치 A(3,0), B(0,4)에서 AB=5, AP:PB=3:2",
   "accessibilityDescription": "좌표축 위 A(3,0), B(0,4)를 잇는 선분의 길이는 5이다. 선분 AB의 내분점 P는 AP:PB=3:2를 만족한다.",
@@ -134,7 +143,7 @@
         "A",
         "B",
         "sAB",
-        "planeMarks.callouts[0].dimensions",
+        "planeMarks.dimensions[0]",
         "caption"
       ]
     },
@@ -149,7 +158,7 @@
     }
   ],
   "newVisualInformation": [
-    "대표 배치 A(3,0), B(0,4)의 AB=5 길이는 연결된 선분 설명에 표시한다.",
+    "대표 배치 A(3,0), B(0,4)에서 선분 AB=5를 표시한다.",
     "AP:PB=3:2는 정확한 내분 위치와 캡션으로 보이며, 전체 타원 자취 대신 한 위치만 표시한다."
   ],
   "coordinateCanvas": {

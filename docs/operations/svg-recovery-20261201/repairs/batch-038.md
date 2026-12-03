@@ -119,3 +119,18 @@
 
 - `비상_기하_벡터의성분과내적_중단원학습점검_고2-q1-solution`: plan SHA-256 `09c5afff2729bdd33fd8701d843bb3ace116f950894c7309a6b9eb9b3e857b06`; SVG SHA-256 `6e764c81046ec9e3fc45318ef2890ce695071ab443f08b8108bc44ea5bd893f2`.
 - `비상_기하_이차곡선_대단원학습평가_고2-q4-solution`: plan SHA-256 `5aa22856039d5e34f6f5be6f1b567c7b8e8a63136556ef19add3ddd34eee758f`; SVG SHA-256 `9a335ed26840e6ffd2dc2ab063fcc7875118efbfeb18c3e0907d3c35d61069b9`.
+
+## Fourth 967 실렌더 실패 후 재수리 (2026-12-04)
+
+현 967139ee1d 공식 shallow/full lint 각 PASS, 폰트 SHA-256 `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`. 결과는 실제 compose·학생 화면 재검 대기이며 lint만으로 성공이 아니다.
+
+- `비상_기하_벡터_익힘책_고2-q7-solution`: 최신 plan SHA-256 `899d1702656fa5e05d531ddd2c3605128f11c2036188a304ac22f1de9e924504`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `비상_기하_벡터_익힘책_고2-q8-problem`: 최신 plan SHA-256 `1225e74af2f0492b45c7805c71fb4ab82ea4aff70043dd0c1bb2f6797262d01c`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `비상_기하_벡터_익힘책_고2-q8-solution`: 최신 plan SHA-256 `0492328e9b4b2204f9c94ca86aa6658581532cc21e119a93b10c071de0c75bd6`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `비상_기하_벡터의성분과내적_중단원학습점검_고2-q9-solution`: 최신 plan SHA-256 `62921b7b4451422292739bf425265a5b9d234f7fb4c1be89725c09b31a7a505c`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `비상_기하_벡터의연산_중단원학습점검_고2-q4-solution`: 최신 plan SHA-256 `1ea9d42dc682dcb88d3ebb7a2a4c7df360a53f05e608aedf2ecda8b784b1c96f`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `비상_기하_이차곡선_대단원학습평가_고2-q5-solution`: 최신 plan SHA-256 `924955ca2e938b1ca9258731e3f82a8f45e12859ba43dbd70f4cf878a1222fc6`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `비상_대수_지수함수와로그함수_중단원학습점검_고2-q1-solution`: 최신 plan SHA-256 `769f67d9d10c9835d032519edc6662a09f2ced263a9c421ba16d449961f35435`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `비상_대수_지수함수와로그함수_중단원학습점검_고2-q8-solution`: 최신 plan SHA-256 `830f20ca1634a5b62b92f27cbff17ec7861e1d38816b5c2eeedd8a67b957ad05`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+
+- 다항식 외 multi-curve overlay 좌표 PANEL은 미지원이므로 비상 대수 q1/q8의 B 좌표는 공식 점 지시선으로 보존. 기하 연산 q4는 동일 육각형을 두 패널로 나누어 벡터 방향을 유지.

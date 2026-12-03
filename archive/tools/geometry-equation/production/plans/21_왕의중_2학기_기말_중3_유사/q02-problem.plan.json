@@ -171,19 +171,15 @@
         "id": "eOA",
         "ownerSegment": "sOA",
         "text": "10"
-      }
-    ],
-    "dimensions": [
+      },
       {
         "id": "wholeABx",
-        "from": "A",
-        "to": "B",
-        "label": "x",
-        "unit": "cm",
-        "style": "CURVE",
-        "side": "BELOW"
+        "ownerSegment": "sAB",
+        "text": "x",
+        "unit": "cm"
       }
-    ]
+    ],
+    "dimensions": []
   },
   "caption": "문제 그림: 반지름 10과 6의 동심원, 작은 원의 접점 T, 큰 원의 현 AB와 수선 OT를 나타낸다.",
   "accessibilityDescription": "동심원 두 개의 공통 중심 O에서 작은 원의 접점 T까지 수선이 그려져 있고, 큰 원의 현 AB가 접점 T를 지난다. 현의 길이는 x로 표시되어 있다.",
@@ -210,20 +206,8 @@
     "두 동심원의 반지름과 현 AB의 접점 T에서 생기는 직각을 동시에 보여 준다. 구해야 하는 길이 16은 표시하지 않는다."
   ],
   "sourceQuote": "두 동심원에서 작은 원에 접하는 직선이 큰 원과",
-  "labelHints": {
-    "wholeABx-label": {
-      "prefer": "below-right",
-      "nudge": [
-        8,
-        8
-      ]
-    },
-    "eOT": {
-      "prefer": "below-left",
-      "nudge": [
-        -8,
-        8
-      ]
-    }
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
   }
 }

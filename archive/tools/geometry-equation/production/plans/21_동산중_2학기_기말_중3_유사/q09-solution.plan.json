@@ -151,20 +151,18 @@
     }
   ],
   "planeMarks": {
-    "angles": [
+    "expressionLabels": [
       {
-        "id": "H90",
-        "refs": [
-          "A",
-          "H",
-          "O"
-        ],
-        "value": 90,
-        "factRole": "GIVEN",
-        "style": "ARC"
+        "id": "radiusr",
+        "ownerSegment": "OH",
+        "text": "r"
+      },
+      {
+        "id": "radiusR",
+        "ownerSegment": "OA",
+        "text": "R"
       }
     ],
-    "expressionLabels": [],
     "regions": [
       {
         "id": "ring",
@@ -231,16 +229,6 @@
             "offset": "AUTO"
           },
           {
-            "id": "HB6",
-            "from": "H",
-            "to": "B",
-            "label": "6",
-            "unit": "cm",
-            "side": "BELOW",
-            "style": "ARROW",
-            "offset": "AUTO"
-          },
-          {
             "id": "AB12",
             "from": "A",
             "to": "B",
@@ -251,35 +239,11 @@
             "offset": "AUTO"
           }
         ]
-      },
-      {
-        "id": "radius1",
-        "kind": "SEGMENT",
-        "path": [
-          "O",
-          "H"
-        ],
-        "at": "LEFT",
-        "orientation": "VERTICAL",
-        "scale": 1.4,
-        "link": "ENDS",
-        "dimensions": [
-          {
-            "id": "OH8",
-            "from": "O",
-            "to": "H",
-            "label": "8",
-            "unit": "cm",
-            "side": "LEFT",
-            "style": "ARROW",
-            "offset": "AUTO"
-          }
-        ]
       }
     ]
   },
-  "caption": "해설 그림: 큰 원의 현 AB=12 cm는 작은 원에 H에서 접하고, AH=6 cm와 OH=8 cm를 보인다.",
-  "accessibilityDescription": "큰 원의 현 AB는 길이 12 cm이며 작은 원에 H에서 접한다. H는 AB의 중점으로 AH=6 cm이고 반지름 OH=8 cm이다.",
+  "caption": "큰 원의 현 AB=12 cm는 작은 원에 H에서 접하고, AH=6 cm이다. 두 원의 반지름을 각각 R, r로 표시한다.",
+  "accessibilityDescription": "큰 원의 현 AB=12 cm는 작은 원에 H에서 접하고, AH=6 cm이다. 두 원의 반지름을 각각 R, r로 표시한다.",
   "newVisualInformation": [
     "큰 원의 현이 작은 동심원에 접하는 고리 넓이",
     "원문 해설에서 사용한 보조선·관계·산술값을 문제축과 구분해 표시"
@@ -325,5 +289,15 @@
   "coordinateCanvas": {
     "width": 720,
     "height": 600
-  }
+  },
+  "rightAngles": [
+    {
+      "id": "H90",
+      "refs": [
+        "A",
+        "H",
+        "O"
+      ]
+    }
+  ]
 }

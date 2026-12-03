@@ -110,3 +110,18 @@
 - `21_신흥중_2학기_기말_중3_유사-q18-solution`: plan SHA-256 `5b0a5935e7e186bde5493a4d794ebcdffe6167b44d18d1c21457fef4e54e50e0`; SVG SHA-256 `19c164d20c4931bdf2e0043746441eb82d3a9896a5fcb8acacfc9a5794002b92`.
 - `21_연향중_2학기_기말_중3_유사-q3-solution`: plan SHA-256 `57fc4c0f0acc91d9e52ef053f25dd7df56edc3bd4b6d73f299804c12442382f9`; SVG SHA-256 `5ebe5d7b8426b7a0fd4bf03b4fc25573db8ef5207bd21ceb76c33d1021bd8faf`.
 - `21_왕운중_2학기_기말_중3_유사-q5-solution`: plan SHA-256 `4087f4575838850b05decf809eb26e31dc4f250ae116f1e97710b2ab8d0bc899`; SVG SHA-256 `00f9600afb226a9b15ff93ca69d74c46db1ce492ad67f489da53a81a275f6fc9`.
+
+## Fourth 967 실렌더 실패 후 재수리 (2026-12-04)
+
+현 967139ee1d 공식 shallow/full lint 각 PASS, 폰트 SHA-256 `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`. 결과는 실제 compose·학생 화면 재검 대기이며 lint만으로 성공이 아니다.
+
+- `21_동산중_2학기_기말_중3_유사-q15-solution`: 최신 plan SHA-256 `26403a6a2df50e82027af2194a2177eb3222990aa64ed247d8c3da6c1935dace`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_동산중_2학기_기말_중3_유사-q2-solution`: 최신 plan SHA-256 `5d57b6134c9621beaaee93b3c51bbb1998574681647b78271ea73e97565550bb`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_동산중_2학기_기말_중3_유사-q24-solution`: 최신 plan SHA-256 `da68ad3532ecad0ea16d933100bc018a02031401c9522613f8cd882035a33517`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_동산중_2학기_기말_중3_유사-q3-solution`: 최신 plan SHA-256 `68919291d458107a0e636150fcbe1dd64a56c773c5878e344599123ada0142de`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_동산중_2학기_기말_중3_유사-q9-solution`: 최신 plan SHA-256 `c4a184603886e06936a0c213d908407d4a602cf1d9905858c776f60533d91ad2`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_연향중_2학기_기말_중3_유사-q20-solution`: 최신 plan SHA-256 `f43ffebb12d392e5979d6a2e7f306099f8a5b7f9394cc7ff3aeecca1d7f2d6c3`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_연향중_2학기_기말_중3_유사-q7-solution`: 최신 plan SHA-256 `d4d8058495c956bf2b92986c4b37b5f6a61b909778eed4ce77354bf1f1f6519d`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+- `21_왕의중_2학기_기말_중3_유사-q2-problem`: 최신 plan SHA-256 `8ade1b2f3c972cc3b3cd7c09888eec8c0fad96c5a232c4d4ad715eb6b563fffe`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+
+- 동산 q9의 원문에 없는 임의 반지름 8cm를 r로 교정; 연향 q20은 원문 반원을 A–B–C–D 세 호로 보존.
