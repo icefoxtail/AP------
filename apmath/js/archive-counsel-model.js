@@ -199,19 +199,28 @@
             .map(([label, items]) => ({ label, nos: items.map(q => q.no), method: items[0].method }))
             .sort((a, b) => b.nos.length - a.nos.length || a.nos[0] - b.nos[0]);
         const { correct, wrong, unchecked, total } = report.totals;
-        const fullyKnown = report.byUnit.groups.filter(unit => unit.total >= 3 && unit.unchecked === 0 && unit.correct >= 1);
-        fullyKnown.sort((a, b) => b.correct / b.total - a.correct / a.total || b.total - a.total);
-        const strength = fullyKnown[0];
-        const facts = countMismatch ? '출제 문항 수와 응시 기록의 문항 수가 달라 정오를 확인할 수 없습니다.' : total
-            ? unchecked
-                ? total + '문항 중 ' + (total - unchecked) + '문항을 확인했습니다. 확인한 문항은 정답 ' + correct + '개, 오답 ' + wrong + '개입니다.'
-                : total + '문항 중 ' + correct + '문항을 맞혔습니다.'
-            : '문항별 결과를 확인할 수 없습니다.';
-        const next = types.length
-            ? types[0].nos[0] + '번을 다시 보면서 풀이의 첫 단계와 근거를 함께 확인하겠습니다.'
-            : unchecked || !total ? '' : '다음 수업에서는 이번 시험과 같은 유형을 새 조건에서도 풀 수 있는지 확인하겠습니다.';
-        const summary = [facts, strength ? strength.key + '에서 ' + strength.total + '문항 중 ' + strength.correct + '문항을 맞혔습니다.' : '', next].filter(Boolean).join(' ');
-        return { pack, session, questions, marks, report, types, summary, next };
+        const checked = correct + wrong;
+        const strongUnits = report.byUnit.groups.filter(unit => unit.key && !unit.key.includes('미분류') &&
+            unit.total >= 3 && unit.unchecked === 0 && unit.correct * 4 >= unit.total * 3);
+        strongUnits.sort((a, b) => b.correct / b.total - a.correct / a.total || b.total - a.total);
+        const strength = strongUnits[0];
+        const wholeUnit = strength?.total === total ? strength.key + ' ' : '';
+        const facts = !checked ? '' : unchecked
+            ? '채점한 ' + checked + '문항 중 ' + correct + '문항을 맞혔습니다.'
+            : wholeUnit + total + '문항 중 ' + correct + '문항을 맞혔습니다.';
+        const review = types[0];
+        const next = review ? '틀린 ' + review.nos[0] + '번' +
+            (review.label === '유형 미분류' ? '' : '(' + review.label + ')') + '부터 다시 풀어 보면 좋겠습니다.' : '';
+        const strengthText = strength && !wholeUnit ? strength.key + '에서는 ' + strength.total + '문항 중 ' +
+            strength.correct + '문항을 맞혔' : '';
+        const observation = strengthText ? strengthText + (next ? '고, ' + next : '습니다.') : next;
+        const summary = [facts, observation].filter(Boolean).join(' ');
+        return { pack, session, questions, marks, report, types, summary, next, parentCopyVersion: 1 };
+    }
+
+    function parentMessage(group, entry, memo) {
+        const heading = entry.parentCopyVersion === 1 && text(group.title) ? text(group.title) + ' 결과입니다.' : '';
+        return [heading, entry.summary, text(memo) ? memo : ''].filter(Boolean).join('\n');
     }
 
     function aggregate(packs) {
@@ -264,5 +273,33 @@
         });
     }
 
-    return { examGroups, examIdentity, sourceQuestions, gradeAssignments, buildPack, questionsFor, marksFor, analyzeStudent, aggregate, profile };
+    function appendixRows(rows, rates) {
+        return rows.map(({ no, difficulty, unit, type, correctRate }, index) => ({
+            no, difficulty, unit, type,
+            ...(rates ? { correctRate: rates.get(index + 1) ?? null } :
+                correctRate !== undefined ? { correctRate } : {})
+        }));
+    }
+
+    function publicationSnapshot(group, entry, bank, previous, memo, appendix) {
+        const { session, pack, questions, marks, report, types, summary, next, parentCopyVersion } = entry;
+        const selected = (value, keys) => Object.fromEntries(keys.map(key => [key, value[key]]));
+        // Persist only this student's printable data, never the class payload,
+        // executable source bank, HTML, or another student's results.
+        return JSON.parse(JSON.stringify({
+            schema_version: 1,
+            group: selected(group, ['file', 'title', 'kind', 'year', 'previousFile']),
+            entry: {
+                session: selected(session, ['id', 'studentId', 'name', 'date', 'archived']),
+                pack: { assignment: selected(pack.assignment, ['id', 'classId', 'file', 'className', 'date', 'count']) },
+                questions, marks, report: selected(report, ['totals', 'byLevel', 'byUnit', 'levelByUnit']),
+                types, summary, next, parentCopyVersion
+            },
+            profiles: { current: profile(bank), previous: profile(previous) },
+            memo: String(memo || ''),
+            ...(appendix?.length ? { appendix: appendixRows(appendix) } : {})
+        }));
+    }
+
+    return { examGroups, examIdentity, sourceQuestions, gradeAssignments, buildPack, questionsFor, marksFor, analyzeStudent, parentMessage, aggregate, profile, appendixRows, publicationSnapshot };
 });

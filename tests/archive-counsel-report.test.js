@@ -58,7 +58,33 @@ test('같은 파일·학생이라도 다른 배정 자료를 섞지 않고 0점�
     assert.equal(partialResult.report.totals.total, 4);
     assert.equal(partialResult.report.totals.unchecked, 3);
     assert.deepEqual(partialResult.marks, ['unchecked', 'wrong', 'unchecked', 'unchecked']);
+    assert.match(partialResult.summary, /^채점한 1문항 중 0문항을 맞혔습니다\. 틀린 2번부터/);
     assert.throws(() => makePack(b, payload(a, [first])), /선택한 출제 결과/);
+});
+
+test('학부모 문구는 확인한 강점만 짚고 선생님 의견을 원문으로 붙인다', () => {
+    const a = assignmentRow('a', 'A');
+    const attempt = session(a, 'full-score', 's1', 100);
+    const bank = Array.from({ length: 4 }, () => ({ standardUnit: '자료의 정리와 해석' }));
+    const analyze = statuses => {
+        const pack = makePack(a, payload(a, [attempt], statuses.map((status, index) => item(attempt, index + 1, status))));
+        return model.analyzeStudent(pack, pack.submitted[0], bank);
+    };
+    const title = { title: '중1 기말' };
+    const full = analyze(['correct', 'correct', 'correct', 'correct']);
+    assert.equal(full.summary, '자료의 정리와 해석 4문항 중 4문항을 맞혔습니다.');
+    const threshold = analyze(['correct', 'correct', 'correct', 'wrong']);
+    assert.match(threshold.summary, /^자료의 정리와 해석 4문항 중 3문항/);
+    assert.match(threshold.summary, /틀린 4번\(자료의 정리와 해석\)부터/);
+    const low = analyze(['correct', 'correct', 'wrong', 'wrong']);
+    assert.match(low.summary, /^4문항 중 2문항/);
+    assert.doesNotMatch(low.summary, /에서는|다음 수업|확인하겠습니다/);
+    const blank = analyze(['unchecked']);
+    assert.equal(blank.summary, '');
+    assert.equal(model.parentMessage(title, blank, ''), '중1 기말 결과입니다.');
+    const memo = '  다시 볼 문제를 골랐습니다.\n풀이를 같이 읽어 보겠습니다. ';
+    assert.equal(model.parentMessage(title, full, memo), '중1 기말 결과입니다.\n' + full.summary + '\n' + memo);
+    assert.equal(model.parentMessage(title, { summary: '이전 문구' }, ''), '이전 문구');
 });
 
 test('옛 OMR은 저장된 문항 수와 점수, 오답 수가 맞을 때만 나머지를 정답으로 본다', () => {
@@ -113,7 +139,12 @@ test('왕운중 중1 실제 기출의 두 판본을 사용하고 결과 문구·
     assert.match(first, /단원 × 난도/);
     assert.match(second, /3 \/ 24 → 7 \/ 23문항/);
     assert.match(second, /11번 오답, 난도 5단계/);
-    assert.match(second, /7문항 중 5문항이 14번/);
+    assert.match(first, /이번 시험에서 확인한 점/);
+    assert.doesNotMatch(first, /class="ac-facts"/);
+    assert.match(second, /4~5단계 문항은 3, 7, 8, 11, 12, 20, 21번에 나왔습니다/);
+    assert.doesNotMatch(second, /시간이 줄어들|풀이 부담이 컸던 구간/);
+    const legacy = ctx.ArchiveCounselView.examPage(group, { ...entry, parentCopyVersion: undefined }, bank, previous, false);
+    assert.match(legacy, /7문항 중 5문항이 14번/);
 });
 
 test('미출제 시험지까지 등록 목록에 포함하고 동일 시험의 전년 자료만 연결한다', () => {
