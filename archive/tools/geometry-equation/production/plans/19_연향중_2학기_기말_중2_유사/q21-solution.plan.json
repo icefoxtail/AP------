@@ -29,7 +29,14 @@
               ]
             },
             "showValue": false
-          },
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "G프라임 위치",
+        "band": false,
+        "points": [
           {
             "id": "H",
             "value": "24",
@@ -55,7 +62,7 @@
     "H": "G'"
   },
   "caption": "AG=18이므로 GD=9, AD=27이다. G'은 GD를 G에서부터 2:1로 나누어 GG'=6, 따라서 AG'=24이다.",
-  "accessibilityDescription": "같은 눈금의 두 줄에서 A, G, G프라임을 위에, D를 아래에 표시한다. D는 위 줄 맨 오른쪽 점과 같은 위치이며 AG=18, GG프라임=6, G프라임D=3이다.",
+  "accessibilityDescription": "같은 눈금 세 줄에서 A와 G 및 AD의 내분비 2:1은 첫째 줄에, G프라임과 D는 각각 둘째와 셋째 줄에 표시한다. A=0, G=18, G프라임=24, D=27이다.",
   "sourceConditions": [
     {
       "id": "given",
@@ -68,13 +75,13 @@
       "mappedTo": [
         "numberLine.rows[0].points[1].value",
         "numberLine.rows[0].points[2].divides",
-        "numberLine.rows[1].points[0].value"
+        "numberLine.rows[2].points[0].value"
       ]
     },
     {
       "id": "second",
       "condition": "G'은 BCG의 무게중심이므로 GG':G'D=2:1, G'의 위치는 24",
-      "mappedTo": "numberLine.rows[0].points[3].value"
+      "mappedTo": "numberLine.rows[1].points[0].value"
     }
   ],
   "newVisualInformation": [

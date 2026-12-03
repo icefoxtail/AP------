@@ -169,26 +169,11 @@
     "expressionLabels": [],
     "dimensions": [
       {
-        "id": "dim0",
-        "from": "A",
-        "to": "D",
-        "label": "2",
-        "side": "ABOVE"
-      },
-      {
         "id": "dim1",
         "from": "E",
         "to": "C",
         "label": "4",
         "side": "ABOVE"
-      },
-      {
-        "id": "dc6-full",
-        "from": "D",
-        "to": "C",
-        "label": "6",
-        "side": "RIGHT",
-        "style": "CURVE"
       }
     ],
     "angles": [
@@ -215,6 +200,38 @@
         "label": "x",
         "style": "ARC",
         "factRole": "GIVEN"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kAC",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "D",
+          "C"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "dim0",
+            "from": "A",
+            "to": "D",
+            "label": "2",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          },
+          {
+            "id": "dc6-full",
+            "from": "D",
+            "to": "C",
+            "label": "6",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },

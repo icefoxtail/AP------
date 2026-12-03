@@ -85,3 +85,17 @@
 - 19 연향중 2기말 q5 문제·해설: A 이름 미배치에 캔버스 확대, 이름 힌트 제거. 해설에만 임의로 그린 a=30° 예시임을 명시하고 일반적 관계와 혼동하지 않도록 설명. 문제 SHA-256 `3652528947a973e5db3dd8671e219bdb7433a94392e741d93f816e0a6cb9eae2`, 해설 `9a1c083c55b826e933f99556cac9bbbd39f815c5432493d1ec975823a43424a6`.
 - 19 왕운중 1기말 q15 해설: 미등록 A-coordinate 힌트를 제거하고 A·B·P 좌표는 보존. SHA-256 `9457ec0cebf307fda17d38921be4c05b9056d6518a6e1d276f21aba68358a6f9`.
 - 위 4건은 현행 5b9d259f shallow/full 각 4/4 OK. 재렌더·문제 슬롯·학생 화면 확인 NOT_RUN.
+
+### 재시도 후 추가 보정 후보 (2026-12-03)
+
+- `19_동산여중_2학기_기말_중3_유사-q23-solution`: A 이름을 호 위 A 방향으로 유도, x=1 교점과 구별 재검 필수. plan SHA-256 `8f003a5dc30a01421567c4142a9da9493c3d1033478be83a514410435debf366`.
+- `19_신흥중_1학기_기말_중3_유사-q18-problem`: 부호를 유지하면서 x·y 표시 창 축소, 원 그림과 동일성 EVIDENCE_DEBT. plan SHA-256 `04306f01f20f71ff73c9dac2d0009652d2cb2c718cc6c106d49a69cf481c16a5`.
+- `19_연향중_2학기_기말_중3_유사-q5-problem`: 사분원과 직각삼각형 전체를 강체 90° 회전. plan SHA-256 `0633e851d800dcdfdba2aefe9abe98b4173bae3b848b84c07ae13abe4f16c2cd`.
+- `19_연향중_2학기_기말_중3_유사-q5-solution`: 문제와 같은 강체 회전 및 a=30° 예시 표기 유지. plan SHA-256 `c50767f27e755347ac3bab6711ddc00b8cc3d1b08ddc4dd0434bb88947e129c0`.
+- 현행 5b9d259f 공식 lint shallow/full 각 18/18 OK. 위 후보의 실제 재렌더·학생 화면·문제 슬롯 또는 기존 시각 HOLD 해소 확인은 NOT_RUN.
+
+### 후속 수리 후보 (2026-12-03)
+
+- `19_왕운중_1학기_기말_중3_유사-q15-solution`: 실물 검수에서 P가 A 근처로 오독되는 문제에 실제 P(0,6)에서 출발하는 좌표 지시선 적용. plan SHA-256 `f17f13f3d4dc1f6c58a59a3ece5398bb060a036a29171a600e4e62b6f938981c`.
+- 5b9d259f 공식 shallow/full 각 7/7 OK. 재렌더·두 크기 학생 화면 및 점 이름 소유 확인 NOT_RUN.
+- 왕운 q15 해설의 A/P 점 이름 오소유 HOLD에 대해 최신 좌표 띠 지시를 적용했다. 다항 graph의 named requiredPoints A(−2,4), B(3,9)를 `coordinatePlacement:PANEL`로 보존하고 P(0,6)는 실제 점에 닿는 지시선으로 표시한다. 기존 삼각형 영역은 같은 좌표의 이름 없는 보조점을 참조한다. plan SHA-256 `619d54117de0c65a2665e0b373fd4f11e1b195999b40405c9b0fbfb3c3253564`; 5b9d259f 공식 shallow/full 각 1/1 OK. 좌표 띠·중복 점·점 이름 소유 및 두 크기 화면 재렌더 확인 NOT_RUN.

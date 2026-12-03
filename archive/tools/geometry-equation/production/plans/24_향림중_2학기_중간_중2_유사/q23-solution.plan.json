@@ -414,7 +414,8 @@
             "value": 50,
             "label": "50",
             "style": "ARC",
-            "factRole": "GIVEN"
+            "factRole": "GIVEN",
+            "labelPlacement": "LEADER"
           },
           {
             "id": "aACE",
@@ -436,8 +437,7 @@
         "vertex": "B",
         "rays": [
           "C",
-          "D",
-          "E"
+          "D"
         ],
         "at": "LEFT",
         "angles": [
@@ -452,7 +452,19 @@
             "label": "20",
             "style": "ARC",
             "factRole": "GIVEN"
-          },
+          }
+        ]
+      },
+      {
+        "id": "angB2",
+        "kind": "ANGLE",
+        "vertex": "B",
+        "rays": [
+          "C",
+          "E"
+        ],
+        "at": "BELOW",
+        "angles": [
           {
             "id": "aCBE",
             "refs": [
@@ -491,7 +503,8 @@
       "sourceQuote": "$\\angle B$의 삼등분선(각각 $\\angle CBD=20",
       "mappedTo": [
         "planeMarks.callouts[1]",
-        "planeMarks.callouts[0]"
+        "planeMarks.callouts[0]",
+        "planeMarks.callouts[2]"
       ]
     },
     {

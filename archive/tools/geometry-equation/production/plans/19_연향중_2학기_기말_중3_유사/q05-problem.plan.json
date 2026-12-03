@@ -15,8 +15,18 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "0"
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-1"
+                },
+                {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              ]
             },
             {
               "kind": "integer",
@@ -34,12 +44,22 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "1"
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-1"
+                },
+                {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              ]
             },
             {
               "kind": "integer",
-              "value": "0"
+              "value": "1"
             }
           ]
         },
@@ -55,11 +75,11 @@
         "args": {
           "dx": {
             "kind": "integer",
-            "value": "0"
+            "value": "-1"
           },
           "dy": {
             "kind": "integer",
-            "value": "1"
+            "value": "0"
           }
         },
         "outputType": "POINT",
@@ -71,6 +91,21 @@
         "inputs": [],
         "args": {
           "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-1"
+                },
+                {
+                  "kind": "rational",
+                  "numerator": "1",
+                  "denominator": "2"
+                }
+              ]
+            },
             {
               "kind": "expression",
               "op": "mul",
@@ -91,11 +126,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "kind": "rational",
-              "numerator": "1",
-              "denominator": "2"
             }
           ]
         },
@@ -113,6 +143,20 @@
               "op": "mul",
               "args": [
                 {
+                  "kind": "integer",
+                  "value": "-1"
+                },
+                {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
                   "kind": "rational",
                   "numerator": "1",
                   "denominator": "2"
@@ -128,10 +172,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "kind": "integer",
-              "value": "0"
             }
           ]
         },
@@ -145,29 +185,39 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "1"
-            },
-            {
               "kind": "expression",
               "op": "mul",
               "args": [
                 {
-                  "kind": "rational",
-                  "numerator": "1",
-                  "denominator": "3"
+                  "kind": "integer",
+                  "value": "-1"
                 },
                 {
                   "kind": "expression",
-                  "op": "sqrt",
+                  "op": "mul",
                   "args": [
                     {
-                      "kind": "integer",
-                      "value": "3"
+                      "kind": "rational",
+                      "numerator": "1",
+                      "denominator": "3"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        }
+                      ]
                     }
                   ]
                 }
               ]
+            },
+            {
+              "kind": "integer",
+              "value": "1"
             }
           ]
         },

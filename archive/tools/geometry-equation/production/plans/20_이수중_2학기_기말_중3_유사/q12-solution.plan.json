@@ -313,19 +313,6 @@
         "arcs": 1,
         "side": "INNER",
         "factRole": "GIVEN"
-      },
-      {
-        "id": "aD",
-        "refs": [
-          "F",
-          "D",
-          "E"
-        ],
-        "value": 70,
-        "label": "70°",
-        "arcs": 1,
-        "side": "INNER",
-        "factRole": "CONCLUSION"
       }
     ],
     "callouts": [
@@ -363,7 +350,19 @@
             "label": "100°",
             "arcs": 1,
             "factRole": "DERIVED_INTERMEDIATE"
-          },
+          }
+        ]
+      },
+      {
+        "id": "k2",
+        "kind": "ANGLE",
+        "vertex": "O",
+        "rays": [
+          "E",
+          "F"
+        ],
+        "at": "BELOW",
+        "angles": [
           {
             "id": "aEOF",
             "refs": [
@@ -377,6 +376,30 @@
             "factRole": "DERIVED_INTERMEDIATE"
           }
         ]
+      },
+      {
+        "id": "kD",
+        "kind": "ANGLE",
+        "vertex": "D",
+        "rays": [
+          "F",
+          "E"
+        ],
+        "at": "LEFT",
+        "angles": [
+          {
+            "id": "aD",
+            "refs": [
+              "F",
+              "D",
+              "E"
+            ],
+            "value": 70,
+            "label": "70°",
+            "arcs": 1,
+            "factRole": "CONCLUSION"
+          }
+        ]
       }
     ]
   },
@@ -388,7 +411,9 @@
       "condition": "$\\angle DOF = 180^\\circ - 60^\\circ = 120^\\circ$",
       "mappedTo": [
         "planeMarks.angles",
-        "planeMarks.callouts[0].angles"
+        "planeMarks.callouts[0].angles",
+        "planeMarks.callouts[1].angles",
+        "planeMarks.callouts[2].angles"
       ]
     },
     {
@@ -397,7 +422,9 @@
       "mappedTo": [
         "mathPlan.nodes",
         "planeMarks.angles",
-        "planeMarks.callouts[0].angles"
+        "planeMarks.callouts[0].angles",
+        "planeMarks.callouts[1].angles",
+        "planeMarks.callouts[2].angles"
       ]
     },
     {
@@ -405,7 +432,9 @@
       "condition": "남은 호 $FE$의 크기는",
       "mappedTo": [
         "planeMarks.angles",
-        "planeMarks.callouts[0].angles"
+        "planeMarks.callouts[0].angles",
+        "planeMarks.callouts[1].angles",
+        "planeMarks.callouts[2].angles"
       ]
     }
   ],

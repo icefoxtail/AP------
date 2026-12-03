@@ -20,7 +20,18 @@
       -1,
       17
     ],
-    "requiredPoints": [],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -2,
+        "y": 4
+      },
+      {
+        "id": "B",
+        "x": 3,
+        "y": 9
+      }
+    ],
     "axisTickValues": {
       "x": [],
       "y": []
@@ -35,14 +46,16 @@
       ],
       "points": [
         {
-          "id": "A",
-          "curveX": "-2",
-          "coordinates": true
+          "id": "U",
+          "x": "-2",
+          "y": "4",
+          "unnamed": true
         },
         {
-          "id": "B",
-          "curveX": "3",
-          "coordinates": true
+          "id": "V",
+          "x": "3",
+          "y": "9",
+          "unnamed": true
         },
         {
           "id": "O",
@@ -52,16 +65,17 @@
         {
           "id": "P",
           "x": "0",
-          "y": "6"
+          "y": "6",
+          "unnamed": true
         }
       ],
       "polygons": [
         {
           "id": "tri",
           "points": [
-            "A",
+            "U",
             "O",
-            "B"
+            "V"
           ],
           "fill": "LIGHT"
         }
@@ -72,6 +86,14 @@
           "from": "O",
           "to": "P",
           "dashed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "cP",
+          "point": "P",
+          "text": "P(0,6)",
+          "labelKind": "MATH"
         }
       ]
     }
@@ -92,8 +114,7 @@
       "id": "intersections",
       "condition": "교점 A(−2,4), B(3,9)",
       "mappedTo": [
-        "graphPlan.overlays.points[0]",
-        "graphPlan.overlays.points[1]"
+        "graphPlan.requiredPoints"
       ]
     },
     {
@@ -107,5 +128,6 @@
   ],
   "newVisualInformation": [
     "교점에서 원점으로 이어진 두 변과 공통 y축 길이 OP=6을 도해에 나타낸다."
-  ]
+  ],
+  "coordinatePlacement": "PANEL"
 }

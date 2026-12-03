@@ -114,3 +114,10 @@
 | `18_연향중 1학기 기말 중3 q22 solution` | 기존 batch-034 판정: plan caption은 예시·일반 조건을 갖췄으나 학생 화면에 안 보임 | caption 내용은 정확하므로 최신 JS/렌더의 표시 경로 확인 필요. 기존 장부 plan 경로는 현 checkout에서 찾지 못함 | 기존 경로 `archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중3_유사/q22-solution.plan.json` (현 checkout 없음) / NOT_RUN |
 
 - 이 배치의 현행 집계: plan 수정 16건, shallow/full 각각 16/16 통과, 후속 보류 8건. 16개 pass plan은 모두 `재렌더 대기`이며 q10-problem은 문항 JS 그림 참조도 필요하다. 렌더·JS·엔진·학생 화면 확인 및 main 병합은 `NOT_RUN`.
+### 후속 수리 후보 (2026-12-03)
+
+- `17_경북창포중_1학기_기말_중3_유사-q6-solution`: 가로 축척을 2배로 하여 점 이름 간격 확대; 값과 가로 비율 보존. plan SHA-256 `fd87091c6f33879e10247c832b06d603e5c1dd3c8ff216f41e42b93141267883`.
+- `18_연향중_1학기_기말_중3_유사-q23-solution`: axisFold false로 축 접기 제거, 꼭짓점과 눈금 유지. plan SHA-256 `9d497b2ca56f5e3f0f07f4cb9fc8124e1ca5eb497302178d3a0987bd502153f7`.
+- 5b9d259f 공식 shallow/full 각 7/7 OK. 재렌더·두 크기 학생 화면 및 점 이름 소유 확인 NOT_RUN.
+- 18 연향 2기말 q3 문제: P 이름 미배치에 정사각형 네 기준점을 90° 강체 회전해 각·호·수선 관계 보존(4/4 좌표 대조), 답은 미표기. SHA-256 `5ca5091cd956199f12b1251e51c0401b7ea67a96581deb6e34691f1da1b05225`.
+- 17 경북대도 q9 해설: 독립 화면 검수에서 정상 입력 domain [0,6]이 piecewise OVERVIEW 단계에서 약 [2.553,3.447]로 바뀌어 포물선이 꼭짓점의 짧은 조각만 보였다. 같은 식·시간축·V(3,105)를 공식 multi-curve plan의 [0,6] 구간으로 재구성했다. SHA-256 `66bb38edc68c5681c75b4e3316fbb54bf1b7cdd80fd49542e2d8c419f058fde9`, 5b9d259f 공식 shallow/full 각 1/1 OK. 실제 상승·하강 곡선 및 점 위치 화면 재검 NOT_RUN.
