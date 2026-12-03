@@ -244,14 +244,14 @@ test('engine test comparison: names that hold the snapshot path match across bas
 // ---- a green gate must have compared something -------------------------------------------------------------------------------
 const failRec = (more = {}) => rec('FAILED', {code: 'UNSUPPORTED_DISPLAY_ENVELOPE', stage: 'compose', detailFull: '{"status":"COMPOSITE_PANEL_NOT_COMPOSED","detail":{"status":"X"}}', ...more});
 
-test('209 identical failures break nothing, but no bytes were compared and the run says so', () => {
+test('identical failures break nothing, but no bytes were compared and the run says so', () => {
   const rows = items.map(i => compareItem(i.dir, failRec(), failRec()));
   assert.equal(rows.every(r => r.verdict === 'BOTH_FAIL_SAME'), true);
   const s = summarize(rows);
-  assert.equal(s.total, 209); assert.equal(s.byteCompared, 0); assert.equal(s.pass, true);
+  assert.equal(s.total, rows.length); assert.equal(s.byteCompared, 0); assert.equal(s.pass, true);
   assert.match(decide({rows, summary: s, changedCount: 1}).reason, /no figure was drawn on both sides/);
   const cover = evaluate(rows, {kindOf: d => planKinds(plans[d])});
-  assert.equal(cover.byteCompared, 0); assert.equal(cover.cannotVouch, true); assert.equal(cover.selected, 209);
+  assert.equal(cover.byteCompared, 0); assert.equal(cover.cannotVouch, true); assert.equal(cover.selected, rows.length);
 });
 
 test('a changed kind with no byte comparison is NOT_COVERED, even when other kinds were compared', () => {

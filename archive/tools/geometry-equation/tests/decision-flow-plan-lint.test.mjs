@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
+const cli=fileURLToPath(new URL('../ops/claude-batch/plan-lint.cjs',import.meta.url));
+const seed=JSON.parse(fs.readFileSync(new URL('../ops/golden/item159decisionflow/plan.json',import.meta.url),'utf8'));
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'flow-lint-'));
+function run(plan,shallow){const file=path.join(tmp,'q12-problem.plan.json');fs.writeFileSync(file,JSON.stringify(plan));const args=[cli,file,'--json',...(shallow?['--shallow']:[])];const p=spawnSync(process.execPath,args,{encoding:'utf8',timeout:90000});assert.notEqual(p.status,null,p.error?.message);let rows=p.stdout.trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);assert.equal(rows.length,1,p.stderr);return {exit:p.status,result:rows[0]};}
+test('actual official lint routes decision plan in shallow and full modes',()=>{for(const shallow of [true,false]){const r=run({...seed,figureRole:'problem'},shallow);assert.equal(r.exit,0,JSON.stringify(r));assert.equal(r.result.status,'OK',JSON.stringify(r));}});
+test('official lint refuses an illegal node and incorrect role',()=>{const bad=structuredClone(seed);bad.flow.nodes[0].type='OTHER';const a=run(bad,true);assert.equal(a.exit,1);assert.equal(a.result.code,'FLOW_NODE_INVALID');const b=run({...seed,figureRole:'nonsense'},true);assert.equal(b.exit,1);assert.equal(b.result.code,'INVALID_FIGURE_ROLE');});
+test.after(()=>{fs.unlinkSync(path.join(tmp,'q12-problem.plan.json'));fs.rmdirSync(tmp);});
