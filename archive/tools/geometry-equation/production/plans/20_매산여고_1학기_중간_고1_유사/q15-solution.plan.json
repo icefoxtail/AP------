@@ -3,22 +3,47 @@
   "numberLine": {
     "axisVariable": false,
     "variable": "a",
-    "rows": [{
-      "kind": "POINTS",
-      "label": "자연수 해",
-      "band": false,
-      "points": [
-        {"id": "a1", "value": "1", "hideName": true, "showValue": false},
-        {"id": "a2", "value": "2", "hideName": true, "showValue": false},
-        {"id": "a3", "value": "3", "hideName": true, "showValue": false}
-      ]
-    }]
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "자연수 해",
+        "band": false,
+        "points": [
+          {
+            "id": "a1",
+            "value": "1",
+            "hideName": true
+          },
+          {
+            "id": "a2",
+            "value": "2",
+            "hideName": true
+          },
+          {
+            "id": "a3",
+            "value": "3",
+            "hideName": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "원점",
+        "points": [
+          {
+            "id": "O",
+            "value": "0",
+            "hideName": true
+          }
+        ]
+      }
+    ]
   },
   "numberLineCaption": {
     "text": "가능한 a의 자연수"
   },
-  "caption": "D=29−8a≥0에서 a≤29/8이다. a는 자연수이므로 0을 제외하고 1,2,3의 세 값이다.",
-  "accessibilityDescription": "판별식과 자연수 조건을 적용해 가능한 a의 값 1, 2, 3을 수직선 위에 표시한다.",
+  "caption": "판별식으로 a≤29/8이고 a는 자연수이다. 수직선에는 가능한 a=1, 2, 3과 자연수가 아닌 원점 0을 구분해 표시한다.",
+  "accessibilityDescription": "수직선에서 자연수 해 1, 2, 3을 각각 점과 숫자로 나타내고, 원점 0도 기준 눈금으로 표시한다.",
   "sourceConditions": [
     {
       "id": "limit",

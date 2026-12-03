@@ -73,3 +73,36 @@
 ### 수정본 렌더 확인
 
 수정한 19개 canonical plan과 활성 사본 3개는 plan-lint를 통과했다. 실제 재렌더와 학생 화면 확인은 수행하지 않았으므로 라벨 자리·P/Q 표시·배치 hold 해제 여부는 렌더 담당이 확인한다.
+
+## 2026-12-03 Peer G 최신 판정 후속
+
+- 최신 판정 원본: `repairs/peer-g-b029-rerender-final-20261203.md` (source pin `f9eea9817291d94ca1b94c0b359cea820380e0ad`, repair pin `d02f250777994b0264984ee398032ad914662de1`). main 반영 4건은 이미 해결되어 제외했다. 최신 7개 렌더 실패와 그중 plan으로 고칠 수 있는 HOLD 4건을 다시 수정했다.
+- 최신 문항 텍스트 확인 기준은 `origin/main` `3ecab8242eaa363f5a6dd8af00e30cfef086df73`. 대상 JS에서 관찰한 차이는 기존 그림 참조/표시 메타데이터이며 발문·보기·정답·해설 문장은 바뀌지 않았다.
+- 공식 검사기는 최신 main의 `archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs`를 사용했다. 같은 11개 플랜 shallow 11/11 OK, FAIL 0, SKIP 0, exit 0; full 11/11 OK, FAIL 0, SKIP 0, exit 0.
+- 수정 11건은 모두 `재렌더 대기`. 렌더·PNG 확인·JS 연결·엔진 변경·main 병합은 `NOT_RUN`.
+
+| 문항·역할 | 원래 최신 실패/HOLD 사유 | 수정 | shallow / full | 플랜 경로 | SHA-256 | 상태 |
+|---|---|---|---|---|---|---|
+| 20_풍덕중_2학기_중간_중2_수학 q16 해설 | `LAYOUT_INVENTORY_INCOMPLETE: a5` | 9 cm 라벨을 해당 횡단선 조각에 맞게 위·오른쪽으로 유도. 평행선·4, x, 2·6, 9, 3·15 cm와 x+y 풀이 정보는 유지. | PASS / PASS | `archive/tools/geometry-equation/production/plans/20_풍덕중_2학기_중간_중2_수학/q16-solution.plan.json` | `FB240E28ED4A45F5BE66B1F9B21D577BA09A8E0143EB0344DCC60C7CE934FE9E` | 재렌더 대기 |
+| 20_연향중_2학기_기말_중2_유사 q16 해설 | `NUMBER_LINE_LABELS_TOO_CLOSE: r1-pt-H-name, r1-ratio-G-second` | 자동 2:1 분할 라벨을 값 점으로 바꿔 A=0, G=24, G′=32, D=36을 숫자와 이름으로 표시. 캡션은 두 번의 2:1 내분과 GG′=8 cm를 보존. | PASS / PASS | `archive/tools/geometry-equation/production/plans/20_연향중_2학기_기말_중2_유사/q16-solution.plan.json` | `8BCFAB9C240775FD226D6E87FD126E1B81071CA2C0B00D89DEA463E6CE4221A4` | 재렌더 대기 |
+| 20_왕의중_2학기_중간_중2_유사 q11 해설 | `LAYOUT_INVENTORY_INCOMPLETE: O-name` | 외심 O 이름을 중심각 라벨에서 떨어진 위·왼쪽으로 유도. 90°, 120°, 150° 및 원주각 45°는 유지. | PASS / PASS | `archive/tools/geometry-equation/production/plans/20_왕의중_2학기_중간_중2_유사/q11-solution.plan.json` | `96E93EF494DBA3B5AF8A4ED17DF235888EA2B6E814C353695553DCD28BCD72F2` | 재렌더 대기 |
+| 20_연향중_2학기_기말_중3_유사 q1 문제 | `LABEL_DEGREE_SIGN_MISMATCH: x1-label` | 문제 그림의 미지각 x₁, x₂에 들어 있던 도출값 34°, 130°를 제거하고 `x₁°`, `x₂°` 표기로 되돌림. 주어진 34°, 115°와 현 길이 8은 보존. 그림 캡션·대체 설명은 학생용 문장으로 교체. | PASS / PASS | `archive/tools/geometry-equation/production/plans/20_연향중_2학기_기말_중3_유사/q01-problem.plan.json` | `CF6DB4109B24EB1D6E31346C146C4AE57A1EA89B94242064D8478364C0561A11` | 재렌더 대기 |
+| 20_연향중_2학기_기말_중3_유사 q5 해설 | `LAYOUT_INVENTORY_INCOMPLETE: aQ-label` | ∠CQD=20° 라벨을 각의 안쪽 빈자리로 유도하고 아래·오른쪽 배치 힌트를 추가. 40°, 20° 및 호 CD=DE=4 cm는 유지. | PASS / PASS | `archive/tools/geometry-equation/production/plans/20_연향중_2학기_기말_중3_유사/q05-solution.plan.json` | `22A8BB5DED57D3825DD86C8BB9549AEB94505E5B9BDDA09A4C8C99C8045ED41A` | 재렌더 대기 |
+| 20_이수중_2학기_기말_중3_유사 q12 해설 | `LAYOUT_INVENTORY_INCOMPLETE: aDOE-label, aDOF-label, aEOF-label, O-name` | 세 중심각을 각 안에 배치하도록 AUTO로 전환하고 120°, 100°, 140° 라벨을 서로 다른 쪽으로 유도. O 이름도 중심각 라벨에서 분리. 주어진 60°, 50°와 결론 70°는 유지. | PASS / PASS | `archive/tools/geometry-equation/production/plans/20_이수중_2학기_기말_중3_유사/q12-solution.plan.json` | `7297D20765950F5160EFB149F7D5826C9E2B71118E204ECD2E7D5ABD2DF1B939` | 재렌더 대기 |
+| 20_이수중_2학기_기말_중3_유사 q14 해설 | `LAYOUT_INVENTORY_INCOMPLETE: aCAD-label, aABD-label` | 105°와 30° 라벨을 각 내부 AUTO 배치로 바꾸고 105°는 왼쪽, 30°는 아래쪽을 먼저 시도. 45°, 도출 30°와 원주각 대응은 유지. | PASS / PASS | `archive/tools/geometry-equation/production/plans/20_이수중_2학기_기말_중3_유사/q14-solution.plan.json` | `E1C812B6BC81E47364877B1FFEC6BAF74631E5CFAB1685027268E3345F0D78D1` | 재렌더 대기 |
+| 20_매산여고_1학기_중간_고1_유사 q15 해설 | HOLD: 자연수 1, 2, 3과 원점 눈금이 보이지 않아 점을 자연수와 연결하기 어려움 | 1, 2, 3 값 라벨을 표시하고 별도 원점 행에 0을 추가. 자연수 해와 기준점은 서로 다른 행으로 구분. | PASS / PASS | `archive/tools/geometry-equation/production/plans/20_매산여고_1학기_중간_고1_유사/q15-solution.plan.json` | `4B527E846AC29FF789C28B4FFA62426D6C07B2A868372343171107C92923D2B4` | 재렌더 대기 |
+| 20_매산여고_1학기_중간_고2_수학I_유사 q20 해설 | HOLD: A의 직각 표식이 없고 대체 텍스트가 엔진에서 표식을 못 그렸다고 안내 | 점 A에 90 라벨 callout을 연결해 ∠OAB=90°를 표시하고, caption/alt에서 미지원 내부 설명을 제거. y=4 sin(πx/8), A=(4,4), B=(8,0), 넓이 16은 유지. | PASS / PASS | `archive/tools/geometry-equation/production/plans/20_매산여고_1학기_중간_고2_수학I_유사/q20-solution.plan.json` | `D627665A38CFFFAD295731C55646D94EFEC8A2F83F650E82A32BD2422690B28C` | 재렌더 대기 |
+| 20_연향중_2학기_기말_중3_유사 q1 해설 | HOLD: 대체 텍스트가 구체적 도형 설명 없이 엔진 그림이라 하고, caption이 서로 다른 같은 길이의 현을 같은 현으로 오해시킴 | caption/alt를 두 원, 길이 8인 현, 34°·115° 원주각, 작은 중심각 130°, 합 164°에 맞게 다시 씀. | PASS / PASS | `archive/tools/geometry-equation/production/plans/20_연향중_2학기_기말_중3_유사/q01-solution.plan.json` | `16F39BB207BB20A5A77880C64432FF19EEBBC2B33D9E3B98A31AA483D7C2EC1C` | 재렌더 대기 |
+| 20_신흥중_2학기_중간_중3_유사 q23 해설 | HOLD: 최솟값 −3과 최댓값 7을 가리키는 점/좌표가 그림에 없음 | f의 최솟점 M(1,−3), g의 최댓점 N(2,7)을 좌표와 함께 표시하고 A−B=−10을 캡션/대체 설명에 연결. | PASS / PASS | `archive/tools/geometry-equation/production/plans/20_신흥중_2학기_중간_중3_유사/q23-solution.plan.json` | `7F787C5415F6E16A54F1218DB2461CA7DB95D913351F3A4141349A09304402D3` | 재렌더 대기 |
+
+### 최신 판정상 plan-only 범위 밖 보류 4건
+
+| 문항·역할 | 최신 사유 | 필요한 변경 / 근거 |
+|---|---|---|
+| 20_금당고_1학기_중간_고1_유사 q19 해설 | 두 화면 폭에서 총이익 전개식과 계산 과정이 심하게 깨져 읽기 어렵다. | 해설 HTML/JS 본문에 줄바꿈 또는 표시 폭 조정이 필요하다. 최신 peer report의 실제 화면 판정이며, 이 작업은 본문을 바꾸지 않는다. |
+| 20_연향중_1학기_기말_중3_유사 q20 문제 | 포물선 폭이 좁고 h(x)가 표시되며 P·Q/영역 경계가 읽기 어렵다. | 문제에 없는 helper referenceCurve의 자동 식 라벨을 숨기는 검증된 engine plan 필드가 없다. 보조 곡선 경계를 보존하면서 식 라벨을 숨기는 엔진 기능이 필요하다. 기존 장부의 엔진 근거도 유지한다. |
+| 20_순천고_1학기_중간_고1_유사 q2 문제 | 최신 판정 `LANG_OR_ALT_FAIL`. | 현재 plan의 한글 caption/대체 설명은 직육면체와 AG를 구체적으로 설명하지만, 보고서에 실패한 문구나 필드 식별이 없다. 렌더 담당이 실제 SVG title/desc와 학생 화면 alt를 비교해 정확한 필드를 밝혀야 한다. 문항 JS alt 수정이 필요하면 이 작업 범위 밖이다. |
+| 20_신흥중_2학기_중간_중3_유사 q2 해설 | 두 폭 캡처가 대체 텍스트 불일치로 실패해 학생 PNG가 없고, 실제 화면 검수는 NOT_RUN. | 현재 plan의 풀이 설명만으로 불일치 대상을 특정할 수 없다. JS `solutionImageAlt`·plan accessibility description·렌더 SVG 설명을 함께 대조해 수정해야 하며, source metadata 변경과 재캡처는 이 plan-only 범위 밖이다. |
+| 20_연향중_2학기_기말_중3_유사 q3 해설 | 이전 batch-029 장부의 `TARGET_HORIZONTAL_OVERFLOW`; 390 px 화면의 imageRect는 x=42.28, 폭=305.42, outsideScreenPx=0인데 page target 판정은 실패. 최신 Peer G 19건에는 재시도 행이 없다. | plan 변경 근거가 없고 최신 target 판정이 필요하다. 렌더 담당이 JS/page target 계산과 최신 source 연결을 확인해야 한다. |
+
+**요약:** 수정 11건, shallow/full 각각 11건 통과(재렌더 대기 11건), plan-only 보류 5건. 최신 판정에서 성공/main 반영된 4건은 제외했다.

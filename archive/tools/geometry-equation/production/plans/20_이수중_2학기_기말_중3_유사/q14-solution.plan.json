@@ -1,6 +1,9 @@
 {
   "capability": "construction-spike-v1",
-  "coordinateCanvas": {"width": 720, "height": 600},
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
     "realization": {
@@ -195,7 +198,7 @@
         "label": "105°",
         "arcs": 1,
         "side": "INNER",
-          "labelPlacement": "LEADER",
+        "labelPlacement": "AUTO",
         "factRole": "GIVEN"
       },
       {
@@ -235,7 +238,7 @@
         "label": "30°",
         "arcs": 1,
         "side": "INNER",
-          "labelPlacement": "LEADER",
+        "labelPlacement": "AUTO",
         "factRole": "CONCLUSION"
       }
     ],
@@ -275,5 +278,21 @@
   "newVisualInformation": [
     "C에서 계산한 30°와 같은 호 AD를 보는 B의 30°를 구분해 표시한다."
   ],
-  "sourceQuote": "두 점 $B, C$는 현 $AD$에 대하여 같은 쪽"
+  "sourceQuote": "두 점 $B, C$는 현 $AD$에 대하여 같은 쪽",
+  "labelHints": {
+    "aCAD-label": {
+      "prefer": "left",
+      "nudge": [
+        -8,
+        0
+      ]
+    },
+    "aABD-label": {
+      "prefer": "below",
+      "nudge": [
+        0,
+        8
+      ]
+    }
+  }
 }

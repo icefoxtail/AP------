@@ -1,6 +1,9 @@
 {
   "capability": "construction-spike-v1",
-  "coordinateCanvas": {"width": 720, "height": 600},
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
     "realization": {
@@ -322,7 +325,7 @@
         "label": "120°",
         "arcs": 1,
         "side": "INNER",
-          "labelPlacement": "LEADER",
+        "labelPlacement": "AUTO",
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
@@ -336,7 +339,7 @@
         "label": "100°",
         "arcs": 1,
         "side": "INNER",
-          "labelPlacement": "LEADER",
+        "labelPlacement": "AUTO",
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
@@ -350,7 +353,7 @@
         "label": "140°",
         "arcs": 1,
         "side": "INNER",
-          "labelPlacement": "LEADER",
+        "labelPlacement": "AUTO",
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
@@ -397,5 +400,35 @@
   "newVisualInformation": [
     "세 중심각의 합 360°와 호 FE를 보는 70° 원주각을 별도로 표시한다."
   ],
-  "sourceQuote": "반지름 $OD, OF$와의 수직 성질"
+  "sourceQuote": "반지름 $OD, OF$와의 수직 성질",
+  "labelHints": {
+    "aDOF-label": {
+      "prefer": "below-right",
+      "nudge": [
+        8,
+        8
+      ]
+    },
+    "aDOE-label": {
+      "prefer": "above-right",
+      "nudge": [
+        8,
+        -8
+      ]
+    },
+    "aEOF-label": {
+      "prefer": "left",
+      "nudge": [
+        -8,
+        0
+      ]
+    },
+    "O-name": {
+      "prefer": "below-left",
+      "nudge": [
+        -8,
+        8
+      ]
+    }
+  }
 }
