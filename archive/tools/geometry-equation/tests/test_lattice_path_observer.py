@@ -65,7 +65,7 @@ class CellPairObserver(unittest.TestCase):
             for y in range(6):
                 for a,b in ([((x,y),(x+1,y))] if x<4 else [])+([((x,y),(x,y+1))] if y<5 else []):
                     body.append(f'<g data-layer="30"><line data-role="road" id="r-{a}-{b}" x1="{46+60*a[0]}" y1="{342-60*a[1]}" x2="{46+60*b[0]}" y2="{342-60*b[1]}" stroke="#555" stroke-width="1.6" fill="none"/></g>')
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="332" height="384" data-lattice-path="lattice-path-figure-v1" data-cols="4" data-rows="5">'+''.join(body)+'</svg>'
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 384" width="332" height="384" data-lattice-path="lattice-path-figure-v1" data-cols="4" data-rows="5">'+''.join(body)+'</svg>'
 
     def test_pairs_and_visual_tampering(self):
         for cells,relation in [([[0,0],[1,0]],'HORIZONTAL'),([[0,0],[0,1]],'VERTICAL'),([[0,0],[1,1]],'DIAGONAL'),([[0,1],[1,0]],'DIAGONAL')]:
@@ -78,6 +78,14 @@ class CellPairObserver(unittest.TestCase):
                 if corrupt != svg: self.assertEqual(O.audit(lat,corrupt)['status'],'FAIL')
             self.assertEqual(O.audit(lat,svg.replace('data-layer="10"','data-layer="10" transform="translate(2 0)"',1))['status'],'FAIL')
             self.assertEqual(O.audit(lat,svg.replace('<svg ','<svg opacity="0" ',1))['status'],'FAIL')
+            self.assertEqual(O.audit(lat,svg.replace('viewBox="0 0 332 384"','viewBox="10000 10000 1 1"',1))['status'],'FAIL')
+            import xml.etree.ElementTree as ET
+            moved=ET.fromstring(svg)
+            for element in moved.iter():
+                if element.get('data-role') in ('road','cell-highlight'):
+                    for key in ('x','x1','x2'):
+                        if key in element.attrib: element.set(key,str(float(element.get(key))+1000))
+            self.assertIn('LP_CELL_GRID_OUT_OF_VIEW',O.audit(lat,ET.tostring(moved,encoding='unicode'))['errors'])
             overlay='<g data-layer="99"><rect data-role="road" x="48" y="284" width="56" height="56" fill="#fff"/></g>'
             self.assertEqual(O.audit(lat,svg.replace('</svg>',overlay+'</svg>'))['status'],'FAIL')
         with self.assertRaises(ValueError): O.Plan({'grid':{'cols':4,'rows':5},'cellPair':{'cells':[[0,0],[1,1]],'relation':'HORIZONTAL'}})

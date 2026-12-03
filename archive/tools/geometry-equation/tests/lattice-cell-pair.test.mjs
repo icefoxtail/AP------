@@ -36,6 +36,15 @@ test('real produced cells pass the independent SVG observer before the browser s
     const svg=fs.readFileSync(path.join(dir,files[0]),'utf8');
     assert.equal((svg.match(/data-role="cell-highlight"/g)||[]).length,2);
     assert.match(svg,/<title id="visual-title">격자의 두 칸<\/title>/);
+    const {pythonWorker}=await import('../production/worker.mjs');
+    const {latticeDescription}=await import('../production/lattice-path-v1.mjs');
+    const {fileURLToPath}=await import('node:url');
+    const observer=fileURLToPath(new URL('../production/lattice-path-observer-worker.py',import.meta.url));
+    const forged=svg.replace(/(<svg xmlns="http:\/\/www.w3.org\/2000\/svg" width=")[^"]+(" height=")[^"]+(" viewBox=)/,(_m,a,b,c)=>a+'1000'+b+'1000'+c);
+    assert.notEqual(forged,svg);
+    const audit=(await pythonWorker({lattice,svg:forged,accessibilityDescription:latticeDescription(plan,model)},{script:observer})).result;
+    assert.equal(audit.status,'FAIL');assert.ok(audit.errors.includes('LP_CELL_LABEL_VIEWPORT_INVALID'));
+
   }finally{
     if(previous===undefined)delete process.env.APMS_DRAFT_DIR;else process.env.APMS_DRAFT_DIR=previous;
     for(const f of fs.readdirSync(dir))fs.unlinkSync(path.join(dir,f));fs.rmdirSync(dir);

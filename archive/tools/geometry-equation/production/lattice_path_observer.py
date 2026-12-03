@@ -191,6 +191,10 @@ def audit(lat, svg, surface=None, accessibility_description=None):
         allowed_root = {'viewBox','width','height','preserveAspectRatio','role','aria-labelledby','data-lattice-path','data-cols','data-rows','data-publication-profile','data-safe-margin','style'}
         if set(root.attrib) - allowed_root or root.get('style') not in (None,'max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round'):
             errors.append('LP_CELL_ROOT_STYLE_INVALID')
+        try:
+            vb = [float(v) for v in re.split(r'[ ,]+',root.get('viewBox','').strip())]
+            if len(vb) != 4 or any(not math.isfinite(v) for v in vb) or any(abs(a-b)>TOL for a,b in zip(vb,(0,0,num(root,'width'),num(root,'height')))): errors.append('LP_CELL_VIEWBOX_INVALID')
+        except (TypeError,ValueError): errors.append('LP_CELL_VIEWBOX_INVALID')
         role_tags = {'road':('line','30'),'road-forbidden':('line','30'),'road-via':('line','35'),'path':('polyline','40'),'point':('circle','70'),'cell-highlight':('rect','10')}
         for group in root:
             if group.tag in (NS+'title',NS+'desc',NS+'rect'): continue
@@ -201,6 +205,13 @@ def audit(lat, svg, surface=None, accessibility_description=None):
             label_role = child.get('data-label-role')
             if label_role in ('point-name','count'):
                 if child.tag != NS+'g' or group.get('data-layer') != '90': errors.append('LP_CELL_PAINT_STRUCTURE_INVALID')
+                try:
+                    inner = child[0]
+                    _,_,bw,bh = box_of(child)
+                    allowed_inner = {'width','height','viewBox','data-outline-width','data-outline-height','id','data-owner','data-fact-role'}
+                    vb = [float(v) for v in re.split(r'[ ,]+',inner.get('viewBox','').strip())]
+                    if len(child) != 1 or inner.tag != NS+'svg' or set(inner.attrib) != allowed_inner or len(vb) != 4 or any(not math.isfinite(v) for v in vb) or any(abs(a-b)>TOL for a,b in zip(vb,(0,0,bw,bh))) or abs(num(inner,'width')-bw)>TOL or abs(num(inner,'height')-bh)>TOL or abs(num(inner,'data-outline-width')-bw)>TOL or abs(num(inner,'data-outline-height')-bh)>TOL: errors.append('LP_CELL_LABEL_VIEWPORT_INVALID')
+                except (IndexError,TypeError,ValueError): errors.append('LP_CELL_LABEL_VIEWPORT_INVALID')
                 if any(e.tag not in (NS+'g',NS+'svg',NS+'path') or any(k in e.attrib for k in ('style','opacity','visibility','display','clip-path','mask','filter')) or e.get('fill') not in (None,'currentColor') or e.get('stroke') not in (None,'currentColor') for e in child.iter()): errors.append('LP_CELL_LABEL_PAINT_INVALID')
             elif role not in role_tags or child.tag != NS+role_tags[role][0] or group.get('data-layer') != role_tags[role][1]:
                 errors.append('LP_CELL_PAINT_STRUCTURE_INVALID')
@@ -219,6 +230,7 @@ def audit(lat, svg, surface=None, accessibility_description=None):
     prims = []
     if geo is not None:
         u, x0, y0 = geo
+        if plan.cell_pair is not None and (x0 < -TOL or y0-plan.rows*u < -TOL or x0+plan.cols*u > num(root,'width')+TOL or y0 > num(root,'height')+TOL): errors.append('LP_CELL_GRID_OUT_OF_VIEW')
         px = lambda node: (x0 + node[0] * u, y0 - node[1] * u)
         # roads: every lattice edge exactly once, in the style of its class
         drawn = {}
