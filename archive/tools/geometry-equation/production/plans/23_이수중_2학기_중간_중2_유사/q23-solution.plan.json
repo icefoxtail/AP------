@@ -276,19 +276,6 @@
     ],
     "dimensions": [
       {
-        "id": "dAB",
-        "from": "A",
-        "to": "B",
-        "label": "8",
-        "value": 8,
-        "unit": "cm",
-        "style": "CURVE",
-        "side": "LEFT",
-        "factRole": "GIVEN",
-        "offset": "AUTO",
-        "offsetPx": 64
-      },
-      {
         "id": "dBC",
         "from": "B",
         "to": "C",
@@ -309,25 +296,60 @@
         "style": "CURVE",
         "side": "ABOVE",
         "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kAB",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "B"
+        ],
+        "at": "LEFT",
+        "dimensions": [
+          {
+            "id": "dAB",
+            "from": "A",
+            "to": "B",
+            "label": "8",
+            "value": 8,
+            "unit": "cm",
+            "style": "CURVE",
+            "side": "BELOW",
+            "factRole": "GIVEN",
+            "offset": "AUTO"
+          }
+        ]
       },
       {
-        "id": "dBH",
-        "from": "B",
-        "to": "H",
-        "label": "7",
-        "value": 7,
-        "unit": "cm",
-        "style": "CURVE",
-        "side": "RIGHT",
-        "factRole": "DERIVED_INTERMEDIATE",
-        "offset": "AUTO",
-        "offsetPx": 64
+        "id": "kBH",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "H"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "dBH",
+            "from": "B",
+            "to": "H",
+            "label": "7",
+            "value": 7,
+            "unit": "cm",
+            "style": "CURVE",
+            "side": "BELOW",
+            "factRole": "DERIVED_INTERMEDIATE",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 680,
-    "height": 520
+    "width": 720,
+    "height": 600
   },
   "caption": "이등변삼각형과 평행사변형 EBFD의 밑변 및 높이를 나타낸다.",
   "accessibilityDescription": "AB=AE=8cm, CD=CF=8cm, ED=BF=4cm인 관계를 표시한다. 밑변 BC=12cm, 높이 BH=7cm로 EBFD의 넓이는 28제곱센티미터이다.",
@@ -338,8 +360,8 @@
       "condition": "AB=8, BC=12, ABCD 넓이 84.",
       "sourceQuote": "$\\overline{AB}=8\\text{ cm}$",
       "mappedTo": [
+        "planeMarks.callouts[0].dimensions[0]",
         "planeMarks.dimensions[0]",
-        "planeMarks.dimensions[1]",
         "mathPlan.nodes[1]"
       ]
     },
@@ -350,7 +372,7 @@
       "mappedTo": [
         "mathPlan.nodes[7]",
         "rightAngles[0]",
-        "planeMarks.dimensions[3]"
+        "planeMarks.callouts[1].dimensions[0]"
       ]
     },
     {
@@ -369,7 +391,7 @@
       "mappedTo": [
         "planeMarks.equalLengths[2]",
         "planeMarks.parallels[0]",
-        "planeMarks.dimensions[2]"
+        "planeMarks.dimensions[1]"
       ]
     }
   ],

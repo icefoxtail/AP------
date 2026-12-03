@@ -241,30 +241,51 @@
         "label": "11",
         "style": "CURVE",
         "factRole": "GIVEN"
-      },
+      }
+    ],
+    "callouts": [
       {
-        "id": "bf7",
-        "from": "B",
-        "to": "F",
-        "label": "7",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
-      },
-      {
-        "id": "ce7",
-        "from": "C",
-        "to": "E",
-        "label": "7",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
-      },
-      {
-        "id": "ef3",
-        "from": "E",
-        "to": "F",
-        "label": "3",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
+        "id": "kBC",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "E",
+          "F",
+          "C"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "bf7",
+            "from": "B",
+            "to": "F",
+            "label": "7",
+            "style": "CURVE",
+            "factRole": "CONCLUSION",
+            "side": "BELOW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "ce7",
+            "from": "C",
+            "to": "E",
+            "label": "7",
+            "style": "CURVE",
+            "factRole": "CONCLUSION",
+            "side": "BELOW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "ef3",
+            "from": "E",
+            "to": "F",
+            "label": "3",
+            "style": "CURVE",
+            "factRole": "CONCLUSION",
+            "side": "BELOW",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
@@ -309,9 +330,9 @@
       "id": "result",
       "condition": "BF=7, CE=7에서 EF=3을 얻는다.",
       "mappedTo": [
-        "planeMarks.dimensions[2]",
-        "planeMarks.dimensions[3]",
-        "planeMarks.dimensions[4]"
+        "planeMarks.callouts[0].dimensions[0]",
+        "planeMarks.callouts[0].dimensions[1]",
+        "planeMarks.callouts[0].dimensions[2]"
       ],
       "sourceQuote": "line{BF}=\\overline{AB}=7\\text{ cm}"
     }
@@ -319,13 +340,5 @@
   "newVisualInformation": [
     "A와 D의 이등분선이 BC 위에 B, E, F, C 순서의 두 점을 만드는 관계를 도형으로 보인다.",
     "엇각과 이등분선이 주는 BF=7, CE=7 및 그 차 EF=3을 길이 표시로 나타낸다."
-  ],
-  "labelHints": {
-    "E-name": {
-      "prefer": "N"
-    },
-    "F-name": {
-      "prefer": "S"
-    }
-  }
+  ]
 }

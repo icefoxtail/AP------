@@ -116,3 +116,8 @@
 - 향림중 q23 해설: aACD 각 라벨 배치 실패에 C에서 50°·100°를 같은 반직선 관계의 별도 각 callout으로 옮겼다. SHA-256 `83d858d665a158087c022c7b2a1a8018b3def0dded57137a1245e65b621bdd7f`.
 - 신흥중 q9 해설: 네 치수 라벨 미배치에 BC=12, DE=8, IH=3을 해당 점을 보존한 선분 callout으로 옮기고 AB·AC는 원 그림에 유지했다. SHA-256 `9e6b49a2774652c407ae48c92c5f7e4d7f0de3fddf8e3f19187b3e4e7f700af4`.
 - 위 2건과 batch45 q12는 5b9d259f 공식 lint shallow/full 각 3/3 OK, FAIL/SKIP 0. 재렌더·화면 확인 NOT_RUN.
+- 추가 초안 4건을 현행 발문·풀이와 대조하고 공식 lint shallow/full 각 4/4 OK로 확인했다. 실행 렌더·학생 화면은 NOT_RUN이며 문제 q11의 렌더 identity surface 표기는 문제 역할로 확인 필요.
+  - 연향중 q11 문제: AC=8을 A-E-C 별도 선분에 유지, 답과 풀이 단서는 노출하지 않음. SHA-256 `fd05a91789cdfb236c2411f8c9dfc47832927de830046b19ff1cfbf32f3fa411`.
+  - 이수중 q23 해설: AB=8과 BH=7을 각각 별도 선분으로 표시. SHA-256 `d570f38d745b74b3b20b65dd95e22a539afcddacce7e871fc6a44a27fae81249`.
+  - 향림중 2023 q24 해설: B-E-F-C 별도 선분에 BF=7, CE=7, EF=3을 보존. SHA-256 `b8b0766d95b883b85daea5665d1e17bde60c6e8905b6feef3f51d1be779b91b3`.
+  - 향림중 2024 q17 해설: 좁은 영역의 값 6을 유지하고 캔버스 확대. SHA-256 `f56917b4f4ad69859897fb8b6e35de74d60d348e54f2999bd439de3267c3abfb`.
