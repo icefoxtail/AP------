@@ -1,259 +1,351 @@
 {
-  "capability": "construction-spike-v1",
-  "mathPlan": {
-    "schemaVersion": "construction-spike-v1",
-    "realization": {
-      "recipeId": "PLANE_FIGURE_v1",
-      "unit": "source-length",
-      "reflectionEquivalent": false
-    },
-    "nodes": [
-      {
-        "id": "A",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "△ABD"
       },
-      {
-        "id": "B",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
             {
-              "kind": "integer",
-              "value": "-6"
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
             },
             {
-              "kind": "integer",
-              "value": "5"
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
             }
           ]
         },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "C",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
+        "displayPoints": [
+          "A",
+          "B",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBD",
+            "refs": [
+              "B",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [
             {
-              "kind": "integer",
-              "value": "5"
+              "id": "dBD",
+              "from": "B",
+              "to": "D",
+              "label": "5",
+              "unit": "cm",
+              "style": "CURVE"
+            }
+          ],
+          "segmentColors": [
+            {
+              "segments": [
+                "sAB"
+              ],
+              "color": "BLUE"
             },
             {
-              "kind": "integer",
-              "value": "6"
+              "segments": [
+                "sBD"
+              ],
+              "color": "WARM"
+            },
+            {
+              "segments": [
+                "sDA"
+              ],
+              "color": "GREEN"
+            }
+          ],
+          "angles": [
+            {
+              "id": "aABD",
+              "refs": [
+                "A",
+                "B",
+                "D"
+              ],
+              "value": 50.1944289077348,
+              "arcs": 1,
+              "noLabel": true,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE"
             }
           ]
         },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "D",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "-6"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "E",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "5"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
+        "rightAngles": [
+          {
+            "id": "rD",
+            "refs": [
+              "B",
+              "D",
+              "A"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
       }
-    ]
-  },
-  "displayPoints": [
-    "A",
-    "B",
-    "C",
-    "D",
-    "E"
-  ],
-  "displayLines": [],
-  "displayCircles": [],
-  "displaySegments": [
-    {
-      "id": "sAB",
-      "refs": [
-        "A",
-        "B"
-      ]
     },
     {
-      "id": "sBC",
-      "refs": [
-        "B",
-        "C"
-      ]
-    },
-    {
-      "id": "sCA",
-      "refs": [
-        "C",
-        "A"
-      ]
-    },
-    {
-      "id": "sDA",
-      "refs": [
-        "D",
-        "A"
-      ]
-    },
-    {
-      "id": "sAE",
-      "refs": [
-        "A",
-        "E"
-      ]
-    },
-    {
-      "id": "sBD",
-      "refs": [
-        "B",
-        "D"
-      ]
-    },
-    {
-      "id": "sCE",
-      "refs": [
-        "C",
-        "E"
-      ]
+      "caption": {
+        "text": "△CAE"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "C",
+          "A",
+          "E"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "sAE",
+            "refs": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "id": "sCE",
+            "refs": [
+              "C",
+              "E"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "dCE",
+              "from": "C",
+              "to": "E",
+              "label": "6",
+              "unit": "cm",
+              "style": "CURVE"
+            }
+          ],
+          "segmentColors": [
+            {
+              "segments": [
+                "sCA"
+              ],
+              "color": "BLUE"
+            },
+            {
+              "segments": [
+                "sAE"
+              ],
+              "color": "WARM"
+            },
+            {
+              "segments": [
+                "sCE"
+              ],
+              "color": "GREEN"
+            }
+          ],
+          "angles": [
+            {
+              "id": "aCAE",
+              "refs": [
+                "C",
+                "A",
+                "E"
+              ],
+              "value": 50.1944289077348,
+              "arcs": 1,
+              "noLabel": true,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "rightAngles": [
+          {
+            "id": "rE",
+            "refs": [
+              "C",
+              "E",
+              "A"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
+      }
     }
   ],
-  "coordinateCanvas": {
-    "width": 560,
-    "height": 460
-  },
-  "planeMarks": {
-    "equalLengths": [
-      {
-        "id": "eHypotenuse",
-        "count": 1,
-        "segments": [
-          "sAB",
-          "sCA"
-        ]
-      },
-      {
-        "id": "eADCE",
-        "count": 2,
-        "segments": [
-          "sDA",
-          "sCE"
-        ]
-      },
-      {
-        "id": "eAEBD",
-        "count": 3,
-        "segments": [
-          "sAE",
-          "sBD"
-        ]
-      }
-    ],
-    "dimensions": [
-      {
-        "id": "dBD",
-        "from": "B",
-        "to": "D",
-        "label": "5",
-        "style": "CURVE",
-        "unit": "cm"
-      },
-      {
-        "id": "dCE",
-        "from": "C",
-        "to": "E",
-        "label": "6",
-        "style": "CURVE",
-        "unit": "cm"
-      }
-    ]
-  },
-  "rightAngles": [
-    {
-      "id": "rA",
-      "refs": [
-        "B",
-        "A",
-        "C"
-      ],
-      "factRole": "GIVEN"
-    },
-    {
-      "id": "rD",
-      "refs": [
-        "B",
-        "D",
-        "A"
-      ],
-      "factRole": "GIVEN"
-    },
-    {
-      "id": "rE",
-      "refs": [
-        "C",
-        "E",
-        "A"
-      ],
-      "factRole": "GIVEN"
-    }
-  ],
-  "caption": "직각삼각형 ABD와 CAE는 빗변과 한 예각이 같아 RHA 합동이고 DE=AD+AE=6+5=11cm이다.",
-  "accessibilityDescription": "직선 D-A-E 위로 B와 C를 세워 BD=5cm, CE=6cm를 표시한다. A의 각은 직각이고 두 빗변 AB, AC가 같으며 AD=6cm, AE=5cm이다.",
+  "caption": "파란 AB·AC, 주황 BD·AE, 초록 AD·CE가 대응한다. AB=AC와 ∠ABD=∠CAE, 두 직각으로 RHA 합동이며 DE=6+5=11cm이다.",
+  "accessibilityDescription": "두 패널에 직각삼각형 ABD와 CAE를 따로 보이고, 대응하는 세 변을 색으로 연결하며 BD=5cm와 CE=6cm를 표시한다.",
   "sourceConditions": [
     {
       "id": "right",
       "condition": "ABC는 A가 직각이고 AB=AC인 직각이등변삼각형이다.",
       "sourceQuote": "$\\angle A = 90^\\circ$인 직각이등변삼각형 $AB",
       "mappedTo": [
-        "rightAngles[0]",
-        "planeMarks.equalLengths[0]"
+        "panels[0].plan.rightAngles[0]",
+        "panels[1].plan.rightAngles[0]",
+        "panels[0].plan.planeMarks.segmentColors[0]"
       ]
     },
     {
@@ -261,8 +353,8 @@
       "condition": "D, E는 직선 l에 내린 수선의 발이다.",
       "sourceQuote": "두 점 $B$, $C$에서 직선 $l$에 내린 수선의 발을 각각",
       "mappedTo": [
-        "rightAngles[1]",
-        "rightAngles[2]"
+        "panels[0].plan.rightAngles[0]",
+        "panels[1].plan.rightAngles[0]"
       ]
     },
     {
@@ -270,14 +362,23 @@
       "condition": "BD=5, CE=6이고 합동으로 AE=5, AD=6이다.",
       "sourceQuote": "$\\overline{BD} = 5\\text{ cm}$, $\\ov",
       "mappedTo": [
-        "planeMarks.dimensions[0]",
-        "planeMarks.dimensions[1]",
-        "planeMarks.equalLengths[1]",
-        "planeMarks.equalLengths[2]"
+        "panels[0].plan.planeMarks.dimensions[0]",
+        "panels[1].plan.planeMarks.dimensions[0]",
+        "caption"
+      ]
+    },
+    {
+      "id": "equalAcuteAngles",
+      "condition": "RHA 합동에 쓰는 예각 ∠ABD와 ∠CAE가 같다.",
+      "sourceQuote": "$\\angle ABD = \\angle CAE$",
+      "mappedTo": [
+        "panels[0].plan.planeMarks.angles[0]",
+        "panels[1].plan.planeMarks.angles[0]"
       ]
     }
   ],
   "newVisualInformation": [
-    "서로 엇갈린 직각삼각형의 RHA 합동과 DA+AE=11cm의 선분 순서"
+    "직각삼각형 ABD와 CAE를 따로 배치해 대응변·직각·RHA 관계를 읽고 주어진 5cm와 6cm에서 DE=11cm를 확인한다.",
+    "두 패널에서 RHA 대응 예각 ∠ABD와 ∠CAE를 같은 한 개 호로 표시한다."
   ]
 }

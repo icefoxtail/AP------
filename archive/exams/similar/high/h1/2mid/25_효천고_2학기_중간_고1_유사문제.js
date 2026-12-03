@@ -281,7 +281,12 @@ window.questionBank = [
     "subUnitKey": "H22-C2-02-LINE_EQUATION",
     "subUnit": "직선의 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_효천고_2학기_중간_고1_유사문제/q8-solution.svg",
+    "solutionImageAlt": "대표적인 점 P(2,4)와 직선 3x+4y=0을 이용하여 수선의 발 H, 직각표식과 PH를 그린 개념도. 수선 PH는 직선의 법선 방향과 평행하다.",
+    "solutionImageCaption": "일반식 ax+by+c=0의 법선 방향과 수선 PH를 보이는 대표 예시로, P에서 l에 내린 발 H를 작도한다(예시 숫자는 원문의 미지 a,b,c 값이 아니다).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_2학기_중간_고1_유사문제/q08-solution.plan.json"
   },
   {
     "id": 9,
