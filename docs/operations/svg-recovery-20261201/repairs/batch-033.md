@@ -139,3 +139,11 @@
 - `19_이수중_2학기_기말_중3_유사-q10-solution`: A-M-B의 12와 24를 별도 전장 그림의 단계 치수로 보존. plan SHA-256 `6c51721bbb3e3afe764d833e999deb562788b9875d8ba1c5c26aaefba00c2360`.
 - `19_이수중_2학기_중간_중3_유사-q18-solution`: 동일 직육면체 두 패널로 모서리와 대각선 치수 분산. plan SHA-256 `159b7f4979f0e6fa3b47ef828f88534c9f0de9f8f9a8564244ed8a20965d4053`.
 - 현행 5b9d259f 공식 lint shallow/full 각 18/18 OK. 위 후보의 실제 재렌더·학생 화면·문제 슬롯 또는 기존 시각 HOLD 해소 확인은 NOT_RUN.
+
+### #4294 운영 반영 확인 (2026-12-03)
+
+- PR #4294 merge `5f873d98075811186659e4eadc966267008a6afe`. 아래는 출고 영수증의 승인 행·plan 및 SVG SHA-256이다. 공식 렌더·독립 학생 화면 검수 및 출고 판정은 해당 영수증 기준이며 CI·배포는 별도 확인.
+- `19_왕운중_2학기_기말_중3_유사-q16-solution`: plan `5c6d0d9b9b43f04b5d6df469e73d87c858fab3074d8219a49fdfd6fb89423040`; SVG `2ccad426e7a49a56502b2076910165c8cb599a4719784ee541d07b753b4fae9f`.
+- `19_왕운중_2학기_기말_중3_유사-q21-solution`: plan `fa9c3394fe74978d9cfdc08c5ca3a19d03a779547dd4dfa62481c69b7aa3a89d`; SVG `adb72e13384a8e5cd777bb9d68a3891ea9ec65bed2bc3f9d9fc751e87539fbae`.
+- `19_연향중_2학기_기말_중3_유사-q12-solution`: plan `998f0e4e388d99b9315d613cc8c4226c04bf82fed62530439a43ea71fff2b32f`; SVG `beb03ed15755bede950c20b07b83051cd163eb6de79c59477f68e4692dfb8a4d`.
+- `19_연향중_2학기_기말_중3_유사-q23-solution`: plan `fc47ded688f1876aecf4a5f03dc865600b14606001a54d3a3f0acbdf4355385a`; SVG `7e78f753f862b29bb459ec8ae0eba88fa68bd53331ddfe90338f6bd37dd90070`.

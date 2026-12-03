@@ -128,3 +128,12 @@
 - `20_이수중_2학기_기말_중3_유사-q12-solution`: 세 중심각을 두 각 그림으로, 결론 70°를 별도 각 그림으로 분리. plan SHA-256 `0a12468cfde9829f9429c39b6c1e78b69c46e4afa809212c562947c3a7e2df4e`.
 - `20_이수중_2학기_기말_중3_유사-q14-solution`: 105°와 30°를 각각 같은 반직선의 각 그림으로 분리. plan SHA-256 `859f10fe2cde5f73dc3b95a189ddf84a79b5ca537e3f4a62c8484c66cd0880a9`.
 - 현행 5b9d259f 공식 lint shallow/full 각 18/18 OK. 위 후보의 실제 재렌더·학생 화면·문제 슬롯 또는 기존 시각 HOLD 해소 확인은 NOT_RUN.
+
+### #4294 운영 반영 확인 (2026-12-03)
+
+- PR #4294 merge `5f873d98075811186659e4eadc966267008a6afe`. 아래는 출고 영수증의 승인 행·plan 및 SVG SHA-256이다. 공식 렌더·독립 학생 화면 검수 및 출고 판정은 해당 영수증 기준이며 CI·배포는 별도 확인.
+- `20_매산여고_1학기_중간_고1_유사-q15-solution`: plan `4b527e846ac29ff789c28b4ffa62426d6c07b2a868372343171107c92923d2b4`; SVG `71def123c9f037555a5a21e214f992c71310b54406ce93933f8dcda846c76087`.
+- `20_매산여고_1학기_중간_고2_수학I_유사-q20-solution`: plan `d627665a38cfffad295731c55646d94efec8a2f83f650e82a32bd2422690b28c`; SVG `23a1c82446ca18bfd856a3f33e72b2a21ea7b0d0f6040a2dbf63eb3fc23e522a`.
+- `20_신흥중_2학기_중간_중3_유사-q23-solution`: plan `7f787c5415f6e16a54f1218db2461ca7db95d913351f3a4141349a09304402d3`; SVG `a8622068f8f35514e0c432bbd95f6e658d3dc351b84dff9e6da4ef4bf79a7fe1`.
+- `20_연향중_2학기_기말_중2_유사-q16-solution`: plan `8bcfab9c240775fd226d6e87fd126e1b81071ca2c0b00d89dea463e6ce4221a4`; SVG `a8c7380be2325465daaeac89a8a4937bb362bdbcb6918578f734d90d8075c79d`.
+- `20_연향중_2학기_기말_중3_유사-q1-solution`: plan `16f39bb207bb20a5a77880c64432ff19eebbc2b33d9e3b98a31aa483d7c2ec1c`; SVG `935769602212b799d2fa7baef0e4be26acf61e77aaa45387e5af2d9b912ff16e`.
