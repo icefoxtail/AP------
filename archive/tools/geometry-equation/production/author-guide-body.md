@@ -1001,6 +1001,8 @@ construction candidate 경로의 plan 최상위 선택 필드 `accessibilityDesc
 
 ### 3-40. 곡선 1~6개를 한 그림에: `multi-curve-figure-v1`
 
+**지수·로그 곡선 사이의 이름 있는 교점:** `graphPlan.namedIntersections:[{"id":"A","curves":["f","g"],"bracket":["1/2","1"]}]`로 쓰면 두 곡선의 교점에 점과 이름만 표시한다. `id`는 서로 다른 영문 대문자 한 글자, `curves`는 서로 다른 기존 곡선 ID 두 개이며 같은 쌍은 한 번만 쓴다. 두 곡선은 현재 EXPONENTIAL 또는 LOGARITHMIC만 지원하고, bracket은 공통 정의역과 표시 창 안의 정확한 정수·분수 양끝이다. 엔진은 공통 범위 전체에서 두 함수 차의 단조성을 구간 연산으로 증명하고 bracket 양끝의 부호가 반대일 때만 유일한 교점을 계산한다. 접점·여러 교점·특이점·증명 불가·근 없는 구간은 거절한다. 계산 좌표는 배치·관측에만 사용하며 그림의 점에는 좌표를 쓰지 않는다. 발문에서 A/B/C가 지정한 곡선 쌍과 일치하는지, 문제 그림의 caption·alt에 정답이나 풀이 결과가 없는지는 별도 확인한다. 독립 관측기는 두 원래 곡선과 bracket에서 위치·이름 소속·글리프 윤곽·보이는 화면을 재검증한다. 주요 오류: `INTERSECTION_SPEC_INVALID`, `INTERSECTION_PAIR_INVALID`, `INTERSECTION_BRACKET_OUTSIDE`, `INTERSECTION_UNIQUENESS_UNPROVEN`, `INTERSECTION_BRACKET_NO_CROSSING`, `INTERSECTION_OUTSIDE_VIEWPORT`.
+
 한 문항의 그림이 **곡선 1~6개**(이차곡선, 직선, 유리함수, 무리함수, 지수함수, 역함수 쌍)로 이루어지거나 둘러싸일 때 쓴다. 한 곡선의 조각(가지)에는 `piecewise-*`를 쓴다. 22 효천고 2학기 기말 고2 수학II q10의 `y=2-x^2`, `x=2-y^2`, `y=x^2-2`, `x=y^2-2` 네 포물선과 26 삼산중 1학기 기말 중3 Q9의 위아래 포물선 쌍이 이 기능을 쓴다.
 
 ```json

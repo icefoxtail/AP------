@@ -1767,6 +1767,14 @@ function multiCurveSpec(plan,id){
       objects.push({id:'curve-'+curve.id+'-equation',kind:'EQUATION_LABEL',text:label,at:[clampX(vertexX+outward*spanX*.05),vertexY],priority:0});
     }
   }
+  // Opt-in named intersections: producer uses only certified model positions, never prints coordinates.
+  const declaredNamed=p.namedIntersections??[],named=features.namedIntersections??[];
+  if(!Array.isArray(declaredNamed)||!Array.isArray(named)||named.length!==declaredNamed.length)throw Error('INTERSECTION_FEATURE_INVENTORY_REQUIRED');
+  for(const point of named){
+    const input=declaredNamed.find(row=>row?.id===point.id);
+    if(!input||!Array.isArray(point.curves)||JSON.stringify(input.curves)!==JSON.stringify(point.curves)||!Number.isFinite(point.x)||!Number.isFinite(point.y)||point.x<=v[0]||point.x>=v[1]||point.y<=v[2]||point.y>=v[3])throw Error('INTERSECTION_FEATURE_INVENTORY_REQUIRED');
+    objects.push({id:point.id,kind:'POINT',at:[point.x,point.y],name:point.id,priority:0});
+  }
   // G18c shaded regions (graphPlan.regions): a band between two drawn curves (or a curve and the x-axis) is sampled from the same expressions the strokes use, a
   // half-plane piece is a rectangle cut by the frame; one even-odd path beneath every stroke (the observer rebuilds it from the plan).
   const regionRows=features.regions??[];
