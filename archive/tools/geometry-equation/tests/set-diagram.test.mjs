@@ -298,3 +298,22 @@ test('render-plan routes a set-diagram plan and reports an unfaithful one at its
   const r=await renderPlan({item:{sourcePath:'archive/exams/test-exam.js',ordinal:3,dir:'t'},plan:plan({kind:'VENN',sets:[{id:'A'},{id:'B'},{id:'C'},{id:'D'}]}),outDir:out});
   assert.equal(r.status,'FAILED');assert.equal(r.stage,'set-diagram');assert.equal(r.capability,FIGURE_CAPABILITY);assert.match(r.detail,/SET_COUNT_UNSUPPORTED/);
 });
+
+
+test('standalone set plan accepts provenance without changing the diagram',()=>{
+  const base=plan(mapFG),quote='주어진 함수의 반복 대응을 구하여라';
+  assert.deepEqual(checkSetDiagramPlan({...base,sourceQuote:quote}),checkSetDiagramPlan(base));
+  assert.deepEqual(setDiagramSpec({...base,sourceQuote:quote},checkSetDiagramPlan(base)),setDiagramSpec(base,checkSetDiagramPlan(base)));
+  for(const value of ['', ' ', null, 2, '가'.repeat(201)])assert.throws(()=>checkSetDiagramPlan({...base,sourceQuote:value}),code('SET_SOURCE_QUOTE_INVALID'));
+  assert.throws(()=>checkSetDiagramPlan({...base,unexpected:true}),code('SET_DIAGRAM_PLAN_INVALID'));
+});
+
+test('mapping preserves negative imaginary element as a mathematical label',()=>{
+  const diagram={kind:'MAPPING',columns:[{id:'X',elements:['i','-i']},{id:'Y',elements:['i','−i']}],arrows:[{from:{column:0,element:1},to:{column:1,element:0}}]};
+  const model=solveDiagram(diagram);
+  assert.deepEqual(model.columns[0].elements[1],{index:1,text:'−i',math:true,tex:'-i'});
+  const label=setDiagramSpec(plan(diagram),model).labels.find(l=>l.role==='element'&&l.extra.column===0&&l.extra.element===1);
+  assert.equal(label.kind,'MATH'); assert.equal(label.tex,'-i');
+  refuse({...diagram,columns:[{id:'X',elements:['-i','−i']},diagram.columns[1]]},'MAPPING_COLUMNS_INVALID');
+  refuse({...diagram,columns:[{id:'X',elements:['-x']},diagram.columns[1]]},'MAPPING_ELEMENT_TEXT_UNSUPPORTED');
+});
