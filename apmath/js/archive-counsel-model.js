@@ -35,7 +35,7 @@
         const [, yearText, school, semester, term, grade] = match;
         const year = Number(yearText) + (yearText.length === 2 ? 2000 : 0);
         const prefix = yearText.length === 2 ? String(year - 1).slice(-2) : String(year - 1);
-        return { title: year + '년 ' + school + ' ' + grade + ' ' + semester + '학기 ' + term, grade, year, previousFile: file.replace('/' + yearText + '_', '/' + prefix + '_') };
+        return { title: year + '년 ' + school + ' ' + grade + ' ' + semester + '학기 ' + term, school, grade, year, previousFile: file.replace('/' + yearText + '_', '/' + prefix + '_') };
     }
 
     function examGroups(rows, classes = []) {
@@ -60,7 +60,7 @@
             const exam = examIdentity(file);
             groups.push({
                 file, title: exam?.title || members[0].title, grade: exam?.grade || members[0].grade,
-                previousFile: exam?.previousFile || '', year: exam?.year || null, assignments: members
+                school: exam?.school || '', previousFile: exam?.previousFile || '', year: exam?.year || null, assignments: members
             });
         }
         return groups.sort((a, b) => b.assignments[0].date.localeCompare(a.assignments[0].date) || a.title.localeCompare(b.title, 'ko'));

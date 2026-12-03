@@ -6,6 +6,7 @@
     const { esc } = View;
     const tabs = { student: '학생별', class: '반별', grade: '학년별' };
     const tabKeys = Object.keys(tabs);
+    const grades = ['중1', '중2', '중3', '고1', '고2', '고3'];
     let taxonomy;
 
     const action = (label, name, value = '', emphasis = false) => '<button type="button" class="ac-button' +
@@ -39,7 +40,7 @@
 
     function open() {
         reportCenterExitSchoolExamPrintMode();
-        reportCenterShowWideModal('리포트 센터 · 출제 결과 상담', '<div id="archive-counsel-center" class="ac-center"></div>');
+        reportCenterShowWideModal('출제 결과 상담', '<div id="archive-counsel-center" class="ac-center"></div>');
         const host = document.getElementById('archive-counsel-center');
         if (host) mount(host, state.db, path => api.get(path));
     }
@@ -68,16 +69,24 @@
         let gradeRequest = 0;
         let paperRequest = 0;
         let starting = true;
+        const filters = { grade: '', school: '', year: '' };
 
-        host.innerHTML = '<div class="ac-hero"><div><h2>출제 결과 상담</h2><p>시험을 고르면 오답 입력을 마친 학생의 결과표가 열립니다.</p></div>' +
-            action('리포트센터 처음으로', 'back') + '</div><div class="ac-selects">' +
-            '<label>시험 검색<input type="search" data-ac-search placeholder="예: 2026 왕운중 중1 2학기 기말" autocomplete="off"></label>' +
-            '<label>시험<select data-ac-select="exam"></select></label>' +
-            '<label data-ac-assignment-label hidden>반 · 출제 회차<select data-ac-select="assignment"></select></label></div>' +
+        host.innerHTML = '<section class="ac-finder find-panel" aria-label="상담할 시험 찾기">' +
+            '<div class="find-search-row"><input type="search" data-ac-search aria-label="시험 검색" placeholder="학교명 또는 시험 이름 검색" autocomplete="off"></div>' +
+            '<div class="find-grades" role="group" aria-label="학년">' + ['', ...grades].map(grade =>
+                '<button type="button" class="find-grade" data-grade="' + grade + '" data-ac-action="grade" data-value="' + grade +
+                '" aria-pressed="' + !grade + '">' + (grade || '전체') + '</button>').join('') + '</div>' +
+            '<div class="find-more-fields">' +
+            '<label class="finder-field"><span>학교</span><select data-ac-select="school"></select></label>' +
+            '<label class="finder-field"><span>연도</span><select data-ac-select="year"></select></label></div>' +
+            '<div class="find-resultbar"><h2>출제 시험</h2><span data-ac-count role="status"></span></div>' +
+            '<div class="exam-rows" data-ac-exams aria-label="출제 시험 목록"></div>' +
+            '<label class="finder-field" data-ac-assignment-label hidden><span>반 · 출제 회차</span><select data-ac-select="assignment"></select></label></section>' +
             '<div class="ac-tabs" role="tablist" aria-label="결과 보기" hidden>' +
             tabKeys.map(key => '<button type="button" role="tab" id="ac-tab-' + key + '" aria-controls="ac-panel" data-ac-action="tab" data-value="' +
                 key + '">' + tabs[key] + '</button>').join('') + '</div>' +
-            '<div class="ac-live" role="status" aria-live="polite"></div><div id="ac-panel" role="tabpanel"></div>';
+            '<div class="ac-live" role="status" aria-live="polite"></div><div id="ac-panel" role="tabpanel" hidden></div>' +
+            '<details class="ac-legacy find-more"><summary>기타 리포트</summary>' + action('리포트 센터 열기', 'legacy') + '</details>';
 
         const find = selector => host.querySelector(selector);
         const valueOf = type => find('[data-ac-select="' + type + '"]');
@@ -90,14 +99,39 @@
             updateExamOptions();
         }
 
+        function setFilterOptions(key, rows, all, format, sort) {
+            const select = valueOf(key);
+            const values = [...new Set(rows.map(row => String(row[key] || '')).filter(Boolean))].sort(sort);
+            if (!values.includes(filters[key])) filters[key] = '';
+            select.innerHTML = '<option value="">' + all + '</option>' + values.map(value =>
+                '<option value="' + esc(value) + '">' + esc(format(value)) + '</option>').join('');
+            select.value = filters[key];
+            select.disabled = !values.length;
+        }
+
         function updateExamOptions() {
+            const byGrade = groups.filter(row => !filters.grade || row.grade === filters.grade);
+            setFilterOptions('school', byGrade, '전체 학교', value => value, (a, b) => a.localeCompare(b, 'ko'));
+            const bySchool = byGrade.filter(row => !filters.school || row.school === filters.school);
+            setFilterOptions('year', bySchool, '전체 연도', value => value + '년', (a, b) => Number(b) - Number(a));
             const tokens = find('[data-ac-search]').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-            const filtered = groups.filter(candidate => tokens.every(token => (candidate.title + ' ' +
-                candidate.assignments.map(row => row.title + ' ' + row.className).join(' ')).toLowerCase().includes(token)));
-            if (group && !filtered.includes(group)) filtered.unshift(group);
-            valueOf('exam').innerHTML = '<option value="">' + (starting && !filtered.length ? '시험 목록을 불러오는 중' : filtered.length ? '시험을 선택하세요' : '검색된 아카이브 출제가 없습니다') + '</option>' +
-                filtered.map(row => '<option value="' + esc(row.file) + '">' + esc(row.title) + '</option>').join('');
-            valueOf('exam').value = group?.file || '';
+            const filtered = bySchool.filter(row => (!filters.year || String(row.year) === filters.year) &&
+                tokens.every(token => (row.title + ' ' + row.assignments.map(item => item.title + ' ' + item.className).join(' ')).toLowerCase().includes(token)));
+            if (group && !filtered.some(row => row.file === group.file)) chooseExam('');
+            find('[data-ac-count]').textContent = starting && !groups.length ? '' : filtered.length + '개';
+            const list = find('[data-ac-exams]');
+            const offset = group ? list.scrollTop : 0;
+            list.innerHTML = filtered.map(row => {
+                const selected = row.file === group?.file;
+                return '<button type="button" class="exam-row' + (selected ? ' selected' : '') +
+                    '" data-grade="' + esc(row.grade) + '" data-ac-action="exam" data-value="' + esc(row.file) + '" aria-pressed="' + selected +
+                    '"><span class="exam-row-spine"><span class="exam-row-year">' + esc(row.year || '–') + '</span><span class="exam-row-grade">' +
+                    esc(row.grade || '학년 미상') + '</span></span><span class="exam-row-main"><b class="exam-row-title">' + esc(row.year ? row.title.replace(/^\d{4}년 /, '') : row.title) +
+                    '</b><span class="exam-row-meta">최근 출제 ' + esc(row.assignments[0].date || '날짜 미상') + ' · ' + row.assignments.length +
+                    '회</span></span><span class="exam-row-state">' + (selected ? '선택됨' : '선택') + '</span></button>';
+            }).join('') || '<p class="ac-empty">' + (starting ? '출제 시험을 불러오는 중입니다.' :
+                groups.length ? '조건에 맞는 출제 시험이 없습니다.' : '확인할 수 있는 출제 시험이 없습니다.') + '</p>';
+            list.scrollTop = offset;
         }
 
         function updateAssignmentOptions() {
@@ -135,7 +169,7 @@
         async function discover(date = '') {
             const query = date
                 ? 'class-exam-assignments?' + new URLSearchParams({ history: '1', from: date, to: date })
-                : 'class-exam-assignments/recent-summary?limit=100';
+                : 'class-exam-assignments/recent-summary?limit=1000';
             const reply = await request(query);
             if (reply?.success !== true || !Array.isArray(reply.assignments)) return false;
             for (const row of reply.assignments) {
@@ -196,6 +230,7 @@
             tab = key;
             render();
             if (tab === 'grade') void loadGrade();
+            else if (assignment && !selectedPack() && !failures.has(assignment.id)) void loadPack(assignment);
         }
 
         async function loadGrade(refresh = false) {
@@ -324,7 +359,7 @@
 
         function render() {
             if (!host.isConnected) return;
-            find('.ac-tabs').hidden = !assignment;
+            find('.ac-tabs').hidden = panel.hidden = !assignment;
             for (const button of host.querySelectorAll('[role="tab"]')) {
                 const active = button.dataset.value === tab;
                 button.setAttribute('aria-selected', String(active));
@@ -333,7 +368,7 @@
             panel.setAttribute('aria-labelledby', 'ac-tab-' + tab);
             if (!assignment) {
                 live.textContent = refreshError ? '최신 출제 목록을 불러오지 못했습니다. 이전에 받은 목록을 표시합니다.' : '';
-                panel.innerHTML = '<p class="ac-empty">' + (starting ? '출제 결과 목록을 불러오는 중입니다.' : '상담할 시험을 검색하고 선택하세요.') + '</p>';
+                panel.replaceChildren();
                 return;
             }
             const pack = selectedPack();
@@ -383,7 +418,11 @@
         });
         host.addEventListener('change', event => {
             const select = event.target;
-            if (select.dataset.acSelect === 'exam') chooseExam(select.value);
+            const key = select.dataset.acSelect;
+            if (key === 'school' || key === 'year') {
+                filters[key] = select.value;
+                updateExamOptions();
+            }
             if (select.dataset.acSelect === 'assignment') {
                 chooseAssignment(select.value);
                 if (tab === 'grade') void loadGrade();
@@ -418,7 +457,19 @@
             const button = event.target.closest('[data-ac-action]');
             if (!button) return;
             const { acAction, value } = button.dataset;
-            if (acAction === 'back') openReportCenterHome();
+            if (acAction === 'legacy') openReportCenterHome();
+            if (acAction === 'grade') {
+                filters.grade = value === filters.grade ? '' : value;
+                for (const chip of host.querySelectorAll('[data-ac-action="grade"]')) {
+                    chip.setAttribute('aria-pressed', String(chip.dataset.value === filters.grade));
+                }
+                updateExamOptions();
+            }
+            if (acAction === 'exam' && value !== group?.file) {
+                chooseExam(value);
+                updateExamOptions();
+                [...host.querySelectorAll('[data-ac-action="exam"]')].find(row => row.dataset.value === value)?.focus({ preventScroll: true });
+            }
             if (acAction === 'tab') showTab(value);
             if (acAction === 'student') {
                 sessionId = value;
