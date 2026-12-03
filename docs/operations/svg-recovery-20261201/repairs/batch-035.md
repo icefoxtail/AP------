@@ -68,3 +68,37 @@
 - 학생용 화면에서 아직 확인하지 않은 라벨 위치·캡션 노출·preview 상태를 `PASS`로 쓰지 않았다.
 - 시험지 JS·렌더 코드·자산 수정, Chromium/PNG 검수, main 병합: `NOT_RUN`.
 
+
+
+## Latest rerender follow-up (2026-12-03, origin/main def20c5957a003b1f41329a88895b20924a281e7)
+
+The latest peer-j-b035 rerender report still has 11 render failures and 6 visual holds. I updated 16 plans: all 11 failures and 5 holds whose plan changes are supported by the current contract and source. The official main plan-lint at archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs passed shallow 16/16 and full 16/16 on the final revisions. Rerender and student screen review are NOT_RUN.
+
+| 문항·역할 | 원래 최신 실패·보류 사유 | 수정 내용 | shallow / full | 판정 | 수정 plan 경로 · SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| 17_경북환호여중 q09 해설 | LAYOUT_INVENTORY_INCOMPLETE: curve-f-equation | 긴 식 라벨 대신 중립 f(x)로 표시; 두 정확한 함수식과 꼭짓점 이동은 캡션에 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q09-solution.plan.json · 93365b4056aa833ace903fedbb90d0fc36a286cbdba3ed4b9cbdb8c39548ca48 |
+| 17_대구동도중 q15 해설 | LAYOUT_INVENTORY_INCOMPLETE: curve-f-equation, curve-g-equation | 두 긴 식 라벨을 f(x), g(x)로 축약; 평행이동 벡터와 두 정확한 식은 캡션에 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q15-solution.plan.json · 8f773032ed4e4489de9b95be00d685eec0b8f8fe129996a21f3c96dc370895dd |
+| 17_대구동도중 q18 해설 | LAYOUT_INVENTORY_INCOMPLETE: curve-g-equation | 겹치던 둘째 곡선 라벨을 g(x)로 축약; 공통 꼭짓점과 식은 캡션에 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q18-solution.plan.json · 588f0b0b69ec3fdac3b2c498928a2070f3000f5e3265fb32cc00993101d74419 |
+| 17_대구동도중 q20 해설 | LAYOUT_INVENTORY_INCOMPLETE: D-coordinates | 혼잡한 D 좌표를 빼고 점 이름 D로 표시; 모든 선분과 좌표 계산 근거는 도형·캡션에 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q20-solution.plan.json · f27916287cab107e4b31cb8e91b3996a98c1c6b62fe12bdd025d39969abbb00b |
+| 17_대구동도중 q21 해설 | LAYOUT_INVENTORY_INCOMPLETE: overlay-quadrant-q2-label | 제2사분면 라벨이 들어갈 왼쪽 폭을 3에서 6으로 넓힘 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q21-solution.plan.json · ad0f4b48db7c46c999b3f0c35bfe1533327dd8e751443a38f11bef9522bb1f28 |
+| 17_대구동도중 q23 해설 | LAYOUT_INVENTORY_INCOMPLETE: curve-f-equation | 긴 함수식 대신 중립 f(x) 라벨 사용; 로켓 식·시간·최고 높이는 캡션·축 설명에 보존 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q23-solution.plan.json · 03be445d24102910e71dccfcd8dc169ebcc1d9c53cecc3f47d449d6ce96c2d47 |
+| 17_대구오성중 q11 해설 | LAYOUT_INVENTORY_INCOMPLETE: axis-x | x축 끝에 여백을 확보하도록 가로 창을 좌우로 넓힘; 두 곡선과 점 좌표 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q11-solution.plan.json · 35a263b28855096086c79afa27bb48c9202646c9d3ed0af77982a2a48c1e6f0e |
+| 17_대구오성중 q14 해설 | LAYOUT_INVENTORY_INCOMPLETE: curve-h-equation | 셋째 곡선 라벨을 h(x)로 축약; 세 함수식·공통 꼭짓점·교점 조건은 캡션에 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q14-solution.plan.json · 238fa92d70b8ed1fe727d5445b03940c148010508497628053e39fa45104b5fe |
+| 17_풍덕중 q25 해설 | LAYOUT_INVENTORY_INCOMPLETE: tick-x--2-label, tick-x-4-label, tick-y-8-label | 충돌한 눈금 글자는 지우고 A,B,C,V 이름과 좌표 라벨로 모든 꼭짓점 값을 보존 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_풍덕중_1학기_기말_중3_유사/q25-solution.plan.json · 569ac5a7e9eeb94af7dfcf78e9931f53a41a946ffec513152e7c6d479dfbfdd1 |
+| 17_신흥중 q08 해설 | LAYOUT_INVENTORY_INCOMPLETE: dAH-label, H-name | A,B,C,H 점 이름을 명시하고 AH 치수선을 바깥쪽으로 띄우며 캔버스를 넓힘; 20√3 길이 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_신흥중_2학기_기말_중3_유사/q08-solution.plan.json · 01f9cbaa97f61cb0fd3d762221a6476d685705a7daeec22084450175eebdc544 |
+| 17_대구동도중 q24 해설 | DIMENSION_CROSSES_STROKE, DIMENSION_LABEL_AMBIGUOUS_OWNER | AB·PB 치수선을 서로 다른 좌우에 두고 BE·BQ를 위아래로 분리해 겹침 제거; 직사각형·속도·길이 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q24-solution.plan.json · 3368b6e49dadba65fe4a68d7e422c08b2941db144578ae303db173c4aee67088 |
+| 17_경북환호여중 q23 문제 | 실물 HOLD: 문제 그림에 답과 동치인 꼭짓점형 식 y=a(x−2)²−1 노출 | 답 식 라벨을 숨김 사유 ANSWER와 중립 이름 f로 바꾸고 주어진 꼭짓점·y절편만 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q23-problem.plan.json · 413c265af972433172e77087af4b8b696a9f2ca7178a33fac20ab5f0b5fe6092 |
+| 17_연향중 q11 문제 | 실물 HOLD: 다섯 포물선 및 a–e 라벨이 모바일에서 작고 겹침 | 세로 표시 범위를 −8…6에서 −4…7로 좁혀 원점 주위의 폭 차와 라벨 간격을 키움; 곡선 계수·색·이름 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_연향중_1학기_기말_중3_유사/q11-problem.plan.json · b882213975ca1b207e932143920acd2065f99c63e512a7cdf50eaa2d969d463f |
+| 17_대구오성중 q09 해설 | 실물 HOLD: 풀이의 P,B,O,A와 실제 그림을 이름 없이 좌표만으로 연결함 | 점 P,A,B,O에 이름을 붙여 현재 정확한 좌표와 사다리꼴 변을 함께 식별 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q09-solution.plan.json · 6cdca8e1d25b8d2a4fa999cbfbc77739f47569b0006281561b0411a50de2c26b |
+| 17_연향중 q24 문제 | 실물 HOLD: A,B 곡선 이름과 y축 수치가 빠져 색칠 띠의 넓이를 정할 정보 부족 | 곡선에 A,B를 표시하고 y=−4,0 눈금을 추가; x=−1,3과 두 곡선 사이 음영 유지, 식·정답 넓이는 표시하지 않음 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_연향중_1학기_기말_중3_유사/q24-problem.plan.json · 136678d37bc91af4d65c5f86baafe68ed174af094879f0c3d2018a0ed27a7d9e |
+| 17_연향중 q25 해설 | 실물 HOLD: t=0,5에서 S=0이어도 양 끝이 그래프 축에 닿지 않음 | sourceDomain을 0<t<5의 열린 구간으로 지정하고 5/2,5 및 S=25 눈금을 표시; 원점은 O로 남겨 t=0,S=0과 끝점 표시를 보존 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/17_연향중_1학기_기말_중3_유사/q25-solution.plan.json · ea9b31caccdde620e9e1283fdc234a177aab43a5ebcc8156b9635a8ca2f4d076 |
+
+### Holds carried forward
+
+| 문항·역할 | 최신 HOLD 및 필요한 후속 | shallow / full | plan 경로 |
+| --- | --- | --- | --- |
+| 17_경북환호여중 q12 해설 | LANG_OR_ALT_FAIL만 기록되고 실패한 대체 텍스트/화면 구간이 없다. 현행 plan의 x(초), y(m), 0~2초, 최고점 표시는 최신 main 본문과 맞는다. 판독 근거를 렌더/접근성 담당에서 받아야 수정 여부를 정할 수 있다. | NOT_RUN / NOT_RUN | archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q12-solution.plan.json |
+| 17_대구동도중 q20 문제 | 이전 장부의 NATIVE_PREVIEW_FAILED가 새 판정으로 해결됐다는 기록이 없다. 현행 main plan에 대한 preview 환경 및 시험지 JS/자산 연결 확인이 필요하고 plan-lint는 preview 실패를 진단하지 않는다. | NOT_RUN / NOT_RUN | archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q20-problem.plan.json |
+
+- 배치35 후속 플랜 16개는 lint만 완료해 모두 재렌더 대기다. plan 수정만으로 게시/학생 화면 PASS를 주장하지 않는다.
+- 원래 렌더 보고서의 6 HOLD 중 q12는 위 보류에 남겼고, q23 problem·q11 problem·q9 solution·q24 problem·q25 solution은 plan 수정 후 재렌더 대기다.
