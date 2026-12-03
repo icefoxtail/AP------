@@ -112,3 +112,7 @@
 - 20 연향중 q1 문제: `LABEL_DEGREE_SIGN_MISMATCH:x1-label` 실패에 원래 x₁·x₂ 각 변수에서 중복된 도 기호 입력을 제거했다. 각 이름·주어진 값과 원 도형은 유지하며 답은 표기하지 않는다. SHA-256 `a0fba99c7a546d91433fbcc6af8913b91efe7baec3a72aab1fa690c275075fe9`.
 - 같은 시험지 q5 해설: `ANGLE_LABEL_TOO_FAR:aQ` 실패에 20° 각을 지시선 방식으로 지정하고 강제 위치 힌트를 제거했다. 내부 제작 문구였던 설명은 실제 원주각·호 정보로 교체했다. SHA-256 `1491af602f44efc5f96ce84432240cc4327d167c918f828aedf6148d4395a1a1`.
 - 현행 5b9d259f 공식 shallow/full 각 2/2 OK. 실제 재렌더·학생 화면 검수 NOT_RUN.
+- 20 왕의중 q11 해설: O 이름 미배치에 세 중심각 90°·120°·150°를 O 반직선 callout에 분리. SHA-256 `05617e626b16567ab5ad2a451ca2ba05a7f663fbc532ee480fb73a1cd3378268`.
+- 20 이수중 q12 해설: 세 중심각과 O 이름 미배치에 각 120°·100°·140°를 같은 O 반직선 callout에 분리. SHA-256 `8dff8107b28806870b21d6631ba1838d0052424386474a6f70b6ab244db3ae34`.
+- 20 이수중 q14 해설: aABD·aCAD 미배치에 각 지시선을 적용했다. SHA-256 `3664af23b1ac46ec65d0435225ea85fefb34e4e8c5ceb9ebf69c9ac71e333ff8`.
+- 위 3건은 5b9d259f 현행 공식 lint shallow/full 각 3/3 OK. 실제 재렌더·화면 확인 NOT_RUN.

@@ -156,45 +156,6 @@
     ],
     "angles": [
       {
-        "id": "aAOB",
-        "refs": [
-          "A",
-          "O",
-          "B"
-        ],
-        "value": 90,
-        "label": "90",
-        "arcs": 1,
-        "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aBOC",
-        "refs": [
-          "B",
-          "O",
-          "C"
-        ],
-        "value": 120,
-        "label": "120",
-        "arcs": 1,
-        "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aCOA",
-        "refs": [
-          "C",
-          "O",
-          "A"
-        ],
-        "value": 150,
-        "label": "150",
-        "arcs": 1,
-        "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
         "id": "aC",
         "refs": [
           "A",
@@ -206,6 +167,60 @@
         "arcs": 1,
         "style": "ARC",
         "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kO",
+        "kind": "ANGLE",
+        "vertex": "O",
+        "rays": [
+          "A",
+          "B",
+          "C"
+        ],
+        "at": "RIGHT",
+        "angles": [
+          {
+            "id": "aAOB",
+            "refs": [
+              "A",
+              "O",
+              "B"
+            ],
+            "value": 90,
+            "label": "90",
+            "arcs": 1,
+            "style": "ARC",
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "aBOC",
+            "refs": [
+              "B",
+              "O",
+              "C"
+            ],
+            "value": 120,
+            "label": "120",
+            "arcs": 1,
+            "style": "ARC",
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "aCOA",
+            "refs": [
+              "C",
+              "O",
+              "A"
+            ],
+            "value": 150,
+            "label": "150",
+            "arcs": 1,
+            "style": "ARC",
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ]
       }
     ]
   },
@@ -220,35 +235,26 @@
     {
       "id": "c1",
       "condition": "중심각 AOB=90°",
-      "mappedTo": "planeMarks.angles[0]"
+      "mappedTo": "planeMarks.callouts[0].angles[0]"
     },
     {
       "id": "c2",
       "condition": "중심각 BOC=120°",
-      "mappedTo": "planeMarks.angles[1]"
+      "mappedTo": "planeMarks.callouts[0].angles[1]"
     },
     {
       "id": "c3",
       "condition": "중심각 COA=150°",
-      "mappedTo": "planeMarks.angles[2]"
+      "mappedTo": "planeMarks.callouts[0].angles[2]"
     },
     {
       "id": "c4",
       "condition": "원주각 ACB=45°",
-      "mappedTo": "planeMarks.angles[3]"
+      "mappedTo": "planeMarks.angles[0]"
     }
   ],
   "newVisualInformation": [
     "중심 O 주위의 360도를 정확히 90·120·150도의 세 중심각으로 분할한다.",
     "호 AB의 중심각 90도와 같은 호를 보는 원주각 C의 45도를 위치로 대응시킨다."
-  ],
-  "labelHints": {
-    "O-name": {
-      "prefer": "above-left",
-      "nudge": [
-        -8,
-        -8
-      ]
-    }
-  }
+  ]
 }
