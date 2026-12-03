@@ -1,0 +1,47 @@
+{
+  "capability": "quadratic-inequality-chain-v1",
+  "inequality": {
+    "coefficients": [
+      "-4",
+      "0",
+      "1"
+    ],
+    "comparator": "<=",
+    "variable": "a",
+    "integerPoints": true
+  },
+  "graphCaption": {
+    "text": "판별식의 부호"
+  },
+  "numberLineCaption": {
+    "text": "정수 a의 범위"
+  },
+  "caption": "판별식이 0 이하인 a의 범위",
+  "accessibilityDescription": "위 그래프는 판별식을 4로 나눈 값이 0 이하인 구간을 보여 준다. 아래 수직선에는 그 구간에 속하는 다섯 정수가 찍혀 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "D/4=a²−4",
+      "mappedTo": [
+        "inequality.coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "D/4≤0",
+      "mappedTo": [
+        "inequality.comparator"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "정수 a",
+      "mappedTo": [
+        "inequality.integerPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "판별식의 음수·0 구간과 정수점을 대응"
+  ]
+}

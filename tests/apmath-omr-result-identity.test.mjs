@@ -110,6 +110,25 @@ test('student, teacher individual, and teacher bulk OMR keep one assignment sess
           const role = request.headers.get('X-Fixture-Role');
           const teacher = role ? { id: role, role: 'teacher', name: role } : null;
           const route = url.pathname.startsWith('/api/student-portal/') ? handleStudentPortal : handleExams;
+          if (url.pathname.endsWith('/bulk-omr') && url.searchParams.has('d1-budget')) {
+            const db = env.DB;
+            let calls = 0;
+            function charge() {
+              if (++calls > 50) throw new Error('D1 request budget exceeded');
+            }
+            function wrap(statement) {
+              return {
+                statement,
+                bind: (...values) => wrap(statement.bind(...values)),
+                first: (...args) => { charge(); return statement.first(...args); },
+                all: (...args) => { charge(); return statement.all(...args); },
+              };
+            }
+            env = { ...env, DB: {
+              prepare: sql => wrap(db.prepare(sql)),
+              batch: statements => { charge(); return db.batch(statements.map(item => item.statement)); }
+            } };
+          }
           try {
             return await route(request, env, teacher, url.pathname.split('/').filter(Boolean), url)
               || new Response('Not found', { status: 404 });
@@ -356,6 +375,77 @@ test('student, teacher individual, and teacher bulk OMR keep one assignment sess
       WHERE assignment_id='assignment-a' AND student_id='student-a'
     `).first();
     assert.equal(finalSessionCount.count, 1, 'all three input paths must resolve to the same assignment/session');
+
+    // Five existing sessions and one first submission in a 23-question class.
+    const roster = [{ student_id: 'student-a', session_id: sessionId, assignment_id: 'assignment-a', wrong_ids: [1, 4] }];
+    const seedRoster = [];
+    for (let i = 1; i <= 5; i++) {
+      const studentId = 'bulk-student-' + i;
+      const existingId = 'bulk-session-' + i;
+      seedRoster.push(
+        db.prepare("INSERT INTO class_students VALUES ('class-a',?)").bind(studentId),
+        db.prepare("INSERT INTO class_exam_assignment_recipients VALUES ('assignment-a',?)").bind(studentId)
+      );
+      const row = { student_id: studentId, wrong_ids: Array.from({ length: i + 4 }, (_, q) => q + 1) };
+      if (i < 5) {
+        row.session_id = existingId;
+        row.assignment_id = 'assignment-a';
+        seedRoster.push(db.prepare(`
+          INSERT INTO exam_sessions (id,student_id,class_id,exam_title,exam_date,question_count,archive_file,assignment_id,pack_id)
+          VALUES (?,?,'class-a',?,?,23,?,'assignment-a','pack-a')
+        `).bind(existingId, studentId, examTitle, examDate, archiveFile));
+      }
+      roster.push(row);
+    }
+    await db.batch(seedRoster);
+    const classPayload = {
+      exam_title: examTitle, exam_date: examDate, archive_file: archiveFile, question_count: 23,
+      rows: roster.map(row => ({ ...row, class_id: 'class-a' }))
+    };
+    const classSave = await requestJson(mf, 'http://local/api/exam-sessions/bulk-omr?d1-budget', 'POST', classPayload, 'teacher-a');
+    assert.equal(classSave.status, 200, JSON.stringify(classSave.body));
+    assert.equal(classSave.body.saved, roster.length);
+    for (const row of roster) {
+      const sessions = (await db.prepare('SELECT * FROM exam_sessions WHERE student_id=? AND assignment_id=?')
+        .bind(row.student_id, 'assignment-a').all()).results;
+      assert.equal(sessions.length, 1);
+      const saved = sessions[0];
+      if (row.session_id) assert.equal(saved.id, row.session_id);
+      assert.equal(saved.score, Math.round((23 - row.wrong_ids.length) * 100 / 23));
+      assert.deepEqual(await wrongIds(db, saved.id), row.wrong_ids);
+      const items = (await db.prepare('SELECT * FROM assessment_result_items WHERE session_id=? ORDER BY order_no')
+        .bind(saved.id).all()).results;
+      assert.deepEqual(resultIdentityRows(items), frozenIdentity);
+      assert.deepEqual(items.filter(item => item.is_correct === 0).map(item => item.order_no), row.wrong_ids);
+    }
+
+    const firstSubmission = (await db.prepare('SELECT id FROM exam_sessions WHERE student_id=? AND assignment_id=?')
+      .bind(roster.at(-1).student_id, 'assignment-a').first()).id;
+    const retry = await requestJson(mf, 'http://local/api/exam-sessions/bulk-omr?d1-budget', 'POST', classPayload, 'teacher-a');
+    assert.equal(retry.status, 200, JSON.stringify(retry.body));
+    assert.equal(retry.body.saved, roster.length);
+    const retriedSessions = (await db.prepare('SELECT id FROM exam_sessions WHERE student_id=? AND assignment_id=?')
+      .bind(roster.at(-1).student_id, 'assignment-a').all()).results;
+    assert.deepEqual(retriedSessions, [{ id: firstSubmission }]);
+
+    const beforeFailedBatch = await sessionIdentityState(db, sessionId);
+    await db.prepare(`
+      CREATE TRIGGER reject_fixture_result_item BEFORE INSERT ON assessment_result_items
+      WHEN NEW.session_id = 'bulk-session-4'
+      BEGIN SELECT RAISE(ABORT, 'fixture result item failure'); END
+    `).run();
+    const rolledBack = await requestJson(mf, 'http://local/api/exam-sessions/bulk-omr?d1-budget', 'POST', {
+      ...classPayload,
+      rows: classPayload.rows.map(row => ({ ...row, wrong_ids: [23] }))
+    }, 'teacher-a');
+    assert.equal(rolledBack.status, 500, JSON.stringify(rolledBack.body));
+    assert.match(rolledBack.body.error, /fixture result item failure/);
+    assert.deepEqual(await sessionIdentityState(db, sessionId), beforeFailedBatch);
+    const preservedWrong = await db.prepare(
+      'SELECT order_no FROM assessment_result_items WHERE session_id = ? AND is_correct = 0 ORDER BY order_no'
+    ).bind(sessionId).all();
+    assert.deepEqual(preservedWrong.results.map(item => item.order_no), [1, 4]);
+    await db.prepare('DROP TRIGGER reject_fixture_result_item').run();
 
     const newAssignmentSave = await requestJson(mf, 'http://local/api/exam-sessions/new', 'PATCH', {
       student_id: 'student-a', class_id: 'class-a', assignment_id: 'assignment-new', pack_id: 'pack-new',

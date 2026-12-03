@@ -1,0 +1,77 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x+4/x",
+        "domain": [
+          "-8",
+          "-1/2"
+        ],
+        "label": "y=x+4/x"
+      }
+    ],
+    "viewport": [
+      -9,
+      1,
+      -10,
+      1
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "M",
+          "x": "-2",
+          "y": "-4",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "max",
+          "slope": "0",
+          "intercept": "-4",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "caption": "음수 구간에서 등호가 성립하는 극값",
+  "accessibilityDescription": "음수 쪽 그래프와 최고점 및 수평 경계를 나타낸다.",
+  "sourceQuote": "$x + \\frac{4}{x}$의 최댓값",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x<0",
+      "mappedTo": [
+        "graphPlan.curves.0.domain"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "목표식 x+4/x",
+      "mappedTo": [
+        "graphPlan.curves.0.expression"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "등호점 (-2,-4)",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "등호점과 상한의 관계; 유한 표시 구간 밖의 정의역은 해설의 부등식으로 증명"
+  ]
+}

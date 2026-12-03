@@ -54,34 +54,44 @@ async function loadMods(E) {
 
 // ---------------------------------------------------------------- python 호스트(요청마다 python 을 새로 띄우지 않는다)
 class Host {
-  constructor(E) { this.E = E; this.proc = null; this.buf = ''; this.pending = new Map(); this.seq = 0; }
+  constructor(E) { this.E = E; this.proc = null; this.pending = new Map(); this.seq = 0; }
   start() {
     if (this.proc) return;
     const env = { ...process.env, PYTHONPATH: this.E.depPy + (process.env.PYTHONPATH ? path.delimiter + process.env.PYTHONPATH : ''), PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' };
-    this.proc = cp.spawn(process.env.GEOMETRY_PYTHON || 'python', ['-X', 'utf8', path.join(HERE, 'plan-lint-host.py'), this.E.prod], { stdio: ['pipe', 'pipe', 'pipe'], env, windowsHide: true });
-    this.proc.stdout.setEncoding('utf8');
-    this.proc.stdout.on('data', d => {
-      this.buf += d; let i;
-      while ((i = this.buf.indexOf('\n')) >= 0) {
-        const line = this.buf.slice(0, i); this.buf = this.buf.slice(i + 1);
+    const proc = cp.spawn(process.env.GEOMETRY_PYTHON || 'python', ['-X', 'utf8', path.join(HERE, 'plan-lint-host.py'), this.E.prod], { stdio: ['pipe', 'pipe', 'pipe'], env, windowsHide: true });
+    this.proc = proc;
+    let buf = '';
+    proc.stdout.setEncoding('utf8');
+    proc.stdout.on('data', d => {
+      buf += d; let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i); buf = buf.slice(i + 1);
         if (!line.startsWith('@@LINT@@')) continue;
         let r; try { r = JSON.parse(line.slice(8)); } catch { continue; }
-        const p = this.pending.get(r.id); if (p) { this.pending.delete(r.id); clearTimeout(p.timer); p.resolve(r); }
+        const p = this.pending.get(r.id); if (p && p.proc === proc) { this.pending.delete(r.id); clearTimeout(p.timer); p.resolve(r); }
       }
     });
-    this.proc.stderr.on('data', () => {});
-    this.proc.on('exit', () => { this.proc = null; for (const [, p] of this.pending) { clearTimeout(p.timer); p.resolve({ status: 'CRASH', result: { code: 'HOST_EXIT' } }); } this.pending.clear(); });
+    proc.stderr.on('data', () => {});
+    proc.on('exit', () => {
+      if (this.proc === proc) this.proc = null;
+      for (const [id, p] of this.pending) if (p.proc === proc) { this.pending.delete(id); clearTimeout(p.timer); p.resolve({ status: 'CRASH', result: { code: 'HOST_EXIT' } }); }
+    });
   }
   call(payload, timeoutMs = TIMEOUT_MS) {
     this.start();
-    const id = ++this.seq;
+    const proc = this.proc, id = ++this.seq;
     return new Promise(resolve => {
-      const timer = setTimeout(() => { this.pending.delete(id); resolve({ status: 'TIMEOUT', result: { code: 'WORKER_TIMEOUT' } }); if (this.proc) this.proc.kill(); }, timeoutMs);
-      this.pending.set(id, { resolve, timer });
-      this.proc.stdin.write(JSON.stringify({ id, ...payload }) + '\n');
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        if (this.proc === proc) this.proc = null;
+        try { proc.kill(); } catch { /* 이미 끝났다 */ }
+        resolve({ status: 'TIMEOUT', result: { code: 'WORKER_TIMEOUT' } });
+      }, timeoutMs);
+      this.pending.set(id, { resolve, timer, proc });
+      proc.stdin.write(JSON.stringify({ id, ...payload }) + '\n');
     });
   }
-  close() { if (this.proc) { try { this.proc.stdin.end(); this.proc.kill(); } catch { /* 이미 끝났다 */ } } }
+  close() { const proc = this.proc; this.proc = null; if (proc) { try { proc.stdin.end(); proc.kill(); } catch { /* 이미 끝났다 */ } } }
 }
 
 // ---------------------------------------------------------------- 오류 → 코드

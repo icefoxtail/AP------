@@ -1,0 +1,93 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      {
+        "id": "X",
+        "elements": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "id": "Y",
+        "elements": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      }
+    ],
+    "arrows": [
+      {
+        "from": {
+          "column": 0,
+          "element": 0
+        },
+        "to": {
+          "column": 1,
+          "element": 1
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 1
+        },
+        "to": {
+          "column": 1,
+          "element": 1
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 2
+        },
+        "to": {
+          "column": 1,
+          "element": 3
+        }
+      }
+    ],
+    "arrowGroups": [
+      {
+        "name": "f",
+        "from": "X",
+        "to": "Y",
+        "color": "BLUE"
+      }
+    ]
+  },
+  "caption": "주어진 대응",
+  "accessibilityDescription": "집합 X의 1과 2에서 각각 b로, 3에서 d로 화살표가 이어지는 대응이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "1 → b",
+      "mappedTo": [
+        "diagram.arrows"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "2 → b",
+      "mappedTo": [
+        "diagram.arrows"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "3 → d",
+      "mappedTo": [
+        "diagram.arrows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 유한집합의 원소와 대응 화살표를 표시한다."
+  ]
+}
