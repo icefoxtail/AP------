@@ -5,20 +5,21 @@
     "curves": [
       {
         "id": "f1",
-        "kind": "SQRT",
-        "radicand": [
-          "1",
-          "-1"
+        "kind": "EXPRESSION",
+        "domain": [
+          "-4",
+          "1"
         ],
-        "offset": "0",
-        "amplitude": "-1",
-        "domain": {
-          "from": "-4",
-          "to": "1",
-          "fromState": "OPEN",
-          "toState": "OPEN"
-        },
-        "label": "y=-sqrt(1-x)"
+        "label": "y=-sqrt(1-x)",
+        "expression": "-sqrt(1-x)",
+        "color": "BLUE",
+        "emphasis": [
+          {
+            "fromState": "OPEN",
+            "toState": "OPEN",
+            "color": "BLUE"
+          }
+        ]
       },
       {
         "id": "f2",
@@ -36,14 +37,15 @@
           "to": "8",
           "fromState": "CLOSED"
         },
-        "label": "y=(x-1)/(x+3)"
+        "label": "y=(x-1)/(x+3)",
+        "color": "WARM"
       }
     ],
     "viewport": [
-      "-5",
-      "9",
-      "-3",
-      "2"
+      -5,
+      9,
+      -3,
+      2
     ],
     "axisTickValues": {
       "x": [],
@@ -55,27 +57,27 @@
           "id": "A",
           "x": "-3",
           "y": "-2",
-          "coordinates": true
+          "coordinates": true,
+          "unnamed": true
         },
         {
           "id": "B",
           "x": "5",
           "y": "1/2",
-          "coordinates": true
+          "coordinates": true,
+          "unnamed": true
         }
       ],
-      "lines": [
+      "guides": [
         {
-          "id": "h1",
-          "slope": "0",
-          "intercept": "-2",
-          "style": "DASHED"
+          "id": "guideA",
+          "from": "A",
+          "axis": "BOTH"
         },
         {
-          "id": "h2",
-          "slope": "0",
-          "intercept": "1/2",
-          "style": "DASHED"
+          "id": "guideB",
+          "from": "B",
+          "axis": "BOTH"
         }
       ]
     }
@@ -103,7 +105,7 @@
       "condition": "높이 -2, 1/2의 원상",
       "mappedTo": [
         "graphPlan.overlays.points",
-        "graphPlan.overlays.lines"
+        "graphPlan.overlays.guides"
       ]
     }
   ],

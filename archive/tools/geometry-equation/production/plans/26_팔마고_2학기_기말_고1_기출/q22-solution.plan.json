@@ -15,12 +15,17 @@
           "2",
           "6"
         ],
-        "label": "y=f(x)"
+        "label": "y=f(x)",
+        "color": "BLUE"
       },
       {
         "id": "inv",
         "inverseOf": "f",
-        "label": "y=f^(-1)(x)"
+        "label": "y=f^(-1)(x)",
+        "color": "WARM",
+        "hideLabels": [
+          "start"
+        ]
       },
       {
         "id": "diag",
@@ -34,10 +39,10 @@
       }
     ],
     "viewport": [
-      "-5",
-      "7",
-      "-5",
-      "7"
+      -5,
+      7,
+      -5,
+      7
     ],
     "axisTickValues": {
       "x": [],
@@ -49,19 +54,22 @@
           "id": "P",
           "x": "2",
           "y": "4",
-          "coordinates": true
+          "coordinates": true,
+          "unnamed": true
         },
         {
           "id": "Q",
           "x": "4",
           "y": "2",
-          "coordinates": true
+          "coordinates": true,
+          "unnamed": true
         },
         {
           "id": "R",
           "x": "1+sqrt(5)",
           "y": "1+sqrt(5)",
-          "coordinates": true
+          "coordinates": true,
+          "unnamed": true
         }
       ]
     }

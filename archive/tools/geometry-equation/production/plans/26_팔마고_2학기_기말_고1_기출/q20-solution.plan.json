@@ -12,12 +12,22 @@
         ],
         "offset": "0",
         "amplitude": "1",
-        "label": "y=sqrt(x+6)"
+        "label": "y=sqrt(x+6)",
+        "color": "BLUE",
+        "domain": [
+          "-6",
+          "25/4"
+        ]
       },
       {
         "id": "inv",
         "inverseOf": "f",
-        "label": "y=f^(-1)(x)"
+        "label": "y=f^(-1)(x)",
+        "domain": [
+          "0",
+          "7/2"
+        ],
+        "color": "WARM"
       },
       {
         "id": "l",
@@ -30,10 +40,10 @@
       }
     ],
     "viewport": [
-      "-7",
-      "6",
-      "-7",
-      "6"
+      -7,
+      7,
+      -7,
+      7
     ],
     "axisTickValues": {
       "x": [],
@@ -103,5 +113,10 @@
   ],
   "newVisualInformation": [
     "무리함수와 역함수의 교점, 직선과 각 함수의 교점을 연결하여 삼각형의 위치를 나타낸다."
-  ]
+  ],
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "C"
+  }
 }
