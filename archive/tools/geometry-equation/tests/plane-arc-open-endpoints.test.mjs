@@ -27,11 +27,15 @@ import importlib.util,sys,os,xml.etree.ElementTree as E
 sys.path.insert(0,os.path.dirname(sys.argv[1]))
 spec=importlib.util.spec_from_file_location('obs',sys.argv[1]); m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 def check(content):
- root=E.fromstring('<svg>'+content+'</svg>'); els={x.get('id'):x for x in root if x.get('id')}; errors=[]
+ root=E.fromstring('<svg>'+content+'</svg>'); els={x.get('id'):x for x in root.iter() if x.get('id')}; errors=[]
  m.audit_arc_open_ends({'from':'A','openEnds':['from']},root,els,lambda _: (2,3),lambda p:p,errors);return errors
-h='<circle id="A" data-role="point" data-state="OPEN" cx="2" cy="3" r="3" fill="#fff" stroke="#111" stroke-width="1.8"/>'
+h='<circle id="A" data-role="point" data-state="OPEN" cx="2" cy="3" r="3.2" fill="#fff" stroke="#111" stroke-width="1.8"/>'
 assert not check(h)
 assert 'ARC_OPEN_END_MARKER_MISMATCH:A' in check(h.replace('#fff','#111'))
+assert 'ARC_OPEN_END_MARKER_MISMATCH:A' in check(h.replace('r="3.2"','r="0.000001"'))
+assert 'ARC_OPEN_END_MARKER_MISMATCH:A' in check(h.replace('r="3.2"','r="3.2" opacity="0"'))
+assert 'ARC_OPEN_END_MARKER_MISMATCH:A' in check('<g style="opacity:0">'+h+'</g>')
+assert 'ARC_OPEN_END_MARKER_MISMATCH:A' in check(h.replace('stroke="#111"','stroke="#111" stroke-opacity="0"'))
 assert 'ARC_OPEN_END_MARKER_MISMATCH:A' in check(h.replace('cx="2"','cx="5"'))
 assert 'ARC_OPEN_END_SHARED_MARKER:A' in check(h+'<circle id="B" data-role="point" cx="2" cy="3" r="3"/>')
 `;
