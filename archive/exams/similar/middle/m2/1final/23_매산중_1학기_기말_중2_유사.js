@@ -1049,7 +1049,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 22,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "정육각형 한 개는 6개, 두 개는 11개, 세 개는 16개 성냥개비를 쓴다. 새 육각형을 붙일 때 기존 변 하나를 공유한다.",
+    "solutionImageCaption": "한 변씩 공유하는 정육각형 세 개의 배열을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
