@@ -33,3 +33,30 @@
 - 2026-12-02 정적 수학·SVG XML·PNG 렌더·3종 시각 비교: 9/9 확인. **R2/Pages 실제 학생 배포 및 Chromium 학생 화면: NOT_VERIFIED**, 원격 CI: `CI_DEFERRED`(기존 PR 수행 당시).
 - 엔진 작업자는 기능 종류 3개로 묶어 예제 plan·테스트·골든 게이트를 추가한다. 엔진 그림의 P/S 수학 패리티와 모바일·인쇄 품질이 수동 그림 이상임을 확인한 다음 실제 학생 참조를 교체한다.
 - 교체 완료 시 해당 행의 상태를 `ENGINE_REPLACED`로 바꾸고 엔진 capability, 교체 PR·병합 SHA 및 자산 Readback을 함께 적는다. 그 전에는 SVG 파일과 JS 연결을 보존한다.
+
+## 2026 복성고 고1 2학기 기말 기출
+
+| 문항 | 축 | 대기 중인 엔진 기능 | 학생 그림 | 상태 |
+| --- | --- | --- | --- | --- |
+| 11 | P | 카드 앞면 네 장을 같은 크기와 간격으로 놓는 `CARD_ROW_ILLUSTRATION` | [q11.svg](../../archive/assets/images/26_복성고_2학기_기말_고1_기출/q11.svg) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+
+- [문항 JS](../../archive/exams/original/high/h1/2final/26_복성고_2학기_기말_고1_기출.js)와 [대기 plan](../../archive/tools/geometry-equation/production/plans/26_복성고_2학기_기말_고1_기출/q11-problem.pending.json). SVG 마커는 `20261203-bokseong-h1-q11-P`다.
+- 기존 카드 PNG와 320px 폭 Chromium PNG를 대조했다. 카드 네 장의 순서·외곽선·글자 대비를 확인했다. 같은 시험지의 공식 1번 문제 대응도와 흰 바탕·어두운 전경·균등 배치를 대조했다.
+
+## 2026 복성고·팔마고 고1 2학기 기말 유사 1·2·3
+
+| 시험지 | 축 | 대기 중인 엔진 기능 | 학생 그림 | 대기 플랜 | 상태 |
+| --- | --- | --- | --- | --- | --- |
+| 복성고 유사1 | [Q11-P](../../archive/exams/similar/high/h1/2final/26_복성고_2학기_기말_고1_유사.js) | four-card-logic-panel | [q11.svg](../../archive/assets/images/26_복성고_2학기_기말_고1_유사/q11.svg) | [q11-problem.pending.json](../../archive/tools/geometry-equation/production/plans/26_복성고_2학기_기말_고1_유사/q11-problem.pending.json) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 복성고 유사1 | [Q11-S](../../archive/exams/similar/high/h1/2final/26_복성고_2학기_기말_고1_유사.js) | four-card-logic-panel | [q11-solution.svg](../../archive/assets/images/26_복성고_2학기_기말_고1_유사/q11-solution.svg) | [q11-solution.pending.json](../../archive/tools/geometry-equation/production/plans/26_복성고_2학기_기말_고1_유사/q11-solution.pending.json) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 복성고 유사2 | [Q11-P](../../archive/exams/similar/high/h1/2final/26_복성고_2학기_기말_고1_유사2.js) | four-card-logic-panel | [q11.svg](../../archive/assets/images/26_복성고_2학기_기말_고1_유사2/q11.svg) | [q11-problem.pending.json](../../archive/tools/geometry-equation/production/plans/26_복성고_2학기_기말_고1_유사2/q11-problem.pending.json) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 복성고 유사2 | [Q11-S](../../archive/exams/similar/high/h1/2final/26_복성고_2학기_기말_고1_유사2.js) | four-card-logic-panel | [q11-solution.svg](../../archive/assets/images/26_복성고_2학기_기말_고1_유사2/q11-solution.svg) | [q11-solution.pending.json](../../archive/tools/geometry-equation/production/plans/26_복성고_2학기_기말_고1_유사2/q11-solution.pending.json) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 복성고 유사3 | [Q11-P](../../archive/exams/similar/high/h1/2final/26_복성고_2학기_기말_고1_유사3.js) | four-card-logic-panel | [q11.svg](../../archive/assets/images/26_복성고_2학기_기말_고1_유사3/q11.svg) | [q11-problem.pending.json](../../archive/tools/geometry-equation/production/plans/26_복성고_2학기_기말_고1_유사3/q11-problem.pending.json) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 복성고 유사3 | [Q11-S](../../archive/exams/similar/high/h1/2final/26_복성고_2학기_기말_고1_유사3.js) | four-card-logic-panel | [q11-solution.svg](../../archive/assets/images/26_복성고_2학기_기말_고1_유사3/q11-solution.svg) | [q11-solution.pending.json](../../archive/tools/geometry-equation/production/plans/26_복성고_2학기_기말_고1_유사3/q11-solution.pending.json) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 팔마고 유사1 | [Q04-P](../../archive/exams/similar/high/h1/2final/26_팔마고_2학기_기말_고1_유사.js) | HETEROGENEOUS_COORDINATE_GRID_2X2: four independent equal-unit coordinate panels mixing isolated points, a full circle, infinite straight lines, polynomial/radical curves, and a sideways parabola; preserve all branches and continuation arrows. | [q04.svg](../../archive/assets/images/26_팔마고_2학기_기말_고1_유사/q04.svg) | [q04-problem.plan.json](../../archive/tools/geometry-equation/production/plans/26_팔마고_2학기_기말_고1_유사/q04-problem.plan.json) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 팔마고 유사2 | [Q04-P](../../archive/exams/similar/high/h1/2final/26_팔마고_2학기_기말_고1_유사2.js) | HETEROGENEOUS_COORDINATE_GRID_2X2: four independent equal-unit coordinate panels mixing isolated points, a full circle, infinite straight lines, polynomial/radical curves, and a sideways parabola; preserve all branches and continuation arrows. | [q04.svg](../../archive/assets/images/26_팔마고_2학기_기말_고1_유사2/q04.svg) | [q04-problem.plan.json](../../archive/tools/geometry-equation/production/plans/26_팔마고_2학기_기말_고1_유사2/q04-problem.plan.json) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 팔마고 유사3 | [Q04-P](../../archive/exams/similar/high/h1/2final/26_팔마고_2학기_기말_고1_유사3.js) | HETEROGENEOUS_COORDINATE_GRID_2X2: four independent equal-unit coordinate panels mixing isolated points, a full circle, infinite straight lines, polynomial/radical curves, and a sideways parabola; preserve all branches and continuation arrows. | [q04.svg](../../archive/assets/images/26_팔마고_2학기_기말_고1_유사3/q04.svg) | [q04-problem.plan.json](../../archive/tools/geometry-equation/production/plans/26_팔마고_2학기_기말_고1_유사3/q04-problem.plan.json) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+
+- 복성고 카드 그림은 기출 Q11 카드 배치와 Q01 공식 엔진 대응도의 흰 바탕·선·안전 여백을 대조했다. 고정 Noto Sans KR 윤곽을 사용했으며, 해설의 밑줄은 계획에 명시된 카드만 표시한다.
+- 팔마고 Q04 3장은 패키지 자산과 기존 `image` 연결을 그대로 사용했다.
+- 9개 SVG의 XML·언어 계약·연결과 Chromium PNG를 확인했다.

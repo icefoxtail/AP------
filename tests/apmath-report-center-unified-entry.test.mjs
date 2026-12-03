@@ -109,8 +109,9 @@ assert.doesNotMatch(batchDoc, /평가 분석 리포트/);
 assert.match(reportSource, /function reportCenterOpenBatchPrintView/);
 assert.match(reportSource, /report-center-batch-page/);
 assert.match(reportSource, /reportKind: 'schoolExamDetail'/);
-assert.match(uiSource, /리포트 센터/);
-assert.match(uiSource, /openReportCenterHome/);
+assert.match(uiSource, /출제 결과 상담/);
+assert.match(uiSource, /ArchiveCounselCenter\.open/);
+assert.doesNotMatch(uiSource, /openReportCenterHome/);
 assert.match(studentSource, /reportCenterOpenStudentDrilldown/);
 
 console.log('apmath report center unified entry test passed');

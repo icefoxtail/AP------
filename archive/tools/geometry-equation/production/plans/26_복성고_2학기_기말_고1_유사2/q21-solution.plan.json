@@ -1,0 +1,89 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "0",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "a 음수"
+      },
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "O",
+            "value": "0",
+            "hideName": true
+          }
+        ],
+        "band": false,
+        "label": "a=0"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "a 양수"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "1",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "전체 범위"
+      }
+    ]
+  },
+  "caption": "매개변수의 부호에 따라 얻은 범위를 합친다.",
+  "accessibilityDescription": "매개변수의 부호에 따라 얻은 범위를 합친다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a>0: [-2a,a] ⊆ [-2,4]",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "a<0: [a,-2a] ⊆ [-2,4]",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "끝점의 포함 여부와 구간의 겹침을 같은 눈금에서 비교한다."
+  ]
+}
