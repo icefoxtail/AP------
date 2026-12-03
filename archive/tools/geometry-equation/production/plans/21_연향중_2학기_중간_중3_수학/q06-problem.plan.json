@@ -255,8 +255,7 @@
   ],
   "hiddenPointNames": [
     "T",
-    "Y",
-    "A"
+    "Y"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {
@@ -283,38 +282,19 @@
         "side": "MINOR"
       }
     ],
-    "textLabels": [
-      {
-        "id": "repairAName",
-        "at": "A",
-        "text": "A",
-        "labelKind": "MATH",
-        "anchor": "N",
-        "factRole": "GIVEN"
-      }
-    ],
-    "dimensions": [
-      {
-        "id": "length4",
-        "from": "O",
-        "to": "D",
-        "label": "1",
-        "style": "CURVE",
-        "side": "AUTO"
-      }
-    ]
+    "dimensions": []
   },
   "coordinateCanvas": {
-    "width": 620,
-    "height": 460
+    "width": 720,
+    "height": 600
   },
-  "caption": "사분원 반지름 1, 35° 방향과 수선, 수평 눈금 0.5736 및 x축 점 D를 표시한다.",
-  "accessibilityDescription": "사분원 반지름 1, 35° 방향과 수선, 수평 눈금 0.5736 및 x축 점 D를 표시한다.",
+  "caption": "원점 O를 중심으로 한 반지름 1의 사분원에서 각 AOD는 x이고, A에서 x축에 내린 수선의 발은 B이다. A의 높이는 0.5736이다.",
+  "accessibilityDescription": "원점 O를 중심으로 한 반지름 1의 사분원에서 각 AOD는 x이고, A에서 x축에 내린 수선의 발은 B이다. A의 높이는 0.5736이다.",
   "sourceQuote": "오른쪽 그림과 같이 좌표평면 위의 원점 $\\mathrm{O}$를 중심으로 하고 반지름의 길이가 $1$인 사분원에서 $\\overline{\\mathrm{BD}}$의 길이를 삼각비의 표를 이용하여 구하면? 각도 사인(sin) 코사인(cos) 탄젠트(tan) $34^\\circ$ 0.5592 0.8290 0.6745 $35^\\circ$ 0.5736 0.8192 0.7002 $36^\\circ$ 0.5878 0.8090 0.7265",
   "sourceConditions": [
     {
       "id": "source-geometry",
-      "condition": "x·y축의 반지름 1 사분원, OA의 35°, A의 수선 AB, D=(1,0), BD(구하는 값), y=0.5736 수평 점선과 C 보조 접선",
+      "condition": "반지름 1인 사분원, 각 AOD=x, A의 수선 AB, D=(1,0), y축의 0.5736 높이에서 A까지 수평 점선과 C를 지나는 접선",
       "mappedTo": [
         "mathPlan.nodes",
         "displaySegments"
@@ -322,6 +302,15 @@
     }
   ],
   "newVisualInformation": [
-    "사분원 반지름 1, 35° 방향과 수선, 수평 눈금 0.5736 및 x축 점 D를 표시한다."
-  ]
+    "원점 O를 중심으로 한 반지름 1의 사분원에서 각 AOD는 x이고, A에서 x축에 내린 수선의 발은 B이다. A의 높이는 0.5736이다."
+  ],
+  "axisTickValues": {
+    "x": [
+      1
+    ],
+    "y": [
+      0.5736,
+      1
+    ]
+  }
 }

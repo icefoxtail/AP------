@@ -147,3 +147,7 @@
 - `19_왕운중_2학기_기말_중3_유사-q21-solution`: plan `fa9c3394fe74978d9cfdc08c5ca3a19d03a779547dd4dfa62481c69b7aa3a89d`; SVG `adb72e13384a8e5cd777bb9d68a3891ea9ec65bed2bc3f9d9fc751e87539fbae`.
 - `19_연향중_2학기_기말_중3_유사-q12-solution`: plan `998f0e4e388d99b9315d613cc8c4226c04bf82fed62530439a43ea71fff2b32f`; SVG `beb03ed15755bede950c20b07b83051cd163eb6de79c59477f68e4692dfb8a4d`.
 - `19_연향중_2학기_기말_중3_유사-q23-solution`: plan `fc47ded688f1876aecf4a5f03dc865600b14606001a54d3a3f0acbdf4355385a`; SVG `7e78f753f862b29bb459ec8ae0eba88fa68bd53331ddfe90338f6bd37dd90070`.
+
+## 운영 병합 #4304
+
+- `19_왕운중_2학기_기말_중3_유사-q16-problem`: 공식 문제 preflight PASS_CONDITIONAL, merge `cd08de16cb687b9ae8e42d680a2299beadb7e9ec`, plan SHA-256 `4d60ee94237bb8b406d8f4410b39b0c6829aed8c7618b98e714cea34aded8692`, SVG SHA-256 `b590f9eb78c6c3c3eeaac3e9d81e3cf96c2ae1b048f531ac9983b53f11a4e8ce`. 배포 결과 별도 확인.

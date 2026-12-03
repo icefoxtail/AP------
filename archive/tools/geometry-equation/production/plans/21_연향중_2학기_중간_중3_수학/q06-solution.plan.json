@@ -255,8 +255,7 @@
   ],
   "hiddenPointNames": [
     "T",
-    "Y",
-    "A"
+    "Y"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {
@@ -283,65 +282,26 @@
         "side": "MINOR"
       }
     ],
-    "textLabels": [
-      {
-        "id": "repairAName",
-        "at": "A",
-        "text": "A",
-        "labelKind": "MATH",
-        "anchor": "N",
-        "factRole": "GIVEN"
-      }
-    ],
-    "dimensions": [
-      {
-        "id": "length0",
-        "from": "O",
-        "to": "A",
-        "label": "1",
-        "style": "CURVE",
-        "side": "AUTO"
-      },
-      {
-        "id": "length1",
-        "from": "A",
-        "to": "B",
-        "label": "0.5736",
-        "style": "CURVE",
-        "side": "AUTO"
-      },
+    "dimensions": [],
+    "expressionLabels": [
       {
         "id": "length2",
-        "from": "O",
-        "to": "B",
-        "label": "0.8192",
-        "style": "CURVE",
-        "side": "AUTO"
+        "ownerSegment": "s2",
+        "text": "≈0.8192"
       },
       {
         "id": "length3",
-        "from": "B",
-        "to": "D",
-        "label": "0.1808",
-        "style": "CURVE",
-        "side": "AUTO"
-      },
-      {
-        "id": "length4",
-        "from": "O",
-        "to": "D",
-        "label": "1",
-        "style": "CURVE",
-        "side": "AUTO"
+        "ownerSegment": "s3",
+        "text": "≈0.1808"
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 620,
-    "height": 460
+    "width": 720,
+    "height": 600
   },
-  "caption": "35°의 사인·코사인에 대응하는 길이 0.5736, 0.8192와 구한 BD=0.1808을 표시한다.",
-  "accessibilityDescription": "35°의 사인·코사인에 대응하는 길이 0.5736, 0.8192와 구한 BD=0.1808을 표시한다.",
+  "caption": "사분원에서 각 AOD는 35°이고 높이 AB≈0.5736, OB≈0.8192이므로 BD≈0.1808이다.",
+  "accessibilityDescription": "사분원에서 각 AOD는 35°이고 높이 AB≈0.5736, OB≈0.8192이므로 BD≈0.1808이다.",
   "sourceQuote": "오른쪽 그림과 같이 좌표평면 위의 원점 $\\mathrm{O}$를 중심으로 하고 반지름의 길이가 $1$인 사분원에서 $\\overline{\\mathrm{BD}}$의 길이를 삼각비의 표를 이용하여 구하면? 각도 사인(sin) 코사인(cos) 탄젠트(tan) $34^\\circ$ 0.5592 0.8290 0.6745 $35^\\circ$ 0.5736 0.8192 0.7002 $36^\\circ$ 0.5878 0.8090 0.7265",
   "sourceConditions": [
     {
@@ -354,6 +314,15 @@
     }
   ],
   "newVisualInformation": [
-    "35°의 사인·코사인에 대응하는 길이 0.5736, 0.8192와 구한 BD=0.1808을 표시한다."
-  ]
+    "사분원에서 각 AOD는 35°이고 높이 AB≈0.5736, OB≈0.8192이므로 BD≈0.1808이다."
+  ],
+  "axisTickValues": {
+    "x": [
+      1
+    ],
+    "y": [
+      0.5736,
+      1
+    ]
+  }
 }

@@ -83,3 +83,13 @@
 
 - `21_효천고_1학기_중간_고2_수학I_유사-q18-solution`은 닫힌 구간 끝 숫자를 숨기고 `displaySize:"full"`을 설정해 plan-level 배치는 수리했다. baseline에 남은 `overlay-segment-BC-length`의 화면 배치는 이번 범위에서 렌더하지 않았으므로 실제 표시 확인은 렌더 담당 몫이다. 삼각함수 그래프에서 축 단위 비를 바꾸지 않고 직각 표식을 확실히 표시하는 방법도 capability 계약에서 별도 확인이 필요하다.
 - `21_신흥중_2학기_중간_중3_수학-q9-solution`의 보조 숫자 배치, `21_팔마고...q11`, `21_효천고...q14`의 답 노출은 plan 수리 후 lint를 통과했다. 이 세 게시 보류는 해제 후보이며, 렌더 화면 확정은 렌더 담당이 한다.
+
+## Round2 추가 수리 1차 (2026-12-04)
+
+현행 main `927d8b0f558bebac2319dc4e1f94c49fea8d56b6` 공식 shallow/full lint 각 5/5 PASS, font SHA-256 `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`. 실제 렌더·학생 화면 및 문제 답 누출 재검 대기.
+
+- `21_신흥중_2학기_중간_중3_수학-q6-problem` plan SHA-256 `a71951033d964d475406b30d7b7db801009c81f81ffeced09ccfb541142c04c4`.
+- `21_신흥중_2학기_중간_중3_수학-q6-solution` plan SHA-256 `5822a7644a1d581e678c7cb992e7451d729f696e517ae47eb44ac85d31ffb890`.
+- `21_연향중_2학기_중간_중3_수학-q6-problem` plan SHA-256 `cc438a3c43132f6538b3eaf7099d4349e1fc0e4e678ba86a1eb1efb6a60731bb`.
+- `21_연향중_2학기_중간_중3_수학-q6-solution` plan SHA-256 `fda5242810c057cf502991babcb056dd9a8362cef28c686f1208876f541d849a`.
+- `21_매산여고_1학기_중간_고1_유사-q13-solution` plan SHA-256 `e0850b4778f0cde74287773b6169045b58d3aa5c99017dcbf02e40a7f3b74510`.
