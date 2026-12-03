@@ -903,7 +903,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-089",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "주행 거리가 커질수록 남은 연료의 양이 줄어드는 점들의 분포를 나타낸 산점도이다.",
+    "solutionImageCaption": "해설 그림: 주행 거리가 늘수록 남은 연료가 줄어드는 음의 상관관계를 나타낸 산점도.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
