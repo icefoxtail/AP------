@@ -2330,7 +2330,84 @@ def audit_slots(chart, doc):
     return {'slots': len(slots), 'counts': [t for k, t, _ in slots if k == 'COUNT'], 'join': join}
 
 
-AUDITS = {'HISTOGRAM': audit_freq, 'FREQUENCY_POLYGON': audit_freq, 'STEM_LEAF': audit_stem, 'BOX_PLOT': audit_box, 'SCATTER': audit_scatter, 'DICE_TABLE': audit_dice, 'TREE': audit_tree, 'SLOTS': audit_slots, 'DOT_PLOT': audit_dot, 'NORMAL_CURVE': audit_normal}
+def audit_sparse_outline_bars(chart, doc):
+    # Independent source-plan derivation; expected relative heights are never read from SVG metadata.
+    if set(chart) != {'kind', 'panels'}: fail('STAT_CHART_PLAN_INVALID')
+    panels = chart.get('panels')
+    if not isinstance(panels, list) or len(panels) != 5: fail('STAT_SPARSE_PANEL_COUNT')
+    values = []
+    for panel in panels:
+        if not isinstance(panel, dict) or set(panel) != {'heights'} or not isinstance(panel['heights'], list) or len(panel['heights']) != 3: fail('STAT_SPARSE_PANEL_INVALID')
+        row = [frac(v, 'STAT_SPARSE_HEIGHT_INVALID') for v in panel['heights']]
+        if any(v <= 0 or v > 1000 for v in row): fail('STAT_SPARSE_HEIGHT_INVALID')
+        values.append(row)
+    maximum = max(v for row in values for v in row)
+    if any(v * 10 < maximum for row in values for v in row): fail('STAT_SPARSE_HEIGHT_TOO_SMALL')
+    def near(el, key, value, code):
+        if abs(num(el, key) - value) > TOL: doc.err(code)
+    def element(id, tag, role):
+        el = doc.by_id.get(id)
+        if el is None or el.tag != NS + tag or el.get('data-role') != role:
+            doc.err('SC_SPARSE_MISSING:' + id); return None
+        return el
+    # No undeclared outer drawing primitives may be added around the expected labels and bars.
+    backgrounds = []
+    def inspect(node, in_label=False):
+        in_label = in_label or (node.tag == NS + 'g' and node.get('data-label-role') is not None)
+        if not in_label and node is not doc.root and any(node.get(k) is not None for k in ('transform','style','opacity','fill-opacity','stroke-opacity','display','visibility','clip-path','mask','filter')):
+            doc.err('SC_SPARSE_UNDECLARED_STYLE')
+        if not in_label and node.tag in {NS+'rect',NS+'line',NS+'circle',NS+'polygon',NS+'polyline',NS+'path',NS+'text',NS+'image'}:
+            role=node.get('data-role')
+            if node.tag == NS+'rect' and role is None and node.get('id') is None:
+                backgrounds.append(node)
+            elif role not in {'sparse-bar','sparse-axis','sparse-arrow','sparse-ring'} or node.tag != NS+{'sparse-bar':'rect','sparse-axis':'line','sparse-arrow':'polygon','sparse-ring':'circle'}[role]:
+                doc.err('SC_SPARSE_UNDECLARED_PRIMITIVE')
+        for child in node: inspect(child,in_label)
+    inspect(doc.root)
+    if len(backgrounds)!=1 or backgrounds[0].get('fill')!='#fff' or num(backgrounds[0],'width')!=720 or num(backgrounds[0],'height')!=500:
+        doc.err('SC_SPARSE_BACKGROUND')
+    expected_roles={'sparse-bar':15, 'sparse-axis':10, 'sparse-arrow':10, 'sparse-ring':5}
+    for role, count in expected_roles.items():
+        tags={'sparse-bar':'rect','sparse-axis':'line','sparse-arrow':'polygon','sparse-ring':'circle'}
+        if len(doc.role(tags[role], role)) != count: doc.err('SC_SPARSE_INVENTORY:' + role)
+    if len(doc.label_role('sparse-option')) != 5 or len(doc.label_role('sparse-origin')) != 5 or len(doc.labels) != 10: doc.err('SC_SPARSE_LABEL_INVENTORY')
+    for i, row in enumerate(values):
+        ox=(i%3)*240; oy=(i//3)*250; base=oy+180; x0=ox+65
+        for j,v in enumerate(row):
+            name='sparse-bar-%d-%d' % (i,j); el=element(name,'rect','sparse-bar')
+            if el is None: continue
+            height=110*float(v/maximum)
+            for key, val in [('x',ox+87+j*40),('y',base-height),('width',25),('height',height)]: near(el,key,val,'SC_SPARSE_BAR_GEOMETRY:%d:%d' % (i,j))
+            if el.get('fill') != 'none' or el.get('stroke') != '#111' or el.get('stroke-width') != '2': doc.err('SC_SPARSE_BAR_STYLE:%d:%d' % (i,j))
+            if el.get('data-panel') != str(i) or el.get('data-bar') != str(j): doc.err('SC_SPARSE_BAR_OWNER:%d:%d' % (i,j))
+        for axis,coords in [('x',(x0,base,ox+214,base)),('y',(x0,base,x0,oy+48))]:
+            el=element('sparse-%s-%d' % (axis,i),'line','sparse-axis')
+            if el is not None:
+                for key,val in zip(('x1','y1','x2','y2'),coords): near(el,key,val,'SC_SPARSE_AXIS:%d:%s' % (i,axis))
+                if el.get('stroke') != '#111' or el.get('stroke-width') != '1.2' or el.get('fill') != 'none' or el.get('data-panel') != str(i) or el.get('data-axis') != axis: doc.err('SC_SPARSE_AXIS_STYLE:%d:%s' % (i,axis))
+            head=element('sparse-%s-head-%d' % (axis,i),'polygon','sparse-arrow')
+            points=('%s,%s %s,%s %s,%s' % ((ox+222,base,ox+213,base-4,ox+213,base+4) if axis=='x' else (x0,oy+40,x0-4,oy+49,x0+4,oy+49)))
+            if head is not None and (head.get('points') != points or head.get('fill') != '#111' or head.get('stroke') != 'none' or head.get('data-panel') != str(i) or head.get('data-axis') != axis): doc.err('SC_SPARSE_ARROW:%d:%s' % (i,axis))
+        ring=element('sparse-option-ring-%d' % i,'circle','sparse-ring')
+        if ring is not None:
+            for key,val in [('cx',ox+36),('cy',oy+40),('r',24)]: near(ring,key,val,'SC_SPARSE_RING:%d' % i)
+            if ring.get('fill') != 'none' or ring.get('stroke') != '#111' or ring.get('stroke-width') != '1.8' or ring.get('data-panel') != str(i): doc.err('SC_SPARSE_RING_STYLE:%d' % i)
+        label=doc.label_of('sparse-option-ring-%d' % i,'sparse-option')
+        if label is not None:
+            if label.get('data-tex') != str(i+1): doc.err('SC_SPARSE_OPTION_TEXT:%d' % i)
+            cx,cy=centre(label)
+            _,_,w,h=box_of(label)
+            if w>44 or h>44: doc.err('SC_SPARSE_OPTION_TOO_LARGE:%d' % i)
+            if abs(cx-(ox+36)) > LABEL_TOL or abs(cy-(oy+40)) > LABEL_TOL: doc.err('SC_SPARSE_OPTION_POSITION:%d' % i)
+        label=doc.label_of('sparse-y-%d' % i,'sparse-origin')
+        if label is not None:
+            if label.get('data-tex') != '0': doc.err('SC_SPARSE_ORIGIN_TEXT:%d' % i)
+            x,y,w,h=box_of(label)
+            if abs(x+w-(x0-5))>LABEL_TOL or abs(y-(base+4))>LABEL_TOL: doc.err('SC_SPARSE_ORIGIN_POSITION:%d' % i)
+    return {'panels':5,'bars':15}
+
+
+AUDITS = {'SPARSE_OUTLINE_BARS': audit_sparse_outline_bars, 'HISTOGRAM': audit_freq, 'FREQUENCY_POLYGON': audit_freq, 'STEM_LEAF': audit_stem, 'BOX_PLOT': audit_box, 'SCATTER': audit_scatter, 'DICE_TABLE': audit_dice, 'TREE': audit_tree, 'SLOTS': audit_slots, 'DOT_PLOT': audit_dot, 'NORMAL_CURVE': audit_normal}
 
 
 def audit(chart, svg, compact=False, accessibility_description=None):
