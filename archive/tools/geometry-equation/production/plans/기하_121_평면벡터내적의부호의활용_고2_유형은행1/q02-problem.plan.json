@@ -53,24 +53,14 @@
         "args": {
           "coordinates": [
             {
-              "kind": "expression",
-              "op": "sqrt",
-              "args": [
-                {
-                  "kind": "integer",
-                  "value": "2"
-                }
-              ]
+              "kind": "rational",
+              "numerator": "8",
+              "denominator": "5"
             },
             {
-              "kind": "expression",
-              "op": "sqrt",
-              "args": [
-                {
-                  "kind": "integer",
-                  "value": "2"
-                }
-              ]
+              "kind": "rational",
+              "numerator": "6",
+              "denominator": "5"
             }
           ]
         },
@@ -104,8 +94,8 @@
     "width": 720,
     "height": 560
   },
-  "caption": "좌표평면의 반지름 2 원과 OA=a, OP=p, 두 벡터 사이의 각",
-  "accessibilityDescription": "원점 O에서 A(2,0)까지 벡터 a, 제1사분면의 움직이는 P까지 벡터 p가 원 위에 표시된다. 원은 전체 둘레이며 두 벡터가 이루는 각의 호가 있다. 정답에 대응하는 원호는 색칠하지 않는다.",
+  "caption": "반지름 2인 원 위 A와 움직이는 P, 두 위치벡터 사이 각",
+  "accessibilityDescription": "원점 O를 중심으로 하는 반지름 2의 원 위에 A(2,0)와 움직이는 점 P가 있고, OA와 OP의 벡터 및 그 사이의 각 호가 표시되어 있다.",
   "sourceConditions": [
     {
       "id": "c1",
@@ -119,7 +109,7 @@
     },
     {
       "id": "c2",
-      "condition": "P=(sqrt(2),sqrt(2))는 제1사분면 원 위의 대표 이동점이며 OA=a, OP=p의 화살표가 있다.",
+      "condition": "P는 제1사분면 원 위의 동점이며 현재 위치는 대표 배치다. OA=a와 OP=p 및 두 벡터 사이의 각 호를 표시한다.",
       "mappedTo": [
         "P",
         "va",
@@ -136,8 +126,8 @@
     }
   ],
   "newVisualInformation": [
-    "원 전체와 두 벡터 a,p 화살표",
-    "두 벡터 사이의 실제 각 호"
+    "반지름 2 원과 점 A",
+    "두 위치벡터 및 값이 적히지 않은 사이각 호"
   ],
   "displayCircles": [
     "k"
@@ -169,9 +159,10 @@
           "O",
           "P"
         ],
-        "value": 45,
+        "value": 36.86989764584402,
         "arcs": 1,
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "noLabel": true
       }
     ],
     "dimensions": [

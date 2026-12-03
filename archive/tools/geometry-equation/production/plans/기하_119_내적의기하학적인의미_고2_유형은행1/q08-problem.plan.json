@@ -211,7 +211,7 @@
     "height": 600
   },
   "caption": "AB 지름 원에서 위쪽 P·아래쪽 Q, AP=3·BQ=5",
-  "accessibilityDescription": "지름 AB의 원에서 P는 위쪽 반원, Q는 아래쪽 반원에 있고 AP=3, BQ=5를 각각 원주 현 옆에 표시한다. ∠APB와 ∠AQB에는 직각 표시가 있다.",
+  "accessibilityDescription": "지름 AB인 원에서 P는 위쪽 반원, Q는 아래쪽 반원에 있고 현 AP=3, BQ=5가 표시되어 있다.",
   "sourceConditions": [
     {
       "id": "c1",
@@ -235,16 +235,19 @@
     },
     {
       "id": "c3",
-      "condition": "두 원주각은 정확히 90°이고 구할 내적 합 -16은 노출하지 않는다.",
+      "condition": "지름 AB인 원의 위쪽 원주점 P와 아래쪽 원주점 Q를 표시한다.",
       "mappedTo": [
-        "rP",
-        "rQ"
+        "A",
+        "B",
+        "P",
+        "Q",
+        "k"
       ]
     }
   ],
   "newVisualInformation": [
-    "P/Q의 반원 위·아래 위치 구분",
-    "현 AP3·BQ5와 두 직각"
+    "원 위에서 P와 Q가 놓인 쪽",
+    "현 AP=3, BQ=5 치수선"
   ],
   "displayCircles": [
     "k"

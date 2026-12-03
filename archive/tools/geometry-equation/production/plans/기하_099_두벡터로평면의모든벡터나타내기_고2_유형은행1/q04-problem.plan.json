@@ -690,7 +690,7 @@
     "height": 600
   },
   "caption": "일정 간격 수평선·사선 격자 위 O·P·Q·R의 위치와 OP·OQ·OR 벡터",
-  "accessibilityDescription": "일정 간격 수평선·사선 격자 위 O·P·Q·R의 위치와 OP·OQ·OR 벡터. 원문 위치관계와 방향을 따르며, 문제에서 구하는 값과 최종 풀이를 표시하지 않는다.",
+  "accessibilityDescription": "일정 간격의 수평선과 사선이 이루는 격자에 O, P, Q, R이 있고, O에서 각 점으로 향하는 세 벡터가 표시되어 있다.",
   "sourceConditions": [
     {
       "id": "c1",
@@ -735,7 +735,7 @@
         "to": "P",
         "label": "vec(OP)",
         "side": "LEFT",
-        "labelAt": 0.5
+        "labelAt": 0.75
       },
       {
         "id": "vOQ",
@@ -743,15 +743,15 @@
         "to": "Q",
         "label": "vec(OQ)",
         "side": "RIGHT",
-        "labelAt": 0.5
+        "labelAt": 0.8
       },
       {
         "id": "vOR",
         "from": "O",
         "to": "R",
         "label": "vec(OR)",
-        "side": "LEFT",
-        "labelAt": 0.5
+        "side": "RIGHT",
+        "labelAt": 0.75
       }
     ]
   }

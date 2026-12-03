@@ -195,7 +195,7 @@
     "height": 600
   },
   "caption": "AB 지름 원 위의 C,D와 AC=8·AD=3",
-  "accessibilityDescription": "지름 AB의 원에서 C는 윗쪽 호, D는 아래쪽 호에 있다. 현 AC 길이 8과 AD 길이 3을 표시하고 각각의 지름 원주각이 직각임을 나타낸다.",
+  "accessibilityDescription": "지름 AB인 원 위의 점 C, D와 현 AC=8, AD=3이 표시되어 있다.",
   "sourceConditions": [
     {
       "id": "c1",
@@ -218,16 +218,16 @@
     },
     {
       "id": "c3",
-      "condition": "직각 ACB·ADB는 지름에 대한 원주각이며 결과 내적 55는 노출하지 않는다.",
+      "condition": "지름 AB인 원 위에 C와 D가 놓인다.",
       "mappedTo": [
-        "rC",
-        "rD"
+        "sAB",
+        "C",
+        "D"
       ]
     }
   ],
   "newVisualInformation": [
-    "C 윗호·D 아래호의 구분",
-    "두 현 8·3 치수선 및 두 직각"
+    "원 위의 두 점 C, D와 현 AC=8, AD=3 치수선"
   ],
   "displayCircles": [
     "k"
