@@ -1,0 +1,99 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "POLYGON",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "height": 12,
+      "apex": [
+        0,
+        0
+      ],
+      "names": {
+        "base": [
+          "C,B,D",
+          "E",
+          "F"
+        ],
+        "apex": "A"
+      }
+    }
+  ],
+  "dims": [
+    {
+      "edge": "CE"
+    },
+    {
+      "edge": "CF"
+    },
+    {
+      "edge": "CA"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "C",
+        "refs": [
+          "E",
+          "F"
+        ]
+      },
+      {
+        "at": "C",
+        "refs": [
+          "A",
+          "E"
+        ]
+      },
+      {
+        "at": "C",
+        "refs": [
+          "A",
+          "F"
+        ]
+      }
+    ]
+  },
+  "caption": "접은 후 B, C, D가 만나는 삼각뿔에서 밑면 ECF와 높이 CA",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "접은 뒤 B,C,D가 같은 꼭짓점",
+      "mappedTo": "solids[0].names"
+    },
+    {
+      "id": "c2",
+      "condition": "직각삼각형 밑면의 두 변 6, 높이 12",
+      "mappedTo": [
+        "solids[0].base.points",
+        "solids[0].height",
+        "solids[0].apex",
+        "dims",
+        "marks.rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접기 전 AB와 AD가 겹쳐 높이 CA가 되는 입체 구조"
+  ],
+  "sourceQuote": "접으면 세 점 $B,C,D$가 한 꼭짓점에서 만나 삼각뿔이 돼요.",
+  "accessibilityDescription": "접은 후 B, C, D가 만나는 삼각뿔에서 밑면 ECF와 높이 CA"
+}

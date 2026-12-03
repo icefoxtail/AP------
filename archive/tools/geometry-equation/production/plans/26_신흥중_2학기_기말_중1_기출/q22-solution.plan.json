@@ -1,0 +1,44 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CYLINDER",
+      "radius": 4,
+      "height": 10
+    }
+  ],
+  "dims": [
+    {
+      "radius": "bottom"
+    },
+    {
+      "height": true
+    }
+  ],
+  "section": {
+    "kind": "AXIAL"
+  },
+  "caption": "두 단면으로 식별한 원기둥의 축단면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반지름 4와 높이 10",
+      "mappedTo": [
+        "solids[0].radius",
+        "solids[0].height",
+        "dims"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "회전축을 포함한 직사각형 단면",
+      "mappedTo": "section"
+    }
+  ],
+  "newVisualInformation": [
+    "원기둥에서 8cm 지름과 10cm 높이의 관계"
+  ],
+  "sourceQuote": "회전축에 수직인 단면은 반지름 $4\\,\\mathrm{cm}$인 원이다",
+  "accessibilityDescription": "두 단면으로 식별한 원기둥의 축단면"
+}

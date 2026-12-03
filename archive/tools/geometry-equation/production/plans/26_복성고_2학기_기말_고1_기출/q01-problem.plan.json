@@ -1,0 +1,170 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "그림1"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "MAPPING",
+          "columns": [
+            {
+              "id": "X",
+              "elements": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            {
+              "id": "Y",
+              "elements": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ]
+            }
+          ],
+          "arrows": [
+            {
+              "from": {
+                "column": 0,
+                "element": 0
+              },
+              "to": {
+                "column": 1,
+                "element": 1
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 1
+              },
+              "to": {
+                "column": 1,
+                "element": 3
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 2
+              },
+              "to": {
+                "column": 1,
+                "element": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "그림2"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "MAPPING",
+          "columns": [
+            {
+              "id": "X",
+              "elements": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            {
+              "id": "Y",
+              "elements": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ]
+            }
+          ],
+          "arrows": [
+            {
+              "from": {
+                "column": 0,
+                "element": 0
+              },
+              "to": {
+                "column": 1,
+                "element": 2
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 1
+              },
+              "to": {
+                "column": 1,
+                "element": 2
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 2
+              },
+              "to": {
+                "column": 1,
+                "element": 0
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 3
+              },
+              "to": {
+                "column": 1,
+                "element": 3
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "두 대응도 [그림1], [그림2]",
+  "accessibilityDescription": "두 개의 X와 Y 사이 대응도를 나란히 나타낸 그림.",
+  "sourceQuote": "집합 $X$에서 집합 $Y$로의 대응이 아래 [그림1], [그림2",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 집합 X, Y의 원소 목록",
+      "mappedTo": [
+        "panels[0].plan.diagram.columns"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "그림1의 대응: 1→b, 2→d, 3→a. 4에서 나가는 화살표 없음.",
+      "mappedTo": [
+        "panels[0].plan.diagram.arrows"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "그림2의 대응: 1→c, 2→c, 3→a, 4→d(기존 PNG 및 해설 기준)",
+      "mappedTo": [
+        "panels[1].plan.diagram.arrows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본 두 대응도에서 읽어야 하는 조건을 선명하게 표시"
+  ]
+}

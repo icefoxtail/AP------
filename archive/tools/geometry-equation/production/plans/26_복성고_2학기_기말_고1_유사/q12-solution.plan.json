@@ -1,0 +1,52 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "4",
+      "12",
+      "9"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2.1666666666666665,
+      0.8333333333333334
+    ],
+    "viewport": [
+      -2.3666666666666667,
+      1.0333333333333332,
+      -1,
+      10
+    ],
+    "requiredPoints": [
+      {
+        "id": "T",
+        "x": -0.6666666666666666,
+        "y": 0
+      }
+    ]
+  },
+  "caption": "이차부등식의 해집합이 한 점이면 포물선은 x축에 접한다.",
+  "accessibilityDescription": "이차부등식의 해집합이 한 점이면 포물선은 x축에 접한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "9*(x+2/3)^2",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "접점의 x좌표 -2/3",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "공통 진리집합 한 점과 포물선의 중근을 연결한다."
+  ]
+}
