@@ -158,3 +158,14 @@
 - #4247·#4248 병합 대기 28건은 이 작업에서 제외했다. 유지 판정된 기존 그림도 재작업하지 않았다.
 - 장부의 앞 절에 있는 기존 보류 17건은 과거 사유와 근거를 유지한다. 이번 배치37 수정 대상이 아니며 이 실행의 lint는 NOT_RUN이다.
 - 판정 PASS는 두 공식 plan lint만 뜻하며, 재렌더·학생 화면 검수·JS 연결은 아직이다.
+
+## 추가 플랜 재수리 (2026-12-03)
+
+- `15_신흥중_2학기_기말_중3_유사-q11-solution`: plan SHA-256 `22efc281727e66f15a15a3540fe6ce32700e08782742e48cff26cf095850331b`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.
+- `15_신흥중_2학기_기말_중3_유사-q15-solution`: plan SHA-256 `ad20c97af48ab40783e76490c3afe137cee2edc4fd1277b9dc8237bad44464f7`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.
+- `15_신흥중_2학기_기말_중3_유사-q16-solution`: plan SHA-256 `fe70e620c28b9dc4d65fa9bd94defe6cb80f86d77e44781b8e4cad0b465c2cd5`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.
+- `15_왕의중_2학기_기말_중3_유사-q03-problem`: plan SHA-256 `37dc51b230a81c5c38201f923a0bca406c570ab4d704fc0fd943641bd92c7ae7`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.
+- `15_왕의중_2학기_기말_중3_유사-q03-solution`: plan SHA-256 `8019248810a9bc771b807396bbe8ce541647056e14f571cfdab14fc4df85c8b8`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.
+- `15_왕의중_2학기_기말_중3_유사-q21-solution`: plan SHA-256 `91c0940719c94799ec9d616c21e5309ee6d17beae001c98ba4a947743e70b8f8`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.
+- `15_왕의중_2학기_기말_중3_유사-q25-problem`: plan SHA-256 `b6c301c6f48179db8260352631556f16310bdc84174e05b2d4defeda097dba1b`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.
+- `15_왕의중_2학기_기말_중3_유사-q25-solution`: plan SHA-256 `e7021605466681ae19e3185c4b4b0e37a8ad2e8882fed4d65e3b2a60c40a1e34`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.

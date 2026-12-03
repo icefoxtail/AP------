@@ -1,6 +1,9 @@
 {
   "capability": "construction-spike-v1",
-  "coordinateCanvas": { "width": 720, "height": 560 },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
     "realization": {
@@ -254,38 +257,11 @@
   "planeMarks": {
     "expressionLabels": [
       {
-        "id": "hyp13",
-        "ownerSegment": "sAB",
-        "text": "13",
-        "labelAt": "MID",
-        "side": "RIGHT",
-        "ownership": "NEAREST",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "radius2",
         "ownerSegment": "sOQ",
         "text": "2",
         "ownership": "NEAREST",
         "factRole": "GIVEN"
-      },
-      {
-        "id": "unknown",
-        "ownerSegment": "sAP",
-        "text": "10",
-        "labelAt": "START",
-        "side": "LEFT",
-        "ownership": "NEAREST",
-        "factRole": "CONCLUSION"
-      },
-      {
-        "id": "derived_sBP",
-        "ownerSegment": "sBP",
-        "text": "3",
-        "labelAt": "START",
-        "side": "RIGHT",
-        "ownership": "NEAREST",
-        "factRole": "CONCLUSION"
       },
       {
         "id": "derived_sCA",
@@ -300,6 +276,47 @@
         "text": "5",
         "ownership": "NEAREST",
         "factRole": "CONCLUSION"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kAB",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "P",
+          "B"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "unknown",
+            "from": "A",
+            "to": "P",
+            "label": "10",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          },
+          {
+            "id": "derived_sBP",
+            "from": "P",
+            "to": "B",
+            "label": "3",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          },
+          {
+            "id": "hyp13",
+            "from": "A",
+            "to": "B",
+            "label": "13",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
@@ -344,32 +361,32 @@
     {
       "id": "q25_solution_length0",
       "condition": "선분 sAB 옆의 주어진 표기 '13'",
-      "mappedTo": "planeMarks.expressionLabels[0]"
+      "mappedTo": "planeMarks.callouts[0].dimensions[2]"
     },
     {
       "id": "q25_solution_length1",
       "condition": "선분 sOQ 옆의 주어진 표기 '2'",
-      "mappedTo": "planeMarks.expressionLabels[1]"
+      "mappedTo": "planeMarks.expressionLabels[0]"
     },
     {
       "id": "q25_solution_length2",
       "condition": "선분 sAP 옆의 풀이로 도출한 표기 '10'",
-      "mappedTo": "planeMarks.expressionLabels[2]"
+      "mappedTo": "planeMarks.callouts[0].dimensions[0]"
     },
     {
       "id": "q25_solution_length3",
       "condition": "선분 sBP 옆의 풀이로 도출한 표기 '3'",
-      "mappedTo": "planeMarks.expressionLabels[3]"
+      "mappedTo": "planeMarks.callouts[0].dimensions[1]"
     },
     {
       "id": "q25_solution_length4",
       "condition": "선분 sCA 옆의 풀이로 도출한 표기 '12'",
-      "mappedTo": "planeMarks.expressionLabels[4]"
+      "mappedTo": "planeMarks.expressionLabels[1]"
     },
     {
       "id": "q25_solution_length5",
       "condition": "선분 sBC 옆의 풀이로 도출한 표기 '5'",
-      "mappedTo": "planeMarks.expressionLabels[5]"
+      "mappedTo": "planeMarks.expressionLabels[2]"
     },
     {
       "id": "q25_solution_circle0",

@@ -90,3 +90,7 @@ The latest peer-final-b036 rerender report leaves 2 render failures and 13 visua
 | 16_은계중 q14 해설 | LANG_OR_ALT_FAIL, 세부 실패 문자열이 없다. 현재 plan의 t(초), h(m) 표기는 최신 main 발문·해설과 맞으므로 구체적인 실패 필드/화면 근거가 올 때까지 보류한다. | NOT_RUN / NOT_RUN | archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q14-solution.plan.json |
 
 - 이 후속은 계획·공식 lint만 완료했다. Chromium/PNG/학생 화면 재검, solutionImage 재연결, 게시·병합은 NOT_RUN.
+
+## 추가 플랜 재수리 (2026-12-03)
+
+- `16_환호여중_1학기_기말_중3_유사-q16-solution`: plan SHA-256 `a5aa27916ccd7d9cb4621dadb06b97a61fe4d135315f2bc6b7181cd08a32a82d`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.

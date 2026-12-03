@@ -1,6 +1,9 @@
 {
   "capability": "construction-spike-v1",
-  "coordinateCanvas": { "width": 720, "height": 560 },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
     "realization": {
@@ -287,15 +290,6 @@
     ],
     "expressionLabels": [
       {
-        "id": "unitBA",
-        "ownerSegment": "sBA",
-        "text": "1",
-        "labelAt": "END",
-        "side": "LEFT",
-        "ownership": "NEAREST",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "unitBD",
         "ownerSegment": "sBD",
         "text": "1",
@@ -312,20 +306,54 @@
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
-        "id": "cosx",
-        "ownerSegment": "sBC",
-        "text": "cos(x)",
-        "labelAt": "END",
-        "side": "LEFT",
-        "ownership": "NEAREST",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
         "id": "tanx",
         "ownerSegment": "sDE",
         "text": "tan(x)",
         "ownership": "NEAREST",
         "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kBA",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "A"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "unitBA",
+            "from": "B",
+            "to": "A",
+            "label": "1",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
+        ]
+      },
+      {
+        "id": "kBC",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "C"
+        ],
+        "at": "BELOW",
+        "marks": {
+          "expressionLabels": [
+            {
+              "id": "cosx",
+              "segment": [
+                "B",
+                "C"
+              ],
+              "text": "cos(x)"
+            }
+          ]
+        }
       }
     ]
   },
@@ -365,27 +393,27 @@
     {
       "id": "q03_solution_length0",
       "condition": "선분 sBA 옆의 주어진 표기 '1'",
-      "mappedTo": "planeMarks.expressionLabels[0]"
+      "mappedTo": "planeMarks.callouts[0].dimensions[0]"
     },
     {
       "id": "q03_solution_length1",
       "condition": "선분 sBD 옆의 주어진 표기 '1'",
-      "mappedTo": "planeMarks.expressionLabels[1]"
+      "mappedTo": "planeMarks.expressionLabels[0]"
     },
     {
       "id": "q03_solution_length2",
       "condition": "수직 높이 AC는 sin(x)",
-      "mappedTo": "planeMarks.expressionLabels[2]"
+      "mappedTo": "planeMarks.expressionLabels[1]"
     },
     {
       "id": "q03_solution_length3",
       "condition": "밑변 BC는 cos(x)",
-      "mappedTo": "planeMarks.expressionLabels[3]"
+      "mappedTo": "planeMarks.callouts[1].marks.expressionLabels[0]"
     },
     {
       "id": "q03_solution_length4",
       "condition": "접선 쪽 수직 높이 DE는 tan(x)",
-      "mappedTo": "planeMarks.expressionLabels[4]"
+      "mappedTo": "planeMarks.expressionLabels[2]"
     },
     {
       "id": "q03_solution_angle0",

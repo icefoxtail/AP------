@@ -1,6 +1,9 @@
 {
   "capability": "construction-spike-v1",
-  "coordinateCanvas": { "width": 720, "height": 560 },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
     "realization": {
@@ -287,15 +290,6 @@
     ],
     "expressionLabels": [
       {
-        "id": "unitBA",
-        "ownerSegment": "sBA",
-        "text": "1",
-        "labelAt": "END",
-        "side": "LEFT",
-        "ownership": "NEAREST",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "unitBD",
         "ownerSegment": "sBD",
         "text": "1",
@@ -303,6 +297,28 @@
         "side": "RIGHT",
         "ownership": "NEAREST",
         "factRole": "GIVEN"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kBA",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "A"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "unitBA",
+            "from": "B",
+            "to": "A",
+            "label": "1",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
@@ -342,12 +358,12 @@
     {
       "id": "q03_problem_length0",
       "condition": "선분 sBA 옆의 주어진 표기 '1'",
-      "mappedTo": "planeMarks.expressionLabels[0]"
+      "mappedTo": "planeMarks.callouts[0].dimensions[0]"
     },
     {
       "id": "q03_problem_length1",
       "condition": "선분 sBD 옆의 주어진 표기 '1'",
-      "mappedTo": "planeMarks.expressionLabels[1]"
+      "mappedTo": "planeMarks.expressionLabels[0]"
     },
     {
       "id": "q03_problem_angle0",

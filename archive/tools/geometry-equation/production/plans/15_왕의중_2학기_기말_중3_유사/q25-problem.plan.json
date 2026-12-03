@@ -1,6 +1,9 @@
 {
   "capability": "construction-spike-v1",
-  "coordinateCanvas": { "width": 720, "height": 560 },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
     "realization": {
@@ -254,29 +257,43 @@
   "planeMarks": {
     "expressionLabels": [
       {
-        "id": "hyp13",
-        "ownerSegment": "sAB",
-        "text": "13",
-        "labelAt": "MID",
-        "side": "RIGHT",
-        "ownership": "NEAREST",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "radius2",
         "ownerSegment": "sOQ",
         "text": "2",
         "ownership": "NEAREST",
         "factRole": "GIVEN"
-      },
+      }
+    ],
+    "callouts": [
       {
-        "id": "unknown",
-        "ownerSegment": "sAP",
-        "text": "x",
-        "labelAt": "START",
-        "side": "LEFT",
-        "ownership": "NEAREST",
-        "factRole": "GIVEN"
+        "id": "kAB",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "P",
+          "B"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "unknown",
+            "from": "A",
+            "to": "P",
+            "label": "x",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          },
+          {
+            "id": "hyp13",
+            "from": "A",
+            "to": "B",
+            "label": "13",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
@@ -321,17 +338,17 @@
     {
       "id": "q25_problem_length0",
       "condition": "선분 sAB 옆의 주어진 표기 '13'",
-      "mappedTo": "planeMarks.expressionLabels[0]"
+      "mappedTo": "planeMarks.callouts[0].dimensions[1]"
     },
     {
       "id": "q25_problem_length1",
       "condition": "선분 sOQ 옆의 주어진 표기 '2'",
-      "mappedTo": "planeMarks.expressionLabels[1]"
+      "mappedTo": "planeMarks.expressionLabels[0]"
     },
     {
       "id": "q25_problem_length2",
       "condition": "선분 sAP 옆의 주어진 표기 'x'",
-      "mappedTo": "planeMarks.expressionLabels[2]"
+      "mappedTo": "planeMarks.callouts[0].dimensions[0]"
     },
     {
       "id": "q25_problem_circle0",
