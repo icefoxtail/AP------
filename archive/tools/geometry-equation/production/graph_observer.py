@@ -3174,9 +3174,20 @@ def _ov_line(entry):
         extra['color']=entry['color']
     if entry.get('labelValues') is not None:extra['labelValues']=entry['labelValues']
     if 'ownership' in entry and entry['ownership'] not in ('STRICT','NEAREST'):raise ValueError('OVERLAY_LINE_OWNERSHIP_INVALID')
-    if 'x' in entry:
+    if 'x' in entry or 'xLog' in entry:
         if 'slope' in entry or 'intercept' in entry:raise ValueError('OVERLAY_LINE_INVALID')
-        return {'id':entry.get('id'),'kind':'VERTICAL','x':_ov_reader(entry.get('x')),**extra}
+        if 'x' in entry and 'xLog' in entry:raise ValueError('OVERLAY_LINE_INVALID')
+        if 'xLog' in entry:
+            spec=entry['xLog']
+            if not isinstance(spec,dict) or set(spec)!={'base','argument'}:raise ValueError('OVERLAY_LOG_X_INVALID')
+            if any(not isinstance(spec[key],str) or not re.fullmatch(r'-?\d+(?:/\d+)?',spec[key]) or len(spec[key])>64 for key in ('base','argument')):raise ValueError('OVERLAY_LOG_X_INVALID')
+            try:base=S.Rational(spec['base']);argument=S.Rational(spec['argument'])
+            except (TypeError,ValueError,ZeroDivisionError):raise ValueError('OVERLAY_LOG_X_INVALID') from None
+            if base<=0 or base==1 or argument<=0 or any(abs(int(part))>1000 for ratio in (base,argument) for part in (ratio.p,ratio.q)):raise ValueError('OVERLAY_LOG_X_INVALID')
+            if not isinstance(entry.get('label'),str) or not entry['label']:raise ValueError('OVERLAY_LOG_X_LABEL_REQUIRED')
+            value=S.log(argument)/S.log(base)
+        else:value=_ov_reader(entry.get('x'))
+        return {'id':entry.get('id'),'kind':'VERTICAL','x':value,**extra}
     if 'slope' not in entry or 'intercept' not in entry:raise ValueError('OVERLAY_LINE_INVALID')
     return {'id':entry.get('id'),'kind':'LINE','slope':_ov_reader(entry.get('slope')),'intercept':_ov_reader(entry.get('intercept')),**extra}
 

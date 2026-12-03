@@ -3695,6 +3695,28 @@ def _overlay_exact(value,ident):
         _overlay_fail('OVERLAY_VALUE_INVALID',ident)
     return number
 
+def _overlay_log_x(value,ident):
+    """Exact known log abscissa; the observer independently reads its raw inputs.
+
+    The rational geometry coordinate is a 24-digit transport approximation,
+    never a numeric replacement for an unknown problem parameter.
+    """
+    if not isinstance(value,dict) or set(value)!={'base','argument'}:
+        _overlay_fail('OVERLAY_LOG_X_INVALID',ident)
+    if any(not isinstance(value[key],str) or not re.fullmatch(r'-?\d+(?:/\d+)?',value[key]) or len(value[key])>64 for key in ('base','argument')):
+        _overlay_fail('OVERLAY_LOG_X_INVALID',ident)
+    try:
+        base=_pp_rational(value['base'],'OVERLAY_LOG_X_INVALID')
+        argument=_pp_rational(value['argument'],'OVERLAY_LOG_X_INVALID')
+    except ValueError:
+        _overlay_fail('OVERLAY_LOG_X_INVALID',ident)
+    if base<=0 or base==1 or argument<=0 or any(abs(part)>1000 for ratio in (base,argument) for part in (ratio.numerator,ratio.denominator)):
+        _overlay_fail('OVERLAY_LOG_X_INVALID',ident)
+    exact=S.log(S.Rational(argument.numerator,argument.denominator))/S.log(S.Rational(base.numerator,base.denominator))
+    if not exact.is_real or not exact.is_finite:
+        _overlay_fail('OVERLAY_LOG_X_INVALID',ident)
+    return exact,S.Rational(str(S.N(exact,24)))
+
 def _overlay_id(value,kind):
     if not isinstance(value,str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_\']{0,11}',value):
         _overlay_fail('OVERLAY_ID_INVALID',kind)
@@ -4304,12 +4326,17 @@ def _overlay_features(plan):
     lines=[]
     for entry in raw.get('lines',[]):
         if not isinstance(entry,dict):_overlay_fail('OVERLAY_LINE_INVALID','line')
-        if set(entry)-{'id','slope','intercept','x','label','labelAt','labelValues','style','color','ownership'}:_overlay_fail('OVERLAY_LINE_INVALID',entry.get('id'))
+        if set(entry)-{'id','slope','intercept','x','xLog','label','labelAt','labelValues','style','color','ownership'}:_overlay_fail('OVERLAY_LINE_INVALID',entry.get('id'))
         ident=_overlay_id(entry.get('id'),'line');claim('line:'+ident)
-        if 'x' in entry:
+        if 'x' in entry or 'xLog' in entry:
             if 'slope' in entry or 'intercept' in entry:_overlay_fail('OVERLAY_LINE_INVALID',ident)
-            x=_overlay_exact(entry['x'],ident)
-            line={'id':ident,'kind':'VERTICAL','x':pp_surd_text(x),'xValue':_overlay_number(x),'label':entry.get('label')}
+            if 'x' in entry and 'xLog' in entry:_overlay_fail('OVERLAY_LINE_INVALID',ident)
+            if 'xLog' in entry:
+                if not isinstance(entry.get('label'),str) or not entry['label']:
+                    _overlay_fail('OVERLAY_LOG_X_LABEL_REQUIRED',ident)
+                actual,x=_overlay_log_x(entry['xLog'],ident)
+            else:actual=x=_overlay_exact(entry['x'],ident)
+            line={'id':ident,'kind':'VERTICAL','x':pp_surd_text(x),'xValue':_overlay_number(actual),'label':entry.get('label')}
             if 'labelValues' in entry:line['labelValues']=entry['labelValues']
         else:
             if 'slope' not in entry or 'intercept' not in entry:_overlay_fail('OVERLAY_LINE_INVALID',ident)
