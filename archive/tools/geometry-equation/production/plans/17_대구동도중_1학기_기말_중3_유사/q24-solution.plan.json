@@ -242,17 +242,6 @@
         "offset": "AUTO"
       },
       {
-        "id": "dPB",
-        "from": "P",
-        "to": "B",
-        "label": "7/2",
-        "unit": "cm",
-        "style": "BAR",
-        "side": "RIGHT",
-        "offset": "AUTO",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
         "id": "dBQ",
         "from": "B",
         "to": "Q",
@@ -262,6 +251,31 @@
         "side": "BELOW",
         "offset": "AUTO",
         "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kAB",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "P",
+          "B"
+        ],
+        "at": "LEFT",
+        "dimensions": [
+          {
+            "id": "dPB",
+            "from": "P",
+            "to": "B",
+            "label": "7/2",
+            "unit": "cm",
+            "style": "CURVE",
+            "side": "BELOW",
+            "offset": "AUTO",
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ]
       }
     ]
   },
@@ -277,8 +291,8 @@
     }
   ],
   "coordinateCanvas": {
-    "width": 620,
-    "height": 450
+    "width": 720,
+    "height": 600
   },
   "figureRole": "solution",
   "caption": "최대 넓이를 주는 t=5/2초에 PB=7/2, BQ=7이어서 삼각형 넓이는 49/4이다.",
@@ -306,8 +320,8 @@
       "mappedTo": [
         "mathPlan.nodes[5]",
         "mathPlan.nodes[6]",
-        "planeMarks.dimensions[dPB]",
-        "planeMarks.dimensions[dBQ]"
+        "planeMarks.callouts[0].dimensions[0]",
+        "planeMarks.dimensions[3]"
       ]
     },
     {

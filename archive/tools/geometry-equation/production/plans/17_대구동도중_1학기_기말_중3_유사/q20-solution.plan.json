@@ -46,30 +46,31 @@
       "points": [
         {
           "id": "A",
-          "x": "-4/3",
+          "x": "4/3",
           "y": "8/9",
           "coordinates": true
         },
         {
           "id": "B",
-          "x": "4/3",
+          "x": "-4/3",
           "y": "8/9",
           "coordinates": true
         },
         {
           "id": "C",
-          "x": "4/3",
+          "x": "-4/3",
           "y": "-16/9",
           "coordinates": true
         },
         {
           "id": "D",
-          "x": "-4/3",
-          "y": "-16/9"
+          "x": "4/3",
+          "y": "-16/9",
+          "coordinates": true
         },
         {
           "id": "E",
-          "x": "-4/3",
+          "x": "4/3",
           "y": "0",
           "coordinates": true
         }
@@ -100,7 +101,7 @@
   },
   "figureRole": "solution",
   "caption": "AE:ED=1:2와 정사각형의 변 길이에서 t=4/3, 넓이 64/9를 얻는다.",
-  "accessibilityDescription": "정사각형 ABCD의 꼭짓점 좌표와 AD 위의 E를 계산한 포물선-사각형 풀이 그림.",
+  "accessibilityDescription": "정사각형 ABCD의 D는 제4사분면 (4/3,−16/9), A는 제1사분면에 있고 AD가 x축과 만나는 점은 E이다. AE:ED=1:2이며 한 변은 8/3이다.",
   "sourceQuote": "그림과 같이 점 $\\mathrm{A, B}$는 이차함수 $",
   "sourceConditions": [
     {
@@ -127,11 +128,6 @@
   "newVisualInformation": [
     "t=4/3에서의 정사각형 네 점과 E의 정확한 좌표 및 넓이 근거"
   ],
-  "labelHints": {
-    "D-coordinates": {
-      "prefer": "below-left"
-    }
-  },
   "pointNames": {
     "D": "D"
   }

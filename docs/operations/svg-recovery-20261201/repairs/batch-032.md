@@ -93,3 +93,8 @@
 - `19_연향중_2학기_기말_중3_유사-q5-problem`: 사분원과 직각삼각형 전체를 강체 90° 회전. plan SHA-256 `0633e851d800dcdfdba2aefe9abe98b4173bae3b848b84c07ae13abe4f16c2cd`.
 - `19_연향중_2학기_기말_중3_유사-q5-solution`: 문제와 같은 강체 회전 및 a=30° 예시 표기 유지. plan SHA-256 `c50767f27e755347ac3bab6711ddc00b8cc3d1b08ddc4dd0434bb88947e129c0`.
 - 현행 5b9d259f 공식 lint shallow/full 각 18/18 OK. 위 후보의 실제 재렌더·학생 화면·문제 슬롯 또는 기존 시각 HOLD 해소 확인은 NOT_RUN.
+
+### 후속 수리 후보 (2026-12-03)
+
+- `19_왕운중_1학기_기말_중3_유사-q15-solution`: 실물 검수에서 P가 A 근처로 오독되는 문제에 실제 P(0,6)에서 출발하는 좌표 지시선 적용. plan SHA-256 `f17f13f3d4dc1f6c58a59a3ece5398bb060a036a29171a600e4e62b6f938981c`.
+- 5b9d259f 공식 shallow/full 각 7/7 OK. 재렌더·두 크기 학생 화면 및 점 이름 소유 확인 NOT_RUN.

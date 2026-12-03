@@ -102,3 +102,11 @@ The latest peer-j-b035 rerender report still has 11 render failures and 6 visual
 
 - 배치35 후속 플랜 16개는 lint만 완료해 모두 재렌더 대기다. plan 수정만으로 게시/학생 화면 PASS를 주장하지 않는다.
 - 원래 렌더 보고서의 6 HOLD 중 q12는 위 보류에 남겼고, q23 problem·q11 problem·q9 solution·q24 problem·q25 solution은 plan 수정 후 재렌더 대기다.
+
+### 후속 수리 후보 (2026-12-03)
+
+- `17_대구동도중_1학기_기말_중3_유사-q20-solution`: D가 제3사분면이던 오류를 모든 꼭짓점의 좌우 반사로 고쳐 JS 풀이의 제4사분면 D에 맞춤. plan SHA-256 `2aacf924eb6eaac627f8e02217ac32c988cbb302f6377a785e9e6de9bda602b7`.
+- `17_대구동도중_1학기_기말_중3_유사-q21-solution`: 제2사분면 라벨 공간을 위해 viewport 확대와 강제 힌트 제거. plan SHA-256 `68df5f20f906a78dedec28baeb7290d716e3a0e28c579e22a4c7248ae35a742a`.
+- `17_대구동도중_1학기_기말_중3_유사-q24-solution`: PB=7/2를 A-P-B 별도 선분 치수로 보존. plan SHA-256 `9a8560c5d1bd0b87ae52059baa28ddf4f1b06c7c24c066ac2d24d0c6422ba4d7`.
+- `17_대구오성중_1학기_기말_중3_유사-q11-solution`: 하단 경계를 확장하고 축 이름 강제 힌트 제거. plan SHA-256 `e1022566aea8f0944087d216ef4fa6efdd9a53353a0b89d325613617df6d3006`.
+- 5b9d259f 공식 shallow/full 각 7/7 OK. 재렌더·두 크기 학생 화면 및 점 이름 소유 확인 NOT_RUN.
