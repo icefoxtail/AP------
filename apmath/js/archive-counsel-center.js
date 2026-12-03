@@ -85,8 +85,6 @@
         const packs = new Map();
         const pending = new Map();
         const failures = new Set();
-        const gradeChoices = new Map();
-        const gradeDates = new Set();
         let groups = [];
         let catalog = [];
         let catalogError = false;
@@ -94,6 +92,7 @@
         let group = null;
         let assignment = null;
         let sessionId = '';
+        let rosterStudentId = '';
         let tab = 'analysis';
         let questionNo = 0;
         let selectedBank = null;
@@ -104,6 +103,7 @@
         let discoveringGrade = false;
         let gradeError = false;
         let gradeRequest = 0;
+        let gradeAnalysis = null;
         let paperRequest = 0;
         let starting = true;
         let publicationOpen = null;
@@ -344,11 +344,8 @@
             return work;
         }
 
-        async function discover(date = '') {
-            const query = date
-                ? 'class-exam-assignments?' + new URLSearchParams({ history: '1', from: date, to: date })
-                : 'class-exam-assignments/recent-summary?limit=1000';
-            const reply = await request(query);
+        async function discover() {
+            const reply = await request('class-exam-assignments/recent-summary?limit=1000');
             if (reply?.success !== true || !Array.isArray(reply.assignments)) return false;
             for (const row of reply.assignments) {
                 const id = String(row.id);
@@ -364,7 +361,6 @@
             selectedBank = null;
             previousBank = null;
             bankStatus = '';
-            gradeChoices.clear();
             tab = group?.file.startsWith('MIXED:') ? 'student' : 'analysis';
             chooseAssignment(group?.assignments[0]?.id);
             if (!group) return;
@@ -394,10 +390,11 @@
             gradeRequest++;
             discoveringGrade = false;
             gradeError = false;
+            gradeAnalysis = null;
             assignment = group?.assignments.find(row => row.id === id) || null;
             sessionId = '';
+            rosterStudentId = '';
             questionNo = 0;
-            gradeChoices.clear();
             if (assignment && (tab === 'student' || tab === 'class')) void loadPack(assignment);
             updateAssignmentOptions();
             render();
@@ -419,26 +416,22 @@
         }
 
         async function loadGrade(refresh = false) {
-            if (!assignment) return;
+            if (!assignment || (!refresh && (gradeAnalysis || discoveringGrade))) return;
             const requestId = ++gradeRequest;
-            const date = assignment.date;
             discoveringGrade = true;
             gradeError = false;
+            if (assignment.file.startsWith('MIXED:')) void loadPack(assignment);
             render();
             try {
-                const needsDiscovery = date && assignment.file.startsWith('original/') && (refresh || !gradeDates.has(date));
-                const authorized = needsDiscovery ? await discover(date) : true;
+                const result = await request('counsel-reports/grade-analysis?' + new URLSearchParams({ assignment_id: assignment.id }));
                 if (!host.isConnected || gradeRequest !== requestId) return;
-                gradeError = !authorized;
-                if (needsDiscovery && authorized) gradeDates.add(date);
-                const selected = Model.gradeAssignments(group, assignment, gradeChoices).filter(row => row.picked);
-                // Avoid a burst of teacher requests on large grades.
-                for (let i = 0; i < selected.length; i += 4) {
-                    if (!host.isConnected || gradeRequest !== requestId) break;
-                    await Promise.all(selected.slice(i, i + 4).map(row => loadPack(row.picked, refresh)));
-                }
+                if (result?.success !== true || !Array.isArray(result.report?.questions)) throw new Error('학년 집계 조회 실패');
+                gradeAnalysis = result;
             } catch {
-                if (gradeRequest === requestId) gradeError = true;
+                if (gradeRequest === requestId) {
+                    gradeError = true;
+                    gradeAnalysis = null;
+                }
             } finally {
                 if (host.isConnected && gradeRequest === requestId) {
                     discoveringGrade = false;
@@ -454,16 +447,20 @@
             return Model.analyzeStudent(pack, session, selectedBank, labels);
         }
 
-        function studentList(pack) {
+        function studentList(pack, showRoster = false) {
+            const roster = showRoster ? Model.studentRoster(assignment, db, pack) : null;
+            const attempts = roster ? roster.flatMap(row => row.sessions.length ? row.sessions : [row]) : pack.submitted;
             const duplicates = new Map();
             for (const row of pack.submitted) duplicates.set(row.studentId, (duplicates.get(row.studentId) || 0) + 1);
-            return '<aside class="ac-students"><h3>학생 <small>' + pack.submitted.length + '건 제출</small></h3>' +
-                (pack.submitted.map(row => '<button type="button" data-ac-action="student" data-value="' + esc(row.id) +
+            return '<aside class="ac-students"><h3>학생 <small>' + (roster ? roster.length + '명 · ' : '') + pack.submitted.length + '건 제출</small></h3>' +
+                (attempts.map(row => !row.id ? '<button type="button" data-ac-action="roster-student" data-value="' + esc(row.studentId) +
+                    '" aria-pressed="' + (row.studentId === rosterStudentId) + '"><b>' + esc(row.name) + '</b><span>이번 회차 기록 없음</span></button>' :
+                    '<button type="button" data-ac-action="student" data-value="' + esc(row.id) +
                     '" aria-pressed="' + (row.id === sessionId) + '"><b>' + esc(row.name) +
                     '</b><span>' + (row.archived ? '열람용' : '결과 보기') +
                     (duplicates.get(row.studentId) > 1 ? ' · ' + esc((row.stamp || row.date).replace('T', ' ').slice(0, 16)) : '') + '</span></button>').join('') ||
-                    '<p class="ac-muted">아직 확인된 제출이 없습니다.</p>') +
-                (pack.pending.length ? '<details><summary>결과 기록 없는 학생 ' + pack.pending.length + '명</summary><p>' +
+                    '<p class="ac-muted">' + (roster ? '표시할 학생이 없습니다.' : '아직 확인된 제출이 없습니다.') + '</p>') +
+                (!roster && pack.pending.length ? '<details><summary>결과 기록 없는 학생 ' + pack.pending.length + '명</summary><p>' +
                     esc(pack.pending.map(row => row.name).join(' · ')) + '</p></details>' : '') + '</aside>';
         }
 
@@ -504,7 +501,7 @@
             const entry = results();
             if (entry && publicationOpen) {
                 const saved = publicationOpen.snapshot;
-                return '<div class="ac-student-view">' + studentList(pack) + '<div class="ac-result">' +
+                return '<div class="ac-student-view">' + studentList(pack, true) + '<div class="ac-result">' +
                     View.publicationToolbar({ createdAt: publicationOpen.created_at, canRestore: !entry.session.archived }) +
                     View.attemptPage(saved.group, saved.entry, saved.memo, false) +
                     View.examPage(saved.group, saved.entry, null, null, false, saved.profiles) +
@@ -512,7 +509,7 @@
             }
             const row = documentState();
             const rateStatus = appendixRateState().status;
-            return '<div class="ac-student-view">' + studentList(pack) + '<div class="ac-result">' +
+            return '<div class="ac-student-view">' + studentList(pack, true) + '<div class="ac-result">' +
                 (entry ? '<div data-ac-counsel-tools>' + saveControls() + '</div>' +
                     (!group.file.startsWith('MIXED:') ? '<div class="ac-actions ac-output-options">' +
                         action('시험지 분석표 보기', 'tab', 'analysis') +
@@ -530,37 +527,23 @@
                     (entry.session.archived ? ' readonly' : '') + '>' + esc(row.memo) + '</textarea></label>' +
                     View.examPage(group, entry, selectedBank, previousBank, true) +
                     '<div data-ac-appendix-preview>' + appendixPreview() + '</div>'
-                    : '<p class="ac-empty">학생을 선택하면 상담지가 표시됩니다.</p>') + '</div></div>';
-        }
-
-        function gradeData() {
-            const rows = Model.gradeAssignments(group, assignment, gradeChoices);
-            const selected = rows.filter(row => row.picked);
-            const ready = selected.map(row => packs.get(row.picked.id)).filter(Boolean);
-            return { rows, ready, partial: gradeError || discoveringGrade || ready.length !== selected.length || selected.length !== rows.length };
+                    : '<p class="ac-empty">' + (rosterStudentId ? '이 학생의 선택한 회차에 저장된 결과가 없습니다.' :
+                        '학생을 선택하면 상담지가 표시됩니다.') + '</p>') + '</div></div>';
         }
 
         function groupView() {
-            const individual = tab === 'class';
-            const grade = individual ? null : gradeData();
-            const included = individual ? [selectedPack()].filter(Boolean) : grade.ready;
-            const report = Model.aggregate(included);
-            const caption = individual ? assignment.className + ' · ' + assignment.date
-                : (group.grade || '같은 기출') + ' · ' + assignment.date + ' · 열람 가능한 ' + included.length + '개 반';
-            let options = '';
-            if (grade) {
-                options = '<div class="ac-grade-classes">' + grade.rows.map(row =>
-                    '<label>' + esc(row.className) + '<select data-ac-peer="' + esc(row.classId) + '"' + (row.options.length === 1 ? ' disabled' : '') +
-                    '><option value="">회차 선택</option>' + row.options.map(option => '<option value="' + esc(option.id) + '"' +
-                        (option.id === row.picked?.id ? ' selected' : '') + '>' +
-                        esc(option.title + (option.stamp ? ' · ' + option.stamp.replace('T', ' ').slice(0, 16) : '')) +
-                        '</option>').join('') + '</select></label>').join('') + '</div>';
+            if (tab === 'grade' && (discoveringGrade || !gradeAnalysis)) {
+                return '<p class="ac-empty">' + (discoveringGrade ? 'APMS 전체 학년 결과를 불러오는 중입니다.' :
+                    'APMS 전체 학년 결과를 확인할 수 없습니다.') + '</p>';
             }
-            return options + (grade && !assignment.file.startsWith('original/') ? '<p class="ac-state">편집한 시험지는 출제 회차가 확인된 반의 결과를 집계합니다.</p>' : '') +
-                (included.length ? '<div class="ac-actions">' + action(tabs[tab] + ' 분석 인쇄', 'print', '', true) +
-                '</div>' + View.groupPaper(group, tabs[tab], caption, report, included, selectedBank, grade?.partial, labels) : '<p class="ac-empty">' +
-                (discoveringGrade || pending.size ? '선택한 반의 결과를 불러오는 중입니다.' : '확인된 반 결과가 없습니다.') + '</p>') +
-                (individual && included.length ? studentList(included[0]) : '');
+            const pack = selectedPack();
+            const grade = tab === 'grade' ? gradeAnalysis : null;
+            const report = grade?.report || Model.aggregate([pack]);
+            const caption = grade ? 'APMS 전체 ' + grade.grade + ' · 결과가 있는 ' + grade.classCount + '개 반'
+                : assignment.className + ' · ' + assignment.date;
+            return '<div class="ac-actions">' + action(tabs[tab] + ' 분석 인쇄', 'print', '', true) + '</div>' +
+                View.groupPaper(group, tabs[tab], caption, report, pack, selectedBank, labels) +
+                (!grade && pack ? studentList(pack) : '');
         }
 
         function render() {
@@ -592,8 +575,8 @@
                 return;
             }
             const pack = selectedPack();
-            const loading = pending.has(assignment.id) || tab === 'grade' && discoveringGrade;
-            const failed = failures.has(assignment.id) || tab === 'grade' && (gradeError || gradeData().rows.some(row => failures.has(row.picked?.id)));
+            const loading = tab === 'grade' ? discoveringGrade : pending.has(assignment.id);
+            const failed = tab === 'grade' ? gradeError : failures.has(assignment.id);
             live.innerHTML = (loading ? '결과를 불러오는 중입니다. ' : '') + esc(bankStatus) +
                 (failed ? ' 일부 결과를 불러오지 못했습니다. ' : '') +
                 (loading ? '' : action(failed ? '다시 불러오기' : '결과 새로고침', 'retry'));
@@ -679,13 +662,6 @@
                 chooseAssignment(select.value);
                 if (tab === 'grade') void loadGrade();
             }
-            if (select.dataset.acPeer && assignment) {
-                if (select.value) gradeChoices.set(select.dataset.acPeer, select.value);
-                else gradeChoices.delete(select.dataset.acPeer);
-                const chosen = group.assignments.find(row => row.id === select.value);
-                if (chosen) void loadPack(chosen);
-                render();
-            }
         });
         host.addEventListener('keydown', event => {
             if (event.target.getAttribute('role') !== 'tab' || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
@@ -741,12 +717,20 @@
             if (acAction === 'student') {
                 resetPublication();
                 sessionId = value;
+                rosterStudentId = '';
                 questionNo = 0;
                 tab = 'student';
                 render();
                 loadDraft();
                 void loadAppendixRates(selectedContext());
                 [...host.querySelectorAll('[data-ac-action="student"]')].find(row => row.dataset.value === value)?.focus({ preventScroll: true });
+            }
+            if (acAction === 'roster-student') {
+                resetPublication();
+                sessionId = '';
+                rosterStudentId = value;
+                questionNo = 0;
+                render();
             }
             if (acAction === 'retry') {
                 if (tab === 'grade') void loadGrade(true);

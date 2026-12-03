@@ -87,17 +87,23 @@
             Number(b.year) - Number(a.year) || a.title.localeCompare(b.title, 'ko'));
     }
 
-    function gradeAssignments(group, selected, overrides) {
-        // A dated original is directly assigned in archive order. A composed
-        // paper needs form-level identity before it may be pooled between classes.
-        const sameWave = selected.file.startsWith('original/') && selected.date && selected.count
-            ? group.assignments.filter(row => row.date === selected.date && row.count === selected.count)
-            : [selected];
-        return [...by(sameWave, row => row.classId)].map(([classId, options]) => {
-            const picked = options.find(row => row.id === overrides.get(classId))
-                || (classId === selected.classId ? selected : options.length === 1 ? options[0] : null);
-            return { classId, className: options[0].className, options, picked };
-        });
+    function studentRoster(assignment, db, pack) {
+        const members = new Set(list(db.class_students)
+            .filter(row => text(row.class_id) === assignment.classId)
+            .map(row => text(row.student_id)));
+        const gradeOf = value => /^([중고])(?:학교)?\s*([1-3])(?:학년)?$/u.exec(text(value))?.slice(1).join('') || '';
+        const grade = gradeOf(assignment.grade);
+        const students = new Map(list(db.students).filter(row => {
+            const studentGrade = gradeOf(row.grade);
+            return text(row.id) && members.has(text(row.id)) && (!grade || !studentGrade || studentGrade === grade) &&
+                !/(퇴원|휴원|inactive|left|archived)/i.test(text(row.status || row.state || row.enrollment_status));
+        }).map(row => [text(row.id), { studentId: text(row.id), name: text(row.name) || '이름 미확인', sessions: [] }]));
+        // Keep exact-round result access for past students and older assignments.
+        for (const session of pack.submitted) {
+            if (!students.has(session.studentId)) students.set(session.studentId, { studentId: session.studentId, name: session.name, sessions: [] });
+            students.get(session.studentId).sessions.push(session);
+        }
+        return [...students.values()].sort((a, b) => a.name.localeCompare(b.name, 'ko') || a.studentId.localeCompare(b.studentId));
     }
 
     function buildPack(payload, assignment, students = []) {
@@ -345,6 +351,6 @@
         }));
     }
 
-    return { examGroups, examIdentity, sourceQuestions, gradeAssignments, buildPack, questionsFor, marksFor, analyzeStudent, parentMessage, aggregate, profile, appendixRows, publicationSnapshot,
+    return { examGroups, examIdentity, sourceQuestions, studentRoster, buildPack, questionsFor, marksFor, analyzeStudent, parentMessage, aggregate, profile, appendixRows, publicationSnapshot,
         getQuestionTypeLabel: Diagnostic.getQuestionTypeLabel, createTypeLabelOf: Diagnostic.createTypeLabelOf };
 });

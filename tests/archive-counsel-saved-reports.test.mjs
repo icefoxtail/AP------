@@ -132,6 +132,61 @@ test('학원 전체의 최신 명시 정오를 집계하며 4/30은 13으로 반
   assert.equal((await call('academy-rates', 'GET', {}, { role: 'teacher', id: 'no-class' })).status, 403);
 });
 
+test('학년 분석은 다른 반과 다른 출제 날짜를 합산하고 같은 학생의 최신 응시만 집계한다', async () => {
+  const { call, db } = fixture();
+  db.exec(`
+    ALTER TABLE exam_sessions ADD COLUMN score;
+    CREATE TABLE classes(id, grade);
+    CREATE TABLE students(id, grade);
+    CREATE TABLE wrong_answers(session_id, question_id);
+    INSERT INTO classes VALUES('class','중1'),('other-class','중학교 1학년'),('other-grade','중2');
+    INSERT INTO students VALUES('advanced-student','중1'),('different-grade-in-room','중2');
+    INSERT INTO class_exam_assignments VALUES
+      ('other','other-class','./archive/exams/original/exam.js',2,NULL),
+      ('different','other-grade','original/exam.js',2,NULL),
+      ('other-paper','other-class','original/other.js',2,NULL),
+      ('cancelled','other-class','original/exam.js',2,'2026-12-04'),
+      ('excluded','other-class','original/exam.js',2,NULL),
+      ('replaced','other-class','original/exam.js',2,NULL);
+    INSERT INTO exam_sessions VALUES
+      ('own-session','class','b','own-student','original/exam.js',2,'2026-12-03','',NULL),
+      ('other-session','other-class','other','other-student','original/exam.js',2,'2026-12-04','',50),
+      ('newest','other-class','other','student','original/exam.js',2,'2026-12-06','',NULL),
+      ('grade-session','other-grade','different','different-grade-student','original/exam.js',2,'2026-12-04','',100),
+      ('advanced-session','other-grade','different','advanced-student','original/exam.js',2,'2026-12-04','',NULL),
+      ('offgrade-session','class','a','different-grade-in-room','original/exam.js',2,'2026-12-04','',100),
+      ('paper-session','other-class','other-paper','different-paper-student','original/other.js',2,'2026-12-04','',100),
+      ('cancelled-session','other-class','cancelled','cancelled-student','original/exam.js',2,'2026-12-04','',100),
+      ('excluded-session','other-class','excluded','excluded-student','original/exam.js',2,'2026-12-04','',100),
+      ('replaced-session','other-class','replaced','replaced-student','original/exam.js',2,'2026-12-04','',100);
+    INSERT INTO assessment_result_items VALUES
+      ('session',1,'correct',NULL), ('session-b',1,'wrong',NULL),
+      ('newest',1,'correct',NULL), ('newest',2,'correct','original/other.js');
+    INSERT INTO wrong_answers VALUES('other-session','q01');
+    INSERT INTO class_exam_assignment_exclusions VALUES('excluded','excluded-student');
+    INSERT INTO class_exam_assignment_lifecycle_events VALUES('replaced','REPLACEMENT_ASSIGNMENT');
+  `);
+  const result = await call('grade-analysis');
+  assert.deepEqual(result, { status: 200, success: true, grade: '중1', classCount: 3, report: {
+    students: 4, duplicateCount: 0, completeCount: 1, average: 50,
+    questions: [{ no: 1, correct: 1, wrong: 1 }, { no: 2, correct: 1, wrong: 0 }]
+  } });
+  assert.equal((await call('grade-analysis', 'GET', { assignment_id: 'other' })).status, 403);
+  assert.equal((await call('grade-analysis', 'GET', {}, { role: 'student', id: 'student' })).status, 403);
+  assert.equal((await call('grade-analysis', 'GET', {}, null)).status, 401);
+  db.exec(`
+    INSERT INTO class_exam_assignments VALUES ('mixed','class','MIXED:one',2,NULL), ('different-mix','class','MIXED:two',2,NULL);
+    INSERT INTO exam_sessions VALUES
+      ('mix-session','class','mixed','student','MIXED:one',2,'2026-12-07','',NULL),
+      ('another-mix-session','class','different-mix','another','MIXED:two',2,'2026-12-07','',NULL);
+    INSERT INTO assessment_result_items VALUES
+      ('mix-session',1,'wrong','original/exam.js'), ('another-mix-session',1,'correct','original/exam.js');
+  `);
+  const mixed = await call('grade-analysis', 'GET', { assignment_id: 'mixed' });
+  assert.equal(mixed.report.students, 1);
+  assert.deepEqual(mixed.report.questions[0], { no: 1, correct: 0, wrong: 1 });
+});
+
 test('선택한 부록을 발행본에 보관하며 풀이 필드나 잘못된 난도는 거부한다', async () => {
   const { call, snapshot } = fixture();
   const base = snapshot('');
