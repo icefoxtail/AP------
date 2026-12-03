@@ -71,3 +71,5 @@
 | `21_연향중_1학기_기말_중3_유사 q18 problem` | `HOLD`: 삼각형·포물선이 작고 B 이름도 빠짐. 최신 main 발문·선택지·정답에서 A는 정답 좌표 `(2,12)`임을 확인했는데 현행 plan도 문제 그림에 A를 정확히 `(2,12)`에 두어 답을 드러냄 | 계획은 수정하지 않음. 필요한 엔진 기능과 근거를 `engine-upgrade-candidates-20261203.md`에 등록. 현재 plan lint `NOT_RUN` | NOT_RUN / NOT_RUN | `archive/tools/geometry-equation/production/plans/21_연향중_1학기_기말_중3_유사/q18-problem.plan.json` · 기존본 유지, SHA 기록 생략 | 보류 · 엔진 후보 |
 
 - 플랜 상태는 7건 모두 `재렌더 대기`(shallow/full 통과)다. 문항 게시상 후속 보류 2건은 q18 problem의 엔진 기능 공백과 q19 solution의 해설 본문 화면 조판 확인이다. Chromium 재렌더 및 PNG 확인은 `NOT_RUN`.
+
+- 신흥 q13 solution: 네 좌표를 그림에서도 보존하는 plan SHA-256 `b69527f53d56f1020779d68b984f0a5e803af99b1e01316b33c59aa64a3aa63f`; SHARED overlay의 D는 곡선 밖이어서 requiredPoints PANEL 미지원, 네 점 지시선 대안 적용. 5b9 shallow/full PASS, 학생 화면 소유·가독성 검수 대기.

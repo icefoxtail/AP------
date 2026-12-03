@@ -43,25 +43,29 @@
           "id": "A",
           "x": "1/3",
           "y": "1/9",
-          "coordinates": true
+          "coordinates": false,
+          "unnamed": true
         },
         {
           "id": "B",
           "x": "1/3",
           "y": "4/9",
-          "coordinates": true
+          "coordinates": false,
+          "unnamed": true
         },
         {
           "id": "C",
           "x": "2/3",
           "y": "4/9",
-          "coordinates": false
+          "coordinates": false,
+          "unnamed": true
         },
         {
           "id": "D",
           "x": "2/3",
           "y": "1/9",
-          "coordinates": false
+          "coordinates": false,
+          "unnamed": true
         }
       ],
       "segments": [
@@ -84,6 +88,32 @@
           "id": "DA",
           "from": "D",
           "to": "A"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "cA",
+          "point": "A",
+          "text": "A(1/3,1/9)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cB",
+          "point": "B",
+          "text": "B(1/3,4/9)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cC",
+          "point": "C",
+          "text": "C(2/3,4/9)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cD",
+          "point": "D",
+          "text": "D(2/3,1/9)",
+          "labelKind": "MATH"
         }
       ]
     },
@@ -124,6 +154,5 @@
       "condition": "축과 평행한 네 변",
       "mappedTo": "graphPlan.overlays.segments[3]"
     }
-  ],
-  "coordinatePlacement": "PANEL"
+  ]
 }
