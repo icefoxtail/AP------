@@ -667,7 +667,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-166",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "원래 그래프의 x절편은 (2,0), (5,0)이고, a=2만큼 오른쪽으로 옮긴 그래프의 x절편은 (4,0), (7,0)이다.",
+    "solutionImageCaption": "x절편 2, 5가 오른쪽으로 a=2만큼 이동하여 새 근은 4, 7이다. 최고차항 계수 −1은 곡선 모양을 위한 예시이며 근의 이동량만 조건에서 확정된다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사/q15-solution.plan.json"
   },
   {
     "id": 16,

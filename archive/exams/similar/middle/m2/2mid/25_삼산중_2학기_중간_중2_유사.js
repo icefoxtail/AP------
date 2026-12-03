@@ -200,7 +200,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_삼산중_2학기_중간_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "두 패널에 직각삼각형 ABD와 CAE를 따로 보이고, 대응하는 세 변을 색으로 연결하며 BD=5cm와 CE=6cm를 표시한다.",
+    "solutionImageCaption": "파란 AB·AC, 주황 BD·AE, 초록 AD·CE가 대응한다. AB=AC와 ∠ABD=∠CAE, 두 직각으로 RHA 합동이며 DE=6+5=11cm이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q04-solution.plan.json"
   },
   {
     "id": 5,

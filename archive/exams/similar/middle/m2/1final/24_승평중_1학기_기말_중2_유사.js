@@ -1042,7 +1042,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 22,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/24_승평중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "두 직선은 A(0,4)에서 만나며 x절편 B(-16,0), C(4,0)으로 만든 삼각형 넓이는 40이다.",
+    "solutionImageCaption": "y축 위의 교점 A와 밑변 BC: 높이 4, 밑변 20",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_승평중_1학기_기말_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
