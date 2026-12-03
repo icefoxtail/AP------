@@ -1,0 +1,64 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "y=-x"
+      },
+      {
+        "id": "identity",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "color": "WARM",
+        "label": "y=x"
+      }
+    ],
+    "viewport": [
+      -3.5,
+      3.5,
+      -3.5,
+      3.5
+    ]
+  },
+  "caption": "역함수가 자기 자신이어도 항등함수가 아닌 반례",
+  "accessibilityDescription": "역함수가 자기 자신이어도 항등함수가 아닌 반례",
+  "sourceQuote": "[키포인트] 두 함수가 같으려면 정의역, 공역 및 각 함숫값이 모",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반례 f(x)=−x",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "항등함수 y=x",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대칭선 y=x와 그 자체가 역함수인 y=−x를 구별"
+  ]
+}

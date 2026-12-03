@@ -54,34 +54,44 @@ async function loadMods(E) {
 
 // ---------------------------------------------------------------- python 호스트(요청마다 python 을 새로 띄우지 않는다)
 class Host {
-  constructor(E) { this.E = E; this.proc = null; this.buf = ''; this.pending = new Map(); this.seq = 0; }
+  constructor(E) { this.E = E; this.proc = null; this.pending = new Map(); this.seq = 0; }
   start() {
     if (this.proc) return;
     const env = { ...process.env, PYTHONPATH: this.E.depPy + (process.env.PYTHONPATH ? path.delimiter + process.env.PYTHONPATH : ''), PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' };
-    this.proc = cp.spawn(process.env.GEOMETRY_PYTHON || 'python', ['-X', 'utf8', path.join(HERE, 'plan-lint-host.py'), this.E.prod], { stdio: ['pipe', 'pipe', 'pipe'], env, windowsHide: true });
-    this.proc.stdout.setEncoding('utf8');
-    this.proc.stdout.on('data', d => {
-      this.buf += d; let i;
-      while ((i = this.buf.indexOf('\n')) >= 0) {
-        const line = this.buf.slice(0, i); this.buf = this.buf.slice(i + 1);
+    const proc = cp.spawn(process.env.GEOMETRY_PYTHON || 'python', ['-X', 'utf8', path.join(HERE, 'plan-lint-host.py'), this.E.prod], { stdio: ['pipe', 'pipe', 'pipe'], env, windowsHide: true });
+    this.proc = proc;
+    let buf = '';
+    proc.stdout.setEncoding('utf8');
+    proc.stdout.on('data', d => {
+      buf += d; let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i); buf = buf.slice(i + 1);
         if (!line.startsWith('@@LINT@@')) continue;
         let r; try { r = JSON.parse(line.slice(8)); } catch { continue; }
-        const p = this.pending.get(r.id); if (p) { this.pending.delete(r.id); clearTimeout(p.timer); p.resolve(r); }
+        const p = this.pending.get(r.id); if (p && p.proc === proc) { this.pending.delete(r.id); clearTimeout(p.timer); p.resolve(r); }
       }
     });
-    this.proc.stderr.on('data', () => {});
-    this.proc.on('exit', () => { this.proc = null; for (const [, p] of this.pending) { clearTimeout(p.timer); p.resolve({ status: 'CRASH', result: { code: 'HOST_EXIT' } }); } this.pending.clear(); });
+    proc.stderr.on('data', () => {});
+    proc.on('exit', () => {
+      if (this.proc === proc) this.proc = null;
+      for (const [id, p] of this.pending) if (p.proc === proc) { this.pending.delete(id); clearTimeout(p.timer); p.resolve({ status: 'CRASH', result: { code: 'HOST_EXIT' } }); }
+    });
   }
   call(payload, timeoutMs = TIMEOUT_MS) {
     this.start();
-    const id = ++this.seq;
+    const proc = this.proc, id = ++this.seq;
     return new Promise(resolve => {
-      const timer = setTimeout(() => { this.pending.delete(id); resolve({ status: 'TIMEOUT', result: { code: 'WORKER_TIMEOUT' } }); if (this.proc) this.proc.kill(); }, timeoutMs);
-      this.pending.set(id, { resolve, timer });
-      this.proc.stdin.write(JSON.stringify({ id, ...payload }) + '\n');
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        if (this.proc === proc) this.proc = null;
+        try { proc.kill(); } catch { /* 이미 끝났다 */ }
+        resolve({ status: 'TIMEOUT', result: { code: 'WORKER_TIMEOUT' } });
+      }, timeoutMs);
+      this.pending.set(id, { resolve, timer, proc });
+      proc.stdin.write(JSON.stringify({ id, ...payload }) + '\n');
     });
   }
-  close() { if (this.proc) { try { this.proc.stdin.end(); this.proc.kill(); } catch { /* 이미 끝났다 */ } } }
+  close() { const proc = this.proc; this.proc = null; if (proc) { try { proc.stdin.end(); proc.kill(); } catch { /* 이미 끝났다 */ } } }
 }
 
 // ---------------------------------------------------------------- 오류 → 코드
@@ -123,6 +133,50 @@ async function lintPlan(plan, ctx) {
     if (cap === M.scf.FIGURE_CAPABILITY) { stage = 'stat-chart'; M.scf.checkStatChartPlan(authored); return deepStandalone(M, authored, identity, 'scf', ctx); }
     if (cap === M.cfv.FIGURE_CAPABILITY) { stage = 'container-fill'; M.cfv.checkContainerFillPlan(authored); return { status: 'OK' }; }
     if (cap === M.lpf.FIGURE_CAPABILITY) { stage = 'lattice-path'; M.lpf.checkLatticePathPlan(authored); return deepStandalone(M, authored, identity, 'lpf', ctx); }
+    if (cap === 'state-transition-figure-v1') {
+      stage = 'state-transition';
+      const {figureRole, keepProblemColor, ...visual}=authored;
+      if (figureRole !== undefined && !['problem','solution'].includes(figureRole)) throw new Refusal('INVALID_FIGURE_ROLE',stage);
+      if (keepProblemColor !== undefined && typeof keepProblemColor !== 'boolean') throw new Refusal('INVALID_KEEP_PROBLEM_COLOR',stage);
+      const mod=await E.imp('state-transition-v1.mjs'), model=mod.checkStateTransitionPlan(visual);
+      if (ctx.deep) {
+        stage='compose';
+        const lay=await E.imp('state-transition-layout.mjs'), draw=await E.imp('state-transition-svg.mjs'), worker=await E.imp('worker.mjs');
+        const desc=visual.accessibilityDescription??'조건에 따른 수의 이동과 순환을 나타낸 그림이다.';
+        const layout=lay.layoutRecurrence(model.model,model.positions,model.sides);
+        const svg=draw.candidateSvg(model.model,layout,M.typo.typesetter(),identity,20,desc);
+        const reply=await worker.pythonWorker({svg,source:model.source,positions:model.positions,sides:model.sides,description:desc},{script:path.join(E.prod,'state-transition-observer-worker.py')});
+        if(reply.status!=='OK'||reply.result?.status!=='PASS')throw new Refusal('STATE_STATIC_AUDIT_FAIL',stage,{errors:reply.result?.errors??[]});
+      }
+      // Lint has no manifest item: it cannot establish that this is a solution slot.
+      return {status:'OK',note:'ROLE_NOT_VERIFIED'};
+    }
+    if (cap === 'decision-flowchart-figure-v1') {
+      stage = 'decision-flow';
+      // Role/paint fields are consumed by render-plan before the standalone checker.
+      const { figureRole, keepProblemColor, ...visual } = authored;
+      if (figureRole !== undefined && !['problem', 'solution'].includes(figureRole)) throw new Refusal('INVALID_FIGURE_ROLE', stage);
+      if (keepProblemColor !== undefined && typeof keepProblemColor !== 'boolean') throw new Refusal('INVALID_KEEP_PROBLEM_COLOR', stage);
+      const flow = await E.imp('decision-flow-v1.mjs');
+      const model = flow.checkDecisionFlowPlan(visual);
+      if (ctx.deep) {
+        stage = 'compose';
+        // This is only the minimum intrinsic font size. Browser measurement and rendered layout remain separate gates.
+        const type = M.typo.typesetter();
+        for (const node of model.nodes) {
+          const id = 'lint-' + node.id;
+          const f = type({id, owner:id, factRole:'DERIVED_INTERMEDIATE', fontPx:20, panelId:'decision-flow', kind:'TEXT', text:node.label}, identity);
+          const width = node.type === 'DECISION' ? 79.2 : 198, height = node.type === 'DECISION' ? 33.6 : 56;
+          if (f.intrinsic.width > width || f.intrinsic.height > height) throw new Refusal('FLOW_LABEL_NO_ROOM', stage, {labelId:id});
+        }
+        for (const answer of ['예', '아니오']) {
+          const f = type({id:'lint-answer', owner:'lint-answer', factRole:'DERIVED_INTERMEDIATE', fontPx:20, panelId:'decision-flow', kind:'TEXT', text:answer}, identity);
+          if (f.intrinsic.width > 70 || f.intrinsic.height > 40) throw new Refusal('FLOW_LABEL_NO_ROOM', stage, {labelId:'lint-answer'});
+        }
+      }
+      return { status: 'OK' };
+    }
+
     if (cap === M.ell.FIGURE_CAPABILITY) {
       stage = 'ellipse';
       const model = await M.ell.solveEllipseFigure(authored);

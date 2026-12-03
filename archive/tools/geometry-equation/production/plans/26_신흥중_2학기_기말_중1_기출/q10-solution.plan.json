@@ -1,0 +1,73 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "m",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CONE",
+      "radius": 4,
+      "height": 6
+    },
+    {
+      "id": "s2",
+      "kind": "CONE",
+      "radius": 2,
+      "height": 3
+    },
+    {
+      "id": "s3",
+      "kind": "CYLINDER",
+      "radius": 4,
+      "height": 10
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "bottom"
+    },
+    {
+      "solid": "s1",
+      "height": true
+    },
+    {
+      "solid": "s2",
+      "radius": "bottom"
+    },
+    {
+      "solid": "s2",
+      "height": true
+    },
+    {
+      "solid": "s3",
+      "radius": "bottom"
+    },
+    {
+      "solid": "s3",
+      "height": true
+    }
+  ],
+  "caption": "큰 원뿔에서 작은 원뿔을 빼고 원기둥을 더하는 분해도",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "큰 원뿔 반지름 4, 높이 6",
+      "mappedTo": "solids[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "작은 원뿔 반지름 2, 높이 3",
+      "mappedTo": "solids[1]"
+    },
+    {
+      "id": "c3",
+      "condition": "원기둥 반지름 4, 높이 10",
+      "mappedTo": "solids[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "원뿔대 부피의 차와 원기둥 부피의 합을 분리"
+  ],
+  "sourceQuote": "우주선은 원뿔대와 원기둥으로 이루어져 있어요.",
+  "accessibilityDescription": "큰 원뿔에서 작은 원뿔을 빼고 원기둥을 더하는 분해도"
+}

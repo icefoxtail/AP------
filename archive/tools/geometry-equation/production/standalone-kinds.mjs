@@ -195,7 +195,7 @@ export async function runStandaloneKind(kind, ctx) {
     if (measured.status !== 'MEASURED') throw {stage, detail: {status: measured.status, detail: measured.detail}};
     return measured;
   };
-  const compose = (measured, extra) => kind.compose({plan: authored, model, identity, typographyPolicy: measured.policy, ...extra});
+  const compose = (measured, extra) => kind.compose({plan: authored, model, identity, typographyPolicy: measured.policy, ...(kind.name === 'state-transition' ? {item: meta} : {}), ...extra});
   const settleCtx = {authored, model, identity, st, measure, measureRaw, compose, row, clip};
   let {measured, composed} = await kind.settle(settleCtx);
   if (composed.status !== 'COMPOSED' && kind.room?.codes.includes(composed.status)) {

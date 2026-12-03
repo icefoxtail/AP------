@@ -95,6 +95,12 @@ function clinicPrintGetArchiveBaseUrl() {
     return new URL('../archive/', window.location.href).href;
 }
 
+async function clinicPrintLoadAssessmentSources(sessions) {
+    const sources = await globalThis.AssessmentPackCore?.loadAssignedSourceRows(
+        sessions.map(clinicPrintCore().getSessionArchiveFile), window, clinicPrintGetArchiveBaseUrl());
+    clinicPrintMergeDbRows('clinic_assessment_sources', sources);
+}
+
 function clinicPrintLoadArchive2Script(name, relativeUrl, globalName) {
     if (window[globalName]) return Promise.resolve(window[globalName]);
     if (!clinicPrintArchive2ScriptPromises.has(name)) {
@@ -4197,7 +4203,7 @@ function clinicPrintMergeDbRows(tableName, rows) {
         if (row?.id) return String(row.id);
         if (tableName === 'class_students') return `${row.class_id || ''}|${row.student_id || ''}`;
         if (tableName === 'wrong_answers') return `${row.session_id || ''}|${row.student_id || ''}|${row.question_id || ''}`;
-        if (tableName === 'exam_blueprints') return `${row.archive_file || ''}|${row.question_no || ''}`;
+        if (tableName === 'exam_blueprints' || tableName === 'clinic_assessment_sources') return `${row.archive_file || ''}|${row.question_no || ''}`;
         if (tableName === 'assessment_result_items') return `${row.session_id || ''}|${row.order_no || row.question_no || ''}`;
         if (tableName === 'class_exam_assignment_questions') return `${row.assignment_id || ''}|${row.order_no || ''}`;
         return `${row.session_id || ''}|${row.student_id || ''}|${row.question_id || ''}`;
@@ -4255,6 +4261,7 @@ async function clinicPrintRefreshClassAssignments(classId) {
         if (Array.isArray(res.result_items)) clinicPrintReplaceSessionIdentityRows('assessment_result_items', sessionIds, res.result_items);
         if (Array.isArray(res.assignment_questions)) clinicPrintReplaceAssignmentQuestionRows(assignmentIds, res.assignment_questions);
         clinicPrintMergeDbRows('exam_blueprints', res.blueprints || []);
+        await clinicPrintLoadAssessmentSources(incomingSessions);
         clinicPrintClassClinicData.set(key, {
             status: 'ready',
             assignments: incomingAssignments,
@@ -4302,6 +4309,7 @@ async function clinicPrintRefreshGradeClinicData(classId) {
         clinicPrintMergeDbRows('assessment_result_items', res.result_items || []);
         clinicPrintMergeDbRows('class_exam_assignment_questions', res.assignment_questions || []);
         clinicPrintMergeClassAssignmentExclusions(res.exclusions || []);
+        await clinicPrintLoadAssessmentSources(res.sessions);
         clinicPrintGradeData.set(key, { ...res, ...range, status: 'ready' });
         return true;
     } catch (e) {

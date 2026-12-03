@@ -49,7 +49,7 @@ export const KIND_FILES = {
   ...k(['set'], ['set-diagram-v1.mjs', 'set_diagram_observer.py', 'set-diagram-observer-worker.py']),
   ...k(['ellipse'], ['ellipse-figure-v1.mjs', 'ellipse_figure.py', 'ellipse_figure_observer.py', 'conic_figure.py', 'conic_figure_observer.py']),
   ...k(['lattice'], ['lattice-path-v1.mjs', 'lattice_path_observer.py', 'lattice-path-observer-worker.py']),
-  ...k(['state-transition'], ['state-transition-v1.mjs', 'state-transition-model.mjs', 'state-transition-layout.mjs', 'state-transition-svg.mjs', 'state_transition_observer.py', 'state-transition-observer-worker.py']),
+  ...k(['state-transition'], ['state-transition-v1.mjs', 'state-transition-role.mjs', 'state-transition-model.mjs', 'state-transition-layout.mjs', 'state-transition-svg.mjs', 'state_transition_observer.py', 'state-transition-observer-worker.py']),
   ...k(['decision-flow','state-transition'], ['decision_flow_glyph_observer.py']),
   ...k(['decision-flow'], ['decision-flow-v1.mjs', 'decision-flow-model.mjs', 'decision-flow-layout.mjs', 'decision_flow_observer.py', 'decision-flow-observer-worker.py']),
   // lattice_path_observer.py imports container_fill_observer.py, so a container observer change reaches lattice plans too
