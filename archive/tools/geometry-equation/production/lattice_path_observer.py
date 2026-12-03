@@ -18,7 +18,7 @@ from container_fill_observer import seg_hits_rect, circle_hits_rect, grow, box_o
 NS = '{http://www.w3.org/2000/svg}'
 TOL = 0.05
 CAPABILITY = 'lattice-path-figure-v1'
-PRIM_ROLES = {'road', 'road-forbidden', 'road-via', 'path', 'point'}
+PRIM_ROLES = {'road', 'road-forbidden', 'road-via', 'path', 'point', 'cell-highlight'}
 ROAD_ROLES = {'road', 'road-forbidden', 'road-via'}
 POINT_ID = re.compile("^[A-Z][0-9']?$")
 
@@ -35,6 +35,25 @@ class Plan:
         if not isinstance(lat, dict) or not isinstance(lat.get('grid'), dict): fail('LP_PLAN_INVALID')
         self.cols, self.rows = lat['grid'].get('cols'), lat['grid'].get('rows')
         if not (is_int(self.cols) and is_int(self.rows) and 1 <= self.cols <= 10 and 1 <= self.rows <= 8): fail('LP_PLAN_INVALID')
+        self.cell_pair = None
+        if 'cellPair' in lat:
+            pair = lat['cellPair']
+            if not isinstance(pair, dict) or set(pair) != {'cells', 'relation'}: fail('LP_CELL_PAIR_INVALID')
+            cells = pair['cells']
+            if not isinstance(cells, list) or len(cells) != 2 or any(not isinstance(c, list) or len(c) != 2 or any(not is_int(v) for v in c) or not (0 <= c[0] < self.cols and 0 <= c[1] < self.rows) for c in cells): fail('LP_CELL_PAIR_INVALID')
+            dx, dy = abs(cells[0][0]-cells[1][0]), abs(cells[0][1]-cells[1][1])
+            relation = 'HORIZONTAL' if (dx, dy) == (1, 0) else 'VERTICAL' if (dx, dy) == (0, 1) else 'DIAGONAL' if (dx, dy) == (1, 1) else None
+            if relation is None or pair['relation'] != relation: fail('LP_CELL_PAIR_RELATION_INVALID')
+            self.cell_pair = {tuple(c) for c in cells}
+            # Enumerate unordered pairs independently; no answer value is drawn by this feature.
+            all_cells = [(x,y) for x in range(self.cols) for y in range(self.rows)]
+            pairs = {(a,b) for i,a in enumerate(all_cells) for b in all_cells[i+1:]}
+            if len(pairs) != len(all_cells)*(len(all_cells)-1)//2: fail('LP_CELL_PAIR_COUNT_INVALID')
+            self.cell_pair_totals = {'all':len(pairs),'horizontal':0,'vertical':0,'diagonal':0}
+            for a,b in pairs:
+                delta = (abs(a[0]-b[0]),abs(a[1]-b[1]))
+                kind = {(1,0):'horizontal',(0,1):'vertical',(1,1):'diagonal'}.get(delta)
+                if kind: self.cell_pair_totals[kind] += 1
         pts = lat.get('points') or {}
         if not isinstance(pts, dict): fail('LP_PLAN_INVALID')
         self.points = {}
@@ -201,6 +220,31 @@ def audit(lat, svg, surface=None, accessibility_description=None):
         for k in sorted(every - set(drawn)): errors.append('LP_ROAD_MISSING:%s' % (k,))
         for k in plan.forbidden | set(plan.via):
             if k not in every: errors.append('LP_SEGMENT_OFF_LATTICE:%s' % (k,))
+        # The two selected square interiors are checked against the road-derived geometry.
+        cell_elements = [e for e in root.iter() if e.get('data-role') == 'cell-highlight']
+        drawn_cells = set()
+        for e in cell_elements:
+            try:
+                c = tuple(int(v) for v in e.get('data-cell', '').split(','))
+                if len(c) != 2: raise ValueError()
+            except ValueError:
+                errors.append('LP_CELL_ID_INVALID'); continue
+            if c in drawn_cells: errors.append('LP_CELL_DUPLICATE:%s' % (c,))
+            drawn_cells.add(c)
+            if e.tag != NS+'rect' or c not in (plan.cell_pair or set()):
+                errors.append('LP_CELL_UNEXPECTED:%s' % (c,)); continue
+            x,y = c
+            want = (x0+x*u+2, y0-(y+1)*u+2, u-4, u-4)
+            if any(abs(num(e,k)-v)>TOL for k,v in zip(('x','y','width','height'),want)): errors.append('LP_CELL_GEOMETRY:%s' % (c,))
+            if e.get('fill') != '#d4d4d4' or e.get('stroke') != 'none' or set(e.attrib) != {'id','data-role','data-cell','x','y','width','height','fill','stroke'} or e.get('id') != 'cell-%d-%d' % c: errors.append('LP_CELL_STYLE:%s' % (c,))
+        if drawn_cells != (plan.cell_pair or set()): errors.append('LP_CELL_SET_MISMATCH')
+        layers = list(root)
+        backgrounds = [g for g in layers if g.tag == NS+'rect']
+        if plan.cell_pair is not None and (len(backgrounds) != 1 or backgrounds[0].get('fill') != '#fff' or any(g.tag not in (NS+'title',NS+'desc') for g in layers[:layers.index(backgrounds[0])])): errors.append('LP_CELL_BACKGROUND_INVALID')
+        cell_layers = [i for i,g in enumerate(layers) if any(e.get('data-role') == 'cell-highlight' for e in g.iter())]
+        road_layers = [i for i,g in enumerate(layers) if any(e.get('data-role') in ROAD_ROLES for e in g.iter())]
+        if cell_layers and road_layers and max(cell_layers) >= min(road_layers): errors.append('LP_CELL_LAYER_INVALID')
+        if any(layers[i].tag != NS+'g' or layers[i].get('data-layer') != '10' or set(layers[i].attrib) != {'data-layer'} or len(layers[i]) != 1 or layers[i][0].get('data-role') != 'cell-highlight' for i in cell_layers): errors.append('LP_CELL_LAYER_INVALID')
         # highlighted path
         paths = [e for e in root.iter(NS + 'polyline') if e.get('data-role') == 'path']
         if plan.path is None and paths: errors.append('LP_PATH_UNEXPECTED')
@@ -276,4 +320,6 @@ def audit(lat, svg, surface=None, accessibility_description=None):
         for child in group:
             if child.get('data-label-role') is None and child.get('data-role') not in PRIM_ROLES: errors.append('LP_PRIMITIVE_UNEXPECTED:' + str(child.get('id')))
     raw = svg.encode('utf-8')
-    return {'status': 'FAIL' if errors else 'PASS', 'errors': errors, 'finalSvgSha256': 'sha256:' + hashlib.sha256(raw).hexdigest(), 'nodes': len(expected)}
+    result = {'status': 'FAIL' if errors else 'PASS', 'errors': errors, 'finalSvgSha256': 'sha256:' + hashlib.sha256(raw).hexdigest(), 'nodes': len(expected)}
+    if plan.cell_pair is not None: result['cellPairTotals'] = plan.cell_pair_totals
+    return result
