@@ -198,3 +198,7 @@
 - `동아_공통수학1_이차방정식과이차함수_중단원연습_고1-q1-solution`: plan SHA-256 `7daa912d79bc339284587db4e167a103c6a054faf48f9f2cb6f51462e3f57e1f`; SVG SHA-256 `fb466201b2fe3b0c0d276f4fdf52d442ac511ccc61bd2cafb5b8cff5c26502a9`.
 - `미래엔_공통수학1_복소수와이차방정식_중단원마무리_고1-q4-solution`: plan SHA-256 `b525fe442db66bea6af9c64304a7de7e0709458b6d21c067493d161577ef1a19`; SVG SHA-256 `33ab80e5c9ff1ed2dd5089069884a9b64d44f6c6f60ffbd7b15f1bb4e0526613`.
 - `미래엔_공통수학1_이차방정식과이차함수_중단원마무리_고1-q1-solution`: plan SHA-256 `185fbe4e418b63ce415bfbb311733c721dc8eec29e095c4c233986f78eeb97cc`; SVG SHA-256 `baa9541575a61306576e9553864349e189ffc21e5df3a20737ea1fcd61c1e80f`.
+
+## 운영 병합 #4306
+
+- `비상_미적분1_도함수의활용_중단원학습점검_고2-q07-solution` merge `0ce3aa5ca5382982eb9ca581643a450b712ef98e`, plan SHA-256 `b99614bf3d9a8dada9e77e597002bd059e33fca134a93de4261921933b31e33b`, SVG SHA-256 `357f1a6e1d7c5acac68285684a03a78cc7c79dbd48302b0bf696c91d3defa0b5`. CI/학생 배포 별도 확인.
