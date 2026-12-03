@@ -277,20 +277,7 @@
         ]
       }
     ],
-    "expressionLabels": [
-      {
-        "id": "lAB",
-        "ownerSegment": "sAB",
-        "text": "18",
-        "unit": "cm"
-      },
-      {
-        "id": "lBC",
-        "ownerSegment": "sBC",
-        "text": "21",
-        "unit": "cm"
-      }
-    ],
+    "expressionLabels": [],
     "dimensions": [
       {
         "id": "dBE",
@@ -324,6 +311,28 @@
         "style": "BAR",
         "side": "LEFT",
         "factRole": "CONCLUSION"
+      },
+      {
+        "id": "dAB18",
+        "from": "A",
+        "to": "B",
+        "label": "18",
+        "unit": "cm",
+        "style": "BAR",
+        "side": "BELOW",
+        "extension": "NONE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC21",
+        "from": "B",
+        "to": "C",
+        "label": "21",
+        "unit": "cm",
+        "style": "BAR",
+        "side": "RIGHT",
+        "extension": "NONE",
+        "factRole": "GIVEN"
       }
     ]
   },
@@ -411,7 +420,9 @@
     "∠DEF의 직각과 △CDE, △BFE의 대응 위치를 실제 점·선분으로 보이고 BF=6cm의 닮음 계산을 표현한다.",
     "AD와 EF의 연장 교점 H 및 AH∥BE의 길이 관계를 표시해 AF:BF=AH:BE를 확인한다."
   ],
-  "hiddenPointNames": [
-    "E"
-  ]
+  "labelHints": {
+    "E-name": {
+      "prefer": "above-right"
+    }
+  }
 }
