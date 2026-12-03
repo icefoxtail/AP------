@@ -7,11 +7,11 @@ import {captureAtDisplaySize,analyzeRenderedLayout} from '../verify-rendered-lay
 import {Stop,isDomainCode,esc,overlaps} from './quadratic-inequality-chain-v1.mjs';
 import {readAccessibilityDescription} from './accessibility-description.mjs';
 import {noteCandidate} from './score-candidate.mjs';
-const accessibleNamesFor=description=>`<title id="visual-title">도로망 최단 경로</title><desc id="visual-desc">${esc(description)}</desc>`;
+const accessibleNamesFor=(description,cellPair)=>`<title id="visual-title">${cellPair?"격자의 두 칸":"도로망 최단 경로"}</title><desc id="visual-desc">${esc(description)}</desc>`;
 const labelledBy=()=>' aria-labelledby="visual-title visual-desc"';
 // The figure always carries its accessible name (an engine output without <title>/<desc> stopped a registration): the plan's own accessibilityDescription, else one line made from the grid and
 // the named points. It never states a count or a path, only what the picture is.
-export const latticeDescription=(plan,model)=>readAccessibilityDescription(plan)??`가로 ${model.cols}칸, 세로 ${model.rows}칸인 격자 모양의 도로망 그림.${Object.keys(plan.lattice?.points??{}).length?` 표시된 지점은 ${Object.keys(plan.lattice.points).join(', ')}이다.`:''}`;
+export const latticeDescription=(plan,model)=>readAccessibilityDescription(plan)??(model.cellPair?`가로 ${model.cols}칸, 세로 ${model.rows}칸인 격자에서 ${model.cellPair.relation==='HORIZONTAL'?'가로':model.cellPair.relation==='VERTICAL'?'세로':'대각선'}로 접하는 두 칸을 표시한 그림.`:`가로 ${model.cols}칸, 세로 ${model.rows}칸인 격자 모양의 도로망 그림.${Object.keys(plan.lattice?.points??{}).length?` 표시된 지점은 ${Object.keys(plan.lattice.points).join(', ')}이다.`:''}`);
 
 // A standalone road-network / lattice shortest-path figure (lattice-path-figure-v1): a cols x rows grid of roads, named points on grid crossings, roads
 // that may not be used (drawn broken), roads that must be used (drawn bold), an optional highlighted path and, on request, the number of shortest paths
@@ -32,7 +32,7 @@ const r6=value=>{const v=Math.round(value*1e6)/1e6;return v===0?0:v;};
 const MAX_COLS=10,MAX_ROWS=8,MAX_POINTS=12,MAX_VIA=3,MAX_SEGMENTS=12,MAX_PATH=40;
 const POINT_ID=/^[A-Z][0-9']?$/;
 const TOP_KEYS=['capability','lattice','caption','sourceConditions','newVisualInformation','sourceQuote','accessibilityDescription'];
-const LATTICE_KEYS=['grid','points','from','to','forbidden','via','viaPoints','counts','hideTargetCount','highlightPath'];
+const LATTICE_KEYS=['grid','points','from','to','forbidden','via','viaPoints','counts','hideTargetCount','highlightPath','cellPair'];
 const isInt=v=>Number.isSafeInteger(v);
 const key=(x,y)=>`${x},${y}`;
 
@@ -69,6 +69,22 @@ export function solveLattice(lat){
   onlyKeys(lat.grid,['cols','rows'],'LATTICE_GRID_INVALID');
   const {cols,rows}=lat.grid;
   if(!isInt(cols)||!isInt(rows)||cols<1||rows<1||cols>MAX_COLS||rows>MAX_ROWS)bad('LATTICE_GRID_INVALID');
+  let cellPair;
+  if(lat.cellPair!==undefined){
+    onlyKeys(lat.cellPair,['cells','relation'],'LATTICE_CELL_PAIR_INVALID');
+    const {cells,relation}=lat.cellPair;
+    if(!Array.isArray(cells)||cells.length!==2||cells.some(p=>!Array.isArray(p)||p.length!==2||!p.every(isInt)||p[0]<0||p[0]>=cols||p[1]<0||p[1]>=rows))bad('LATTICE_CELL_PAIR_INVALID');
+    const dx=Math.abs(cells[0][0]-cells[1][0]),dy=Math.abs(cells[0][1]-cells[1][1]);
+    const actual=dx===1&&dy===0?'HORIZONTAL':dx===0&&dy===1?'VERTICAL':dx===1&&dy===1?'DIAGONAL':null;
+    if(!actual||relation!==actual)bad('LATTICE_CELL_PAIR_RELATION_INVALID');
+    const all=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)all.push([x,y]);
+    const totals={all:0,horizontal:0,vertical:0,diagonal:0};
+    for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){
+      totals.all++;const ax=Math.abs(all[i][0]-all[j][0]),ay=Math.abs(all[i][1]-all[j][1]);
+      if(ax===1&&ay===0)totals.horizontal++;else if(ax===0&&ay===1)totals.vertical++;else if(ax===1&&ay===1)totals.diagonal++;
+    }
+    cellPair={cells:cells.map(p=>[...p]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),relation,totals};
+  }
   const rawPoints=lat.points??{};
   if(!isPlain(rawPoints)||Object.keys(rawPoints).length>MAX_POINTS)bad('LATTICE_POINT_INVALID');
   const pointsByName={},used=new Set();
@@ -194,7 +210,7 @@ export function solveLattice(lat){
   }
   return {schemaVersion:MODEL_VERSION,cols,rows,
     points:Object.keys(pointsByName).sort().map(name=>({name,x:pointsByName[name][0],y:pointsByName[name][1]})),
-    start,target,forbidden,via,counts,shown,total,path,hideTargetCount:hideTarget};
+    start,target,forbidden,via,counts,shown,total,path,hideTargetCount:hideTarget,...(cellPair?{cellPair}:{})};
 }
 
 // --- geometry --------------------------------------------------------------------------------------------------------------------------------
@@ -204,7 +220,8 @@ const STYLE={
   forbidden:'stroke="#8a8a8a" stroke-width="1.6" fill="none" stroke-dasharray="2 5"',
   via:'stroke="#111" stroke-width="4" fill="none"',
   path:'stroke="#111" stroke-width="3" fill="none" stroke-dasharray="9 5"',
-  point:'fill="#111" stroke="none"'
+  point:'fill="#111" stroke="none"',
+  cell:'fill="#d4d4d4" stroke="none"'
 };
 const unitOf=model=>Math.min(MAX_U,Math.floor(MAX_W/model.cols),Math.floor(MAX_H/model.rows));
 const L=(id,role,cls,x1,y1,x2,y2,data,layer)=>({t:'line',id,role,cls,x1:r6(x1),y1:r6(y1),x2:r6(x2),y2:r6(y2),data,layer});
@@ -214,6 +231,7 @@ function buildSpec(model){
   const X=i=>MX+i*u,Y=j=>MY+(rows-j)*u;
   const forb=new Set(model.forbidden.map(e=>e.join(','))),via=new Set(model.via.map(e=>normEdge([e[0],e[1]],[e[2],e[3]]).join(',')));
   const prims=[],labels=[];
+  if(model.cellPair)for(const [x,y] of model.cellPair.cells)prims.push({t:'rect',id:`cell-${x}-${y}`,role:'cell-highlight',cls:'cell',x:r6(X(x)+2),y:r6(Y(y+1)+2),width:r6(u-4),height:r6(u-4),data:{cell:`${x},${y}`},layer:10});
   const road=(a,b)=>{
     const e=normEdge(a,b),k=e.join(','),role=forb.has(k)?'road-forbidden':via.has(k)?'road-via':'road',cls=role==='road-forbidden'?'forbidden':role==='road-via'?'via':'road';
     prims.push(L(`road-${e.join('-')}`,role,cls,X(e[0]),Y(e[1]),X(e[2]),Y(e[3]),{edge:e.join(',')},role==='road-via'?35:30));
@@ -248,6 +266,7 @@ function printPrim(p){
   const data=Object.entries(p.data??{}).map(([k,v])=>` data-${k}="${esc(v)}"`).join(''),head=`id="${p.id}" data-role="${p.role}"${data}`,style=STYLE[p.cls];
   let tag;
   switch(p.t){
+    case 'rect':tag=`<rect ${head} x="${fmt(p.x)}" y="${fmt(p.y)}" width="${fmt(p.width)}" height="${fmt(p.height)}" ${style}/>`;break;
     case 'line':tag=`<line ${head} x1="${fmt(p.x1)}" y1="${fmt(p.y1)}" x2="${fmt(p.x2)}" y2="${fmt(p.y2)}" ${style}/>`;break;
     case 'polyline':tag=`<polyline ${head} points="${p.points.map(([x,y])=>fmt(x)+','+fmt(y)).join(' ')}" ${style}/>`;break;
     case 'circle':tag=`<circle ${head} cx="${fmt(p.cx)}" cy="${fmt(p.cy)}" r="${p.r}" ${style}/>`;break;
@@ -267,6 +286,7 @@ function segmentHitsRect(x1,y1,x2,y2,b){
 const circleHitsRect=(cx,cy,r,b)=>{const x=Math.min(Math.max(cx,b.x),b.x+b.width),y=Math.min(Math.max(cy,b.y),b.y+b.height);return Math.hypot(x-cx,y-cy)<=r;};
 function primitiveHit(box,prims){
   for(const prim of prims){
+    if(prim.t==='rect')continue; // cell fills are background, not lines or label obstacles
     if(prim.t==='circle'){if(circleHitsRect(prim.cx,prim.cy,prim.r,box))return prim.id;continue;}
     const pts=prim.t==='line'?[[prim.x1,prim.y1],[prim.x2,prim.y2]]:prim.points;
     for(let i=0;i<pts.length-1;i++)if(segmentHitsRect(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],box))return prim.id;
@@ -316,7 +336,7 @@ export async function composeLatticePathFigure({plan,model,identity,typographyPo
       const extra=Object.entries(label.extra??{}).map(([k,v])=>` data-${k}="${esc(v)}"`).join('');
       body+=`<g data-layer="90"><g id="${label.id}" data-label-kind="COORDINATE_LABEL" data-label-role="${label.role}" data-priority="0" data-font-px="${font}" data-owner="${label.owner}"${extra} data-tex="${esc(label.tex)}" data-fragment-sha="${fragment.fragmentSha256}" data-box="${box.x},${box.y},${box.width},${box.height}" transform="translate(${box.x} ${box.y})">${fragment.svg}</g></g>`;
     }
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" preserveAspectRatio="xMidYMid meet" role="img"${labelledBy()} data-lattice-path="${FIGURE_CAPABILITY}" data-cols="${model.cols}" data-rows="${model.rows}" data-publication-profile="fragment-publication-spike-v1" data-safe-margin="${SAFE}" style="max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round">${accessibleNamesFor(latticeDescription(plan,model))}${body}</svg>`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" preserveAspectRatio="xMidYMid meet" role="img"${labelledBy()} data-lattice-path="${FIGURE_CAPABILITY}" data-cols="${model.cols}" data-rows="${model.rows}" data-publication-profile="fragment-publication-spike-v1" data-safe-margin="${SAFE}" style="max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round">${accessibleNamesFor(latticeDescription(plan,model),model.cellPair)}${body}</svg>`;
     lineage.svgSha256=bytesSha(Buffer.from(svg,'utf8'));
     if(process.env.APMS_DRAFT_DIR)(await import('node:fs')).writeFileSync(process.env.APMS_DRAFT_DIR+'/'+(process.env.APMS_DRAFT_TAG||'draft')+'-lattice-path-'+Date.now()+'.svg',svg);
     let response;
@@ -325,6 +345,7 @@ export async function composeLatticePathFigure({plan,model,identity,typographyPo
     const audit=response.result;lineage.staticAuditSha256=objectSha(audit);
     const errors=[...(audit.errors??[])];
     if(audit.status==='PASS'&&audit.finalSvgSha256!==lineage.svgSha256)errors.push('STATIC_AUDIT_SVG_BYTES_MISMATCH');
+    if(model.cellPair&&objectSha(audit.cellPairTotals??null)!==objectSha(model.cellPair.totals))errors.push('LATTICE_CELL_PAIR_TOTALS_MISMATCH');
     state.staticAudit={status:audit.status==='PASS'&&!errors.length?'PASS':'FAIL',errors};
     if(state.staticAudit.status!=='PASS')throw new Stop('LATTICE_PATH_STATIC_AUDIT_FAIL',{errors});
     const display={width:width*typographyPolicy.displayScale,height:height*typographyPolicy.displayScale};
