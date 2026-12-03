@@ -1061,6 +1061,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "가로축은 a, 세로축은 m이다. m(a)=-(a+6)²/4+9의 꼭짓점 V(-6,9)가 최댓값 9를 나타낸다.",
+    "solutionImageCaption": "m(a)=-(a+6)²/4+9의 최댓값은 a=-6에서 9이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중3_유사/q23-solution.plan.json"
   }
 ];
