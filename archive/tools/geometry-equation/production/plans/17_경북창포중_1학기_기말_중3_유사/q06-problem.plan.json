@@ -25,34 +25,6 @@
         "label": "y=x^2"
       },
       {
-        "id": "a",
-        "kind": "Y_OF_X",
-        "coefficients": [
-          "0",
-          "0",
-          "4"
-        ],
-        "domain": [
-          "-1",
-          "3"
-        ],
-        "label": "y=ax^2"
-      },
-      {
-        "id": "b",
-        "kind": "Y_OF_X",
-        "coefficients": [
-          "0",
-          "0",
-          "16"
-        ],
-        "domain": [
-          "-1",
-          "2"
-        ],
-        "label": "y=bx^2"
-      },
-      {
         "id": "line",
         "kind": "LINE",
         "coefficients": [
@@ -99,48 +71,41 @@
       ]
     }
   },
-  "caption": "문제: y=16의 교점과 등분점. a,b 값 비노출.",
-  "accessibilityDescription": "y=16의 교점과 등분점. a,b 값 비노출.",
+  "caption": "y=x²와 y=16의 그림에서 A, B가 AB의 양 끝이고 C는 중점, D는 A에 가까운 4등분점이다.",
+  "accessibilityDescription": "y=x²와 y=16의 교점 A, B 및 선분 AB의 중점 C와 A에 가까운 4등분점 D를 나타낸 문제 그림이다.",
   "sourceQuote": "$y = 16$",
   "sourceConditions": [
     {
-      "id": "curve0",
-      "condition": "y=x^2의 그래프 관계",
+      "id": "base-curve",
+      "condition": "기준 포물선 y=x²",
       "mappedTo": [
         "graphPlan.curves[0]"
       ]
     },
     {
-      "id": "curve1",
-      "condition": "y=ax^2의 그래프 관계",
+      "id": "line",
+      "condition": "수평선 y=16",
       "mappedTo": [
         "graphPlan.curves[1]"
       ]
     },
     {
-      "id": "curve2",
-      "condition": "y=bx^2의 그래프 관계",
+      "id": "unknown-curves",
+      "condition": "y=ax², y=bx²가 각각 C,D를 지나지만 계수는 문제 그림에 수치로 표시하지 않음",
       "mappedTo": [
-        "graphPlan.curves[2]"
+        "newVisualInformation"
       ]
     },
     {
-      "id": "curve3",
-      "condition": "y=16의 그래프 관계",
-      "mappedTo": [
-        "graphPlan.curves[3]"
-      ]
-    },
-    {
-      "id": "vertices",
-      "condition": "문제에 주어진 점과 도형의 상대적 위치(미지 좌표·정답은 가림)",
+      "id": "division-points",
+      "condition": "A는 y축 교점, B는 제1사분면의 기준 포물선 교점, C는 중점, D는 A에 가장 가까운 4등분점",
       "mappedTo": [
         "graphPlan.overlays.points"
       ]
     }
   ],
   "newVisualInformation": [
-    "y=16의 교점과 등분점. a,b 값 비노출"
+    "문제에 주어진 기준 포물선과 수평선, 등분점 A–D만 표시하며 미지 계수 곡선의 수치 모양은 그리지 않는다."
   ],
   "coordinateCanvas": {
     "width": 720,
@@ -150,5 +115,11 @@
     "D-name": {
       "prefer": "above-left"
     }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
   }
 }

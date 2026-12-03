@@ -73,3 +73,44 @@
 - 학생용 문제 그림에서 주어진 정보·정답 노출 여부를 재검했다. q10 problem의 미지 계수 포물선은 기능 부재로 보류했다.
 - lint에서 처리하지 않는 시각 배치·학생 화면·모바일 상태를 `PASS`로 기록하지 않았다.
 - 시험지 JS·렌더 코드·자산 수정, Chromium/PNG 검수, main 병합: `NOT_RUN`.
+
+## 2026-12-03 최신 판정 후속 수리
+
+- 최신 기준: `origin/main` `fa85e702f4872a74d885af964ecd089828c8e33a`. 대상 발문·보기·정답·해설은 이 판본의 시험지 JS에서 다시 확인했다. 최신 `peer-i-b034-rerender-final-20261203.md`의 렌더 실패 11건, 보류 중 plan 수정 가능 4건, 그리고 기존 엔진 보류였던 q10-problem을 처리했다.
+- 공식 검사: 최신 main의 `archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs`. shallow `16/16 OK`, full `16/16 OK`. 아래 수정 행은 각각 `OK / OK`, `재렌더 대기`다. full lint 첫 호출은 lint worktree에 폰트가 없어 경로 오류로 끝났고, 공유 폰트·모듈 경로로 다시 실행한 결과를 기록했다.
+- 이번 16개 외에 앞선 35개 plan은 기존 lint 기록을 유지했고 이번에 다시 실행하지 않았다. 렌더·PNG·학생 화면·JS 및 문항 본문·엔진 변경·main 병합은 `NOT_RUN`이다.
+- **기존 엔진 hold 정정:** q10-problem은 현재 실제 파일이 시험지 `*_plans` 경로에 있었다. 공식 plan으로 바꾸고 미지 계수 포물선을 문제 그림에서 생략해 엔진 기능 의존성과 정답 노출을 없앴다. 다만 최신 JS q10에는 `image` 필드가 없으므로 본문 자산 연결은 계속 보류한다.
+
+| 문항·역할 | 원래 실패/보류 사유 | 수정 내용 | shallow / full | 수정 plan 경로 | SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| `17_경북대도중 q09 solution` | `EQUAL_UNIT_SCALE_MISMATCH` | 한 곡선에 적합한 `piecewise-polynomial`로 전환하고 축척 y=1/20 적용; 식·V(3,105) 유지 | OK / OK | `archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q09-solution.plan.json` | `f07367f88d3763034faef261f538f2e251a76bb7a6368c6d789f217f7a55f54c` |
+| `17_경북대도중 q11 solution` | `LAYOUT_INVENTORY_INCOMPLETE:curve-f-equation` | 긴 식 라벨을 `f(x)`로 줄이고 정확한 식은 캡션에 유지 | OK / OK | `archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q11-solution.plan.json` | `cb4eb90e4ea9dd908aa8aef634df421c00689dd50efa16de505bbf1fff453312` |
+| `17_경북영신중 q18 solution` | `MEASURED_OWNER_LAYOUT_VORONOI_BOX_FAIL:A-name` | 겹친 V/A 점 중복을 없애 꼭짓점 A를 한 번만 표시; A·B·C 이름과 면적 관계 보존 | OK / OK | `archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q18-solution.plan.json` | `52b22cb03ccfda689e246c72677231cf4c53763fb98092394eb6373cbc850881` |
+| `17_경북영신중 q22 solution` | `LAYOUT_INVENTORY_INCOMPLETE:curve-g-equation` | 두 번째 식 라벨을 `g(x)`로 줄이고 전체 식은 캡션에 유지 | OK / OK | `archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q22-solution.plan.json` | `15b9f7b9240755d49a34529f987a16b0e6e8dd9bb81e4c09aebe5fe4f2925cc0` |
+| `17_경북영신중 q08 solution` | t=0·8에서 h=0인데 그림의 시작·끝이 축에서 떠 보임 | 운동 구간을 닫힌 [0,8]로 설정하고 y축·x축을 0에서 시작; t=8 눈금 추가 | OK / OK | `archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q08-solution.plan.json` | `da01adf961e57f03bc6b3d0c44757863960b98e1aa012082d2dafdacb9363197` |
+| `17_경북창포중 q06 problem` | `LAYOUT_INVENTORY_INCOMPLETE:D-name`; 정답 계수 곡선 노출 | 미지 곡선 y=ax²·y=bx² 제거, 주어진 y=x²·y=16과 A–D 등분점만 남김 | OK / OK | `archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q06-problem.plan.json` | `4f12fbe35d19c0b00806a7deab5d94762235bed1f979abc616a6d6d336dba1e8` |
+| `17_경북창포중 q06 solution` | `LAYOUT_INVENTORY_INCOMPLETE:D-coordinates` | A·B·C 좌표는 그림에 두고 D 이름만 표시; D(1,16)·a=4·b=16은 해설 캡션·대체 텍스트에 기록 | OK / OK | `archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q06-solution.plan.json` | `0dce7cafc9dafaf34033ca5a667e2d021a1f34a861666106e11e206745fca197` |
+| `17_경북창포중 q10 solution` | y=9 바깥 교점 ±9를 x절편으로 잘못 부름 | y=9의 실제 교점과 두 포물선의 x절편 0을 캡션·대체 텍스트에 정정 | OK / OK | `archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q10-solution.plan.json` | `19d7829a57696c72de2e4f35ca413099a20d13eba004918d872b309772d6d23c` |
+| `17_경북창포중 q19 solution` | `LAYOUT_INVENTORY_INCOMPLETE:curve-f-equation` | 긴 포물선 식 라벨을 `f(x)`로 줄이고 일반식·조건은 캡션에 유지 | OK / OK | `archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q19-solution.plan.json` | `14ca0aa0317ac57029fbed767eb2560cb47a4e7324cc47b967848bda5d403383` |
+| `17_경북창포중 q20 solution` | 착지 뒤에도 포물선이 음의 높이까지 이어짐 | 정확한 양의 착지근 x=1+√3381/49에서 곡선 종료; 최고점 V(1,6.9) 유지 | OK / OK | `archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q20-solution.plan.json` | `c1026727c038b0f85a728069d37bbe164a2f0419ece5580a28f909c72db83436` |
+| `18_연향중 1학기 기말 중2 q09 solution` | `LAYOUT_INVENTORY_INCOMPLETE:dBridge-label,E-name` | E 이름을 명시하고 400m 다리 치수선은 위쪽, 600m 전체 치수선은 아래쪽으로 분리 | OK / OK | `archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중2_유사/q09-solution.plan.json` | `35deb45c8ea8e1c413cadefb401cd80ab62e104708744a57a6e1f1bd66da83d0` |
+| `18_연향중 1학기 기말 중3 q23 solution` | `AXIS_FOLD_TOO_CLOSE:axis-x` | 세로 창 하한을 −2에서 −5로 넓혀 x축 아래 여백 확보 | OK / OK | `archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중3_유사/q23-solution.plan.json` | `133952f381821b184e5e0015b33775307040e42e20f44523a427a4cb36b7487f` |
+| `18_연향중 2학기 기말 중2 q10 solution` | `COMPOSITE_PANEL_NOT_COMPOSED:PANEL_1:dCB-label` | 15cm 치수선을 ABOVE·offset 40으로 옮기고 패널 캔버스를 조정 | OK / OK | `archive/tools/geometry-equation/production/plans/18_연향중_2학기_기말_중2_유사/q10-solution.plan.json` | `abda3d80fd7ee394d4dc1acb4a775829c7c5a102a15d660465ae5f7e77e760f7` |
+| `18_연향중 2학기 기말 중3 q03 problem` | `LAYOUT_INVENTORY_INCOMPLETE:P-name` | P 이름 유지, below-right 우선 위치와 20px nudge 지정 | OK / OK | `archive/tools/geometry-equation/production/plans/18_연향중_2학기_기말_중3_유사/q03-problem.plan.json` | `817ddc0681e4e923f68add20c6ecf7488be3e3372b517d815d2580c006f5430b` |
+| `18_연향중 2학기 중간 중3 q09 problem` | alt가 실제 직각 표시와 달리 ABC·BCD·CDE를 직각이라고 설명 | 캡션·대체 텍스트를 실제 ∠OAB·∠OBC·∠OCD·∠ODE로 정정; 길이 3·3·4·5·6 유지 | OK / OK | `archive/tools/geometry-equation/production/plans/18_연향중_2학기_중간_중3_유사/q09-problem.plan.json` | `5883aff57819870855d35be3b66eac09eee0490370150a4bddb56e1bfa4b9bd3` |
+| `17_경북창포중 q10 problem` | 엔진 미지원과 정답 노출: 레거시 plan이 y=(1/9)x² 및 A–D 수치 좌표 표시 | 시험지 `*_plans`의 최신 plan을 공식 multi-curve로 바꾸고 주어진 y=x²·y=9·등간격 A–D만 표시; 미지 곡선·a 값은 그림·대체 텍스트에서 제외 | OK / OK | `archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사_plans/q10-problem.plan.json` | `fb294a094cb48e1c261327615c4758d88cf9039bf7cad062ada99e99c9e8d17b` |
+
+## 남은 보류
+
+| 문항·역할 | 원래 최신 사유 | 필요한 후속·근거 | 현재 plan 경로 / lint |
+| --- | --- | --- | --- |
+| `17_경북영신중 q23 solution` | `LANG_OR_ALT_FAIL`, peer 보고에 세부 진단 없음 | plan 설명은 m(a)=−(a+6)²/4+9, V(−6,9)로 최신 풀이와 일치. 실패 payload가 없어 추측 수정하지 않고 rendered alt/language 데이터와 JS/렌더 출력을 대조해야 함 | `archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q23-solution.plan.json` / NOT_RUN (미수정) |
+| `17_경북창포중 q09 solution` | 두 너비에서 `Alternate text differs`로 capture 실패 | 실제 학생 alt와 기대 alt 비교 자료가 없어 plan 수정 근거가 없음; 두 폭에서 caption/alt 생성 경로를 대조해야 함 | `archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q09-solution.plan.json` / NOT_RUN (미수정) |
+| `17_경북창포중 q15 problem` | ref-impact hold: plan은 포물선·꼭짓점·주어진 점을 보이나 후보 자산은 축·두 점만 표시 | 최신 main q15 발문은 “오른쪽 그림”을 요구하지만 questionBank 항목에 image 필드가 없음. 정확한 포물선 자산 연결을 문항 JS에서 해야 함 | `archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q15-problem.plan.json` / NOT_RUN (미수정) |
+| `18_연향중 1학기 기말 중3 q10 solution` | 학생 화면에는 120m 부근의 작은 꼭대기만 보이고 출발·하강 곡선이 안 보임 | 현재 plan은 x=0..10, y=0..130 및 h=50x−5x² 전체 구간을 포함한다. 최신 main JS에 image/solutionImage 필드가 없어 실제 연결·화면 경로 확인과 캡처가 필요 | `archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중3_유사/q10-solution.plan.json` / NOT_RUN (미수정) |
+| `18_연향중 1학기 기말 중3 q13 solution` | 화면에서 곡선이 x축 바로 아래 잘려 제3·4사분면 가지가 안 보임 | 현재 plan viewport는 y=−25..10으로 핵심 가지를 포함한다. 최신 main JS에 image/solutionImage 필드가 없어 실제 연결·화면 경로 확인이 필요 | `archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중3_유사/q13-solution.plan.json` / NOT_RUN (미수정) |
+| `17_경북창포중 q10 problem` | 기존 엔진 보류는 새 plan으로 해소됐지만 최신 JS q10 발문에 `image` 필드가 없음 | 문항 JS의 문제 그림 연결이 필요하다. plan은 lint 통과로 재렌더 대기지만 게시 전 본문 연결 및 실화면 검수가 필요 | `archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사_plans/q10-problem.plan.json` / OK / OK |
+| `18_동산중 q26 solution` | 기존 batch-034 판정: 모바일 안내 팝업이 풀이 결론을 가림 | plan/화면 UI 수정 또는 팝업을 닫은 뒤 학생 결론 노출 확인 필요. 기존 장부 production plan 경로는 현 checkout에서 찾지 못함 | 기존 경로 `archive/tools/geometry-equation/production/plans/18_동산중_1학기_기말_중3_유사/q26-solution.plan.json` (현 checkout 없음) / NOT_RUN |
+| `18_연향중 1학기 기말 중3 q22 solution` | 기존 batch-034 판정: plan caption은 예시·일반 조건을 갖췄으나 학생 화면에 안 보임 | caption 내용은 정확하므로 최신 JS/렌더의 표시 경로 확인 필요. 기존 장부 plan 경로는 현 checkout에서 찾지 못함 | 기존 경로 `archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중3_유사/q22-solution.plan.json` (현 checkout 없음) / NOT_RUN |
+
+- 이 배치의 현행 집계: plan 수정 16건, shallow/full 각각 16/16 통과, 후속 보류 8건. 16개 pass plan은 모두 `재렌더 대기`이며 q10-problem은 문항 JS 그림 참조도 필요하다. 렌더·JS·엔진·학생 화면 확인 및 main 병합은 `NOT_RUN`.

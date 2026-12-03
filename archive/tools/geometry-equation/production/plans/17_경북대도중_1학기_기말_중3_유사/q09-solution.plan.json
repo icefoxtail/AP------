@@ -1,69 +1,80 @@
 {
-  "capability": "multi-curve-figure-v1",
+  "capability": "piecewise-polynomial-spike-v1",
   "figureRole": "solution",
   "graphPlan": {
-    "family": "multi-curve",
+    "family": "piecewise-polynomial",
     "viewport": [
       0,
       6,
       0,
       110
     ],
-    "curves": [
-      {
-        "id": "h",
-        "kind": "Y_OF_X",
-        "coefficients": [
-          "60",
-          "30",
-          "-5"
-        ],
-        "domain": [
-          "0",
-          "6"
-        ],
-        "label": "h(t)"
-      }
-    ],
     "axisTickValues": {
       "x": [],
       "y": []
     },
-    "overlays": {
-      "points": [
-        {
-          "id": "V",
-          "x": "3",
-          "y": "105",
-          "coordinates": true
-        }
-      ]
-    },
     "axisScale": {
       "x": 1,
-      "y": "1/10"
+      "y": "1/20"
     },
     "axisTitles": {
       "x": "t(초)",
       "y": "h(m)"
-    }
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "60",
+          "30",
+          "-5"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "-5*x^2+30*x+60",
+    "functionName": "h",
+    "nameVariable": "t",
+    "domain": [
+      0,
+      6
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 3,
+        "y": 105
+      }
+    ]
   },
   "caption": "로켓의 높이 h(m)는 발사 후 t초에 h=-5t²+30t+60이다. t=3초에서 최고점 V(3,105)에 도달한다.",
   "accessibilityDescription": "가로축은 발사 후 시간 t(초), 세로축은 높이 h(m)이다. 꼭짓점 V(3,105)에서 최고 높이에 도달한다.",
   "sourceQuote": "$60,\\text{m}$",
   "sourceConditions": [
     {
-      "id": "curve0",
-      "condition": "h(t)의 그래프 관계",
+      "id": "model",
+      "condition": "h=-5t²+30t+60",
       "mappedTo": [
-        "graphPlan.curves[0]"
+        "graphPlan.pieces[0]",
+        "graphPlan.functionName",
+        "graphPlan.nameVariable"
       ]
     },
     {
-      "id": "vertices",
-      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "id": "maximum",
+      "condition": "t=3초에 h=105m",
       "mappedTo": [
-        "graphPlan.overlays.points"
+        "graphPlan.requiredPoints[0]",
+        "caption"
+      ]
+    },
+    {
+      "id": "axes",
+      "condition": "시간 t(초), 높이 h(m)",
+      "mappedTo": [
+        "graphPlan.axisTitles"
       ]
     }
   ],
