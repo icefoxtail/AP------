@@ -470,7 +470,12 @@ window.questionBank = [
     "content": "다음 그림과 같이 $0\\le x\\le 6$에서 함수 $y = \\frac{5}{2}\\sin\\frac{\\pi}{2}x$의 그래프와 직선 $y = \\frac{5\\sqrt{2}}{4}$가 만나는 네 점을 $x$좌표가 작은 것부터 차례로 $\\mathrm{A, B, C, D}$라고 할 때, 삼각형 $\\mathrm{BOC}$의 넓이를 구하시오. (단, $\\mathrm{O}$는 원점)\n<img src=\"q16.png\" />",
     "choices": [],
     "answer": "$\\frac{15\\sqrt{2}}{8}$",
-    "solution": "$y=\\frac{5}{2}\\sin\\frac{\\pi}{2}x$의 주기는 $\\frac{2\\pi}{\\frac{\\pi}{2}}=4$이다.\n$\\frac{5}{2}\\sin\\frac{\\pi}{2}x=\\frac{5\\sqrt{2}}{4}$에서 $\\sin\\frac{\\pi}{2}x=\\frac{\\sqrt{2}}{2}$이고 $0\\le x\\le 6$에서 $\\frac{\\pi}{2}x=\\frac{\\pi}{4},\\ \\frac{3}{4}\\pi,\\ \\frac{9}{4}\\pi,\\ \\frac{11}{4}\\pi$이므로\n$$x=\\frac{1}{2},\\ \\frac{3}{2},\\ \\frac{9}{2},\\ \\frac{11}{2}$$\n따라서 $\\mathrm{B}\\left(\\frac{3}{2},\\ \\frac{5\\sqrt{2}}{4}\\right)$, $\\mathrm{C}\\left(\\frac{9}{2},\\ \\frac{5\\sqrt{2}}{4}\\right)$이다. $\\overline{\\mathrm{BC}}=3$이고 원점에서 직선 $\\mathrm{BC}$까지의 거리는 $\\frac{5\\sqrt{2}}{4}$이므로\n$$\\frac{1}{2}\\times 3\\times\\frac{5\\sqrt{2}}{4}=\\frac{15\\sqrt{2}}{8}$$"
+    "solution": "$y=\\frac{5}{2}\\sin\\frac{\\pi}{2}x$의 주기는 $\\frac{2\\pi}{\\frac{\\pi}{2}}=4$이다.\n$\\frac{5}{2}\\sin\\frac{\\pi}{2}x=\\frac{5\\sqrt{2}}{4}$에서 $\\sin\\frac{\\pi}{2}x=\\frac{\\sqrt{2}}{2}$이고 $0\\le x\\le 6$에서 $\\frac{\\pi}{2}x=\\frac{\\pi}{4},\\ \\frac{3}{4}\\pi,\\ \\frac{9}{4}\\pi,\\ \\frac{11}{4}\\pi$이므로\n$$x=\\frac{1}{2},\\ \\frac{3}{2},\\ \\frac{9}{2},\\ \\frac{11}{2}$$\n따라서 $\\mathrm{B}\\left(\\frac{3}{2},\\ \\frac{5\\sqrt{2}}{4}\\right)$, $\\mathrm{C}\\left(\\frac{9}{2},\\ \\frac{5\\sqrt{2}}{4}\\right)$이다. $\\overline{\\mathrm{BC}}=3$이고 원점에서 직선 $\\mathrm{BC}$까지의 거리는 $\\frac{5\\sqrt{2}}{4}$이므로\n$$\\frac{1}{2}\\times 3\\times\\frac{5\\sqrt{2}}{4}=\\frac{15\\sqrt{2}}{8}$$",
+    "solutionImage": "assets/images/비상_대수_삼각함수_중단원학습점검_고2/q16-solution.svg",
+    "solutionImageAlt": "사인 곡선과 수평 기준선이 네 번 만나며 그중 B와 C=(9/2,5√2/4)를 원점 O에 연결한 삼각형만 연하게 칠해져 있다.",
+    "solutionImageCaption": "B=(3/2,5√2/4), C=(9/2,5√2/4), BC=3, 높이 5√2/4인 삼각형 BOC의 넓이를 구한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_대수_삼각함수_중단원학습점검_고2/q16-solution.plan.json"
   },
   {
     "id": 17,
