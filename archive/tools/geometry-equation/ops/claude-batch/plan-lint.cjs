@@ -160,11 +160,15 @@ async function lintPlan(plan, ctx) {
     }
     if (cap === M.clk.FIGURE_CAPABILITY) {
       stage = 'clock-figure';
-      M.clk.checkClockPlan(authored);
+      // Role/paint fields are consumed by render-plan before the standalone checker.
+      const { figureRole, keepProblemColor, ...visual } = authored;
+      if (figureRole !== undefined && !['problem', 'solution'].includes(figureRole)) throw new Refusal('INVALID_FIGURE_ROLE', stage);
+      if (keepProblemColor !== undefined && typeof keepProblemColor !== 'boolean') throw new Refusal('INVALID_KEEP_PROBLEM_COLOR', stage);
+      M.clk.checkClockPlan(visual);
       if (ctx.deep) {
         // A minimum-size static probe, not an Archive profile or a browser/render verdict.
         stage = 'clock-static';
-        const candidate = await M.clk.buildClockStaticCandidate(authored, identity, 20);
+        const candidate = await M.clk.buildClockStaticCandidate(visual, identity, 20);
         if (candidate.status !== 'STATIC_VERIFIED') fail('CLOCK_STATIC_AUDIT_FAILED', stage);
       }
       return { status: 'OK', note: ctx.deep ? 'STATIC_VERIFIED; ARCHIVE_RENDER_NOT_RUN' : 'CLOCK_MODEL_ONLY; ARCHIVE_RENDER_NOT_RUN' };

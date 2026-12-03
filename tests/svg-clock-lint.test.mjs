@@ -21,6 +21,9 @@ test('clock lint distinguishes static checks from Archive render and rejects mal
     };
     const shallow=run(true,plan);assert.equal(shallow.status,0);assert.equal(shallow.row.note,'CLOCK_MODEL_ONLY; ARCHIVE_RENDER_NOT_RUN');
     const deep=run(false,plan);assert.equal(deep.status,0);assert.equal(deep.row.note,'STATIC_VERIFIED; ARCHIVE_RENDER_NOT_RUN');
+    const problem=run(false,{...plan,figureRole:'problem'});assert.equal(problem.status,0);assert.equal(problem.row.note,'STATIC_VERIFIED; ARCHIVE_RENDER_NOT_RUN');
+    const badRole=run(true,{...plan,figureRole:'unknown'});assert.equal(badRole.status,1);assert.equal(badRole.row.code,'INVALID_FIGURE_ROLE');
+    const badPaint=run(true,{...plan,keepProblemColor:'yes'});assert.equal(badPaint.status,1);assert.equal(badPaint.row.code,'INVALID_KEEP_PROBLEM_COLOR');
     const bad=run(true,{...plan,clock:{...plan.clock,minute:60}});assert.equal(bad.status,1);assert.equal(bad.row.code,'CLOCK_TIME_INVALID');
   }finally{
     const actual=fs.realpathSync(dir),parent=fs.realpathSync(os.tmpdir());
