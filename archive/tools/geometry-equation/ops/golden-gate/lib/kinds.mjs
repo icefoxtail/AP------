@@ -48,7 +48,7 @@ export const KIND_FILES = {
   ...k(['set'], ['set-diagram-v1.mjs', 'set_diagram_observer.py', 'set-diagram-observer-worker.py']),
   ...k(['ellipse'], ['ellipse-figure-v1.mjs', 'ellipse_figure.py', 'ellipse_figure_observer.py', 'conic_figure.py', 'conic_figure_observer.py']),
   ...k(['lattice'], ['lattice-path-v1.mjs', 'lattice_path_observer.py', 'lattice-path-observer-worker.py']),
-  ...k(['clock'], ['clock-figure-v1.mjs', 'clock-model-v1.mjs', 'clock-labels-v1.mjs']),
+  ...k(['clock'], ['clock-figure-v1.mjs', 'clock-model-v1.mjs', 'clock-labels-v1.mjs', 'clock-static-v1.mjs', 'clock-static-audit-v1.mjs', 'clock-observer-worker.py', 'clock_observer.py']),
   // lattice_path_observer.py imports container_fill_observer.py, so a container observer change reaches lattice plans too
   ...k(['container', 'lattice'], ['container_fill_observer.py']),
   ...k(['container'], ['container-fill-v1.mjs', 'container-fill-observer-worker.py']),

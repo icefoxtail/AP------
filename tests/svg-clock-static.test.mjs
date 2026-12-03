@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {checkClockPlan,FIGURE_CAPABILITY,buildClockStaticCandidate} from '../archive/tools/geometry-equation/production/clock-figure-v1.mjs';
+import {clockStaticSvg} from '../archive/tools/geometry-equation/production/clock-static-v1.mjs';
+import {auditClockStatic} from '../archive/tools/geometry-equation/production/clock-static-audit-v1.mjs';
+import {assetIdentity} from '../archive/tools/geometry-equation/production/contracts.mjs';
+import {closeWorkers} from '../archive/tools/geometry-equation/production/worker.mjs';
+
+// Requires the normal geometry-engine runtime and its locked font; no browser.
+test('clock static candidate ties final glyphs and geometry to the supplied time',async()=>{
+  const clock={hour:8,minute:20,pClockDegrees:22,names:{center:'O',hour:'A',minute:'B',p:'P'}};
+  const plan={capability:FIGURE_CAPABILITY,clock},identity=assetIdentity('clock-test|6','PROBLEM_VISUAL','decisive-relation');
+  try{
+    const built=await buildClockStaticCandidate(plan,identity,20);
+    assert.equal(built.status,'STATIC_VERIFIED');assert.equal(built.productionAuthorized,false);
+    const {svg,fragments}=clockStaticSvg(checkClockPlan(plan),identity,20);
+    const f=fragments['clock-numeral-12'].svg;
+    const damaged=f.replace(/(<path data-c="[^"]+" d=")[^"]+("[^>]*>)/u,'$1M0 0$2');
+    const end=svg.lastIndexOf('</svg>');
+    const cases=[
+      ['numeric',svg.replace(/(<line data-role="hour-hand"[^>]* x2=")[^"]+/u,(_,prefix)=>prefix+'250'),'CLOCK_LINE:hour-hand'],
+      ['glyph',svg.replace(f,damaged),'ACTUAL_GLYPH_TREE_MISMATCH:clock-numeral-12'],
+      ['numeric',svg.replace(/<line data-role="tick-4"[^>]*\/>/u,''),'CLOCK_ROLE_INVENTORY'],
+      ['numeric',svg.replace('viewBox="0 0 500 440"','viewBox="0 0 1 1"'),'CLOCK_ROOT'],
+      ['numeric',svg.slice(0,end)+'<text>65</text>'+svg.slice(end),'CLOCK_RAW_TEXT']
+    ];
+    for(const [observer,bad,code] of cases){
+      assert.notEqual(bad,svg,'mutation must apply');
+      const observed=await auditClockStatic(clock,bad,fragments);
+      assert.equal(observed.status,'FAIL');assert.ok(observed[observer].errors.includes(code),JSON.stringify(observed));
+    }
+  }finally{await closeWorkers();}
+});
