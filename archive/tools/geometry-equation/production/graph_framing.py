@@ -3228,6 +3228,16 @@ def fit_piecewise_discontinuous_shared(plan):
             gap=math.hypot((ax-bx)*scale,(ay-by)*scale*ratio)
             if gap<=1e-6:coincident.append({'first':a['id'],'second':b['id'],'x':a['x'],'y':a['y'],'firstState':a['state'],'secondState':b['state']})
             elif gap<PIECEWISE_SHARED_MIN_DOT_GAP_PX:raise ValueError('PIECEWISE_DISCONTINUOUS_FEATURES_BELOW_RESOLUTION')
+    # A key-point dot must not cover another function's endpoint or key point.
+    # Unlike two endpoint markers, key points do not have the nested-ring rendering.
+    first_keys=first.get('requiredPoints',[]);second_keys=other.get('requiredPoints',[])
+    first_endpoints=[(pp_exact_float(m['x']),pp_exact_float(m['y'])) for m in first_markers]
+    second_endpoints=[(pp_exact_float(m['x']),pp_exact_float(m['y'])) for m in second_markers]
+    pairs=[(a,(b['x'],b['y'])) for a in first_endpoints for b in second_keys]
+    pairs += [((a['x'],a['y']),b) for a in first_keys for b in second_endpoints]
+    pairs += [((a['x'],a['y']),(b['x'],b['y'])) for a in first_keys for b in second_keys]
+    if any(math.hypot((a[0]-b[0])*scale,(a[1]-b[1])*scale*ratio)<8.0 for a,b in pairs):
+        raise ValueError('PAIR_SHARED_REQUIRED_POINT_OVERLAP')
     other={**other,'id':shared['id'],'style':shared['style']}
     if 'name' in shared:other['name']=shared['name']
     if name_label is not None:other['nameLabel']=name_label

@@ -249,7 +249,25 @@ class SharedAxes(unittest.TestCase):
         self.assertTrue(refused(no_point).startswith('PIECEWISE_DISCONTINUOUS_EXTREMUM_NOT_IN_REQUIRED_POINTS'))
         wrong=copy.deepcopy(p);wrong['sharedCurve']['requiredPoints'][0]['y']='1'
         self.assertEqual(refused(wrong),'PIECEWISE_DISCONTINUOUS_REQUIRED_POINT_NOT_ON_CURVE:V')
+    def test_shared_key_point_does_not_cover_other_curve_open_endpoint(self):
+        p={'family':'piecewise-discontinuous','functionName':'f','xWindow':[-1,1],
+           'pieces':[{'coefficients':['0','1'],'domain':[-1,0],'end':'OPEN'}],
+           'requiredPoints':[],'axisTickValues':{'x':[],'y':[]},
+           'sharedCurve':{'id':'g','style':'DASHED','pieces':[{'coefficients':['0','0','1'],'domain':[-1,1]}],
+                          'requiredPoints':[{'id':'V','x':0,'y':0}]}}
+        self.assertEqual(refused(p),'PAIR_SHARED_REQUIRED_POINT_OVERLAP')
+        inverse=copy.deepcopy(p)
+        inverse['pieces']=[{'coefficients':['0','0','1'],'domain':[-1,1]}];inverse['requiredPoints']=[{'id':'V','x':0,'y':0}]
+        inverse['sharedCurve']['pieces']=[{'coefficients':['0','1'],'domain':[-1,0],'end':'OPEN'}];inverse['sharedCurve']['requiredPoints']=[]
+        self.assertEqual(refused(inverse),'PAIR_SHARED_REQUIRED_POINT_OVERLAP')
+        both=copy.deepcopy(p);both['pieces']=[{'coefficients':['0','0','-1'],'domain':[-1,1]}];both['requiredPoints']=[{'id':'W','x':0,'y':0}]
+        self.assertEqual(refused(both),'PAIR_SHARED_REQUIRED_POINT_OVERLAP')
+        safe=copy.deepcopy(p);safe['pieces'][0]['domain'][1]='-1/2'
+        g,svg,transform=self.build(safe)
+        g['pieces'][0]['domain'][1]=0
+        self.assertIn('PAIR_SHARED_REQUIRED_POINT_OVERLAP',audit(g,svg,transform)['errors'])
     def test_reference_lines_are_not_supported_with_shared(self):
         p=copy.deepcopy(SHARED_PLAN);p['referenceLines']=[{'id':'k','y':'1','intersectionX':['0']}];self.assertEqual(refused(p),'PAIR_SHARED_REFERENCE_LINES_UNSUPPORTED')
 
 if __name__=='__main__':unittest.main()
+
