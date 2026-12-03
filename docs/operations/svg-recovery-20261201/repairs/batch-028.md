@@ -114,3 +114,5 @@
 - `21_매산중_2학기_중간_중3_유사-q23-solution`: blob `98a5fa3684a7960baad7fe88a99c438c7d31288b`, SHA-256 `eb1ed9aa430cd21ada87b2635e80e889fe4c22faa3fb46085f6e209bf7353de0`. 재렌더 대기.
 
 - `21_매산중_2학기_중간_중3_유사-q24-solution`: scratch 후보 full lint `DIMENSION_TOO_SHORT:kBF__l3` FAIL; 기존 plan 유지, 재수리 필요.
+
+- `21_매산중_2학기_중간_중3_유사-q24-solution` v2 SHA-256 `344800c17e9db520b2742742719d71dcebfd07fed264f6867729eea6f6bf6b36`: callout scale 보정, 5b9 shallow/full lint PASS. 앞선 full lint FAIL 후보 대체, 실제 렌더 및 화면 확인 대기.
