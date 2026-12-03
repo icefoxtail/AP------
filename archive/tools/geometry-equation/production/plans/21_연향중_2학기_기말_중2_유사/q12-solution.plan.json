@@ -174,28 +174,6 @@
         "unit": "cm"
       },
       {
-        "id": "dGD",
-        "from": "G",
-        "to": "D",
-        "value": 5,
-        "label": "5",
-        "side": "RIGHT",
-        "style": "CURVE",
-        "factRole": "GIVEN",
-        "unit": "cm"
-      },
-      {
-        "id": "dAG",
-        "from": "A",
-        "to": "G",
-        "value": 10,
-        "label": "10",
-        "side": "RIGHT",
-        "style": "CURVE",
-        "factRole": "DERIVED_INTERMEDIATE",
-        "unit": "cm"
-      },
-      {
         "id": "dBC",
         "from": "B",
         "to": "C",
@@ -217,11 +195,47 @@
         "factRole": "DERIVED_INTERMEDIATE",
         "unit": "cm"
       }
+    ],
+    "callouts": [
+      {
+        "id": "median",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "G",
+          "D"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "cAG",
+            "from": "A",
+            "to": "G",
+            "value": 10,
+            "label": "10",
+            "side": "BELOW",
+            "style": "BAR",
+            "unit": "cm",
+            "offset": "AUTO"
+          },
+          {
+            "id": "cGD",
+            "from": "G",
+            "to": "D",
+            "value": 5,
+            "label": "5",
+            "side": "BELOW",
+            "style": "BAR",
+            "unit": "cm",
+            "offset": "AUTO"
+          }
+        ]
+      }
     ]
   },
   "coordinateCanvas": {
-    "width": 680,
-    "height": 520
+    "width": 720,
+    "height": 600
   },
   "caption": "중선과 빗변 중점의 외심 성질을 이용한 직각변 길이 관계를 나타낸다.",
   "accessibilityDescription": "중선 AD=15와 빗변 BC=30에서 직각변 AB=18을 구한다. A의 직각, D의 빗변 중점과 G의 무게중심 조건을 작도한다. GD=5에서 AG=10, 빗변 30 및 AB=18의 치수를 표시한다.",
@@ -243,7 +257,8 @@
       "condition": "GD=5에서 AG=10, 빗변 30 및 AB=18의 치수를 표시한다.",
       "sourceQuote": " $G$는 중선 $AD$를 $2 : 1$로 내분하므로  \n$$\\b",
       "mappedTo": [
-        "planeMarks.dimensions"
+        "planeMarks.dimensions",
+        "planeMarks.callouts"
       ]
     }
   ],

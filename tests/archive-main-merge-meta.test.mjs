@@ -310,8 +310,26 @@ test('a partial receipt cannot lend native approval to a UID outside its selecte
   const before=JSON.stringify({current:f.current,identity:f.identity,runtime:f.nativeSource.runtimeRecord});
   const r=planQuestion(f);
   assert.equal(r.status,'SUPPLEMENT_PENDING',JSON.stringify(r));assert.equal(r.nativeReviewReceipt,undefined);
-  assert.equal(r.final,undefined);assert.ok(r.reasons.includes('DIFFICULTY_INCOMPLETE'));
+  assert.equal(r.final,undefined);assert.deepEqual(r.reasons,['NATIVE_REVIEW_RECEIPT_REVALIDATION_FAILED']);
   assert.equal(JSON.stringify({current:f.current,identity:f.identity,runtime:f.nativeSource.runtimeRecord}),before);
+});
+test('matching automatic receipt replays without rewriting existing native evidence',t=>{
+  const f=nativeReviewFixture(t,{omitFields:['difficultyBoundaryFlag','legacyLevelCompatibility'],officialValidator:true});
+  f.previous=structuredClone(f.question);
+  Object.assign(f.current,{curriculumKey:'2015',courseKey:'중3 수학',L1:'Numbers',L2:'Roots'});
+  delete f.current.primaryMethod;
+  delete f.current.decisiveStep;
+  const first=planQuestion(f);
+  assert.equal(first.status,'APPLY',JSON.stringify(first));
+  assert.equal(first.preserveReview,true);
+  assert.deepEqual(first.changedFields,['primaryMethod','decisiveStep']);
+  f.current={...first.final,metadataRevision:'archive-main-merge-meta-v1:issued-receipt'};
+  f.priorReceipt={metadataRegistrationStatus:'REGISTERED',inputHash:first.inputHash};
+  const replay=planQuestion(f);
+  assert.equal(replay.status,'ALREADY_REGISTERED',JSON.stringify(replay));
+  assert.equal(replay.inputHash,first.inputHash);
+  delete f.priorReceipt;
+  assert.deepEqual(planQuestion(f).reasons,['NATIVE_REVIEW_RECEIPT_REVALIDATION_FAILED']);
 });
 test('partial native reuse rejects malformed scope and tampering in any selected row',async t=>{
   const cases=[
@@ -473,7 +491,7 @@ test('read-only native receipt proof binds its identity number and official runt
   f.nativeSource.runtimeRecord.sourceQuestionNo='23';f.receipt.runtimeRecords[22].sourceQuestionNo='23';
   f.saveReceipt();assert.equal(verify(),null);
 });
-test('missing producer fields still refuse absent or stale native proof through the original strict validator',async t=>{
+test('a missing current difficulty bucket stays rejected when existing native proof cannot be reused',async t=>{
   const cases=[
     ['no native input',f=>{f.nativeSource=undefined;}],
     ['missing receipt link',f=>{f.current.approvalEvidence=[];}],
@@ -487,13 +505,12 @@ test('missing producer fields still refuse absent or stale native proof through 
     ['changed prior student payload',f=>{f.previous.content='changed student content';}],
   ];
   for(const [name,mutate] of cases)await t.test(name,t=>{
-    const f=nativeReviewFixture(t,{omitFields:['difficultyBoundaryFlag','legacyLevelCompatibility'],officialValidator:true});
+    const f=nativeReviewFixture(t,{omitFields:['difficultyBucket'],officialValidator:true});
     mutate(f);f.saveReceipt();const calls=[];
     f.validate=(q,registry,options)=>{calls.push(options.requireFields);return validateActiveMetaFields(q,registry,options);};
     const r=planQuestion(f);
     assert.equal(r.status,'SUPPLEMENT_PENDING');assert.equal(r.nativeReviewReceipt,undefined);assert.equal(r.final,undefined);
-    assert.ok(r.reasons.includes('ADVANCED_META_FIELD_MISSING:difficultyBoundaryFlag'));
-    assert.ok(r.reasons.includes('ADVANCED_META_FIELD_MISSING:legacyLevelCompatibility'));
+    assert.ok(r.reasons.includes('ADVANCED_META_FIELD_MISSING:difficultyBucket'));
     assert.ok(r.reasons.includes('DIFFICULTY_INCOMPLETE'));assert.equal(calls.at(-1),true);
   });
 });
@@ -501,7 +518,7 @@ test('exact native proof never excuses an invalid supplied key, enum or value',a
   const cases=[['unknown PT',{problemTypeKey:'UNKNOWN'}],['unknown TPL',{templateKey:'UNKNOWN'}],
     ['unknown CC',{crossConceptKeys:['CC_UNKNOWN']}],['unknown condition',{conditionKeys:['COND_UNKNOWN']}],
     ['invalid integration',{integrationPattern:'INVALID'}],['invalid difficulty confidence',{difficultyConfidence:'INVALID'}],
-    ['invalid boundary',{difficultyBoundaryFlag:'INVALID'}],['invalid legacy compatibility',{legacyLevelCompatibility:'INVALID'}]];
+    ['invalid boundary',{difficultyBoundaryFlag:'INVALID'}]];
   for(const [name,questionOverrides] of cases)await t.test(name,t=>{
     // The source/current/receipt all contain the same invalid value. Rejection
     // must come from the official ACTIVE field validator, not a stale fixture.

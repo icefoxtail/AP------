@@ -355,7 +355,9 @@ const View = require(path.join(root, 'archive', 'assessment', 'diagnostic-report
   assert.ok(html.indexOf('defineProperty(document, "baseURI"') < html.indexOf('archive2-boot.js'), '기준 주소를 맞추는 줄이 자료 층 스크립트보다 먼저');
   assert.ok(!/id="inOrg"|id="inMemo"|<textarea/.test(html) && /ORG_NAME = "AP 수학학원"/.test(js), '학원명은 상수 한 곳, 선생님 의견은 입력 없이 빈칸');
   assert.ok(!/inOrg|inMemo/.test(js), '학원명·의견 입력을 읽지 않는다');
-  assert.ok(/@page\s*\{\s*size:\s*A4;\s*margin:\s*0/.test(css) && /break-after:\s*page/.test(css) && /height:\s*296mm/.test(css), '인쇄 쪽 나눔 고정');
+  assert.match(css, /@page\s*\{\s*size:\s*A4;\s*margin:\s*12mm 14mm/);
+  assert.match(css, /\.sheetbox\.fit-measure\s*\{\s*width:\s*182mm/);
+  assert.match(css, /\.sheetbox\s*\{\s*width:\s*100%;[^}]*break-after:\s*page/);
   assert.ok(/@container \(max-width: 640px\)/.test(css), '휴대폰 폭 규칙은 컨테이너 기준(쪽 맞춤 측정과 같은 배치)');
   assert.ok(/print-color-adjust:\s*exact/.test(css));
   // 쪽 맞춤: 단원이 많아도 정확히 2쪽·푸터 보임. 단계 0~5 + 마지막 수단(본문 비율 축소), 입력 진행 표시는 스크롤해도 붙어 있다.

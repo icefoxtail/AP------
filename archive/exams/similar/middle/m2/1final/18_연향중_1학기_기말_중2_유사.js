@@ -426,7 +426,12 @@ window.questionBank = [
     "image": "assets/images/18_연향중_1학기_기말_중2_유사/q9-problem.svg",
     "imageAlt": "위쪽은 터널 1750m와 기차 길이 x를 합친 130초간의 이동 거리, 아래쪽은 다리 400m와 기차 길이 x를 합친 40초간의 이동 거리이다. 선분 길이는 축척이 아니다.",
     "imageCaption": "위쪽은 터널 1750m와 기차 길이 x를 합친 130초간의 이동 거리, 아래쪽은 다리 400m와 기차 길이 x를 합친 40초간의 이동 거리이다. 선분 길이는 축척이 아니다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "위쪽에는 1750미터 터널과 200미터 기차, 합계 1950미터 치수선이 있고 아래쪽에는 400미터 다리와 200미터 기차, 합계 600미터 치수선이 있다.",
+    "solutionImageCaption": "차이 1350m를 90초 동안 이동하므로 속력은 15m/s, 즉 900m/분이다. 기차 길이는 200m이어서 터널 통과거리는 1950m, 다리 통과거리는 600m이다. 선분 길이는 축척이 아니다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중2_유사/q09-solution.plan.json"
   },
   {
     "id": 10,

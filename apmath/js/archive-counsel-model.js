@@ -87,17 +87,23 @@
             Number(b.year) - Number(a.year) || a.title.localeCompare(b.title, 'ko'));
     }
 
-    function gradeAssignments(group, selected, overrides) {
-        // A dated original is directly assigned in archive order. A composed
-        // paper needs form-level identity before it may be pooled between classes.
-        const sameWave = selected.file.startsWith('original/') && selected.date && selected.count
-            ? group.assignments.filter(row => row.date === selected.date && row.count === selected.count)
-            : [selected];
-        return [...by(sameWave, row => row.classId)].map(([classId, options]) => {
-            const picked = options.find(row => row.id === overrides.get(classId))
-                || (classId === selected.classId ? selected : options.length === 1 ? options[0] : null);
-            return { classId, className: options[0].className, options, picked };
-        });
+    function studentRoster(assignment, db, pack) {
+        const members = new Set(list(db.class_students)
+            .filter(row => text(row.class_id) === assignment.classId)
+            .map(row => text(row.student_id)));
+        const gradeOf = value => /^([중고])(?:학교)?\s*([1-3])(?:학년)?$/u.exec(text(value))?.slice(1).join('') || '';
+        const grade = gradeOf(assignment.grade);
+        const students = new Map(list(db.students).filter(row => {
+            const studentGrade = gradeOf(row.grade);
+            return text(row.id) && members.has(text(row.id)) && (!grade || !studentGrade || studentGrade === grade) &&
+                !/(퇴원|휴원|inactive|left|archived)/i.test(text(row.status || row.state || row.enrollment_status));
+        }).map(row => [text(row.id), { studentId: text(row.id), name: text(row.name) || '이름 미확인', sessions: [] }]));
+        // Keep exact-round result access for past students and older assignments.
+        for (const session of pack.submitted) {
+            if (!students.has(session.studentId)) students.set(session.studentId, { studentId: session.studentId, name: session.name, sessions: [] });
+            students.get(session.studentId).sessions.push(session);
+        }
+        return [...students.values()].sort((a, b) => a.name.localeCompare(b.name, 'ko') || a.studentId.localeCompare(b.studentId));
     }
 
     function buildPack(payload, assignment, students = []) {
@@ -140,7 +146,29 @@
         };
     }
 
-    function questionsFor(pack, bank, total = pack.assignment.count, items = []) {
+    function typeFieldsFor(value) {
+        const rows = value && typeof value === 'object' && !Array.isArray(value) ? [value] : [];
+        const seen = new Set(rows);
+        for (let i = 0; i < rows.length; i++) for (const name of ['metadata', 'meta', 'archiveMetadata', 'canonicalMeta', 'authoringMeta', 'facets']) {
+            const row = rows[i][name];
+            if (row && typeof row === 'object' && !Array.isArray(row) && !seen.has(row)) { seen.add(row); rows.push(row); }
+        }
+        const first = names => {
+            for (const row of rows) for (const name of names) if (typeof row[name] === 'string' && text(row[name])) return text(row[name]);
+            return '';
+        };
+        return {
+            problemTypeKey: first(['problemTypeKey', 'problem_type_key', 'typeKey', 'type_key', 'pt']),
+            templateKey: first(['templateKey', 'template_key', 'tpl']),
+            tags: rows.find(row => Array.isArray(row.tags))?.tags,
+            method: first(['primaryMethod', 'primary_method', 'method']),
+            type: first(['typeLabel', 'type', 'problemTypeLabel', 'type_label']),
+            subUnit: first(['subUnit', 'sub_unit', 'subUnitLabel', 'category']),
+            sourceKind: first(['sourceKind']), generatedUid: first(['generatedUid'])
+        };
+    }
+
+    function questionsFor(pack, bank, total = pack.assignment.count, items = [], labelOf) {
         const bridges = new Map(pack.questionRows.map(row => [count(row.order_no), row]));
         const itemByNo = new Map(items.map(row => [count(row.order_no), row]));
         const source = Array.isArray(bank) && bank.length === total && !pack.assignment.file.startsWith('MIXED:') ? bank : [];
@@ -154,15 +182,30 @@
             if (typeof snap === 'string') {
                 try { snap = JSON.parse(snap); } catch { snap = null; }
             }
-            return {
+            const stored = { ...snap?.authoringMeta, ...snap?.archiveMetadata, ...snap?.canonicalMeta, ...snap };
+            const metadata = { ...stored, ...question };
+            const primary = typeFieldsFor(question), fallback = typeFieldsFor(snap);
+            fallback.problemTypeKey = text(bridge?.type_key) || fallback.problemTypeKey;
+            fallback.templateKey = text(bridge?.template_key) || fallback.templateKey;
+            const compatible = (!primary.problemTypeKey || !fallback.problemTypeKey || primary.problemTypeKey === fallback.problemTypeKey) &&
+                (!primary.templateKey || !fallback.templateKey || primary.templateKey === fallback.templateKey);
+            // Keep source classification together. Old assignment tags or a
+            // camelCase alias must not replace a different current source type.
+            const typeFields = Object.fromEntries(Object.keys(primary).map(key => [key,
+                primary[key] || (compatible ? fallback[key] : undefined)]));
+            const result = {
                 no, questionUid: text(bridge?.source_question_uid || question?.questionUid),
-                unit: text(question?.standardUnit || bridge?.standard_unit || snap?.standardUnit),
-                difficulty: level(question?.difficultyBucket) ?? level(bridge?.difficulty) ?? level(snap?.difficultyBucket),
-                essay: question?.questionType ? question.questionType === '서술형' : null,
-                problemTypeKey: text(bridge?.type_key || question?.problemTypeKey || snap?.problemTypeKey),
-                type: text(question?.subUnit || question?.category || snap?.subUnit),
-                method: text(question?.primaryMethod), sourceMatched: Boolean(question)
+                sourceFile: fileKey(bridge?.source_archive_file) || text(metadata.sourceFile || snap?.sourceIdentity?.normalizedSourceFile) || pack.assignment.file,
+                unit: text(question?.standardUnit || question?.standard_unit || question?.unit || bridge?.standard_unit || stored.standardUnit || stored.standard_unit || stored.unit),
+                difficulty: level(question?.difficultyBucket) ?? level(bridge?.difficulty) ?? level(stored.difficultyBucket ?? stored.difficulty),
+                essay: metadata.questionType ? metadata.questionType === '서술형' : null,
+                problemTypeKey: text(typeFields.problemTypeKey), templateKey: text(typeFields.templateKey),
+                tags: list(typeFields.tags), subUnit: text(typeFields.subUnit), type: text(typeFields.type),
+                method: text(typeFields.method), sourceKind: primary.sourceKind || fallback.sourceKind,
+                generatedUid: primary.generatedUid || fallback.generatedUid, sourceMatched: Boolean(question)
             };
+            result.type = Diagnostic.getQuestionTypeLabel(result, labelOf);
+            return result;
         });
     }
 
@@ -187,7 +230,7 @@
     function analyzeStudent(pack, session, bank, labelOf) {
         const totalQuestions = pack.assignment.count || session.count;
         const countMismatch = Boolean(session.recordedCount && totalQuestions !== session.recordedCount);
-        const questions = questionsFor(pack, bank, totalQuestions, countMismatch ? [] : session.items);
+        const questions = questionsFor(pack, bank, totalQuestions, countMismatch ? [] : session.items, labelOf);
         const marks = countMismatch ? questions.map(() => 'unchecked') : marksFor(session, questions.length);
         const report = Diagnostic.computeDiagnosticReport({
             questions,
@@ -195,23 +238,38 @@
             labelOf
         });
         const wrongs = questions.filter((q, i) => marks[i] === 'wrong');
-        const types = [...by(wrongs, q => labelOf?.(q.problemTypeKey) || q.type || q.unit || '유형 미분류')]
-            .map(([label, items]) => ({ label, nos: items.map(q => q.no), method: items[0].method }))
+        const types = [...by(wrongs, q => q.type)]
+            .map(([label, items]) => ({ label, nos: items.map(q => q.no), method: items[0].method,
+                problemTypeKeys: [...new Set(items.map(q => q.problemTypeKey).filter(Boolean))],
+                templateKeys: [...new Set(items.map(q => q.templateKey).filter(Boolean))] }))
             .sort((a, b) => b.nos.length - a.nos.length || a.nos[0] - b.nos[0]);
         const { correct, wrong, unchecked, total } = report.totals;
-        const fullyKnown = report.byUnit.groups.filter(unit => unit.total >= 3 && unit.unchecked === 0 && unit.correct >= 1);
-        fullyKnown.sort((a, b) => b.correct / b.total - a.correct / a.total || b.total - a.total);
-        const strength = fullyKnown[0];
-        const facts = countMismatch ? '출제 문항 수와 응시 기록의 문항 수가 달라 정오를 확인할 수 없습니다.' : total
-            ? unchecked
-                ? total + '문항 중 ' + (total - unchecked) + '문항을 확인했습니다. 확인한 문항은 정답 ' + correct + '개, 오답 ' + wrong + '개입니다.'
-                : total + '문항 중 ' + correct + '문항을 맞혔습니다.'
-            : '문항별 결과를 확인할 수 없습니다.';
-        const next = types.length
-            ? types[0].nos[0] + '번을 다시 보면서 풀이의 첫 단계와 근거를 함께 확인하겠습니다.'
-            : unchecked || !total ? '' : '다음 수업에서는 이번 시험과 같은 유형을 새 조건에서도 풀 수 있는지 확인하겠습니다.';
-        const summary = [facts, strength ? strength.key + '에서 ' + strength.total + '문항 중 ' + strength.correct + '문항을 맞혔습니다.' : '', next].filter(Boolean).join(' ');
-        return { pack, session, questions, marks, report, types, summary, next };
+        const checked = correct + wrong;
+        const strongUnits = report.byUnit.groups.filter(unit => unit.key && !unit.key.includes('미분류') &&
+            unit.total >= 3 && unit.unchecked === 0 && unit.correct * 4 >= unit.total * 3);
+        strongUnits.sort((a, b) => b.correct / b.total - a.correct / a.total || b.total - a.total);
+        const strength = strongUnits[0];
+        const wholeUnit = strength?.total === total ? strength.key + ' ' : '';
+        const partialResult = checked === 1 && wrong === 1 ? '' : correct === checked
+            ? ' 확인된 문항은 모두 맞혔습니다.'
+            : correct ? ' 이 중 ' + correct + '문항을 맞혔습니다.' : ' 확인된 문항은 모두 오답입니다.';
+        const facts = !checked ? '채점 기록이 아직 없습니다.' : unchecked
+            ? '전체 ' + total + '문항 중 ' + checked + '문항의 채점 결과만 확인되었습니다.' + partialResult
+            : wholeUnit + total + '문항 중 ' + correct + '문항을 맞혔습니다.';
+        const review = types[0];
+        const next = review ? '오답으로 확인된 ' + review.nos[0] +
+            '번은 풀이 과정을 함께 살펴보면 좋겠습니다.' : '';
+        const strengthText = strength && !wholeUnit && strength.total !== checked ? strength.key + '에서는 ' + strength.total + '문항 중 ' +
+            strength.correct + '문항을 맞혔' : '';
+        const observation = strengthText ? strengthText + (next ? '고, ' + next : '습니다.') : next;
+        const summary = [facts, observation].filter(Boolean).join(' ');
+        return { pack, session, questions, marks, report, types, summary, next, parentCopyVersion: 1 };
+    }
+
+    function parentMessage(group, entry, memo) {
+        const heading = entry.parentCopyVersion === 1 && text(group.title) ? text(group.title) + ' 결과입니다.' : '';
+        const summary = entry.summary || (entry.parentCopyVersion === 1 ? '채점 기록이 아직 없습니다.' : '');
+        return [heading, summary, text(memo) ? memo : ''].filter(Boolean).join('\n');
     }
 
     function aggregate(packs) {
@@ -245,7 +303,7 @@
         return { total: bank.length, stages, hard: stages[4] + stages[5] };
     }
 
-    function sourceQuestions(bank, labelFor) {
+    function sourceQuestions(bank, labelFor, sourceFile = '') {
         return list(bank).map((row, index) => {
             const metadata = row || {};
             const statedPoints = metadata.points ?? metadata.point ?? metadata.score ?? metadata.allocation;
@@ -253,16 +311,46 @@
             const points = Number(statedPoints ?? inlinePoints?.[1]);
             const id = text(metadata.questionNo ?? metadata.no ?? metadata.number ?? metadata.id);
             const simpleNumber = /^(?:Q)?(\d+)(?:번)?$/i.exec(id);
-            const typeKey = text(metadata.problemTypeKey);
             return {
                 no: simpleNumber ? String(Number(simpleNumber[1])) : id || String(index + 1),
                 difficulty: level(metadata.difficultyBucket), points: Number.isFinite(points) && points > 0 ? points : null,
                 form: text(metadata.questionType), unit: text(metadata.standardUnit || metadata.standard_unit || metadata.unit),
-                type: (typeKey && labelFor?.(typeKey)) || text(metadata.subUnit || metadata.category || typeKey),
-                method: text(metadata.primaryMethod), decisive: text(metadata.decisiveStep)
+                type: Diagnostic.getQuestionTypeLabel(sourceFile ? { ...metadata, sourceFile } : metadata, labelFor),
+                method: text(metadata.primaryMethod || metadata.method), decisive: text(metadata.decisiveStep)
             };
         });
     }
 
-    return { examGroups, examIdentity, sourceQuestions, gradeAssignments, buildPack, questionsFor, marksFor, analyzeStudent, aggregate, profile };
+    function appendixRows(rows, rates) {
+        return rows.map(({ no, difficulty, unit, type, correctRate }, index) => ({
+            no, difficulty, unit, type,
+            ...(rates ? { correctRate: rates.get(index + 1) ?? null } :
+                correctRate !== undefined ? { correctRate } : {})
+        }));
+    }
+
+    function publicationSnapshot(group, entry, bank, previous, memo, appendix) {
+        const { session, pack, questions, marks, report, types, summary, next, parentCopyVersion } = entry;
+        const selected = (value, keys) => Object.fromEntries(keys.map(key => [key, value[key]]));
+        // Persist only this student's printable data, never the class payload,
+        // executable source bank, HTML, or another student's results.
+        return JSON.parse(JSON.stringify({
+            schema_version: 1,
+            group: selected(group, ['file', 'title', 'kind', 'year', 'previousFile']),
+            entry: {
+                session: selected(session, ['id', 'studentId', 'name', 'date', 'archived']),
+                pack: { assignment: selected(pack.assignment, ['id', 'classId', 'file', 'className', 'date', 'count']) },
+                questions: questions.map(question => selected(question, ['no', 'questionUid', 'unit', 'difficulty', 'essay',
+                    'problemTypeKey', 'type', 'method', 'sourceMatched'])),
+                marks, report: selected(report, ['totals', 'byLevel', 'byUnit', 'levelByUnit']),
+                types, summary, next, parentCopyVersion
+            },
+            profiles: { current: profile(bank), previous: profile(previous) },
+            memo: String(memo || ''),
+            ...(appendix?.length ? { appendix: appendixRows(appendix) } : {})
+        }));
+    }
+
+    return { examGroups, examIdentity, sourceQuestions, studentRoster, buildPack, questionsFor, marksFor, analyzeStudent, parentMessage, aggregate, profile, appendixRows, publicationSnapshot,
+        getQuestionTypeLabel: Diagnostic.getQuestionTypeLabel, createTypeLabelOf: Diagnostic.createTypeLabelOf };
 });

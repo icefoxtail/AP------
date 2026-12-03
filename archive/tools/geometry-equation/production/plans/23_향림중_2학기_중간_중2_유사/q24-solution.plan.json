@@ -241,36 +241,57 @@
         "label": "11",
         "style": "CURVE",
         "factRole": "GIVEN"
-      },
+      }
+    ],
+    "callouts": [
       {
-        "id": "bf7",
-        "from": "B",
-        "to": "F",
-        "label": "7",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
-      },
-      {
-        "id": "ce7",
-        "from": "C",
-        "to": "E",
-        "label": "7",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
-      },
-      {
-        "id": "ef3",
-        "from": "E",
-        "to": "F",
-        "label": "3",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
+        "id": "kBC",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "E",
+          "F",
+          "C"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "bf7",
+            "from": "B",
+            "to": "F",
+            "label": "7",
+            "style": "BAR",
+            "factRole": "CONCLUSION",
+            "side": "ABOVE",
+            "offset": "AUTO"
+          },
+          {
+            "id": "ce7",
+            "from": "C",
+            "to": "E",
+            "label": "7",
+            "style": "BAR",
+            "factRole": "CONCLUSION",
+            "side": "BELOW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "ef3",
+            "from": "E",
+            "to": "F",
+            "label": "3",
+            "style": "BAR",
+            "factRole": "CONCLUSION",
+            "side": "ABOVE",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 700,
-    "height": 540
+    "width": 720,
+    "height": 600
   },
   "caption": "평행사변형 각 이등분선과 BC의 길이",
   "accessibilityDescription": "평행사변형 ABCD의 두 각 이등분선이 BC를 가로질러 B와 C 사이에 E와 F를 만들며, BF와 CE는 7, EF는 3이다.",
@@ -309,9 +330,9 @@
       "id": "result",
       "condition": "BF=7, CE=7에서 EF=3을 얻는다.",
       "mappedTo": [
-        "planeMarks.dimensions[2]",
-        "planeMarks.dimensions[3]",
-        "planeMarks.dimensions[4]"
+        "planeMarks.callouts[0].dimensions[0]",
+        "planeMarks.callouts[0].dimensions[1]",
+        "planeMarks.callouts[0].dimensions[2]"
       ],
       "sourceQuote": "line{BF}=\\overline{AB}=7\\text{ cm}"
     }

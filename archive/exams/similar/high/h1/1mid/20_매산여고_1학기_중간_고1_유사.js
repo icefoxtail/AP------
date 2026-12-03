@@ -688,7 +688,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "수직선에서 자연수 해 1, 2, 3을 각각 점과 숫자로 나타내고, 원점 0도 기준 눈금으로 표시한다.",
+    "solutionImageCaption": "판별식으로 a≤29/8이고 a는 자연수이다. 수직선에는 가능한 a=1, 2, 3과 자연수가 아닌 원점 0을 구분해 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_매산여고_1학기_중간_고1_유사/q15-solution.plan.json"
   },
   {
     "id": 16,

@@ -48,31 +48,43 @@
 
     function typeLabels() {
         if (!taxonomy) {
-            const url = new URL('../archive/data/meta-foundation/compiled/taxonomy_registry.json', document.baseURI);
-            taxonomy = fetch(url).then(response => {
-                if (!response.ok) throw new Error('유형 사전 조회 실패');
-                return response.json();
-            }).then(data => new Map(data.problemTypes.map(row => [row.problemTypeKey, row.canonicalLabelKo])))
-                .catch(() => { taxonomy = null; return null; });
+            if (typeof reportCenterLoadQuestionTypeLabels === 'function') {
+                taxonomy = Promise.resolve(reportCenterLoadQuestionTypeLabels());
+            } else {
+                const url = new URL('../archive/data/meta-foundation/compiled/taxonomy_registry.json', document.baseURI);
+                taxonomy = fetch(url).then(response => {
+                    if (!response.ok) throw new Error('유형 사전 조회 실패');
+                    return response.json();
+                }).then(data => Model.createTypeLabelOf(data));
+            }
+            taxonomy = taxonomy.then(labelOf => {
+                if (typeof labelOf !== 'function') { taxonomy = null; return null; }
+                return labelOf;
+            }).catch(() => { taxonomy = null; return null; });
         }
         return taxonomy;
     }
 
-    function open() {
+    function open(initialFile = '') {
         reportCenterExitSchoolExamPrintMode();
-        reportCenterShowWideModal('출제 결과 상담', '<div id="archive-counsel-center" class="ac-center"></div>');
+        if (reportCenterShowWideModal('출제 결과 상담', '<div id="archive-counsel-center" class="ac-center"></div>') === false) return;
         const host = document.getElementById('archive-counsel-center');
-        if (host) mount(host, state.db, path => api.get(path));
+        if (host) mount(host, state.db, path => api.get(path), (path, body) => api.post(path, body), initialFile);
     }
 
-    function mount(host, db, request) {
+    function openFromArchive() {
+        const file = new URLSearchParams(root.location.search).get('examAnalysis');
+        if (file) open(file);
+    }
+
+    function mount(host, db, request, write, initialFile) {
+        let linkedFile = initialFile;
+        const appendices = new Map();
+        const ratesBySession = new Map();
         const raw = new Map((db.class_exam_assignments || []).map(row => [String(row.id), row]));
         const packs = new Map();
         const pending = new Map();
         const failures = new Set();
-        const memo = new Map();
-        const gradeChoices = new Map();
-        const gradeDates = new Set();
         let groups = [];
         let catalog = [];
         let catalogError = false;
@@ -80,6 +92,7 @@
         let group = null;
         let assignment = null;
         let sessionId = '';
+        let rosterStudentId = '';
         let tab = 'analysis';
         let questionNo = 0;
         let selectedBank = null;
@@ -90,8 +103,14 @@
         let discoveringGrade = false;
         let gradeError = false;
         let gradeRequest = 0;
+        let gradeAnalysis = null;
         let paperRequest = 0;
         let starting = true;
+        let publicationOpen = null;
+        let historyOpen = false;
+        let publicationLoading = false;
+        let publicationRequest = 0;
+        let disposed = false;
         const filters = { grade: '', school: '', year: '', kind: '' };
 
         host.innerHTML = '<section class="ac-finder find-panel" aria-label="상담할 시험 찾기">' +
@@ -116,6 +135,132 @@
         const valueOf = type => find('[data-ac-select="' + type + '"]');
         const panel = find('#ac-panel');
         const live = find('.ac-live');
+        const documents = root.ArchiveCounselStore.create((method, path, body) => method === 'GET'
+            ? request(path) : write(path, body), context => {
+                if (disposed || !host.isConnected || tab !== 'student' ||
+                    root.ArchiveCounselStore.keyOf(context) !== root.ArchiveCounselStore.keyOf(selectedContext() || {})) return;
+                if (document.activeElement?.matches('[data-ac-memo]')) {
+                    const field = document.activeElement;
+                    const value = documents.state(context).memo;
+                    if (field.value !== value) field.value = value;
+                    updateSaveControls();
+                }
+                else render();
+            });
+        const beforeUnload = event => {
+            if (!documents.hasUnsaved()) return;
+            event.preventDefault();
+            event.returnValue = '';
+        };
+        root.addEventListener('beforeunload', beforeUnload);
+        const releaseEscape = typeof registerEscapeLayer === 'function'
+            ? registerEscapeLayer(() => reportCenterCloseWideOverlay()) : null;
+        const observer = typeof MutationObserver === 'function' ? new MutationObserver(() => {
+            if (!host.isConnected) dispose();
+        }) : null;
+        if (host.parentNode) observer?.observe(host.parentNode, { childList: true });
+        function dispose() {
+            disposed = true;
+            root.removeEventListener('beforeunload', beforeUnload);
+            releaseEscape?.();
+            observer?.disconnect();
+            host.archiveCounselBeforeClose = null;
+        }
+        host.archiveCounselBeforeClose = () => {
+            if (documents.hasUnsaved() && !root.confirm('저장하지 않은 상담 의견이나 확인 중인 발행 요청이 있습니다. 이 화면을 닫을까요?')) return false;
+            dispose();
+            return true;
+        };
+
+        function selectedContext() {
+            const session = selectedPack()?.submitted.find(row => row.id === sessionId);
+            return session && { session_id: session.id, assignment_id: assignment.id, student_id: session.studentId };
+        }
+        function resetPublication() {
+            publicationRequest++;
+            publicationOpen = null;
+            publicationLoading = false;
+            historyOpen = false;
+        }
+        function documentState() {
+            const context = selectedContext();
+            return context ? documents.state(context) : null;
+        }
+        function selectedAppendix() {
+            const rows = appendices.get(sessionId);
+            // Current previews follow the same labels as the other tables even
+            // when taxonomy arrives after the checkbox was selected. Issued
+            // snapshots take their separate, unchanged saved.appendix path.
+            return rows && selectedBank?.length
+                ? Model.appendixRows(Model.sourceQuestions(selectedBank, labels, group.file), appendixRateState().rates)
+                : rows;
+        }
+        function appendixRateState(key = sessionId) {
+            return ratesBySession.get(key) || { status: 'idle' };
+        }
+        function appendixReady() {
+            return !selectedAppendix() || appendixRateState().status === 'ready';
+        }
+        function confirmAppendixReady() {
+            if (appendixReady()) return true;
+            live.textContent = appendixRateState().status === 'error'
+                ? '정답률을 불러오지 못했습니다. 다시 불러온 뒤 부록을 인쇄하거나 발행해 주세요.'
+                : '정답률을 불러온 뒤 부록을 인쇄하거나 발행할 수 있습니다.';
+            return false;
+        }
+        function appendixPreview() {
+            if (!selectedAppendix()) return '';
+            return appendixReady() ? View.analysisAppendix(group, selectedAppendix())
+                : '<p class="ac-state" role="status">정답률을 불러오면 시험지 분석표를 표시합니다.</p>';
+        }
+
+        function saveControls() {
+            const row = documentState();
+            if (!row) return '';
+            const locked = documents.busy(row) || results()?.session.archived;
+            const ready = appendixReady();
+            const controls = View.counselToolbar({ status: row.status, historyOpen, canPrint: ready,
+                canSave: row.loaded && !locked && (documents.dirty(row) || !row.version),
+                canPublish: row.loaded && !locked && ready, message: row.message,
+                subtext: row.pendingPublication ? '같은 요청으로 발행 결과를 다시 확인합니다.' :
+                    row.updatedAt ? '마지막 저장 ' + new Date(row.updatedAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '이 학생의 이번 응시에 저장합니다.' });
+            const conflict = row.remote ? '<section class="ac-state" role="status"><b>현재 저장된 의견</b><p class="ac-preserve">' +
+                esc(row.remote.memo || '작성된 의견 없음') + '</p><div class="ac-actions">' +
+                action('내 의견으로 저장', 'keep-local') + action('저장된 의견 사용', 'use-saved') + '</div></section>' : '';
+            const retry = !row.loaded && row.status === 'error' ? action('저장된 상담 다시 불러오기', 'reload-draft') : '';
+            return controls + conflict + retry;
+        }
+        function updateSaveControls() {
+            const target = find('[data-ac-counsel-tools]');
+            if (target) target.innerHTML = saveControls();
+        }
+        function loadDraft() {
+            const context = selectedContext();
+            if (context) void documents.load(context).catch(() => {});
+        }
+
+        async function loadAppendixRates(context, retry = false) {
+            if (!context || group.file.startsWith('MIXED:')) return;
+            const key = context.session_id;
+            const current = appendixRateState(key);
+            if (current.status === 'loading' || !retry && current.status !== 'idle') return;
+            ratesBySession.set(key, { status: 'loading' });
+            render();
+            try {
+                const reply = await request('counsel-reports/academy-rates?' + new URLSearchParams(context));
+                if (!reply?.success || !Array.isArray(reply.rates) || !reply.rates.every(row =>
+                    Number.isInteger(row?.ordinal) && row.ordinal > 0 && Number.isInteger(row.correct_rate) &&
+                    row.correct_rate >= 0 && row.correct_rate <= 100)) throw new Error('정답률 조회 실패');
+                const rates = new Map(reply.rates.map(row => [row.ordinal, row.correct_rate]));
+                // An empty successful response means no recorded marks; a failed request does not.
+                ratesBySession.set(key, { status: 'ready', rates });
+                if (appendices.has(key)) appendices.set(key, Model.appendixRows(appendices.get(key), rates));
+            } catch {
+                ratesBySession.set(key, { status: 'error' });
+            } finally {
+                if (!disposed && tab === 'student' && sessionId === key) render();
+            }
+        }
 
         function updateGroups() {
             groups = Model.examGroups([...raw.values()], db.classes, catalog);
@@ -199,11 +344,8 @@
             return work;
         }
 
-        async function discover(date = '') {
-            const query = date
-                ? 'class-exam-assignments?' + new URLSearchParams({ history: '1', from: date, to: date })
-                : 'class-exam-assignments/recent-summary?limit=1000';
-            const reply = await request(query);
+        async function discover() {
+            const reply = await request('class-exam-assignments/recent-summary?limit=1000');
             if (reply?.success !== true || !Array.isArray(reply.assignments)) return false;
             for (const row of reply.assignments) {
                 const id = String(row.id);
@@ -219,7 +361,6 @@
             selectedBank = null;
             previousBank = null;
             bankStatus = '';
-            gradeChoices.clear();
             tab = group?.file.startsWith('MIXED:') ? 'student' : 'analysis';
             chooseAssignment(group?.assignments[0]?.id);
             if (!group) return;
@@ -245,13 +386,15 @@
         }
 
         function chooseAssignment(id) {
+            resetPublication();
             gradeRequest++;
             discoveringGrade = false;
             gradeError = false;
+            gradeAnalysis = null;
             assignment = group?.assignments.find(row => row.id === id) || null;
             sessionId = '';
+            rosterStudentId = '';
             questionNo = 0;
-            gradeChoices.clear();
             if (assignment && (tab === 'student' || tab === 'class')) void loadPack(assignment);
             updateAssignmentOptions();
             render();
@@ -273,26 +416,22 @@
         }
 
         async function loadGrade(refresh = false) {
-            if (!assignment) return;
+            if (!assignment || (!refresh && (gradeAnalysis || discoveringGrade))) return;
             const requestId = ++gradeRequest;
-            const date = assignment.date;
             discoveringGrade = true;
             gradeError = false;
+            if (assignment.file.startsWith('MIXED:')) void loadPack(assignment);
             render();
             try {
-                const needsDiscovery = date && assignment.file.startsWith('original/') && (refresh || !gradeDates.has(date));
-                const authorized = needsDiscovery ? await discover(date) : true;
+                const result = await request('counsel-reports/grade-analysis?' + new URLSearchParams({ assignment_id: assignment.id }));
                 if (!host.isConnected || gradeRequest !== requestId) return;
-                gradeError = !authorized;
-                if (needsDiscovery && authorized) gradeDates.add(date);
-                const selected = Model.gradeAssignments(group, assignment, gradeChoices).filter(row => row.picked);
-                // Avoid a burst of teacher requests on large grades.
-                for (let i = 0; i < selected.length; i += 4) {
-                    if (!host.isConnected || gradeRequest !== requestId) break;
-                    await Promise.all(selected.slice(i, i + 4).map(row => loadPack(row.picked, refresh)));
-                }
+                if (result?.success !== true || !Array.isArray(result.report?.questions)) throw new Error('학년 집계 조회 실패');
+                gradeAnalysis = result;
             } catch {
-                if (gradeRequest === requestId) gradeError = true;
+                if (gradeRequest === requestId) {
+                    gradeError = true;
+                    gradeAnalysis = null;
+                }
             } finally {
                 if (host.isConnected && gradeRequest === requestId) {
                     discoveringGrade = false;
@@ -305,19 +444,23 @@
             const pack = selectedPack();
             const session = pack?.submitted.find(row => row.id === sessionId);
             if (!session) return null;
-            return Model.analyzeStudent(pack, session, selectedBank, labels ? key => labels.get(key) : null);
+            return Model.analyzeStudent(pack, session, selectedBank, labels);
         }
 
-        function studentList(pack) {
+        function studentList(pack, showRoster = false) {
+            const roster = showRoster ? Model.studentRoster(assignment, db, pack) : null;
+            const attempts = roster ? roster.flatMap(row => row.sessions.length ? row.sessions : [row]) : pack.submitted;
             const duplicates = new Map();
             for (const row of pack.submitted) duplicates.set(row.studentId, (duplicates.get(row.studentId) || 0) + 1);
-            return '<aside class="ac-students"><h3>학생 <small>' + pack.submitted.length + '건 제출</small></h3>' +
-                (pack.submitted.map(row => '<button type="button" data-ac-action="student" data-value="' + esc(row.id) +
+            return '<aside class="ac-students"><h3>학생 <small>' + (roster ? roster.length + '명 · ' : '') + pack.submitted.length + '건 제출</small></h3>' +
+                (attempts.map(row => !row.id ? '<button type="button" data-ac-action="roster-student" data-value="' + esc(row.studentId) +
+                    '" aria-pressed="' + (row.studentId === rosterStudentId) + '"><b>' + esc(row.name) + '</b><span>이번 회차 기록 없음</span></button>' :
+                    '<button type="button" data-ac-action="student" data-value="' + esc(row.id) +
                     '" aria-pressed="' + (row.id === sessionId) + '"><b>' + esc(row.name) +
                     '</b><span>' + (row.archived ? '열람용' : '결과 보기') +
                     (duplicates.get(row.studentId) > 1 ? ' · ' + esc((row.stamp || row.date).replace('T', ' ').slice(0, 16)) : '') + '</span></button>').join('') ||
-                    '<p class="ac-muted">아직 확인된 제출이 없습니다.</p>') +
-                (pack.pending.length ? '<details><summary>결과 기록 없는 학생 ' + pack.pending.length + '명</summary><p>' +
+                    '<p class="ac-muted">' + (roster ? '표시할 학생이 없습니다.' : '아직 확인된 제출이 없습니다.') + '</p>') +
+                (!roster && pack.pending.length ? '<details><summary>결과 기록 없는 학생 ' + pack.pending.length + '명</summary><p>' +
                     esc(pack.pending.map(row => row.name).join(' · ')) + '</p></details>' : '') + '</aside>';
         }
 
@@ -333,7 +476,7 @@
                 return;
             }
             const rawQuestion = question.sourceMatched ? selectedBank?.[question.no - 1] : null;
-            const type = labels?.get(question.problemTypeKey) || question.type;
+            const type = question.type;
             const mark = entry.marks[question.no - 1];
             const content = rawQuestion?.content || rawQuestion?.question || '';
             const image = rawQuestion ? reportCenterResolveArchiveImageUrl({ url: sourceUrl(assignment.file) },
@@ -356,44 +499,51 @@
 
         function studentView(pack) {
             const entry = results();
-            return '<div class="ac-student-view">' + studentList(pack) + '<div class="ac-result">' +
-                (entry ? '<div class="ac-actions">' + action('상담 문구 복사', 'copy') + action('학생 상담지 인쇄', 'print', '', true) +
-                    '</div><section class="ac-question-detail" aria-live="polite" tabindex="-1"></section>' +
-                    View.attemptPage(group, entry, memo.get(sessionId), true) +
-                    '<label class="ac-memo">선생님 의견 <small>입력한 내용은 이 화면에서만 유지됩니다.</small><textarea data-ac-memo maxlength="180" rows="2">' +
-                    esc(memo.get(sessionId) || '') + '</textarea></label>' +
-                    View.examPage(group, entry, selectedBank, previousBank, true)
-                    : '<p class="ac-empty">학생을 선택하면 상담지가 표시됩니다.</p>') + '</div></div>';
-        }
-
-        function gradeData() {
-            const rows = Model.gradeAssignments(group, assignment, gradeChoices);
-            const selected = rows.filter(row => row.picked);
-            const ready = selected.map(row => packs.get(row.picked.id)).filter(Boolean);
-            return { rows, ready, partial: gradeError || discoveringGrade || ready.length !== selected.length || selected.length !== rows.length };
+            if (entry && publicationOpen) {
+                const saved = publicationOpen.snapshot;
+                return '<div class="ac-student-view">' + studentList(pack, true) + '<div class="ac-result">' +
+                    View.publicationToolbar({ createdAt: publicationOpen.created_at, canRestore: !entry.session.archived }) +
+                    View.attemptPage(saved.group, saved.entry, saved.memo, false) +
+                    View.examPage(saved.group, saved.entry, null, null, false, saved.profiles) +
+                    View.analysisAppendix(saved.group, saved.appendix) + '</div></div>';
+            }
+            const row = documentState();
+            const rateStatus = appendixRateState().status;
+            return '<div class="ac-student-view">' + studentList(pack, true) + '<div class="ac-result">' +
+                (entry ? '<div data-ac-counsel-tools>' + saveControls() + '</div>' +
+                    (!group.file.startsWith('MIXED:') ? '<div class="ac-actions ac-output-options">' +
+                        action('시험지 분석표 보기', 'tab', 'analysis') +
+                        '<label><input type="checkbox" data-ac-appendix' + (selectedAppendix() ? ' checked' : '') +
+                        (!selectedBank?.length || rateStatus === 'loading' || row.pendingPublication ? ' disabled' : '') +
+                        '> 시험지 분석표 첨부</label>' +
+                        (rateStatus === 'loading' ? '<small role="status">정답률 불러오는 중</small>' :
+                            rateStatus === 'error' ? '<small>정답률을 불러오지 못했습니다.</small>' +
+                                action('정답률 다시 불러오기', 'reload-rates') : '') + '</div>' : '') +
+                    (historyOpen ? View.publicationList(row.published.map(item => ({ ...item, createdAt: item.created_at }))) : '') +
+                    (publicationLoading ? '<p class="ac-state" role="status">보관한 발행본을 불러오는 중입니다.</p>' : '') +
+                    '<section class="ac-question-detail" aria-live="polite" tabindex="-1"></section>' +
+                    View.attemptPage(group, entry, row.memo, true) +
+                    '<label class="ac-memo">선생님 의견 <small>상담 저장을 누르면 이번 응시에 보관됩니다.</small><textarea data-ac-memo maxlength="180" rows="2"' +
+                    (entry.session.archived ? ' readonly' : '') + '>' + esc(row.memo) + '</textarea></label>' +
+                    View.examPage(group, entry, selectedBank, previousBank, true) +
+                    '<div data-ac-appendix-preview>' + appendixPreview() + '</div>'
+                    : '<p class="ac-empty">' + (rosterStudentId ? '이 학생의 선택한 회차에 저장된 결과가 없습니다.' :
+                        '학생을 선택하면 상담지가 표시됩니다.') + '</p>') + '</div></div>';
         }
 
         function groupView() {
-            const individual = tab === 'class';
-            const grade = individual ? null : gradeData();
-            const included = individual ? [selectedPack()].filter(Boolean) : grade.ready;
-            const report = Model.aggregate(included);
-            const caption = individual ? assignment.className + ' · ' + assignment.date
-                : (group.grade || '같은 기출') + ' · ' + assignment.date + ' · 열람 가능한 ' + included.length + '개 반';
-            let options = '';
-            if (grade) {
-                options = '<div class="ac-grade-classes">' + grade.rows.map(row =>
-                    '<label>' + esc(row.className) + '<select data-ac-peer="' + esc(row.classId) + '"' + (row.options.length === 1 ? ' disabled' : '') +
-                    '><option value="">회차 선택</option>' + row.options.map(option => '<option value="' + esc(option.id) + '"' +
-                        (option.id === row.picked?.id ? ' selected' : '') + '>' +
-                        esc(option.title + (option.stamp ? ' · ' + option.stamp.replace('T', ' ').slice(0, 16) : '')) +
-                        '</option>').join('') + '</select></label>').join('') + '</div>';
+            if (tab === 'grade' && (discoveringGrade || !gradeAnalysis)) {
+                return '<p class="ac-empty">' + (discoveringGrade ? 'APMS 전체 학년 결과를 불러오는 중입니다.' :
+                    'APMS 전체 학년 결과를 확인할 수 없습니다.') + '</p>';
             }
-            return options + (grade && !assignment.file.startsWith('original/') ? '<p class="ac-state">편집한 시험지는 출제 회차가 확인된 반의 결과를 집계합니다.</p>' : '') +
-                (included.length ? '<div class="ac-actions">' + action(tabs[tab] + ' 분석 인쇄', 'print', '', true) +
-                '</div>' + View.groupPaper(group, tabs[tab], caption, report, included, selectedBank, grade?.partial) : '<p class="ac-empty">' +
-                (discoveringGrade || pending.size ? '선택한 반의 결과를 불러오는 중입니다.' : '확인된 반 결과가 없습니다.') + '</p>') +
-                (individual && included.length ? studentList(included[0]) : '');
+            const pack = selectedPack();
+            const grade = tab === 'grade' ? gradeAnalysis : null;
+            const report = grade?.report || Model.aggregate([pack]);
+            const caption = grade ? 'APMS 전체 ' + grade.grade + ' · 결과가 있는 ' + grade.classCount + '개 반'
+                : assignment.className + ' · ' + assignment.date;
+            return '<div class="ac-actions">' + action(tabs[tab] + ' 분석 인쇄', 'print', '', true) + '</div>' +
+                View.groupPaper(group, tabs[tab], caption, report, pack, selectedBank, labels) +
+                (!grade && pack ? studentList(pack) : '');
         }
 
         function render() {
@@ -419,14 +569,14 @@
                 panel.innerHTML = selectedBank
                     ? '<div class="ac-actions"><a target="_blank" rel="noopener" href="' + esc(sourceUrl(group.file, 'exam')) +
                         '">시험지 열기</a>' + action('분석표 인쇄', 'print', '', true) + '</div>' +
-                        View.sourcePaper(group, selectedBank, previousBank, labels ? key => labels.get(key) : null)
+                        View.sourcePaper(group, selectedBank, previousBank, labels)
                     : '<div class="ac-empty" role="status">' + esc(bankStatus || '시험지 분석을 불러오는 중입니다.') +
                         (bankStatus.includes('못했습니다') ? ' ' + action('재시도', 'reload-exam') : '') + '</div>';
                 return;
             }
             const pack = selectedPack();
-            const loading = pending.has(assignment.id) || tab === 'grade' && discoveringGrade;
-            const failed = failures.has(assignment.id) || tab === 'grade' && (gradeError || gradeData().rows.some(row => failures.has(row.picked?.id)));
+            const loading = tab === 'grade' ? discoveringGrade : pending.has(assignment.id);
+            const failed = tab === 'grade' ? gradeError : failures.has(assignment.id);
             live.innerHTML = (loading ? '결과를 불러오는 중입니다. ' : '') + esc(bankStatus) +
                 (failed ? ' 일부 결과를 불러오지 못했습니다. ' : '') +
                 (loading ? '' : action(failed ? '다시 불러오기' : '결과 새로고침', 'retry'));
@@ -434,30 +584,44 @@
                 panel.innerHTML = '<p class="ac-empty">' + (loading ? '출제 결과를 불러오는 중입니다.' : '출제 결과를 확인할 수 없습니다.') + '</p>';
                 return;
             }
-            const editing = document.activeElement?.matches('[data-ac-memo]');
-            const excerpt = editing ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
+            const active = document.activeElement;
+            const editing = active?.matches('[data-ac-memo]');
+            const excerpt = editing ? [active.selectionStart, active.selectionEnd] : null;
+            const focus = host.contains(active) && active?.dataset.acAction
+                ? { action: active.dataset.acAction, value: active.dataset.value || '' } : null;
             panel.innerHTML = tab === 'student' ? studentView(pack) : groupView();
             const memoField = excerpt && find('[data-ac-memo]');
             if (memoField) {
                 memoField.focus({ preventScroll: true });
                 memoField.setSelectionRange(...excerpt);
+            } else if (focus) {
+                [...host.querySelectorAll('[data-ac-action]')].find(button =>
+                    button.dataset.acAction === focus.action && (button.dataset.value || '') === focus.value)?.focus({ preventScroll: true });
             }
-            if (tab === 'student') renderQuestion(results());
+            if (tab === 'student' && !publicationOpen) renderQuestion(results());
         }
 
         function print() {
             const entry = tab === 'student' ? results() : null;
-            if (tab === 'student' && !entry) return;
+            if (tab === 'student' && (!entry || !publicationOpen && !confirmAppendixReady())) return;
+            const focused = document.activeElement;
             const page = document.createElement('div');
             page.id = 'ac-print-root';
             page.className = 'ac-center';
-            page.innerHTML = entry ? View.attemptPage(group, entry, memo.get(sessionId), false) +
-                View.examPage(group, entry, selectedBank, previousBank, false) : panel.querySelector('.ac-group-paper, .ac-source-paper')?.outerHTML || '';
+            const saved = publicationOpen?.snapshot;
+            page.innerHTML = saved && entry ? View.attemptPage(saved.group, saved.entry, saved.memo, false) +
+                View.examPage(saved.group, saved.entry, null, null, false, saved.profiles) :
+                entry ? View.attemptPage(group, entry, documentState().memo, false) +
+                    View.examPage(group, entry, selectedBank, previousBank, false) : panel.querySelector('.ac-group-paper, .ac-source-paper')?.outerHTML || '';
+            if (entry) page.insertAdjacentHTML('beforeend', saved
+                ? View.analysisAppendix(saved.group, saved.appendix)
+                : View.analysisAppendix(group, selectedAppendix()));
             if (!page.innerHTML) return;
             page.querySelectorAll('details').forEach(detail => { detail.open = true; });
             function clear() {
                 page.remove();
                 document.body.classList.remove('ac-printing');
+                if (focused?.isConnected) focused.focus({ preventScroll: true });
             }
             document.getElementById(page.id)?.remove();
             document.body.append(page);
@@ -471,10 +635,23 @@
                 limit = pageSize;
                 updateExamOptions();
             }
-            if (event.target.matches('[data-ac-memo]') && sessionId) memo.set(sessionId, event.target.value);
+            const context = selectedContext();
+            if (event.target.matches('[data-ac-memo]') && context) documents.edit(context, event.target.value);
         });
         host.addEventListener('change', event => {
             const select = event.target;
+            if (select.matches('[data-ac-appendix]')) {
+                if (select.checked && selectedBank?.length) {
+                    const rows = Model.sourceQuestions(selectedBank, labels, group.file);
+                    appendices.set(sessionId, Model.appendixRows(rows, appendixRateState().rates));
+                } else {
+                    appendices.delete(sessionId);
+                }
+                find('[data-ac-appendix-preview]').innerHTML = appendixPreview();
+                updateSaveControls();
+                if (selectedAppendix() && appendixRateState().status === 'idle') void loadAppendixRates(selectedContext());
+                return;
+            }
             const key = select.dataset.acSelect;
             if (Object.hasOwn(filters, key)) {
                 filters[key] = select.value;
@@ -484,13 +661,6 @@
             if (select.dataset.acSelect === 'assignment') {
                 chooseAssignment(select.value);
                 if (tab === 'grade') void loadGrade();
-            }
-            if (select.dataset.acPeer && assignment) {
-                if (select.value) gradeChoices.set(select.dataset.acPeer, select.value);
-                else gradeChoices.delete(select.dataset.acPeer);
-                const chosen = group.assignments.find(row => row.id === select.value);
-                if (chosen) void loadPack(chosen);
-                render();
             }
         });
         host.addEventListener('keydown', event => {
@@ -534,18 +704,33 @@
                 updateExamOptions();
             }
             if (acAction === 'exam') {
+                linkedFile = '';
                 if (value !== group?.file) chooseExam(value);
                 else if (tab !== 'analysis') showTab('analysis');
                 updateExamOptions();
                 find('.ac-tabs button[aria-selected="true"]')?.focus();
             }
-            if (acAction === 'tab') showTab(value);
+            if (acAction === 'tab') {
+                showTab(value);
+                find('#ac-tab-' + value)?.focus({ preventScroll: true });
+            }
             if (acAction === 'student') {
+                resetPublication();
                 sessionId = value;
+                rosterStudentId = '';
                 questionNo = 0;
                 tab = 'student';
                 render();
+                loadDraft();
+                void loadAppendixRates(selectedContext());
                 [...host.querySelectorAll('[data-ac-action="student"]')].find(row => row.dataset.value === value)?.focus({ preventScroll: true });
+            }
+            if (acAction === 'roster-student') {
+                resetPublication();
+                sessionId = '';
+                rosterStudentId = value;
+                questionNo = 0;
+                render();
             }
             if (acAction === 'retry') {
                 if (tab === 'grade') void loadGrade(true);
@@ -554,13 +739,69 @@
             if (acAction === 'copy') {
                 const entry = results();
                 if (entry) {
-                    const message = [entry.summary, memo.get(sessionId)].filter(Boolean).join('\n');
+                    const saved = publicationOpen?.snapshot;
+                    const message = saved ? Model.parentMessage(saved.group, saved.entry, saved.memo) :
+                        Model.parentMessage(group, entry, documentState().memo);
                     if (navigator.clipboard?.writeText) navigator.clipboard.writeText(message).then(
                         () => { live.textContent = '상담 문구를 복사했습니다.'; },
                         () => { live.textContent = '복사하지 못했습니다. 결과표의 상담 문구를 직접 선택해 주세요.'; }
                     );
                     else live.textContent = '결과표의 상담 문구를 직접 선택해 복사해 주세요.';
                 }
+            }
+            const context = selectedContext();
+            if (acAction === 'reload-rates') void loadAppendixRates(context, true);
+            if (acAction === 'save' && context) void documents.save(context).catch(() => {});
+            if (acAction === 'publish' && context) {
+                if (!confirmAppendixReady()) return;
+                const entry = results();
+                if (entry && !entry.session.archived) {
+                    const snapshot = Model.publicationSnapshot(group, entry, selectedBank, previousBank,
+                        documentState().memo, selectedAppendix());
+                    void documents.publish(context, snapshot).catch(() => {});
+                }
+            }
+            if (acAction === 'reload-draft' && context) void documents.load(context, true).catch(() => {});
+            if (acAction === 'keep-local' && context && documents.resolveConflict(context, false)) {
+                void documents.save(context).catch(() => {});
+            }
+            if (acAction === 'use-saved' && context) documents.resolveConflict(context, true);
+            if (acAction === 'history' && context) {
+                historyOpen = !historyOpen;
+                render();
+            }
+            if (acAction === 'open-publication' && context) {
+                const requestId = ++publicationRequest;
+                publicationLoading = true;
+                render();
+                void documents.publication(context, value).then(saved => {
+                    if (disposed || requestId !== publicationRequest ||
+                        documents.keyOf(context) !== documents.keyOf(selectedContext() || {})) return;
+                    publicationOpen = saved;
+                    publicationLoading = false;
+                    render();
+                    find('[data-ac-action="current"]')?.focus({ preventScroll: true });
+                }).catch(() => {
+                    if (disposed || requestId !== publicationRequest) return;
+                    publicationLoading = false;
+                    render();
+                    live.textContent = '발행본을 불러오지 못했습니다. 이전 발행본에서 다시 선택해 주세요.';
+                });
+            }
+            if (acAction === 'current') {
+                publicationOpen = null;
+                render();
+                find('[data-ac-action="history"]')?.focus({ preventScroll: true });
+            }
+            if (acAction === 'restore' && context && publicationOpen && !results()?.session.archived) {
+                const row = documentState();
+                if (documents.dirty(row) && row.memo !== publicationOpen.snapshot.memo &&
+                    !root.confirm('작성 중인 의견을 이 발행본의 의견으로 바꿀까요?')) return;
+                documents.edit(context, publicationOpen.snapshot.memo);
+                publicationOpen = null;
+                historyOpen = false;
+                render();
+                find('[data-ac-memo]')?.focus({ preventScroll: true });
             }
             if (acAction === 'print') print();
         });
@@ -576,7 +817,18 @@
                 if (host.isConnected) {
                     const prior = group?.previousFile;
                     updateGroups();
-                    if (group?.previousFile && prior !== group.previousFile && tab === 'analysis') chooseExam(group.file);
+                    if (linkedFile && !catalogError) {
+                        if (groups.some(row => row.file === linkedFile && row.file.startsWith('original/'))) {
+                            chooseExam(linkedFile);
+                            updateExamOptions();
+                            find('#ac-tab-analysis')?.focus();
+                        } else {
+                            toast('연결된 시험지를 등록 목록에서 찾지 못했습니다.', 'warn');
+                        }
+                        linkedFile = '';
+                    } else if (group?.previousFile && prior !== group.previousFile && tab === 'analysis') {
+                        chooseExam(group.file);
+                    }
                     render();
                 }
             }
@@ -588,5 +840,5 @@
         discover().then(ok => { refreshError = !ok; }).catch(() => { refreshError = true; }).finally(render);
     }
 
-    root.ArchiveCounselCenter = { open };
+    root.ArchiveCounselCenter = { open, openFromArchive };
 })(globalThis);

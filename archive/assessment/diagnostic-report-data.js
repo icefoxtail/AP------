@@ -8,7 +8,7 @@
   // 진단평가 결과표의 자료 층. 문항 목록(번호·단원·유형·난이도 …)과 응답(O/X)을 받아 집계만 한다.
   //
   //  * 순수 함수다. 화면·저장소·네트워크·전역 상태를 읽지 않는다(이름표 조회만 선택적으로 받는다).
-  //  * 표시 문구, 판정("안정"/"보완"), 권장 학습 문장은 만들지 않는다. 숫자와 목록만 낸다.
+  //  * 판정("안정"/"보완")이나 권장 학습 문장은 만들지 않는다. 유형 이름은 등록 이름표와 기록된 분류 메타만 쓴다.
   //  * 값이 없는 메타는 추정하지 않는다. 단원·유형·난이도가 없으면 그 문항은 "없음" 묶음으로 따로 센다.
   //    옛 하/중/상(`level`)은 1~5로 환산하지 않는다(docs/agents/metadata.md "난이도는 정수 1~5만").
   //  * 모든 묶음의 합계는 총 문항 수와 같아야 한다(`consistency`가 스스로 확인한다).
@@ -65,6 +65,154 @@
   }
 
   const keyList = (value) => (Array.isArray(value) ? value : value == null || value === "" ? [] : [value]).map(text).filter(Boolean);
+  const UNKNOWN_TYPE = "유형 미분류";
+  const TYPE_CONTAINERS = ["metadata", "meta", "archiveMetadata", "canonicalMeta", "authoringMeta", "facets"];
+  const FORMAT_LABELS = new Set(["객관식", "서술형", "주관식", "단답형", "논술형", "선다형", "choice", "essay", "objective", "multiple_choice", "short_answer"]);
+  const GENERIC_TAGS = new Set(["수학", "문제", "문항", "유형", "기본", "기본형", "심화", "응용", "활용", "계산"]);
+  const MISSING_TYPE_LABELS = new Set(["미분류", "미등록", "미확인", "없음", "unknown", "none", "null", "undefined", "n/a", "-", "—",
+    "유형미분류", "유형미등록", "유형미확인", "유형없음", "유형정보없음", "유형확인필요", "분류정보없음", "단원미분류", "단원정보없음", "정보없음", "알수없음"]);
+  const compactLabel = (value) => text(value).replace(/\s+/g, "");
+  const rawKeyInLabel = /(?:^|\b)(?:PT_|TPL_|CC_|COND_|EXT[-_]|qid_)[A-Za-z0-9_-]+/;
+
+  function readableType(value) {
+    if (typeof value !== "string") return "";
+    const label = value.trim().replace(/\s+/g, " ");
+    return !label || rawKeyInLabel.test(label) || /[<>]/.test(label) || FORMAT_LABELS.has(label.toLowerCase()) || MISSING_TYPE_LABELS.has(compactLabel(label).toLowerCase()) ? "" : label;
+  }
+
+  // 원본 JS, 카탈로그, 편집/교재 문항, 정규화된 진단 입력의 메타를 같은 순서로 읽는다.
+  // 내용·정답·해설을 순회하지 않으며 metadata_json 문자열의 해석은 입력 어댑터가 맡는다.
+  function typeSources(question) {
+    if (!question || typeof question !== "object") return [];
+    const sources = [question];
+    const seen = new Set(sources);
+    for (let i = 0; i < sources.length; i += 1) {
+      for (const name of TYPE_CONTAINERS) {
+        const next = sources[i][name];
+        if (next && typeof next === "object" && !Array.isArray(next) && !seen.has(next)) {
+          seen.add(next);
+          sources.push(next);
+        }
+      }
+    }
+    return sources;
+  }
+
+  function typeField(sources, names) {
+    for (const source of sources) {
+      for (const name of names) {
+        const raw = source[name];
+        if (typeof raw === "string" && raw.trim()) return raw.trim();
+      }
+    }
+    return "";
+  }
+
+  function extensionTypeAllowed(sources) {
+    const files = [];
+    for (const source of sources) {
+      for (const name of ["sourceFile", "_sourceFile", "sourceArchiveFile", "source_file", "source_archive_file", "file"]) {
+        if (typeof source[name] !== "string" || !source[name].trim()) continue;
+        let file = source[name].trim().replace(/\\/g, "/");
+        if (/^https?:\/\//i.test(file)) {
+          try { file = decodeURIComponent(new URL(file).pathname); } catch (_) { continue; }
+        }
+        files.push(file.replace(/^\/+/, ""));
+      }
+    }
+    const kind = typeField(sources, ["sourceKind", "source_kind"]);
+    if (kind === "original" || files.some((file) => /(?:^|\/)original\//.test(file))) return false;
+    return files.some((file) => /(?:^|\/)(?:archive\/)?(?:exams\/)?(?:similar|generated)\//.test(file)) ||
+      kind === "generated" || Boolean(typeField(sources, ["generatedUid"])) ||
+      /^ALITE-/.test(typeField(sources, ["uid", "questionUid"]));
+  }
+
+  function templateLabelWithContext(label, parentLabel) {
+    if (!parentLabel || label === parentLabel) return label;
+    const short = compactLabel(label);
+    const generic = /^(?:기본(?:형|유형|계산)?|성질(?:판별|판정|확인|활용)?|조건(?:해석|활용|복원)|값(?:계산|구하기)|단순계산|직접계산|일반항|중항|합|치환|조건식|식의값)$/.test(short);
+    if (!generic && (short.length > 5 || compactLabel(parentLabel).includes(short))) return label;
+    return `${parentLabel} · ${label}`;
+  }
+
+  function detailedTagLabel(sources, baseLabels) {
+    const broad = new Set([...GENERIC_TAGS, ...baseLabels].map(compactLabel));
+    for (const source of sources) {
+      for (const name of ["unit", "majorUnit", "standardUnit", "unitLabel", "subUnit", "subUnitLabel", "standardCourse", "category"]) {
+        if (typeof source[name] === "string") broad.add(compactLabel(source[name]));
+      }
+    }
+    for (const source of sources) {
+      if (!Array.isArray(source.tags)) continue;
+      const tags = [];
+      for (const value of source.tags) {
+        const tag = readableType(value);
+        // 짧은 분류 명사구만 그대로 사용한다. 숫자/수식/답안/오답 원인/문장으로부터 새 유형을 만들지 않는다.
+        if (tag.length < 2 || tag.length > 24 || !/^[가-힣A-Za-z\s·・-]+$/.test(tag) ||
+          /(?:정답|오답|실수|오류|부주의|미숙|취약|부족|잘못|한다|이다|된다|했다|합니다|따라서|이므로)/.test(tag) ||
+          broad.has(compactLabel(tag)) || tags.some((item) => compactLabel(item) === compactLabel(tag))) continue;
+        if (tags.concat(tag).join(" · ").length > 56) continue;
+        tags.push(tag);
+        if (tags.length === 3) break;
+      }
+      if (tags.length >= 2 && tags.some((tag) => /\s/.test(tag))) return tags.join(" · ");
+    }
+    return "";
+  }
+
+  // 평가표·상담지·시험지 분석표가 함께 쓰는 표시 유형. 학교/문항 번호/특정 PT·TPL에 의존하지 않는다.
+  // 임의 labelOf 함수도 PT 이름 조회에는 사용할 수 있다. TPL은 typeInfo로 등록 부모를 확인한 경우만 쓴다.
+  function getQuestionTypeLabel(question, labelOf) {
+    const sources = typeSources(question);
+    const pt = typeField(sources, ["problemTypeKey", "problem_type_key", "typeKey", "type_key", "pt"]);
+    const tpl = typeField(sources, ["templateKey", "template_key", "tpl"]);
+    const lookup = typeof labelOf === "function" ? labelOf : () => "";
+    const hasTypeInfo = typeof lookup.typeInfo === "function";
+    const infoOf = hasTypeInfo ? lookup.typeInfo : () => null;
+    const tplInfo = tpl ? infoOf(tpl) : null;
+    const parents = [...new Set([tplInfo?.parentProblemTypeKey, ...(tplInfo?.parentProblemTypeKeys || [])].filter(Boolean))];
+    const validParents = parents.filter((key) => infoOf(key)?.kind === "pt");
+    const parentInfo = infoOf(validParents.includes(pt) ? pt : validParents[0]);
+    const conflict = Boolean(tplInfo && parents.length && pt && !parents.includes(pt));
+    const validTemplate = Boolean(tplInfo?.kind === "tpl" && parentInfo && !conflict &&
+      (pt ? validParents.includes(pt) : validParents.length === 1) &&
+      (tplInfo.origin !== "extension" || extensionTypeAllowed(sources)));
+    const ptInfo = pt ? infoOf(pt) : null;
+    const ptAllowed = (!hasTypeInfo || ptInfo?.kind === "pt") && (!/^EXT[-_]/.test(pt) || (ptInfo?.kind === "pt" && extensionTypeAllowed(sources)));
+    const ptLabel = ptAllowed ? readableType(lookup(pt)) : "";
+    const tplLabel = validTemplate ? readableType(tplInfo.label) : "";
+    const methodRecorded = Boolean(typeField(sources, ["primaryMethod", "primary_method", "method"]));
+    const detail = !conflict && (validTemplate || methodRecorded) ? detailedTagLabel(sources, [ptLabel, tplLabel]) : "";
+    if (detail) return detail;
+    if (tplLabel) return templateLabelWithContext(tplLabel, readableType(parentInfo.label));
+    if (ptLabel) return ptLabel;
+    for (const names of [["typeLabel", "type", "problemTypeLabel", "type_label"], ["subUnit", "sub_unit", "subUnitLabel", "category"]]) {
+      for (const source of sources) {
+        for (const name of names) {
+          const label = readableType(source[name]);
+          if (label) return label;
+        }
+      }
+    }
+    return UNKNOWN_TYPE;
+  }
+
+  // APMS처럼 유형 사전만 필요한 화면은 전체 키 해석기를 새로 로드하지 않아도 같은 PT/TPL 계약을 쓴다.
+  function createTypeLabelOf(taxonomy) {
+    const nodes = new Map();
+    for (const row of taxonomy?.problemTypes || []) {
+      const key = text(row.problemTypeKey), label = readableType(row.canonicalLabelKo);
+      if (key && label && !nodes.has(key)) nodes.set(key, Object.freeze({ key, label, kind: "pt", origin: "canonical" }));
+    }
+    for (const row of taxonomy?.templates || []) {
+      const key = text(row.templateKey), label = readableType(row.canonicalLabelKo);
+      if (key && label && !nodes.has(key)) nodes.set(key, Object.freeze({ key, label, kind: "tpl", origin: "canonical", parentProblemTypeKey: text(row.parentProblemTypeKey) }));
+    }
+    const labelOf = (key) => nodes.get(text(key))?.label || "";
+    labelOf.typeInfo = (key) => nodes.get(text(key)) || null;
+    return Object.freeze(labelOf);
+  }
+
   const NORMALIZED = new Set([
     "no", "order_no", "number", "questionUid", "unit", "majorUnit", "standardUnit", "unitLabel", "subUnit", "midUnit",
     "subUnitLabel", "problemTypeKey", "templateKey", "difficulty", "difficultyBucket", "points", "score", "essay",
@@ -270,6 +418,7 @@
       missing: {}, unlabeledKeys: [],
     };
     const questions = normalizeQuestions(options.questions, diagnostics);
+    for (const question of questions) question.typeLabel = getQuestionTypeLabel(question, labelOf);
     const responses = normalizeResponses(options.responses, diagnostics);
     const known = new Set(questions.map((q) => q.no));
     for (const no of responses.keys()) if (!known.has(no)) diagnostics.orphanResponseNos.push(no);
@@ -303,6 +452,7 @@
     for (const group of bySubUnit.groups) group.key = group.subUnit;
     const byProblemType = groupBy(rows, (q) => q.problemTypeKey);
     const byTemplate = groupBy(rows, (q) => q.templateKey);
+    const byQuestionType = groupBy(rows, (q) => q.typeLabel === UNKNOWN_TYPE ? "" : q.typeLabel, (q) => ({ label: q.typeLabel }));
     const unlabeled = new Set();
     applyLabels(byProblemType, labelOf, unlabeled);
     applyLabels(byTemplate, labelOf, unlabeled);
@@ -339,7 +489,7 @@
     const wrongList = rows.filter((r) => r.status === "wrong").map((r) => ({
       no: r.question.no, questionUid: r.question.questionUid, unit: r.question.unit || null, subUnit: r.question.subUnit || null,
       problemTypeKey: r.question.problemTypeKey || null, templateKey: r.question.templateKey || null,
-      difficulty: r.question.difficulty, points: r.question.points, essay: r.question.essay,
+      typeLabel: r.question.typeLabel, difficulty: r.question.difficulty, points: r.question.points, essay: r.question.essay,
     }));
     let cumulativeCorrect = 0;
     let cumulativeAnswered = 0;
@@ -360,12 +510,13 @@
       totals,
       questions: questions.map((q) => ({ ...q })),
       byLevel, band45, noLevel,
-      byUnit, bySubUnit, byProblemType, byTemplate, byCrossConcept, byCondition, byFormat,
+      byUnit, bySubUnit, byProblemType, byTemplate, byQuestionType, byCrossConcept, byCondition, byFormat,
       levelByUnit,
       wrongList, sequence,
       expected: computeExpectedPosition(questions.map((q) => q.difficulty), totals.correct, totals.unchecked),
       weakProblemTypes: rankWeak(byProblemType.groups),
       weakTemplates: rankWeak(byTemplate.groups),
+      weakQuestionTypes: rankWeak(byQuestionType.groups),
       diagnostics,
     };
     report.consistency = checkConsistency(report);
@@ -382,6 +533,7 @@
     if (sum(report.byLevel) + report.noLevel.total !== n) problems.push("단계: 1~5단계 + 단계 정보 없음이 총 문항과 다름");
     if (report.band45.total !== report.byLevel[3].total + report.byLevel[4].total) problems.push("단계: 4~5 묶음이 4단계+5단계와 다름");
     for (const name of ["byUnit", "bySubUnit", "byProblemType", "byTemplate"]) if (sumAll(report[name]) !== n) problems.push(`${name}: 묶음 합 + 없음이 총 문항과 다름`);
+    if (report.byQuestionType && sumAll(report.byQuestionType) !== n) problems.push("byQuestionType: 묶음 합 + 없음이 총 문항과 다름");
     if (report.byFormat.objective.total + report.byFormat.essay.total + report.byFormat.unknown.total !== n) problems.push("byFormat: 합이 총 문항과 다름");
     if (report.wrongList.length !== report.totals.wrong) problems.push("틀린 문항 목록 수가 오답 수와 다름");
     if (report.sequence.length !== n) problems.push("번호순 정오 배열 길이가 총 문항과 다름");
@@ -404,13 +556,29 @@
     const api = resolverApi || (typeof globalThis !== "undefined" ? globalThis.Archive2KeyResolver : null);
     if (!api || typeof api.create !== "function") throw new Error("DIAGNOSTIC_LABELS_KEY_RESOLVER_MISSING");
     const src = sources || {};
-    const resolver = api.create({ taxonomy: src.taxonomy, concepts: src.concepts, conditions: src.conditions, extensions: src.extensions });
-    return (key) => {
+    const resolver = api.create({ taxonomy: src.taxonomy, concepts: src.concepts, conditions: src.conditions, extensions: src.extensions, rpmCrosswalks: src.rpmCrosswalks });
+    return createLabelOfFromResolver(resolver);
+  }
+
+  // KeyResolver.load()가 지연 로드한 등록 이름/부모 관계를 그대로 사용한다. 이 자료 모듈은 fetch하지 않는다.
+  function createLabelOfFromResolver(resolver) {
+    if (!resolver || typeof resolver.labelOf !== "function") throw new Error("DIAGNOSTIC_LABEL_RESOLVER_MISSING");
+    const labelOf = (key) => {
       const k = text(key);
       if (!k) return "";
       const label = text(resolver.labelOf(k));
       return label && label !== k ? label : "";
     };
+    labelOf.typeInfo = (key) => {
+      const node = typeof resolver.lookup === "function" ? resolver.lookup(text(key)) : null;
+      if (!node || !["pt", "tpl"].includes(node.kind) || !readableType(node.label)) return null;
+      return Object.freeze({
+        key: node.key, label: node.label, kind: node.kind, origin: node.origin,
+        parentProblemTypeKey: node.parent?.kind === "pt" ? node.parent.key : node.canonicalPtKey || "",
+        parentProblemTypeKeys: Object.freeze(node.parent?.kind === "pt" || node.canonicalPtKey ? [] : [...new Set(node.anchor ? node.anchor.ptKeys || [] : node.candidateParentPtKeys || [])]),
+      });
+    };
+    return Object.freeze(labelOf);
   }
 
   // ---- 입력 규칙(화면이 쓰는 순수 함수) ----
@@ -479,5 +647,5 @@
     return { phase, total, answered, correct, wrong, unanswered: total - answered, counted: phase === "confirmed" };
   }
 
-  return Object.freeze({ LEVELS, EXPECTED_ASSUMPTIONS, computeExpectedPosition, normalCdf, computeDiagnosticReport, checkConsistency, createLabelOf, toStatus, allCorrectResponses, fillRemainingCorrect, applyWrongNumbers, inputStatus, confirmInput });
+  return Object.freeze({ LEVELS, EXPECTED_ASSUMPTIONS, computeExpectedPosition, normalCdf, computeDiagnosticReport, checkConsistency, createLabelOf, createLabelOfFromResolver, createTypeLabelOf, getQuestionTypeLabel, toStatus, allCorrectResponses, fillRemainingCorrect, applyWrongNumbers, inputStatus, confirmInput });
 });

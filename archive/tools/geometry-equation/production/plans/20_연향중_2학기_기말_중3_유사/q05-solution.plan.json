@@ -382,19 +382,6 @@
         "label": "40",
         "color": "GREEN",
         "factRole": "GIVEN"
-      },
-      {
-        "id": "aQ",
-        "refs": [
-          "C",
-          "Q",
-          "D"
-        ],
-        "value": 20,
-        "label": "20",
-        "color": "WARM",
-        "factRole": "GIVEN",
-        "labelPlacement": "LEADER"
       }
     ],
     "arcs": [
@@ -447,10 +434,36 @@
         ],
         "color": "WARM"
       }
+    ],
+    "callouts": [
+      {
+        "id": "angleQ",
+        "kind": "ANGLE",
+        "vertex": "Q",
+        "rays": [
+          "C",
+          "D"
+        ],
+        "at": "RIGHT",
+        "angles": [
+          {
+            "id": "aQ",
+            "refs": [
+              "C",
+              "Q",
+              "D"
+            ],
+            "value": 20,
+            "label": "20",
+            "color": "WARM",
+            "factRole": "GIVEN"
+          }
+        ]
+      }
     ]
   },
-  "caption": "20_연향중_2학기_기말_중3_유사 5번 해설에서 보조선·도출 각 또는 계산된 길이를 표시한 그림",
-  "accessibilityDescription": "20_연향중_2학기_기말_중3_유사 5번 풀이로 도출한 기하 관계을 보여 주는 공식 엔진 그림",
+  "caption": "원주각 40°와 20°가 보는 호의 길이를 비교한다.",
+  "accessibilityDescription": "한 원에서 원주각 APB는 40°, CQD는 20°이고 호 CD와 호 DE의 길이는 각각 4cm이다. 두 원주각이 보는 호 AB와 호 CD를 나타낸다.",
   "sourceConditions": [
     {
       "id": "q05_solution_f0",
@@ -495,7 +508,7 @@
     {
       "id": "q05_solution_f8",
       "condition": "각 C–Q–D의 20 표식",
-      "mappedTo": "planeMarks.angles[1]"
+      "mappedTo": "planeMarks.callouts[0].angles[0]"
     },
     {
       "id": "q05_solution_f9",

@@ -614,7 +614,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_창포중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_창포중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/16_창포중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "포물선의 양의 x절편 (4,0), y절편 (0,-8), 꼭짓점 (1,-9)을 이어 만든 삼각형이다.",
+    "solutionImageCaption": "해설: A(4,0), B(0,-8), C(1,-9) 좌표로 삼각형 넓이 6을 계산한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_창포중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -665,7 +671,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_창포중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_창포중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/16_창포중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "가로축 t는 점 P의 x좌표이고 세로축 S는 직사각형 PQOR의 넓이다. 0<t<2에서 그래프를 나타낸다.",
+    "solutionImageCaption": "0<t<2에서 넓이 S(t)=−3t²+6t는 t=1일 때 최댓값 3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_창포중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,

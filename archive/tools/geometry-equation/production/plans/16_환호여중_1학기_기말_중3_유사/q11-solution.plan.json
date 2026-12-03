@@ -48,12 +48,20 @@
           "y": "-3",
           "coordinates": true
         }
+      ],
+      "segments": [
+        {
+          "id": "LR",
+          "from": "L",
+          "to": "R",
+          "dashed": true
+        }
       ]
     }
   },
   "figureRole": "solution",
-  "caption": "왼쪽 구간 x<0의 증가 및 x축 대칭을 보여 준다.",
-  "accessibilityDescription": "원점 꼭짓점과 같은 높이의 좌우 점 L, R을 연결해 증가 구간을 확인한다.",
+  "caption": "x<0에서 x가 증가하면 y도 증가한다. L과 R은 y축에 대하여 대칭이고 같은 높이에 있다.",
+  "accessibilityDescription": "포물선의 좌우 대칭점 L(−1,−3), R(1,−3)을 점선으로 잇고, 왼쪽 가지가 원점 방향으로 증가함을 보인다.",
   "sourceQuote": "다음 보기 중에서 이차함수 $y = -3x^2$의 그래프에 대한 설명으로 옳은 것을 모두 고른 것은? [4점] [보 기] ㉠ 꼭짓",
   "sourceConditions": [
     {
@@ -69,5 +77,9 @@
   ],
   "newVisualInformation": [
     "왼쪽 구간 x<0의 증가 및 x축 대칭을 보여 준다."
-  ]
+  ],
+  "pointNames": {
+    "L": "L",
+    "R": "R"
+  }
 }

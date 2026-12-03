@@ -699,7 +699,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "같은 폭으로 아래로 열린 두 포물선 y=-3(x+1)²+8, y=-3(x-3)²+5의 꼭짓점은 (-1,8), (3,5)이다.",
+    "solutionImageCaption": "y=-3(x+1)²+8을 (4,-3)만큼 평행이동하면 y=-3(x-3)²+5가 되고, 꼭짓점 (-1,8)은 (3,5)로 옮겨진다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -848,7 +853,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "폭이 다른 두 위로 열린 포물선 y=2x²-8x+3, y=x²-4x-1이 같은 꼭짓점 V(2,-5)를 지난다.",
+    "solutionImageCaption": "두 포물선 y=2x²-8x+3과 y=x²-4x-1은 이차항 계수는 다르지만 꼭짓점 (2,-5)를 공유한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,

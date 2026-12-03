@@ -1,0 +1,51 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          3,
+          8,
+          10,
+          4,
+          5
+        ]
+      }
+    ],
+    "xTitle": "책(권)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "total": 30,
+    "showValues": true,
+    "highlightClasses": [
+      0,
+      3
+    ]
+  },
+  "caption": "현재 보기 문구에서 도수가 4명 이하인 두 계급을 강조",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "계급별 도수 3,8,10,4,5",
+      "mappedTo": "chart.series[0].frequencies"
+    },
+    {
+      "id": "c2",
+      "condition": "도수가 4명 이하인 계급은 첫째와 넷째",
+      "mappedTo": "chart.highlightClasses"
+    }
+  ],
+  "newVisualInformation": [
+    "현재 JS 기준 ②의 근거; 8권 이상/미만 경계는 해설 문장과 함께 확인"
+  ]
+}

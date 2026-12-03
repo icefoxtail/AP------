@@ -214,28 +214,6 @@
         "side": "RIGHT",
         "factRole": "GIVEN",
         "unit": "cm"
-      },
-      {
-        "id": "dAC",
-        "from": "A",
-        "to": "C",
-        "label": "13",
-        "value": 13,
-        "style": "CURVE",
-        "side": "ABOVE",
-        "factRole": "DERIVED_INTERMEDIATE",
-        "unit": "cm"
-      },
-      {
-        "id": "dCE",
-        "from": "C",
-        "to": "E",
-        "label": "13",
-        "value": 13,
-        "style": "CURVE",
-        "side": "LEFT",
-        "factRole": "DERIVED_INTERMEDIATE",
-        "unit": "cm"
       }
     ],
     "regions": [
@@ -252,17 +230,62 @@
         ],
         "fill": "LIGHT",
         "label": "169/2",
-        "unit": "cm^2",
         "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "ca",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "C"
+        ],
+        "at": "ABOVE",
+        "dimensions": [
+          {
+            "id": "da",
+            "from": "A",
+            "to": "C",
+            "label": "13",
+            "value": 13,
+            "unit": "cm",
+            "side": "ABOVE",
+            "style": "BAR",
+            "offset": "AUTO"
+          }
+        ]
+      },
+      {
+        "id": "ce",
+        "kind": "SEGMENT",
+        "path": [
+          "C",
+          "E"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "de",
+            "from": "C",
+            "to": "E",
+            "label": "13",
+            "value": 13,
+            "unit": "cm",
+            "side": "ABOVE",
+            "style": "BAR",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 680,
-    "height": 520
+    "width": 720,
+    "height": 600
   },
-  "caption": "합동인 5-12-13 삼각형에서 ACE가 직각이등변삼각형임을 나타낸다.",
-  "accessibilityDescription": "합동인 5-12-13 삼각형에서 ACE가 직각이등변삼각형임을 나타낸다. B,C,D가 순서대로 한 직선에 놓이고 ABC와 CDE는 합동이다. AC=CE=13, ∠ACE=90°이므로 넓이는 169/2이다.",
+  "caption": "두 합동 직각삼각형과 그 사이에 생긴 직각이등변삼각형 ACE를 나타낸다.",
+  "accessibilityDescription": "합동인 5-12-13 삼각형 두 개에서 AC=CE=13이고 ∠ACE=90°이다. 따라서 삼각형 ACE의 넓이는 169/2 cm²이다.",
   "sourceQuote": "직선 위에 세 점 $B, C, D$가 이 순서대로 놓여 있다. 직",
   "sourceConditions": [
     {
@@ -281,8 +304,7 @@
       "sourceQuote": ". 따라서 삼각형 $ACE$는 $\\angle ACE = 90^\\c",
       "mappedTo": [
         "rightAngles[2]",
-        "planeMarks.dimensions[2]",
-        "planeMarks.dimensions[3]",
+        "planeMarks.callouts",
         "planeMarks.regions[0]"
       ]
     }
