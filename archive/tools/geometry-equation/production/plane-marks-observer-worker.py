@@ -435,6 +435,22 @@ def expand_callouts(p,elements,inverse,errors,observations):
     marks['dimensions']=dims;marks['equalLengths']=equal;marks['expressionLabels']=labels;marks['angles']=angles
     return points,marks,segments
 
+def audit_arc_open_ends(row,root,elements,peer_point,forward,errors):
+    for end in row.get('openEnds',[]):
+        pid=row[end]; node=elements.get(pid); expected=forward(peer_point(pid))
+        try:
+            good=(node is not None and tag(node)=='circle' and node.get('data-role')=='point' and node.get('data-state')=='OPEN'
+                  and node.get('fill') in ('#fff','#ffffff','white') and node.get('stroke') in ('#111','#000','#000000','black')
+                  and float(node.get('stroke-width') or 0)>=1.8 and float(node.get('r') or 0)>0
+                  and math.dist((float(node.get('cx')),float(node.get('cy'))),expected)<=0.5)
+        except (TypeError,ValueError):good=False
+        if not good:errors.append('ARC_OPEN_END_MARKER_MISMATCH:'+str(pid))
+        for other in root.iter():
+            if other is node or tag(other)!='circle' or other.get('data-role')!='point':continue
+            try:overlaps=math.dist((float(other.get('cx')),float(other.get('cy'))),expected)<=0.5
+            except (TypeError,ValueError):overlaps=False
+            if overlaps:errors.append('ARC_OPEN_END_SHARED_MARKER:'+str(pid))
+
 def audit(p):
     root=ET.fromstring(p['svg']);errors=[];observations=[]
     violation_degrees={}   # score gate: how far past its limit a finding was (output only; no check reads it)
@@ -1444,6 +1460,7 @@ def audit(p):
         if kind=='DEGREE' and row.get('label') is not None:degree_label_check(oid+'-label',str(row['label']))
     arc_color_lengths={}     # (G13c) palette colour -> (arc id, arc length in model units): arcs of one colour are one relation and have one length
     for row in marks.get('arcs',[]):
+        audit_arc_open_ends(row,root,elements,peer_point,forward,errors)
         oid=row['id'];nodes=by_mark.get(('arc',oid),[])
         if row.get('color') is not None and (row['color'] not in PALETTE_LINES or row.get('highlight',True) is False):errors.append('ARC_COLOR_INVALID:'+oid)
         if row.get('highlight',True) is not True and row.get('highlight') is not None:continue
