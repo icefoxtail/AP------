@@ -218,8 +218,7 @@
     }
   ],
   "hiddenPointNames": [
-    "T",
-    "A"
+    "T"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {
@@ -233,7 +232,8 @@
         ],
         "value": 50,
         "label": "50",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "labelPlacement": "LEADER"
       }
     ],
     "arcs": [
@@ -246,62 +246,28 @@
         "side": "MINOR"
       }
     ],
-    "textLabels": [
-      {
-        "id": "repairAName",
-        "at": "A",
-        "text": "A",
-        "labelKind": "MATH",
-        "anchor": "N",
-        "factRole": "GIVEN"
-      }
-    ],
-    "dimensions": [
-      {
-        "id": "length0",
-        "from": "O",
-        "to": "D",
-        "label": "1",
-        "style": "CURVE",
-        "side": "AUTO"
-      },
-      {
-        "id": "length1",
-        "from": "O",
-        "to": "A",
-        "label": "1",
-        "style": "CURVE",
-        "side": "AUTO"
-      },
+    "dimensions": [],
+    "expressionLabels": [
       {
         "id": "length2",
-        "from": "A",
-        "to": "B",
-        "label": "0.77",
-        "style": "CURVE",
-        "side": "AUTO"
+        "ownerSegment": "s2",
+        "text": "0.77"
       },
       {
         "id": "length3",
-        "from": "O",
-        "to": "B",
-        "label": "0.64",
-        "style": "CURVE",
-        "side": "AUTO"
+        "ownerSegment": "s3",
+        "text": "0.64"
       },
       {
         "id": "length4",
-        "from": "D",
-        "to": "C",
-        "label": "1.19",
-        "style": "CURVE",
-        "side": "AUTO"
+        "ownerSegment": "s4",
+        "text": "1.19"
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 580,
-    "height": 430
+    "width": 720,
+    "height": 600
   },
   "caption": "cos50°, sin50°, tan50°에 대응하는 세 길이 0.64, 0.77, 1.19를 구분한다.",
   "accessibilityDescription": "cos50°, sin50°, tan50°에 대응하는 세 길이 0.64, 0.77, 1.19를 구분한다.",
@@ -318,5 +284,11 @@
   ],
   "newVisualInformation": [
     "cos50°, sin50°, tan50°에 대응하는 세 길이 0.64, 0.77, 1.19를 구분한다."
-  ]
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": [
+      1
+    ]
+  }
 }

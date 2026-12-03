@@ -121,3 +121,13 @@
 - `21_풍덕중_1학기_중간_중2_유사-q20-solution` plan SHA-256 `02e7577d2b382733bce6d1560744ab044505def7883ccee243ee6a2767609a07`.
 - `21_풍덕중_1학기_중간_중2_유사-q24-solution` plan SHA-256 `37b283619156c6212660a4e48b311ccd4daff3bc59dbcb829c0a82a237681fa3`.
 - `21_향림중_2학기_중간_중3_수학-q14-solution` plan SHA-256 `e5bccb6824d1181644eac9ac099d1408280da9d317780bc433d5802f24263824`.
+
+## Round2 추가 수리 4차 (2026-12-04)
+
+현행 main 927d8b0f55 공식 shallow/full 각 3/3 PASS. 팔마 문제 답 노출 및 세 그림 실제 화면 검수 대기.
+
+- `21_팔마중_2학기_중간_중3_수학-q6-problem` plan SHA-256 `d0970a5a35210b1650f68f8cfc8f34f70ece6242b37b83d8d4651a10ef93db3d`.
+- `21_팔마중_2학기_중간_중3_수학-q6-solution` plan SHA-256 `04b01408c74f090cf3fd806ccf70b0ce69d66c8655cdbb40b02858e78fce7555`.
+- `21_향림중_2학기_중간_중3_수학-q3-solution` plan SHA-256 `1f5cbfffb9d4b5683f530cfec1e8c27f2c7bbfa4a67a9a90d8cee5da13a1158f`.
+
+- 순천고 q4 solution 기존 plan SHA-256 `7bccf4839caa75b8062844c2f4e6edb5b4161ebc8fc6f40dca9c69d5058e2ab8`는 현 927d shallow/full PASS. 이전 엔진의 x=±1 눈금 레이아웃 실패가 현재 tick leader에서 해소되는지 기존 plan 그대로 재렌더 대기. 눈금 삭제 안 함.
