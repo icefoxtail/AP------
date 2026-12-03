@@ -249,45 +249,58 @@
     }
   ],
   "planeMarks": {
-    "angles": [
+    "callouts": [
       {
-        "id": "ratioAIB",
-        "refs": [
+        "id": "kI",
+        "kind": "ANGLE",
+        "vertex": "I",
+        "rays": [
           "A",
-          "I",
-          "B"
-        ],
-        "label": "5k",
-        "arcs": 1,
-        "style": "ARC"
-      },
-      {
-        "id": "ratioBIC",
-        "refs": [
           "B",
-          "I",
           "C"
         ],
-        "label": "6k",
-        "arcs": 1,
-        "style": "ARC"
-      },
-      {
-        "id": "ratioAIC",
-        "refs": [
-          "A",
-          "I",
-          "C"
-        ],
-        "label": "7k",
-        "arcs": 1,
-        "style": "ARC"
+        "at": "RIGHT",
+        "angles": [
+          {
+            "id": "ratioAIB",
+            "refs": [
+              "A",
+              "I",
+              "B"
+            ],
+            "label": "5k",
+            "arcs": 1,
+            "style": "ARC"
+          },
+          {
+            "id": "ratioBIC",
+            "refs": [
+              "B",
+              "I",
+              "C"
+            ],
+            "label": "6k",
+            "arcs": 1,
+            "style": "ARC"
+          },
+          {
+            "id": "ratioAIC",
+            "refs": [
+              "A",
+              "I",
+              "C"
+            ],
+            "label": "7k",
+            "arcs": 1,
+            "style": "ARC"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
     "width": 720,
-    "height": 560
+    "height": 600
   },
   "caption": "내심 주변의 세 각을 5k·6k·7k로 독립 표기",
   "accessibilityDescription": "내심 I에서 A·B·C로 이어진 세 선분 사이의 각을 각각 다른 비율 이름으로 표시한다.",

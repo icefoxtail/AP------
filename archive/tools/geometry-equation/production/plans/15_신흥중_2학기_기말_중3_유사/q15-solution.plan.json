@@ -362,30 +362,27 @@
     }
   ],
   "planeMarks": {
-    "expressionLabels": [],
-    "callouts": [
+    "expressionLabels": [
       {
-        "id": "kAB",
-        "kind": "SEGMENT",
-        "path": [
-          "A",
-          "F",
-          "B"
-        ],
-        "at": "LEFT",
-        "dimensions": [
-          {
-            "id": "lAB",
-            "from": "A",
-            "to": "B",
-            "label": "8",
-            "unit": "cm",
-            "side": "BELOW",
-            "style": "CURVE",
-            "offset": "AUTO"
-          }
-        ]
+        "id": "lAB",
+        "ownerSegment": "sAB",
+        "text": "8",
+        "unit": "cm"
       },
+      {
+        "id": "lCA",
+        "ownerSegment": "sCA",
+        "text": "11",
+        "unit": "cm"
+      },
+      {
+        "id": "ce8",
+        "ownerSegment": "sCE",
+        "text": "8",
+        "unit": "cm"
+      }
+    ],
+    "callouts": [
       {
         "id": "kBC",
         "kind": "SEGMENT",
@@ -402,39 +399,6 @@
             "from": "B",
             "to": "C",
             "label": "13",
-            "unit": "cm",
-            "side": "BELOW",
-            "style": "CURVE",
-            "offset": "AUTO"
-          }
-        ]
-      },
-      {
-        "id": "kCA",
-        "kind": "SEGMENT",
-        "path": [
-          "C",
-          "S",
-          "E",
-          "A"
-        ],
-        "at": "RIGHT",
-        "dimensions": [
-          {
-            "id": "ce8",
-            "from": "C",
-            "to": "E",
-            "label": "8",
-            "unit": "cm",
-            "side": "BELOW",
-            "style": "CURVE",
-            "offset": "AUTO"
-          },
-          {
-            "id": "lCA",
-            "from": "C",
-            "to": "A",
-            "label": "11",
             "unit": "cm",
             "side": "BELOW",
             "style": "CURVE",

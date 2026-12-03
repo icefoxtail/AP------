@@ -84,9 +84,24 @@
               "value": "1"
             },
             {
-              "kind": "rational",
-              "numerator": "111",
-              "denominator": "100"
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5511"
+                    }
+                  ]
+                },
+                {
+                  "kind": "integer",
+                  "value": "67"
+                }
+              ]
             }
           ]
         },
@@ -194,6 +209,41 @@
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Yc",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5511"
+                    }
+                  ]
+                },
+                {
+                  "kind": "integer",
+                  "value": "67"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
       }
     ]
   },
@@ -204,7 +254,8 @@
     "C",
     "D",
     "T",
-    "Y"
+    "Y",
+    "Yc"
   ],
   "displayLines": [],
   "displaySegments": [
@@ -213,13 +264,6 @@
       "refs": [
         "O",
         "C"
-      ]
-    },
-    {
-      "id": "sOD1",
-      "refs": [
-        "O",
-        "D"
       ]
     },
     {
@@ -244,17 +288,18 @@
       ]
     },
     {
-      "id": "sOA5",
-      "refs": [
-        "O",
-        "A"
-      ]
-    },
-    {
       "id": "sTA6",
       "refs": [
         "T",
         "A"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sYC",
+      "refs": [
+        "Yc",
+        "C"
       ],
       "dashed": true
     }
@@ -280,45 +325,12 @@
   "displayCircles": [],
   "hiddenPointNames": [
     "T",
-    "Y"
+    "Y",
+    "Yc"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "lbl3",
-        "ownerSegment": "sCD3",
-        "text": "1.11"
-      }
-    ],
-    "angles": [
-      {
-        "id": "a0",
-        "refs": [
-          "D",
-          "O",
-          "C"
-        ],
-        "value": 48,
-        "label": "48",
-        "style": "ARC",
-        "factRole": "GIVEN",
-        "labelPlacement": "LEADER"
-      },
-      {
-        "id": "a1",
-        "refs": [
-          "O",
-          "A",
-          "B"
-        ],
-        "value": 42,
-        "label": "42",
-        "style": "ARC",
-        "factRole": "GIVEN",
-        "labelPlacement": "LEADER"
-      }
-    ],
+    "expressionLabels": [],
     "arcs": [
       {
         "id": "arc0",
@@ -329,42 +341,64 @@
         "side": "MINOR"
       }
     ],
-    "dimensions": [
+    "dimensions": [],
+    "callouts": [
       {
-        "id": "lbl1",
-        "from": "O",
-        "to": "D",
-        "label": "1",
-        "style": "CURVE",
-        "side": "AUTO",
-        "factRole": "GIVEN"
+        "id": "kO",
+        "kind": "ANGLE",
+        "vertex": "O",
+        "rays": [
+          "D",
+          "C"
+        ],
+        "at": "RIGHT",
+        "angles": [
+          {
+            "id": "a0",
+            "refs": [
+              "D",
+              "O",
+              "C"
+            ],
+            "value": 48,
+            "label": "48",
+            "style": "ARC",
+            "factRole": "GIVEN"
+          }
+        ]
       },
       {
-        "id": "lbl4",
-        "from": "O",
-        "to": "B",
-        "label": "0.67",
-        "style": "CURVE",
-        "side": "AUTO",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "lbl5",
-        "from": "O",
-        "to": "A",
-        "label": "1",
-        "style": "CURVE",
-        "side": "AUTO",
-        "factRole": "GIVEN"
+        "id": "kA",
+        "kind": "ANGLE",
+        "vertex": "A",
+        "rays": [
+          "O",
+          "B"
+        ],
+        "at": "ABOVE",
+        "angles": [
+          {
+            "id": "a1",
+            "refs": [
+              "O",
+              "A",
+              "B"
+            ],
+            "value": 42,
+            "label": "42",
+            "style": "ARC",
+            "factRole": "GIVEN"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
     "width": 720,
-    "height": 560
+    "height": 600
   },
-  "caption": "tan48°와 sin42°를 각각 대응하는 수선·반지름의 비로 나타낸다.",
-  "accessibilityDescription": "tan48°=CD/OD=1.11, sin42°=OB/OA=0.67의 대상을 좌표축과 보조선에 표시",
+  "caption": "사분원에서 주어진 눈금 0.67, 0.75, 1.11과 각 48°를 표시하고, 해설의 각 OAB=42°를 나타낸다.",
+  "accessibilityDescription": "사분원에서 주어진 눈금 0.67, 0.75, 1.11과 각 48°를 표시하고, 해설의 각 OAB=42°를 나타낸다.",
   "sourceQuote": "다음 그림과 같이 반지름의 길이가 $1$인 사분원에서 $\\tan 48^\\circ - \\sin 42^\\circ$의 값은? [4점]",
   "sourceConditions": [
     {
@@ -379,5 +413,16 @@
   ],
   "newVisualInformation": [
     "두 삼각형의 삼각비를 좌표축과 보조선에 대응해 표시한다."
-  ]
+  ],
+  "axisTickValues": {
+    "x": [
+      0.67,
+      1
+    ],
+    "y": [
+      0.75,
+      1,
+      1.11
+    ]
+  }
 }

@@ -217,3 +217,9 @@
 - `15_신흥중_2학기_기말_중3_유사-q16-solution`: plan SHA-256 `fe70e620c28b9dc4d65fa9bd94defe6cb80f86d77e44781b8e4cad0b465c2cd5`; SVG SHA-256 `4114001dcb4d01e4c24d7df24a834104b762155a471181e38072bfd40a954d4c`.
 - `비상_미적분1_도함수의활용_중단원학습점검_고2-q05-solution`: plan SHA-256 `a9b2f6c350aeca53c60481ef122840dcabbcf666b1e1383d963e1eb10b507c32`; SVG SHA-256 `e6082c6642af3f254791c6a88d98f24fc1ae833f50720728f1382295818f7480`.
 - `비상_미적분1_미분_대단원학습평가_고2-q12-solution`: plan SHA-256 `41fc187777fd7c371ef2c93392bc6a55d2e6a2566c622e00ca426d50aa0e4167`; SVG SHA-256 `9ce12318bd35c4d4408a706d4bbbe9f8004d32765d3563a0a65616a66584fa05`.
+
+## 정식 300bc 추가 재수리 (2026-12-04)
+
+300bc 공식 shallow/full 각 PASS, 렌더·독립 학생 화면 미확인.
+
+- `15_신흥중_2학기_기말_중3_유사-q15-solution`: plan SHA-256 `dfd50b3ee34e24a2efc494c5d0d671352555790be531ba96ef3c449698461d32`.

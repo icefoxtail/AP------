@@ -16,12 +16,18 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "11"
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "12"
+                }
+              ]
             },
             {
               "kind": "integer",
-              "value": "12"
+              "value": "11"
             }
           ]
         },
@@ -35,8 +41,14 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "0"
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              ]
             },
             {
               "kind": "integer",
@@ -54,12 +66,18 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "22"
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              ]
             },
             {
               "kind": "integer",
-              "value": "0"
+              "value": "22"
             }
           ]
         },
@@ -73,12 +91,18 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "11"
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              ]
             },
             {
               "kind": "integer",
-              "value": "0"
+              "value": "11"
             }
           ]
         },
@@ -156,7 +180,7 @@
         "from": "B",
         "to": "C",
         "label": "22",
-        "side": "BELOW",
+        "side": "RIGHT",
         "style": "BAR",
         "unit": "cm"
       },
@@ -165,7 +189,7 @@
         "from": "B",
         "to": "D",
         "label": "11",
-        "side": "ABOVE",
+        "side": "LEFT",
         "style": "BAR",
         "unit": "cm"
       }

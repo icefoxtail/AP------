@@ -69,8 +69,8 @@
             },
             {
               "kind": "rational",
-              "numerator": "119",
-              "denominator": "100"
+              "numerator": "76604444",
+              "denominator": "64278761"
             }
           ]
         },
@@ -157,20 +157,6 @@
   "displayCircles": [],
   "displaySegments": [
     {
-      "id": "s0",
-      "refs": [
-        "O",
-        "D"
-      ]
-    },
-    {
-      "id": "s1",
-      "refs": [
-        "O",
-        "A"
-      ]
-    },
-    {
       "id": "s2",
       "refs": [
         "A",
@@ -232,8 +218,7 @@
         ],
         "value": 50,
         "label": "50",
-        "factRole": "GIVEN",
-        "labelPlacement": "LEADER"
+        "factRole": "GIVEN"
       }
     ],
     "arcs": [
@@ -254,14 +239,32 @@
         "text": "0.77"
       },
       {
-        "id": "length3",
-        "ownerSegment": "s3",
-        "text": "0.64"
-      },
-      {
         "id": "length4",
         "ownerSegment": "s4",
         "text": "1.19"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kOB",
+        "kind": "SEGMENT",
+        "path": [
+          "O",
+          "B"
+        ],
+        "at": "RIGHT",
+        "scale": 2,
+        "dimensions": [
+          {
+            "id": "ob64",
+            "from": "O",
+            "to": "B",
+            "label": "0.64",
+            "side": "ABOVE",
+            "style": "ARROW",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },

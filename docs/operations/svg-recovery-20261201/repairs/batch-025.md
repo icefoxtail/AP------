@@ -179,3 +179,20 @@
 - `21_풍덕중_2학기_중간_중2_수학-q15-solution`: plan SHA-256 `ad3a5ff9c1af6d752be3f0030a24769ef1c606ee6e92ee0878843bc89a4e1009`; SVG SHA-256 `5fda45c102bbf60db280cd985cff77e17ff8bad885f803685fac4e2e4705f432`.
 
 - #4312 이후 B25 최신 39행: 재렌더 후보 23, HOLD 4, 기존 자산 유지 5, 운영 병합 5(이전 4+이번 1), EXEMPT 2. 총 39이며 후보에서 q15 승인 1건을 이동했다.
+
+## 정식 300bc 추가 재수리 (2026-12-04)
+
+300bc 공식 shallow/full 각 PASS, 렌더·독립 학생 화면 미확인.
+
+- `21_팔마중_2학기_중간_중2_수학-q20-solution`: plan SHA-256 `9b693fafef0f063ead761017cc6d53229e441d8b6d4bfeb381543c1555d8996c`.
+- `21_팔마중_2학기_중간_중2_수학-q22-solution`: plan SHA-256 `2c4f26293e60e507a3077459109026e4792e8360474554611626df3208763215`.
+- `21_풍덕중_1학기_중간_중2_유사-q13-solution`: plan SHA-256 `50e521219b21e48162f92bf4c3254a210b2e36e59f655562233e03729fbfa567`.
+- `21_풍덕중_1학기_중간_중2_유사-q20-solution`: plan SHA-256 `abd50570c833e3239a9870d3d46a3eee0c7316bf7a37df69ca3105ebe99c8719`.
+- `21_풍덕중_1학기_중간_중2_유사-q24-solution`: plan SHA-256 `cd7b207d3212ac243ecc0cb0fddd184e397c33253ab29bd08c6d6a3584effcf5`.
+- `21_팔마중_2학기_중간_중3_수학-q6-problem`: plan SHA-256 `6227d92bad641d8b84b36f74737ce6d936bd05270afddc4c215d1abe2b0ca106`.
+- `21_팔마중_2학기_중간_중3_수학-q6-solution`: plan SHA-256 `b774ed08e5d01d43ac5f0bb08d253440e47fe1448eb685b5edb492b3e4654ce0`.
+- `21_향림중_2학기_중간_중3_수학-q14-solution`: plan SHA-256 `0988a25cd35fe0c503112711b137a1f7d45621d282bc995431ecaf5438a64976`.
+- `21_향림중_2학기_중간_중3_수학-q3-solution`: plan SHA-256 `968cf279dfecb76e8f5378ccd363dcc91bfa91116a484023f2bdc1f22ff51817`.
+- `21_풍덕중_2학기_중간_중3_수학-q11-solution`: plan SHA-256 `c772a6943e1db2e952f101b2d0ed518e6b493148a0a8c939b222621559dd1ca2`.
+
+- 향림 q14의 원 PNG가 주는 y축 0.75, 1, 1.11과 x축 0.67, 1을 복원했다. 실제 축·점선·각 표식 검수가 필요하다.

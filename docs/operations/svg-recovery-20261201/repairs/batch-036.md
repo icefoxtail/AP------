@@ -105,3 +105,9 @@ The latest peer-final-b036 rerender report leaves 2 render failures and 13 visua
 - `16_창포중_1학기_기말_중3_유사-q14-solution`: plan SHA-256 `42566c0b213812f5b75034d25da74b192d827360bd457b469b941d497a7a8675`; SVG SHA-256 `df3206a988be6def776d644d472f5b8b3275e14dc53e2a3fe971a0309d74217d`.
 - `16_환호여중_1학기_기말_중3_유사-q11-solution`: plan SHA-256 `6cfbe1ee7139f1df238dfd8c19bed5fb9eea5b7da5a519a1c8b9e08fdbfff54e`; SVG SHA-256 `cd0bb4a369f7a576abeb13bb28f84d1cef74c2fbe1f76777aa604b2b8f7459b9`.
 - `16_환호여중_1학기_기말_중3_유사-q18-solution`: plan SHA-256 `e5b002b6edf33cdc8c844e7dde96b9265781dd457479ffa7175ac07ca106181e`; SVG SHA-256 `e6545a8ec0839a53c2bce7d13f315fe89f8120f32a26a2c81c831436087853c3`.
+
+## 정식 300bc 추가 재수리 (2026-12-04)
+
+300bc 공식 shallow/full 각 PASS, 렌더·독립 학생 화면 미확인.
+
+- `16_환호여중_1학기_기말_중3_유사-q16-solution`: plan SHA-256 `c786bee33cebe610b8b27facb0b92e9bf40eaa8de2856f5ad6d509f235d0f065`.
