@@ -106,3 +106,9 @@
 | 20_연향중_2학기_기말_중3_유사 q3 해설 | 이전 batch-029 장부의 `TARGET_HORIZONTAL_OVERFLOW`; 390 px 화면의 imageRect는 x=42.28, 폭=305.42, outsideScreenPx=0인데 page target 판정은 실패. 최신 Peer G 19건에는 재시도 행이 없다. | plan 변경 근거가 없고 최신 target 판정이 필요하다. 렌더 담당이 JS/page target 계산과 최신 source 연결을 확인해야 한다. |
 
 **요약:** 수정 11건, shallow/full 각각 11건 통과(재렌더 대기 11건), plan-only 보류 5건. 최신 판정에서 성공/main 반영된 4건은 제외했다.
+
+## 후속 재렌더 보정 후보 (2026-12-03)
+
+- 20 연향중 q1 문제: `LABEL_DEGREE_SIGN_MISMATCH:x1-label` 실패에 원래 x₁·x₂ 각 변수에서 중복된 도 기호 입력을 제거했다. 각 이름·주어진 값과 원 도형은 유지하며 답은 표기하지 않는다. SHA-256 `a0fba99c7a546d91433fbcc6af8913b91efe7baec3a72aab1fa690c275075fe9`.
+- 같은 시험지 q5 해설: `ANGLE_LABEL_TOO_FAR:aQ` 실패에 20° 각을 지시선 방식으로 지정하고 강제 위치 힌트를 제거했다. 내부 제작 문구였던 설명은 실제 원주각·호 정보로 교체했다. SHA-256 `1491af602f44efc5f96ce84432240cc4327d167c918f828aedf6148d4395a1a1`.
+- 현행 5b9d259f 공식 shallow/full 각 2/2 OK. 실제 재렌더·학생 화면 검수 NOT_RUN.
