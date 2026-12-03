@@ -19,6 +19,7 @@ import {fileRef} from '../../pipeline-core/canonical.mjs';
 import {SOURCE_QUESTION_ID_PATTERN} from '../../pipeline-core/question-uid.mjs';
 import {ensureCoordinateFrame} from './coordinate-frame.mjs';
 import * as comp from './composite-candidate-svg-v1.mjs';
+import {recoverableNormalCompositeCycle,acceptsCompositeCyclePadding} from './composite-cycle-padding.mjs';
 import {expandDiscontinuousPair} from './discontinuous-pair-v1.mjs';
 import {expandPlaneVectors} from './plane-vectors.mjs';
 import {expandHiddenCurveLabels} from './hidden-curve-label.mjs';
@@ -231,6 +232,7 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
       // The caption rows are as tall as the captions need at the measured font (E7): a figure whose captions fit keeps the standard row, so its measured size is the
       // first one; when the composed figure came out taller (or shorter) than measured, the policy is measured again for the size it really has and composed again.
       let captionRow=comp.COMPOSITE_CAPTION_ROW;
+      const cycleHistory=[];
       for(let pass=0;pass<3;pass++){
         const {width,height}=comp.compositeStackSize(panelSizes,comp.compositeSharedRowCount(checked),stackLayout,captionRow);
         stage='measure';
@@ -241,8 +243,24 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
         composed=await comp.composeCompositeCandidate({plan,panels:framedPanels.map((panel,i)=>({plan:panel.plan,model:panelModels[i]})),identity,typographyPolicy:measured.policy,repairContext:{measuredPolicy:measured,sourceRef:fileRef(repo,meta.sourcePath)}});
         watch.lap('compose');
         const composedHeight=composed.status==='COMPOSED'?Number(/<svg [^>]*\sheight="([\d.]+)"/.exec(composed.svg)?.[1]):height;
+        const composedWidth=composed.status==='COMPOSED'?Number(/<svg [^>]*\swidth="([\d.]+)"/.exec(composed.svg)?.[1]):width;
+        cycleHistory.push({measured:{width,height},actual:{width:composedWidth,height:composedHeight}});
         if(composed.status!=='COMPOSED'||!(composedHeight>0)||Math.abs(composedHeight-height)<1e-6)break;
         captionRow+=(composedHeight-height)/stackLayout.rows;
+      }
+      // Only the documented two-normal-panel height two-cycle gets a bounded
+      // white canvas. The natural composition and every panel must already pass
+      // the strict audits; score acceptance cannot authorize this recovery.
+      const cycle=recoverableNormalCompositeCycle({history:cycleHistory,problem:mono,normalPanels:checked.length===2&&checked.every(panel=>comp.isStatNormalPanel(panel.plan)),composed});
+      if(cycle){
+        const natural=composed;
+        stage='compose';
+        const padded=await comp.composeCompositeCandidate({plan,panels:framedPanels.map((panel,i)=>({plan:panel.plan,model:panelModels[i]})),identity,typographyPolicy:measured.policy,repairContext:{measuredPolicy:measured,sourceRef:fileRef(repo,meta.sourcePath)},cycleCanvasHeight:cycle.height});
+        watch.lap('compose');
+        if(acceptsCompositeCyclePadding({cycle,natural,padded})){
+          composed=padded;
+          (row.fallback??=[]).push({from:'COMPOSITE_HEIGHT_TWO_CYCLE',to:'COMPOSITE_CYCLE_WHITE_PAD',naturalHeight:cycle.naturalHeight,height:cycle.height});
+        }
       }
       log.attempt({variant:attemptVariant(''),stage,ok:composed.status==='COMPOSED',code:errorCode(composed),detail:composed.detail??composed.status,fallback:row.fallback?.map(f=>f.to),watch});
       const failed=composed.status==='COMPOSITE_PANEL_NOT_COMPOSED'&&composed.detail?.status==='LAYOUT_INVENTORY_INCOMPLETE'?composed.detail:null;
