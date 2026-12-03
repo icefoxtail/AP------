@@ -48,8 +48,8 @@ function fixture() {
     const session = { id: 'session', studentId: 'student', name: '학생', date: '', archived: false };
     const result = model.analyzeStudent({ assignment, questionRows: [] }, { ...session, count: 2, recordedCount: 2,
       items: [{ order_no: 1, result_status: 'wrong' }], wrongs: [] }, [], () => '');
-    return { schema_version: 1, group: { file: assignment.file, title: '기말', kind: '기출', year: 2026 },
-      entry: { ...result, session, pack: { assignment } }, profiles: { current: null, previous: null }, memo };
+    return model.publicationSnapshot({ file: assignment.file, title: '기말', kind: '기출', year: 2026 },
+      { ...result, session, pack: { assignment } }, null, null, memo);
   }
   return { db, call, snapshot, teacher };
 }

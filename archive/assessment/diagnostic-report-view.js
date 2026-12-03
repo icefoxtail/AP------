@@ -83,11 +83,14 @@
     const byNo = new Map(report.questions.map((q) => [q.no, q]));
     const labeled = [];
     const loose = { key: null, label: UNCLASSIFIED_TYPE, items: [] };
-    for (const g of report.byProblemType.groups) {
+    // New reports group the same displayed type across every table. Older saved
+    // reports keep their stored PT groups and labels without resolving them again.
+    const section = report.byQuestionType || report.byProblemType;
+    for (const g of section.groups) {
       if (g.label) labeled.push({ key: g.key, label: g.label, items: g.items });
       else loose.items.push(...g.items);
     }
-    loose.items.push(...report.byProblemType.missing.items);
+    loose.items.push(...section.missing.items);
     const all = labeled.slice();
     if (loose.items.length) all.push(loose);
     const rows = all.map((row) => {

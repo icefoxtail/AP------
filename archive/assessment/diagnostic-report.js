@@ -42,15 +42,11 @@
   }
   async function loadLabelOf() {
     try {
-      const [taxonomy, concepts, conditions, extensions] = await Promise.all([
-        fetchJson("data/meta-foundation/compiled/taxonomy_registry.json"),
-        fetchJson("data/meta-foundation/compiled/concept_registry.json"),
-        fetchJson("data/meta-foundation/compiled/condition_registry.json"),
-        fetchJson("data/archive2-extension-keys.json"),
-      ]);
-      return { labelOf: Data.createLabelOf({ taxonomy, concepts, conditions, extensions }, window.Archive2KeyResolver), note: "" };
+      const loaded = await window.Archive2KeyResolver.load({ fetchJson });
+      return { labelOf: Data.createLabelOfFromResolver(loaded.resolver),
+        note: loaded.failedSources.length ? "유형 이름표 일부를 불러오지 못했습니다. 확인된 유형 정보만 표시합니다." : "" };
     } catch (error) {
-      return { labelOf: null, note: "유형 이름을 불러오지 못해 모든 문항을 ‘유형 미분류’로 묶었습니다." };
+      return { labelOf: null, note: "유형 이름표를 불러오지 못했습니다. 문항에 기록된 유형 정보만 표시합니다." };
     }
   }
 
@@ -78,10 +74,24 @@
       return {
         no: i + 1,
         questionUid: uid,
+        sourceFile: record.sourceFile || record._sourceFile || record.sourceArchiveFile || record.source_archive_file,
+        sourceKind: record.sourceKind || record.source_kind,
+        generatedUid: record.generatedUid,
         unit: entry && !entry.unclassified ? entry.unitLabel : "",
         unitOrder: entry && !entry.unclassified ? entry.unitOrder : 9999,
         difficulty: Number.isInteger(record.difficultyBucket) ? record.difficultyBucket : null,
         problemTypeKey: (facets && facets.pt) || "",
+        templateKey: (facets && facets.tpl) || "",
+        tags: record.tags,
+        type: record.type,
+        subUnit: record.subUnit,
+        primaryMethod: record.primaryMethod,
+        metadata: record.metadata,
+        meta: record.meta,
+        archiveMetadata: record.archiveMetadata,
+        canonicalMeta: record.canonicalMeta,
+        authoringMeta: record.authoringMeta,
+        facets: record.facets,
       };
     });
     const grade = Object.entries(grades).sort((a, b) => b[1] - a[1])[0];
@@ -90,8 +100,7 @@
 
   // ---- 입력 칸 ----
   function typeNameOf(q) {
-    const label = state.labelOf && q.problemTypeKey ? state.labelOf(q.problemTypeKey) : "";
-    return label || View.UNCLASSIFIED_TYPE;
+    return Data.getQuestionTypeLabel(q, state.labelOf);
   }
   function buildQuestionList() {
     $("qlist").innerHTML = state.questions.map((q) => `<div class="qrow" data-no="${q.no}"><span class="no num">${q.no}</span><div class="info"><b>${esc(q.unit || View.UNCLASSIFIED_UNIT)}</b><span>${levelLabel(q.difficulty)} · ${esc(typeNameOf(q))}</span></div><div class="ox" role="group" aria-label="${q.no}번 정오"><button type="button" class="o" data-no="${q.no}" data-v="O" aria-pressed="false" aria-label="${q.no}번 정답">O</button><button type="button" class="x" data-no="${q.no}" data-v="X" aria-pressed="false" aria-label="${q.no}번 오답">X</button></div></div>`).join("");

@@ -5,7 +5,12 @@
 function reportCenterBuildPremiumQuestionRows(data, forPrint = false, detailed = false) {
     const stats = data.stats || {};
     const wrongRows = stats.wrongRows || [];
-    const detailMap = detailed ? reportCenterGetQuestionDetailMap(data) : null;
+    const detailMap = reportCenterGetQuestionDetailMap(data);
+    const unitAndType = row => {
+        const detail = detailMap.get(String(row.questionNo));
+        const type = reportCenterQuestionTypeLabel(detail, row);
+        return `<div>${reportCenterEscape(row.unit || row.unitKey || detail?.unit || '단원 미분류')}</div><div class="aprc-question-sub">${reportCenterEscape(type)}</div>`;
+    };
     if (!wrongRows.length) {
         const excellentRows = reportCenterSelectExcellentRows(stats, detailed ? 5 : 3);
         if (!excellentRows.length) {
@@ -16,7 +21,7 @@ function reportCenterBuildPremiumQuestionRows(data, forPrint = false, detailed =
             return `
                 <tr>
                     <td class="aprc-qno">${reportCenterEscape(row.questionNo)}번</td>
-                    <td>${reportCenterEscape(row.unit || row.unitKey || '-')}</td>
+                    <td>${unitAndType(row)}</td>
                     <td>${reportCenterEscape(row.difficulty || '-')}</td>
                     <td>${reportCenterSafePercent(row.correctRate)}</td>
                     <td>${reportCenterSafePercent(row.classCorrectRate)}</td>
@@ -38,7 +43,7 @@ function reportCenterBuildPremiumQuestionRows(data, forPrint = false, detailed =
         return `
             <tr>
                 <td class="aprc-qno">${reportCenterEscape(row.questionNo)}번</td>
-                <td>${reportCenterEscape(row.unit || row.unitKey || '-')}</td>
+                <td>${unitAndType(row)}</td>
                 <td>${reportCenterEscape(row.difficulty || '-')}</td>
                 <td>${reportCenterSafePercent(row.correctRate)}</td>
                 <td>${reportCenterSafePercent(row.classCorrectRate)}</td>
@@ -80,6 +85,7 @@ function reportCenterBuildQuestionReviewCard(review, opts = {}) {
         Number.isFinite(correctRate) ? correctRate : NaN
     );
     const title = questionNo ? `${questionNo}번 · ${unit}` : String(unit || '문항 분석');
+    const type = reportCenterQuestionTypeLabel(source);
     const conceptText = reviewData?.concept ? reportCenterEscape(reportCenterNormalizeMathText(reviewData.concept)) : '';
     const tagText = reportCenterResolveErrorTag(reviewData || {}, Number.isFinite(correctRate) ? correctRate : null);
     const rateItems = [
@@ -155,6 +161,7 @@ function reportCenterBuildQuestionReviewCard(review, opts = {}) {
                     return badgeText ? `<div class="aprc-qreview-badge">${reportCenterEscape(badgeText)}</div>` : '';
                 })() : ''}
             </header>
+            <div class="aprc-qreview-concept">유형 · ${reportCenterEscape(type)}</div>
             ${conceptText ? `<div class="aprc-qreview-concept">${conceptText}</div>` : ''}
             ${rateItems ? `<div class="aprc-qreview-rates">${rateItems}</div>` : ''}
             ${contentHtml || choiceItems ? `
@@ -517,7 +524,7 @@ function reportCenterBuildCleanPdfDocument(studentId, sessionId, options = {}) {
                     <thead>
                         <tr>
                             <th>문제</th>
-                            <th>단원</th>
+                            <th>단원 · 유형</th>
                             <th>난도</th>
                             <th>전체 응시 정답률</th>
                             <th>우리 반 정답률</th>
@@ -688,7 +695,7 @@ function reportCenterPremiumReportStyle() {
             .aprc-table th:nth-child(6), .aprc-table td:nth-child(6) { width:32%; }
             .aprc-qno { color:#1d4ed8 !important; font-weight:900 !important; white-space:nowrap; }
             .aprc-question-summary { line-height:1.35; word-break:keep-all; }
-            .aprc-question-sub { margin-top:4px; color:#64748b; font-size:9px; font-weight:700; line-height:1.3; }
+            .aprc-question-sub { margin-top:4px; color:#64748b; font-size:9px; font-weight:700; line-height:1.4; word-break:keep-all; overflow-wrap:anywhere; }
             .aprc-empty-cell { padding:16px !important; text-align:center; color:#64748b !important; font-weight:800 !important; }
             .aprc-source-note { margin-top:7px; padding:7px 9px; border-radius:10px; background:#f8fafc; color:#64748b; font-size:10.3px; font-weight:700; line-height:1.4; }
             .aprc-bottom-grid { align-items:stretch; padding-top:4mm; }
@@ -887,25 +894,32 @@ function reportCenterBuildPrintDocument(studentId, sessionId = '', teacherMemo =
     return reportCenterBuildCleanPdfShell(reportHtml);
 }
 
-function reportCenterPrintCleanPdf(studentId, sessionId = '') {
+async function reportCenterPrintCleanPdf(studentId, sessionId = '') {
     const data = reportCenterGetExamReportData(studentId, sessionId);
     if (!data.student || !data.session) {
         toast('출력할 평가 기록이 없습니다.', 'warn');
         return;
     }
 
-    const html = reportCenterBuildCleanPdfDocument(studentId, sessionId, {
-        teacherMemo: reportCenterGetExamReportTeacherMemo(),
-        aiAnalysis: reportCenterGetCachedAiAnalysis(sessionId),
-        studioState: reportCenterGetMatchingStudioState(studentId, sessionId)
-    });
     const win = window.open('', '_blank');
     if (!win) {
         toast('팝업 차단을 해제해 주세요.', 'warn');
         return;
     }
+    reportCenterShowPrintLoading(win);
 
     try {
+        const prepared = await reportCenterPrepareExamReportPrint(studentId, data.session.id);
+        if (!prepared.student || !prepared.session) {
+            win.close();
+            toast('출력할 평가 기록이 없습니다.', 'warn');
+            return;
+        }
+        const html = reportCenterBuildCleanPdfDocument(studentId, data.session.id, {
+            teacherMemo: reportCenterGetExamReportTeacherMemo(),
+            aiAnalysis: reportCenterGetCachedAiAnalysis(data.session.id),
+            studioState: reportCenterGetMatchingStudioState(studentId, data.session.id)
+        });
         win.document.open();
         win.document.write(reportCenterBuildCleanPdfShell(html));
         win.document.close();
