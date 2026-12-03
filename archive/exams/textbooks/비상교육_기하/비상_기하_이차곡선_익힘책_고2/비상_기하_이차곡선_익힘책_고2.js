@@ -75,7 +75,12 @@ window.questionBank = [
       "standardUnit": "이차곡선",
       "majorUnit": "이차곡선"
     },
-    "majorUnit": "이차곡선"
+    "majorUnit": "이차곡선",
+    "solutionImage": "assets/images/비상_기하_이차곡선_익힘책_고2/q2-solution.svg",
+    "solutionImageAlt": "첫 포물선의 꼭짓점은 (-3,1), 둘째 포물선의 꼭짓점은 (-2,3)이다. 두 포물선은 같은 초점 F(-2,1)을 갖는다.",
+    "solutionImageCaption": "서로 다른 방향으로 열리며 초점 F(-2,1)을 공유하는 두 포물선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_기하_이차곡선_익힘책_고2/q02-solution.plan.json"
   },
   {
     "id": 3,
