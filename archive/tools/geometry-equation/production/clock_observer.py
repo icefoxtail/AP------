@@ -8,8 +8,9 @@ def angle_point(deg,r):
     t=math.radians(deg-90)
     return (250+r*math.cos(t),220+r*math.sin(t))
 def endpoints(e):return ((float(e.get('x1')),float(e.get('y1'))),(float(e.get('x2')),float(e.get('y2'))))
-def audit(clock,svg):
+def audit(clock,svg,fontPx):
     try:
+        if type(fontPx) not in (int,float) or not math.isfinite(fontPx) or fontPx<11:fail('CLOCK_FONT')
         if not isinstance(clock,dict) or set(clock)!={'hour','minute','pClockDegrees','names'}:fail('CLOCK_PLAN')
         h,m,p=clock['hour'],clock['minute'],clock['pClockDegrees'];names=clock['names']
         if type(h)!=int or not 1<=h<=12 or type(m)!=int or not 0<=m<=59 or type(p) not in (int,float) or not 0<p<30:fail('CLOCK_PLAN')
@@ -21,7 +22,7 @@ def audit(clock,svg):
         if min(delta(hour,minute),delta(hour,p),delta(minute,p))<12:fail('CLOCK_POINTS_TOO_CLOSE')
         if abs(delta(hour,p)+delta(p,minute)-delta(hour,minute))<1e-8:fail('CLOCK_P_ON_MINOR_ARC')
         root=ET.fromstring(svg)
-        if root.tag!=NS+'svg' or root.attrib!={'viewBox':'0 0 500 440','role':'img','aria-labelledby':'title desc'}:fail('CLOCK_ROOT')
+        if root.tag!=NS+'svg' or root.attrib!={'viewBox':'0 0 500 440','width':'500','height':'440','preserveAspectRatio':'xMidYMid meet','role':'img','aria-labelledby':'title desc','data-publication-profile':'fragment-publication-spike-v1','data-safe-margin':'12','style':'max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round'}:fail('CLOCK_ROOT')
         if any(e.tag==NS+'text' for e in root.iter()):fail('CLOCK_RAW_TEXT')
         children=list(root)
         if any(e.tag not in {NS+'title',NS+'desc',NS+'rect',NS+'circle',NS+'line',NS+'g'} for e in children):fail('CLOCK_TAG')
@@ -40,17 +41,17 @@ def audit(clock,svg):
         wanted={'face','center','hour-point','minute-point','p-point','hour-hand','minute-hand','hour-extension','minute-extension','chord-pa','chord-pb'} | {f'tick-{i}' for i in range(60)} | set(label_values)
         if set(role)!=wanted:fail('CLOCK_ROLE_INVENTORY')
         face=role['face']
-        if face.tag!=NS+'circle' or face.attrib!={'data-role':'face','cx':'250','cy':'220','r':'155','fill':'none','stroke':'#111','stroke-width':'2'}:fail('CLOCK_FACE')
+        if face.tag!=NS+'circle' or face.attrib!={'id':'clock-face','data-role':'face','cx':'250','cy':'220','r':'155','fill':'none','stroke':'#111','stroke-width':'2'}:fail('CLOCK_FACE')
         def line(key,a,b,width,dash=False):
-            e=role[key]; attrs={'data-role','x1','y1','x2','y2','stroke','stroke-width'} | ({'stroke-dasharray'} if dash else set())
-            if e.tag!=NS+'line' or set(e.attrib)!=attrs or e.get('stroke')!='#111' or not near(float(e.get('stroke-width')),width) or (dash and e.get('stroke-dasharray')!='4 4'):fail('CLOCK_STYLE:'+key)
+            e=role[key]; attrs={'id','data-role','x1','y1','x2','y2','stroke','stroke-width'} | ({'stroke-dasharray'} if dash else set())
+            if e.tag!=NS+'line' or e.get('id')!='clock-'+key or set(e.attrib)!=attrs or e.get('stroke')!='#111' or not near(float(e.get('stroke-width')),width) or (dash and e.get('stroke-dasharray')!='4 4'):fail('CLOCK_STYLE:'+key)
             x,y=endpoints(e)
             if not pair(x,a) or not pair(y,b):fail('CLOCK_LINE:'+key)
         for i in range(60):line(f'tick-{i}',angle_point(6*i,147 if i%5 else 140),angle_point(6*i,153),1 if i%5 else 2)
         points={'hour':angle_point(hour,155),'minute':angle_point(minute,155),'p':angle_point(p,155),'center':(250,220)}
         for k in ('hour','minute','p','center'):
             e=role['center' if k=='center' else k+'-point']
-            if e.tag!=NS+'circle' or set(e.attrib)!={'data-role','cx','cy','r','fill'} or e.get('r')!='3.5' or e.get('fill')!='#111' or not pair((float(e.get('cx')),float(e.get('cy'))),points[k]):fail('CLOCK_POINT:'+k)
+            if e.tag!=NS+'circle' or set(e.attrib)!={'id','data-role','cx','cy','r','fill'} or e.get('id')!='clock-'+('center' if k=='center' else k+'-point') or e.get('r')!='3.5' or e.get('fill')!='#111' or not pair((float(e.get('cx')),float(e.get('cy'))),points[k]):fail('CLOCK_POINT:'+k)
         line('chord-pa',points['p'],points['hour'],2);line('chord-pb',points['p'],points['minute'],2)
         for k,deg,length,width in [('hour',hour,.55,7),('minute',minute,.73,4)]:
             end=angle_point(deg,155*length);line(k+'-hand',points['center'],end,width);line(k+'-extension',end,points[k],1.5,True)
@@ -59,7 +60,7 @@ def audit(clock,svg):
         boxes=[]
         for key,value in label_values.items():
             e=role[key]
-            if e.tag!=NS+'g' or set(e.attrib)!={'id','data-role','data-label-kind','data-owner','data-fragment-sha','transform'} or e.get('id')!=key or e.get('data-owner')!=key or e.get('data-label-kind')!='COORDINATE_LABEL' or len(e)!=1:fail('CLOCK_LABEL:'+key)
+            if e.tag!=NS+'g' or set(e.attrib)!={'id','data-role','data-label-kind','data-priority','data-font-px','data-owner','data-fragment-sha','transform'} or e.get('id')!=key or e.get('data-owner')!=key or e.get('data-label-kind')!='COORDINATE_LABEL' or e.get('data-priority')!='0' or not near(float(e.get('data-font-px')),fontPx) or len(e)!=1:fail('CLOCK_LABEL:'+key)
             glyphs=[v.get('data-c') for v in e.iter() if v.tag==NS+'path' and v.get('data-c')]
             expected=[format(ord(ch),'X') if ch.isdigit() else format(0x1d434+ord(ch)-ord('A'),'X') for ch in value]
             if glyphs!=expected:fail('CLOCK_LABEL_GLYPHS:'+key)

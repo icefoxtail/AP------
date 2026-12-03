@@ -6,9 +6,9 @@ test('clock plan advances the hour hand and does not expose the calculated angle
   assert.deepEqual(checkClockPlan(plan).angles,{hour:250,minute:120,p:22});
   assert.throws(()=>checkClockPlan({...plan,caption:'정답은 65도'}),/CLOCK_TEXT_UNSUPPORTED/);
 });
-test('incomplete composition explicitly refuses publication',async()=>{
+test('composition refuses a missing measured typography policy',async()=>{
   const out=await composeClockFigure();
-  assert.equal(out.status,'CLOCK_COMPOSITION_NOT_READY');assert.equal(out.svg,null);assert.equal(out.productionAuthorized,false);
+  assert.equal(out.status,'TYPOGRAPHY_POLICY_INVALID');assert.equal(out.svg,null);assert.equal(out.productionAuthorized,false);
 });
 test('clock labels include the twelve numerals and four distinct named positions',()=>{
   const labels=clockLabelSpec(checkClockPlan(plan));

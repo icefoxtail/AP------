@@ -2,7 +2,7 @@
 import {typesetClockLabels} from './clock-labels-v1.mjs';
 const f=n=>String(Number(n.toFixed(5)));
 const at=(deg,r)=>[250+r*Math.sin(deg*Math.PI/180),220-r*Math.cos(deg*Math.PI/180)];
-const line=(role,a,b,width,dashed=false)=>`<line data-role="${role}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#111" stroke-width="${width}"${dashed?' stroke-dasharray="4 4"':''}/>`;
+const line=(role,a,b,width,dashed=false)=>`<line id="clock-${role}" data-role="${role}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#111" stroke-width="${width}"${dashed?' stroke-dasharray="4 4"':''}/>`;
 function lineBox(a,b,box){
   let lo=0,hi=1;const dx=b[0]-a[0],dy=b[1]-a[1];
   for(const [p,q] of [[-dx,a[0]-box.x],[dx,box.x+box.w-a[0]],[-dy,a[1]-box.y],[dy,box.y+box.h-a[1]]]){
@@ -18,14 +18,14 @@ function boxMeetsCircle(box,c,r,outline=false){
 }
 export function clockStaticSvg(model,identity,fontPx){
   const c=[250,220],a=at(model.angles.hour,155),b=at(model.angles.minute,155),p=at(model.angles.p,155);
-  let body='<rect x="0" y="0" width="500" height="440" fill="white"/><circle data-role="face" cx="250" cy="220" r="155" fill="none" stroke="#111" stroke-width="2"/>';
+  let body='<rect x="0" y="0" width="500" height="440" fill="white"/><circle id="clock-face" data-role="face" cx="250" cy="220" r="155" fill="none" stroke="#111" stroke-width="2"/>';
   const lines=[],add=(role,x,y,width,dashed=false)=>{lines.push([x,y,width]);body+=line(role,x,y,width,dashed);};
   for(let i=0;i<60;i++)add(`tick-${i}`,at(6*i,i%5?147:140),at(6*i,153),i%5?1:2);
   add('chord-pa',p,a,2);add('chord-pb',p,b,2);
   for(const [name,angle,width,length] of [['hour',model.angles.hour,7,.55],['minute',model.angles.minute,4,.73]]){
     const end=at(angle,155*length);add(name+'-hand',c,end,width);add(name+'-extension',end,at(angle,155),1.5,true);
   }
-  for(const [role,point] of [['center',c],['hour-point',a],['minute-point',b],['p-point',p]])body+=`<circle data-role="${role}" cx="${f(point[0])}" cy="${f(point[1])}" r="3.5" fill="#111"/>`;
+  for(const [role,point] of [['center',c],['hour-point',a],['minute-point',b],['p-point',p]])body+=`<circle id="clock-${role}" data-role="${role}" cx="${f(point[0])}" cy="${f(point[1])}" r="3.5" fill="#111"/>`;
   const {labels,fragments}=typesetClockLabels(model,identity,fontPx);
   const placed=[],directions=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
   for(const label of labels){
@@ -37,8 +37,8 @@ export function clockStaticSvg(model,identity,fontPx){
       chosen=box;placed.push(pad);break;
     }
     if(!chosen)throw Error('CLOCK_LABEL_NO_ROOM:'+label.id);
-    body+=`<g id="${label.id}" data-role="${label.id}" data-label-kind="COORDINATE_LABEL" data-owner="${label.id}" data-fragment-sha="${label.fragment.fragmentSha256}" transform="translate(${f(chosen.x)} ${f(chosen.y)})">${label.fragment.svg}</g>`;
+    body+=`<g id="${label.id}" data-role="${label.id}" data-label-kind="COORDINATE_LABEL" data-priority="0" data-font-px="${f(fontPx)}" data-owner="${label.id}" data-fragment-sha="${label.fragment.fragmentSha256}" transform="translate(${f(chosen.x)} ${f(chosen.y)})">${label.fragment.svg}</g>`;
   }
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 440" role="img" aria-labelledby="title desc"><title id="title">시계와 원 위의 점</title><desc id="desc">시침과 분침, 원주 위의 점과 선분을 나타낸 그림.</desc>${body}</svg>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 440" width="500" height="440" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc" data-publication-profile="fragment-publication-spike-v1" data-safe-margin="12" style="max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round"><title id="title">시계와 원 위의 점</title><desc id="desc">시침과 분침, 원주 위의 점과 선분을 나타낸 그림.</desc>${body}</svg>`;
   return {svg,fragments};
 }
