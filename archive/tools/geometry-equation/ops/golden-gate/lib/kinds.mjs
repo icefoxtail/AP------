@@ -21,6 +21,7 @@ export const CAPABILITY_KIND = {
   'ellipse-figure-v1': 'ellipse',
   'container-fill-figure-v1': 'container',
   'lattice-path-figure-v1': 'lattice',
+  'analog-clock-figure-v1': 'clock',
   'polynomial-spike-v1': 'graph',
   'rational-spike-v1': 'graph',
   'piecewise-polynomial-spike-v1': 'graph',
@@ -47,6 +48,7 @@ export const KIND_FILES = {
   ...k(['set'], ['set-diagram-v1.mjs', 'set_diagram_observer.py', 'set-diagram-observer-worker.py']),
   ...k(['ellipse'], ['ellipse-figure-v1.mjs', 'ellipse_figure.py', 'ellipse_figure_observer.py', 'conic_figure.py', 'conic_figure_observer.py']),
   ...k(['lattice'], ['lattice-path-v1.mjs', 'lattice_path_observer.py', 'lattice-path-observer-worker.py']),
+  ...k(['clock'], ['clock-figure-v1.mjs', 'clock-model-v1.mjs', 'clock-labels-v1.mjs', 'clock-static-v1.mjs', 'clock-static-audit-v1.mjs', 'clock-observer-worker.py', 'clock_observer.py']),
   // lattice_path_observer.py imports container_fill_observer.py, so a container observer change reaches lattice plans too
   ...k(['container', 'lattice'], ['container_fill_observer.py']),
   ...k(['container'], ['container-fill-v1.mjs', 'container-fill-observer-worker.py']),
@@ -55,7 +57,7 @@ export const KIND_FILES = {
   // composite-candidate-svg-v1.mjs also validates every composite caption with number-line-v1.mjs, so these move together.
   ...k(['number-line', 'chain', 'composite', 'solid'], ['number-line-v1.mjs', 'number_line_observer.py', 'number-line-observer-worker.py', 'point_names.py', 'composite-candidate-svg-v1.mjs']),
   // graph python path (worker.py lazily imports graph_spike); the observer files are called by phase2.mjs, which is shared, so they stay SHARED.
-  ...k(['graph'], ['graph_spike.py', 'graph_framing.py', 'linear_text.py', 'discontinuous-pair-v1.mjs']),
+  ...k(['graph'], ['graph_spike.py', 'graph_framing.py', 'named_curve_intersections.py', 'linear_text.py', 'discontinuous-pair-v1.mjs']),
   ...k(['construction'], ['construction.py'])
 };
 
@@ -87,7 +89,7 @@ const SHARED_PRODUCTION = [
   'point-names.mjs', 'display-envelope.mjs', 'display-profile-audit.mjs', 'construction-archive-capture-v1.mjs', 'construction-candidate-svg-v1.mjs',
   'quadratic-inequality-chain-v1.mjs', // imported by every standalone kind as a frame helper
   'plane-marks.mjs', 'plane-regions.mjs', 'plane-vectors.mjs', 'plane-callouts.mjs', 'plane_regions_observer.py', 'plane-marks-observer-worker.py', 'primitive-observer-worker.py',
-  'graph_observer.py', 'graph-observer-worker.py', 'linked_exp_log_detail_observer.py', 'linear-text.mjs', 'polynomial-notation.mjs', 'cindy-observer.mjs',
+  'graph_observer.py', 'named_curve_intersections_observer.py', 'named_intersection_glyph_observer.py', 'graph-observer-worker.py', 'linked_exp_log_detail_observer.py', 'linear-text.mjs', 'polynomial-notation.mjs', 'cindy-observer.mjs',
   'layout-repair.mjs', 'layout-repair-audit.mjs', 'native-solution-overlay.mjs', 'fact-display-map-v1.mjs', 'repair-budget.mjs', 'source-policy.mjs',
   'blinded-review.mjs', 'resolve-request.mjs', 'encoding-adjudication.mjs', 'archive-inverse-observation-v1.mjs',
   // exam batch (the Archive page shared by the figures of one exam): imported by render-plan.mjs and construction-archive-capture-v1.mjs

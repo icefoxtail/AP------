@@ -10,6 +10,8 @@ import hashlib
 import math
 import re
 import xml.etree.ElementTree as ET
+from sphere_section_glyphs import verify_sphere_label
+from cylinder_helix_glyphs import verify_helix_name
 
 NS = '{http://www.w3.org/2000/svg}'
 DEFAULT_YAW_DEG = 28
@@ -173,7 +175,8 @@ def build_solid(spec):
         if kind == 'SPHERE': h, r0, r1 = 2 * r, r, r
         elif kind == 'HEMISPHERE': h, r0, r1 = r, r, r
         else:
-            h = float(spec['height'])
+            helix=spec.get('helix')
+            h = math.pi*helix['heightPi'] if isinstance(helix,dict) and helix.get('heightPi') is not None else float(spec['height'])
             narrow = {'CYLINDER': r, 'CONE': 0.0, 'CONE_FRUSTUM': float(spec.get('topRadius', 0))}[kind]
             r0, r1 = (narrow, r) if down else (r, narrow)
         names = spec.get('names') or {}
@@ -967,6 +970,252 @@ def _stroke_ok(el, expect_dashed, errors, ident):
     if vis is not None and (vis == 'hidden') != _dashed(el): errors.append('SOLID_VIS_ATTRIBUTE_INCONSISTENT:' + ident)
 
 
+def audit_lattice_cube(plan, solid, root, px, errors):
+    """Independently enumerate visible cell boundaries of the axis-aligned cube."""
+    spec = (plan.get('solids') or [None])[0]
+    grid = spec.get('lattice') if isinstance(spec, dict) else None
+    if grid is None:
+        if any(e.get('data-role') == 'lattice-grid' for e in root.iter()): errors.append('SOLID_LATTICE_UNDECLARED')
+        return
+    if len(plan.get('solids') or []) != 1 or any(k in plan for k in ('unit','space','dims','highlights','segments','section','marks','labels','view')): raise ValueError('SOLID_LATTICE_CONTEXT_UNSUPPORTED')
+    if not isinstance(grid, dict) or set(grid) != {'order','thickness','part'}: raise ValueError('SOLID_LATTICE_INVALID')
+    n, t, part = grid['order'], grid['thickness'], grid['part']
+    if type(n) is not int or type(t) is not int or not 3 <= n <= 12 or t < 1 or 2*t >= n or part not in ('WHOLE','CORE'): raise ValueError('SOLID_LATTICE_INVALID')
+    side = n if part == 'WHOLE' else n-2*t
+    if set(spec) - {'id','kind','base','height','names','lattice'}: raise ValueError('SOLID_LATTICE_CONTEXT_UNSUPPORTED')
+    if spec.get('kind') != 'PRISM' or spec.get('base') != {'kind':'RECT','width':side,'depth':side} or spec.get('height') != side or spec.get('names') != '........' or any(k in spec for k in ('cuts','bore','count')): raise ValueError('SOLID_LATTICE_CONTEXT_UNSUPPORTED')
+    # Count independently by enumerating all unit positions, not the producer's formula.
+    core = sum(1 for x in range(n) for y in range(n) for z in range(n) if all(t <= c < n-t for c in (x,y,z)))
+    if core != (n-2*t)**3 or n**3-core < 0: errors.append('SOLID_LATTICE_COUNT_MISMATCH')
+    expected = []
+    for k in range(1, side):
+        expected += [((k,0,side),(k,side,side)),((0,k,side),(side,k,side)),
+                     ((k,0,0),(k,0,side)),((0,0,k),(side,0,k)),
+                     ((side,k,0),(side,k,side)),((side,0,k),(side,side,k))]
+    lines = [e for e in root.iter(NS+'line') if e.get('data-role') == 'lattice-grid']
+    if len(lines) != len(expected): errors.append('SOLID_LATTICE_GRID_COUNT_MISMATCH')
+    remaining = list(expected)
+    for e in lines:
+        if e.get('data-solid') != solid['id'] or (e.get('stroke') or '').lower() != '#111' or e.get('stroke-width') != '1.6' or e.get('stroke-dasharray') is not None: errors.append('SOLID_LATTICE_GRID_STYLE_MISMATCH')
+        a, b = (_num(e,'x1'),_num(e,'y1')), (_num(e,'x2'),_num(e,'y2'))
+        def close(u,v): return math.hypot(u[0]-v[0],u[1]-v[1]) <= POS_TOL
+        matches = [i for i,(x,y) in enumerate(remaining) if (close(a,px(x)) and close(b,px(y))) or (close(a,px(y)) and close(b,px(x)))]
+        if len(matches) != 1: errors.append('SOLID_LATTICE_GRID_GEOMETRY_MISMATCH')
+        else: remaining.pop(matches[0])
+    if remaining: errors.append('SOLID_LATTICE_GRID_MISSING')
+    # Reject additional paint or inherited styling that could hide the boundaries.
+    attrs = {'viewBox','width','height','preserveAspectRatio','role','aria-labelledby','data-solid-figure','data-mode','data-scale','data-origin','data-yaw','data-pitch','data-publication-profile','data-safe-margin','style'}
+    if set(root.attrib) - attrs or root.get('style') != 'max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round': errors.append('SOLID_LATTICE_ROOT_STYLE_UNSUPPORTED')
+    try:
+        width, height = float(root.get('width')), float(root.get('height'))
+        box = [float(x) for x in (root.get('viewBox') or '').split()]
+        if width <= 0 or height <= 0 or box != [0,0,width,height]: errors.append('SOLID_LATTICE_VIEWBOX_MISMATCH')
+        for e in root.iter(NS+'line'):
+            if e.get('data-role') not in ('edge','lattice-grid'): continue
+            if any(not math.isfinite(v) for v in (_num(e,'x1'),_num(e,'x2'),_num(e,'y1'),_num(e,'y2'))) or not all(0 <= _num(e,k) <= width for k in ('x1','x2')) or not all(0 <= _num(e,k) <= height for k in ('y1','y2')): errors.append('SOLID_LATTICE_OUTSIDE_VIEWBOX'); break
+    except (TypeError,ValueError): errors.append('SOLID_LATTICE_VIEWBOX_MISMATCH')
+    children = [e for e in root if e.tag not in (NS+'title',NS+'desc')]
+    backgrounds = [e for e in root.iter(NS+'rect')]
+    if len(backgrounds) != 1 or not children or children[0] is not backgrounds[0] or backgrounds[0].attrib != {'width':root.get('width'),'height':root.get('height'),'fill':'#fff'}: errors.append('SOLID_LATTICE_BACKGROUND_INVALID')
+    for e in root.iter():
+        if e is root: continue
+        if e.tag == NS+'g':
+            if set(e.attrib) != {'data-layer'} or e.get('data-layer') != '40': errors.append('SOLID_LATTICE_PAINT_UNSUPPORTED'); break
+            continue
+        if e.tag in (NS+'title',NS+'desc'): continue
+        if backgrounds and e is backgrounds[0]: continue
+        if e.tag == NS+'line' and e.get('data-role') in ('edge','lattice-grid') and e.get('data-solid') == solid['id']:
+            if set(e.attrib) - {'id','data-role','data-solid','data-edge','data-vis','data-t0','data-t1','stroke','stroke-width','stroke-dasharray','fill','x1','y1','x2','y2'} or e.get('fill') != 'none' or e.get('stroke') != '#111' or e.get('stroke-width') != '1.6': errors.append('SOLID_LATTICE_PAINT_UNSUPPORTED')
+            continue
+        errors.append('SOLID_LATTICE_UNDECLARED_PRIMITIVE'); break
+
+
+def audit_sphere_section_triangle(plan, ctx, solids, frames, scale):
+    """Reconstruct the sphere-section triangle and read all visible objects from SVG."""
+    root, errors = ctx['root'], ctx['errors']
+    section = plan.get('section') or {}
+    tri = section.get('triangle')
+    roles = [e for e in root.iter() if (e.get('data-role') or '').startswith('sphere-section-') or (e.get('data-label-role') or '').startswith('sphere-section-')]
+    if tri is None:
+        if roles: errors.append('SPHERE_SECTION_TRIANGLE_UNDECLARED')
+        return
+    if not isinstance(tri,dict) or set(tri) != {'center','foot','rim','distance'}: raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_INVALID')
+    names = [tri['center'],tri['foot'],tri['rim']]
+    if any(not isinstance(n,str) or not re.fullmatch(r'[A-Z]',n) for n in names) or len(set(names)) != 3: raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_INVALID')
+    if len(solids)!=1 or solids[0]['kind']!='SPHERE' or section.get('kind')!='LEVEL' or any(k in plan for k in ('space','dims','segments','marks','highlights','labels','view')) or 'fill' in section: raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_UNSUPPORTED')
+    spec = (plan.get('solids') or [None])[0]
+    if (spec.get('names') or {}): raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_UNSUPPORTED')
+    solid=solids[0]; sid=solid['id']; radius=solid['r0']; m=re.fullmatch(r'([1-9]\d?)/([1-9]\d?)',section.get('at') or '')
+    if not m: raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_INVALID')
+    n,d=map(int,m.groups())
+    if n>=d: raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_INVALID')
+    z=2*radius*n/d; delta=abs(z-radius); rad=math.sqrt(radius*radius-delta*delta)
+    dist=tri['distance']
+    if type(dist) is not int or dist<=0 or abs(dist-delta)>1e-8*max(1,radius): raise ValueError('SOLID_SPHERE_SECTION_TRIANGLE_INVALID')
+    Tx,Ty=frames[sid]
+    def px(point):
+        q=project(point);return (Tx+scale*q[0],Ty-scale*q[1])
+    O,H=px((0,0,radius)),px((0,0,z))
+    A=px((SCREEN_X[0]*rad,SCREEN_X[1]*rad,z))
+    points={'center':O,'foot':H,'rim':A}
+    def close(a,b): return math.hypot(a[0]-b[0],a[1]-b[1])<=POS_TOL
+    ell=[e for e in root.iter(NS+'ellipse') if e.get('data-role')=='level-fill']
+    if len(ell)!=1 or ell[0].get('fill')!='none' or ell[0].get('fill-opacity') is not None: errors.append('SPHERE_SECTION_TRIANGLE_FILL_MISMATCH')
+    # The exposed circular section has a solid front and back; its internal triangle stays dashed.
+    for half in ('front','back'):
+        matches=[e for e in root.iter(NS+'path') if e.get('id')==sid+'-level-'+half]
+        if len(matches)!=1 or matches[0].get('data-circle')!='level' or matches[0].get('data-half')!=half.upper() or matches[0].get('data-vis')!='solid' or matches[0].get('stroke-dasharray') is not None: errors.append('SPHERE_SECTION_TRIANGLE_RIM_VISIBILITY:'+half)
+    circles=[e for e in root.iter(NS+'circle') if e.get('data-role')=='sphere-section-point']
+    if sorted(e.get('id') for e in circles)!=sorted('sphere-section-point-'+k for k in points): errors.append('SPHERE_SECTION_TRIANGLE_POINT_SET')
+    for e in circles:
+        key=(e.get('id') or '').removeprefix('sphere-section-point-')
+        if key not in points or e.get('data-solid')!=sid or e.get('data-point')!=key or not close((_num(e,'cx'),_num(e,'cy')),points[key]) or e.get('fill')!='#111' or abs(_num(e,'r')-2.4)>0.01: errors.append('SPHERE_SECTION_TRIANGLE_POINT_MISMATCH:'+key)
+    expected={'distance':(O,H),'section-radius':(H,A),'sphere-radius':(O,A)}
+    lines=[e for e in root.iter(NS+'line') if e.get('data-role')=='sphere-section-guide']
+    if sorted(e.get('id') for e in lines)!=sorted('sphere-section-'+k for k in expected): errors.append('SPHERE_SECTION_TRIANGLE_GUIDE_SET')
+    for e in lines:
+        key=(e.get('id') or '').removeprefix('sphere-section-')
+        if key not in expected: continue
+        a,b=expected[key]; got=((_num(e,'x1'),_num(e,'y1')),(_num(e,'x2'),_num(e,'y2')))
+        if not close(a,got[0]) or not close(b,got[1]) or e.get('data-solid')!=sid or e.get('stroke')!='#111' or e.get('stroke-width')!='1.6' or e.get('stroke-dasharray')!='5 4' or e.get('data-vis')!='hidden': errors.append('SPHERE_SECTION_TRIANGLE_GUIDE_MISMATCH:'+key)
+    markers=[e for e in root.iter(NS+'polyline') if e.get('data-role')=='sphere-section-right-angle']
+    if len(markers)!=1 or markers[0].get('id')!='sphere-section-right-angle': errors.append('SPHERE_SECTION_TRIANGLE_RIGHT_ANGLE_SET')
+    else:
+        got=_points(markers[0].get('points')); k=min(9,abs(O[1]-H[1])/4,abs(A[0]-H[0])/4); sign=1 if O[1]>H[1] else -1
+        want=[(H[0],H[1]+sign*k),(H[0]+k,H[1]+sign*k),(H[0]+k,H[1])]
+        if len(got)!=3 or any(not close(a,b) for a,b in zip(got,want)) or markers[0].get('stroke')!='#111' or markers[0].get('stroke-width')!='1.2' or markers[0].get('fill')!='none': errors.append('SPHERE_SECTION_TRIANGLE_RIGHT_ANGLE_MISMATCH')
+    expected_labels={'sphere-section-name-center':('name',names[0],O),'sphere-section-name-foot':('name',names[1],H),'sphere-section-name-rim':('name',names[2],A),'sphere-section-label-distance':('number',dist,(O,H))}
+    actual=[g for g in ctx['labels'] if (g.get('data-label-role') or '').startswith('sphere-section-')]
+    if sorted(g.get('id') for g in actual)!=sorted(expected_labels): errors.append('SPHERE_SECTION_TRIANGLE_LABEL_SET')
+    for g in actual:
+        ident=g.get('id'); entry=expected_labels.get(ident); box=ctx['boxes'].get(ident)
+        if entry is None or box is None: continue
+        typ,value,target=entry; tex=g.get('data-tex') or ''
+        owner='sphere-section-'+ident.rsplit('-',1)[-1]
+        if g.get('data-owner')!=owner or g.get('data-label-role')!=('sphere-section-name' if typ=='name' else 'sphere-section-label') or not verify_sphere_label(g,value,plan.get('unit') if typ=='number' else None): errors.append('SPHERE_SECTION_TRIANGLE_GLYPH_MISMATCH:'+ident)
+        if typ=='number':
+            parsed=label_number(tex)
+            if parsed is None or abs(parsed-value)>1e-6*max(1,abs(value)): errors.append('SPHERE_SECTION_TRIANGLE_LABEL_VALUE:'+ident)
+        elif tex!=value: errors.append('SPHERE_SECTION_TRIANGLE_LABEL_VALUE:'+ident)
+        if typ=='name':
+            c=(box[0]+box[2]/2,box[1]+box[3]/2)
+            own=math.hypot(c[0]-target[0],c[1]-target[1])
+            if own>48 or _box_seg_dist(box,target,target)<1.5 or any(own+2>=math.hypot(c[0]-q[0],c[1]-q[1]) for q in points.values() if q!=target): errors.append('SPHERE_SECTION_TRIANGLE_NAME_PLACEMENT:'+ident)
+        else:
+            if _box_seg_dist(box,*target)>48: errors.append('SPHERE_SECTION_TRIANGLE_LABEL_PLACEMENT:'+ident)
+    # Only the sphere, its two section arcs and the declared guides may be painted outside label fragments.
+    expected_paint={
+        'level-'+sid:('ellipse','level-fill','20'),
+        sid+'-outline-upper':('path','sphere-outline','40'), sid+'-outline-lower':('path','sphere-outline','40'),
+        sid+'-equator-front':('path','ellipse-arc','40'), sid+'-equator-back':('path','ellipse-arc','40'),
+        sid+'-level-front':('path','ellipse-arc','40'), sid+'-level-back':('path','ellipse-arc','40'),
+        'sphere-section-distance':('line','sphere-section-guide','40'), 'sphere-section-section-radius':('line','sphere-section-guide','40'),
+        'sphere-section-point-center':('circle','sphere-section-point','45'), 'sphere-section-point-foot':('circle','sphere-section-point','45'), 'sphere-section-point-rim':('circle','sphere-section-point','45'),
+        'sphere-section-right-angle':('polyline','sphere-section-right-angle','55')}
+    expected_paint['sphere-section-sphere-radius']=('line','sphere-section-guide','40')
+    painted=[]
+    for layer in [e for e in root if e.tag==NS+'g']:
+        if layer.get('data-layer')=='90':
+            if len(layer)!=1 or layer[0].tag!=NS+'g' or layer[0].get('id') not in expected_labels: errors.append('SPHERE_SECTION_TRIANGLE_UNDECLARED_PAINT')
+            continue
+        if len(layer)!=1: errors.append('SPHERE_SECTION_TRIANGLE_UNDECLARED_PAINT');continue
+        e=layer[0];ident=e.get('id');expected=expected_paint.get(ident)
+        if expected is None or (e.tag.removeprefix(NS),e.get('data-role'),layer.get('data-layer'))!=expected: errors.append('SPHERE_SECTION_TRIANGLE_UNDECLARED_PAINT')
+        if 'transform' in e.attrib or (e.tag==NS+'path' and (e.get('stroke')!='#111' or e.get('stroke-width')!='1.6' or e.get('fill')!='none')): errors.append('SPHERE_SECTION_TRIANGLE_PAINT_UNSUPPORTED')
+        painted.append(ident)
+    if sorted(painted)!=sorted(expected_paint): errors.append('SPHERE_SECTION_TRIANGLE_PAINT_SET')
+    # Invisible styles or an additional background must not hide a correct triangle.
+    children=[e for e in root if e.tag not in (NS+'title',NS+'desc')]
+    if not children or children[0].tag!=NS+'rect' or children[0].attrib!={'width':root.get('width'),'height':root.get('height'),'fill':'#fff'} or sum(1 for e in root.iter(NS+'rect'))!=1: errors.append('SPHERE_SECTION_TRIANGLE_BACKGROUND_INVALID')
+    root_attrs={'viewBox','width','height','preserveAspectRatio','role','aria-labelledby','data-solid-figure','data-mode','data-scale','data-origin','data-yaw','data-pitch','data-unit','data-publication-profile','data-safe-margin','style'}
+    if set(root.attrib)-root_attrs or root.get('style')!='max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round': errors.append('SPHERE_SECTION_TRIANGLE_PAINT_UNSUPPORTED')
+    for e in root.iter():
+        if any(k in e.attrib for k in ('opacity','stroke-opacity','fill-opacity','filter','mask','clip-path','display','visibility')) or (e is not root and 'style' in e.attrib): errors.append('SPHERE_SECTION_TRIANGLE_PAINT_UNSUPPORTED');break
+        if e.tag==NS+'g' and e.get('data-layer') is not None and (set(e.attrib)!={'data-layer'} or e.get('data-layer') not in ('20','40','45','55','90')): errors.append('SPHERE_SECTION_TRIANGLE_PAINT_UNSUPPORTED');break
+    try:
+        view=[float(v) for v in (root.get('viewBox') or '').split()];w,h=float(root.get('width')),float(root.get('height'))
+        if view != [0,0,w,h] or not (scale*radius < O[0] < w-scale*radius and scale*radius < O[1] < h-scale*radius) or any(not (0 < q[0] < w and 0 < q[1] < h) for q in points.values()): errors.append('SPHERE_SECTION_TRIANGLE_OUTSIDE_VIEWBOX')
+    except (ValueError,TypeError): errors.append('SPHERE_SECTION_TRIANGLE_OUTSIDE_VIEWBOX')
+
+
+def audit_cylinder_helix(plan, ctx, solids, frames, scale):
+    """Rebuild a one-turn helix and its visibility from the plan, then read the SVG."""
+    root,errors=ctx['root'],ctx['errors']; specs=plan.get('solids') or []; spec=specs[0] if len(specs)==1 else {}; q=spec.get('helix') if isinstance(spec,dict) else None
+    drawn=[e for e in root.iter() if (e.get('data-role') or '') in ('cylinder-helix','helix-point') or (e.get('data-label-role') or '')=='helix-name']
+    if q is None:
+        if drawn: errors.append('SOLID_HELIX_UNDECLARED')
+        return
+    if not isinstance(q,dict) or set(q)-{'direction','start','end','heightPi'} or set(q)<{'direction','start','end'} or q.get('direction') not in ('FRONT_FIRST','BACK_FIRST'): raise ValueError('SOLID_HELIX_INVALID')
+    if any(not isinstance(q[k],str) or not re.fullmatch(r'[A-Z]',q[k]) for k in ('start','end')) or q['start']==q['end']: raise ValueError('SOLID_HELIX_INVALID')
+    if 'heightPi' in q and (type(q['heightPi']) is not int or not 1<=q['heightPi']<=100 or 'height' in spec): raise ValueError('SOLID_HELIX_INVALID')
+    if len(solids)!=1 or spec.get('kind')!='CYLINDER' or set(spec)-{'id','kind','radius','height','helix'} or any(k in spec for k in ('inside','on','axis','baseFill','bore','cut','orientation','names')) or any(k in plan for k in ('unit','space','dims','highlights','segments','section','marks','labels','view')) or '한 예' not in ((plan.get('solidCaption') or {}).get('text') or '') or ('caption' in plan and (not isinstance(plan['caption'],str) or '한 예' not in plan['caption'])) or ('accessibilityDescription' in plan and (not isinstance(plan['accessibilityDescription'],str) or '한 예' not in plan['accessibilityDescription'])): raise ValueError('SOLID_HELIX_CONTEXT_UNSUPPORTED')
+    solid=solids[0];sid=solid['id'];r=solid['r0'];h=solid['height'];Tx,Ty=frames[sid]
+    if not (r>0 and h>0 and math.isfinite(r) and math.isfinite(h)): raise ValueError('SOLID_HELIX_INVALID')
+    sgn=-1 if q['direction']=='FRONT_FIRST' else 1
+    def xy(t):
+        a=2*math.pi*t
+        v=(r*math.cos(a)*SCREEN_X[0]+sgn*r*math.sin(a)*DEPTH[0],r*math.cos(a)*SCREEN_X[1]+sgn*r*math.sin(a)*DEPTH[1],h*t)
+        u=project(v);return (Tx+scale*u[0],Ty-scale*u[1])
+    def near(a,b):return math.hypot(a[0]-b[0],a[1]-b[1])<=POS_TOL
+    paths=[e for e in root.iter(NS+'polyline') if e.get('data-role')=='cylinder-helix']
+    if sorted(e.get('id') for e in paths)!=['helix-first','helix-second']: errors.append('SOLID_HELIX_PATH_SET')
+    for e in paths:
+        part=e.get('data-part'); half={'first':0,'second':1}.get(part)
+        if half is None: errors.append('SOLID_HELIX_PART_INVALID');continue
+        points=_points(e.get('points'));expected=[xy((half+k/32)/2) for k in range(33)]
+        # The outward radial normal, dotted with the viewing direction, decides front/back independently of the SVG style.
+        angle=2*math.pi*((half+.5)/2)
+        normal=(math.cos(angle)*SCREEN_X[0]+sgn*math.sin(angle)*DEPTH[0],math.cos(angle)*SCREEN_X[1]+sgn*math.sin(angle)*DEPTH[1],0.0)
+        facing=vdot(normal,VIEW)
+        if abs(facing)<.1: errors.append('SOLID_HELIX_VISIBILITY_DEGENERATE:'+part)
+        hidden=facing<0
+        if hidden != ((half==1) if q['direction']=='FRONT_FIRST' else (half==0)): errors.append('SOLID_HELIX_DIRECTION_MISMATCH:'+part)
+        if e.get('id')!='helix-'+part or e.get('data-solid')!=sid or len(points)!=33 or any(not near(a,b) for a,b in zip(points,expected)): errors.append('SOLID_HELIX_GEOMETRY_MISMATCH:'+part)
+        if e.get('stroke')!='#111' or e.get('stroke-width')!='1.8' or e.get('fill')!='none' or e.get('stroke-dasharray')!=('5 4' if hidden else None) or e.get('data-vis')!=('hidden' if hidden else 'solid'): errors.append('SOLID_HELIX_VISIBILITY_MISMATCH:'+part)
+    ends={'start':xy(0),'end':xy(1)}
+    if abs(ends['start'][0]-ends['end'][0])>POS_TOL: errors.append('SOLID_HELIX_SEAM_MISMATCH')
+    dots=[e for e in root.iter(NS+'circle') if e.get('data-role')=='helix-point']
+    if sorted(e.get('id') for e in dots)!=['helix-point-end','helix-point-start']: errors.append('SOLID_HELIX_POINT_SET')
+    for e in dots:
+        key=(e.get('id') or '').removeprefix('helix-point-')
+        if key not in ends or e.get('data-solid')!=sid or e.get('data-point')!=key or not near((_num(e,'cx'),_num(e,'cy')),ends[key]) or e.get('fill')!='#111' or abs(_num(e,'r')-2.4)>.01: errors.append('SOLID_HELIX_POINT_MISMATCH:'+key)
+    labels=[g for g in ctx['labels'] if g.get('data-label-role')=='helix-name']
+    if sorted(g.get('id') for g in labels)!=['helix-name-end','helix-name-start']: errors.append('SOLID_HELIX_LABEL_SET')
+    for g in labels:
+        key=(g.get('id') or '').removeprefix('helix-name-'); box=ctx['boxes'].get(g.get('id'))
+        if key not in ends or box is None: errors.append('SOLID_HELIX_LABEL_MISMATCH');continue
+        if g.get('data-owner')!='helix-'+key or not verify_helix_name(g,q[key]): errors.append('SOLID_HELIX_GLYPH_MISMATCH:'+key)
+        c=(box[0]+box[2]/2,box[1]+box[3]/2);own=math.hypot(c[0]-ends[key][0],c[1]-ends[key][1]);other=ends['end' if key=='start' else 'start']
+        if own>48 or _box_seg_dist(box,ends[key],ends[key])<1.5 or own+2>=math.hypot(c[0]-other[0],c[1]-other[1]): errors.append('SOLID_HELIX_LABEL_PLACEMENT:'+key)
+    expected_paint={sid+'-base-front':('path','ellipse-arc','40'),sid+'-base-back':('path','ellipse-arc','40'),sid+'-top-front':('path','ellipse-arc','40'),sid+'-top-back':('path','ellipse-arc','40'),sid+'-side-left':('line','silhouette','40'),sid+'-side-right':('line','silhouette','40'),'helix-first':('polyline','cylinder-helix','55'),'helix-second':('polyline','cylinder-helix','55'),'helix-point-start':('circle','helix-point','45'),'helix-point-end':('circle','helix-point','45')}
+    painted=[]
+    for layer in [e for e in root if e.tag==NS+'g']:
+        if set(layer.attrib)!={'data-layer'} or len(layer)!=1: errors.append('SOLID_HELIX_UNDECLARED_PAINT');continue
+        e=layer[0]
+        if layer.get('data-layer')=='90':
+            if e.tag!=NS+'g' or e.get('id') not in ('helix-name-start','helix-name-end'): errors.append('SOLID_HELIX_UNDECLARED_PAINT')
+            continue
+        ident=e.get('id');expect=expected_paint.get(ident)
+        if expect is None or (e.tag.removeprefix(NS),e.get('data-role'),layer.get('data-layer'))!=expect or 'transform' in e.attrib: errors.append('SOLID_HELIX_UNDECLARED_PAINT')
+        if e.tag==NS+'path' and (e.get('stroke')!='#111' or e.get('stroke-width')!='1.6' or e.get('fill')!='none'): errors.append('SOLID_HELIX_UNDECLARED_PAINT')
+        if e.tag==NS+'line' and (e.get('stroke')!='#111' or e.get('stroke-width')!='1.7' or e.get('fill')!='none'): errors.append('SOLID_HELIX_UNDECLARED_PAINT')
+        painted.append(ident)
+    if sorted(painted)!=sorted(expected_paint): errors.append('SOLID_HELIX_PAINT_SET')
+    for key,hidden in [('base-front',False),('base-back',True),('top-front',False),('top-back',False)]:
+        e=next((x for x in root.iter(NS+'path') if x.get('id')==sid+'-'+key),None)
+        if e is None or e.get('stroke-dasharray')!=('5 4' if hidden else None) or e.get('data-vis')!=('hidden' if hidden else 'solid'): errors.append('SOLID_HELIX_RIM_VISIBILITY:'+key)
+    children=[e for e in root if e.tag not in (NS+'title',NS+'desc')]
+    if not children or children[0].tag!=NS+'rect' or children[0].attrib!={'width':root.get('width'),'height':root.get('height'),'fill':'#fff'} or sum(1 for e in root.iter(NS+'rect'))!=1: errors.append('SOLID_HELIX_BACKGROUND_INVALID')
+    root_attrs={'viewBox','width','height','preserveAspectRatio','role','aria-labelledby','data-solid-figure','data-mode','data-scale','data-origin','data-yaw','data-pitch','data-publication-profile','data-safe-margin','style'}
+    if set(root.attrib)-root_attrs or root.get('style')!='max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round': errors.append('SOLID_HELIX_PAINT_UNSUPPORTED')
+    for e in root.iter():
+        if any(k in e.attrib for k in ('opacity','stroke-opacity','fill-opacity','filter','mask','clip-path','display','visibility')) or (e is not root and 'style' in e.attrib):errors.append('SOLID_HELIX_PAINT_UNSUPPORTED');break
+    try:
+        view=[float(v) for v in (root.get('viewBox') or '').split()];w,hpx=float(root.get('width')),float(root.get('height'))
+        if view!=[0,0,w,hpx] or not (0<Tx-scale*r and Tx+scale*r<w and 0<Ty-scale*(h*math.cos(PITCH)+r*math.sin(PITCH)) and Ty+scale*r*math.sin(PITCH)<hpx) or any(not(0<p[0]<w and 0<p[1]<hpx) for p in ends.values()): errors.append('SOLID_HELIX_OUTSIDE_VIEWBOX')
+    except (TypeError,ValueError):errors.append('SOLID_HELIX_OUTSIDE_VIEWBOX')
+
+
 def audit_solids(plan, ctx):
     root, errors = ctx['root'], ctx['errors']
     if any(isinstance(spec, dict) and spec.get('kind') == PRISM_UNION_KIND for spec in plan.get('solids') or []):
@@ -1049,6 +1298,7 @@ def audit_solids(plan, ctx):
                 else:
                     for key in vertex_keys(solid, i): named[key] = (sid, px(p), p)
             check_poly_edges(solid, root, px, scale, errors)
+            audit_lattice_cube(plan, solid, root, px, errors)
             if solid.get('bore'): check_poly_bore(solid, root, px, scale, errors, ctx['segments'])
             audit_aux_points((specs_by_id.get(sid) or {}).get('points'), solid, named, px, root, errors)
             audit_counts(solid, (specs_by_id.get(sid) or {}).get('count') or {}, px, ctx)
@@ -1201,6 +1451,8 @@ def audit_solids(plan, ctx):
     check_angle_labels(plan, ctx)
     check_axes_and_text_labels(plan, ctx)
     check_slant_marks(plan, ctx)
+    audit_sphere_section_triangle(plan, ctx, solids, frames, scale)
+    audit_cylinder_helix(plan, ctx, solids, frames, scale)
 
 
 MAX_BALLS = 6

@@ -43,13 +43,13 @@ function makeEngine(repo) {
 }
 async function loadMods(E) {
   if (E.mods) return E.mods;
-  const [contracts, phase2, plane, comp, chain, nlf, sol, scf, sdg, ell, cfv, lpf, hidden, pair, vec, typo] = await Promise.all([
+  const [contracts, phase2, plane, comp, chain, nlf, sol, scf, sdg, ell, cfv, lpf, clk, hidden, pair, vec, typo] = await Promise.all([
     'contracts.mjs', 'phase2.mjs', 'plane-marks.mjs', 'composite-candidate-svg-v1.mjs', 'quadratic-inequality-chain-v1.mjs', 'number-line-v1.mjs', 'solid-figure-v1.mjs',
-    'stat-chart-v1.mjs', 'set-diagram-v1.mjs', 'ellipse-figure-v1.mjs', 'container-fill-v1.mjs', 'lattice-path-v1.mjs', 'hidden-curve-label.mjs', 'discontinuous-pair-v1.mjs',
+    'stat-chart-v1.mjs', 'set-diagram-v1.mjs', 'ellipse-figure-v1.mjs', 'container-fill-v1.mjs', 'lattice-path-v1.mjs', 'clock-figure-v1.mjs', 'hidden-curve-label.mjs', 'discontinuous-pair-v1.mjs',
     'plane-vectors.mjs', 'typography.mjs'].map(E.imp));
   let hints = null, guide = null; try { hints = await import(pathToFileURL(path.join(E.prod, '../ops/tools/hints.mjs')).href); } catch { /* 힌트는 없어도 된다 */ }
   try { guide = await import(pathToFileURL(path.join(E.prod, 'error-guidance.mjs')).href); } catch { /* 없어도 된다 */ }
-  return (E.mods = { contracts, phase2, plane, comp, chain, nlf, sol, scf, sdg, ell, cfv, lpf, hidden, pair, vec, typo, hints, guide });
+  return (E.mods = { contracts, phase2, plane, comp, chain, nlf, sol, scf, sdg, ell, cfv, lpf, clk, hidden, pair, vec, typo, hints, guide });
 }
 
 // ---------------------------------------------------------------- python 호스트(요청마다 python 을 새로 띄우지 않는다)
@@ -133,6 +133,21 @@ async function lintPlan(plan, ctx) {
     if (cap === M.scf.FIGURE_CAPABILITY) { stage = 'stat-chart'; M.scf.checkStatChartPlan(authored); return deepStandalone(M, authored, identity, 'scf', ctx); }
     if (cap === M.cfv.FIGURE_CAPABILITY) { stage = 'container-fill'; M.cfv.checkContainerFillPlan(authored); return { status: 'OK' }; }
     if (cap === M.lpf.FIGURE_CAPABILITY) { stage = 'lattice-path'; M.lpf.checkLatticePathPlan(authored); return deepStandalone(M, authored, identity, 'lpf', ctx); }
+    if (cap === M.clk.FIGURE_CAPABILITY) {
+      stage = 'clock-figure';
+      // Role/paint fields are consumed by render-plan before the standalone checker.
+      const { figureRole, keepProblemColor, ...visual } = authored;
+      if (figureRole !== undefined && !['problem', 'solution'].includes(figureRole)) throw new Refusal('INVALID_FIGURE_ROLE', stage);
+      if (keepProblemColor !== undefined && typeof keepProblemColor !== 'boolean') throw new Refusal('INVALID_KEEP_PROBLEM_COLOR', stage);
+      M.clk.checkClockPlan(visual);
+      if (ctx.deep) {
+        // A minimum-size static probe, not an Archive profile or a browser/render verdict.
+        stage = 'clock-static';
+        const candidate = await M.clk.buildClockStaticCandidate(visual, identity, 20);
+        if (candidate.status !== 'STATIC_VERIFIED') fail('CLOCK_STATIC_AUDIT_FAILED', stage);
+      }
+      return { status: 'OK', note: ctx.deep ? 'STATIC_VERIFIED; ARCHIVE_RENDER_NOT_RUN' : 'CLOCK_MODEL_ONLY; ARCHIVE_RENDER_NOT_RUN' };
+    }
     if (cap === M.ell.FIGURE_CAPABILITY) {
       stage = 'ellipse';
       const model = await M.ell.solveEllipseFigure(authored);

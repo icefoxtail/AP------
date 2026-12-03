@@ -2330,7 +2330,153 @@ def audit_slots(chart, doc):
     return {'slots': len(slots), 'counts': [t for k, t, _ in slots if k == 'COUNT'], 'join': join}
 
 
-AUDITS = {'HISTOGRAM': audit_freq, 'FREQUENCY_POLYGON': audit_freq, 'STEM_LEAF': audit_stem, 'BOX_PLOT': audit_box, 'SCATTER': audit_scatter, 'DICE_TABLE': audit_dice, 'TREE': audit_tree, 'SLOTS': audit_slots, 'DOT_PLOT': audit_dot, 'NORMAL_CURVE': audit_normal}
+# The six literal digits used by this opt-in chart. Digests are derived independently from the pinned MathJax TeX normal font asset
+# mathjax-full/js/output/svg/fonts/tex/normal.js (source SHA-256 2bd111364fc0383901ac7d4c74156067fa43fe7f509bd974d0e557261be7867a),
+# with MathJax's leading M and trailing Z. A MathJax upgrade must update these reference glyphs and their tests together.
+SPARSE_DIGITS = {
+    '0': ('e5d7f692e44da7fd6d13e0e17e269dfd90136a714118efd098a0a8809cf7f33e', .666, .022),
+    '1': ('2572652cf3de9373896bba3d6375c1507a65cdae910c27d4369c96b60c0b87e4', .666, 0),
+    '2': ('55ff83ceac3e9419dc1363ed71a0b8702e347ae8918d488c1fa832333efd9949', .666, 0),
+    '3': ('f0001495d8ebc3ade677ebe8fe4a94c40e77eaca366972d532c889918adde5a7', .665, .022),
+    '4': ('bbe9d3bf1e1ec3410e4d43ead2543db00f36c9c9ea7f6f74c755f066de08a77a', .677, 0),
+    '5': ('0bf98bd696af80d336a6d9210f05a59a5f154e9539282f458b6db9bb5c661288', .666, .022),
+}
+
+def sparse_digit_outline(label, expected, doc):
+    # Only the supported single-digit MathJax outline grammar is accepted; no metadata claims count as glyph evidence.
+    try:
+        digest, ascent, descent = SPARSE_DIGITS[expected]
+        font = num(label,'data-font-px'); x,y,w,h = box_of(label)
+        if any(not math.isfinite(v) for v in (x,y,w,h)) or not 11 <= font <= 32 or abs(w-font*.5)>TOL or abs(h-font*(ascent+descent))>TOL: raise ValueError()
+        match = re.fullmatch(r'translate\(([-0-9.]+) ([-0-9.]+)\)',label.get('transform',''))
+        if not match or abs(float(match.group(1))-x)>TOL or abs(float(match.group(2))-y)>TOL: raise ValueError()
+        if len(label)!=1: raise ValueError()
+        svg=label[0]
+        if svg.tag!=NS+'svg' or set(svg.attrib)!={'width','height','viewBox','data-outline-width','data-outline-height','id','data-owner','data-fact-role'}: raise ValueError()
+        vb=[float(v) for v in re.split(r'[ ,]+',svg.get('viewBox','').strip())]
+        if len(vb)!=4 or any(not math.isfinite(v) for v in vb) or any(abs(a-b)>TOL for a,b in zip(vb,(0,0,w,h))): raise ValueError()
+        if any(abs(num(svg,k)-v)>TOL for k,v in [('width',w),('height',h),('data-outline-width',w),('data-outline-height',h)]): raise ValueError()
+        if svg.get('data-owner')!=label.get('data-owner') or svg.get('data-fact-role')!='DERIVED_INTERMEDIATE' or len(svg)!=1: raise ValueError()
+        outer=svg[0]
+        if outer.tag!=NS+'g' or set(outer.attrib)!={'data-outline-units-per-em','transform'} or outer.get('data-outline-units-per-em')!='1000' or len(outer)!=1: raise ValueError()
+        tr=re.fullmatch(r'translate\(([-0-9.]+) ([-0-9.]+)\) scale\(([-0-9.]+)\)',outer.get('transform',''))
+        if not tr or abs(float(tr.group(1)))>TOL or abs(float(tr.group(2))-font*ascent)>TOL or abs(float(tr.group(3))-font/1000)>1e-7: raise ValueError()
+        paint=outer[0]
+        if paint.tag!=NS+'g' or paint.attrib!={'stroke':'currentColor','fill':'currentColor','stroke-width':'30','transform':'scale(1,-1)'} or len(paint)!=1: raise ValueError()
+        math_node=paint[0]
+        if math_node.tag!=NS+'g' or math_node.attrib!={'data-mml-node':'math'} or len(math_node)!=1: raise ValueError()
+        mn=math_node[0]
+        if mn.tag!=NS+'g' or mn.attrib!={'data-mml-node':'mn'} or len(mn)!=1: raise ValueError()
+        path=mn[0]
+        if path.tag!=NS+'path' or set(path.attrib)!={'data-c','d'} or len(path) or path.get('data-c')!=format(ord(expected),'X'): raise ValueError()
+        if hashlib.sha256(path.get('d','').encode('utf-8')).hexdigest()!=digest: raise ValueError()
+    except (ValueError,TypeError,KeyError,IndexError,OverflowError):
+        doc.err('SC_SPARSE_DIGIT_OUTLINE:' + str(label.get('id')))
+
+
+def audit_sparse_outline_bars(chart, doc):
+    # Independent source-plan derivation; expected relative heights are never read from SVG metadata.
+    if set(chart) != {'kind', 'panels'}: fail('STAT_CHART_PLAN_INVALID')
+    panels = chart.get('panels')
+    if not isinstance(panels, list) or len(panels) != 5: fail('STAT_SPARSE_PANEL_COUNT')
+    values = []
+    for panel in panels:
+        if not isinstance(panel, dict) or set(panel) != {'heights'} or not isinstance(panel['heights'], list) or len(panel['heights']) != 3: fail('STAT_SPARSE_PANEL_INVALID')
+        row = [frac(v, 'STAT_SPARSE_HEIGHT_INVALID') for v in panel['heights']]
+        if any(v <= 0 or v > 1000 for v in row): fail('STAT_SPARSE_HEIGHT_INVALID')
+        values.append(row)
+    maximum = max(v for row in values for v in row)
+    if any(v * 10 < maximum for row in values for v in row): fail('STAT_SPARSE_HEIGHT_TOO_SMALL')
+    allowed_root={'viewBox','width','height','preserveAspectRatio','role','aria-labelledby','data-stat-chart','data-kind','data-publication-profile','data-safe-margin','style'}
+    if set(doc.root.attrib)-allowed_root or doc.root.get('style') not in (None,'max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round'):
+        doc.err('SC_SPARSE_ROOT_STYLE')
+    try:
+        vb=[float(v) for v in re.split(r'[ ,]+',doc.root.get('viewBox','').strip())]
+        if len(vb)!=4 or any(not math.isfinite(v) for v in vb) or any(abs(a-b)>TOL for a,b in zip(vb,(0,0,720,500))) or abs(num(doc.root,'width')-720)>TOL or abs(num(doc.root,'height')-500)>TOL: doc.err('SC_SPARSE_ROOT_VIEWBOX')
+    except (TypeError,ValueError): doc.err('SC_SPARSE_ROOT_VIEWBOX')
+    children=list(doc.root)
+    if len(children)<3 or [e.tag for e in children[:3]]!=[NS+'title',NS+'desc',NS+'rect'] or doc.root.get('preserveAspectRatio') not in (None,'xMidYMid meet'):
+        doc.err('SC_SPARSE_GROUP_STRUCTURE')
+    last_layer=-1
+    for group in children[3:]:
+        if group.tag!=NS+'g' or set(group.attrib)!={'data-layer'} or len(group)!=1:
+            doc.err('SC_SPARSE_GROUP_STRUCTURE'); continue
+        child=group[0]; role=child.get('data-role'); label_role=child.get('data-label-role')
+        expected_layer=90 if label_role in ('sparse-option','sparse-origin') else {'sparse-axis':30,'sparse-arrow':30,'sparse-ring':30,'sparse-bar':40}.get(role)
+        try: layer=int(group.get('data-layer',''))
+        except ValueError: layer=-1
+        if expected_layer is None or layer!=expected_layer or layer<last_layer: doc.err('SC_SPARSE_GROUP_STRUCTURE')
+        last_layer=layer
+    def near(el, key, value, code):
+        if abs(num(el, key) - value) > TOL: doc.err(code)
+    def element(id, tag, role):
+        el = doc.by_id.get(id)
+        if el is None or el.tag != NS + tag or el.get('data-role') != role:
+            doc.err('SC_SPARSE_MISSING:' + id); return None
+        return el
+    # No undeclared outer drawing primitives may be added around the expected labels and bars.
+    backgrounds = []
+    def inspect(node, in_label=False):
+        in_label = in_label or (node.tag == NS + 'g' and node.get('data-label-role') is not None)
+        if not in_label and node is not doc.root and any(node.get(k) is not None for k in ('transform','style','opacity','fill-opacity','stroke-opacity','display','visibility','clip-path','mask','filter')):
+            doc.err('SC_SPARSE_UNDECLARED_STYLE')
+        if not in_label and node.tag in {NS+'rect',NS+'line',NS+'circle',NS+'polygon',NS+'polyline',NS+'path',NS+'text',NS+'image'}:
+            role=node.get('data-role')
+            if node.tag == NS+'rect' and role is None and node.get('id') is None:
+                backgrounds.append(node)
+            elif role not in {'sparse-bar','sparse-axis','sparse-arrow','sparse-ring'} or node.tag != NS+{'sparse-bar':'rect','sparse-axis':'line','sparse-arrow':'polygon','sparse-ring':'circle'}[role]:
+                doc.err('SC_SPARSE_UNDECLARED_PRIMITIVE')
+        for child in node: inspect(child,in_label)
+    inspect(doc.root)
+    for label in doc.labels:
+        if any(any(e.get(k) is not None for k in ('style','opacity','fill-opacity','stroke-opacity','display','visibility','clip-path','mask','filter')) for e in label.iter()):
+            doc.err('SC_SPARSE_LABEL_PAINT')
+    if len(backgrounds)!=1 or set(backgrounds[0].attrib)!={'width','height','fill'} or backgrounds[0].get('fill')!='#fff' or num(backgrounds[0],'width')!=720 or num(backgrounds[0],'height')!=500:
+        doc.err('SC_SPARSE_BACKGROUND')
+    expected_roles={'sparse-bar':15, 'sparse-axis':10, 'sparse-arrow':10, 'sparse-ring':5}
+    for role, count in expected_roles.items():
+        tags={'sparse-bar':'rect','sparse-axis':'line','sparse-arrow':'polygon','sparse-ring':'circle'}
+        if len(doc.role(tags[role], role)) != count: doc.err('SC_SPARSE_INVENTORY:' + role)
+    if len(doc.label_role('sparse-option')) != 5 or len(doc.label_role('sparse-origin')) != 5 or len(doc.labels) != 10: doc.err('SC_SPARSE_LABEL_INVENTORY')
+    for i, row in enumerate(values):
+        ox=(i%3)*240; oy=(i//3)*250; base=oy+180; x0=ox+65
+        for j,v in enumerate(row):
+            name='sparse-bar-%d-%d' % (i,j); el=element(name,'rect','sparse-bar')
+            if el is None: continue
+            height=110*float(v/maximum)
+            for key, val in [('x',ox+87+j*40),('y',base-height),('width',25),('height',height)]: near(el,key,val,'SC_SPARSE_BAR_GEOMETRY:%d:%d' % (i,j))
+            if el.get('fill') != 'none' or el.get('stroke') != '#111' or el.get('stroke-width') != '2': doc.err('SC_SPARSE_BAR_STYLE:%d:%d' % (i,j))
+            if el.get('data-panel') != str(i) or el.get('data-bar') != str(j): doc.err('SC_SPARSE_BAR_OWNER:%d:%d' % (i,j))
+        for axis,coords in [('x',(x0,base,ox+214,base)),('y',(x0,base,x0,oy+48))]:
+            el=element('sparse-%s-%d' % (axis,i),'line','sparse-axis')
+            if el is not None:
+                for key,val in zip(('x1','y1','x2','y2'),coords): near(el,key,val,'SC_SPARSE_AXIS:%d:%s' % (i,axis))
+                if el.get('stroke') != '#111' or el.get('stroke-width') != '1.2' or el.get('fill') != 'none' or el.get('data-panel') != str(i) or el.get('data-axis') != axis: doc.err('SC_SPARSE_AXIS_STYLE:%d:%s' % (i,axis))
+            head=element('sparse-%s-head-%d' % (axis,i),'polygon','sparse-arrow')
+            points=('%s,%s %s,%s %s,%s' % ((ox+222,base,ox+213,base-4,ox+213,base+4) if axis=='x' else (x0,oy+40,x0-4,oy+49,x0+4,oy+49)))
+            if head is not None and (head.get('points') != points or head.get('fill') != '#111' or head.get('stroke') != 'none' or head.get('data-panel') != str(i) or head.get('data-axis') != axis): doc.err('SC_SPARSE_ARROW:%d:%s' % (i,axis))
+        ring=element('sparse-option-ring-%d' % i,'circle','sparse-ring')
+        if ring is not None:
+            for key,val in [('cx',ox+36),('cy',oy+40),('r',24)]: near(ring,key,val,'SC_SPARSE_RING:%d' % i)
+            if ring.get('fill') != 'none' or ring.get('stroke') != '#111' or ring.get('stroke-width') != '1.8' or ring.get('data-panel') != str(i): doc.err('SC_SPARSE_RING_STYLE:%d' % i)
+        label=doc.label_of('sparse-option-ring-%d' % i,'sparse-option')
+        if label is not None:
+            sparse_digit_outline(label,str(i+1),doc)
+            if label.get('data-tex') != str(i+1): doc.err('SC_SPARSE_OPTION_TEXT:%d' % i)
+            cx,cy=centre(label)
+            _,_,w,h=box_of(label)
+            if w>44 or h>44: doc.err('SC_SPARSE_OPTION_TOO_LARGE:%d' % i)
+            if abs(cx-(ox+36)) > LABEL_TOL or abs(cy-(oy+40)) > LABEL_TOL: doc.err('SC_SPARSE_OPTION_POSITION:%d' % i)
+        label=doc.label_of('sparse-y-%d' % i,'sparse-origin')
+        if label is not None:
+            sparse_digit_outline(label,'0',doc)
+            if label.get('data-tex') != '0': doc.err('SC_SPARSE_ORIGIN_TEXT:%d' % i)
+            x,y,w,h=box_of(label)
+            if abs(x+w-(x0-5))>LABEL_TOL or abs(y-(base+4))>LABEL_TOL: doc.err('SC_SPARSE_ORIGIN_POSITION:%d' % i)
+    return {'panels':5,'bars':15}
+
+
+AUDITS = {'SPARSE_OUTLINE_BARS': audit_sparse_outline_bars, 'HISTOGRAM': audit_freq, 'FREQUENCY_POLYGON': audit_freq, 'STEM_LEAF': audit_stem, 'BOX_PLOT': audit_box, 'SCATTER': audit_scatter, 'DICE_TABLE': audit_dice, 'TREE': audit_tree, 'SLOTS': audit_slots, 'DOT_PLOT': audit_dot, 'NORMAL_CURVE': audit_normal}
 
 
 def audit(chart, svg, compact=False, accessibility_description=None):
