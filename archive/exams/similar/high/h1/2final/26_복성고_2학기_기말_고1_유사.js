@@ -2,6 +2,8 @@ window.examTitle = "26_복성고_2학기_기말_고1_유사";
 
 window.questionBank = [
   {
+    "image": "assets/images/26_복성고_2학기_기말_고1_유사/q01.svg",
+    "imageAlt": "집합 X의 1과 2에서 각각 b로, 3에서 d로 화살표가 이어지는 대응이다.",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-07",
@@ -198,6 +200,9 @@ window.questionBank = [
     "variationType": "CONFIRMATION"
   },
   {
+    "solutionImage": "assets/images/26_복성고_2학기_기말_고1_유사/q06-solution.svg",
+    "solutionImageAlt": "평행이동 전후의 유리함수와 점근선 교점",
+    "solutionImageSize": "full",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-08",
@@ -238,6 +243,9 @@ window.questionBank = [
     "variationType": "CONFIRMATION"
   },
   {
+    "solutionImage": "assets/images/26_복성고_2학기_기말_고1_유사/q07-solution.svg",
+    "solutionImageAlt": "분모의 영점은 제외하고 근호의 실수 조건을 함께 적용한다.",
+    "solutionImageSize": "full",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-09",
@@ -281,6 +289,9 @@ window.questionBank = [
     "variationType": "CONFIRMATION"
   },
   {
+    "solutionImage": "assets/images/26_복성고_2학기_기말_고1_유사/q08-solution.svg",
+    "solutionImageAlt": "두 허용 구간 안의 정수 계수를 센다.",
+    "solutionImageSize": "full",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-06",
@@ -409,6 +420,11 @@ window.questionBank = [
     "variationType": "CONFIRMATION"
   },
   {
+    "image": "assets/images/26_복성고_2학기_기말_고1_유사/q11.svg",
+    "imageAlt": "카드 앞면의 위치는 왼쪽부터 A, K, 4, 7 순이다.",
+    "solutionImage": "assets/images/26_복성고_2학기_기말_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "카드 앞면의 위치는 왼쪽부터 A, K, 4, 7 순이다. 밑줄은 확인할 카드를 나타낸다.",
+    "solutionImageSize": "medium",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-06",
@@ -447,6 +463,10 @@ window.questionBank = [
     "variationType": "CONFIRMATION"
   },
   {
+    "solutionImage": "assets/images/26_복성고_2학기_기말_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "이차부등식의 해집합이 한 점이면 포물선은 x축에 접한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-06",
@@ -611,6 +631,9 @@ window.questionBank = [
     "variationType": "CONFIRMATION"
   },
   {
+    "solutionImage": "assets/images/26_복성고_2학기_기말_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "a=2, b=4에서 두 치역이 실수 전체를 덮는다.",
+    "solutionImageSize": "full",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-07",
@@ -655,6 +678,9 @@ window.questionBank = [
     "variationType": "CONFIRMATION"
   },
   {
+    "solutionImage": "assets/images/26_복성고_2학기_기말_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "U=Y, D=Y−{7}로 두면 A는 D의 원소 3개를 고른 부분집합이다.",
+    "solutionImageSize": "full",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-07",
@@ -699,6 +725,9 @@ window.questionBank = [
     "variationType": "CONFIRMATION"
   },
   {
+    "solutionImage": "assets/images/26_복성고_2학기_기말_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "첫째 명제의 부정에 따라 공집합이 아닌 집합 A가 집합 S에 포함된다.",
+    "solutionImageSize": "full",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-05",
@@ -743,6 +772,11 @@ window.questionBank = [
     "variationType": "CONFIRMATION"
   },
   {
+    "image": "assets/images/26_복성고_2학기_기말_고1_유사/q19.svg",
+    "imageAlt": "발문에 주어진 무리함수의 그래프",
+    "solutionImage": "assets/images/26_복성고_2학기_기말_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "치환한 t≥0의 범위에서 완전제곱식의 최솟값을 확인한다.",
+    "solutionImageSize": "full",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-09",
@@ -786,6 +820,9 @@ window.questionBank = [
     "templateKey": "TPL_FUNCTION_DOMAIN_RANGE_EXTREMUM"
   },
   {
+    "solutionImage": "assets/images/26_복성고_2학기_기말_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "치환한 t≥0에서 수평선과 서로 다른 두 점으로 만나는 높이를 비교한다.",
+    "solutionImageSize": "full",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-09",
@@ -823,6 +860,9 @@ window.questionBank = [
     "variationType": "CONFIRMATION"
   },
   {
+    "solutionImage": "assets/images/26_복성고_2학기_기말_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "매개변수의 부호에 따라 얻은 범위를 합친다.",
+    "solutionImageSize": "full",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-06",
@@ -858,6 +898,12 @@ window.questionBank = [
     "variationType": "CONFIRMATION"
   },
   {
+    "solutionImages": ["assets/images/26_복성고_2학기_기말_고1_유사/q22-solution-multiplicity.svg"],
+    "solutionImagesAlt": ["원래 h의 치역과 수평선의 교점 수를 비교한다."],
+    "solutionImagesSize": ["full"],
+    "solutionImage": "assets/images/26_복성고_2학기_기말_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "h(t)와 방정식에서 더한 t항의 합을 정수 높이와 비교한다.",
+    "solutionImageSize": "full",
     "curriculum": "2022",
     "standardCourse": "공통수학2",
     "standardUnitKey": "H22-C2-07",

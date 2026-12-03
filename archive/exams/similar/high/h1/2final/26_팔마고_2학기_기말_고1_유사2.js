@@ -231,6 +231,9 @@ window.questionBank = [
     "legacyLevelCompatibility": "UNKNOWN"
   },
   {
+    "solutionImage": "assets/images/26_팔마고_2학기_기말_고1_유사2/q07-solution.svg",
+    "solutionImageAlt": "점근선과 가지의 위치를 같이 보여 사분면 배제의 부호 판단을 확인한다.",
+    "solutionImageSize": "medium",
     "id": 7,
     "questionType": "객관식",
     "standardCourse": "공통수학2",
@@ -433,6 +436,9 @@ window.questionBank = [
     "legacyLevelCompatibility": "UNKNOWN"
   },
   {
+    "solutionImage": "assets/images/26_팔마고_2학기_기말_고1_유사2/q12-solution.svg",
+    "solutionImageAlt": "곡선의 뻗는 방향·시작점·y절편의 부호를 연결한다. 대표값은 전체매개변수 범위를 대신하지 않는다.",
+    "solutionImageSize": "medium",
     "id": 12,
     "questionType": "객관식",
     "standardCourse": "공통수학2",
@@ -629,6 +635,9 @@ window.questionBank = [
     "legacyLevelCompatibility": "UNKNOWN"
   },
   {
+    "solutionImage": "assets/images/26_팔마고_2학기_기말_고1_유사2/q17-solution.svg",
+    "solutionImageAlt": "절댓값을 씌운 후의 두 가지와 단 하나인 수직점근선이 대칭축에 놓이는 이유를 보여준다.",
+    "solutionImageSize": "full",
     "id": 17,
     "questionType": "객관식",
     "standardCourse": "공통수학2",
@@ -671,6 +680,9 @@ window.questionBank = [
     "legacyLevelCompatibility": "UNKNOWN"
   },
   {
+    "solutionImage": "assets/images/26_팔마고_2학기_기말_고1_유사2/q18-solution.svg",
+    "solutionImageAlt": "두 판별식 조건의 공통 범위인 9/4보다 크고 25/4보다 작은 구간에 정수 3, 4, 5, 6을 표시한다.",
+    "solutionImageSize": "full",
     "id": 18,
     "questionType": "객관식",
     "standardCourse": "공통수학2",
@@ -714,6 +726,9 @@ window.questionBank = [
     "legacyLevelCompatibility": "UNKNOWN"
   },
   {
+    "solutionImage": "assets/images/26_팔마고_2학기_기말_고1_유사2/q19-solution.svg",
+    "solutionImageAlt": "사분면에 닿는 경계값에서 축과의 교점·점근선을 확인한다. 경계그래프 한장이 전체 k범위를 대신하지 않는다.",
+    "solutionImageSize": "medium",
     "id": 19,
     "questionType": "서술형",
     "standardCourse": "공통수학2",
@@ -749,6 +764,9 @@ window.questionBank = [
     "legacyLevelCompatibility": "UNKNOWN"
   },
   {
+    "solutionImage": "assets/images/26_팔마고_2학기_기말_고1_유사2/q20-solution.svg",
+    "solutionImageAlt": "두 곡선의 y=x 대칭과 세 교점·삼각형을 같이 나타내어 넓이 또는둘레 계산의 기하관계를 보여준다.",
+    "solutionImageSize": "full",
     "id": 20,
     "questionType": "서술형",
     "standardCourse": "공통수학2",
@@ -820,6 +838,9 @@ window.questionBank = [
     "legacyLevelCompatibility": "UNKNOWN"
   },
   {
+    "solutionImage": "assets/images/26_팔마고_2학기_기말_고1_유사2/q22-solution.svg",
+    "solutionImageAlt": "감소함수에서는 y=x 밖의 두 교점도 존재함을 드러내고 실근 누락을 예방한다.",
+    "solutionImageSize": "full",
     "id": 22,
     "questionType": "서술형",
     "standardCourse": "공통수학2",
