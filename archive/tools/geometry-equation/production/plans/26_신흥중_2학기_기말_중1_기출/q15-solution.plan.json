@@ -1,0 +1,51 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          3,
+          7,
+          14,
+          7,
+          4
+        ]
+      }
+    ],
+    "xTitle": "(만 원)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "total": 35,
+    "showValues": true,
+    "highlightClasses": [
+      2,
+      3
+    ]
+  },
+  "caption": "35명 중 40%인 계급 도수와 나머지 미지 도수 복원",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "도수 3,7,14,7,4",
+      "mappedTo": "chart.series[0].frequencies"
+    },
+    {
+      "id": "c2",
+      "condition": "3~4만원과 4~5만원 계급",
+      "mappedTo": "chart.highlightClasses"
+    }
+  ],
+  "newVisualInformation": [
+    "14명과 7명의 복원 결과를 다른 계급과 함께 확인"
+  ]
+}

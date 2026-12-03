@@ -1,0 +1,54 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "yKind": "RELATIVE",
+    "boundaries": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "series": [
+      {
+        "name": "1학년",
+        "relativeFrequencies": [
+          "0.12",
+          "0.24",
+          "0.36",
+          "0.24",
+          "0.04"
+        ]
+      },
+      {
+        "name": "2학년",
+        "relativeFrequencies": [
+          "0.1",
+          "0.16",
+          "0.22",
+          "0.38",
+          "0.14"
+        ]
+      }
+    ],
+    "xTitle": "무게(kg)",
+    "yTitle": "상대도수",
+    "grid": true
+  },
+  "caption": "1학년과 2학년 책가방 무게 상대도수 분포",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본 두 집단의 상대도수",
+      "mappedTo": [
+        "chart.boundaries",
+        "chart.series"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본 그래프 재조판용, 정답 표시 없음"
+  ]
+}

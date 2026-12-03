@@ -1,0 +1,126 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "8",
+          "2"
+        ],
+        "offset": "0",
+        "amplitude": "1",
+        "domain": [
+          "-4",
+          "49/8"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "inv",
+        "inverseOf": "f",
+        "domain": [
+          "0",
+          "9/2"
+        ],
+        "label": "y=f^(-1)(x)",
+        "color": "WARM",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "label": "y=-x"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -5,
+      7,
+      -5,
+      7
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "-2",
+          "coordinates": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "C"
+  },
+  "caption": "두 대칭변의 길이는 같고 둘레는 4√2+4√10",
+  "accessibilityDescription": "두 곡선의 y=x 대칭과 세 교점·삼각형을 같이 나타내어 넓이 또는둘레 계산의 기하관계를 보여준다.",
+  "sourceQuote": "$f(x)=\\sqrt{2x+8}$",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$f(x)=\\sqrt{2x+8}$",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    },
+    {
+      "id": "derived",
+      "condition": "두 대칭변의 길이는 같고 둘레는 4√2+4√10",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 곡선의 y=x 대칭과 세 교점·삼각형을 같이 나타내어 넓이 또는둘레 계산의 기하관계를 보여준다."
+  ]
+}

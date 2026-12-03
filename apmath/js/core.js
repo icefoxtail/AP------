@@ -837,6 +837,9 @@ async function loadData(isInitial = false) {
             renderDashboard();
         }
     }
+    if (isInitial && ['admin', 'teacher'].includes(session.role)) {
+        window.ArchiveCounselCenter?.openFromArchive?.();
+    }
 }
 
 async function refreshDataOnly() {

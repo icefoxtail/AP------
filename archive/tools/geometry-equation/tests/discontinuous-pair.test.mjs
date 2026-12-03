@@ -58,5 +58,5 @@ test('SHARED carries overlays and the g nameLabel through; STACKED refuses both 
   const labelOnly=structuredClone(golden);labelOnly.graphPlan.layout='STACKED';delete labelOnly.graphPlan.overlays;
   assert.match(code(()=>expandDiscontinuousPair(labelOnly)),/PAIR_STACKED_OVERLAYS_UNSUPPORTED/);
   const requiredPoints=structuredClone(golden);requiredPoints.graphPlan.referenceCurves[0].requiredPoints=[{id:'A',x:0,y:1}];
-  assert.match(code(()=>expandDiscontinuousPair(requiredPoints)),/PAIR_SHARED_REQUIRED_POINTS_UNSUPPORTED/);
+  assert.deepEqual(expandDiscontinuousPair(requiredPoints).graphPlan.sharedCurve.requiredPoints,[{id:'A',x:0,y:1}]);
 });

@@ -1,0 +1,134 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "POLYGON",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "height": 10,
+      "names": "........",
+      "points": [
+        {
+          "id": "H",
+          "at": {
+            "footOnLine": {
+              "from": "#t3",
+              "line": [
+                "#t0",
+                "#t1"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#t0",
+        "#t1"
+      ]
+    },
+    {
+      "edge": [
+        "#t2",
+        "#t3"
+      ]
+    },
+    {
+      "edge": [
+        "#t1",
+        "#t2"
+      ]
+    },
+    {
+      "edge": [
+        "#t3",
+        "#t0"
+      ]
+    },
+    {
+      "edge": [
+        "#b1",
+        "#t1"
+      ]
+    },
+    {
+      "from": "H",
+      "to": "#t3"
+    }
+  ],
+  "segments": [
+    {
+      "from": "H",
+      "to": "#t3",
+      "style": "SOLID",
+      "role": "ACCENT"
+    },
+    {
+      "from": "H",
+      "to": "#t0",
+      "style": "SOLID",
+      "role": "REF"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "H",
+        "refs": [
+          "#t0",
+          "#t3"
+        ]
+      }
+    ]
+  },
+  "caption": "사다리꼴 밑면과 각기둥 높이를 구분한 그림",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행한 두 변 12와 6, 사다리꼴 높이 4",
+      "mappedTo": [
+        "solids[0].base.points",
+        "solids[0].points",
+        "dims[5]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "나머지 두 변 5, 기둥 높이 10",
+      "mappedTo": [
+        "dims[2]",
+        "dims[3]",
+        "solids[0].height",
+        "dims[4]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "밑면 사다리꼴의 높이 4와 기둥 높이 10의 구별"
+  ],
+  "sourceQuote": "밑면은 윗변 $6\\,\\mathrm{cm}$, 아랫변 $12\\,\\mat",
+  "accessibilityDescription": "사다리꼴 밑면과 각기둥 높이를 구분한 그림"
+}

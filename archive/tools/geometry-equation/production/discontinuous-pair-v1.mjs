@@ -33,13 +33,12 @@ export function expandDiscontinuousPair(plan){
   if(g.layout==='SHARED'){
     // SHARED: both functions on one pair of axes. The second curve must be drawn in a line style that tells it from f (DASHED or ACCENT).
     if(!['DASHED','ACCENT'].includes(ref.style))fail('PAIR_SHARED_CURVES_INDISTINCT');
-    if((ref.requiredPoints??[]).length)fail('PAIR_SHARED_REQUIRED_POINTS_UNSUPPORTED');
     const arrowsAll=g.limitArrows??[];
     if(!Array.isArray(arrowsAll))fail('PIECEWISE_DISCONTINUOUS_LIMIT_ARROW_INVALID');
     if(arrowsAll.some(arrow=>![mainId,ref.id].includes(arrow?.curve??mainId)))fail('PIECEWISE_DISCONTINUOUS_PAIR_ARROW_CURVE_UNKNOWN');
     const strip=({curve,...rest})=>rest;
     const {referenceCurves,layout,limitArrows,...own}=g;
-    const second={id:ref.id,style:ref.style,...(ref.name!==undefined?{name:ref.name}:{}),...(ref.nameLabel!==undefined?{nameLabel:ref.nameLabel}:{}),...(ref.color!==undefined?{color:ref.color}:{}),...(refBody.pieces!==undefined?{pieces:refBody.pieces}:{}),...(refBody.step!==undefined?{step:refBody.step}:{}),...(refBody.jumpValues!==undefined?{jumpValues:refBody.jumpValues}:{}),...(arrowsAll.some(a=>a.curve===ref.id)?{limitArrows:arrowsAll.filter(a=>a.curve===ref.id).map(strip)}:{})};
+    const second={id:ref.id,style:ref.style,...(ref.name!==undefined?{name:ref.name}:{}),...(ref.nameLabel!==undefined?{nameLabel:ref.nameLabel}:{}),...(ref.color!==undefined?{color:ref.color}:{}),...(refBody.pieces!==undefined?{pieces:refBody.pieces}:{}),...(refBody.step!==undefined?{step:refBody.step}:{}),...(refBody.jumpValues!==undefined?{jumpValues:refBody.jumpValues}:{}),...(refBody.requiredPoints!==undefined?{requiredPoints:refBody.requiredPoints}:{}),...(refBody.exactCoordinates!==undefined?{exactCoordinates:refBody.exactCoordinates}:{}),...(arrowsAll.some(a=>a.curve===ref.id)?{limitArrows:arrowsAll.filter(a=>a.curve===ref.id).map(strip)}:{})};
     const ticks=axis=>[...new Set([...(mainBody.axisTickValues?.[axis]??[]),...(refBody.axisTickValues?.[axis]??[])].map(String))].map(v=>Number.isFinite(Number(v))&&!/[a-z]/i.test(v)?Number(v):v);
     const ownArrows=arrowsAll.filter(a=>(a.curve??mainId)===mainId).map(strip);
     return {...plan,graphPlan:{...own,functionName:mainId,axisTickValues:{x:ticks('x'),y:ticks('y')},...(ownArrows.length?{limitArrows:ownArrows}:{}),sharedCurve:second}};
