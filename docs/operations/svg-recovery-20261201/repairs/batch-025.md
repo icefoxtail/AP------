@@ -93,3 +93,5 @@
 - `21_연향중_2학기_중간_중3_수학-q6-problem` plan SHA-256 `cc438a3c43132f6538b3eaf7099d4349e1fc0e4e678ba86a1eb1efb6a60731bb`.
 - `21_연향중_2학기_중간_중3_수학-q6-solution` plan SHA-256 `fda5242810c057cf502991babcb056dd9a8362cef28c686f1208876f541d849a`.
 - `21_매산여고_1학기_중간_고1_유사-q13-solution` plan SHA-256 `e0850b4778f0cde74287773b6169045b58d3aa5c99017dcbf02e40a7f3b74510`.
+
+- 금당고 q20 solution: 숨겨진 B 점명과 별도 임의 텍스트를 공식 점명으로 복원, 720×600 적용. plan SHA-256 `d8afb5a8a02387fc9d799349a0c48522fc025352e5d6120e916788b8286ce7ed`; 927d shallow/full PASS, 재렌더 및 점·치수 소유 검수 대기.
