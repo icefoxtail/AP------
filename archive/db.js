@@ -3131,6 +3131,99 @@ window.mainDB = {
       "primaryStandardCourse": "공통수학1"
     },
     {
+      "file": "similar/high/h1/2final/26_복성고_2학기_기말_고1_유사.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "similar/high/h1/2final/26_복성고_2학기_기말_고1_유사2.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "similar/high/h1/2final/26_복성고_2학기_기말_고1_유사3.js",
+      "school": "복성고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
       "file": "similar/high/h1/1mid/26_복성고_1학기_중간_고1_유사.js",
       "school": "복성고",
       "topic": "",
@@ -3284,6 +3377,99 @@ window.mainDB = {
         }
       ],
       "primaryStandardCourse": "공통수학1"
+    },
+    {
+      "file": "similar/high/h1/2final/26_팔마고_2학기_기말_고1_유사.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "similar/high/h1/2final/26_팔마고_2학기_기말_고1_유사2.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
+    },
+    {
+      "file": "similar/high/h1/2final/26_팔마고_2학기_기말_고1_유사3.js",
+      "school": "팔마고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "공통수학2",
+      "contentType": "유형",
+      "qCount": 22,
+      "rangeStartUnitKey": "H22-C2-05",
+      "rangeStartUnit": "집합",
+      "rangeStartUnitOrder": 5,
+      "rangeEndUnitKey": "H22-C2-09",
+      "rangeEndUnit": "무리함수",
+      "rangeEndUnitOrder": 9,
+      "courseRanges": [
+        {
+          "standardCourse": "공통수학2",
+          "courseCode": "H22-C2",
+          "rangeStartUnitKey": "H22-C2-05",
+          "rangeStartUnit": "집합",
+          "rangeStartUnitOrder": 5,
+          "rangeEndUnitKey": "H22-C2-09",
+          "rangeEndUnit": "무리함수",
+          "rangeEndUnitOrder": 9
+        }
+      ],
+      "primaryStandardCourse": "공통수학2"
     },
     {
       "file": "similar/high/h1/1mid/26_팔마고_1학기_중간_고1_유사.js",
@@ -5456,6 +5642,37 @@ window.mainDB = {
     {
       "file": "original/middle/m1/2final/26_동산중_2학기_기말_중1_기출.js",
       "school": "동산중",
+      "topic": "",
+      "grade": "중1",
+      "year": 2026,
+      "semester": "2",
+      "examType": "final",
+      "subject": "중1 수학",
+      "contentType": "기출",
+      "qCount": 24,
+      "rangeStartUnitKey": "M1-06",
+      "rangeStartUnit": "평면도형의 성질",
+      "rangeStartUnitOrder": 6,
+      "rangeEndUnitKey": "M1-08",
+      "rangeEndUnit": "자료의 정리와 해석",
+      "rangeEndUnitOrder": 8,
+      "courseRanges": [
+        {
+          "standardCourse": "중1 수학",
+          "courseCode": "M1",
+          "rangeStartUnitKey": "M1-06",
+          "rangeStartUnit": "평면도형의 성질",
+          "rangeStartUnitOrder": 6,
+          "rangeEndUnitKey": "M1-08",
+          "rangeEndUnit": "자료의 정리와 해석",
+          "rangeEndUnitOrder": 8
+        }
+      ],
+      "primaryStandardCourse": "중1 수학"
+    },
+    {
+      "file": "original/middle/m1/2final/26_신흥중_2학기_기말_중1_기출.js",
+      "school": "신흥중",
       "topic": "",
       "grade": "중1",
       "year": 2026,
