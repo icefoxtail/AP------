@@ -808,7 +808,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/15_신흥중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/15_신흥중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/15_신흥중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "15_신흥중_2학기_기말_중3_유사 16번 해설 그림. 원에 접하는 직선 PT와 두 점 A, B를 지나는 할선이 있으며, 각 APT는 32도, 각 BAT는 74도로 주어져 있다. 각 ATB는 x로 표시되어 있다.",
+    "solutionImageCaption": "원에 접하는 직선 PT와 두 점 A, B를 지나는 할선이 있으며, 각 APT는 32도, 각 BAT는 74도로 주어져 있다. 각 ATB는 x로 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/15_신흥중_2학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
