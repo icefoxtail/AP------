@@ -72,3 +72,11 @@ Continue from the latest remote ledger. This receipt does not change batch-042.m
 | `25_왕운중_2학기_중간_중2_유사-q24-solution` | LANG_OR_ALT_FAIL | Rewrote the accessibility text in natural Korean with the given right angles and verified congruence lengths. | OK / OK | `archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q24-solution.plan.json` · `6665d3c31476dd0fb87c26e25932a7cc4fed696842719ca301c59163f6029b7c` | 재렌더 대기 |
 | `24_연향중_1학기_기말_중2_유사-q23-solution` | AXIS_TITLE_NOT_AT_AXIS_END:x | Set the horizontal title to x(분) and corrected the alt text to describe only the stated time/volume graph and its plotted intersection. | OK / OK | `archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q23-solution.plan.json` · `f42024796150beb38ed210500b39d7f280804b5830dac05f77f0cf5a27901a0f` | 재렌더 대기 |
 | `24_승평중_1학기_기말_중2_유사-q22-solution` | A and C point names absent; BC=20 label appeared to belong to only the left subinterval | Added coordinates/direction for A and C and replaced the endpoint callout with a length mark on the full B-C segment. | OK / OK | `archive/tools/geometry-equation/production/plans/24_승평중_1학기_기말_중2_유사/q22-solution.plan.json` · `52d3efcaf69420b834974635695dd63de87d77b9a378466358f224126ec1e29b` | 재렌더 대기 |
+
+## 운영 병합 #4312
+
+독립 화면 검수 APPROVE, merge `41cb284ca7edce4c23d3c66f907cceed4429bb18`. 배포 결과 별도 확인.
+
+- `24_승평중_1학기_기말_중2_유사-q22-solution`: plan SHA-256 `52d3efcaf69420b834974635695dd63de87d77b9a378466358f224126ec1e29b`; SVG SHA-256 `b643e7c29e812520d8bdec98a473b411bdecd10704b532b506e35ceb15385739`.
+- `24_연향중_1학기_기말_중2_유사-q23-solution`: plan SHA-256 `f42024796150beb38ed210500b39d7f280804b5830dac05f77f0cf5a27901a0f`; SVG SHA-256 `0e90527d05a04ea6ed999fa6ab97c0fd8182c3ed9c05f588febaf6fc1f163e5d`.
+- `25_왕운중_2학기_중간_중2_유사-q24-solution`: plan SHA-256 `6665d3c31476dd0fb87c26e25932a7cc4fed696842719ca301c59163f6029b7c`; SVG SHA-256 `2d80a0c95b7b305fb8d4998666f97c3cde4f6c89be6b6065a1b596f619ca7ce4`.

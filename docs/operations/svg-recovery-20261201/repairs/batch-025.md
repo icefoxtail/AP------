@@ -171,3 +171,11 @@
 - `21_제일고_1학기_중간_고2_수학I_유사-q20-solution` plan SHA-256 `fa4a578d5d42a486a8d1b8ab2b5b6b1dff1a5fe8fc6b47463d39ef92f5136e00`.
 
 - 제일고 q20 두 역할은 새 namedIntersections 계약으로 각 곡선쌍 A/B/C의 이름만 표시한다. 좌표·답은 문제 그림에 쓰지 않으며 실제 검수로 확인해야 한다.
+
+## 운영 병합 #4312
+
+독립 화면 검수 APPROVE, merge `41cb284ca7edce4c23d3c66f907cceed4429bb18`. 배포 결과 별도 확인.
+
+- `21_풍덕중_2학기_중간_중2_수학-q15-solution`: plan SHA-256 `ad3a5ff9c1af6d752be3f0030a24769ef1c606ee6e92ee0878843bc89a4e1009`; SVG SHA-256 `5fda45c102bbf60db280cd985cff77e17ff8bad885f803685fac4e2e4705f432`.
+
+- #4312 이후 B25 최신 39행: 재렌더 후보 23, HOLD 4, 기존 자산 유지 5, 운영 병합 5(이전 4+이번 1), EXEMPT 2. 총 39이며 후보에서 q15 승인 1건을 이동했다.

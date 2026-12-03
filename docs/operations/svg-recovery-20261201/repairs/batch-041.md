@@ -82,3 +82,11 @@ Continue with batch 42 from the current remote ledger. This receipt does not cha
 | `26_효천고_1학기_중간_고1_유사-q15-solution` | The original roots 2,5 were labelled R2,R5 and merged visually with the numbers | Removed invented point names and displayed the original roots as unnamed coordinates (2,0),(5,0), separated above the axis. | OK / OK | `archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사/q15-solution.plan.json` · `4c4d734c6ba5f0600f75d6e83510a2291c02f803894295de8a1d65be42836a3c` | 재렌더 대기 |
 | `25_삼산중_2학기_중간_중2_유사-q10-solution` | AC=16 missing; BD=15 dimension sat near AO | Added AC=16 and moved BD=15 to an outside BAR dimension; kept both perpendicular diagonals and the 2:3 ratio. | OK / OK | `archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q10-solution.plan.json` · `eeb3b4bc6042e6d7b68a171ff1dd789185ed1e8c6b7a48bd5a741127babe2a76` | 재렌더 대기 |
 | `25_삼산중_2학기_중간_중2_유사-q4-solution` | The RHA corresponding acute angles were described but not marked in either panel | Added one unlabeled arc to ∠ABD and ∠CAE, using the plan geometry’s equal 50.1944289-degree measure. | OK / OK | `archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q04-solution.plan.json` · `1bfe08cf017eab1b0c465383ce2690e1d562c95b6ee044bb3644bf7762b1a101` | 재렌더 대기 |
+
+## 운영 병합 #4312
+
+독립 화면 검수 APPROVE, merge `41cb284ca7edce4c23d3c66f907cceed4429bb18`. 배포 결과 별도 확인.
+
+- `25_삼산중_2학기_중간_중2_유사-q4-solution`: plan SHA-256 `1bfe08cf017eab1b0c465383ce2690e1d562c95b6ee044bb3644bf7762b1a101`; SVG SHA-256 `50ee208fbe1ba1569871dabdddfee23c90ffc212777d6bd53b3adc44b440a65c`.
+- `25_효천고_2학기_중간_고1_유사문제-q8-solution`: plan SHA-256 `23f40fb49d0ed05d6d0b49f0f5b0da40ca267e39f2643b43244a368c7ef534da`; SVG SHA-256 `b10c001f2823e7a06983c334f25276a215f1fb87ee509401819ea2c17fc62432`.
+- `26_효천고_1학기_중간_고1_유사-q15-solution`: plan SHA-256 `4c4d734c6ba5f0600f75d6e83510a2291c02f803894295de8a1d65be42836a3c`; SVG SHA-256 `0c41886c77bec1f592976f15cd09f287c2e3c497a3192d9f0d1e241428511ced`.
