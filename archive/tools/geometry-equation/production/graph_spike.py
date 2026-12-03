@@ -822,9 +822,11 @@ def _produce_piecewise_discontinuous(plan,vp):
             fill='#fff' if marker['state']=='OPEN' else '#111'
             radius=SHARED_SMALL_DOT_RADIUS if prefix and marker['id'] in coincident else SHARED_DOT_RADIUS
             parts.append(f'<circle id="discontinuous-{prefix}{marker["id"]}" data-role="discontinuous-endpoint" data-state="{marker["state"]}" cx="{cx:.12g}" cy="{cy:.12g}" r="{radius:g}" fill="{fill}" stroke="black" stroke-width="1"/>')
-    for index,point in enumerate(plan.get('requiredPoints',[]),1):
-        cx,cy=vp.screen((point['x'],point['y']))
-        parts.append(f'<circle id="required-point-{index}" data-role="point" cx="{cx:.12g}" cy="{cy:.12g}" r="3.2" fill="#111" stroke="black"/>')
+    for prefix,curve in (('',plan),('g-',shared)):
+        if curve is None:continue
+        for index,point in enumerate(curve.get('requiredPoints',[]),1):
+            cx,cy=vp.screen((point['x'],point['y']))
+            parts.append(f'<circle id="{prefix}required-point-{index}" data-role="point" cx="{cx:.12g}" cy="{cy:.12g}" r="3.2" fill="#111" stroke="black"/>')
     for prefix,curve_features in (('',features),('g-',second_features)):
         if curve_features is None:continue
         for arrow in curve_features.get('limitArrows',[]):

@@ -38,6 +38,7 @@ run "tests/archive2-worker-validation.test.mjs (Grade/browse contracts)" node --
 run "tests/archive2-saved-paper-namespace.test.mjs" node --test tests/archive2-saved-paper-namespace.test.mjs
 run "tests/archive2-saved-paper-d1-batching.test.mjs" node --test tests/archive2-saved-paper-d1-batching.test.mjs
 run "tests/archive2-original-source-verification-shard.test.mjs" node --test tests/archive2-original-source-verification-shard.test.mjs
+run "tests/archive-counsel-saved-reports.test.mjs" node --test tests/archive-counsel-saved-reports.test.mjs
 run "tests/apmath-class-progress-api.test.mjs" node --test tests/apmath-class-progress-api.test.mjs
 run "tests/apmath-class-progress-phase-api.test.mjs" node --test tests/apmath-class-progress-phase-api.test.mjs
 run "tests/archive2-assignment-handoff.test.cjs" node --test tests/archive2-assignment-handoff.test.cjs

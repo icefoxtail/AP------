@@ -395,7 +395,11 @@ export async function saveAssessmentResultItems(env, input = {}, internalOptions
   const assignmentId = String(input.assignment_id || '').trim();
   let bridgeByOrder = new Map();
   if (assignmentId) {
-    bridgeByOrder = await loadFrozenAssignmentQuestions(env, assignmentId);
+    const cache = internalOptions.assignmentSnapshotCache;
+    if (cache && !cache.has(assignmentId)) {
+      cache.set(assignmentId, loadFrozenAssignmentQuestions(env, assignmentId));
+    }
+    bridgeByOrder = await (cache ? cache.get(assignmentId) : loadFrozenAssignmentQuestions(env, assignmentId));
   } else if (input.allowBlueprintSnapshot === true) {
     const cache = internalOptions.blueprintSnapshotCache;
     const cacheKey = JSON.stringify([normalizedBlueprintArchiveFile(input.archive_file), questionCount]);
@@ -460,7 +464,11 @@ export async function saveAssessmentResultItems(env, input = {}, internalOptions
     `).bind(...values));
   }
 
-  if (statements.length) await env.DB.batch(statements);
+  if (internalOptions.batchStatements) {
+    internalOptions.batchStatements.push(...statements);
+  } else if (statements.length) {
+    await env.DB.batch(statements);
+  }
   return { saved: statements.length };
 }
 

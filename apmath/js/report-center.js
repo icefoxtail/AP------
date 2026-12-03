@@ -1808,6 +1808,8 @@ function reportCenterEnsureWideOverlay() {
 }
 
 function reportCenterShowWideModal(title, html) {
+    const counseling = document.getElementById('archive-counsel-center');
+    if (counseling?.archiveCounselBeforeClose && !counseling.archiveCounselBeforeClose()) return false;
     const overlay = reportCenterEnsureWideOverlay();
     const titleEl = document.getElementById('report-center-wide-title');
     const bodyEl = document.getElementById('report-center-wide-body');
@@ -1844,6 +1846,8 @@ function reportCenterShowWideModal(title, html) {
 }
 
 function reportCenterCloseWideOverlay() {
+    const counseling = document.getElementById('archive-counsel-center');
+    if (counseling?.archiveCounselBeforeClose && !counseling.archiveCounselBeforeClose()) return false;
     const overlay = document.getElementById('report-center-wide-overlay');
     const bodyEl = document.getElementById('report-center-wide-body');
     if (overlay) {

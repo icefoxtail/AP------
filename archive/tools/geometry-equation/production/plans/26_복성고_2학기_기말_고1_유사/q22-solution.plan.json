@@ -1,0 +1,136 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "left",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "-2",
+          "1/4"
+        ],
+        "domain": [
+          "3",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "y=(t-4)^2/4+8",
+        "emphasis": [
+          {
+            "fromState": "CLOSED",
+            "toState": "OPEN",
+            "color": "BLUE"
+          }
+        ]
+      },
+      {
+        "id": "right",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-9",
+          "6",
+          "1"
+        ],
+        "denominator": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "6",
+          "12"
+        ],
+        "color": "WARM",
+        "label": "y=5-14/(t+1)+t",
+        "domainStates": [
+          "CLOSED",
+          "OPEN"
+        ]
+      },
+      {
+        "id": "n8",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "0"
+        ],
+        "domain": [
+          "3",
+          "12"
+        ],
+        "color": "GREEN",
+        "label": "y=8"
+      },
+      {
+        "id": "n9",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "0"
+        ],
+        "domain": [
+          "3",
+          "12"
+        ],
+        "color": "VIOLET",
+        "label": "y=9"
+      }
+    ],
+    "viewport": [
+      2.0,
+      12.5,
+      7,
+      13
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "6",
+        "5"
+      ],
+      "y": [
+        "8",
+        "9"
+      ]
+    },
+    "axisTitles": {
+      "x": "t"
+    }
+  },
+  "caption": "h(t)와 방정식에서 더한 t항의 합을 정수 높이와 비교한다.",
+  "accessibilityDescription": "h(t)와 방정식에서 더한 t항의 합을 정수 높이와 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "y=(t-4)^2/4+8",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "y=5-14/(t+1)+t",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "y=8",
+      "mappedTo": [
+        "graphPlan.curves[2]"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "y=9",
+      "mappedTo": [
+        "graphPlan.curves[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "완성된 해설의 함수식과 정의역에 대응하는 곡선·기준선을 보여 준다."
+  ]
+}
