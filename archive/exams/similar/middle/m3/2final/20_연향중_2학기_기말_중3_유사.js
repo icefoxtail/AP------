@@ -253,7 +253,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "한 원에서 원주각 APB는 40°, CQD는 20°이고 호 CD와 호 DE의 길이는 각각 4cm이다. 두 원주각이 보는 호 AB와 호 CD를 나타낸다.",
+    "solutionImageCaption": "원주각 40°와 20°가 보는 호의 길이를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_2학기_기말_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
