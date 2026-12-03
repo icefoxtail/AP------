@@ -187,7 +187,7 @@ window.questionBank = [
     questionType: "객관식", layoutTag: "grid", wide: false, tags: ["회전체","축단면","사다리꼴 넓이"],
     problemTypeKey: "PT_M1_ROTATION_SOLID_PROPERTIES", templateKey: "TPL_M1_ROTATION_SOLID_AXIS_SECTION",
     rpmPrimaryRecordId: "M1-RPM-212",
-    difficultyBucket: 2, difficultyConfidence: "medium",
+    difficultyBucket: 3, difficultyConfidence: "medium",
     difficultyBoundaryFlag: "NONE", legacyLevelCompatibility: "NORMAL",
     crossConceptKeys: ["CC_TRAPEZOID"], conditionKeys: [],
     integrationPattern: "SEQUENTIAL",
