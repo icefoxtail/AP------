@@ -6166,12 +6166,6 @@ def _audit_family(plan,svg,transform,model=False):
     if plan.get('family')=='exp-log-pair' and plan.get('shapeIntent')=='OVERVIEW':
         return exp_log_pair_overview_audit(plan,svg,transform,model)
     if plan.get('family')=='trigonometric' and plan.get('shapeIntent')=='OVERVIEW':
-        if plan.get('overviewPolicy')=='TRIG_SHARED_TAN_SIN_v1':
-            from trig_shared_observer import observe_shared,observe_shared_final
-            frames=plan.get('trigSharedFrames');raw=plan.get('sharedTrig')
-            if not isinstance(frames,list) or not isinstance(raw,list) or len(frames)!=2 or len(raw)!=2 or any(not isinstance(r,dict) or not isinstance(f,dict) or any(f.get(k)!=v for k,v in r.items() if not (i==0 and k=='sourceDomain')) for i,(r,f) in enumerate(zip(raw,frames))) or raw[0].get('sourceDomain')!={'kind':'ALL_REALS_WITH_TAN_POLES'} or plan.get('sourceDomain')!=raw[0].get('sourceDomain') or frames[0].get('sourceDomain')!=raw[1].get('sourceDomain') or frames[0].get('viewport')!=frames[1].get('viewport') or plan.get('viewport')!=frames[0].get('viewport'):
-                return {'status':'FAIL','errors':['TRIG_SHARED_SOURCE_MISMATCH']}
-            return observe_shared(frames,svg,transform) if model else observe_shared_final(frames,svg,transform)
         if plan.get('overviewPolicy')=='TRIGONOMETRIC_AXIS_CROSSING_PAIR_v1':
             return trig_axis_crossing_pair_audit(plan,svg,transform,model)
         if plan.get('overviewPolicy') in ('TRIGONOMETRIC_DISPLAY_WINDOW_PI_v1','TRIGONOMETRIC_DISPLAY_WINDOW_X_v1'):

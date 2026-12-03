@@ -292,9 +292,6 @@ def _with_label_options(plan,result):
     return {**result,'graphPlan':fitted}
 
 def _fit_overview_family(plan):
-    if 'sharedTrig' in plan:
-        from trig_shared_frame import fit_shared
-        return fit_shared(plan)
     if 'regions' in plan and plan.get('family') not in ('piecewise-polynomial','multi-curve','rational') and not (plan.get('family')=='polynomial' and isinstance(plan.get('coefficients'),list) and any(isinstance(value,str) and 'sqrt' in value for value in plan['coefficients'])):raise ValueError('GRAPH_REGION_REQUIRES_PIECEWISE_POLYNOMIAL')   # (G18c) multi-curve regions plus exact Q(sqrt(r)) cubic regions
     if 'applicationAxes' in plan and not (plan.get('family')=='polynomial' and isinstance(plan.get('sourceDomain'),dict) and plan['sourceDomain'].get('kind')=='INTERVAL'):raise ValueError('APPLICATION_AXES_REQUIRES_QUADRATIC_INTERVAL')
     if 'axisScale' in plan and plan.get('family') not in ('piecewise-polynomial','multi-curve'):raise ValueError('AXIS_SCALE_UNSUPPORTED_FAMILY')   # (G18c) a multi-curve figure may stretch y too (horizontal lines a unit apart need room for their labels)
