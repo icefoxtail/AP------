@@ -13,6 +13,26 @@ def audit(flow, svg, description):
                 ids[ident]=el
         def check(ok,code):
             if not ok: errors.append(code)
+        check(root.get('viewBox')=='0 0 960 490' and root.get('width')=='960' and root.get('height')=='490','FLOW_VIEWPORT')
+        # Fail closed on hidden ancestors/labels, stylesheets and extra top-level paint.
+        allowed_tags={NS+x for x in ('svg','g','path','polygon','line','rect','title','desc')}
+        for el in all_nodes:
+            check(el.tag in allowed_tags,'FLOW_UNEXPECTED_ELEMENT')
+            check(el.get('display','').strip().lower()!='none' and el.get('visibility','').strip().lower() not in ('hidden','collapse'),'FLOW_HIDDEN_ELEMENT')
+            for attr in ('opacity','fill-opacity','stroke-opacity'):
+                if el.get(attr) is not None:
+                    try: check(float(el.get(attr))>=1,'FLOW_TRANSPARENT_ELEMENT')
+                    except ValueError: errors.append('FLOW_TRANSPARENT_ELEMENT')
+            style=el.get('style','').replace(' ','').lower()
+            check(not any(x in style for x in ('display:none','visibility:hidden','visibility:collapse','opacity:','fill-opacity:','stroke-opacity:')),'FLOW_HIDDEN_STYLE')
+        allowed_ids={'visual-title','visual-desc'} | {'node-'+n['id'] for n in flow['nodes']} | {'label-'+n['id'] for n in flow['nodes']}
+        for e in flow['edges']:
+            suffix=e['from']+('-yes' if e['answer']=='예' else '-no')
+            allowed_ids.update({'edge-'+suffix,'arrow-'+suffix,'answer-'+suffix})
+        children=list(root)
+        background=[e for e in children if e.tag==NS+'rect' and not e.get('id')]
+        check(len(background)==1 and children.index(background[0])==2 and background[0].get('fill')=='#fff' if background else False,'FLOW_BACKGROUND')
+        check(all(e in background or e.get('id') in allowed_ids for e in children),'FLOW_EXTRA_PAINT')
         check(root.get('data-decision-flowchart')=='decision-flowchart-figure-v1','FLOW_MARKER')
         check(root.get('role')=='img' and root.get('aria-labelledby')=='visual-title visual-desc','FLOW_ACCESSIBILITY')
         check(ids.get('visual-title') is not None and ids['visual-title'].text=='조건 분기 순서도','FLOW_TITLE')
@@ -41,6 +61,8 @@ def audit(flow, svg, description):
             el=ids.get(label)
             if el is None: errors.append('FLOW_LABEL_MISSING');return
             check(el.get('data-text')==expected and len(list(el))>0,'FLOW_LABEL_TEXT')
+            paths=list(el.iter(NS+'path'))
+            check(bool(paths) and all(p.get('d','').strip() and p.get('fill','').lower() not in ('white','#fff','#ffffff','none','transparent') for p in paths),'FLOW_LABEL_GLYPH_MISSING')
             try:
                 bx,by,bw,bh=map(float,el.get('data-box','').split(','))
                 check(near(bx+bw/2,x) and near(by+bh/2,y) and bw<=width and bh<=height and bw>0 and bh>0,'FLOW_LABEL_POSITION')
@@ -50,7 +72,7 @@ def audit(flow, svg, description):
             n=nodes[ident];el=ids.get('node-'+ident);is_dec=n['type']=='DECISION'
             check(el is not None,'FLOW_NODE_MISSING')
             if el is None: continue
-            check(el.get('data-node-type')==n['type'] and el.tag==(NS+'polygon' if is_dec else NS+'rect'),'FLOW_NODE_SHAPE')
+            check(el.get('data-node-type')==n['type'] and el.tag==(NS+'polygon' if is_dec else NS+'rect') and el.get('fill')=='#fff' and el.get('stroke')=='#222' and el.get('stroke-width')=='2.5','FLOW_NODE_SHAPE')
             if is_dec:
                 actual=el.get('points','').split();want=[f'{x:g},{y-35:g}',f'{x+60:g},{y:g}',f'{x:g},{y+35:g}',f'{x-60:g},{y:g}'];check(actual==want,'FLOW_NODE_POSITION')
             else: check(all(near(el.get(k),v) for k,v in [('x',x-105),('y',y-34),('width',210),('height',68)]),'FLOW_NODE_POSITION')
@@ -61,8 +83,9 @@ def audit(flow, svg, description):
             suffix=e['from']+('-yes' if e['answer']=='예' else '-no');el=ids.get('edge-'+suffix);arrow=ids.get('arrow-'+suffix)
             check(el is not None and arrow is not None,'FLOW_EDGE_MISSING')
             if el is not None:
-                check(el.tag==NS+'line' and all(near(el.get(k),v) for k,v in [('x1',x1),('y1',y1),('x2',x2),('y2',y2)]) and el.get('data-from')==e['from'] and el.get('data-to')==e['to'] and el.get('data-answer')==e['answer'],'FLOW_EDGE_GEOMETRY')
+                check(el.tag==NS+'line' and el.get('stroke')=='#222' and el.get('stroke-width')=='2.5' and all(near(el.get(k),v) for k,v in [('x1',x1),('y1',y1),('x2',x2),('y2',y2)]) and el.get('data-from')==e['from'] and el.get('data-to')==e['to'] and el.get('data-answer')==e['answer'],'FLOW_EDGE_GEOMETRY')
             if arrow is not None:
+                check(arrow.get('fill')=='#222','FLOW_ARROW_STYLE')
                 dx=x2-x1;dy=y2-y1;length=math.hypot(dx,dy);ux=dx/length;uy=dy/length
                 pts=arrow.get('points','').split();want=[(x2,y2),(x2-14*ux+7*uy,y2-14*uy-7*ux),(x2-14*ux-7*uy,y2-14*uy+7*ux)]
                 try: check(len(pts)==3 and all(near(a,c) and near(b,d) for (a,b),(c,d) in zip([tuple(map(float,p.split(','))) for p in pts],want)),'FLOW_ARROW')
