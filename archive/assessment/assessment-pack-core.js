@@ -84,6 +84,63 @@
   function assignKey(pack) {
     return `assessment_${String(pack?.id || 'pack').replace(/[^a-zA-Z0-9_-]+/g, '_')}_${packHash(pack)}`;
   }
+
+  const assignedPackLibraries = new WeakMap();
+  function loadAssignmentScript(win, url, globalName, ready) {
+    if (ready(win[globalName])) return Promise.resolve(win[globalName]);
+    if (!assignedPackLibraries.has(win)) assignedPackLibraries.set(win, new Map());
+    const libraries = assignedPackLibraries.get(win);
+    if (libraries.has(url)) return libraries.get(url);
+    const pending = new Promise((resolve, reject) => {
+      const script = win.document.createElement('script');
+      const fail = () => {
+        clearTimeout(timeout);
+        script.remove();
+        reject(Error('ASSESSMENT_SOURCE_UNAVAILABLE'));
+      };
+      const timeout = setTimeout(fail, 8000);
+      script.onload = () => {
+        if (!ready(win[globalName])) return fail();
+        clearTimeout(timeout);
+        resolve(win[globalName]);
+      };
+      script.onerror = fail;
+      script.src = url;
+      win.document.head.appendChild(script);
+    }).catch(() => { libraries.delete(url); return null; });
+    libraries.set(url, pending);
+    return pending;
+  }
+
+  async function loadAssignedPack(file, win, archiveBase) {
+    const match = /^(?:exams\/)*MIXED:(assessment_([a-zA-Z0-9_-]+)_fnv1a_[a-f0-9]{8})(?:\.js)?$/.exec(String(file || '').trim());
+    if (!match) return null;
+    const [, key, id] = match;
+    const mock = id.startsWith('MOCK_');
+    const name = mock ? 'assessment-packs-2sem-final-mock.generated.js' : 'assessment-packs-1sem.generated.js';
+    const data = await loadAssignmentScript(win, new URL('assessment/' + name, archiveBase).href,
+      mock ? 'APMATH_ASSESSMENT_PACKS_MOCK_2SEM_FINAL' : 'APMATH_ASSESSMENT_PACKS_1SEM', value => Array.isArray(value?.packs));
+    return data?.packs.find(pack => pack.id === id && assignKey(pack) === key) || null;
+  }
+
+  async function loadAssignedSourceRows(files, win, archiveBase) {
+    const assigned = (await Promise.all([...new Set(files)].map(async file => [file, await loadAssignedPack(file, win, archiveBase)])))
+      .filter(([, pack]) => pack);
+    if (!assigned.length) return [];
+    const resolve = await loadAssignmentScript(win, new URL('question-identity.js', archiveBase).href,
+      'resolveQuestionIdentityReference', value => typeof value === 'function');
+    if (!resolve) return [];
+    return assigned.flatMap(([file, pack]) => pack.questions.flatMap((question, index) => {
+      const source = resolve({
+        sourceArchiveFile: question.sourceArchiveFile || question._sourceFile,
+        sourceOrdinal: question.sourceOrdinal || question._sourceQuestionOrdinal,
+        sourceQuestionNo: question.sourceQuestionNo || question._sourceQuestionNo,
+      });
+      return source.questionUid ? [{
+        archive_file: file, question_no: index + 1, source_question_uid: source.questionUid,
+      }] : [];
+    }));
+  }
   // 팩 번호에 학년이 들어 있다(M1=중1, H2=고2). pack.grade는 '고11'처럼 학기가 붙은 표시라서 반 학년과 맞지 않는다.
   function assignGrade(pack) {
     const match = /(?:^|_)([MH])([123])(?:_|$)/.exec(String(pack?.id || ''));
@@ -534,6 +591,6 @@
 
   return {
     MOCK_CATEGORY, mergeData, filterPacks, plainScopeText, countText, isDiagnosticPack,
-    packHash, assignKey, assignGrade, assignItem, create,
+    packHash, assignKey, assignGrade, assignItem, loadAssignedPack, loadAssignedSourceRows, create,
   };
 });
