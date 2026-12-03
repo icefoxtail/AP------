@@ -397,3 +397,66 @@
   #ac-print-root .ac-source-paper section { break-inside: auto; margin-top: 10px; }
   #ac-print-root .ac-source-paper thead { display: table-header-group; }
 }
+
+.ac-center .ac-counsel-tools,
+.ac-center .ac-publications {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.ac-center .ac-tool-row,
+.ac-center .ac-tool-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ac-center .ac-tool-row { justify-content: space-between; }
+.ac-center .ac-tool {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-field);
+  color: var(--ink);
+  background: var(--surface);
+  font-weight: 700;
+}
+.ac-center .ac-tool:hover,
+.ac-center .ac-publication-row:hover { background: var(--chip); }
+.ac-center .ac-tool:is([data-ac-action="save"], [data-ac-action="current"]) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.ac-center .ac-tool:disabled {
+  color: var(--ink-2);
+  background: var(--chip);
+  border-color: var(--line);
+  cursor: default;
+}
+.ac-center .ac-tool[aria-expanded="true"] { background: var(--selected); }
+.ac-center [data-ac-save-status],
+.ac-center .ac-counsel-tools time { font-size: 13px; color: var(--ink-2); }
+.ac-center [data-ac-save-status]:is([data-state="error"], [data-state="conflict"]) { color: #a82a10; }
+.ac-center .ac-publications ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ac-center .ac-publication-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  min-height: 44px;
+  gap: 4px 10px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-field);
+  text-align: left;
+}
+.ac-center .ac-publication-row time { font-size: 13px; color: var(--ink-2); }
+.ac-center .ac-publication-row span { margin-inline-start: auto; color: var(--brand-ink); }
+.ac-center .ac-memo textarea { border-color: var(--control-line); border-radius: var(--radius-field); }

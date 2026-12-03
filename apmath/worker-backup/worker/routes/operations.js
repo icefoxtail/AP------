@@ -1,4 +1,5 @@
 import { canAccessClass, canAccessStudent, isAdminUser, isStaffUser } from '../helpers/foundation-db.js';
+import { COUNSEL_DRAFT, COUNSEL_PUBLICATION, isCounselReportType } from './counsel-reports.js';
 import { jsonResponse } from '../helpers/response.js';
 
 async function requireTeacher(request, env, teacher) {
@@ -173,15 +174,16 @@ export async function handleOperations(request, env, teacher, path, url) {
       const res = await env.DB.prepare(`
         SELECT *
         FROM student_report_archives
-        WHERE system_type = 'apmath' AND student_id = ?
+        WHERE system_type = 'apmath' AND student_id = ? AND report_type NOT IN (?, ?)
         ORDER BY updated_at DESC, created_at DESC, id DESC
-      `).bind(sid).all();
+      `).bind(sid, COUNSEL_DRAFT, COUNSEL_PUBLICATION).all();
       const rows = (res.results || []).map(normalizeReportArchiveRow);
       return jsonResponse({ success: true, data: rows, report_archives: rows });
     }
 
     if (method === 'POST') {
       const d = await request.json();
+      if (isCounselReportType(pickText(d.report_type || d.reportType))) return jsonResponse({ error: 'Reserved report type' }, 403);
       const studentId = pickText(d.studentId || d.student_id);
       if (!studentId) return jsonResponse({ success: false, message: 'student_id required' }, 400);
       if (!(await canAccessStudent(currentTeacher, studentId, env))) return jsonResponse({ error: 'Forbidden' }, 403);
@@ -213,9 +215,11 @@ export async function handleOperations(request, env, teacher, path, url) {
 
     if (method === 'PATCH' && id) {
       const existing = await env.DB.prepare('SELECT * FROM student_report_archives WHERE id = ?').bind(id).first();
+      if (isCounselReportType(existing?.report_type)) return jsonResponse({ error: 'Reserved report type' }, 403);
       if (!existing) return jsonResponse({ error: 'Not found' }, 404);
       if (!(await canAccessStudent(currentTeacher, existing.student_id, env))) return jsonResponse({ error: 'Forbidden' }, 403);
       const d = await request.json();
+      if (isCounselReportType(pickText(d.report_type || d.reportType))) return jsonResponse({ error: 'Reserved report type' }, 403);
       const payloadJson = d.payload_json !== undefined || d.payloadJson !== undefined || d.payload !== undefined
         ? stringifyJsonObject(d.payload_json || d.payloadJson || d.payload || {})
         : existing.payload_json;

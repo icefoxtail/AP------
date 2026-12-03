@@ -264,5 +264,24 @@
         });
     }
 
-    return { examGroups, examIdentity, sourceQuestions, gradeAssignments, buildPack, questionsFor, marksFor, analyzeStudent, aggregate, profile };
+    function publicationSnapshot(group, entry, bank, previous, memo) {
+        const { session, pack, questions, marks, report, types, summary, next } = entry;
+        const selected = (value, keys) => Object.fromEntries(keys.map(key => [key, value[key]]));
+        // Persist only this student's printable data, never the class payload,
+        // executable source bank, HTML, or another student's results.
+        return JSON.parse(JSON.stringify({
+            schema_version: 1,
+            group: selected(group, ['file', 'title', 'kind', 'year', 'previousFile']),
+            entry: {
+                session: selected(session, ['id', 'studentId', 'name', 'date', 'archived']),
+                pack: { assignment: selected(pack.assignment, ['id', 'classId', 'file', 'className', 'date', 'count']) },
+                questions, marks, report: selected(report, ['totals', 'byLevel', 'byUnit', 'levelByUnit']),
+                types, summary, next
+            },
+            profiles: { current: profile(bank), previous: profile(previous) },
+            memo: String(memo || '')
+        }));
+    }
+
+    return { examGroups, examIdentity, sourceQuestions, gradeAssignments, buildPack, questionsFor, marksFor, analyzeStudent, aggregate, profile, publicationSnapshot };
 });
