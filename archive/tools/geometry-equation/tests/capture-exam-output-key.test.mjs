@@ -12,6 +12,7 @@ test('maps the actual infinity-named source to an ASCII path without losing dist
   assert.notEqual(key,captureExamOutputKey(source.replace('016_∞∞','017_∞∞')));
   // The entire hash namespace is reserved, including a source whose basename matches this key.
   assert.notEqual(key,captureExamOutputKey(under(key)));
+  for(const lookalike of [key.toUpperCase(),'UID-'+key.slice(4),'uId-'+key.slice(4).toUpperCase()])assert.notEqual(key.toLowerCase(),captureExamOutputKey(under(lookalike)).toLowerCase());
 });
 test('NFC and NFD source filenames cannot silently share a generated key',()=>{
   const nfc='가∞',nfd=nfc.normalize('NFD');assert.notEqual(nfc,nfd);
