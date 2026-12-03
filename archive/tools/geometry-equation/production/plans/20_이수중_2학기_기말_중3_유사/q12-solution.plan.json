@@ -315,48 +315,6 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "aDOF",
-        "refs": [
-          "D",
-          "O",
-          "F"
-        ],
-        "value": 120,
-        "label": "120°",
-        "arcs": 1,
-        "side": "INNER",
-        "labelPlacement": "AUTO",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aDOE",
-        "refs": [
-          "D",
-          "O",
-          "E"
-        ],
-        "value": 100,
-        "label": "100°",
-        "arcs": 1,
-        "side": "INNER",
-        "labelPlacement": "AUTO",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aEOF",
-        "refs": [
-          "E",
-          "O",
-          "F"
-        ],
-        "value": 140,
-        "label": "140°",
-        "arcs": 1,
-        "side": "INNER",
-        "labelPlacement": "AUTO",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
         "id": "aD",
         "refs": [
           "F",
@@ -369,6 +327,57 @@
         "side": "INNER",
         "factRole": "CONCLUSION"
       }
+    ],
+    "callouts": [
+      {
+        "id": "kO",
+        "kind": "ANGLE",
+        "vertex": "O",
+        "rays": [
+          "D",
+          "E",
+          "F"
+        ],
+        "at": "RIGHT",
+        "angles": [
+          {
+            "id": "aDOF",
+            "refs": [
+              "D",
+              "O",
+              "F"
+            ],
+            "value": 120,
+            "label": "120°",
+            "arcs": 1,
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "aDOE",
+            "refs": [
+              "D",
+              "O",
+              "E"
+            ],
+            "value": 100,
+            "label": "100°",
+            "arcs": 1,
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "aEOF",
+            "refs": [
+              "E",
+              "O",
+              "F"
+            ],
+            "value": 140,
+            "label": "140°",
+            "arcs": 1,
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ]
+      }
     ]
   },
   "caption": "해설 그림: 접선에서 구한 세 중심각 120°·100°·140°로 원주각 FDE=70°를 확인한다.",
@@ -378,7 +387,8 @@
       "id": "ang120",
       "condition": "$\\angle DOF = 180^\\circ - 60^\\circ = 120^\\circ$",
       "mappedTo": [
-        "planeMarks.angles"
+        "planeMarks.angles",
+        "planeMarks.callouts[0].angles"
       ]
     },
     {
@@ -386,49 +396,21 @@
       "condition": "가 바라보는 호 $ED$의 크기는",
       "mappedTo": [
         "mathPlan.nodes",
-        "planeMarks.angles"
+        "planeMarks.angles",
+        "planeMarks.callouts[0].angles"
       ]
     },
     {
       "id": "arc140",
       "condition": "남은 호 $FE$의 크기는",
       "mappedTo": [
-        "planeMarks.angles"
+        "planeMarks.angles",
+        "planeMarks.callouts[0].angles"
       ]
     }
   ],
   "newVisualInformation": [
     "세 중심각의 합 360°와 호 FE를 보는 70° 원주각을 별도로 표시한다."
   ],
-  "sourceQuote": "반지름 $OD, OF$와의 수직 성질",
-  "labelHints": {
-    "aDOF-label": {
-      "prefer": "below-right",
-      "nudge": [
-        8,
-        8
-      ]
-    },
-    "aDOE-label": {
-      "prefer": "above-right",
-      "nudge": [
-        8,
-        -8
-      ]
-    },
-    "aEOF-label": {
-      "prefer": "left",
-      "nudge": [
-        -8,
-        0
-      ]
-    },
-    "O-name": {
-      "prefer": "below-left",
-      "nudge": [
-        -8,
-        8
-      ]
-    }
-  }
+  "sourceQuote": "반지름 $OD, OF$와의 수직 성질"
 }

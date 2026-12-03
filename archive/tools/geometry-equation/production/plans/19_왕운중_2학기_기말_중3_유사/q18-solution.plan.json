@@ -295,16 +295,6 @@
         "id": "bc4",
         "ownerSegment": "sBC",
         "text": "4"
-      },
-      {
-        "id": "ab12",
-        "ownerSegment": "sAB",
-        "text": "12"
-      },
-      {
-        "id": "dc13",
-        "ownerSegment": "sDC",
-        "text": "13"
       }
     ],
     "dimensions": [
@@ -327,6 +317,54 @@
         "side": "ABOVE",
         "style": "CURVE",
         "factRole": "CONCLUSION"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kAB",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "O",
+          "B"
+        ],
+        "at": "BELOW",
+        "dimensions": [
+          {
+            "id": "ab12",
+            "from": "A",
+            "to": "B",
+            "label": "12",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO",
+            "value": 12
+          }
+        ]
+      },
+      {
+        "id": "kDC",
+        "kind": "SEGMENT",
+        "path": [
+          "D",
+          "T",
+          "C"
+        ],
+        "at": "ABOVE",
+        "dimensions": [
+          {
+            "id": "dc13",
+            "from": "D",
+            "to": "C",
+            "label": "13",
+            "unit": "cm",
+            "side": "ABOVE",
+            "style": "CURVE",
+            "offset": "AUTO",
+            "value": 13
+          }
+        ]
       }
     ]
   },
@@ -377,5 +415,9 @@
         "C"
       ]
     }
-  ]
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  }
 }

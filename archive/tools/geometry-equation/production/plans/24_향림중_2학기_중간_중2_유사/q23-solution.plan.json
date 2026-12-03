@@ -368,54 +368,6 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "aCBD",
-        "refs": [
-          "C",
-          "B",
-          "D"
-        ],
-        "value": 20,
-        "label": "20",
-        "style": "ARC",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "aCBE",
-        "refs": [
-          "C",
-          "B",
-          "E"
-        ],
-        "value": 10,
-        "label": "10",
-        "style": "ARC",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "aACD",
-        "refs": [
-          "A",
-          "C",
-          "D"
-        ],
-        "value": 50,
-        "label": "50",
-        "style": "ARC",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "aACE",
-        "refs": [
-          "A",
-          "C",
-          "E"
-        ],
-        "value": 100,
-        "label": "100",
-        "style": "ARC",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "aBDC",
         "refs": [
           "B",
@@ -438,6 +390,82 @@
         "label": "40",
         "style": "ARC",
         "factRole": "CONCLUSION"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "angleC",
+        "kind": "ANGLE",
+        "vertex": "C",
+        "rays": [
+          "A",
+          "D",
+          "E"
+        ],
+        "at": "RIGHT",
+        "angles": [
+          {
+            "id": "aACD",
+            "refs": [
+              "A",
+              "C",
+              "D"
+            ],
+            "value": 50,
+            "label": "50",
+            "style": "ARC",
+            "factRole": "GIVEN"
+          },
+          {
+            "id": "aACE",
+            "refs": [
+              "A",
+              "C",
+              "E"
+            ],
+            "value": 100,
+            "label": "100",
+            "style": "ARC",
+            "factRole": "GIVEN"
+          }
+        ]
+      },
+      {
+        "id": "angleB",
+        "kind": "ANGLE",
+        "vertex": "B",
+        "rays": [
+          "C",
+          "D",
+          "E"
+        ],
+        "at": "LEFT",
+        "angles": [
+          {
+            "id": "aCBD",
+            "refs": [
+              "C",
+              "B",
+              "D"
+            ],
+            "value": 20,
+            "label": "20",
+            "style": "ARC",
+            "factRole": "GIVEN"
+          },
+          {
+            "id": "aCBE",
+            "refs": [
+              "C",
+              "B",
+              "E"
+            ],
+            "value": 10,
+            "label": "10",
+            "style": "ARC",
+            "factRole": "GIVEN"
+          }
+        ]
       }
     ]
   },
@@ -462,10 +490,8 @@
       "condition": "B쪽 두 광선은 20도와 10도, C쪽 두 광선은 50도와 100도이다.",
       "sourceQuote": "$\\angle B$의 삼등분선(각각 $\\angle CBD=20",
       "mappedTo": [
-        "planeMarks.angles[1]",
-        "planeMarks.angles[2]",
-        "planeMarks.angles[3]",
-        "planeMarks.angles[4]"
+        "planeMarks.callouts[1]",
+        "planeMarks.callouts[0]"
       ]
     },
     {
@@ -473,8 +499,8 @@
       "condition": "내각합으로 BDC는 80도, BEC는 40도이다.",
       "sourceQuote": "$\\angle BDC$와 $\\angle BEC$의 크기를 구하",
       "mappedTo": [
-        "planeMarks.angles[5]",
-        "planeMarks.angles[6]"
+        "planeMarks.angles[1]",
+        "planeMarks.angles[2]"
       ]
     }
   ],

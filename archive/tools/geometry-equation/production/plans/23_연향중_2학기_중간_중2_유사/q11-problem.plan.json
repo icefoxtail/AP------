@@ -344,23 +344,37 @@
   ],
   "rightAngles": [],
   "planeMarks": {
-    "dimensions": [
+    "dimensions": [],
+    "callouts": [
       {
-        "id": "dAC",
-        "from": "A",
-        "to": "C",
-        "label": "8",
-        "unit": "cm",
-        "value": 8,
-        "style": "BAR",
-        "side": "ABOVE",
-        "factRole": "GIVEN"
+        "id": "kAC",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "E",
+          "C"
+        ],
+        "at": "BELOW",
+        "dimensions": [
+          {
+            "id": "dAC",
+            "from": "A",
+            "to": "C",
+            "label": "8",
+            "unit": "cm",
+            "value": 8,
+            "style": "CURVE",
+            "side": "BELOW",
+            "factRole": "GIVEN",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
     "width": 720,
-    "height": 560
+    "height": 600
   },
   "caption": "정사각형 ABCD의 대각선 교점 E에 합동인 정사각형 EFGH를 겹쳐 놓은 도형이다.",
   "accessibilityDescription": "E에서 시작하는 두 변이 각각 BC와 CD를 만나 I와 J가 된다. 주어진 대각선 AC의 길이 8 cm를 표시한다.",
@@ -400,7 +414,7 @@
       "id": "length",
       "condition": "AC의 길이는 8 cm.",
       "sourceQuote": "\\overline{AC}=8\\text{ cm}$일 때, 사",
-      "mappedTo": "planeMarks.dimensions[0]"
+      "mappedTo": "planeMarks.callouts[0].dimensions[0]"
     }
   ],
   "newVisualInformation": [

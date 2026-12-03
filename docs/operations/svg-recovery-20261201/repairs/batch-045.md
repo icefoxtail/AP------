@@ -38,3 +38,11 @@
 | 문항·역할 | 원래 최신 실패/보류 사유 | 수정 내용 또는 보류에 필요한 변경 | shallow / full | 수정 플랜 경로 | 최종 plan SHA-256 | 상태 |
 | --- | --- | --- | --- | --- | --- | --- |
 | `21_연향중_2학기_기말_중2_유사-q12-solution` | 렌더 실패: compose / LAYOUT_INVENTORY_INCOMPLETE / dAG-label | 유도된 AG=10 치수선을 AUTO offset 64px로 옮겨 dAG-label 자리를 확보함. | PASS / PASS | `archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q12-solution.plan.json` | `6b7de7480d54afb23064e6be15fcf9f71af41f9365b4b728a48a1c1e736d8e0a` | 재렌더 대기 |
+
+## 후속 재렌더 보정 후보 (2026-12-03)
+
+- 연향중 q12 해설: dAG 라벨 미배치에 중선 A-G-D를 별도 선분으로 끌어내 AG=10, GD=5를 유지했다. 원본 SHA-256 `70b291727b2c39fac0ac66ebf3c8ebe08329ab93f78abec2e3e4f5ed35225dfb`; 5b9d259f 공식 shallow/full 각 3/3 OK. 재렌더·화면 확인 NOT_RUN.
+
+## 운영 반영 확인 (2026-12-03)
+
+- 연향중 2기말 q12 해설은 PR #4289 merge `7f6d583d15bae5e43261e73ff52c5db359885207`에 반영. 채택된 plan SHA-256 `70b291727b2c39fac0ac66ebf3c8ebe08329ab93f78abec2e3e4f5ed35225dfb`은 후속 수정본과 일치하며 공식 렌더 및 독립 실물 검수 통과. 재게시 대상이 아니다. 배포·CI 결과는 별도 확인.

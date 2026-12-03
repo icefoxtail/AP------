@@ -144,45 +144,59 @@
   ],
   "coordinateCanvas": {
     "width": 720,
-    "height": 560
+    "height": 600
   },
   "planeMarks": {
-    "angles": [
+    "angles": [],
+    "callouts": [
       {
-        "id": "a0",
-        "refs": [
+        "id": "kI",
+        "kind": "ANGLE",
+        "vertex": "I",
+        "rays": [
           "A",
-          "I",
-          "B"
-        ],
-        "value": 110,
-        "label": "110",
-        "style": "ARC",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "a1",
-        "refs": [
           "B",
-          "I",
           "C"
         ],
-        "value": 120,
-        "label": "120",
-        "style": "ARC",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "a2",
-        "refs": [
-          "A",
-          "I",
-          "C"
-        ],
-        "value": 130,
-        "label": "130",
-        "style": "ARC",
-        "factRole": "GIVEN"
+        "at": "RIGHT",
+        "angles": [
+          {
+            "id": "a0",
+            "refs": [
+              "A",
+              "I",
+              "B"
+            ],
+            "value": 110,
+            "label": "110",
+            "style": "ARC",
+            "factRole": "GIVEN"
+          },
+          {
+            "id": "a1",
+            "refs": [
+              "B",
+              "I",
+              "C"
+            ],
+            "value": 120,
+            "label": "120",
+            "style": "ARC",
+            "factRole": "GIVEN"
+          },
+          {
+            "id": "a2",
+            "refs": [
+              "A",
+              "I",
+              "C"
+            ],
+            "value": 130,
+            "label": "130",
+            "style": "ARC",
+            "factRole": "GIVEN"
+          }
+        ]
       }
     ]
   },
@@ -202,14 +216,5 @@
   ],
   "newVisualInformation": [
     "원본 q06.png: 내심 I에서 세 꼭짓점으로 이어진 선과 세 중심각 비 11:12:13; 풀이에 필요한 추가 관계"
-  ],
-  "labelHints": {
-    "I-name": {
-      "prefer": "below-right",
-      "nudge": [
-        8,
-        8
-      ]
-    }
-  }
+  ]
 }

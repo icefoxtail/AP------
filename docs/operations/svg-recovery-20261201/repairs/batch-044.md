@@ -99,3 +99,39 @@
 | `23_매산중_1학기_기말_중2_유사-q20-solution` | 게시 보류: 동생의 결승점 (180,1200)과 달리 형의 결승점 C(150,1200)은 점만 있어 두 사람의 결승 시각을 그림에서 비교하기 어렵다. | 형·동생 결승점 C(150,1200), B(180,1200)에서 시간축까지 각각 점선을 내려 두 결승 시각을 모두 비교하게 함. | PASS / PASS | `archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q20-solution.plan.json` | `5ea9a65bed3efa819ff3e3668220288f5a19f735f6d00ed943cdcd3e2098b642` | 재렌더 대기 |
 | `23_연향중_2학기_중간_중2_유사-q2-solution` | 게시 보류: LANG_OR_ALT_FAIL | LANG_OR_ALT_FAIL에 맞춰 대체 설명을 한 줄의 쉬운 한국어로 다듬음. | PASS / PASS | `archive/tools/geometry-equation/production/plans/23_연향중_2학기_중간_중2_유사/q02-solution.plan.json` | `76ff693b79807f54cf4485964d588a2610ef3ca13ffd14ee0e92cc14a6cc8da8` | 재렌더 대기 |
 | `23_강남여고_1학기_중간_고2_수학I_유사-q6-solution` | 게시 보류: 대체 텍스트는 수평 점선이 x=2/3에서 끝나고 y축까지 이어지지 않는다고 하나 실물 점선은 x=2/3을 지나 왼쪽으로 이어진다. 표시와 설명을 일치시켜야 한다. | 실제 수평 점선이 P에서 y축까지 이어지는 것에 맞춰 대체 설명을 수정함. | PASS / PASS | `archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q06-solution.plan.json` | `66929fa502b7f3bab64975302641293f6d4f6e180f2dd1266a8d462a64729159` | 재렌더 대기 |
+
+## 후속 재렌더 보정 후보 (2026-12-03)
+
+- `23_강남여고_1학기_중간_고2_수학I_유사-q19-solution`: 직전 plan SHA-256 `e454c93aa2e59dc52c9ae9d0f720aca6c4bb9b43d98e9db4d072cf62d0f9e8c8`의 공식 재렌더가 `LAYOUT_INVENTORY_INCOMPLETE:tick-x-10-label`로 실패했다. x 표시 창을 `[-0.5,12.5]`로 좁히고 효과가 없던 라벨 힌트를 제거했다. 눈금 6·8·10·12와 세 점·두 곡선은 보존했다. 변경 plan 원본 SHA-256 `a4c238067690c9658c619fdfa265c3d2ebd45c97f2118612b62c0b927bd128e9`.
+- 현행 엔진 `5b9d259f3dbb54182b1e1dfefa7480b23b7add49`의 공식 plan-lint shallow / full 각각 1/1 OK, FAIL 0, SKIP 0. 재렌더·실물·학생 화면 검수는 **NOT_RUN**, 이 후보는 통과나 게시 판정이 아니다.
+- q19 후보 `a4c238067690c9658c619fdfa265c3d2ebd45c97f2118612b62c0b927bd128e9` 재렌더에서 눈금 배치는 통과했으나 `OVERLAY_LABEL_TEXT_MISMATCH:h`가 발생했다. 수평선의 식을 발문 그대로 `y=-b/2`로 표기해 실제 값 `b=3√3`과 동일한 선을 보존했다. 새 원본 SHA-256 `a9cf88406bf14c82ce35d178ea155e652ee97495fd16ad8b82f4c355d59b99c9`; 공식 shallow/full 각 1/1 OK. 재렌더·화면 확인 NOT_RUN.
+- q06 해설: 실제 렌더의 수평 점선은 보이는 y축이 아니라 왼쪽 테두리에서 끝난다. 대체 설명과 계획 설명의 y축 언급을 고쳤다. 원본 SHA-256 `8af4d27a8316e24dbdbad9d98128d23240820b1b10dc53de899079b1c0d3952d`; 5b9d259f 엔진 shallow/full 각 1/1 OK. 재렌더 및 화면 가독성 재검 NOT_RUN.
+- 강남여고 q20 해설: `overlay-line-lone-equation` 실패에 점근선 x=1/216 라벨의 시작점 배치를 지정했다. SHA-256 `bc0d52c2a58416a8b23a6da8a593c9b3c6fafba302194d36a815c705e6dc0796`.
+- 금당고 q16 해설: `overlay-callout-cZ` 실패에 교육용 예시를 a=36/25, k=2로 다시 계산하고 창과 callout을 조정했다. 네 지수값과 비교는 유지한다. SHA-256 `e742598d6fa6a2420fd9151477ec82a06d5e47f90b0353c85d688b1b1fde6525`.
+- 매산중 q20 해설: `LABEL_NEAREST_CURVE_MISMATCH:curve-f-equation` 실패에 곡선 표시를 f,g로 단축하고 f(x)=5x+300, g(x)=8x와 각 사람의 대응을 캡션·대체 설명에 유지했다. SHA-256 `63943353fcfb5914f228fcc599ea43e5a272cf81283ddca6b45384b2ae5d0810`.
+- 위 3건 5b9d259f 공식 lint shallow/full 각 3/3 OK, FAIL/SKIP 0. 실제 재렌더·학생 화면 검수 NOT_RUN.
+- 신흥중 q7 해설: 교차·클리핑 실패에 AC·CE 13cm 치수를 각각 별도 선분 callout으로 옮기고 캔버스를 확장했다. 원래 선분·합동·직각 표식은 유지한다. 원본 SHA-256 `9cc6b2bd4af8f31a4cbc9507fd6635dac733ee0b680d3009b9fb27af81a9d24d`.
+- 연향중 q10 해설: 영역 값 target-label 배치 실패에 720×600 캔버스로 넓혔다. 영역과 값은 보존한다. 원본 SHA-256 `91da813b3fc1eb1cf3e7f49fd31592e4cf812e10c185523b63e202597c1bdc70`.
+- 위 2건 5b9d259f 공식 lint shallow/full 각 2/2 OK, FAIL/SKIP 0. 재렌더·학생 화면 확인 NOT_RUN.
+- 향림중 q23 해설: aACD 각 라벨 배치 실패에 C에서 50°·100°를 같은 반직선 관계의 별도 각 callout으로 옮겼다. SHA-256 `83d858d665a158087c022c7b2a1a8018b3def0dded57137a1245e65b621bdd7f`.
+- 신흥중 q9 해설: 네 치수 라벨 미배치에 BC=12, DE=8, IH=3을 해당 점을 보존한 선분 callout으로 옮기고 AB·AC는 원 그림에 유지했다. SHA-256 `9e6b49a2774652c407ae48c92c5f7e4d7f0de3fddf8e3f19187b3e4e7f700af4`.
+- 위 2건과 batch45 q12는 5b9d259f 공식 lint shallow/full 각 3/3 OK, FAIL/SKIP 0. 재렌더·화면 확인 NOT_RUN.
+- 추가 초안 4건을 현행 발문·풀이와 대조하고 공식 lint shallow/full 각 4/4 OK로 확인했다. 실행 렌더·학생 화면은 NOT_RUN이며 문제 q11의 렌더 identity surface 표기는 문제 역할로 확인 필요.
+  - 연향중 q11 문제: AC=8을 A-E-C 별도 선분에 유지, 답과 풀이 단서는 노출하지 않음. SHA-256 `fd05a91789cdfb236c2411f8c9dfc47832927de830046b19ff1cfbf32f3fa411`.
+  - 이수중 q23 해설: AB=8과 BH=7을 각각 별도 선분으로 표시. SHA-256 `d570f38d745b74b3b20b65dd95e22a539afcddacce7e871fc6a44a27fae81249`.
+  - 향림중 2023 q24 해설: B-E-F-C 별도 선분에 BF=7, CE=7, EF=3을 보존. SHA-256 `b8b0766d95b883b85daea5665d1e17bde60c6e8905b6feef3f51d1be779b91b3`.
+  - 향림중 2024 q17 해설: 좁은 영역의 값 6을 유지하고 캔버스 확대. SHA-256 `f56917b4f4ad69859897fb8b6e35de74d60d348e54f2999bd439de3267c3abfb`.
+- 강남여고 q20 해설 후보 `bc0d52c2...`는 공식 재렌더에서 `overlay-line-lone-equation` 미배치가 재발했다. 두 점근선은 l1·l2로 짧게 표시하고 정확한 x=1/216, x=1/24 식을 캡션과 대체 설명에 남겼다. 원본 SHA-256 `8ee854d124ff1e82859b181e4fa3b4ef331dd8a2bff2bf4191777af6f93fb57a`; 5b9d259f 공식 shallow/full 각 1/1 OK. 재렌더·화면 확인 NOT_RUN.
+- 향림중 2024 q23 해설: 수정본 `83d858d...`의 재렌더에서 aCBE(10°) 배치가 실패했다. B의 10°·20°를 같은 반직선으로 별도 각 callout에 보존했다. SHA-256 `11eb3f3740d4b90af87e498cb80905a6441f8e646ee8576ad237d1e13de598e8`, shallow/full 각 1/1 OK.
+- 신흥중 q9 해설: 수정본 `9e6b49a...`에서 dAB·dAC가 미배치되어 치수선 두 개를 삼각형 외부 쪽으로 옮겼다. SHA-256 `1f5e00fd690dc5ec29241282ceb109f1556e391e4504cece2a735e0c3b8108a8`.
+- 이수중 q23 해설: 수정본 `d570f38...`에서 F 이름 미배치되어 NE 방향을 우선하도록 했다. 재시도 중 평행 표식 감사 실패가 있었으므로 실제 렌더에서 함께 재확인한다. SHA-256 `e13ece9b662e108b085f2db4eff8442872b515253859dd0294d3a8fc54b6f895`.
+- 뒤 두 건의 공식 shallow/full 각 2/2 OK. 세 건의 재렌더·학생 화면 확인 NOT_RUN.
+- 향림중 2023 q24 해설 수정본 `b8b0766...` 재렌더에서 분리된 BF·CE 치수선 상호 교차와 EF 라벨 소유 모호성이 발견됐다. 7·7·3 치수를 유지하고 직선형 BAR 치수선을 양쪽에 배치했다. SHA-256 `4349ba48da310e15152d596493ae8757976623657463f81a0f151a45d7ad5c0b`, 공식 shallow/full 각 1/1 OK. 재렌더·화면 검수 NOT_RUN.
+- q06 해설 `8af4d27...`은 공식 렌더·시각 판정 후 휴대폰 observer에서 x=4/3 눈금 지시선 끝·축 정렬 오류가 확인됐다. 동일 교점 P의 좌표 `(4/3,2)` 표기는 유지하고 중복 x축 눈금만 제거했다. 원본 SHA-256 `de84cb17738ba71740bd515493118d524dc3697f0429fa5011b6bbc3146fe008`; 5b9d259f shallow/full 각 1/1 OK. 새로운 판본의 좌표 가독성·휴대폰 observer 및 재렌더 NOT_RUN.
+
+## 운영 반영 확인 (후속 검수 2026-12-03)
+
+- PR #4286, merge `3cce256519085c2722ab1688a90f9e1631086174`: 강남여고 수학I 유사 q11·q18 해설, 매산중 1기말 q22 해설 반영.
+- PR #4289, merge `7f6d583d15bae5e43261e73ff52c5db359885207`: 매산중 q24·q20, 연향중 2중간 q2, 향림중 2중간 q18, 금당고 수학I q16, 신흥중 2기말 q7, 연향중 2기말 q10 해설 반영. 각 행의 공식 렌더·독립 실물 판정은 출고 영수증 참조.
+- 현재 후속 수정본과 #4289의 입력 SHA가 일치한 행: 금당 q16 `e742598d6fa6a2420fd9151477ec82a06d5e47f90b0353c85d688b1b1fde6525`; 매산 q20 `63943353fcfb5914f228fcc599ea43e5a272cf81283ddca6b45384b2ae5d0810`; 신흥 q7 `9cc6b2bd4af8f31a4cbc9507fd6635dac733ee0b680d3009b9fb27af81a9d24d`; 연향 q10 `91da813b3fc1eb1cf3e7f49fd31592e4cf812e10c185523b63e202597c1bdc70`. 이 행들은 재게시 대상에서 제외한다.
+- q6은 새 plan `de84cb17738ba71740bd515493118d524dc3697f0429fa5011b6bbc3146fe008`의 공식 재렌더·phone observer 및 좌표 가독성 확인 전 HOLD. 배포·CI 결과는 여기서 확인하지 않았다.

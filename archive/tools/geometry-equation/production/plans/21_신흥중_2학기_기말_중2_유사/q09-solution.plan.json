@@ -350,12 +350,10 @@
         "to": "B",
         "value": 15,
         "label": "15",
-        "side": "LEFT",
+        "side": "RIGHT",
         "style": "CURVE",
         "factRole": "GIVEN",
-        "unit": "cm",
-        "offset": "AUTO",
-        "offsetPx": 56
+        "unit": "cm"
       },
       {
         "id": "dAC",
@@ -363,51 +361,82 @@
         "to": "C",
         "value": 9,
         "label": "9",
-        "side": "ABOVE",
-        "style": "CURVE",
-        "factRole": "GIVEN",
-        "unit": "cm",
-        "offset": "AUTO",
-        "offsetPx": 56
-      },
-      {
-        "id": "dBC",
-        "from": "B",
-        "to": "C",
-        "value": 12,
-        "label": "12",
-        "side": "RIGHT",
-        "style": "CURVE",
-        "factRole": "DERIVED_INTERMEDIATE",
-        "unit": "cm",
-        "offset": "AUTO",
-        "offsetPx": 56
-      },
-      {
-        "id": "dDE",
-        "from": "D",
-        "to": "E",
-        "value": 8,
-        "label": "8",
-        "side": "LEFT",
-        "style": "CURVE",
-        "factRole": "DERIVED_INTERMEDIATE",
-        "unit": "cm",
-        "offset": "AUTO",
-        "offsetPx": 56
-      },
-      {
-        "id": "dIH",
-        "from": "I",
-        "to": "H",
-        "value": 3,
-        "label": "3",
         "side": "BELOW",
         "style": "CURVE",
-        "factRole": "DERIVED_INTERMEDIATE",
-        "unit": "cm",
-        "offset": "AUTO",
-        "offsetPx": 56
+        "factRole": "GIVEN",
+        "unit": "cm"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "bcSep",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "M",
+          "H",
+          "C"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "cb",
+            "from": "B",
+            "to": "C",
+            "value": 12,
+            "label": "12",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "BAR",
+            "offset": "AUTO"
+          }
+        ]
+      },
+      {
+        "id": "deSep",
+        "kind": "SEGMENT",
+        "path": [
+          "D",
+          "G",
+          "I",
+          "E"
+        ],
+        "at": "ABOVE",
+        "dimensions": [
+          {
+            "id": "cd",
+            "from": "D",
+            "to": "E",
+            "value": 8,
+            "label": "8",
+            "unit": "cm",
+            "side": "ABOVE",
+            "style": "BAR",
+            "offset": "AUTO"
+          }
+        ]
+      },
+      {
+        "id": "ihSep",
+        "kind": "SEGMENT",
+        "path": [
+          "I",
+          "H"
+        ],
+        "at": "BELOW",
+        "dimensions": [
+          {
+            "id": "ci",
+            "from": "I",
+            "to": "H",
+            "value": 3,
+            "label": "3",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "BAR",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
@@ -439,7 +468,7 @@
         "mathPlan.nodes[10]",
         "mathPlan.nodes[12]",
         "planeMarks.parallels[0]",
-        "planeMarks.dimensions[4]"
+        "planeMarks.callouts[2]"
       ]
     },
     {
@@ -447,8 +476,8 @@
       "condition": "BC=12, DE=8로 닮음비 2:3을 읽는다.",
       "sourceQuote": " 삼각형의 닮음비는 $2 : 3$이다.  \n$$  \n\\begin{",
       "mappedTo": [
-        "planeMarks.dimensions[2]",
-        "planeMarks.dimensions[3]",
+        "planeMarks.callouts[0]",
+        "planeMarks.callouts[1]",
         "mathPlan.nodes[9]",
         "mathPlan.nodes[10]"
       ]

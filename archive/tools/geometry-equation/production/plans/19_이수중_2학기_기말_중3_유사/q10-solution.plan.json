@@ -155,19 +155,38 @@
         "text": "5"
       },
       {
-        "id": "chord",
-        "ownerSegment": "sAB",
-        "text": "24",
-        "factRole": "CONCLUSION"
-      },
-      {
         "id": "half",
         "ownerSegment": "sAM",
         "text": "12",
         "factRole": "CONCLUSION"
       }
     ],
-    "equalLengths": []
+    "equalLengths": [],
+    "callouts": [
+      {
+        "id": "chordAB",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "M",
+          "B"
+        ],
+        "at": "BELOW",
+        "dimensions": [
+          {
+            "id": "dAB",
+            "from": "A",
+            "to": "B",
+            "label": "24",
+            "value": 24,
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "BAR",
+            "offset": "AUTO"
+          }
+        ]
+      }
+    ]
   },
   "rightAngles": [
     {
@@ -180,8 +199,8 @@
     }
   ],
   "coordinateCanvas": {
-    "width": 520,
-    "height": 440
+    "width": 720,
+    "height": 600
   },
   "caption": "해설 그림: 중심 O, 반지름 13 cm인 원에서 현 AB와 수선의 발 M을 나타낸다.",
   "accessibilityDescription": "중심 O, 반지름 13 cm인 원에서 현 AB에 내린 수선의 발이 M이고 OM=5 cm이다. 직각삼각형 OMA에서 AM=12 cm를 얻어 현 AB=24 cm를 표시한다.",
@@ -233,12 +252,12 @@
     {
       "id": "q10_solution_9",
       "condition": "expressionLabels chord",
-      "mappedTo": "planeMarks.expressionLabels[2]"
+      "mappedTo": "planeMarks.callouts[0].dimensions[0]"
     },
     {
       "id": "q10_solution_10",
       "condition": "expressionLabels half",
-      "mappedTo": "planeMarks.expressionLabels[3]"
+      "mappedTo": "planeMarks.expressionLabels[2]"
     }
   ]
 }
