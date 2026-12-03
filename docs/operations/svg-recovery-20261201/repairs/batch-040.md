@@ -109,3 +109,10 @@
 | `미적분II_258_구분구적법_고2_유형은행1-q2-problem` | Two-rectangle drawing did not say on screen that it represents n=2 | Added a visible n=2 callout; the text still supplies the general n-partition formulas. | OK / OK | `archive/tools/geometry-equation/production/plans/미적분II_258_구분구적법_고2_유형은행1/q02-problem.plan.json` · `7930f954d0a2b8e99c5ff0f0b0a582e8d0bc9b8862c61e207bdb1ba3f00fbe62` | 재렌더 대기 |
 | `미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1-q3-problem` | The x=2 tick suggested a false k; equal-area regions are absent | Removed the arbitrary x=2 tick and made the caption/alt use only variable x=k. Equal-area shading without revealing k=5 needs symbolic region engine support. | OK / OK | `archive/tools/geometry-equation/production/plans/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q03-problem.plan.json` · `09742bec3ca799110573d0d1706f381e1e9bc9c0741d1f8fa7688b4c28fab14c` | 보류: 엔진 |
 | `미적분II_277_역함수를직접구하지않고넓이구하기_고2_유형은행1-q1-problem` | Horizontal labels were visually swapped, required area absent, alt exposed internal wording | Gave lower/upper line labels separate placement hints and rewrote caption/alt in natural Korean. The bounded trigonometric region fill still needs engine support. | OK / OK | `archive/tools/geometry-equation/production/plans/미적분II_277_역함수를직접구하지않고넓이구하기_고2_유형은행1/q01-problem.plan.json` · `15ca52e8484bfe93d8ed2f2e3ccb6aca99b479f39e8f5a639d0a266f8b5580c0` | 보류: 엔진 |
+
+## 운영 병합 #4314
+
+문제 역할 preflight 및 독립 화면 검수 확인, merge `e8c6c97419a1e7abbce9fa41aa19c5b3f327fe72`. 배포 결과 별도 확인.
+
+- `미적분II_258_구분구적법_고2_유형은행1-q1-problem`: plan SHA-256 `8697b88e6209b162682a8bc2bf552d9411472085f231865c011221ce02ed6a00`; SVG SHA-256 `cf6ccc95949994e90e859da4bbd4f67d19199dd487f88b29ce4351879e76dade`.
+- `미적분II_258_구분구적법_고2_유형은행1-q2-problem`: plan SHA-256 `7930f954d0a2b8e99c5ff0f0b0a582e8d0bc9b8862c61e207bdb1ba3f00fbe62`; SVG SHA-256 `e2586e3ae808b78e7ae29c27bfb9dc9d575999d9495d892eaa82ba98d763a867`.

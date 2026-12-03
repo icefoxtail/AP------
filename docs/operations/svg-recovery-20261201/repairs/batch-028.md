@@ -146,3 +146,9 @@
 ## 금당중 q10 문제 콘텐츠 HOLD
 
 - `21_금당중_2학기_중간_중3_유사-q10-problem`: 문제 그림 자체는 독립 화면 검수에서 정확하고 답 단서가 없으나, 원 JS의 정답 ②가 완결된 명제 없이 `sin a°`만 제시되어 옳은 보기를 판정할 수 없다. JS 선택지 교정과 독립 검수 전 게시 보류. plan-only 라인에서 JS는 변경하지 않음. 근거: `D:/svg-recovery-20261203/luna-problem-native-07-12-review-receipts.json` case 08.
+
+## 운영 병합 #4314
+
+문제 역할 preflight 및 독립 화면 검수 확인, merge `e8c6c97419a1e7abbce9fa41aa19c5b3f327fe72`. 배포 결과 별도 확인.
+
+- `20_연향중_2학기_기말_중2_유사-q16-problem`: plan SHA-256 `ced9ba8bdedefe2a4e31ed80acd48a2a1c513916fbb1d1335a1aca15156cfe8b`; SVG SHA-256 `6c5371534c21192cdb6b5ebf5b9a016bfdc50c0a0e9624d7b61703bf469f2fdf`.

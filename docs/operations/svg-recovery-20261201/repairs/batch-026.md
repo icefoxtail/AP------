@@ -90,3 +90,9 @@
 - `21_신흥중_1학기_기말_중3_유사-q13-solution`: 최신 plan SHA-256 `eb6f5269a006d9682e53687ea958b889dfe5d6d3a0ae7ca4b1912d1b58367e31`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
 
 - 신흥 q13은 SHARED overlay 점 네 개 전체를 requiredPoints PANEL로 올릴 공식 계약이 없어 이름은 그림에, 정확 좌표는 caption에 보존. 실제 caption과 소유 확인 필요.
+
+## 운영 병합 #4314
+
+문제 역할 preflight 및 독립 화면 검수 확인, merge `e8c6c97419a1e7abbce9fa41aa19c5b3f327fe72`. 배포 결과 별도 확인.
+
+- `21_금당중_1학기_기말_중3_유사-q9-problem`: plan SHA-256 `540b60197780f4193f9db78375ffac28a793b9750a185e28e2fe6538fd747d7c`; SVG SHA-256 `08230deeac3c305d4b55b54391952ef080c15633dbd2f642a7911cb58aa4037d`.

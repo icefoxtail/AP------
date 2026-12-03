@@ -151,3 +151,9 @@
 ## 운영 병합 #4304
 
 - `19_왕운중_2학기_기말_중3_유사-q16-problem`: 공식 문제 preflight PASS_CONDITIONAL, merge `cd08de16cb687b9ae8e42d680a2299beadb7e9ec`, plan SHA-256 `4d60ee94237bb8b406d8f4410b39b0c6829aed8c7618b98e714cea34aded8692`, SVG SHA-256 `b590f9eb78c6c3c3eeaac3e9d81e3cf96c2ae1b048f531ac9983b53f11a4e8ce`. 배포 결과 별도 확인.
+
+## 운영 병합 #4314
+
+문제 역할 preflight 및 독립 화면 검수 확인, merge `e8c6c97419a1e7abbce9fa41aa19c5b3f327fe72`. 배포 결과 별도 확인.
+
+- `19_이수중_2학기_기말_중3_유사-q15-problem`: plan SHA-256 `1e12a7c435755c30a3131d330848d3c4ec31bf78c372c892b841b7922744ed63`; SVG SHA-256 `22ec8defabccd6c57759f543509d41a328f90cc61dabbc5f491bac43032042c5`.
