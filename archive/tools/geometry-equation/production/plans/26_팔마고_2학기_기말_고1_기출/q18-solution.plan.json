@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "3",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "label": "y=x^2+3*x+3"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "5",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "label": "y=x^2+5*x"
+      }
+    ],
+    "viewport": [
+      "-6",
+      "2",
+      "-8",
+      "12"
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "대표값 k=3에서 두 후보 방정식의 실근 비교",
+  "accessibilityDescription": "첫 이차식은 실근이 없고 두 번째 이차식은 x축과 두 번 만나는 대표 경우를 나타낸다.",
+  "sourceQuote": "$f(x) = x^2 - 3x - 5$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대표값 k=3에서 g(x)-x",
+      "mappedTo": [
+        "graphPlan.curves.0"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "대표값 k=3에서 g(x)+x-3",
+      "mappedTo": [
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "서로 다른 두 근 -5와 0",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "첫 이차식은 실근이 없고 두 번째 이차식은 x축과 두 번 만나는 대표 경우를 나타낸다."
+  ]
+}

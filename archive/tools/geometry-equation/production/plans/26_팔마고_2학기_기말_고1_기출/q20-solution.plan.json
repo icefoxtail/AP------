@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "6",
+          "1"
+        ],
+        "offset": "0",
+        "amplitude": "1",
+        "label": "y=sqrt(x+6)"
+      },
+      {
+        "id": "inv",
+        "inverseOf": "f",
+        "label": "y=f^(-1)(x)"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "label": "y=-x"
+      }
+    ],
+    "viewport": [
+      "-7",
+      "6",
+      "-7",
+      "6"
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "-2",
+          "coordinates": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "역함수와 직선의 교점으로 이루어진 삼각형",
+  "accessibilityDescription": "무리함수와 역함수의 교점, 직선과 각 함수의 교점을 연결하여 삼각형의 위치를 나타낸다.",
+  "sourceQuote": "$f(x) = \\sqrt{x+6}$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "무리함수와 역함수",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "직선 y=-x",
+      "mappedTo": [
+        "graphPlan.curves.2"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "세 교점과 삼각형",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "무리함수와 역함수의 교점, 직선과 각 함수의 교점을 연결하여 삼각형의 위치를 나타낸다."
+  ]
+}
