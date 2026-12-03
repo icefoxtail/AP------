@@ -134,3 +134,9 @@
 - `비상_대수_지수함수와로그함수_중단원학습점검_고2-q8-solution`: 최신 plan SHA-256 `830f20ca1634a5b62b92f27cbff17ec7861e1d38816b5c2eeedd8a67b957ad05`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
 
 - 다항식 외 multi-curve overlay 좌표 PANEL은 미지원이므로 비상 대수 q1/q8의 B 좌표는 공식 점 지시선으로 보존. 기하 연산 q4는 동일 육각형을 두 패널로 나누어 벡터 방향을 유지.
+
+## 운영 병합 #4308
+
+독립 화면 검수 APPROVE, merge `d246e02bd857f2414cdf4be541fb043e2faaf118`. 배포 결과 별도 확인.
+
+- `비상_기하_이차곡선_익힘책_고2-q2-solution`: plan SHA-256 `458b082eb21724092227e60809d05eefd311d1a394f8c4f639aa6b5647ccc645`; SVG SHA-256 `0f94cd321bbdc4fb5bb18aac1fc52424b1123559dbff0a443fed03f8cb2b51c7`.

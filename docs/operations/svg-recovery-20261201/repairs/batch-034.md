@@ -147,3 +147,9 @@
 - `17_경북창포중_1학기_기말_중3_유사-q19-solution`: plan SHA-256 `14ca0aa0317ac57029fbed767eb2560cb47a4e7324cc47b967848bda5d403383`; SVG SHA-256 `2972c4ec2eb2a334fdb3c0cabb75f42a87af981b0ea1030137f13ebce71eda88`.
 - `17_경북창포중_1학기_기말_중3_유사-q20-solution`: plan SHA-256 `c1026727c038b0f85a728069d37bbe164a2f0419ece5580a28f909c72db83436`; SVG SHA-256 `bc2d52bd1daf9584f87b5bbd868e36827269531e9387f28fcc676989736ae64a`.
 - `18_연향중_1학기_기말_중2_유사-q9-solution`: plan SHA-256 `35deb45c8ea8e1c413cadefb401cd80ab62e104708744a57a6e1f1bd66da83d0`; SVG SHA-256 `5f62fa5044669a328abd49b9879b07df268267b4ebf1025a846ba13cd031a476`.
+
+## 운영 병합 #4308
+
+독립 화면 검수 APPROVE, merge `d246e02bd857f2414cdf4be541fb043e2faaf118`. 배포 결과 별도 확인.
+
+- `18_연향중_1학기_기말_중3_유사-q23-solution`: plan SHA-256 `c506c5467fd3b6895587b1258ce1c993143072cebbbe904e063639f9c7155c3d`; SVG SHA-256 `212415138ae86866321c1431c8ac304d81b9080c03ddb4e965d01b2e2e48c1f0`.
