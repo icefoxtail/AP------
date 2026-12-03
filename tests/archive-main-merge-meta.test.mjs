@@ -313,6 +313,24 @@ test('a partial receipt cannot lend native approval to a UID outside its selecte
   assert.equal(r.final,undefined);assert.deepEqual(r.reasons,['NATIVE_REVIEW_RECEIPT_REVALIDATION_FAILED']);
   assert.equal(JSON.stringify({current:f.current,identity:f.identity,runtime:f.nativeSource.runtimeRecord}),before);
 });
+test('matching automatic receipt replays without rewriting existing native evidence',t=>{
+  const f=nativeReviewFixture(t,{omitFields:['difficultyBoundaryFlag','legacyLevelCompatibility'],officialValidator:true});
+  f.previous=structuredClone(f.question);
+  Object.assign(f.current,{curriculumKey:'2015',courseKey:'중3 수학',L1:'Numbers',L2:'Roots'});
+  delete f.current.primaryMethod;
+  delete f.current.decisiveStep;
+  const first=planQuestion(f);
+  assert.equal(first.status,'APPLY',JSON.stringify(first));
+  assert.equal(first.preserveReview,true);
+  assert.deepEqual(first.changedFields,['primaryMethod','decisiveStep']);
+  f.current={...first.final,metadataRevision:'archive-main-merge-meta-v1:issued-receipt'};
+  f.priorReceipt={metadataRegistrationStatus:'REGISTERED',inputHash:first.inputHash};
+  const replay=planQuestion(f);
+  assert.equal(replay.status,'ALREADY_REGISTERED',JSON.stringify(replay));
+  assert.equal(replay.inputHash,first.inputHash);
+  delete f.priorReceipt;
+  assert.deepEqual(planQuestion(f).reasons,['NATIVE_REVIEW_RECEIPT_REVALIDATION_FAILED']);
+});
 test('partial native reuse rejects malformed scope and tampering in any selected row',async t=>{
   const cases=[
     ['unmarked subset',f=>{delete f.receipt.scope;}],

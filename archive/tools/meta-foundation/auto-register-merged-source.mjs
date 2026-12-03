@@ -429,9 +429,6 @@ export function planQuestion({question:q, previous, current, identity, registry,
   const {pt,tpl,binding,pack,ownerPack}=context;
   // Existing declarations are evidence of what was merged, not proof of independent mathematical QA.
   if(!hasSourceRationale) return reject('SOURCE_SEMANTIC_RATIONALE_MISSING');
-  // Failed reuse of existing independent evidence cannot turn an unchanged declaration into a fresh approval.
-  if(nativeEligible&&FIELDS.every(k=>!Object.hasOwn(q,k)||equal(q[k],current[k])))
-    return reject('NATIVE_REVIEW_RECEIPT_REVALIDATION_FAILED');
   let parentLabels={L1:binding.L1,L2:binding.L2},parentRetry=null;
   if(canonicalParentRetry) {
     try {parentRetry=resolveCanonicalParentRetry({state:canonicalParentRetry,source,ordinal,question:q,previous,current,identity,registry,binding,candidate,nativeSource,priorReceipt,studentChanged,validatedCurriculum:check.curriculum});}
@@ -482,6 +479,10 @@ export function planQuestion({question:q, previous, current, identity, registry,
     const previousInputHash=hash({...hashInput,metadata:{...hashInput.metadata,legacyLevelCompatibility:q.legacyLevelCompatibility??null}});
     if(priorReceipt.inputHash===inputHash||priorReceipt.inputHash===previousInputHash) return {status:'ALREADY_REGISTERED',questionUid:identity.questionUid,sourceArchiveFile:source,sourceOrdinal:ordinal,inputHash:priorReceipt.inputHash,...(parentRetry?{canonicalParentRetry:parentRetry.proof}:{})};
   }
+  // A matching issued automatic receipt replays above. A fresh write cannot
+  // replace failed independent evidence with an unchanged declaration.
+  if(nativeEligible&&FIELDS.every(k=>!Object.hasOwn(q,k)||equal(q[k],current[k])))
+    return reject('NATIVE_REVIEW_RECEIPT_REVALIDATION_FAILED');
   return {status:'APPLY',questionUid:identity.questionUid,sourceArchiveFile:source,sourceOrdinal:ordinal,inputHash,ownerPack,final,
     changedFields:effectiveFields.filter(k=>!equal(current[k],final[k])),preserveReview,coreChanged,sourceMetaChanged,
     studentPayloadHash:hash(pick(q,STUDENT)),sourceQuestionNo:questionNo,...(parentRetry?{canonicalParentRetry:parentRetry.proof}:{})};
