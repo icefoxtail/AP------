@@ -48,12 +48,19 @@
 
     function typeLabels() {
         if (!taxonomy) {
-            const url = new URL('../archive/data/meta-foundation/compiled/taxonomy_registry.json', document.baseURI);
-            taxonomy = fetch(url).then(response => {
-                if (!response.ok) throw new Error('유형 사전 조회 실패');
-                return response.json();
-            }).then(data => new Map(data.problemTypes.map(row => [row.problemTypeKey, row.canonicalLabelKo])))
-                .catch(() => { taxonomy = null; return null; });
+            if (typeof reportCenterLoadQuestionTypeLabels === 'function') {
+                taxonomy = Promise.resolve(reportCenterLoadQuestionTypeLabels());
+            } else {
+                const url = new URL('../archive/data/meta-foundation/compiled/taxonomy_registry.json', document.baseURI);
+                taxonomy = fetch(url).then(response => {
+                    if (!response.ok) throw new Error('유형 사전 조회 실패');
+                    return response.json();
+                }).then(data => Model.createTypeLabelOf(data));
+            }
+            taxonomy = taxonomy.then(labelOf => {
+                if (typeof labelOf !== 'function') { taxonomy = null; return null; }
+                return labelOf;
+            }).catch(() => { taxonomy = null; return null; });
         }
         return taxonomy;
     }
@@ -74,7 +81,6 @@
         let linkedFile = initialFile;
         const appendices = new Map();
         const ratesBySession = new Map();
-        const loadingRates = new Set();
         const raw = new Map((db.class_exam_assignments || []).map(row => [String(row.id), row]));
         const packs = new Map();
         const pending = new Map();
@@ -181,17 +187,41 @@
             return context ? documents.state(context) : null;
         }
         function selectedAppendix() {
-            return appendices.get(sessionId);
+            const rows = appendices.get(sessionId);
+            // Current previews follow the same labels as the other tables even
+            // when taxonomy arrives after the checkbox was selected. Issued
+            // snapshots take their separate, unchanged saved.appendix path.
+            return rows && selectedBank?.length
+                ? Model.appendixRows(Model.sourceQuestions(selectedBank, labels, group.file), appendixRateState().rates)
+                : rows;
+        }
+        function appendixRateState(key = sessionId) {
+            return ratesBySession.get(key) || { status: 'idle' };
+        }
+        function appendixReady() {
+            return !selectedAppendix() || appendixRateState().status === 'ready';
+        }
+        function confirmAppendixReady() {
+            if (appendixReady()) return true;
+            live.textContent = appendixRateState().status === 'error'
+                ? '정답률을 불러오지 못했습니다. 다시 불러온 뒤 부록을 인쇄하거나 발행해 주세요.'
+                : '정답률을 불러온 뒤 부록을 인쇄하거나 발행할 수 있습니다.';
+            return false;
+        }
+        function appendixPreview() {
+            if (!selectedAppendix()) return '';
+            return appendixReady() ? View.analysisAppendix(group, selectedAppendix())
+                : '<p class="ac-state" role="status">정답률을 불러오면 시험지 분석표를 표시합니다.</p>';
         }
 
         function saveControls() {
             const row = documentState();
             if (!row) return '';
             const locked = documents.busy(row) || results()?.session.archived;
-            const preparingAppendix = loadingRates.has(sessionId) && !!selectedAppendix();
-            const controls = View.counselToolbar({ status: row.status, historyOpen, canPrint: !preparingAppendix,
+            const ready = appendixReady();
+            const controls = View.counselToolbar({ status: row.status, historyOpen, canPrint: ready,
                 canSave: row.loaded && !locked && (documents.dirty(row) || !row.version),
-                canPublish: row.loaded && !locked && !preparingAppendix, message: row.message,
+                canPublish: row.loaded && !locked && ready, message: row.message,
                 subtext: row.pendingPublication ? '같은 요청으로 발행 결과를 다시 확인합니다.' :
                     row.updatedAt ? '마지막 저장 ' + new Date(row.updatedAt).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '이 학생의 이번 응시에 저장합니다.' });
             const conflict = row.remote ? '<section class="ac-state" role="status"><b>현재 저장된 의견</b><p class="ac-preserve">' +
@@ -212,21 +242,22 @@
         async function loadAppendixRates(context, retry = false) {
             if (!context || group.file.startsWith('MIXED:')) return;
             const key = context.session_id;
-            if (loadingRates.has(key) || !retry && ratesBySession.has(key)) return;
-            loadingRates.add(key);
+            const current = appendixRateState(key);
+            if (current.status === 'loading' || !retry && current.status !== 'idle') return;
+            ratesBySession.set(key, { status: 'loading' });
             render();
             try {
                 const reply = await request('counsel-reports/academy-rates?' + new URLSearchParams(context));
-                if (!reply?.success || !Array.isArray(reply.rates)) throw new Error('정답률 조회 실패');
-                const rates = new Map(reply.rates.filter(row => Number.isInteger(row.ordinal) &&
-                    Number.isInteger(row.correct_rate) && row.correct_rate >= 0 && row.correct_rate <= 100)
-                    .map(row => [row.ordinal, row.correct_rate]));
-                ratesBySession.set(key, rates);
+                if (!reply?.success || !Array.isArray(reply.rates) || !reply.rates.every(row =>
+                    Number.isInteger(row?.ordinal) && row.ordinal > 0 && Number.isInteger(row.correct_rate) &&
+                    row.correct_rate >= 0 && row.correct_rate <= 100)) throw new Error('정답률 조회 실패');
+                const rates = new Map(reply.rates.map(row => [row.ordinal, row.correct_rate]));
+                // An empty successful response means no recorded marks; a failed request does not.
+                ratesBySession.set(key, { status: 'ready', rates });
                 if (appendices.has(key)) appendices.set(key, Model.appendixRows(appendices.get(key), rates));
             } catch {
-                ratesBySession.set(key, null);
+                ratesBySession.set(key, { status: 'error' });
             } finally {
-                loadingRates.delete(key);
                 if (!disposed && tab === 'student' && sessionId === key) render();
             }
         }
@@ -420,7 +451,7 @@
             const pack = selectedPack();
             const session = pack?.submitted.find(row => row.id === sessionId);
             if (!session) return null;
-            return Model.analyzeStudent(pack, session, selectedBank, labels ? key => labels.get(key) : null);
+            return Model.analyzeStudent(pack, session, selectedBank, labels);
         }
 
         function studentList(pack) {
@@ -448,7 +479,7 @@
                 return;
             }
             const rawQuestion = question.sourceMatched ? selectedBank?.[question.no - 1] : null;
-            const type = labels?.get(question.problemTypeKey) || question.type;
+            const type = question.type;
             const mark = entry.marks[question.no - 1];
             const content = rawQuestion?.content || rawQuestion?.question || '';
             const image = rawQuestion ? reportCenterResolveArchiveImageUrl({ url: sourceUrl(assignment.file) },
@@ -480,15 +511,16 @@
                     View.analysisAppendix(saved.group, saved.appendix) + '</div></div>';
             }
             const row = documentState();
+            const rateStatus = appendixRateState().status;
             return '<div class="ac-student-view">' + studentList(pack) + '<div class="ac-result">' +
                 (entry ? '<div data-ac-counsel-tools>' + saveControls() + '</div>' +
                     (!group.file.startsWith('MIXED:') ? '<div class="ac-actions ac-output-options">' +
                         action('시험지 분석표 보기', 'tab', 'analysis') +
                         '<label><input type="checkbox" data-ac-appendix' + (selectedAppendix() ? ' checked' : '') +
-                        (!selectedBank?.length || loadingRates.has(sessionId) || row.pendingPublication ? ' disabled' : '') +
+                        (!selectedBank?.length || rateStatus === 'loading' || row.pendingPublication ? ' disabled' : '') +
                         '> 시험지 분석표 첨부</label>' +
-                        (loadingRates.has(sessionId) ? '<small role="status">정답률 불러오는 중</small>' :
-                            ratesBySession.get(sessionId) === null ? '<small>정답률을 불러오지 못했습니다.</small>' +
+                        (rateStatus === 'loading' ? '<small role="status">정답률 불러오는 중</small>' :
+                            rateStatus === 'error' ? '<small>정답률을 불러오지 못했습니다.</small>' +
                                 action('정답률 다시 불러오기', 'reload-rates') : '') + '</div>' : '') +
                     (historyOpen ? View.publicationList(row.published.map(item => ({ ...item, createdAt: item.created_at }))) : '') +
                     (publicationLoading ? '<p class="ac-state" role="status">보관한 발행본을 불러오는 중입니다.</p>' : '') +
@@ -497,7 +529,7 @@
                     '<label class="ac-memo">선생님 의견 <small>상담 저장을 누르면 이번 응시에 보관됩니다.</small><textarea data-ac-memo maxlength="180" rows="2"' +
                     (entry.session.archived ? ' readonly' : '') + '>' + esc(row.memo) + '</textarea></label>' +
                     View.examPage(group, entry, selectedBank, previousBank, true) +
-                    '<div data-ac-appendix-preview>' + View.analysisAppendix(group, selectedAppendix()) + '</div>'
+                    '<div data-ac-appendix-preview>' + appendixPreview() + '</div>'
                     : '<p class="ac-empty">학생을 선택하면 상담지가 표시됩니다.</p>') + '</div></div>';
         }
 
@@ -526,7 +558,7 @@
             }
             return options + (grade && !assignment.file.startsWith('original/') ? '<p class="ac-state">편집한 시험지는 출제 회차가 확인된 반의 결과를 집계합니다.</p>' : '') +
                 (included.length ? '<div class="ac-actions">' + action(tabs[tab] + ' 분석 인쇄', 'print', '', true) +
-                '</div>' + View.groupPaper(group, tabs[tab], caption, report, included, selectedBank, grade?.partial) : '<p class="ac-empty">' +
+                '</div>' + View.groupPaper(group, tabs[tab], caption, report, included, selectedBank, grade?.partial, labels) : '<p class="ac-empty">' +
                 (discoveringGrade || pending.size ? '선택한 반의 결과를 불러오는 중입니다.' : '확인된 반 결과가 없습니다.') + '</p>') +
                 (individual && included.length ? studentList(included[0]) : '');
         }
@@ -554,7 +586,7 @@
                 panel.innerHTML = selectedBank
                     ? '<div class="ac-actions"><a target="_blank" rel="noopener" href="' + esc(sourceUrl(group.file, 'exam')) +
                         '">시험지 열기</a>' + action('분석표 인쇄', 'print', '', true) + '</div>' +
-                        View.sourcePaper(group, selectedBank, previousBank, labels ? key => labels.get(key) : null)
+                        View.sourcePaper(group, selectedBank, previousBank, labels)
                     : '<div class="ac-empty" role="status">' + esc(bankStatus || '시험지 분석을 불러오는 중입니다.') +
                         (bankStatus.includes('못했습니다') ? ' ' + action('재시도', 'reload-exam') : '') + '</div>';
                 return;
@@ -588,7 +620,7 @@
 
         function print() {
             const entry = tab === 'student' ? results() : null;
-            if (tab === 'student' && (!entry || (selectedAppendix() && loadingRates.has(sessionId) && !publicationOpen))) return;
+            if (tab === 'student' && (!entry || !publicationOpen && !confirmAppendixReady())) return;
             const focused = document.activeElement;
             const page = document.createElement('div');
             page.id = 'ac-print-root';
@@ -627,12 +659,14 @@
             const select = event.target;
             if (select.matches('[data-ac-appendix]')) {
                 if (select.checked && selectedBank?.length) {
-                    const rows = Model.sourceQuestions(selectedBank, labels ? key => labels.get(key) : null);
-                    appendices.set(sessionId, Model.appendixRows(rows, ratesBySession.get(sessionId)));
+                    const rows = Model.sourceQuestions(selectedBank, labels, group.file);
+                    appendices.set(sessionId, Model.appendixRows(rows, appendixRateState().rates));
                 } else {
                     appendices.delete(sessionId);
                 }
-                find('[data-ac-appendix-preview]').innerHTML = View.analysisAppendix(group, selectedAppendix());
+                find('[data-ac-appendix-preview]').innerHTML = appendixPreview();
+                updateSaveControls();
+                if (selectedAppendix() && appendixRateState().status === 'idle') void loadAppendixRates(selectedContext());
                 return;
             }
             const key = select.dataset.acSelect;
@@ -735,6 +769,7 @@
             if (acAction === 'reload-rates') void loadAppendixRates(context, true);
             if (acAction === 'save' && context) void documents.save(context).catch(() => {});
             if (acAction === 'publish' && context) {
+                if (!confirmAppendixReady()) return;
                 const entry = results();
                 if (entry && !entry.session.archived) {
                     const snapshot = Model.publicationSnapshot(group, entry, selectedBank, previousBank,

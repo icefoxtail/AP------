@@ -58,7 +58,8 @@ test('같은 파일·학생이라도 다른 배정 자료를 섞지 않고 0점�
     assert.equal(partialResult.report.totals.total, 4);
     assert.equal(partialResult.report.totals.unchecked, 3);
     assert.deepEqual(partialResult.marks, ['unchecked', 'wrong', 'unchecked', 'unchecked']);
-    assert.match(partialResult.summary, /^채점한 1문항 중 0문항을 맞혔습니다\. 틀린 2번부터/);
+    assert.equal(partialResult.summary, '전체 4문항 중 1문항의 채점 결과만 확인되었습니다. 오답으로 확인된 2번은 풀이 과정을 함께 살펴보면 좋겠습니다.');
+    assert.doesNotMatch(partialResult.summary, /4문항 중 0문항|계산 실수|개념 부족/);
     assert.throws(() => makePack(b, payload(a, [first])), /선택한 출제 결과/);
 });
 
@@ -75,16 +76,66 @@ test('학부모 문구는 확인한 강점만 짚고 선생님 의견을 원문�
     assert.equal(full.summary, '자료의 정리와 해석 4문항 중 4문항을 맞혔습니다.');
     const threshold = analyze(['correct', 'correct', 'correct', 'wrong']);
     assert.match(threshold.summary, /^자료의 정리와 해석 4문항 중 3문항/);
-    assert.match(threshold.summary, /틀린 4번\(자료의 정리와 해석\)부터/);
+    assert.equal(threshold.next, '오답으로 확인된 4번은 풀이 과정을 함께 살펴보면 좋겠습니다.');
+    assert.match(threshold.summary, /오답으로 확인된 4번은 풀이 과정을 함께 살펴보면 좋겠습니다\./);
+    assert.doesNotMatch(threshold.next, /자료의 정리와 해석/);
     const low = analyze(['correct', 'correct', 'wrong', 'wrong']);
     assert.match(low.summary, /^4문항 중 2문항/);
     assert.doesNotMatch(low.summary, /에서는|다음 수업|확인하겠습니다/);
     const blank = analyze(['unchecked']);
-    assert.equal(blank.summary, '');
-    assert.equal(model.parentMessage(title, blank, ''), '중1 기말 결과입니다.');
+    assert.equal(blank.summary, '채점 기록이 아직 없습니다.');
+    assert.equal(model.parentMessage(title, blank, ''), '중1 기말 결과입니다.\n채점 기록이 아직 없습니다.');
     const memo = '  다시 볼 문제를 골랐습니다.\n풀이를 같이 읽어 보겠습니다. ';
     assert.equal(model.parentMessage(title, full, memo), '중1 기말 결과입니다.\n' + full.summary + '\n' + memo);
     assert.equal(model.parentMessage(title, { summary: '이전 문구' }, ''), '이전 문구');
+});
+
+test('부분 채점은 확인 범위와 정오만 설명하고 같은 수치를 강점으로 반복하지 않는다', () => {
+    const a = assignmentRow('partial', 'A');
+    const attempt = session(a, 'partial-result', 's1', null);
+    const bank = [
+        { standardUnit: '평면도형' }, { standardUnit: '평면도형' },
+        { standardUnit: '평면도형' }, { standardUnit: '자료의 정리' }
+    ];
+    const analyze = statuses => {
+        const pack = makePack(a, payload(a, [attempt], statuses.map((status, index) => item(attempt, index + 1, status))));
+        return model.analyzeStudent(pack, pack.submitted[0], bank);
+    };
+    const knownCorrect = analyze(['correct', 'correct', 'correct']);
+    assert.equal(knownCorrect.summary, '전체 4문항 중 3문항의 채점 결과만 확인되었습니다. 확인된 문항은 모두 맞혔습니다.');
+    const mixed = analyze(['correct', 'wrong']);
+    assert.match(mixed.summary, /^전체 4문항 중 2문항의 채점 결과만 확인되었습니다\. 이 중 1문항을 맞혔습니다\./);
+    const knownWrong = analyze(['wrong', 'wrong']);
+    assert.match(knownWrong.summary, /확인된 문항은 모두 오답입니다\./);
+    const strongAndWrong = analyze(['correct', 'correct', 'correct', 'wrong']);
+    assert.match(strongAndWrong.summary, /평면도형에서는 3문항 중 3문항을 맞혔고, 오답으로 확인된 4번은 풀이 과정을 함께 살펴보면 좋겠습니다\./);
+    for (const entry of [knownCorrect, mixed, knownWrong, strongAndWrong]) {
+        assert.doesNotMatch(entry.summary, /개념 부족|계산 실수|시간 부족|다음 수업|확인하겠습니다/);
+        assert.equal(entry.parentCopyVersion, 1);
+    }
+});
+
+test('복사문은 PDF의 빈 기록 안내와 일치하고 저장된 총평·의견은 다시 쓰지 않는다', () => {
+    const a = assignmentRow('saved', 'A');
+    const attempt = session(a, 'saved-result', 's1', null);
+    const pack = makePack(a, payload(a, [attempt]));
+    const entry = model.analyzeStudent(pack, pack.submitted[0], []);
+    const group = model.examGroups([a])[0];
+    const storedBlank = { ...entry, summary: '' };
+    const ctx = vm.createContext({ ArchiveCounselModel: model });
+    vm.runInContext(readFileSync(require.resolve('../apmath/js/archive-counsel-view.js'), 'utf8'), ctx);
+    const html = ctx.ArchiveCounselView.attemptPage(group, storedBlank, '', false);
+    const message = model.parentMessage(group, storedBlank, '');
+    assert.match(html, /채점 기록이 아직 없습니다\./);
+    assert.match(message, /채점 기록이 아직 없습니다\./);
+    assert.equal(storedBlank.summary, '');
+
+    const originalSummary = '  저장 당시 선생님이 확인한 문구입니다.\n이 문구를 보존합니다. ';
+    const memo = '  조건을 표시해 보았습니다.\n\n풀이를 함께 살펴보았습니다. ';
+    const saved = model.publicationSnapshot(group, { ...entry, summary: originalSummary }, [], [], memo);
+    assert.equal(saved.entry.summary, originalSummary);
+    assert.equal(saved.memo, memo);
+    assert.equal(model.parentMessage(saved.group, saved.entry, saved.memo), group.title + ' 결과입니다.\n' + originalSummary + '\n' + memo);
 });
 
 test('옛 OMR은 저장된 문항 수와 점수, 오답 수가 맞을 때만 나머지를 정답으로 본다', () => {
@@ -182,4 +233,126 @@ test('원본 분석표가 학생 데이터 없이 문항 순서대로 나오고 
     assert.match(html, /배점 확인<\/span><b>2 \/ 3/);
     assert.doesNotMatch(html, /총 배점/);
     assert.equal((html.match(/<tr><th scope="row">/g) || []).length, 3);
+});
+
+test('모든 자료 종류의 원본·학생·부록·반·학년표가 같은 세부 유형을 표시한다', () => {
+    const labelOf = model.createTypeLabelOf({
+        problemTypes: [
+            { problemTypeKey: 'PT_GEOMETRY', canonicalLabelKo: '도형의 성질' },
+            { problemTypeKey: 'PT_ALGEBRA', canonicalLabelKo: '방정식' }
+        ],
+        templates: [
+            { templateKey: 'TPL_SECTOR', parentProblemTypeKey: 'PT_GEOMETRY', canonicalLabelKo: '부채꼴의 측정' },
+            { templateKey: 'TPL_POLYGON', parentProblemTypeKey: 'PT_GEOMETRY', canonicalLabelKo: '다각형의 내각과 외각' },
+            { templateKey: 'TPL_EQUATION', parentProblemTypeKey: 'PT_ALGEBRA', canonicalLabelKo: '이차방정식의 실근' }
+        ]
+    });
+    const bank = [
+        { id: 1, problemTypeKey: 'PT_GEOMETRY', templateKey: 'TPL_SECTOR', tags: ['부채꼴 넓이', '호의 길이'], primaryMethod: '부채꼴의 넓이와 호의 길이를 구한다' },
+        { id: 2, problemTypeKey: 'PT_GEOMETRY', templateKey: 'TPL_POLYGON' },
+        { id: 3, problemTypeKey: 'PT_ALGEBRA', templateKey: 'TPL_EQUATION', tags: ['이차방정식', '판별식'] },
+        { id: 4, problemTypeKey: 'PT_UNLISTED', subUnit: '자료의 해석' }
+    ].map(q => ({ standardUnit: '수학', difficultyBucket: 3, ...q }));
+    const expected = ['부채꼴 넓이 · 호의 길이', '다각형의 내각과 외각', '이차방정식의 실근', '자료의 해석'];
+    const original = JSON.stringify(bank);
+    const source = model.sourceQuestions(bank, labelOf);
+    assert.deepEqual(source.map(row => row.type), expected);
+    const appendix = model.appendixRows(source);
+    assert.deepEqual(appendix.map(row => row.type), expected);
+    assert.ok(appendix.every(row => !Object.hasOwn(row, 'appendixType')));
+    assert.deepEqual(model.appendixRows(appendix), appendix);
+    const ctx = vm.createContext({ ArchiveCounselModel: model });
+    vm.runInContext(readFileSync(require.resolve('../apmath/js/archive-counsel-view.js'), 'utf8'), ctx);
+    for (const kind of ['original', 'similar', 'types', 'textbooks']) {
+        const a = assignmentRow(kind, 'A', { archive_file: 'exams/' + kind + '/middle/m1/test.js' });
+        const attempt = session(a, kind + '-result', 's1', 0);
+        const pack = makePack(a, payload(a, [attempt], bank.map((_, i) => item(attempt, i + 1, 'wrong'))));
+        const group = model.examGroups([a])[0];
+        const entry = model.analyzeStudent(pack, pack.submitted[0], bank, labelOf);
+        assert.deepEqual(entry.questions.map(q => q.type), expected, kind);
+        assert.deepEqual(entry.report.questions.map(q => q.typeLabel), expected, kind + ' diagnostic data');
+        assert.deepEqual(entry.questions.map(q => q.problemTypeKey), bank.map(q => q.problemTypeKey));
+        assert.deepEqual(entry.questions.map(q => q.templateKey), bank.map(q => q.templateKey || ''));
+        assert.deepEqual(entry.types.map(row => row.label), expected);
+        assert.deepEqual(entry.types[0].problemTypeKeys, ['PT_GEOMETRY']);
+        assert.deepEqual(entry.types[0].templateKeys, ['TPL_SECTOR']);
+        assert.equal(entry.report.byProblemType.groups.find(row => row.key === 'PT_GEOMETRY').total, 2);
+        const sourceHtml = ctx.ArchiveCounselView.sourcePaper(group, bank, null, labelOf);
+        const appendixHtml = ctx.ArchiveCounselView.analysisAppendix(group, appendix);
+        const studentHtml = ctx.ArchiveCounselView.attemptPage(group, entry, '', false);
+        for (const label of expected) {
+            assert.ok(sourceHtml.includes(label));
+            assert.ok(appendixHtml.includes(label));
+        }
+        for (const label of expected.slice(0, 3)) assert.ok(studentHtml.includes(label));
+        for (const view of ['반별', '학년별']) {
+            const html = ctx.ArchiveCounselView.groupPaper(group, view, '', model.aggregate([pack]), [pack], bank, false, labelOf);
+            for (const label of expected) assert.ok(html.includes(label), kind + ' ' + view + ' ' + label);
+        }
+    }
+    assert.equal(JSON.stringify(bank), original);
+});
+
+test('편집 시험지는 보관 메타의 세부 유형을 쓰고 발행본은 표시명만 기존 스키마에 담는다', () => {
+    const labelOf = model.createTypeLabelOf({
+        problemTypes: [{ problemTypeKey: 'PT_GEOMETRY', canonicalLabelKo: '도형의 성질' }],
+        templates: [{ templateKey: 'TPL_SECTOR', parentProblemTypeKey: 'PT_GEOMETRY', canonicalLabelKo: '부채꼴의 측정' }]
+    });
+    const a = assignmentRow('mixed', 'A', { archive_file: 'MIXED:counsel', source_type: 'mixed', question_count: 2 });
+    const attempt = { ...session(a, 'mixed-result', 's1', 0), question_count: 2 };
+    const result = payload(a, [attempt], [item(attempt, 1, 'wrong'), {
+        ...item(attempt, 2, 'wrong'), metadata_json: JSON.stringify({ archiveMetadata: {
+            typeKey: 'PT_GEOMETRY', templateKey: 'TPL_SECTOR', standardUnit: '평면도형', tags: []
+        } })
+    }]);
+    result.assignment_questions = [{ assignment_id: a.id, order_no: 1, metadata_json: JSON.stringify({ canonicalMeta: {
+        problemTypeKey: 'PT_GEOMETRY', templateKey: 'TPL_SECTOR', standardUnit: '평면도형',
+        tags: ['부채꼴 넓이', '호의 길이'], primaryMethod: '부채꼴의 넓이와 호의 길이를 구한다'
+    } }) }];
+    const pack = makePack(a, result);
+    const group = model.examGroups([a])[0];
+    const unrelated = [{ subUnit: '다른 시험 유형' }, { subUnit: '다른 시험 유형' }];
+    const entry = model.analyzeStudent(pack, pack.submitted[0], unrelated, labelOf);
+    assert.deepEqual(entry.questions.map(q => q.type), ['부채꼴 넓이 · 호의 길이', '부채꼴의 측정']);
+    assert.deepEqual(entry.report.questions.map(q => q.typeLabel), entry.questions.map(q => q.type));
+    assert.ok(entry.questions.every(q => q.templateKey === 'TPL_SECTOR' && !q.sourceMatched));
+    const ctx = vm.createContext({ ArchiveCounselModel: model });
+    vm.runInContext(readFileSync(require.resolve('../apmath/js/archive-counsel-view.js'), 'utf8'), ctx);
+    const groupHtml = ctx.ArchiveCounselView.groupPaper(group, '반별', '', model.aggregate([pack]), [pack], unrelated, false, labelOf);
+    assert.match(groupHtml, /부채꼴 넓이 · 호의 길이/);
+    assert.match(groupHtml, /부채꼴의 측정/);
+    assert.doesNotMatch(groupHtml, /다른 시험 유형/);
+    const snapshot = model.publicationSnapshot(group, entry, null, null, '  원문 의견  ');
+    assert.deepEqual(snapshot.entry.questions.map(q => q.type), entry.questions.map(q => q.type));
+    assert.ok(snapshot.entry.questions.every(q => !Object.hasOwn(q, 'templateKey') && !Object.hasOwn(q, 'tags')));
+    assert.equal(snapshot.memo, '  원문 의견  ');
+    snapshot.entry.questions[0].type = '발행 당시 유형명';
+    snapshot.entry.types[0].label = '발행 당시 유형명';
+    const html = ctx.ArchiveCounselView.attemptPage(snapshot.group, snapshot.entry, snapshot.memo, false);
+    assert.match(html, /발행 당시 유형명/);
+    assert.equal(snapshot.entry.questions[0].type, '발행 당시 유형명');
+});
+
+test('현재 원본의 분류 별칭과 배정 당시 다른 유형의 태그를 섞지 않는다', () => {
+    const labelOf = model.createTypeLabelOf({
+        problemTypes: [{ problemTypeKey: 'PT_A', canonicalLabelKo: '다각형' }, { problemTypeKey: 'PT_B', canonicalLabelKo: '부채꼴' }],
+        templates: [{ templateKey: 'TPL_A', parentProblemTypeKey: 'PT_A', canonicalLabelKo: '다각형의 내각' },
+            { templateKey: 'TPL_B', parentProblemTypeKey: 'PT_B', canonicalLabelKo: '부채꼴의 넓이' }]
+    });
+    const bank = [{ id: 1, type_key: 'PT_B', template_key: 'TPL_B' }, { id: 2, metadata: { templateKey: 'TPL_B' } }];
+    const a = assignmentRow('changed-source', 'A', { question_count: 2 });
+    const attempt = { ...session(a, 'changed-source-result', 's1', 0), question_count: 2 };
+    const result = payload(a, [attempt], [item(attempt, 1, 'wrong'), item(attempt, 2, 'wrong')]);
+    result.assignment_questions = [1, 2].map(no => ({ assignment_id: a.id, order_no: no, type_key: 'PT_A',
+        metadata_json: JSON.stringify({ problemTypeKey: 'PT_A', templateKey: 'TPL_A',
+            tags: ['다각형 내각', '다각형 외각'], primaryMethod: '다각형의 각을 구한다' }) }));
+    const original = JSON.stringify([bank, result.assignment_questions]);
+    const pack = makePack(a, result);
+    const entry = model.analyzeStudent(pack, pack.submitted[0], bank, labelOf);
+    assert.deepEqual(entry.questions.map(q => q.type), ['부채꼴의 넓이', '부채꼴의 넓이']);
+    assert.deepEqual(entry.report.questions.map(q => q.typeLabel), entry.questions.map(q => q.type));
+    assert.deepEqual(entry.questions.map(q => q.problemTypeKey), ['PT_B', '']);
+    assert.ok(entry.questions.every(q => q.templateKey === 'TPL_B' && q.tags.length === 0));
+    assert.deepEqual(entry.questions.map(q => q.type), model.sourceQuestions(bank, labelOf).map(q => q.type));
+    assert.equal(JSON.stringify([bank, result.assignment_questions]), original);
 });
