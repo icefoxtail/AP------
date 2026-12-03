@@ -1,0 +1,2322 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "original/high/h1/2final/26_팔마고_2학기_기말_고1_기출.js",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "dictionaryGitBlobSha": "07920194882d3924ac50e8bbffc5b723c3fc5e89",
+  "sourceBinding": {
+    "status": "LOCAL_CANDIDATE_ONLY",
+    "candidateGitBlobSha": "b1af9db2b7335cbd08ad105296d60b99bf531379",
+    "sourceOrdinalBinding": true,
+    "officialIdentityMap": "NOT_RUN",
+    "candidateGenerator": "build-palma-h1-with-connected-meta.mjs",
+    "note": "후보 JS 바이트는 기존 변환기 메모리 내 생성값. 실제 Git 원본 JS 업로드와 UID 발급은 미실시. 후보 지문은 최종 JS와 동일 여부 확인 후 연결할 것."
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "termId": 234,
+            "src": "stem",
+            "quote": "명제",
+            "term": "명제"
+          },
+          {
+            "termId": 394,
+            "src": "choices",
+            "quote": "x + 2 > 5",
+            "term": "조건"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 234,
+            "src": "stem",
+            "quote": "명제",
+            "term": "명제"
+          },
+          {
+            "termId": 132,
+            "src": "stem",
+            "quote": "명제",
+            "term": "판정"
+          }
+        ],
+        "method": [
+          {
+            "termId": 646,
+            "src": "solution",
+            "quote": "명확하게 거짓",
+            "evidenceType": "IMPLIED",
+            "justification": "진릿값을 확정할 수 있는지를 판단한다.",
+            "term": "진리값"
+          },
+          {
+            "termId": 243,
+            "src": "solution",
+            "quote": "반례",
+            "evidenceType": "NAMED",
+            "term": "반례"
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9b2a5d38a9195fc379330a81b1c0471755f2476cf725b62ce2d8816ceacd4c7a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a7b104b6b0c3a649e08fb58c0c72b670a8d62274e7e2304c6e1c8bf48da44443"
+        }
+      ],
+      "sourceQuestionNo": "1",
+      "reasons": {
+        "method": "진릿값이 확정되는 문장과 변수 조건을 구별한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 91,
+            "src": "stem",
+            "quote": "x^2 + 2a",
+            "term": "이차함수"
+          },
+          {
+            "termId": 90,
+            "src": "stem",
+            "quote": "bx - 2",
+            "term": "일차함수"
+          },
+          {
+            "termId": 101,
+            "src": "stem",
+            "quote": "정의역",
+            "term": "정의역"
+          },
+          {
+            "termId": 346,
+            "src": "stem",
+            "quote": "f=g",
+            "term": "상등"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 49,
+            "src": "stem",
+            "quote": "a+b",
+            "term": "미정계수"
+          },
+          {
+            "termId": 286,
+            "src": "stem",
+            "quote": "a+b",
+            "term": "합"
+          }
+        ],
+        "method": [
+          {
+            "termId": 53,
+            "src": "solution",
+            "quote": "x = -1",
+            "evidenceType": "IMPLIED",
+            "term": "대입",
+            "justification": "해설의 해당 단계에서 대입을(를) 사용한다. 유한 정의역의 각 입력에서 함수값 상등을 연립한다."
+          },
+          {
+            "termId": 67,
+            "src": "solution",
+            "quote": "연립방정식",
+            "evidenceType": "NAMED",
+            "term": "연립방정식"
+          }
+        ],
+        "condition": [
+          {
+            "termId": 101,
+            "src": "stem",
+            "quote": "\\{-1, 4\\}",
+            "term": "정의역"
+          },
+          {
+            "termId": 309,
+            "src": "stem",
+            "quote": "상수",
+            "term": "상수"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d4da693093c624b3a55e6d98654b4ae299d28195f35cfd69860d6390fe29b192"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ab9d16d2873fc5d9bfb946bcb31f989a3249dbce783c8d14837f0f6d137b5968"
+        }
+      ],
+      "sourceQuestionNo": "2",
+      "reasons": {
+        "method": "유한 정의역의 각 입력에서 함수값 상등을 연립한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "termId": 234,
+            "src": "stem",
+            "quote": "명제",
+            "term": "명제"
+          },
+          {
+            "termId": 688,
+            "src": "stem",
+            "quote": "또는",
+            "term": "논리합"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 238,
+            "src": "stem",
+            "quote": "증명",
+            "term": "대우"
+          },
+          {
+            "termId": 133,
+            "src": "stem",
+            "quote": "증명",
+            "term": "증명"
+          }
+        ],
+        "method": [
+          {
+            "termId": 242,
+            "src": "solution",
+            "quote": "\\sim p",
+            "evidenceType": "IMPLIED",
+            "justification": "가정과 결론 각각의 부정을 구한다.",
+            "term": "부정"
+          },
+          {
+            "termId": 238,
+            "src": "solution",
+            "quote": "대우 명제",
+            "evidenceType": "NAMED",
+            "term": "대우"
+          },
+          {
+            "termId": 687,
+            "src": "solution",
+            "quote": "이고",
+            "evidenceType": "IMPLIED",
+            "justification": "논리합의 부정을 논리곱으로 표현한다.",
+            "term": "논리곱"
+          }
+        ],
+        "condition": [
+          {
+            "termId": 5,
+            "src": "stem",
+            "quote": "두 실수",
+            "term": "실수"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bffc02e6e0e79f1244a454cdcdd774fa5f5c5230c883da4930be6f78d7ee4611"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7b84930ab81516c58441a603cb7c3336b644394d6c07532dc8e8c20a21ea545d"
+        }
+      ],
+      "sourceQuestionNo": "3",
+      "reasons": {
+        "method": "논리합을 부정해 논리곱으로 바꾸고 대우를 구성한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "termId": 107,
+            "src": "stem",
+            "quote": "그래프",
+            "term": "그래프"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 84,
+            "src": "stem",
+            "quote": "함수의 그래프",
+            "term": "함수"
+          },
+          {
+            "termId": 132,
+            "src": "stem",
+            "quote": "고르면",
+            "term": "판정"
+          }
+        ],
+        "method": [
+          {
+            "termId": 400,
+            "src": "solution",
+            "quote": "두 개 이상의",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 x값에 대응하는 y값의 개수로 수직선 판정을 한다.",
+            "term": "수직선판정법"
+          },
+          {
+            "termId": 106,
+            "src": "solution",
+            "quote": "하나의 $y$값",
+            "evidenceType": "IMPLIED",
+            "justification": "각 입력에 대응하는 출력이 하나인지 확인한다.",
+            "term": "대응"
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9fd9fd379eedc31ba5557f7b4f6392236d94fdf48081f3994e538b0be8c7f3d3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "de553274cc0d8ad07686c642444128dd6d5ba6058951fc2ff5c447bb1665883d"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256",
+          "value": "62413fe6c14cbb8c91313d8f48e5848655d1db0a1699042348ebcc848d11aeee"
+        }
+      ],
+      "sourceQuestionNo": "4",
+      "reasons": {
+        "method": "그래프에서 같은 입력의 출력 개수를 확인한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 91,
+            "src": "stem",
+            "quote": "x^2 + 3x - 6",
+            "term": "이차함수"
+          },
+          {
+            "termId": 85,
+            "src": "stem",
+            "quote": "f \\circ f",
+            "term": "합성함수"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 100,
+            "src": "stem",
+            "quote": "(f \\circ f)(1)",
+            "term": "함숫값"
+          }
+        ],
+        "method": [
+          {
+            "termId": 85,
+            "src": "solution",
+            "quote": "f(f(1))",
+            "evidenceType": "IMPLIED",
+            "term": "합성함수",
+            "justification": "해설의 해당 단계에서 합성함수을(를) 사용한다. 안쪽 함수부터 순차 대입한다."
+          },
+          {
+            "termId": 53,
+            "src": "solution",
+            "quote": "f(-2)",
+            "evidenceType": "IMPLIED",
+            "term": "대입",
+            "justification": "해설의 해당 단계에서 대입을(를) 사용한다. 안쪽 함수부터 순차 대입한다."
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0533552a66d17f89ba260ce1050673f5e002f5e1bf61df000c9e0baeed90b7c8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "deef193b5eb3572a2e310c68c27c475113a6fab1775835250caa1b098aefea1c"
+        }
+      ],
+      "sourceQuestionNo": "5",
+      "reasons": {
+        "method": "안쪽 함수부터 순차 대입한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 93,
+            "src": "stem",
+            "quote": "\\sqrt{-2x+6}",
+            "term": "무리함수"
+          },
+          {
+            "termId": 101,
+            "src": "stem",
+            "quote": "정의역",
+            "term": "정의역"
+          },
+          {
+            "termId": 103,
+            "src": "stem",
+            "quote": "치역",
+            "term": "치역"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 49,
+            "src": "stem",
+            "quote": "a-b",
+            "term": "미정계수"
+          },
+          {
+            "termId": 288,
+            "src": "stem",
+            "quote": "a-b",
+            "term": "차"
+          }
+        ],
+        "method": [
+          {
+            "termId": 355,
+            "src": "solution",
+            "quote": "-2x + 6 &\\ge 0",
+            "evidenceType": "IMPLIED",
+            "term": "일차부등식",
+            "justification": "해설의 해당 단계에서 일차부등식을(를) 사용한다. 근호의 실수 조건과 최소 경계를 결정한다."
+          },
+          {
+            "termId": 128,
+            "src": "solution",
+            "quote": "최솟값",
+            "evidenceType": "NAMED",
+            "term": "최솟값"
+          }
+        ],
+        "condition": [
+          {
+            "termId": 309,
+            "src": "stem",
+            "quote": "상수",
+            "term": "상수"
+          },
+          {
+            "termId": 101,
+            "src": "stem",
+            "quote": "x \\le a",
+            "term": "정의역"
+          },
+          {
+            "termId": 103,
+            "src": "stem",
+            "quote": "y \\ge b",
+            "term": "치역"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "81885f1cd694f3a13a3385666be903f12ab0d3889a22f6928f28a79f29b5022a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bdf81f240b5379888f327b745cb649448fb4284f3d8308bcd0c52f56345833f0"
+        }
+      ],
+      "sourceQuestionNo": "6",
+      "reasons": {
+        "method": "근호의 실수 조건과 최소 경계를 결정한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "termId": 92,
+            "src": "stem",
+            "quote": "\\frac{2x-1}{x-1}",
+            "term": "유리함수"
+          },
+          {
+            "termId": 107,
+            "src": "stem",
+            "quote": "그래프",
+            "term": "그래프"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 132,
+            "src": "stem",
+            "quote": "옳지 않은",
+            "term": "판정"
+          },
+          {
+            "termId": 149,
+            "src": "choices",
+            "quote": "사분면",
+            "term": "사분면"
+          }
+        ],
+        "method": [
+          {
+            "termId": 108,
+            "src": "solution",
+            "quote": "점근선",
+            "evidenceType": "NAMED",
+            "term": "점근선"
+          },
+          {
+            "termId": 648,
+            "src": "solution",
+            "quote": "y=0",
+            "evidenceType": "IMPLIED",
+            "justification": "x축과의 교점을 결정한다.",
+            "term": "x절편"
+          },
+          {
+            "termId": 649,
+            "src": "solution",
+            "quote": "x=0",
+            "evidenceType": "IMPLIED",
+            "justification": "y축과의 교점을 결정한다.",
+            "term": "y절편"
+          },
+          {
+            "termId": 149,
+            "src": "solution",
+            "quote": "제3사분면",
+            "evidenceType": "NAMED",
+            "term": "사분면"
+          },
+          {
+            "termId": 210,
+            "src": "solution",
+            "quote": "평행이동",
+            "evidenceType": "NAMED",
+            "term": "평행이동"
+          },
+          {
+            "termId": 581,
+            "src": "solution",
+            "quote": "제외된다",
+            "evidenceType": "IMPLIED",
+            "justification": "분모가 0이 되는 입력을 제외한다.",
+            "term": "분모"
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "dd8c2c6cbd9aa81fcc423a3025dc2a0dab17141f7adf1fb185802991af14dacd"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5d88ec3b647f68099693c10ceee44f05de66f19e2bd21519dce87f747acf8f78"
+        }
+      ],
+      "sourceQuestionNo": "7",
+      "reasons": {
+        "method": "점근선과 절편을 함께 사용해 사분면을 구분한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 84,
+            "src": "stem",
+            "quote": "함수",
+            "term": "함수"
+          },
+          {
+            "termId": 98,
+            "src": "stem",
+            "quote": "cases",
+            "term": "조각함수"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 100,
+            "src": "stem",
+            "quote": "f(3)",
+            "term": "함숫값"
+          },
+          {
+            "termId": 49,
+            "src": "stem",
+            "quote": "f(2) = 10",
+            "term": "미정계수"
+          }
+        ],
+        "method": [
+          {
+            "termId": 26,
+            "src": "solution",
+            "quote": "짝수",
+            "evidenceType": "IMPLIED",
+            "term": "홀짝",
+            "justification": "해설의 해당 단계에서 홀짝을(를) 사용한다. 입력의 홀짝에 따라 식을 선택하고 상수를 결정한다."
+          },
+          {
+            "termId": 64,
+            "src": "solution",
+            "quote": "4 - 3a &= 10",
+            "evidenceType": "IMPLIED",
+            "term": "일차방정식",
+            "justification": "해설의 해당 단계에서 일차방정식을(를) 사용한다. 입력의 홀짝에 따라 식을 선택하고 상수를 결정한다."
+          },
+          {
+            "termId": 53,
+            "src": "solution",
+            "quote": "3(3) + a",
+            "evidenceType": "IMPLIED",
+            "term": "대입",
+            "justification": "해설의 해당 단계에서 대입을(를) 사용한다. 입력의 홀짝에 따라 식을 선택하고 상수를 결정한다."
+          }
+        ],
+        "condition": [
+          {
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수",
+            "term": "자연수"
+          },
+          {
+            "termId": 679,
+            "src": "stem",
+            "quote": "짝수",
+            "term": "짝수"
+          },
+          {
+            "termId": 680,
+            "src": "stem",
+            "quote": "홀수",
+            "term": "홀수"
+          },
+          {
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수",
+            "term": "실수"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c73323213351f88e49c7e4162d913433831ebdd5816a243c1507e7757aa9d36d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "befa381e6082a7744ef22de62c61d5c7013c49247989874e49f8d13a846faca9"
+        }
+      ],
+      "sourceQuestionNo": "8",
+      "reasons": {
+        "method": "입력의 홀짝에 따라 식을 선택하고 상수를 결정한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 651,
+            "src": "stem",
+            "quote": "\\frac{4}{x}",
+            "term": "분수식"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 127,
+            "src": "stem",
+            "quote": "최댓값",
+            "term": "최댓값"
+          }
+        ],
+        "method": [
+          {
+            "termId": 52,
+            "src": "solution",
+            "quote": "-x = t",
+            "evidenceType": "IMPLIED",
+            "term": "치환",
+            "justification": "해설의 해당 단계에서 치환을(를) 사용한다. 음수 조건을 양수 치환으로 바꾸고 등호 가능성을 확인한다."
+          },
+          {
+            "termId": 284,
+            "src": "solution",
+            "quote": "산술·기하평균",
+            "evidenceType": "IMPLIED",
+            "term": "산술기하평균",
+            "justification": "해설의 해당 단계에서 산술기하평균을(를) 사용한다. 음수 조건을 양수 치환으로 바꾸고 등호 가능성을 확인한다."
+          },
+          {
+            "termId": 388,
+            "src": "solution",
+            "quote": "등호는",
+            "evidenceType": "IMPLIED",
+            "term": "등호조건",
+            "justification": "해설의 해당 단계에서 등호조건을(를) 사용한다. 음수 조건을 양수 치환으로 바꾸고 등호 가능성을 확인한다."
+          }
+        ],
+        "condition": [
+          {
+            "termId": 397,
+            "src": "stem",
+            "quote": "x < 0",
+            "term": "음수"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0b7ce8a2101e32839f0640fdef48d5672761ab83e32877406dfec4dff318c5b8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "48f1bc0403b86e90cfa9a24118c06833f3adcaeccbea239f37d2a67d31279c99"
+        }
+      ],
+      "sourceQuestionNo": "9",
+      "reasons": {
+        "method": "음수 조건을 양수 치환으로 바꾸고 등호 가능성을 확인한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 92,
+            "src": "stem",
+            "quote": "\\frac{x}{1+2x}",
+            "term": "유리함수"
+          },
+          {
+            "termId": 87,
+            "src": "stem",
+            "quote": "f^{n+1}",
+            "term": "반복합성"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 100,
+            "src": "stem",
+            "quote": "f^{10}(1)",
+            "term": "함숫값"
+          }
+        ],
+        "method": [
+          {
+            "termId": 352,
+            "src": "solution",
+            "quote": "역수",
+            "evidenceType": "NAMED",
+            "term": "역수"
+          },
+          {
+            "termId": 87,
+            "src": "solution",
+            "quote": "10번 합성",
+            "evidenceType": "IMPLIED",
+            "term": "반복합성",
+            "justification": "해설의 해당 단계에서 반복합성을(를) 사용한다. 반복 합성의 역수가 일정한 간격으로 증가하는 구조를 사용한다."
+          },
+          {
+            "termId": 365,
+            "src": "solution",
+            "quote": "2씩 증가",
+            "evidenceType": "IMPLIED",
+            "justification": "반복 합성마다 역수 증가량이 일정하다.",
+            "term": "규칙"
+          }
+        ],
+        "condition": [
+          {
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수",
+            "term": "자연수"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bc24fc6495d63561d7ac33e03d91fa0ce5d055fbdfa6398eb9f0ad6730de05a6"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "32b866a08e8af013c83e803334d614bf6e27fa460c5357aac230de01e2bb5cbf"
+        }
+      ],
+      "sourceQuestionNo": "10",
+      "reasons": {
+        "method": "반복 합성의 역수가 일정한 간격으로 증가하는 구조를 사용한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 70,
+            "src": "stem",
+            "quote": "항상 성립",
+            "term": "절대부등식"
+          },
+          {
+            "termId": 336,
+            "src": "stem",
+            "quote": "2a^2 + b^2 + 3c^2",
+            "term": "제곱합"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 308,
+            "src": "stem",
+            "quote": "실수 $k$",
+            "term": "매개변수"
+          },
+          {
+            "termId": 128,
+            "src": "stem",
+            "quote": "최솟값",
+            "term": "최솟값"
+          }
+        ],
+        "method": [
+          {
+            "termId": 59,
+            "src": "solution",
+            "quote": "2(a - 1)^2",
+            "evidenceType": "IMPLIED",
+            "term": "완전제곱식",
+            "justification": "해설의 해당 단계에서 완전제곱식을(를) 사용한다. 제곱합의 하한과 동시에 등호가 되는 조건을 이용한다."
+          },
+          {
+            "termId": 336,
+            "src": "solution",
+            "quote": "제곱항의 합",
+            "evidenceType": "IMPLIED",
+            "term": "제곱합",
+            "justification": "해설의 해당 단계에서 제곱합을(를) 사용한다. 제곱합의 하한과 동시에 등호가 되는 조건을 이용한다."
+          },
+          {
+            "termId": 388,
+            "src": "solution",
+            "quote": "동시에 0",
+            "evidenceType": "IMPLIED",
+            "term": "등호조건",
+            "justification": "해설의 해당 단계에서 등호조건을(를) 사용한다. 제곱합의 하한과 동시에 등호가 되는 조건을 이용한다."
+          }
+        ],
+        "condition": [
+          {
+            "termId": 5,
+            "src": "stem",
+            "quote": "세 실수",
+            "term": "실수"
+          },
+          {
+            "termId": 387,
+            "src": "stem",
+            "quote": "항상 성립",
+            "term": "항상성립"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9f82d2f42119f1536f97c86e47e8cfdbe1f89c45f41a8c75ab49bd36ea4dc915"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "52dd6f20ea481119610326e8febb8ada7e1f0955a47bbfd2ac47e4c9c8b25bba"
+        }
+      ],
+      "sourceQuestionNo": "11",
+      "reasons": {
+        "method": "제곱합의 하한과 동시에 등호가 되는 조건을 이용한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 93,
+            "src": "stem",
+            "quote": "무리함수",
+            "term": "무리함수"
+          },
+          {
+            "termId": 107,
+            "src": "stem",
+            "quote": "그래프",
+            "term": "그래프"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 308,
+            "src": "stem",
+            "quote": "실수 $a, b$",
+            "term": "매개변수"
+          },
+          {
+            "termId": 297,
+            "src": "stem",
+            "quote": "범위",
+            "term": "범위"
+          }
+        ],
+        "method": [
+          {
+            "termId": 293,
+            "src": "solution",
+            "quote": "a=0",
+            "evidenceType": "IMPLIED",
+            "justification": "계수의 부호에 따라 그래프의 형태를 나눈다.",
+            "term": "경우분류"
+          },
+          {
+            "termId": 111,
+            "src": "solution",
+            "quote": "감소",
+            "evidenceType": "IMPLIED",
+            "term": "증가감소",
+            "justification": "해설의 해당 단계에서 증가감소을(를) 사용한다. 계수의 부호와 단조성 및 절편으로 사분면을 판정한다."
+          },
+          {
+            "termId": 649,
+            "src": "solution",
+            "quote": "x=0",
+            "evidenceType": "IMPLIED",
+            "justification": "y절편의 부호로 통과 사분면을 결정한다.",
+            "term": "y절편"
+          },
+          {
+            "termId": 149,
+            "src": "solution",
+            "quote": "제4사분면",
+            "evidenceType": "NAMED",
+            "term": "사분면"
+          }
+        ],
+        "condition": [
+          {
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수",
+            "term": "실수"
+          },
+          {
+            "termId": 149,
+            "src": "stem",
+            "quote": "제1사분면, 제2사분면, 제4사분면",
+            "term": "사분면"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c8fcbd02e9055f2b37f45e4541602430f38b34c26ff5b64cb41b9cb851746139"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ca3e1f70423d0bb7df6f541c9f42b0ab15fa70c2c1322eb75a1a397052c60b74"
+        }
+      ],
+      "sourceQuestionNo": "12",
+      "reasons": {
+        "method": "계수의 부호와 단조성 및 절편으로 사분면을 판정한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 84,
+            "src": "stem",
+            "quote": "함수",
+            "term": "함수"
+          },
+          {
+            "termId": 86,
+            "src": "stem",
+            "quote": "역함수",
+            "term": "역함수"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 86,
+            "src": "stem",
+            "quote": "역함수",
+            "term": "역함수"
+          }
+        ],
+        "method": [
+          {
+            "termId": 86,
+            "src": "solution",
+            "quote": "f^{-1} = g",
+            "evidenceType": "IMPLIED",
+            "term": "역함수",
+            "justification": "해설의 해당 단계에서 역함수을(를) 사용한다. 입력과 출력의 교환 후 기존 역함수를 이용한다."
+          },
+          {
+            "termId": 52,
+            "src": "solution",
+            "quote": "x \\leftrightarrow y",
+            "evidenceType": "IMPLIED",
+            "justification": "입력과 출력의 자리를 바꾸고 역함수를 적용한다.",
+            "term": "치환"
+          },
+          {
+            "termId": 64,
+            "src": "solution",
+            "quote": "3y - 2 &= g(x)",
+            "evidenceType": "IMPLIED",
+            "term": "일차방정식",
+            "justification": "해설의 해당 단계에서 일차방정식을(를) 사용한다. 입력과 출력의 교환 후 기존 역함수를 이용한다."
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c282b0650fca0bc03f8ea69d067d1153340fb97de5d23f6d89c26a147211fd5b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c74c30f454726825220ab4f2faaa4bda27b931ba337ffa2ab60d28d1ab66e79b"
+        }
+      ],
+      "sourceQuestionNo": "13",
+      "reasons": {
+        "method": "입력과 출력의 교환 후 기존 역함수를 이용한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 98,
+            "src": "stem",
+            "quote": "cases",
+            "term": "조각함수"
+          },
+          {
+            "termId": 93,
+            "src": "stem",
+            "quote": "-\\sqrt{-x+1}",
+            "term": "무리함수"
+          },
+          {
+            "termId": 92,
+            "src": "stem",
+            "quote": "\\frac{x-1}{x+3}",
+            "term": "유리함수"
+          },
+          {
+            "termId": 101,
+            "src": "stem",
+            "quote": "X =",
+            "term": "정의역"
+          },
+          {
+            "termId": 103,
+            "src": "stem",
+            "quote": "Y =",
+            "term": "치역"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 86,
+            "src": "stem",
+            "quote": "f^{-1}",
+            "term": "역함수"
+          },
+          {
+            "termId": 286,
+            "src": "stem",
+            "quote": "+ f^{-1}",
+            "term": "합"
+          },
+          {
+            "termId": 100,
+            "src": "stem",
+            "quote": "f^{-1}",
+            "term": "함숫값"
+          }
+        ],
+        "method": [
+          {
+            "termId": 103,
+            "src": "solution",
+            "quote": "각 구간의 치역",
+            "evidenceType": "NAMED",
+            "term": "치역"
+          },
+          {
+            "termId": 86,
+            "src": "solution",
+            "quote": "f^{-1}",
+            "evidenceType": "IMPLIED",
+            "term": "역함수",
+            "justification": "해설의 해당 단계에서 역함수을(를) 사용한다. 출력의 부호에 맞는 구간을 선택해 역함숫값을 구한다."
+          },
+          {
+            "termId": 293,
+            "src": "solution",
+            "quote": "구간 적용",
+            "evidenceType": "IMPLIED",
+            "term": "경우분류",
+            "justification": "해설의 해당 단계에서 경우분류을(를) 사용한다. 출력의 부호에 맞는 구간을 선택해 역함숫값을 구한다."
+          },
+          {
+            "termId": 64,
+            "src": "solution",
+            "quote": "2(a - 1)",
+            "evidenceType": "IMPLIED",
+            "term": "일차방정식",
+            "justification": "해설의 해당 단계에서 일차방정식을(를) 사용한다. 출력의 부호에 맞는 구간을 선택해 역함숫값을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "termId": 297,
+            "src": "stem",
+            "quote": "-4 < x < 1",
+            "term": "범위"
+          },
+          {
+            "termId": 302,
+            "src": "stem",
+            "quote": "x \\ge 1",
+            "term": "정의역제한"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3c878babdc7aa6c20a3a2352044f287d6a0c64d445bab3da3898e32e765d1910"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "dc0ac81c003ddb992dcfab211662a8a99930d7973b8df77a7e06f82e00952d8f"
+        }
+      ],
+      "sourceQuestionNo": "14",
+      "reasons": {
+        "method": "출력의 부호에 맞는 구간을 선택해 역함숫값을 구한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "빈칸 채우기",
+      "slots": {
+        "given": [
+          {
+            "termId": 234,
+            "src": "stem",
+            "quote": "명제",
+            "term": "명제"
+          },
+          {
+            "termId": 4,
+            "src": "stem",
+            "quote": "무리수",
+            "term": "무리수"
+          },
+          {
+            "termId": 22,
+            "src": "stem",
+            "quote": "\\sqrt{n^2+2}",
+            "term": "제곱근"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 133,
+            "src": "stem",
+            "quote": "증명",
+            "term": "증명"
+          },
+          {
+            "termId": 61,
+            "src": "stem",
+            "quote": "f(3) + g(4)",
+            "term": "식의값"
+          }
+        ],
+        "method": [
+          {
+            "termId": 240,
+            "src": "solution",
+            "quote": "q^2 - 2",
+            "evidenceType": "IMPLIED",
+            "justification": "유리수라고 가정해 정수의 제곱 간격에서 모순을 도출한다.",
+            "term": "귀류법"
+          },
+          {
+            "termId": 26,
+            "src": "solution",
+            "quote": "q = 2k",
+            "evidenceType": "IMPLIED",
+            "term": "홀짝",
+            "justification": "해설의 해당 단계에서 홀짝을(를) 사용한다. 귀류법과 홀짝으로 연속 제곱수 사이의 간격을 이용한다."
+          },
+          {
+            "termId": 700,
+            "src": "solution",
+            "quote": "제곱수",
+            "evidenceType": "IMPLIED",
+            "term": "완전제곱수",
+            "justification": "해설의 해당 단계에서 완전제곱수을(를) 사용한다. 귀류법과 홀짝으로 연속 제곱수 사이의 간격을 이용한다."
+          }
+        ],
+        "condition": [
+          {
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수",
+            "term": "자연수"
+          },
+          {
+            "termId": 19,
+            "src": "stem",
+            "quote": "서로소",
+            "term": "서로소"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "37f5ed27d0afb0a7379256baff5c17f1c5a439f8f066330b204ea3a5ef04bdb3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c319222a0861704be6403160a0f5a3707d3b4600ed6d8a82a5cb281cebe0bd17"
+        }
+      ],
+      "sourceQuestionNo": "15",
+      "reasons": {
+        "method": "귀류법과 홀짝으로 연속 제곱수 사이의 간격을 이용한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "termId": 63,
+            "src": "stem",
+            "quote": "a^2 + b^2",
+            "term": "부등식"
+          },
+          {
+            "termId": 24,
+            "src": "stem",
+            "quote": "\\vert a+b \\vert",
+            "term": "절댓값"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 132,
+            "src": "stem",
+            "quote": "옳은 것",
+            "term": "판정"
+          },
+          {
+            "termId": 70,
+            "src": "stem",
+            "quote": "옳은 것",
+            "term": "절대부등식"
+          }
+        ],
+        "method": [
+          {
+            "termId": 243,
+            "src": "solution",
+            "quote": "반례",
+            "evidenceType": "NAMED",
+            "term": "반례"
+          },
+          {
+            "termId": 59,
+            "src": "solution",
+            "quote": "\\left(a + \\frac{1}{2}b\\right)^2",
+            "evidenceType": "IMPLIED",
+            "term": "완전제곱식",
+            "justification": "해설의 해당 단계에서 완전제곱식을(를) 사용한다. 반례, 제곱식 비교, 절댓값 부등식을 각각 적용한다."
+          },
+          {
+            "termId": 25,
+            "src": "solution",
+            "quote": "0$ 이상",
+            "evidenceType": "IMPLIED",
+            "term": "부호",
+            "justification": "해설의 해당 단계에서 부호을(를) 사용한다. 반례, 제곱식 비교, 절댓값 부등식을 각각 적용한다."
+          },
+          {
+            "termId": 654,
+            "src": "solution",
+            "quote": "제곱의 차",
+            "evidenceType": "IMPLIED",
+            "term": "부등식의성질",
+            "justification": "해설의 해당 단계에서 부등식의성질을(를) 사용한다. 반례, 제곱식 비교, 절댓값 부등식을 각각 적용한다."
+          },
+          {
+            "termId": 657,
+            "src": "solution",
+            "quote": "|ab| \\ge ab",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값 합과 합의 절댓값을 제곱 비교해 삼각부등식을 증명한다.",
+            "term": "절댓값부등식"
+          },
+          {
+            "term": "절댓값의삼각부등식",
+            "src": "solution",
+            "quote": "|ab| \\ge ab",
+            "evidenceType": "IMPLIED",
+            "justification": "절댓값의 합과 합의 절댓값을 제곱 비교하여 삼각부등식을 보인다."
+          }
+        ],
+        "condition": [
+          {
+            "termId": 5,
+            "src": "stem",
+            "quote": "두 실수",
+            "term": "실수"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2f5a8235b2f9eb02e56b9696d8b84a6d205ccb5a073189449322e2e41f2c3ca0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5c0f606193de1b774599c8e5794325218c8ab4333c30a50a0fdac8961c3f5ca0"
+        }
+      ],
+      "sourceQuestionNo": "16",
+      "reasons": {
+        "method": "반례, 제곱식 비교, 절댓값 부등식을 각각 적용한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 92,
+            "src": "stem",
+            "quote": "\\frac{a}{x+3}",
+            "term": "유리함수"
+          },
+          {
+            "termId": 24,
+            "src": "stem",
+            "quote": "\\vert f(x-a) - a \\vert",
+            "term": "절댓값"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 49,
+            "src": "stem",
+            "quote": "상수",
+            "term": "미정계수"
+          },
+          {
+            "termId": 100,
+            "src": "stem",
+            "quote": "f(b)",
+            "term": "함숫값"
+          }
+        ],
+        "method": [
+          {
+            "termId": 210,
+            "src": "solution",
+            "quote": "x-a+3",
+            "evidenceType": "IMPLIED",
+            "justification": "입력과 출력의 이동을 식으로 나타낸다.",
+            "term": "평행이동"
+          },
+          {
+            "termId": 302,
+            "src": "solution",
+            "quote": "정의역",
+            "evidenceType": "IMPLIED",
+            "term": "정의역제한",
+            "justification": "해설의 해당 단계에서 정의역제한을(를) 사용한다. 정의역 대칭과 우함수 조건을 결합해 계수를 정한다."
+          },
+          {
+            "termId": 110,
+            "src": "solution",
+            "quote": "대칭",
+            "evidenceType": "IMPLIED",
+            "term": "대칭성",
+            "justification": "해설의 해당 단계에서 대칭성을(를) 사용한다. 정의역 대칭과 우함수 조건을 결합해 계수를 정한다."
+          },
+          {
+            "termId": 349,
+            "src": "solution",
+            "quote": "h(x)=h(-x)",
+            "evidenceType": "IMPLIED",
+            "term": "등식",
+            "justification": "해설의 해당 단계에서 등식을(를) 사용한다. 정의역 대칭과 우함수 조건을 결합해 계수를 정한다."
+          },
+          {
+            "termId": 594,
+            "src": "solution",
+            "quote": "h(x)=h(-x)",
+            "evidenceType": "IMPLIED",
+            "justification": "y축 대칭의 조건인 우함수 관계로 계수를 정한다.",
+            "term": "우함수"
+          }
+        ],
+        "condition": [
+          {
+            "termId": 629,
+            "src": "stem",
+            "quote": "y$축에 대하여 대칭",
+            "term": "축대칭"
+          },
+          {
+            "termId": 309,
+            "src": "stem",
+            "quote": "상수",
+            "term": "상수"
+          },
+          {
+            "termId": 359,
+            "src": "stem",
+            "quote": "a \\ne 0",
+            "term": "경계조건"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4d65b12a62cacefd59984b8be757a8d1b2eda11826ce1571205fcdd64b750291"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "12ace107035c4608ac52b5fd492b3be5e56c1a65d1e22dc4cff5cd7431295e6d"
+        }
+      ],
+      "sourceQuestionNo": "17",
+      "reasons": {
+        "method": "정의역 대칭과 우함수 조건을 결합해 계수를 정한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 91,
+            "src": "stem",
+            "quote": "이차함수",
+            "term": "이차함수"
+          },
+          {
+            "termId": 85,
+            "src": "stem",
+            "quote": "f(g(x))",
+            "term": "합성함수"
+          },
+          {
+            "termId": 66,
+            "src": "stem",
+            "quote": "방정식",
+            "term": "고차방정식"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 129,
+            "src": "stem",
+            "quote": "개수",
+            "term": "개수"
+          },
+          {
+            "termId": 308,
+            "src": "stem",
+            "quote": "정수 $k$",
+            "term": "매개변수"
+          }
+        ],
+        "method": [
+          {
+            "termId": 110,
+            "src": "solution",
+            "quote": "대칭축",
+            "evidenceType": "IMPLIED",
+            "term": "대칭성",
+            "justification": "해설의 해당 단계에서 대칭성을(를) 사용한다. 이차함수 축대칭으로 방정식을 분리하고 공통근 및 판별식을 비교한다."
+          },
+          {
+            "termId": 81,
+            "src": "solution",
+            "quote": "공통근",
+            "evidenceType": "NAMED",
+            "term": "공통근"
+          },
+          {
+            "termId": 55,
+            "src": "solution",
+            "quote": "판별식",
+            "evidenceType": "NAMED",
+            "term": "판별식"
+          },
+          {
+            "termId": 293,
+            "src": "solution",
+            "quote": "D_2 > D_1",
+            "evidenceType": "IMPLIED",
+            "justification": "두 이차방정식의 실근 개수를 판별식 부호에 따라 구분한다.",
+            "term": "경우분류"
+          },
+          {
+            "termId": 297,
+            "src": "solution",
+            "quote": "공통 범위",
+            "evidenceType": "NAMED",
+            "term": "범위"
+          }
+        ],
+        "condition": [
+          {
+            "termId": 2,
+            "src": "stem",
+            "quote": "정수",
+            "term": "정수"
+          },
+          {
+            "termId": 373,
+            "src": "stem",
+            "quote": "서로 다른",
+            "term": "구별가능"
+          },
+          {
+            "termId": 79,
+            "src": "stem",
+            "quote": "실근의 개수가 $2$",
+            "term": "실근"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "831433ecbb095343b0a824c244ca147551a5e47d8e96de3b4d8dadfeaa4e1b0d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8f99218610402230aa024eeb68668664e3d1cdffba96105e11babffa2b4ff90f"
+        }
+      ],
+      "sourceQuestionNo": "18",
+      "reasons": {
+        "method": "이차함수 축대칭으로 방정식을 분리하고 공통근 및 판별식을 비교한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "termId": 92,
+            "src": "stem",
+            "quote": "유리함수",
+            "term": "유리함수"
+          },
+          {
+            "termId": 210,
+            "src": "stem",
+            "quote": "평행이동",
+            "term": "평행이동"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 332,
+            "src": "stem",
+            "quote": "식",
+            "term": "함수식"
+          },
+          {
+            "termId": 297,
+            "src": "stem",
+            "quote": "범위",
+            "term": "범위"
+          }
+        ],
+        "method": [
+          {
+            "termId": 210,
+            "src": "solution",
+            "quote": "평행이동",
+            "evidenceType": "NAMED",
+            "term": "평행이동"
+          },
+          {
+            "termId": 293,
+            "src": "solution",
+            "quote": "k<0",
+            "evidenceType": "IMPLIED",
+            "term": "경우분류",
+            "justification": "해설의 해당 단계에서 경우분류을(를) 사용한다. 평행이동 후 매개변수 부호를 구분하고 양의 입력 범위에서 함숫값을 비교한다."
+          },
+          {
+            "termId": 654,
+            "src": "solution",
+            "quote": "k-3",
+            "evidenceType": "IMPLIED",
+            "justification": "양의 입력에서 함숫값의 상한을 비교한다.",
+            "term": "부등식의성질"
+          }
+        ],
+        "condition": [
+          {
+            "termId": 149,
+            "src": "stem",
+            "quote": "제1사분면",
+            "term": "사분면"
+          },
+          {
+            "termId": 359,
+            "src": "stem",
+            "quote": "k \\ne 0",
+            "term": "경계조건"
+          },
+          {
+            "termId": 5,
+            "src": "stem",
+            "quote": "실수",
+            "term": "실수"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c5ec6a036e15e42148de8043d76bf256200b0d7eb810983889f0f93345845420"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "db1964932ef534c26ac795804e7bf06ec488c5b6f8dfda9d61e55620c0e3b0e8"
+        }
+      ],
+      "sourceQuestionNo": "서술형 1",
+      "reasons": {
+        "method": "평행이동 후 매개변수 부호를 구분하고 양의 입력 범위에서 함숫값을 비교한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "termId": 93,
+            "src": "stem",
+            "quote": "\\sqrt{x+6}",
+            "term": "무리함수"
+          },
+          {
+            "termId": 86,
+            "src": "stem",
+            "quote": "역함수",
+            "term": "역함수"
+          },
+          {
+            "termId": 143,
+            "src": "stem",
+            "quote": "직선",
+            "term": "직선"
+          },
+          {
+            "termId": 158,
+            "src": "stem",
+            "quote": "삼각형",
+            "term": "삼각형"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 148,
+            "src": "stem",
+            "quote": "좌표",
+            "term": "좌표"
+          },
+          {
+            "termId": 213,
+            "src": "stem",
+            "quote": "넓이",
+            "term": "넓이"
+          }
+        ],
+        "method": [
+          {
+            "termId": 111,
+            "src": "solution",
+            "quote": "증가함수",
+            "evidenceType": "IMPLIED",
+            "term": "증가감소",
+            "justification": "해설의 해당 단계에서 증가감소을(를) 사용한다. 증가성 및 역함수 대칭을 이용해 교점을 결정하고 거리로 넓이를 구한다."
+          },
+          {
+            "termId": 209,
+            "src": "solution",
+            "quote": "대칭이동",
+            "evidenceType": "NAMED",
+            "term": "대칭이동"
+          },
+          {
+            "termId": 65,
+            "src": "solution",
+            "quote": "x^2 - x - 6",
+            "evidenceType": "IMPLIED",
+            "term": "이차방정식",
+            "justification": "해설의 해당 단계에서 이차방정식을(를) 사용한다. 증가성 및 역함수 대칭을 이용해 교점을 결정하고 거리로 넓이를 구한다."
+          },
+          {
+            "termId": 216,
+            "src": "solution",
+            "quote": "밑변",
+            "evidenceType": "IMPLIED",
+            "term": "거리",
+            "justification": "해설의 해당 단계에서 거리을(를) 사용한다. 증가성 및 역함수 대칭을 이용해 교점을 결정하고 거리로 넓이를 구한다."
+          },
+          {
+            "termId": 752,
+            "src": "solution",
+            "quote": "\\frac{1}{2} \\times",
+            "evidenceType": "IMPLIED",
+            "term": "삼각형넓이공식",
+            "justification": "해설의 해당 단계에서 삼각형넓이공식을(를) 사용한다. 증가성 및 역함수 대칭을 이용해 교점을 결정하고 거리로 넓이를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "termId": 297,
+            "src": "stem",
+            "quote": "작다",
+            "term": "범위"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2852605f615c5b8d34bdef3a9585e27021984663361e5d9928bf4a70bb2e71d6"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1a38a24a618a0c1aea9b14d1558c9f2ada7dd78bb26481847999dada4af1ad72"
+        }
+      ],
+      "sourceQuestionNo": "서술형 2",
+      "reasons": {
+        "method": "증가성 및 역함수 대칭을 이용해 교점을 결정하고 거리로 넓이를 구한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "termId": 395,
+            "src": "stem",
+            "quote": "전체집합",
+            "term": "전체집합"
+          },
+          {
+            "termId": 225,
+            "src": "stem",
+            "quote": "부분집합",
+            "term": "부분집합"
+          },
+          {
+            "termId": 234,
+            "src": "stem",
+            "quote": "명제",
+            "term": "명제"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 242,
+            "src": "stem",
+            "quote": "부정",
+            "term": "부정"
+          },
+          {
+            "termId": 402,
+            "src": "stem",
+            "quote": "순서쌍",
+            "term": "순서쌍"
+          },
+          {
+            "termId": 129,
+            "src": "stem",
+            "quote": "개수",
+            "term": "개수"
+          }
+        ],
+        "method": [
+          {
+            "termId": 242,
+            "src": "solution",
+            "quote": "부정",
+            "evidenceType": "NAMED",
+            "term": "부정"
+          },
+          {
+            "termId": 69,
+            "src": "solution",
+            "quote": "이차부등식",
+            "evidenceType": "NAMED",
+            "term": "이차부등식"
+          },
+          {
+            "termId": 232,
+            "src": "solution",
+            "quote": "B \\subset A",
+            "evidenceType": "IMPLIED",
+            "justification": "B가 A의 부분집합인 포함 조건으로 경우를 센다.",
+            "term": "포함관계"
+          },
+          {
+            "termId": 293,
+            "src": "solution",
+            "quote": "경우에 따라",
+            "evidenceType": "IMPLIED",
+            "term": "경우분류",
+            "justification": "해설의 해당 단계에서 경우분류을(를) 사용한다. 명제 부정과 포함관계를 확정한 뒤 부분집합의 개수를 경우별로 합한다."
+          },
+          {
+            "termId": 129,
+            "src": "solution",
+            "quote": "2^1 - 1",
+            "evidenceType": "IMPLIED",
+            "justification": "부분집합 수에서 공집합을 뺀다.",
+            "term": "개수"
+          }
+        ],
+        "condition": [
+          {
+            "termId": 226,
+            "src": "stem",
+            "quote": "공집합이 아닌",
+            "term": "공집합"
+          },
+          {
+            "termId": 681,
+            "src": "stem",
+            "quote": "모든 원소",
+            "term": "전칭명제"
+          },
+          {
+            "termId": 682,
+            "src": "stem",
+            "quote": "어떤 원소",
+            "term": "존재명제"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0f9a015c001c69108fcd817b233934f695026577f54a574074714da739e81f21"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "59d9c22c671a0c21b2d7bd7b81cccf392712155faf7fd04b0990a8b87cba8975"
+        }
+      ],
+      "sourceQuestionNo": "서술형 3",
+      "reasons": {
+        "method": "명제 부정과 포함관계를 확정한 뒤 부분집합의 개수를 경우별로 합한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "termId": 91,
+            "src": "stem",
+            "quote": "-\\frac{1}{2}x^2",
+            "term": "이차함수"
+          },
+          {
+            "termId": 86,
+            "src": "stem",
+            "quote": "역함수",
+            "term": "역함수"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 79,
+            "src": "stem",
+            "quote": "실근",
+            "term": "실근"
+          },
+          {
+            "termId": 286,
+            "src": "stem",
+            "quote": "합",
+            "term": "합"
+          }
+        ],
+        "method": [
+          {
+            "termId": 111,
+            "src": "solution",
+            "quote": "감소함수",
+            "evidenceType": "IMPLIED",
+            "term": "증가감소",
+            "justification": "해설의 해당 단계에서 증가감소을(를) 사용한다. 고정점과 비대각선 교점을 구분하고 연립 조건을 인수분해한다."
+          },
+          {
+            "termId": 110,
+            "src": "solution",
+            "quote": "대칭",
+            "evidenceType": "IMPLIED",
+            "term": "대칭성",
+            "justification": "해설의 해당 단계에서 대칭성을(를) 사용한다. 고정점과 비대각선 교점을 구분하고 연립 조건을 인수분해한다."
+          },
+          {
+            "termId": 293,
+            "src": "solution",
+            "quote": "a \\ne b",
+            "evidenceType": "IMPLIED",
+            "term": "경우분류",
+            "justification": "해설의 해당 단계에서 경우분류을(를) 사용한다. 고정점과 비대각선 교점을 구분하고 연립 조건을 인수분해한다."
+          },
+          {
+            "termId": 67,
+            "src": "solution",
+            "quote": "① $-$ ②",
+            "evidenceType": "IMPLIED",
+            "term": "연립방정식",
+            "justification": "해설의 해당 단계에서 연립방정식을(를) 사용한다. 고정점과 비대각선 교점을 구분하고 연립 조건을 인수분해한다."
+          },
+          {
+            "termId": 42,
+            "src": "solution",
+            "quote": "(a - 2)(a - 4)",
+            "evidenceType": "IMPLIED",
+            "term": "인수분해",
+            "justification": "해설의 해당 단계에서 인수분해을(를) 사용한다. 고정점과 비대각선 교점을 구분하고 연립 조건을 인수분해한다."
+          },
+          {
+            "termId": 398,
+            "src": "solution",
+            "quote": "f(x) = x",
+            "evidenceType": "IMPLIED",
+            "justification": "자기 자신으로 보내는 입력을 대각선 위 교점으로 구한다.",
+            "term": "고정점"
+          }
+        ],
+        "condition": [
+          {
+            "termId": 302,
+            "src": "stem",
+            "quote": "x \\ge 2",
+            "term": "정의역제한"
+          },
+          {
+            "termId": 297,
+            "src": "stem",
+            "quote": "y \\le 4",
+            "term": "범위"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "29b5b8ad7196b56c8201a7c666ba52dd1f3ea4697926da23debe8d21281586f0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4499cfafc1f94d03f909e7fcf82355f257203ecf9dffe5a6b92488f15b95f624"
+        }
+      ],
+      "sourceQuestionNo": "서술형 4",
+      "reasons": {
+        "method": "고정점과 비대각선 교점을 구분하고 연립 조건을 인수분해한다."
+      },
+      "steps": [],
+      "scenarioNote": ""
+    }
+  ],
+  "verification": {
+    "sourceQuoteMatch": "PASS_LOCAL_CANDIDATE",
+    "officialValidator": "NOT_RUN",
+    "identityBinding": "PENDING",
+    "independentReview": "NOT_RUN",
+    "quoteCount": 211,
+    "localSchemaCheck": "PASS"
+  },
+  "sourceGitBlobSha": "b1af9db2b7335cbd08ad105296d60b99bf531379",
+  "judgedBy": {
+    "agent": "GPT-6.2",
+    "at": "2026-12-03"
+  },
+  "candidates": [
+    {
+      "term": "절댓값의삼각부등식",
+      "en": "ABSOLUTE_VALUE_TRIANGLE_INEQUALITY",
+      "synonyms": [],
+      "kind": "대상",
+      "parent": "절댓값부등식",
+      "note": "실수의 합의 절댓값이 각 절댓값의 합 이하인 부등식. 기존 76번은 삼각함수 부등식이므로 구별한다.",
+      "usedIn": [
+        16
+      ],
+      "status": "CANDIDATE"
+    }
+  ],
+  "selfCheck": {
+    "status": "PASS_LOCAL_CANDIDATE",
+    "items": 22,
+    "quotes": 211,
+    "duplicateTerms": 0,
+    "missingGoalOrMethod": 0,
+    "dictionaryTermsVerified": 105,
+    "newTermCandidates": 1,
+    "warnings": [
+      "#5 distinct terms <=4",
+      "#13 distinct terms <=4"
+    ],
+    "note": "작성자 자체 점검. 원격 원본 JS와 identity map이 없어 공식 validator/UID 연결은 미실시."
+  }
+}
