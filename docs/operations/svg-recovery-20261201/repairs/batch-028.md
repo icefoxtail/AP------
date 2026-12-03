@@ -102,3 +102,15 @@
 | `20_풍덕중_2학기_기말_중2_기출 q8 problem` | 보류: 390px 화면에서 보기 다섯 그래프의 축 숫자와 보기 번호가 너무 작다. 현재 plan에는 모바일 breakpoint별 합성 패널 배치를 지정할 수 없어 plan-only 수정으로 보장할 수 없다. 엔진/페이지 표시 계층에서 모바일 확대 또는 세로 재배치를 지원하되 보기 5개와 축 라벨을 보존하는 변경이 필요하다. 업그레이드 후보 목록에도 등록했다. |
 
 이번 배치의 실제 Chromium 렌더·화면 검수는 하지 않았다. 위 9개는 린트 통과 후 **재렌더 대기**이며, 보류 6건은 선행 수식 데이터 복구 또는 모바일 레이아웃 지원 뒤 다시 확인한다.
+
+## 추가 재수리와 독립 화면 지적 (2026-12-03)
+
+공식 5b9d259f shallow/full lint PASS. 렌더·학생 화면은 대기 중이며 실제 결과로 갱신한다. plan commit `fc1f310ec0`.
+
+- `20_금당중_2학기_중간_중2_수학-q10-problem`: blob `a9b4b9d5a253a7ca6d12f857dba884d362eabf03`, SHA-256 `48e0d544aef9be825eb963afa613beef8cfa67e9b8eb891bf81812e26fa427fb`. 재렌더 대기.
+- `20_연향중_2학기_기말_중2_유사-q16-problem`: blob `dabacdb11b714dafe8ef86a98bd1803bd09a5df1`, SHA-256 `ced9ba8bdedefe2a4e31ed80acd48a2a1c513916fbb1d1335a1aca15156cfe8b`. 재렌더 대기.
+- `20_풍덕중_2학기_중간_중2_수학-q16-problem`: blob `ed0b8c84ba4702c5e2374e9915c280c6d4bbd224`, SHA-256 `c8e0ffc4d356693243d943c0db847f90c40236c7704274127f5c994d5b89a4eb`. 재렌더 대기.
+- `21_매산중_2학기_중간_중3_유사-q23-problem`: blob `c453fff9331b3be9915365a8257484cf9690cb0a`, SHA-256 `3144e915bcba22965a9c82d983c17b066adf4d5acd42591f29fbfb771008a0cb`. 재렌더 대기.
+- `21_매산중_2학기_중간_중3_유사-q23-solution`: blob `98a5fa3684a7960baad7fe88a99c438c7d31288b`, SHA-256 `eb1ed9aa430cd21ada87b2635e80e889fe4c22faa3fb46085f6e209bf7353de0`. 재렌더 대기.
+
+- `21_매산중_2학기_중간_중3_유사-q24-solution`: scratch 후보 full lint `DIMENSION_TOO_SHORT:kBF__l3` FAIL; 기존 plan 유지, 재수리 필요.

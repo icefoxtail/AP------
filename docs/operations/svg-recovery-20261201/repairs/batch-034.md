@@ -126,3 +126,12 @@
 
 - PR #4296 merge `71f9589cabb2e5918a8aed9f33841f115ea63fae`; 출고 영수증의 승인 plan·SVG SHA-256을 기록한다. CI·배포는 별도 확인.
 - `18_연향중_2학기_기말_중2_유사-q10-solution`: plan `abda3d80fd7ee394d4dc1acb4a775829c7c5a102a15d660465ae5f7e77e760f7`; SVG `ab429d7b07484fdc4d43d2808f42ee883aaa1dec3be657ed9e020a7272a0ebd6`.
+
+## 추가 재수리와 독립 화면 지적 (2026-12-03)
+
+공식 5b9d259f shallow/full lint PASS. 렌더·학생 화면은 대기 중이며 실제 결과로 갱신한다. plan commit `fc1f310ec0`.
+
+- `17_경북창포중_1학기_기말_중3_유사-q06-solution`: blob `32011a19f138fe1d2fda14ac7c016fa2b54428a8`, SHA-256 `9b8fa333e7463cfba5a3f0c108ace911d040cf0b10e484563d7e4d178b08b88c`. 재렌더 대기.
+- `18_연향중_1학기_기말_중3_유사-q23-solution`: blob `ef8b163208f3b039fe50f4386596f73239a1730a`, SHA-256 `c506c5467fd3b6895587b1258ce1c993143072cebbbe904e063639f9c7155c3d`. 재렌더 대기.
+
+- `18_연향중_1학기_기말_중3_유사-q23-solution`: 좁은 꼭짓점 호만 보인 기존 화면 HOLD를 반영해 근 사이 전체 곡선을 표시하도록 변경. 실제 재렌더·독립 화면 확인 대기.

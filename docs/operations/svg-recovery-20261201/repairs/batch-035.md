@@ -119,3 +119,11 @@ The latest peer-j-b035 rerender report still has 11 render failures and 6 visual
 - `17_대구동도중_1학기_기말_중3_유사-q15-solution`: plan `8f773032ed4e4489de9b95be00d685eec0b8f8fe129996a21f3c96dc370895dd`; SVG `b1046c9c2a5bec36a5bf2a36d3cc112d617b564dcd57c069d7d628a54d48efda`.
 - `17_대구동도중_1학기_기말_중3_유사-q18-solution`: plan `588f0b0b69ec3fdac3b2c498928a2070f3000f5e3265fb32cc00993101d74419`; SVG `b9a08130a50eae3a27845b621f4e2f582256996a4b9e001e3e1b7ac8699ba9b6`.
 - `17_대구오성중_1학기_기말_중3_유사-q14-solution`: plan `238fa92d70b8ed1fe727d5445b03940c148010508497628053e39fa45104b5fe`; SVG `625e568a59d578d0e74311554757cd46e48bfd1d653167d9a9539b7f6fccb6ae`.
+
+## 추가 재수리와 독립 화면 지적 (2026-12-03)
+
+공식 5b9d259f shallow/full lint PASS. 렌더·학생 화면은 대기 중이며 실제 결과로 갱신한다. plan commit `fc1f310ec0`.
+
+- `17_대구동도중_1학기_기말_중3_유사-q20-solution`: blob `05b8d0e8416937fc4755d049288258288d24ec39`, SHA-256 `3a87cf8ac2827e1ef8a33cb30df6ee39305bbd4b48017f05204c6c009a576246`. 재렌더 대기.
+- `17_대구동도중_1학기_기말_중3_유사-q21-solution`: blob `13eaaa2411db32796c3ade3aebd9efcd062bfdc6`, SHA-256 `5d46ac2a5f9a37a2792861501cb0436c45fe8f2968867f713617209da68a0b56`. 재렌더 대기.
+- `17_대구동도중_1학기_기말_중3_유사-q24-solution`: blob `48ddfb456b5b4c8964c0e9f8ee6f6fa573a3f4fe`, SHA-256 `6bb6c39eefb72cf85bf81d58e0582d44db62ef56d9c0659536a35adce9117021`. 재렌더 대기.
