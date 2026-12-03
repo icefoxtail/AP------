@@ -1,5 +1,6 @@
 """Independently reconstruct the decision tree and read the final SVG geometry."""
 import hashlib, math, xml.etree.ElementTree as ET
+from decision_flow_glyph_observer import verify_label
 NS='{http://www.w3.org/2000/svg}'
 def audit(flow, svg, description):
     errors=[]
@@ -18,6 +19,8 @@ def audit(flow, svg, description):
         allowed_tags={NS+x for x in ('svg','g','path','polygon','line','rect','title','desc')}
         for el in all_nodes:
             check(el.tag in allowed_tags,'FLOW_UNEXPECTED_ELEMENT')
+            check(not any(k in el.attrib for k in ('clip-path','mask','filter','fill-rule','clip-rule')),'FLOW_CLIPPED_ELEMENT')
+            if el is not root: check('style' not in el.attrib,'FLOW_UNEXPECTED_STYLE')
             check(el.get('display','').strip().lower()!='none' and el.get('visibility','').strip().lower() not in ('hidden','collapse'),'FLOW_HIDDEN_ELEMENT')
             for attr in ('opacity','fill-opacity','stroke-opacity'):
                 if el.get(attr) is not None:
@@ -61,6 +64,7 @@ def audit(flow, svg, description):
             el=ids.get(label)
             if el is None: errors.append('FLOW_LABEL_MISSING');return
             check(el.get('data-text')==expected and len(list(el))>0,'FLOW_LABEL_TEXT')
+            check(verify_label(el,expected),'FLOW_LABEL_GLYPH_MISMATCH')
             paths=list(el.iter(NS+'path'))
             check(bool(paths) and all(p.get('d','').strip() and p.get('fill','').lower() not in ('white','#fff','#ffffff','none','transparent') for p in paths),'FLOW_LABEL_GLYPH_MISSING')
             try:
@@ -94,5 +98,5 @@ def audit(flow, svg, description):
             box('answer-'+suffix,e['answer'],(x1+x2)/2+sign*(dy/length)*30,(y1+y2)/2-sign*(dx/length)*30,70,40)
         check(len([x for x in ids if x.startswith('node-')])==len(nodes),'FLOW_NODE_EXTRA')
         check(len([x for x in ids if x.startswith('edge-')])==len(flow['edges']),'FLOW_EDGE_EXTRA')
-    except (KeyError,ValueError,TypeError,AttributeError,ET.ParseError,ZeroDivisionError): errors.append('FLOW_OBSERVER_INVALID')
+    except (KeyError,ValueError,TypeError,AttributeError,ET.ParseError,ZeroDivisionError,OSError): errors.append('FLOW_OBSERVER_INVALID')
     return {'status':'PASS' if not errors else 'FAIL','errors':errors,'finalSvgSha256':'sha256:'+hashlib.sha256(svg.encode('utf-8')).hexdigest()}
