@@ -96,10 +96,10 @@
 
 | 기준 | 수 |
 |------|---:|
-| q.image 보유 | 9032 |
+| q.image 보유 | 9034 |
 | content <img> | 1247 |
 | content <svg> | 36 |
 | content <table> | 420 |
-| 시각요소 보유(hasImage=true) | 10316 |
+| 시각요소 보유(hasImage=true) | 10318 |
 
 > hasImage 판정은 mixer.html 의 hasVisualAsset 과 동일(image OR content 내부 img/svg/table).
