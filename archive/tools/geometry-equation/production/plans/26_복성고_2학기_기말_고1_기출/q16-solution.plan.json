@@ -1,0 +1,74 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-8",
+          "6"
+        ],
+        "denominator": [
+          "-3",
+          "2"
+        ],
+        "domain": [
+          "-5",
+          "3/2"
+        ],
+        "color": "BLUE",
+        "domainStates": [
+          "NONE",
+          "OPEN"
+        ],
+        "label": "y=3+1/(2*x-3)"
+      },
+      {
+        "id": "g",
+        "kind": "SQRT",
+        "radicand": [
+          "-3/2",
+          "1"
+        ],
+        "amplitude": "1",
+        "offset": "3",
+        "domain": [
+          "3/2",
+          "9"
+        ],
+        "color": "WARM",
+        "label": "y=sqrt(x-3/2)+3"
+      }
+    ],
+    "viewport": [
+      -5,
+      9,
+      -6,
+      8
+    ]
+  },
+  "caption": "a=3/2, b=3인 최댓값 달성 경우의 두 치역",
+  "accessibilityDescription": "a=3/2, b=3인 최댓값 달성 경우의 두 치역",
+  "sourceQuote": "[키포인트] 모든 실수에서 정의되어야 하고, 두 구간의 치역을 합",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x<3/2에서 유리함수",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "x≥3/2에서 무리함수",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "유리함수의 치역 (−∞,3)과 무리함수의 치역 [3,∞)가 이어진다"
+  ]
+}
