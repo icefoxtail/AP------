@@ -242,6 +242,17 @@
         "arcs": 1,
         "style": "ARC",
         "factRole": "GIVEN"
+      },
+      {
+        "id": "sol_BOA",
+        "refs": [
+          "B",
+          "O",
+          "A"
+        ],
+        "value": 42,
+        "label": "42",
+        "factRole": "CONCLUSION"
       }
     ],
     "expressionLabels": [
@@ -283,11 +294,11 @@
       ]
     }
   ],
-  "caption": "19_동산여중_2학기_기말_중3_유사 23번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+  "caption": "해설: 반지름 1인 사분원에서 ∠TOA=42°이고, 점 A의 좌표와 x=1에서의 높이로 sin, cos, tan의 값을 읽는다.",
   "newVisualInformation": [
     "계산으로 도출한 선분·각 또는 보조 관계를 공식 엔진 필드에 표시"
   ],
-  "accessibilityDescription": "19_동산여중_2학기_기말_중3_유사 23번 해설의 수학적 도출 관계를 나타내는 도형",
+  "accessibilityDescription": "반지름 1인 사분원에서 중심각 42°인 호 위의 점 A는 약 (0.74, 0.67)이다. 직선 x=1과 반직선 OA의 교점 높이는 약 0.90이므로 sin 42°≈0.67, cos 42°≈0.74, tan 42°≈0.90을 나타낸다.",
   "sourceConditions": [
     {
       "id": "q23_solution_displaySegments_0",
@@ -340,6 +351,11 @@
       "mappedTo": "planeMarks.angles[0]"
     },
     {
+      "id": "q23_solution_planeMarks_angles_1",
+      "condition": "각 B–O–A의 42 표시",
+      "mappedTo": "planeMarks.angles[1]"
+    },
+    {
       "id": "q23_solution_planeMarks_arcs_0",
       "condition": "호 T–Y의 실제 그리기",
       "mappedTo": "planeMarks.arcs[0]"
@@ -356,12 +372,13 @@
     }
   ],
   "sourceQuote": "반지름의 길이가 $1$인 사분원에서 중심각 $42^\\circ$에 대응하는 호 위의 점 $A$의 $x$좌표는 $\\cos 42^\\circ$, $y$좌표는 $\\sin 42^\\circ$를 나타낸다. 따라서 점 $A$의 좌표 $(0.74, 0.67)$에서 $$\\sin 42^\\circ \\approx 0.67,\\quad \\cos 42^\\circ \\approx 0.74$$ 또한 밑변의 길이가 $1$인 직각삼각형에서 직선 $x = 1$ 위의 교점의 높이($y$좌표)가 $\\tan 42^\\circ$를 나타내므로 $$\\tan 42^\\circ \\approx 0.90$$ (이미 반올림된 근삿값이므로 $0.67 \\div 0.74$로 다시 계산하지 않고 그림에서 읽은 높이를 그대로 사용한다.) 따라서 구하는 값은 순서대로 $\\sin 42^\\circ \\approx 0.67, \\cos 42^\\circ \\approx 0.74, \\tan 42^\\circ \\approx 0.90$이다.",
-  "coordinateCanvas": {
-    "width": 720,
-    "height": 560
-  },
-  "axisTickValues": {
-    "x": [],
-    "y": []
+  "labelHints": {
+    "A-name": {
+      "prefer": "above-left",
+      "nudge": [
+        -8,
+        -8
+      ]
+    }
   }
 }

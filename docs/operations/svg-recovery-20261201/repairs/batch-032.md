@@ -49,3 +49,30 @@
 | 19_왕운중_1학기_기말_중3_유사-q15-solution | archive/tools/geometry-equation/production/plans/19_왕운중_1학기_기말_중3_유사/q15-solution.plan.json | 좌표 라벨 plan 배치는 수리했지만 모바일 넓이 식과 뒤 문장의 겹침은 남는다. JS 해설 조판을 수리한 뒤 렌더 확인한다. |
 | 19_이수중_1학기_기말_중3_유사-q14-solution | archive/tools/geometry-equation/production/plans/19_이수중_1학기_기말_중3_유사/q14-solution.plan.json | 표준형 변형 aligned 식과 뒤 문장이 모바일에서 겹친다. 입력 JS 조판을 수리·확인한다. |
 | 19_이수중_1학기_기말_중3_유사-q22-solution | archive/tools/geometry-equation/production/plans/19_이수중_1학기_기말_중3_유사/q22-solution.plan.json | aligned 계산식 줄바꿈이 모바일에서 겹친다. 입력 JS 조판을 수리·확인한다. |
+
+## 2026-12-03 최신 재렌더 판정 후속 수리 (origin/main 26d6fdc5)
+
+- 기준: `origin/main` `26d6fdc5855e74212d04c413b7ab8d8c82a7bbe2`의 실제 문항 발문·보기·정답·해설과 같은 revision의 plan을 확인했다. peer H 재렌더 결과 4실패·6HOLD 중 plan으로 고칠 수 있는 7건을 최신 main plan 위에서 수정했다.
+- 공식 검사: 최신 main의 `archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs`로 shallow 7/7 OK, FAIL 0, SKIP 0; full 7/7 OK, FAIL 0, SKIP 0.
+- 표의 7건은 전부 `재렌더 대기`. Chromium/PNG 확인, JS 이미지 연결, 게시 및 main 병합은 NOT_RUN이다.
+
+| 문항·역할 | 최신 판정의 원래 실패·보류 사유 | 수정 내용 | shallow / full | 수정 plan 경로 · SHA-256 | 상태 |
+|---|---|---|---|---|---|
+| 19_연향중_2학기_기말_중3_유사 q5 problem | LAYOUT_INVENTORY_INCOMPLETE: `A-name` | 캔버스를 720×560으로 넓히고 A 이름을 위쪽-왼쪽으로 우선 배치하도록 힌트를 추가. 대체 텍스트에 사분원, 두 수선, 주어진 각 a·b를 정확히 설명 | OK / OK | `archive/tools/geometry-equation/production/plans/19_연향중_2학기_기말_중3_유사/q05-problem.plan.json` · `823793dd18494f7005eb025e6620c06093b5ebda151b576926b077dbf557ae63` | 재렌더 대기 |
+| 19_연향중_2학기_기말_중3_유사 q5 solution | LAYOUT_INVENTORY_INCOMPLETE: `A-name` | 문제 플랜과 같은 캔버스·A 이름 힌트를 적용. 대체 텍스트를 두 직각삼각형의 해설 길이 AB=1/2, CD=√3/3에 맞게 정리 | OK / OK | `archive/tools/geometry-equation/production/plans/19_연향중_2학기_기말_중3_유사/q05-solution.plan.json` · `2b20a46a6c181970efa702aa4a94abadfdedf36317d00ef8f0781d3a10a06b98` | 재렌더 대기 |
+| 19_신흥중_1학기_기말_중3_유사 q18 problem | HOLD: 대체 텍스트가 꼭짓점이 x축 위라고 잘못 설명해 두 x절편 정보와 모순 | 최신 main의 곡선·눈금은 유지하고 캡션·대체 텍스트를 좌표축과 아래로 열린 포물선 개형만 설명하도록 바꿈. 근 구간, 계수, 정답은 대체 텍스트에 넣지 않음 | OK / OK | `archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q18-problem.plan.json` · `7064d2c83ccdf2c2d8d869445b27c43545aacbf9e5c4fa563efc28938edee4cf` | 재렌더 대기 |
+| 19_동산여중_2학기_기말_중3_유사 q23 solution | HOLD: 점 A 이름이 호 위 실제 점에서 떨어져 x=1 직선 부근에 놓임; 캡션·대체 텍스트가 내부 문구 | `A-name`을 점 가까운 위쪽-왼쪽으로 우선 배치하고, 설명을 중심각·호 위 A·좌표·x=1의 교점 높이가 sin·cos·tan 값에 대응하는 학생용 문장으로 교체 | OK / OK | `archive/tools/geometry-equation/production/plans/19_동산여중_2학기_기말_중3_유사/q23-solution.plan.json` · `3ba24137db1e4eae5cebfba72b01703a2515ef6b4f835613eb76976a4e5569a2` | 재렌더 대기 |
+| 19_신흥중_1학기_기말_중3_유사 q17 solution | HOLD: x=1의 검은 점에 함숫값 −4/3이 표시되지 않음 | required point T의 exactCoordinates를 (1,−4/3)로 지정하고 좌표 띠에 세 핵심점을 표시. 해설 캡션·대체 텍스트에서 T의 높이와 f(1)=a+b+c 관계를 명확히 함 | OK / OK | `archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q17-solution.plan.json` · `f3133e4eae61adf2488baf90b58d45db7d0cf452d1f0b1d369a83e84a894120a` | 재렌더 대기 |
+| 19_연향중_1학기_기말_중3_유사 q23 problem | HOLD: 직선 domain [0,2]가 x절편 사이에서 끝나 원문의 직선 y=−3x+6 전체를 보이지 않음 | 곡선 domain을 표시창 범위 [-1,3]으로 연장하고, 계산으로 얻는 x절편 2의 숫자 눈금은 제거했다. 주어진 y절편 6과 임의점 P·직사각형은 유지하고 P 좌표·최댓값은 설명에 넣지 않음 | OK / OK | `archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q23-problem.plan.json` · `ef8520c4239715aa9ebc87bf2de0ee983dfe739b5e7fb8009aae8c6fa2228876` | 재렌더 대기 |
+| 19_왕운중_1학기_기말_중3_유사 q15 solution | HOLD: alt가 OP=6을 공통 높이라 잘못 설명하고 A(−2,4) 좌표 라벨이 점에서 떨어짐 | OP=6을 △AOP·△BOP의 공통 밑변으로 정정하고 수직 높이 2·3을 설명. PANEL 좌표 띠를 제거하고 `A-coordinate`를 점 가까이 배치하도록 힌트 추가 | OK / OK | `archive/tools/geometry-equation/production/plans/19_왕운중_1학기_기말_중3_유사/q15-solution.plan.json` · `0661baa63ac5790faf84fd59af0a3a2389f507644fbf2006c294132608075178` | 재렌더 대기 |
+
+### 남은 보류 및 최신 main에서 supersede된 항목
+
+- `19_연향중_1학기_기말_중3_유사 q9 solution` — 원래 `EQUAL_UNIT_SCALE_MISMATCH`. 최신 main JS는 높이(m)와 시간(초)의 그래프이고 현재 plan은 multi-curve 자동 축척이다. 오류는 완성 SVG의 실제 눈금 비를 읽은 렌더 관측 오류다. 이 capability에는 서로 다른 물리 단위의 `axisScale` 저자 설정 계약이 없으므로, 렌더 SVG를 확인할 수 있는 담당이 출력·관측기/엔진 경로를 확인해야 한다. plan만 임의로 찌그러뜨리지 않고 보류.
+- `19_연향중_1학기_기말_중3_유사 q3 problem` — 이전 장부의 `POLICY_PROVENANCE_MISMATCH: COMPOSITE_PANEL_SVG_MISMATCH`. plan 수리 근거가 아니라 합성 SVG와 capture provenance가 불일치한 렌더 증거 문제다. 같은 입력을 렌더하고 SVG·provenance 결속을 확인해야 하므로 보류.
+- `19_서울가산중_1학기_기말_중3_유사 q20 problem` — 390px 화면에서 3, −4, 5 눈금을 읽기 어렵다는 HOLD. 최신 main 문항에는 `problemPlanRef`만 있고 `image`가 없다. 학생용 image 연결과 모바일 표시 크기 설정(예: 적절한 imageSizeOverride)을 한 뒤 390px 화면 확인이 필요하므로 본문 수정 보류.
+- `19_이수중_1학기_기말_중3_유사 q14 solution`, `q22 solution` — 기존 장부의 aligned 수식과 뒤 문장이 모바일 화면에서 겹치는 HOLD. plan이 아닌 문항 JS의 해설 줄바꿈/수식 조판 수정과 모바일 확인이 필요하므로 본문 수정 보류.
+- 위 7개 수정 plan의 JS asset 연결도 후속 본문 작업이다. 최신 main에서 q5 problem·q18 problem·Yeonhyang q23 problem은 `problemPlanRef`만 있고 `image`가 없으며, q5 solution·Dongsan q23 solution·Shinheung q17 solution·Wangun q15 solution은 `solutionImage`가 없다. 플랜 lint는 통과했고 모두 `재렌더 대기`로 기록했으며, 이미지 필드 연결은 이 작업 범위에서 하지 않았다.
+- `19_연향중_2학기_기말_중3_유사 q3 solution` — 이전 실패 `SOLID_LABELS_NO_ROOM:dim-4-label`은 최신 main plan에서 AG 치수의 강제 `side:TOP`이 제거된 판본으로 바뀌었다. 그 실패 입력 판본이 supersede되어 추가 수리하지 않았으며, 최신 plan 렌더 확인만 대기.
+
+- 재렌더·PNG 확인·JS/본문 수정·engine 변경·게시·main 병합: NOT_RUN.

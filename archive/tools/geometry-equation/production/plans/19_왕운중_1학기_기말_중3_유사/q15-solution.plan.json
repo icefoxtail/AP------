@@ -76,8 +76,8 @@
       ]
     }
   },
-  "caption": "y=x²과 y=x+6의 교점 A(−2,4), B(3,9), y절편 P(0,6)를 연결하여 삼각형 AOB의 넓이를 두 부분으로 나눈다.",
-  "accessibilityDescription": "포물선과 직선이 A와 B에서 만난다. 삼각형 AOB가 연한 회색으로 칠해지고 y축의 OP가 두 부분의 공통 높이 6을 나타낸다.",
+  "caption": "해설: OP=6은 △AOP와 △BOP의 공통 밑변이다. y축에 수직인 높이는 각각 2와 3이다.",
+  "accessibilityDescription": "포물선과 직선의 교점은 A(-2,4), B(3,9)이고 y절편은 P(0,6)이다. OP=6은 두 삼각형의 공통 밑변이며, A와 B에서 y축까지의 수직거리는 각각 2와 3이다.",
   "sourceQuote": "이차함수 $y = x^2$의 그래프와 일차함수 $y = x + 6$의 그래프가 두 점 $\\mathrm{A, B}$에서 만날 때, $\\triangle\\mathrm{AOB}$의 넓이는?",
   "sourceConditions": [
     {
@@ -108,5 +108,13 @@
   "newVisualInformation": [
     "교점에서 원점으로 이어진 두 변과 공통 y축 길이 OP=6을 도해에 나타낸다."
   ],
-  "coordinatePlacement": "PANEL"
+  "labelHints": {
+    "A-coordinate": {
+      "prefer": "above-left",
+      "nudge": [
+        -8,
+        -8
+      ]
+    }
+  }
 }
