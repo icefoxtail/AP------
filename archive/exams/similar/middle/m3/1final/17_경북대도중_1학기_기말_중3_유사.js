@@ -512,7 +512,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북대도중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "포물선 y=-3x²-4x+4가 세 점 A(-2,0), B(0,4), C(1,-3)을 지난다.",
+    "solutionImageCaption": "세 점 A(-2,0), B(0,4), C(1,-3)을 지나는 포물선은 y=-3x²-4x+4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,

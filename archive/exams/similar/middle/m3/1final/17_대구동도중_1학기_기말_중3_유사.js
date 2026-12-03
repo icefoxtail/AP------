@@ -1010,7 +1010,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "a=-1/2을 대표로 한 아래로 열린 포물선, 꼭짓점 (3,9)과 양의 y절편, 제2사분면.",
+    "solutionImageCaption": "예: a=−1/2이면 y절편이 9/2>0이고 포물선이 모든 사분면을 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
