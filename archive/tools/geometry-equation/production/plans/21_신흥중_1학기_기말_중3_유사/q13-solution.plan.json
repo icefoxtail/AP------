@@ -1,17 +1,138 @@
 {
-  "capability":"piecewise-polynomial-spike-v1",
-  "graphPlan":{
-    "family":"piecewise-polynomial",
-    "pieces":[{"coefficients":["0","0","1"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},
-    "referenceCurves":[{"id":"g","name":"g","coefficients":["0","0","4"],"intersectionX":["0"]}],
-    "requiredPoints":[{"id":"O","x":"0","y":"0","marker":"NONE"}],
-    "overlays":{"points":[{"id":"A","x":"1/3","y":"1/9","coordinates":true},{"id":"B","x":"1/3","y":"4/9","coordinates":true},{"id":"C","x":"2/3","y":"4/9","coordinates":true},{"id":"D","x":"2/3","y":"1/9","coordinates":true}],"segments":[{"id":"AB","from":"A","to":"B"},{"id":"BC","from":"B","to":"C"},{"id":"CD","from":"C","to":"D"},{"id":"DA","from":"D","to":"A"}]},
-    "axisTickValues":{"x":[],"y":[]}
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "O",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1/3",
+          "y": "1/9",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "1/3",
+          "y": "4/9",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "2/3",
+          "y": "4/9",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "2/3",
+          "y": "1/9",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "domain": [
+      -0.2,
+      1
+    ],
+    "viewport": [
+      -0.2,
+      1,
+      -0.2,
+      1.5
+    ]
   },
-  "coordinateBand":{"hide":["O"]},
-  "caption":"해설: t=1/3, 한 변 1/3, D=(2/3,1/9)임을 두 곡선과 정사각형으로 확인한다.",
-  "accessibilityDescription":"y=x²와 y=4x² 사이 정사각형 네 꼭짓점의 계산된 좌표를 표시한다.",
-  "newVisualInformation":["풀이에서 계산한 네 점의 좌표를 해설 전용 라벨로 표시한다."],
-  "sourceQuote":"점 $\\mathrm{D}$의 좌표는?",
-  "sourceConditions":[{"id":"f","condition":"A,C가 첫 포물선 위","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"g","condition":"B가 둘째 포물선 위","mappedTo":"graphPlan.referenceCurves[0].coefficients"},{"id":"coordinates","condition":"풀이로 구한 D 좌표","mappedTo":"graphPlan.overlays.points[3]"},{"id":"square","condition":"축과 평행한 네 변","mappedTo":"graphPlan.overlays.segments[3]"}]
+  "coordinateBand": {
+    "hide": [
+      "O"
+    ]
+  },
+  "caption": "해설: A=(1/3,1/9), B=(1/3,4/9), C=(2/3,4/9), D=(2/3,1/9)이다.",
+  "accessibilityDescription": "두 포물선 사이에 축과 평행한 정사각형 ABCD가 놓여 있다. 네 점의 좌표는 그림 아래 설명에 제시되어 있다.",
+  "newVisualInformation": [
+    "두 포물선과 정사각형 ABCD의 네 꼭짓점 배치를 함께 보여 준다."
+  ],
+  "sourceQuote": "점 $\\mathrm{D}$의 좌표는?",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "A,C가 첫 포물선 위",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "g",
+      "condition": "B가 둘째 포물선 위",
+      "mappedTo": "graphPlan.referenceCurves[0].coefficients"
+    },
+    {
+      "id": "coordinates",
+      "condition": "풀이로 구한 D 좌표",
+      "mappedTo": "graphPlan.overlays.points[3]"
+    },
+    {
+      "id": "square",
+      "condition": "축과 평행한 네 변",
+      "mappedTo": "graphPlan.overlays.segments[3]"
+    }
+  ]
 }

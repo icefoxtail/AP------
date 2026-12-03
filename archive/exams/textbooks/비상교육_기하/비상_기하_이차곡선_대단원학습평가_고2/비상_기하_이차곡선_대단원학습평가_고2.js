@@ -203,7 +203,13 @@ window.questionBank = [
       "standardUnit": "이차곡선",
       "majorUnit": "이차곡선"
     },
-    "majorUnit": "이차곡선"
+    "majorUnit": "이차곡선",
+    "solutionImage": "assets/images/비상_기하_이차곡선_대단원학습평가_고2/q5-solution.svg",
+    "solutionImageAlt": "좌표축 위 A(3,0), B(0,4)를 잇는 선분의 길이는 5이다. 선분 AB의 내분점 P는 AP:PB=3:2를 만족한다.",
+    "solutionImageCaption": "대표 배치 A(3,0), B(0,4)에서 AB=5, AP:PB=3:2",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_기하_이차곡선_대단원학습평가_고2/q05-solution.plan.json"
   },
   {
     "id": 6,
