@@ -29,6 +29,7 @@ test('학교·학년도·학년·학기·기말로 찾고, 학년 집계의 재�
     const cancelled = assignmentRow('cancel', 'D', { cancelled_at: '2026-12-03' });
     const [group] = model.examGroups([a, b, b2, old, cancelled]);
     assert.equal(group.title, '2026년 왕운중 중1 2학기 기말');
+    assert.deepEqual([group.grade, group.school, group.year], ['중1', '왕운중', 2026]);
     assert.equal(group.previousFile, file.replace('/26_', '/25_'));
     assert.equal(group.assignments.length, 4);
     const selected = group.assignments.find(row => row.id === 'a');

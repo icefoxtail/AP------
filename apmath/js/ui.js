@@ -1445,7 +1445,7 @@ function buildDrawerMenu(roleKey) {
             ${drawerItem('timetable', '시간표', "closeAppDrawer(); if(typeof openLiveTimetable==='function') { drawerMark('timetable', 'page'); openLiveTimetable(); } else if(typeof renderTimetable==='function') { drawerMark('timetable', 'page'); renderTimetable(); } else toast('시간표 기능을 불러오지 못했습니다.', 'warn');", '', 'timetable')}
             ${drawerItem('discharged', '퇴원생', "closeAppDrawer(); if(typeof openDischargedStudents==='function') { drawerMark('discharged'); openDischargedStudents(); } else toast('퇴원생 기능을 불러오지 못했습니다.', 'warn');", '', 'discharged')}
             ${drawerItem('exam', '진단평가', "closeAppDrawer(); if(typeof openAdminDiagnosticPanel==='function') { drawerMark('diagnostic'); openAdminDiagnosticPanel(); } else toast('진단평가 기능을 불러오지 못했습니다.', 'warn');", '', 'diagnostic')}
-            ${drawerItem('report', '리포트 센터', "closeAppDrawer(); if(typeof openReportCenterHome==='function') { drawerMark('report'); openReportCenterHome(); } else toast('리포트 센터를 불러오지 못했습니다.', 'warn');", '', 'report')}
+            ${drawerItem('report', '출제 결과 상담', "closeAppDrawer(); if(window.ArchiveCounselCenter) { drawerMark('report'); ArchiveCounselCenter.open(); } else toast('출제 결과 상담을 불러오지 못했습니다.', 'warn');", '', 'report')}
 
             ${drawerSection('수업 자료')}
             ${drawerItem('archive', '아카이브', "closeAppDrawer(); if(typeof openDashboardArchiveWindow==='function') openDashboardArchiveWindow(event); else toast('아카이브를 불러오지 못했습니다.', 'warn');")}
@@ -1478,7 +1478,7 @@ function buildDrawerMenu(roleKey) {
         ${drawerItem('schedule', '일정관리', "closeAppDrawer(); if(typeof openExamScheduleModal==='function') { drawerMark('schedule'); openExamScheduleModal(); } else toast('일정관리 기능을 불러오지 못했습니다.', 'warn');", '', 'schedule')}
 
         ${drawerSection('평가·리포트')}
-        ${drawerItem('report', '리포트 센터', "closeAppDrawer(); if(typeof openReportCenterHome==='function') { drawerMark('report'); openReportCenterHome(); } else toast('리포트 센터를 불러오지 못했습니다.', 'warn');", '', 'report')}
+        ${drawerItem('report', '출제 결과 상담', "closeAppDrawer(); if(window.ArchiveCounselCenter) { drawerMark('report'); ArchiveCounselCenter.open(); } else toast('출제 결과 상담을 불러오지 못했습니다.', 'warn');", '', 'report')}
         ${drawerItem('school', '학교성적', "closeAppDrawer(); if(typeof openSchoolExamLedger==='function') { drawerMark('school', 'page'); openSchoolExamLedger(); } else if(typeof openCumulativeOpsModal==='function') { drawerMark('school'); openCumulativeOpsModal('school'); } else toast('학교성적 기능을 불러오지 못했습니다.', 'warn');", '', 'school')}
 
         ${drawerSection('자료')}

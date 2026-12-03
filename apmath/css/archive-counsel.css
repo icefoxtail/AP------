@@ -5,11 +5,9 @@
 .ac-center button,.ac-center input,.ac-center select,.ac-center textarea{font:inherit}
 .ac-center button,.ac-center select{cursor:pointer}
 .ac-center :is(button,input,select,textarea,a):focus-visible{outline:3px solid #739af4;outline-offset:2px}
-.ac-hero,.ac-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.ac-hero{padding:16px 20px;border-radius:14px;background:var(--ac-blue-soft);border:1px solid var(--ac-line)}
-.ac-hero h2{font-size:24px;letter-spacing:-.055em;font-weight:800}
-.ac-hero p,.ac-muted{color:var(--ac-muted);font-size:13px}
-.ac-selects,.ac-grade-classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.ac-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ac-muted{color:var(--ac-muted);font-size:13px}
+.ac-grade-classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .ac-center label{display:grid;gap:4px;font-weight:700;color:var(--ac-ink);min-width:0}
 .ac-center :is(input,select,textarea){background:#fff;color:var(--ac-ink);border:1px solid #8ca3c6;border-radius:8px;min-height:44px;padding:7px 9px;width:100%;min-width:0}
 .ac-center select:disabled{cursor:default;background:#f4f7fc;opacity:1}
@@ -114,7 +112,6 @@
 @media(max-width:700px){.ac-student-view{grid-template-columns:1fr}
 .ac-students{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));max-height:210px;overflow:auto}
 .ac-students h3,.ac-students details{grid-column:1/-1}
-.ac-selects{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
 .ac-paper{padding:13px 9px}
 .ac-paper-head h2{font-size:23px}
 .ac-paper-head p{font-size:11px}
@@ -138,4 +135,229 @@
     #ac-print-root .ac-paper .ac-analysis-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
     #ac-print-root .ac-chip-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
     #ac-print-root .ac-paper .ac-preserve{white-space:normal}
+}
+
+
+/* Finder components from archive2.css, archive2-navigation.css and archive2-tokens.css. */
+.ac-center:not(#ac-print-root) {
+  --surface: #ffffff;
+  --ink: #17171c;
+  --ink-2: #5a5a63;
+  --line: #e6dad5;
+  --control-line: #8a8a93;
+  --chip: #f6f1ef;
+  --selected: #f1eeff;
+  --brand-ink: #a82a10;
+  --grade-m1: #2f7d32;
+  --grade-m2: #0b7a8f;
+  --grade-m3: #2a6fdb;
+  --grade-h1: #6b4fd8;
+  --grade-h2: #a8268f;
+  --grade-h3: #1f2937;
+  --radius-field: 10px;
+  --radius-card: 12px;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-display: "Black Han Sans", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-family: var(--font-body);
+  --ac-ink: var(--ink);
+  --ac-muted: var(--ink-2);
+  --ac-line: var(--line);
+  --ac-desk: var(--chip);
+  color-scheme: light;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.ac-center .find-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ac-center .find-search-row {
+  display: flex;
+  gap: 10px;
+}
+.ac-center .find-search-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 0 22px;
+  border: 2px solid var(--ink);
+  border-radius: 26px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 17px;
+}
+.ac-center .find-grade {
+  min-width: 60px;
+  padding: 0 14px;
+  border: 2px solid var(--grade);
+  border-radius: var(--radius-field);
+  background: var(--surface);
+  color: var(--ink);
+}
+.ac-center .find-grade:hover {
+  background: var(--chip);
+}
+.ac-center .find-grade[aria-pressed="true"],
+.ac-center .find-grade[aria-pressed="true"]:hover {
+  border-color: var(--grade);
+  background: var(--grade);
+  color: #fff;
+}
+.ac-center .finder-field {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+.ac-center .finder-field > span:first-child {
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+.ac-center .finder-field select,
+.ac-center .finder-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-field);
+  background: var(--surface);
+  padding: 7px 10px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.ac-center .find-resultbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.ac-center .find-resultbar h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.ac-center .exam-row-spine {
+  grid-area: spine;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+  border-radius: 11px 0 0 11px;
+  background: var(--grade);
+  color: #fff;
+}
+.ac-center .exam-row-year {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1;
+}
+.ac-center .exam-row-grade {
+  font-size: 13px;
+  font-weight: 700;
+}
+.ac-center .exam-row-main {
+  grid-area: main;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 12px;
+}
+.ac-center .exam-row-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  text-align: left;
+}
+.ac-center .exam-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  margin-top: -6px;
+  padding-bottom: 4px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.ac-center .find-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ac-center .find-more > summary::-webkit-details-marker {
+  display: none;
+}
+.ac-center .find-more > summary::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.ac-center .find-more[open] > summary::after {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+
+/* Counseling uses the archive exam row with one action and a scoped result picker. */
+.ac-center .find-grades { display: flex; flex-wrap: wrap; gap: 8px; }
+.ac-center .find-grade { --grade: var(--ink); min-height: 44px; font-weight: 700; }
+.ac-center .find-more-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+.ac-center .exam-rows { display: grid; gap: 8px; max-height: min(46vh, 360px); overflow: auto; padding: 4px; margin: -4px; }
+.ac-center .exam-row {
+  --grade: var(--ink-2);
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  grid-template-areas: "spine main state";
+  align-items: stretch;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  text-align: left;
+}
+.ac-center :is(.find-grade, .exam-row)[data-grade="중1"] { --grade: var(--grade-m1); }
+.ac-center :is(.find-grade, .exam-row)[data-grade="중2"] { --grade: var(--grade-m2); }
+.ac-center :is(.find-grade, .exam-row)[data-grade="중3"] { --grade: var(--grade-m3); }
+.ac-center :is(.find-grade, .exam-row)[data-grade="고1"] { --grade: var(--grade-h1); }
+.ac-center :is(.find-grade, .exam-row)[data-grade="고2"] { --grade: var(--grade-h2); }
+.ac-center :is(.find-grade, .exam-row)[data-grade="고3"] { --grade: var(--grade-h3); }
+.ac-center .exam-row:hover { background: var(--chip); }
+.ac-center .exam-row.selected { background: var(--selected); border-color: var(--grade); }
+.ac-center .exam-row-state { grid-area: state; align-self: center; padding-inline: 12px; color: var(--brand-ink); font-weight: 700; }
+.ac-center .exam-row-title { min-height: 32px; }
+.ac-center .exam-row-meta { margin-top: 0; font-size: 12px; }
+.ac-center .ac-empty { background: var(--chip); }
+.ac-center .ac-legacy { justify-self: end; text-align: right; }
+.ac-center .ac-students button { background: var(--surface); border-color: var(--line); }
+.ac-center .ac-students button:hover { background: var(--chip); }
+.ac-center .ac-students button[aria-pressed="true"] { background: var(--selected); }
+@media (max-width: 480px) {
+  .ac-center .find-grades { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .ac-center .find-grade { min-width: 0; padding-inline: 0; }
+  .ac-center .exam-row { grid-template-columns: 52px minmax(0, 1fr) auto; }
+  .ac-center .exam-row-year { font-size: 18px; }
+  .ac-center .exam-row-state { padding-inline: 8px; font-size: 12px; }
+  .ac-center .exam-row-title { font-size: 14px; }
 }
