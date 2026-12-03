@@ -12,13 +12,16 @@ function fixture() {
   db.exec(`
     CREATE TABLE teacher_classes(teacher_id, class_id);
     CREATE TABLE class_students(class_id, student_id);
-    CREATE TABLE exam_sessions(id, class_id, assignment_id, student_id);
+    CREATE TABLE exam_sessions(id, class_id, assignment_id, student_id, archive_file, question_count, exam_date, created_at);
+    CREATE TABLE assessment_result_items(session_id, order_no, result_status, source_archive_file);
     CREATE TABLE class_exam_assignments(id, class_id, archive_file, question_count, cancelled_at);
     CREATE TABLE class_exam_assignment_exclusions(assignment_id, student_id);
     CREATE TABLE class_exam_assignment_lifecycle_events(related_assignment_id, operation);
     INSERT INTO teacher_classes VALUES ('teacher','class');
     INSERT INTO class_students VALUES ('class','student');
-    INSERT INTO exam_sessions VALUES ('session','class','a','student'), ('session-b','class','b','student');
+    INSERT INTO exam_sessions VALUES
+      ('session','class','a','student','exams/original/exam.js',2,'2026-12-02','2026-12-02'),
+      ('session-b','class','b','student','exams/original/exam.js',2,'2026-12-03','2026-12-03');
     INSERT INTO class_exam_assignments VALUES ('a','class','exams/original/exam.js',2,NULL), ('b','class','exams/original/exam.js',2,NULL);
   `);
   const env = { DB: { prepare(sql) {
@@ -96,6 +99,57 @@ test('발행본은 당시 초안과 일치해야 하며 재시도·재열기와 
   db.exec("INSERT INTO class_exam_assignment_exclusions VALUES('a','student')");
   assert.deepEqual((await call('published/' + pub.id)).published, pub);
   assert.equal((await call('draft', 'POST', { expected_version: 2, memo: '열람용' })).status, 403);
+});
+
+test('학원 전체의 최신 명시 정오를 집계하며 4/30은 13으로 반올림한다', async () => {
+  const { call, db } = fixture();
+  db.exec(`
+    INSERT INTO class_exam_assignments VALUES
+      ('other','elsewhere','original/exam.js',2,NULL),
+      ('cancelled','elsewhere','exams/original/exam.js',2,'2026-12-03'),
+      ('foreign','elsewhere','exams/original/other.js',2,NULL);
+    INSERT INTO assessment_result_items VALUES
+      ('session',1,'wrong',NULL), ('session-b',1,'correct',NULL), ('session-b',2,'wrong',NULL);
+    INSERT INTO exam_sessions VALUES
+      ('cancelled-session','elsewhere','cancelled','extra1','original/exam.js',2,'2026-12-03',''),
+      ('excluded-session','elsewhere','other','extra2','original/exam.js',2,'2026-12-03',''),
+      ('foreign-session','elsewhere','foreign','extra3','original/other.js',2,'2026-12-03','');
+    INSERT INTO class_exam_assignment_exclusions VALUES ('other','extra2');
+    INSERT INTO assessment_result_items VALUES
+      ('cancelled-session',1,'correct',NULL), ('excluded-session',1,'correct',NULL),
+      ('foreign-session',1,'correct',NULL);
+  `);
+  const addExam = db.prepare("INSERT INTO exam_sessions VALUES (?,'elsewhere','other',?,'./exams/original/exam.js',2,'2026-12-03','')");
+  const addItem = db.prepare("INSERT INTO assessment_result_items VALUES (?,?,?,?)");
+  for (let index = 1; index < 30; index++) {
+    const id = 'other-' + index;
+    addExam.run(id, id);
+    addItem.run(id, 1, index <= 3 ? 'correct' : 'wrong', 'original/exam.js');
+    addItem.run(id, 2, 'unchecked', null);
+  }
+  const result = await call('academy-rates');
+  assert.deepEqual(result.rates, [{ ordinal: 1, correct_rate: 13 }, { ordinal: 2, correct_rate: 0 }]);
+  assert.equal((await call('academy-rates', 'GET', {}, { role: 'teacher', id: 'no-class' })).status, 403);
+});
+
+test('선택한 부록을 발행본에 보관하며 풀이 필드나 잘못된 난도는 거부한다', async () => {
+  const { call, snapshot } = fixture();
+  const base = snapshot('');
+  const appendix = [{ no: '1', difficulty: null, unit: '수와 연산', type: '', correctRate: 13 }];
+  const frozen = model.publicationSnapshot(base.group, base.entry, null, null, '', appendix);
+  appendix[0].difficulty = 4;
+  appendix[0].correctRate = 100;
+  await call('draft', 'POST', { expected_version: 0, memo: '' });
+  const publish = snapshot => call('publish', 'POST', { expected_version: 1, request_id: 'appendix-request', snapshot });
+  for (const row of [{ ...appendix[0], method: '풀이' }, { ...appendix[0], difficulty: 6 }, { ...appendix[0], correctRate: 101 }]) {
+    assert.equal((await publish({ ...frozen, appendix: [row] })).status, 400);
+  }
+  const created = await publish(frozen);
+  assert.equal(created.status, 200);
+  const read = await call('published/' + created.published.id);
+  assert.equal(read.published.snapshot.entry.parentCopyVersion, 1);
+  assert.equal(read.published.snapshot.entry.summary, frozen.entry.summary);
+  assert.deepEqual(read.published.snapshot.appendix, [{ no: '1', difficulty: null, unit: '수와 연산', type: '', correctRate: 13 }]);
 });
 
 test('발행 시 실제 응시와 문서의 배정·학생·원본, 자료 크기와 문항 정오를 검증한다', async () => {

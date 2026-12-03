@@ -58,11 +58,24 @@ function validProfile(row) {
     row.stages.reduce((sum, n) => sum + n, 0) === row.total && row.hard === row.stages[4] + row.stages[5]);
 }
 
+function validAppendix(rows) {
+  return Array.isArray(rows) && rows.length > 0 && rows.every(row =>
+    fields(row, ['no', 'difficulty', 'unit', 'type', 'correctRate']) &&
+    (!Object.hasOwn(row, 'correctRate') || row.correctRate === null || (number(row.correctRate) && row.correctRate <= 100)) &&
+    typeof row.no === 'string' && row.no.length > 0 &&
+    typeof row.unit === 'string' && typeof row.type === 'string' &&
+    (row.difficulty === null || (number(row.difficulty) && row.difficulty >= 1 && row.difficulty <= 5)));
+}
+
 function validSnapshot(s, source) {
-  if (!safeTree(s) || !fields(s, ['schema_version', 'group', 'entry', 'profiles', 'memo']) ||
+  if (!safeTree(s) || !fields(s, ['schema_version', 'group', 'entry', 'profiles', 'memo', 'appendix']) ||
+
       s.schema_version !== 1 || !memoText(s.memo) || !fields(s.group, ['file', 'title', 'year', 'kind', 'previousFile']) ||
       typeof s.group.title !== 'string' || s.group.file !== normalizedFile(source.archive_file) ||
-      !fields(s.entry, ['session', 'pack', 'questions', 'marks', 'report', 'types', 'summary', 'next'])) return false;
+      !fields(s.entry, ['session', 'pack', 'questions', 'marks', 'report', 'types', 'summary', 'next', 'parentCopyVersion']) ||
+      (Object.hasOwn(s.entry, 'parentCopyVersion') && s.entry.parentCopyVersion !== 1)) return false;
+  if (Object.hasOwn(s, 'appendix') &&
+      (!/^(original|similar|types|textbooks)\//.test(s.group.file) || !validAppendix(s.appendix))) return false;
   const { session, pack, questions, marks, report, types, summary, next } = s.entry;
   if (!fields(session, ['id', 'studentId', 'name', 'date', 'archived']) ||
       session.id !== source.session_id || session.studentId !== source.student_id || typeof session.name !== 'string' ||
@@ -91,12 +104,41 @@ const draftOf = row => row && { memo: row.final_message, version: JSON.parse(row
 const publishedOf = row => ({ id: row.id, created_at: row.created_at, snapshot: JSON.parse(row.payload_json).snapshot });
 const success = data => jsonResponse({ success: true, ...data });
 
+async function readAcademyRates(db, source) {
+  const file = normalizedFile(source.archive_file);
+  if (!/^(original|similar|types|textbooks)\//.test(file) || !number(source.question_count) || !source.question_count) return [];
+  const paths = [file, 'exams/' + file, 'archive/exams/' + file, './exams/' + file, './archive/exams/' + file, './' + file];
+  const marks = paths.map(() => '?').join(',');
+  // Keep the latest explicit mark per student and problem. Return the rates only.
+  const result = await db.prepare(`
+    WITH ranked AS (
+      SELECT i.order_no, i.result_status,
+        ROW_NUMBER() OVER (
+          PARTITION BY s.student_id, i.order_no ORDER BY s.exam_date DESC, s.created_at DESC, s.id DESC
+        ) AS rank
+      FROM exam_sessions s
+      JOIN class_exam_assignments a ON a.id=s.assignment_id AND a.class_id=s.class_id
+      JOIN assessment_result_items i ON i.session_id=s.id
+      WHERE s.archive_file IN (${marks}) AND a.archive_file IN (${marks})
+        AND a.question_count=? AND COALESCE(NULLIF(s.question_count,0),a.question_count)=a.question_count
+        AND a.cancelled_at IS NULL AND i.order_no BETWEEN 1 AND a.question_count
+        AND (i.source_archive_file IS NULL OR i.source_archive_file='' OR i.source_archive_file IN (${marks}))
+        AND i.result_status IN ('correct','wrong')
+        AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_exclusions x WHERE x.assignment_id=a.id AND x.student_id=s.student_id)
+        AND NOT EXISTS (SELECT 1 FROM class_exam_assignment_lifecycle_events e WHERE e.related_assignment_id=a.id AND e.operation='REPLACEMENT_ASSIGNMENT')
+    )
+    SELECT order_no AS ordinal, ROUND(100.0 * SUM(result_status='correct') / COUNT(*)) AS correct_rate
+    FROM ranked WHERE rank=1 GROUP BY order_no ORDER BY order_no
+  `).bind(...paths, ...paths, source.question_count, ...paths).all();
+  return result.results || [];
+}
+
 export async function handleCounselReports(request, env, teacher, path, url) {
   if (!teacher) return error(401, 'unauthorized', '로그인이 필요합니다.');
   if (!isStaffUser(teacher)) return error(403, 'forbidden', '교사 권한이 필요합니다.');
   const action = path[2];
   const get = request.method === 'GET';
-  if (!(get && ((!action && !path[3]) || (action === 'published' && path[3] && !path[4]))) &&
+  if (!(get && (((!action || action === 'academy-rates') && !path[3]) || (action === 'published' && path[3] && !path[4]))) &&
       !(request.method === 'POST' && ['draft', 'publish'].includes(action) && !path[3])) {
     return error(405, 'method', '지원하지 않는 요청입니다.');
   }
@@ -115,6 +157,7 @@ export async function handleCounselReports(request, env, teacher, path, url) {
   `).bind(body.session_id, body.assignment_id, body.student_id).first();
   if (!source) return error(404, 'not_found', '응시를 찾을 수 없습니다.');
   if (!await canAccessClass(teacher, source.class_id, env)) return error(403, 'forbidden', '이 반의 상담 기록을 열 수 없습니다.');
+  if (get && action === 'academy-rates') return success({ rates: await readAcademyRates(db, source) });
   const identity = [source.session_id, source.assignment_id, source.student_id, source.class_id];
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(identity)));
   const prefix = 'counsel_' + Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('') + '_';
