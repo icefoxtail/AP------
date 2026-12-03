@@ -19,6 +19,7 @@ import * as ell from './ellipse-figure-v1.mjs';
 import * as cfv from './container-fill-v1.mjs';
 import * as lpf from './lattice-path-v1.mjs';
 import * as dflow from './decision-flow-v1.mjs';
+import * as state from './state-transition-v1.mjs';
 import {runRoomLadder,degradeCollector,bestEffortRecord,marginNeeded} from './label-room.mjs';
 
 // ---- measure/compose policies ----------------------------------------------------------------------------------------------
@@ -173,6 +174,7 @@ export const STANDALONE_KINDS = [
   {name: 'container', capability: cfv.FIGURE_CAPABILITY, stage: 'container-fill', check: cfv.checkContainerFillPlan, compose: cfv.composeContainerFillFigure, settle: sameSizePolicy(cfv.containerFillSize)},
   {name: 'lattice', capability: lpf.FIGURE_CAPABILITY, stage: 'lattice-path', check: lpf.checkLatticePathPlan, compose: lpf.composeLatticePathFigure, settle: onceSizePolicy(lpf.latticePathSize)},
   {name: 'decision-flow', capability: dflow.FIGURE_CAPABILITY, stage: 'decision-flow', check: dflow.checkDecisionFlowPlan, compose: dflow.composeDecisionFlowFigure, settle: onceSizePolicy(dflow.decisionFlowSize)},
+  {name: 'state-transition', capability: state.FIGURE_CAPABILITY, stage: 'state-transition', check: state.checkStateTransitionPlan, compose: state.composeStateTransitionFigure, settle: onceSizePolicy(state.stateTransitionSize)},
   {name: 'ellipse', capability: ell.FIGURE_CAPABILITY, stage: 'ellipse', check: ell.solveEllipseFigure, compose: ell.composeEllipseFigure, settle: ellipsePolicy, room: ellipseRoom}
 ];
 
@@ -193,7 +195,7 @@ export async function runStandaloneKind(kind, ctx) {
     if (measured.status !== 'MEASURED') throw {stage, detail: {status: measured.status, detail: measured.detail}};
     return measured;
   };
-  const compose = (measured, extra) => kind.compose({plan: authored, model, identity, typographyPolicy: measured.policy, ...extra});
+  const compose = (measured, extra) => kind.compose({plan: authored, model, identity, typographyPolicy: measured.policy, ...(kind.name === 'state-transition' ? {item: meta} : {}), ...extra});
   const settleCtx = {authored, model, identity, st, measure, measureRaw, compose, row, clip};
   let {measured, composed} = await kind.settle(settleCtx);
   if (composed.status !== 'COMPOSED' && kind.room?.codes.includes(composed.status)) {

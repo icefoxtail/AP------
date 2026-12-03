@@ -133,6 +133,24 @@ async function lintPlan(plan, ctx) {
     if (cap === M.scf.FIGURE_CAPABILITY) { stage = 'stat-chart'; M.scf.checkStatChartPlan(authored); return deepStandalone(M, authored, identity, 'scf', ctx); }
     if (cap === M.cfv.FIGURE_CAPABILITY) { stage = 'container-fill'; M.cfv.checkContainerFillPlan(authored); return { status: 'OK' }; }
     if (cap === M.lpf.FIGURE_CAPABILITY) { stage = 'lattice-path'; M.lpf.checkLatticePathPlan(authored); return deepStandalone(M, authored, identity, 'lpf', ctx); }
+    if (cap === 'state-transition-figure-v1') {
+      stage = 'state-transition';
+      const {figureRole, keepProblemColor, ...visual}=authored;
+      if (figureRole !== undefined && !['problem','solution'].includes(figureRole)) throw new Refusal('INVALID_FIGURE_ROLE',stage);
+      if (keepProblemColor !== undefined && typeof keepProblemColor !== 'boolean') throw new Refusal('INVALID_KEEP_PROBLEM_COLOR',stage);
+      const mod=await E.imp('state-transition-v1.mjs'), model=mod.checkStateTransitionPlan(visual);
+      if (ctx.deep) {
+        stage='compose';
+        const lay=await E.imp('state-transition-layout.mjs'), draw=await E.imp('state-transition-svg.mjs'), worker=await E.imp('worker.mjs');
+        const desc=visual.accessibilityDescription??'조건에 따른 수의 이동과 순환을 나타낸 그림이다.';
+        const layout=lay.layoutRecurrence(model.model,model.positions,model.sides);
+        const svg=draw.candidateSvg(model.model,layout,M.typo.typesetter(),identity,20,desc);
+        const reply=await worker.pythonWorker({svg,source:model.source,positions:model.positions,sides:model.sides,description:desc},{script:path.join(E.prod,'state-transition-observer-worker.py')});
+        if(reply.status!=='OK'||reply.result?.status!=='PASS')throw new Refusal('STATE_STATIC_AUDIT_FAIL',stage,{errors:reply.result?.errors??[]});
+      }
+      // Lint has no manifest item: it cannot establish that this is a solution slot.
+      return {status:'OK',note:'ROLE_NOT_VERIFIED'};
+    }
     if (cap === 'decision-flowchart-figure-v1') {
       stage = 'decision-flow';
       // Role/paint fields are consumed by render-plan before the standalone checker.

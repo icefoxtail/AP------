@@ -28,6 +28,7 @@ import * as sol from './solid-figure-v1.mjs';
 import * as scf from './stat-chart-v1.mjs';
 import * as sdg from './set-diagram-v1.mjs';
 import {standaloneKindFor,runStandaloneKind} from './standalone-kinds.mjs';
+import {checkStateSolutionRole} from './state-transition-role.mjs';
 import {runRoomLadder,CONSTRUCTION_ROOM_CODES,CONSTRUCTION_ROOM_STEPS,constructionLeaderPlan,constructionMarginPlan,constructionCanvasPlan,constructionDimensionPlan,CONSTRUCTION_DIMENSION_OFFSETS} from './label-room.mjs';
 import {observeDisplayedPointNames,planNameExpectations} from './point-name-observer.mjs';
 import {createAttemptLog,planDigest,stopwatch,errorCode} from './attempt-log.mjs';
@@ -144,6 +145,8 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
     // roomPad is the frame padding only the label-room rescue below sets (phase2 ROOM_PADS) and the bound plan of a rescued figure keeps it. A plan that carries it (a rescued figure rendered again, or an author's) is not refused: the first try starts without it
     // (so its frame is the written one) and the ladder puts it back when the figure fails again, so the same figure comes out. The result row says it was ignored.
     if(authored.roomPad!==undefined){const {roomPad:_ignored,...rest}=authored;authored=rest;(row.ignoredAuthoredFields??=[]).push('roomPad');}
+    // This answer-bearing opt-in requires an explicit solution item before role fields are consumed.
+    if(authored.capability==='state-transition-figure-v1'){stage='solution-role';checkStateSolutionRole({item:meta,plan:authored,name,planPath:planInput});}
     // figureRole / keepProblemColor (problem-mono.mjs) belong to the paint pass, not to the figure: taken off before the engine reads the plan.
     // A problem figure is drawn in black (strokes, text) and greys, its lines told apart by dash and width; the pass runs on the composed SVG just before the capture.
     let mono=false;{const split=splitRoleFields(authored);authored=split.plan;mono=wantsMono({plan:authored,role:split.role,item:meta,name,planPath:planInput});}
