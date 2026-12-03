@@ -27,6 +27,7 @@ const ACCESSIBLE_NAMES={
   TREE:['확률 나무그림','가지마다 확률을 적어 사건이 일어나는 경우를 나타낸 나무그림이다.'],
   SLOTS:['자리별 경우의 수 칸','자리마다 고를 수 있는 경우의 수를 칸에 적어 곱의 법칙(또는 합의 법칙)을 보여 주는 그림이다.'],
   DOT_PLOT:['점도표','자료의 값마다 점을 쌓아 분포를 나타낸 그림이다.'],
+  SPARSE_OUTLINE_BARS:['막대 분포 비교','다섯 분포의 상대적 막대 높이를 빈 막대로 비교하는 그림이다.'],
   NORMAL_CURVE:['정규분포 곡선','정규분포를 나타내는 곡선과 확률에 해당하는 영역을 보여 주는 그래프이다.']
 };
 const accessibleNames=(kind,custom)=>{const [title,desc]=ACCESSIBLE_NAMES[kind];return `<title id="visual-title">${title}</title><desc id="visual-desc">${custom===undefined?desc:esc(custom)}</desc>`;};   // custom: the plan's own accessibilityDescription
@@ -97,8 +98,25 @@ export function solveStatChart(chart,opts={}){
     case 'SLOTS':return solveSlots(chart);
     case 'DOT_PLOT':return solveDot(chart,opts);
     case 'NORMAL_CURVE':return solveNormal(chart);
+    case 'SPARSE_OUTLINE_BARS':return solveSparseOutlineBars(chart);
     default:return bad('STAT_KIND_UNSUPPORTED');
   }
+}
+// Five option panels, each exactly three separate bars. Values are authored relative heights, not inferred data or calculated answers.
+function solveSparseOutlineBars(c){
+  onlyKeys(c,['kind','panels'],'STAT_CHART_PLAN_INVALID');
+  if(!Array.isArray(c.panels)||c.panels.length!==5)bad('STAT_SPARSE_PANEL_COUNT');
+  const panels=c.panels.map(p=>{
+    onlyKeys(p,['heights'],'STAT_SPARSE_PANEL_INVALID');
+    if(!Array.isArray(p.heights)||p.heights.length!==3)bad('STAT_SPARSE_PANEL_INVALID');
+    const values=p.heights.map(h=>parseQ(h,'STAT_SPARSE_HEIGHT_INVALID'));
+    if(values.some(v=>qcmp(v,ZERO)<=0||qcmp(v,Q(1000n))>0))bad('STAT_SPARSE_HEIGHT_INVALID');
+    return values;
+  });
+  const max=panels.flat().reduce((a,b)=>qcmp(a,b)>=0?a:b);
+  // Refuse a bar that would be too small to remain visible after the publication reduction.
+  if(panels.flat().some(v=>qcmp(qmul(v,Q(10n)),max)<0))bad('STAT_SPARSE_HEIGHT_TOO_SMALL');
+  return {schemaVersion:MODEL_VERSION,kind:'SPARSE_OUTLINE_BARS',panels:panels.map(v=>({heights:v.map(qstr)})),max:qstr(max)};
 }
 // Histogram / frequency polygon. Beyond the plain data it takes the marks a solution figure needs, each one checked here against the data and re-derived by the observer:
 //  - a class frequency may be null (the problem tore or erased it: the bar and polygon vertex are simply not drawn there); `total` then fixes what the hidden classes add up to;
@@ -1075,6 +1093,7 @@ const W=548,SAFE=12,MAPL=76,MAPR=422,ARROW_TIP=434,TITLE_X=442,AXIS_TOP=54,TICK=
 const DOT_GEO={digit:14.5,mapl:DOT_MAPL,mapr:DOT_MAPR,tip:ARROW_TIP},DOT_GEO_PANEL={digit:14.5*PANEL_FONT_PX/20,mapl:DOT_MAPL,mapr:PANEL_W-SAFE-24,tip:PANEL_W-SAFE-2};
 const STYLE={
   axis:'stroke="#111" stroke-width="1.2" fill="none"',tick:'stroke="#111" stroke-width="1.2" fill="none"',grid:'stroke="#b4b4b4" stroke-width="0.8" fill="none" stroke-dasharray="3 3"',
+  sparseBar:'fill="none" stroke="#111" stroke-width="2"',
   arrow:'fill="#111" stroke="none"',bar:'fill="#ececec" stroke="#111" stroke-width="1.2"',barHi:'fill="#b5b5b5" stroke="#111" stroke-width="1.2"',
   poly0:'stroke="#111" stroke-width="2" fill="none"',poly1:'stroke="#111" stroke-width="2" fill="none" stroke-dasharray="7 4"',dot:'fill="#111" stroke="none"',
   brk:'stroke="#111" stroke-width="1.2" fill="none"',frame:'fill="none" stroke="#111" stroke-width="1.2"',rule:'stroke="#111" stroke-width="1.2" fill="none"',
@@ -1674,7 +1693,23 @@ function normalSpec(m,ctx){
   const H=Math.ceil((m.zAxis?zy:BASE+TICK+4+(stagger?lowerStep:0))+(m.zAxis?zRowH:xRowH)+SAFE+(ctx?.roomPad??0));
   return {size:{width:W,height:H},prims,labels,normal:{base:BASE,curves:m.curves.map(c=>({id:c.id,peak:[px(meanOf(c)),yOf(c,meanOf(c))],right:[px(meanOf(c)+1.2*sdOf(c)),yOf(c,meanOf(c)+1.2*sdOf(c))],left:[px(meanOf(c)-1.2*sdOf(c)),yOf(c,meanOf(c)-1.2*sdOf(c))]})),regions}};
 }
-const SPEC_BY_KIND={HISTOGRAM:freqSpec,FREQUENCY_POLYGON:freqSpec,STEM_LEAF:stemSpec,BOX_PLOT:boxSpec,SCATTER:scatterSpec,DICE_TABLE:diceSpec,TREE:treeSpec,SLOTS:slotsSpec,DOT_PLOT:dotSpec,NORMAL_CURVE:normalSpec};
+// Three cells across, then two: 720 by 500 units. A cell always carries its own axes and circled option number.
+function sparseOutlineBarsSpec(m){
+  const prims=[],labels=[],mx=N(m.max),cellW=240,cellH=250;
+  for(let i=0;i<5;i++){
+    const ox=(i%3)*cellW,oy=Math.floor(i/3)*cellH,base=oy+180,x0=ox+65;
+    prims.push(L(`sparse-x-${i}`,'sparse-axis','axis',x0,base,ox+214,base,{panel:i,axis:'x'}));
+    prims.push(L(`sparse-y-${i}`,'sparse-axis','axis',x0,base,x0,oy+48,{panel:i,axis:'y'}));
+    prims.push({t:'polygon',id:`sparse-x-head-${i}`,role:'sparse-arrow',cls:'arrow',points:[[ox+222,base],[ox+213,base-4],[ox+213,base+4]],data:{panel:i,axis:'x'},layer:30});
+    prims.push({t:'polygon',id:`sparse-y-head-${i}`,role:'sparse-arrow',cls:'arrow',points:[[x0,oy+40],[x0-4,oy+49],[x0+4,oy+49]],data:{panel:i,axis:'y'},layer:30});
+    prims.push({t:'circle',id:`sparse-option-ring-${i}`,role:'sparse-ring',cls:'markRing',cx:ox+36,cy:oy+40,r:24,data:{panel:i},layer:30});
+    labels.push(math(`sparse-option-${i}`,'sparse-option',`sparse-option-ring-${i}`,String(i+1),String(i+1),'center','middle',ox+36,oy+40,{panel:i}));
+    labels.push(math(`sparse-origin-${i}`,'sparse-origin',`sparse-y-${i}`,'0','0','end','top',x0-5,base+4,{panel:i}));
+    for(let j=0;j<3;j++){const h=110*N(m.panels[i].heights[j])/mx;prims.push(rect(`sparse-bar-${i}-${j}`,'sparse-bar','sparseBar',ox+87+j*40,base-h,25,h,{panel:i,bar:j}));}
+  }
+  return {size:{width:720,height:500},prims,labels};
+}
+const SPEC_BY_KIND={SPARSE_OUTLINE_BARS:sparseOutlineBarsSpec,HISTOGRAM:freqSpec,FREQUENCY_POLYGON:freqSpec,STEM_LEAF:stemSpec,BOX_PLOT:boxSpec,SCATTER:scatterSpec,DICE_TABLE:diceSpec,TREE:treeSpec,SLOTS:slotsSpec,DOT_PLOT:dotSpec,NORMAL_CURVE:normalSpec};
 // label-room MARGIN for a chart whose labels end a few px past the bottom or right edge: ctx.roomGrow {right, bottom} (px) makes the frame that much larger, nothing in it moves. Absent for a figure that fits.
 const grown=(size,ctx)=>ctx?.roomGrow?{width:size.width+(ctx.roomGrow.right??0),height:size.height+(ctx.roomGrow.bottom??0)}:size;
 export const statChartSize=(model,ctx)=>({...grown(SPEC_BY_KIND[model.kind](model,ctx).size,ctx)});
@@ -1873,11 +1908,12 @@ function resolveNormal(spec,placed){
   }
 }
 // --- composing ----------------------------------------------------------------------------------------------------------------------------
-const PLAIN_KEYS=['capability','chart','caption','sourceConditions','newVisualInformation','accessibilityDescription'];
+const PLAIN_KEYS=['capability','chart','caption','sourceConditions','newVisualInformation','accessibilityDescription','sourceQuote'];
 export function checkStatChartPlan(plan){
   onlyKeys(plan,PLAIN_KEYS,'STAT_CHART_PLAN_INVALID');
   if(plan.capability!==FIGURE_CAPABILITY)bad('STAT_CHART_PLAN_INVALID');
   readAccessibilityDescription(plan);
+  if(plan.sourceQuote!==undefined&&(typeof plan.sourceQuote!=='string'||!plan.sourceQuote.trim()||plan.sourceQuote.length>200))bad('STAT_SOURCE_QUOTE_INVALID');
   return solveStatChart(plan.chart);
 }
 const fmt=n=>String(r6(n));
