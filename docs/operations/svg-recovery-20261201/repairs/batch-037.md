@@ -181,3 +181,12 @@
 - `미래엔_대수_지수함수와로그함수_중단원마무리_고2-q1-solution`: plan `b6706fefbc`, SHA-256 `624e43a0e710680f4a59fa1331bb773b660b0241098f2786c32e2a048d1eb13a`; 5b9 shallow/full PASS, 점 지시선·눈금 재렌더 대기.
 - `비상_공통수학1_여러가지방정식과부등식_중단원학습점검_고1-q7-solution`: plan `a691967822`, SHA-256 `e7ec748bfb564a4f473b4e57ba935a401662a367ced8528ba85c2efdb472046a`; 5b9 shallow/full PASS, a=11 예시 가독성 재렌더 대기.
 - `비상_공통수학2_도형의이동_중단원학습점검_고1-q8-problem`: plan `a691967822`, SHA-256 `5deec8810f106d216b427239b2251020356ab56158e21ee1e1ac2d3f79c03616`; 5b9 shallow/full PASS, 좌표 PANEL과 답 누출 방지 실화면 확인 대기.
+
+## 미적분 교과서 재수리 (2026-12-03)
+
+모두 5b9 shallow/full lint PASS, 실제 화면 확인 대기.
+
+- `비상_미적분1_도함수의활용_중단원학습점검_고2-q03-solution`: plan `f10279ba00`, SHA `24d89585accb6d312d1078082a2db6b20d62264bb765e2c1b2402251664e52a8`; T 좌표 PANEL, 곡선 밖 절편 B는 지시선.
+- 같은 시험 `q05-solution`: plan `36804998ec`, SHA `a9b2f6c350aeca53c60481ef122840dcabbcf666b1e1383d963e1eb10b507c32`; 세 곡선 위 점 좌표 PANEL.
+- 같은 시험 `q09-solution`: plan `8b55aff343`, SHA `2d46e42c6135b4ad9aa5247ebc8b4c2828bc1ab46144994cb65ced6cdcbc0eb8`; 두 직선 식 소유 배치 수정.
+- `비상_미적분1_미분_대단원학습평가_고2-q12-solution`: plan `8b55aff343`, SHA `41fc187777fd7c371ef2c93392bc6a55d2e6a2566c622e00ca426d50aa0e4167`; 예시 직선 식 소유 배치 수정.
