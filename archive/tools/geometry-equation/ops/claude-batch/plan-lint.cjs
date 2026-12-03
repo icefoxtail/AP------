@@ -123,7 +123,17 @@ async function lintPlan(plan, ctx) {
     if (cap === M.scf.FIGURE_CAPABILITY) { stage = 'stat-chart'; M.scf.checkStatChartPlan(authored); return deepStandalone(M, authored, identity, 'scf', ctx); }
     if (cap === M.cfv.FIGURE_CAPABILITY) { stage = 'container-fill'; M.cfv.checkContainerFillPlan(authored); return { status: 'OK' }; }
     if (cap === M.lpf.FIGURE_CAPABILITY) { stage = 'lattice-path'; M.lpf.checkLatticePathPlan(authored); return deepStandalone(M, authored, identity, 'lpf', ctx); }
-    if (cap === M.clk.FIGURE_CAPABILITY) { stage = 'clock-figure'; M.clk.checkClockPlan(authored); fail('CLOCK_COMPOSITION_NOT_READY', stage); }
+    if (cap === M.clk.FIGURE_CAPABILITY) {
+      stage = 'clock-figure';
+      M.clk.checkClockPlan(authored);
+      if (ctx.deep) {
+        // A minimum-size static probe, not an Archive profile or a browser/render verdict.
+        stage = 'clock-static';
+        const candidate = await M.clk.buildClockStaticCandidate(authored, identity, 20);
+        if (candidate.status !== 'STATIC_VERIFIED') fail('CLOCK_STATIC_AUDIT_FAILED', stage);
+      }
+      return { status: 'OK', note: ctx.deep ? 'STATIC_VERIFIED; ARCHIVE_RENDER_NOT_RUN' : 'CLOCK_MODEL_ONLY; ARCHIVE_RENDER_NOT_RUN' };
+    }
     if (cap === M.ell.FIGURE_CAPABILITY) {
       stage = 'ellipse';
       const model = await M.ell.solveEllipseFigure(authored);
