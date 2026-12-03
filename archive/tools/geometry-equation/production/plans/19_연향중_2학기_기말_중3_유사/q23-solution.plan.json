@@ -259,20 +259,9 @@
           "D"
         ],
         "value": 68,
-        "factRole": "GIVEN",
-        "label": "x",
+        "factRole": "CONCLUSION",
+        "label": "x=68",
         "color": "ROSE"
-      },
-      {
-        "id": "sol_APB",
-        "refs": [
-          "A",
-          "P",
-          "B"
-        ],
-        "value": 68,
-        "label": "68",
-        "factRole": "CONCLUSION"
       }
     ],
     "arcs": [
@@ -300,11 +289,11 @@
     "expressionLabels": []
   },
   "coordinateCanvas": {
-    "width": 640,
-    "height": 480
+    "width": 720,
+    "height": 600
   },
-  "caption": "19_연향중_2학기_기말_중3_유사 23번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
-  "accessibilityDescription": "19_연향중_2학기_기말_중3_유사 23번 해설의 수학적 도출 관계를 나타내는 도형",
+  "caption": "해설 그림: AB가 지름인 반원에서 ∠COD=44°이고, 해설에서 ∠APB=68°를 얻는다.",
+  "accessibilityDescription": "AB를 지름으로 하는 반원과 두 할선의 교점을 나타낸다. 주어진 ∠COD=44°에서 해설로 계산한 ∠APB=68°를 표시한다.",
   "sourceConditions": [
     {
       "id": "q23_solution_displaySegments_0",
@@ -348,13 +337,13 @@
     },
     {
       "id": "q23_solution_planeMarks_angles_1",
-      "condition": "각 C–P–D의 x 표시",
+      "condition": "해설에서 계산한 각 C–P–D의 x 표시",
       "mappedTo": "planeMarks.angles[1]"
     },
     {
       "id": "q23_solution_planeMarks_angles_2",
       "condition": "각 A–P–B의 68 표시",
-      "mappedTo": "planeMarks.angles[2]"
+      "mappedTo": "planeMarks.angles[1]"
     },
     {
       "id": "q23_solution_planeMarks_arcs_0",
