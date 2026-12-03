@@ -66,3 +66,12 @@ test('colored problem figures are ineligible even when mono paint is disabled',a
   const panel=()=>({status:'COMPOSED',staticAudit:{status:'PASS'},renderedLayout:{status:'PASS'}});
   assert.equal(recoverableNormalCompositeCycle({history:[pair(686,760),pair(760,772),pair(772,760)],problem,normalPanels:true,composed:{status:'COMPOSED',renderedLayout:{status:'PASS'},panels:[panel(),panel()]}}),null);
 });
+
+test('unknown roles fail closed; only established solution roles or names qualify',async()=>{
+  const {isKnownSolutionFigure}=await import('../production/composite-cycle-padding.mjs');
+  assert.equal(isKnownSolutionFigure({}),false);
+  assert.equal(isKnownSolutionFigure({plan:{figureRole:'solution'}}),true);
+  assert.equal(isKnownSolutionFigure({name:'exam-q13-solution'}),true);
+  assert.equal(isKnownSolutionFigure({planPath:'q13-solution.plan.json'}),true);
+  assert.equal(isKnownSolutionFigure({plan:{figureRole:'problem',keepProblemColor:true},name:'exam-q13-solution'}),false);
+});

@@ -19,7 +19,7 @@ import {fileRef} from '../../pipeline-core/canonical.mjs';
 import {SOURCE_QUESTION_ID_PATTERN} from '../../pipeline-core/question-uid.mjs';
 import {ensureCoordinateFrame} from './coordinate-frame.mjs';
 import * as comp from './composite-candidate-svg-v1.mjs';
-import {recoverableNormalCompositeCycle,acceptsCompositeCyclePadding} from './composite-cycle-padding.mjs';
+import {recoverableNormalCompositeCycle,acceptsCompositeCyclePadding,isKnownSolutionFigure} from './composite-cycle-padding.mjs';
 import {expandDiscontinuousPair} from './discontinuous-pair-v1.mjs';
 import {expandPlaneVectors} from './plane-vectors.mjs';
 import {expandHiddenCurveLabels} from './hidden-curve-label.mjs';
@@ -37,7 +37,7 @@ import {duplicateRequiredPointId} from './duplicate-key-point.mjs';
 import {runExamBatch} from './exam-batch.mjs';
 import {resetCandidate,takeCandidate,restoreCandidate,enableScoredAcceptance,takeScoredAcceptance,withScoreState} from './score-candidate.mjs';
 import {scoreFigure} from '../ops/score/score.mjs';
-import {splitRoleFields,wantsMono,monoComposed,isProblemFigure} from './problem-mono.mjs';
+import {splitRoleFields,wantsMono,monoComposed} from './problem-mono.mjs';
 
 // The git worktree root: production/ -> geometry-equation/ -> tools/ -> archive/ -> root.
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../../').replace(/\\/g,'/')+'/';
@@ -147,7 +147,7 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
     if(authored.roomPad!==undefined){const {roomPad:_ignored,...rest}=authored;authored=rest;(row.ignoredAuthoredFields??=[]).push('roomPad');}
     // figureRole / keepProblemColor (problem-mono.mjs) belong to the paint pass, not to the figure: taken off before the engine reads the plan.
     // A problem figure is drawn in black (strokes, text) and greys, its lines told apart by dash and width; the pass runs on the composed SVG just before the capture.
-    let mono=false,problem=false;{const split=splitRoleFields(authored);authored=split.plan;problem=isProblemFigure({plan:{...authored,...split.role},item:meta,name,planPath:planInput});mono=wantsMono({plan:authored,role:split.role,item:meta,name,planPath:planInput});}
+    let mono=false,knownSolution=false;{const split=splitRoleFields(authored);authored=split.plan;knownSolution=isKnownSolutionFigure({plan:{...authored,...split.role},item:meta,name,planPath:planInput});mono=wantsMono({plan:authored,role:split.role,item:meta,name,planPath:planInput});}
     const toCapture=composed=>mono?monoComposed(composed):composed;
     where.authored=where.plan=authored;
     // A curve label {hidden:true,reason:"ANSWER",name} is the neutral-name label the plan stands for (hidden-curve-label.mjs); plans without it pass through untouched.
@@ -251,7 +251,7 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
       // Only the documented two-normal-panel height two-cycle gets a bounded
       // white canvas. The natural composition and every panel must already pass
       // the strict audits; score acceptance cannot authorize this recovery.
-      const cycle=recoverableNormalCompositeCycle({history:cycleHistory,problem,normalPanels:checked.length===2&&checked.every(panel=>comp.isStatNormalPanel(panel.plan)),composed});
+      const cycle=recoverableNormalCompositeCycle({history:cycleHistory,problem:!knownSolution,normalPanels:checked.length===2&&checked.every(panel=>comp.isStatNormalPanel(panel.plan)),composed});
       if(cycle){
         const natural=composed;
         stage='compose';

@@ -1,3 +1,12 @@
+import {isProblemFigure} from './problem-mono.mjs';
+// A missing role/name is not evidence that a figure belongs to a solution.
+export function isKnownSolutionFigure(context={}){
+  if(isProblemFigure(context))return false;
+  const role=context.plan?.figureRole??context.item?.figureRole;
+  if(role!==undefined)return role==='solution';
+  const solution=/(?:^|[-_./\\])solution(?:$|[-_./\\])/i;
+  return solution.test(String(context.name??context.item?.dir??context.item?.tag??''))||solution.test(String(context.planPath??'').split(/[\\/]/).at(-1));
+}
 // An opt-in recovery for a measured two-cycle. No extra measurement is used.
 // The producer may call this only after the original unpadded figure passed its
 // normal rendered-layout and panel audits; the capture gate remains unchanged.
