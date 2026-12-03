@@ -135,6 +135,21 @@
               ],
               "color": "GREEN"
             }
+          ],
+          "angles": [
+            {
+              "id": "aABD",
+              "refs": [
+                "A",
+                "B",
+                "D"
+              ],
+              "value": 50.1944289077348,
+              "arcs": 1,
+              "noLabel": true,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
           ]
         },
         "rightAngles": [
@@ -286,6 +301,21 @@
               ],
               "color": "GREEN"
             }
+          ],
+          "angles": [
+            {
+              "id": "aCAE",
+              "refs": [
+                "C",
+                "A",
+                "E"
+              ],
+              "value": 50.1944289077348,
+              "arcs": 1,
+              "noLabel": true,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
           ]
         },
         "rightAngles": [
@@ -336,9 +366,19 @@
         "panels[1].plan.planeMarks.dimensions[0]",
         "caption"
       ]
+    },
+    {
+      "id": "equalAcuteAngles",
+      "condition": "RHA 합동에 쓰는 예각 ∠ABD와 ∠CAE가 같다.",
+      "sourceQuote": "$\\angle ABD = \\angle CAE$",
+      "mappedTo": [
+        "panels[0].plan.planeMarks.angles[0]",
+        "panels[1].plan.planeMarks.angles[0]"
+      ]
     }
   ],
   "newVisualInformation": [
-    "직각삼각형 ABD와 CAE를 따로 배치해 대응변·직각·RHA 관계를 읽고 주어진 5cm와 6cm에서 DE=11cm를 확인한다."
+    "직각삼각형 ABD와 CAE를 따로 배치해 대응변·직각·RHA 관계를 읽고 주어진 5cm와 6cm에서 DE=11cm를 확인한다.",
+    "두 패널에서 RHA 대응 예각 ∠ABD와 ∠CAE를 같은 한 개 호로 표시한다."
   ]
 }

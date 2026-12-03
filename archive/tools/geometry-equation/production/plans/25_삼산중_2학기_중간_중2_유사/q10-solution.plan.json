@@ -227,8 +227,21 @@
         "from": "B",
         "to": "D",
         "label": "15",
-        "style": "CURVE",
-        "unit": "cm"
+        "style": "BAR",
+        "unit": "cm",
+        "side": "LEFT",
+        "extension": "NONE"
+      },
+      {
+        "id": "dAC",
+        "from": "A",
+        "to": "C",
+        "label": "16",
+        "unit": "cm",
+        "style": "BAR",
+        "side": "BELOW",
+        "extension": "NONE",
+        "factRole": "GIVEN"
       }
     ],
     "regions": [
@@ -264,6 +277,7 @@
       "sourceQuote": "$\\overline{AC} = 16\\text{ cm}$, $\\",
       "mappedTo": [
         "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]",
         "caption",
         "rightAngles[0]"
       ]
