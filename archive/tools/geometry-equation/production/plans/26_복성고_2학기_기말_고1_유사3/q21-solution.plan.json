@@ -1,0 +1,71 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2/3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "0",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4/3",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "영이 아닌 경우"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2/3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4/3",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "전체 범위"
+      }
+    ]
+  },
+  "caption": "음수와 양수의 범위에 a=0을 더하면 전체 범위가 된다.",
+  "accessibilityDescription": "음수와 양수의 두 구간은 0에서 열린다. a=0을 더한 아래 줄은 하나의 열린 구간이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a>0: [-a,3a] ⊆ (-2,4)",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "a<0: [3a,-a] ⊆ (-2,4)",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "끝점의 포함 여부와 구간의 겹침을 같은 눈금에서 비교한다."
+  ]
+}
