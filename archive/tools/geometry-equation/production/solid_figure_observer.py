@@ -10,6 +10,7 @@ import hashlib
 import math
 import re
 import xml.etree.ElementTree as ET
+from sphere_section_glyphs import verify_sphere_label
 
 NS = '{http://www.w3.org/2000/svg}'
 DEFAULT_YAW_DEG = 28
@@ -1028,6 +1029,8 @@ def audit_sphere_section_triangle(plan, ctx, solids, frames, scale):
         ident=g.get('id'); entry=expected_labels.get(ident); box=ctx['boxes'].get(ident)
         if entry is None or box is None: continue
         typ,value,target=entry; tex=g.get('data-tex') or ''
+        owner='sphere-section-'+ident.rsplit('-',1)[-1]
+        if g.get('data-owner')!=owner or g.get('data-label-role')!=('sphere-section-name' if typ=='name' else 'sphere-section-label') or not verify_sphere_label(g,value,plan.get('unit') if typ=='number' else None): errors.append('SPHERE_SECTION_TRIANGLE_GLYPH_MISMATCH:'+ident)
         if typ=='number':
             parsed=label_number(tex)
             if parsed is None or abs(parsed-value)>1e-6*max(1,abs(value)): errors.append('SPHERE_SECTION_TRIANGLE_LABEL_VALUE:'+ident)
