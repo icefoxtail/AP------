@@ -2,6 +2,7 @@
 // Do not publish until glyphs, independent final-byte observation, layout and
 // rendered verification are connected and pass their respective gates.
 import {clockModel} from './clock-model-v1.mjs';
+export {clockLabelSpec,typesetClockLabels} from './clock-labels-v1.mjs';
 export const FIGURE_CAPABILITY='analog-clock-figure-v1';
 const FIELDS=new Set(['capability','clock','caption','sourceConditions','newVisualInformation','sourceQuote','accessibilityDescription']);
 const SAFE_DESCRIPTION='시침과 분침, 원주 위의 점과 선분을 나타낸 그림.';
