@@ -155,3 +155,19 @@
 - 팔마중 중2 q24 solution의 `TARGET_HORIZONTAL_OVERFLOW`는 imageRect가 390px 내부이고 outsideScreenPx=0인 기존 영수증 외 해소 증거가 없어 HOLD를 유지한다.
 
 이에 따라 위 39행의 최신 분류는 **후보 24 + HOLD 4 + 기존 자산 유지 5 + 이전 main 반영 4 + EXEMPT 2 = 39**이다. 상태 갱신된 두 행은 모두 문제 역할이며 별도 해설 역할 수리 후보의 검수는 그대로 진행한다.
+
+## 정식 300bc 재수리 (2026-12-04)
+
+공식 300bc shallow/full 각 PASS. 실제 compose·독립 화면·문제 역할 누출 검수 전이며 이전 HOLD는 그때까지 유지한다.
+
+- `21_신흥중_2학기_중간_중3_수학-q6-problem` plan SHA-256 `4819f18b560205edf0ce0b51587ec04a35d701a5da3f58f51de7d9b292687d29`.
+- `21_신흥중_2학기_중간_중3_수학-q6-solution` plan SHA-256 `0bfa1b8032935099729921be50b44cedebf089e62ff64a20295a3b529a217f4b`.
+- `21_연향중_2학기_중간_중3_수학-q6-problem` plan SHA-256 `d997be5b9a42eb6fb0b7b9c28fa1cdf1cb554b71ec10335a7abe92790441aac1`.
+- `21_연향중_2학기_중간_중3_수학-q6-solution` plan SHA-256 `6c40fff77e834d58a5e1fa15699729dbb591f84cf7c02658fe69239a6db14029`.
+- `21_연향중_2학기_중간_중3_수학-q2-problem` plan SHA-256 `17cd2e3d25a8b764feb5ae5757b07ebd50fb6c34f272770e2997c61b85f35b42`.
+- `21_연향중_2학기_중간_중3_수학-q2-solution` plan SHA-256 `d18e128896d5999e7f12cf374346c413fc578fcd0134958d98f19a9554c545e4`.
+- `21_매산여고_1학기_중간_고1_유사-q13-solution` plan SHA-256 `dfd7f083fcd0962a5f54fa6429fb026d22ef11b72093a75f1948a2e5bebf8e29`.
+- `21_제일고_1학기_중간_고2_수학I_유사-q20-problem` plan SHA-256 `f6e514520bf5298d95faecdc7a965ac4f1acbca0a910e319b82254e4bef08aea`.
+- `21_제일고_1학기_중간_고2_수학I_유사-q20-solution` plan SHA-256 `fa4a578d5d42a486a8d1b8ab2b5b6b1dff1a5fe8fc6b47463d39ef92f5136e00`.
+
+- 제일고 q20 두 역할은 새 namedIntersections 계약으로 각 곡선쌍 A/B/C의 이름만 표시한다. 좌표·답은 문제 그림에 쓰지 않으며 실제 검수로 확인해야 한다.

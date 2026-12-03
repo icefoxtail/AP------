@@ -134,3 +134,11 @@
 - `21_매산중_2학기_중간_중3_유사-q23-problem`: 최신 plan SHA-256 `22ec6433ff48bcdc11818ca4c7bd6ce2ad9ca65a0d53939ba784f6add2c990d9`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
 - `21_매산중_2학기_중간_중3_유사-q23-solution`: 최신 plan SHA-256 `a0b815259e77dc548ad704187ec1ce17b57f47b93164377dae1d329fb3360e7f`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
 - `21_매산중_2학기_중간_중3_유사-q24-solution`: 최신 plan SHA-256 `91a5b60c2dec43215f32200ac73a96bcfc302034db2276a93913278d623f7a5f`, 원 오류·source pin은 fourth-60-v6 실패 영수증 참조.
+
+## 정식 300bc 재수리 (2026-12-04)
+
+공식 300bc shallow/full 각 PASS. 실제 compose·독립 화면·문제 역할 누출 검수 전이며 이전 HOLD는 그때까지 유지한다.
+
+- `20_팔마중_2학기_기말_중2_기출-q8-problem` plan SHA-256 `27f8434b9224499d125e72c404b703b40c94101325fe9e6a1002c22a3eb2f013`.
+
+- 팔마 q8 문제의 원 PNG에서 누락되었던 AD=9cm를 전체 경로 표시와 설명으로 복원, GG′ 계산값은 넣지 않음. 이전 콘텐츠 HOLD 유지, 실제 수용·소속과 문제 역할 검수 대기.

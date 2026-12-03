@@ -162,6 +162,26 @@
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Yc",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "35010377",
+              "denominator": "50000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
       }
     ]
   },
@@ -172,18 +192,12 @@
     "D",
     "T",
     "C",
-    "Y"
+    "Y",
+    "Yc"
   ],
   "displayLines": [],
   "displayCircles": [],
   "displaySegments": [
-    {
-      "id": "s0",
-      "refs": [
-        "O",
-        "A"
-      ]
-    },
     {
       "id": "s1",
       "refs": [
@@ -206,20 +220,6 @@
       ]
     },
     {
-      "id": "s4",
-      "refs": [
-        "O",
-        "D"
-      ]
-    },
-    {
-      "id": "s5",
-      "refs": [
-        "A",
-        "C"
-      ]
-    },
-    {
       "id": "s6",
       "refs": [
         "D",
@@ -231,6 +231,21 @@
       "refs": [
         "Y",
         "A"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sYC",
+      "refs": [
+        "Yc",
+        "C"
       ],
       "dashed": true
     }
@@ -255,7 +270,8 @@
   ],
   "hiddenPointNames": [
     "T",
-    "Y"
+    "Y",
+    "Yc"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {

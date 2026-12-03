@@ -178,13 +178,6 @@
   "displayCircles": [],
   "displaySegments": [
     {
-      "id": "s0",
-      "refs": [
-        "O",
-        "A"
-      ]
-    },
-    {
       "id": "s1",
       "refs": [
         "A",
@@ -206,20 +199,6 @@
       ]
     },
     {
-      "id": "s4",
-      "refs": [
-        "O",
-        "D"
-      ]
-    },
-    {
-      "id": "s5",
-      "refs": [
-        "A",
-        "C"
-      ]
-    },
-    {
       "id": "s6",
       "refs": [
         "D",
@@ -233,6 +212,13 @@
         "A"
       ],
       "dashed": true
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
     }
   ],
   "rightAngles": [
@@ -283,16 +269,38 @@
       }
     ],
     "dimensions": [],
-    "expressionLabels": [
+    "expressionLabels": [],
+    "callouts": [
       {
-        "id": "length2",
-        "ownerSegment": "s2",
-        "text": "≈0.8192"
-      },
-      {
-        "id": "length3",
-        "ownerSegment": "s3",
-        "text": "≈0.1808"
+        "id": "kOBD",
+        "kind": "SEGMENT",
+        "path": [
+          "O",
+          "B",
+          "D"
+        ],
+        "at": "RIGHT",
+        "scale": 2,
+        "dimensions": [
+          {
+            "id": "dOB",
+            "from": "O",
+            "to": "B",
+            "label": "≈0.8192",
+            "side": "ABOVE",
+            "style": "ARROW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "dBD",
+            "from": "B",
+            "to": "D",
+            "label": "≈0.1808",
+            "side": "BELOW",
+            "style": "ARROW",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },

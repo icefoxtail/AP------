@@ -162,6 +162,26 @@
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Yc",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "35010377",
+              "denominator": "50000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
       }
     ]
   },
@@ -172,18 +192,12 @@
     "D",
     "T",
     "C",
-    "Y"
+    "Y",
+    "Yc"
   ],
   "displayLines": [],
   "displayCircles": [],
   "displaySegments": [
-    {
-      "id": "s0",
-      "refs": [
-        "O",
-        "A"
-      ]
-    },
     {
       "id": "s1",
       "refs": [
@@ -206,20 +220,6 @@
       ]
     },
     {
-      "id": "s4",
-      "refs": [
-        "O",
-        "D"
-      ]
-    },
-    {
-      "id": "s5",
-      "refs": [
-        "A",
-        "C"
-      ]
-    },
-    {
       "id": "s6",
       "refs": [
         "D",
@@ -231,6 +231,21 @@
       "refs": [
         "Y",
         "A"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sYC",
+      "refs": [
+        "Yc",
+        "C"
       ],
       "dashed": true
     }
@@ -255,7 +270,8 @@
   ],
   "hiddenPointNames": [
     "T",
-    "Y"
+    "Y",
+    "Yc"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {
@@ -288,8 +304,8 @@
     "width": 720,
     "height": 600
   },
-  "caption": "사분원 위 점 A에서 축에 내린 수선과 35° 각, 주어진 눈금 0.82, 0.57, 0.70을 나타낸다.",
-  "accessibilityDescription": "사분원 위 점 A에서 축에 내린 수선과 35° 각, 주어진 눈금 0.82, 0.57, 0.70을 나타낸다.",
+  "caption": "사분원 위 점 A에서 x축에 내린 수선과 35° 각을 표시한다. x축 눈금 0.82와 A, C의 높이 0.57, 0.70이 주어져 있다.",
+  "accessibilityDescription": "사분원 위 점 A에서 x축에 내린 수선과 35° 각을 표시한다. x축 눈금 0.82와 A, C의 높이 0.57, 0.70이 주어져 있다.",
   "sourceQuote": "오른쪽 그림과 같이 좌표평면 위의 원점 $\\mathrm{O}$를 중심으로 하고 반지름의 길이가 $1$인 사분원에서 $\\sin 35^\\circ + \\cos 35^\\circ$의 값은?",
   "sourceConditions": [
     {

@@ -79,7 +79,42 @@
           "label": "y=x"
         }
       ]
-    }
+    },
+    "namedIntersections": [
+      {
+        "id": "A",
+        "curves": [
+          "f",
+          "g"
+        ],
+        "bracket": [
+          "1/2",
+          "1"
+        ]
+      },
+      {
+        "id": "B",
+        "curves": [
+          "g",
+          "h"
+        ],
+        "bracket": [
+          "12/5",
+          "5/2"
+        ]
+      },
+      {
+        "id": "C",
+        "curves": [
+          "f",
+          "h"
+        ],
+        "bracket": [
+          "3",
+          "31/10"
+        ]
+      }
+    ]
   },
   "caption": "f와 g는 서로 역함수이므로 점선 y=x에 대칭이고 그들의 교점 A는 y=x 위에 있다. g와 h, f와 h의 교점 B,C를 함께 비교한다.",
   "accessibilityDescription": "서로 역함수인 감소 지수곡선 f와 로그곡선 g, 증가 로그곡선 h 및 대칭축 y=x가 함께 표시된 비교 그림이다.",
@@ -97,8 +132,8 @@
     },
     {
       "id": "intersections",
-      "condition": "A,B,C는 초월함수의 서로 다른 교점, 이름과 근사 위치를 원문과 대조해 붙여야 함",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: solve and label implicit pairwise intersections"
+      "condition": "A=f와 g의 교점, B=g와 h의 교점, C=f와 h의 교점",
+      "mappedTo": "graphPlan.namedIntersections"
     }
   ],
   "newVisualInformation": [

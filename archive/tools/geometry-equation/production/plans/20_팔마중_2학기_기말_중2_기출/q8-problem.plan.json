@@ -220,8 +220,24 @@
       ]
     }
   ],
-  "planeMarks": {},
-  "caption": "발문에서 주어진 입체도형의 점과 선분 관계를 나타낸다.",
+  "planeMarks": {
+    "pathLabels": [
+      {
+        "id": "givenAD",
+        "points": [
+          "A",
+          "G",
+          "Gp",
+          "D"
+        ],
+        "label": "9",
+        "unit": "cm",
+        "value": "9",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "삼각형 ABC에서 중선 AD는 9cm이고, G와 G′은 각각 ABC와 GBC의 무게중심이다.",
   "sourceConditions": [
     {
       "id": "c1",
@@ -243,5 +259,6 @@
   },
   "pointNames": {
     "Gp": "G′"
-  }
+  },
+  "accessibilityDescription": "삼각형 ABC에서 중선 AD는 9cm이고, G와 G′은 각각 ABC와 GBC의 무게중심이다."
 }

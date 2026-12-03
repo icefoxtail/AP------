@@ -68,10 +68,45 @@
       "y": [
         "1"
       ]
-    }
+    },
+    "namedIntersections": [
+      {
+        "id": "A",
+        "curves": [
+          "f",
+          "g"
+        ],
+        "bracket": [
+          "1/2",
+          "1"
+        ]
+      },
+      {
+        "id": "B",
+        "curves": [
+          "g",
+          "h"
+        ],
+        "bracket": [
+          "12/5",
+          "5/2"
+        ]
+      },
+      {
+        "id": "C",
+        "curves": [
+          "f",
+          "h"
+        ],
+        "bracket": [
+          "3",
+          "31/10"
+        ]
+      }
+    ]
   },
-  "caption": "각각 f(x)=(1/2)^x, g(x)=log_(1/2)x, h(x)=log_2(x−2)에 대응하는 세 곡선을 색으로 구분한다. 교점 A,B,C의 좌표·크기 관계는 문제 그림에 적지 않는다.",
-  "accessibilityDescription": "감소하는 지수곡선 f, 감소하는 로그곡선 g, x=2의 오른쪽에서 증가하는 로그곡선 h가 같은 좌표축에 그려져 있다.",
+  "caption": "f(x)=(1/2)^x, g(x)=log_(1/2)x, h(x)=log_2(x−2)의 그래프와 세 교점 A, B, C를 나타낸다.",
+  "accessibilityDescription": "감소하는 지수곡선 f와 감소하는 로그곡선 g의 교점은 A, g와 증가 로그곡선 h의 교점은 B, f와 h의 교점은 C이다.",
   "sourceQuote": "두 함수 $y=\\left(\\frac{1}{2}\\right)^x$, $y=\\log_{\\frac{1}{2}} x$의 그래프의 교점",
   "sourceConditions": [
     {
@@ -91,12 +126,11 @@
     },
     {
       "id": "intersections",
-      "condition": "A=f∩g, B=g∩h, C=f∩h; 비대수적 교점 좌표/이름 자동 표시는 현 엔진 미지원",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: implicit intersection of exponential and logarithmic curves with named points"
+      "condition": "A=f와 g의 교점, B=g와 h의 교점, C=f와 h의 교점",
+      "mappedTo": "graphPlan.namedIntersections"
     }
   ],
   "newVisualInformation": [
-    "세 곡선의 개형과 교점의 상대적 위치",
-    "비교되는 정의역 x>0 및 x>2"
+    "세 함수의 그래프와 각 곡선쌍의 교점 이름"
   ]
 }
