@@ -112,3 +112,10 @@
 | `비상_확률과통계_통계_대단원학습평가_고2-q5-solution` | 게시 보류: 0~1 음영이 거의 안 보이고 y=1/5 눈금이 y=2/5 꼭짓점에 가까움 | 음영을 진하게 하고 y 뷰를 0~1/2로 좁혀 간격을 넓혔다. 필요한 1/5 눈금, 꼭짓점 A와 b=1 경계 B의 좌표 라벨은 보존했다. | PASS / PASS | `archive/tools/geometry-equation/production/plans/비상_확률과통계_통계_대단원학습평가_고2/q05-solution.plan.json` | `9f15c13f9e9fa2b76233f549380bd91312ad97c127850c07ff8e3d346521927c` | 재렌더 대기 |
 | `비상_확률과통계_통계_익힘책_고2-q7-solution` | 게시 보류: 높이 1/12 밀도선과 8~12 음영이 x축에 겹쳐 보임 | 정확한 그래프 자료는 유지하고 y축 표기 배율을 12로 줘 1/12 높이를 화면에서 읽게 했다. | PASS / PASS | `archive/tools/geometry-equation/production/plans/비상_확률과통계_통계_익힘책_고2/q07-solution.plan.json` | `db3bcb3e62a2b50943a9536641d7f31d4a67675675c20f9f4b3aa886f9fe2e87` | 재렌더 대기 |
 | `비상_확률과통계_통계_익힘책_고2-q14-solution` | 렌더 실패: STAT_LABELS_TOO_CLOSE / x-tick-1-label, x-tick-2-label | 표준편차 구간 span을 2.5로 줄여 눈금 간격을 넓히고 첫 패널 평균 1500 눈금을 복구했다. | PASS / PASS | `archive/tools/geometry-equation/production/plans/비상_확률과통계_통계_익힘책_고2/q14-solution.plan.json` | `140d136dbe24dda7505b3a2c2cc2f0d77c90b6787d060a8787a8ad67d0da22fe` | 재렌더 대기 |
+
+## 운영 병합 #4307
+
+독립 화면 검수 APPROVE, merge `7f43954400c6705d8b36e49b8ad3ba37d4f9a1d0`. 배포 결과 별도 확인.
+
+- `비상_기하_벡터의성분과내적_중단원학습점검_고2-q1-solution`: plan SHA-256 `09c5afff2729bdd33fd8701d843bb3ace116f950894c7309a6b9eb9b3e857b06`; SVG SHA-256 `6e764c81046ec9e3fc45318ef2890ce695071ab443f08b8108bc44ea5bd893f2`.
+- `비상_기하_이차곡선_대단원학습평가_고2-q4-solution`: plan SHA-256 `5aa22856039d5e34f6f5be6f1b567c7b8e8a63136556ef19add3ddd34eee758f`; SVG SHA-256 `9a335ed26840e6ffd2dc2ab063fcc7875118efbfeb18c3e0907d3c35d61069b9`.

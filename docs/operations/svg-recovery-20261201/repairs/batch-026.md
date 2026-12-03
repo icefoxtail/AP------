@@ -73,3 +73,9 @@
 - 플랜 상태는 7건 모두 `재렌더 대기`(shallow/full 통과)다. 문항 게시상 후속 보류 2건은 q18 problem의 엔진 기능 공백과 q19 solution의 해설 본문 화면 조판 확인이다. Chromium 재렌더 및 PNG 확인은 `NOT_RUN`.
 
 - 신흥 q13 solution: 네 좌표를 그림에서도 보존하는 plan SHA-256 `b69527f53d56f1020779d68b984f0a5e803af99b1e01316b33c59aa64a3aa63f`; SHARED overlay의 D는 곡선 밖이어서 requiredPoints PANEL 미지원, 네 점 지시선 대안 적용. 5b9 shallow/full PASS, 학생 화면 소유·가독성 검수 대기.
+
+## 운영 병합 #4307
+
+독립 화면 검수 APPROVE, merge `7f43954400c6705d8b36e49b8ad3ba37d4f9a1d0`. 배포 결과 별도 확인.
+
+- `21_매산중_1학기_기말_중3_유사-q9-solution`: plan SHA-256 `86d2846b32634ee12ce28792fad7b4c307c67c7abec8875bed3d229a66e26bb3`; SVG SHA-256 `919c4a2a339d67edd9d75bc7de8bea0a40b89e37baeaa4c3f9494305ce7f507b`.

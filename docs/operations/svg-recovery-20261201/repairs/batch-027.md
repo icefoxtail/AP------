@@ -101,3 +101,12 @@
 | `21_금당중_2학기_중간_중3_유사 q10 problem` | 보류: 일차함수의 전체 직선 대신 절편 A, B 사이 선분만 그림 | A, B를 지나는 `LINE_THROUGH`를 그려 축 밖으로 이어지는 전체 직선으로 수정 | OK / OK | `archive/tools/geometry-equation/production/plans/21_금당중_2학기_중간_중3_유사/q10-problem.plan.json` | `D340747A1FEF5F85BEA1B8D60248F2D2D3151F168C06A218B536D3B8515EC177` | 재렌더 대기 |
 
 이번 후속에서 수정한 19건은 모두 린트를 통과해 재렌더 대기다. 실제 렌더·PNG 검수 및 문항 JS/엔진 수정은 실행하지 않았다. 최신 보고에서 plan-level 보류로 남은 항목은 없으며, 결과는 재렌더 때 화면으로 확인해야 한다.
+
+## 운영 병합 #4307
+
+독립 화면 검수 APPROVE, merge `7f43954400c6705d8b36e49b8ad3ba37d4f9a1d0`. 배포 결과 별도 확인.
+
+- `21_동산중_2학기_기말_중3_유사-q12-solution`: plan SHA-256 `993550657240e80e977db2f6260952e26c2cf866ef140782d77c7722664e1765`; SVG SHA-256 `7e10406b1ce273ef90ab470dd6d0e1ab1fdfcbe855cd2c326d8dcade9c19e28b`.
+- `21_신흥중_2학기_기말_중3_유사-q18-solution`: plan SHA-256 `5b0a5935e7e186bde5493a4d794ebcdffe6167b44d18d1c21457fef4e54e50e0`; SVG SHA-256 `19c164d20c4931bdf2e0043746441eb82d3a9896a5fcb8acacfc9a5794002b92`.
+- `21_연향중_2학기_기말_중3_유사-q3-solution`: plan SHA-256 `57fc4c0f0acc91d9e52ef053f25dd7df56edc3bd4b6d73f299804c12442382f9`; SVG SHA-256 `5ebe5d7b8426b7a0fd4bf03b4fc25573db8ef5207bd21ceb76c33d1021bd8faf`.
+- `21_왕운중_2학기_기말_중3_유사-q5-solution`: plan SHA-256 `4087f4575838850b05decf809eb26e31dc4f250ae116f1e97710b2ab8d0bc899`; SVG SHA-256 `00f9600afb226a9b15ff93ca69d74c46db1ce492ad67f489da53a81a275f6fc9`.
