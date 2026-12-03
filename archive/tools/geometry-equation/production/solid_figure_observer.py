@@ -11,6 +11,7 @@ import math
 import re
 import xml.etree.ElementTree as ET
 from sphere_section_glyphs import verify_sphere_label
+from cylinder_helix_glyphs import verify_helix_name
 
 NS = '{http://www.w3.org/2000/svg}'
 DEFAULT_YAW_DEG = 28
@@ -174,7 +175,8 @@ def build_solid(spec):
         if kind == 'SPHERE': h, r0, r1 = 2 * r, r, r
         elif kind == 'HEMISPHERE': h, r0, r1 = r, r, r
         else:
-            h = float(spec['height'])
+            helix=spec.get('helix')
+            h = math.pi*helix['heightPi'] if isinstance(helix,dict) and helix.get('heightPi') is not None else float(spec['height'])
             narrow = {'CYLINDER': r, 'CONE': 0.0, 'CONE_FRUSTUM': float(spec.get('topRadius', 0))}[kind]
             r0, r1 = (narrow, r) if down else (r, narrow)
         names = spec.get('names') or {}
@@ -1136,6 +1138,84 @@ def audit_sphere_section_triangle(plan, ctx, solids, frames, scale):
     except (ValueError,TypeError): errors.append('SPHERE_SECTION_TRIANGLE_OUTSIDE_VIEWBOX')
 
 
+def audit_cylinder_helix(plan, ctx, solids, frames, scale):
+    """Rebuild a one-turn helix and its visibility from the plan, then read the SVG."""
+    root,errors=ctx['root'],ctx['errors']; specs=plan.get('solids') or []; spec=specs[0] if len(specs)==1 else {}; q=spec.get('helix') if isinstance(spec,dict) else None
+    drawn=[e for e in root.iter() if (e.get('data-role') or '') in ('cylinder-helix','helix-point') or (e.get('data-label-role') or '')=='helix-name']
+    if q is None:
+        if drawn: errors.append('SOLID_HELIX_UNDECLARED')
+        return
+    if not isinstance(q,dict) or set(q)-{'direction','start','end','heightPi'} or set(q)<{'direction','start','end'} or q.get('direction') not in ('FRONT_FIRST','BACK_FIRST'): raise ValueError('SOLID_HELIX_INVALID')
+    if any(not isinstance(q[k],str) or not re.fullmatch(r'[A-Z]',q[k]) for k in ('start','end')) or q['start']==q['end']: raise ValueError('SOLID_HELIX_INVALID')
+    if 'heightPi' in q and (type(q['heightPi']) is not int or not 1<=q['heightPi']<=100 or 'height' in spec): raise ValueError('SOLID_HELIX_INVALID')
+    if len(solids)!=1 or spec.get('kind')!='CYLINDER' or set(spec)-{'id','kind','radius','height','helix'} or any(k in spec for k in ('inside','on','axis','baseFill','bore','cut','orientation','names')) or any(k in plan for k in ('unit','space','dims','highlights','segments','section','marks','labels','view')) or '한 예' not in ((plan.get('solidCaption') or {}).get('text') or '') or ('caption' in plan and (not isinstance(plan['caption'],str) or '한 예' not in plan['caption'])) or ('accessibilityDescription' in plan and (not isinstance(plan['accessibilityDescription'],str) or '한 예' not in plan['accessibilityDescription'])): raise ValueError('SOLID_HELIX_CONTEXT_UNSUPPORTED')
+    solid=solids[0];sid=solid['id'];r=solid['r0'];h=solid['height'];Tx,Ty=frames[sid]
+    if not (r>0 and h>0 and math.isfinite(r) and math.isfinite(h)): raise ValueError('SOLID_HELIX_INVALID')
+    sgn=-1 if q['direction']=='FRONT_FIRST' else 1
+    def xy(t):
+        a=2*math.pi*t
+        v=(r*math.cos(a)*SCREEN_X[0]+sgn*r*math.sin(a)*DEPTH[0],r*math.cos(a)*SCREEN_X[1]+sgn*r*math.sin(a)*DEPTH[1],h*t)
+        u=project(v);return (Tx+scale*u[0],Ty-scale*u[1])
+    def near(a,b):return math.hypot(a[0]-b[0],a[1]-b[1])<=POS_TOL
+    paths=[e for e in root.iter(NS+'polyline') if e.get('data-role')=='cylinder-helix']
+    if sorted(e.get('id') for e in paths)!=['helix-first','helix-second']: errors.append('SOLID_HELIX_PATH_SET')
+    for e in paths:
+        part=e.get('data-part'); half={'first':0,'second':1}.get(part)
+        if half is None: errors.append('SOLID_HELIX_PART_INVALID');continue
+        points=_points(e.get('points'));expected=[xy((half+k/32)/2) for k in range(33)]
+        # The outward radial normal, dotted with the viewing direction, decides front/back independently of the SVG style.
+        angle=2*math.pi*((half+.5)/2)
+        normal=(math.cos(angle)*SCREEN_X[0]+sgn*math.sin(angle)*DEPTH[0],math.cos(angle)*SCREEN_X[1]+sgn*math.sin(angle)*DEPTH[1],0.0)
+        facing=vdot(normal,VIEW)
+        if abs(facing)<.1: errors.append('SOLID_HELIX_VISIBILITY_DEGENERATE:'+part)
+        hidden=facing<0
+        if hidden != ((half==1) if q['direction']=='FRONT_FIRST' else (half==0)): errors.append('SOLID_HELIX_DIRECTION_MISMATCH:'+part)
+        if e.get('id')!='helix-'+part or e.get('data-solid')!=sid or len(points)!=33 or any(not near(a,b) for a,b in zip(points,expected)): errors.append('SOLID_HELIX_GEOMETRY_MISMATCH:'+part)
+        if e.get('stroke')!='#111' or e.get('stroke-width')!='1.8' or e.get('fill')!='none' or e.get('stroke-dasharray')!=('5 4' if hidden else None) or e.get('data-vis')!=('hidden' if hidden else 'solid'): errors.append('SOLID_HELIX_VISIBILITY_MISMATCH:'+part)
+    ends={'start':xy(0),'end':xy(1)}
+    if abs(ends['start'][0]-ends['end'][0])>POS_TOL: errors.append('SOLID_HELIX_SEAM_MISMATCH')
+    dots=[e for e in root.iter(NS+'circle') if e.get('data-role')=='helix-point']
+    if sorted(e.get('id') for e in dots)!=['helix-point-end','helix-point-start']: errors.append('SOLID_HELIX_POINT_SET')
+    for e in dots:
+        key=(e.get('id') or '').removeprefix('helix-point-')
+        if key not in ends or e.get('data-solid')!=sid or e.get('data-point')!=key or not near((_num(e,'cx'),_num(e,'cy')),ends[key]) or e.get('fill')!='#111' or abs(_num(e,'r')-2.4)>.01: errors.append('SOLID_HELIX_POINT_MISMATCH:'+key)
+    labels=[g for g in ctx['labels'] if g.get('data-label-role')=='helix-name']
+    if sorted(g.get('id') for g in labels)!=['helix-name-end','helix-name-start']: errors.append('SOLID_HELIX_LABEL_SET')
+    for g in labels:
+        key=(g.get('id') or '').removeprefix('helix-name-'); box=ctx['boxes'].get(g.get('id'))
+        if key not in ends or box is None: errors.append('SOLID_HELIX_LABEL_MISMATCH');continue
+        if g.get('data-owner')!='helix-'+key or not verify_helix_name(g,q[key]): errors.append('SOLID_HELIX_GLYPH_MISMATCH:'+key)
+        c=(box[0]+box[2]/2,box[1]+box[3]/2);own=math.hypot(c[0]-ends[key][0],c[1]-ends[key][1]);other=ends['end' if key=='start' else 'start']
+        if own>48 or _box_seg_dist(box,ends[key],ends[key])<1.5 or own+2>=math.hypot(c[0]-other[0],c[1]-other[1]): errors.append('SOLID_HELIX_LABEL_PLACEMENT:'+key)
+    expected_paint={sid+'-base-front':('path','ellipse-arc','40'),sid+'-base-back':('path','ellipse-arc','40'),sid+'-top-front':('path','ellipse-arc','40'),sid+'-top-back':('path','ellipse-arc','40'),sid+'-side-left':('line','silhouette','40'),sid+'-side-right':('line','silhouette','40'),'helix-first':('polyline','cylinder-helix','55'),'helix-second':('polyline','cylinder-helix','55'),'helix-point-start':('circle','helix-point','45'),'helix-point-end':('circle','helix-point','45')}
+    painted=[]
+    for layer in [e for e in root if e.tag==NS+'g']:
+        if set(layer.attrib)!={'data-layer'} or len(layer)!=1: errors.append('SOLID_HELIX_UNDECLARED_PAINT');continue
+        e=layer[0]
+        if layer.get('data-layer')=='90':
+            if e.tag!=NS+'g' or e.get('id') not in ('helix-name-start','helix-name-end'): errors.append('SOLID_HELIX_UNDECLARED_PAINT')
+            continue
+        ident=e.get('id');expect=expected_paint.get(ident)
+        if expect is None or (e.tag.removeprefix(NS),e.get('data-role'),layer.get('data-layer'))!=expect or 'transform' in e.attrib: errors.append('SOLID_HELIX_UNDECLARED_PAINT')
+        if e.tag==NS+'path' and (e.get('stroke')!='#111' or e.get('stroke-width')!='1.6' or e.get('fill')!='none'): errors.append('SOLID_HELIX_UNDECLARED_PAINT')
+        if e.tag==NS+'line' and (e.get('stroke')!='#111' or e.get('stroke-width')!='1.7' or e.get('fill')!='none'): errors.append('SOLID_HELIX_UNDECLARED_PAINT')
+        painted.append(ident)
+    if sorted(painted)!=sorted(expected_paint): errors.append('SOLID_HELIX_PAINT_SET')
+    for key,hidden in [('base-front',False),('base-back',True),('top-front',False),('top-back',False)]:
+        e=next((x for x in root.iter(NS+'path') if x.get('id')==sid+'-'+key),None)
+        if e is None or e.get('stroke-dasharray')!=('5 4' if hidden else None) or e.get('data-vis')!=('hidden' if hidden else 'solid'): errors.append('SOLID_HELIX_RIM_VISIBILITY:'+key)
+    children=[e for e in root if e.tag not in (NS+'title',NS+'desc')]
+    if not children or children[0].tag!=NS+'rect' or children[0].attrib!={'width':root.get('width'),'height':root.get('height'),'fill':'#fff'} or sum(1 for e in root.iter(NS+'rect'))!=1: errors.append('SOLID_HELIX_BACKGROUND_INVALID')
+    root_attrs={'viewBox','width','height','preserveAspectRatio','role','aria-labelledby','data-solid-figure','data-mode','data-scale','data-origin','data-yaw','data-pitch','data-publication-profile','data-safe-margin','style'}
+    if set(root.attrib)-root_attrs or root.get('style')!='max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round': errors.append('SOLID_HELIX_PAINT_UNSUPPORTED')
+    for e in root.iter():
+        if any(k in e.attrib for k in ('opacity','stroke-opacity','fill-opacity','filter','mask','clip-path','display','visibility')) or (e is not root and 'style' in e.attrib):errors.append('SOLID_HELIX_PAINT_UNSUPPORTED');break
+    try:
+        view=[float(v) for v in (root.get('viewBox') or '').split()];w,hpx=float(root.get('width')),float(root.get('height'))
+        if view!=[0,0,w,hpx] or not (0<Tx-scale*r and Tx+scale*r<w and 0<Ty-scale*(h*math.cos(PITCH)+r*math.sin(PITCH)) and Ty+scale*r*math.sin(PITCH)<hpx) or any(not(0<p[0]<w and 0<p[1]<hpx) for p in ends.values()): errors.append('SOLID_HELIX_OUTSIDE_VIEWBOX')
+    except (TypeError,ValueError):errors.append('SOLID_HELIX_OUTSIDE_VIEWBOX')
+
+
 def audit_solids(plan, ctx):
     root, errors = ctx['root'], ctx['errors']
     if any(isinstance(spec, dict) and spec.get('kind') == PRISM_UNION_KIND for spec in plan.get('solids') or []):
@@ -1372,6 +1452,7 @@ def audit_solids(plan, ctx):
     check_axes_and_text_labels(plan, ctx)
     check_slant_marks(plan, ctx)
     audit_sphere_section_triangle(plan, ctx, solids, frames, scale)
+    audit_cylinder_helix(plan, ctx, solids, frames, scale)
 
 
 MAX_BALLS = 6

@@ -558,7 +558,7 @@ function parseBaseFill(raw,r0,rt){
 function buildRound(spec){
   const kind=spec.kind;
   const baseKeys={CYLINDER:['id','kind','radius','height','names'],CONE:['id','kind','radius','height','names'],CONE_FRUSTUM:['id','kind','radius','topRadius','height','names'],SPHERE:['id','kind','radius','names'],HEMISPHERE:['id','kind','radius','names']}[kind];
-  onlyKeys(spec,[...baseKeys,'orientation','inside','count','cuts','cut','axis','centerZ','on','at','baseFill','bore'],'SOLID_PARAM_INVALID');
+  onlyKeys(spec,[...baseKeys,'orientation','inside','count','cuts','cut','axis','centerZ','on','at','baseFill','bore','helix'],'SOLID_PARAM_INVALID');
   // bore:{radius}: a hole of that radius bored through a CYLINDER along its axis (a pipe, a drum with a hole); see BORE in the guide
   let bore;
   if(spec.bore!==undefined){
@@ -575,6 +575,16 @@ function buildRound(spec){
   // cut:{kind,facing?} cuts a SPHERE by planes through its centre (sphere-parts.mjs); no other round solid, and a cut sphere does not sit inside a cylinder
   if(spec.cut!==undefined&&kind!=='SPHERE')bad('SOLID_SPHERE_CUT_UNSUPPORTED:'+kind);
   if(spec.cut!==undefined&&spec.inside!==undefined)bad('SOLID_SPHERE_CUT_NEST_UNSUPPORTED');
+  let helix;
+  if(spec.helix!==undefined){
+    const q=spec.helix;
+    if(!isPlain(q))bad('SOLID_HELIX_INVALID');
+    onlyKeys(q,['direction','start','end','heightPi'],'SOLID_HELIX_INVALID');
+    if(kind!=='CYLINDER'||spec.inside!==undefined||spec.on!==undefined||spec.axis!==undefined||spec.baseFill!==undefined||spec.bore!==undefined||spec.cut!==undefined||spec.orientation!==undefined||spec.names!==undefined)bad('SOLID_HELIX_CONTEXT_UNSUPPORTED');
+    if(!['FRONT_FIRST','BACK_FIRST'].includes(q.direction)||typeof q.start!=='string'||typeof q.end!=='string'||!/^[A-Z]$/.test(q.start)||!/^[A-Z]$/.test(q.end)||q.start===q.end)bad('SOLID_HELIX_INVALID');
+    if(q.heightPi!==undefined&&(!Number.isInteger(q.heightPi)||q.heightPi<1||q.heightPi>100||spec.height!==undefined))bad('SOLID_HELIX_INVALID');
+    helix={direction:q.direction,start:q.start,end:q.end,...(q.heightPi!==undefined?{heightPi:q.heightPi}:{})};
+  }
   const r=pos(spec.radius,'SOLID_PARAM_INVALID');
   const cone=kind==='CONE'||kind==='CONE_FRUSTUM';
   const orientation=spec.orientation??'APEX_UP';
@@ -584,7 +594,7 @@ function buildRound(spec){
   if(spec.on!==undefined&&(typeof spec.on!=='string'||!/^[a-z][a-z0-9]{0,7}$/.test(spec.on)))bad('SOLID_STACK_INVALID');
   let r1=kind==='CONE'?0:r,height;
   if(kind==='SPHERE'||kind==='HEMISPHERE')height=kind==='SPHERE'?2*r:r;
-  else height=pos(spec.height,'SOLID_PARAM_INVALID');
+  else height=helix?.heightPi!==undefined?Math.PI*helix.heightPi:pos(spec.height,'SOLID_PARAM_INVALID');
   if(kind==='CONE_FRUSTUM'){r1=pos(spec.topRadius,'SOLID_PARAM_INVALID');if(!(r1<r))bad('SOLID_FRUSTUM_TOP_NOT_SMALLER');}
   const down=orientation==='APEX_DOWN';
   const r0=down?r1:r,rt=down?r:r1;// radius at z=0 and at z=h
@@ -622,7 +632,7 @@ function buildRound(spec){
   const axis=spec.axis!==undefined?parseAxis(spec.axis,kind,spec.inside!==undefined,spec.on!==undefined):undefined;
   return {id:spec.id,kind,category:kind==='SPHERE'||kind==='HEMISPHERE'?'SPHERE':'REV',radius:r,topRadius:r1,r0,r1:rt,orientation,height,points,inside:spec.inside??null,...(spec.on!==undefined?{on:spec.on}:{}),...(bore?{bore}:{}),
     ...(spec.cut!==undefined?{cut:sphereCutModel(r,spec.cut,CUT_FRAME)}:{}),...(axis!==undefined?{axis}:{}),...(centerZ!==null?{centerZ}:{}),...(at?{at}:{}),
-    ...(spec.baseFill!==undefined?{baseFill:parseBaseFill(spec.baseFill,r0,rt)}:{}),...(Object.keys(levelNames).length?{levelNames}:{})};
+    ...(spec.baseFill!==undefined?{baseFill:parseBaseFill(spec.baseFill,r0,rt)}:{}),...(Object.keys(levelNames).length?{levelNames}:{}),...(helix?{helix}:{})};
 }
 
 const shiftSolid=(solid,s)=>{
@@ -1444,6 +1454,10 @@ function solveSolids(plan){
   if(solidSpecs.some(spec=>spec?.lattice!==undefined)){
     if(solidSpecs.length!==1||['unit','space','dims','highlights','segments','section','marks','labels','view'].some(key=>plan[key]!==undefined))bad('SOLID_LATTICE_CONTEXT_UNSUPPORTED');
     onlyKeys(solidSpecs[0],['id','kind','base','height','names','lattice'],'SOLID_LATTICE_CONTEXT_UNSUPPORTED');
+  }
+  if(solidSpecs.some(spec=>spec?.helix!==undefined)){
+    if(solidSpecs.length!==1||['unit','space','dims','highlights','segments','section','marks','labels','view'].some(key=>plan[key]!==undefined)||!isPlain(plan.solidCaption)||typeof plan.solidCaption.text!=='string'||!plan.solidCaption.text.includes('한 예')||(plan.caption!==undefined&&(typeof plan.caption!=='string'||!plan.caption.includes('한 예')))||(plan.accessibilityDescription!==undefined&&(typeof plan.accessibilityDescription!=='string'||!plan.accessibilityDescription.includes('한 예'))))bad('SOLID_HELIX_CONTEXT_UNSUPPORTED');
+    onlyKeys(solidSpecs[0],['id','kind','radius','height','helix'],'SOLID_HELIX_CONTEXT_UNSUPPORTED');
   }
   const solids=expandBalls(solidSpecs).map((spec,i)=>{
     if(!isPlain(spec))bad('SOLID_PARAM_INVALID');
@@ -2478,7 +2492,21 @@ function spec3d(plan,model,ctx){
           line(`${sid}-edge-${nm(va,a)}${nm(vb,b)}-${k+1}`,'edge',p0,p1,{solid:sid,edge:nm(va,a)+nm(vb,b),vis:run.hidden?'hidden':'solid',t0:run.t0,t1:run.t1});
         });
       }
-    }else if(solid.category==='REV')specRev(solid,ctx,arcPrim);
+    }else if(solid.category==='REV'){
+      specRev(solid,ctx,arcPrim);
+      if(solid.helix){
+        const q=solid.helix,sgn=q.direction==='FRONT_FIRST'?-1:1,sh=mulv(EX,solid.offset??0);
+        const at=t=>{const u=2*Math.PI*t;return pt(project(add(add(mulv(EX,solid.radius*Math.cos(u)),mulv(DEPTH,sgn*solid.radius*Math.sin(u))),add([0,0,solid.height*t],sh))));};
+        for(const half of [0,1]){
+          const points=[...Array(33).keys()].map(k=>at((half+k/32)/2));
+          prims.push({t:'polyline',id:'helix-'+(half?'second':'first'),role:'cylinder-helix',solid:sid,part:half?'second':'first',vis:(q.direction==='FRONT_FIRST'?half===1:half===0)?'hidden':'solid',points});
+        }
+        for(const [key,name,t,dir] of [['start',q.start,0,[1,-1]],['end',q.end,1,[1,1]]]){
+          const pos=at(t);prims.push({t:'dot',id:'helix-point-'+key,role:'helix-point',solid:sid,point:key,cx:pos[0],cy:pos[1],r:2.4});
+          labels.push({id:'helix-name-'+key,role:'helix-name',owner:'helix-'+key,kind:'MATH',tex:name,plain:name,value:name,place:'VERTEX',anchor:pos,dir,noLeader:true});
+        }
+      }
+    }
     else if(solid.cut)specCutSphere(solid,ctx,arcPrim);
     else specSphere(solid,ctx,arcPrim);
   }
@@ -3278,7 +3306,7 @@ function obstacleSegments(spec){
     else if(p.t==='poly'&&(p.role==='net-face'||p.role==='liquid-region'||p.role==='body-fill'||p.role==='space-plane'))poly(p.points,true);
     else if(p.t==='polyline')poly(p.points,false);
     // the dot of a point of the space is geometry a name keeps off (the polygon of its disc and a little air; a leader may still end on its centre)
-    else if(p.t==='dot'&&(p.role==='space-point'||p.role==='sphere-section-point')){const first=segs.length;poly([...Array(10).keys()].map(k=>[p.cx+(p.r+1.4)*Math.cos(2*Math.PI*k/10),p.cy-(p.r+1.4)*Math.sin(2*Math.PI*k/10)]),true);for(let k=first;k<segs.length;k++)segs[k].push('dot');}
+    else if(p.t==='dot'&&(p.role==='space-point'||p.role==='sphere-section-point'||p.role==='helix-point')){const first=segs.length;poly([...Array(10).keys()].map(k=>[p.cx+(p.r+1.4)*Math.cos(2*Math.PI*k/10),p.cy-(p.r+1.4)*Math.sin(2*Math.PI*k/10)]),true);for(let k=first;k<segs.length;k++)segs[k].push('dot');}
     else if(p.t==='earc')poly(p.samples,false);
     // the outline of a filled cut face is geometry the rendered layout check keeps labels off
     else if(p.t==='cutface')poly(p.points,true);
@@ -3508,8 +3536,8 @@ export function renderPrims(spec,model){
     }else if(p.t==='dot'){
       body+=`<g data-layer="45"><circle id="${p.id}" data-role="${p.role}"${p.solid!==undefined?` data-solid="${p.solid}"`:''}${p.space?' data-space="1"':''}${p.point?` data-point="${p.point}"`:''} fill="#111" cx="${p.cx}" cy="${p.cy}" r="${p.r}"/></g>`;
     }else if(p.t==='polyline'){
-      const attrs=[`id="${p.id}"`,`data-role="${p.role}"`,p.solid&&(p.role==='cut-right-angle'||p.role==='foot-right-angle')?`data-solid="${p.solid}"`:'',p.role==='foot-right-angle'?`data-dim="${p.dim}"`:'',p.mark?`data-mark="${p.mark}"`:'',p.at?`data-at="${p.at}"`:'',p.refs?`data-refs="${p.refs}"`:'',p.role==='net-right-angle'?`data-face="${p.face}" data-corner="${p.corner}"`:'',p.index!==undefined?`data-mark-index="${p.index}" data-mark-count="${p.count}"`:''].filter(Boolean).join(' ');
-      body+=`<g data-layer="55"><polyline ${attrs} stroke="#111" stroke-width="1.2" fill="none" points="${p.points.map(q=>q.join(',')).join(' ')}"/></g>`;
+      const attrs=[`id="${p.id}"`,`data-role="${p.role}"`,p.solid&&(p.role==='cut-right-angle'||p.role==='foot-right-angle'||p.role==='cylinder-helix')?`data-solid="${p.solid}"`:'',p.role==='foot-right-angle'?`data-dim="${p.dim}"`:'',p.mark?`data-mark="${p.mark}"`:'',p.at?`data-at="${p.at}"`:'',p.refs?`data-refs="${p.refs}"`:'',p.role==='cylinder-helix'?`data-part="${p.part}" data-vis="${p.vis}"`:'',p.role==='net-right-angle'?`data-face="${p.face}" data-corner="${p.corner}"`:'',p.index!==undefined?`data-mark-index="${p.index}" data-mark-count="${p.count}"`:''].filter(Boolean).join(' ');
+      body+=`<g data-layer="55"><polyline ${attrs} stroke="#111" stroke-width="${p.role==='cylinder-helix'?'1.8':'1.2'}"${strokeFor(p)} fill="none" points="${p.points.map(q=>q.join(',')).join(' ')}"/></g>`;
     }
   }
   void f;void model;
