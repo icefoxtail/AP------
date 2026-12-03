@@ -55,3 +55,14 @@ test('capture panel byte reader sees identical panels through the clipped viewpo
   const extract=x=>compositePanelBytes(x).map(p=>({panel:p.panel,bytes:p.bytes.toString('utf8')}));
   assert.deepEqual(extract(svg),extract(natural));assert.deepEqual(extract(svg).map(p=>p.bytes),panels);
 });
+
+test('colored problem figures are ineligible even when mono paint is disabled',async()=>{
+  const {splitRoleFields,wantsMono,isProblemFigure}=await import('../production/problem-mono.mjs');
+  const {recoverableNormalCompositeCycle}=await import('../production/composite-cycle-padding.mjs');
+  const {plan,role}=splitRoleFields({figureRole:'problem',keepProblemColor:true});
+  const context={plan,role,item:{figureRole:'problem'},name:'sample-problem'};
+  assert.equal(wantsMono(context),false);
+  const problem=isProblemFigure({...context,plan:{...plan,...role}});
+  const panel=()=>({status:'COMPOSED',staticAudit:{status:'PASS'},renderedLayout:{status:'PASS'}});
+  assert.equal(recoverableNormalCompositeCycle({history:[pair(686,760),pair(760,772),pair(772,760)],problem,normalPanels:true,composed:{status:'COMPOSED',renderedLayout:{status:'PASS'},panels:[panel(),panel()]}}),null);
+});
