@@ -2739,7 +2739,7 @@ function spec3d(plan,model,ctx){
     dir=[r6(dir[0]/l),r6(dir[1]/l)];
     vertexSpot.set(q.id,()=>({here,dir}));
     // typeset like the point names of a plane figure: a prime is the TeX prime (A'), not the Unicode glyph of a letter-like symbol; the label's value stays the name
-    if(!q.hideName)labels.push({id:'name-'+q.id,role:'vertex-name',owner:'vertex-'+q.id,kind:'MATH',tex:q.id.replace('′',"'"),plain:q.id,value:q.id,anchor:hp,dir});
+    if(!q.hideName)labels.push({id:'name-'+q.id,role:'vertex-name',owner:'vertex-'+q.id,kind:'MATH',tex:q.id.replace('′',"'"),plain:q.id,value:q.id,anchor:hp,dir,spacePoint:true});
   }
   // the name of a plane stands inside its parallelogram, in the corner with the most room (or at the centre, or at the corner nameAt says)
   for(const pl of model.space?.planes??[]){
@@ -3312,7 +3312,7 @@ const rankOf=l=>l.wedge?-1:l.role==='vertex-name'||l.role==='count-vertex'||l.pl
 function placeLabels(spec,fragments,errors){
   let order=[...spec.labels].sort((a,b)=>rankOf(a)-rankOf(b)),best=null;
   for(let attempt=0;attempt<6;attempt++){
-    const result=placeLabelsOnce(spec,fragments,order);
+    const result=placeLabelsOnce(spec,fragments,order,attempt===1);
     if(!best||result.failed.length<best.failed.length)best=result;
     if(!result.failed.length)break;
     const failed=new Set(result.failed);
@@ -3321,7 +3321,7 @@ function placeLabels(spec,fragments,errors){
   errors.push(...best.failed);
   return best.placed;
 }
-function placeLabelsOnce(spec,fragments,order){
+function placeLabelsOnce(spec,fragments,order,allowSpaceFallback){
   const obstacles=obstacleSegments(spec),placed=[],failedIds=[];
   const {width,height}=spec.size,SAFE_MARGIN=SAFE;
   const free=(box,ignoreOwn)=>{
@@ -3392,6 +3392,16 @@ function placeLabelsOnce(spec,fragments,order){
       for(let k=0;k<n;k++){const ang=2*Math.PI*k/n;candidates.push({x:label.near.own[0]+Math.cos(ang)*dist-w/2,y:label.near.own[1]-Math.sin(ang)*dist-h/2});}
     }
     for(const c of candidates){const box={x:r6(c.x),y:r6(c.y),width:w,height:h};if(free(box)&&nearest(label,box)&&(!label.region||inside2(label.within??label.region,[box.x+w/2,box.y+h/2]))){chosen=box;break;}}
+    // Search a bounded ring around an otherwise unplaceable space point; never put a name closer to another point.
+    if(!chosen&&label.spacePoint&&allowSpaceFallback){
+      const others=spec.prims.filter(p=>p.t==='dot'&&p.role==='space-point').map(p=>[p.cx,p.cy]).filter(q=>Math.hypot(q[0]-label.anchor[0],q[1]-label.anchor[1])>0.01);
+      search:for(const dist of [12,18,24,30,36,42,47])for(let k=0;k<32;k++){
+        const a=2*Math.PI*k/32,cx=label.anchor[0]+Math.cos(a)*dist,cy=label.anchor[1]+Math.sin(a)*dist;
+        if(others.some(q=>Math.hypot(cx-q[0],cy-q[1])<=dist+4))continue;
+        const box={x:r6(cx-w/2),y:r6(cy-h/2),width:w,height:h};
+        if(free(box)){chosen=box;break search;}
+      }
+    }
     let leader=null;
     if(!chosen&&label.wedge&&label.arcEnds){
       // no room for the name inside the angle: it stands in the free place nearest an end of the outer arc, and a thin leader joins it to that end (the end lies on a ray, so the leader never crosses a stroke)
