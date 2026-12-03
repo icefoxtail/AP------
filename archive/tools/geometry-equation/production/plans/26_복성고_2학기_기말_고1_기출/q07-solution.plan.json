@@ -1,0 +1,67 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "5.4",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "분자 조건"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "분모 조건"
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true,
+        "label": "공통 범위"
+      }
+    ]
+  },
+  "caption": "분자와 분모의 실수 조건의 교집합",
+  "accessibilityDescription": "분자와 분모의 실수 조건의 교집합",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x≤27/5=5.4",
+      "mappedTo": [
+        "numberLine.rows[0].pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "x>−2",
+      "mappedTo": [
+        "numberLine.rows[1].pieces"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "공통 범위의 정수",
+      "mappedTo": [
+        "numberLine.rows[2].integerPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "열린 끝점과 닫힌 끝점의 차이 및 정수 위치를 확인"
+  ]
+}

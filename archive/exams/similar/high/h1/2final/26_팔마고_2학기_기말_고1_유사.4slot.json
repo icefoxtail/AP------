@@ -1,0 +1,1777 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h1/2final/26_팔마고_2학기_기말_고1_유사.js",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "judgedBy": {
+    "agent": "palma_author (Astra)",
+    "at": "2026-12-03"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "note": "AUTHOR_SELF_CHECK: 全22문항 4칸의 용어를 ACTIVE 사전과 대조하고 모든 인용의 원문 포함을 검사했다. 독립 메타 검토는 UNREVIEWED이며 운영 compact 등록은 하지 않았다.",
+    "termExistence": "PASS",
+    "quoteContainment": "PASS",
+    "goalAndMethodNonempty": "PASS",
+    "independentReview": "NOT_RUN"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "src": "choices",
+            "quote": "모든 소수는 홀수이다.\n$x>2$\n$x$는 $5$의 배수이다.\n$x^2=9$\n이 도형은 아름답다."
+          },
+          {
+            "term": "조건",
+            "src": "choices",
+            "quote": "모든 소수는 홀수이다.\n$x>2$\n$x$는 $5$의 배수이다.\n$x^2=9$\n이 도형은 아름답다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 문장 중 참인지 거짓인지가 객관적으로 정해지는 것은? [3.9점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "명제",
+            "src": "solution",
+            "quote": "[키포인트] 명제는 참과 거짓을 명확하게 판별할 수 있는 문장이다. 거짓인 문장도 명제일 수 있다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반례",
+            "src": "solution",
+            "quote": "'모든 소수는 홀수이다'는 $2$가 반례이므로 거짓이라고 판별된다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "전칭명제",
+            "src": "choices",
+            "quote": "모든 소수는 홀수이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "명제의 이름을 묻는 대신 객관적 진릿값 판별로 제시; 반례가 있는 전칭문과 열린 조건 구별",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "참·거짓이 객관적으로 결정되는 문장과 변수가 정해지지 않은 조건을 구별한다. 수치 계산을 주된 유형으로 분류하지 않는다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_73171065e6790db6b72f2a0995bf4c44685d09aaeb18410019ff9e04c33e35a4",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7c966318f70261c1b8a0a5326ffb1c429ad6683741293bc1c90cdd00a1367f41"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "aacbca124c07e2a0dd83b2351892150ec444c2765e0b0be14b104f148c628eda"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "src": "stem",
+            "quote": "집합 $X=\\{-2,3\\}$에서 정의된 두 함수 $f(x)=x^2+a$, $g(x)=bx+2$가 서로 같다. 상수 $a,b$에 대하여 $a-b$의 값은? [4점]"
+          },
+          {
+            "term": "정의역",
+            "src": "stem",
+            "quote": "집합 $X=\\{-2,3\\}$에서 정의된 두 함수 $f(x)=x^2+a$, $g(x)=bx+2$가 서로 같다. 상수 $a,b$에 대하여 $a-b$의 값은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "집합 $X=\\{-2,3\\}$에서 정의된 두 함수 $f(x)=x^2+a$, $g(x)=bx+2$가 서로 같다. 상수 $a,b$에 대하여 $a-b$의 값은? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "[키포인트] 같은 함수는 정의역의 각 원소에서 함숫값이 같다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 대입의 적용을 직접 보여 준다."
+          },
+          {
+            "term": "연립방정식",
+            "src": "solution",
+            "quote": "두 식을 빼면 $5b=5$이므로 $b=1$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 연립방정식의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역",
+            "src": "stem",
+            "quote": "집합 $X=\\{-2,3\\}$에서 정의된 두 함수 $f(x)=x^2+a$, $g(x)=bx+2$가 서로 같다. 상수 $a,b$에 대하여 $a-b$의 값은? [4점]"
+          },
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "집합 $X=\\{-2,3\\}$에서 정의된 두 함수 $f(x)=x^2+a$, $g(x)=bx+2$가 서로 같다. 상수 $a,b$에 대하여 $a-b$의 값은? [4점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "같은 함수의 계수를 정한 뒤 합 대신 차를 묻는 정보·목표 재배치",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "주어진 유한 정의역의 각 원소에서 두 함수의 값을 같게 두어 필요한 계수 또는 함숫값을 얻는다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_67e911b515db909fc3260121c0eedf26e4220fbdaa8db91cac48088e2ebe79a6",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "aac0828ac3fc6bbe6986d515f6138297b7f42bac6c74e7dbf56545560065f743"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f2a189e2d8a1992d3232fc84813341c0a3c45108fe13a98f66146df2eba01de3"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "src": "stem",
+            "quote": "두 실수 $x,y$에 대한 명제 \"$xy\\ne0$이면 $x\\ne0$이고 $y\\ne0$이다.\"를 대우를 이용하여 증명하려고 한다. 이 명제의 대우는? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "대우",
+            "src": "stem",
+            "quote": "두 실수 $x,y$에 대한 명제 \"$xy\\ne0$이면 $x\\ne0$이고 $y\\ne0$이다.\"를 대우를 이용하여 증명하려고 한다. 이 명제의 대우는? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대우",
+            "src": "solution",
+            "quote": "[키포인트] $p\\Rightarrow q$의 대우는 $\\neg q\\Rightarrow\\neg p$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "부정",
+            "src": "solution",
+            "quote": "'이고'의 부정은 '또는'이므로 $\\neg q$는 '$x=0$ 또는 $y=0$이다'이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "두 실수 $x,y$에 대한 명제 \"$xy\\ne0$이면 $x\\ne0$이고 $y\\ne0$이다.\"를 대우를 이용하여 증명하려고 한다. 이 명제의 대우는? [4점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "결론의 연결사를 또는에서 이고로 바꾸어 드모르간 부정 방향 전환",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "가정과 결론을 교환하고 각각 부정하는 것이 결정적 풀이이며 연결사의 부정 방향을 함께 확인한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_72e005645a5641a345fb2fed387d15d10fcd280774dbb08a9b3315e1da54535f",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d2d91249327e37b771c44a4d9a831620019bb9097e8f32df699285ca7e805b67"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7db812c1adeea163b109ada4ef978aefc1a36a76b04963a130d86a4ec31a7588"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "그래프",
+            "src": "stem",
+            "quote": "<보기>의 네 그래프 중 $y$가 $x$의 함수인 것만을 있는 대로 고른 것은? (각 그래프에 나타나는 $x$값 전체를 정의역으로 한다.) [4.1점]"
+          },
+          {
+            "term": "대응",
+            "src": "stem",
+            "quote": "<보기>의 네 그래프 중 $y$가 $x$의 함수인 것만을 있는 대로 고른 것은? (각 그래프에 나타나는 $x$값 전체를 정의역으로 한다.) [4.1점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "<보기>의 네 그래프 중 $y$가 $x$의 함수인 것만을 있는 대로 고른 것은? (각 그래프에 나타나는 $x$값 전체를 정의역으로 한다.) [4.1점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대응",
+            "src": "solution",
+            "quote": "ㄴ. V자 그래프는 각 $x$에 $y$가 하나씩 대응하므로 함수이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역",
+            "src": "stem",
+            "quote": "(각 그래프에 나타나는 $x$값 전체를 정의역으로 한다.)"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "이산 다대일 대응과 V자 연속그래프를 함수로, 반복x 점·수직선을 반례로 구성",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "각 입력에 출력이 하나씩 대응하는지 그림을 읽어 판단하는 함수 정의 문제이다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_d613db63004eb68a169ac1ab081983aad7ad758435a9c308c43a3344f23683ef",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "679cac38a6d3b37646df3e68a493dcd7e76e364927a119004828d05ccd7a2078"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8515ebc0e0d9cf6141966ef658f44806f0a0fb7648e5fab66de4d53158305c10"
+        },
+        {
+          "scope": "QASSET",
+          "algo": "sha256",
+          "value": "8532065f612a448bf99eb496b60a58dbe8e1a60cc1a66eacbbeb301b94b0cb4a"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "src": "stem",
+            "quote": "집합 $X=\\{-2,-1,0,1,2\\}$에서 $X$로의 함수 $f$가 다음 표와 같다. $(f\\circ f)(2)$의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "src": "stem",
+            "quote": "집합 $X=\\{-2,-1,0,1,2\\}$에서 $X$로의 함수 $f$가 다음 표와 같다. $(f\\circ f)(2)$의 값은?\n\n| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |\n|---|---|---|---|---|---|\n| $f(x)$ | $1$ | $2$ | $-1$ | $0$ | $-2$ | [4.1점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "src": "solution",
+            "quote": "[키포인트] $(f\\circ f)(2)=f(f(2))$이므로 안쪽 함숫값부터 찾는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 합성함수의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역",
+            "src": "stem",
+            "quote": "집합 $X=\\{-2,-1,0,1,2\\}$에서 $X$로의 함수 $f$가 다음 표와 같다. $(f\\circ f)(2)$의 값은?"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "다항식 대입을 대응표를 두 번 읽는 합성으로 표현 전환",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "안쪽 함숫값을 구한 후 바깥 함수에 대입하는 합성 순서를 적용한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_9d23a959e8ca919fb0abe8d1331638f16f70350fb90a63fdeb40506773123f87",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0e240f72aea2614d0d9ea71482535d55d27c4abe4c47eb38af684341f6de8339"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b77c4dce0d8db94fb20713b2dace189aa3576820f8486cdf86a33902c86d6fe6"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "src": "stem",
+            "quote": "함수 $y=-\\sqrt{3x+6}+1$의 정의역이 $\\{x\\mid x\\ge a\\}$, 치역이 $\\{y\\mid y\\le b\\}$일 때, $a+b$의 값은? [4.2점]"
+          },
+          {
+            "term": "정의역",
+            "src": "stem",
+            "quote": "함수 $y=-\\sqrt{3x+6}+1$의 정의역이 $\\{x\\mid x\\ge a\\}$, 치역이 $\\{y\\mid y\\le b\\}$일 때, $a+b$의 값은? [4.2점]"
+          },
+          {
+            "term": "치역",
+            "src": "stem",
+            "quote": "함수 $y=-\\sqrt{3x+6}+1$의 정의역이 $\\{x\\mid x\\ge a\\}$, 치역이 $\\{y\\mid y\\le b\\}$일 때, $a+b$의 값은? [4.2점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "함수 $y=-\\sqrt{3x+6}+1$의 정의역이 $\\{x\\mid x\\ge a\\}$, 치역이 $\\{y\\mid y\\le b\\}$일 때, $a+b$의 값은? [4.2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "부등식",
+            "src": "solution",
+            "quote": "[키포인트] 근호 안은 $0$ 이상이며, 근호 앞의 음수는 치역의 방향을 바꾼다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 부등식의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역",
+            "src": "stem",
+            "quote": "함수 $y=-\\sqrt{3x+6}+1$의 정의역이 $\\{x\\mid x\\ge a\\}$, 치역이 $\\{y\\mid y\\le b\\}$일 때, $a+b$의 값은? [4.2점]"
+          },
+          {
+            "term": "치역",
+            "src": "stem",
+            "quote": "함수 $y=-\\sqrt{3x+6}+1$의 정의역이 $\\{x\\mid x\\ge a\\}$, 치역이 $\\{y\\mid y\\le b\\}$일 때, $a+b$의 값은? [4.2점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "근호 앞 반사로 정의역·치역 부등호 방향 전환",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "근호 안의 비음수 조건과 출력 범위를 함께 이용하여 정의역·치역 또는 그 경계 상수를 정한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_6071b02670e72f23c2da0ae7ef260fc007c521f3ea4e43b20ee8a1e611156baa",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e9a161b720d0781c0a7af41cc8317be0ad8e4b4171b2de033d4386a34d720599"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a4f977f35eaba852ac38d97e05670248014c9808dcb88a47306c7a12e3b4f265"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "src": "stem",
+            "quote": "함수 $y=1+\\dfrac{2}{x+1}$의 그래프에 대한 설명 중 옳지 않은 것은? [4.3점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "사분면",
+            "src": "stem",
+            "quote": "함수 $y=1+\\dfrac{2}{x+1}$의 그래프에 대한 설명 중 옳지 않은 것은? [4.3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "점근선",
+            "src": "solution",
+            "quote": "[키포인트] $y=q+\\dfrac{k}{x-p}$의 점근선은 $x=p$, $y=q$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "[키포인트] $y=q+\\dfrac{k}{x-p}$의 점근선은 $x=p$, $y=q$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 부호의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "대칭중심이 왼쪽 위에 있는 유리함수에서 제4사분면의 불가능성을 부호로 판단",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "유리함수의 평행이동 꼴에서 점근선과 각 구간의 부호를 확인하여 방문 사분면을 판정한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_81cd78066d20ff2fd45276aa476424f293fb7247227599b69dfff7306da1c24d",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "55a5f99ee860640d48cba2cad7a00ddb21fe2659feed6dd4b4766a0757227329"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "924fbdf589952723aafef4c9201df180a83984a9d9177f3981fccf807e8360c3"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "src": "stem",
+            "quote": "자연수 전체에서 정의된 함수\n$$f(n)=\\begin{cases}2n+a&(n\\text{은 짝수})\\\\n^2-a&(n\\text{은 홀수})\\end{cases}$$\n가 $f(4)=f(1)+5$를 만족할 때, $f(3)$의 값은? [4.3점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "src": "stem",
+            "quote": "자연수 전체에서 정의된 함수\n$$f(n)=\\begin{cases}2n+a&(n\\text{은 짝수})\\\\n^2-a&(n\\text{은 홀수})\\end{cases}$$\n가 $f(4)=f(1)+5$를 만족할 때, $f(3)$의 값은? [4.3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "[키포인트] 입력값의 홀짝에 따라 서로 다른 식을 사용한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 경우분류의 적용을 직접 보여 준다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "$8+a=(1-a)+5$에서 $2a=-2$, 따라서 $a=-1$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 대입의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "자연수 전체에서 정의된 함수\n$$f(n)=\\begin{cases}2n+a&(n\\text{은 짝수})\\\\n^2-a&(n\\text{은 홀수})\\end{cases}$$\n가 $f(4)=f(1)+5$를 만족할 때, $f(3)$의 값은? [4.3점]"
+          },
+          {
+            "term": "경우분류",
+            "src": "stem",
+            "quote": "자연수 전체에서 정의된 함수\n$$f(n)=\\begin{cases}2n+a&(n\\text{은 짝수})\\\\n^2-a&(n\\text{은 홀수})\\end{cases}$$\n가 $f(4)=f(1)+5$를 만족할 때, $f(3)$의 값은? [4.3점]"
+          },
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "가 $f(4)=f(1)+5$를 만족할 때, $f(3)$의 값은? [4.3점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "한 점의 함숫값 대신 두 가지의 값 사이 관계로 상수 결정",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "입력에 맞는 가지를 선택하고 주어진 함숫값 조건으로 미지계수를 복원한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_c67348a9b2f1c0390b23aeefdd4da31905947930b8de382253d1b1459a0110b1",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "07cac2fa1acc272df4f51ae48b1ba442715f504000781c2c19773c137b04a548"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "44975867a7022c442ebc914cf7799fa24206c980500add783dec0c9f8b99666c"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리식",
+            "src": "stem",
+            "quote": "$x<1$일 때, $2(x-1)+\\dfrac8{x-1}$의 최댓값은? [4.4점]"
+          },
+          {
+            "term": "부등식",
+            "src": "stem",
+            "quote": "$x<1$일 때, $2(x-1)+\\dfrac8{x-1}$의 최댓값은? [4.4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "$x<1$일 때, $2(x-1)+\\dfrac8{x-1}$의 최댓값은? [4.4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "산술기하평균",
+            "src": "solution",
+            "quote": "[키포인트] 음수인 $x-1$을 양수로 바꾸어 산술평균과 기하평균의 관계를 적용한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 산술기하평균의 적용을 직접 보여 준다."
+          },
+          {
+            "term": "등호조건",
+            "src": "solution",
+            "quote": "등호는 $2t=\\dfrac8t$, 즉 $t=2$일 때 성립한다. 이때 $x=-1<1$이므로 최댓값은 $-8$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 등호조건의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "$x<1$일 때, $2(x-1)+\\dfrac8{x-1}$의 최댓값은? [4.4점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "음수 변수 자체 대신 이동된 음수식과 서로 다른 가중치를 양수치환",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "부호를 양수로 맞춘 뒤 산술평균과 기하평균의 관계를 적용하고 등호 조건을 확인한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_8b1dde0d4aba91b6b43c2e79250769c655995182d59fc0ec06a65a9c08f472b6",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "831616cc879a0b429407d685970dd04a81477c2aefcfe7e4fff879f80836c632"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c73d1431f9475d2637216f48308e4d6cd3a7739cd0623bdda05c80b878a60523"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "src": "stem",
+            "quote": "함수 $f(x)=\\dfrac{x}{1+3x}$에 대하여 $f^1=f$, $f^{n+1}=f\\circ f^n$으로 정의한다. $f^n(1)=\\dfrac1{25}$를 만족하는 자연수 $n$의 값은? [4.5점]"
+          },
+          {
+            "term": "반복합성",
+            "src": "stem",
+            "quote": "함수 $f(x)=\\dfrac{x}{1+3x}$에 대하여 $f^1=f$, $f^{n+1}=f\\circ f^n$으로 정의한다. $f^n(1)=\\dfrac1{25}$를 만족하는 자연수 $n$의 값은? [4.5점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "함수 $f(x)=\\dfrac{x}{1+3x}$에 대하여 $f^1=f$, $f^{n+1}=f\\circ f^n$으로 정의한다. $f^n(1)=\\dfrac1{25}$를 만족하는 자연수 $n$의 값은? [4.5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "반복합성",
+            "src": "solution",
+            "quote": "[키포인트] 함숫값의 역수를 보면 합성할 때마다 더해지는 수가 일정하다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 반복합성의 적용을 직접 보여 준다."
+          },
+          {
+            "term": "역수",
+            "src": "solution",
+            "quote": "[키포인트] 함숫값의 역수를 보면 합성할 때마다 더해지는 수가 일정하다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "함수 $f(x)=\\dfrac{x}{1+3x}$에 대하여 $f^1=f$, $f^{n+1}=f\\circ f^n$으로 정의한다. $f^n(1)=\\dfrac1{25}$를 만족하는 자연수 $n$의 값은? [4.5점]"
+          },
+          {
+            "term": "반복합성",
+            "src": "stem",
+            "quote": "함수 $f(x)=\\dfrac{x}{1+3x}$에 대하여 $f^1=f$, $f^{n+1}=f\\circ f^n$으로 정의한다. $f^n(1)=\\dfrac1{25}$를 만족하는 자연수 $n$의 값은? [4.5점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "반복횟수를 주는 대신 최종값으로 반복횟수 역산",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "역수의 변화가 합성마다 일정하다는 구조로 반복합성의 일반식과 미지값을 구한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_7d36ecccda66af74884889cfb719378d1cf62b24e46fed4c20d19beb58df05c4",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3fd1e1347e7c9a505f3dd51d8fc2811e0aee3be1b8e4b5f04eefb326c72ca023"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2466d6a5e20dafa64f558536892d9df6df5526dfaf50599e905a33fb93b2de41"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이차식",
+            "src": "stem",
+            "quote": "세 실수 $a,b,c$에 대하여 $4a+2b-6c-a^2-b^2-3c^2$의 최댓값은? [4.6점]"
+          },
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "세 실수 $a,b,c$에 대하여 $4a+2b-6c-a^2-b^2-3c^2$의 최댓값은? [4.6점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "세 실수 $a,b,c$에 대하여 $4a+2b-6c-a^2-b^2-3c^2$의 최댓값은? [4.6점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "[키포인트] 각각의 문자를 완전제곱식으로 묶는다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "등호조건",
+            "src": "solution",
+            "quote": "$a=2,b=1,c=-1$에서 등호가 성립하므로 최댓값은 $8$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 등호조건의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "세 실수 $a,b,c$에 대하여 $4a+2b-6c-a^2-b^2-3c^2$의 최댓값은? [4.6점]"
+          },
+          {
+            "term": "전칭명제",
+            "src": "stem",
+            "quote": "세 실수 $a,b,c$에 대하여 $4a+2b-6c-a^2-b^2-3c^2$의 최댓값은? [4.6점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "항상성립 상수의 최솟값을 제곱식이 빠진 표현의 최댓값으로 전환",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "각 문자에 대하여 완전제곱식을 만들고 모든 실수에서 성립하는 경계 및 등호 조건을 구한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_3ef51b44b8fd643736e159cc19ae963d45cff5e2627abebc5f439b5554662053",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "af8bdd65edf790f4e2a6e3a8e11cafc9d8b8474b5924d04627f1410e7c37bcf1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "557088db918d9db63293c9b80106097dde2f30c553525bce177f23706c58e079"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "src": "stem",
+            "quote": "함수 $y=-\\sqrt{ax+4}+b$의 그래프가 제1, 제3, 제4사분면을 모두 지나고 제2사분면은 지나지 않는다. 상수 $a,b$의 범위로 옳은 것은? (단, $a\\ne0$이다.) [4.7점]"
+          },
+          {
+            "term": "사분면",
+            "src": "stem",
+            "quote": "함수 $y=-\\sqrt{ax+4}+b$의 그래프가 제1, 제3, 제4사분면을 모두 지나고 제2사분면은 지나지 않는다. 상수 $a,b$의 범위로 옳은 것은? (단, $a\\ne0$이다.) [4.7점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "함수 $y=-\\sqrt{ax+4}+b$의 그래프가 제1, 제3, 제4사분면을 모두 지나고 제2사분면은 지나지 않는다. 상수 $a,b$의 범위로 옳은 것은? (단, $a\\ne0$이다.) [4.7점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "$a>0$이면 그래프는 오른쪽 아래로 뻗는다. 제1사분면을 지나려면 시작점의 높이 $b$가 양수여야 하는데, 시작점의 $x$좌표 $-\\dfrac4a$가 음수이므로 제2사분면도 지나게 된다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 경우분류의 적용을 직접 보여 준다."
+          },
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "$a>0$이면 그래프는 오른쪽 아래로 뻗는다. 제1사분면을 지나려면 시작점의 높이 $b$가 양수여야 하는데, 시작점의 $x$좌표 $-\\dfrac4a$가 음수이므로 제2사분면도 지나게 된다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 부호의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "사분면",
+            "src": "stem",
+            "quote": "함수 $y=-\\sqrt{ax+4}+b$의 그래프가 제1, 제3, 제4사분면을 모두 지나고 제2사분면은 지나지 않는다. 상수 $a,b$의 범위로 옳은 것은? (단, $a\\ne0$이다.) [4.7점]"
+          },
+          {
+            "term": "조건",
+            "src": "stem",
+            "quote": "(단, $a\\ne0$이다.)"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "무리함수 수직반사 후 방문 사분면을 바꾸어 시작점·절편의 부호 관계 판단",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "근호 그래프의 진행 방향과 시작점·축과의 교점의 부호가 사분면 조건과 동시에 맞아야 한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_fa228cf4020224aab52984c1b92adecf4e1818d9740acde04638cf71efada17e",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4691a1e3ca21ae301b07c490776b7c8c12fb6f511ee47d56cdfd255790e1cd86"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7351db947a1591a4bfcded1da0801f5b85edac82b806b17d4a79359220e25025"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "역함수",
+            "src": "stem",
+            "quote": "함수 $f$의 역함수를 $g$라 하고 $h(x)=f(2x+3)$이라 하자. $h^{-1}(5)$를 $g(5)$로 나타낸 것은? [4.7점]"
+          },
+          {
+            "term": "합성함수",
+            "src": "stem",
+            "quote": "함수 $f$의 역함수를 $g$라 하고 $h(x)=f(2x+3)$이라 하자. $h^{-1}(5)$를 $g(5)$로 나타낸 것은? [4.7점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "역함수",
+            "src": "stem",
+            "quote": "함수 $f$의 역함수를 $g$라 하고 $h(x)=f(2x+3)$이라 하자. $h^{-1}(5)$를 $g(5)$로 나타낸 것은? [4.7점]"
+          },
+          {
+            "term": "함숫값",
+            "src": "stem",
+            "quote": "함수 $f$의 역함수를 $g$라 하고 $h(x)=f(2x+3)$이라 하자. $h^{-1}(5)$를 $g(5)$로 나타낸 것은? [4.7점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "src": "solution",
+            "quote": "양변에 역함수 $g$를 적용하면 $2x+3=g(5)$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "방정식",
+            "src": "solution",
+            "quote": "[키포인트] $h^{-1}(5)$는 $h(x)=5$를 만족하는 입력이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 방정식의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "역함수",
+            "src": "stem",
+            "quote": "함수 $f$의 역함수를 $g$라 하고 $h(x)=f(2x+3)$이라 하자. $h^{-1}(5)$를 $g(5)$로 나타낸 것은? [4.7점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "변환된 역함수 전체 식 대신 한 입력에서의 역함숫값 추출",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "역함수의 정의로 안쪽 일차식을 되돌려 입력변환 뒤의 역함수나 역함숫값을 표현한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_2a8269c18beb3733c9f329f5820f0ab62ad1a836f70b1449cb942119b16b012d",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a5ab42761bf3b845b6672cde38925fbba875adcd45929ee2861165c4590989eb"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "07feef8b264785b020f529c71571561e0a5115433ff693b9d4e4fba3e371ec8e"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "조각함수",
+            "src": "stem",
+            "quote": "실수 전체에서 $\\{y\\mid y>-1\\}$로의 함수 $f$가\n$$f(x)=\\begin{cases}\\dfrac{x-2}{4-x}&(x<2)\\\\\\sqrt{x-2}&(x\\ge2)\\end{cases}$$\n일 때, $f^{-1}\\!\\left(-\\dfrac12\\right)+f^{-1}(3)$의 값은? [4.7점]"
+          },
+          {
+            "term": "역함수",
+            "src": "stem",
+            "quote": "실수 전체에서 $\\{y\\mid y>-1\\}$로의 함수 $f$가\n$$f(x)=\\begin{cases}\\dfrac{x-2}{4-x}&(x<2)\\\\\\sqrt{x-2}&(x\\ge2)\\end{cases}$$\n일 때, $f^{-1}\\!\\left(-\\dfrac12\\right)+f^{-1}(3)$의 값은? [4.7점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "실수 전체에서 $\\{y\\mid y>-1\\}$로의 함수 $f$가\n$$f(x)=\\begin{cases}\\dfrac{x-2}{4-x}&(x<2)\\\\\\sqrt{x-2}&(x\\ge2)\\end{cases}$$\n일 때, $f^{-1}\\!\\left(-\\dfrac12\\right)+f^{-1}(3)$의 값은? [4.7점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "치역",
+            "src": "solution",
+            "quote": "[키포인트] 역함수의 입력값이 어느 가지의 치역에 속하는지 먼저 확인한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "방정식",
+            "src": "solution",
+            "quote": "$x<2$에서는 $f(x)=-1+\\dfrac2{4-x}$이므로 $-1<f(x)<0$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 방정식의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역",
+            "src": "stem",
+            "quote": "실수 전체에서 $\\{y\\mid y>-1\\}$로의 함수 $f$가\n$$f(x)=\\begin{cases}\\dfrac{x-2}{4-x}&(x<2)\\\\\\sqrt{x-2}&(x\\ge2)\\end{cases}$$\n일 때, $f^{-1}\\!\\left(-\\dfrac12\\right)+f^{-1}(3)$의 값은? [4.7점]"
+          },
+          {
+            "term": "치역",
+            "src": "stem",
+            "quote": "실수 전체에서 $\\{y\\mid y>-1\\}$로의 함수 $f$가\n$$f(x)=\\begin{cases}\\dfrac{x-2}{4-x}&(x<2)\\\\\\sqrt{x-2}&(x\\ge2)\\end{cases}$$\n일 때, $f^{-1}\\!\\left(-\\dfrac12\\right)+f^{-1}(3)$의 값은? [4.7점]"
+          },
+          {
+            "term": "경우분류",
+            "src": "stem",
+            "quote": "실수 전체에서 $\\{y\\mid y>-1\\}$로의 함수 $f$가\n$$f(x)=\\begin{cases}\\dfrac{x-2}{4-x}&(x<2)\\\\\\sqrt{x-2}&(x\\ge2)\\end{cases}$$\n일 때, $f^{-1}\\!\\left(-\\dfrac12\\right)+f^{-1}(3)$의 값은? [4.7점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "좌측 유리·우측 양의무리 가지로 순서를 바꾸고 출력부호로 식을 선택",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "요구 출력이 어느 가지의 치역인지 결정하고 그 가지의 방정식을 풀어 입력을 복원한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_9fb96c666c06dd6267295446fccefe6ecc1bf6657c95b1bfee3d5f8f2242f283",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4cff6fc4ac83d85ee5dbc71e8f1a5f5499316c16c035f0e80f9497d7be39a652"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d60bdee6dc624c3885d868ba58a3d5b20d1c9f84dc3c2a3145881e48b403cfe5"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "빈칸 채우기",
+      "slots": {
+        "given": [
+          {
+            "term": "무리수",
+            "src": "stem",
+            "quote": "다음은 자연수 $n$에 대하여 $\\sqrt{n^2+n}$이 무리수임을 보이는 과정이다."
+          },
+          {
+            "term": "제곱근",
+            "src": "stem",
+            "quote": "다음은 자연수 $n$에 대하여 $\\sqrt{n^2+n}$이 무리수임을 보이는 과정이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "다음은 자연수 $n$에 대하여 $\\sqrt{n^2+n}$이 무리수임을 보이는 과정이다.\n\n유리수라고 가정하여 $\\sqrt{n^2+n}=\\dfrac qp$ ($p,q$는 서로소인 자연수)로 놓으면 $p^2(n^2+n)=q^2$이다. 서로소 조건에 의해 $p=1$이므로 $q^2=n^2+n$이다.\n\n따라서 $q^2-n^2=\\boxed{\\text{(가)}}$이고, $(n+1)^2-n^2=\\boxed{\\text{(나)}}$이다. 자연수 $n$에서 $0<n<2n+1$이므로 $n^2<q^2<(n+1)^2$가 되어 모순이다.\n\n(가), (나)에 알맞은 식을 각각 $A(n),B(n)$이라 할 때, $A(4)+B(3)$의 값은? [4.8점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "귀류법",
+            "src": "solution",
+            "quote": "이를 이용한 귀류법의 빈칸은 올바르며, $A(4)+B(3)=4+7=11$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "연속정수",
+            "src": "solution",
+            "quote": "[키포인트] 서로 이웃한 두 정수의 제곱 사이에는 다른 정수의 제곱이 없다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 연속정수의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "다음은 자연수 $n$에 대하여 $\\sqrt{n^2+n}$이 무리수임을 보이는 과정이다."
+          },
+          {
+            "term": "서로소",
+            "src": "stem",
+            "quote": "유리수라고 가정하여 $\\sqrt{n^2+n}=\\dfrac qp$ ($p,q$는 서로소인 자연수)로 놓으면 $p^2(n^2+n)=q^2$이다. 서로소 조건에 의해 $p=1$이므로 $q^2=n^2+n$이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "q의 홀짝 분류 대신 n을 기준으로 두 연속제곱의 차를 비교",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "유리수 가정 아래 정수의 제곱이 연속한 두 정수의 제곱 사이에 놓인다는 모순을 만든다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_6d9306bba49e0fbf0a5440298f0589e7df580758b08782a7a3fef6f94a6c7889",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "45c2cb36ddfde3da5bce71a2433104a53c3026fd090bf7c97c8277fa179ed154"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cd70c9d3be6820b7cfd8ee4747fb61377b6fe8f21d834e00d9eb954540343d6b"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "절대부등식",
+            "src": "stem",
+            "quote": "두 실수 $a,b$에 대하여 항상 옳은 것만을 <보기>에서 있는 대로 고른 것은?"
+          },
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "두 실수 $a,b$에 대하여 항상 옳은 것만을 <보기>에서 있는 대로 고른 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "두 실수 $a,b$에 대하여 항상 옳은 것만을 <보기>에서 있는 대로 고른 것은?\n\n<보기>\nㄱ. $(a+b)^2\\ge4ab$\nㄴ. $\\sqrt{\\dfrac{a^2+b^2}{2}}\\ge\\dfrac{a+b}{2}$\nㄷ. $|a-b|\\ge|a|+|b|$ [4.8점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "ㄱ. $(a+b)^2-4ab=(a-b)^2\\ge0$이므로 참이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 완전제곱식의 적용을 직접 보여 준다."
+          },
+          {
+            "term": "반례",
+            "src": "solution",
+            "quote": "[키포인트] 항등적으로 참인지 제곱식으로 확인하고, 거짓이면 반례 하나를 찾는다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "두 실수 $a,b$에 대하여 항상 옳은 것만을 <보기>에서 있는 대로 고른 것은?"
+          },
+          {
+            "term": "전칭명제",
+            "src": "stem",
+            "quote": "두 실수 $a,b$에 대하여 항상 옳은 것만을 <보기>에서 있는 대로 고른 것은?"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "완전제곱 항등식·평균부등식과 잘못된 삼각부등식 방향을 비교",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "제곱식의 비음수성과 삼각부등식으로 항상 성립 여부를 판단하며 필요한 경우 반례로 거짓을 배제한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_73bc2c99b6fe441cb679b589766c895b82fdf19c35e0891b79bab88498a1a5ff",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "60ea72eeb3aa98e385edf3849772e93d33bfedc3eb67ceb801e56b2469b2f6a7"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3224373118efef9c1bddec9fce12efd254f18777c5ac87e0631dc466300cc366"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "src": "stem",
+            "quote": "함수 $f(x)=\\dfrac{a}{x-2}+b$에 대하여 $y=|f(2x+a)+b|$의 그래프가 $y$축에 대하여 대칭이다. $a^2+b^2$의 값은? (단, $a\\ne0$이다.) [4.9점]"
+          },
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "함수 $f(x)=\\dfrac{a}{x-2}+b$에 대하여 $y=|f(2x+a)+b|$의 그래프가 $y$축에 대하여 대칭이다. $a^2+b^2$의 값은? (단, $a\\ne0$이다.) [4.9점]"
+          },
+          {
+            "term": "대칭성",
+            "src": "stem",
+            "quote": "함수 $f(x)=\\dfrac{a}{x-2}+b$에 대하여 $y=|f(2x+a)+b|$의 그래프가 $y$축에 대하여 대칭이다. $a^2+b^2$의 값은? (단, $a\\ne0$이다.) [4.9점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "함수 $f(x)=\\dfrac{a}{x-2}+b$에 대하여 $y=|f(2x+a)+b|$의 그래프가 $y$축에 대하여 대칭이다. $a^2+b^2$의 값은? (단, $a\\ne0$이다.) [4.9점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "점근선",
+            "src": "solution",
+            "quote": "[키포인트] 유일한 수직점근선의 위치를 먼저 맞추고 좌우의 함숫값을 비교한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대칭성",
+            "src": "solution",
+            "quote": "수직점근선은 $x=\\dfrac{2-a}{2}$ 하나이다. $y$축 대칭이려면 이 점근선도 $x=0$이어야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 대칭성의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "대칭성",
+            "src": "stem",
+            "quote": "함수 $f(x)=\\dfrac{a}{x-2}+b$에 대하여 $y=|f(2x+a)+b|$의 그래프가 $y$축에 대하여 대칭이다. $a^2+b^2$의 값은? (단, $a\\ne0$이다.) [4.9점]"
+          },
+          {
+            "term": "조건",
+            "src": "stem",
+            "quote": "(단, $a\\ne0$이다.)"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "입력확대와 계수이동을 결합한 절댓값 그래프에서 최종함숫값 대신 계수제곱합",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "입력변환 후 수직점근선을 대칭축에 맞추고 절댓값 함수의 좌우 대칭 조건으로 나머지 상수를 정한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_4ab9855f19099981b78cc1243b681f9e014ec82e1fd304bac007aced2b80cad8",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "08016ab5c7b8829ec8303ad3804eb9ef3a24b21fe260afd28aef4b0d969ce055"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "87ed90da27e65c88c5e233bfa1a9e3d74bbe4705af7e180cd3463740cfa565f3"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이차함수",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=x^2-2x+5$, $g(x)=x^2+3x+k$에 대하여 방정식 $f(g(x))=f(x)$의 서로 다른 실근이 정확히 $2$개가 되도록 하는 모든 정수 $k$의 합은? [5점]"
+          },
+          {
+            "term": "합성함수",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=x^2-2x+5$, $g(x)=x^2+3x+k$에 대하여 방정식 $f(g(x))=f(x)$의 서로 다른 실근이 정확히 $2$개가 되도록 하는 모든 정수 $k$의 합은? [5점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=x^2-2x+5$, $g(x)=x^2+3x+k$에 대하여 방정식 $f(g(x))=f(x)$의 서로 다른 실근이 정확히 $2$개가 되도록 하는 모든 정수 $k$의 합은? [5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "$f(g(x))-f(x)=(g(x)-x)(g(x)+x-2)$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 인수분해의 적용을 직접 보여 준다."
+          },
+          {
+            "term": "판별식",
+            "src": "solution",
+            "quote": "두 판별식을 각각 $D_1,D_2$라 하면 $D_1=4-4k$, $D_2=24-4k$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "공통근",
+            "src": "solution",
+            "quote": "$k\\le0$이면 두 방정식은 각각 서로 다른 두 실근을 갖는다. 두 식의 차는 $2x-2$이므로 공통근은 많아야 하나여서 전체 실근은 적어도 $3$개이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=x^2-2x+5$, $g(x)=x^2+3x+k$에 대하여 방정식 $f(g(x))=f(x)$의 서로 다른 실근이 정확히 $2$개가 되도록 하는 모든 정수 $k$의 합은? [5점]"
+          },
+          {
+            "term": "실근",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=x^2-2x+5$, $g(x)=x^2+3x+k$에 대하여 방정식 $f(g(x))=f(x)$의 서로 다른 실근이 정확히 $2$개가 되도록 하는 모든 정수 $k$의 합은? [5점]"
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "두 함수 $f(x)=x^2-2x+5$, $g(x)=x^2+3x+k$에 대하여 방정식 $f(g(x))=f(x)$의 서로 다른 실근이 정확히 $2$개가 되도록 하는 모든 정수 $k$의 합은? [5점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "정수매개변수의 개수 대신 합을 묻고 정수 중근 경계도 분리 검토",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "이차함수의 같은 출력 조건을 두 이차방정식으로 나누고 판별식과 공통근을 함께 고려해 서로 다른 실근 수를 센다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_1970ff581c7224564f2af26333a3a2b9fd48328390559cd3505f156d0ce093a1",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "37dcd1549a5bb27c790c9aec347bfae62d4aecf21545fe80c0e7fcaa9e6fb948"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1486d427c113e41bfeaed07026f560404b811269d4e9dce176525a03787b8d95"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "src": "stem",
+            "quote": "[서술형 1] 유리함수 $y=\\dfrac{k}{x}$의 그래프를 $x$축 방향으로 $2$만큼, $y$축 방향으로 $3$만큼 평행이동하였다. 옮긴 그래프가 제3사분면을 지나지 않는다. (단, $k\\ne0$이다.) [총 4점] [부분점수 부여]"
+          },
+          {
+            "term": "평행이동",
+            "src": "stem",
+            "quote": "[서술형 1] 유리함수 $y=\\dfrac{k}{x}$의 그래프를 $x$축 방향으로 $2$만큼, $y$축 방향으로 $3$만큼 평행이동하였다. 옮긴 그래프가 제3사분면을 지나지 않는다. (단, $k\\ne0$이다.) [총 4점] [부분점수 부여]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "[서술형 1] 유리함수 $y=\\dfrac{k}{x}$의 그래프를 $x$축 방향으로 $2$만큼, $y$축 방향으로 $3$만큼 평행이동하였다. 옮긴 그래프가 제3사분면을 지나지 않는다. (단, $k\\ne0$이다.) [총 4점] [부분점수 부여]\n\n(1) 평행이동한 함수의 식을 구하시오. [1점]\n(2) $k$의 범위를 구하는 과정을 서술하시오. [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행이동",
+            "src": "solution",
+            "quote": "[키포인트] 제3사분면을 지나지 않으려면 $x<0$인 모든 점에서 $y\\ge0$이어야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 평행이동의 적용을 직접 보여 준다."
+          },
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "[키포인트] 제3사분면을 지나지 않으려면 $x<0$인 모든 점에서 $y\\ge0$이어야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 부호의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "조건",
+            "src": "stem",
+            "quote": "(단, $k\\ne0$이다.)"
+          },
+          {
+            "term": "사분면",
+            "src": "stem",
+            "quote": "[서술형 1] 유리함수 $y=\\dfrac{k}{x}$의 그래프를 $x$축 방향으로 $2$만큼, $y$축 방향으로 $3$만큼 평행이동하였다. 옮긴 그래프가 제3사분면을 지나지 않는다. (단, $k\\ne0$이다.) [총 4점] [부분점수 부여]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "평행이동 방향과 배제사분면을 함께 반전하여 x<0에서의 부호범위 추론",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "평행이동하거나 점근선으로 복원한 유리함수의 특정 반직선에서의 부호 조건으로 매개변수 범위를 정한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_90a04d3c876d5a960498005b1196a73bbf4f57e57f88780816ff9f784b013134",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a34de89543ae7404bbfb680db8609c3f06fde2f1fffc1807d8e86cdbd5ca9ecd"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b7647dcf1ccfac337906bc3340493d82c7e93abd94655bf9a7ddf7269ee42502"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "src": "stem",
+            "quote": "[서술형 2] 함수 $f(x)=\\sqrt{x+6}$의 그래프와 그 역함수의 그래프의 교점을 $A$라 한다. 직선 $y=-x-4$가 $y=f(x)$와 만나는 점을 $B$, 역함수의 그래프와 만나는 점을 $C$라 하자. [총 5점] [부분점수 부여]"
+          },
+          {
+            "term": "역함수",
+            "src": "stem",
+            "quote": "[서술형 2] 함수 $f(x)=\\sqrt{x+6}$의 그래프와 그 역함수의 그래프의 교점을 $A$라 한다. 직선 $y=-x-4$가 $y=f(x)$와 만나는 점을 $B$, 역함수의 그래프와 만나는 점을 $C$라 하자. [총 5점] [부분점수 부여]"
+          },
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "[서술형 2] 함수 $f(x)=\\sqrt{x+6}$의 그래프와 그 역함수의 그래프의 교점을 $A$라 한다. 직선 $y=-x-4$가 $y=f(x)$와 만나는 점을 $B$, 역함수의 그래프와 만나는 점을 $C$라 하자. [총 5점] [부분점수 부여]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "[서술형 2] 함수 $f(x)=\\sqrt{x+6}$의 그래프와 그 역함수의 그래프의 교점을 $A$라 한다. 직선 $y=-x-4$가 $y=f(x)$와 만나는 점을 $B$, 역함수의 그래프와 만나는 점을 $C$라 하자. [총 5점] [부분점수 부여]\n\n(1) $A,B,C$의 좌표를 각각 구하시오. [3점]\n(2) 삼각형 $ABC$의 넓이를 구하는 과정을 서술하시오. [2점]"
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "[서술형 2] 함수 $f(x)=\\sqrt{x+6}$의 그래프와 그 역함수의 그래프의 교점을 $A$라 한다. 직선 $y=-x-4$가 $y=f(x)$와 만나는 점을 $B$, 역함수의 그래프와 만나는 점을 $C$라 하자. [총 5점] [부분점수 부여]\n\n(1) $A,B,C$의 좌표를 각각 구하시오. [3점]\n(2) 삼각형 $ABC$의 넓이를 구하는 과정을 서술하시오. [2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭성",
+            "src": "solution",
+            "quote": "[키포인트] 증가함수와 역함수의 교점은 $y=x$ 위에 있으며 두 그래프는 그 직선에 대하여 대칭이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 대칭성의 적용을 직접 보여 준다."
+          },
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "$A$와 직선 $x+y+4=0$ 사이의 거리는 $\\dfrac{|3+3+4|}{\\sqrt2}=5\\sqrt2$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "[키포인트] 증가함수와 역함수의 교점은 $y=x$ 위에 있으며 두 그래프는 그 직선에 대하여 대칭이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 삼각형넓이공식의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "[서술형 2] 함수 $f(x)=\\sqrt{x+6}$의 그래프와 그 역함수의 그래프의 교점을 $A$라 한다. 직선 $y=-x-4$가 $y=f(x)$와 만나는 점을 $B$, 역함수의 그래프와 만나는 점을 $C$라 하자. [총 5점] [부분점수 부여]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "원점을 지나는 반대각선 대신 평행이동한 대칭직선과의 교점을 이용한 넓이",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "증가함수와 역함수의 대칭 관계 및 직선과의 교점으로 좌표를 정하고 삼각형의 넓이 또는 둘레를 계산한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_c80a59d582d1f36db76596587a6f18dd9a2ce2df4b6caeb48357d3dff2f3bde1",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "75dad5396bc2ab9d4c6e745f584737d9c4336282e1a314810a08241e2f8b2042"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7af5a825f79d0881f08f6e28037943d4536993b1b84a9277a2e02d1bb50619de"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "부분집합",
+            "src": "stem",
+            "quote": "[서술형 3] 전체집합 $U=\\{0,1,2,3\\}$의 공집합이 아닌 두 부분집합 $A,B$에 대하여 다음 명제를 생각하자. [총 5점] [부분점수 부여]"
+          },
+          {
+            "term": "명제",
+            "src": "stem",
+            "quote": "[서술형 3] 전체집합 $U=\\{0,1,2,3\\}$의 공집합이 아닌 두 부분집합 $A,B$에 대하여 다음 명제를 생각하자. [총 5점] [부분점수 부여]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "부정",
+            "src": "stem",
+            "quote": "[서술형 3] 전체집합 $U=\\{0,1,2,3\\}$의 공집합이 아닌 두 부분집합 $A,B$에 대하여 다음 명제를 생각하자. [총 5점] [부분점수 부여]\n\n(가) $A$의 모든 원소 $x$에 대하여 $x(x-3)<0$이다.\n(나) $B$의 모든 원소 $x$에 대하여 $x\\in A$이다.\n\n(1) (가), (나)의 부정을 각각 구하시오. [2점]\n(2) 두 부정이 모두 참이 되는 순서쌍 $(A,B)$의 개수를 구하는 과정을 서술하시오. [3점]"
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "[서술형 3] 전체집합 $U=\\{0,1,2,3\\}$의 공집합이 아닌 두 부분집합 $A,B$에 대하여 다음 명제를 생각하자. [총 5점] [부분점수 부여]\n\n(가) $A$의 모든 원소 $x$에 대하여 $x(x-3)<0$이다.\n(나) $B$의 모든 원소 $x$에 대하여 $x\\in A$이다.\n\n(1) (가), (나)의 부정을 각각 구하시오. [2점]\n(2) 두 부정이 모두 참이 되는 순서쌍 $(A,B)$의 개수를 구하는 과정을 서술하시오. [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "부정",
+            "src": "solution",
+            "quote": "[키포인트] 전칭명제의 부정은 반례 원소가 하나 이상 존재한다는 뜻이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "따라서 순서쌍의 수는 $2(16-2)+5(16-4)+4(16-8)+(16-16)$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 경우분류의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부분집합",
+            "src": "stem",
+            "quote": "[서술형 3] 전체집합 $U=\\{0,1,2,3\\}$의 공집합이 아닌 두 부분집합 $A,B$에 대하여 다음 명제를 생각하자. [총 5점] [부분점수 부여]"
+          },
+          {
+            "term": "공집합",
+            "src": "stem",
+            "quote": "[서술형 3] 전체집합 $U=\\{0,1,2,3\\}$의 공집합이 아닌 두 부분집합 $A,B$에 대하여 다음 명제를 생각하자. [총 5점] [부분점수 부여]"
+          },
+          {
+            "term": "양화",
+            "src": "stem",
+            "quote": "[서술형 3] 전체집합 $U=\\{0,1,2,3\\}$의 공집합이 아닌 두 부분집합 $A,B$에 대하여 다음 명제를 생각하자. [총 5점] [부분점수 부여]\n\n(가) $A$의 모든 원소 $x$에 대하여 $x(x-3)<0$이다.\n(나) $B$의 모든 원소 $x$에 대하여 $x\\in A$이다.\n\n(1) (가), (나)의 부정을 각각 구하시오. [2점]\n(2) 두 부정이 모두 참이 되는 순서쌍 $(A,B)$의 개수를 구하는 과정을 서술하시오. [3점]"
+          },
+          {
+            "term": "조건",
+            "src": "stem",
+            "quote": "두 부정이 모두 참이 되는"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "두번째 명제를 전칭으로 바꾸어 부정이 부분집합이 아님이 되도록 하고 여집합 경우수로 계산",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "양화명제의 부정을 원소의 포함·제외 조건으로 바꾸고 공집합 제외 조건을 지키며 부분집합 순서쌍을 센다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_a6cdf7e1686e3249935f6b39318a4b1afea30dd20f74ea02161306b651a645bf",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bc6a937edad3e846802c5ad8c0d1aaec2bb898c0ae467e6027bb863e473f19a1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3648f26409c2affae0574ac927110f86b8cf24bee47fcba514d436ceb1748598"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "src": "stem",
+            "quote": "[서술형 4] 집합 $X=\\{x\\mid x\\ge1\\}$에서 $Y=\\{y\\mid y\\le4\\}$로의 함수 $f(x)=4-\\dfrac{(x-1)^2}{3}$에 대하여 방정식 $f(x)=f^{-1}(x)$의 모든 실근의 곱을 구하는 과정을 서술하시오. [총 6점] [부분점수 부여]"
+          },
+          {
+            "term": "역함수",
+            "src": "stem",
+            "quote": "[서술형 4] 집합 $X=\\{x\\mid x\\ge1\\}$에서 $Y=\\{y\\mid y\\le4\\}$로의 함수 $f(x)=4-\\dfrac{(x-1)^2}{3}$에 대하여 방정식 $f(x)=f^{-1}(x)$의 모든 실근의 곱을 구하는 과정을 서술하시오. [총 6점] [부분점수 부여]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "[서술형 4] 집합 $X=\\{x\\mid x\\ge1\\}$에서 $Y=\\{y\\mid y\\le4\\}$로의 함수 $f(x)=4-\\dfrac{(x-1)^2}{3}$에 대하여 방정식 $f(x)=f^{-1}(x)$의 모든 실근의 곱을 구하는 과정을 서술하시오. [총 6점] [부분점수 부여]"
+          }
+        ],
+        "method": [
+          {
+            "term": "연립방정식",
+            "src": "solution",
+            "quote": "두 식을 빼면 $u-t=\\dfrac{u^2-t^2}{3}$, 즉 $(u-t)(u+t-3)=0$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 연립방정식의 적용을 직접 보여 준다."
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "① $u=t$이면 $t^2+3t-9=0$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 실제 풀이 단계가 경우분류의 적용을 직접 보여 준다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역",
+            "src": "stem",
+            "quote": "[서술형 4] 집합 $X=\\{x\\mid x\\ge1\\}$에서 $Y=\\{y\\mid y\\le4\\}$로의 함수 $f(x)=4-\\dfrac{(x-1)^2}{3}$에 대하여 방정식 $f(x)=f^{-1}(x)$의 모든 실근의 곱을 구하는 과정을 서술하시오. [총 6점] [부분점수 부여]"
+          },
+          {
+            "term": "치역",
+            "src": "stem",
+            "quote": "[서술형 4] 집합 $X=\\{x\\mid x\\ge1\\}$에서 $Y=\\{y\\mid y\\le4\\}$로의 함수 $f(x)=4-\\dfrac{(x-1)^2}{3}$에 대하여 방정식 $f(x)=f^{-1}(x)$의 모든 실근의 곱을 구하는 과정을 서술하시오. [총 6점] [부분점수 부여]"
+          },
+          {
+            "term": "실근",
+            "src": "stem",
+            "quote": "[서술형 4] 집합 $X=\\{x\\mid x\\ge1\\}$에서 $Y=\\{y\\mid y\\le4\\}$로의 함수 $f(x)=4-\\dfrac{(x-1)^2}{3}$에 대하여 방정식 $f(x)=f^{-1}(x)$의 모든 실근의 곱을 구하는 과정을 서술하시오. [총 6점] [부분점수 부여]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "비대각교점까지 구한 뒤 실근의 합 대신 곱을 요구",
+      "reasons": {
+        "given": "새 발문에 실제 제시된 대상·식을 인용했다.",
+        "goal": "최종 질문 또는 소문항의 요구를 그대로 인용했다.",
+        "method": "감소함수와 역함수의 교점을 좌표를 뒤바꾼 연립식으로 표현하여 대각선 위와 밖의 경우를 모두 처리한다.",
+        "condition": "문제의 수 범위, 함수 정의역·치역, 부호·양화 등 실제 제약을 인용했다."
+      },
+      "judgedBy": {
+        "agent": "palma_author (Astra)",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "questionUid": "qid_v1_e553061dc77ae8f62ef8b6bac2e1eb1f293e76d5a1ecd830b07123e99c8be236",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "973933d88e04a8edcf4cf6715014c22e22bb2bd860b457ad7965f281cdc85f21"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "23842564c3b2efd6400b236703fc71110d4add4f81507f275b63fe39b792ab26"
+        }
+      ]
+    }
+  ],
+  "sourceGitBlobSha": "4127304100f18adcbd5fe86c5e5e4940fb1f3292"
+}

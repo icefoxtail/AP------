@@ -1808,6 +1808,8 @@ function reportCenterEnsureWideOverlay() {
 }
 
 function reportCenterShowWideModal(title, html) {
+    const counseling = document.getElementById('archive-counsel-center');
+    if (counseling?.archiveCounselBeforeClose && !counseling.archiveCounselBeforeClose()) return false;
     const overlay = reportCenterEnsureWideOverlay();
     const titleEl = document.getElementById('report-center-wide-title');
     const bodyEl = document.getElementById('report-center-wide-body');
@@ -1844,6 +1846,8 @@ function reportCenterShowWideModal(title, html) {
 }
 
 function reportCenterCloseWideOverlay() {
+    const counseling = document.getElementById('archive-counsel-center');
+    if (counseling?.archiveCounselBeforeClose && !counseling.archiveCounselBeforeClose()) return false;
     const overlay = document.getElementById('report-center-wide-overlay');
     const bodyEl = document.getElementById('report-center-wide-body');
     if (overlay) {
@@ -3496,6 +3500,7 @@ function reportCenterBuildDrilldownShell(studentId) {
                         <div style="font-size:16px; font-weight:900; color:var(--text); line-height:1.35;">학교시험 분석 · 시험지 목록</div>
                         <div style="font-size:12px; font-weight:700; color:var(--secondary); margin-top:4px;">응시한 학교 시험지를 기준으로 리포트를 탐색합니다.</div>
                     </div>
+                    <button class="btn btn-primary" type="button" onclick="ArchiveCounselCenter.open()">출제 결과 상담</button>
                     <!-- 시험지 찾기 기능은 준비 중이라 이번 UX 정리에서는 노출하지 않는다. -->
                 </div>
                 ${bodyHtml}

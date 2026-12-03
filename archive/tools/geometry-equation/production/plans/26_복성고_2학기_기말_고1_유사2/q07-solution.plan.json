@@ -1,0 +1,67 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "label": "분자 조건"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "5",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "분모 조건"
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true,
+        "label": "공통 범위"
+      }
+    ]
+  },
+  "caption": "분모의 영점은 제외하고 근호의 실수 조건을 함께 적용한다.",
+  "accessibilityDescription": "분모의 영점은 제외하고 근호의 실수 조건을 함께 적용한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "분자 조건",
+      "mappedTo": [
+        "numberLine.rows[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "분모 조건",
+      "mappedTo": [
+        "numberLine.rows[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "공통 범위",
+      "mappedTo": [
+        "numberLine.rows[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "끝점의 포함 여부와 구간의 겹침을 같은 눈금에서 비교한다."
+  ]
+}

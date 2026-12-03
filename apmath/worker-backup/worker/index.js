@@ -19,6 +19,7 @@ import { handleStudents } from './routes/students.js';
 import { handleClasses } from './routes/classes.js';
 import { handleTeachers } from './routes/teachers.js';
 import { handleAttendanceHomework } from './routes/attendance-homework.js';
+import { handleCounselReports } from './routes/counsel-reports.js';
 import { handleExams } from './routes/exams.js';
 import { autoCompleteExpiredOperationMemos, handleOperations } from './routes/operations.js';
 import { getClassProgressInitialData, handleClassDaily } from './routes/class-daily.js';
@@ -1393,6 +1394,11 @@ async function handleApiRequest(request, env) {
           const teacher = isPublicWrongClinicRead ? null : await verifyAuth(request, env);
           const routed = await handleWrongClinics(request, env, teacher, path, url);
           if (routed) return routed;
+        }
+
+        if (resource === 'counsel-reports') {
+          const teacher = await verifyAuth(request, env);
+          return await handleCounselReports(request, env, teacher, path, url);
         }
 
         if (
