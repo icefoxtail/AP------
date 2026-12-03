@@ -23,9 +23,7 @@
       5
     ],
     "axisTickValues": {
-      "x": [
-        "4/3"
-      ],
+      "x": [],
       "y": [
         "2"
       ]
@@ -55,8 +53,8 @@
       ]
     }
   },
-  "caption": "첫째 로그함수의 점근선 x=4/3과 둘째 로그곡선의 교점 (4/3,2)이다.",
-  "accessibilityDescription": "둘째 로그곡선 y=log₂(3x−2)+1과 첫째 함수의 세로 점근선 x=4/3을 나타낸다. 교점의 좌표 (4/3,2)와 y축까지의 점선으로 두 값을 읽는다. 첫째 함수의 곡선 자체는 그리지 않는다.",
+  "caption": "첫째 로그함수의 점근선과 둘째 로그곡선의 교점을 나타낸다.",
+  "accessibilityDescription": "첫째 함수의 점근선과 둘째 곡선의 교점 P에서 수평 점선이 그림의 왼쪽 테두리까지 이어진다.",
   "sourceQuote": "함수 $y=\\log_2(3x-4)+5$의 그래프의 점근선",
   "sourceConditions": [
     {
@@ -80,12 +78,11 @@
       "condition": "첫째 함수의 점근선과 둘째 곡선의 교점은 (4/3,2)이다.",
       "mappedTo": [
         "graphPlan.overlays.points[0]",
-        "graphPlan.overlays.guides[0]",
-        "graphPlan.axisTickValues"
+        "graphPlan.overlays.guides[0]"
       ]
     }
   ],
   "newVisualInformation": [
-    "첫째 함수의 점근선을 수직 점선으로 나타내고 둘째 곡선 위 교점과 y축 보조선을 통해 두 좌표를 동시에 읽는다."
+    "첫째 함수의 점근선을 수직 점선으로 나타내고 둘째 곡선 위 교점을 표시한다."
   ]
 }

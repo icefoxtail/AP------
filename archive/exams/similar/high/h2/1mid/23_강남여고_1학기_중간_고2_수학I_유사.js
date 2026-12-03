@@ -265,7 +265,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-042",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q6-solution.svg",
+    "solutionImageAlt": "첫째 함수의 점근선과 둘째 곡선의 교점 P에서 수평 점선이 그림의 왼쪽 테두리까지 이어진다.",
+    "solutionImageCaption": "첫째 로그함수의 점근선과 둘째 로그곡선의 교점을 나타낸다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -857,7 +862,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "풀이로 얻은 a=6, b=3√3의 두 삼각함수와 한 변 4인 정삼각형 ABC를 같은 좌표축에 나타낸다.",
+    "solutionImageCaption": "풀이로 얻은 a=6, b=3√3의 두 삼각함수와 한 변 4인 정삼각형 ABC를 같은 좌표축에 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q19-solution.plan.json"
   },
   {
     "id": 20,

@@ -658,7 +658,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "세 포물선 중 y=-2(x-2)²+1은 꼭짓점 (2,1)을 첫 곡선과 공유하고 (0,-7)에서 셋째 곡선과 만난다.",
+    "solutionImageCaption": "구하는 포물선은 y=-2(x-2)²+1이며, 꼭짓점 (2,1)과 y절편 (0,-7)을 만족한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
