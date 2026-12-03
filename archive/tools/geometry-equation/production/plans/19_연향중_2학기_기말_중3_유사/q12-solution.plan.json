@@ -308,7 +308,8 @@
         "id": "tangentEP",
         "ownerSegment": "sEP",
         "text": "3",
-        "factRole": "CONCLUSION"
+        "factRole": "CONCLUSION",
+        "labelAt": "START"
       }
     ],
     "equalLengths": [],
@@ -364,11 +365,11 @@
     }
   ],
   "coordinateCanvas": {
-    "width": 520,
-    "height": 440
+    "width": 680,
+    "height": 520
   },
   "caption": "19_연향중_2학기_기말_중3_유사 12번 풀이 관계의 원과 선분 도식",
-  "accessibilityDescription": "연향중 12번 해설: 가로18 세로12 직사각형의 세 변에 접하는 반지름6 원, D에서 E로 그은 접선 DE의 접점 P와 DP=DT=12, EP=EL=3, DE=15를 표시",
+  "accessibilityDescription": "가로 18 cm, 세로 12 cm인 직사각형에 반지름 6 cm인 원이 접하고, D에서 E로 그은 접선의 접점 P를 나타낸다. 해설에서 DP=DT=12 cm, EP=EL=3 cm, DE=15 cm를 확인한다.",
   "sourceQuote": "원 $O$의 지름은 직사각형의 세로 길이",
   "newVisualInformation": [
     "원의 직각·삼각형 또는 호의 관계를 풀이의 실제 각도·길이 라벨로 구분"
@@ -436,28 +437,28 @@
     },
     {
       "id": "q12_solution_13",
-      "condition": "expressionLabels givenWidth",
-      "mappedTo": "planeMarks.expressionLabels[0]"
+      "condition": "직사각형의 가로 AD=18 cm",
+      "mappedTo": "planeMarks.dimensions[0]"
     },
     {
       "id": "q12_solution_14",
-      "condition": "expressionLabels givenHeight",
-      "mappedTo": "planeMarks.expressionLabels[1]"
+      "condition": "직사각형의 높이 AB=12 cm",
+      "mappedTo": "planeMarks.expressionLabels[0]"
     },
     {
       "id": "q12_solution_15",
       "condition": "expressionLabels tangentDT",
-      "mappedTo": "planeMarks.expressionLabels[2]"
+      "mappedTo": "planeMarks.dimensions[1]"
     },
     {
       "id": "q12_solution_16",
       "condition": "expressionLabels tangentEP",
-      "mappedTo": "planeMarks.expressionLabels[3]"
+      "mappedTo": "planeMarks.expressionLabels[1]"
     },
     {
       "id": "q12_solution_17",
       "condition": "expressionLabels answerDE",
-      "mappedTo": "planeMarks.expressionLabels[4]"
+      "mappedTo": "planeMarks.dimensions[2]"
     }
   ]
 }

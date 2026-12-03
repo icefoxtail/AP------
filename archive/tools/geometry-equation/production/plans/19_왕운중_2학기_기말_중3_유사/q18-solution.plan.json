@@ -126,6 +126,28 @@
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
+        "id": "lnDA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "D",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "lnDA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
         "id": "circ",
         "op": "CIRCLE_CENTER_RADIUS",
         "inputs": [
@@ -148,7 +170,8 @@
     "C",
     "D",
     "O",
-    "T"
+    "T",
+    "H"
   ],
   "displayLines": [],
   "displayCircles": [],
@@ -214,6 +237,13 @@
       "refs": [
         "T",
         "C"
+      ]
+    },
+    {
+      "id": "sCH",
+      "refs": [
+        "C",
+        "H"
       ]
     }
   ],
@@ -287,11 +317,31 @@
         "side": "ABOVE",
         "style": "CURVE",
         "factRole": "CONCLUSION"
+      },
+      {
+        "id": "dh5-full",
+        "from": "D",
+        "to": "H",
+        "label": "5",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "ch12-full",
+        "from": "C",
+        "to": "H",
+        "label": "12",
+        "unit": "cm",
+        "side": "ABOVE",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
       }
     ]
   },
-  "caption": "해설 그림: DC=13, 접선의 높이차 5에서 AB=12를 구하고 반지름 6의 반원 넓이를 뺀다.",
-  "accessibilityDescription": "사다리꼴의 서로 평행한 변은 9와 4이고 간격 AB는 12, 사다리꼴은 78, 반원은 18π이므로 색칠한 넓이는 78-18π이다.",
+  "caption": "해설 그림: C에서 DA에 내린 수선의 발 H로 △DHC를 만들면 DH=5 cm, CH=12 cm, DC=13 cm이다.",
+  "accessibilityDescription": "사다리꼴 DABC에서 H는 C에서 DA에 내린 수선의 발이다. 직각삼각형 DHC의 세 변은 DH=5 cm, CH=12 cm, DC=13 cm이고, 사다리꼴 넓이에서 반원의 넓이를 뺀다.",
   "sourceConditions": [
     {
       "id": "tangent",
@@ -308,10 +358,29 @@
         "planeMarks.regions",
         "displaySegments"
       ]
+    },
+    {
+      "id": "right-triangle-DHC",
+      "condition": "C에서 DA에 내린 수선의 발 H와 직각삼각형 DHC",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "rightAngles"
+      ]
     }
   ],
   "newVisualInformation": [
     "접선 길이 DC=13과 AB=12를 분명히 표시하고, 뺄 반원과 남는 영역을 구분한다."
   ],
-  "sourceQuote": "사다리꼴 $DABC$의 넓이는"
+  "sourceQuote": "사다리꼴 $DABC$의 넓이는",
+  "rightAngles": [
+    {
+      "id": "rightH",
+      "refs": [
+        "D",
+        "H",
+        "C"
+      ]
+    }
+  ]
 }

@@ -322,22 +322,26 @@
       {
         "id": "pc6",
         "ownerSegment": "sPC",
-        "text": "6"
+        "text": "6",
+        "labelAt": 0.45
       },
       {
         "id": "pd9",
         "ownerSegment": "sPD",
-        "text": "9"
+        "text": "9",
+        "labelAt": 0.72
       },
       {
         "id": "ce5",
         "ownerSegment": "sCE",
-        "text": "5"
+        "text": "5",
+        "labelAt": 0.42
       },
       {
         "id": "ed2",
         "ownerSegment": "sED",
-        "text": "2"
+        "text": "2",
+        "labelAt": 0.7
       }
     ],
     "dimensions": [
@@ -370,10 +374,24 @@
       "mappedTo": [
         "planeMarks.expressionLabels"
       ]
+    },
+    {
+      "id": "answer",
+      "condition": "PB=PD+DB=11 cm",
+      "mappedTo": "planeMarks.dimensions[0]"
     }
   ],
   "newVisualInformation": [
     "접점을 기준으로 분할된 두 길이 5와 2 및 전체 접선 PB=11의 결과를 별도 표시한다."
   ],
-  "sourceQuote": "원 밖의 한 점에서 그은 두 접선의 길이는 같으므로"
+  "sourceQuote": "원 밖의 한 점에서 그은 두 접선의 길이는 같으므로",
+  "labelHints": {
+    "E-name": {
+      "prefer": "left",
+      "nudge": [
+        -8,
+        0
+      ]
+    }
+  }
 }

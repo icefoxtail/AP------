@@ -218,27 +218,25 @@
   "planeMarks": {
     "angles": [],
     "expressionLabels": [],
-    "equalLengths": [],
-    "dimensions": [
+    "equalLengths": [
       {
-        "id": "equalChord1-full",
-        "from": "A",
-        "to": "B",
-        "label": "2AM",
-        "side": "ABOVE",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
+        "id": "given-equal-radii",
+        "count": 1,
+        "segments": [
+          "sOM",
+          "sON"
+        ]
       },
       {
-        "id": "equalChord2-full",
-        "from": "C",
-        "to": "D",
-        "label": "2CN",
-        "side": "RIGHT",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
+        "id": "conclusion-equal-chords",
+        "count": 2,
+        "segments": [
+          "sAB",
+          "sCD"
+        ]
       }
-    ]
+    ],
+    "dimensions": []
   },
   "rightAngles": [
     {
@@ -262,8 +260,8 @@
     "width": 520,
     "height": 440
   },
-  "caption": "19_이수중_2학기_기말_중3_유사 11번 풀이 관계의 원과 선분 도식",
-  "accessibilityDescription": "11번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+  "caption": "해설 그림: OM=ON인 두 현에 한 눈금을, 같은 현 AB=CD에 두 눈금을 표시한다.",
+  "accessibilityDescription": "원 O에서 OM과 ON이 같은 거리이고 각각 현 AB와 CD에 수직이다. 한 눈금은 OM=ON, 두 눈금은 결론 AB=CD를 나타낸다.",
   "sourceQuote": "원 $O$의 중심 $O$에서 두 현 $AB, C",
   "newVisualInformation": [
     "원의 직각·삼각형 또는 호의 관계를 풀이의 실제 각도·길이 라벨로 구분"
@@ -316,13 +314,13 @@
     },
     {
       "id": "q11_solution_10",
-      "condition": "expressionLabels equalChord1",
-      "mappedTo": "planeMarks.expressionLabels[0]"
+      "condition": "주어진 OM=ON 관계",
+      "mappedTo": "planeMarks.equalLengths[0]"
     },
     {
       "id": "q11_solution_11",
-      "condition": "expressionLabels equalChord2",
-      "mappedTo": "planeMarks.expressionLabels[1]"
+      "condition": "같은 중심거리에서 현의 길이가 같아 AB=CD",
+      "mappedTo": "planeMarks.equalLengths[1]"
     }
   ]
 }

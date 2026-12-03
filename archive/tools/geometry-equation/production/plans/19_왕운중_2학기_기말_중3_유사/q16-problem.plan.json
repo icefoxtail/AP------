@@ -318,24 +318,38 @@
     }
   ],
   "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "pc6",
-        "ownerSegment": "sPC",
-        "text": "6"
-      },
-      {
-        "id": "pd9",
-        "ownerSegment": "sPD",
-        "text": "9"
-      },
-      {
-        "id": "cd7",
-        "ownerSegment": "sCD",
-        "text": "7"
-      }
-    ],
+    "expressionLabels": [],
     "dimensions": [
+      {
+        "id": "pc6-full",
+        "from": "P",
+        "to": "C",
+        "label": "6",
+        "unit": "cm",
+        "side": "BELOW",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "pd9-full",
+        "from": "P",
+        "to": "D",
+        "label": "9",
+        "unit": "cm",
+        "side": "ABOVE",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "cd7-full",
+        "from": "C",
+        "to": "D",
+        "label": "7",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
       {
         "id": "pbx-full",
         "from": "P",
@@ -370,12 +384,21 @@
       "id": "lengths",
       "condition": "$\\overline{PC} = 6\\text{ cm}$, $\\overline{PD} = 9\\text{ cm}$, $\\overline{CD} = 7\\text{ cm}$",
       "mappedTo": [
-        "planeMarks.expressionLabels"
+        "planeMarks.dimensions"
       ]
     }
   ],
   "newVisualInformation": [
     "접선 PA·PB·CD가 만드는 접점 순서와 미지수 PB를 제시한 길이 6·9·7과 함께 보이되 정답 11은 숨긴다."
   ],
-  "sourceQuote": "세 점 $A, B, E$는 접점이다."
+  "sourceQuote": "세 점 $A, B, E$는 접점이다.",
+  "labelHints": {
+    "E-name": {
+      "prefer": "left",
+      "nudge": [
+        -8,
+        0
+      ]
+    }
+  }
 }
