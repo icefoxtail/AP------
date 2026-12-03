@@ -485,7 +485,13 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "최댓값 5, 최솟값 −1, 중심선 높이 2, 주기 4인 코사인 곡선이다. 진폭은 3이다.",
+    "solutionImageCaption": "최댓값 5, 최솟값 −1, 중심선 높이 2, 주기 4인 코사인 곡선이다. 진폭은 3이다.",
+    "solutionImageSize": "medium",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -802,7 +808,12 @@ window.questionBank = [
     "imageAlt": "첫째 곡선 f, 둘째 곡선 g, 내림 직선 l과 발문에 있는 A,B,C,D,E,O의 관계를 보여 준다. 미정 상수와 교점 좌표, 구하는 넓이의 수치는 표시하지 않는다.",
     "imageCaption": "첫째 곡선 f, 둘째 곡선 g, 내림 직선 l과 발문에 있는 A,B,C,D,E,O의 관계를 보여 준다. 미정 상수와 교점 좌표, 구하는 넓이의 수치는 표시하지 않는다.",
     "imageSize": "full",
-    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q18-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q18-problem.plan.json",
+    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "풀이에서 a=9, b=3일 때 A(2,7), B(7,2), C(9,0)의 내분 관계와 D(0,4), E(4,0)의 삼각형 DOE를 나타낸다.",
+    "solutionImageCaption": "풀이에서 a=9, b=3일 때 A(2,7), B(7,2), C(9,0)의 내분 관계와 D(0,4), E(4,0)의 삼각형 DOE를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q18-solution.plan.json"
   },
   {
     "id": 19,

@@ -149,15 +149,19 @@ body.archive2-assessment .stat strong {
   .save-state { margin-left: 0; flex-basis: 100%; }
 }
 
+@page { size: A4; margin: 12mm 14mm; }
 @media print {
   body { background: #fff; }
   header, .no-print, .input-section, .result-picker, .print-hidden, .internal-only { display: none !important; }
   body main.sa-main { max-width: none; margin: 0; padding: 0; }
-  body.archive2-assessment .exam-card { break-inside: avoid; }
-  body.archive2-assessment .card-body { padding: 12px; }
+  body.archive2-assessment .exam-card { overflow: visible; border: 0; border-radius: 0; }
+  body.archive2-assessment .card-body { padding: 8px 0; }
+  .section-title { break-after: avoid; }
   .table-wrap { overflow: visible; }
   table { min-width: 0; }
-  th, td { font-size: 10px; padding: 5px; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { font-size: 9.5pt; padding: 4px; white-space: normal; overflow-wrap: anywhere; }
   body.archive2-assessment .card-main-title { font-size: 18px; }
 }
   </style>
@@ -175,6 +179,7 @@ body.archive2-assessment .stat strong {
       </div>
       <a class="back-link" href="./assessment-mvp.html">시험지 보관함으로 돌아가기</a>
     </div>
+    <p id="typeLabelState" class="sa-lead no-print" role="status" hidden></p>
     <div id="app">
       <div class="empty-state">평가팩을 불러오는 중입니다.</div>
     </div>
@@ -183,7 +188,10 @@ body.archive2-assessment .stat strong {
   <script src="../exam-display-title.js?v=20261123-gichul-c-1"></script>
   <script src="assessment-packs-1sem.generated.js"></script>
   <script src="assessment-question-index-1sem.generated.js"></script>
+  <script src="../archive2-key-resolver.js"></script>
+  <script src="diagnostic-report-data.js"></script>
   <script>
+    const TypeData = window.DiagnosticReportData;
     const PACK_DATA = window.APMATH_ASSESSMENT_PACKS_1SEM || { packs: [] };
     const QUESTION_INDEX_DATA = window.APMATH_ASSESSMENT_QUESTION_INDEX_1SEM || { questions: [] };
     const packs = PACK_DATA.packs || [];
@@ -195,7 +203,25 @@ body.archive2-assessment .stat strong {
     const DIAGNOSTIC_INPUT_MODE_QUERY = 'mode=diagnostic-input';
     const DIAGNOSTIC_REPORT_MODE_QUERY = 'mode=diagnostic-report';
     const STATUS_LABELS = { correct: 'O', wrong: 'X', unchecked: '-' };
-    const state = { pack: null, rows: [], diagnosticEditOpen: false, diagnosticInternalOpen: false };
+    const state = { pack: null, rows: [], diagnosticEditOpen: false, diagnosticInternalOpen: false, labelOf: null };
+
+    async function loadTypeLabels() {
+      const status = document.getElementById('typeLabelState');
+      let note = '';
+      try {
+        const loaded = await window.Archive2KeyResolver.load({ base: new URL('../', location.href).href });
+        state.labelOf = TypeData.createLabelOfFromResolver(loaded.resolver);
+        if (loaded.failedSources.length) note = '유형 이름표 일부를 불러오지 못했습니다. 확인된 유형 정보만 표시합니다.';
+      } catch (error) {
+        note = '유형 이름표를 불러오지 못했습니다. 문항에 기록된 유형 정보만 표시합니다.';
+      }
+      if (status) { status.textContent = note; status.hidden = !note; }
+      for (const row of state.rows) row.meta = buildQuestionMeta(row.question, row.indexItem, state.pack);
+      // Refresh only the analysis. Keep current O/X, notes and focused inputs.
+      if (!state.rows.length || !document.getElementById('analysisSections')) return;
+      if (isDiagnosticReportMode()) renderDiagnosticAnalysisSections();
+      else renderAnalysisSections();
+    }
 
     function normalizeResultStatus(status) {
       return status === 'correct' || status === 'wrong' ? status : 'unchecked';
@@ -320,15 +346,7 @@ body.archive2-assessment .stat strong {
           indexItem?.unitLabel,
           pack?.unitLabel,
         ], '단원 확인 필요'),
-        type: firstValue([
-          question?.typeKey,
-          question?.type_key,
-          question?.skill,
-          question?.category,
-          question?.diagnosisTags,
-          indexItem?.skill,
-          indexItem?.category,
-        ], '유형 확인 필요'),
+        type: TypeData.getQuestionTypeLabel({ ...indexItem, ...question }, state.labelOf),
         level: firstValue([
           question?.level,
           question?.difficulty,
@@ -929,6 +947,7 @@ body.archive2-assessment .stat strong {
     }
 
     renderApp();
+    loadTypeLabels();
   </script>
 </body>
 </html>

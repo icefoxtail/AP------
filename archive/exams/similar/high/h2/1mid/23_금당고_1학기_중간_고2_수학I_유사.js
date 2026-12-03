@@ -723,7 +723,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "예시 a=36/25, k=2에서 두 지수곡선의 증가·감소와 높이 1을 경계로 한 네 값의 순서를 보인다. 일반 a>1, k>1에서의 엄밀한 비교는 해설의 단조성 논증으로 완결한다.",
+    "solutionImageCaption": "예시 a=36/25, k=2에서 두 지수곡선의 증가·감소와 높이 1을 경계로 한 네 값의 순서를 보인다. 일반 a>1, k>1에서의 엄밀한 비교는 해설의 단조성 논증으로 완결한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_금당고_1학기_중간_고2_수학I_유사/q16-solution.plan.json"
   },
   {
     "id": 17,

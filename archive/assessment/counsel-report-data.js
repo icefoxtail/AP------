@@ -51,14 +51,34 @@
     return { status: "ok", source: "wrong_answers", student, assignment, session, items: bare };
   }
 
+  // Copy only type facts from stored metadata. Question bodies, answers and
+  // explanation text are not inputs to the counseling report.
+  function typeMetadata(value) {
+    let source = value;
+    if (typeof source === "string") {
+      try { source = JSON.parse(source); } catch { return {}; }
+    }
+    if (!source || typeof source !== "object" || Array.isArray(source)) return {};
+    const out = {};
+    for (const key of ["problemTypeKey", "problem_type_key", "typeKey", "type_key", "pt", "templateKey", "template_key", "tpl", "tags", "type", "typeLabel", "problemTypeLabel", "type_label", "subUnit", "sub_unit", "subUnitLabel", "category", "primaryMethod", "primary_method", "method", "sourceFile", "_sourceFile", "sourceArchiveFile", "source_file", "source_archive_file", "sourceKind", "source_kind", "generatedUid", "uid"])
+      if (source[key] !== undefined) out[key] = source[key];
+    for (const key of ["metadata", "meta", "archiveMetadata", "canonicalMeta", "authoringMeta", "facets"])
+      if (source[key] && typeof source[key] === "object") out[key] = typeMetadata(source[key]);
+    return out;
+  }
+
   function toDiagnosticInput(items) {
     return {
       questions: items.map((row) => ({
+        ...typeMetadata(row),
         no: orderOf(row),
         questionUid: text(row.source_question_uid),
+        sourceFile: text(row.source_archive_file || row.sourceFile || row.sourceArchiveFile),
         unit: text(row.standard_unit),
         difficulty: parseLevel(row.difficulty),
-        problemTypeKey: text(row.type_key),
+        problemTypeKey: text(row.type_key || row.problemTypeKey),
+        templateKey: text(row.template_key || row.templateKey),
+        metadata: typeMetadata(row.metadata_json || row.metadata),
       })),
       responses: items.map((row) => ({ no: orderOf(row), result: row.result_status })),
     };

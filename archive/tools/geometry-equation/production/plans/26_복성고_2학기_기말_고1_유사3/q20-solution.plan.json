@@ -1,0 +1,136 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1",
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=(t-1/2)^2-5/4",
+        "emphasis": [
+          {
+            "fromState": "CLOSED",
+            "toState": "NONE",
+            "color": "BLUE"
+          }
+        ]
+      },
+      {
+        "id": "k0",
+        "kind": "LINE",
+        "coefficients": [
+          "-5/4",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "GREEN",
+        "label": "y=-5/4"
+      },
+      {
+        "id": "k1",
+        "kind": "LINE",
+        "coefficients": [
+          "-9/8",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=-9/8"
+      },
+      {
+        "id": "k2",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "VIOLET",
+        "label": "y=-1"
+      }
+    ],
+    "viewport": [
+      -0.3,
+      2.3,
+      -3,
+      2
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "1/2",
+          "y": "-5/4",
+          "coordinates": true
+        },
+        {
+          "id": "E",
+          "x": "0",
+          "y": "-1",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "t"
+    }
+  },
+  "caption": "치환한 t≥0에서 수평선과 서로 다른 두 점으로 만나는 높이를 비교한다.",
+  "accessibilityDescription": "치환한 t≥0에서 수평선과 서로 다른 두 점으로 만나는 높이를 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "y=(t-1/2)^2-5/4",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "y=-5/4",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "y=-9/8",
+      "mappedTo": [
+        "graphPlan.curves[2]"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "y=-1",
+      "mappedTo": [
+        "graphPlan.curves[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "완성된 해설의 함수식과 정의역에 대응하는 곡선·기준선을 보여 준다."
+  ]
+}
