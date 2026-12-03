@@ -202,3 +202,10 @@
 ## 운영 병합 #4306
 
 - `비상_미적분1_도함수의활용_중단원학습점검_고2-q07-solution` merge `0ce3aa5ca5382982eb9ca581643a450b712ef98e`, plan SHA-256 `b99614bf3d9a8dada9e77e597002bd059e33fca134a93de4261921933b31e33b`, SVG SHA-256 `357f1a6e1d7c5acac68285684a03a78cc7c79dbd48302b0bf696c91d3defa0b5`. CI/학생 배포 별도 확인.
+
+## Fourth 마지막 실패 재수리 (2026-12-04)
+
+967 공식 shallow/full PASS, 실제 재렌더·점 이름 소유 검수 대기.
+
+- `비상_미적분1_도함수의활용_중단원학습점검_고2-q03-solution` plan SHA-256 `380e110a1210b1002ed27ea02738612e2c7658ce4167681c4fa37e134ea611da`.
+- `비상_미적분1_도함수의활용_중단원학습점검_고2-q09-solution` plan SHA-256 `149ea94865e571a7dfb3b5e88ad2c66e425f203fc9709b586f65a9a88c37781c`.

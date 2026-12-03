@@ -1,13 +1,7 @@
 {
-  "capability": "polynomial-spike-v1",
+  "capability": "piecewise-polynomial-spike-v1",
   "graphPlan": {
-    "family": "polynomial",
-    "coefficients": [
-      "0",
-      "9",
-      "6",
-      "1"
-    ],
+    "family": "piecewise-polynomial",
     "sourceDomain": {
       "kind": "ALL_REALS"
     },
@@ -28,36 +22,47 @@
       ],
       "y": []
     },
-    "overlays": {
-      "lines": [
-        {
-          "id": "upper",
-          "slope": "0",
-          "intercept": "0",
-          "label": "y=0",
-          "ownership": "NEAREST"
-        },
-        {
-          "id": "lower",
-          "slope": "0",
-          "intercept": "-4",
-          "label": "y=-4",
-          "ownership": "NEAREST"
-        }
-      ],
-      "points": [
-        {
-          "id": "H",
-          "curveX": "-3",
-          "coordinates": true
-        },
-        {
-          "id": "L",
-          "curveX": "-1",
-          "coordinates": true
-        }
-      ]
-    }
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "9",
+          "6",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "requiredPoints": [
+      {
+        "id": "H",
+        "x": "-3",
+        "y": "0"
+      },
+      {
+        "id": "L",
+        "x": "-1",
+        "y": "-4"
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "upper",
+        "y": "0",
+        "intersectionX": [
+          "-3",
+          "0"
+        ]
+      },
+      {
+        "id": "lower",
+        "y": "-4",
+        "intersectionX": [
+          "-4",
+          "-1"
+        ]
+      }
+    ]
   },
   "pointNames": {
     "H": "H",
@@ -70,20 +75,21 @@
     {
       "id": "c1",
       "condition": "두 원곡선의 차를 모은 h(x)=x³+6x²+9x",
-      "mappedTo": "graphPlan.coefficients"
+      "mappedTo": "graphPlan.pieces[0].coefficients"
     },
     {
       "id": "c2",
       "condition": "극대 (-3,0), 극소 (-1,-4)",
-      "mappedTo": "graphPlan.overlays.points[H,L]"
+      "mappedTo": "graphPlan.requiredPoints"
     },
     {
       "id": "c3",
       "condition": "수평선 k가 지나야 하는 양쪽 경계",
-      "mappedTo": "graphPlan.overlays.lines[upper,lower]"
+      "mappedTo": "graphPlan.referenceLines"
     }
   ],
   "newVisualInformation": [
     "세 교점의 조건을 판정하는 극대·극소 높이를 실제 기준선 두 개로 표시한다."
-  ]
+  ],
+  "coordinatePlacement": "PANEL"
 }

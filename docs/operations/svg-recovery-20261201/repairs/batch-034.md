@@ -153,3 +153,9 @@
 독립 화면 검수 APPROVE, merge `d246e02bd857f2414cdf4be541fb043e2faaf118`. 배포 결과 별도 확인.
 
 - `18_연향중_1학기_기말_중3_유사-q23-solution`: plan SHA-256 `c506c5467fd3b6895587b1258ce1c993143072cebbbe904e063639f9c7155c3d`; SVG SHA-256 `212415138ae86866321c1431c8ac304d81b9080c03ddb4e965d01b2e2e48c1f0`.
+
+## Fourth 마지막 실패 재수리 (2026-12-04)
+
+967 공식 shallow/full PASS, 실제 재렌더·점 이름 소유 검수 대기.
+
+- `17_경북창포중_1학기_기말_중3_유사-q6-solution` plan SHA-256 `308c78123e23a4aeb669adefc6ee32d756d47f9d81b172a801332bd566170707`.
