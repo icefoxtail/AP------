@@ -169,3 +169,9 @@
 - `15_왕의중_2학기_기말_중3_유사-q21-solution`: plan SHA-256 `91c0940719c94799ec9d616c21e5309ee6d17beae001c98ba4a947743e70b8f8`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.
 - `15_왕의중_2학기_기말_중3_유사-q25-problem`: plan SHA-256 `b6c301c6f48179db8260352631556f16310bdc84174e05b2d4defeda097dba1b`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.
 - `15_왕의중_2학기_기말_중3_유사-q25-solution`: plan SHA-256 `e7021605466681ae19e3185c4b4b0e37a8ad2e8882fed4d65e3b2a60c40a1e34`; 5b9 shallow/full lint PASS, 렌더 및 학생 화면 확인 대기.
+
+## 실화면 교점 누락 보류 (2026-12-03)
+
+- `미래엔_공통수학1_이차방정식과이차함수_중단원마무리_고1-q3-solution` 원 plan SHA `03a7aef9d65a815a44a50f22eba676142e8a10fdafef3a87764feac133b0ae2b`: 패널 ⑴ 실제 프레임에서 두 교점 중 왼쪽 교점이 잘려 화면 HOLD.
+- `비상_공통수학1_이차방정식과이차함수_중단원학습점검_고1-q3-solution` 원 plan SHA `984c0c35ec82f49b4c4f6856d2b1901e73cae50dee739d91ae705e7995cc0a31`: 패널 ⑵ 실제 프레임에서 두 교점 중 왼쪽 교점이 잘려 화면 HOLD.
+- 두 원 plan은 이미 넓은 domain을 명시하지만 composite polynomial 자동 프레이밍이 곡선 표시 구간을 줄인다. 정확 무리수 교점을 requiredPoints로 지정한 초안은 공식 shallow lint `INVALID_REQUIRED_GRAPH_POINT`, 수치 좌표+exactCoordinates 초안은 `EQUAL_UNIT_PARABOLA_TOO_NARROW`로 실패했다. 두 초안 모두 채택하지 않음. 엔진 프레이밍 및 공식 지원 범위 확인 후 재수리·실화면 검수 필요.
