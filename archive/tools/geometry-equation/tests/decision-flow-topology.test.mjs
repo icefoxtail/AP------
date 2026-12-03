@@ -10,4 +10,3 @@ assert.throws(()=>solveDecisionFlow({...f,edges:edges.map(e=>e.to==='g'?{...e,to
 assert.throws(()=>solveDecisionFlow({...f,nodes:[...nodes,{id:'z',type:'RESULT',label:'미연결'}]}),/FLOW_PLAN_INVALID/);
 assert.throws(()=>solveDecisionFlow({...f,edges:edges.map(e=>e.to==='g'?{...e,to:'unknown'}:e)}),/FLOW_EDGE_INVALID/);
 console.log('decision flow model checks passed');
-

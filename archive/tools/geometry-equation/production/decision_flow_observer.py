@@ -73,4 +73,3 @@ def audit(flow, svg, description):
         check(len([x for x in ids if x.startswith('edge-')])==len(flow['edges']),'FLOW_EDGE_EXTRA')
     except (KeyError,ValueError,TypeError,AttributeError,ET.ParseError,ZeroDivisionError): errors.append('FLOW_OBSERVER_INVALID')
     return {'status':'PASS' if not errors else 'FAIL','errors':errors,'finalSvgSha256':'sha256:'+hashlib.sha256(svg.encode('utf-8')).hexdigest()}
-
