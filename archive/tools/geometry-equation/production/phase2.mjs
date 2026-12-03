@@ -2391,6 +2391,13 @@ function tidyScalar(v){
   }
   if((v.op==='add'||v.op==='sub')&&a.length===2){
     const [x,y]=a;
+    // Zero minus a term is a unary minus, but preserve a literal zero and cancel a negative term.
+    if(v.op==='sub'&&isLiteral(x,0)){
+      if(isLiteral(y,0))return y;
+      if(y.kind==='expression'&&y.op==='neg')return y.args[0];
+      if(negativeInteger(y))return {kind:'integer',value:y.value.slice(1)};
+      return neg(y);
+    }
     const negated=y.kind==='expression'&&y.op==='neg'?y.args[0]:negativeInteger(y)?{kind:'integer',value:y.value.slice(1)}:null;
     if(negated)return make(v.op==='add'?'sub':'add',[x,negated]);
   }
