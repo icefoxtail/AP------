@@ -111,7 +111,13 @@ window.questionBank = [
     "content": "다음 이차방정식의 근을 판별하시오.\n⑴ $2x^2-4x-3=0$\n⑵ $9x^2-12x+4=0$\n⑶ $3x^2-x+4=0$",
     "choices": [],
     "answer": "⑴ 서로 다른 두 실근\n⑵ 중근(실근)\n⑶ 서로 다른 두 허근",
-    "solution": "판별식 $D$의 부호로 근을 판별한다. $D>0$이면 서로 다른 두 실근, $D=0$이면 중근, $D<0$이면 서로 다른 두 허근이다.\n⑴ $\\frac{D}{4}=(-2)^2-2\\times(-3)=4+6=10>0$이므로 서로 다른 두 실근\n⑵ $\\frac{D}{4}=(-6)^2-9\\times 4=36-36=0$이므로 중근\n⑶ $D=(-1)^2-4\\times 3\\times 4=1-48=-47<0$이므로 서로 다른 두 허근"
+    "solution": "판별식 $D$의 부호로 근을 판별한다. $D>0$이면 서로 다른 두 실근, $D=0$이면 중근, $D<0$이면 서로 다른 두 허근이다.\n⑴ $\\frac{D}{4}=(-2)^2-2\\times(-3)=4+6=10>0$이므로 서로 다른 두 실근\n⑵ $\\frac{D}{4}=(-6)^2-9\\times 4=36-36=0$이므로 중근\n⑶ $D=(-1)^2-4\\times 3\\times 4=1-48=-47<0$이므로 서로 다른 두 허근",
+    "solutionImage": "assets/images/미래엔_공통수학1_복소수와이차방정식_중단원마무리_고1/q4-solution.svg",
+    "solutionImageAlt": "첫째 그래프는 x축을 두 번 지나고, 둘째는 x축에 접하고, 셋째는 x축 위에만 놓인 세 이차함수 그래프이다.",
+    "solutionImageCaption": "판별식의 부호에 따라 이차함수 그래프가 x축과 두 점에서 만나거나, 한 점에서 접하거나, 만나지 않는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/미래엔_공통수학1_복소수와이차방정식_중단원마무리_고1/q04-solution.plan.json"
   },
   {
     "id": 5,

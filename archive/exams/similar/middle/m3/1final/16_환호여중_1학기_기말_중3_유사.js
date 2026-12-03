@@ -517,7 +517,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "포물선의 좌우 대칭점 L(−1,−3), R(1,−3)을 점선으로 잇고, 왼쪽 가지가 원점 방향으로 증가함을 보인다.",
+    "solutionImageCaption": "x<0에서 x가 증가하면 y도 증가한다. L과 R은 y축에 대하여 대칭이고 같은 높이에 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -865,7 +870,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선 f(x)의 꼭짓점은 (2,−8)이고, x절편은 (−2,0), (6,0)이다.",
+    "solutionImageCaption": "위로 열린 f(x)=1/2(x−2)²−8은 꼭짓점 (2,−8)에서 x축과 서로 다른 두 점 (−2,0), (6,0)에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,

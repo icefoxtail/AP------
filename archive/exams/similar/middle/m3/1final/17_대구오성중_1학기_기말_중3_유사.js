@@ -418,7 +418,12 @@ window.questionBank = [
     "image": "assets/images/17_대구오성중_1학기_기말_중3_유사/q9-problem.svg",
     "imageAlt": "기울기 3/4, y절편 3인 직선 위의 P와 수선의 발 A, y축 점 B 및 원점 O가 사다리꼴을 이룬다. P의 미지 좌표는 표시하지 않는다.",
     "imageCaption": "주어진 직선 위의 P와 x축의 A, y절편 B로 만든 사다리꼴 PBOA.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "점 P(8,9), A(8,0), B(0,3), O(0,0)이 사다리꼴 PBOA를 이룬다. 높이 OA=8, 평행한 두 변은 BO=3과 AP=9이므로 넓이는 48이다.",
+    "solutionImageCaption": "사다리꼴 PBOA의 높이는 OA=8이고, 평행한 두 변의 길이는 BO=3, AP=9이다. 넓이는 (3+9)×8÷2=48이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
