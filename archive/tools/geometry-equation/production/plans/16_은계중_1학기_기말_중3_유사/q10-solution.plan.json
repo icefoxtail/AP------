@@ -58,10 +58,26 @@
     "axisTickValues": {
       "x": [],
       "y": []
-    }
+    },
+    "regions": [
+      {
+        "id": "allowedLeft",
+        "under": "up",
+        "from": "-2",
+        "to": "0",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "allowedRight",
+        "under": "up",
+        "from": "0",
+        "to": "2",
+        "fill": "LIGHT"
+      }
+    ]
   },
   "caption": "후보 f(x)=3/4x²는 0<3/4<2를 만족해 y=2x²보다 완만하고 x축 위에 놓인다.",
-  "accessibilityDescription": "두 기준 포물선 사이에 후보 f(x)=3/4x²를 그려, 정답 그래프가 위로 열리고 y=2x²보다 넓게 벌어짐을 보인다.",
+  "accessibilityDescription": "두 기준 포물선과 후보 f(x)=3x²/4를 그리고, x축 위쪽에서 y=2x² 아래에 놓이는 허용 영역을 옅게 표시한다.",
   "sourceQuote": "빗금 친 부분에 있는 이차함수의 그래프는?",
   "sourceConditions": [
     {

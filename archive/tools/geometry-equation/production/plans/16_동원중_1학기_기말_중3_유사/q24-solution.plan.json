@@ -45,7 +45,9 @@
         "-2",
         "2"
       ],
-      "y": []
+      "y": [
+        "-2"
+      ]
     },
     "regions": [
       {
@@ -62,7 +64,47 @@
         "to": "2",
         "fill": "LIGHT"
       }
-    ]
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "boxTL",
+          "x": "-2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "boxTR",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "boxBR",
+          "x": "2",
+          "y": "-2",
+          "unnamed": true
+        },
+        {
+          "id": "boxBL",
+          "x": "-2",
+          "y": "-2",
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "boxOutline",
+          "points": [
+            "boxTL",
+            "boxTR",
+            "boxBR",
+            "boxBL"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
   },
   "caption": "해설: 두 포물선이 같은 높이 2의 직사각형 안에서 차지하는 보완 넓이를 비교한다.",
   "accessibilityDescription": "x=-2부터 x=2 사이에서 두 포물선과 x축 사이의 넓이가 직사각형의 넓이 8을 보완하여 나뉜다.",
@@ -85,6 +127,6 @@
     }
   ],
   "newVisualInformation": [
-    "두 포물선 아래쪽 영역의 보완 넓이 관계와 목표 영역"
+    "폭 4, 높이 2인 직사각형 윤곽과 음영 처리한 구하는 영역을 함께 표시한다. 두 포물선의 대칭 관계와 주어진 넓이는 해설 캡션에 유지한다."
   ]
 }

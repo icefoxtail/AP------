@@ -62,3 +62,31 @@
 - 39개 플랜 수정, shallow/full 39/39 통과.
 - 플랜으로 처리하지 않은 2건: 원본 신흥중 q17은 캡처 실패가 sol-desktop overflow로 기록되고 현행 문제 플랜은 현재 JS 조건과 이미 맞음; 동원중 q20은 원래 선택지 그림 자산이 없어 플랜만으로 보완할 수 없음.
 - 수정 플랜 렌더 재확인과 시험지 연결은 렌더 담당 인계 사항이다. q9 환호여중의 JS 해설에는 a=0 예외를 놓친 일반화가 남았으므로 JS 담당에 별도 전달해야 한다.
+## Latest rerender follow-up (2026-12-03, origin/main def20c5957a003b1f41329a88895b20924a281e7)
+
+The latest peer-final-b036 rerender report leaves 2 render failures and 13 visual holds. I changed 11 plan files, covering both failures and 9 plan-addressable holds. The official main plan-lint at archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs passed shallow 11/11 and full 11/11 on the final revisions. A first full-lint pass exposed overlapping area fills in q24 and a single region that pinched at x=0 in q10; I removed the overlapping fill and split q10 into two exact lobes before the final pass. Rerender and JS asset relinking remain NOT_RUN.
+
+| 문항·역할 | 원래 최신 실패·보류 사유 | 수정 내용 | shallow / full | 판정 | 수정 plan 경로 · SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| 16_환호여중 q16 해설 | LAYOUT_INVENTORY_INCOMPLETE: axis-y | 그래프 상단 y 범위를 5에서 7로 넓혀 축 라벨에 여백을 둠; 곡선과 O,V 좌표는 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q16-solution.plan.json · 02f0477eba3f94f20f4e529e1b2f6bbac2ceebebb5ff10b7f4c19819fbe973ac |
+| 16_신흥중 q20 해설 | SEGMENT_LABEL_AMBIGUOUS_OWNER: derived_sOB | OB 치수선을 반대쪽으로 옮기고 offset을 2에서 3으로, 캔버스를 520×480으로 넓혀 AB·AC·BH와 분리 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/16_신흥중_2학기_기말_중3_유사/q20-solution.plan.json · 122cb9571285a3bc114de1f918992c1285ce3bc6fc0aa5c8b65c49d112f1486f |
+| 16_동원중 q24 해설 | 실물 HOLD: 폭4·높이2 직사각형 및 영역 대응이 표시되지 않음 | 직사각형 윤곽과 y=−2 눈금을 추가하고 구하는 영역 음영을 유지; 겹치는 별도 영역 칠은 제거 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/16_동원중_1학기_기말_중3_유사/q24-solution.plan.json · 4a082fa010fd87e1f21dcab4e28bd27dba484be5ce0709c60b850427435e4eed |
+| 16_은계중 q10 해설 | 실물 HOLD: 풀이가 언급하는 빗금 허용 영역이 새 그림에 없음 | y=2x²과 x축 사이의 허용 영역을 x<0, x>0 두 조각으로 음영 표시; 후보 3x²/4 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q10-solution.plan.json · e598af0907e0d962412be089c4c64060e02d65111887f21caac73a3ec1980879 |
+| 16_창포중 q13 해설 | 실물 HOLD: 좌표만 있고 설명과 보기의 A,B,C 이름이 없음 | pointNames에 A,B,C를 넣어 이름과 기존 좌표를 함께 보이게 함 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/16_창포중_1학기_기말_중3_유사/q13-solution.plan.json · def9940721f9d224c5b425202d37df6bb4405a6538ed108ebd54b080772e98f2 |
+| 16_은계중 q12 문제 | 실물 HOLD: 꼭짓점 좌표가 그림에 없어 보기를 구별하기 어려움 | 정답 식은 숨긴 채 꼭짓점 (−3,−13/2)과 y절편 (0,−2) 좌표 점을 표시 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q12-problem.plan.json · e0176205a5994e0d791dbcee8133a93ea5e9c9a17478af4bf636fe7d70d8cffd |
+| 16_왕의중 q05 문제 | 실물 HOLD: x가 ∠CAB인데 ∠EAD 쪽으로 읽히고 반지름 1 표기가 변을 특정하지 못함 | x를 해당 각 호에서 시작하는 LEADER로 배치하고 AC·AD 길이 1을 서로 다른 끝·측면에 둠 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/16_왕의중_2학기_기말_중3_유사/q05-problem.plan.json · 0f4d7495255f70e2b05d891aa0b5e5e3609975a6c228ae9fe689b2ad73a2e70d |
+| 16_창포중 q14 해설 | 실물 HOLD: t는 P의 x좌표인데 축 제목·설명이 t(초)로 오인시킴 | 가로축을 단위 없는 t로 바꾸고 대체 설명에서 t가 P의 x좌표임을 명시 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/16_창포중_1학기_기말_중3_유사/q14-solution.plan.json · 42566c0b213812f5b75034d25da74b192d827360bd457b469b941d497a7a8675 |
+| 16_환호여중 q11 해설 | 실물 HOLD: 대칭점 이름 L,R이 없고 설명과 그림 연결이 어려움 | pointNames에 L,R을 부여; 기존 점선 선분 LR은 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q11-solution.plan.json · 6cfbe1ee7139f1df238dfd8c19bed5fb9eea5b7da5a519a1c8b9e08fdbfff54e |
+| 16_환호여중 q18 해설 | 실물 HOLD: 위로 열린 그래프를 대체 설명이 아래로 열린다고 잘못 말함 | caption과 대체 설명을 위로 열린 포물선으로 바로잡음; 곡선 계수·점은 유지 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q18-solution.plan.json · e5b002b6edf33cdc8c844e7dde96b9265781dd457479ffa7175ac07ca106181e |
+| 16_장흥중 q20 해설 | 실물 HOLD: 대체 설명이 두 도형 사이의 일반 최단거리로 오해될 수 있음; 실제 PQ는 같은 x에서의 수직거리 | 대체 설명과 새 정보 문구에 같은 x좌표·수직 선분 PQ를 명시 | PASS / PASS | 재렌더 대기 | archive/tools/geometry-equation/production/plans/16_장흥중_1학기_기말_중3_유사/q20-solution.plan.json · c0b00293a2e0e8ba1cf3d188a2aab8fb03138df36bc5d145a3dc4760dd930919 |
+
+### 최신 판정 후 남긴 4건
+
+| 문항·역할 | 최신 HOLD 및 필요한 후속 | shallow / full | plan 경로 |
+| --- | --- | --- | --- |
+| 16_창포중 q24 문제 | LANG_OR_ALT_FAIL만 보고되어 어떤 텍스트가 실패했는지 근거가 없다. 현 plan은 비례하지 않는 도식·좌표/p 숨김을 설명하므로, 렌더 리포트의 실패 텍스트/화면 또는 JS 필드 확인 후 수리한다. | NOT_RUN / NOT_RUN | archive/tools/geometry-equation/production/plans/16_창포중_1학기_기말_중3_유사/q24-problem.plan.json |
+| 15_신흥중 q17 문제 | 대체 텍스트가 두 현 자체가 외부 P에서 만난다고 설명하지만 최신 main 조건은 연장선의 교점이다. 시험지 JS의 imageAlt/캡션 수정이 필요하고 이 작업 범위에서 JS는 변경하지 않는다. | NOT_RUN / NOT_RUN | archive/tools/geometry-equation/production/plans/15_신흥중_2학기_기말_중3_수학/q17-problem.plan.json |
+| 16_경기은계중 q14 해설 | LANG_OR_ALT_FAIL, 세부 실패 문자열이 없다. 현재 plan의 t(초), h(m) 표기는 최신 main 발문·해설과 맞으므로 구체적인 실패 필드/화면 근거가 올 때까지 보류한다. | NOT_RUN / NOT_RUN | archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q14-solution.plan.json |
+| 16_은계중 q14 해설 | LANG_OR_ALT_FAIL, 세부 실패 문자열이 없다. 현재 plan의 t(초), h(m) 표기는 최신 main 발문·해설과 맞으므로 구체적인 실패 필드/화면 근거가 올 때까지 보류한다. | NOT_RUN / NOT_RUN | archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q14-solution.plan.json |
+
+- 이 후속은 계획·공식 lint만 완료했다. Chromium/PNG/학생 화면 재검, solutionImage 재연결, 게시·병합은 NOT_RUN.
