@@ -1,0 +1,51 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "REGULAR_POLYHEDRON",
+      "faces": 8,
+      "side": 3,
+      "names": "......"
+    }
+  ],
+  "highlights": [
+    {
+      "face": "f0",
+      "fill": "WARM"
+    },
+    {
+      "face": "f1",
+      "fill": "WARM"
+    },
+    {
+      "face": "f2",
+      "fill": "WARM"
+    },
+    {
+      "face": "f3",
+      "fill": "WARM"
+    }
+  ],
+  "caption": "정팔면체의 위 꼭짓점에 모이는 네 삼각형",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정팔면체의 합동인 정삼각형 면",
+      "mappedTo": [
+        "solids[0].kind",
+        "solids[0].faces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "위 꼭짓점 주위 네 면",
+      "mappedTo": "highlights"
+    }
+  ],
+  "newVisualInformation": [
+    "한 꼭짓점에 네 정삼각형이 모이는 구조"
+  ],
+  "sourceQuote": "한 꼭짓점에 정삼각형인 면이 네 개 모이는 정다면체는 정팔면체예요.",
+  "accessibilityDescription": "정팔면체의 위 꼭짓점에 모이는 네 삼각형"
+}

@@ -1,0 +1,65 @@
+{
+  "capability": "sqrt-affine-spike-v1",
+  "graphPlan": {
+    "family": "sqrt-affine",
+    "radicand": [
+      "16",
+      "1"
+    ],
+    "sign": 1,
+    "offset": "-5",
+    "sourceDomain": {
+      "kind": "NATURAL_SQRT_AFFINE"
+    },
+    "domain": [
+      -16,
+      20
+    ],
+    "viewport": [
+      -18,
+      22,
+      -6,
+      3
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "9",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "a=1, b=-5인 대표 그래프. 제1·3·4사분면을 지난다.",
+  "accessibilityDescription": "곡선의 뻗는 방향·시작점·y절편의 부호를 연결한다. 대표값은 전체매개변수 범위를 대신하지 않는다.",
+  "sourceQuote": "$y=\\sqrt{ax+16}+b$",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$y=\\sqrt{ax+16}+b$",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    },
+    {
+      "id": "derived",
+      "condition": "a=1, b=-5인 대표 그래프. 제1·3·4사분면을 지난다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "곡선의 뻗는 방향·시작점·y절편의 부호를 연결한다. 대표값은 전체매개변수 범위를 대신하지 않는다."
+  ]
+}

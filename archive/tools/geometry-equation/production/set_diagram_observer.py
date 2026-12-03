@@ -723,7 +723,7 @@ def mapping_shown(text):
         fail('SD_ELEMENT_TEXT_PLAN')
     if len(text) <= 4 and (re.search('[\uac00-\ud7a3]', text) or re.fullmatch('[A-Za-z0-9]+', text)):
         return text
-    if not MAPPING_NUMBER.fullmatch(text):
+    if not MAPPING_NUMBER.fullmatch(text) and not re.fullmatch('[-\u2212]i', text):
         fail('SD_ELEMENT_TEXT_PLAN')
     return re.sub('\u221a([0-9]+)', r'\\sqrt{\1}', text.replace('\u2212', '-'))
 
