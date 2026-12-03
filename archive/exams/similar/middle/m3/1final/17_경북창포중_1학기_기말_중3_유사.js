@@ -486,7 +486,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "수평선 y=9가 y=x²에서 B(-3,9), C(3,9), y=x²/9에서 A(-9,9), D(9,9)와 만난다. 두 포물선은 모두 원점에서 x축과 만난다.",
+    "solutionImageCaption": "y=9에서 바깥 교점은 A(-9,9), D(9,9), 안쪽 교점은 B(-3,9), C(3,9)이다. 두 포물선의 x절편은 모두 0이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -912,7 +917,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "경계 사례 a=5/4에서 포물선 y=(5/4)(x-2)²-5가 원점을 지난다. 일반 조건은 a≥5/4이다.",
+    "solutionImageCaption": "경계 사례 a=5/4의 포물선 y=(5/4)(x-2)²-5는 원점을 지나며, 제3사분면을 지나지 않는 전체 조건은 a≥5/4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -958,7 +968,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "가로축은 시간 x(초), 세로축은 높이 y(m)이다. 포물선의 꼭짓점 V(1,6.9)는 공의 최고점이다.",
+    "solutionImageCaption": "공의 높이 y(m)는 x초 뒤에 y=-4.9x²+9.8x+2로 나타난다. x=1초에 최고 높이 6.9m에 도달한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
