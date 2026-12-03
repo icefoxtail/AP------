@@ -108,6 +108,42 @@
             '</div><span>' + profile.total + '문항</span></div>';
     }
 
+    function sourcePaper(group, bank, previous, labelFor) {
+        const model = root.ArchiveCounselModel;
+        const profile = model.profile(bank);
+        const before = model.profile(previous);
+        const questions = model.sourceQuestions(bank, labelFor);
+        const units = new Map();
+        for (const row of questions) {
+            const unit = row.unit || '단원 미등록';
+            units.set(unit, (units.get(unit) || 0) + 1);
+        }
+        const pointsCount = questions.filter(row => row.points !== null).length;
+        const points = questions.reduce((sum, row) => sum + (row.points ?? 0), 0);
+        const rows = questions.map(q => '<tr><th scope="row">' + esc(q.no) + '</th><td>' +
+            (q.difficulty ? '<span class="ac-source-level ac-level-' + q.difficulty + '">' + q.difficulty + '</span>' : '—') +
+            '</td><td>' + (q.points ?? '—') + '</td><td class="ac-source-topic"><strong>' + esc(q.unit || '—') + '</strong>' +
+            (q.type && q.type !== q.unit ? '<span>' + esc(q.type) + '</span>' : '') +
+            (q.form ? '<small>' + esc(q.form) + '</small>' : '') + '</td><td>' +
+            (q.decisive ? '<details><summary>' + esc(q.method || '핵심 풀이') + '</summary><p>' + esc(q.decisive) +
+                '</p></details>' : esc(q.method || '—')) + '</td></tr>').join('');
+        return '<article class="ac-paper ac-source-paper">' +
+            paperHeader('시험지별 분석', group.title, group.kind || '', '') +
+            '<div class="ac-group-facts"><div><span>문항 수</span><b>' + questions.length +
+            '</b></div><div><span>난도 확인</span><b>' + (profile.total - profile.stages[0]) +
+            '</b></div><div><span>배점 확인</span><b>' + pointsCount + ' / ' + profile.total + '</b></div>' +
+            (pointsCount === profile.total ? '<div><span>총 배점</span><b>' + esc(Number(points.toFixed(2))) + '</b></div>' : '') + '</div>' +
+            '<section>' + rowTitle(before ? '전년 같은 시험과 난도 비교' : '난도 분포', '4·5단계 ' + profile.hard + '문항') +
+            compareBar(before, (Number(group.year) - 1) + '년') + compareBar(profile, group.year ? group.year + '년' : '선택한 시험') +
+            '<p class="ac-key"><b>1·2 기초·기본</b><b>3 응용</b><b class="ac-orange">4·5 심화·최상위</b><span>회색: 난도 미등록</span></p></section>' +
+            '<section>' + rowTitle('단원별 문항 수') + '<ul class="ac-source-units">' + [...units].map(([unit, n]) =>
+                '<li>' + esc(unit) + ' <b>' + n + '</b></li>').join('') + '</ul></section>' +
+            '<section>' + rowTitle('문항별 분석', '시험지 순서') + '<table class="ac-source-table"><thead><tr>' +
+            '<th scope="col">번호</th><th scope="col">난도</th><th scope="col">배점</th><th scope="col">단원 · 유형</th>' +
+            '<th scope="col">풀이 근거</th></tr></thead><tbody>' + rows + '</tbody></table></section>' +
+            '<footer>등록된 시험지 JS 기준입니다. —는 미등록 항목입니다. 난도는 학원 문항 분석 기준입니다.</footer></article>';
+    }
+
     function examPage(group, entry, bank, previous, interactive) {
         const profile = root.ArchiveCounselModel.profile(bank);
         const before = root.ArchiveCounselModel.profile(previous);
@@ -169,5 +205,5 @@
             '<footer>열람 권한 내 배정의 OMR 결과입니다. 학교 전체 성적 분포와 분모가 다릅니다.</footer></article>';
     }
 
-    root.ArchiveCounselView = { esc, marks, attemptPage, examPage, groupPaper };
+    root.ArchiveCounselView = { esc, marks, attemptPage, sourcePaper, examPage, groupPaper };
 })(globalThis);

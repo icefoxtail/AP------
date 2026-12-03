@@ -115,3 +115,40 @@ test('왕운중 중1 실제 기출의 두 판본을 사용하고 결과 문구·
     assert.match(second, /11번 오답, 난도 5단계/);
     assert.match(second, /7문항 중 5문항이 14번/);
 });
+
+test('미출제 시험지까지 등록 목록에 포함하고 동일 시험의 전년 자료만 연결한다', () => {
+    const prior = file.replace('/26_', '/25_').replace('_기출.js', '_수학.js');
+    const published = { file, year: 2026, school: '왕운중', grade: '중1', semester: '2', examType: 'final',
+        subject: '중1 수학', identityTitle: '26 왕운중', qCount: 23 };
+    const currentRows = [
+        published, { ...published, file: prior, year: 2025, qCount: 24 },
+        { ...published, file: 'types/middle/유형(1).js', school: '', year: null }
+    ];
+    const groups = model.examGroups([], [], currentRows);
+    assert.equal(groups.length, 3);
+    assert.deepEqual(groups.find(group => group.file === file).assignments, []);
+    assert.equal(groups.find(group => group.file === file).previousFile, prior);
+    assert.equal(groups.find(group => group.file === file).count, 23);
+    assert.equal(groups.find(group => group.file.endsWith('유형(1).js')).kind, '유형 자료');
+    assert.equal(model.examGroups([], [], [published, { ...currentRows[1], subject: '다른 과목' }])[0].previousFile, '');
+});
+
+test('원본 분석표가 학생 데이터 없이 문항 순서대로 나오고 누락값을 지어내지 않는다', () => {
+    const bank = [
+        { id: 'Q09', difficultyBucket: 4, points: 5.5, standardUnit: '평면도형', problemTypeKey: 'PT_1', primaryMethod: '각도를 구한다', decisiveStep: '<핵심>' },
+        { id: '서술형 1', subUnit: '확률', content: '다음 확률을 구하시오. (4점)', questionType: '서술형' },
+        { level: '상' }
+    ];
+    const source = model.sourceQuestions(bank, key => key === 'PT_1' ? '원의 각' : '');
+    assert.deepEqual(source.map(q => [q.no, q.difficulty, q.points]), [['9', 4, 5.5], ['서술형 1', null, 4], ['3', null, null]]);
+    const ctx = vm.createContext({ ArchiveCounselModel: model });
+    vm.runInContext(readFileSync(require.resolve('../apmath/js/archive-counsel-view.js'), 'utf8'), ctx);
+    const html = ctx.ArchiveCounselView.sourcePaper({ title: '왕운중 기말', kind: '학교 기출', year: 2026 }, bank, null, () => '원의 각');
+    assert.match(html, /시험지별 분석/);
+    assert.match(html, /4·5단계 1문항/);
+    assert.match(html, /원의 각/);
+    assert.match(html, /&lt;핵심&gt;/);
+    assert.match(html, /배점 확인<\/span><b>2 \/ 3/);
+    assert.doesNotMatch(html, /총 배점/);
+    assert.equal((html.match(/<tr><th scope="row">/g) || []).length, 3);
+});

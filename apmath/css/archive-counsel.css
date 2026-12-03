@@ -361,3 +361,39 @@
   .ac-center .exam-row-state { padding-inline: 8px; font-size: 12px; }
   .ac-center .exam-row-title { font-size: 14px; }
 }
+
+.ac-center .find-more-fields:has([data-ac-select="kind"]) {
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+}
+.ac-source-units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ac-source-units li { padding: 4px 8px; border-radius: 5px; background: var(--ac-blue-soft); }
+.ac-source-table { table-layout: fixed; }
+.ac-source-table th:nth-child(-n+3) { width: 3.25em; }
+.ac-source-table :is(th, td):nth-child(-n+3) { text-align: center; }
+.ac-source-table th:nth-child(4) { width: 34%; }
+.ac-source-topic > :is(span, small) { display: block; }
+.ac-source-topic small { color: var(--ac-muted); }
+.ac-source-table summary { cursor: pointer; }
+.ac-source-table details p { margin-top: 3px; color: var(--ac-muted); }
+.ac-source-level { display: inline-block; min-width: 1.8em; border-radius: 4px; font-weight: 800; }
+.ac-level-1 { background: #e5eee7; color: #27583a; }
+.ac-level-2 { background: #e3edf7; color: #294d75; }
+.ac-level-3 { background: #fff0c8; color: #755316; }
+.ac-level-4 { background: #f9e0cc; color: #8a3a14; }
+.ac-level-5 { background: #f5cbd1; color: #8c2335; }
+@media (max-width: 480px) {
+  .ac-source-table th:nth-child(-n+3) { width: 2.6em; }
+  .ac-source-table th:nth-child(4) { width: 33%; }
+}
+@media print {
+  #ac-print-root .ac-source-paper { min-height: 0; display: block; }
+  #ac-print-root .ac-source-paper section { break-inside: auto; margin-top: 10px; }
+  #ac-print-root .ac-source-paper thead { display: table-header-group; }
+}
