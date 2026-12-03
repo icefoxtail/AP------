@@ -288,24 +288,6 @@
     ],
     "dimensions": [
       {
-        "id": "d0",
-        "from": "B",
-        "to": "A",
-        "label": "3",
-        "side": "LEFT",
-        "style": "ARROW",
-        "offset": 1
-      },
-      {
-        "id": "d1",
-        "from": "A",
-        "to": "C",
-        "label": "4",
-        "side": "ABOVE",
-        "style": "ARROW",
-        "offset": 1
-      },
-      {
         "id": "d2",
         "from": "B",
         "to": "C",
@@ -313,6 +295,48 @@
         "side": "BELOW",
         "style": "ARROW",
         "offset": 2
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kAB",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "A"
+        ],
+        "at": "LEFT",
+        "dimensions": [
+          {
+            "id": "d0",
+            "from": "B",
+            "to": "A",
+            "label": "3",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
+        ]
+      },
+      {
+        "id": "kAC",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "C"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "d1",
+            "from": "A",
+            "to": "C",
+            "label": "4",
+            "side": "BELOW",
+            "style": "CURVE",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },

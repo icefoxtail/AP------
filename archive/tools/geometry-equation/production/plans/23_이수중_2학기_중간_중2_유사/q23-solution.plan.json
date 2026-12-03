@@ -276,17 +276,6 @@
     ],
     "dimensions": [
       {
-        "id": "dBC",
-        "from": "B",
-        "to": "C",
-        "label": "12",
-        "value": 12,
-        "unit": "cm",
-        "style": "CURVE",
-        "side": "BELOW",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "dED",
         "from": "E",
         "to": "D",
@@ -344,6 +333,30 @@
             "offset": "AUTO"
           }
         ]
+      },
+      {
+        "id": "kBC",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "F",
+          "C"
+        ],
+        "at": "BELOW",
+        "dimensions": [
+          {
+            "id": "dBC",
+            "from": "B",
+            "to": "C",
+            "label": "12",
+            "value": 12,
+            "unit": "cm",
+            "style": "CURVE",
+            "side": "BELOW",
+            "factRole": "GIVEN",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
@@ -361,7 +374,7 @@
       "sourceQuote": "$\\overline{AB}=8\\text{ cm}$",
       "mappedTo": [
         "planeMarks.callouts[0].dimensions[0]",
-        "planeMarks.dimensions[0]",
+        "planeMarks.callouts[2].dimensions[0]",
         "mathPlan.nodes[1]"
       ]
     },
@@ -391,7 +404,7 @@
       "mappedTo": [
         "planeMarks.equalLengths[2]",
         "planeMarks.parallels[0]",
-        "planeMarks.dimensions[1]"
+        "planeMarks.dimensions[0]"
       ]
     }
   ],
@@ -412,7 +425,11 @@
   ],
   "labelHints": {
     "F-name": {
-      "prefer": "NE"
+      "prefer": "below",
+      "nudge": [
+        0,
+        8
+      ]
     }
   }
 }

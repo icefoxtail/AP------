@@ -322,16 +322,6 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "ac5-full",
-        "from": "A",
-        "to": "C",
-        "label": "5",
-        "unit": "cm",
-        "side": "RIGHT",
-        "style": "CURVE",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "bc-root-full",
         "from": "B",
         "to": "C",
@@ -340,6 +330,31 @@
         "side": "BELOW",
         "style": "CURVE",
         "factRole": "GIVEN"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kAC",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "E",
+          "C"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "ac5-full",
+            "from": "A",
+            "to": "C",
+            "label": "5",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "CURVE",
+            "factRole": "GIVEN",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },

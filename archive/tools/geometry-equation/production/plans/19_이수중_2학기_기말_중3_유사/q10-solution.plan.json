@@ -153,12 +153,6 @@
         "id": "distance",
         "ownerSegment": "sOM",
         "text": "5"
-      },
-      {
-        "id": "half",
-        "ownerSegment": "sAM",
-        "text": "12",
-        "factRole": "CONCLUSION"
       }
     ],
     "equalLengths": [],
@@ -173,6 +167,17 @@
         ],
         "at": "BELOW",
         "dimensions": [
+          {
+            "id": "half",
+            "from": "A",
+            "to": "M",
+            "label": "12",
+            "value": 12,
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "BAR",
+            "offset": "AUTO"
+          },
           {
             "id": "dAB",
             "from": "A",
@@ -252,12 +257,12 @@
     {
       "id": "q10_solution_9",
       "condition": "expressionLabels chord",
-      "mappedTo": "planeMarks.callouts[0].dimensions[0]"
+      "mappedTo": "planeMarks.callouts[0].dimensions[1]"
     },
     {
       "id": "q10_solution_10",
       "condition": "expressionLabels half",
-      "mappedTo": "planeMarks.expressionLabels[2]"
+      "mappedTo": "planeMarks.callouts[0].dimensions[0]"
     }
   ]
 }
