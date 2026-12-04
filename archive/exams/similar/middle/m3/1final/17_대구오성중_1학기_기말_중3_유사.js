@@ -817,6 +817,11 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "image": "assets/images/17_대구오성중_1학기_기말_중3_유사/q18-problem.svg",
+    "imageAlt": "꼭짓점 A와 음의 가로축 위 교점 B를 잇는다. 원점 O를 지나 세로축 위 교점 C를 차례로 연결하고 C와 A를 이어 사각형을 이룬다.",
+    "imageCaption": "포물선의 꼭짓점과 두 축 위의 점으로 사각형 ABOC를 그렸다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
     "category": "이차함수의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",

@@ -613,7 +613,11 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 왼쪽 포물선, 가운데 직선 y=2x, 오른쪽 포물선이 (2,4), (5,10)에서 연결되고, 아래 수평선 y=2부터 각 곡선까지 세 영역 S1, S2, S3를 옅게 표시한다.",
+    "solutionImageCaption": "x=1부터 x=6까지 곡선 g(x)와 y=2 사이의 넓이. 양쪽 곡선 구간 S1, S3와 가운데 직선 구간 S2를 구별해 합한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,

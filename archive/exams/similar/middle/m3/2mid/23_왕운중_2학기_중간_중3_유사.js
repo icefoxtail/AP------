@@ -295,6 +295,11 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "image": "assets/images/23_왕운중_2학기_중간_중3_유사/q07-problem.svg",
+    "imageAlt": "세로축 오른쪽에 대칭축이 있는 포물선의 한 가지 개형이다. 포물선은 아래로 열리고 세로축과 만나는 점은 가로축 아래쪽에 놓인다.",
+    "imageCaption": "아래로 열린 포물선의 개형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/23_왕운중_2학기_중간_중3_유사/q07-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "",
     "curriculum": "2015",

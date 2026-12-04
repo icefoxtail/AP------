@@ -889,6 +889,11 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "image": "assets/images/21_연향중_1학기_기말_중3_유사/q21-problem.svg",
+    "imageAlt": "좌표평면에서 포물선이 (−3, 0), (0, 9), (3, 0)을 지난다.",
+    "imageCaption": "이차함수의 그래프",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_1학기_기말_중3_유사/q21-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

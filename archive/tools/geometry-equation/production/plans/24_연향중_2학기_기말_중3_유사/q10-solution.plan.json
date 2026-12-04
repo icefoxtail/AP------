@@ -200,6 +200,27 @@
         "O",
         "B"
       ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
     }
   ],
   "planeMarks": {
@@ -264,8 +285,9 @@
           "E"
         ],
         "value": 18,
-        "label": "18",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE",
+        "noLabel": true,
+        "ring": 1
       },
       {
         "id": "y",
@@ -275,19 +297,62 @@
           "D"
         ],
         "value": 18,
-        "label": "18",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE",
+        "noLabel": true,
+        "ring": 2
+      }
+    ],
+    "callouts": [
+      {
+        "id": "detailA",
+        "kind": "ANGLE",
+        "vertex": "A",
+        "rays": [
+          "C",
+          "D",
+          "E"
+        ],
+        "at": "RIGHT",
+        "link": "VERTEX",
+        "angles": [
+          {
+            "id": "aX",
+            "refs": [
+              "D",
+              "A",
+              "E"
+            ],
+            "value": 18,
+            "label": "18",
+            "ring": 1,
+            "style": "ARC",
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "aY",
+            "refs": [
+              "C",
+              "A",
+              "D"
+            ],
+            "value": 18,
+            "label": "18",
+            "ring": 2,
+            "style": "ARC",
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 580,
-    "height": 460
+    "width": 720,
+    "height": 600
   },
-  "caption": "해설: 반원의 다섯 등분 호마다 원주각 18도.",
-  "accessibilityDescription": "반원의 다섯 등분 호마다 원주각 18도를 도형에 표시하였다.",
+  "caption": "반원을 다섯 등분한 호 CD와 DE는 각각 36도이다. 이 호에 대한 원주각 CAD와 DAE는 각각 18도이므로 합은 36도이다.",
+  "accessibilityDescription": "반원을 다섯 등분한 호 CD와 DE는 각각 36도이다. 이 호에 대한 원주각 CAD와 DAE는 각각 18도이므로 합은 36도이다.",
   "newVisualInformation": [
-    "반원의 다섯 등분 호마다 원주각 18도"
+    "A에서 C, D, E로 현을 그어 두 18도 각의 변을 보인다."
   ],
   "capability": "construction-spike-v1",
   "sourceQuote": "호의 길이와 중심각, 원주각의 비례 관계를 이용한다.\n\n1",

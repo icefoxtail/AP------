@@ -142,10 +142,28 @@ test('publish tool writes solutionImage fields into an examData-only exam (scrat
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
 
-test('question UID: the textbook bank content-hash id qid_v1_<64 hex> is accepted, any other long id is still refused',()=>{
+test('question UID: the textbook bank content-hash id qid_v1_<64 hex> is accepted, malformed hashes and unrelated long ids are refused',()=>{
   const qid='qid_v1_'+'1560637dc58248b8da018f2ac85b048e9e68fdb91d0d7ce704bfb0892dc2c58b';
   assert.equal(qid.length,71);
   assert.equal(questionUidV2(EXAM,qid),`${EXAM}|${qid}`);
   assert.deepEqual(parseQuestionUidV2(`${EXAM}|${qid}`),{sourceExamId:EXAM,sourceQuestionOrdinal:qid});
   for(const bad of [qid.slice(0,-1),qid+'0',qid.toUpperCase(),'qid_v2_'+qid.slice(7),'qid_v1_'+'g'.repeat(64),'x'.repeat(71)])assert.throws(()=>questionUidV2(EXAM,bad),/QUESTION_ORDINAL_INVALID/);
+});
+
+test('백발백중 variant IDs round-trip and bind only to the matching bank question', async () => {
+  const pageId = 'BV-BAKBAL-H-COM2-HA-P26-Q03-T1-R1';
+  const groupId = 'BV-BAKBAL-H-COM2-B32-INF-G02-S2-R2';
+  for (const id of [pageId, groupId, 'BV-BAKBAL-H-COM2-HA-P52-F01-Q03-S1-R1',
+    'BV-BAKBAL-H-COM2-P43-Q07-T1-ALTAXIS-R3', 'BV-BAKBAL-H-COM2-P70-Q10-T1-ALT2-R3']) {
+    assert.equal(parseQuestionUidV2(questionUidV2(EXAM, id)).sourceQuestionOrdinal, id);
+  }
+  for (const bad of [pageId + 'x', pageId.replace('HA-P26', '../P26'),
+    pageId.replace('Q03', 'Q003'), pageId.replace('COM2', 'XXXX'), groupId.replace('INF-G', 'INF/Q')]) {
+    assert.throws(() => questionUidV2(EXAM, bad), /QUESTION_ORDINAL_INVALID/);
+  }
+  const source = 'archive/exams/textbooks/백발백중_공통수학2/백발백중_공통수학2_명제_P26-29_20261025_유사50.js';
+  assert.equal((await reachIn(source, pageId)).status, 'COMPOSED_INPUT_INVALID');
+  const missing = await reachIn(source, groupId);
+  assert.equal(missing.status, 'ARCHIVE_INPUT_INVALID');
+  assert.equal(missing.detail.reason, 'ORDINAL_NOT_IN_BANK');
 });

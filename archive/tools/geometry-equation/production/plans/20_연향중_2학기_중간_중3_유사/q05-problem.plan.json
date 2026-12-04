@@ -1,0 +1,298 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "problem",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "4",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "4",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "unit",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "C",
+    "B",
+    "E",
+    "D",
+    "U"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "gAU",
+      "refs": [
+        "A",
+        "U"
+      ]
+    },
+    {
+      "id": "gAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "gBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "gAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "gCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "gCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "gDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "U"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 380
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "quarter",
+        "circle": "unit",
+        "center": "A",
+        "from": "U",
+        "to": "D",
+        "side": "MINOR"
+      }
+    ],
+    "angles": [
+      {
+        "id": "x",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "label": "x"
+      },
+      {
+        "id": "y",
+        "refs": [
+          "A",
+          "C",
+          "B"
+        ],
+        "label": "y"
+      },
+      {
+        "id": "z",
+        "refs": [
+          "A",
+          "E",
+          "D"
+        ],
+        "label": "z"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "radius",
+        "from": "A",
+        "to": "D",
+        "label": "1",
+        "side": "BELOW"
+      }
+    ]
+  },
+  "caption": "사분원에 놓인 두 직각삼각형",
+  "accessibilityDescription": "A를 중심으로 한 사분원에서 AC와 AD는 길이 1인 반지름이다. C와 E는 A에서 뻗어 나간 같은 직선에 있으며 B와 D에 각각 직각이 있다. 각 BAC, ACB, AED에 x, y, z를 표시하였다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "A를 중심으로 한 사분원에서 AC와 AD는 길이 1인 반지름이다. C와 E는 A에서 뻗어 나간 같은 직선에 있으며 B와 D에 각각 직각이 있다. 각 BAC, ACB, AED에 x, y, z를 표시하였다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "rightAngles": [
+    {
+      "id": "right1",
+      "refs": [
+        "C",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "right2",
+      "refs": [
+        "A",
+        "D",
+        "E"
+      ]
+    }
+  ]
+}

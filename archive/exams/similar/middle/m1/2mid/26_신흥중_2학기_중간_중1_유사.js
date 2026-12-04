@@ -534,7 +534,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q13-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q13-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q13-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 정육각형과 정사각형이 변 ED를 공유한다. EF와 EH는 길이가 같으며, 점 F와 H를 이으면 이등변삼각형 EFH가 생긴다.",
+    "solutionImageCaption": "EF=EH, ∠FED=120°, ∠DEH=90°에서 ∠EFH=15°를 나타낸 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,

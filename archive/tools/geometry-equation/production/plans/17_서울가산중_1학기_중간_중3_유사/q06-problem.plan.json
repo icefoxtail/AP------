@@ -1,0 +1,67 @@
+{
+  "capability": "number-line-figure-v1",
+  "figureRole": "problem",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "3"
+          },
+          {
+            "id": "Q",
+            "value": "3+sqrt(13)",
+            "showValue": false
+          }
+        ]
+      }
+    ],
+    "constructions": [
+      {
+        "id": "k",
+        "center": "A",
+        "radius": {
+          "value": "sqrt(13)"
+        },
+        "arc": {
+          "side": "RIGHT"
+        },
+        "hits": [
+          {
+            "id": "Q",
+            "branch": "RIGHT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            3,
+            0
+          ],
+          "to": [
+            6,
+            2
+          ],
+          "toName": "B"
+        }
+      }
+    ]
+  },
+  "caption": "수직선 위의 점과 작도",
+  "accessibilityDescription": "한 칸이 1인 모눈에서 A는 수직선의 3에 있고 B는 A에서 오른쪽 세 칸, 위로 두 칸에 있다. A를 중심으로 B에서 내린 호가 수직선 오른쪽의 Q를 지난다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "한 칸이 1인 모눈에서 A는 수직선의 3에 있고 B는 A에서 오른쪽 세 칸, 위로 두 칸에 있다. A를 중심으로 B에서 내린 호가 수직선 오른쪽의 Q를 지난다.",
+      "mappedTo": [
+        "numberLine.rows",
+        "numberLine.constructions"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

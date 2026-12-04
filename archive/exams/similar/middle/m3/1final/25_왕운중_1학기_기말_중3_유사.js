@@ -417,6 +417,11 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "image": "assets/images/25_왕운중_1학기_기말_중3_유사/q10-problem.svg",
+    "imageAlt": "큰 정사각형의 한 변은 x센티미터이고 작은 정사각형의 한 변은 x에서 12를 뺀 길이이다. 작은 정사각형의 한 변이 큰 정사각형의 한 변보다 12센티미터 짧다.",
+    "imageCaption": "크기가 다른 두 정사각형의 한 변 길이를 비교한 그림이다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q10-problem.plan.json",
     "category": "이차방정식의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",

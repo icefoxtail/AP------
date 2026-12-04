@@ -4,18 +4,18 @@
     "family": "multi-curve",
     "viewport": [
       -1,
-      13,
-      -6,
-      3
+      15,
+      -1.5,
+      1.5
     ],
     "curves": [
       {
         "id": "f",
         "kind": "EXPRESSION",
-        "expression": "sin(pi*x/12)",
+        "expression": "sin(pi*x/14)",
         "domain": [
           "0",
-          "12"
+          "14"
         ],
         "color": "BLUE",
         "label": {
@@ -27,10 +27,10 @@
       {
         "id": "g",
         "kind": "EXPRESSION",
-        "expression": "3*sqrt(3)*cos(pi*(x-2)/6)",
+        "expression": "cos(pi*(x-2)/7)",
         "domain": [
           "0",
-          "12"
+          "14"
         ],
         "color": "WARM",
         "label": {
@@ -49,73 +49,32 @@
         {
           "id": "h",
           "slope": "0",
-          "intercept": "-3*sqrt(3)/2",
+          "intercept": "-1/2",
           "style": "DASHED",
-          "label": "y=-b/2",
-          "labelValues": {
-            "b": "3*sqrt(3)"
-          }
-        }
-      ],
-      "points": [
-        {
-          "id": "A",
-          "x": "6",
-          "y": "-3*sqrt(3)/2"
-        },
-        {
-          "id": "B",
-          "x": "10",
-          "y": "-3*sqrt(3)/2"
-        },
-        {
-          "id": "C",
-          "x": "8",
-          "y": "sqrt(3)/2"
-        }
-      ],
-      "segments": [
-        {
-          "id": "AB",
-          "from": "A",
-          "to": "B",
-          "length": true
-        },
-        {
-          "id": "AC",
-          "from": "A",
-          "to": "C"
-        },
-        {
-          "id": "BC",
-          "from": "B",
-          "to": "C"
+          "label": "y=-b/2"
         }
       ]
     }
   },
-  "caption": "두 주기곡선 f,g, 기준선 y=-b/2, 한 변 4인 정삼각형 ABC를 나타낸다. a,b와 꼭짓점의 수치 좌표는 표시하지 않는다.",
-  "accessibilityDescription": "두 주기곡선 f,g, 기준선 y=-b/2, 한 변 4인 정삼각형 ABC를 나타낸다. a,b와 꼭짓점의 수치 좌표는 표시하지 않는다.",
+  "caption": "두 주기곡선과 수평 기준선의 개략도다. 미지수와 교점, 정삼각형의 길이·위치는 표시하지 않으며 수치 비례를 나타내지 않는다.",
+  "accessibilityDescription": "두 주기곡선과 수평 기준선의 개략도다. 미지수와 교점, 정삼각형의 길이·위치는 표시하지 않으며 수치 비례를 나타내지 않는다.",
   "sourceQuote": "$a > 3$인 실수 $a$와 양수 $b$에 대하여",
   "sourceConditions": [
     {
       "id": "curves",
-      "condition": "두 주기곡선의 개형, 매개변수 수치는 숨김",
+      "condition": "두 함수의 개형만 대표값으로 나타내며 a,b의 수치와 축 눈금을 드러내지 않는다.",
       "mappedTo": [
-        "graphPlan.curves"
+        "graphPlan.curves",
+        "caption"
       ]
     },
     {
       "id": "triangle",
-      "condition": "기준선의 A,B와 곡선 f 위 C, 정삼각형",
-      "mappedTo": [
-        "graphPlan.overlays.lines[0]",
-        "graphPlan.overlays.points",
-        "graphPlan.overlays.segments"
-      ]
+      "condition": "A,B,C와 정삼각형 조건의 풀이값은 문제 그림에서 표시하지 않는다.",
+      "mappedTo": "caption"
     }
   ],
   "newVisualInformation": [
-    "정삼각형과 두 곡선의 위치 관계, 주어진 변 4"
+    "두 주기곡선과 기준선의 관계를 수치 정보 없는 개략도로 나타낸다."
   ]
 }

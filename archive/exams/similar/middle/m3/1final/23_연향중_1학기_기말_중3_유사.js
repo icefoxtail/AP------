@@ -799,6 +799,11 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "image": "assets/images/23_연향중_1학기_기말_중3_유사/q18-problem.svg",
+    "imageAlt": "포물선이 위로 열리고, 대칭축은 세로축 오른쪽에 있다. 세로축과 만나는 점은 가로축 아래에 있다.",
+    "imageCaption": "이차함수의 그래프",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q18-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

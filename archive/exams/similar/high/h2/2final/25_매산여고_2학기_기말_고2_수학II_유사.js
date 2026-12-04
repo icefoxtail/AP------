@@ -1098,7 +1098,11 @@ window.questionBank = [
     "sourceQid": 21,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q21-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q21-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q21-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼차함수 f가 (1,0)에서 x축에 접하고 (3,−4)에서 극소, (4,0)에서 x축을 관통한다.",
+    "solutionImageCaption": "a가 −4이면 도함수의 그래프는 x가 1일 때 가로축에 접하고, x가 4일 때 가로축을 통과한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

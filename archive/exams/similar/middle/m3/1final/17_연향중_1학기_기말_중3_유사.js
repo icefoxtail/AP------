@@ -872,6 +872,11 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "image": "assets/images/17_연향중_1학기_기말_중3_유사/q20-problem.svg",
+    "imageAlt": "포물선이 세로축과 만나는 점은 원점보다 위에 있고, 꼭짓점은 세로축의 오른쪽과 가로축의 아래쪽에 있다. 왼쪽 가지를 따라가면 곡선은 세로축을 지난 뒤 가로축을 가로지른다.",
+    "imageCaption": "위로 열린 포물선의 꼭짓점이 세로축 오른쪽에 놓여 있다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/exams/similar/middle/m3/1final/17_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

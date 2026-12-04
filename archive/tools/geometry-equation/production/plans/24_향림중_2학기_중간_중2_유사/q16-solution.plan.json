@@ -60,7 +60,7 @@
           },
           "angleDeg": {
             "kind": "integer",
-            "value": "54"
+            "value": "44"
           },
           "turn": "CCW"
         },
@@ -81,7 +81,7 @@
           },
           "angleDeg": {
             "kind": "integer",
-            "value": "54"
+            "value": "64"
           },
           "turn": "CW"
         },
@@ -135,7 +135,7 @@
           },
           "angleDeg": {
             "kind": "integer",
-            "value": "27"
+            "value": "22"
           },
           "turn": "CCW"
         },
@@ -156,7 +156,7 @@
           },
           "angleDeg": {
             "kind": "integer",
-            "value": "27"
+            "value": "32"
           },
           "turn": "CW"
         },
@@ -283,10 +283,12 @@
           "B",
           "I"
         ],
-        "value": 27,
-        "label": "27",
+        "value": 22,
         "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "DERIVED_INTERMEDIATE",
+        "noLabel": true,
+        "equalGroup": 1,
+        "arcs": 1
       },
       {
         "id": "aIBC",
@@ -295,10 +297,12 @@
           "B",
           "C"
         ],
-        "value": 27,
+        "value": 22,
         "noLabel": true,
         "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "DERIVED_INTERMEDIATE",
+        "equalGroup": 1,
+        "arcs": 1
       },
       {
         "id": "aBCI",
@@ -307,10 +311,12 @@
           "C",
           "I"
         ],
-        "value": 27,
-        "label": "27",
+        "value": 32,
         "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "DERIVED_INTERMEDIATE",
+        "noLabel": true,
+        "equalGroup": 2,
+        "arcs": 2
       },
       {
         "id": "aICA",
@@ -319,10 +325,12 @@
           "C",
           "A"
         ],
-        "value": 27,
+        "value": 32,
         "noLabel": true,
         "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "DERIVED_INTERMEDIATE",
+        "equalGroup": 2,
+        "arcs": 2
       }
     ]
   },
@@ -330,8 +338,8 @@
     "width": 600,
     "height": 460
   },
-  "caption": "내심에서 ∠BIC=90°+∠A/2이므로 ∠A=72°이다.",
-  "accessibilityDescription": "삼각형 ABC 안에서 I는 내심이고 BI와 CI가 각각 두 밑각을 이등분한다. 내심각 BIC는 126도, 꼭짓각 A는 72도이다.",
+  "caption": "내심각 126°인 설명용 삼각형에서 두 밑각이 서로 다름을 포함해 각 이등분 관계를 보인다.",
+  "accessibilityDescription": "이 그림은 ∠B=44°, ∠C=64°인 한 가지 예시이며 두 밑각이 같다고 가정하지 않는다. 내심각은 126°이고 ∠A는 72°이다.",
   "sourceConditions": [
     {
       "id": "incenter",
@@ -351,7 +359,7 @@
     },
     {
       "id": "bisectors",
-      "condition": "BI와 CI가 각각 꼭짓점 B,C의 각을 이등분한다.",
+      "condition": "BI와 CI는 각각 B와 C의 각을 이등분한다. 예시의 개별 밑각은 원문 조건이 아니다.",
       "sourceQuote": "내심 $I$의 성질에 의해",
       "mappedTo": [
         "planeMarks.angles[2]",
@@ -367,7 +375,5 @@
       "mappedTo": "planeMarks.angles[1]"
     }
   ],
-  "newVisualInformation": [
-    "BI와 CI의 각 이등분을 27° 호로 나타내고 주어진 ∠BIC=126°에서 계산한 꼭짓각 A=72°를 해설에 표시한다."
-  ]
+  "newVisualInformation": "한 가지 비대칭 삼각형 예시에서 내심각과 두 각 이등분선을 보이며, 밑각의 동일성을 가정하지 않는다."
 }

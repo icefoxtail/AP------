@@ -1,19 +1,69 @@
 {
-  "capability": "SOURCE_COORDINATE_AXES_v1",
-  "curve": "0.5*x^2 + x - 4",
-  "points": {
-    "A": [
-      -4,
-      0
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-4",
+          "1",
+          "1/2"
+        ]
+      }
     ],
-    "B": [
-      2,
-      0
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-4",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "B",
+        "x": "2",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "C",
+        "x": "0",
+        "y": "-4",
+        "marker": "NONE"
+      },
+      {
+        "id": "V",
+        "x": "-1",
+        "y": "-9/2",
+        "marker": "NONE"
+      }
     ],
-    "C": [
-      0,
-      -4
-    ]
+    "axisTickValues": {
+      "x": [
+        "-4",
+        "2"
+      ],
+      "y": [
+        "-4"
+      ]
+    }
   },
-  "caption": "x축과 (-4, 0), (2, 0)에서 만나고 y절편이 (0, -4)인 포물선"
+  "caption": "두 좌표축과 포물선이 만나는 세 점이 표시되어 있다.",
+  "accessibilityDescription": "가로축에서 가로좌표가 음수 사와 이인 지점, 세로축에서 세로좌표가 음수 사인 지점을 지나는 포물선이다. 두 가로축 교점 사이에서 포물선은 가로축 아래에 있다.",
+  "sourceConditions": [
+    {
+      "id": "original-graph",
+      "condition": "x축과 (-4, 0), (2, 0)에서 만나고 y절편이 (0, -4)인 포물선",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 좌표축과 포물선이 만나는 세 점이 표시되어 있다."
+  ]
 }

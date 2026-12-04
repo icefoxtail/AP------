@@ -245,7 +245,7 @@ window.questionBank = [
     "solutionImageAlt": "원문 5번 해설에 필요한 풀이 관계",
     "solutionImageCaption": "동산중 5번 해설 과정: 원문 5번 해설에 필요한 풀이 관계.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q05-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q05-solution.plan.json", "image":"assets/images/23_동산중_2학기_중간_중3_유사/q05-problem.svg","imageAlt":"포물선은 점 (1, 0)과 (3, 0)에서 가로축을 지나고, 점 (0, 6)에서 세로축을 지난다. 두 가로축 교점 사이에서 곡선은 가로축 아래에 있다.","imageCaption":"포물선은 위로 열려 있고 가로축과 두 곳에서 만난다.","imageSize":"full","imagePlanRef":"archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q05-problem.plan.json"
   },
   {
     "id": 6,
@@ -300,6 +300,11 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "image": "assets/images/23_동산중_2학기_중간_중3_유사/q07-problem.svg",
+    "imageAlt": "아래로 열린 포물선은 세로축과 가로축 위에서 만난다. 가로좌표 −1에서는 그래프가 가로축 위에 있고, 가로좌표 1/2에서는 가로축 아래에 있다. 수치는 두 가로좌표만 표시했다.",
+    "imageCaption": "주어진 부호 조건을 만족하는 포물선의 개형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q07-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "",
     "curriculum": "2015",

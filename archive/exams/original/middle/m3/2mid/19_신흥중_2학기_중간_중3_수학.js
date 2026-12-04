@@ -1271,6 +1271,7 @@ window.examData = {
   },
     {
       "number": 12,
+      "problemImageRef": "assets/images/19_신흥중_2학기_중간_중3_수학/q12-problem-v3.svg",
       "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_수학/q12-solution.svg",
       "solutionImageSize": "full",
       "solutionImageAlt": "위쪽 EAD 직각삼각형을 강조하고 빗변 AD를 지나는 수선 EF를 주황으로 표시했다.",
@@ -1392,6 +1393,7 @@ window.examData = {
   },
     {
       "number": 13,
+      "problemImageRef": "assets/images/19_신흥중_2학기_중간_중3_수학/q13-problem-v3.svg",
       "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_수학/q13-solution.svg",
       "solutionImageSize": "full",
       "solutionImageAlt": "중심에서 꼭짓점까지 같은 파란 반지름을 표시했다. 세 변이 같은 삼각형 하나를 옅은 주황으로 칠했다.",
@@ -1513,6 +1515,7 @@ window.examData = {
   },
     {
       "number": 14,
+      "problemImageRef": "assets/images/19_신흥중_2학기_중간_중3_수학/q14-problem-v3.svg",
       "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_수학/q14-solution.svg",
       "solutionImageSize": "full",
       "solutionImageAlt": "아래쪽과 위쪽 영역을 다른 색으로 구분했다. 위쪽 직각삼각형의 두 짧은 변이 같은 초록 눈금이다.",
@@ -1633,6 +1636,7 @@ window.examData = {
   },
     {
       "number": 15,
+      "problemImageRef": "assets/images/19_신흥중_2학기_중간_중3_수학/q15-problem-v3.svg",
       "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_수학/q15-solution.svg",
       "solutionImageSize": "full",
       "solutionImageAlt": "주황 삼각형 FBD에서 BF와 FD를 같은 초록 눈금으로 짝지었다. 파란 선 BD는 접는 축이다.",
@@ -1755,6 +1759,7 @@ window.examData = {
   },
     {
       "number": 16,
+      "problemImageRef": "assets/images/19_신흥중_2학기_중간_중3_수학/q16-problem-v3.svg",
       "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_수학/q16-solution.svg",
       "solutionImageSize": "full",
       "solutionImageAlt": "같은 파랑 옆변을 각 삼각형의 밑변으로 삼는다. 두 삼각형의 주황·보라 수선과 서로 다른 색 영역이 보인다.",
@@ -1997,6 +2002,7 @@ window.examData = {
   },
     {
       "number": 18,
+      "problemImageRef": "assets/images/19_신흥중_2학기_중간_중3_수학/q18-problem-v3.svg",
       "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_수학/q18-solution.svg",
       "solutionImageSize": "full",
       "solutionImageAlt": "주황색 삼각형 AFH의 세 변은 같은 파란 눈금이다. E에서 단면까지 내린 초록 수선과 정육면체 모서리를 나누어 본다.",
@@ -2117,6 +2123,7 @@ window.examData = {
   },
     {
       "number": 19,
+      "problemImageRef": "assets/images/19_신흥중_2학기_중간_중3_수학/q19-problem-v3.svg",
       "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_수학/q19-solution.svg",
       "solutionImageSize": "full",
       "solutionImageAlt": "정삼각형 ABC와 ACD를 공통 모서리 AC에서 펼쳤다. E에서 D로 향하는 주황 선분이 공통 변 AC 위의 점 P를 지난다.",
@@ -2237,6 +2244,7 @@ window.examData = {
   },
     {
       "number": 20,
+      "problemImageRef": "assets/images/19_신흥중_2학기_중간_중3_수학/q20-problem-v3.svg",
       "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_수학/q20-solution.svg",
       "solutionImageSize": "full",
       "solutionImageAlt": "BE와 BF가 같은 파란 눈금인 이등변삼각형이다. 초록 밑변 EF의 가운데까지 보라 수선을 내렸다.",
@@ -2471,6 +2479,7 @@ window.examData = {
   },
     {
       "number": 22,
+      "problemImageRef": "assets/images/19_신흥중_2학기_중간_중3_수학/q22-problem-v3.svg",
       "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_수학/q22-solution.svg",
       "solutionImageSize": "full",
       "solutionImageAlt": "공통 밑면은 가운데 파란 정사각형이다. 위쪽과 아래쪽 뿔을 다른 면 색으로 표시했다.",
@@ -2585,6 +2594,7 @@ window.examData = {
   },
     {
       "number": 23,
+      "problemImageRef": "assets/images/19_신흥중_2학기_중간_중3_수학/q23-problem-v3.svg",
       "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_수학/q23-solution.svg",
       "solutionImageSize": "full",
       "solutionImageAlt": "두 면을 F와 B의 모서리에서 펼쳤다. 주황 세로 접합선 위로 파란 직선 경로가 지나 E에서 C를 잇는다.",

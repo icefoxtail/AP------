@@ -328,7 +328,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 7,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "현 AB에 내린 수선의 발 M에서 현이 이등분된다. 반지름 13 cm와 거리 5 cm로부터 반현 AM은 12 cm, 현 AB는 24 cm이다.",
+    "solutionImageCaption": "현 AB에 내린 수선의 발 M에서 현이 이등분된다. 반지름 13 cm와 거리 5 cm로부터 반현 AM은 12 cm, 현 AB는 24 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -376,7 +380,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 8,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "해설: AM=CN인 두 직각삼각형의 RHS 합동.",
+    "solutionImageCaption": "해설: AM=CN인 두 직각삼각형의 RHS 합동.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -424,7 +432,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 9,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "해설: 중심-현 수선 OM=x−4.",
+    "solutionImageCaption": "해설: 중심-현 수선 OM=x−4.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -473,7 +485,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 10,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설: 내접원으로부터 CD=8, AD=6.",
+    "solutionImageCaption": "해설: 내접원으로부터 CD=8, AD=6.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -519,7 +535,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 11,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설: 중심각 b와 원주각 a가 각각 80도.",
+    "solutionImageCaption": "해설: 중심각 b와 원주각 a가 각각 80도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -571,7 +591,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 12,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설: 중심각 POB=100도인 이등변삼각형 OPB의 밑각 40도.",
+    "solutionImageCaption": "해설: 중심각 POB=100도인 이등변삼각형 OPB의 밑각 40도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -620,7 +644,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 13,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q13-problem.plan.json", "solutionImage":"assets/images/24_왕운중_2학기_기말_중3_유사/q13-solution.svg","solutionImageAlt":"원 밖의 점 A에서 점 D와 E에 이르는 두 접선의 길이는 각각 8 cm이다. 변 BC는 F에서 원에 접하고, 반지름 OD의 길이는 6 cm, AO의 길이는 10 cm이다.","solutionImageCaption":"직각삼각형 AOD에서 접선 AD의 길이는 8 cm이다. 한 점에서 원에 그은 두 접선의 길이가 같으므로 삼각형 ABC의 둘레는 AD와 AE의 길이의 합인 16 cm이다.","solutionImageSize":"full"
   },
   {
     "id": 14,
@@ -668,7 +692,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설: 원주각 D=110도.",
+    "solutionImageCaption": "해설: 원주각 D=110도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -764,7 +792,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 16,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설: 밑각 OAC=38도와 접현각 CAT=52도.",
+    "solutionImageCaption": "해설: 밑각 OAC=38도와 접현각 CAT=52도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -987,7 +1019,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 21,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q21-problem.plan.json", "solutionImage":"assets/images/24_왕운중_2학기_기말_중3_유사/q21-solution.svg","solutionImageAlt":"종이를 접어서 생기는 각 EAF를 따로 확대해 두 반직선 AE, AF 사이에 각 x를 표시했다. 접힌 도형에 표시된 길이는 BE가 15이고 EF가 17/4이다.","solutionImageCaption":"종이를 접어서 생기는 각 EAF를 따로 확대해 두 반직선 AE, AF 사이에 각 x를 표시했다. 접힌 도형에 표시된 길이는 BE가 15이고 EF가 17/4이다.","solutionImageSize":"full","solutionImageScale":90
   },
   {
     "id": 22,

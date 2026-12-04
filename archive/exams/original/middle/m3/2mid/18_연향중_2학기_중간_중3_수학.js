@@ -253,6 +253,7 @@ window.examData = {
   },
     {
       "number": 8,
+      "problemImageRef": "assets/images/18_연향중_2학기_중간_중3_수학/q8-problem-visual-v2.svg",
       "solutionImageSize": "full",
       "solutionImageCaption": "(x−3)²+(x+4)²=(x+5)²에서 x(x−8)=0이다. x−3은 양수이므로 x=8이고 정답은 ①이다.",
       "solutionImageAlt": "파란 빗변 AB와 주황 세로변 AC, 초록 밑변 BC를 구분했다.",
@@ -292,6 +293,7 @@ window.examData = {
   },
     {
       "number": 9,
+      "problemImageRef": "assets/images/18_연향중_2학기_중간_중3_수학/q9-problem-visual-v2.svg",
       "solutionImageSize": "full",
       "solutionImageCaption": "OA²+AB²+BC²+CD²+DE²=4+4+16+36+64=124이므로 OE=2√31이다. 정답은 ②이다.",
       "solutionImageAlt": "직각삼각형을 네 가지 옅은 색으로 칠했다. 각 단계에서 얻은 빗변은 바로 다음 삼각형의 직각변이 된다. 마지막 빗변 OE를 굵은 파랑으로 그렸다.",
@@ -331,6 +333,7 @@ window.examData = {
   },
     {
       "number": 10,
+      "problemImageRef": "assets/images/18_연향중_2학기_중간_중3_수학/q10-problem-visual-v2.svg",
       "solutionImageSize": "full",
       "solutionImageCaption": "AQ=√(10²−6²)=8이고 PQ=8−6=2이다. 삼각형 ABQ의 넓이는 6×8÷2=24이다. 옳지 않은 것은 ③이다.",
       "solutionImageAlt": "한 모서리의 직각삼각형 ABQ를 옅은 파랑으로 칠하고 중앙 정사각형을 주황색으로 표시했다. AB=10, BQ=6이며 같은 길이 6 표시는 그대로 있다.",
@@ -370,6 +373,7 @@ window.examData = {
   },
     {
       "number": 11,
+      "problemImageRef": "assets/images/18_연향중_2학기_중간_중3_수학/q11-problem-visual-v2.svg",
       "solutionImageSize": "full",
       "solutionImageCaption": "높이 AD는 8+4=12 cm이고 사다리꼴 ABED의 넓이는 72 cm²이다. 16 cm²인 두 합동 삼각형을 빼면 40 cm²이다. 정답은 ①이다.",
       "solutionImageAlt": "두 합동 삼각형 ACB, DEC 바깥의 가운데 삼각형 BCE를 옅은 주황으로 칠했다. 서로 대응하는 두 같은 길이끼리 파랑과 초록 눈금을 썼다.",
@@ -444,6 +448,7 @@ window.examData = {
   },
     {
       "number": 13,
+      "problemImageRef": "assets/images/18_연향중_2학기_중간_중3_수학/q13-problem-visual-v2.svg",
       "solutionImageSize": "full",
       "solutionImageCaption": "AH=h라 두면 BH=h/√3, HC=h이다. h/√3+h=6에서 h=3(3−√3)이다. 넓이는 9(3−√3) cm²이고 정답은 ④이다.",
       "solutionImageAlt": "A에서 밑변으로 수선 AH를 내렸다. 직각삼각형 AHC에서 길이가 같은 AH와 CH를 주황색 같은 눈금으로 표시했다.",
@@ -561,6 +566,7 @@ window.examData = {
   },
     {
       "number": 16,
+      "problemImageRef": "assets/images/18_연향중_2학기_중간_중3_수학/q16-problem-visual-v2.svg",
       "solutionImageSize": "full",
       "solutionImageCaption": "BD=8 cm이다. EB=x일 때 EA=ED=12−x이므로 (12−x)²=x²+64에서 x=10/3이다. 넓이는 40/3 cm²이다. 정답은 ④이다.",
       "solutionImageAlt": "접는 선 위 E와 두 점 A, D를 연결했다. 접기 전 EA와 접은 후 ED는 주황색 같은 눈금이다. B, E, D가 이루는 직각삼각형을 옅게 칠했다.",
@@ -600,6 +606,7 @@ window.examData = {
   },
     {
       "number": 17,
+      "problemImageRef": "assets/images/18_연향중_2학기_중간_중3_수학/q17-problem-visual-v2.svg",
       "solutionImageSize": "full",
       "solutionImageCaption": "윗면 직각삼각형에서 AB=3 cm이다. 두 옆면을 펴면 가로 7 cm, 세로 4 cm인 직사각형이다. BE를 지나는 직선 AF의 길이는 √65 cm이며 정답은 ②이다.",
       "solutionImageAlt": "삼각기둥의 두 옆면 ABED, BCEF를 하나의 직사각형으로 펼쳤다. 세로선 BE의 왼쪽이 너비 3 cm, 오른쪽이 너비 4 cm이고 높이는 4 cm이다. 주황선 AF가 BE를 가로지른다.",
@@ -678,6 +685,7 @@ window.examData = {
   },
     {
       "number": 19,
+      "problemImageRef": "assets/images/18_연향중_2학기_중간_중3_수학/q19-problem-visual-v2.svg",
       "solutionImageSize": "full",
       "solutionImageCaption": "CM=CN=4 cm이므로 BM=BN=4√5 cm이고 MN=4√2 cm이다. MN의 중점 K까지의 높이 BK는 6√2 cm이다. 넓이는 24 cm²이며 정답은 ③이다.",
       "solutionImageAlt": "중점 M과 N을 색으로 구분한 정육면체 그림이다. 보라색 삼각형 BMN에서 BM과 BN은 같은 길이이다. 아래 그림에는 B에서 MN의 중점 K로 내린 수선과 MN의 길이를 표시했다.",
@@ -785,6 +793,7 @@ window.examData = {
   },
     {
       "number": 22,
+      "problemImageRef": "assets/images/18_연향중_2학기_중간_중3_수학/q22-problem-visual-v2.svg",
       "solutionImageSize": "full",
       "solutionImageCaption": "ab=16, a²+b²=64이므로 (a+b)²=96이다. 따라서 a+b=4√6이다.",
       "solutionImageAlt": "a가 밑변, b가 높이이고 두 길이는 8인 빗변과 함께 직각삼각형을 이룬다. 파란색 면이 넓이 8인 부분이다.",
@@ -818,6 +827,7 @@ window.examData = {
   },
     {
       "number": 23,
+      "problemImageRef": "assets/images/18_연향중_2학기_중간_중3_수학/q23-problem-visual-v2.svg",
       "solutionImageSize": "full",
       "solutionImageCaption": "삼각형 BFH의 넓이를 BF×FH÷2와 BH×FM÷2로 나타내면 FM=(3√2×6)/(3√6)=2√3 cm이다.",
       "solutionImageAlt": "직각삼각형 BFH를 정육면체에서 꺼내 그렸다. BF는 세로 모서리 3√2 cm, FH는 밑면 대각선 6 cm, BH는 공간 대각선 3√6 cm이다. F에서 BH에 이른 주황 수선의 발은 M이다.",

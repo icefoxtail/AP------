@@ -791,7 +791,11 @@ window.questionBank = [
     "difficultyBoundaryFlag": "B12",
     "legacyLevelCompatibility": "UNKNOWN",
     "primaryMethod": "두 직선 교점 후 수평선 방정식",
-    "decisiveStep": "주어진 두 직선의 교점 y좌표를 구하고 x축과 평행한 직선의 일정한 y값으로 사용한다."
+    "decisiveStep": "주어진 두 직선의 교점 y좌표를 구하고 x축과 평행한 직선의 일정한 y값으로 사용한다.",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중2_수학/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 직선의 교점 (2, 1)을 지나는 수평선은 세로축의 1을 지난다.",
+    "solutionImageCaption": "두 직선 y=2x−3과 y=(x+1)/3은 (2,1)에서 만나므로 구하는 수평선은 y=1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,

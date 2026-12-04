@@ -997,6 +997,11 @@ window.questionBank = [
   },
   {
     "id": 23,
+    "image": "assets/images/21_왕운중_1학기_기말_중3_유사/q23-problem.svg",
+    "imageAlt": "왼쪽부터 1단계 사각형, 2단계 오각형, 3단계 육각형이다. 각 그림은 모든 꼭짓점을 연결한 대각선을 안에 나타낸다.",
+    "imageCaption": "단계별 다각형과 대각선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_1학기_기말_중3_유사/q23-problem.plan.json",
     "category": "이차방정식의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",

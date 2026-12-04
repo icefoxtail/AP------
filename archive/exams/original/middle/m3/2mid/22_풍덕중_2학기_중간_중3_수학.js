@@ -1246,6 +1246,10 @@ window.questionBank = [
   },
   {
     "id": 23,
+    "solutionImage": "assets/images/22_풍덕중_2학기_중간_중3_수학/q23-solution.svg",
+    "solutionImageAlt": "반지름 OA와 OD는 1이다. OB가 약 0.74여서 각 AOB는 약 42도이다. 수선 AB는 약 0.67, 접선 위의 CD는 약 0.90이므로 두 길이의 합은 약 1.57이다.",
+    "solutionImageCaption": "반지름 OA와 OD는 1이다. OB가 약 0.74여서 각 AOB는 약 42도이다. 수선 AB는 약 0.67, 접선 위의 CD는 약 0.90이므로 두 길이의 합은 약 1.57이다.",
+    "solutionImageSize": "full",
     "score": 4,
     "level": "중",
     "category": "삼각비",

@@ -508,7 +508,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점에서 시작해 위로 열린 세 포물선 중 계수가 4인 그래프가 가장 좁고, 계수가 2/3인 그래프가 가장 넓다. 계수가 a인 그래프는 두 그래프 사이에 있다.",
+    "solutionImageCaption": "계수의 크기가 4, a, 2/3 순서이므로 2/3<a<4인 세 포물선의 폭 비교.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,

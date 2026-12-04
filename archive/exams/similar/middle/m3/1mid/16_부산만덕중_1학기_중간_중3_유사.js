@@ -801,6 +801,11 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "image": "assets/images/16_부산만덕중_1학기_중간_중3_유사/q18-problem.svg",
+    "imageAlt": "중심이 같은 두 원이 있다. 큰 원의 반지름은 a, 작은 원의 반지름은 b이고, 두 원 사이의 부분에만 색을 칠하였다.",
+    "imageCaption": "반지름이 다른 두 동심원",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/16_부산만덕중_1학기_중간_중3_유사/q18-problem.plan.json",
     "category": "인수분해",
     "standardCourse": "중3",
     "curriculum": "2015",

@@ -894,7 +894,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_팔마고_1학기_기말_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 정확한 삼각형 AB=9, BC=8, CA=5에서 D는 BC를 3:1로 내분하고, 해설 계산 결과 DC=2와 AD=3√3을 표시한다.",
+    "solutionImageCaption": "밑변 BC의 길이는 8이고 D가 이를 6과 2로 나눈다. 삼각형 ADC에서 코사인법칙으로 AD를 구한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

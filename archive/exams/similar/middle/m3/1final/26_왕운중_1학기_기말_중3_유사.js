@@ -650,7 +650,11 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
     "image": "assets/images/26_왕운중_1학기_기말_중3_유사/q14-problem.svg",
     "imageAlt": "꼭짓점이 x축 위 2에 있고 y축과 -3에서 만나는 위로 볼록한 포물선의 그래프.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "꼭짓점과 곡선 위의 점으로 포물선의 계수를 구한다",
+    "solutionImageCaption": "꼭짓점과 곡선 위의 점으로 포물선의 계수를 구한다",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -837,7 +841,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "두 포물선의 점과 수직선분으로 계수와 길이를 구한다",
+    "solutionImageCaption": "두 포물선의 점과 수직선분으로 계수와 길이를 구한다",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -1069,6 +1077,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 23,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "직각삼각형과 원의 교점으로 양의 해를 구한다",
+    "solutionImageCaption": "직각삼각형과 원의 교점으로 양의 해를 구한다",
+    "solutionImageSize": "full"
   }
 ];

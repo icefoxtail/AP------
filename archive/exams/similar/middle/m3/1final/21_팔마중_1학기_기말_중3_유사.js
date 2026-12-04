@@ -824,6 +824,11 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "image": "assets/images/21_팔마중_1학기_기말_중3_유사/q19-problem.svg",
+    "imageAlt": "포물선이 위로 열려 있고, 꼭짓점은 제4사분면에 있으며 세로축과 만나는 점은 가로축 위에 있다.",
+    "imageCaption": "이차함수의 그래프",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q19-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -1054,6 +1059,11 @@ window.questionBank = [
   },
   {
     "id": 24,
+    "image": "assets/images/21_팔마중_1학기_기말_중3_유사/q24-problem.svg",
+    "imageAlt": "위로 열린 포물선은 꼭짓점 (3, 0)에서 가로축에 접하고, 세로축과 만나는 점은 (0, 3)이다.",
+    "imageCaption": "이차함수의 그래프",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q24-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

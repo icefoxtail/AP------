@@ -1,5 +1,55 @@
 {
-  "capability": "SOURCE_COORDINATE_AXES_v1",
-  "line": "-x + 2",
-  "caption": "기울기가 음수이고 y절편이 양수인 일차함수 y=ax+b의 그래프"
+  "capability": "multi-curve-figure-v1",
+  "caption": "세로축의 양의 부분을 지나는 직선이 오른쪽 아래로 뻗어 있다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=ax+b"
+      }
+    ],
+    "viewport": [
+      -3,
+      5,
+      -3,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "accessibilityDescription": "왼쪽 위에서 오른쪽 아래로 내려가는 직선이 세로축과 만나는 점은 원점 위에 있다. 그 후 가로축의 양의 부분을 지난다.",
+  "newVisualInformation": [
+    "세로축의 양의 부분을 지나는 직선이 오른쪽 아래로 뻗어 있다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "source-figure",
+      "condition": "왼쪽 위에서 오른쪽 아래로 내려가는 직선이 세로축과 만나는 점은 원점 위에 있다. 그 후 가로축의 양의 부분을 지난다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ]
 }

@@ -609,6 +609,11 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "image": "assets/images/19_연향중_2학기_중간_중3_유사/q14-problem.svg",
+    "imageAlt": "여섯 꼭짓점이 원 위에 차례로 놓여 있고 원의 중심 O는 정육각형 안에 있다. 정육각형의 내부는 옅은 음영으로 표시되어 있다.",
+    "imageCaption": "원에 내접한 정육각형의 넓이는 24√3이다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_2학기_중간_중3_유사/q14-problem.plan.json",
     "category": "근호를 포함한 식의 계산",
     "standardCourse": "중3",
     "curriculum": "2015",

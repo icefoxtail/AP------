@@ -328,7 +328,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비의 활용",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q09-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "해설 그림: 점 H는 밑변 BC를 C 쪽으로 연장한 직선 위에 있고, AH는 그 직선에 수직이다. 각 B는 30도이고 AC와 CH가 이루는 각은 45도이다.",
+    "solutionImageCaption": "해설 작도 — BC=8, B30°, C 바깥쪽에서 45°, A에서 BC 연장선에 내린 수선 AH",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,

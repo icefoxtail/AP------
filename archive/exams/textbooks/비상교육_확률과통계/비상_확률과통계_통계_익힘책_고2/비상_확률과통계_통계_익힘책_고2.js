@@ -444,7 +444,12 @@ window.questionBank = [
       "standardUnit": "확률분포",
       "majorUnit": "통계"
     },
-    "majorUnit": "통계"
+    "majorUnit": "통계",
+    "solutionImage": "assets/images/비상_확률과통계_통계_익힘책_고2/q12-solution.svg",
+    "solutionImageAlt": "첫 던짐에서 1, 2, 3으로 나뉘는 세 가지의 확률은 각각 1/3, 1/2, 1/6이다. 누적 합이 3 이상이 되는 순간 가지가 끝나며, 1회·2회·3회에 끝나는 확률은 각각 1/6, 13/18, 1/9이므로 평균 던짐 횟수는 35/18회이다.",
+    "solutionImageCaption": "첫 던짐에서 1, 2, 3으로 나뉘는 세 가지의 확률은 각각 1/3, 1/2, 1/6이다. 누적 합이 3 이상이 되는 순간 가지가 끝나며, 1회·2회·3회에 끝나는 확률은 각각 1/6, 13/18, 1/9이므로 평균 던짐 횟수는 35/18회이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 13,
@@ -514,7 +519,7 @@ window.questionBank = [
       "standardUnit": "확률분포",
       "majorUnit": "통계"
     },
-    "majorUnit": "통계"
+    "majorUnit": "통계", "solutionImage":"assets/images/비상_확률과통계_통계_익힘책_고2/q14-solution.svg","solutionImageAlt":"표준정규분포 곡선 아래에서 다음 확률 구간을 비교한다. 화분 하나가 규격에 들 확률은 약 0.40이다. 600개 중 규격에 맞는 개수의 평균은 240, 표준편차는 12이다. 222부터 252까지를 표준화한 넓이는 0.43과 0.34의 합인 0.77이다.","solutionImageCaption":"화분 하나가 규격에 들 확률은 약 0.40이다. 600개 중 규격에 맞는 개수의 평균은 240, 표준편차는 12이다. 222부터 252까지를 표준화한 넓이는 0.43과 0.34의 합인 0.77이다.","solutionImageSize":"full"
   },
   {
     "id": 15,

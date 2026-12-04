@@ -1032,6 +1032,11 @@ window.questionBank = [
   },
   {
     "id": 23,
+    "image": "assets/images/17_풍덕중_1학기_중간_중3_유사/q23-problem.svg",
+    "imageAlt": "세 정사각형은 아랫변을 맞대어 작은 것부터 나란히 놓여 있다. 왼쪽부터 ㉠, ㉡, ㉢이고 각각의 넓이는 18, 32, 50제곱센티미터이다.",
+    "imageCaption": "넓이가 다른 세 정사각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/17_풍덕중_1학기_중간_중3_유사/q23-problem.plan.json",
     "category": "근호를 포함한 식의 계산",
     "standardCourse": "중3",
     "curriculum": "2015",

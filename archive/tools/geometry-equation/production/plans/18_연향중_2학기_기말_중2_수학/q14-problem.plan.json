@@ -180,26 +180,6 @@
           }
         ],
         "planeMarks": {
-          "equalLengths": [
-            {
-              "id": "e0",
-              "count": 1,
-              "segments": [
-                "sAB",
-                "sCD"
-              ],
-              "color": "BLUE"
-            },
-            {
-              "id": "e1",
-              "count": 2,
-              "segments": [
-                "sBC",
-                "sDA"
-              ],
-              "color": "WARM"
-            }
-          ],
           "dimensions": [
             {
               "id": "d0",
@@ -212,7 +192,7 @@
             }
           ]
         },
-        "caption": "작은 평행사변형",
+        "caption": "밑변 BC의 길이가 4센티미터인 평행사변형이다.",
         "coordinateCanvas": {
           "width": 384,
           "height": 320
@@ -221,12 +201,13 @@
           "Zpad1",
           "Zpad2"
         ],
-        "hiddenPointStyle": "NONE"
+        "hiddenPointStyle": "NONE",
+        "accessibilityDescription": "점 A와 D는 위쪽, 점 B와 C는 아래쪽에 있으며 길이 4센티미터가 밑변 BC에 표시된다."
       }
     },
     {
       "caption": {
-        "text": "큰 평행사변형 (닮음비 2:3)"
+        "text": "큰 평행사변형"
       },
       "plan": {
         "capability": "construction-spike-v1",
@@ -403,26 +384,6 @@
           }
         ],
         "planeMarks": {
-          "equalLengths": [
-            {
-              "id": "e0",
-              "count": 1,
-              "segments": [
-                "sEF",
-                "sGH"
-              ],
-              "color": "BLUE"
-            },
-            {
-              "id": "e1",
-              "count": 2,
-              "segments": [
-                "sFG",
-                "sHE"
-              ],
-              "color": "WARM"
-            }
-          ],
           "dimensions": [
             {
               "id": "d1",
@@ -435,7 +396,7 @@
             }
           ]
         },
-        "caption": "큰 평행사변형 (닮음비 2:3)",
+        "caption": "변 GH의 길이가 9센티미터인 평행사변형이다.",
         "coordinateCanvas": {
           "width": 384,
           "height": 320
@@ -444,9 +405,11 @@
           "Zpad1",
           "Zpad2"
         ],
-        "hiddenPointStyle": "NONE"
+        "hiddenPointStyle": "NONE",
+        "accessibilityDescription": "점 E와 H는 위쪽, 점 F와 G는 아래쪽에 있으며 길이 9센티미터가 오른쪽 변 GH에 표시된다."
       }
     }
   ],
-  "caption": "2018 연향중 기말 제14문제: 원본 PNG에 주어진 도형 요소만 표시"
+  "caption": "닮음비가 2 대 3인 두 평행사변형이다.",
+  "accessibilityDescription": "작은 평행사변형의 꼭짓점은 A, B, C, D이고 밑변 BC의 길이는 4센티미터이다. 큰 평행사변형의 꼭짓점은 E, F, G, H이고 오른쪽 변 GH의 길이는 9센티미터이다."
 }

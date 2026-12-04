@@ -557,6 +557,11 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "image": "assets/images/19_서울시흥중_1학기_중간_중3_유사/q13-problem.svg",
+    "imageAlt": "왼쪽 거실과 오른쪽 발코니를 세로 길이가 같은 두 직사각형으로 표시한다. 세로는 2a−1, 전체 가로는 x이며 두 넓이는 각각 6a²+a−2와 6a−3이다.",
+    "imageCaption": "거실과 발코니의 평면도",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/19_서울시흥중_1학기_중간_중3_유사/q13-problem.plan.json",
     "category": "인수분해",
     "standardCourse": "중3",
     "curriculum": "2015",

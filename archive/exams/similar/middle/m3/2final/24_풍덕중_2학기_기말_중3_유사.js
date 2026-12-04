@@ -52,6 +52,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/24_풍덕중_2학기_기말_중3_유사/q02-problem.svg",
+    "imageAlt": "위쪽 원의 현 AB에 점 M이 있고, 중심 O와 M을 잇는 선분은 현과 수직이다. 아래쪽에 다시 그린 현에서 A부터 B까지는 24센티미터이고 A부터 M까지는 x센티미터이다.",
+    "imageCaption": "원 O의 중심에서 현 AB에 내린 수선은 점 M에서 현과 만난다. 아래에는 현 AB를 다시 표시했다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/24_풍덕중_2학기_기말_중3_유사/q02-problem.plan.json",
     "category": "원과 직선",
     "standardCourse": "중3",
     "curriculum": "2015",

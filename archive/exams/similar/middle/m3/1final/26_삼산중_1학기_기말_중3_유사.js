@@ -894,7 +894,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/26_삼산중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "삼각형 ABO의 밑변 2와 넓이 3에서 a=3을 얻고, BD와 CD의 길이비 3:4에서 b=−4를 얻으므로 a+b=−1이다.",
+    "solutionImageCaption": "삼각형 ABO의 밑변 2와 넓이 3에서 a=3을 얻고, BD와 CD의 길이비 3:4에서 b=−4를 얻으므로 a+b=−1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1082,7 +1086,11 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
     "image": "assets/images/26_삼산중_1학기_기말_중3_유사/q23-problem.svg",
     "imageAlt": "x축과 -2, 2에서 만나고 y축과 8에서 만나는 위로 볼록한 포물선의 그래프.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_삼산중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 열린 포물선의 꼭짓점은 (0, 8)이고, 그래프는 x축과 (-2, 0), (2, 0)에서 만난다.",
+    "solutionImageCaption": "x절편 ±2, y절편 8에서 a=-2; y=-2x²+8.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

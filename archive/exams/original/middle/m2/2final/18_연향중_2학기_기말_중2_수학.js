@@ -377,8 +377,9 @@ window.examData = {
   },
   {
     "id": 12,
+    "problemImageRef": "assets/images/18_연향중_2학기_기말_중2_수학/q12-problem.svg",
     "score": 4.5,
-    "question": "다음 그림과 같은 평행사변형 $\\text{ABCD}$에서 $\\overline{\\text{AE}}$ 위의 점 $\\text{P}$에 대하여 $\\overline{\\text{AP}} : \\overline{\\text{PE}} = 2 : 3$이고 $\\triangle\\text{PBC}=36\\text{ cm}^2$일 때, $\\triangle\\text{PAD}$의 넓이를 구하면?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q12.png\" />",
+    "question": "다음 그림과 같은 평행사변형 $\\text{ABCD}$에서 $\\overline{\\text{AE}}$ 위의 점 $\\text{P}$에 대하여 $\\overline{\\text{AP}} : \\overline{\\text{PE}} = 2 : 3$이고 $\\triangle\\text{PBC}=36\\text{ cm}^2$일 때, $\\triangle\\text{PAD}$의 넓이를 구하면?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q12-problem.svg\" />",
     "choices": [
       "$20\\text{ cm}^2$",
       "$24\\text{ cm}^2$",
@@ -427,8 +428,9 @@ window.examData = {
   },
   {
     "id": 14,
+    "problemImageRef": "assets/images/18_연향중_2학기_기말_중2_수학/q14-problem.svg",
     "score": 4,
-    "question": "다음 그림과 같은 두 평행사변형 $\\text{ABCD}$, $\\text{EFGH}$에 대하여 $\\square\\text{ABCD} \\sim \\square\\text{EFGH}$이고 그 닮음비가 $2:3$이라고 할 때, $\\square\\text{EFGH}$의 둘레의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q14.png\" />",
+    "question": "다음 그림과 같은 두 평행사변형 $\\text{ABCD}$, $\\text{EFGH}$에 대하여 $\\square\\text{ABCD} \\sim \\square\\text{EFGH}$이고 그 닮음비가 $2:3$이라고 할 때, $\\square\\text{EFGH}$의 둘레의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q14-problem.svg\" />",
     "choices": [
       "$18\\text{cm}$",
       "$26\\text{cm}$",
@@ -527,8 +529,9 @@ window.examData = {
   },
   {
     "id": 17,
+    "problemImageRef": "assets/images/18_연향중_2학기_기말_중2_수학/q17-problem.svg",
     "score": 4,
-    "question": "다음 그림과 같이 $\\triangle\\text{ABC}$의 꼭짓점 $\\text{B}$, $\\text{C}$에서 $\\overline{\\text{AC}}$, $\\overline{\\text{AB}}$에 내린 수선의 발을 각각 $\\text{E}$, $\\text{D}$라고 하고, $\\overline{\\text{AD}}=3\\text{cm}$, $\\overline{\\text{AC}}=12\\text{cm}$, $\\overline{\\text{EC}}=8\\text{cm}$일 때, $\\overline{\\text{BD}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q17.png\" />",
+    "question": "다음 그림과 같이 $\\triangle\\text{ABC}$의 꼭짓점 $\\text{B}$, $\\text{C}$에서 $\\overline{\\text{AC}}$, $\\overline{\\text{AB}}$에 내린 수선의 발을 각각 $\\text{E}$, $\\text{D}$라고 하고, $\\overline{\\text{AD}}=3\\text{cm}$, $\\overline{\\text{AC}}=12\\text{cm}$, $\\overline{\\text{EC}}=8\\text{cm}$일 때, $\\overline{\\text{BD}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q17-problem.svg\" />",
     "choices": [
       "$12\\text{cm}$",
       "$13\\text{cm}$",
@@ -661,7 +664,7 @@ window.examData = {
   {
     "id": 21,
     "score": 5,
-    "question": "【 서술형 1 】 다음 그림과 같이 $\\overline{\\text{AC}}=\\overline{\\text{AE}}$, $\\overline{\\text{AB}} \\perp \\overline{\\text{DE}}$인 직각삼각형 $\\text{ABC}$에서 $\\overline{\\text{AB}}=17\\text{ cm}$, $\\overline{\\text{BC}}=15\\text{ cm}$, $\\overline{\\text{AC}}=8\\text{ cm}$일 때, 물음에 답하여라.<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q21.png\" /><br>(1) $\\triangle\\text{AED} \\equiv \\triangle\\text{ACD}$임을 설명하여라. [2점]<br>(2) $\\triangle\\text{BDE}$의 둘레의 길이를 구하여라. [3점]",
+    "question": "【 서술형 1 】 다음 그림과 같이 $\\overline{\\text{AC}}=\\overline{\\text{AE}}$, $\\overline{\\text{AB}} \\perp \\overline{\\text{DE}}$인 직각삼각형 $\\text{ABC}$에서 $\\overline{\\text{AB}}=17\\text{ cm}$, $\\overline{\\text{BC}}=15\\text{ cm}$, $\\overline{\\text{AC}}=8\\text{ cm}$일 때, 물음에 답하여라.<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q21-problem.svg\" /><br>(1) $\\triangle\\text{AED} \\equiv \\triangle\\text{ACD}$임을 설명하여라. [2점]<br>(2) $\\triangle\\text{BDE}$의 둘레의 길이를 구하여라. [3점]",
     "choices": [],
     "answer": "(1) RHS 합동 (2) $24\\text{ cm}$",
     "solution": "(1) $\\triangle AED$와 $\\triangle ACD$에서\n$\\angle AED=\\angle ACD=90^\\circ$ (…①)\n$\\overline{AD}$는 공통 (…②)\n$\\overline{AE}=\\overline{AC}$ (…③)\n①, ②, ③에서 직각삼각형의 빗변과 다른 한 변의 길이가 각각 같으므로 $\\triangle AED\\equiv\\triangle ACD$(RHS 합동)이다.\n\n(2) $\\overline{BE}=\\overline{AB}-\\overline{AE}=17-8=9\\text{ cm}$이다.\n(1)에서 $\\triangle AED\\equiv\\triangle ACD$이므로 $\\overline{DE}=\\overline{DC}$이다.\n따라서 $\\triangle BDE$의 둘레의 길이는\n$\\overline{BE}+\\overline{BD}+\\overline{DE}=\\overline{BE}+\\overline{BD}+\\overline{DC}=\\overline{BE}+\\overline{BC}=9+15=24\\text{ cm}$이다.",
@@ -682,7 +685,7 @@ window.examData = {
     "legacyLevelCompatibility": "UNKNOWN",
     "standardCourse": "중2 수학",
     "primaryMethod": "RHS 합동의 대응변으로 둘레 합 병합",
-    "decisiveStep": "공통 빗변 AD와 AE=AC로 두 직각삼각형을 합동시키고 DE를 DC로 바꿔 BD+DC를 BC로 합친다."
+    "decisiveStep": "공통 빗변 AD와 AE=AC로 두 직각삼각형을 합동시키고 DE를 DC로 바꿔 BD+DC를 BC로 합친다.", "problemImageRef":"assets/images/18_연향중_2학기_기말_중2_수학/q21-problem.svg"
   },
   {
     "id": 22,

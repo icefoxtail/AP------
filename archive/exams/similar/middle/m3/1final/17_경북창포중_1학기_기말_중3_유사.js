@@ -439,7 +439,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 9,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "예를 들어 a=1, b=2, c=−3이면 y=2x²+3이다. 일반적으로 b와 −ac가 모두 양수여서 그래프가 지나는 곳은 제1사분면과 제2사분면이다.",
+    "solutionImageCaption": "예를 들어 a=1, b=2, c=−3이면 y=2x²+3이다. 일반적으로 b와 −ac가 모두 양수여서 그래프가 지나는 곳은 제1사분면과 제2사분면이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,

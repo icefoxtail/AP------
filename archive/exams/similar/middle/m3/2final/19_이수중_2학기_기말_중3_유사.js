@@ -495,7 +495,11 @@ window.questionBank = [
     "image": "assets/images/19_이수중_2학기_기말_중3_유사/q10-problem.svg",
     "imageAlt": "반지름이 13 cm인 원 O에서 현 AB에 내린 수선의 발은 M이고 OM=5 cm이다.",
     "imageCaption": "중심 O인 원에서 현 AB에 내린 수선의 발은 M이다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "중심 O에서 현 AB에 내린 수선은 M에서 현을 이등분한다. 반현 AM이 12 cm이므로 현 AB의 길이는 24 cm이다.",
+    "solutionImageCaption": "중심 O에서 현 AB에 내린 수선은 M에서 현을 이등분한다. 반현 AM이 12 cm이므로 현 AB의 길이는 24 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -543,7 +547,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 11,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "중심 O에서 두 현에 이르는 거리가 같으면 직각삼각형 OAM과 OCN은 합동이다. 따라서 AM과 CN이 같고 두 현 AB와 CD의 길이도 같다.",
+    "solutionImageCaption": "중심 O에서 두 현에 이르는 거리가 같으면 직각삼각형 OAM과 OCN은 합동이다. 따라서 AM과 CN이 같고 두 현 AB와 CD의 길이도 같다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -1027,7 +1035,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 21,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "반지름 OC와 OD는 각 접선에 수직이다. 두 직각삼각형은 빗변 OQ를 공유하고 반지름의 길이가 같아 합동이므로 CQ와 DQ의 길이가 같다.",
+    "solutionImageCaption": "반지름 OC와 OD는 각 접선에 수직이다. 두 직각삼각형은 빗변 OQ를 공유하고 반지름의 길이가 같아 합동이므로 CQ와 DQ의 길이가 같다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

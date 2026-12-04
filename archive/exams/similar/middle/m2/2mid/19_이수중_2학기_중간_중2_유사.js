@@ -1111,6 +1111,11 @@ window.questionBank = [
   },
   {
     "id": 24,
+    "image": "assets/images/19_이수중_2학기_중간_중2_유사/q24-problem.svg",
+    "imageAlt": "삼각형 ABE와 CDB는 한 직선 B-E-D를 공유하고, AB와 CD가 평행, AE와 BC가 평행이다. 주어진 선분 AB 8, CD 12, AE 10을 보인다.",
+    "imageCaption": "AB와 CD, AE와 BC가 각각 평행하고 E가 BD 위에 있는 두 삼각형 ABE와 CDB의 배치이다. AB=8, CD=12, AE=10만 표시한다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_중간_중2_유사/q24-problem.plan.json",
     "category": "삼각형의 닮음 조건과 대응변의 길이",
     "standardCourse": "중2",
     "curriculum": "2015",

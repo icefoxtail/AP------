@@ -241,6 +241,12 @@ window.questionBank = [
     "imageAlt": "삼각형 ABC의 무게중심 G와 삼각형 GBC의 무게중심 G', 변 BC의 중점 D를 나타낸 그림이다.",
     "imageCaption": "삼각형 ABC의 무게중심 G와 삼각형 GBC의 무게중심 G', 변 BC의 중점 D를 나타낸 그림이다.",
     "imageSize": "full"
+  ,
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "G는 삼각형 ABC의 무게중심이고 G′는 삼각형 GBC의 무게중심이다. 색으로 구별한 두 영역은 각각 [△G′BD]=4cm², [△AGC]=24cm²이다.",
+    "solutionImageCaption": "두 무게중심이 만드는 서로 다른 넓이의 영역을 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -933,6 +939,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 20,
     "variationType": "NUMERIC"
+  ,
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "첫째 주사위 눈 x와 둘째 주사위 눈 y의 모든 36가지 경우에서 x+y≤6 및 |x−y|≤1을 만족하는 7칸을 강조한다.",
+    "solutionImageCaption": "x+y≤6 및 |x−y|≤1 조건을 만족하는 순서쌍을 주사위 36칸 표에서 강조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -972,6 +984,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-101",
     "sourceQid": 21,
     "variationType": "NUMERIC"
+  ,
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "두 정사각형에서 BE=15, EF=8, BF=17인 직각삼각형을 나타낸다. 두 정사각형 변 길이 7 및 8을 표시한다. BF를 연결하여 15-8-17의 피타고라스 관계를 보여 준다.",
+    "solutionImageCaption": "두 정사각형의 밑변과 빗변을 연결하여 피타고라스 관계를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

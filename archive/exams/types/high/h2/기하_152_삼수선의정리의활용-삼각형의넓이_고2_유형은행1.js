@@ -244,6 +244,11 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "image": "assets/images/기하_152_삼수선의정리의활용-삼각형의넓이_고2_유형은행1/q06-problem.svg",
+    "imageAlt": "점 A와 P는 직선 m 위에, 점 B와 C는 직선 n 위에 있다. 두 평면의 교선 위에 점 Q가 있고 선분 AP, PQ, QB에 차례로 길이 3, 8, 6이 표시되어 있다. 두 변 AB와 AC에는 같은 길이 표시가 있다.",
+    "imageCaption": "수직인 두 평면에서 교선에 나란한 직선 m, n과 삼각형 ABC를 그렸다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_152_삼수선의정리의활용-삼각형의넓이_고2_유형은행1/q06-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",

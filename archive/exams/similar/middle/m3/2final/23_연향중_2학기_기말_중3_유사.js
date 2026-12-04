@@ -873,7 +873,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 17,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q17-problem.plan.json", "solutionImage":"assets/images/23_연향중_2학기_기말_중3_유사/q17-solution.svg","solutionImageAlt":"가로축은 일주일의 운동 시간이고 세로축은 체지방률이다. 다섯 점 중 가장 왼쪽 위에 있는 학생 A의 좌표는 운동 두 시간, 체지방률 32퍼센트이다.","solutionImageCaption":"가로축은 주간 운동 시간, 세로축은 체지방률(%)이다. 왼쪽 위의 학생 A는 운동 시간이 2시간, 체지방률이 32%이다.","solutionImageSize":"full"
   },
   {
     "id": 18,
@@ -919,7 +919,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "가로축은 중간고사 점수이고 세로축은 기말고사 점수이다. 두 점수가 같거나 기말고사 점수가 높은 경우를 다른 색으로 구분했다.",
+    "solutionImageCaption": "가로축은 중간고사 점수이고 세로축은 기말고사 점수이다. 두 점수가 같거나 기말고사 점수가 높은 경우를 다른 색으로 구분했다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -1011,7 +1015,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 20,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "가로축은 왼손 악력, 세로축은 오른손 악력이다. 가로 좌표와 세로 좌표가 일치하는 네 점을 강조했다.",
+    "solutionImageCaption": "가로축은 왼손 악력, 세로축은 오른손 악력이다. 가로 좌표와 세로 좌표가 일치하는 네 점을 강조했다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1187,6 +1195,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 24,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "스마트폰 사용 시간이 같은 학생의 두 점과 수면 시간이 같은 학생의 세 점을 각각 같은 색으로 묶었다.",
+    "solutionImageCaption": "스마트폰 사용 시간이 같은 학생의 두 점과 수면 시간이 같은 학생의 세 점을 각각 같은 색으로 묶었다.",
+    "solutionImageSize": "full"
   }
 ];

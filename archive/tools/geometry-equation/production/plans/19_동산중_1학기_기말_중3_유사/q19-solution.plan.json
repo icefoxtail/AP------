@@ -4,10 +4,10 @@
   "graphPlan": {
     "family": "multi-curve",
     "viewport": [
+      -3,
+      3,
       -2,
-      2,
-      -1,
-      18
+      20
     ],
     "curves": [
       {
@@ -22,7 +22,8 @@
           "-2",
           "2"
         ],
-        "label": "y=2x^2+3"
+        "label": "y=2x^2+3",
+        "color": "BLUE"
       },
       {
         "id": "g",
@@ -36,16 +37,39 @@
           "-2",
           "2"
         ],
-        "label": "y=4x^2"
+        "label": "y=4x^2",
+        "color": "WARM"
       }
     ],
     "axisTickValues": {
       "x": [],
       "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "0",
+          "y": "3",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "vpos",
+          "point": "V",
+          "text": "(0,3)",
+          "direction": "W"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "1/4"
     }
   },
-  "caption": "해설: 위로 열린 두 그래프의 폭과 높이 차이를 비교.",
-  "accessibilityDescription": "계수가 작은 포물선의 폭이 더 넓고 y절편이 3인 까닭",
+  "caption": "y=2x²+3은 y=4x²보다 폭이 넓고 꼭짓점이 (0, 3)이므로 x축 위에 있다. 축 왼쪽에서는 오른쪽으로 갈수록 낮아지므로 옳은 설명은 ㄱ, ㄴ, ㄷ, ㅁ의 네 개이다.",
+  "accessibilityDescription": "두 포물선은 모두 위로 열린다. 원점을 지나는 좁은 포물선은 y=4x²이고, 꼭짓점이 (0, 3)인 넓은 포물선은 y=2x²+3이다. 넓은 포물선은 x축과 만나지 않는다.",
   "sourceQuote": "이차함수 $y = 2x^2 + 3$의 그래프",
   "sourceConditions": [
     {

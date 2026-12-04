@@ -1,0 +1,48 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -7,
+      2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-4",
+          "2",
+          "-1/2"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "이차함수의 그래프",
+  "accessibilityDescription": "포물선의 두 팔이 아래로 뻗고 꼭짓점은 제4사분면에 놓여 있다.",
+  "sourceQuote": "이차함수",
+  "sourceConditions": [
+    {
+      "id": "given-graph",
+      "condition": "포물선의 두 팔이 아래로 뻗고 꼭짓점은 제4사분면에 놓여 있다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

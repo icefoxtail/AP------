@@ -818,6 +818,11 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "image": "assets/images/15_신흥중_2학기_기말_중3_유사/q17-problem.svg",
+    "imageAlt": "두 직선 CA와 DB가 원 밖의 점 P에서 만난다. 원의 중심 O에서 원 위의 네 점 A, B, C, D를 이었으며 두 반지름 OA와 OB 사이에는 38도, OC와 OD 사이에는 86도가 표시되어 있다.",
+    "imageCaption": "원 O의 두 할선이 원 밖의 점 P에서 만나고, 중심에서 네 교점으로 반지름을 그었다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/15_신흥중_2학기_기말_중3_유사/q17-problem.plan.json",
     "category": "원주각",
     "standardCourse": "중3",
     "curriculum": "2015",

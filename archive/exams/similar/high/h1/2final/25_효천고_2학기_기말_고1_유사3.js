@@ -899,6 +899,11 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "image": "assets/images/25_효천고_2학기_기말_고1_유사3/q22-problem.svg",
+    "imageAlt": "첫째 사분면의 감소하는 곡선 위에 점 P가 있다. P에서 가로축과 세로축에 내린 수선의 발 Q, R을 원점 O와 이으면 직사각형 OQPR이 된다.",
+    "imageCaption": "가로좌표가 2보다 큰 가지 위의 점 P에서 두 좌표축에 수선을 내렸다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_2학기_기말_고1_유사3/q22-problem.plan.json",
     "category": "함수의 뜻과 그래프",
     "standardCourse": "공통수학2",
     "curriculum": "2022",

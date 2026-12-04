@@ -921,6 +921,12 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "image": "assets/images/23_풍덕중_1학기_기말_중3_유사/q20-problem.svg",
+    "imageAlt": "두 포물선의 꼭짓점을 A와 B로 표시하였다. 가로 직선 y=3 위에서 세로축과 만나는 점 C를 잡아 A, B, C를 선분으로 이었다.",
+    "imageCaption": "두 포물선의 꼭짓점과 삼각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q20-problem.plan.json",
+    "imageScale": 85,
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

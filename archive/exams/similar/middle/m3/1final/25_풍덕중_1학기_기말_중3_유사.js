@@ -714,6 +714,11 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "image": "assets/images/25_풍덕중_1학기_기말_중3_유사/q16-problem.svg",
+    "imageAlt": "포물선의 두 팔이 아래로 뻗고 꼭짓점은 제2사분면에 놓여 있다.",
+    "imageCaption": "이차함수의 그래프",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_1학기_기말_중3_유사/q16-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

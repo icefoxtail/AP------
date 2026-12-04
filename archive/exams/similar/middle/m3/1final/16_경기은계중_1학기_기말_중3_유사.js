@@ -551,7 +551,7 @@ window.questionBank = [
     "solutionImageAlt": "(-4,0), (2,0), (0,-4)를 지나는 곡선 y=x²/2+x-4와 꼭짓점 (-1,-9/2).",
     "solutionImageCaption": "두 x절편과 y절편으로 결정되는 포물선.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q12-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q12-solution.plan.json", "image":"assets/images/16_경기은계중_1학기_기말_중3_유사/q12-problem.svg","imageAlt":"가로축에서 가로좌표가 음수 사와 이인 지점, 세로축에서 세로좌표가 음수 사인 지점을 지나는 포물선이다. 두 가로축 교점 사이에서 포물선은 가로축 아래에 있다.","imageCaption":"두 좌표축과 포물선이 만나는 세 점이 표시되어 있다.","imageSize":"full","imagePlanRef":"archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
   },
   {
     "id": 13,
@@ -601,7 +601,7 @@ window.questionBank = [
     "solutionImageAlt": "대표 예시 a=−1, b=2의 직선은 오른쪽 아래로 향하고, y=−2x²−1은 위로 볼록하며 꼭짓점은 y축의 음의 부분에 있다.",
     "solutionImageCaption": "대표 예시 a=−1, b=2에서는 y=−x+2와 y=−2x²−1이 된다. 부호 조건이 만드는 두 그래프의 개형을 보여 준다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q13-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q13-solution.plan.json", "image":"assets/images/16_경기은계중_1학기_기말_중3_유사/q13-problem.svg","imageAlt":"왼쪽 위에서 오른쪽 아래로 내려가는 직선이 세로축과 만나는 점은 원점 위에 있다. 그 후 가로축의 양의 부분을 지난다.","imageCaption":"세로축의 양의 부분을 지나는 직선이 오른쪽 아래로 뻗어 있다.","imageSize":"full","imagePlanRef":"archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
   },
   {
     "id": 14,
@@ -646,7 +646,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "출발할 때 높이는 12 m이고, 포물선의 꼭짓점 (1, 17)에서 도약 1초 후의 최고 높이 17 m를 읽을 수 있다.",
+    "solutionImageCaption": "출발할 때 높이는 12 m이고, 포물선의 꼭짓점 (1, 17)에서 도약 1초 후의 최고 높이 17 m를 읽을 수 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

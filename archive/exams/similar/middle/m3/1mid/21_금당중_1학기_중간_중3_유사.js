@@ -379,6 +379,11 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "image": "assets/images/21_금당중_1학기_중간_중3_유사/q09-problem.svg",
+    "imageAlt": "원점 O에서 가로 두 칸 위 한 칸의 A로 그은 선분과 같은 길이를 P까지 옮긴다. P에서 위로 길이 1인 수선을 세워 B를 표시하고 OB의 길이를 OQ에 옮긴다.",
+    "imageCaption": "두 대각선의 길이를 차례로 옮긴 수직선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/21_금당중_1학기_중간_중3_유사/q09-problem.plan.json",
     "category": "수직선 위의 실수 표현",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -952,6 +957,11 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "image": "assets/images/21_금당중_1학기_중간_중3_유사/q21-problem.svg",
+    "imageAlt": "수직선의 −6에 있는 A에서 오른쪽 네 칸, 위 두 칸의 B를 잇고, 2에 있는 C에서 오른쪽 두 칸, 위 한 칸의 D를 잇는다. 두 선분의 길이를 오른쪽으로 옮긴 호가 P와 Q를 지난다.",
+    "imageCaption": "수직선 위의 점과 작도",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/21_금당중_1학기_중간_중3_유사/q21-problem.plan.json",
     "category": "수직선 위의 실수 표현",
     "standardCourse": "중3",
     "curriculum": "2015",

@@ -1,5 +1,8 @@
 # SVG 플랜 잔여 마감 인계
 
+2026-12-05 재개 결과와 검수·등록 진행 상황은 [재개 작업 기록](RESUME-20261205.md)과 [슬롯별 최신 근거](slot-progress.tsv)에 기록한다.
+
+
 기준 origin/main은 `307a71b0fd346ced9407bd51bb496916cc525aa9`다. 작업과 원격 체크포인트 브랜치는 `codex/svg-residual-campaign-20261204`이다. 이 기록은 진행 중 체크포인트다.
 
 - 11월 29일 인계 원본은 `origin/docs/svg-handoff-20261129:docs/handoff/svg-20261129/HANDOFF.md`다.

@@ -387,8 +387,9 @@
                 "D"
               ],
               "value": 34,
-              "label": "x1",
-              "factRole": "DERIVED_INTERMEDIATE"
+              "label": "x_1",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "labelKind": "MATH"
             }
           ],
           "expressionLabels": [
@@ -406,6 +407,10 @@
             }
           ],
           "arcs": []
+        },
+        "coordinateCanvas": {
+          "width": 720,
+          "height": 600
         }
       }
     },
@@ -581,8 +586,9 @@
                 "B"
               ],
               "value": 130,
-              "label": "x2",
-              "factRole": "DERIVED_INTERMEDIATE"
+              "label": "x_2",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "labelKind": "MATH"
             }
           ],
           "expressionLabels": [],
@@ -591,7 +597,7 @@
       }
     }
   ],
-  "caption": "서로 다른 두 원 그림에서 같은 현의 원주각과 작은 중심각을 비교한다",
+  "caption": "두 그림에서 현의 길이와 원주각, 중심각 사이의 관계를 살펴본다.",
   "sourceQuote": "주어진 두 원 그림에서 (1) 길이가 $8\\rm,cm$로 같은 두 현에 대하여 한 원주각이 $34^\\circ$일 때 다른 원주각의 크기를 $x_1$, (2) 원주각이 $115^\\circ$일 때 이에 대응하는 작은 중심각의 크기를 $x_2$라 하자. 이때 $x_1 + x_2$의 값은?",
   "sourceConditions": [
     {
@@ -686,7 +692,7 @@
     }
   ],
   "newVisualInformation": [
-    "발문의 주어진 도형·호·각 조건을 공식 렌더 필드에 1:1로 대응"
+    "두 그림에서 현의 길이와 원주각, 중심각 사이의 관계를 살펴본다."
   ],
-  "accessibilityDescription": "20_연향중_2학기_기말_중3_유사 1번 발문 주어진 기하조건을 보여 주는 공식 엔진 그림"
+  "accessibilityDescription": "첫 번째 원에서는 현 AB와 CD의 길이가 모두 8센티미터이다. 현 AB에 대한 원주각 APB는 34도이고 현 CD에 대한 원주각 CQD에는 미지수가 표시되어 있다. 두 번째 원에서 원주각 APB는 115도이고, 두 반지름 OA와 OB가 이루는 작은 중심각에 미지수가 표시되어 있다."
 }

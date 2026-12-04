@@ -112,9 +112,6 @@
     "B",
     "M"
   ],
-  "hiddenPointNames": [
-    "M"
-  ],
   "displayCircles": [
     "circ"
   ],
@@ -165,16 +162,23 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "lAB",
-        "ownerSegment": "sAB",
-        "text": "24",
-        "unit": "cm",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "solLen4",
         "ownerSegment": "sAM",
         "text": "12",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "wholeAB",
+        "from": "A",
+        "to": "B",
+        "label": "24",
+        "unit": "cm",
+        "side": "BELOW",
+        "style": "CURVE",
+        "labelPlacement": "CENTER_GAP",
         "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
@@ -189,10 +193,10 @@
       ]
     }
   ],
-  "caption": "해설: 반현 AM=12와 현 AB=24.",
-  "accessibilityDescription": "반현 AM=12와 현 AB=24를 도형에 표시하였다.",
+  "caption": "현 AB에 내린 수선의 발 M에서 현이 이등분된다. 반지름 13 cm와 거리 5 cm로부터 반현 AM은 12 cm, 현 AB는 24 cm이다.",
+  "accessibilityDescription": "현 AB에 내린 수선의 발 M에서 현이 이등분된다. 반지름 13 cm와 거리 5 cm로부터 반현 AM은 12 cm, 현 AB는 24 cm이다.",
   "newVisualInformation": [
-    "반현 AM=12와 현 AB=24"
+    "반현 AM 12 cm와 바깥 치수 곡선으로 표시한 전체 현 AB 24 cm를 대조한다."
   ],
   "sourceConditions": [
     {

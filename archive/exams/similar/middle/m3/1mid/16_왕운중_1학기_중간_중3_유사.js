@@ -385,6 +385,11 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "image": "assets/images/16_왕운중_1학기_중간_중3_유사/q09-problem.svg",
+    "imageAlt": "수직선에서 1과 2 사이에는 서로 다른 자연수의 제곱근 두 개가, 2와 3 사이에는 네 개가 순서대로 표시되어 있다.",
+    "imageCaption": "자연수의 제곱근을 표시한 수직선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/16_왕운중_1학기_중간_중3_유사/q09-problem.plan.json",
     "category": "수직선 위의 실수 표현",
     "standardCourse": "중3",
     "curriculum": "2015",

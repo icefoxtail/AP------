@@ -48,7 +48,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 1,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "해설: 현 반길이 3과 중심-현 거리 2√10.",
+    "solutionImageCaption": "해설: 현 반길이 3과 중심-현 거리 2√10.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -97,7 +101,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 2,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "해설: 접선 PB의 길이 2√14.",
+    "solutionImageCaption": "해설: 접선 PB의 길이 2√14.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -145,7 +153,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 3,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "반원의 반지름이 4 cm이므로 지름 AB는 8 cm이다. 두 쌍의 접선 길이를 이용하면 AD와 BC의 길이의 합은 CD와 같아 둘레는 30 cm이다.",
+    "solutionImageCaption": "반원의 반지름이 4 cm이므로 지름 AB는 8 cm이다. 두 쌍의 접선 길이를 이용하면 AD와 BC의 길이의 합은 CD와 같아 둘레는 30 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -193,7 +205,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 4,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "해설: 외각 PCD가 65도.",
+    "solutionImageCaption": "해설: 외각 PCD가 65도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -391,7 +407,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 8,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "해설: 반지름 8과 접선 PT=8√3.",
+    "solutionImageCaption": "해설: 반지름 8과 접선 PT=8√3.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -440,10 +460,20 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 9,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "해설: 직각삼각형 내접원의 반지름 4.",
+    "solutionImageCaption": "해설: 직각삼각형 내접원의 반지름 4.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
+    "image": "assets/images/24_연향중_2학기_기말_중3_유사/q10-problem.svg",
+    "imageAlt": "원 O의 지름은 AB이다. 위쪽 반원에서 A, C, D, E, F, B가 차례로 놓이며 이웃한 점 사이의 다섯 호의 길이가 같다. 점 A에서 현 AD와 AE 사이에 x, 현 AC와 AD 사이에 y가 표시되어 있다. 오른쪽 확대 그림은 각 CAD와 표시 y를 보여 준다.",
+    "imageCaption": "지름 AB 위쪽 반원은 점 C, D, E, F에서 같은 길이의 다섯 호로 나뉜다. 점 A에서는 현 AC, AD, AE가 이어진다. 오른쪽에는 각 CAD를 확대해 표시했다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_기말_중3_유사/q10-problem.plan.json",
+    "imageScale": 90,
     "category": "원주각",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -487,7 +517,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 10,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "반원을 다섯 등분한 호 CD와 DE는 각각 36도이다. 이 호에 대한 원주각 CAD와 DAE는 각각 18도이므로 합은 36도이다.",
+    "solutionImageCaption": "반원을 다섯 등분한 호 CD와 DE는 각각 36도이다. 이 호에 대한 원주각 CAD와 DAE는 각각 18도이므로 합은 36도이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 11,
@@ -821,6 +856,11 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "image": "assets/images/24_연향중_2학기_기말_중3_유사/q18-problem.svg",
+    "imageAlt": "15명 학생의 말하기 점수와 쓰기 점수 쌍을 찍은 산점도이며, 7점 8점 조합에는 학생 두 명이 있다.",
+    "imageCaption": "말하기 점수 7점, 쓰기 점수 8점인 두 학생의 점은 같은 위치에 겹쳐 있다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_기말_중3_유사/q18-problem.plan.json",
     "category": "통계 자료 해석",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -1015,6 +1055,11 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "image": "assets/images/24_연향중_2학기_기말_중3_유사/q22-problem.svg",
+    "imageAlt": "원의 네 점 A B C D, 같은 세 호, AB와 DC 연장선 교점 E, 두 현의 교점 F, 외부 각 36도를 나타낸다.",
+    "imageCaption": "세 연속 호 AB, BC, CD가 같은 원에서 외부 교점 E의 각 36도와 내부 교점 F를 표시한 문제 그림.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_기말_중3_유사/q22-problem.plan.json",
     "category": "원주각",
     "standardCourse": "중3",
     "curriculum": "2015",

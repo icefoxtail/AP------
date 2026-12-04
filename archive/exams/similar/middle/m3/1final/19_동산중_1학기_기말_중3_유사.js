@@ -881,7 +881,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_동산중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "y=2x²+3은 y=4x²보다 폭이 넓고 꼭짓점이 (0, 3)이므로 x축 위에 있다. 축 왼쪽에서는 오른쪽으로 갈수록 낮아지므로 옳은 설명은 ㄱ, ㄴ, ㄷ, ㅁ의 네 개이다.",
+    "solutionImageCaption": "y=2x²+3은 y=4x²보다 폭이 넓고 꼭짓점이 (0, 3)이므로 x축 위에 있다. 축 왼쪽에서는 오른쪽으로 갈수록 낮아지므로 옳은 설명은 ㄱ, ㄴ, ㄷ, ㅁ의 네 개이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

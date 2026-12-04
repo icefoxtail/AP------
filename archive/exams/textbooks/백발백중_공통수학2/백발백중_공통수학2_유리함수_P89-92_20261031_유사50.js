@@ -40,7 +40,11 @@ window.questionBank = [
     "L1": "L1-3 함수",
     "L2": "L2-3.2 유리함수",
     "L3": "L3-3.2.3 유리함수의 활용",
-    "L4": "L4-3.2.3.2 유리함수의 최대·최소"
+    "L4": "L4-3.2.3.2 유리함수의 최대·최소",
+    "solutionImage": "assets/images/백발백중_공통수학2_유리함수_P89-92_20261031_유사50/BV-BAKBAL-H-COM2-HA-P89-Q01-T1-R1-solution.svg",
+    "solutionImageAlt": "유리함수의 닫힌구간 그래프. 왼쪽 끝점은 (-3/2, 7/2), 오른쪽 끝점은 (-1, 4)이며 두 끝은 포함된다.",
+    "solutionImageCaption": "정의역의 양 끝 x=-3/2, x=-1에서 함수값은 각각 7/2, 4이다. 이 구간에서 함수가 단조이므로 최댓값과 최솟값은 양 끝점에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P89-Q01-S1-R1",
@@ -82,7 +86,11 @@ window.questionBank = [
     "L1": "L1-3 함수",
     "L2": "L2-3.2 유리함수",
     "L3": "L3-3.2.3 유리함수의 활용",
-    "L4": "L4-3.2.3.2 유리함수의 최대·최소"
+    "L4": "L4-3.2.3.2 유리함수의 최대·최소",
+    "solutionImage": "assets/images/백발백중_공통수학2_유리함수_P89-92_20261031_유사50/BV-BAKBAL-H-COM2-HA-P89-Q01-S1-R1-solution.svg",
+    "solutionImageAlt": "유리함수의 닫힌구간 그래프. 왼쪽 끝점은 (-4, 5), 오른쪽 끝점은 (-2, 7)이며 두 끝은 포함된다.",
+    "solutionImageCaption": "정의역의 양 끝 x=-4, x=-2에서 함수값은 각각 5, 7이다. 이 구간에서 함수가 단조이므로 최댓값과 최솟값은 양 끝점에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P89-Q01-S2-R1",
@@ -124,7 +132,11 @@ window.questionBank = [
     "L1": "L1-3 함수",
     "L2": "L2-3.2 유리함수",
     "L3": "L3-3.2.3 유리함수의 활용",
-    "L4": "L4-3.2.3.2 유리함수의 최대·최소"
+    "L4": "L4-3.2.3.2 유리함수의 최대·최소",
+    "solutionImage": "assets/images/백발백중_공통수학2_유리함수_P89-92_20261031_유사50/BV-BAKBAL-H-COM2-HA-P89-Q01-S2-R1-solution.svg",
+    "solutionImageAlt": "유리함수의 닫힌구간 그래프. 왼쪽 끝점은 (2, 9), 오른쪽 끝점은 (5, 6)이며 두 끝은 포함된다.",
+    "solutionImageCaption": "정의역의 양 끝 x=2, x=5에서 함수값은 각각 9, 6이다. 이 구간에서 함수가 단조이므로 최댓값과 최솟값은 양 끝점에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P89-Q01-S3-R1",
@@ -166,7 +178,11 @@ window.questionBank = [
     "L1": "L1-3 함수",
     "L2": "L2-3.2 유리함수",
     "L3": "L3-3.2.3 유리함수의 활용",
-    "L4": "L4-3.2.3.2 유리함수의 최대·최소"
+    "L4": "L4-3.2.3.2 유리함수의 최대·최소",
+    "solutionImage": "assets/images/백발백중_공통수학2_유리함수_P89-92_20261031_유사50/BV-BAKBAL-H-COM2-HA-P89-Q01-S3-R1-solution.svg",
+    "solutionImageAlt": "유리함수의 닫힌구간 그래프. 왼쪽 끝점은 (-6, 4), 오른쪽 끝점은 (-3, 7)이며 두 끝은 포함된다.",
+    "solutionImageCaption": "정의역의 양 끝 x=-6, x=-3에서 함수값은 각각 4, 7이다. 이 구간에서 함수가 단조이므로 최댓값과 최솟값은 양 끝점에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P89-Q01-S4-R1",
@@ -208,7 +224,11 @@ window.questionBank = [
     "L1": "L1-3 함수",
     "L2": "L2-3.2 유리함수",
     "L3": "L3-3.2.3 유리함수의 활용",
-    "L4": "L4-3.2.3.2 유리함수의 최대·최소"
+    "L4": "L4-3.2.3.2 유리함수의 최대·최소",
+    "solutionImage": "assets/images/백발백중_공통수학2_유리함수_P89-92_20261031_유사50/BV-BAKBAL-H-COM2-HA-P89-Q01-S4-R1-solution.svg",
+    "solutionImageAlt": "유리함수의 닫힌구간 그래프. 왼쪽 끝점은 (2, 7), 오른쪽 끝점은 (6, 3)이며 두 끝은 포함된다.",
+    "solutionImageCaption": "정의역의 양 끝 x=2, x=6에서 함수값은 각각 7, 3이다. 이 구간에서 함수가 단조이므로 최댓값과 최솟값은 양 끝점에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P89-Q02-T1-R1",
@@ -250,7 +270,11 @@ window.questionBank = [
     "L1": "L1-3 함수",
     "L2": "L2-3.2 유리함수",
     "L3": "L3-3.2.3 유리함수의 활용",
-    "L4": "L4-3.2.3.2 유리함수의 최대·최소"
+    "L4": "L4-3.2.3.2 유리함수의 최대·최소",
+    "solutionImage": "assets/images/백발백중_공통수학2_유리함수_P89-92_20261031_유사50/BV-BAKBAL-H-COM2-HA-P89-Q02-T1-R1-solution.svg",
+    "solutionImageAlt": "유리함수의 닫힌구간 그래프. 왼쪽 끝점은 (0, 3), 오른쪽 끝점은 (2, 7/3)이며 두 끝은 포함된다.",
+    "solutionImageCaption": "정의역의 양 끝 x=0, x=2에서 함수값은 각각 3, 7/3이다. 이 구간에서 함수가 단조이므로 최댓값과 최솟값은 양 끝점에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P89-Q02-S1-R1",
@@ -292,7 +316,11 @@ window.questionBank = [
     "L1": "L1-3 함수",
     "L2": "L2-3.2 유리함수",
     "L3": "L3-3.2.3 유리함수의 활용",
-    "L4": "L4-3.2.3.2 유리함수의 최대·최소"
+    "L4": "L4-3.2.3.2 유리함수의 최대·최소",
+    "solutionImage": "assets/images/백발백중_공통수학2_유리함수_P89-92_20261031_유사50/BV-BAKBAL-H-COM2-HA-P89-Q02-S1-R1-solution.svg",
+    "solutionImageAlt": "유리함수의 닫힌구간 그래프. 왼쪽 끝점은 (3, 5), 오른쪽 끝점은 (5, 7/2)이며 두 끝은 포함된다.",
+    "solutionImageCaption": "정의역의 양 끝 x=3, x=5에서 함수값은 각각 5, 7/2이다. 이 구간에서 함수가 단조이므로 최댓값과 최솟값은 양 끝점에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P89-Q02-S2-R1",
@@ -334,7 +362,11 @@ window.questionBank = [
     "L1": "L1-3 함수",
     "L2": "L2-3.2 유리함수",
     "L3": "L3-3.2.3 유리함수의 활용",
-    "L4": "L4-3.2.3.2 유리함수의 최대·최소"
+    "L4": "L4-3.2.3.2 유리함수의 최대·최소",
+    "solutionImage": "assets/images/백발백중_공통수학2_유리함수_P89-92_20261031_유사50/BV-BAKBAL-H-COM2-HA-P89-Q02-S2-R1-solution.svg",
+    "solutionImageAlt": "유리함수의 닫힌구간 그래프. 왼쪽 끝점은 (1, 4), 오른쪽 끝점은 (4, 17/5)이며 두 끝은 포함된다.",
+    "solutionImageCaption": "정의역의 양 끝 x=1, x=4에서 함수값은 각각 4, 17/5이다. 이 구간에서 함수가 단조이므로 최댓값과 최솟값은 양 끝점에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P89-Q02-S3-R1",
@@ -376,7 +408,11 @@ window.questionBank = [
     "L1": "L1-3 함수",
     "L2": "L2-3.2 유리함수",
     "L3": "L3-3.2.3 유리함수의 활용",
-    "L4": "L4-3.2.3.2 유리함수의 최대·최소"
+    "L4": "L4-3.2.3.2 유리함수의 최대·최소",
+    "solutionImage": "assets/images/백발백중_공통수학2_유리함수_P89-92_20261031_유사50/BV-BAKBAL-H-COM2-HA-P89-Q02-S3-R1-solution.svg",
+    "solutionImageAlt": "유리함수의 닫힌구간 그래프. 왼쪽 끝점은 (0, 3), 오른쪽 끝점은 (3, 9/5)이며 두 끝은 포함된다.",
+    "solutionImageCaption": "정의역의 양 끝 x=0, x=3에서 함수값은 각각 3, 9/5이다. 이 구간에서 함수가 단조이므로 최댓값과 최솟값은 양 끝점에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P89-Q02-S4-R1",
@@ -418,7 +454,11 @@ window.questionBank = [
     "L1": "L1-3 함수",
     "L2": "L2-3.2 유리함수",
     "L3": "L3-3.2.3 유리함수의 활용",
-    "L4": "L4-3.2.3.2 유리함수의 최대·최소"
+    "L4": "L4-3.2.3.2 유리함수의 최대·최소",
+    "solutionImage": "assets/images/백발백중_공통수학2_유리함수_P89-92_20261031_유사50/BV-BAKBAL-H-COM2-HA-P89-Q02-S4-R1-solution.svg",
+    "solutionImageAlt": "유리함수의 닫힌구간 그래프. 왼쪽 끝점은 (2, 7), 오른쪽 끝점은 (4, 5)이며 두 끝은 포함된다.",
+    "solutionImageCaption": "정의역의 양 끝 x=2, x=4에서 함수값은 각각 7, 5이다. 이 구간에서 함수가 단조이므로 최댓값과 최솟값은 양 끝점에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P89-Q03-T1-R1",
@@ -460,7 +500,11 @@ window.questionBank = [
     "L1": "L1-3 함수",
     "L2": "L2-3.2 유리함수",
     "L3": "L3-3.2.3 유리함수의 활용",
-    "L4": "L4-3.2.3.2 유리함수의 최대·최소"
+    "L4": "L4-3.2.3.2 유리함수의 최대·최소",
+    "solutionImage": "assets/images/백발백중_공통수학2_유리함수_P89-92_20261031_유사50/BV-BAKBAL-H-COM2-HA-P89-Q03-T1-R1-solution.svg",
+    "solutionImageAlt": "유리함수의 닫힌구간 그래프. 왼쪽 끝점은 (2, 7), 오른쪽 끝점은 (5, 4)이며 두 끝은 포함된다.",
+    "solutionImageCaption": "정의역의 양 끝 x=2, x=5에서 함수값은 각각 7, 4이다. 이 구간에서 함수가 단조이므로 최댓값과 최솟값은 양 끝점에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P89-Q03-S1-R1",
@@ -502,7 +546,11 @@ window.questionBank = [
     "L1": "L1-3 함수",
     "L2": "L2-3.2 유리함수",
     "L3": "L3-3.2.3 유리함수의 활용",
-    "L4": "L4-3.2.3.2 유리함수의 최대·최소"
+    "L4": "L4-3.2.3.2 유리함수의 최대·최소",
+    "solutionImage": "assets/images/백발백중_공통수학2_유리함수_P89-92_20261031_유사50/BV-BAKBAL-H-COM2-HA-P89-Q03-S1-R1-solution.svg",
+    "solutionImageAlt": "유리함수의 닫힌구간 그래프. 왼쪽 끝점은 (3, 8), 오른쪽 끝점은 (5, 4)이며 두 끝은 포함된다.",
+    "solutionImageCaption": "정의역의 양 끝 x=3, x=5에서 함수값은 각각 8, 4이다. 이 구간에서 함수가 단조이므로 최댓값과 최솟값은 양 끝점에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P89-Q03-S2-R1",

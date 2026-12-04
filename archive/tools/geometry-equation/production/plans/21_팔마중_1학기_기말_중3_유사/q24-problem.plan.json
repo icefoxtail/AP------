@@ -1,0 +1,78 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -2,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-2",
+          "1/3"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "3",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "atV",
+          "point": "V",
+          "text": "(3,0)",
+          "direction": "NE"
+        },
+        {
+          "id": "atY",
+          "point": "Y",
+          "text": "(0,3)",
+          "direction": "NE"
+        }
+      ]
+    }
+  },
+  "caption": "이차함수의 그래프",
+  "accessibilityDescription": "위로 열린 포물선은 꼭짓점 (3, 0)에서 가로축에 접하고, 세로축과 만나는 점은 (0, 3)이다.",
+  "sourceQuote": "이차함수",
+  "sourceConditions": [
+    {
+      "id": "given-graph",
+      "condition": "위로 열린 포물선은 꼭짓점 (3, 0)에서 가로축에 접하고, 세로축과 만나는 점은 (0, 3)이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

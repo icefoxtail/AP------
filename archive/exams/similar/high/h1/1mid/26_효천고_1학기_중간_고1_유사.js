@@ -397,7 +397,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-168",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사/q9-solution.svg",
+    "solutionImageAlt": "한 포물선과 기울기 4인 평행 직선 세 개를 비교한다. 아래쪽 직선은 만나지 않고 가운데 직선은 접하며 위쪽 직선은 두 곳에서 만난다.",
+    "solutionImageCaption": "k=−7이면 교점이 없고 k=−6이면 T(3,6)에서 접하며 k=−5이면 두 교점이 생긴다. 경계 전후의 차이를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 10,

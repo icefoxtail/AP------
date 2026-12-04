@@ -1022,6 +1022,10 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-038",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천고_1학기_중간_고1_유사/q23-solution.svg",
+    "solutionImageAlt": "출입문 높이를 환산한 수직선이다. 첫 줄의 허용 범위는 영과 육 사이이고, 둘째 줄의 가운데 점 삼에서 넓이가 최대이다.",
+    "solutionImageCaption": "출입문 높이를 환산한 수직선이다. 첫 줄의 허용 범위는 영과 육 사이이고, 둘째 줄의 가운데 점 삼에서 넓이가 최대이다.",
+    "solutionImageSize": "full"
   }
 ];

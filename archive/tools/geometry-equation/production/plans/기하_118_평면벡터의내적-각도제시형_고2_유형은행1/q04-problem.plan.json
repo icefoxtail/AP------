@@ -117,7 +117,7 @@
           }
         },
         "outputType": "CIRCLE",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -152,10 +152,10 @@
   ],
   "coordinateCanvas": {
     "width": 720,
-    "height": 560
+    "height": 600
   },
-  "caption": "지름 AB=5인 반원과 호 위 C, 현 BC=2",
-  "accessibilityDescription": "선분 AB를 지름으로 하여 윗쪽에 반원 호 하나만 표시한다. 호 위 점 C를 양 끝점 A,B와 잇고 지름 5와 현 BC 2를 각각 실제 치수선으로 표시한다.",
+  "caption": "지름 AB 위쪽에 반원이 있고 점 C가 호 위에 있다.",
+  "accessibilityDescription": "반원의 양 끝점 A와 B를 잇는 지름의 길이는 5이다. 점 C를 A와 B에 각각 연결하였다. 두 번째 선분 BC의 길이 2는 오른쪽 치수선으로 표시되어 있다.",
   "sourceConditions": [
     {
       "id": "c1",
@@ -193,29 +193,42 @@
         "side": "CCW"
       }
     ],
-    "dimensions": [
+    "callouts": [
       {
-        "id": "d5",
-        "from": "A",
-        "to": "B",
-        "label": "5",
-        "side": "BELOW",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      },
+        "id": "Chord",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "C"
+        ],
+        "at": "RIGHT",
+        "scale": 1,
+        "link": "ENDS",
+        "orientation": "VERTICAL",
+        "dimensions": [
+          {
+            "id": "d2",
+            "from": "B",
+            "to": "C",
+            "label": "2",
+            "side": "RIGHT",
+            "style": "BAR",
+            "offset": "AUTO"
+          }
+        ]
+      }
+    ],
+    "expressionLabels": [
       {
-        "id": "d2",
-        "from": "B",
-        "to": "C",
-        "label": "2",
-        "side": "RIGHT",
-        "style": "BAR",
-        "factRole": "GIVEN"
+        "id": "ABlen",
+        "ownerSegment": "sAB",
+        "text": "AB=5"
       }
     ]
   },
   "hiddenPointNames": [
     "K"
   ],
-  "hiddenPointStyle": "NONE"
+  "hiddenPointStyle": "NONE",
+  "displayCircles": []
 }
