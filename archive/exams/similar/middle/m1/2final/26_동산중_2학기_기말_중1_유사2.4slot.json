@@ -1270,17 +1270,17 @@
             "term": "모선",
             "termId": 414,
             "src": "solution",
-            "quote": "작은 원뿔의 부피는 9π×4/3=12π cm³이다.",
+            "quote": "작은 원뿔의 옆넓이는 π×3×5=15π이다. 잘라 낸 뒤 종이로 감쌀 옆면은 135π−15π=120π cm²이다.",
             "evidenceType": "IMPLIED",
-            "justification": "작은 원뿔의 반지름은 지름의 절반인 3 cm이다. 남은 입체의 부피는 324π−12π=312π cm³이다."
+            "justification": "반지름 3과 모선 5를 곱하여 작은 원뿔의 옆넓이를 구한다."
           },
           {
             "term": "차",
             "termId": 288,
             "src": "solution",
-            "quote": "작은 원뿔의 부피는 9π×4/3=12π cm³이다.",
+            "quote": "남은 입체의 부피는 324π−12π=312π cm³이다.",
             "evidenceType": "IMPLIED",
-            "justification": "작은 원뿔의 반지름은 지름의 절반인 3 cm이다. 남은 입체의 부피는 324π−12π=312π cm³이다."
+            "justification": "큰 원뿔에서 작은 원뿔을 뺀 식 324π−12π를 사용한다."
           }
         ],
         "condition": []
@@ -1337,6 +1337,18 @@
   ],
   "candidates": [],
   "selfCheck": {
-    "sourceItemCount": 24
+    "sourceItemCount": 24,
+    "independentReview": {
+      "at": "2026-12-04",
+      "sampled": [
+        3,
+        5,
+        10,
+        11,
+        17,
+        23
+      ],
+      "basis": "독립 담당자 둘이 새 문항의 발문과 작은 칠판 해설을 인용에 대조하여 확인했다."
+    }
   }
 }
