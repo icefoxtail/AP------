@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "meta-judgment-ledger-v1",
+  "judge": "pass2",
+  "createdAt": "2026-12-04",
+  "sourceArchiveFile": "similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사3.js",
+  "gitSourceBlob": "49ac760d259360b92da22195a0cd10fa10a72664",
+  "basisCommit": "8ddec7000466ee4e387aee6c4aec79170233695f",
+  "independentEvidenceSha256": "86afcfa0d46c1c79a6915d434690f5bd20fd704296165d9bd6a0eb67494c384b",
+  "items": [
+    {
+      "ordinal": 15,
+      "questionUid": "qid_v1_9a0511185fb632e6a5ca63b3c7b811daede341ceb92f037871040a6c7877eacd",
+      "curriculum": "2015",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-07",
+      "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+      "rpmPrimaryRecordId": "M3-RPM-090-S2P-8569",
+      "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+      "templateKey": "TPL_M3_CORRELATION_TYPE_JUDGMENT",
+      "difficultyBucket": 2,
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "primaryMethod": "세 점은 함께 증가하고 마지막 값은 낮아져도 전체 오른쪽 위 경향과 양립한다.",
+      "decisiveStep": "반례 한 점과 전체 양의 경향의 차이를 판별한다.",
+      "rpmPath": {
+        "majorUnit": "통계",
+        "midUnit": "상관관계",
+        "l3": "상관관계",
+        "l4": "양의 상관관계"
+      },
+      "differingSourceFields": [
+        "rpmPrimaryRecordId"
+      ],
+      "independentDecision": "CORRECT_BEFORE_APPROVAL",
+      "independentReason": "세 점은 함께 증가하고 마지막 값은 낮아져도 전체 오른쪽 위 경향과 양립한다. 반례 한 점과 전체 양의 경향의 차이를 판별한다.",
+      "independentAnswer": "⑤"
+    },
+    {
+      "ordinal": 16,
+      "questionUid": "qid_v1_493f129ddab7727f8f422ee59cc066dd047cc34d23a8ab98f6eacff815e6310f",
+      "curriculum": "2015",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-07",
+      "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+      "rpmPrimaryRecordId": "M3-RPM-090",
+      "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+      "templateKey": "TPL_M3_CORRELATION_TYPE_JUDGMENT",
+      "difficultyBucket": 2,
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "primaryMethod": "사용량=같은 초기량−잔량이므로 사용시간과 잔량 사이의 음의 경향은 사용시간과 사용량 사이의 양의 경향으로 바뀐다.",
+      "decisiveStep": "사용량=같은 초기량−잔량이므로 사용시간과 잔량 사이의 음의 경향은 사용시간과 사용량 사이의 양의 경향으로 바뀐다.",
+      "rpmPath": {
+        "majorUnit": "통계",
+        "midUnit": "상관관계",
+        "l3": "상관관계",
+        "l4": "양의 상관관계"
+      },
+      "differingSourceFields": [],
+      "independentDecision": "PASS",
+      "independentReason": "사용량=같은 초기량−잔량이므로 사용시간과 잔량 사이의 음의 경향은 사용시간과 사용량 사이의 양의 경향으로 바뀐다.",
+      "independentAnswer": "①"
+    },
+    {
+      "ordinal": 20,
+      "questionUid": "qid_v1_545ae37b9ac0676b2fab3a6a2b2a57da7d9d510ae448f5d8f7feb5ecf29340ed",
+      "curriculum": "2015",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-07",
+      "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+      "rpmPrimaryRecordId": "M3-RPM-088",
+      "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+      "templateKey": null,
+      "difficultyBucket": 2,
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "primaryMethod": "각 좌표를 대각선 위쪽/아래쪽/선 위(같음)으로 구분하면 y>x는 3개, y<x는 2개.",
+      "decisiveStep": "차는 1이고 비율 계산은 없다.",
+      "rpmPath": {
+        "majorUnit": "통계",
+        "midUnit": "상관관계",
+        "l3": "산점도",
+        "l4": "산점도 읽기"
+      },
+      "differingSourceFields": [
+        "difficultyBucket",
+        "templateKey"
+      ],
+      "independentDecision": "HOLD_TEMPLATE",
+      "independentReason": "각 좌표를 대각선 위쪽/아래쪽/선 위(같음)으로 구분하면 y>x는 3개, y<x는 2개. 차는 1이고 비율 계산은 없다.",
+      "independentAnswer": "⑤",
+      "rejectedSourceTemplateKey": "TPL_M3_SCATTER_PLOT_READ_POINT_RATIO",
+      "unresolvedTemplate": {
+        "requiredMeaningKo": "좌표쌍 조건을 만족하는 점을 분류하여 개수 비교",
+        "reason": "대각선 위·아래 점의 개수 차를 낸다. 자료 수로 나누지 않는다.",
+        "currentTemplateApproved": false
+      }
+    }
+  ]
+}

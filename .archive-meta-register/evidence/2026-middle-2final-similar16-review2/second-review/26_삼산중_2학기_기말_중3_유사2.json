@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "meta-judgment-ledger-v1",
+  "judge": "pass2",
+  "createdAt": "2026-12-04",
+  "sourceArchiveFile": "similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사2.js",
+  "gitSourceBlob": "263e4f6f2aded6e84a3ee037c199c5b88474fbe1",
+  "basisCommit": "8ddec7000466ee4e387aee6c4aec79170233695f",
+  "independentEvidenceSha256": "86afcfa0d46c1c79a6915d434690f5bd20fd704296165d9bd6a0eb67494c384b",
+  "items": [
+    {
+      "ordinal": 15,
+      "questionUid": "qid_v1_d99553c3e7d98a6d048a625448341a83c8b750ca929c91d711eaad00a7782bd8",
+      "curriculum": "2015",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-07",
+      "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+      "rpmPrimaryRecordId": "M3-RPM-091-S2P-46A0",
+      "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+      "templateKey": "TPL_M3_CORRELATION_TYPE_JUDGMENT",
+      "difficultyBucket": 2,
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "primaryMethod": "변수 교환으로 점들이 y=x에 대칭이동해도 음의 연관 방향은 그대로다.",
+      "decisiveStep": "주어진 실제 쟁점은 음의 상관의 유지.",
+      "rpmPath": {
+        "majorUnit": "통계",
+        "midUnit": "상관관계",
+        "l3": "상관관계",
+        "l4": "음의 상관관계"
+      },
+      "differingSourceFields": [
+        "rpmPrimaryRecordId"
+      ],
+      "independentDecision": "CORRECT_BEFORE_APPROVAL",
+      "independentReason": "변수 교환으로 점들이 y=x에 대칭이동해도 음의 연관 방향은 그대로다. 주어진 실제 쟁점은 음의 상관의 유지.",
+      "independentAnswer": "②"
+    },
+    {
+      "ordinal": 16,
+      "questionUid": "qid_v1_de01a5ccbac1181dbe3c866fca623574574f3cc099d8fa1ec26037297120e08d",
+      "curriculum": "2015",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-07",
+      "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+      "rpmPrimaryRecordId": "M3-RPM-090",
+      "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+      "templateKey": "TPL_M3_CORRELATION_TYPE_JUDGMENT",
+      "difficultyBucket": 2,
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "primaryMethod": "남은 거리는 시간에 따라 감소, 노트 값은 권수에 따라 증가.",
+      "decisiveStep": "두 부호를 정하고 순서대로 대응한다 양의 상관 RPM은 두 번째 상황 및 최종 대응에 실제 사용된다.",
+      "rpmPath": {
+        "majorUnit": "통계",
+        "midUnit": "상관관계",
+        "l3": "상관관계",
+        "l4": "양의 상관관계"
+      },
+      "differingSourceFields": [],
+      "independentDecision": "PASS",
+      "independentReason": "남은 거리는 시간에 따라 감소, 노트 값은 권수에 따라 증가. 두 부호를 정하고 순서대로 대응한다. 양의 상관 RPM은 두 번째 상황 및 최종 대응에 실제 사용된다.",
+      "independentAnswer": "④"
+    },
+    {
+      "ordinal": 20,
+      "questionUid": "qid_v1_479c3c84858e1c2d2ba8956961c9414d887b4907248e3032ef6bd54189d83024",
+      "curriculum": "2015",
+      "standardCourse": "중3 수학",
+      "standardUnitKey": "M3-07",
+      "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+      "rpmPrimaryRecordId": "M3-RPM-088",
+      "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+      "templateKey": null,
+      "difficultyBucket": 4,
+      "crossConceptKeys": [
+        "CC_MEAN",
+        "CC_MEDIAN"
+      ],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "primaryMethod": "각 좌표열의 합은 31이어서 평균 31/9끼리 같고, 정렬한 5번째 값은 모두 3.",
+      "decisiveStep": "y>x인 점은 3개 두 대푯값과 좌표 비교가 모두 필요하다.",
+      "rpmPath": {
+        "majorUnit": "통계",
+        "midUnit": "상관관계",
+        "l3": "산점도",
+        "l4": "산점도 읽기"
+      },
+      "differingSourceFields": [
+        "crossConceptKeys",
+        "integrationPattern",
+        "templateKey"
+      ],
+      "independentDecision": "HOLD_TEMPLATE",
+      "independentReason": "각 좌표열의 합은 31이어서 평균 31/9끼리 같고, 정렬한 5번째 값은 모두 3. y>x인 점은 3개. 두 대푯값과 좌표 비교가 모두 필요하다.",
+      "independentAnswer": "②",
+      "rejectedSourceTemplateKey": "TPL_M3_SCATTER_PLOT_READ_POINT_RATIO",
+      "unresolvedTemplate": {
+        "requiredMeaningKo": "좌표쌍 또는 변량별 요약과 조건 만족점의 개수 판독",
+        "reason": "평균과 중앙값은 두 좌표열에서 비교하고 대각선 위 점의 수를 센다. 비율은 구하지 않는다.",
+        "currentTemplateApproved": false
+      }
+    }
+  ]
+}
