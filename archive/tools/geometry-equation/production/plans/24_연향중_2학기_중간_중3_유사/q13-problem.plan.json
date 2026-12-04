@@ -3,48 +3,31 @@
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
     "realization": {
-      "recipeId": "PLANE_FIGURE_v1",
-      "unit": "source-length",
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
       "reflectionEquivalent": false
     },
     "nodes": [
       {
         "id": "O",
-        "op": "SOURCE_POINT",
+        "op": "NORMALIZATION_ORIGIN",
         "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
+        "args": {},
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
-        "id": "A",
-        "op": "SOURCE_POINT",
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
         "inputs": [],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "B",
@@ -88,7 +71,7 @@
   },
   "displayPoints": [
     "O",
-    "A",
+    "X",
     "B",
     "C"
   ],
@@ -96,7 +79,7 @@
     {
       "id": "sAB",
       "refs": [
-        "A",
+        "O",
         "B"
       ]
     },
@@ -111,22 +94,12 @@
       "id": "sCA",
       "refs": [
         "C",
-        "A"
+        "O"
       ]
     }
   ],
   "displayCircles": [],
-  "rightAngles": [
-    {
-      "id": "rA",
-      "refs": [
-        "B",
-        "A",
-        "C"
-      ],
-      "factRole": "GIVEN"
-    }
-  ],
+  "rightAngles": [],
   "planeMarks": {
     "angles": [],
     "expressionLabels": [],
@@ -140,13 +113,13 @@
     "width": 620,
     "height": 460
   },
-  "caption": "A(0,0), B(-3,2), C(2,3)이고 AB와 AC가 수직인 좌표 삼각형",
+  "caption": "좌표평면에서 세 점 A, B, C를 선분으로 이었다.",
   "hiddenPointNames": [
-    "O"
+    "X"
   ],
   "hiddenPointStyle": "NONE",
   "sourceQuote": "다음 그림과 같이 좌표평면 위의 세 점 $A(0, 0)$, $B(-3, 2)$, $C(2, 3)$을",
-  "accessibilityDescription": "A(0,0), B(-3,2), C(2,3)이고 AB와 AC가 수직인 좌표 삼각형",
+  "accessibilityDescription": "점 A는 원점에 있다. 점 B의 좌표는 (−3, 2), 점 C의 좌표는 (2, 3)이며 세 점을 꼭짓점으로 하는 삼각형이 그려져 있다.",
   "sourceConditions": [
     {
       "id": "q13-problem-text",
@@ -159,6 +132,9 @@
     }
   ],
   "newVisualInformation": [
-    "발문의 조건만 표시하며 해설 답 선노출 방지"
-  ]
+    "좌표평면에서 세 점 A, B, C를 선분으로 이었다."
+  ],
+  "pointNames": {
+    "O": "A"
+  }
 }

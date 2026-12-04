@@ -643,6 +643,11 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "image": "assets/images/23_연향중_2학기_기말_중1_유사/q15-problem.svg",
+    "imageAlt": "월 전기 사용량을 50킬로와트시 간격으로 나누었다. 보이는 세 구간 중 150 이상 200 미만은 8가구, 250 이상 300 미만은 12가구, 350 이상 400 미만은 8가구이다. 두 빈 구간은 도수가 가려진 부분이다.",
+    "imageCaption": "히스토그램",
+    "imageSize": "full",
+    "imagePlanRef": "archive/exams/similar/middle/m1/2final/23_연향중_2학기_기말_중1_유사_plans/q15-problem.plan.json",
     "category": "자료의 정리",
     "standardCourse": "중1",
     "curriculum": "2015",

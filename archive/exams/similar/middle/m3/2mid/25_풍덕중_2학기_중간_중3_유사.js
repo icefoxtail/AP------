@@ -425,6 +425,11 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "image": "assets/images/25_풍덕중_2학기_중간_중3_유사/q10-problem.svg",
+    "imageAlt": "점 B에서 두 변 AB와 BC가 직각을 이룬다. 빗변 AC의 길이는 100, 변 BC의 길이는 42.26이며, 점 A에서 두 변 AB와 AC 사이에 각 x가 표시되어 있다.",
+    "imageCaption": "직각삼각형 ABC에서 빗변과 한 변의 길이가 표시되어 있다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q10-problem.plan.json",
     "category": "삼각비",
     "standardCourse": "",
     "curriculum": "2015",
@@ -1054,6 +1059,11 @@ window.questionBank = [
   },
   {
     "id": 23,
+    "image": "assets/images/25_풍덕중_2학기_중간_중3_유사/q23-problem.svg",
+    "imageAlt": "점 B의 각은 직각이다. 변 BC와 CD의 길이는 각각 5센티미터와 6센티미터이다. 점 A에서 AC와 AB가 이루는 각은 30도이고 점 C에서 AC와 CD가 이루는 각은 60도이다.",
+    "imageCaption": "사각형 ABCD의 대각선 AC가 두 삼각형을 나눈다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q23-problem.plan.json",
     "category": "삼각비의 활용",
     "standardCourse": "",
     "curriculum": "2015",

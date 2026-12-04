@@ -3,6 +3,11 @@ window.examTitle = "미적분II_017_∞-∞꼴의수열의극한의활용_고2_�
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/미적분II_017_∞-∞꼴의수열의극한의활용_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "원점 중심 원과 왼쪽 x축 끝점에서 출발해 오른쪽 위로 완만하게 증가하는 근호 곡선이 두 곳에서 만나며, 두 교점을 선분으로 연결한다.",
+    "imageCaption": "n=2 대표 도식: 원점 중심 반지름 4인 원과 왼쪽 끝 (-4,0)에서 시작하는 근호곡선의 두 교점 P,Q를 연결한다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_017_∞-∞꼴의수열의극한의활용_고2_유형은행1/q01-problem.plan.json",
     "category": "수열의 극한",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -80,6 +85,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/미적분II_017_∞-∞꼴의수열의극한의활용_고2_유형은행1/q03-problem.svg",
+    "imageAlt": "제1사분면에서 감소하는 쌍곡선과 감소하는 직선이 A(왼쪽 위), B(오른쪽 아래) 두 점에서 교차한다. 두 점 사이의 선분 AB를 그렸다.",
+    "imageCaption": "n=2의 대표 위치: 제1사분면에서 y=6/x와 y=4−x/2의 교점 A, B를 연결한다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_017_∞-∞꼴의수열의극한의활용_고2_유형은행1/q03-problem.plan.json",
     "category": "수열의 극한",
     "standardCourse": "미적분II",
     "curriculum": "2022",

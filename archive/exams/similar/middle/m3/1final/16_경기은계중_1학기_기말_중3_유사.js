@@ -503,6 +503,11 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "image": "assets/images/16_경기은계중_1학기_기말_중3_유사/q12-problem.svg",
+    "imageAlt": "가로축에서 가로좌표가 음수 사와 이인 지점, 세로축에서 세로좌표가 음수 사인 지점을 지나는 포물선이다. 두 가로축 교점 사이에서 포물선은 가로축 아래에 있다.",
+    "imageCaption": "두 좌표축과 포물선이 만나는 세 점이 표시되어 있다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -555,6 +560,11 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "image": "assets/images/16_경기은계중_1학기_기말_중3_유사/q13-problem.svg",
+    "imageAlt": "왼쪽 위에서 오른쪽 아래로 내려가는 직선이 세로축과 만나는 점은 원점 위에 있다. 그 후 가로축의 양의 부분을 지난다.",
+    "imageCaption": "세로축의 양의 부분을 지나는 직선이 오른쪽 아래로 뻗어 있다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

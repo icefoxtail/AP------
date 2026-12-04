@@ -182,7 +182,8 @@
         "value": 14.036243468,
         "label": "θ",
         "arcs": 1,
-        "style": "ARC"
+        "style": "ARC",
+        "labelKind": "MATH"
       },
       {
         "id": "a1",
@@ -192,9 +193,10 @@
           "O"
         ],
         "value": 14.036243468,
-        "label": "θ",
+        "label": "x",
         "arcs": 1,
-        "style": "ARC"
+        "style": "ARC",
+        "labelKind": "MATH"
       },
       {
         "id": "a2",
@@ -204,9 +206,10 @@
           "C"
         ],
         "value": 28.072486936,
-        "label": "2θ",
+        "label": "2x",
         "arcs": 1,
-        "style": "ARC"
+        "style": "ARC",
+        "labelKind": "MATH"
       }
     ],
     "arcs": [
@@ -223,12 +226,12 @@
       {
         "id": "l0",
         "ownerSegment": "s0",
-        "text": "6"
+        "text": "AB=6"
       }
     ]
   },
-  "caption": "윗반원 위 P와 AB 위 C를 잇고 ∠PAB=∠APO=θ, ∠OPC=2θ를 표시한다.",
-  "accessibilityDescription": "윗반원 위 P와 AB 위 C를 잇고 ∠PAB=∠APO=θ, ∠OPC=2θ를 표시한다.",
+  "caption": "반원의 호 위에 점 P가 있고 선분 OB 위에 점 C가 있다.",
+  "accessibilityDescription": "지름 AB의 길이는 6이다. 지름의 끝점 A에서 반원 위 점 P를 보는 각이 세타이다. P에서 PA와 PO가 이루는 각을 x로 표시하고, PO와 PC 사이에는 두 배인 2x를 표시했다.",
   "sourceQuote": "[그림: $A=(-3,0),B=(3,0)$, $P=(3\\cos2\\theta,3\\sin2\\theta)$와 $PC$, $OC$는 양의 $x$축.]",
   "sourceConditions": [
     {
@@ -265,5 +268,9 @@
   "newVisualInformation": [
     "tanθ=1/4의 대표 각이며 C=289/170은 각 조건으로 정해지는 교점의 정확한 값이다.",
     "문제에서 구할 극한값과 최종 답은 시각 자료에 쓰지 않는다."
-  ]
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  }
 }

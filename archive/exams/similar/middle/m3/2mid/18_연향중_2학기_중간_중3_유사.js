@@ -366,6 +366,11 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "image": "assets/images/18_연향중_2학기_중간_중3_유사/q09-problem.svg",
+    "imageAlt": "선분 OA와 AB의 길이는 각각 3이고, BC, CD, DE의 길이는 차례로 4, 5, 6이다. 선분 AB와 OA, BC와 OB, CD와 OC, DE와 OD는 각각 직각을 이룬다.",
+    "imageCaption": "점 O를 공통 꼭짓점으로 하는 네 직각삼각형이 이어져 있다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_2학기_중간_중3_유사/q09-problem.plan.json",
     "category": "근호를 포함한 식의 계산",
     "standardCourse": "중3",
     "curriculum": "2015",

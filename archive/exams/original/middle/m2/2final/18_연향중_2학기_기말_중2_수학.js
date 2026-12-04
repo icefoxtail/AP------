@@ -660,8 +660,9 @@ window.examData = {
   },
   {
     "id": 21,
+    "problemImageRef": "assets/images/18_연향중_2학기_기말_중2_수학/q21-problem.svg",
     "score": 5,
-    "question": "【 서술형 1 】 다음 그림과 같이 $\\overline{\\text{AC}}=\\overline{\\text{AE}}$, $\\overline{\\text{AB}} \\perp \\overline{\\text{DE}}$인 직각삼각형 $\\text{ABC}$에서 $\\overline{\\text{AB}}=17\\text{ cm}$, $\\overline{\\text{BC}}=15\\text{ cm}$, $\\overline{\\text{AC}}=8\\text{ cm}$일 때, 물음에 답하여라.<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/asset_q21.png\" /><br>(1) $\\triangle\\text{AED} \\equiv \\triangle\\text{ACD}$임을 설명하여라. [2점]<br>(2) $\\triangle\\text{BDE}$의 둘레의 길이를 구하여라. [3점]",
+    "question": "【 서술형 1 】 다음 그림과 같이 $\\overline{\\text{AC}}=\\overline{\\text{AE}}$, $\\overline{\\text{AB}} \\perp \\overline{\\text{DE}}$인 직각삼각형 $\\text{ABC}$에서 $\\overline{\\text{AB}}=17\\text{ cm}$, $\\overline{\\text{BC}}=15\\text{ cm}$, $\\overline{\\text{AC}}=8\\text{ cm}$일 때, 물음에 답하여라.<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q21-problem.svg\" /><br>(1) $\\triangle\\text{AED} \\equiv \\triangle\\text{ACD}$임을 설명하여라. [2점]<br>(2) $\\triangle\\text{BDE}$의 둘레의 길이를 구하여라. [3점]",
     "choices": [],
     "answer": "(1) RHS 합동 (2) $24\\text{ cm}$",
     "solution": "(1) $\\triangle AED$와 $\\triangle ACD$에서\n$\\angle AED=\\angle ACD=90^\\circ$ (…①)\n$\\overline{AD}$는 공통 (…②)\n$\\overline{AE}=\\overline{AC}$ (…③)\n①, ②, ③에서 직각삼각형의 빗변과 다른 한 변의 길이가 각각 같으므로 $\\triangle AED\\equiv\\triangle ACD$(RHS 합동)이다.\n\n(2) $\\overline{BE}=\\overline{AB}-\\overline{AE}=17-8=9\\text{ cm}$이다.\n(1)에서 $\\triangle AED\\equiv\\triangle ACD$이므로 $\\overline{DE}=\\overline{DC}$이다.\n따라서 $\\triangle BDE$의 둘레의 길이는\n$\\overline{BE}+\\overline{BD}+\\overline{DE}=\\overline{BE}+\\overline{BD}+\\overline{DC}=\\overline{BE}+\\overline{BC}=9+15=24\\text{ cm}$이다.",

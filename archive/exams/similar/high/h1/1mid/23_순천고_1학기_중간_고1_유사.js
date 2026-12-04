@@ -813,6 +813,11 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "image": "assets/images/23_순천고_1학기_중간_고1_유사/q19-problem.svg",
+    "imageAlt": "선분 AC와 BC가 점 C에서 만나고, C에서 지름 AB까지 수선 CD가 이어진다. CD의 길이는 b이며 수선과 지름은 점 D에서 직각을 이룬다.",
+    "imageCaption": "지름 AB가 2a인 원 위에 점 C가 있고, C에서 지름에 내린 수선의 발은 D이다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/23_순천고_1학기_중간_고1_유사/q19-problem.plan.json",
     "category": "근과 계수의 관계",
     "standardCourse": "수학(상)",
     "curriculum": "2015",
