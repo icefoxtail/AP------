@@ -3234,6 +3234,51 @@ def outside_tiers(plan, ctx, solids):
     return tiers
 
 
+def exterior_edge_half_plane(plan, dim, row, ctx):
+    """Independently recover the supporting line in SVG pixels from the projected physical vertices."""
+    solids = ctx.get('solids') or []
+    if (len(solids) != 1 or solids[0]['cat'] != 'POLY' or plan.get('space') is not None
+            or row.get('outside') is not True or row.get('side') not in ('LEFT', 'RIGHT')
+            or type(row.get('line')) is not int or row['line'] not in (1, 2, 3)):
+        return None
+    solid = solids[0]
+    edge = row.get('edge')
+    if not isinstance(edge, (str, list)) or len(edge) != 2:
+        return None
+    try:
+        norm = ctx['norm']
+        vertices_by_key = {key: index for index in range(len(solid['verts'])) for key in vertex_keys(solid, index)}
+        i, j = (vertices_by_key[norm(key)] for key in edge)
+        if tuple(sorted((i, j))) not in poly_edges(solid):
+            return None
+        ox, oy = ctx['px'][solid['id']]
+        scale = ctx['scale']
+        points = [(ox + scale*x, oy - scale*y) for x, y in (project(p) for _, p in solid['verts'])]
+    except (KeyError, TypeError, ValueError):
+        return None
+    A, B = points[i], points[j]
+    dx, dy = B[0] - A[0], B[1] - A[1]
+    length = math.hypot(dx, dy)
+    if length < 1e-9: return None
+    nx, ny = -dy/length, dx/length
+    facing = nx * (-1 if row['side'] == 'LEFT' else 1)
+    if abs(facing) < SIDE_FACING_MIN - 1e-9: return None
+    if facing < 0: nx, ny = -nx, -ny
+    eps = 1e-7 * max(math.dist(A, p) for p in points)
+    if any((x-A[0])*nx + (y-A[1])*ny >= -eps for k,(x,y) in enumerate(points) if k not in (i,j)):
+        return None
+    # The ordinary solid observer independently depth-tests all physical edges. The measured edge itself must be completely visible.
+    lo, hi = sorted((i,j))
+    name = vname(solid, lo) + vname(solid, hi)
+    actual = [e for e in ctx['root'].iter(NS+'line') if e.get('data-solid') == solid['id'] and e.get('data-role') == 'edge' and e.get('data-edge') == name]
+    if not actual or any(_dashed(e) or e.get('data-vis') != 'solid' for e in actual):
+        return None
+    lines = [e for e in ctx['root'].iter(NS+'line') if e.get('data-role') == 'dim-line' and e.get('data-dim') == dim]
+    if len(lines) != 1 or lines[0].get('data-kind') != 'SEGMENT' or _dashed(lines[0]):
+        return None
+    return A, (nx,ny)
+
+
 def check_dim_lines(plan, ctx):
     """The level, level-radius and round height dimension lines run along the model's axis and the level circle."""
     root, frames, scale = ctx.get('root'), ctx.get('px') or {}, ctx.get('scale')
@@ -3243,6 +3288,14 @@ def check_dim_lines(plan, ctx):
     section = plan.get('section') or {}
     dims = plan.get('dims') or []
     tiers = outside_tiers(plan, ctx, solids)
+    for index, row in enumerate(dims):
+        if 'outside' in row:
+            dim = 'dim-%d' % (index+1)
+            half_plane = exterior_edge_half_plane(plan, dim, row, ctx)
+            if half_plane is None:
+                ctx['errors'].append('SOLID_EXTERIOR_EDGE_UNRESOLVED:' + dim)
+            else:
+                ctx.setdefault('exterior_edge_planes', {})[dim] = half_plane
     for el in root.iter(NS + 'line'):
         if el.get('data-role') != 'dim-line':
             continue
@@ -4157,6 +4210,10 @@ def audit_labels(plan, ctx):
                 leader = next((e for e in root.iter(NS + 'line') if e.get('data-role') == 'leader' and e.get('data-label') == lid), None)
                 if (g.get('data-leader') == '1') != (leader is not None): errors.append('SOLID_LEADER_MISMATCH:' + lid)
                 if seg is not None: check_dim_side(plan, dim, seg, box, errors)
+                if dim in ctx.get('exterior_edge_planes', {}):
+                    (ax,ay),(nx,ny) = ctx['exterior_edge_planes'][dim]
+                    if any((x-ax)*nx + (y-ay)*ny <= 0 for x in (box[0],box[0]+box[2]) for y in (box[1],box[1]+box[3])):
+                        errors.append('SOLID_EXTERIOR_EDGE_LABEL_INSIDE:' + dim)
                 if leader is not None and seg is not None:
                     p0, p1 = (_num(leader, 'x1'), _num(leader, 'y1')), (_num(leader, 'x2'), _num(leader, 'y2'))
                     if _seg_dist(p1, seg[0], seg[1]) > 1.5 or _box_seg_dist(box, p0, p0) > 2.5: errors.append('SOLID_LEADER_NOT_ATTACHED:' + lid)

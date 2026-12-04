@@ -169,14 +169,22 @@
         "from": "A",
         "to": "B",
         "label": "1",
-        "side": "BELOW"
+        "side": "BELOW",
+        "style": "CURVE",
+        "offset": "AUTO",
+        "value": 1,
+        "labelPlacement": "CENTER_GAP"
       },
       {
         "id": "dAC",
         "from": "A",
         "to": "C",
         "label": "3",
-        "side": "LEFT"
+        "side": "LEFT",
+        "style": "CURVE",
+        "offset": "AUTO",
+        "value": 3,
+        "labelPlacement": "CENTER_GAP"
       }
     ],
     "angles": [
@@ -202,6 +210,11 @@
           "sDC"
         ]
       }
+    ],
+    "dimensionBoundary": [
+      "A",
+      "B",
+      "C"
     ]
   },
   "coordinateCanvas": {
@@ -210,7 +223,7 @@
   },
   "caption": "각 B가 직각인 ABC에서 AB=1, AC=3, D는 BC의 중점이며 BAD=x.",
   "accessibilityDescription": "각 B가 직각인 ABC에서 AB=1, AC=3, D는 BC의 중점이며 BAD=x.",
-  "sourceQuote": "직각삼각형 $\\triangle \\mathrm{ABC}$에서 $\\angle \\mathrm{ABC}=90^\\circ$, $\\overline{\\mathrm{AB}}=1$, $\\overline{\\mathrm{AC}}=3$이다. $\\overline{\\mathrm{BC}}$의 중점을 $\\mathrm{D}$라고 하고, $\\angle \\math",
+  "sourceQuote": "직각삼각형 $\\triangle \\mathrm{ABC}$에서 $\\angle \\mathrm{ABC}=90^\\circ$, $\\overline{\\mathrm{AB}}=1$, $\\overline{\\mathrm{AC}}=3$이다.",
   "sourceConditions": [
     {
       "id": "original-geometry",
@@ -220,6 +233,14 @@
         "displaySegments",
         "rightAngles",
         "planeMarks"
+      ]
+    },
+    {
+      "id": "distanceOwnership",
+      "condition": "AB의 길이는 1, AC의 길이는 3이다. 각 BAD의 표시는 x이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]"
       ]
     }
   ],

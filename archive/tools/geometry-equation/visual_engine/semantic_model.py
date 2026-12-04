@@ -143,7 +143,9 @@ def validate(spec):
             band=obj['lineBand']
             if obj['kind']!='EQUATION_LABEL' or obj.get('lineOwned') is not True or not isinstance(band,list) or len(band)!=2 or any(isinstance(v,bool) or not isinstance(v,(int,float)) for v in band) or not 0<=band[0]<band[1]<=1:raise ValueError('INVALID_LINE_LABEL_BAND:'+str(obj.get('id')))
         # labelPlacement LEADER puts an angle mark's label outside its angle on a leader from its own arc; nothing else carries it.
-        if 'labelPlacement' in obj and not ((obj['kind'] in {'ANGLE_MARK','CIRCULAR_ARC'} and obj['labelPlacement']=='LEADER') or (obj['kind']=='FILL_REGION' and obj['labelPlacement'] in {'LEADER','AUTO_LEADER'})):raise ValueError('INVALID_ANGLE_LABEL_PLACEMENT')
+        if obj['kind']=='DIMENSION_LINE' and 'labelPlacement' in obj and (obj.get('style')!='CURVE' or obj['labelPlacement'] not in ('OUTSIDE','CENTER_GAP')):
+            raise ValueError('DIMENSION_LABEL_PLACEMENT_INVALID:'+obj['id'])
+        if 'labelPlacement' in obj and obj['kind']!='DIMENSION_LINE' and not ((obj['kind'] in {'ANGLE_MARK','CIRCULAR_ARC'} and obj['labelPlacement']=='LEADER') or (obj['kind']=='FILL_REGION' and obj['labelPlacement'] in {'LEADER','AUTO_LEADER'})):raise ValueError('INVALID_ANGLE_LABEL_PLACEMENT')
         if 'paths' in obj and obj['kind']!='EQUAL_MARK':raise ValueError('UNKNOWN_OR_MISSING_COMPONENT_FIELD')
         if 'markStyle' in obj and (obj['kind']!='EQUAL_MARK' or obj['markStyle']!='CIRCLE' or obj.get('count') not in {1,2} or 'paths' in obj):raise ValueError('EQUAL_MARK_STYLE_INVALID:'+str(obj.get('id')))
         if 'ownership' in obj and (obj['kind']!='EQUATION_LABEL' or obj['ownership']!='NEAREST' or not obj.get('lineOwned')):raise ValueError('SEGMENT_LABEL_OWNERSHIP_INVALID:'+str(obj.get('id')))
