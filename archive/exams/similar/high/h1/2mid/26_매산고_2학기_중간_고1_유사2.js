@@ -651,7 +651,7 @@ window.questionBank = [
     "sourceQid": 17,
     "sourceOrdinal": 17,
     "points": 5,
-    "content": "세 꼭짓점 $A=(-2,6)$, $B=(4,0)$, $C=(7,-3)$에서 출발하여 각 변 $AB,BC,CA$를 같은 비 $1:2$로 내분한 점들로 삼각형을 만든다. 새 삼각형의 무게중심에서 $x$축까지의 거리를 구하시오. [5점]",
+    "content": "세 꼭짓점 $A=(-2,6)$, $B=(4,0)$, $C=(6,-3)$에서 출발하여 각 변 $AB,BC,CA$를 같은 비 $1:2$로 내분한 점들로 삼각형을 만든다. 새 삼각형의 무게중심에서 $x$축까지의 거리를 구하시오. [5점]",
     "choices": [],
     "answer": "$1$",
     "solution": "세 내분점의 $y$좌표는 차례대로 $(2\\cdot6+0)/3=4$, $(0-3)/3=-1$, $(-6+6)/3=0$입니다.\n따라서 무게중심의 $y$좌표는 $(4-1+0)/3=1$이고 $x$축까지의 거리는 1입니다.",
@@ -695,7 +695,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-229",
     "crossConceptKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "conditionKeys": []
+    "conditionKeys": [],
+    "image": "assets/images/26_매산고_2학기_중간_고1_유사2/q18-problem.svg",
+    "problemImage": "assets/images/26_매산고_2학기_중간_고1_유사2/q18-problem.svg",
+    "problemImageAlt": "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다.",
+    "problemImageCaption": "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다.",
+    "problemImageSize": "full"
   },
   {
     "id": 19,

@@ -695,7 +695,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-229",
     "crossConceptKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "conditionKeys": []
+    "conditionKeys": [],
+    "image": "assets/images/26_매산고_2학기_중간_고1_유사3/q18-problem.svg",
+    "problemImage": "assets/images/26_매산고_2학기_중간_고1_유사3/q18-problem.svg",
+    "problemImageAlt": "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다.",
+    "problemImageCaption": "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다.",
+    "problemImageSize": "full"
   },
   {
     "id": 19,

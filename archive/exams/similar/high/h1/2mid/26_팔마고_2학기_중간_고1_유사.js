@@ -411,7 +411,12 @@ window.questionBank = [
     "sourceOrdinal": 11,
     "questionUid": "qid_v1_abdcc87caad78bce584cc4107dd879665bf489beb481f18f0c32de5dac3c2d4d",
     "rpmPrimaryRecordId": "H1-RPM-242",
-    "standardUnitOrder": 5
+    "standardUnitOrder": 5,
+    "image": "assets/images/26_팔마고_2학기_중간_고1_유사/q11-problem.svg",
+    "problemImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q11-problem.svg",
+    "problemImageAlt": "두 원 중 B에만 속하는 부분을 색칠한 벤다이어그램.",
+    "problemImageCaption": "두 원 중 B에만 속하는 부분을 색칠한 벤다이어그램.",
+    "problemImageSize": "full"
   },
   {
     "id": 12,

@@ -411,7 +411,12 @@ window.questionBank = [
     "sourceOrdinal": 11,
     "questionUid": "qid_v1_47a5863c4105250cf777a53eb06b2795d6f30a5c5b6fea34726d5465b1a5e81d",
     "rpmPrimaryRecordId": "H1-RPM-242",
-    "standardUnitOrder": 5
+    "standardUnitOrder": 5,
+    "image": "assets/images/26_팔마고_2학기_중간_고1_유사3/q11-problem.svg",
+    "problemImage": "assets/images/26_팔마고_2학기_중간_고1_유사3/q11-problem.svg",
+    "problemImageAlt": "두 원이 겹치는 영역과 두 원 바깥 영역을 함께 색칠하였다.",
+    "problemImageCaption": "두 원이 겹치는 영역과 두 원 바깥 영역을 함께 색칠하였다.",
+    "problemImageSize": "full"
   },
   {
     "id": 12,

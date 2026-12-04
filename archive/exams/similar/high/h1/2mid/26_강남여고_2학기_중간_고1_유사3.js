@@ -264,7 +264,7 @@ window.questionBank = [
     "sourceOrdinal": 7,
     "questionUid": "qid_v1_ef0c32d958d0168d4a40dbfcee9d6ade975ea8f7b30abd308b6cd524d8b7acab",
     "rpmPrimaryRecordId": "H1-RPM-226",
-    "points": 4.0
+    "points": 4
   },
   {
     "category": "직선의 방정식",
@@ -302,7 +302,7 @@ window.questionBank = [
     "sourceOrdinal": 8,
     "questionUid": "qid_v1_a827a888539ef5bdfe40befcfc8522b8cb8cd6cb4cac1c9c018c33ba6c53d431",
     "rpmPrimaryRecordId": "H1-RPM-213",
-    "points": 4.0
+    "points": 4
   },
   {
     "category": "직선의 방정식",
@@ -340,7 +340,7 @@ window.questionBank = [
     "sourceOrdinal": 9,
     "questionUid": "qid_v1_743124f3cd770e29d8da2fbc88bb92fd040673b653eb6adde969ac4013f89749",
     "rpmPrimaryRecordId": "H1-RPM-215",
-    "points": 4.0
+    "points": 4
   },
   {
     "category": "원의 방정식",
@@ -378,7 +378,7 @@ window.questionBank = [
     "sourceOrdinal": 10,
     "questionUid": "qid_v1_a9b4cbc0879cf6bb1ea976daf592a12913878b0a1f849b6ae34b8c394ceb1306",
     "rpmPrimaryRecordId": "H1-RPM-221",
-    "points": 4.0
+    "points": 4
   },
   {
     "category": "평면좌표",
@@ -416,7 +416,12 @@ window.questionBank = [
     "sourceOrdinal": 11,
     "questionUid": "qid_v1_4e4f5420c4c36313520003508fbe82f94e544a7d686a132e5a533ed35bb427aa",
     "rpmPrimaryRecordId": "H1-RPM-206",
-    "points": 4.0
+    "points": 4,
+    "image": "assets/images/26_강남여고_2학기_중간_고1_유사3/q11-problem.svg",
+    "problemImage": "assets/images/26_강남여고_2학기_중간_고1_유사3/q11-problem.svg",
+    "problemImageAlt": "각 B의 이등분선이 맞은편 변 AC와 만나는 점이 D이다.",
+    "problemImageCaption": "각 B의 이등분선이 맞은편 변 AC와 만나는 점이 D이다.",
+    "problemImageSize": "full"
   },
   {
     "category": "직선의 방정식",
@@ -454,7 +459,7 @@ window.questionBank = [
     "sourceOrdinal": 12,
     "questionUid": "qid_v1_0da8def97fc01d78210396b0f439d45d280448770f9bc4cb896cd4c5834eeb65",
     "rpmPrimaryRecordId": "H1-RPM-216",
-    "points": 4.0
+    "points": 4
   },
   {
     "category": "도형의 이동",
@@ -492,7 +497,7 @@ window.questionBank = [
     "sourceOrdinal": 13,
     "questionUid": "qid_v1_09ac20a8c011ab288d7eb7fb4cf2d40c18d3c8c22b619cb73161675e22e24bf0",
     "rpmPrimaryRecordId": "H1-RPM-229",
-    "points": 4.0
+    "points": 4
   },
   {
     "category": "평면좌표",
@@ -530,7 +535,7 @@ window.questionBank = [
     "sourceOrdinal": 14,
     "questionUid": "qid_v1_3ba14490cec365d7475a2ce97797feb986c641f50c0cf14c1369825179dc1dde",
     "rpmPrimaryRecordId": "H1-RPM-206",
-    "points": 4.0
+    "points": 4
   },
   {
     "category": "원의 방정식",
@@ -568,7 +573,7 @@ window.questionBank = [
     "sourceOrdinal": 15,
     "questionUid": "qid_v1_103855a1b66b2ded42a6753b7947909913d7e84e794be910c3b02585d8877742",
     "rpmPrimaryRecordId": "H1-RPM-223",
-    "points": 4.0
+    "points": 4
   },
   {
     "category": "집합",
@@ -606,7 +611,7 @@ window.questionBank = [
     "sourceOrdinal": 16,
     "questionUid": "qid_v1_2237a3c64037ead62cae63c9a2540aa754a928d3b6386d12b89513e3bb0ab274",
     "rpmPrimaryRecordId": "H1-RPM-242",
-    "points": 4.0
+    "points": 4
   },
   {
     "category": "원의 방정식",
@@ -790,7 +795,7 @@ window.questionBank = [
     "sourceOrdinal": 21,
     "questionUid": "qid_v1_0c4c8a48d8192bac08501ed22b8df2ec1a509359bc87e9cbd7e5fa952cbb0a05",
     "rpmPrimaryRecordId": "H1-RPM-238",
-    "points": 4.0
+    "points": 4
   },
   {
     "category": "도형의 이동",
@@ -822,7 +827,7 @@ window.questionBank = [
     "sourceOrdinal": 22,
     "questionUid": "qid_v1_68ce0eed8c814c44c7b20c043723612ca17797c8abeb00f2f2eb43d50f88994a",
     "rpmPrimaryRecordId": "H1-RPM-229",
-    "points": 5.0
+    "points": 5
   },
   {
     "category": "원의 방정식",
@@ -854,7 +859,7 @@ window.questionBank = [
     "sourceOrdinal": 23,
     "questionUid": "qid_v1_b02696987649660cc2bec6b8fb0b72a5ca6241bc0b2a0ea7d01e62ff9f3ff811",
     "rpmPrimaryRecordId": "H1-RPM-217",
-    "points": 5.0
+    "points": 5
   },
   {
     "category": "함수",
@@ -886,6 +891,6 @@ window.questionBank = [
     "sourceOrdinal": 24,
     "questionUid": "qid_v1_85532734b5467429e8f2d4647dcd49616e1a8a8faedc16a01fd0720bea5fd21e",
     "rpmPrimaryRecordId": "H1-RPM-171",
-    "points": 6.0
+    "points": 6
   }
 ];

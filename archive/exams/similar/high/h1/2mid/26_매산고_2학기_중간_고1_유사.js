@@ -474,7 +474,12 @@ window.questionBank = [
       "CC_DISTANCE_TWO_POINTS"
     ],
     "integrationPattern": "REINTERPRETATION",
-    "conditionKeys": []
+    "conditionKeys": [],
+    "image": "assets/images/26_매산고_2학기_중간_고1_유사/q12-problem.svg",
+    "problemImage": "assets/images/26_매산고_2학기_중간_고1_유사/q12-problem.svg",
+    "problemImageAlt": "움직이는 두 점을 제한하는 직선과 원, 출발점의 배치를 나타낸다.",
+    "problemImageCaption": "움직이는 두 점을 제한하는 직선과 원, 출발점의 배치를 나타낸다.",
+    "problemImageSize": "full"
   },
   {
     "id": 13,
@@ -695,7 +700,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-229",
     "crossConceptKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "conditionKeys": []
+    "conditionKeys": [],
+    "image": "assets/images/26_매산고_2학기_중간_고1_유사/q18-problem.svg",
+    "problemImage": "assets/images/26_매산고_2학기_중간_고1_유사/q18-problem.svg",
+    "problemImageAlt": "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다.",
+    "problemImageCaption": "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다.",
+    "problemImageSize": "full"
   },
   {
     "id": 19,

@@ -633,7 +633,7 @@ window.questionBank = [
     "sourceOrdinal": 16,
     "questionUid": "qid_v1_42da4b98a82cd7f8a1c51d295b53444c5ca0ced0174bded282c06a6c193d88c8",
     "rpmPrimaryRecordId": "H1-RPM-234",
-    "points": 5.0
+    "points": 5
   },
   {
     "category": "평면좌표",
@@ -673,7 +673,12 @@ window.questionBank = [
     "sourceOrdinal": 17,
     "questionUid": "qid_v1_0387bf15a4c654c684ea7a5bc1178308d796e36c41862f6c54ed42d12a8cd7bc",
     "rpmPrimaryRecordId": "H1-RPM-204",
-    "points": 5.0
+    "points": 5,
+    "image": "assets/images/26_금당고_2학기_중간_고1_유사/q17-problem.svg",
+    "problemImage": "assets/images/26_금당고_2학기_중간_고1_유사/q17-problem.svg",
+    "problemImageAlt": "점 P와 Q가 놓이는 두 평행한 변 AB와 DC의 위치를 확인한다.",
+    "problemImageCaption": "점 P와 Q가 놓이는 두 평행한 변 AB와 DC의 위치를 확인한다.",
+    "problemImageSize": "full"
   },
   {
     "category": "도형의 이동",
@@ -710,7 +715,7 @@ window.questionBank = [
     "sourceOrdinal": 18,
     "questionUid": "qid_v1_ab7c07bb826afe3fd1fd65f54c02144bc1b90e3693a00f761215e05b8b8cbe17",
     "rpmPrimaryRecordId": "H1-RPM-229",
-    "points": 5.0
+    "points": 5
   },
   {
     "category": "집합의 원소의 합",
@@ -742,7 +747,7 @@ window.questionBank = [
     "sourceOrdinal": 19,
     "questionUid": "qid_v1_f3dd2792206758adef956f6fb96d61fa7fd8eb5ef13b11d294c3ccd851aef923",
     "rpmPrimaryRecordId": "H1-RPM-234",
-    "points": 7.0
+    "points": 7
   },
   {
     "category": "원과 직선의 위치 관계",
@@ -777,6 +782,6 @@ window.questionBank = [
     "sourceOrdinal": 20,
     "questionUid": "qid_v1_df10be2ca2befbff1a33acae3d5235136b8fa6631f3cd2ffc51682fcf99f6355",
     "rpmPrimaryRecordId": "H1-RPM-219",
-    "points": 8.0
+    "points": 8
   }
 ];
