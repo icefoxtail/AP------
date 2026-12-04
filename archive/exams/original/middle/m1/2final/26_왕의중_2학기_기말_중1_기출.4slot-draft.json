@@ -1,0 +1,1733 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "original/middle/m1/2final/26_왕의중_2학기_기말_중1_기출.js",
+  "sourceGitBlobSha": "71c3407c18b5ada6bb89f887fec121973fa6be27",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "identityStatus": "PENDING_OFFICIAL_UID_BINDING",
+  "approval": "DRAFT_SINGLE_MODEL",
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "합동",
+            "termId": 193,
+            "src": "stem",
+            "quote": "\\equiv"
+          },
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "\\triangle"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "stem",
+            "quote": "옳지 않은"
+          }
+        ],
+        "method": [
+          {
+            "term": "대응",
+            "termId": 106,
+            "src": "solution",
+            "quote": "대응하는 꼭짓점",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "solution",
+            "quote": "\\angle C=180",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 각 개념을 적용한다."
+          },
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "solution",
+            "quote": "\\overline{DE}",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 길이 개념을 적용한다."
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "\\triangle"
+          },
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "\\angle\\text{BAC}"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합동조건",
+            "termId": 723,
+            "src": "stem",
+            "quote": "항상 합동"
+          }
+        ],
+        "method": [
+          {
+            "term": "합동조건",
+            "termId": 723,
+            "src": "solution",
+            "quote": "ASA 합동",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 합동조건 개념을 적용한다."
+          },
+          {
+            "term": "끼인각",
+            "termId": 609,
+            "src": "solution",
+            "quote": "끼인각",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합동",
+            "termId": 193,
+            "src": "solution",
+            "quote": "SAS 합동",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "합동",
+            "termId": 193,
+            "src": "stem",
+            "quote": "항상 합동"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정삼각형",
+            "termId": 160,
+            "src": "stem",
+            "quote": "정삼각형"
+          },
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "\\triangle"
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "\\angle x"
+          }
+        ],
+        "method": [
+          {
+            "term": "합동조건",
+            "termId": 723,
+            "src": "solution",
+            "quote": "SAS 합동",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 합동조건 개념을 적용한다."
+          },
+          {
+            "term": "대응각",
+            "termId": 611,
+            "src": "solution",
+            "quote": "\\angle DCA=\\angle BEA",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 대응각 개념을 적용한다."
+          },
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "solution",
+            "quote": "180^\\circ-130^\\circ-32^\\circ",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 각 개념을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정삼각형",
+            "termId": 160,
+            "src": "stem",
+            "quote": "정삼각형"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "termId": 152,
+            "src": "stem",
+            "quote": "원"
+          },
+          {
+            "term": "중심각",
+            "termId": 724,
+            "src": "stem",
+            "quote": "\\angle\\text{AOB}"
+          },
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "stem",
+            "quote": "호"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "stem",
+            "quote": "옳은 것"
+          }
+        ],
+        "method": [
+          {
+            "term": "정비례",
+            "termId": 290,
+            "src": "solution",
+            "quote": "정비례",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "활꼴",
+            "termId": 710,
+            "src": "solution",
+            "quote": "활꼴",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "현",
+            "termId": 154,
+            "src": "solution",
+            "quote": "현과 호",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "stem",
+            "quote": "반지름"
+          },
+          {
+            "term": "부채꼴",
+            "termId": 156,
+            "src": "stem",
+            "quote": "부채꼴"
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "넓이가"
+          }
+        ],
+        "goal": [
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "stem",
+            "quote": "호의 길이"
+          },
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "호의 길이"
+          }
+        ],
+        "method": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "부채꼴의 넓이는",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "5l=40\\pi",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 일차방정식 개념을 적용한다."
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "termId": 166,
+            "src": "stem",
+            "quote": "정사각형"
+          },
+          {
+            "term": "반원",
+            "termId": 620,
+            "src": "stem",
+            "quote": "반원"
+          },
+          {
+            "term": "부채꼴",
+            "termId": 156,
+            "src": "stem",
+            "quote": "부채꼴"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "색칠한 부분의 넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "사분원",
+            "termId": 621,
+            "src": "solution",
+            "quote": "사분원",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "두 넓이의 합이 같으므로",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중점",
+            "termId": 188,
+            "src": "solution",
+            "quote": "중점",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "넓이를 뺀 것",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 차 개념을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "stem",
+            "quote": "반지름의 길이"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "정다면체",
+            "termId": 413,
+            "src": "stem",
+            "quote": "정다면체"
+          },
+          {
+            "term": "꼭짓점",
+            "termId": 311,
+            "src": "stem",
+            "quote": "꼭짓점"
+          }
+        ],
+        "goal": [
+          {
+            "term": "면",
+            "termId": 330,
+            "src": "stem",
+            "quote": "면의 개수"
+          },
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "stem",
+            "quote": "있는 대로 고른"
+          }
+        ],
+        "method": [
+          {
+            "term": "정사면체",
+            "termId": 600,
+            "src": "solution",
+            "quote": "정사면체: ",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정육면체",
+            "termId": 601,
+            "src": "solution",
+            "quote": "정육면체: ",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정팔면체",
+            "termId": 602,
+            "src": "solution",
+            "quote": "정팔면체: ",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "면",
+            "termId": 330,
+            "src": "stem",
+            "quote": "면의 개수가 $3$개"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "회전체",
+            "termId": 172,
+            "src": "stem",
+            "quote": "회전체"
+          },
+          {
+            "term": "평면",
+            "termId": 146,
+            "src": "stem",
+            "quote": "평면"
+          }
+        ],
+        "goal": [
+          {
+            "term": "단면",
+            "termId": 334,
+            "src": "stem",
+            "quote": "단면"
+          },
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "stem",
+            "quote": "옳지 않은"
+          }
+        ],
+        "method": [
+          {
+            "term": "원뿔",
+            "termId": 712,
+            "src": "solution",
+            "quote": "원뿔을 회전축에 수직",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "solution",
+            "quote": "반지름이 달라진다",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합동",
+            "termId": 193,
+            "src": "solution",
+            "quote": "합동인 것은 아니다",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "각기둥",
+            "termId": 410,
+            "src": "stem",
+            "quote": "삼각기둥"
+          }
+        ],
+        "goal": [
+          {
+            "term": "겉넓이",
+            "termId": 220,
+            "src": "stem",
+            "quote": "겉넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "직각삼각형",
+            "termId": 161,
+            "src": "solution",
+            "quote": "직각삼각형",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "한 밑면의 넓이",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "둘레",
+            "termId": 214,
+            "src": "solution",
+            "quote": "밑면의 둘레",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "옆넓이",
+            "termId": 652,
+            "src": "solution",
+            "quote": "옆넓이",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "부채꼴",
+            "termId": 156,
+            "src": "stem",
+            "quote": "부채꼴"
+          },
+          {
+            "term": "중심각",
+            "termId": 724,
+            "src": "stem",
+            "quote": "중심각"
+          }
+        ],
+        "goal": [
+          {
+            "term": "겉넓이",
+            "termId": 220,
+            "src": "stem",
+            "quote": "겉넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "한 밑면의 넓이",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "solution",
+            "quote": "호의 길이",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "둘레",
+            "termId": 214,
+            "src": "solution",
+            "quote": "밑면의 둘레",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "옆넓이",
+            "termId": 652,
+            "src": "solution",
+            "quote": "옆넓이",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "부피",
+            "termId": 219,
+            "src": "stem",
+            "quote": "우유갑 전체의 부피"
+          },
+          {
+            "term": "높이",
+            "termId": 218,
+            "src": "stem",
+            "quote": "높이만큼"
+          }
+        ],
+        "goal": [
+          {
+            "term": "부피",
+            "termId": 219,
+            "src": "stem",
+            "quote": "전체의 부피"
+          }
+        ],
+        "method": [
+          {
+            "term": "각기둥",
+            "termId": 410,
+            "src": "solution",
+            "quote": "사각기둥",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "부피",
+            "termId": 219,
+            "src": "solution",
+            "quote": "부피는 변하지 않는다",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "부피의 합",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "높이",
+            "termId": 218,
+            "src": "stem",
+            "quote": "높이가"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "합동",
+            "termId": 193,
+            "src": "stem",
+            "quote": "옆면이 모두 합동"
+          },
+          {
+            "term": "각뿔",
+            "termId": 713,
+            "src": "stem",
+            "quote": "사각뿔"
+          }
+        ],
+        "goal": [
+          {
+            "term": "겉넓이",
+            "termId": 220,
+            "src": "stem",
+            "quote": "겉넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "정사각형",
+            "termId": 166,
+            "src": "solution",
+            "quote": "정사각형",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "solution",
+            "quote": "삼각형",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "옆넓이",
+            "termId": 652,
+            "src": "solution",
+            "quote": "옆넓이",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "합동",
+            "termId": 193,
+            "src": "stem",
+            "quote": "옆면이 모두 합동"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "전개도",
+            "termId": 173,
+            "src": "stem",
+            "quote": "전개도"
+          },
+          {
+            "term": "원뿔",
+            "termId": 712,
+            "src": "stem",
+            "quote": "원뿔"
+          },
+          {
+            "term": "높이",
+            "termId": 218,
+            "src": "stem",
+            "quote": "높이"
+          }
+        ],
+        "goal": [
+          {
+            "term": "부피",
+            "termId": 219,
+            "src": "stem",
+            "quote": "부피"
+          }
+        ],
+        "method": [
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "solution",
+            "quote": "호의 길이",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "둘레",
+            "termId": 214,
+            "src": "solution",
+            "quote": "밑면의 둘레",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "solution",
+            "quote": "밑면의 반지름",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "부피",
+            "termId": 219,
+            "src": "solution",
+            "quote": "부피는",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평면도형",
+            "termId": 632,
+            "src": "stem",
+            "quote": "평면도형"
+          },
+          {
+            "term": "회전체",
+            "termId": 172,
+            "src": "stem",
+            "quote": "회전체"
+          }
+        ],
+        "goal": [
+          {
+            "term": "부피",
+            "termId": 219,
+            "src": "stem",
+            "quote": "부피"
+          }
+        ],
+        "method": [
+          {
+            "term": "원뿔",
+            "termId": 712,
+            "src": "solution",
+            "quote": "큰 원뿔",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "원기둥",
+            "termId": 711,
+            "src": "solution",
+            "quote": "원기둥",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "부피를 빼자",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 차 개념을 적용한다."
+          },
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "solution",
+            "quote": "반지름",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "회전체",
+            "termId": 172,
+            "src": "stem",
+            "quote": "회전축"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "stem",
+            "quote": "반지름"
+          },
+          {
+            "term": "구",
+            "termId": 415,
+            "src": "stem",
+            "quote": "반구"
+          }
+        ],
+        "goal": [
+          {
+            "term": "겉넓이",
+            "termId": 220,
+            "src": "stem",
+            "quote": "겉넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "구",
+            "termId": 415,
+            "src": "solution",
+            "quote": "구의 겉넓이",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "원",
+            "termId": 152,
+            "src": "solution",
+            "quote": "밑면인 원",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "넓이의 합",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "구",
+            "termId": 415,
+            "src": "stem",
+            "quote": "두 개의 반구"
+          }
+        ],
+        "goal": [
+          {
+            "term": "부피",
+            "termId": 219,
+            "src": "stem",
+            "quote": "부피"
+          }
+        ],
+        "method": [
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "solution",
+            "quote": "큰 반구의 반지름",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "구",
+            "termId": 415,
+            "src": "solution",
+            "quote": "구의 부피",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "부피를 더한다",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 합 개념을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "대응",
+            "termId": 106,
+            "src": "stem",
+            "quote": "중심이 같도록"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "자료"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최빈값",
+            "termId": 264,
+            "src": "stem",
+            "quote": "최빈값"
+          }
+        ],
+        "method": [
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "solution",
+            "quote": "학생 수의 합",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 도수 개념을 적용한다."
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "30-21=9",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 차 개념을 적용한다."
+          },
+          {
+            "term": "최빈값",
+            "termId": 264,
+            "src": "solution",
+            "quote": "가장 많이 나타나는 값",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 최빈값 개념을 적용한다."
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "평균"
+          },
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "자료"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "termId": 131,
+            "src": "stem",
+            "quote": "영어 점수"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "solution",
+            "quote": "평균은",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "점수의 합",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "420-339=81",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 차 개념을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "stem",
+            "quote": "$4$점 올랐다"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "줄기와잎",
+            "termId": 268,
+            "src": "stem",
+            "quote": "줄기와 잎"
+          },
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "횟수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "stem",
+            "quote": "옳지 않은"
+          }
+        ],
+        "method": [
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "solution",
+            "quote": "평균이다",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 중앙값 개념을 적용한다."
+          },
+          {
+            "term": "최빈값",
+            "termId": 264,
+            "src": "solution",
+            "quote": "최빈값",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "solution",
+            "quote": "학생은 $3+6+2=11$",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 도수 개념을 적용한다."
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "최댓값과 최솟값의 차",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "도수분포표",
+            "termId": 266,
+            "src": "stem",
+            "quote": "도수분포표"
+          },
+          {
+            "term": "줄기와잎",
+            "termId": 268,
+            "src": "stem",
+            "quote": "줄기와 잎"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "stem",
+            "quote": "옳지 않은"
+          }
+        ],
+        "method": [
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "solution",
+            "quote": "도수가 가장 큰",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "계급",
+            "termId": 418,
+            "src": "solution",
+            "quote": "계급의 크기",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "계급값",
+            "termId": 671,
+            "src": "solution",
+            "quote": "계급값",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "a+b+c=6+20+18=44",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 합 개념을 적용한다."
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "\\parallel"
+          },
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "\\triangle"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합동",
+            "termId": 193,
+            "src": "stem",
+            "quote": "합동인 삼각형"
+          },
+          {
+            "term": "둘레",
+            "termId": 214,
+            "src": "stem",
+            "quote": "둘레의 길이"
+          }
+        ],
+        "method": [
+          {
+            "term": "엇각",
+            "termId": 716,
+            "src": "solution",
+            "quote": "엇각",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합동조건",
+            "termId": 723,
+            "src": "solution",
+            "quote": "ASA 합동",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 합동조건 개념을 적용한다."
+          },
+          {
+            "term": "대응변",
+            "termId": 612,
+            "src": "solution",
+            "quote": "대응변",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "6+10+6+10=32",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 합 개념을 적용한다."
+          }
+        ],
+        "condition": []
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "stem",
+            "quote": "반지름"
+          },
+          {
+            "term": "중심각",
+            "termId": 724,
+            "src": "stem",
+            "quote": "중심각"
+          },
+          {
+            "term": "부채꼴",
+            "termId": 156,
+            "src": "stem",
+            "quote": "부채꼴"
+          }
+        ],
+        "goal": [
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "stem",
+            "quote": "호의 길이"
+          },
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "호의 길이"
+          }
+        ],
+        "method": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "넓이는",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "4l=24\\pi",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 일차방정식 개념을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "넓이가 같을 때"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 23,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "사다리꼴",
+            "termId": 167,
+            "src": "stem",
+            "quote": "사다리꼴"
+          },
+          {
+            "term": "각기둥",
+            "termId": 410,
+            "src": "stem",
+            "quote": "사각기둥"
+          },
+          {
+            "term": "원기둥",
+            "termId": 711,
+            "src": "stem",
+            "quote": "원기둥"
+          }
+        ],
+        "goal": [
+          {
+            "term": "겉넓이",
+            "termId": 220,
+            "src": "stem",
+            "quote": "겉넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "밑면의 넓이",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "옆넓이",
+            "termId": 652,
+            "src": "solution",
+            "quote": "옆넓이",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "없어지는 넓이",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 차 개념을 적용한다."
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "새로 생기는 넓이",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 합 개념을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "stem",
+            "quote": "반지름의 길이"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    },
+    {
+      "sourceOrdinal": 24,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "자료"
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "평균"
+          },
+          {
+            "term": "최빈값",
+            "termId": 264,
+            "src": "stem",
+            "quote": "최빈값"
+          }
+        ],
+        "goal": [
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "stem",
+            "quote": "중앙값"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "a+b=16",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 합 개념을 적용한다."
+          },
+          {
+            "term": "최빈값",
+            "termId": 264,
+            "src": "solution",
+            "quote": "최빈값이 $7$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "순서",
+            "termId": 29,
+            "src": "solution",
+            "quote": "작은 값부터 나열",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 순서 개념을 적용한다."
+          },
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "solution",
+            "quote": "네 번째 값",
+            "evidenceType": "IMPLIED",
+            "justification": "인용된 풀이 단계에서 중앙값 개념을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수"
+          },
+          {
+            "term": "순서",
+            "termId": 29,
+            "src": "stem",
+            "quote": "a < b"
+          }
+        ]
+      },
+      "judgedBy": {
+        "agent": "GPT-6.2",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {}
+    }
+  ],
+  "notes": "공식 UID/QBODY/QFULL 및 등록기 dry-run, 공식 validator CLI NOT_RUN. PT/TPL ACTIVE 및 2022 단원 바인딩 직접 확인. Q1 RPM 세부 행에는 합동 순서 대응 자체에 정확한 항목이 없어 신규 RPM 분류 필요; 임의 SAS 분류하지 않음. RPM 투영과 직접 판정 차이는 별도 메타 검토 항목.",
+  "judgedBy": {
+    "agent": "GPT-6.2",
+    "at": "2026-12-04"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "validated": true,
+    "independentReview": "NOT_RUN"
+  }
+}
