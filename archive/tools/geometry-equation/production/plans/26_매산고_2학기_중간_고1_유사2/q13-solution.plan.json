@@ -1,0 +1,29 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "shade": "(A-B)∪(B-A)"
+  },
+  "figureRole": "solution",
+  "caption": "집합식이 가리키는 영역을 색칠하여 한쪽에만 속하는 경우와 두 집합에서 소속 여부가 같은 경우를 구별한다.",
+  "accessibilityDescription": "집합식이 가리키는 영역을 색칠하여 한쪽에만 속하는 경우와 두 집합에서 소속 여부가 같은 경우를 구별한다.",
+  "sourceQuote": "전체집합 $U$의 두 부분집합 $A,B$에 대해 $D=(A-B)\\cup(B-A)$이",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "전체집합 $U$의 두 부분집합 $A,B$에 대해 $D=(A-B)\\cup(B-A)$이다. $D=A^c$이면 반드시 성립하는 등식은?",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "집합식이 가리키는 영역을 색칠하여 한쪽에만 속하는 경우와 두 집합에서 소속 여부가 같은 경우를 구별한다."
+  ]
+}

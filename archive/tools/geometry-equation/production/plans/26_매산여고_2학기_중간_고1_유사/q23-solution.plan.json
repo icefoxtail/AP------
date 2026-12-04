@@ -1,0 +1,165 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "dx": {
+            "kind": "rational",
+            "numerator": "3",
+            "denominator": "2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "C",
+          "M"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "M",
+    "C",
+    "D"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "s6",
+      "refs": [
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "figureRole": "solution",
+  "caption": "매개변수가 3일 때 빗변을 공유하는 두 직각이등변삼각형의 꼭짓점이 중점에 대해 대칭으로 놓인다.",
+  "accessibilityDescription": "매개변수가 3일 때 빗변을 공유하는 두 직각이등변삼각형의 꼭짓점이 중점에 대해 대칭으로 놓인다.",
+  "sourceQuote": "$A=(0,t)$, $B=(6,0)$이고 $0\\le t\\le3$이다. $AC=BC$",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$A=(0,t)$, $B=(6,0)$이고 $0\\le t\\le3$이다. $AC=BC$, $\\angle ACB=90^\\circ$인 점 $C$에 대해 $OC$의 최댓값과 최솟값을 구하는 과정을 서술하시오. ($O$는 원점이다.)",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "매개변수가 3일 때 빗변을 공유하는 두 직각이등변삼각형의 꼭짓점이 중점에 대해 대칭으로 놓인다."
+  ],
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  }
+}

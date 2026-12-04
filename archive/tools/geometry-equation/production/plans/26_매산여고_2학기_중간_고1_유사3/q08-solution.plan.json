@@ -1,0 +1,160 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "axis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ar",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "A",
+          "axis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "route",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "Ar",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "route",
+          "axis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "Ar",
+    "P"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "Ar",
+        "P"
+      ]
+    }
+  ],
+  "displayLines": [
+    "axis"
+  ],
+  "displayCircles": [],
+  "pointNames": {
+    "Ar": "A'"
+  },
+  "figureRole": "solution",
+  "caption": "한 점을 직선에 대칭이동하면 꺾인 거리의 합을 한 직선 경로로 비교할 수 있다.",
+  "accessibilityDescription": "한 점을 직선에 대칭이동하면 꺾인 거리의 합을 한 직선 경로로 비교할 수 있다.",
+  "sourceQuote": "두 점 $A=(0,2)$, $B=(6,2)$와 직선 $y=-2$ 위의 점 $P$로 ",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "두 점 $A=(0,2)$, $B=(6,2)$와 직선 $y=-2$ 위의 점 $P$로 이루어진 삼각형의 둘레의 최솟값은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "한 점을 직선에 대칭이동하면 꺾인 거리의 합을 한 직선 경로로 비교할 수 있다."
+  ],
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  }
+}
