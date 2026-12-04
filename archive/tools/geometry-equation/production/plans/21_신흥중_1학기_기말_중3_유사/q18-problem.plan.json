@@ -1,0 +1,115 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -1,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "0",
+          "1/3"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "6"
+      ],
+      "y": [
+        "4",
+        "7"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "axis": "x",
+          "value": "0",
+          "coordinates": false
+        },
+        {
+          "id": "P",
+          "coordinates": false,
+          "x": "0",
+          "y": "4"
+        },
+        {
+          "id": "U",
+          "axis": "x",
+          "value": "3",
+          "unnamed": true,
+          "coordinates": false
+        },
+        {
+          "id": "V",
+          "unnamed": true,
+          "coordinates": false,
+          "x": "3",
+          "y": "7"
+        },
+        {
+          "id": "W",
+          "axis": "x",
+          "value": "6",
+          "unnamed": true,
+          "coordinates": false
+        },
+        {
+          "id": "Z",
+          "unnamed": true,
+          "coordinates": false,
+          "x": "6",
+          "y": "16"
+        }
+      ],
+      "segments": [
+        {
+          "id": "first",
+          "from": "O",
+          "to": "P"
+        },
+        {
+          "id": "second",
+          "from": "U",
+          "to": "V"
+        },
+        {
+          "id": "third",
+          "from": "W",
+          "to": "Z"
+        }
+      ]
+    }
+  },
+  "caption": "포물선 모양 레일과 세 기둥",
+  "accessibilityDescription": "레일의 꼭짓점 P가 O의 위에 있다. O에서의 기둥은 4미터이고 오른쪽으로 3미터 떨어진 기둥은 7미터이다. 오른쪽으로 6미터 떨어진 세 번째 기둥의 높이를 구한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "레일의 꼭짓점 P가 O의 위에 있다. O에서의 기둥은 4미터이고 오른쪽으로 3미터 떨어진 기둥은 7미터이다. 오른쪽으로 6미터 떨어진 세 번째 기둥의 높이를 구한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

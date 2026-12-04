@@ -1,0 +1,343 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "problem",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "M",
+          "K"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "N",
+          "M"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "W",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "V",
+          "N"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "C",
+    "B",
+    "K",
+    "M",
+    "N",
+    "V",
+    "W"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "gAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "gCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "gKM",
+      "refs": [
+        "K",
+        "M"
+      ]
+    },
+    {
+      "id": "gMN",
+      "refs": [
+        "M",
+        "N"
+      ]
+    },
+    {
+      "id": "gNV",
+      "refs": [
+        "N",
+        "V"
+      ]
+    },
+    {
+      "id": "gVW",
+      "refs": [
+        "V",
+        "W"
+      ]
+    },
+    {
+      "id": "gWK",
+      "refs": [
+        "W",
+        "K"
+      ]
+    },
+    {
+      "id": "gKN",
+      "refs": [
+        "K",
+        "N"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "gMV",
+      "refs": [
+        "M",
+        "V"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "gNW",
+      "refs": [
+        "N",
+        "W"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "gVK",
+      "refs": [
+        "V",
+        "K"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "gWM",
+      "refs": [
+        "W",
+        "M"
+      ],
+      "dashed": true
+    }
+  ],
+  "hiddenPointNames": [
+    "K",
+    "M",
+    "N",
+    "V",
+    "W"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 380
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dAC",
+        "from": "A",
+        "to": "C",
+        "label": "2",
+        "side": "BELOW"
+      },
+      {
+        "id": "dCB",
+        "from": "C",
+        "to": "B",
+        "label": "x",
+        "side": "BELOW"
+      },
+      {
+        "id": "dKM",
+        "from": "K",
+        "to": "M",
+        "label": "2",
+        "side": "BELOW",
+        "unit": "cm"
+      }
+    ]
+  },
+  "caption": "선분의 분할과 정오각형의 별",
+  "accessibilityDescription": "첫 그림에서 A, C, B가 차례로 한 선분에 놓이고 AC의 길이는 2, CB의 길이는 x이다. 두 번째 그림은 한 변이 2센티미터인 정오각형과 그 다섯 대각선이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "첫 그림에서 A, C, B가 차례로 한 선분에 놓이고 AC의 길이는 2, CB의 길이는 x이다. 두 번째 그림은 한 변이 2센티미터인 정오각형과 그 다섯 대각선이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}
