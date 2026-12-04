@@ -159,7 +159,11 @@ window.questionBank = [
       "$39$",
       "$42$"
     ],
-    "solution": "[키포인트] 각 삼각형에 변이 3개이므로 면을 따로 세면 변은 20×3=60개이다.\n접은 입체에서는 모서리 하나를 언제나 두 면이 공유한다.\n따라서 서로 다른 모서리는 60/2=30개이다.\n따라서 정답은 ①이다."
+    "solution": "[키포인트] 각 삼각형에 변이 3개이므로 면을 따로 세면 변은 20×3=60개이다.\n접은 입체에서는 모서리 하나를 언제나 두 면이 공유한다.\n따라서 서로 다른 모서리는 60/2=30개이다.\n따라서 정답은 ①이다.",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사3/q4-solution.svg",
+    "solutionImageAlt": "정이십면체의 모서리",
+    "solutionImageCaption": "정이십면체의 모서리",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -399,7 +403,11 @@ window.questionBank = [
       "$2.00$",
       "$2.25$"
     ],
-    "solution": "[키포인트] 따로 놓인 반구 한 개는 굽은 면 2πr²와 밑면 πr²를 모두 가진다.\n두 반구의 겉넓이 합은 6πr²이고 붙인 구의 겉넓이는 4πr²이다.\n6πr²/(4πr²)=1.5이므로 1.5배이다.\n따라서 정답은 ②이다."
+    "solution": "[키포인트] 따로 놓인 반구 한 개는 굽은 면 2πr²와 밑면 πr²를 모두 가진다.\n두 반구의 겉넓이 합은 6πr²이고 붙인 구의 겉넓이는 4πr²이다.\n6πr²/(4πr²)=1.5이므로 1.5배이다.\n따라서 정답은 ②이다.",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사3/q10-solution.svg",
+    "solutionImageAlt": "반구의 경계와 구의 표면",
+    "solutionImageCaption": "반구의 경계와 구의 표면",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -599,7 +607,11 @@ window.questionBank = [
       "$7$",
       "$8$"
     ],
-    "solution": "[키포인트] 줄기 3의 값 중 35점 이상은 36, 38점이다.\n줄기 4의 값 중 45점 미만은 40, 42점이다.\n해당하는 잎을 합하면 2+2=4명이다.\n따라서 정답은 ①이다."
+    "solution": "[키포인트] 줄기 3의 값 중 35점 이상은 36, 38점이다.\n줄기 4의 값 중 45점 미만은 40, 42점이다.\n해당하는 잎을 합하면 2+2=4명이다.\n따라서 정답은 ①이다.",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사3/q15-solution.svg",
+    "solutionImageAlt": "두 줄기에 걸친 범위",
+    "solutionImageCaption": "두 줄기에 걸친 범위",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -679,7 +691,15 @@ window.questionBank = [
       "$14$",
       "$15$"
     ],
-    "solution": "[키포인트] 새 계급은 0 이상 10 미만, 10 이상 20 미만, 20 이상 30 미만이다.\n각 계급에 속한 두 막대의 높이를 더하면 3+4=7, 8+5=13, 6+2=8이다.\n세 수 중 가장 큰 값은 13이다.\n따라서 정답은 ③이다."
+    "solution": "[키포인트] 새 계급은 0 이상 10 미만, 10 이상 20 미만, 20 이상 30 미만이다.\n각 계급에 속한 두 막대의 높이를 더하면 3+4=7, 8+5=13, 6+2=8이다.\n세 수 중 가장 큰 값은 13이다.\n따라서 정답은 ③이다.",
+    "image": "assets/images/26_팔마중_2학기_기말_중1_유사3/q17-problem.svg",
+    "imageAlt": "0개부터 30개까지 5개씩 나눈 여섯 계급의 도수는 3, 4, 8, 5, 6, 2명이다.",
+    "imageCaption": "하루 동안 푼 문제 수",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사3/q17-solution.svg",
+    "solutionImageAlt": "하루 동안 푼 문제 수",
+    "solutionImageCaption": "하루 동안 푼 문제 수",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -833,7 +853,11 @@ window.questionBank = [
     "decisiveStep": "옆넓이는 반원의 넓이 15²π/2=112.5π cm²이다.",
     "answer": "밑면 지름 15 cm, 옆넓이 $112.5\\pi$ cm²",
     "choices": [],
-    "solution": "[키포인트] 반지름이 같은 반원과 부채꼴의 넓이가 같으므로 중심각은 180°이다.\n부채꼴의 호 길이는 반지름 15 cm인 원의 반둘레인 15π cm이다.\n이 호가 원뿔 밑면의 둘레이므로 지름은 15 cm이다.\n옆넓이는 반원의 넓이 15²π/2=112.5π cm²이다."
+    "solution": "[키포인트] 반지름이 같은 반원과 부채꼴의 넓이가 같으므로 중심각은 180°이다.\n부채꼴의 호 길이는 반지름 15 cm인 원의 반둘레인 15π cm이다.\n이 호가 원뿔 밑면의 둘레이므로 지름은 15 cm이다.\n옆넓이는 반원의 넓이 15²π/2=112.5π cm²이다.",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사3/q21-solution.svg",
+    "solutionImageAlt": "반원인 전개도와 원뿔 밑면",
+    "solutionImageCaption": "반원인 전개도와 원뿔 밑면",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",

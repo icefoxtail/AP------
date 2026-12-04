@@ -159,7 +159,11 @@ window.questionBank = [
       "정오각형 4개",
       "정오각형 3개"
     ],
-    "solution": "[키포인트] 면이 12개인 정다면체는 정십이면체이다.\n면 하나의 모양은 정오각형이다.\n각 꼭짓점에는 정오각형 3개가 모인다.\n따라서 정답은 ⑤이다."
+    "solution": "[키포인트] 면이 12개인 정다면체는 정십이면체이다.\n면 하나의 모양은 정오각형이다.\n각 꼭짓점에는 정오각형 3개가 모인다.\n따라서 정답은 ⑤이다.",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사2/q4-solution.svg",
+    "solutionImageAlt": "정십이면체의 면과 꼭짓점",
+    "solutionImageCaption": "정십이면체의 면과 꼭짓점",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -188,7 +192,7 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "content": "회전체 A의 회전축에 수직인 단면은 원이고, 회전축을 포함하는 단면은 사다리꼴이다. 두 단면 조건을 모두 만족시키는 회전체는? [4점]",
+    "content": "회전체 A의 회전축에 수직인 단면은 원이고, 회전축을 포함하는 단면은 두 밑변의 길이가 다른 사다리꼴이다. 두 단면 조건을 모두 만족시키는 회전체는? [4점]",
     "primaryMethod": "축을 포함하는 평면으로 자를 때 위아래 반지름의 차이를 확인한다.",
     "decisiveStep": "원뿔대는 평행한 두 밑변의 길이가 다른 이등변사다리꼴이며 축에 수직인 단면은 원이다.",
     "answer": "④",
@@ -199,7 +203,11 @@ window.questionBank = [
       "원뿔대",
       "반구"
     ],
-    "solution": "[키포인트] 축을 포함하는 평면으로 자를 때 위아래 반지름의 차이를 확인한다.\n원기둥은 직사각형, 원뿔은 삼각형이고 구와 반구는 각각 원과 반원이다.\n원뿔대는 평행한 두 밑변의 길이가 다른 이등변사다리꼴이며 축에 수직인 단면은 원이다.\n따라서 정답은 ④이다."
+    "solution": "[키포인트] 축을 포함하는 평면으로 자를 때 위아래 반지름의 차이를 확인한다.\n원기둥은 직사각형, 원뿔은 삼각형이고 구와 반구는 각각 원과 반원이다.\n원뿔대는 평행한 두 밑변의 길이가 다른 이등변사다리꼴이며 축에 수직인 단면은 원이다.\n따라서 정답은 ④이다.",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사2/q5-solution.svg",
+    "solutionImageAlt": "위아래의 원이 다른 회전체",
+    "solutionImageCaption": "위아래의 원이 다른 회전체",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -439,7 +447,11 @@ window.questionBank = [
       "$24$",
       "$27$"
     ],
-    "solution": "[키포인트] 수면 아래 공간에서 공이 차지한 부피를 뺀다.\n수면까지의 원기둥 부피는 3²π×6=54π이고 구의 부피는 4π×3³/3=36π이다.\n물의 부피는 54π−36π=18π cm³이다.\n따라서 정답은 ②이다."
+    "solution": "[키포인트] 수면 아래 공간에서 공이 차지한 부피를 뺀다.\n수면까지의 원기둥 부피는 3²π×6=54π이고 구의 부피는 4π×3³/3=36π이다.\n물의 부피는 54π−36π=18π cm³이다.\n따라서 정답은 ②이다.",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사2/q11-solution.svg",
+    "solutionImageAlt": "수면 아래의 원기둥과 구",
+    "solutionImageCaption": "수면 아래의 원기둥과 구",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -599,7 +611,11 @@ window.questionBank = [
       "$59$",
       "$60$"
     ],
-    "solution": "[키포인트] 원래 일곱 기록은 41, 43, 47, 50, 52, 52, 58이다.\n합이 343이므로 평균은 343/7=49이다. 추가한 뒤의 평균은 50이다.\n여덟 개의 합은 8×50=400이므로 추가한 값은 400−343=57이다.\n따라서 정답은 ②이다."
+    "solution": "[키포인트] 원래 일곱 기록은 41, 43, 47, 50, 52, 52, 58이다.\n합이 343이므로 평균은 343/7=49이다. 추가한 뒤의 평균은 50이다.\n여덟 개의 합은 8×50=400이므로 추가한 값은 400−343=57이다.\n따라서 정답은 ②이다.",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사2/q15-solution.svg",
+    "solutionImageAlt": "기록을 정리한 줄기와 잎",
+    "solutionImageCaption": "기록을 정리한 줄기와 잎",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -679,7 +695,15 @@ window.questionBank = [
       "$9$",
       "$10$"
     ],
-    "solution": "[키포인트] 20분 이상인 계급은 가로축의 20부터 오른쪽에 있는 세 막대이다.\n세 막대의 높이는 7, 4, 2명이므로 합은 13명이다.\n10분 미만은 4명이므로 차는 13−4=9명이다.\n따라서 정답은 ④이다."
+    "solution": "[키포인트] 20분 이상인 계급은 가로축의 20부터 오른쪽에 있는 세 막대이다.\n세 막대의 높이는 7, 4, 2명이므로 합은 13명이다.\n10분 미만은 4명이므로 차는 13−4=9명이다.\n따라서 정답은 ④이다.",
+    "image": "assets/images/26_팔마중_2학기_기말_중1_유사2/q17-problem.svg",
+    "imageAlt": "0분부터 50분까지 10분씩 나눈 다섯 계급의 도수는 4, 5, 7, 4, 2명이다.",
+    "imageCaption": "회원들의 독서 시간",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사2/q17-solution.svg",
+    "solutionImageAlt": "회원들의 독서 시간",
+    "solutionImageCaption": "회원들의 독서 시간",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -833,7 +857,11 @@ window.questionBank = [
     "decisiveStep": "따라서 큰 원뿔의 밑면 반지름은 12π/(2π)=6 cm이다.",
     "answer": "원판 반지름 9 cm, 큰 원뿔 밑면 반지름 6 cm",
     "choices": [],
-    "solution": "[키포인트] 작은 부채꼴의 호가 작은 원뿔의 밑면 둘레인 6π cm가 된다.\n이 호는 원판 둘레의 1/3이므로 원판 둘레는 18π cm이고 반지름은 9 cm이다.\n큰 부채꼴의 호는 18π×2/3=12π cm이다.\n따라서 큰 원뿔의 밑면 반지름은 12π/(2π)=6 cm이다."
+    "solution": "[키포인트] 작은 부채꼴의 호가 작은 원뿔의 밑면 둘레인 6π cm가 된다.\n이 호는 원판 둘레의 1/3이므로 원판 둘레는 18π cm이고 반지름은 9 cm이다.\n큰 부채꼴의 호는 18π×2/3=12π cm이다.\n따라서 큰 원뿔의 밑면 반지름은 12π/(2π)=6 cm이다.",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사2/q21-solution.svg",
+    "solutionImageAlt": "작은 부채꼴의 호와 밑면",
+    "solutionImageCaption": "작은 부채꼴의 호와 밑면",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",

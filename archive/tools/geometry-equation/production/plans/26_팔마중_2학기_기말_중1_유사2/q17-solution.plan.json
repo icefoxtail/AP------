@@ -1,0 +1,49 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "series": [
+      {
+        "name": "기록",
+        "frequencies": [
+          4,
+          5,
+          7,
+          4,
+          2
+        ]
+      }
+    ],
+    "xTitle": "시간(분)",
+    "yTitle": "도수(명)",
+    "highlightClasses": [
+      2,
+      3,
+      4
+    ]
+  },
+  "caption": "회원들의 독서 시간",
+  "accessibilityDescription": "0분부터 50분까지 10분씩 나눈 다섯 계급의 도수는 4, 5, 7, 4, 2명이다.",
+  "sourceQuote": "히스토그램은 동아리 회원들의 독서 시간을 나타낸다. 20분 이상인 회원 수는 10분 미만인 회원 수보다 몇 명 많은가?",
+  "sourceConditions": [
+    {
+      "id": "model",
+      "condition": "0분부터 50분까지 10분씩 나눈 다섯 계급의 도수는 4, 5, 7, 4, 2명이다.",
+      "sourceQuote": "히스토그램은 동아리 회원들의 독서 시간을 나타낸다. 20분 이상인 회원 수는 10분 미만인 회원 수보다 몇 명 많은가?",
+      "mappedTo": [
+        "chart"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "0분부터 50분까지 10분씩 나눈 다섯 계급의 도수는 4, 5, 7, 4, 2명이다."
+  ]
+}
