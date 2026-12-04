@@ -894,7 +894,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/26_삼산중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "삼각형 ABO의 밑변 2와 넓이 3에서 a=3을 얻고, BD와 CD의 길이비 3:4에서 b=−4를 얻으므로 a+b=−1이다.",
+    "solutionImageCaption": "삼각형 ABO의 밑변 2와 넓이 3에서 a=3을 얻고, BD와 CD의 길이비 3:4에서 b=−4를 얻으므로 a+b=−1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

@@ -646,7 +646,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "출발할 때 높이는 12 m이고, 포물선의 꼭짓점 (1, 17)에서 도약 1초 후의 최고 높이 17 m를 읽을 수 있다.",
+    "solutionImageCaption": "출발할 때 높이는 12 m이고, 포물선의 꼭짓점 (1, 17)에서 도약 1초 후의 최고 높이 17 m를 읽을 수 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
