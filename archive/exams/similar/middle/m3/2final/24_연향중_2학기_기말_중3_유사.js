@@ -153,7 +153,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 3,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "반원의 반지름이 4 cm이므로 지름 AB는 8 cm이다. 두 쌍의 접선 길이를 이용하면 AD와 BC의 길이의 합은 CD와 같아 둘레는 30 cm이다.",
+    "solutionImageCaption": "반원의 반지름이 4 cm이므로 지름 AB는 8 cm이다. 두 쌍의 접선 길이를 이용하면 AD와 BC의 길이의 합은 CD와 같아 둘레는 30 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -403,7 +407,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 8,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "해설: 반지름 8과 접선 PT=8√3.",
+    "solutionImageCaption": "해설: 반지름 8과 접선 PT=8√3.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -452,7 +460,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 9,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "해설: 직각삼각형 내접원의 반지름 4.",
+    "solutionImageCaption": "해설: 직각삼각형 내접원의 반지름 4.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,

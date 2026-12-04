@@ -285,12 +285,6 @@
         "ownerSegment": "sCD",
         "text": "11",
         "unit": "cm"
-      },
-      {
-        "id": "solLen3",
-        "ownerSegment": "sAB",
-        "text": "8",
-        "factRole": "DERIVED_INTERMEDIATE"
       }
     ],
     "arcs": [
@@ -302,6 +296,19 @@
         "to": "B",
         "side": "CW",
         "highlight": false
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "wholeAB",
+        "from": "A",
+        "to": "B",
+        "label": "8",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "CURVE",
+        "labelPlacement": "CENTER_GAP",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -327,10 +334,10 @@
       ]
     }
   ],
-  "caption": "해설: 반지름 4로부터 지름 AB=8과 접선합 둘레 30.",
-  "accessibilityDescription": "반지름 4로부터 지름 AB=8과 접선합 둘레 30를 도형에 표시하였다.",
+  "caption": "반원의 반지름이 4 cm이므로 지름 AB는 8 cm이다. 두 쌍의 접선 길이를 이용하면 AD와 BC의 길이의 합은 CD와 같아 둘레는 30 cm이다.",
+  "accessibilityDescription": "반원의 반지름이 4 cm이므로 지름 AB는 8 cm이다. 두 쌍의 접선 길이를 이용하면 AD와 BC의 길이의 합은 CD와 같아 둘레는 30 cm이다.",
   "newVisualInformation": [
-    "반지름 4로부터 지름 AB=8과 접선합 둘레 30"
+    "지름 AB 양 끝을 잇는 바깥 치수 곡선과 반지름 4 cm를 구분한다."
   ],
   "sourceConditions": [
     {

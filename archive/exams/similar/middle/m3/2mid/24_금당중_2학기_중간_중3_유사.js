@@ -54,6 +54,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/24_금당중_2학기_중간_중3_유사/q02-problem.svg",
+    "imageAlt": "점 B는 밑변의 왼쪽, 점 C는 오른쪽, 점 A는 C의 위쪽에 있다. 두 변 AC와 BC는 직각을 이루며 변 BC의 길이는 루트 11이다.",
+    "imageCaption": "빗변 AB의 길이가 5인 직각삼각형 ABC이다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/24_금당중_2학기_중간_중3_유사/q02-problem.plan.json",
     "category": "삼각비",
     "standardCourse": "",
     "curriculum": "2015",

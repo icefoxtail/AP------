@@ -190,6 +190,11 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "image": "assets/images/미적분II_004_∞∞꼴의극한_고2_유형은행1/q06-problem.svg",
+    "imageAlt": "x=-4부터 x=3까지 세 직선 구간을 이어 그린 함수 f의 좌표 그래프이다. 네 점의 좌표는 문제에서 주어졌고 구간 끝점은 닫혀 있다.",
+    "imageCaption": "함수 f의 그래프는 (-4,0), (-2,4), (1,-4), (3,2)를 순서대로 이은 세 선분이며 양 끝점을 포함한다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_004_∞∞꼴의극한_고2_유형은행1/q06-problem.plan.json",
     "category": "수열의 극한",
     "standardCourse": "미적분II",
     "curriculum": "2022",
