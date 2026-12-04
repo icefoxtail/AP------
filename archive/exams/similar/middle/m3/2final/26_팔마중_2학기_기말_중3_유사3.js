@@ -18,6 +18,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 3,
     "content": "원 위의 점 A, B, C에 대하여 ∠ACB는 작은 호 AB를 본다. 이 원주각을 x°라 하면 작은 호 AB에 대한 중심각은 (x+34)°이다. 작은 호 AB의 중심각은 몇 도인가? [3점]",
     "choices": [
       "$17$",
@@ -35,7 +36,13 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q1.svg",
+    "imageAlt": "작은 호 AB의 중심각과 같은 호의 원주각",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q1-solution.svg",
+    "solutionImageAlt": "두 선분으로 얻은 각 AOB의 크기 68도를 표시한 풀이 그림",
+    "solutionImageCaption": "두 선분으로 얻은 각 AOB의 크기 68도를 표시한 풀이 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -55,6 +62,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 3,
     "content": "한 원에서 호 AB, BC는 서로 이웃하고 두 호를 합해도 반원보다 짧다. 두 호의 길이가 각각 3 cm, 5 cm이다. 두 호 바깥의 점 D에서 ∠ADC=80°로 보인다면 호 BC의 중심각은 몇 도인가? [3점]",
     "choices": [
       "$100$",
@@ -72,7 +80,13 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q2.svg",
+    "imageAlt": "세 현과 두 이웃한 호에 대한 중심각",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q2-solution.svg",
+    "solutionImageAlt": "두 선분으로 얻은 각 BOC의 크기 100도를 표시한 풀이 그림",
+    "solutionImageCaption": "두 선분으로 얻은 각 BOC의 크기 100도를 표시한 풀이 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -92,6 +106,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "두 원에 사각형 ABCD와 CEFD가 각각 이 순서로 내접한다. ∠ABC는 ∠CEF보다 18° 크고, ∠ADC와 ∠CDF의 합은 164°이다. ∠CEF의 크기는 몇 도인가? [4점]",
     "choices": [
       "$89$",
@@ -109,7 +124,14 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q3.svg",
+    "imageAlt": "각각의 원에서 서로 마주 보는 두 각의 위치",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q3-solution.svg",
+    "solutionImageAlt": "각각의 원에서 서로 마주 보는 두 각의 위치",
+    "solutionImageCaption": "각각의 원에서 서로 마주 보는 두 각의 위치",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 4,
@@ -129,6 +151,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "원에 내접하는 오각형 ABCDE의 꼭짓점은 차례대로 놓여 있다. ∠BAE=105°, ∠CDE=102°이다. 호 BC 위에 있는 점 P에서 본 ∠BPC는 몇 도인가? (P는 B, C 사이의 이웃한 호 위에 있다.) [4점]",
     "choices": [
       "$54$",
@@ -146,7 +169,13 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q4.svg",
+    "imageAlt": "이웃한 호 BC 위의 점 P가 큰 호를 보는 배치",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q4-solution.svg",
+    "solutionImageAlt": "두 선분으로 얻은 각 BOC의 크기 54도를 표시한 풀이 그림",
+    "solutionImageCaption": "두 선분으로 얻은 각 BOC의 크기 54도를 표시한 풀이 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -166,6 +195,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "두 접선 PA, PB로 둘러싸인 각과 두 반지름 OA, OB로 둘러싸인 작은 중심각의 크기의 비가 2 대 3이다. 큰 호 AB 위의 점 C에서 본 ∠ACB는 몇 도인가? [4점]",
     "choices": [
       "$36$",
@@ -183,7 +213,13 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q5.svg",
+    "imageAlt": "두 반지름과 두 접선이 만드는 사각형",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q5-solution.svg",
+    "solutionImageAlt": "두 선분으로 얻은 각 AOB의 크기 108도를 표시한 풀이 그림",
+    "solutionImageCaption": "두 선분으로 얻은 각 AOB의 크기 108도를 표시한 풀이 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -203,6 +239,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "원에 내접한 사각형 ABCD에서 이웃한 호 AB와 BC의 길이가 같다. ∠ADC=82°이고 ∠BCD=103°일 때, ∠CAD의 크기는 몇 도인가? [4점]",
     "choices": [
       "$103$",
@@ -220,7 +257,13 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q6.svg",
+    "imageAlt": "같은 현 AB와 BC를 포함한 원에 내접하는 사각형",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q6-solution.svg",
+    "solutionImageAlt": "두 선분으로 얻은 각 CAD의 크기 36도를 표시한 풀이 그림",
+    "solutionImageCaption": "두 선분으로 얻은 각 CAD의 크기 36도를 표시한 풀이 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -240,6 +283,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 5,
     "content": "중심 O인 원판에서 원주 위의 점 C가 O에 겹치도록 접었다. 접는 선이 원과 만나는 두 점을 B, D라 한다. 작은 호 BCD의 길이가 8π cm일 때 원의 반지름은 몇 cm인가? [5점]",
     "choices": [
       "$6$",
@@ -257,7 +301,13 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q7.svg",
+    "imageAlt": "원주 위의 점 C를 중심에 겹쳐 생기는 접는 선과 작은 호 BCD",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q7-solution.svg",
+    "solutionImageAlt": "두 선분으로 얻은 각 BOC의 크기 60도를 표시한 풀이 그림",
+    "solutionImageCaption": "두 선분으로 얻은 각 BOC의 크기 60도를 표시한 풀이 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -277,6 +327,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 5,
     "content": "원 밖의 점 P에서 P, B, A 및 P, D, C 순서로 두 할선을 그었다. 두 할선이 이루는 각은 18°이고, 먼 호 AC와 가까운 호 BD의 길이의 비는 3 대 2이다. 나머지 두 호 AB와 DC의 중심각의 합은 몇 도인가? [5점]",
     "choices": [
       "$36$",
@@ -294,7 +345,13 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q8.svg",
+    "imageAlt": "한 점에서 만난 두 할선과 가까운 호 및 먼 호",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q8-solution.svg",
+    "solutionImageAlt": "한 점에서 만난 두 할선과 가까운 호 및 먼 호",
+    "solutionImageCaption": "한 점에서 만난 두 할선과 가까운 호 및 먼 호",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -314,6 +371,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 3,
     "content": "학생들이 이용하는 통학 수단을 도보, 버스, 자전거, 승용차로 구분해 조사했다. 가장 많은 학생이 이용하는 통학 수단을 알아보기에 알맞은 대푯값은? [3점]",
     "choices": [
       "평균",
@@ -351,6 +409,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "여섯 기록은 2, 4, 4, 6, 8, a이다. a는 6 이상인 자연수이며 유일한 최빈값이 없어 4와 다른 한 값이 공동 최빈값이다. 가능한 중앙값은? [4점]",
     "choices": [
       "$5$",
@@ -388,6 +447,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "평가 점수 1, 2, 3, 4, 5의 도수는 각각 1, 2, 3, 4, 2이다. 4점을 받은 두 명의 기록을 잘못 입력해 제외하였다. 수정 전 중앙값에서 수정 후 중앙값을 뺀 값은? [4점]",
     "choices": [
       "$0.4$",
@@ -425,6 +485,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 5,
     "content": "두 자료 1, 3, 5, 8, 9, 11, a와 2, 4, 6, 7, 9, 10, a의 중앙값이 같다. 자연수 a가 될 수 있는 값은 몇 개인가? [5점]",
     "choices": [
       "$10$",
@@ -462,6 +523,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "다섯 사람의 기록에 대한 편차는 −4, −1, 2, a, 5이다. 편차가 a인 사람의 기록이 24일 때, 기록이 가장 큰 사람의 실제 기록은? [4점]",
     "choices": [
       "$19$",
@@ -499,6 +561,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "평균이 같은 두 모둠의 편차는 첫째 모둠이 −3, 0, 3이고, 둘째 모둠이 −2, −2, 4이다. 두 모둠 여섯 기록을 합한 자료의 분산은? [4점]",
     "choices": [
       "$2$",
@@ -536,6 +599,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "여섯 번의 기록은 평균 8, 표준편차 2이다. 평균과 같은 기록 8을 두 개 더 적어 여덟 개의 자료를 만들었다. 새 자료의 표준편차는? [4점]",
     "choices": [
       "$\\sqrt{1}$",
@@ -573,6 +637,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 5,
     "content": "자료 1, 5, a, b의 평균은 4이고 a²+b²=58이다. 이 자료의 분산은? [5점]",
     "choices": [
       "$1$",
@@ -610,6 +675,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 3,
     "content": "산점도 A에서는 오른쪽으로 갈수록 점이 대체로 내려간다. 다음 중 가로축과 세로축을 바꾸어도 A와 같은 경향을 보일 자료는? [3점]",
     "choices": [
       "같은 단가에서 구매량과 결제액",
@@ -647,13 +713,14 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "학생의 연습량 x와 실수 횟수 y를 기록한 다섯 점은 A(1,9), B(2,8), C(3,3), D(4,6), E(5,4)이다. B보다 더 많이 연습하고 E보다 실수를 적게 한 학생은? [4점]",
     "choices": [
-      "A",
-      "C",
-      "B",
-      "D",
-      "E"
+      "$A$",
+      "$C$",
+      "$B$",
+      "$D$",
+      "$E$"
     ],
     "answer": "②",
     "solution": "먼저 x가 B의 2보다 큰 점 C, D, E를 고릅니다.\n이 세 점의 실수는 각각 3, 6, 4회입니다. E의 4회보다 적은 사람은 C뿐입니다.\n따라서 정답은 ②입니다.",
@@ -664,7 +731,13 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q18.svg",
+    "imageAlt": "가로축 연습량와 세로축 실수 횟수에 따른 학생별 기록",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q18-solution.svg",
+    "solutionImageAlt": "풀이에서 구별하는 좌표를 색으로 표시한 산점도",
+    "solutionImageCaption": "풀이에서 구별하는 좌표를 색으로 표시한 산점도",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -684,6 +757,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "학생 여덟 명의 (연습 횟수, 성공 횟수)는 (2,1), (3,2), (3,3), (4,2), (4,4), (5,2), (5,3), (5,4)이다. 성공 횟수가 연습 횟수의 절반 이하인 학생은 전체의 몇 %인가? [4점]",
     "choices": [
       "$12.5$",
@@ -701,7 +775,13 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q19.svg",
+    "imageAlt": "가로축 연습 횟수와 세로축 성공 횟수에 따른 학생별 기록",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q19-solution.svg",
+    "solutionImageAlt": "풀이에서 구별하는 좌표를 색으로 표시한 산점도",
+    "solutionImageCaption": "풀이에서 구별하는 좌표를 색으로 표시한 산점도",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -721,6 +801,7 @@ window.questionBank = [
     "questionType": "객관식",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "학생 여덟 명의 (연습 횟수, 성공 횟수)는 (2,1), (3,2), (3,3), (4,2), (4,4), (5,2), (5,3), (5,4)이다. 성공 횟수가 정확히 2인 학생만 모았을 때 그중 연습 횟수가 4 이상인 학생의 비율은? [4점]",
     "choices": [
       "$\\frac{5}{12}$",
@@ -738,7 +819,13 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q20.svg",
+    "imageAlt": "가로축 연습 횟수와 세로축 성공 횟수에 따른 학생별 기록",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q20-solution.svg",
+    "solutionImageAlt": "풀이에서 구별하는 좌표를 색으로 표시한 산점도",
+    "solutionImageCaption": "풀이에서 구별하는 좌표를 색으로 표시한 산점도",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -758,6 +845,7 @@ window.questionBank = [
     "questionType": "서술형",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "[서술형1] 원에 내접한 삼각형 ABC에서 A에서의 접선과 현 AB가 이루는 예각은 54°이다. 점 C는 큰 호 AB 위에 있고 작은 호 AB와 BC의 길이가 같다. ∠ABC와 호 AC 중 B를 지나지 않는 호의 중심각을 각각 구하는 과정을 쓰시오. [4점, 부분점수 있음]",
     "choices": [],
     "answer": "72°, 144°",
@@ -769,7 +857,13 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q21.svg",
+    "imageAlt": "두 현 AB와 BC 및 A에서의 접선",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q21-solution.svg",
+    "solutionImageAlt": "두 선분으로 얻은 각 ACB의 크기 54도를 표시한 풀이 그림",
+    "solutionImageCaption": "두 선분으로 얻은 각 ACB의 크기 54도를 표시한 풀이 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -789,6 +883,7 @@ window.questionBank = [
     "questionType": "서술형",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "[서술형2] 자료 8, 11, 12, 15, 19를 모두 3씩 늘렸다. (1) 새 평균을 구하시오. (2) 원래 변량 11과 바뀐 변량 14의 편차를 각각 계산하여 비교하시오. [4점, 부분점수 있음]",
     "choices": [],
     "answer": "(1) 16, (2) 둘 다 −2",
@@ -820,6 +915,7 @@ window.questionBank = [
     "questionType": "서술형",
     "layoutTag": "grid",
     "wide": false,
+    "points": 8,
     "content": "[서술형3] 네 자료의 평균이 5이고 분산이 4이다. 네 값 각각에 1을 더한 뒤, 다섯째 값 6을 추가하였다. (1) 처음 자료의 편차 제곱의 합을 구하시오. (2) 새 자료의 평균과 분산을 풀이 과정과 함께 쓰시오. [8점, 부분점수 있음]",
     "choices": [],
     "answer": "(1) 16, (2) 평균 6, 분산 16/5",
@@ -851,6 +947,7 @@ window.questionBank = [
     "questionType": "서술형",
     "layoutTag": "grid",
     "wide": false,
+    "points": 4,
     "content": "[서술형4] 두 경기 기록 (x,y)는 (2,2), (2,4), (3,2), (3,3), (3,5), (4,4), (5,4), (5,5), (6,4)이다. (1) 두 번째 경기 기록이 가장 자주 나온 값과 그 도수를 구하시오. (2) 첫 기록보다 둘째 기록이 더 큰 학생 중 둘째 기록이 그 최빈값인 학생의 비율을 구하시오. [4점, 부분점수 있음]",
     "choices": [],
     "answer": "(1) 4, 4명, (2) 1/2",
@@ -862,6 +959,12 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q24.svg",
+    "imageAlt": "가로축 첫 기록와 세로축 둘째 기록에 따른 학생별 기록",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q24-solution.svg",
+    "solutionImageAlt": "풀이에서 구별하는 좌표를 색으로 표시한 산점도",
+    "solutionImageCaption": "풀이에서 구별하는 좌표를 색으로 표시한 산점도",
+    "solutionImageSize": "full"
   }
 ];

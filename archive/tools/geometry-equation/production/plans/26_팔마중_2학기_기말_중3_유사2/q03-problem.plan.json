@@ -2,7 +2,6 @@
   "capability": "composite-panels-v1",
   "panels": [
     {
-      "id": "P1",
       "caption": {
         "text": "첫째 원"
       },
@@ -179,11 +178,25 @@
           "width": 400,
           "height": 340
         },
-        "caption": "원에 내접하는 네 점"
+        "caption": "원에 내접하는 네 점",
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "g",
+              "refs": [
+                "B",
+                "A",
+                "D"
+              ],
+              "value": 77,
+              "label": "77",
+              "arcs": 1
+            }
+          ]
+        }
       }
     },
     {
-      "id": "P2",
       "caption": {
         "text": "둘째 원"
       },
@@ -360,18 +373,33 @@
           "width": 400,
           "height": 340
         },
-        "caption": "원에 내접하는 네 점"
+        "caption": "원에 내접하는 네 점",
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "g",
+              "refs": [
+                "B",
+                "E",
+                "F"
+              ],
+              "value": 94,
+              "label": "94",
+              "arcs": 1
+            }
+          ]
+        }
       }
     }
   ],
   "caption": "각각의 원에서 서로 마주 보는 두 각의 위치",
   "accessibilityDescription": "각각의 원에서 서로 마주 보는 두 각의 위치",
-  "sourceQuote": "사각형 ABCD와 사각형 BEFC가 각각 한 원에 내접한다. 꼭짓점은 각 원을 따",
+  "sourceQuote": "사각형 ABCD와 사각형 BEFC가 각각 한 원에 내접",
   "sourceConditions": [
     {
       "id": "c1",
       "condition": "사각형 ABCD와 사각형 BEFC가 각각 한 원에 내접한다. 꼭짓점은 각 원을 따라 적힌 순서로 놓여 있다. ∠BAD=77°, ∠BEF=94°일 때, ∠BCD−∠BCF의 값은 몇 도인가? [4점]",
-      "sourceQuote": "사각형 ABCD와 사각형 BEFC가 각각 한 원에 내접한다. 꼭짓점은 각 원을 따",
+      "sourceQuote": "사각형 ABCD와 사각형 BEFC가 각각 한 원에 내접",
       "mappedTo": [
         "mathPlan.nodes"
       ]
