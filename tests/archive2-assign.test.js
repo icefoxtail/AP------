@@ -116,6 +116,71 @@ test("본문과 헤더가 옛 모달의 저장본 출제와 같다", async () =>
   assert.match(legacy, /\/class-exam-assignments`, \{\s*method: 'POST'/);
 });
 
+test("출제 내역에서는 선택한 반과 학생만 원래 출제 번호로 보낸다", async () => {
+  const onDone = [];
+  const api = makeApi({
+    submitted: new Set(["s1"]),
+    post: (call) => ({ assignment: { id: "new-" + call.body.class_id, pdf_status: "ready" } }),
+  });
+  const { model } = await build({ papers: [paper(P1, { kind: "history" })], api, onDone: (result) => onDone.push(result) });
+  assert.equal(model.canSubmit(), false);
+  assert.match(Assign.renderHead(model), /같은 시험지 출제/);
+  await pick(model, "c1");
+  await pick(model, "c2");
+  model.toggleStudentList("c1");
+  assert.match(Assign.renderBody(model), /전체 선택[\s\S]*전체 해제/);
+  model.selectAllStudents("c1", false);
+  model.toggleStudent("c1", "s3", true);
+  await model.setDate("2026-11-11");
+  assert.deepEqual(api.calls.filter(({ route }) => route.includes("/roster?")).map(({ route }) => route),
+    ["/class-exam-assignments/roster?class_id=c1", "/class-exam-assignments/roster?class_id=c2"]);
+  assert.doesNotMatch(Assign.renderBody(model), /data-assign-action="qpp-toggle"|아직 안 본 학생만|응시함/);
+  assert.equal(api.posts().length, 0);
+  await model.start();
+  const posts = api.posts();
+  assert.equal(posts.length, 2);
+  for (const call of posts) {
+    assert.deepEqual(call.headers, { "X-Archive2-Contract": Assign.CONTRACT });
+    assert.deepEqual(call.body, {
+      contract_version: Assign.CONTRACT, source_assignment_id: P1, assignment_batch_id: call.body.assignment_batch_id,
+      class_id: call.body.class_id, student_ids: call.body.class_id === "c1" ? ["s3"] : ["s4", "s5"],
+      exam_date: "2026-11-11",
+    });
+    assert.match(call.body.assignment_batch_id, /^[a-f0-9-]{36}$/i);
+  }
+  assert.notEqual(posts[0].body.assignment_batch_id, posts[1].body.assignment_batch_id);
+  assert.equal(onDone[0].succeeded, 2);
+  assert.ok(api.calls.every(({ route }) => route === "/qr-classes" || route.startsWith("/class-exam-assignments/roster?") || route === "/class-exam-assignments"));
+});
+
+test("내역에 시험지 사본이 없으면 교사에게 이유를 알리고 재시도를 막는다", async () => {
+  const api = makeApi({ post: () => { throw httpError(409, { error: "이 출제에는 당시 시험지 사본이 없어 같은 시험지를 출제할 수 없습니다." }); } });
+  const { model } = await build({ papers: [paper(P1, { kind: "history" })], api });
+  await pick(model, "c1");
+  await model.start();
+  assert.match(Assign.renderBody(model), /당시의 시험지 사본이 없어/);
+  assert.equal(model.results().retryable, 0);
+});
+
+test("내역 출제의 응답을 잃고 다시 열어도 같은 학생 명단만 같은 요청으로 확인한다", async () => {
+  const storage = memoryStorage();
+  const papers = [paper(P1, { kind: "history" })];
+  const api = makeApi({ post: () => { throw networkError(); } });
+  async function sendWithout(studentId) {
+    const { model } = await build({ storage, papers, api });
+    await pick(model, "c1");
+    model.toggleStudent("c1", studentId, false);
+    await model.start();
+    assert.equal(model.results().unknown, 1);
+    return api.posts().at(-1).body;
+  }
+  const first = await sendWithout("s1");
+  const other = await sendWithout("s2");
+  const retry = await sendWithout("s1");
+  assert.notEqual(first.assignment_batch_id, other.assignment_batch_id);
+  assert.deepEqual(first, retry);
+});
+
 test("서버 계약 대조: 서버가 읽는 이름과 batch id 형식을 만족한다", async () => {
   const route = read("apmath", "worker-backup", "worker", "routes", "archive2.js");
   for (const key of ["saved_paper_id", "assignment_batch_id", "class_id", "student_ids", "exam_date", "contract_version"])

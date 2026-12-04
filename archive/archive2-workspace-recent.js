@@ -9,12 +9,12 @@
   const O = window.Archive2Output;
   // names defined in other parts; WS.link() fills them in before the first call
   let
-    $, HANGUL, api, button, drafts, errorDetailMarkup, esc, gradeClass, isAuthError, loginNoticeMarkup,
+    $, HANGUL, api, assignRequest, button, drafts, errorDetailMarkup, esc, gradeClass, isAuthError, loginNoticeMarkup,
     options, rememberCurrentHistoryEntry, rememberErrorInfo, replaceUrlState, routeUrl, showDialog,
     showLoginNotice, state, status, teacherErrorMessage, teacherSessionOk;
   WS.links.push(() => {
     ({
-      $, HANGUL, api, button, drafts, errorDetailMarkup, esc, gradeClass, isAuthError, loginNoticeMarkup,
+      $, HANGUL, api, assignRequest, button, drafts, errorDetailMarkup, esc, gradeClass, isAuthError, loginNoticeMarkup,
       options, rememberCurrentHistoryEntry, rememberErrorInfo, replaceUrlState, routeUrl, showDialog,
       showLoginNotice, state, status, teacherErrorMessage, teacherSessionOk
     } = WS.api);
@@ -106,9 +106,11 @@
       const sourceLine = !source ? "" : source.kind === "saved"
         ? `<button type="button" class="history-source is-link" data-action="recent-open-saved" data-paper-id="${esc(source.paperId)}" aria-label="보관함에서 이 문제지 열기">${esc(source.label)}</button>`
         : `<span class="history-source">${esc(source.label)}</span>`;
+      const issueButton = button("assignment-issue", "같은 시험지 출제",
+        `data-assignment="${esc(a.id)}" class="small primary" aria-label="${esc(shownTitle(a.title))} ${esc(a.className || "")} 같은 시험지 출제"`);
       const day = /^\d{4}-(\d{2})-(\d{2})$/.exec(a.date);
       const spineDate = day ? [`${Number(day[1])}월`, String(Number(day[2]))] : ["", "–"];
-      return `<article class="history-card exam-row no-sim ${gradeClass(a.targetGrade || a.contentGrade)}" data-assignment-id="${esc(a.id)}" title="출제 번호 ${esc(a.id)}"><div class="exam-row-spine"${a.date ? ` title="${esc(a.date)}"` : ""}><span class="exam-row-grade">${esc(spineDate[0])}</span><span class="exam-row-year">${esc(spineDate[1])}</span><span class="exam-row-unit">${esc(a.targetGrade || a.contentGrade || "")}</span></div><div class="exam-row-main"><h3 class="history-title">${esc(shownTitle(a.title))}</h3>${sourceLine}<div class="history-card-meta exam-row-meta">${metadata.map((value, index) => `${index ? '<span aria-hidden="true">·</span>' : ""}<span${index === 0 && value === a.className ? ' class="history-class"' : ""}>${esc(value)}</span>`).join("")}</div>${lifecycle ? `<div class="history-card-states" aria-label="출제 상태">${lifecycle}</div>` : ""}${pdfLabel ? `<div class="history-pdf-actions"><span class="history-pdf">${pdfLabel}</span>${a.pdfError ? `<span class="history-pdf-error">${esc(pdfErrorText(a.pdfError))}</span>` : ""}${pdfRetry}</div>` : ""}</div><div class="exam-row-actions" role="group" aria-label="출제 ${esc(a.id)} 시험지·해설·정답·학생별 확인">${[["exam", "시험지"], ["sol", "해설"], ["ans", "정답"]].map(([mode, label]) => button("assignment-output-direct", label, `data-assignment="${esc(a.id)}" data-mode="${mode}" class="small"`)).join("")}${button("assignment-status", "학생별 확인", `data-assignment="${esc(a.id)}" class="small"`)}${button("assignment-derive", "다시 만들기", `data-assignment="${esc(a.id)}" class="small" title="이 시험지로 다시 만들기" aria-label="${esc(shownTitle(a.title))} ${esc(a.className || "")} 이 시험지로 다시 만들기"`)}${a.isCancelled ? "" : button("assignment-cancel", "출제 취소", `data-assignment="${esc(a.id)}" class="small danger" aria-label="${esc(shownTitle(a.title))} ${esc(a.className || "")} 출제 취소"`)}</div></article>`;
+      return `<article class="history-card exam-row no-sim ${gradeClass(a.targetGrade || a.contentGrade)}" data-assignment-id="${esc(a.id)}" title="출제 번호 ${esc(a.id)}"><div class="exam-row-spine"${a.date ? ` title="${esc(a.date)}"` : ""}><span class="exam-row-grade">${esc(spineDate[0])}</span><span class="exam-row-year">${esc(spineDate[1])}</span><span class="exam-row-unit">${esc(a.targetGrade || a.contentGrade || "")}</span></div><div class="exam-row-main"><h3 class="history-title">${esc(shownTitle(a.title))}</h3>${sourceLine}<div class="history-card-meta exam-row-meta">${metadata.map((value, index) => `${index ? '<span aria-hidden="true">·</span>' : ""}<span${index === 0 && value === a.className ? ' class="history-class"' : ""}>${esc(value)}</span>`).join("")}</div>${lifecycle ? `<div class="history-card-states" aria-label="출제 상태">${lifecycle}</div>` : ""}${pdfLabel ? `<div class="history-pdf-actions"><span class="history-pdf">${pdfLabel}</span>${a.pdfError ? `<span class="history-pdf-error">${esc(pdfErrorText(a.pdfError))}</span>` : ""}${pdfRetry}</div>` : ""}</div><div class="exam-row-actions" role="group" aria-label="출제 ${esc(a.id)} 시험지·해설·정답·학생별 확인·출제">${[["exam", "시험지"], ["sol", "해설"], ["ans", "정답"]].map(([mode, label]) => button("assignment-output-direct", label, `data-assignment="${esc(a.id)}" data-mode="${mode}" class="small"`)).join("")}${button("assignment-status", "학생별 확인", `data-assignment="${esc(a.id)}" class="small"`)}${issueButton}${button("assignment-derive", "다시 만들기", `data-assignment="${esc(a.id)}" class="small" title="이 시험지로 다시 만들기" aria-label="${esc(shownTitle(a.title))} ${esc(a.className || "")} 이 시험지로 다시 만들기"`)}${a.isCancelled ? "" : button("assignment-cancel", "출제 취소", `data-assignment="${esc(a.id)}" class="small danger" aria-label="${esc(shownTitle(a.title))} ${esc(a.className || "")} 출제 취소"`)}</div></article>`;
       }).join("")}</div>${cancelledToggle}`;
   }
   // 서버가 남긴 PDF 오류는 영어 원문일 수 있다. 교사에게는 무엇을 하면 되는지만 알린다.
@@ -163,6 +165,7 @@
     const paperId = String(raw.saved_paper_id ?? "").trim();
     if (paperId) return { kind: "saved", label: "보관함 문제지", paperId };
     const file = String(raw.archive_file ?? "").trim();
+    if (/^MIXED:archive2-history-/i.test(file)) return { kind: "history", label: "출제 내역에서 추가 출제" };
     if (/^MIXED:/i.test(file)) return { kind: "unit", label: "단원별 기출" };
     if (file) return { kind: "school", label: "학교 기출" };
     return null;
@@ -541,6 +544,28 @@
       throw error;
     }
   }
+  function openRecentAssignmentIssue(id, opener) {
+    const row = state.recentRows.find((item) => item.id === id);
+    if (!row) throw new Error("출제 내역을 새로고침한 뒤 시험지를 다시 선택해 주세요.");
+    const panel = window.Archive2Assign;
+    if (!panel?.open) throw new Error("출제 화면을 불러오지 못했습니다. 페이지를 새로고침해 주세요.");
+    if (panel.isOpen()) return;
+    panel.open({
+      items: [{
+        kind: "history", id: row.id, title: shownTitle(row.title),
+        grade: row.contentGrade || row.targetGrade, subject: row.subjectLabel, count: row.questionCount,
+      }],
+      history: { byPaper: new Map([[row.id, [{
+        id: row.id, classId: row.classId, className: row.className, date: row.date, cancelled: row.isCancelled,
+      }]]]) },
+      request: assignRequest,
+      opener,
+      onDone: () => {
+        scheduleRecentRefetch();
+        window.Archive2Library?.refreshHistory?.();
+      },
+    });
+  }
   async function openRecentAssignmentStatus(id) {
     const assignmentId = String(id || "").trim();
     if (!assignmentId) return;
@@ -593,5 +618,6 @@
     assignmentStatus,
     openAssignmentOutput,
     openRecentAssignmentStatus,
+    openRecentAssignmentIssue,
   });
 })();
