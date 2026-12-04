@@ -311,7 +311,13 @@ window.questionBank = [
     "content": "원점을 출발하여 수&#8203;직선 위를 움직이는 점 $\\mathrm{P}$의 시각 $t$에서 속도가 $v(t)=4t^2-2t^3$일 때, 점 $\\mathrm{P}$가 다시 원점으로 돌아오는 시각을 구하시오.",
     "choices": [],
     "answer": "$\\dfrac{8}{3}$",
-    "solution": "[풀이 전략]\n점 $\\mathrm{P}$가 원점을 출발하였으므로 처음 위치는 $0$입니다. 다시 원점으로 돌아온다는 것은 위치 $x(t) = \\int_0^t v(s) ds = 0$이 되는 양의 시각 $t$를 구하는 것입니다.\n\n[단계별 풀이]\n1단계: 시각 $t$에서의 위치 $x(t)$를 구합니다.\n$$x(t) = \\int_0^t (4s^2 - 2s^3) ds = \\left[\\frac{4}{3}s^3 - \\frac{1}{2}s^4\\right]_0^t = \\frac{4}{3}t^3 - \\frac{1}{2}t^4$$\n\n2단계: 점 $\\mathrm{P}$가 원점으로 돌아오므로 $x(t) = 0$인 방정식을 세웁니다.\n$$\\frac{4}{3}t^3 - \\frac{1}{2}t^4 = 0$$\n양변에 6을 곱하여 공통인수로 묶으면:\n$$8t^3 - 3t^4 = 0 \\iff t^3(8 - 3t) = 0$$\n\n3단계: $t>0$이므로 $8 - 3t = 0 \\implies t = \\frac{8}{3}$입니다.\n\n[오답 및 경계 점검]\n원점으로 돌아오는 시각은 위치가 0이 되는 순간이며, 속도가 0이 되는 순간(운동 방향을 바꾸는 순간)과 혼동하지 않도록 주의합니다.\n\n[결론]\n$\\dfrac{8}{3}$"
+    "solution": "[풀이 전략]\n점 $\\mathrm{P}$가 원점을 출발하였으므로 처음 위치는 $0$입니다. 다시 원점으로 돌아온다는 것은 위치 $x(t) = \\int_0^t v(s) ds = 0$이 되는 양의 시각 $t$를 구하는 것입니다.\n\n[단계별 풀이]\n1단계: 시각 $t$에서의 위치 $x(t)$를 구합니다.\n$$x(t) = \\int_0^t (4s^2 - 2s^3) ds = \\left[\\frac{4}{3}s^3 - \\frac{1}{2}s^4\\right]_0^t = \\frac{4}{3}t^3 - \\frac{1}{2}t^4$$\n\n2단계: 점 $\\mathrm{P}$가 원점으로 돌아오므로 $x(t) = 0$인 방정식을 세웁니다.\n$$\\frac{4}{3}t^3 - \\frac{1}{2}t^4 = 0$$\n양변에 6을 곱하여 공통인수로 묶으면:\n$$8t^3 - 3t^4 = 0 \\iff t^3(8 - 3t) = 0$$\n\n3단계: $t>0$이므로 $8 - 3t = 0 \\implies t = \\frac{8}{3}$입니다.\n\n[오답 및 경계 점검]\n원점으로 돌아오는 시각은 위치가 0이 되는 순간이며, 속도가 0이 되는 순간(운동 방향을 바꾸는 순간)과 혼동하지 않도록 주의합니다.\n\n[결론]\n$\\dfrac{8}{3}$",
+    "solutionImage": "assets/images/비상_미적분1_정적분의활용_중단원학습점검_고2/q11-solution.svg",
+    "solutionImageAlt": "시간 0~8/3의 속도 그래프. t=2 전 양의 넓이와 t=2 후 음의 넓이를 따로 표시하여 변위가 0이 되는 이유를 나타낸다.",
+    "solutionImageCaption": "v(t)=4t²-2t³의 부호는 t=2에서 양에서 음으로 바뀐다. 다시 원점에 오는 때 t=8/3까지 양의 넓이와 음의 넓이가 상쇄된다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_미적분1_정적분의활용_중단원학습점검_고2/q11-solution.plan.json"
   },
   {
     "id": 12,

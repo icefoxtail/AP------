@@ -927,6 +927,10 @@ window.questionBank = [
     "choices": [],
     "answer": "$24x-7y+12=0$",
     "solution": "직선 $l$의 기울기는 $\\frac{3}{4}$, 직선 $m$의 기울기는 $-\\frac{a}{3}$이다. 두 직선이 서로 수직이므로 $\\frac{3}{4}\\left(-\\frac{a}{3}\\right)=-1 \\implies a=4$ 따라서 $m:4x+3y-12=0$이다. 두 직선 $l, m$과 $x$축의 교점을 각각 $A, B$, 두 직선 $l, m$의 교점을 $C$라 하자. $y=0$을 대입하면 $A(-4, 0)$, $B(3, 0)$이고, $3x-4y=-12$, $4x+3y=12$를 연립하면 $C\\left(\\frac{12}{25}, \\frac{84}{25}\\right)$이다. 꼭짓점 $C$를 지나고 $\\triangle ABC$의 넓이를 이등분하는 직선은 변 $AB$의 중점 $M$을 지나므로 $M\\left(\\frac{-4+3}{2}, 0\\right)=M\\left(-\\frac{1}{2}, 0\\right)$ 두 점 $M\\left(-\\frac{1}{2}, 0\\right)$, $C\\left(\\frac{12}{25}, \\frac{84}{25}\\right)$를 지나는 직선의 기울기는 $\\frac{\\frac{84}{25}-0}{\\frac{12}{25}-\\left(-\\frac{1}{2}\\right)}=\\frac{\\frac{84}{25}}{\\frac{49}{50}}=\\frac{168}{49}=\\frac{24}{7}$ 따라서 구하는 직선의 방정식은 $y=\\frac{24}{7}\\left(x+\\frac{1}{2}\\right)$, 즉 $24x-7y+12=0$이다.",
+    "image": "assets/images/23_제일고_1학기_중간_고1_유사/q21-problem.svg",
+    "imageAlt": "좌표평면에서 수직인 두 직선과 x축이 닫힌 삼각형을 만들고 두 직선의 교점에 직각 표시가 있다.",
+    "imageCaption": "서로 수직인 두 직선 l, m과 x축이 이루는 삼각형의 예시 배치이며 넓이를 이등분하는 선은 아직 표시하지 않는다.",
+    "imageSize": "full",
     "score": 5,
     "points": 5,
     "difficultyBucket": 5,
@@ -937,7 +941,12 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H1-RPM-061",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_제일고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "두 직선과 x축의 삼각형에서 C(12/25,84/25)와 AB의 중점 M(−1/2,0)을 이은 직선이 넓이를 이등분한다. 식은 24x−7y+12=0.",
+    "solutionImageCaption": "두 직선과 x축의 삼각형에서 C(12/25,84/25)와 AB의 중점 M(−1/2,0)을 이은 직선이 넓이를 이등분한다. 식은 24x−7y+12=0.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 22,
@@ -975,6 +984,11 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H1-RPM-057",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_제일고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "A(6,6), D(1,5), E(5,1). AD=AE이므로 AH는 DE의 수직이등분선이며 AH=3AG=3√2이다.",
+    "solutionImageCaption": "A(6,6), D(1,5), E(5,1). AD=AE이므로 AH는 DE의 수직이등분선이며 AH=3AG=3√2이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   }
 ];

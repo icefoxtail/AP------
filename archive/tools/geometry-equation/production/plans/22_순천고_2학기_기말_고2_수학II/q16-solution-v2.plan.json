@@ -132,18 +132,21 @@
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "한 주기에서 f의 적분이 0이므로 F의 주기는 4이다.",
+      "condition": "그림은 원문 조건에서 정한 F를 0≤x≤8에 네 삼차 조각으로 표시한다. 두 주기는 같은 모양이며 x=2,4,6의 이어지는 값은 각각 -4,0,-4이다.",
       "mappedTo": [
         "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.sourceDomain",
         "caption"
       ]
     },
     {
       "id": "c2",
-      "condition": "두 주기에서 F의 극솟값은 x=2,6에서 −4이며 y=−2와 x=1,3,5,7에서 만난다. 이 모양은 주기 4로 반복된다.",
+      "condition": "표시한 두 주기에서 극솟값은 x=2,6에서 -4이다. overlays.lines[0]은 y=-2이고 overlays.points의 네 curveX=1,3,5,7에서 F=-2이다.",
       "mappedTo": [
         "graphPlan.requiredPoints",
-        "graphPlan.referenceLines",
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points",
         "graphPlan.axisTickValues"
       ]
     }
@@ -151,5 +154,6 @@
   "newVisualInformation": [
     "F의 정확한 두 주기 구간 다항식을 그리고 주기 4를 시각적으로 반복한다.",
     "두 극솟값 −4와 각 주기에서 y=−2와 만나는 두 교점을 표시한다."
-  ]
+  ],
+  "sourceQuote": "모든 실수 $x$에 대하여 $f(x+4)=f(x)$"
 }

@@ -17,7 +17,7 @@ const read = (root, file) => fs.readFileSync(path.join(root, file));
 const json = value => JSON.stringify(value) + '\n';
 const normalizedText = text => text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
 const keyOf = row => row.sourceFile + '#' + row.sourceOrdinal;
-const validSource = source => typeof source === 'string' && source.startsWith('original/')
+export const validLeafSource = source => typeof source === 'string' && (source.startsWith('original/') || source.startsWith('similar/'))
   && source.endsWith('.js') && core.normalizeFile(source) === source
   && !source.split('/').some(part => !part || part === '.' || part === '..');
 export const leafPath = sourceFile => LEAF_DIRECTORY + '/' + sha256(sourceFile) + '.json';
@@ -28,7 +28,7 @@ export function readLeafIndex(root) {
   if (value.schemaVersion !== INDEX_SCHEMA || !validSha.test(value.baseCatalogSha256)
     || value.baseQuestionIndexReportBlob !== undefined && !validBlob.test(value.baseQuestionIndexReportBlob)
     || !Array.isArray(value.sources) || new Set(value.sources.map(row => row.sourceFile)).size !== value.sources.length
-    || value.sources.some(row => !validSource(row.sourceFile) || !validSha.test(row.sha256)
+    || value.sources.some(row => !validLeafSource(row.sourceFile) || !validSha.test(row.sha256)
       || !validBlob.test(row.baseSourceBlob) || typeof row.answerSolutionOnly !== 'boolean'))
     throw new Error('REGISTRATION_LEAF_INDEX_INVALID');
   return value;
@@ -119,6 +119,9 @@ function assertLocalReplacement(before, candidate, changedUids) {
       for (const current of [prior, next]) {
         delete current.rawQuestionHash;
         delete current.sourceFingerprint;
+        // A changed problem figure participates in this fingerprint. The remaining
+        // fields still check the actual classification, joins and selection flags.
+        if (candidate.sourceFile.startsWith('similar/')) delete current.assignmentFingerprint;
         if (current.metaProjection?.sourceBinding) {
           const { sourceFingerprint, approvedSourceFingerprint, bindingMode, ...unchangedBinding } = current.metaProjection.sourceBinding;
           current.metaProjection = { ...current.metaProjection, sourceBinding: unchangedBinding };

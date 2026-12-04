@@ -1,0 +1,59 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "큰 구 2개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "SPHERE",
+            "radius": 6
+          }
+        ],
+        "dims": [
+          {
+            "radius": "center"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "작은 구 54개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "SPHERE",
+            "radius": 2
+          }
+        ],
+        "dims": [
+          {
+            "radius": "center"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "구의 크기와 개수를 함께 비교하는 부피 보존",
+  "accessibilityDescription": "구의 크기와 개수를 함께 비교하는 부피 보존이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "반지름의 길이가 $6\\,\\mathrm{cm}$인 쇠구슬 $2$개를 녹여 반지름의 길이가 $2\\,\\mathrm{cm}$인 쇠구슬을 만든다. 재료의 손실이 없을 때, 작은 쇠구슬을 몇 개 만들 수 있는가? [4점]",
+      "mappedTo": "panels",
+      "sourceQuote": "반지름의 길이가 $6\\,\\mathrm{cm}$인 쇠구슬 $2$개를"
+    }
+  ],
+  "newVisualInformation": [
+    "큰 구 두 개의 재료를 합친다는 조건을 드러낸다."
+  ],
+  "sourceQuote": "반지름의 길이가 $6\\,\\mathrm{cm}$인 쇠구슬 $2$개를"
+}

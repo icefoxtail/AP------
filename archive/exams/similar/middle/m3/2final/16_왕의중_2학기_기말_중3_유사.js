@@ -246,11 +246,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 5,
     "variationType": "CONCEPT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/16_왕의중_2학기_기말_중3_유사/q05-problem.plan.json",
     "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q05-solution.svg",
     "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 5번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
     "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 5번 해설의 보조 관계와 독립 계산으로 얻은 결론",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/16_왕의중_2학기_기말_중3_유사/q5-problem.svg",
+    "imageAlt": "중심 A인 사분원의 반지름 AC와 AD는 각각 1이다. BC와 DE는 반지름 AD에 수직이고 각 CAB, ACB, AED를 x, y, z로 표시한다.",
+    "imageCaption": "중심 A인 사분원에서 반지름 AC=AD=1이다. 선분 BC와 DE는 AD에 수직이다.",
+    "imageSize": "full"
   },
   {
     "id": 6,

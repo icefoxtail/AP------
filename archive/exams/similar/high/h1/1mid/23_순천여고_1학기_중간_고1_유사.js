@@ -986,7 +986,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-047",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_순천여고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_순천여고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/23_순천여고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설에서 구한 f(x)−g(x)=1−x²의 그래프는 −1≤x≤1에서 x축 위에 있어 조건의 해집합과 일치한다.",
+    "solutionImageCaption": "해설에서 구한 f(x)−g(x)=1−x²의 그래프는 −1≤x≤1에서 x축 위에 있어 조건의 해집합과 일치한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

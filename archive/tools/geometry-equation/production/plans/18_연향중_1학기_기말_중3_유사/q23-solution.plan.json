@@ -1,22 +1,74 @@
 {
-  "capability": "polynomial-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "polynomial",
-    "coefficients": ["0", "-3", "-1/4"],
-    "sourceDomain": {"kind": "ALL_REALS"},
-    "domain": [-12, 0],
-    "viewport": [-12, 1, -2, 11],
-    "axisVariable": "a",
-    "axisTitles": {"x": "a", "y": "m"},
-    "requiredPoints": [{"id": "V", "x": -6, "y": 9}],
-    "axisTickValues": {"x": [-6], "y": [9]}
+    "family": "multi-curve",
+    "viewport": [
+      -14,
+      2,
+      -5,
+      11
+    ],
+    "axisTitles": {
+      "x": "a",
+      "y": "m"
+    },
+    "axisTickValues": {
+      "x": [
+        -6
+      ],
+      "y": [
+        9
+      ]
+    },
+    "curves": [
+      {
+        "id": "m",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-3",
+          "-1/4"
+        ],
+        "domain": [
+          "-12",
+          "0"
+        ],
+        "label": "m"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-6",
+          "y": "9",
+          "coordinates": true
+        }
+      ]
+    }
   },
   "caption": "m(a)=-(a+6)²/4+9의 최댓값은 a=-6에서 9이다.",
-  "accessibilityDescription": "가로축 a, 세로축 m인 아래로 열린 포물선의 꼭짓점은 V(-6,9)이다.",
+  "accessibilityDescription": "가로축은 a, 세로축은 m이다. m(a)=-(a+6)²/4+9의 꼭짓점 V(-6,9)가 최댓값 9를 나타낸다.",
   "sourceQuote": "최솟값이 $m$일 때, $m$의 최댓값",
   "sourceConditions": [
-    {"id": "minimum", "condition": "m=-a²/4-3a", "mappedTo": ["graphPlan.coefficients"]},
-    {"id": "maximum", "condition": "m=-(a+6)²/4+9", "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.axisTitles"]}
+    {
+      "id": "minimum",
+      "condition": "m(a)=-3a-a²/4",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "maximum",
+      "condition": "a=-6에서 최댓값 9",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.axisTitles"
+      ]
+    }
   ],
-  "newVisualInformation": ["x에 대한 최소값을 다시 a의 이차함수로 보고 그 최대를 꼭짓점에서 읽는다."]
+  "newVisualInformation": [
+    "x에 대한 최소값을 다시 a의 이차함수로 보고 그 최대를 꼭짓점에서 읽는다."
+  ],
+  "figureRole": "solution"
 }

@@ -1,0 +1,45 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "HEMISPHERE",
+      "radius": 4
+    },
+    {
+      "id": "s2",
+      "kind": "HEMISPHERE",
+      "radius": 8,
+      "orientation": "APEX_DOWN"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "center"
+    },
+    {
+      "solid": "s2",
+      "radius": "center"
+    }
+  ],
+  "caption": "회전체를 이루는 반지름 4와 8의 두 반구를 분리해 나타낸 보조도",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "작은 반구 반지름 4",
+      "mappedTo": "solids[0].radius"
+    },
+    {
+      "id": "c2",
+      "condition": "큰 반구 반지름 8",
+      "mappedTo": "solids[1].radius"
+    }
+  ],
+  "newVisualInformation": [
+    "두 반구의 곡면과 부피 분리; 접합부의 노출 고리면은 원본 평면도와 해설로 확인"
+  ],
+  "sourceQuote": "회전시키면 위쪽에 반지름 $4\\,\\mathrm{cm}$인 반구, 아래",
+  "accessibilityDescription": "회전체를 이루는 반지름 4와 8의 두 반구를 분리해 나타낸 보조도"
+}

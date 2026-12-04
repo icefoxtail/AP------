@@ -352,7 +352,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "x가 하나여도 y가 여러 개 대응하는 반례이다.",
+    "solutionImageCaption": "x가 하나여도 y가 여러 개 대응하는 반례이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -528,7 +532,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "음의 기울기인 직선은 제2·4사분면을 지나며 x가 증가하면 y가 감소한다.",
+    "solutionImageCaption": "음의 기울기인 직선은 제2·4사분면을 지나며 x가 증가하면 y가 감소한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -572,7 +580,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "같은 좌표축에서 다섯 직선의 기울기 절댓값을 비교한다.",
+    "solutionImageCaption": "같은 좌표축에서 다섯 직선의 기울기 절댓값을 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -617,7 +629,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "가로 변화량 5, 세로 변화량 4로 기울기 4/5를 읽는다.",
+    "solutionImageCaption": "가로 변화량 5, 세로 변화량 4로 기울기 4/5를 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -662,7 +678,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "같은 직선에서 x=3을 읽으면 y=−9이다.",
+    "solutionImageCaption": "같은 직선에서 x=3을 읽으면 y=−9이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -706,7 +726,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "기울기 4는 유지되고 y절편은 0에서 −3으로 이동한다.",
+    "solutionImageCaption": "기울기 4는 유지되고 y절편은 0에서 −3으로 이동한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -750,7 +774,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "두 계산값을 좌표평면의 점으로 찍어 직선을 결정한다.",
+    "solutionImageCaption": "두 계산값을 좌표평면의 점으로 찍어 직선을 결정한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -794,7 +822,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "기울기 3을 결정한 직선에서 두 번째 점의 y좌표를 읽는다.",
+    "solutionImageCaption": "기울기 3을 결정한 직선에서 두 번째 점의 y좌표를 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -838,7 +870,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "두 좌표축과 만나는 점에서 절편을 구분한다.",
+    "solutionImageCaption": "두 좌표축과 만나는 점에서 절편을 구분한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -883,7 +919,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "y절편 4와 x절편 6을 확정한 직선이다.",
+    "solutionImageCaption": "y절편 4와 x절편 6을 확정한 직선이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -959,7 +999,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "거리 조건과 시간 조건을 동시에 만족하는 점은 (6,4)이다.",
+    "solutionImageCaption": "거리 조건과 시간 조건을 동시에 만족하는 점은 (6,4)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -997,6 +1041,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "아래로 5 이동한 직선이 (3,2)를 지난다.",
+    "solutionImageCaption": "아래로 5 이동한 직선이 (3,2)를 지난다.",
+    "solutionImageSize": "full"
   }
 ];

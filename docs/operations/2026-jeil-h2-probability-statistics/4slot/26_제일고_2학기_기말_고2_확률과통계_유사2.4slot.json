@@ -1,0 +1,1658 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h2/2final/26_제일고_2학기_기말_고2_확률과통계_유사2.js",
+  "sourceGitBlobSha": "85e7ebb099ade8caf51f029e967ceffbca876954",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "GPT",
+    "at": "2026-12-04"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "questionUid": "qid_v1_e8471ac1f036681656ab79270e33e5f047c2172c2735e7c58a6028fcf786f332",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률변수",
+            "src": "stem",
+            "quote": "확률변수",
+            "termId": 254
+          },
+          {
+            "term": "개수",
+            "src": "choices",
+            "quote": "임의로 꺼낸 상자에 들어 있는 나사의 개수",
+            "termId": 129
+          }
+        ],
+        "goal": [
+          {
+            "term": "연속확률변수",
+            "src": "stem",
+            "quote": "연속확률변수",
+            "termId": 525
+          }
+        ],
+        "method": [
+          {
+            "term": "정의",
+            "src": "solution",
+            "quote": "확률변수가 취하는 값을 하나씩 셀 수 있으면 이산확률변수이다.",
+            "termId": 369,
+            "evidenceType": "IMPLIED",
+            "justification": "확률변수가 취하는 값을 하나씩 셀 수 있으면 이산확률변수이다."
+          },
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "전선의 길이는 두 길이 사이의 값도 취할 수 있다.",
+            "termId": 320,
+            "evidenceType": "IMPLIED",
+            "justification": "전선의 길이는 두 길이 사이의 값도 취할 수 있다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 2,
+      "questionUid": "qid_v1_90431e54d0e5afd7be33f8ddf177770a58124e5b9f5c59259f5dafcd2366db27",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "모집단",
+            "src": "stem",
+            "quote": "참가자 600명 전체",
+            "termId": 528
+          },
+          {
+            "term": "표본조사",
+            "src": "stem",
+            "quote": "30명을 조사",
+            "termId": 730
+          }
+        ],
+        "goal": [
+          {
+            "term": "표본추출",
+            "src": "stem",
+            "quote": "표본 추출 방법",
+            "termId": 530
+          },
+          {
+            "term": "확률",
+            "src": "choices",
+            "quote": "전체 참가자 명단에서 서로 다른 번호 30개를 임의로 고르면 각 참가자의 추출 확률은 같다.",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "임의추출",
+            "src": "solution",
+            "quote": "전체 600명의 서로 다른 번호 중 30개를 무작위로 고르면 한 사람이 포함될 확률은 모두 $30/600$이다.",
+            "termId": 665,
+            "evidenceType": "IMPLIED",
+            "justification": "전체 600명의 서로 다른 번호 중 30개를 무작위로 고르면 한 사람이 포함될 확률은 모두 $30/600$이다."
+          },
+          {
+            "term": "비율",
+            "src": "solution",
+            "quote": "부문별로 10명씩 고를 때 초등부의 추출 확률은 $10/180$, 중등부의 추출 확률은 $10/240$이다.",
+            "termId": 650,
+            "evidenceType": "IMPLIED",
+            "justification": "부문별로 10명씩 고를 때 초등부의 추출 확률은 $10/180$, 중등부의 추출 확률은 $10/240$이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "확률",
+            "src": "choices",
+            "quote": "전체 참가자 명단에서 서로 다른 번호 30개를 임의로 고르면 각 참가자의 추출 확률은 같다.",
+            "termId": 130
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 3,
+      "questionUid": "qid_v1_ad7ad3c7a0657e176659dbc6f3a115aaf7cd68abea3c1ab827d6175fbf8999b1",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률분포표",
+            "src": "stem",
+            "quote": "확률분포표",
+            "termId": 636
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "흰 공의 개수",
+            "termId": 129
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "$a$의 값",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "확률의총합",
+            "src": "solution",
+            "quote": "따라서 세 확률의 합이 1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "따라서 세 확률의 합이 1이다.",
+            "termId": 757
+          },
+          {
+            "term": "확률분포",
+            "src": "solution",
+            "quote": "따라서 세 확률의 합이 1이다.",
+            "termId": 689,
+            "evidenceType": "IMPLIED",
+            "justification": "따라서 세 확률의 합이 1이다."
+          },
+          {
+            "term": "등식의성질",
+            "src": "solution",
+            "quote": "$\\dfrac{1}{15}+a+\\dfrac{2}{5}=1$이다.",
+            "termId": 433,
+            "evidenceType": "IMPLIED",
+            "justification": "$\\dfrac{1}{15}+a+\\dfrac{2}{5}=1$이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "비복원추출",
+            "src": "stem",
+            "quote": "동시에 2개를 꺼낸다",
+            "termId": 532
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 4,
+      "questionUid": "qid_v1_df698a9a8ba283dc0d26869986f980fea95710c373b3c7eff60d0583f70854cd",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률분포표",
+            "src": "stem",
+            "quote": "확률분포",
+            "termId": 636
+          },
+          {
+            "term": "확률변수",
+            "src": "stem",
+            "quote": "원점수 $X$",
+            "termId": 254
+          }
+        ],
+        "goal": [
+          {
+            "term": "기댓값",
+            "src": "stem",
+            "quote": "기댓값",
+            "termId": 255
+          }
+        ],
+        "method": [
+          {
+            "term": "기댓값",
+            "src": "solution",
+            "quote": "$E(X)=(-1)\\times\\dfrac14+1\\times\\dfrac12+2\\times\\dfrac14=\\dfrac34$이다.",
+            "termId": 255,
+            "evidenceType": "IMPLIED",
+            "justification": "$E(X)=(-1)\\times\\dfrac14+1\\times\\dfrac12+2\\times\\dfrac14=\\dfrac34$이다."
+          },
+          {
+            "term": "확률변수의일차식",
+            "src": "solution",
+            "quote": "$E(4X+2)=4E(X)+2=4\\times\\dfrac34+2=5$이다.",
+            "termId": 684,
+            "evidenceType": "IMPLIED",
+            "justification": "$E(4X+2)=4E(X)+2=4\\times\\dfrac34+2=5$이다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "원점수의 기댓값은 각 점수에 그 확률을 곱한 값의 합이다.",
+            "termId": 286,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 5,
+      "questionUid": "qid_v1_164a0a8745edab8ac74a33b18862c5952b6b09e2173c5f623d30e975c62cc155",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "src": "stem",
+            "quote": "정규분포",
+            "termId": 258
+          },
+          {
+            "term": "표준편차",
+            "src": "stem",
+            "quote": "표준편차",
+            "termId": 728
+          },
+          {
+            "term": "표본평균",
+            "src": "stem",
+            "quote": "표본평균",
+            "termId": 259
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "$n+E(\\overline X)$",
+            "termId": 286
+          }
+        ],
+        "method": [
+          {
+            "term": "표본의크기",
+            "src": "solution",
+            "quote": "따라서 표본의 크기는 $n=25$이다.",
+            "termId": 638,
+            "evidenceType": "IMPLIED",
+            "justification": "따라서 표본의 크기는 $n=25$이다."
+          },
+          {
+            "term": "표본평균",
+            "src": "solution",
+            "quote": "표본평균의 기댓값은 모평균과 같아 $E(\\overline X)=12$이다.",
+            "termId": 259,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준편차",
+            "src": "solution",
+            "quote": "표본평균의 표준편차는 모표준편차를 $\\sqrt n$으로 나눈 값이다.",
+            "termId": 728,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "서로 독립적으로",
+            "termId": 250
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 6,
+      "questionUid": "qid_v1_b48054f6396be789370d9ed005fc8e951215ead2f28f770ba46b9be42d45f4ed",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이항분포",
+            "src": "stem",
+            "quote": "이항분포",
+            "termId": 257
+          },
+          {
+            "term": "표준정규분포",
+            "src": "stem",
+            "quote": "$P(0\\le Z\\le z)$",
+            "termId": 527
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "확률을 구하려",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "정규분포",
+            "src": "solution",
+            "quote": "두 경계가 모두 평균보다 크므로 $P(0\\le Z\\le2)$에서 $P(0\\le Z\\le0.5)$를 뺀다.",
+            "termId": 258,
+            "evidenceType": "IMPLIED",
+            "justification": "두 경계가 모두 평균보다 크므로 $P(0\\le Z\\le2)$에서 $P(0\\le Z\\le0.5)$를 뺀다."
+          },
+          {
+            "term": "정규근사",
+            "src": "solution",
+            "quote": "두 경계가 모두 평균보다 크므로 $P(0\\le Z\\le2)$에서 $P(0\\le Z\\le0.5)$를 뺀다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 경계가 모두 평균보다 크므로 $P(0\\le Z\\le2)$에서 $P(0\\le Z\\le0.5)$를 뺀다.",
+            "termId": 758
+          },
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "75를 표준화하면 $(75-72)/6=0.5$이다.",
+            "termId": 729,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "두 경계가 모두 평균보다 크므로 $P(0\\le Z\\le2)$에서 $P(0\\le Z\\le0.5)$를 뺀다.",
+            "termId": 288,
+            "evidenceType": "IMPLIED",
+            "justification": "두 경계가 모두 평균보다 크므로 $P(0\\le Z\\le2)$에서 $P(0\\le Z\\le0.5)$를 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "75 이상 84 이하",
+            "termId": 297
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 7,
+      "questionUid": "qid_v1_3ae44037615b260ba9d1d346ac2648bc2abbba43886be2254a8815699d762490",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "표준점수",
+            "src": "stem",
+            "quote": "환산점수",
+            "termId": 759
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "평균",
+            "termId": 262
+          },
+          {
+            "term": "표준편차",
+            "src": "stem",
+            "quote": "표준편차",
+            "termId": 728
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "높은 종목부터 순서대로",
+            "termId": 29
+          }
+        ],
+        "method": [
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "갑에서 $(m-x)/s=(50-48)/4=0.5$이므로 환산점수는 55점이다.",
+            "termId": 729,
+            "evidenceType": "IMPLIED",
+            "justification": "갑에서 $(m-x)/s=(50-48)/4=0.5$이므로 환산점수는 55점이다."
+          },
+          {
+            "term": "표준점수",
+            "src": "solution",
+            "quote": "갑에서 $(m-x)/s=(50-48)/4=0.5$이므로 환산점수는 55점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "갑에서 $(m-x)/s=(50-48)/4=0.5$이므로 환산점수는 55점이다.",
+            "termId": 759
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "$60>55>45$이므로 을, 갑, 병 순이다.",
+            "termId": 28,
+            "evidenceType": "IMPLIED",
+            "justification": "$60>55>45$이므로 을, 갑, 병 순이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 8,
+      "questionUid": "qid_v1_3d2aa8b5f4dcd627c9015dae2725243685a0b1292c96202dda3f50c31cbb27ae",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "src": "stem",
+            "quote": "정규분포",
+            "termId": 258
+          },
+          {
+            "term": "표본의크기",
+            "src": "stem",
+            "quote": "부품 25개",
+            "termId": 638
+          },
+          {
+            "term": "표본평균",
+            "src": "stem",
+            "quote": "측정값의 평균",
+            "termId": 259
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "src": "stem",
+            "quote": "$c$는",
+            "termId": 308
+          }
+        ],
+        "method": [
+          {
+            "term": "표본평균",
+            "src": "solution",
+            "quote": "표본평균의 표준편차는 $10/\\sqrt{25}=2$이다.",
+            "termId": 259,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "여사건",
+            "src": "solution",
+            "quote": "표준정규분포에서 $P(Z\\ge2)=0.5-0.4772=0.0228$이다.",
+            "termId": 253,
+            "evidenceType": "IMPLIED",
+            "justification": "표준정규분포에서 $P(Z\\ge2)=0.5-0.4772=0.0228$이다."
+          },
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "따라서 $(c-30)/2=2$를 만족한다.",
+            "termId": 729,
+            "evidenceType": "IMPLIED",
+            "justification": "따라서 $(c-30)/2=2$를 만족한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "$c$ 이상",
+            "termId": 297
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 9,
+      "questionUid": "qid_v1_a061eb394550646ed8f7995b9efe8b6cbbeb9cc41a90112a7f22ff2753eba7a7",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "모비율",
+            "src": "stem",
+            "quote": "당첨될 확률은 $0.2$",
+            "termId": 639
+          },
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "당첨된 표의 비율",
+            "termId": 650
+          },
+          {
+            "term": "표본의크기",
+            "src": "stem",
+            "quote": "100번",
+            "termId": 638
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "이하일 확률",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "표본비율",
+            "src": "solution",
+            "quote": "당첨 표본비율을 $\\hat p$라 하면 평균은 $p=0.2$이다.",
+            "termId": 640,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정규분포",
+            "src": "solution",
+            "quote": "정규근사로 얻는 확률은 $0.3413+0.4332=0.7745$이다.",
+            "termId": 258,
+            "evidenceType": "IMPLIED",
+            "justification": "정규근사로 얻는 확률은 $0.3413+0.4332=0.7745$이다."
+          },
+          {
+            "term": "정규근사",
+            "src": "solution",
+            "quote": "정규근사로 얻는 확률은 $0.3413+0.4332=0.7745$이다.",
+            "evidenceType": "NAMED",
+            "termId": 758
+          },
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "아래 경계의 표준화 값은 $(0.16-0.2)/0.04=-1$이다.",
+            "termId": 729,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "복원추출",
+            "src": "stem",
+            "quote": "되돌려 놓고",
+            "termId": 531
+          },
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "이상 $0.26$ 이하",
+            "termId": 297
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 10,
+      "questionUid": "qid_v1_3ee46ec757fe28b6549dd903fd0f92c9afb6257ae56315616d34caa2b7600f51",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "src": "stem",
+            "quote": "정규분포",
+            "termId": 258
+          },
+          {
+            "term": "확률변수",
+            "src": "stem",
+            "quote": "작업 시간 $X$",
+            "termId": 254
+          }
+        ],
+        "goal": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "평균 작업 시간",
+            "termId": 262
+          }
+        ],
+        "method": [
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "갑 공정에서 30분을 표준화한 값은 $(30-24)/4=1.5$이다.",
+            "termId": 729,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대칭성",
+            "src": "solution",
+            "quote": "을 공정은 왼쪽 꼬리를 이용하므로 같은 넓이에 대응하는 표준화 값은 $-1.5$이다.",
+            "termId": 110,
+            "evidenceType": "IMPLIED",
+            "justification": "을 공정은 왼쪽 꼬리를 이용하므로 같은 넓이에 대응하는 표준화 값은 $-1.5$이다."
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "따라서 $(21-m)/6=-1.5$이다.",
+            "termId": 64,
+            "evidenceType": "IMPLIED",
+            "justification": "따라서 $(21-m)/6=-1.5$이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 11,
+      "questionUid": "qid_v1_fd4921cd7adb2a91802b8207df42d7b8a648518d7f930880e315ddcbc7e4c016",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "연속확률변수",
+            "src": "stem",
+            "quote": "연속확률변수",
+            "termId": 525
+          },
+          {
+            "term": "확률밀도함수",
+            "src": "stem",
+            "quote": "확률밀도함수",
+            "termId": 690
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "$a+P(X\\ge2)$",
+            "termId": 286
+          }
+        ],
+        "method": [
+          {
+            "term": "확률분포",
+            "src": "solution",
+            "quote": "$1$에서 $3$까지의 삼각형의 넓이는 $1-1/3=2/3$이다.",
+            "termId": 689,
+            "evidenceType": "IMPLIED",
+            "justification": "$1$에서 $3$까지의 삼각형의 넓이는 $1-1/3=2/3$이다."
+          },
+          {
+            "term": "확률의총합",
+            "src": "solution",
+            "quote": "$1$에서 $3$까지의 삼각형의 넓이는 $1-1/3=2/3$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "$1$에서 $3$까지의 삼각형의 넓이는 $1-1/3=2/3$이다.",
+            "termId": 757
+          },
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "$2$에서 $3$까지는 밑변이 1이고 높이가 $b$인 삼각형이다.",
+            "termId": 752,
+            "evidenceType": "IMPLIED",
+            "justification": "$2$에서 $3$까지는 밑변이 1이고 높이가 $b$인 삼각형이다."
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "$0$에서 $1$까지는 폭이 1이고 높이가 $a$인 직사각형이다.",
+            "termId": 213,
+            "evidenceType": "IMPLIED",
+            "justification": "$0$에서 $1$까지는 폭이 1이고 높이가 $a$인 직사각형이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "$1\\le x\\le3$",
+            "termId": 297
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 12,
+      "questionUid": "qid_v1_7859e65a7b8d18c2c127c15c2d1a7717fd1ec394e1b61dba75ebc704f044b0b5",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이항분포",
+            "src": "stem",
+            "quote": "이항분포",
+            "termId": 257
+          },
+          {
+            "term": "분산",
+            "src": "stem",
+            "quote": "$V(2X+3)=9$",
+            "termId": 256
+          }
+        ],
+        "goal": [
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "확률의 비",
+            "termId": 650
+          }
+        ],
+        "method": [
+          {
+            "term": "분산",
+            "src": "solution",
+            "quote": "분산의 성질에 의해 $V(2X+3)=4V(X)$이다.",
+            "termId": 256,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "이차방정식",
+            "src": "solution",
+            "quote": "$p^2-p+3/16=0$의 두 근은 $1/4$, $3/4$이다.",
+            "termId": 65,
+            "evidenceType": "IMPLIED",
+            "justification": "$p^2-p+3/16=0$의 두 근은 $1/4$, $3/4$이다."
+          },
+          {
+            "term": "확률질량함수",
+            "src": "solution",
+            "quote": "$P(X=11)=12p^{11}(1-p)$이고 $P(X=12)=p^{12}$이다.",
+            "termId": 526,
+            "evidenceType": "IMPLIED",
+            "justification": "$P(X=11)=12p^{11}(1-p)$이고 $P(X=12)=p^{12}$이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "$p>\\dfrac12$",
+            "termId": 297
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 13,
+      "questionUid": "qid_v1_9650b267b8fe134c018e3ec7a8a94a3adc0c0747c5b73087f6f4555979a45dbc",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "모비율",
+            "src": "stem",
+            "quote": "모비율",
+            "termId": 639
+          },
+          {
+            "term": "신뢰도",
+            "src": "stem",
+            "quote": "신뢰도 99%",
+            "termId": 535
+          },
+          {
+            "term": "신뢰구간",
+            "src": "stem",
+            "quote": "신뢰구간",
+            "termId": 678
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "처음 조사를 요청한 사람은 몇 명",
+            "termId": 129
+          }
+        ],
+        "method": [
+          {
+            "term": "표본비율",
+            "src": "solution",
+            "quote": "두 끝의 평균인 표본비율은 $(0.29808+0.42192)/2=0.36$이다.",
+            "termId": 640,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "신뢰구간",
+            "src": "solution",
+            "quote": "오차한계는 $0.42192-0.36=0.06192$이다.",
+            "termId": 678,
+            "evidenceType": "IMPLIED",
+            "justification": "오차한계는 $0.42192-0.36=0.06192$이다."
+          },
+          {
+            "term": "표본의크기",
+            "src": "solution",
+            "quote": "$0.36\\times0.64/n=0.024^2$이므로 응답자 수는 $n=400$이다.",
+            "termId": 638,
+            "evidenceType": "IMPLIED",
+            "justification": "$0.36\\times0.64/n=0.024^2$이므로 응답자 수는 $n=400$이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "src": "stem",
+            "quote": "임의추출",
+            "termId": 665
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 14,
+      "questionUid": "qid_v1_7cbc533dbc79c387fc35ee44b02a01b7d5f881a04ba94063afe70de0fad0327b",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "신뢰구간",
+            "src": "stem",
+            "quote": "신뢰구간",
+            "termId": 678
+          },
+          {
+            "term": "신뢰도",
+            "src": "stem",
+            "quote": "신뢰도",
+            "termId": 535
+          },
+          {
+            "term": "표본의크기",
+            "src": "stem",
+            "quote": "표본의 크기",
+            "termId": 638
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "그 길이는",
+            "termId": 215
+          }
+        ],
+        "method": [
+          {
+            "term": "신뢰구간",
+            "src": "solution",
+            "quote": "신뢰구간 길이는 임계값에 표준오차를 곱한 뒤 두 배 한 값이다.",
+            "termId": 678,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준편차",
+            "src": "solution",
+            "quote": "처음 표준오차는 $15.68/(2\\times1.96)=4$이다.",
+            "termId": 728,
+            "evidenceType": "IMPLIED",
+            "justification": "처음 표준오차는 $15.68/(2\\times1.96)=4$이다."
+          },
+          {
+            "term": "반비례",
+            "src": "solution",
+            "quote": "표본 크기가 네 배이면 표준오차는 $\\sqrt4=2$로 나눈 값이다.",
+            "termId": 291,
+            "evidenceType": "IMPLIED",
+            "justification": "표본 크기가 네 배이면 표준오차는 $\\sqrt4=2$로 나눈 값이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "모표준편차",
+            "src": "stem",
+            "quote": "모표준편차가 알려진",
+            "termId": 534
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 15,
+      "questionUid": "qid_v1_465d8e1719ef0dd87907951a540bc0cf947fea52ac0aa835ace7fc29a6e608aa",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률분포표",
+            "src": "stem",
+            "quote": "다음 표",
+            "termId": 636
+          },
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "$Y=|X-m|$",
+            "termId": 24
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "평균",
+            "termId": 262
+          }
+        ],
+        "goal": [
+          {
+            "term": "분산",
+            "src": "stem",
+            "quote": "분산은",
+            "termId": 256
+          }
+        ],
+        "method": [
+          {
+            "term": "기댓값",
+            "src": "solution",
+            "quote": "$E(Y^2)=0^2\\times\\dfrac12+2^2\\times\\dfrac38+4^2\\times\\dfrac18$이다.",
+            "termId": 255,
+            "evidenceType": "IMPLIED",
+            "justification": "$E(Y^2)=0^2\\times\\dfrac12+2^2\\times\\dfrac38+4^2\\times\\dfrac18$이다."
+          },
+          {
+            "term": "분산",
+            "src": "solution",
+            "quote": "$Y^2=(X-m)^2$이므로 $V(X)=E(Y^2)$이다.",
+            "termId": 256,
+            "evidenceType": "IMPLIED",
+            "justification": "$Y^2=(X-m)^2$이므로 $V(X)=E(Y^2)$이다."
+          },
+          {
+            "term": "확률변수의일차식",
+            "src": "solution",
+            "quote": "상수 5는 분산을 바꾸지 않고 계수 2는 분산을 네 배로 만든다.",
+            "termId": 684,
+            "evidenceType": "IMPLIED",
+            "justification": "상수 5는 분산을 바꾸지 않고 계수 2는 분산을 네 배로 만든다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 16,
+      "questionUid": "qid_v1_cb670b1b477d00be75bed8e4afff18798b923982c8f5bc28758ba5c25bdcc2c7",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률밀도함수",
+            "src": "stem",
+            "quote": "확률밀도함수",
+            "termId": 690
+          },
+          {
+            "term": "그래프",
+            "src": "stem",
+            "quote": "그래프",
+            "termId": 107
+          },
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "P(X\\le a)",
+            "termId": 130
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "$p+q$",
+            "termId": 286
+          }
+        ],
+        "method": [
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "밑변과 높이로 비를 쓰면 $ak:2(6-a)k=1:4$이다.",
+            "termId": 752,
+            "evidenceType": "IMPLIED",
+            "justification": "밑변과 높이로 비를 쓰면 $ak:2(6-a)k=1:4$이다."
+          },
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "$[1,2]$에서 생기는 삼각형은 왼쪽 삼각형과 닮았고 밑변은 절반이다.",
+            "termId": 192,
+            "evidenceType": "IMPLIED",
+            "justification": "$[1,2]$에서 생기는 삼각형은 왼쪽 삼각형과 닮았고 밑변은 절반이다."
+          },
+          {
+            "term": "닮음비",
+            "src": "solution",
+            "quote": "그 넓이는 왼쪽 전체의 $1/4$이므로 $P(1\\le X\\le2)=1/20$이다.",
+            "termId": 721,
+            "evidenceType": "IMPLIED",
+            "justification": "그 넓이는 왼쪽 전체의 $1/4$이므로 $P(1\\le X\\le2)=1/20$이다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "$P(1\\le X\\le m)=2/5-3/20=1/4$이다.",
+            "termId": 288,
+            "evidenceType": "IMPLIED",
+            "justification": "$P(1\\le X\\le m)=2/5-3/20=1/4$이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "$k>0$",
+            "termId": 396
+          },
+          {
+            "term": "서로소",
+            "src": "stem",
+            "quote": "서로소인",
+            "termId": 19
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "자연수",
+            "termId": 1
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 17,
+      "questionUid": "qid_v1_a92be24eb3316a09d0abd2345511ad0f2e45421b119977558d148aa0c4a89e78",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "독립 시행",
+            "termId": 250
+          },
+          {
+            "term": "기댓값",
+            "src": "stem",
+            "quote": "E(S^2)",
+            "termId": 255
+          }
+        ],
+        "goal": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "자연수 $n$",
+            "termId": 1
+          }
+        ],
+        "method": [
+          {
+            "term": "이항분포",
+            "src": "solution",
+            "quote": "성공 횟수 $Y$는 이항분포 $B(n,2/3)$을 따른다.",
+            "termId": 257,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률변수의일차식",
+            "src": "solution",
+            "quote": "실패 횟수는 $n-Y$이므로 총점은 $S=2Y-(n-Y)=3Y-n$이다.",
+            "termId": 684,
+            "evidenceType": "IMPLIED",
+            "justification": "실패 횟수는 $n-Y$이므로 총점은 $S=2Y-(n-Y)=3Y-n$이다."
+          },
+          {
+            "term": "분산",
+            "src": "solution",
+            "quote": "$E(S^2)=V(S)+E(S)^2=n^2+2n$이다.",
+            "termId": 256,
+            "evidenceType": "IMPLIED",
+            "justification": "$E(S^2)=V(S)+E(S)^2=n^2+2n$이다."
+          },
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "$n^2+2n-143=(n-11)(n+13)=0$이다.",
+            "termId": 42,
+            "evidenceType": "IMPLIED",
+            "justification": "$n^2+2n-143=(n-11)(n+13)=0$이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "성공 확률",
+            "termId": 130
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 18,
+      "questionUid": "qid_v1_6d7d4c1ac8836410534e1585c5d0a93c24357161da8bb98fe535f33a52d97455",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "모비율",
+            "src": "stem",
+            "quote": "모비율",
+            "termId": 639
+          },
+          {
+            "term": "표본의크기",
+            "src": "stem",
+            "quote": "표본 크기",
+            "termId": 638
+          },
+          {
+            "term": "신뢰구간",
+            "src": "stem",
+            "quote": "신뢰구간",
+            "termId": 678
+          }
+        ],
+        "goal": [
+          {
+            "term": "모비율",
+            "src": "stem",
+            "quote": "모비율을 골라 쓰고",
+            "termId": 639
+          },
+          {
+            "term": "이항분포",
+            "src": "stem",
+            "quote": "$X$의 분포",
+            "termId": 257
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "신뢰구간 길이",
+            "termId": 215
+          }
+        ],
+        "method": [
+          {
+            "term": "정의",
+            "src": "solution",
+            "quote": "모비율은 모집단에서 정해진 성공 비율이다.",
+            "termId": 369,
+            "evidenceType": "IMPLIED",
+            "justification": "모비율은 모집단에서 정해진 성공 비율이다."
+          },
+          {
+            "term": "이항분포",
+            "src": "solution",
+            "quote": "성공 확률 $p$인 독립 시행을 $n$번 하므로 $X$는 $B(n,p)$를 따른다.",
+            "termId": 257,
+            "evidenceType": "IMPLIED",
+            "justification": "성공 확률 $p$인 독립 시행을 $n$번 하므로 $X$는 $B(n,p)$를 따른다."
+          },
+          {
+            "term": "반비례",
+            "src": "solution",
+            "quote": "표본 크기를 네 배로 바꾸면 분모가 두 배이므로 길이는 $1/2$배이다.",
+            "termId": 291,
+            "evidenceType": "IMPLIED",
+            "justification": "표본 크기를 네 배로 바꾸면 분모가 두 배이므로 길이는 $1/2$배이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "신뢰도",
+            "src": "stem",
+            "quote": "신뢰도를 고정",
+            "termId": 535
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 19,
+      "questionUid": "qid_v1_dd9728d44c6150d6c48fec4ee75877bebb39ac66a8e8b4682dbfde754d12d9b2",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "src": "stem",
+            "quote": "정규분포",
+            "termId": 258
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "평균",
+            "termId": 262
+          },
+          {
+            "term": "표준편차",
+            "src": "stem",
+            "quote": "표준편차",
+            "termId": 728
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "재포장 확률",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "$E(T)=16\\times12=192$이다.",
+            "termId": 286,
+            "evidenceType": "IMPLIED",
+            "justification": "$E(T)=16\\times12=192$이다."
+          },
+          {
+            "term": "분산",
+            "src": "solution",
+            "quote": "$V(T)=16\\times2^2=64$이므로 표준편차는 8이다.",
+            "termId": 256,
+            "evidenceType": "IMPLIED",
+            "justification": "$V(T)=16\\times2^2=64$이므로 표준편차는 8이다."
+          },
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "180을 표준화하면 $(180-192)/8=-1.5$이다.",
+            "termId": 729,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률의덧셈정리",
+            "src": "solution",
+            "quote": "두 경우는 겹치지 않으므로 재포장 확률은 $0.0668+0.0228=0.0896$이다.",
+            "termId": 522,
+            "evidenceType": "IMPLIED",
+            "justification": "두 경우는 겹치지 않으므로 재포장 확률은 $0.0668+0.0228=0.0896$이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "서로 독립",
+            "termId": 250
+          },
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "180 g 미만이거나 208 g을 초과",
+            "termId": 297
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_a1e86d105f9d7198bfbdc48c99451b79f473a189c444e1a8df5c07f2cd5be1fd",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "합격할 확률",
+            "termId": 130
+          },
+          {
+            "term": "표준정규분포",
+            "src": "stem",
+            "quote": "$P(0\\le Z\\le z)$",
+            "termId": 527
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "확률의 근삿값",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "이항분포",
+            "src": "solution",
+            "quote": "불합격 수 $Y$는 이항분포 $B(n,1/4)$를 따른다.",
+            "termId": 257,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정규분포",
+            "src": "solution",
+            "quote": "$0.0668=0.5-0.4332$이므로 39의 표준화 값은 $-1.5$이다.",
+            "termId": 258,
+            "evidenceType": "IMPLIED",
+            "justification": "$0.0668=0.5-0.4332$이므로 39의 표준화 값은 $-1.5$이다."
+          },
+          {
+            "term": "정규근사",
+            "src": "solution",
+            "quote": "$0.0668=0.5-0.4332$이므로 39의 표준화 값은 $-1.5$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "$0.0668=0.5-0.4332$이므로 39의 표준화 값은 $-1.5$이다.",
+            "termId": 758
+          },
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "$(39-n/4)/(\\sqrt{3n}/4)=-1.5$이므로 $2n-312=3\\sqrt{3n}$이다.",
+            "termId": 729,
+            "evidenceType": "IMPLIED",
+            "justification": "$(39-n/4)/(\\sqrt{3n}/4)=-1.5$이므로 $2n-312=3\\sqrt{3n}$이다."
+          },
+          {
+            "term": "치환",
+            "src": "solution",
+            "quote": "$t=\\sqrt{n/3}>0$이라 두면 $n=3t^2$, $\\sqrt{3n}=3t$이다.",
+            "termId": 52,
+            "evidenceType": "IMPLIED",
+            "justification": "$t=\\sqrt{n/3}>0$이라 두면 $n=3t^2$, $\\sqrt{3n}=3t$이다."
+          },
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "(2t+13)(t-8)=0",
+            "termId": 42,
+            "evidenceType": "IMPLIED",
+            "justification": "표본 크기의 제곱근을 나타내는 양의 변수에 대한 이차식을 인수분해한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "132개 이상 141개 이하",
+            "termId": 297
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 21,
+      "questionUid": "qid_v1_d2a2fc5b4dd21fc80c7ca8b3c264df0717ae15b3a9201d1c310424046df89e22",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "연속확률변수",
+            "src": "stem",
+            "quote": "연속확률변수",
+            "termId": 525
+          },
+          {
+            "term": "확률밀도함수",
+            "src": "stem",
+            "quote": "확률밀도함수",
+            "termId": 690
+          },
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "$f(x)=k|x-1|$",
+            "termId": 24
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "src": "stem",
+            "quote": "$b$와 $k$",
+            "termId": 308
+          }
+        ],
+        "method": [
+          {
+            "term": "사다리꼴",
+            "src": "solution",
+            "quote": "폭이 1인 사다리꼴이므로 $P(X\\le0)=(2k+k)/2=3k/2$이다.",
+            "termId": 167,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "$[1,b]$의 삼각형 넓이는 $k(b-1)^2/2$이다.",
+            "termId": 752,
+            "evidenceType": "IMPLIED",
+            "justification": "$[1,b]$의 삼각형 넓이는 $k(b-1)^2/2$이다."
+          },
+          {
+            "term": "등식의성질",
+            "src": "solution",
+            "quote": "조건에 대입하면 $(b-1)^2-1=24$이다.",
+            "termId": 433,
+            "evidenceType": "IMPLIED",
+            "justification": "조건에 대입하면 $(b-1)^2-1=24$이다."
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "밀도 전체 넓이 $2k+25k/2=1$이므로 $k=2/29$이다.",
+            "termId": 213,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "$b>2$",
+            "termId": 297
+          },
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "$k>0$",
+            "termId": 396
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "itemCount": 21,
+    "sourceGitBlobSha": "85e7ebb099ade8caf51f029e967ceffbca876954",
+    "matchedQuotes": 169,
+    "validatorFail": [],
+    "validatorWarn": []
+  }
+}

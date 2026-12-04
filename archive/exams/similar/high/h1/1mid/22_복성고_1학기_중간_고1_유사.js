@@ -464,7 +464,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-057",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_1학기_중간_고1_유사/q10-solution.svg",
+    "solutionImageAlt": "D(2,1/3), E(6,7/3), F(1,10/3)를 연결한 삼각형의 무게중심은 G(3,2)이다.",
+    "solutionImageCaption": "D(2,1/3), E(6,7/3), F(1,10/3)를 연결한 삼각형의 무게중심은 G(3,2)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,

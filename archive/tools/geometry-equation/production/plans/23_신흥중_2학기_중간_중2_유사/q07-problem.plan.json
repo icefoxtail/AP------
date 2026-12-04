@@ -55,7 +55,7 @@
         ],
         "args": {},
         "outputType": "LINE",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "R",
@@ -87,7 +87,7 @@
         ],
         "args": {},
         "outputType": "LINE",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "lAB",
@@ -98,7 +98,7 @@
         ],
         "args": {},
         "outputType": "LINE",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "A",
@@ -141,7 +141,7 @@
         ],
         "args": {},
         "outputType": "LINE",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "E",
@@ -249,6 +249,30 @@
         "label": "52",
         "style": "ARC",
         "factRole": "GIVEN"
+      },
+      {
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 90,
+        "label": "90",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aD",
+        "refs": [
+          "E",
+          "D",
+          "C"
+        ],
+        "value": 90,
+        "label": "90",
+        "style": "ARC",
+        "factRole": "GIVEN"
       }
     ],
     "equalLengths": [
@@ -275,7 +299,8 @@
       "sourceQuote": "\\angle B=90^\\circ$인 직각삼각형 $ABC$에",
       "mappedTo": [
         "rightAngles[0]",
-        "mathPlan.nodes[5]"
+        "displaySegments[0]",
+        "displaySegments[2]"
       ]
     },
     {
@@ -292,8 +317,9 @@
       "condition": "D를 지나는 수선과 AB의 교점이 E이다.",
       "sourceQuote": "점 $D$에서 $\\overline{AC}$에 수직인 직선을",
       "mappedTo": [
-        "mathPlan.nodes[8]",
         "mathPlan.nodes[9]",
+        "displaySegments[5]",
+        "displaySegments[6]",
         "rightAngles[1]"
       ]
     },

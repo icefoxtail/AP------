@@ -241,7 +241,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 5,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "깨진 원의 호 AB, 현 AB의 중점 D, 현에 수직인 CD, AD=BD=6 cm, CD=2 cm의 원문 도형.",
+    "solutionImageCaption": "깨진 원의 호 AB, 현 AB의 중점 D, 현에 수직인 CD, AD=BD=6 cm, CD=2 cm의 원문 도형.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -759,7 +763,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 16,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "풀이용: 치과 환자 5명의 대기 시간과 평균 16분에 대한 편차를 나타낸 점도표",
+    "solutionImageCaption": "풀이용: 치과 환자 5명의 대기 시간과 평균 16분에 대한 편차를 나타낸 점도표",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -805,7 +813,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 17,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "풀이용: 조건 (가)의 변량 분포와 중앙값 9를 나타낸 점도표이다. 조건 (나)의 다섯 변량 3, 16, a, b, 15의 중앙값은 13이고 평균은 b-2이다.",
+    "solutionImageCaption": "풀이용: 조건 (가)의 변량 분포와 중앙값 9를 나타낸 점도표이다. 조건 (나)의 다섯 변량 3, 16, a, b, 15의 중앙값은 13이고 평균은 b-2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -899,7 +911,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 19,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "말하기·쓰기 점수가 모두 8점 이상인 산점도의 우상단 영역을 강조한 해설 그림.",
+    "solutionImageCaption": "말하기·쓰기 점수가 모두 8점 이상인 산점도의 우상단 영역을 강조한 해설 그림.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -947,7 +963,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 20,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "미술 점수가 음악 점수보다 높은 다섯 학생을 대각선 위쪽에서 확인하는 해설 산점도.",
+    "solutionImageCaption": "미술 점수가 음악 점수보다 높은 다섯 학생을 대각선 위쪽에서 확인하는 해설 산점도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

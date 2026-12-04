@@ -699,7 +699,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "같은 폭으로 아래로 열린 두 포물선 y=-3(x+1)²+8, y=-3(x-3)²+5의 꼭짓점은 (-1,8), (3,5)이다.",
+    "solutionImageCaption": "y=-3(x+1)²+8을 (4,-3)만큼 평행이동하면 y=-3(x-3)²+5가 되고, 꼭짓점 (-1,8)은 (3,5)로 옮겨진다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -848,7 +853,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "폭이 다른 두 위로 열린 포물선 y=2x²-8x+3, y=x²-4x-1이 같은 꼭짓점 V(2,-5)를 지난다.",
+    "solutionImageCaption": "두 포물선 y=2x²-8x+3과 y=x²-4x-1은 이차항 계수는 다르지만 꼭짓점 (2,-5)를 공유한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -1000,7 +1010,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "a=-1/2을 대표로 한 아래로 열린 포물선, 꼭짓점 (3,9)과 양의 y절편, 제2사분면.",
+    "solutionImageCaption": "예: a=−1/2이면 y절편이 9/2>0이고 포물선이 모든 사분면을 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1148,6 +1163,12 @@ window.questionBank = [
     "image": "assets/images/17_대구동도중_1학기_기말_중3_유사/q24-problem.svg",
     "imageAlt": "직사각형 ABCD에서 AB=6cm, AD=12cm, BE=2cm이고 P,Q가 각 변 위에서 움직이는 대표 예시.",
     "imageCaption": "t=2초의 예시 배치: P는 A에서 B 방향, Q는 E에서 C 방향으로 움직인다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD와 t=5/2초의 P,Q, 최대 넓이를 갖는 직각삼각형 PBQ.",
+    "solutionImageCaption": "최대 넓이를 주는 t=5/2초에 PB=7/2, BQ=7이어서 삼각형 넓이는 49/4이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q24-solution.plan.json"
   }
 ];

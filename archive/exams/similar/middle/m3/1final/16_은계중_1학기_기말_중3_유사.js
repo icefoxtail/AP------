@@ -460,7 +460,12 @@ window.questionBank = [
     "image": "assets/images/16_은계중_1학기_기말_중3_유사/q10-problem.svg",
     "imageAlt": "원점에서 위로 열린 y=2x²와 아래로 열린 y=-x²/2를 함께 그렸다. x축 위, 첫 번째 포물선 아래의 영역에 빗금 의미의 옅은 색을 표시했다.",
     "imageCaption": "문제: 두 포물선과 x축 사이의 위쪽 빗금 영역. 후보 함수는 그리지 않는다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/16_은계중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "두 기준 포물선과 후보 f(x)=3x²/4를 그리고, x축 위쪽에서 y=2x² 아래에 놓이는 허용 영역을 옅게 표시한다.",
+    "solutionImageCaption": "후보 f(x)=3/4x²는 0<3/4<2를 만족해 y=2x²보다 완만하고 x축 위에 놓인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,

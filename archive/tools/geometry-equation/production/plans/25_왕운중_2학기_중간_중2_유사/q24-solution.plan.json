@@ -271,34 +271,50 @@
         ]
       }
     ],
-    "dimensions": [
+    "dimensions": [],
+    "callouts": [
       {
-        "id": "dAD",
-        "from": "A",
-        "to": "D",
-        "label": "7.3",
-        "style": "CURVE"
-      },
-      {
-        "id": "dCE",
-        "from": "C",
-        "to": "E",
-        "label": "4.7",
-        "style": "CURVE"
-      },
-      {
-        "id": "dBD",
-        "from": "B",
-        "to": "D",
-        "label": "4.7",
-        "style": "CURVE"
-      },
-      {
-        "id": "dAB",
-        "from": "A",
-        "to": "B",
-        "label": "12",
-        "style": "CURVE"
+        "id": "adb",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "D",
+          "B"
+        ],
+        "at": "BELOW",
+        "link": "ENDS",
+        "dimensions": [
+          {
+            "id": "dADc",
+            "from": "A",
+            "to": "D",
+            "label": "7.3",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "ARROW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "dDBc",
+            "from": "D",
+            "to": "B",
+            "label": "4.7",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "ARROW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "dABc",
+            "from": "A",
+            "to": "B",
+            "label": "12",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "ARROW",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
@@ -306,8 +322,8 @@
     "width": 620,
     "height": 480
   },
-  "caption": "RHS 합동으로 BD=CE=4.7, AB=7.3+4.7=12이다.",
-  "accessibilityDescription": "BC 중점 M에서 AB와 AC로 수선을 내려 D,E를 만든다. BM=CM, MD=ME 및 두 직각으로 RHS 합동이고 BD=CE=4.7, AD=7.3으로 AB=12이다.",
+  "caption": "두 직각삼각형의 합동을 이용해 변 AB의 길이 구하기",
+  "accessibilityDescription": "두 직각삼각형 BDM과 CEM은 D와 E에서 직각을 이루며 BM=CM, MD=ME이다. BD=CE=4.7cm이므로 AB=AD+DB=7.3+4.7=12cm이다.",
   "sourceConditions": [
     {
       "id": "right",
@@ -332,9 +348,9 @@
       "condition": "AB는 AD7.3과 DB4.7의 합인12이다.",
       "sourceQuote": "\\overline{AB} = \\overline{AD} + \\",
       "mappedTo": [
-        "planeMarks.dimensions[0]",
-        "planeMarks.dimensions[2]",
-        "planeMarks.dimensions[3]"
+        "planeMarks.callouts[0].dimensions[0]",
+        "planeMarks.callouts[0].dimensions[1]",
+        "planeMarks.callouts[0].dimensions[2]"
       ]
     }
   ],

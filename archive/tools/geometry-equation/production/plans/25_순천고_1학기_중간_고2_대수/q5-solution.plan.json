@@ -1,0 +1,99 @@
+{
+  "capability": "exponential-affine-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "exponential-affine",
+    "base": "2",
+    "shiftX": "-2",
+    "coefficients": [
+      "1",
+      "1",
+      "-2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -6,
+      1
+    ],
+    "viewport": [
+      -7,
+      2,
+      -4,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "-2",
+          "labelAt": "START"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "curveX": "0",
+          "coordinates": true,
+          "unnamed": true,
+          "labelDirection": "NW"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "함수 $y=2^{x-a}+b$의 점근선은 $y=b$ 이다.",
+  "caption": "점근선 y=−2와 점 (0,2)에서 a=b=−2이므로 ab=4이다.",
+  "accessibilityDescription": "밑이 2인 증가하는 지수곡선에 식과 점 (0,2)의 좌표를 붙이고, 아래쪽 수평점근선에 y=−2를 표시하여 두 조건을 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "exponential-form",
+      "condition": "발문의 y=2^(x−a)+b에서 해설이 구한 a=−2, b=−2를 대입한 y=2^(x+2)−2를 그린다.",
+      "mappedTo": [
+        "graphPlan.base",
+        "graphPlan.shiftX",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "horizontal-asymptote",
+      "condition": "원문 그림과 해설의 수평점근선 y=−2를 점선 및 해당 선 곁의 식으로 표시한다. 양의 지수항 때문에 곡선은 이 선 위에 있다.",
+      "mappedTo": [
+        "graphPlan.coefficients[2]",
+        "graphPlan.overlays.lines[0].slope",
+        "graphPlan.overlays.lines[0].intercept",
+        "graphPlan.overlays.lines[0].labelAt"
+      ]
+    },
+    {
+      "id": "given-y-intercept",
+      "condition": "현재 해설이 대입하는 점 (0,2)는 curveX=0에서 엔진이 y=2를 정확히 계산하여 점과 좌표로 표시한다. 원문에 점 이름이 없으므로 이름 문자는 붙이지 않는다.",
+      "mappedTo": [
+        "graphPlan.overlays.points[0].curveX",
+        "graphPlan.overlays.points[0].coordinates",
+        "graphPlan.overlays.points[0].unnamed"
+      ]
+    },
+    {
+      "id": "solution-only-conclusion",
+      "condition": "해설 전용이다. b=−2와 2=2^(−a)−2에서 a=−2, ab=4이며 문제 그림의 조건과 정답 표시는 변경하지 않는다.",
+      "mappedTo": [
+        "figureRole",
+        "graphPlan.shiftX",
+        "graphPlan.coefficients[2]",
+        "caption"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점근선 y=−2의 라벨을 실제 점선에 결속하여 b를 읽는 위치를 보여 준다.",
+    "(0,2)의 좌표를 해당 점 곁에 표시하여 a를 구할 때 대입한 두 값을 연결한다.",
+    "지수곡선의 식, 증가 방향, 점근선 위에서 가까워지는 모습을 같은 좌표평면에 보인다."
+  ]
+}

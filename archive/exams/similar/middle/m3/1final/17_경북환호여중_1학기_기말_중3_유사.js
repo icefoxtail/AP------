@@ -429,7 +429,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "두 포물선 y=-(x-3)²+5와 y=-(x+2)²-1의 꼭짓점은 각각 (3,5), (-2,-1)이다.",
+    "solutionImageCaption": "y=-(x-3)²+5를 x축 방향 -5, y축 방향 -6만큼 옮기면 y=-(x+2)²-1이 된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -1080,7 +1085,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북환호여중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q23-problem.plan.json",
+    "image": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q23-problem.svg",
+    "imageAlt": "위로 열린 포물선의 꼭짓점 V(2,-1), y절편 I(0,7), 그리고 꼭짓점에서 x축으로 내린 수선이 표시되어 있다.",
+    "imageCaption": "좌표평면에 주어진 꼭짓점 (2,-1)과 y절편 (0,7)을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 24,

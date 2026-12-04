@@ -177,7 +177,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "y=-3x²/4는 아래로 열린 포물선으로 축은 x=0이다.",
+    "solutionImageCaption": "y=-3x²/4는 아래로 열린 포물선으로 축은 x=0이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -679,6 +683,10 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "$P(-2, -5)$이고, 직사각형의 높이가 $5$, 넓이가 $30$이므로 $PQ = 30\\div 5 = 6$이다. $Q$는 $P$의 오른쪽에 있으므로 $Q(4, -5)$이다. $y=x^2+ax+11$의 꼭짓점의 $x$좌표가 $-\\dfrac{a}{2}=4$이므로 $a=-8$이다. 정답은 ③이다.",
+    "image": "assets/images/24_왕운중_2학기_중간_중3_유사/q15-problem.svg",
+    "imageAlt": "15번 문제의 수학적 도형 관계",
+    "imageCaption": "15번 문제의 수학적 도형 관계",
+    "imageSize": "full",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -895,7 +903,11 @@ window.questionBank = [
     "image": "assets/images/24_왕운중_2학기_중간_중3_유사/q19-problem.svg",
     "imageAlt": "정육면체의 A,E,G 사이 선분과 각 AGE를 나타냈다.",
     "imageCaption": "정육면체의 A,E,G 사이 선분과 각 AGE를 나타냈다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "정육면체의 A,E,G 사이 선분과 각 AGE를 나타냈다.",
+    "solutionImageCaption": "정육면체의 A,E,G 사이 선분과 각 AGE를 나타냈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

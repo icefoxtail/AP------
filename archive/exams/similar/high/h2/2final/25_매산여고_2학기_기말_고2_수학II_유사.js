@@ -664,7 +664,11 @@ window.questionBank = [
     "sourceQid": 13,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q13-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q13-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q13-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q13-solution.svg",
+    "solutionImageAlt": "속도 그래프의 0≤t≤3에서 x축 아래 넓이는 27이며 위치 변화량은 −27이다.",
+    "solutionImageCaption": "속도 그래프의 0≤t≤3에서 x축 아래 넓이는 27이며 위치 변화량은 −27이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,

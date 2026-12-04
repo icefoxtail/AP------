@@ -492,7 +492,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕의중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설: 원점을 꼭짓점으로 하는 아래로 열린 포물선은 x>0에서 감소한다.",
+    "solutionImageCaption": "해설: 원점을 꼭짓점으로 하는 아래로 열린 포물선은 x>0에서 감소한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,

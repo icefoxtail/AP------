@@ -1,0 +1,59 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "아래쪽 단면"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 4,
+            "height": 8
+          }
+        ],
+        "dims": [],
+        "section": {
+          "kind": "LEVEL",
+          "at": "1/4"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "위쪽 단면"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 4,
+            "height": 8
+          }
+        ],
+        "dims": [],
+        "section": {
+          "kind": "LEVEL",
+          "at": "3/4"
+        }
+      }
+    }
+  ],
+  "caption": "원뿔의 높이에 따라 달라지는 수평 단면",
+  "sourceQuote": "꼭짓점과의 거리에 따라 반지름이 달라진다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "같은 원뿔의 다른 높이에서 수평 절단; 치수 대표값",
+      "mappedTo": "panels"
+    }
+  ],
+  "newVisualInformation": [
+    "두 원 단면의 반지름이 다름"
+  ]
+}

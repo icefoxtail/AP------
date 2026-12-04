@@ -1,0 +1,296 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sDF",
+      "refs": [
+        "D",
+        "F"
+      ]
+    },
+    {
+      "id": "axis",
+      "refs": [
+        "A",
+        "F"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 560
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "quarter",
+        "circle": "circle",
+        "center": "D",
+        "from": "C",
+        "to": "F",
+        "side": "MINOR",
+        "highlight": false
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "r",
+        "from": "A",
+        "to": "B",
+        "label": "3",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "h",
+        "from": "A",
+        "to": "D",
+        "label": "9",
+        "style": "BAR",
+        "unit": "cm",
+        "side": "LEFT",
+        "offset": "AUTO"
+      }
+    ],
+    "regions": [
+      {
+        "id": "profile",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "E",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          {
+            "sector": {
+              "center": "D",
+              "from": "C",
+              "to": "F",
+              "side": "MINOR"
+            }
+          }
+        ]
+      }
+    ],
+    "callouts": [
+      {
+        "id": "ccavity",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "E"
+        ],
+        "at": "RIGHT",
+        "scale": 2,
+        "dimensions": [
+          {
+            "id": "cavity",
+            "from": "A",
+            "to": "E",
+            "label": "3",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "직사각형에서 삼각형을 빼고 사분원을 붙인 회전 전 도형",
+  "accessibilityDescription": "직사각형에서 삼각형을 빼고 사분원을 붙인 회전 전 도형이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $AD=9\\,\\mathrm{cm}$이다. 점 $E$는 $AD$ 위에 있고 $AE=3\\,\\mathrm{cm}$이다. 직사각형에서 삼각형 $ABE$를 떼어 내고, 중심이 $D$이고 선분 $DC$를 한 반지름으로 하는 사분원을 직사각형의 바깥쪽에 붙였다. 사분원의 다른 반지름은 선분 $AD$를 $D$ 쪽으로 연장한 부분에 놓인다. 이 평면도형을 직선 $AD$를 회전축으로 하여 한 바퀴 회전시킬 때 생기는 입체도형의 부피는? (4점)",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $"
+    }
+  ],
+  "newVisualInformation": [
+    "붙인 사분원과 떼어 낸 삼각형이 회전 뒤 채워지는 부분·빈 부분으로 달라짐을 보인다."
+  ],
+  "sourceQuote": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $"
+}

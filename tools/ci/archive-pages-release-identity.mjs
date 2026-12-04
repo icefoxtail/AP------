@@ -13,11 +13,10 @@ import { CATALOG_SHARDS_DIR } from "../lib/build-archive2-catalog-shards.mjs";
 import { questionMetadataBytesAt, META_FILE as METADATA_FILE, SHARD_DIR } from "../../archive/tools/meta-foundation/question-metadata-format.mjs";
 import { resolvePagesRegistrationProjection } from "./archive-pages-registration-projection.mjs";
 
-export const RELEASE_SCHEMA = "ARCHIVE_PAGES_RELEASE_V1";
-export const RELEASE_RECEIPT = "_archive-release.json";
+import { RELEASE_SCHEMA, RELEASE_RECEIPT, digestFields, gitTreeEntries, validateReleaseIdentity, isArchiveValidatorPath, externalDependencyDigest } from "./archive-pages-live-inputs.mjs";
+export { RELEASE_SCHEMA, RELEASE_RECEIPT, gitTreeEntries, validateReleaseIdentity, isArchiveValidatorPath };
 const SHA = /^[a-f0-9]{40}$/;
 const DIGEST = /^[a-f0-9]{64}$/;
-const digestFields = ["packageDigest", "externalDependencyDigest", "validatorDigest", "archiveValidationDigest"];
 const sortPaths = (a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0;
 const sha256 = value => crypto.createHash("sha256").update(value).digest("hex");
 const digestValue = value => sha256(JSON.stringify(value));
@@ -34,50 +33,7 @@ export function assertRegisteredSnapshot({ sourceRoot = process.cwd(), registere
   if (changed.length) throw new Error(`registered tracked files changed during packaging: ${changed.slice(0, 5).join(", ")}`);
 }
 
-export function gitTreeEntries({ sourceRoot = process.cwd(), head = "HEAD" } = {}) {
-  return git(["ls-tree", "-r", "-z", head], sourceRoot).split("\0").filter(Boolean).map(row => {
-    const match = /^(\d+) (\S+) ([a-f0-9]+)\t([\s\S]+)$/.exec(row);
-    if (!match || match[2] !== "blob") throw new Error(`unsupported Git tree entry: ${row.slice(0, 100)}`);
-    return { path: match[4], mode: match[1], blob: match[3] };
-  }).sort(sortPaths);
-}
-
-// Keep unknown Archive/CI/checker changes conservative. Application pages outside these paths do
-// not invalidate Archive validation. Package bytes themselves cover the browser runtime modules.
-export function isArchiveValidatorPath(file) {
-  return /^archive\/tools\//.test(file) ||
-    /^tools\/(?:ci\/|lib\/|harness\/|4slot\/|archive(?:\/|-)|check-|build-archive)/.test(file) ||
-    /^tests\/(?:archive|generated|problem-bank|meta-foundation|question|exam-|mixer|print-|render-|svg-|item-4slot|helpers\/|fixtures\/)/.test(file) ||
-    /^(?:package(?:-lock)?\.json|\.github\/workflows\/(?:archive[^/]*|auto-register-approved-qid9|apms-worker-deploy|r2-archive-assets-copy)\.yml)$/.test(file);
-}
-
-function globRegex(glob) {
-  if (!glob || glob.startsWith("/") || glob.split("/").some(part => part === "..") || /[\[\]{}!\\]/.test(glob))
-    throw new Error(`unsupported Worker dependency path: ${glob}`);
-  let pattern = "";
-  for (let i = 0; i < glob.length; i += 1) {
-    const char = glob[i];
-    if (char === "*" && glob[i + 1] === "*") {
-      i += 1;
-      if (glob[i + 1] === "/") { pattern += "(?:.*/)?"; i += 1; }
-      else pattern += ".*";
-    } else if (char === "*") pattern += "[^/]*";
-    else if (char === "?") pattern += "[^/]";
-    else pattern += char.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
-  return new RegExp(`^${pattern}$`);
-}
-
 function dependencyDigests({ sourceRoot, entries, packagedPaths, buildOnly }) {
-  const workerFile = path.join(sourceRoot, "tools/ci/apms-worker-bundle-paths.txt");
-  if (!entries.some(entry => entry.path === "tools/ci/apms-worker-bundle-paths.txt"))
-    throw new Error("Worker dependency paths are not in the registered snapshot");
-  const workerGlobs = fs.readFileSync(workerFile, "utf8").split(/\r?\n/).map(line => line.trim()).filter(line => line && !line.startsWith("#"));
-  if (!workerGlobs.length) throw new Error("Worker dependency paths are empty");
-  const workerMatchers = workerGlobs.map(globRegex);
-  const worker = entries.filter(entry => workerMatchers.some(regex => regex.test(entry.path)));
-  if (!worker.length) throw new Error("Worker dependency paths match no registered files");
-  const images = entries.filter(entry => entry.path.startsWith("archive/assets/images/"));
   const validators = entries.filter(entry => isArchiveValidatorPath(entry.path));
   if (!validators.length) throw new Error("no registered release checker versions found");
   const buildOnlyPaths = new Set(buildOnly.map(entry => entry.path));
@@ -90,7 +46,7 @@ function dependencyDigests({ sourceRoot, entries, packagedPaths, buildOnly }) {
     entry.path.startsWith("docs/rules/01_CANONICAL/taxonomy/") || entry.path.startsWith("alive/") ||
     entry.path === "apmath/wrong_print_engine.html");
   return {
-    externalDependencyDigest: digestValue({ images, worker }),
+    externalDependencyDigest: externalDependencyDigest(entries, fs.readFileSync(path.join(sourceRoot, "tools/ci/apms-worker-bundle-paths.txt"), "utf8")),
     validatorDigest: digestValue(validators),
     archiveInputDigest: digestValue(archiveInputs),
   };
@@ -211,14 +167,6 @@ export async function computeReleaseIdentity({ sourceRoot = process.cwd(), regis
   };
   assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
   return identity;
-}
-
-export function validateReleaseIdentity(value, { requireGate = false } = {}) {
-  return Boolean(value && value.schemaVersion === RELEASE_SCHEMA && SHA.test(String(value.registeredMainSHA || "")) &&
-    digestFields.every(field => DIGEST.test(String(value[field] || ""))) &&
-    Number.isSafeInteger(value.fileCount) && value.fileCount > 0 &&
-    Number.isSafeInteger(value.totalBytes) && value.totalBytes >= 0 && value.totalBytes < 1_000_000_000 &&
-    (!requireGate || value.releaseGate === "RELEASE_GATE_PASS"));
 }
 
 export function compareReleaseIdentity(candidate, live) {

@@ -245,11 +245,6 @@
         "ownerSegment": "sAB",
         "text": "60",
         "unit": "m"
-      },
-      {
-        "id": "lET",
-        "ownerSegment": "sET",
-        "text": "30(sqrt(3)+1)"
       }
     ],
     "segmentColors": [
@@ -264,6 +259,18 @@
           "sTB"
         ],
         "color": "WARM"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "ETheight",
+        "from": "E",
+        "to": "T",
+        "label": "30(sqrt(3)+1)",
+        "unit": "m",
+        "side": "LEFT",
+        "style": "CURVE",
+        "offsetPx": 60
       }
     ]
   },
@@ -283,7 +290,7 @@
   ],
   "hiddenPointStyle": "NONE",
   "coordinateCanvas": {
-    "width": 640,
+    "width": 720,
     "height": 400
   },
   "sourceConditions": [
@@ -305,5 +312,14 @@
       ]
     }
   ],
-  "sourceQuote": "송전탑의 높이를 $h\\text{ m}$, 송전탑 바로 아래"
+  "sourceQuote": "송전탑의 높이를 $h\\text{ m}$, 송전탑 바로 아래",
+  "labelHints": {
+    "ETheight-label": {
+      "prefer": "above-left",
+      "nudge": [
+        -8,
+        -8
+      ]
+    }
+  }
 }

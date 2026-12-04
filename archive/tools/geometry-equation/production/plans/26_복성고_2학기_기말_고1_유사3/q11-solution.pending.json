@@ -1,0 +1,32 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "네 장의 카드 앞면과 선택 표식의 조판은 현행 공식 엔진에서 독립 카드 capability를 제공하지 않는다. 모든 보이는 면과 카드 규칙을 발문에 명시하여 학생 풀이 정보는 완결되어 있다.",
+  "neededCapability": "four-card-logic-panel",
+  "spec": {
+    "cards": [
+      {
+        "face": "삼각형",
+        "selected": false
+      },
+      {
+        "face": "사각형",
+        "selected": true
+      },
+      {
+        "face": "6",
+        "selected": true
+      },
+      {
+        "face": "10",
+        "selected": false
+      }
+    ],
+    "role": "solution",
+    "layout": "four equal unfilled rectangles in one row; original order; text labels centered",
+    "selectionStyle": "solution only: thin outline emphasis under selected cards; do not show hidden faces",
+    "problemAnswerLeakPolicy": "문제용에는 선택표시·뒤집힌 면·정답 힌트 없음"
+  },
+  "visualNecessity": "BENEFICIAL",
+  "renderStatus": "NOT_RUN_CAPABILITY_UNSUPPORTED",
+  "studentInputCompleteInText": true
+}

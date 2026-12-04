@@ -59,6 +59,12 @@ test('exact coordinates put the sign of a surd term outside the product and subt
   const s10=X('sqrt',I(10));
   assert.equal(scalarExpression(X('add',I(-1),X('mul',I(-1),s10))),'(-1-sqrt(10))');
   assert.equal(scalarExpression(X('mul',I(-1),s10)),'-sqrt(10)');
+  assert.equal(scalarExpression(X('sub',I(0),s10)),'-sqrt(10)');
+  assert.equal(scalarExpression(X('sub',I(0),I(0))),'0');
+  assert.equal(scalarExpression(X('sub',I(0),X('neg',s10))),'sqrt(10)');
+  assert.equal(scalarExpression(X('sub',I(0),I(-2))),'2');
+  assert.equal(scalarExpression(X('sub',I(0),X('add',I(1),s10))),'-(1+sqrt(10))');
+  assert.equal(scalarExpression(X('pow',X('sub',I(0),s10),I(2))),'((-sqrt(10))^2)');
   assert.equal(scalarExpression(X('add',I(3),X('mul',I(-2),s10))),'(3-2*sqrt(10))','a negative integer coefficient: sign out, magnitude kept');
   assert.equal(scalarExpression(X('add',I(3),X('mul',I(2),s10))),'(3+(2*sqrt(10)))','a positive term is written as before');
   assert.equal(scalarExpression(X('mul',I(1),s10)),'sqrt(10)');

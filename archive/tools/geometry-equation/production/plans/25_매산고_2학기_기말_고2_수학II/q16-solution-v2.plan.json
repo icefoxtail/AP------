@@ -75,12 +75,30 @@
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "f(t)=t²(t−4)(t−10)",
-      "mappedTo": "graphPlan.coefficients"
+      "condition": "그림의 함수는 f(t)=t²(t-4)(t-10)이며 계수는 상수항부터 0,0,40,-14,1이다.",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "f′(t)=2t(2t-5)(t-8)이므로 0은 극소점, 5/2는 극대점, 8은 극소점이다. 정확한 함수값은 f(0)=f(10)=0, f(5/2)=1125/16, f(8)=-512이다.",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "0은 이중근, 4와 10은 단순근이고 f는 (4,10)에서 음수, 그 밖에서 음이 아니다. 계수와 4,10의 x축 눈금이 해당 근과 부호 구간을 보존한다.",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients",
+        "graphPlan.axisTickValues"
+      ]
     }
   ],
   "newVisualInformation": [
     "0은 이중근이고 4와 10에서 x축을 지나며 4<t<10에서 음수이다.",
     "x=8에서 극솟값을 갖는다."
-  ]
+  ],
+  "sourceQuote": "최고차항의 계수가 $1$인 사차함수 $f(x)$"
 }

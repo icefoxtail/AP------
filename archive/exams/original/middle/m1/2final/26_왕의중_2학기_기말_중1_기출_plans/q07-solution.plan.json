@@ -1,0 +1,111 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "정사면체: 3개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "REGULAR_POLYHEDRON",
+            "faces": 4,
+            "side": 4,
+            "names": "...P"
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "정육면체: 3개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 4,
+              "depth": 4
+            },
+            "height": 4,
+            "names": ".....P.."
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "정팔면체: 4개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "REGULAR_POLYHEDRON",
+            "faces": 8,
+            "side": 4,
+            "names": "....P."
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "정십이면체: 3개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "REGULAR_POLYHEDRON",
+            "faces": 12,
+            "side": 4,
+            "names": "P..................."
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "정이십면체: 5개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "REGULAR_POLYHEDRON",
+            "faces": 20,
+            "side": 4,
+            "names": "P..........."
+          }
+        ],
+        "dims": []
+      }
+    }
+  ],
+  "caption": "각 정다면체의 꼭짓점 P에 모이는 면의 개수",
+  "sourceQuote": "각 정다면체의 한 꼭짓점에 모인 면의 개수",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정다면체 종류와 면 수; 길이는 대표값",
+      "mappedTo": "panels"
+    }
+  ],
+  "newVisualInformation": [
+    "다섯 종류 입체와 면의 개수 비교"
+  ]
+}

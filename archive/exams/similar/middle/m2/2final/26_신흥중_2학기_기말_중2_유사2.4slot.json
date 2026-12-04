@@ -1,0 +1,1252 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m2/2final/26_신흥중_2학기_기말_중2_유사2.js",
+  "sourceGitBlobSha": "09cbb5521f79c455d53ae70de5b896f4d3a056d4",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "judgedBy": {
+    "agent": "중2 시험지 출제 담당",
+    "at": "2026-12-04"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "questionUid": "qid_v1_5acb794736aba71c6fb6c064d92f0ef4873797684810c8c9ed44804b2d6fc10e",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "처음 A의 체험은 몇 가지였는가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "처음 A의 체험은 몇 가지였는가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합의법칙",
+            "termId": 372,
+            "src": "solution",
+            "quote": "처음 A는 B보다 체험이 2가지 많았다.",
+            "evidenceType": "IMPLIED",
+            "justification": "처음 A는 B보다 체험이 2가지 많았다. A에서 2가지를 빼면 전체 12가지가 양쪽에 같은 수로 나뉜다."
+          },
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "solution",
+            "quote": "처음 A는 B보다 체험이 2가지 많았다.",
+            "evidenceType": "IMPLIED",
+            "justification": "처음 A는 B보다 체험이 2가지 많았다. A에서 2가지를 빼면 전체 12가지가 양쪽에 같은 수로 나뉜다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "처음 A는 B보다 체험이 2가지 많았다."
+      }
+    },
+    {
+      "sourceOrdinal": 2,
+      "questionUid": "qid_v1_2728463e3f6c773eb75f5f78854a0f393568a44eba6e7abe346ebecaef1d08e0",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "1부터 10까지의 수가 적힌 카드 중 한 장을 임의로 뽑는다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "10의 약수가 적히지 않은 카드가 나올 확률은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "수학적확률",
+            "termId": 516,
+            "src": "solution",
+            "quote": "열 장의 가능성이 같으므로 확률은 $6/10=3/5$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "10의 약수는 $1,2,5,10$의 네 개이다. 약수가 아닌 수는 $10-4=6$개이다."
+          },
+          {
+            "term": "여사건",
+            "termId": 253,
+            "src": "solution",
+            "quote": "10의 약수는 $1,2,5,10$의 네 개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "10의 약수는 $1,2,5,10$의 네 개이다. 약수가 아닌 수는 $10-4=6$개이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "10의 약수는 $1,2,5,10$의 네 개이다."
+      }
+    },
+    {
+      "sourceOrdinal": 3,
+      "questionUid": "qid_v1_225ee56c0d5a621181a919621e20ba49323aaef1b0d0cbb97e948597480066fc",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "출발점과 도착점을 직선으로 잇는 지름길을 택하면 이동 거리가 몇 m 줄어드는가?"
+          },
+          {
+            "term": "직각삼각형",
+            "termId": 161,
+            "src": "stem",
+            "quote": "서로 수직인 두 길을 따라 동쪽으로 5 m, 북쪽으로 12 m 걸었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "stem",
+            "quote": "출발점과 도착점을 직선으로 잇는 지름길을 택하면 이동 거리가 몇 m 줄어드는가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "$5^2+12^2=169$이므로 길이는 13 m이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "직선 경로는 직각삼각형의 빗변이다. $5^2+12^2=169$이므로 길이는 13 m이다."
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "원래 경로는 17 m이므로 $17-13=4$ m 줄어든다.",
+            "evidenceType": "IMPLIED",
+            "justification": "직선 경로는 직각삼각형의 빗변이다. $5^2+12^2=169$이므로 길이는 13 m이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "직선 경로는 직각삼각형의 빗변이다."
+      }
+    },
+    {
+      "sourceOrdinal": 4,
+      "questionUid": "qid_v1_c3a1a9820aa729db2016b815de1f60bdeea6cc74f8391b6db55c9098f22402ac",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "두 직선 AC와 BD가 O에서 교차한다."
+          },
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "A, O, C 및 B, O, D가 각각 이 순서로 놓이고 AB와 CD는 평행하다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "AB의 길이는 몇 cm인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "맞꼭지각과 평행선의 엇각이 같으므로 AOB와 COD는 닮는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "맞꼭지각과 평행선의 엇각이 같으므로 AOB와 COD는 닮는다. $AB:CD=AO:OC=2:3$이다."
+          },
+          {
+            "term": "닮음비",
+            "termId": 721,
+            "src": "solution",
+            "quote": "맞꼭지각과 평행선의 엇각이 같으므로 AOB와 COD는 닮는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "맞꼭지각과 평행선의 엇각이 같으므로 AOB와 COD는 닮는다. $AB:CD=AO:OC=2:3$이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "A, O, C 및 B, O, D가 각각 이 순서로 놓이고 AB와 CD는 평행하다."
+          }
+        ]
+      },
+      "steps": [],
+      "reasons": {
+        "method": "맞꼭지각과 평행선의 엇각이 같으므로 AOB와 COD는 닮는다."
+      }
+    },
+    {
+      "sourceOrdinal": 5,
+      "questionUid": "qid_v1_9e960e6c985f8597ce0647ad4473ee3836623e20ab5e890515d6807ae58c8ef5",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "termId": 161,
+            "src": "stem",
+            "quote": "직각삼각형 ABC에서 A에서 빗변 BC에 내린 수선의 발을 D라 한다."
+          },
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "AB=6 cm, AC=8 cm일 때 삼각형 ABD의 넓이는 몇 cm²인가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "AB=6 cm, AC=8 cm일 때 삼각형 ABD의 넓이는 몇 cm²인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "ABD와 CBA는 B를 공유하는 직각삼각형으로 닮음비가 $AB:CB=3:5$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음비",
+            "termId": 721,
+            "src": "solution",
+            "quote": "ABD와 CBA는 B를 공유하는 직각삼각형으로 닮음비가 $AB:CB=3:5$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "피타고라스 정리에서 $BC=10$이다."
+      }
+    },
+    {
+      "sourceOrdinal": 6,
+      "questionUid": "qid_v1_1beb59d427de514044491c3efe9c5fbc0c530a4de402dc462013dd6327fd3dc0",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "삼각형 ABC의 중선 AD 위에 ABC의 무게중심 G와 GBC의 무게중심 H가 있다."
+          },
+          {
+            "term": "무게중심",
+            "termId": 186,
+            "src": "stem",
+            "quote": "삼각형 ABC의 중선 AD 위에 ABC의 무게중심 G와 GBC의 무게중심 H가 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "AG와 HD의 길이의 차가 20 cm일 때 GH의 길이는 몇 cm인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "중선",
+            "termId": 191,
+            "src": "solution",
+            "quote": "$AD$를 9칸으로 나누면 AG는 6칸, GD는 3칸이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "$AD$를 9칸으로 나누면 AG는 6칸, GD는 3칸이다. 그중 GH는 2칸, HD는 1칸이다."
+          },
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "solution",
+            "quote": "$AD$를 9칸으로 나누면 AG는 6칸, GD는 3칸이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "$AD$를 9칸으로 나누면 AG는 6칸, GD는 3칸이다. 그중 GH는 2칸, HD는 1칸이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "중점",
+            "termId": 188,
+            "src": "stem",
+            "quote": "삼각형 ABC의 중선 AD 위에 ABC의 무게중심 G와 GBC의 무게중심 H가 있다."
+          }
+        ]
+      },
+      "steps": [],
+      "reasons": {
+        "method": "$AD$를 9칸으로 나누면 AG는 6칸, GD는 3칸이다."
+      }
+    },
+    {
+      "sourceOrdinal": 7,
+      "questionUid": "qid_v1_9afe68231955d070ee4a9667ff08c25d01974440933a2646b42863e0838e6ce8",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "삼각형 ABC의 변 BC, CA, AB의 중점을 각각 D, E, F라 하고 세 중선의 교점을 G라 한다."
+          },
+          {
+            "term": "중점",
+            "termId": 188,
+            "src": "stem",
+            "quote": "삼각형 ABC의 변 BC, CA, AB의 중점을 각각 D, E, F라 하고 세 중선의 교점을 G라 한다."
+          },
+          {
+            "term": "무게중심",
+            "termId": 186,
+            "src": "stem",
+            "quote": "삼각형 ABC의 변 BC, CA, AB의 중점을 각각 D, E, F라 하고 세 중선의 교점을 G라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "삼각형 GCE와 사각형 AEGF의 넓이의 합은 몇 cm²인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "중선",
+            "termId": 191,
+            "src": "solution",
+            "quote": "세 중선은 삼각형 ABC를 넓이가 같은 여섯 부분으로 나눈다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분할",
+            "termId": 335,
+            "src": "solution",
+            "quote": "세 중선은 삼각형 ABC를 넓이가 같은 여섯 부분으로 나눈다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세 중선은 삼각형 ABC를 넓이가 같은 여섯 부분으로 나눈다. GCE는 한 부분이고 AEGF는 두 부분이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "세 중선은 삼각형 ABC를 넓이가 같은 여섯 부분으로 나눈다."
+      }
+    },
+    {
+      "sourceOrdinal": 8,
+      "questionUid": "qid_v1_51df489dca01b84f06446482439760ae4a37fe9bfbe497cbc0519b7f678f5f3c",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평행사변형",
+            "termId": 163,
+            "src": "stem",
+            "quote": "평행사변형 ABCD의 대각선 AC 위에 점 E가 있고 AE:EC=1:2이다."
+          },
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "평행사변형 ABCD의 대각선 AC 위에 점 E가 있고 AE:EC=1:2이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "평행사변형의 둘레가 42 cm이고 AF=3 cm일 때 AD는 몇 cm인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "EF는 BC와도 평행하므로 삼각형 AFE와 ABC가 닮는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "EF는 BC와도 평행하므로 삼각형 AFE와 ABC가 닮는다. $AF:AB=AE:AC=1:3$에서 $AB=9$ cm이다."
+          },
+          {
+            "term": "둘레",
+            "termId": 214,
+            "src": "solution",
+            "quote": "EF는 BC와도 평행하므로 삼각형 AFE와 ABC가 닮는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "EF는 BC와도 평행하므로 삼각형 AFE와 ABC가 닮는다. $AF:AB=AE:AC=1:3$에서 $AB=9$ cm이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "EF는 BC와도 평행하므로 삼각형 AFE와 ABC가 닮는다."
+      }
+    },
+    {
+      "sourceOrdinal": 9,
+      "questionUid": "qid_v1_9757db9671ae506072e7d916268cecdc858f2ce2a9a46b7af803eb6ea34a1769",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "세 변이 5, 7, 8인 삼각형과 닮은 삼각형의 둘레가 60이다."
+          },
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "세 변이 5, 7, 8인 삼각형과 닮은 삼각형의 둘레가 60이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "stem",
+            "quote": "새 삼각형의 가장 긴 변과 가장 짧은 변의 차는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음비",
+            "termId": 721,
+            "src": "solution",
+            "quote": "닮은 도형의 대응변과 둘레의 비가 같으므로 확대 비율은 3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원래 둘레는 $5+7+8=20$이다. 닮은 도형의 대응변과 둘레의 비가 같으므로 확대 비율은 3이다."
+          },
+          {
+            "term": "둘레",
+            "termId": 214,
+            "src": "solution",
+            "quote": "원래 둘레는 $5+7+8=20$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "원래 둘레는 $5+7+8=20$이다."
+      }
+    },
+    {
+      "sourceOrdinal": 10,
+      "questionUid": "qid_v1_7a81166bd9a00b0532283b75a6900f9d777ffab8db38f45d4ecf14b482fd66e0",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "가능한 색 배치는 몇 가지인가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "가능한 색 배치는 몇 가지인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "오른쪽에는 빨간색을 제외한 5가지 색 중 하나를 쓴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "오른쪽에는 빨간색을 제외한 5가지 색 중 하나를 쓴다. 왼쪽에는 오른쪽 색을 제외한 나머지 5가지 색을 쓸 수 있다."
+          },
+          {
+            "term": "합의법칙",
+            "termId": 372,
+            "src": "solution",
+            "quote": "오른쪽에는 빨간색을 제외한 5가지 색 중 하나를 쓴다.",
+            "evidenceType": "IMPLIED",
+            "justification": "오른쪽에는 빨간색을 제외한 5가지 색 중 하나를 쓴다. 왼쪽에는 오른쪽 색을 제외한 나머지 5가지 색을 쓸 수 있다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "termId": 29,
+            "src": "stem",
+            "quote": "서로 다른 6가지 색 중 두 가지를 골라 왼쪽 깃발과 오른쪽 깃발에 한 색씩 칠한다."
+          }
+        ]
+      },
+      "steps": [],
+      "reasons": {
+        "method": "오른쪽에는 빨간색을 제외한 5가지 색 중 하나를 쓴다."
+      }
+    },
+    {
+      "sourceOrdinal": 11,
+      "questionUid": "qid_v1_2de26d88bef10d68180b2b620712959e17033e4fd2709f036934716523c28f89",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "공 두 개를 동시에 꺼낼 때 일어날 확률이 0인 사건은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "termId": 132,
+            "src": "stem",
+            "quote": "[4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "항상성립",
+            "termId": 387,
+            "src": "solution",
+            "quote": "노란 공은 한 개뿐이므로 두 개를 동시에 꺼낼 수 없다.",
+            "evidenceType": "IMPLIED",
+            "justification": "노란 공은 한 개뿐이므로 두 개를 동시에 꺼낼 수 없다. 파란 공 두 개를 꺼내거나 서로 다른 색을 한 개씩 꺼내는 것은 모두 가능하다."
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "노란 공은 한 개뿐이므로 두 개를 동시에 꺼낼 수 없다.",
+            "evidenceType": "IMPLIED",
+            "justification": "노란 공은 한 개뿐이므로 두 개를 동시에 꺼낼 수 없다. 파란 공 두 개를 꺼내거나 서로 다른 색을 한 개씩 꺼내는 것은 모두 가능하다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "노란 공은 한 개뿐이므로 두 개를 동시에 꺼낼 수 없다."
+      }
+    },
+    {
+      "sourceOrdinal": 12,
+      "questionUid": "qid_v1_85568a95188a5559eb78ac7190a9c4b7a471f5a07cd99d938602743169155dea",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "표본공간",
+            "termId": 520,
+            "src": "stem",
+            "quote": "두 공정한 주사위를 던져 적어도 하나가 6이고 두 눈의 차가 2 이하일 확률을 구하면?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "두 공정한 주사위를 던져 적어도 하나가 6이고 두 눈의 차가 2 이하일 확률을 구하면?"
+          }
+        ],
+        "method": [
+          {
+            "term": "순서쌍",
+            "termId": 402,
+            "src": "solution",
+            "quote": "6을 포함하며 차가 2 이하인 순서쌍은 $(6,4),(6,5),(6,6),(5,6),(4,6)$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "수학적확률",
+            "termId": 516,
+            "src": "solution",
+            "quote": "전체 36개의 순서쌍 중 5개이므로 확률은 $5/36$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "6을 포함하며 차가 2 이하인 순서쌍은 $(6,4),(6,5),(6,6),(5,6),(4,6)$이다. $(6,6)$은 한 번만 센다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "6을 포함하며 차가 2 이하인 순서쌍은 $(6,4),(6,5),(6,6),(5,6),(4,6)$이다."
+      }
+    },
+    {
+      "sourceOrdinal": 13,
+      "questionUid": "qid_v1_cadac54de0f69857339a22bba17265775ae0a402364087c8c11524703922eb11",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "termId": 161,
+            "src": "stem",
+            "quote": "직각삼각형의 세 변을 각각 지름으로 하는 반원 세 개의 넓이의 합이 36π cm²이다."
+          },
+          {
+            "term": "반원",
+            "termId": 620,
+            "src": "stem",
+            "quote": "직각삼각형의 세 변을 각각 지름으로 하는 반원 세 개의 넓이의 합이 36π cm²이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "빗변 길이는 몇 cm인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "빗변 위 반원의 넓이는 다른 두 반원 넓이의 합이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "빗변 위 반원의 넓이는 다른 두 반원 넓이의 합이다."
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "따라서 이 반원의 넓이는 전체의 절반인 $18\\pi $ cm²이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "빗변 위 반원의 넓이는 다른 두 반원 넓이의 합이다."
+      }
+    },
+    {
+      "sourceOrdinal": 14,
+      "questionUid": "qid_v1_053f11fde491fb633351fda357941aad8d257b1d12ff13f8aeccff39781e2532",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "삼각형 ABC의 무게중심 G를 지나는 BC의 평행선이 AB, AC와 각각 E, F에서 만난다."
+          },
+          {
+            "term": "무게중심",
+            "termId": 186,
+            "src": "stem",
+            "quote": "삼각형 ABC의 무게중심 G를 지나는 BC의 평행선이 AB, AC와 각각 E, F에서 만난다."
+          },
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "삼각형 ABC의 무게중심 G를 지나는 BC의 평행선이 AB, AC와 각각 E, F에서 만난다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "BC=18 cm, 삼각형 AEF의 높이가 6 cm일 때 삼각형 ABC의 넓이는 몇 cm²인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "삼각형 AEF와 ABC의 닮음비는 중선 위에서 $AG:AD=2:3$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음비",
+            "termId": 721,
+            "src": "solution",
+            "quote": "삼각형 AEF와 ABC의 닮음비는 중선 위에서 $AG:AD=2:3$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "삼각형 ABC의 무게중심 G를 지나는 BC의 평행선이 AB, AC와 각각 E, F에서 만난다."
+          }
+        ]
+      },
+      "steps": [],
+      "reasons": {
+        "method": "삼각형 AEF와 ABC의 닮음비는 중선 위에서 $AG:AD=2:3$이다."
+      }
+    },
+    {
+      "sourceOrdinal": 15,
+      "questionUid": "qid_v1_3b37f144a5f780feebce76e1c967095a15f6c7dcfa18e84ef28182d09b4b7c9a",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "termId": 161,
+            "src": "stem",
+            "quote": "직각삼각형의 빗변이 17 cm이고 세 변 길이의 합이 40 cm이다."
+          },
+          {
+            "term": "둘레",
+            "termId": 214,
+            "src": "stem",
+            "quote": "직각삼각형의 빗변이 17 cm이고 세 변 길이의 합이 40 cm이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "두 직각변을 각각 a, b라 할 때 이 삼각형의 넓이는 몇 cm²인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "$a+b=40-17=23$, $a^2+b^2=17^2=289$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "$a+b=40-17=23$, $a^2+b^2=17^2=289$이다. $(a+b)^2=a^2+b^2+2ab$이므로 $2ab=529-289=240$이다."
+          },
+          {
+            "term": "삼각형넓이공식",
+            "termId": 752,
+            "src": "solution",
+            "quote": "$a+b=40-17=23$, $a^2+b^2=17^2=289$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "$a+b=40-17=23$, $a^2+b^2=17^2=289$이다. $(a+b)^2=a^2+b^2+2ab$이므로 $2ab=529-289=240$이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "$a+b=40-17=23$, $a^2+b^2=17^2=289$이다."
+      }
+    },
+    {
+      "sourceOrdinal": 16,
+      "questionUid": "qid_v1_193d7ca74f6c570dfc6e437cca4706bf398af4eb8473b4121c1b38fa09d6d352",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "사다리꼴",
+            "termId": 167,
+            "src": "stem",
+            "quote": "사다리꼴의 윗변과 아랫변은 평행하고 아랫변이 더 길다."
+          },
+          {
+            "term": "중점",
+            "termId": 188,
+            "src": "stem",
+            "quote": "두 옆변의 중점을 잇는 선분의 길이는 13 cm이며 두 대각선이 이 선분을 자른 두 교점 사이의 거리는 5 cm이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "윗변의 길이는 몇 cm인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "중점연결정리",
+            "termId": 441,
+            "src": "solution",
+            "quote": "윗변과 아랫변을 $a,b$라 두면 중점연결정리에서 $(a+b)/2=13$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "윗변과 아랫변을 $a,b$라 두면 중점연결정리에서 $(a+b)/2=13$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "윗변과 아랫변을 $a,b$라 두면 중점연결정리에서 $(a+b)/2=13$이다. 두 대각선 사이 구간은 $(b-a)/2=5$이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "사다리꼴의 윗변과 아랫변은 평행하고 아랫변이 더 길다."
+          }
+        ]
+      },
+      "steps": [],
+      "reasons": {
+        "method": "윗변과 아랫변을 $a,b$라 두면 중점연결정리에서 $(a+b)/2=13$이다."
+      }
+    },
+    {
+      "sourceOrdinal": 17,
+      "questionUid": "qid_v1_01c81cc44d8a61058e1893f1f1d91aa1dc12587453d9b7e0167bf34b5f3a3989",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "A에서 짝수가 나올 확률은 $\\frac{2}{5}$, B에서 짝수가 나올 확률은 $\\frac{1}{3}$이다."
+          },
+          {
+            "term": "짝수",
+            "termId": 679,
+            "src": "stem",
+            "quote": "A에서 짝수가 나올 확률은 $\\frac{2}{5}$, B에서 짝수가 나올 확률은 $\\frac{1}{3}$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "두 수의 곱이 짝수일 확률은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "확률의곱셈정리",
+            "termId": 523,
+            "src": "solution",
+            "quote": "곱이 홀수일 때는 두 수가 모두 홀수이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "곱이 홀수일 때는 두 수가 모두 홀수이다. 그 확률은 $(1-2/5)(1-1/3)=3/5\\times 2/3=2/5$이다."
+          },
+          {
+            "term": "여사건",
+            "termId": 253,
+            "src": "solution",
+            "quote": "그 확률은 $(1-2/5)(1-1/3)=3/5\\times 2/3=2/5$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "곱이 홀수일 때는 두 수가 모두 홀수이다. 그 확률은 $(1-2/5)(1-1/3)=3/5\\times 2/3=2/5$이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립사건",
+            "termId": 633,
+            "src": "stem",
+            "quote": "A, B 두 상자에서 독립적으로 숫자 카드를 한 장씩 뽑는다."
+          }
+        ]
+      },
+      "steps": [],
+      "reasons": {
+        "method": "곱이 홀수일 때는 두 수가 모두 홀수이다."
+      }
+    },
+    {
+      "sourceOrdinal": 18,
+      "questionUid": "qid_v1_eea1cbc0162f5b492f051e3f20109d56cfb81b0ea30d980dc876b125c84996e7",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "1, 2, 4, 5, 6의 카드 중 두 장을 골라 한 번씩 사용하여 만든 두 자리 자연수 중 3의 배수는 몇 개인가?"
+          },
+          {
+            "term": "배수",
+            "termId": 12,
+            "src": "stem",
+            "quote": "1, 2, 4, 5, 6의 카드 중 두 장을 골라 한 번씩 사용하여 만든 두 자리 자연수 중 3의 배수는 몇 개인가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "1, 2, 4, 5, 6의 카드 중 두 장을 골라 한 번씩 사용하여 만든 두 자리 자연수 중 3의 배수는 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "자릿수의 합이 3의 배수여야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "자릿수의 합이 3의 배수여야 한다. 3으로 나눈 나머지가 1인 $1,4$와 나머지가 2인 $2,5$에서 한 장씩 골라야 한다."
+          },
+          {
+            "term": "곱의법칙",
+            "termId": 371,
+            "src": "solution",
+            "quote": "카드쌍 4가지마다 순서가 2가지이므로 $4\\times 2=8$개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "자릿수의 합이 3의 배수여야 한다. 3으로 나눈 나머지가 1인 $1,4$와 나머지가 2인 $2,5$에서 한 장씩 골라야 한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "termId": 29,
+            "src": "stem",
+            "quote": "1, 2, 4, 5, 6의 카드 중 두 장을 골라 한 번씩 사용하여 만든 두 자리 자연수 중 3의 배수는 몇 개인가?"
+          }
+        ]
+      },
+      "steps": [],
+      "reasons": {
+        "method": "자릿수의 합이 3의 배수여야 한다."
+      }
+    },
+    {
+      "sourceOrdinal": 19,
+      "questionUid": "qid_v1_b75e92d6c9fe758d5a76426a79feb079ddd6b8cd16108765c49c56e6fcad02ec",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "삼각형 ABC의 변 BC 위의 점 D는 BD:DC=2:1을 만족한다."
+          },
+          {
+            "term": "무게중심",
+            "termId": 186,
+            "src": "stem",
+            "quote": "G와 H는 각각 ABD와 ADC의 무게중심이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "삼각형 AGD의 넓이가 10 cm²일 때 삼각형 AHC의 넓이는 몇 cm²인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "분할",
+            "termId": 335,
+            "src": "solution",
+            "quote": "같은 높이를 갖는 ABD와 ADC의 넓이비는 $BD:DC=2:1$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 높이를 갖는 ABD와 ADC의 넓이비는 $BD:DC=2:1$이다. AGD와 AHC는 각각 해당 삼각형 넓이의 $1/3$이다."
+          },
+          {
+            "term": "중선",
+            "termId": 191,
+            "src": "solution",
+            "quote": "같은 높이를 갖는 ABD와 ADC의 넓이비는 $BD:DC=2:1$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 높이를 갖는 ABD와 ADC의 넓이비는 $BD:DC=2:1$이다. AGD와 AHC는 각각 해당 삼각형 넓이의 $1/3$이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "같은 높이를 갖는 ABD와 ADC의 넓이비는 $BD:DC=2:1$이다."
+      }
+    },
+    {
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_d8e5556359d2d98b9f1427d3938e1f67542ef899852b21a338fa19ecd326e010",
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "삼각형 ABC에서 점 D를 양 끝점을 제외한 선분 BC 위에서 움직인다."
+          },
+          {
+            "term": "무게중심",
+            "termId": 186,
+            "src": "stem",
+            "quote": "삼각형 ABD와 ADC의 무게중심을 각각 G와 H라 한다."
+          },
+          {
+            "term": "중점",
+            "termId": 188,
+            "src": "stem",
+            "quote": "삼각형 ABC에서 점 D를 양 끝점을 제외한 선분 BC 위에서 움직인다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "[5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "중점연결정리",
+            "termId": 441,
+            "src": "solution",
+            "quote": "BD와 DC의 중점 M, N에 대하여 $MN=(BD+DC)/2=BC/2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "BD와 DC의 중점 M, N에 대하여 $MN=(BD+DC)/2=BC/2$이다. $AG:AM=AH:AN=2:3$에서 $GH=2MN/3=BC/3$이다."
+          },
+          {
+            "term": "닮음비",
+            "termId": 721,
+            "src": "solution",
+            "quote": "BD와 DC의 중점 M, N에 대하여 $MN=(BD+DC)/2=BC/2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "BD와 DC의 중점 M, N에 대하여 $MN=(BD+DC)/2=BC/2$이다. $AG:AM=AH:AN=2:3$에서 $GH=2MN/3=BC/3$이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "BD와 DC의 중점 M, N에 대하여 $MN=(BD+DC)/2=BC/2$이다."
+      }
+    },
+    {
+      "sourceOrdinal": 21,
+      "questionUid": "qid_v1_f39540756f4ea26fe1789015eea01837b8a90c30005b14a0f453d8908680cb70",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "1, 2, 3이 같은 가능성으로 나오는 원판과 1, 2, 3, 4, 5가 같은 가능성으로 나오는 원판을 독립적으로 돌린다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "첫 원판의 수가 둘째 원판의 수보다 크거나 같을 확률과 풀이 과정을 쓰시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "순서쌍",
+            "termId": 402,
+            "src": "solution",
+            "quote": "원하는 경우는 $1+2+3=6$가지이므로 확률은 $6/15=2/5$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 결과는 $3\\times 5=15$가지이다. 첫 수가 2이면 두 가지, 3이면 세 가지이다."
+          },
+          {
+            "term": "수학적확률",
+            "termId": 516,
+            "src": "solution",
+            "quote": "전체 결과는 $3\\times 5=15$가지이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 결과는 $3\\times 5=15$가지이다. 첫 수가 2이면 두 가지, 3이면 세 가지이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립사건",
+            "termId": 633,
+            "src": "stem",
+            "quote": "1, 2, 3이 같은 가능성으로 나오는 원판과 1, 2, 3, 4, 5가 같은 가능성으로 나오는 원판을 독립적으로 돌린다."
+          }
+        ]
+      },
+      "steps": [],
+      "reasons": {
+        "method": "전체 결과는 $3\\times 5=15$가지이다."
+      }
+    },
+    {
+      "sourceOrdinal": 22,
+      "questionUid": "qid_v1_9a661a1fb7e6e05d36f2a6b37d2e105900dbb034fe7e00c709f9d364ee243691",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "termId": 161,
+            "src": "stem",
+            "quote": "점 A에서 서로 수직으로 뻗은 두 반직선 위에 각각 B, D와 C, E가 있다."
+          },
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "(길이의 단위는 cm이다.) [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "(길이의 단위는 cm이다.) [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "피타고라스 정리에 따라 $BC^2=AB^2+AC^2$, $DE^2=AD^2+AE^2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "피타고라스 정리에 따라 $BC^2=AB^2+AC^2$, $DE^2=AD^2+AE^2$이다. 이 두 식의 오른쪽을 다시 묶으면 $BE^2+CD^2$이 된다."
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "피타고라스 정리에 따라 $BC^2=AB^2+AC^2$, $DE^2=AD^2+AE^2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "피타고라스 정리에 따라 $BC^2=AB^2+AC^2$, $DE^2=AD^2+AE^2$이다. 이 두 식의 오른쪽을 다시 묶으면 $BE^2+CD^2$이 된다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "reasons": {
+        "method": "피타고라스 정리에 따라 $BC^2=AB^2+AC^2$, $DE^2=AD^2+AE^2$이다."
+      }
+    },
+    {
+      "sourceOrdinal": 23,
+      "questionUid": "qid_v1_46c049cb718cf83ea7af52dc8b279bd3265a915edb9accb05a7991f50b1f4b0f",
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "평행사변형",
+            "termId": 163,
+            "src": "stem",
+            "quote": "평행사변형 ABCD에서 변 AB를 B 너머로 연장하여 AB:BE=3:1인 점 E를 잡고 DE와 BC의 교점을 F라 한다."
+          },
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "평행사변형 ABCD에서 변 AB를 B 너머로 연장하여 AB:BE=3:1인 점 E를 잡고 DE와 BC의 교점을 F라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "(1) BF의 길이 [2점] (2) 삼각형 EAD의 넓이 [5점] (3) 평행사변형 ABCD의 넓이 [5점]를 구하고 풀이 과정을 쓰시오."
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "AD=12 cm이고 삼각형 BEF의 넓이가 3 cm²이다."
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "닮음비의 제곱은 $1:16$이므로 EAD의 넓이는 $3\\times 16=48$ cm²이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음비",
+            "termId": 721,
+            "src": "solution",
+            "quote": "닮음비의 제곱은 $1:16$이므로 EAD의 넓이는 $3\\times 16=48$ cm²이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "평행사변형 ABCD에서 변 AB를 B 너머로 연장하여 AB:BE=3:1인 점 E를 잡고 DE와 BC의 교점을 F라 한다."
+          }
+        ]
+      },
+      "steps": [],
+      "reasons": {
+        "method": "삼각형 EBF와 EAD는 평행선의 동위각이 같아 닮았다."
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "sourceItemCount": 23
+  }
+}

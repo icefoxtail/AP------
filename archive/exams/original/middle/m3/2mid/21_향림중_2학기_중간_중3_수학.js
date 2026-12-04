@@ -110,7 +110,12 @@ window.examData = {
     "legacyLevelCompatibility": "NORMAL",
     "curriculum": "2015",
     "primaryMethod": "y축에 평행한 AB의 두끝점은 같은x를 가져 수직평행이동량3이 길이와 같다.",
-    "decisiveStep": "y축에 평행한 AB의 두끝점은 같은x를 가져 수직평행이동량3이 길이와 같다."
+    "decisiveStep": "y축에 평행한 AB의 두끝점은 같은x를 가져 수직평행이동량3이 길이와 같다.",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_수학/q3-solution.svg",
+    "solutionImageAlt": "두 포물선의 같은 x에서 세로 간격 AB=3임을 선분으로 보여 준다",
+    "solutionImageCaption": "두 포물선의 같은 x에서 세로 간격 AB=3임을 선분으로 보여 준다",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_향림중_2학기_중간_중3_수학/q03-solution.plan.json"
   },
     {
       "id": 4,

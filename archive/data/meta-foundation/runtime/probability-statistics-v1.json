@@ -88,15 +88,15 @@
   },
   "counts": {
     "canonicalAssignments": 704,
-    "records": 1278,
-    "taxonomyRows": 145,
-    "defaultSelectable": 1249,
+    "records": 1288,
+    "taxonomyRows": 147,
+    "defaultSelectable": 1259,
     "bindingGap": 0,
     "sourceRepairPending": 0,
     "difficultyReviewed": 704,
     "catalogUidDirectJoin": 704,
     "catalogSourceIdentityRepairJoin": 0,
-    "automaticEligibleExpected": 870,
+    "automaticEligibleExpected": 880,
     "catalogJoinMismatch": 0,
     "sourceHold": 0,
     "supplementary": 0
@@ -275,6 +275,12 @@
       "courseKey": "중2 수학",
       "L1": "확률",
       "L2": "경우의 수"
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "확률",
+      "L2": "경우의 수와 확률"
     },
     {
       "curriculumKey": "2022",
@@ -1253,7 +1259,7 @@
       "templateKey": "TPL_EVENT_INDEPENDENCE_JUDGMENT",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 20
+      "supportingItemCount": 21
     },
     {
       "curriculumKey": "2015",
@@ -1279,7 +1285,7 @@
       "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 9
+      "supportingItemCount": 10
     },
     {
       "curriculumKey": "2015",
@@ -1909,6 +1915,32 @@
       "curriculumKey": "2022",
       "courseKey": "중2 수학",
       "L1": "확률",
+      "L2": "경우의 수와 확률",
+      "L3": "합의 법칙으로 경우의 수 나누어 세기",
+      "L4": "서로 배타적인 경우를 나누어 합산",
+      "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+      "templateKey": "TPL_M2_BASIC_COUNTING_ADD_CASES",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "확률",
+      "L2": "경우의 수와 확률",
+      "L3": "합의 법칙으로 경우의 수 나누어 세기",
+      "L4": "합과 곱의 법칙 결합",
+      "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+      "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 2
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "확률",
       "L2": "확률",
       "L3": "확률의 기본 성질과 활용",
       "L4": "사건의 관계·덧셈정리·여사건",
@@ -1916,7 +1948,7 @@
       "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 1
+      "supportingItemCount": 3
     },
     {
       "curriculumKey": "2022",
@@ -1929,7 +1961,7 @@
       "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 3
+      "supportingItemCount": 5
     },
     {
       "curriculumKey": "2022",
@@ -1942,7 +1974,7 @@
       "templateKey": "TPL_PROBABILITY_PROPERTIES_APPLICATION_DEFINITION",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 1
+      "supportingItemCount": 2
     },
     {
       "curriculumKey": "2022",
@@ -23187,6 +23219,76 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_3d6c582c65d3fd14ab32dce99f6db9c6a909b797fe1a83dbda96f98357a0f343",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": "18",
+      "sourceFingerprint": "c882c4e3f43ef7b1d52a1e5ff6d57b1a0783c501c0a365bb415a4c34a2f118d7",
+      "contentFingerprint": "07bbe6668bc6550e4f832fb53bf33b3a3a263e50fd11055301253b4d236cca01",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-08",
+      "standardUnit": "확률",
+      "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+      "subUnit": "경우의 수와 확률",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+      "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
+      "crossConceptKeys": [
+        "CC_MUTUALLY_EXCLUSIVE_CASE_SUM"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_DISTINCT_DIGITS",
+        "COND_LOWER_BOUND"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-3d6c582c65d3fd14-30de012d7fd5acc3e682cd70",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "primaryMethod": "합과 곱의 법칙 결합",
+      "decisiveStep": "십의 자리가 $2$이면 $24,25$의 $2$가지이다. 십의 자리가 $3$이면 나머지 네 숫자를 일의 자리에 쓸 수 있으므로 $4$가지이다. 십의 자리가 $4$인 경우와 $5$인 경우도 각각 $4$가지이다. 따라서 $2+4+4+4=14$개이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "확률",
+      "L2": "경우의 수와 확률",
+      "L3": "합의 법칙으로 경우의 수 나누어 세기",
+      "L4": "합과 곱의 법칙 결합",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.10",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-3d6c582c65d3fd14-30de012d7fd5acc3e682cd70.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#18",
+      "approvedSourceFingerprint": "c882c4e3f43ef7b1d52a1e5ff6d57b1a0783c501c0a365bb415a4c34a2f118d7",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_3d866d70278c913842f97f2ca68c948f59283435b4d1791086792b2aa75be85e",
       "sourceArchiveFile": "similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사.js",
       "sourceOrdinal": 17,
@@ -26214,7 +26316,7 @@
         "condition": "approved_review2",
         "integrationPattern": "approved_review2"
       },
-      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.5:exam-review2-v2:luna-cls-356b7960b6c9-b2415c03",
+      "metadataRevision": "archive-main-merge-meta-v1:main-4b551490585584f7-55d2d41b4e3d06c7edc74cda",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-356b7960b6c9-b2415c03.json"
@@ -26233,12 +26335,24 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "PROBABILITY_STATISTICS",
-      "metaFoundationPackVersion": "1.0.5",
+      "metaFoundationPackVersion": "1.0.9",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "primaryMethod": "독립사건에서 정확히 하나 발생",
+      "decisiveStep": "A만+B만 확률 계산",
+      "rpmL3": "사건의 독립",
+      "rpmL4": "독립사건의 확률",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-4b551490585584f7-55d2d41b4e3d06c7edc74cda.json"
+      ],
       "sourceIdentity": "original/high/h2/2mid/20_매산여고_1학기_기말_고2_확률과통계.js#14",
       "approvedSourceFingerprint": "4b98ef8401822f1b90558b1e5a35d775175df66627185c23d43d6f8326765ab2",
       "legacyLevel": "중",
@@ -26476,6 +26590,74 @@
       "sourceIdentity": "original/high/h2/1mid/25_효천고_1학기_중간_고2_확률과통계.js#22",
       "approvedSourceFingerprint": "84bc7b068fca57ac7a95b25bbdb1538bf709677dc3216708248c9b40225c828e",
       "legacyLevel": "상",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_4ba6c38e55418b3be36eb1cd81c52a168e7bad1cc0c85adbb1743d662d2e3c26",
+      "sourceArchiveFile": "original/high/h2/2final/22_복성고_2학기_기말_고2_확률과통계.js",
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "sourceFingerprint": "f0a34d4f27149632cfc217e955570acd04448d90bc78fede496558c7bcc2606c",
+      "contentFingerprint": "926960ca5d4d3162b244b18c125bb0bdd355e4e066b9c611b1d1722f9bef823d",
+      "standardCourse": "확률과 통계",
+      "standardUnitKey": "H15-PS-04",
+      "standardUnit": "확률",
+      "subUnitKey": "H15-PS-04-INDEPENDENCE",
+      "subUnit": "사건의 독립",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_EVENT_INDEPENDENCE",
+      "templateKey": "TPL_EVENT_INDEPENDENCE_JUDGMENT",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "CASE_BRANCH",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-4ba6c38e55418b3b-d2154c0b9690111185e4ecf7",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "level": "하",
+      "primaryMethod": "사건의 독립",
+      "decisiveStep": "독립사건의 확률",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "확률과 통계",
+      "L1": "확률",
+      "L2": "조건부확률",
+      "L3": "사건의 독립과 종속",
+      "L4": "독립·종속 판정",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.9",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-4ba6c38e55418b3b-d2154c0b9690111185e4ecf7.json"
+      ],
+      "sourceIdentity": "original/high/h2/2final/22_복성고_2학기_기말_고2_확률과통계.js#10",
+      "approvedSourceFingerprint": "f0a34d4f27149632cfc217e955570acd04448d90bc78fede496558c7bcc2606c",
+      "legacyLevel": "하",
       "runtimeSelectable": true
     },
     {
@@ -28603,6 +28785,75 @@
       "difficultyConfidence": "high",
       "difficultyBoundaryFlag": "NONE",
       "legacyLevelCompatibility": "NORMAL"
+    },
+    {
+      "questionUid": "qid_v1_51c941d5a75846d5c9970848c031a17c8cfcdeb67cd7d996f556a0599c18f74b",
+      "sourceArchiveFile": "original/high/h2/1final/22_팔마고_1학기_기말_고2_확률과통계.js",
+      "sourceOrdinal": 1,
+      "sourceQuestionNo": "1",
+      "sourceFingerprint": "f8d77d549aceb4edc15ec11b8922ae361de30cc47e848920f3c83be180539cf4",
+      "contentFingerprint": "d2f641d2274f754886277442024a646ae2995099c3ec96b2f71226b0ff2fcd91",
+      "standardCourse": "확률과 통계",
+      "standardUnitKey": "H15-PS-04",
+      "standardUnit": "조건부확률",
+      "subUnitKey": "H15-PS-04-CONDITIONAL_BASIC",
+      "subUnit": "독립시행의 확률",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_PROBABILITY_REPEATED_TRIALS",
+      "templateKey": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
+      "crossConceptKeys": [
+        "CC_COMBINATORICS_COUNTING"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "registered_main_merge",
+        "subUnit": "registered_main_merge",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-51c941d5a75846d5-b626a18fbfb01f985a9d2f30",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2015",
+      "level": "하",
+      "primaryMethod": "독립 반복시행의 이항확률",
+      "decisiveStep": "5회 중 3회 위치 조합과 1/2의 곱",
+      "curriculumKey": "2015",
+      "courseKey": "확률과 통계",
+      "L1": "확률",
+      "L2": "조건부확률",
+      "L3": "독립시행의 확률",
+      "L4": "독립시행의 확률",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.9",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-51c941d5a75846d5-b626a18fbfb01f985a9d2f30.json"
+      ],
+      "sourceIdentity": "original/high/h2/1final/22_팔마고_1학기_기말_고2_확률과통계.js#1",
+      "approvedSourceFingerprint": "f8d77d549aceb4edc15ec11b8922ae361de30cc47e848920f3c83be180539cf4",
+      "legacyLevel": "하",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_51cac60bc14191f90ede312cd743902b4bb343ee5778a1a2ecffe72fc3d40837",
@@ -33710,6 +33961,73 @@
       "sourceIdentity": "original/high/h2/2mid/23_매산여고_2학기_중간_고2_확률과통계.js#19",
       "approvedSourceFingerprint": "124e6ad7fb107d89fad68ce03ba65cf8ff43e59fdc91bbb1248731bd56cfc99a",
       "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_617467c162851083090fd298fce94d82913dcc85be9f4ecb6a1bebc4eb431226",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 1,
+      "sourceQuestionNo": "1",
+      "sourceFingerprint": "3c69a40f0f3f428a772d43bd177df62801d17ae0b23e9eb507bd9a8f28a19cb3",
+      "contentFingerprint": "48f5dbbbbb4ae550f56fc3eb6c9e1c30a5c0428df4decf66219ffe47caa78e7d",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-08",
+      "standardUnit": "확률",
+      "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+      "subUnit": "경우의 수와 확률",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+      "templateKey": "TPL_M2_BASIC_COUNTING_ADD_CASES",
+      "crossConceptKeys": [
+        "CC_MUTUALLY_EXCLUSIVE_CASE_SUM"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-617467c162851083-efb7671785df71d634524c9b",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 1,
+      "curriculum": "2022",
+      "primaryMethod": "서로 배타적인 경우를 나누어 합산",
+      "decisiveStep": "영화 한 편만 고르므로 두 경우는 동시에 일어나지 않는다. 합의 법칙에 의하여 $5+3=8$가지이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "확률",
+      "L2": "경우의 수와 확률",
+      "L3": "합의 법칙으로 경우의 수 나누어 세기",
+      "L4": "서로 배타적인 경우를 나누어 합산",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.10",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-617467c162851083-efb7671785df71d634524c9b.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#1",
+      "approvedSourceFingerprint": "3c69a40f0f3f428a772d43bd177df62801d17ae0b23e9eb507bd9a8f28a19cb3",
       "runtimeSelectable": true
     },
     {
@@ -38823,14 +39141,14 @@
         "difficulty": "registered_main_merge",
         "integrationPattern": "registered_main_merge"
       },
-      "metadataRevision": "archive-main-merge-meta-v1:main-70bc7e9db15c330e-bede7bff935cc10d9c65cac4",
+      "metadataRevision": "archive-main-merge-meta-v1:main-70bc7e9db15c330e-dce280fc9f26e326edd1f3fb",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
       ],
-      "difficultyBucket": 3,
+      "difficultyBucket": 4,
       "curriculum": "2022",
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B34",
       "legacyLevelCompatibility": "NORMAL",
       "primaryMethod": "쌓기나무의 내부·면·모서리·꼭짓점 위치별 경우를 센다",
       "decisiveStep": "5×5×5 쌓기나무의 내부·면·모서리·꼭짓점 개수를 비교",
@@ -38854,7 +39172,8 @@
       "defaultSelectable": true,
       "metadataApprovalType": "MAIN_MERGE",
       "registrationEvidence": [
-        ".archive-meta-register/auto/receipts/main-70bc7e9db15c330e-bede7bff935cc10d9c65cac4.json"
+        ".archive-meta-register/auto/receipts/main-70bc7e9db15c330e-bede7bff935cc10d9c65cac4.json",
+        ".archive-meta-register/auto/receipts/main-70bc7e9db15c330e-dce280fc9f26e326edd1f3fb.json"
       ],
       "sourceIdentity": "original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js#15",
       "approvedSourceFingerprint": "2506e94e5d93c70843c1c8833e8c07dd652a292143e65ab5de67f42b4211d0b4",
@@ -43253,6 +43572,78 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_7ef0aee03e242cbc373a376b96d0644decb3d60157ab3187f01d5ae41c80c458",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": "17",
+      "sourceFingerprint": "03fee34257fdd5664a7413d86cbcae59e58e488b2a5624c3893f2ccb88393ef9",
+      "contentFingerprint": "2e799f34bb1209f9673566f1683686fded5e7dd52749b4cec1690698258ec66b",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-08",
+      "standardUnit": "확률",
+      "subUnitKey": "M2-08-PROBABILITY_BASIC",
+      "subUnit": "확률의 뜻과 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+      "crossConceptKeys": [
+        "CC_NUMBER_PARITY",
+        "CC_INDEPENDENT_EVENTS_MULTIPLICATION",
+        "CC_COMPLEMENT_EVENT"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_NATURAL_NUMBER",
+        "COND_ODD_SELECTED_SUM"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-7ef0aee03e242cbc-c39b77ec7666335db7d5eb4b",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "curriculum": "2022",
+      "primaryMethod": "사건의 관계·덧셈정리·여사건",
+      "decisiveStep": "$a+b$가 홀수이려면 두 수 중 하나는 홀수이고 다른 하나는 짝수이어야 한다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "확률",
+      "L2": "확률",
+      "L3": "확률의 기본 성질과 활용",
+      "L4": "사건의 관계·덧셈정리·여사건",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.10",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-7ef0aee03e242cbc-c39b77ec7666335db7d5eb4b.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#17",
+      "approvedSourceFingerprint": "03fee34257fdd5664a7413d86cbcae59e58e488b2a5624c3893f2ccb88393ef9",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_7f20b3b818cbad7cdc4e0ec0c74886e5c56ad317a566038a637ee756dac0746f",
       "sourceArchiveFile": "similar/high/h2/2final/24_매산여고_2학기_기말_고2_확률과통계_유사.js",
       "sourceOrdinal": 6,
@@ -45547,14 +45938,14 @@
         "difficulty": "registered_main_merge",
         "integrationPattern": "registered_main_merge"
       },
-      "metadataRevision": "archive-main-merge-meta-v1:main-85e9b60477acbf7d-09b4210fc1bc2eaf3034f7e4",
+      "metadataRevision": "archive-main-merge-meta-v1:main-85e9b60477acbf7d-f09515db8436b5804116043e",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
       ],
-      "difficultyBucket": 1,
+      "difficultyBucket": 2,
       "curriculum": "2022",
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B12",
       "legacyLevelCompatibility": "NORMAL",
       "primaryMethod": "카드 값의 조건별 가능한 경우를 직접 열거하여 비교한다",
       "decisiveStep": "카드의 조건별 원소 개수를 각각 직접 열거하여 비교",
@@ -45578,7 +45969,8 @@
       "defaultSelectable": true,
       "metadataApprovalType": "MAIN_MERGE",
       "registrationEvidence": [
-        ".archive-meta-register/auto/receipts/main-85e9b60477acbf7d-09b4210fc1bc2eaf3034f7e4.json"
+        ".archive-meta-register/auto/receipts/main-85e9b60477acbf7d-09b4210fc1bc2eaf3034f7e4.json",
+        ".archive-meta-register/auto/receipts/main-85e9b60477acbf7d-f09515db8436b5804116043e.json"
       ],
       "sourceIdentity": "original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js#14",
       "approvedSourceFingerprint": "17cbe37556e4f52f03f5d56c194f6658660c5115c4180d1a8a316a532d1a12b1",
@@ -52876,6 +53268,73 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_9ca30dda1e3668778c67186103283ecb3e5d7751ee87e9b0342dcfff666ea416",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 11,
+      "sourceQuestionNo": "11",
+      "sourceFingerprint": "4b025db3d1f385acb8dbb054d97417e0d1f94e04af1013adc11ebce72ffcc343",
+      "contentFingerprint": "5059d513d50cf14b9a89e83f8e76ff39e511a9c111ebefc02dec919fe541c1c2",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-08",
+      "standardUnit": "확률",
+      "subUnitKey": "M2-08-PROBABILITY_BASIC",
+      "subUnit": "확률의 뜻과 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_PROBABILITY_PROPERTIES_APPLICATION_DEFINITION",
+      "crossConceptKeys": [
+        "CC_PROBABILITY_DEFINITION"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-9ca30dda1e366877-163b56d01dcf1847051ed1a1",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 1,
+      "curriculum": "2022",
+      "primaryMethod": "확률 정의",
+      "decisiveStep": "⑤ 두 주사위의 눈의 합은 가장 커도 $6+6=12$이다. 따라서 눈의 합은 항상 $13$ 미만이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "확률",
+      "L2": "확률",
+      "L3": "확률의 기본 성질과 활용",
+      "L4": "확률 정의",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.10",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-9ca30dda1e366877-163b56d01dcf1847051ed1a1.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#11",
+      "approvedSourceFingerprint": "4b025db3d1f385acb8dbb054d97417e0d1f94e04af1013adc11ebce72ffcc343",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_9ca735fd8c8b3ceb679c94ea599acdc9e22c78790b97c555d399d00b3b53c2d3",
       "sourceArchiveFile": "original/high/h2/1final/24_매산여고_1학기_기말_고2_확률과통계.js",
       "sourceOrdinal": 22,
@@ -56646,7 +57105,7 @@
         "condition": "approved_review2",
         "integrationPattern": "approved_review2"
       },
-      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.5:exam-review2-v2:luna-cls-356b7960b6c9-b2415c03",
+      "metadataRevision": "archive-main-merge-meta-v1:main-a5c7fe5e2aad8ce5-befdaa1f0ca288555d226d58",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-356b7960b6c9-b2415c03.json"
@@ -56665,12 +57124,24 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "PROBABILITY_STATISTICS",
-      "metaFoundationPackVersion": "1.0.5",
+      "metaFoundationPackVersion": "1.0.9",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "primaryMethod": "표본 분할 후 독립 등식 수립",
+      "decisiveStep": "60/(120+x)=100(60+x)/(120+x)^2",
+      "rpmL3": "사건의 독립",
+      "rpmL4": "독립 판정",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-a5c7fe5e2aad8ce5-befdaa1f0ca288555d226d58.json"
+      ],
       "sourceIdentity": "original/high/h2/2mid/20_매산여고_1학기_기말_고2_확률과통계.js#16",
       "approvedSourceFingerprint": "3f8d02654fbf607c88ee719a55b44a70025f7eefd70a1c6f7e30fc0703a116fb",
       "legacyLevel": "상",
@@ -57022,6 +57493,75 @@
       "sourceIdentity": "similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사.js#11",
       "approvedSourceFingerprint": "11b27632f8983d9afc19c5b280512f76b89aa2e9fafede928271672cc70f7b7b",
       "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_a73ff454559968e921795dc14c7d1282036acc6f325c56d44283532a9f1a48d2",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 12,
+      "sourceQuestionNo": "12",
+      "sourceFingerprint": "70d4915cb6ff809bfe52b2beb2c65a8bc34718356b5b3f384942ab64503213ec",
+      "contentFingerprint": "ba059e751d7962d99806a58f2e5ba1090b612f8b493e2d0416882fe647ebe247",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-08",
+      "standardUnit": "확률",
+      "subUnitKey": "M2-08-PROBABILITY_BASIC",
+      "subUnit": "확률의 뜻과 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+      "crossConceptKeys": [
+        "CC_COMPLEMENT_EVENT"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_UPPER_BOUND"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-a73ff454559968e9-ede816f9aae61a1386b474cb",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "primaryMethod": "사건의 관계·덧셈정리·여사건",
+      "decisiveStep": "눈의 수의 차가 $4$보다 작은 경우의 반대는 차가 $4$ 이상인 경우이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "확률",
+      "L2": "확률",
+      "L3": "확률의 기본 성질과 활용",
+      "L4": "사건의 관계·덧셈정리·여사건",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.10",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-a73ff454559968e9-ede816f9aae61a1386b474cb.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#12",
+      "approvedSourceFingerprint": "70d4915cb6ff809bfe52b2beb2c65a8bc34718356b5b3f384942ab64503213ec",
       "runtimeSelectable": true
     },
     {
@@ -65255,7 +65795,7 @@
         "condition": "approved_review2",
         "integrationPattern": "approved_review2"
       },
-      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.5:exam-review2-v2:luna-cls-356b7960b6c9-b2415c03",
+      "metadataRevision": "archive-main-merge-meta-v1:main-c3ed1600bfb2f275-9bf64f8957cba48dec9d3794",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-356b7960b6c9-b2415c03.json"
@@ -65274,12 +65814,24 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "PROBABILITY_STATISTICS",
-      "metaFoundationPackVersion": "1.0.5",
+      "metaFoundationPackVersion": "1.0.9",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "primaryMethod": "먼저 7승하는 정지조건의 독립시행",
+      "decisiveStep": "BBB와 한 번 A승 포함 BBB 경로",
+      "rpmL3": "독립시행",
+      "rpmL4": "반복 시행의 확률",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-c3ed1600bfb2f275-9bf64f8957cba48dec9d3794.json"
+      ],
       "sourceIdentity": "original/high/h2/2mid/20_매산여고_1학기_기말_고2_확률과통계.js#18",
       "approvedSourceFingerprint": "e0eefc517d1a267c527e414e28ce2d86c3b5fadba4362309f3f85dd0ddea2974",
       "legacyLevel": "상",
@@ -65429,7 +65981,7 @@
         "condition": "approved_review2",
         "integrationPattern": "approved_review2"
       },
-      "metadataRevision": "meta-foundation:PROBABILITY_STATISTICS@1.0.5:exam-review2-v2:luna-cls-356b7960b6c9-b2415c03",
+      "metadataRevision": "archive-main-merge-meta-v1:main-c40a2fc3d8e565f8-ebe47a5468114538b472d1f5",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/luna-cls-356b7960b6c9-b2415c03.json"
@@ -65448,12 +66000,24 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "PROBABILITY_STATISTICS",
-      "metaFoundationPackVersion": "1.0.5",
+      "metaFoundationPackVersion": "1.0.9",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "primaryMethod": "독립사건의 확률 등식 판정",
+      "decisiveStep": "P(A∩B)=P(A)P(B) 직접 비교",
+      "rpmL3": "사건의 독립",
+      "rpmL4": "독립 판정",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-c40a2fc3d8e565f8-ebe47a5468114538b472d1f5.json"
+      ],
       "sourceIdentity": "original/high/h2/2mid/20_매산여고_1학기_기말_고2_확률과통계.js#8",
       "approvedSourceFingerprint": "2e6e53972ab50a514ccd0758fe5e9a548e8cebff05222957df217a5a5a662137",
       "legacyLevel": "중",
@@ -65500,6 +66064,77 @@
       "difficultyConfidence": "high",
       "difficultyBoundaryFlag": "NONE",
       "legacyLevelCompatibility": "NORMAL"
+    },
+    {
+      "questionUid": "qid_v1_c4442f6346ad2cee220588694030f6611e5a76f9bb67271c12a92ff06e53f241",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 2,
+      "sourceQuestionNo": "2",
+      "sourceFingerprint": "cd549b44c1874054cec93ede1fe0f1fabaf7cc7984c591e99a1cc3a2693c2071",
+      "contentFingerprint": "1b9e2a2f071843541390dad0cfe78f53bfc1503eea8bc34925cbae7432e611bc",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-08",
+      "standardUnit": "확률",
+      "subUnitKey": "M2-08-PROBABILITY_BASIC",
+      "subUnit": "확률의 뜻과 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+      "crossConceptKeys": [
+        "CC_PROBABILITY_DEFINITION"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_NATURAL_NUMBER",
+        "COND_RANGE",
+        "COND_DIVISIBILITY"
+      ],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-c4442f6346ad2cee-001c31a860f551be92678d99",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 1,
+      "curriculum": "2022",
+      "primaryMethod": "확률의 뜻·기본 계산",
+      "decisiveStep": "$3$의 배수는 $3,6,9$의 세 가지이다. 구하는 확률은 $\\dfrac{3}{9}=\\dfrac{1}{3}$이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "확률",
+      "L2": "확률",
+      "L3": "확률의 기본 성질과 활용",
+      "L4": "확률의 뜻·기본 계산",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.10",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-c4442f6346ad2cee-001c31a860f551be92678d99.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#2",
+      "approvedSourceFingerprint": "cd549b44c1874054cec93ede1fe0f1fabaf7cc7984c591e99a1cc3a2693c2071",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_c448d1714c534c3d1e62fe7cd1cb97b1a096558489c1a497d4fbfb421f6a631d",
@@ -66725,13 +67360,13 @@
         "difficulty": "registered_main_merge",
         "integrationPattern": "registered_main_merge"
       },
-      "metadataRevision": "archive-main-merge-meta-v1:main-c78595ed1706644b-01753027a5b7fa4129df778e",
+      "metadataRevision": "archive-main-merge-meta-v1:main-c78595ed1706644b-266f538bdb56d889e41554f2",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
       ],
-      "difficultyBucket": 3,
+      "difficultyBucket": 4,
       "curriculum": "2022",
-      "difficultyConfidence": "high",
+      "difficultyConfidence": "medium",
       "difficultyBoundaryFlag": "NONE",
       "legacyLevelCompatibility": "NORMAL",
       "primaryMethod": "두 주사위 결과를 나머지별로 분류하여 목표 이동 경우를 센다",
@@ -66756,7 +67391,8 @@
       "defaultSelectable": true,
       "metadataApprovalType": "MAIN_MERGE",
       "registrationEvidence": [
-        ".archive-meta-register/auto/receipts/main-c78595ed1706644b-01753027a5b7fa4129df778e.json"
+        ".archive-meta-register/auto/receipts/main-c78595ed1706644b-01753027a5b7fa4129df778e.json",
+        ".archive-meta-register/auto/receipts/main-c78595ed1706644b-266f538bdb56d889e41554f2.json"
       ],
       "sourceIdentity": "original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js#20",
       "approvedSourceFingerprint": "24e5e3d2e009bbb58f34ddc47fda4550d24fce139e5d8e1074c8709d30cfcaf9",
@@ -73020,14 +73656,14 @@
         "difficulty": "registered_main_merge",
         "integrationPattern": "registered_main_merge"
       },
-      "metadataRevision": "archive-main-merge-meta-v1:main-d9eee296b75b0ab6-bdc2eb7b5074b4b7657efa54",
+      "metadataRevision": "archive-main-merge-meta-v1:main-d9eee296b75b0ab6-a2d7981ccef0a6150ce730bd",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
       ],
-      "difficultyBucket": 4,
+      "difficultyBucket": 5,
       "curriculum": "2022",
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B45",
       "legacyLevelCompatibility": "NORMAL",
       "primaryMethod": "일차함수 그래프의 교점 발생 조건을 계수 경우별로 구분해 센다",
       "decisiveStep": "a≠3의 30가지와 a=3,b=2 일치 1가지를 구분",
@@ -73051,7 +73687,8 @@
       "defaultSelectable": true,
       "metadataApprovalType": "MAIN_MERGE",
       "registrationEvidence": [
-        ".archive-meta-register/auto/receipts/main-d9eee296b75b0ab6-bdc2eb7b5074b4b7657efa54.json"
+        ".archive-meta-register/auto/receipts/main-d9eee296b75b0ab6-bdc2eb7b5074b4b7657efa54.json",
+        ".archive-meta-register/auto/receipts/main-d9eee296b75b0ab6-a2d7981ccef0a6150ce730bd.json"
       ],
       "sourceIdentity": "original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js#19",
       "approvedSourceFingerprint": "f45f3e4e5ddb0f434e10f1582fa557dff1eb5cd2db7d11802aa0dd9cbf57de3b",
@@ -78133,6 +78770,73 @@
       "legacyLevelCompatibility": "NORMAL"
     },
     {
+      "questionUid": "qid_v1_e68b31165dc0442033782975da4471f40726fd078438005e63d9231d760239d3",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "sourceFingerprint": "9e57e326666647fd3a12421cb6cfcf007a725aa2841ff387ba3a96d1cb47e771",
+      "contentFingerprint": "d16ca2271a1d03c23de6fa70f40f5ab792956d24e7cf110b75c7343dc3cd05aa",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-08",
+      "standardUnit": "확률",
+      "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+      "subUnit": "경우의 수와 확률",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+      "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_ADJACENT_REGIONS_DIFFERENT_COLOR"
+      ],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-e68b31165dc04420-bc7e99c0f3bb76b7f01af422",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 1,
+      "curriculum": "2022",
+      "primaryMethod": "합과 곱의 법칙 결합",
+      "decisiveStep": "바깥쪽에는 안쪽과 다른 색을 칠해야 한다. 따라서 바깥쪽에 칠할 색은 남은 $5$가지이다. 곱의 법칙에 의하여 $6\\times5=30$가지이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "확률",
+      "L2": "경우의 수와 확률",
+      "L3": "합의 법칙으로 경우의 수 나누어 세기",
+      "L4": "합과 곱의 법칙 결합",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.10",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-e68b31165dc04420-bc7e99c0f3bb76b7f01af422.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#10",
+      "approvedSourceFingerprint": "9e57e326666647fd3a12421cb6cfcf007a725aa2841ff387ba3a96d1cb47e771",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_e6af08b92130932cb82de30b31e22727cbf7a43d7ac35d55db967f00ddf28c0b",
       "sourceArchiveFile": "original/high/h2/1mid/25_효천고_1학기_중간_고2_확률과통계.js",
       "sourceOrdinal": 17,
@@ -81653,6 +82357,77 @@
       "sourceIdentity": "original/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계.js#10",
       "approvedSourceFingerprint": "27919f80ea415a3c42fc3ccd8a10d6e4d0361beaa41aef7bef32032613c376a7",
       "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_f06c8ab875a1f895aaf750068aaf601685173665eef66f8c0b451b26378ed02f",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 21,
+      "sourceQuestionNo": "21",
+      "sourceFingerprint": "158f7ecfcbdcb8f93fe2af9956a17ca4e0da3dea4c8dc87f8e1394a54150ffc7",
+      "contentFingerprint": "8e7e50adb10584002c5c6a57adca57e9f6f1e935e923c1ec60c27d6c28f435e7",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-08",
+      "standardUnit": "확률",
+      "subUnitKey": "M2-08-PROBABILITY_BASIC",
+      "subUnit": "확률의 뜻과 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+      "crossConceptKeys": [
+        "CC_PROBABILITY_DEFINITION",
+        "CC_MUTUALLY_EXCLUSIVE_CASE_SUM"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [
+        "COND_NATURAL_NUMBER",
+        "COND_RANGE"
+      ],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-f06c8ab875a1f895-134868f6ff71a4091bfbe85d",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "primaryMethod": "확률의 뜻·기본 계산",
+      "decisiveStep": "합이 $9$인 경우는 $(1,8),(2,7),(3,6),(4,5)$의 $4$가지이다. 합이 $11$인 경우는 $(2,9),(3,8),(4,7)$의 $3$가지이다. 두 경우는 동시에 일어나지 않으므로 $4+3=7$가지이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "확률",
+      "L2": "확률",
+      "L3": "확률의 기본 성질과 활용",
+      "L4": "확률의 뜻·기본 계산",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "PROBABILITY_STATISTICS",
+      "metaFoundationPackVersion": "1.0.10",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-f06c8ab875a1f895-134868f6ff71a4091bfbe85d.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#21",
+      "approvedSourceFingerprint": "158f7ecfcbdcb8f93fe2af9956a17ca4e0da3dea4c8dc87f8e1394a54150ffc7",
       "runtimeSelectable": true
     },
     {
@@ -85938,14 +86713,14 @@
         "difficulty": "registered_main_merge",
         "integrationPattern": "registered_main_merge"
       },
-      "metadataRevision": "archive-main-merge-meta-v1:main-fc4ad0c9b18d09e1-4f88929fefccfa719dbf9f74",
+      "metadataRevision": "archive-main-merge-meta-v1:main-fc4ad0c9b18d09e1-524ce2005267e4ecaf84bda7",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
       ],
       "difficultyBucket": 2,
       "curriculum": "2022",
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B12",
       "legacyLevelCompatibility": "NORMAL",
       "primaryMethod": "사건의 곱셈과 여사건 계산을 적용한다",
       "decisiveStep": "B 불합격 여사건과 A 합격을 곱하나 독립 근거는 발문에 없음",
@@ -85969,7 +86744,8 @@
       "defaultSelectable": true,
       "metadataApprovalType": "MAIN_MERGE",
       "registrationEvidence": [
-        ".archive-meta-register/auto/receipts/main-fc4ad0c9b18d09e1-4f88929fefccfa719dbf9f74.json"
+        ".archive-meta-register/auto/receipts/main-fc4ad0c9b18d09e1-4f88929fefccfa719dbf9f74.json",
+        ".archive-meta-register/auto/receipts/main-fc4ad0c9b18d09e1-524ce2005267e4ecaf84bda7.json"
       ],
       "sourceIdentity": "original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js#18",
       "approvedSourceFingerprint": "433f33a05b04f46846fdf34b5e56245da95366b04656cb1820a744de7e37460e",
@@ -86667,7 +87443,7 @@
   ],
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1278,
+    "records": 1288,
     "problemTypes": [
       {
         "key": "PT_BINOMIAL_DISTRIBUTION",
@@ -87315,7 +88091,7 @@
       },
       {
         "key": "PT_EVENT_INDEPENDENCE",
-        "count": 31,
+        "count": 32,
         "questionUids": [
           "qid_v1_007ed12116b318085f75318ffce9b8be76da687037e1bf909a59ec2b6385407f",
           "qid_v1_14104c62b8e963581f9d376248790fe449ae5367c58684e32526e3fc93ae33e6",
@@ -87327,6 +88103,7 @@
           "qid_v1_3ffd2eb6026988619453d852bca444100737ea979df8bfbaf451f4b4193a84cf",
           "qid_v1_47e8fb36993ca7a34811a77e05c36ae90042cb9e550e615ddb5e75937e184f22",
           "qid_v1_4b551490585584f7cabf3a21ba1002f8e7a1748194a4fa26ae5db8a28c6ca832",
+          "qid_v1_4ba6c38e55418b3be36eb1cd81c52a168e7bad1cc0c85adbb1743d662d2e3c26",
           "qid_v1_59848dc81f3f9c20248b8bb7a96870facf103ff9badfc630a337fb7cf92a7ee7",
           "qid_v1_5f1fb6e4f7c964ec6a1c8497926cd5c23b7273b6555b386b914f47e24c95a456",
           "qid_v1_6314738cb591fc0d5b1fa11c16aa237dc753f2f0a49b302f1fd0464c1467efdb",
@@ -87456,9 +88233,12 @@
       },
       {
         "key": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
-        "count": 2,
+        "count": 5,
         "questionUids": [
+          "qid_v1_3d6c582c65d3fd14ab32dce99f6db9c6a909b797fe1a83dbda96f98357a0f343",
+          "qid_v1_617467c162851083090fd298fce94d82913dcc85be9f4ecb6a1bebc4eb431226",
           "qid_v1_aa4f9313fe79a0e227fdbcbf16055a12700f76e4fd822ae345cb899f6438de26",
+          "qid_v1_e68b31165dc0442033782975da4471f40726fd078438005e63d9231d760239d3",
           "qid_v1_f46d734753b0f9a9c2e017c55543177241f29f955a0a778654fe2c90bf2fc576"
         ]
       },
@@ -87602,7 +88382,7 @@
       },
       {
         "key": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-        "count": 203,
+        "count": 208,
         "questionUids": [
           "qid_v1_006ac16005ec9ff5f863f1523b460156a78c1af67a53dea1666f7bae49b97d5d",
           "qid_v1_009755ac4ebc17d05ea98087035c4648902dfaf6ee2cc1289d0b78a0494a25a7",
@@ -87706,6 +88486,7 @@
           "qid_v1_7a9df8bd7c67e35376a90da19a02f7692678cef4e8d8edd4a141431d6b6b79cc",
           "qid_v1_7badf0d052bd1589c78a37a002ed8d70ffbe906f17131f596c48834c799dc0c9",
           "qid_v1_7e17c845e5ddb04f31a5b2994ee69db85c51a910743fdf9284b9beb6450352a4",
+          "qid_v1_7ef0aee03e242cbc373a376b96d0644decb3d60157ab3187f01d5ae41c80c458",
           "qid_v1_7fda3684625992ecc9aafe6e6e08aff4667d3c4236412c3eaf765e8f01f74b4b",
           "qid_v1_802c7520ea0eae8c148100803c6b735660d8d6802b7f747270b48a03477fc5d6",
           "qid_v1_8118b399651fe099625d3ec718e2972dd44cfa3487a8d534b6f317641c104a65",
@@ -87733,6 +88514,7 @@
           "qid_v1_98aaa4c5deff79c07ceb50084dda55c5ae7fec838c8ff81f343c35d3be462ba9",
           "qid_v1_98be3386d592c6ac34a3e645859a3d89007e12f7ac14577fb5a1fdc86ed18626",
           "qid_v1_9bc206dabbedd2d919c2a47bed6020cd232d38d7d68e1f889b2ee799eb666c83",
+          "qid_v1_9ca30dda1e3668778c67186103283ecb3e5d7751ee87e9b0342dcfff666ea416",
           "qid_v1_9d595d405e566e7a71c3cf296e6b02d12aea6d9bdb5db5597c28c843fc1f3912",
           "qid_v1_9e138d8760145f8a5eea786ce08296eb9c0582c89c23cc97d0c7cd2809be4fc6",
           "qid_v1_9ff4b8cec7a1639ecefb815b726397f553fa66ce48a9ed9504c36958928e1c12",
@@ -87747,6 +88529,7 @@
           "qid_v1_a5bc845dcfe9c27fc2a169450e936bd115f67b25ed80b6b026f6326150475162",
           "qid_v1_a6160e5ec9e0f7daf565b37a6171a93400c6d4b98c1d76a53a650f6f622ed16d",
           "qid_v1_a62cb95e52fb414ab747171d210b80e2b71425cc366b40c8975379cc8578cd6c",
+          "qid_v1_a73ff454559968e921795dc14c7d1282036acc6f325c56d44283532a9f1a48d2",
           "qid_v1_a802f76f9a90382823a6be238b8e36319613ea9cfb218b4f1bad65931efbfb4c",
           "qid_v1_a9418d1ee09d339787c49026e39fba70932374d2ac98227307b9b613708f2ecf",
           "qid_v1_aaba22fdf63e1dd47b21be3acdc0e38e78f6f92be3701c32fa8139a62c2f3eab",
@@ -87763,6 +88546,7 @@
           "qid_v1_c3744a4455b07dd4c9cd1cf207891ddedd1be4500488e599cb15512ea0220c58",
           "qid_v1_c398727adb51714eda0442122d1869ea037f26d39edff085862650eeec448001",
           "qid_v1_c42d4c99b0eec4dcaebc9b25bcffc3595f1c4746e17bd0f0631bb503aec43d2a",
+          "qid_v1_c4442f6346ad2cee220588694030f6611e5a76f9bb67271c12a92ff06e53f241",
           "qid_v1_c657b3822278390e22bbfbc4fe59a24b2315a8e8f023176389652d26c2175560",
           "qid_v1_c6adf0a1c9ea2702aec80e520e1a32044b249f59f08aa40c834fc10220ba4221",
           "qid_v1_c78595ed1706644b61bd39370c7789b9c63eac8758453fa5897bb7d2b8cc3677",
@@ -87796,6 +88580,7 @@
           "qid_v1_e793912c010165473f78f1d6d4e9638affe66ea19b5f1b3900ed7939cb67819c",
           "qid_v1_e9c2f46d03a98929729f7503c63cb1e8c7fc3334468b465cb69145cce95a1c3c",
           "qid_v1_edc2c711461701edcbdb35ba460fe317dde167f70448604d02fcb6dea2dbc08c",
+          "qid_v1_f06c8ab875a1f895aaf750068aaf601685173665eef66f8c0b451b26378ed02f",
           "qid_v1_f09d7cdeea314ee2982c1feeb078e1e2cb615248035717d758edc39bb4673e7a",
           "qid_v1_f3309928fd1ec758c9ce9bd40fce80a63758f630cbb47c2c0af14af3971df56f",
           "qid_v1_f3a0182d7f3c0dc1d01423e079e7155074b1d44cd2be06d5471a5f0fc0c5160b",
@@ -87811,7 +88596,7 @@
       },
       {
         "key": "PT_PROBABILITY_REPEATED_TRIALS",
-        "count": 33,
+        "count": 34,
         "questionUids": [
           "qid_v1_15b5a1f0a33abf72c1f3a2eced772c5e00d0a219f8ce7c4436489f6a1ab1837e",
           "qid_v1_164fa437ea514c66b30ca67305fdd3f7da889db9a7c6b0bdecfbd80577f8291d",
@@ -87823,6 +88608,7 @@
           "qid_v1_3f6c50694777e8118b31cb1cf61da3c391b293c0169654fd3049f5755942cb88",
           "qid_v1_44120cd790e44b3861e826b6236dcbc9771ccbd676d321b17cf1d5a9966c9e0a",
           "qid_v1_50a3ca0084e202a81352a1eb11d163e0350a6510fc122d8a213658fcbe8bfa9d",
+          "qid_v1_51c941d5a75846d5c9970848c031a17c8cfcdeb67cd7d996f556a0599c18f74b",
           "qid_v1_5338c93dc5ab258b11ba6d4d52c0e3f2edaca51fd50767de815d0b7692731db1",
           "qid_v1_5be3e15281cff408d9530dd509913063bbabafc1457cab1969def37ea2ae76c6",
           "qid_v1_6333f5f26e5cc394bb6d0c2360a377eb71e1e7ea2533817bbe7e8c3d896aa4ae",
@@ -88642,7 +89428,7 @@
       },
       {
         "key": "TPL_EVENT_INDEPENDENCE_JUDGMENT",
-        "count": 31,
+        "count": 32,
         "questionUids": [
           "qid_v1_007ed12116b318085f75318ffce9b8be76da687037e1bf909a59ec2b6385407f",
           "qid_v1_14104c62b8e963581f9d376248790fe449ae5367c58684e32526e3fc93ae33e6",
@@ -88654,6 +89440,7 @@
           "qid_v1_3ffd2eb6026988619453d852bca444100737ea979df8bfbaf451f4b4193a84cf",
           "qid_v1_47e8fb36993ca7a34811a77e05c36ae90042cb9e550e615ddb5e75937e184f22",
           "qid_v1_4b551490585584f7cabf3a21ba1002f8e7a1748194a4fa26ae5db8a28c6ca832",
+          "qid_v1_4ba6c38e55418b3be36eb1cd81c52a168e7bad1cc0c85adbb1743d662d2e3c26",
           "qid_v1_59848dc81f3f9c20248b8bb7a96870facf103ff9badfc630a337fb7cf92a7ee7",
           "qid_v1_5f1fb6e4f7c964ec6a1c8497926cd5c23b7273b6555b386b914f47e24c95a456",
           "qid_v1_6314738cb591fc0d5b1fa11c16aa237dc753f2f0a49b302f1fd0464c1467efdb",
@@ -88679,7 +89466,7 @@
       },
       {
         "key": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
-        "count": 63,
+        "count": 65,
         "questionUids": [
           "qid_v1_006ac16005ec9ff5f863f1523b460156a78c1af67a53dea1666f7bae49b97d5d",
           "qid_v1_0f130a88f603c92a10057131ab829f4fc0817f797d12fbf3376587bd1df6e382",
@@ -88712,6 +89499,7 @@
           "qid_v1_782850966aa7e68888ffa67088d76ba2f1dfc4be62c2ac01c7701bf8a9b29b0a",
           "qid_v1_78b6de333862823bc5dc626ea2e85a7e9da32164caffa5aa5bc410e5597dac69",
           "qid_v1_7e17c845e5ddb04f31a5b2994ee69db85c51a910743fdf9284b9beb6450352a4",
+          "qid_v1_7ef0aee03e242cbc373a376b96d0644decb3d60157ab3187f01d5ae41c80c458",
           "qid_v1_84946fd53797ac92121837777afa77ab77256816260056357842c2bfaf7e8a63",
           "qid_v1_84af058b2e59a24fdaf3ff458dac077a96d37f41e2555cb930be7442e9eab399",
           "qid_v1_85545578af1f23beb8cf6f8117f75d1ee94fbda3def131eb67ccde2b04992683",
@@ -88727,6 +89515,7 @@
           "qid_v1_a2a88258f7b9cd0075bf6ae260e767f9bce49773b5e4fd810a021befe8cd226d",
           "qid_v1_a44f856b62fd0b7737271d4dd4dec8dfe20af5cfecc61ddc41a1a4a86bcb3b64",
           "qid_v1_a5bc845dcfe9c27fc2a169450e936bd115f67b25ed80b6b026f6326150475162",
+          "qid_v1_a73ff454559968e921795dc14c7d1282036acc6f325c56d44283532a9f1a48d2",
           "qid_v1_aaba22fdf63e1dd47b21be3acdc0e38e78f6f92be3701c32fa8139a62c2f3eab",
           "qid_v1_ac7030626aa34da8b91102ccc2b4aa8a964813cc6e5188ea8dd7508476ad1a23",
           "qid_v1_accedaa2a91e3b22dfa9f53b049777b566730ba680e83552f4ecbc67bb9a0290",
@@ -88829,7 +89618,7 @@
       },
       {
         "key": "TPL_INDEPENDENT_TRIAL_PROBABILITY",
-        "count": 32,
+        "count": 33,
         "questionUids": [
           "qid_v1_15b5a1f0a33abf72c1f3a2eced772c5e00d0a219f8ce7c4436489f6a1ab1837e",
           "qid_v1_164fa437ea514c66b30ca67305fdd3f7da889db9a7c6b0bdecfbd80577f8291d",
@@ -88841,6 +89630,7 @@
           "qid_v1_3f6c50694777e8118b31cb1cf61da3c391b293c0169654fd3049f5755942cb88",
           "qid_v1_44120cd790e44b3861e826b6236dcbc9771ccbd676d321b17cf1d5a9966c9e0a",
           "qid_v1_50a3ca0084e202a81352a1eb11d163e0350a6510fc122d8a213658fcbe8bfa9d",
+          "qid_v1_51c941d5a75846d5c9970848c031a17c8cfcdeb67cd7d996f556a0599c18f74b",
           "qid_v1_5338c93dc5ab258b11ba6d4d52c0e3f2edaca51fd50767de815d0b7692731db1",
           "qid_v1_5be3e15281cff408d9530dd509913063bbabafc1457cab1969def37ea2ae76c6",
           "qid_v1_6333f5f26e5cc394bb6d0c2360a377eb71e1e7ea2533817bbe7e8c3d896aa4ae",
@@ -88874,10 +89664,19 @@
       },
       {
         "key": "TPL_M2_BASIC_COUNTING_ADD_CASES",
-        "count": 2,
+        "count": 3,
         "questionUids": [
+          "qid_v1_617467c162851083090fd298fce94d82913dcc85be9f4ecb6a1bebc4eb431226",
           "qid_v1_aa4f9313fe79a0e227fdbcbf16055a12700f76e4fd822ae345cb899f6438de26",
           "qid_v1_f46d734753b0f9a9c2e017c55543177241f29f955a0a778654fe2c90bf2fc576"
+        ]
+      },
+      {
+        "key": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
+        "count": 2,
+        "questionUids": [
+          "qid_v1_3d6c582c65d3fd14ab32dce99f6db9c6a909b797fe1a83dbda96f98357a0f343",
+          "qid_v1_e68b31165dc0442033782975da4471f40726fd078438005e63d9231d760239d3"
         ]
       },
       {
@@ -89097,7 +89896,7 @@
       },
       {
         "key": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
-        "count": 139,
+        "count": 141,
         "questionUids": [
           "qid_v1_009755ac4ebc17d05ea98087035c4648902dfaf6ee2cc1289d0b78a0494a25a7",
           "qid_v1_01d62a71839003bffcfcd423ce1711713fcedc1f523cfb1e8cfeb0a95c5751b9",
@@ -89205,6 +90004,7 @@
           "qid_v1_b84b0a18a1ff8fb18fe734cf62bb71a8c27f13de634576f1c871339c4f15a82f",
           "qid_v1_bc2f12005fc37eaba38663d8cb61e92ef779dbe449093825288bc01e69cc99d9",
           "qid_v1_c3744a4455b07dd4c9cd1cf207891ddedd1be4500488e599cb15512ea0220c58",
+          "qid_v1_c4442f6346ad2cee220588694030f6611e5a76f9bb67271c12a92ff06e53f241",
           "qid_v1_c6adf0a1c9ea2702aec80e520e1a32044b249f59f08aa40c834fc10220ba4221",
           "qid_v1_c78595ed1706644b61bd39370c7789b9c63eac8758453fa5897bb7d2b8cc3677",
           "qid_v1_c7dc53bd77dcccec154ea13c86e82d09a1cb40147964ae3b97345393875a4933",
@@ -89232,6 +90032,7 @@
           "qid_v1_e6d208f73954c904ba7de42789bbb35a521267ca6ff1d73a6154143fa0a9397f",
           "qid_v1_e793912c010165473f78f1d6d4e9638affe66ea19b5f1b3900ed7939cb67819c",
           "qid_v1_e9c2f46d03a98929729f7503c63cb1e8c7fc3334468b465cb69145cce95a1c3c",
+          "qid_v1_f06c8ab875a1f895aaf750068aaf601685173665eef66f8c0b451b26378ed02f",
           "qid_v1_f09d7cdeea314ee2982c1feeb078e1e2cb615248035717d758edc39bb4673e7a",
           "qid_v1_f5dcce2358a33623ab1d52d8c9c5383dcb49acaf1f248a352b27e3d23b040586",
           "qid_v1_f6ed03dbd2a47d889539f789eac610609d91c72482b216ac0d9c00781d640a73",
@@ -89242,8 +90043,9 @@
       },
       {
         "key": "TPL_PROBABILITY_PROPERTIES_APPLICATION_DEFINITION",
-        "count": 1,
+        "count": 2,
         "questionUids": [
+          "qid_v1_9ca30dda1e3668778c67186103283ecb3e5d7751ee87e9b0342dcfff666ea416",
           "qid_v1_ce8786eb5a715bd9d27400000d5c36d2a4cd1b849e55f2c82b2bcff8410ae5b0"
         ]
       },
@@ -89780,7 +90582,7 @@
       },
       {
         "key": "CC_COMBINATORICS_COUNTING",
-        "count": 105,
+        "count": 106,
         "questionUids": [
           "qid_v1_006ac16005ec9ff5f863f1523b460156a78c1af67a53dea1666f7bae49b97d5d",
           "qid_v1_01f6dedb0c130e897a86caa82b8b8be757aaccbc4ef3ed4bb3014f95ca413e68",
@@ -89818,6 +90620,7 @@
           "qid_v1_487881e6628b99e94edb68c31ef470a586afcba3184128d8ae74141c33e98898",
           "qid_v1_4cce82ce44eaabb72a640a33ac8a2ee49580c351742e3be38f1d0a1238dc2161",
           "qid_v1_4fb6440db0c15042578acb2d7e10709d03157c271bd5bdf44721916e7137b692",
+          "qid_v1_51c941d5a75846d5c9970848c031a17c8cfcdeb67cd7d996f556a0599c18f74b",
           "qid_v1_547d0da291a7ecfa6174f967c933640be8b8460e0fcc0cb051c9b77bf6b3b69d",
           "qid_v1_5b1e8d3e48f9b8159b5ab1a801883ce29bb1f43bd0aa604841590037bde33fa5",
           "qid_v1_5c4c583b812a4bf33f97eeedb819d7d7ec1e4d881f1178a5a948105feba859a5",
@@ -89891,15 +90694,17 @@
       },
       {
         "key": "CC_COMPLEMENT_EVENT",
-        "count": 8,
+        "count": 10,
         "questionUids": [
           "qid_v1_026523601705ff3f363d9e5c2b8e2c8c06ef40994c522720d8fd9f7d0723b1c6",
           "qid_v1_0475c17b427ce07d8d37274906e739d78c2006b9eb7477ab5d966bddff267e76",
           "qid_v1_2a71465034c2737929b24c7c58c0099b7cca99c4128226528c12f2a8728cf19d",
           "qid_v1_3f6c50694777e8118b31cb1cf61da3c391b293c0169654fd3049f5755942cb88",
           "qid_v1_4102150b329e2fd0244d8d55560c11114ba3d382bb5e07758f70a673787e370f",
+          "qid_v1_7ef0aee03e242cbc373a376b96d0644decb3d60157ab3187f01d5ae41c80c458",
           "qid_v1_8c88e43dffac519e1409dc2cd13d1a23f1757e57f7f59675778c58cd9aea6989",
           "qid_v1_9f9ad172b684d9c55047dcdcc3705f86329b2cf5df11e847b8085f41b7040ba1",
+          "qid_v1_a73ff454559968e921795dc14c7d1282036acc6f325c56d44283532a9f1a48d2",
           "qid_v1_b21ea0dfd769f339e13b43ca3993e2f6b57a6abfc5a7eb5dfb592aaf1a5cdc91"
         ]
       },
@@ -90268,10 +91073,11 @@
       },
       {
         "key": "CC_INDEPENDENT_EVENTS_MULTIPLICATION",
-        "count": 7,
+        "count": 8,
         "questionUids": [
           "qid_v1_15b5a1f0a33abf72c1f3a2eced772c5e00d0a219f8ce7c4436489f6a1ab1837e",
           "qid_v1_720429bebec6bb54c74d9ea4b4627424837da700aa6d1122eeef152c8dad8013",
+          "qid_v1_7ef0aee03e242cbc373a376b96d0644decb3d60157ab3187f01d5ae41c80c458",
           "qid_v1_a334fa93caf107e5988ad38e441f4520b8e75a7f573670a4eb5444c41126cb13",
           "qid_v1_a44f856b62fd0b7737271d4dd4dec8dfe20af5cfecc61ddc41a1a4a86bcb3b64",
           "qid_v1_d26a73c8ee3902c7d3c92f9223a04f090d20143154545769c8c827c236c1efb3",
@@ -90445,9 +91251,12 @@
       },
       {
         "key": "CC_MUTUALLY_EXCLUSIVE_CASE_SUM",
-        "count": 1,
+        "count": 4,
         "questionUids": [
-          "qid_v1_7189c8803e1fc19ffc5c47b8e70772a30396fff6a9cdd95553bb6866132a613c"
+          "qid_v1_3d6c582c65d3fd14ab32dce99f6db9c6a909b797fe1a83dbda96f98357a0f343",
+          "qid_v1_617467c162851083090fd298fce94d82913dcc85be9f4ecb6a1bebc4eb431226",
+          "qid_v1_7189c8803e1fc19ffc5c47b8e70772a30396fff6a9cdd95553bb6866132a613c",
+          "qid_v1_f06c8ab875a1f895aaf750068aaf601685173665eef66f8c0b451b26378ed02f"
         ]
       },
       {
@@ -90623,7 +91432,7 @@
       },
       {
         "key": "CC_NUMBER_PARITY",
-        "count": 23,
+        "count": 24,
         "questionUids": [
           "qid_v1_05694170748f384aed0ac88452349fb1b397d495fe2ea0b7aa621927535ff35d",
           "qid_v1_06d18b6b09e85bc4a18ec62d729c55eca6e72c78580f1244d91042eedae829dd",
@@ -90638,6 +91447,7 @@
           "qid_v1_44ded81b04b82d4af967cf0e1dd23ee9b3e1c2a104bb312991cf164717ebfd34",
           "qid_v1_5dd844f1840ab049b2fb97a3a32425deddc2af38a716f5fa14316d1d9ec775d1",
           "qid_v1_653a44b30a8e1410d0a37955b01cfb1a404ec34e266511ca9165ff480051c6cf",
+          "qid_v1_7ef0aee03e242cbc373a376b96d0644decb3d60157ab3187f01d5ae41c80c458",
           "qid_v1_8561721a4a9f24e9ce3c3c50fd072e77925e30c317f148c9a9fb918c46d11612",
           "qid_v1_86ae209f9fff01d5a1cd7e92f473e365c68ed17f3ea709e1ba00b227863cc403",
           "qid_v1_8888c097785ecd71e74f5d458579fda472773932cbadc933b1bfda805213edc4",
@@ -90815,11 +91625,14 @@
       },
       {
         "key": "CC_PROBABILITY_DEFINITION",
-        "count": 3,
+        "count": 6,
         "questionUids": [
           "qid_v1_5b1e8d3e48f9b8159b5ab1a801883ce29bb1f43bd0aa604841590037bde33fa5",
+          "qid_v1_9ca30dda1e3668778c67186103283ecb3e5d7751ee87e9b0342dcfff666ea416",
+          "qid_v1_c4442f6346ad2cee220588694030f6611e5a76f9bb67271c12a92ff06e53f241",
           "qid_v1_c657b3822278390e22bbfbc4fe59a24b2315a8e8f023176389652d26c2175560",
-          "qid_v1_c6adf0a1c9ea2702aec80e520e1a32044b249f59f08aa40c834fc10220ba4221"
+          "qid_v1_c6adf0a1c9ea2702aec80e520e1a32044b249f59f08aa40c834fc10220ba4221",
+          "qid_v1_f06c8ab875a1f895aaf750068aaf601685173665eef66f8c0b451b26378ed02f"
         ]
       },
       {
@@ -91220,6 +92033,13 @@
     ],
     "conditions": [
       {
+        "key": "COND_ADJACENT_REGIONS_DIFFERENT_COLOR",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_e68b31165dc0442033782975da4471f40726fd078438005e63d9231d760239d3"
+        ]
+      },
+      {
         "key": "COND_CONSECUTIVE_GROUPING",
         "count": 4,
         "questionUids": [
@@ -91246,9 +92066,10 @@
       },
       {
         "key": "COND_DISTINCT_DIGITS",
-        "count": 4,
+        "count": 5,
         "questionUids": [
           "qid_v1_0d5497cc5fa40b0ba2cc34debe73c5d2d9d5eb7979013c8db64e88360258aa8b",
+          "qid_v1_3d6c582c65d3fd14ab32dce99f6db9c6a909b797fe1a83dbda96f98357a0f343",
           "qid_v1_865bade51128577fd4430ab3fa1c94d90e699447dbcb58f02addfc65b4b8e030",
           "qid_v1_a6160e5ec9e0f7daf565b37a6171a93400c6d4b98c1d76a53a650f6f622ed16d",
           "qid_v1_fc37cc9cd5210541df5f2cb206b1062eb1f175cc424e1b5f70e7df58fb0749ff"
@@ -91256,7 +92077,7 @@
       },
       {
         "key": "COND_DIVISIBILITY",
-        "count": 8,
+        "count": 9,
         "questionUids": [
           "qid_v1_1884c9c3923d16d3fe2454d0d9d4542490788e4959bf2c3c5c1d4d8d885fd3df",
           "qid_v1_6a3ac80c5ee486c05e96f668c804e89163c45b91f6cc96d3faf08a77cdb4069e",
@@ -91265,6 +92086,7 @@
           "qid_v1_a6160e5ec9e0f7daf565b37a6171a93400c6d4b98c1d76a53a650f6f622ed16d",
           "qid_v1_ba9a3d0749b779e9d288df984dc9c9ca76f3c059ee657d94ff8eef1fa33b9278",
           "qid_v1_bf24775a51e95492ee50f8b515aef3b44a7cb246596a8a34a626bfd0bfdd1725",
+          "qid_v1_c4442f6346ad2cee220588694030f6611e5a76f9bb67271c12a92ff06e53f241",
           "qid_v1_d431437ed804ece28d1077e295a4bcc293058650b46729c16b4d7e3d72b17df3"
         ]
       },
@@ -91365,11 +92187,12 @@
       },
       {
         "key": "COND_LOWER_BOUND",
-        "count": 9,
+        "count": 10,
         "questionUids": [
           "qid_v1_03542f3f57fee5481d44c7b336b7082727dd2df2826c61c3b87d7f7d1fd0dd46",
           "qid_v1_0458d466d20e44358e3fba1cd6ad6a4a4700660759e145f144db6515cf636c85",
           "qid_v1_3ca3995106b6d9b753ce3070436176baab8d0c7405982d7a0dfea0dfbc5146b2",
+          "qid_v1_3d6c582c65d3fd14ab32dce99f6db9c6a909b797fe1a83dbda96f98357a0f343",
           "qid_v1_6e42a3c5089025f65b5fda826f5416f6fa8228340ba285ac6920a101a5ed2633",
           "qid_v1_7be065fde232156077d3f71ff97fd76a1a4d45ea27119f738e9500f727772282",
           "qid_v1_a1a330e5b20eb2d99affb143b7a637859ad47046b02300def1b0de21838daffb",
@@ -91428,7 +92251,7 @@
       },
       {
         "key": "COND_NATURAL_NUMBER",
-        "count": 68,
+        "count": 71,
         "questionUids": [
           "qid_v1_02ce1505dc9411b6942245be586bb943e180d9bfd20e4228b1c1bf5d9cca3169",
           "qid_v1_096d5668defde31636a2760a27a9628aa84254034c75ba1ebd03d7fdd802299a",
@@ -91469,6 +92292,7 @@
           "qid_v1_73c4759dd53a789fb80b8ce27a9bace455a1ec848332b5910feddfb4e273c280",
           "qid_v1_774107d1eff19fab1aee9154e6c52ce124378b0a3e519c78b76b9f18c1a5df01",
           "qid_v1_7a50f8d3d62b7aeedd7b2abf2cfa29953e4a58ac8249e059e5be34a37decb190",
+          "qid_v1_7ef0aee03e242cbc373a376b96d0644decb3d60157ab3187f01d5ae41c80c458",
           "qid_v1_81a4d885d15c2a1c25604afac82d9d0e922e48586fc2377cec1315b32ca740e6",
           "qid_v1_83b0da679764b50db97b1c4a5b419f3e08f9ae97025708d04dd4221dbf0b9425",
           "qid_v1_865bade51128577fd4430ab3fa1c94d90e699447dbcb58f02addfc65b4b8e030",
@@ -91484,6 +92308,7 @@
           "qid_v1_b56388449bc1f03f14a6d216dfd5360fe80d36200e9dd57c417c7548b9aab863",
           "qid_v1_bc0fb9b5c751dd87f271fbd3835dc2e795398c0b69fbd00d10f03dd418aa5d13",
           "qid_v1_c13545ec1ea74c24b0492aca8e969188c122a42bfeb6269238420dbe08eb7357",
+          "qid_v1_c4442f6346ad2cee220588694030f6611e5a76f9bb67271c12a92ff06e53f241",
           "qid_v1_c8bf14defdd2997cec5dc58e08140c6a14b7c1b0a303917b06fc35ac24466a72",
           "qid_v1_caec9f07db39ba6b5068c4893fa4f660fb7dfacb0d6b536cbd7c9138fe2d3035",
           "qid_v1_cdf8062c9d660c92cd39c60d708deed805bb276301356decff1332f26866ebc3",
@@ -91495,6 +92320,7 @@
           "qid_v1_ea357b7c991fb391058257e5fc13a08e8fac90fc7c9ad5a9a5c696d0264385d7",
           "qid_v1_ebac68dc9073d692f726ae252c5f2491dfb6304ac202ba0fbcafbdd8779f04ab",
           "qid_v1_ed48ad784e55db4a60158e3098af48e2ba56841e252b70a004f085e77e1bbcc9",
+          "qid_v1_f06c8ab875a1f895aaf750068aaf601685173665eef66f8c0b451b26378ed02f",
           "qid_v1_f46cdbe03678c918fccb334593f43369506bd4e71544609ea2932b98e84e4d1c",
           "qid_v1_f48626a34880860ae98f11d84c16fb581212776d010ff100b0d0f9304490cc1b",
           "qid_v1_f8781fd4157eceb637ec5c69a33a404364f4692e7a491552a2978d59d55714a5"
@@ -91558,9 +92384,10 @@
       },
       {
         "key": "COND_ODD_SELECTED_SUM",
-        "count": 1,
+        "count": 2,
         "questionUids": [
-          "qid_v1_668dd4b35e2a566d3fd050095dafb6b81d6b8d7e5528603133782981de7a7e13"
+          "qid_v1_668dd4b35e2a566d3fd050095dafb6b81d6b8d7e5528603133782981de7a7e13",
+          "qid_v1_7ef0aee03e242cbc373a376b96d0644decb3d60157ab3187f01d5ae41c80c458"
         ]
       },
       {
@@ -91615,7 +92442,7 @@
       },
       {
         "key": "COND_RANGE",
-        "count": 91,
+        "count": 93,
         "questionUids": [
           "qid_v1_02ce1505dc9411b6942245be586bb943e180d9bfd20e4228b1c1bf5d9cca3169",
           "qid_v1_09160aa96b188f8fdf4dae02524c95db0368ce811094f91b15bcf04bc9694159",
@@ -91682,6 +92509,7 @@
           "qid_v1_b8ac24f2c56168e8a3ac014d21730ba71e4d4473731514e4a8360863955d7ca5",
           "qid_v1_bbd008d09e85bebe66f459a4bc136e9190d72e4630f1dbf37bd2cbaee459f88c",
           "qid_v1_c09f663c2fc394845367694edacac3ebc9e1e97b3d054dec8b9ede0bf6ce9c44",
+          "qid_v1_c4442f6346ad2cee220588694030f6611e5a76f9bb67271c12a92ff06e53f241",
           "qid_v1_c48b05ba1c906a77e7a5b765d8f15fe9e59d9804fd0934008d7163eebd330c06",
           "qid_v1_c859dad91191403c1eb635c656705103c192569eca012d08200c138e7bd6cec4",
           "qid_v1_c9b339c35c2dcbf2f7a8cb77612c0ab7fefef9d95f65dccb86b6095109b62989",
@@ -91705,6 +92533,7 @@
           "qid_v1_ea357b7c991fb391058257e5fc13a08e8fac90fc7c9ad5a9a5c696d0264385d7",
           "qid_v1_ea9f8ee89e9b417450575011fc87d35bd215d3b945ab239b13a190112d4d0e60",
           "qid_v1_ed48ad784e55db4a60158e3098af48e2ba56841e252b70a004f085e77e1bbcc9",
+          "qid_v1_f06c8ab875a1f895aaf750068aaf601685173665eef66f8c0b451b26378ed02f",
           "qid_v1_f09d7cdeea314ee2982c1feeb078e1e2cb615248035717d758edc39bb4673e7a",
           "qid_v1_f160c1031cd3135899e7f6b4712fb68dea2fd782fc2e90f7aad2a763df881479",
           "qid_v1_fdaf630f4f0ff8a085f589cbefc8195fe26c6b2b8935ca739ad01a12c4b68a0f"
@@ -91734,13 +92563,14 @@
       },
       {
         "key": "COND_UPPER_BOUND",
-        "count": 9,
+        "count": 10,
         "questionUids": [
           "qid_v1_5a3087cf1f5c58d49bf6dd14fdf408ffce998dbcb7bcf5fbb9e702ae42a5ab2c",
           "qid_v1_6e42a3c5089025f65b5fda826f5416f6fa8228340ba285ac6920a101a5ed2633",
           "qid_v1_6fedfc9304be100ce1f7fe6bf1cdd16f3c37bd494fc80bd22f81c28c8e77fbe2",
           "qid_v1_7be065fde232156077d3f71ff97fd76a1a4d45ea27119f738e9500f727772282",
           "qid_v1_7eaa0ee21706b47d7ab34980c836b72b730ca924aebc16dfdcff40330faa11f0",
+          "qid_v1_a73ff454559968e921795dc14c7d1282036acc6f325c56d44283532a9f1a48d2",
           "qid_v1_caec9f07db39ba6b5068c4893fa4f660fb7dfacb0d6b536cbd7c9138fe2d3035",
           "qid_v1_cd45f5a2b8bb9c16b992d4e8ad3b31d059566693ed7a41caef4599c14205fc53",
           "qid_v1_e6af08b92130932cb82de30b31e22727cbf7a43d7ac35d55db967f00ddf28c0b",

@@ -1,0 +1,272 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "분리한 원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 4,
+            "height": 3
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          },
+          {
+            "slant": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "분리한 원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 6,
+            "height": 5
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "윗면에 노출되는 고리"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "c1",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "c2",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "4"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "c1",
+          "c2"
+        ],
+        "displaySegments": [
+          {
+            "id": "outerr",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "innerr",
+            "refs": [
+              "O",
+              "B"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 518,
+          "height": 459
+        },
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "d1",
+              "from": "O",
+              "to": "A",
+              "label": "6",
+              "unit": "cm",
+              "style": "CURVE",
+              "crossArcs": true
+            }
+          ],
+          "regions": [
+            {
+              "id": "ring",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "A",
+                    "steps": [
+                      {
+                        "to": "A",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "holes": [
+                {
+                  "loop": {
+                    "start": "B",
+                    "steps": [
+                      {
+                        "to": "B",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "d2",
+              "ownerSegment": "innerr",
+              "text": "4",
+              "unit": "cm",
+              "labelAt": "END"
+            }
+          ]
+        },
+        "hiddenPointNames": [
+          "O",
+          "A",
+          "B"
+        ],
+        "hiddenPointStyle": "NONE",
+        "caption": "가려진 작은 원판 바깥에 남는 고리 부분"
+      }
+    }
+  ],
+  "caption": "원뿔과 원기둥 및 접합부 바깥의 고리",
+  "accessibilityDescription": "원뿔과 원기둥 및 접합부 바깥의 고리이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "수직선 $l$ 위의 점 $O$에서 오른쪽으로 $4\\,\\mathrm{cm}$, 위로 $3\\,\\mathrm{cm}$인 두 선분을 직각을 낀 변으로 하는 직각삼각형을 그렸다. 빗변의 길이는 $5\\,\\mathrm{cm}$이다. 또 $O$에서 오른쪽으로 $6\\,\\mathrm{cm}$, 아래로 $5\\,\\mathrm{cm}$인 직사각형을 그렸다. 두 도형의 내부를 합친 평면도형은 모두 $l$의 오른쪽에 있다. 이 평면도형을 $l$ 둘레로 $1$회전시킬 때 생기는 회전체의 겉넓이와 부피를 구하는 과정을 서술하시오. [6점]",
+      "mappedTo": "panels",
+      "sourceQuote": "수직선 $l$ 위의 점 $O$에서 오른쪽으로 $4\\,\\mathrm"
+    }
+  ],
+  "newVisualInformation": [
+    "원뿔과 원기둥의 접합 원판을 빼고 고리 부분을 남기는 구조를 보인다."
+  ],
+  "sourceQuote": "수직선 $l$ 위의 점 $O$에서 오른쪽으로 $4\\,\\mathrm"
+}

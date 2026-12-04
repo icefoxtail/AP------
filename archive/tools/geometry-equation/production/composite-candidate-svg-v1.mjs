@@ -1,4 +1,5 @@
 import {fileURLToPath} from 'node:url';
+import {compositeCanvasSvg,compositeCanvasExceedsLimit} from './composite-cycle-padding.mjs';
 import {objectSha,bytesSha} from '../../pipeline-core/canonical.mjs';
 import {composeConstructionCandidate} from './construction-candidate-svg-v1.mjs';
 import {specFor} from './phase2.mjs';
@@ -306,7 +307,7 @@ export async function checkLinkedExpLogDetail(plan,svgs){
   return reply.result;
 }
 
-export async function composeCompositeCandidate({plan,panels,identity,typographyPolicy,repairContext=null,browser}={}){
+export async function composeCompositeCandidate({plan,panels,identity,typographyPolicy,repairContext=null,browser,cycleCanvasHeight}={}){
   const lineage={planSha256:null,modelSha256:null,typographyPolicySha256:null,panelSpecSha256s:[],panelSvgSha256s:[],captionFragmentSha256s:[],sharedRowFragmentSha256s:[],svgSha256:null,renderedLayoutSha256:null};
   const state={svg:null,panels:[],renderedLayout:{status:'NOT_RUN'},layout:null};
   const outcome=(status,detail=null)=>({schemaVersion:COMPOSITE_SVG_VERSION,status,detail,svg:status==='COMPOSED'?state.svg:null,lineage:{...lineage,panelSpecSha256s:[...lineage.panelSpecSha256s],panelSvgSha256s:[...lineage.panelSvgSha256s],captionFragmentSha256s:[...lineage.captionFragmentSha256s],sharedRowFragmentSha256s:[...lineage.sharedRowFragmentSha256s]},panels:state.panels,renderedLayout:state.renderedLayout,layout:state.layout,layoutRepairs:[],productionAuthorized:false,qualification:'NOT_RUN'});
@@ -405,7 +406,9 @@ export async function composeCompositeCandidate({plan,panels,identity,typography
       return out+'</g>';
     };
     const {width,height:stackHeight,cellWidth,cellHeight}=compositeStackSize(parts.map(part=>part.size),sharedRows.length,panelLayout,captionRow);
-    if(stackHeight*typographyPolicy.displayScale>COMPOSITE_MAX_DISPLAY_HEIGHT_PX)throw new Stop('COMPOSITE_TOO_TALL',{displayHeightPx:stackHeight*typographyPolicy.displayScale,limitPx:COMPOSITE_MAX_DISPLAY_HEIGHT_PX,panels:parts.length,layout:panelLayout.kind});
+    const canvasHeight=cycleCanvasHeight??stackHeight;
+    if(cycleCanvasHeight!==undefined&&(!Number.isSafeInteger(canvasHeight)||canvasHeight<stackHeight))throw new Stop('COMPOSITE_CYCLE_CANVAS_INVALID');
+    if(compositeCanvasExceedsLimit(canvasHeight,typographyPolicy.displayScale,COMPOSITE_MAX_DISPLAY_HEIGHT_PX))throw new Stop('COMPOSITE_TOO_TALL',{displayHeightPx:canvasHeight*typographyPolicy.displayScale,limitPx:COMPOSITE_MAX_DISPLAY_HEIGHT_PX,panels:parts.length,layout:panelLayout.kind});
     let y=COMPOSITE_TOP_MARGIN,body='';
     if(sharedRows.length)body+=`<g id="shared-rows" data-role="shared-rows" data-font-px="${typographyPolicy.baseFontPx}">`;
     sharedRows.forEach((fragment,i)=>{
@@ -439,9 +442,13 @@ export async function composeCompositeCandidate({plan,panels,identity,typography
       if(y!==stackHeight)throw new Stop('COMPOSITE_STACK_SIZE_MISMATCH',{expected:stackHeight,actual:y});
     }
     // Same accessible name as a single figure: <title> from the plan caption, <desc> from accessibilityDescription (else the per-kind default), bound by aria-labelledby.
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${y}" viewBox="0 0 ${width} ${y}" role="img" aria-labelledby="visual-title visual-desc" data-composite="${COMPOSITE_CAPABILITY}">${compositeAccessibleNames(plan)}${body}</svg>`;
+    const names=compositeAccessibleNames(plan);
+    const naturalSvg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${y}" viewBox="0 0 ${width} ${y}" role="img" aria-labelledby="visual-title visual-desc" data-composite="${COMPOSITE_CAPABILITY}">${names}${body}</svg>`;
+    const canvas=cycleCanvasHeight===undefined?{svg:naturalSvg,natural:naturalSvg}:compositeCanvasSvg({width,naturalHeight:y,height:canvasHeight,accessibleNames:names,body});
+    const svg=canvas.svg;
+    if(canvasHeight>y){lineage.naturalSvgSha256=bytesSha(Buffer.from(canvas.natural,'utf8'));state.layout.cyclePadding={naturalHeight:y,height:canvasHeight};}
     lineage.svgSha256=bytesSha(Buffer.from(svg,'utf8'));
-    const display={width:width*typographyPolicy.displayScale,height:y*typographyPolicy.displayScale};
+    const display={width:width*typographyPolicy.displayScale,height:canvasHeight*typographyPolicy.displayScale};
     const page=await (await chrome()).newPage({viewport:{width:Math.max(1,Math.ceil(display.width)),height:Math.max(1,Math.ceil(display.height))}});
     let layout;
     try{layout=analyzeRenderedLayout(await captureAtDisplaySize(page,svg,display,{publicationViewport:PUBLICATION_VIEWPORT}));}finally{await page.close();}

@@ -804,7 +804,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당중_2학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "서로 다른 두 주사위의 36가지 합 중 4의 배수인 경우를 강조한 표",
+    "solutionImageCaption": "서로 다른 두 주사위의 36가지 합 중 4의 배수인 경우를 강조한 표",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

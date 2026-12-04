@@ -455,7 +455,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "10번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "10번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -501,7 +505,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "11번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "11번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -547,7 +555,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "두 올려본각의 직각삼각형에서 CD=h, AD=h/√3, DB=h이고 AB=120이다.",
+    "solutionImageCaption": "두 올려본각의 직각삼각형에서 CD=h, AD=h/√3, DB=h이고 AB=120이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -593,7 +605,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "한 변의 길이가 6인 정사각형 ABCD에서 변 AD의 중점 M과 변 CD의 중점 N을 잡고 선분 BM, BN을 그린 그림이다. 두 변의 반쪽끼리 같은 길이임을 나타내는 눈금이 있고, 각 MBN이 x°로 표시되어 있다.",
+    "solutionImageCaption": "한 변의 길이가 6인 정사각형 ABCD에서 변 AD의 중점 M과 변 CD의 중점 N을 잡고 선분 BM, BN을 그린 그림이다. 두 변의 반쪽끼리 같은 길이임을 나타내는 눈금이 있고, 각 MBN이 x°로 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -639,7 +655,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "원 O에서 지름 AB와 현 CD가 점 M에서 수직으로 만나는 그림이다. AM의 길이 12와 MB의 길이 4가 표시되어 있다.",
+    "solutionImageCaption": "원 O에서 지름 AB와 현 CD가 점 M에서 수직으로 만나는 그림이다. AM의 길이 12와 MB의 길이 4가 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -685,7 +705,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "15번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "15번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -731,7 +755,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "16번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "16번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -777,7 +805,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "17번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "17번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -823,7 +855,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD의 세 변 AB, AD, BC에 원 O가 접하고, 점 D에서 원에 접하는 직선 DE가 변 BC 위의 점 E와 만나는 그림이다. DC의 길이 8과 DE의 길이 10이 표시되어 있다.",
+    "solutionImageCaption": "직사각형 ABCD의 세 변 AB, AD, BC에 원 O가 접하고, 점 D에서 원에 접하는 직선 DE가 변 BC 위의 점 E와 만나는 그림이다. DC의 길이 8과 DE의 길이 10이 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -869,7 +905,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "19번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "19번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -915,7 +955,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "큰 원과 작은 원의 반지름 제곱의 차는 현의 반길이 3의 제곱인 9이고, 칠한 고리의 넓이는 9π이다.",
+    "solutionImageCaption": "큰 원과 작은 원의 반지름 제곱의 차는 현의 반길이 3의 제곱인 9이고, 칠한 고리의 넓이는 9π이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -955,7 +999,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "21번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "21번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -995,7 +1043,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 점 D는 변 BC 위에 있고 BD=4, 각 ABC=15도, 각 ADC=30도인 그림이다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 점 D는 변 BC 위에 있고 BD=4, 각 ABC=15도, 각 ADC=30도인 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1035,7 +1087,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "원 모양의 접시가 두 개의 곧은 금으로 세 조각으로 나뉜 그림이다. 작은 조각부터 큰 조각까지 ①, ②, ③ 번호가 붙어 있다.",
+    "solutionImageCaption": "원 모양의 접시가 두 개의 곧은 금으로 세 조각으로 나뉜 그림이다. 작은 조각부터 큰 조각까지 ①, ②, ③ 번호가 붙어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1075,6 +1131,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "큰 원 반지름 8, 작은 원 반지름 √43에서 고리 넓이는 21π이다.",
+    "solutionImageCaption": "큰 원 반지름 8, 작은 원 반지름 √43에서 고리 넓이는 21π이다.",
+    "solutionImageSize": "full"
   }
 ];

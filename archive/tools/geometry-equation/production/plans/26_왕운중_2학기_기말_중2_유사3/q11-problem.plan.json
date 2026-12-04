@@ -1,0 +1,384 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S0a",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "15"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S0b",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "15"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S1a",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "12"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S1b",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "12"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S2a",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "9"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S2b",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "9"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "S0a",
+    "S0b",
+    "S1a",
+    "S1b",
+    "S2a",
+    "S2b"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "s0x0",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s0x1",
+      "refs": [
+        "B",
+        "S0b"
+      ]
+    },
+    {
+      "id": "s0x2",
+      "refs": [
+        "S0b",
+        "S0a"
+      ]
+    },
+    {
+      "id": "s0x3",
+      "refs": [
+        "S0a",
+        "A"
+      ]
+    },
+    {
+      "id": "s1x0",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s1x1",
+      "refs": [
+        "C",
+        "S1b"
+      ]
+    },
+    {
+      "id": "s1x2",
+      "refs": [
+        "S1b",
+        "S1a"
+      ]
+    },
+    {
+      "id": "s1x3",
+      "refs": [
+        "S1a",
+        "B"
+      ]
+    },
+    {
+      "id": "s2x0",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s2x1",
+      "refs": [
+        "A",
+        "S2b"
+      ]
+    },
+    {
+      "id": "s2x2",
+      "refs": [
+        "S2b",
+        "S2a"
+      ]
+    },
+    {
+      "id": "s2x3",
+      "refs": [
+        "S2a",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 540
+  },
+  "hiddenPointNames": [
+    "S0a",
+    "S0b",
+    "S1a",
+    "S1b",
+    "S2a",
+    "S2b"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "region1",
+        "fill": "BLUE",
+        "shapes": [
+          {
+            "polygon": [
+              "B",
+              "C",
+              "S1b",
+              "S1a"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "region2",
+        "fill": "BLUE",
+        "shapes": [
+          {
+            "polygon": [
+              "C",
+              "A",
+              "S2b",
+              "S2a"
+            ]
+          }
+        ]
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "area1",
+        "at": [
+          6.0,
+          -6.0
+        ],
+        "text": "144",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "area2",
+        "at": [
+          -4.5,
+          4.5
+        ],
+        "text": "81",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "right",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "caption": "직각삼각형의 세 변에 바깥쪽으로 만든 정사각형",
+  "accessibilityDescription": "직각삼각형의 세 변에 바깥쪽으로 만든 정사각형이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "직각삼각형의 두 직각변을 각각 한 변으로 하는 정사각형의 넓이가 $81\\mathrm{cm}^2$, $144\\mathrm{cm}^2$이다. 이 직각삼각형의 빗변을 한 변으로 하는 정사각형의 넓이는? [3점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "직각삼각형의 두 직각변을 각각 한 변으로 하는 정사각형의 넓이가 "
+    }
+  ],
+  "newVisualInformation": [
+    "두 직각변 위 정사각형에서 빗변 위 정사각형으로 넓이가 합쳐지는 관계를 보여 준다."
+  ],
+  "sourceQuote": "직각삼각형의 두 직각변을 각각 한 변으로 하는 정사각형의 넓이가 "
+}

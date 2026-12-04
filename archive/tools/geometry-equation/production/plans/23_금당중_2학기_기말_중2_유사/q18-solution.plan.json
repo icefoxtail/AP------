@@ -6,14 +6,33 @@
     "cell": "SUM",
     "colVar": "a",
     "rowVar": "b",
-    "highlight": { "expr": "a+b", "in": [4, 8, 12] }
+    "highlight": {
+      "expr": "a+b",
+      "in": [
+        4,
+        8,
+        12
+      ]
+    }
   },
   "caption": "서로 다른 두 주사위의 36가지 합 중 4의 배수인 경우를 강조한 표",
-  "accessibilityDescription": "두 주사위 눈의 순서쌍 36칸에서 합이 4, 8, 12인 칸을 강조하여 유리한 경우의 수를 세게 한다.",
+  "accessibilityDescription": "표의 36개 주사위 순서쌍에서 눈의 합이 4, 8, 12가 되는 칸을 표시한다.",
   "sourceConditions": [
-    { "id": "dice_faces", "condition": "서로 다른 두 개의 6면체 주사위", "mappedTo": "chart.faces" },
-    { "id": "dice_sum", "condition": "나오는 두 눈의 수의 합", "mappedTo": "chart.cell" },
-    { "id": "sum_multiple_four", "condition": "합이 4의 배수", "mappedTo": "chart.highlight" }
+    {
+      "id": "dice_faces",
+      "condition": "서로 다른 두 개의 6면체 주사위",
+      "mappedTo": "chart.faces"
+    },
+    {
+      "id": "dice_sum",
+      "condition": "나오는 두 눈의 수의 합",
+      "mappedTo": "chart.cell"
+    },
+    {
+      "id": "sum_multiple_four",
+      "condition": "합이 4의 배수",
+      "mappedTo": "chart.highlight"
+    }
   ],
   "newVisualInformation": [
     "전체 36개의 순서쌍에서 합 4, 8, 12의 세 묶음을 같은 표에서 구분한다.",

@@ -314,7 +314,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "해설: 첫 내접사각형 대각 115°·85°; 둘째 외각 대응 88°·55° 관계를 확인하는 그림",
+    "solutionImageCaption": "해설: 첫 내접사각형 대각 115°·85°; 둘째 외각 대응 88°·55° 관계를 확인하는 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,

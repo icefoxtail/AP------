@@ -1,0 +1,297 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "-8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "L"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "ac",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "cd",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "de",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "eb",
+      "refs": [
+        "E",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 520
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "hole",
+        "circle": "k",
+        "center": "O",
+        "from": "B",
+        "to": "A",
+        "side": "CCW",
+        "highlight": false
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "axisname",
+        "at": [
+          -0.7,
+          2.4
+        ],
+        "text": "l",
+        "labelKind": "MATH"
+      }
+    ],
+    "regions": [
+      {
+        "id": "remaining",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "loop": {
+              "start": "A",
+              "steps": [
+                {
+                  "to": "C"
+                },
+                {
+                  "to": "D"
+                },
+                {
+                  "to": "E"
+                },
+                {
+                  "to": "B"
+                },
+                {
+                  "to": "A",
+                  "arc": {
+                    "center": "O",
+                    "side": "CCW"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "L"
+  ],
+  "hiddenPointStyle": "NONE",
+  "axisTickValues": {
+    "x": [
+      3,
+      6
+    ],
+    "y": [
+      -8,
+      -3
+    ]
+  },
+  "caption": "직사각형에서 오른쪽 아래 사분원을 제거한 회전 전 도형",
+  "accessibilityDescription": "직사각형에서 오른쪽 아래 사분원을 제거한 회전 전 도형이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "좌표평면에서 직선 $l$은 $y$축이고 $O=(0,0)$이다. $0\\le x\\le6$, $-8\\le y\\le0$인 직사각형에서, 중심이 $O$이고 반지름이 $3\\,\\mathrm{cm}$인 원판의 오른쪽 아래 사분원 부분을 잘라 냈다. 좌표의 길이 단위는 $\\mathrm{cm}$이다. 남은 평면도형을 직선 $l$ 둘레로 $1$회전시켰을 때 생기는 입체도형의 겉넓이와 부피를 구하는 과정을 서술하시오. (파인 안쪽 면도 겉넓이에 포함한다.) [6점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "좌표평면에서 직선 $l$은 $y$축이고 $O=(0,0)$이다. $"
+    }
+  ],
+  "newVisualInformation": [
+    "회전 전 직사각형에서 제거된 오른쪽 아래 사분원과 축의 위치를 정확히 보여 준다."
+  ],
+  "sourceQuote": "좌표평면에서 직선 $l$은 $y$축이고 $O=(0,0)$이다. $"
+}

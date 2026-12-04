@@ -242,7 +242,12 @@ window.questionBank = [
     "image": "assets/images/21_왕운중_2학기_기말_중3_유사/q5-problem.svg",
     "imageAlt": "열두 학생의 두 학기 봉사 시간 자료가 좌표점으로 놓였고, 두 시간이 같은 경우를 알려 주는 점선이 있다.",
     "imageCaption": "문제 그림: 학생 12명의 1학기와 2학기 봉사 시간 산점도 및 두 학기가 같은 기준선 y=x.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_왕운중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "산점도에서 x는 1학기 봉사활동 시간, y는 2학기 봉사활동 시간이다. 오른쪽 아래로 놓인 세 점은 1학기 시간이 더 긴 학생들이다.",
+    "solutionImageCaption": "해설 그림: 기준선 y=x 아래의 (15,12), (16,14), (18,15) 세 점이 1학기 시간이 더 긴 학생이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_기말_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,

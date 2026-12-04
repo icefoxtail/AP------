@@ -239,7 +239,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "평행한 두 직선",
+    "solutionImageCaption": "평행한 두 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -334,7 +338,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "두 절편과 직선",
+    "solutionImageCaption": "두 절편과 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -621,7 +629,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "옳은 보기의 직선",
+    "solutionImageCaption": "옳은 보기의 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -671,7 +683,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 14,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "양의 기울기와 양의 절편의 대표 예",
+    "solutionImageCaption": "양의 기울기와 양의 절편의 대표 예",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -719,7 +735,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "시간과 삼각형 넓이",
+    "solutionImageCaption": "시간과 삼각형 넓이",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -766,7 +786,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "교점을 지나는 세로 직선",
+    "solutionImageCaption": "교점을 지나는 세로 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -814,7 +838,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "위로 5만큼 평행이동",
+    "solutionImageCaption": "위로 5만큼 평행이동",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -861,7 +889,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "기울기가 같고 절편이 다른 직선",
+    "solutionImageCaption": "기울기가 같고 절편이 다른 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -946,7 +978,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "가열 시간과 온도",
+    "solutionImageCaption": "가열 시간과 온도",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -989,6 +1025,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "삼각형이 생기지 않는 두 경우",
+    "solutionImageCaption": "삼각형이 생기지 않는 두 경우",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   }
 ];

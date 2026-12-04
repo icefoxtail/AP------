@@ -8,7 +8,7 @@
     },
     {
       "packId": "SETS_PROPOSITIONS",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "packId": "FUNCTIONS_GRAPHS",
@@ -28,15 +28,15 @@
     },
     {
       "packId": "PROBABILITY_STATISTICS",
-      "version": "1.0.9"
+      "version": "1.0.11"
     },
     {
       "packId": "MIDDLE_GEOMETRY",
-      "version": "1.0.17"
+      "version": "1.0.18"
     },
     {
       "packId": "MIDDLE1",
-      "version": "1.0.17"
+      "version": "1.0.18"
     },
     {
       "packId": "H1_FOUNDATION",
@@ -72,7 +72,7 @@
     }
   ],
   "problemTypeCount": 531,
-  "templateCount": 1526,
+  "templateCount": 1529,
   "problemTypes": [
     {
       "problemTypeKey": "PT_AREA_BISECTING_LINE",
@@ -32859,6 +32859,34 @@
       ]
     },
     {
+      "templateKey": "TPL_STANDARD_SCORE_COMPARISON",
+      "canonicalLabelKo": "표준점수 비교",
+      "definition": "서로 다른 평균과 표준편차를 이용하여 각 관측값을 표준점수로 환산한 뒤 비교한다.",
+      "aliases": [],
+      "ownerPack": "PROBABILITY_STATISTICS",
+      "parentProblemTypeKey": "PT_NORMAL_DISTRIBUTION",
+      "status": "ACTIVE",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_784ee2afa4cec0f66963e0ce349452f5c9dc4cbd55e2f0f6416cb6c7a8491af8"
+      ],
+      "internalSkeleton": "각 집단의 관측값에서 평균을 빼고 표준편차로 나눈다. 주어진 환산식과 점수 방향을 적용하여 같은 척도에서 순서를 정한다."
+    },
+    {
+      "templateKey": "TPL_SAMPLE_PROPORTION_DISTRIBUTION",
+      "canonicalLabelKo": "표본비율의 분포",
+      "definition": "표본비율의 평균과 표준오차를 이용하여 표본비율의 확률을 계산하거나 확률 경계를 결정한다.",
+      "aliases": [],
+      "ownerPack": "PROBABILITY_STATISTICS",
+      "parentProblemTypeKey": "PT_STATISTICAL_ESTIMATION",
+      "status": "ACTIVE",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_558d49a037bc654ba91408b6910eff6d46fbd4771e733a8914224128f5301235"
+      ],
+      "internalSkeleton": "모비율과 표본 크기로 표본비율의 평균과 표준오차를 구한다. 비율 경계를 표준화하여 정규근사 구간 또는 꼬리 확률을 읽거나, 주어진 확률에서 경계를 역산한다."
+    },
+    {
       "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
       "parentProblemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
       "canonicalLabelKo": "원주각과 중심각",
@@ -35395,6 +35423,22 @@
           "classificationRationale": "무게중심의 높이비와 등분된 밑변으로 부분삼각형 넓이를 구한다",
           "decisiveEvidence": "무게중심 높이 1/3과 삼등분 밑변을 곱하여 부분 넓이 계산"
         }
+      ]
+    },
+    {
+      "templateKey": "TPL_M2_CENTROID_NESTED_MEDIAN_LENGTH",
+      "parentProblemTypeKey": "PT_M2_CENTROID",
+      "canonicalLabelKo": "연속 무게중심의 중선 길이 분할",
+      "definition": "두 삼각형의 무게중심이 같은 중선 위에 놓일 때 각 중선의 2:1 분할을 순서대로 적용하여 두 무게중심 사이 길이를 구한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE_GEOMETRY",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_8cc69fdcd42c4dd812276a533fcaed68d1083ee3ec494f03aa52dc387ccd2390"
+      ],
+      "sourceUnits": [
+        "M2-06"
       ]
     },
     {

@@ -116,6 +116,15 @@
         node.innerHTML = '<div class="sol-meta"><div class="sol-exp"></div></div>';
         return node;
     }
+    // The primary page probe clones the question header. Its image elements can still have
+    // zero intrinsic size after the corresponding images in the original have decoded.
+    async function waitForClonedImages(shell, deps) {
+        await Promise.all(Array.from(shell.querySelectorAll('img'), async image => {
+            if (image.complete && image.naturalWidth > 0) return;
+            image.loading = 'eager';
+            await deps.waitForQuestionImage(image, 15000);
+        }));
+    }
     // Moves the loaded solution figure from the head of a solution box into a final solution chunk (once).
     // The figure node itself is moved, so its decoded size and the width set by applySolutionSvgDisplayWidth stay.
     // The head shell (a clone of the box) and continuation shells then no longer carry the figure, and the figure
@@ -306,6 +315,7 @@
                 shell.style.cssText = record.compressedStyle;
                 if (record.box.dataset.solFit) shell.dataset.solFit = record.box.dataset.solFit;
                 if (record.box.classList.contains('sol-fit-narrow')) shell.classList.add('sol-fit-narrow');
+                if (query.primary) await waitForClonedImages(shell, deps);
                 const exp = shell.querySelector('.sol-exp');
                 const heights = [];
                 for (let index = query.start; index < record.chunks.length; index += 1) {

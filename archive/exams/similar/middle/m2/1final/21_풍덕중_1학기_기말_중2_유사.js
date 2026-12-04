@@ -330,7 +330,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "4는 제외되며 자연수 해는 1, 2, 3이다.",
+    "solutionImageCaption": "4는 제외되며 자연수 해는 1, 2, 3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -377,7 +381,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "④의 해는 −1을 포함하는 왼쪽 범위이다.",
+    "solutionImageCaption": "④의 해는 −1을 포함하는 왼쪽 범위이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -424,7 +432,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "a=−5일 때 두 해집합이 모두 x≤−1이다.",
+    "solutionImageCaption": "a=−5일 때 두 해집합이 모두 x≤−1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -521,7 +533,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "대표 평행사변형에서 이웃한 내각은 110°와 70°, 마주 보는 두 변은 각각 8cm이다.",
+    "solutionImageCaption": "대표 평행사변형에서 이웃한 내각은 110°와 70°, 마주 보는 두 변은 각각 8cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -569,7 +585,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 12,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "ㄴ 조건의 반례: 한 쌍의 대변만 평행하고 두 옆변은 같은 길이인 등변사다리꼴이다.",
+    "solutionImageCaption": "ㄴ 조건의 반례: 한 쌍의 대변만 평행하고 두 옆변은 같은 길이인 등변사다리꼴이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -617,7 +637,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "각 B의 이등분선과 평행선의 엇각으로 △BCE는 이등변삼각형이다. CE=BC=11cm, CD=8cm, DE=3cm.",
+    "solutionImageCaption": "각 B의 이등분선과 평행선의 엇각으로 △BCE는 이등변삼각형이다. CE=BC=11cm, CD=8cm, DE=3cm.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -713,7 +737,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 15,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "네 교점이 서로 다른 일반 평행사변형에서 이웃 각의 이등분선 교점 네 곳은 모두 직각이다.",
+    "solutionImageCaption": "네 교점이 서로 다른 일반 평행사변형에서 이웃 각의 이등분선 교점 네 곳은 모두 직각이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -761,7 +789,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "마름모의 대각선은 직교한다. ∠ABO=35°, ∠BAO=55°, ∠ADC=70°이다.",
+    "solutionImageCaption": "마름모의 대각선은 직교한다. ∠ABO=35°, ∠BAO=55°, ∠ADC=70°이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -809,7 +841,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 17,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "대표 등변사다리꼴의 두 대각선 길이가 같으므로 각 변의 중점을 연결한 사각형의 네 변 길이가 같다.",
+    "solutionImageCaption": "대표 등변사다리꼴의 두 대각선 길이가 같으므로 각 변의 중점을 연결한 사각형의 네 변 길이가 같다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -856,7 +892,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 18,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "등변사다리꼴의 대각선은 길이가 같지만 교점 O는 각 대각선의 중점 M,N과 다르다.",
+    "solutionImageCaption": "등변사다리꼴의 대각선은 길이가 같지만 교점 O는 각 대각선의 중점 M,N과 다르다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -904,7 +944,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 19,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "마름모의 대표 그림에서 이웃하는 두 변 AB,AD가 같고 두 대각선은 수직이다.",
+    "solutionImageCaption": "마름모의 대표 그림에서 이웃하는 두 변 AB,AD가 같고 두 대각선은 수직이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -952,7 +996,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "세 각 ABD, CBD, DAC가 같으면 마름모이면서 직사각형인 정사각형이 된다. 세 각은 45°이고 대각선은 수직이다.",
+    "solutionImageCaption": "세 각 ABD, CBD, DAC가 같으면 마름모이면서 직사각형인 정사각형이 된다. 세 각은 45°이고 대각선은 수직이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -999,7 +1047,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "대표 평행선 배치: AE∥DC이고 △DAC와 △DEC는 밑변과 높이가 같다. 대각선 AC가 사각형을 14cm²와 12cm²로 나눈다.",
+    "solutionImageCaption": "대표 평행선 배치: AE∥DC이고 △DAC와 △DEC는 밑변과 높이가 같다. 대각선 AC가 사각형을 14cm²와 12cm²로 나눈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1047,7 +1099,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "대표 사다리꼴에서 AD:BC=OD:OB=1:2이다. △ABD의 넓이 18cm²는 △ABO 12cm²와 △ADO 6cm²로 나뉜다.",
+    "solutionImageCaption": "대표 사다리꼴에서 AD:BC=OD:OB=1:2이다. △ABD의 넓이 18cm²는 △ABO 12cm²와 △ADO 6cm²로 나뉜다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 23,
@@ -1089,7 +1146,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "A=3x−5의 범위는 7 이상이다.",
+    "solutionImageCaption": "A=3x−5의 범위는 7 이상이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1132,7 +1193,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "거리 x의 범위는 0 이상 1.5km 이하이다.",
+    "solutionImageCaption": "거리 x의 범위는 0 이상 1.5km 이하이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 25,
@@ -1258,6 +1323,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 27,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q27-solution.svg",
+    "solutionImageAlt": "△ABM과 △DCM은 대응하는 세 변이 각각 같다. ∠A와 ∠D가 같고 합이 180°이므로 모두 직각이다.",
+    "solutionImageCaption": "△ABM과 △DCM은 대응하는 세 변이 각각 같다. ∠A와 ∠D가 같고 합이 180°이므로 모두 직각이다.",
+    "solutionImageSize": "full"
   }
 ];

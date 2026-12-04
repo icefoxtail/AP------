@@ -1,0 +1,45 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "100",
+      "110",
+      "120",
+      "130",
+      "140",
+      "150",
+      "160"
+    ],
+    "xTitle": "기록(cm)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          4,
+          null,
+          9,
+          null,
+          5,
+          2
+        ]
+      }
+    ],
+    "showValues": true
+  },
+  "caption": "계급 경계와 도수의 분포",
+  "accessibilityDescription": "계급 경계와 도수의 분포이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음은 학생 $50$명의 제자리멀리뛰기 기록을 나타낸 히스토그램인데 두 막대가 지워졌다. $110\\,\\mathrm{cm}$ 이상 $120\\,\\mathrm{cm}$ 미만인 학생 수는 $130\\,\\mathrm{cm}$ 이상 $140\\,\\mathrm{cm}$ 미만인 학생 수의 절반이다. $130\\,\\mathrm{cm}$ 이상 $140\\,\\mathrm{cm}$ 미만인 학생 수는? (4점)",
+      "mappedTo": "chart",
+      "sourceQuote": "다음은 학생 $50$명의 제자리멀리뛰기 기록을 나타낸 히스토그램인"
+    }
+  ],
+  "newVisualInformation": [
+    "네 계급의 도수와 두 빈 계급의 위치를 히스토그램에서 읽어야 한다."
+  ]
+}

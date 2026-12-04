@@ -1,0 +1,186 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "한 꼭짓점에 네 면"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "REGULAR_POLYHEDRON",
+            "faces": 8,
+            "side": 4,
+            "names": "......",
+            "count": {
+              "vertices": true
+            }
+          }
+        ],
+        "highlights": [
+          {
+            "face": "f0",
+            "fill": "LIGHT"
+          },
+          {
+            "face": "f1",
+            "fill": "LIGHT"
+          },
+          {
+            "face": "f2",
+            "fill": "LIGHT"
+          },
+          {
+            "face": "f3",
+            "fill": "LIGHT"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "삼각형마다 세 번 셈"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "P0",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P1",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P2",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "P0",
+          "P1",
+          "P2"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "e0",
+            "refs": [
+              "P0",
+              "P1"
+            ]
+          },
+          {
+            "id": "e1",
+            "refs": [
+              "P1",
+              "P2"
+            ]
+          },
+          {
+            "id": "e2",
+            "refs": [
+              "P2",
+              "P0"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        },
+        "planeMarks": {
+          "textLabels": [
+            {
+              "id": "kind",
+              "at": [
+                2.0,
+                1.0
+              ],
+              "text": "꼭짓점 3개",
+              "labelKind": "TEXT"
+            }
+          ]
+        },
+        "hiddenPointNames": [
+          "P0",
+          "P1",
+          "P2"
+        ],
+        "hiddenPointStyle": "NONE",
+        "caption": "원래 삼각형 면의 꼭짓점"
+      }
+    }
+  ],
+  "caption": "잘라 생긴 면과 원래 면에서 남은 부분의 대응",
+  "accessibilityDescription": "잘라 생긴 면과 원래 면에서 남은 부분의 대응이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "모든 면이 정삼각형인 정다면체의 꼭짓점들을 조금씩 잘라 냈더니 새로 생긴 면은 모두 사각형이고 그 수는 $6$개였다. 서로 다른 꼭짓점에서 잘라 낸 면은 서로 만나지 않으며, 원래 각 삼각형 면의 가운데 부분은 육각형으로 남았다. 남은 입체도형에서 육각형인 면의 개수는? [5점]",
+      "mappedTo": "panels",
+      "sourceQuote": "모든 면이 정삼각형인 정다면체의 꼭짓점들을 조금씩 잘라 냈더니 새"
+    }
+  ],
+  "newVisualInformation": [
+    "6개의 원래 꼭짓점에서4면씩 모이고 각 삼각형이3번 세어짐을 표시한다."
+  ],
+  "sourceQuote": "모든 면이 정삼각형인 정다면체의 꼭짓점들을 조금씩 잘라 냈더니 새"
+}

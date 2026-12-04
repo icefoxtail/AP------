@@ -319,6 +319,23 @@ test('actual legacy guard refuses missing or ambiguous packets before exposing a
   }
 });
 
+test('only an uploaded Pages content report dispatches diagnosis independently of deployment', () => {
+  const build = job(pages, 'build');
+  const dispatch = job(pages, 'reconcile_content_checks');
+  const deploy = job(pages, 'deploy');
+  assert.match(build, /content_check_artifact_id:.*steps\.public_svg_checks\.outcome == 'success'.*steps\.content_check_artifact\.outcome == 'success'.*outputs\.artifact-id/);
+  assert.match(dispatch, /github\.ref == 'refs\/heads\/main'.*content_check_artifact_id != ''/);
+  assert.match(dispatch, /needs: build/);
+  assert.match(dispatch, /continue-on-error: true/);
+  assert.match(dispatch, /permissions:\n      actions: write\n    steps:/);
+  assert.doesNotMatch(dispatch, /actions\/checkout|issues: write|pages: write/);
+  assert.match(dispatch, /gh workflow run archive-registration-assistant\.yml --repo "\$GITHUB_REPOSITORY" --ref main/);
+  assert.match(dispatch, /-f run_id="\$GITHUB_RUN_ID" -f pages_attempt="\$GITHUB_RUN_ATTEMPT"/);
+  assert.match(dispatch, /-f pages_artifact_id="\$CHECK_ARTIFACT_ID" -f pages_registered_sha="\$REGISTERED_MAIN_SHA"/);
+  assert.match(deploy, /    needs: build\n/);
+  assert.doesNotMatch(deploy, /reconcile_content_checks/);
+});
+
 test('Pages checks and packages the fixed registered tree, then gates receipt and deployment', () => {
   const build = job(pages, 'build');
   const deploy = job(pages, 'deploy');
@@ -326,7 +343,7 @@ test('Pages checks and packages the fixed registered tree, then gates receipt an
   assert.match(build, /persist-credentials: false/);
   assert.match(build, /git merge-base --is-ancestor "\$REGISTERED_MAIN_SHA" origin\/main/);
   assert.match(step(build, /^        id: registered$/m), /archive-registration-writer\.mjs --check/);
-  assert.match(step(build, /^        id: package_shards$/m), /build-archive2-catalog\.mjs --package-only/);
+  assert.match(step(build, /^        id: package_shards$/m), /node --max-old-space-size=6144 archive\/tools\/build-archive2-catalog\.mjs --package-only/);
   assert.match(step(build, /^        id: archive2_runtime$/m), /check-archive2-runtime\.cjs --registered/);
   assert.doesNotMatch(build, /archive\/build_db\.py|archive-pages-registration-derive\.sh|reviewed-meta-register-pass\.sh|archive-main-auto-meta-pass\.sh/);
   assert.match(step(build, /^        id: snapshot_guard$/m), /git diff --exit-code HEAD --/);

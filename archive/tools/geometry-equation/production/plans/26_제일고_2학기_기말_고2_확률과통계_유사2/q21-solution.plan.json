@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "2/29",
+          "-2/29"
+        ],
+        "domain": {
+          "from": "-1",
+          "to": "1",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      },
+      {
+        "id": "R",
+        "kind": "LINE",
+        "coefficients": [
+          "-2/29",
+          "2/29"
+        ],
+        "domain": {
+          "from": "1",
+          "to": "6",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      }
+    ],
+    "regions": [
+      {
+        "id": "S1",
+        "under": "L",
+        "from": "-1",
+        "to": "0",
+        "fill": "BLUE"
+      },
+      {
+        "id": "S2",
+        "under": "R",
+        "from": "2",
+        "to": "6",
+        "fill": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1",
+        "2",
+        "6"
+      ],
+      "y": [
+        "10/29"
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 10
+    },
+    "viewport": [
+      -1.7,
+      6.8,
+      -0.15,
+      0.47
+    ]
+  },
+  "caption": "왼쪽 사다리꼴은 x=-1에서 높이 4/29, x=0에서 2/29이다. 오른쪽은 x=2에서 2/29, x=6에서 10/29이며 넓이는 왼쪽의 8배이다.",
+  "accessibilityDescription": "왼쪽 사다리꼴은 x=-1에서 높이 4/29, x=0에서 2/29이다. 오른쪽은 x=2에서 2/29, x=6에서 10/29이며 넓이는 왼쪽의 8배이다.",
+  "sourceQuote": "$[-1,0]$에서 양 끝의 밀도는 $2k$, $k$이다",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "왼쪽 사다리꼴은 x=-1에서 높이 4/29, x=0에서 2/29이다. 오른쪽은 x=2에서 2/29, x=6에서 10/29이며 넓이는 왼쪽의 8배이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.regions",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽의 −1~0과 오른쪽의 2~6에 두 사다리꼴을 표시하였다. 오른쪽 넓이는 왼쪽의 8배이다."
+  ]
+}

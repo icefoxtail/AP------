@@ -171,7 +171,11 @@ window.questionBank = [
       "$1+\\sqrt{10}-2\\sqrt3$",
       "$\\sqrt{10}+\\sqrt2-2\\sqrt3$"
     ],
-    "answer": "④"
+    "answer": "④",
+    "solutionImage": "assets/images/26_삼산중_1학기_중간_중3_유사2/q4-solution.svg",
+    "solutionImageAlt": "예시 a=2√3, c=5−√2, b=1+√10을 같은 눈금에 점으로 나타내면 왼쪽부터 a, c, b 순이다. 가장 큰 값에서 가장 작은 값의 차는 b−a이다.",
+    "solutionImageCaption": "예시 a=2√3, c=5−√2, b=1+√10을 같은 눈금에 점으로 나타내면 왼쪽부터 a, c, b 순이다. 가장 큰 값에서 가장 작은 값의 차는 b−a이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -218,7 +222,11 @@ window.questionBank = [
     "image": "assets/images/26_삼산중_1학기_중간_중3_유사2/q5-problem.svg",
     "imageAlt": "좌표 -2의 O에서 오른쪽으로 서로 다른 두 빗변 길이를 옮긴 점 P, Q이다.",
     "imageCaption": "좌표 -2의 O에서 오른쪽으로 서로 다른 두 빗변 길이를 옮긴 점 P, Q이다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_삼산중_1학기_중간_중3_유사2/q5-solution.svg",
+    "solutionImageAlt": "피타고라스 정리로 OP=√13, OQ=√17이므로 Q의 좌표는 √17−2이다.",
+    "solutionImageCaption": "피타고라스 정리로 OP=√13, OQ=√17이므로 Q의 좌표는 √17−2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,

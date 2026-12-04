@@ -27,7 +27,13 @@ window.questionBank = [
     "content": "다음 이차함수 그래프와 $x$축의 위치 관계를 말하시오.\n⑴ $y=x^2-7x+8$\n⑵ $y=x^2+8x+16$\n⑶ $y=-x^2+3x-6$",
     "choices": [],
     "answer": "⑴ 서로 다른 두 점에서 만난다.\n⑵ 접한다.\n⑶ 만나지 않는다.",
-    "solution": "이차방정식의 판별식 $D$의 부호로 판단한다.\n⑴ $x^2-7x+8=0$에서 $D=49-32=17>0$이므로 $x$축과 서로 다른 두 점에서 만난다.\n⑵ $x^2+8x+16=0$에서 $\\frac{D}{4}=16-16=0$이므로 $x$축에 접한다. ($y=(x+4)^2$)\n⑶ $-x^2+3x-6=0$, 즉 $x^2-3x+6=0$에서 $D=9-24=-15<0$이므로 $x$축과 만나지 않는다."
+    "solution": "이차방정식의 판별식 $D$의 부호로 판단한다.\n⑴ $x^2-7x+8=0$에서 $D=49-32=17>0$이므로 $x$축과 서로 다른 두 점에서 만난다.\n⑵ $x^2+8x+16=0$에서 $\\frac{D}{4}=16-16=0$이므로 $x$축에 접한다. ($y=(x+4)^2$)\n⑶ $-x^2+3x-6=0$, 즉 $x^2-3x+6=0$에서 $D=9-24=-15<0$이므로 $x$축과 만나지 않는다.",
+    "solutionImage": "assets/images/미래엔_공통수학1_이차방정식과이차함수_중단원마무리_고1/q1-solution.svg",
+    "solutionImageAlt": "첫째 y=x²−7x+8은 x축을 두 번 지나고, 둘째 y=x²+8x+16은 (-4,0)에서 접하며, 셋째 y=−x²+3x−6은 꼭짓점이 x축 아래에 있어 만나지 않는다.",
+    "solutionImageCaption": "원문의 세 이차함수는 각각 판별식이 양수·0·음수이며 x축과의 교점 수가 2·1·0이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/미래엔_공통수학1_이차방정식과이차함수_중단원마무리_고1/q01-solution.plan.json"
   },
   {
     "id": 2,

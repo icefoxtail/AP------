@@ -606,7 +606,12 @@ window.questionBank = [
     "image": "assets/images/21_동산중_2학기_기말_중3_유사/q12-problem.svg",
     "imageAlt": "원 O의 지름 AB와 할선 AC, BD가 만나는 점 P, 주어진 중심각 ∠COD=60°와 구할 각 ∠CPD=x°가 표시되어 있다.",
     "imageCaption": "원 O의 지름 AB와 두 할선 AC, BD의 교점 P, 중심각 ∠COD=60° 및 구할 각 ∠CPD=x°를 나타낸다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_동산중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "원 O의 지름은 AB이고 호 CD의 중심각은 60°이다. 두 할선 AC와 BD의 연장선이 원 밖 P에서 만나며 ∠CPD=60°이다.",
+    "solutionImageCaption": "해설 그림: 지름 AB와 호 CD=60°를 표시한 원, 원 밖 P에서 만나는 두 할선과 ∠CPD=60°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_동산중_2학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,

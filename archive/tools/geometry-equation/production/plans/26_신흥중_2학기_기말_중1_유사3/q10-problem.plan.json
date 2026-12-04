@@ -1,0 +1,60 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CONE_FRUSTUM",
+      "radius": 6,
+      "topRadius": 3,
+      "height": 4
+    },
+    {
+      "id": "s2",
+      "kind": "CYLINDER",
+      "radius": 3,
+      "height": 6,
+      "on": "s1"
+    },
+    {
+      "id": "s3",
+      "kind": "CONE_FRUSTUM",
+      "radius": 6,
+      "topRadius": 3,
+      "height": 4,
+      "orientation": "APEX_DOWN",
+      "on": "s2"
+    }
+  ],
+  "solidCaption": {
+    "text": "원뿔대 두 개와 원기둥"
+  },
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "bottom"
+    },
+    {
+      "solid": "s1",
+      "radius": "top"
+    },
+    {
+      "solid": "s2",
+      "height": true
+    }
+  ],
+  "caption": "작은 원형 면을 원기둥의 양 끝에 붙인 입체",
+  "accessibilityDescription": "작은 원형 면을 원기둥의 양 끝에 붙인 입체이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "밑면 반지름이 $6\\,\\mathrm{cm}$이고 높이가 $8\\,\\mathrm{cm}$인 원뿔에서, 밑면 반지름이 $3\\,\\mathrm{cm}$이고 높이가 $4\\,\\mathrm{cm}$인 작은 원뿔을 잘라 냈다. 이렇게 만든 원뿔대 두 개의 작은 원형 면을 반지름 $3\\,\\mathrm{cm}$, 높이 $6\\,\\mathrm{cm}$인 원기둥의 양쪽 밑면에 각각 붙였다. 입체도형의 내부가 겹치지 않을 때, 완성된 입체도형의 부피는? [4점]",
+      "mappedTo": "solids",
+      "sourceQuote": "밑면 반지름이 $6\\,\\mathrm{cm}$이고 높이가 $8\\,\\"
+    }
+  ],
+  "newVisualInformation": [
+    "양 끝의 두 원뿔대와 가운데 원기둥의 접합 원이 모두 반지름3임을 보여 준다."
+  ],
+  "sourceQuote": "밑면 반지름이 $6\\,\\mathrm{cm}$이고 높이가 $8\\,\\"
+}

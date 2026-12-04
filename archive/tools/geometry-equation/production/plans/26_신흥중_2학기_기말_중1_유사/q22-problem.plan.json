@@ -1,0 +1,303 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "축에 수직인 단면"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "R",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "c",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "5"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "R"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "c"
+        ],
+        "displaySegments": [],
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        },
+        "planeMarks": {
+          "regions": [
+            {
+              "id": "area",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "R",
+                    "steps": [
+                      {
+                        "to": "R",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "label": "25pi",
+              "unit": "cm^2",
+              "factRole": "GIVEN",
+              "fill": "LIGHT"
+            }
+          ]
+        },
+        "hiddenPointNames": [
+          "O",
+          "R"
+        ],
+        "hiddenPointStyle": "NONE",
+        "caption": "축에 수직인 원 단면"
+      }
+    },
+    {
+      "caption": {
+        "text": "축을 포함하는 단면"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "14"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "14"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "ab",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "bc",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "cd",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "da",
+            "refs": [
+              "D",
+              "A"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 518,
+          "height": 432
+        },
+        "planeMarks": {
+          "dimensions": [],
+          "textLabels": [
+            {
+              "id": "parallel",
+              "at": [
+                -3,
+                10
+              ],
+              "text": "축과 평행",
+              "labelKind": "TEXT"
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "height",
+              "ownerSegment": "bc",
+              "text": "14",
+              "unit": "cm",
+              "labelAt": "MID"
+            }
+          ]
+        },
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "hiddenPointStyle": "NONE",
+        "caption": "축을 포함하는 직사각형 단면"
+      }
+    }
+  ],
+  "caption": "회전체의 이름을 알기 전 주어진 두 단면",
+  "accessibilityDescription": "회전체의 이름을 알기 전 주어진 두 단면이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "어떤 회전체의 내부를 회전축에 수직인 평면으로 자른 단면은 모두 넓이가 $25\\pi\\,\\mathrm{cm}^2$인 원이다. 회전축을 포함하는 단면은 회전축과 평행한 변의 길이가 $14\\,\\mathrm{cm}$인 직사각형이다. 이 회전체의 겉넓이를 구하는 과정을 서술하시오. [5점]",
+      "mappedTo": "panels",
+      "sourceQuote": "어떤 회전체의 내부를 회전축에 수직인 평면으로 자른 단면은 모두 "
+    }
+  ],
+  "newVisualInformation": [
+    "원과 직사각형 단면만 제시하여 회전체의 이름을 먼저 알려주지 않는다."
+  ],
+  "sourceQuote": "어떤 회전체의 내부를 회전축에 수직인 평면으로 자른 단면은 모두 "
+}

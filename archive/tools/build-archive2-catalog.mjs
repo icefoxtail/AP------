@@ -8,7 +8,7 @@ import unifiedUnits from "../archive2-unified-units.js";
 import { materializePackageShards } from "./materialize-archive-package-shards.mjs";
 import catalogEvidence from "./archive2-catalog-evidence.cjs";
 import { isDeepStrictEqual } from "node:util";
-import { loadRegisteredLeaves, prepareRegisteredLeaves } from "./archive2-registration-source-leaves.mjs";
+import { loadRegisteredLeaves, prepareRegisteredLeaves, validLeafSource } from "./archive2-registration-source-leaves.mjs";
 import problemBankMeta from "../problem-bank-meta.js";
 import examSourceReader from "../exam-source-reader.js";
 import { classifyMetaBinding, loadRebinds, rebindHolds, textFingerprint } from "./meta-foundation/text-binding-lib.mjs";
@@ -48,8 +48,7 @@ const sourceScope = activeLeaves
 const selectedSources = new Map((sourceScope?.sources || []).map(source => [source.sourceFile, source]));
 if (sourceScope && (packageOnly || refreshingCanonicalProjection || !path.isAbsolute(sourceScope.baselineDir)
   || !selectedSources.size || selectedSources.size !== sourceScope.sources.length
-  || [...selectedSources.keys()].some(file => !/^original\/.+\.js$/.test(file)
-    || core.normalizeFile(file) !== file || file.split("/").includes(".."))))
+  || [...selectedSources.keys()].some(file => !validLeafSource(file))))
   throw new Error("CATALOG_SOURCE_SCOPE_INVALID");
 if (packageOnly && (refreshingCanonicalProjection || process.argv.includes("--check")))
   throw new Error("--package-only cannot be combined with --check or --refresh-canonical-projection");

@@ -1,0 +1,44 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "SPHERE",
+      "radius": 6
+    }
+  ],
+  "section": {
+    "kind": "LEVEL",
+    "at": "5/6",
+    "triangle": {
+      "center": "O",
+      "foot": "H",
+      "rim": "A",
+      "distance": 4
+    }
+  },
+  "solidCaption": {
+    "text": "구의 단면"
+  },
+  "caption": "구의 중심 O와 단면의 중심 H 사이의 거리는 4cm이다.",
+  "accessibilityDescription": "구를 지나는 평면의 단면이 원이며, 구의 중심 O와 단면 중심 H가 4cm 떨어져 있고 H에서 반지름 HA와 OH는 수직이다.",
+  "sourceQuote": "부피가 $288\\pi\\,\\mathrm{cm}^3$인 구",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "구의 부피 288π에서 구의 반지름 6을 계산해 모형 비율에만 쓴다.",
+      "mappedTo": "solids[0].radius"
+    },
+    {
+      "id": "c2",
+      "condition": "구의 중심에서 단면까지 거리가 4이다.",
+      "mappedTo": [
+        "section.at",
+        "section.triangle.distance"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "구의 단면 원, 중심 O와 수선의 발 H, 단면 위 A, 점선과 직각 표시를 나타내며 구의 반지름과 단면 넓이를 숫자로 표시하지 않는다."
+  ]
+}

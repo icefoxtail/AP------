@@ -1,0 +1,72 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "h",
+        "kind": "RATIONAL",
+        "numerator": [
+          "1",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "abs": true,
+        "label": "y=abs(1/x)"
+      }
+    ],
+    "viewport": [
+      -5,
+      5,
+      -1,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "복원한 계수에서의 대칭 그래프",
+  "accessibilityDescription": "절댓값을 씌운 후의 두 가지와 단 하나인 수직점근선이 대칭축에 놓이는 이유를 보여준다.",
+  "sourceQuote": "$f(x)=\\dfrac{a}{x-2}+b$",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$f(x)=\\dfrac{a}{x-2}+b$",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    },
+    {
+      "id": "derived",
+      "condition": "복원한 계수에서의 대칭 그래프",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "절댓값을 씌운 후의 두 가지와 단 하나인 수직점근선이 대칭축에 놓이는 이유를 보여준다."
+  ]
+}

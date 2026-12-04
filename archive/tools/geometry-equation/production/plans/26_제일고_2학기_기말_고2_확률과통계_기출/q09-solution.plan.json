@@ -1,0 +1,57 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "X",
+        "mean": "0.9",
+        "sd": "0.03",
+        "label": "표본비율"
+      }
+    ],
+    "ticks": [
+      "0.87",
+      "0.9"
+    ],
+    "zAxis": true,
+    "shades": [
+      {
+        "from": null,
+        "to": "0.87",
+        "color": "BLUE"
+      }
+    ],
+    "areaLabels": [
+      {
+        "shade": 0,
+        "text": "0.5-0.3413"
+      }
+    ]
+  },
+  "sourceQuote": "긍정적으로 응답한 학생의 비율을 표본비율 $\\hat p$이",
+  "caption": "표본비율의 정규근사에서 0.87 이하는 z=-1 이하의 왼쪽 꼬리이다.",
+  "accessibilityDescription": "표본비율의 정규근사에서 0.87 이하는 z=-1 이하의 왼쪽 꼬리이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "표본비율 평균 0.9, 표준편차 0.03",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "0.87 이하 및 z=-1, 표 값의 차",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.zAxis",
+        "chart.shades",
+        "chart.areaLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 꼬리와 평균의 위치를 보여 준다."
+  ]
+}

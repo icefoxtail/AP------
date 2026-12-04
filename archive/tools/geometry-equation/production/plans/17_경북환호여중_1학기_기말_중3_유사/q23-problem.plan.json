@@ -21,7 +21,11 @@
           "-1",
           "5"
         ],
-        "label": "y=a(x-2)^2-1"
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "f"
+        }
       }
     ],
     "axisTickValues": {
@@ -53,8 +57,8 @@
     }
   },
   "figureRole": "problem",
-  "caption": "그래프의 꼭짓점은 (2,−1), y절편은 (0,7)이다. 이차항의 계수는 표시하지 않았다.",
-  "accessibilityDescription": "꼭짓점 V(2,-1), y절편 I(0,7)인 위로 열린 포물선과 꼭짓점의 x축 보조선.",
+  "caption": "좌표평면에 주어진 꼭짓점 (2,-1)과 y절편 (0,7)을 나타낸다.",
+  "accessibilityDescription": "위로 열린 포물선의 꼭짓점 V(2,-1), y절편 I(0,7), 그리고 꼭짓점에서 x축으로 내린 수선이 표시되어 있다.",
   "sourceQuote": "[서술형2] 이차함수 $y = ax^2 + bx + c$의",
   "sourceConditions": [
     {
@@ -69,7 +73,7 @@
     },
     {
       "id": "parabola",
-      "condition": "위로 열린 이차함수(미지 계수 a는 라벨에 미공개)",
+      "condition": "위로 열린 이차함수의 그래프이며, 미지 계수는 식으로 표시하지 않는다.",
       "mappedTo": "graphPlan.curves[0]"
     },
     {

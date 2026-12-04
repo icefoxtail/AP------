@@ -70,22 +70,22 @@
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "원문 사차함수는 최고차항 계수가 음수이고 직선 x=3에 대칭이며 x=1에서 극댓값 4를 갖는다. 해설은 x=5에서 같은 극댓값, x=3에서 극솟값 −2를 유도한다.",
+      "condition": "그림의 사차함수는 f(x)=-3/8(x-3)^4+3(x-3)^2-2이다. 최고차항 계수는 음수이고 대칭축은 x=3이다.",
       "mappedTo": [
-        "graphPlan.coefficients",
-        "graphPlan.requiredPoints",
-        "PRESERVED_ARCHIVE_BANK"
+        "graphPlan.pieces[0].coefficients"
       ]
     },
     {
       "id": "c2",
-      "condition": "전개한 다항식은 −3/8 x^4+9/2 x^3−69/4 x^2+45/2 x−43/8이다.",
+      "condition": "전개한 계수는 상수항부터 -43/8,45/2,-69/4,9/2,-3/8이다. f′=-3/2(x-1)(x-3)(x-5)이므로 극대점은 (1,4),(5,4), 극소점은 (3,-2)이며 극값의 높이 차는 6이다.",
       "mappedTo": [
-        "graphPlan.coefficients"
+        "graphPlan.pieces[0].coefficients",
+        "graphPlan.requiredPoints"
       ]
     }
   ],
   "newVisualInformation": [
     "두 대칭 극댓값 A(1,4), C(5,4)와 중앙 극솟값 B(3,−2)를 한 그래프에서 비교한다."
-  ]
+  ],
+  "sourceQuote": "최고차항의 계수가 음수인 사차함수 $f(x)$"
 }

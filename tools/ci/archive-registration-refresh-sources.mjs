@@ -4,8 +4,9 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
+import { refreshScopedQuestionIndex } from '../../archive/tools/scoped-question-index.mjs';
 import { verifyScopedSourceOutputs } from './archive-registration-verify-sources.mjs';
-import { readLeafIndex, readPreparedLeaf } from '../../archive/tools/archive2-registration-source-leaves.mjs';
+import { readLeafIndex, readPreparedLeaf, validLeafSource } from '../../archive/tools/archive2-registration-source-leaves.mjs';
 import { hasMetaV2PayloadForSources } from '../../archive/tools/meta-foundation/materialize-meta-v2-payloads.mjs';
 
 const root = process.cwd();
@@ -28,7 +29,7 @@ const run = (program, ...args) => measure(path.basename(args[0]), () => {
 const sourceInputs = [];
 let byteDelta = 0;
 for (const [index, source] of scope.sources.entries()) {
-  if (!/^original\/.+\.js$/.test(source.sourceFile) || source.sourceFile.split('/').includes('..')
+  if (!validLeafSource(source.sourceFile)
       || !/^[a-f0-9]{40}$/.test(source.beforeBlob) || typeof source.indexInputsUnchanged !== 'boolean'
       || source.identityInputsUnchanged !== true)
     throw new Error('REGISTRATION_SOURCE_SCOPE_INPUT_INVALID');
@@ -56,24 +57,16 @@ if (prepareLeaves) {
   await run('node', 'archive/tools/meta-foundation/materialize-meta-v2-payloads.mjs', '--check');
 }
 
-// The legacy index reads an explicit set of fields. The planner proved those
-// fields identical in every question. Its source-byte total still moves.
-if (scope.sources.some(source => !source.indexInputsUnchanged)) {
+const fullIndex = scope.sources.some(source => !source.indexInputsUnchanged && !source.visualIndexChanges?.length);
+if (fullIndex) {
+  if (prepareLeaves) throw new Error('SCOPED_LEAF_INDEX_INPUTS_CHANGED');
   await run('node', 'archive/tools/build-question-index.mjs');
-} else if (byteDelta) {
-  const indexReport = path.join(root, 'archive/question-index-report.md');
-  const reportText = fs.readFileSync(indexReport, 'utf8');
-  const sizeLine = /^(- 시험지 JS 총 크기: )(\d+)( bytes)$/gm;
-  const matches = [...reportText.matchAll(sizeLine)];
-  if (matches.length !== 1) throw new Error('REGISTRATION_QUESTION_INDEX_TOTAL_INVALID');
-  const total = Number(matches[0][2]) + byteDelta;
-  if (!Number.isSafeInteger(total) || total < 0) throw new Error('REGISTRATION_QUESTION_INDEX_TOTAL_OVERFLOW');
-  fs.writeFileSync(indexReport, reportText.replace(sizeLine, (_, label, digits, unit) => label + total + unit));
+} else if (byteDelta || scope.sources.some(source => source.visualIndexChanges?.length)) {
+  refreshScopedQuestionIndex(path.join(root, 'archive'), scope.sources, byteDelta);
 }
 
 let checked;
 if (prepareLeaves) {
-  if (scope.sources.some(source => !source.indexInputsUnchanged)) throw new Error('SCOPED_LEAF_INDEX_INPUTS_CHANGED');
   await run('node', 'archive/tools/build-archive2-catalog.mjs', '--prepare-source-leaves');
   checked = await measure('verify-emitted-source-leaves', () => {
     const index = readLeafIndex(root);

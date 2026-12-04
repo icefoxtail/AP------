@@ -895,7 +895,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-005",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_강남여고_2학기_중간_고2_수학II_유사/q20-solution.svg",
+    "solutionImageAlt": "대표 t=2에서 A(−2,0), P(2,12), Q(0,38/3)이다. P에서 AP와 PQ가 직교하고, AP와 AQ의 길이 비교 구조를 보인다. 극한은 일반 t의 계산으로 결정한다.",
+    "solutionImageCaption": "대표 t=2에서 A(−2,0), P(2,12), Q(0,38/3)이다. P에서 AP와 PQ가 직교하고, AP와 AQ의 길이 비교 구조를 보인다. 극한은 일반 t의 계산으로 결정한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -939,7 +943,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-017",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_강남여고_2학기_중간_고2_수학II_유사/q21-solution.svg",
+    "solutionImageAlt": "k=5일 때 h(x)=|f(x)|는 −5와 9에서 뾰족한 영점, x=2에서 매끄러운 극대점을 갖는다. 좌우미분계수의 곱이 0 이하인 점은 세 점뿐이다.",
+    "solutionImageCaption": "k=5일 때 h(x)=|f(x)|는 −5와 9에서 뾰족한 영점, x=2에서 매끄러운 극대점을 갖는다. 좌우미분계수의 곱이 0 이하인 점은 세 점뿐이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

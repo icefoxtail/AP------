@@ -1,0 +1,181 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "rotation",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 430
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dAD",
+        "from": "A",
+        "to": "D",
+        "label": "3",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "7",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "h",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ]
+  },
+  "caption": "두 밑변과 수직인 옆변을 회전축으로 한 직각사다리꼴",
+  "accessibilityDescription": "두 밑변과 수직인 옆변을 회전축으로 한 직각사다리꼴이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "직각사다리꼴을 두 평행한 변에 수직인 옆변을 회전축으로 하여 한 바퀴 회전시켰다. 두 평행한 변의 길이는 각각 $3\\,\\mathrm{cm}$, $7\\,\\mathrm{cm}$이다. 만들어진 회전체를 회전축을 포함하는 평면으로 자른 단면의 넓이가 $100\\,\\mathrm{cm}^2$일 때, 회전축으로 삼은 옆변의 길이는? (4점)",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "직각사다리꼴을 두 평행한 변에 수직인 옆변을 회전축으로 하여 한 "
+    }
+  ],
+  "newVisualInformation": [
+    "회전축이 두 밑변에 수직임과 반지름이 될 두 변을 구별한다."
+  ],
+  "sourceQuote": "직각사다리꼴을 두 평행한 변에 수직인 옆변을 회전축으로 하여 한 "
+}

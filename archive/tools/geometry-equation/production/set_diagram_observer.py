@@ -10,6 +10,7 @@ import math
 import re
 import xml.etree.ElementTree as ET
 from accessible_name_observer import audit_accessible_name
+from mathjax_digit_observer import verify_digit
 
 NS = '{http://www.w3.org/2000/svg}'
 TOL = 0.75
@@ -723,7 +724,7 @@ def mapping_shown(text):
         fail('SD_ELEMENT_TEXT_PLAN')
     if len(text) <= 4 and (re.search('[\uac00-\ud7a3]', text) or re.fullmatch('[A-Za-z0-9]+', text)):
         return text
-    if not MAPPING_NUMBER.fullmatch(text):
+    if not MAPPING_NUMBER.fullmatch(text) and not re.fullmatch('[-\u2212]i', text):
         fail('SD_ELEMENT_TEXT_PLAN')
     return re.sub('\u221a([0-9]+)', r'\\sqrt{\1}', text.replace('\u2212', '-'))
 
@@ -1052,7 +1053,7 @@ def audit_table(plan, doc):
     return {'sets': len(sets), 'elements': len(elements), 'marks': len(marks)}
 
 
-def audit(diagram, svg, accessibility_description=None):
+def audit(diagram, svg, accessibility_description=None, audit_digit_outlines=False):
     kind = diagram.get('kind') if isinstance(diagram, dict) else None
     if kind not in ('VENN', 'MAPPING', 'MEMBERSHIP_TABLE'):
         fail('SET_KIND_UNSUPPORTED')
@@ -1063,6 +1064,18 @@ def audit(diagram, svg, accessibility_description=None):
         observed = audit_mapping(diagram, doc)
     else:
         observed = audit_table(diagram, doc)
+    if audit_digit_outlines:
+        if kind != 'MAPPING' or any(not isinstance(t,str) or re.fullmatch('[0-9]',t) is None for col in diagram['columns'] for t in col['elements']):
+            fail('DIGIT_AUDIT_UNSUPPORTED')
+        labels=doc.label_role('element')
+        expected={(str(c),str(e)):t for c,col in enumerate(diagram['columns']) for e,t in enumerate(col['elements'])}
+        keys=[(l.get('data-column'),l.get('data-element')) for l in labels]
+        if len(keys)!=len(expected) or len(set(keys))!=len(keys) or set(keys)!=set(expected): doc.err('SD_DIGIT_LABEL_INVENTORY')
+        for label in labels:
+            key=(label.get('data-column'),label.get('data-element'))
+            if key not in expected: continue
+            failure=verify_digit(doc.root,label,expected[key])
+            if failure: doc.err('SD_DIGIT_OUTLINE:%s:%s' % key)
     # label boxes may never overlap one another
     boxes = [doc.label_box(label) for label in doc.labels]
     for i in range(len(boxes)):

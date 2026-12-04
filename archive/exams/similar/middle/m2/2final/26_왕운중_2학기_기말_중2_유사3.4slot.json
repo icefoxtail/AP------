@@ -1,0 +1,2515 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m2/2final/26_왕운중_2학기_기말_중2_유사3.js",
+  "sourceGitBlobSha": "1efaa492040b0ebec8820934222965eed34125eb",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "judgedBy": {
+    "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+    "at": "2026-12-03T14:32:06.835Z"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "note": "Final item stems, each choice and solutions were read before semantic annotation. The serializer restores exact quotes and checks the current dictionary/registry. Self-check is not independent metadata or 4-slot approval.",
+    "termExistence": "PASS",
+    "quoteContainment": "PASS",
+    "goalAndMethodNonempty": "PASS",
+    "independentReview": "R1_TEXT_SEMANTIC_REVIEW_RECORDED_SEPARATELY; FORMAL_APPROVAL_NOT_RUN",
+    "validator": {
+      "command": "node tools/4slot/validate-4slot.cjs archive/exams/similar/middle/m2/2final/26_왕운중_2학기_기말_중2_유사3.4slot.json",
+      "failures": 0,
+      "warnings": 2
+    }
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "questionUid": "qid_v1_518a0309bc68428ee898a155dc1aaa864719ec83bcdd9ca19e9e9bc42473c2c5",
+      "format": "빈칸 채우기",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "다음 표의 각 행에서 두 삼각형이 $\\triangle ABC\\sim\\triangle DEF$가 되도록 하려고 한다. $x$, $y$, $z$의 값을 차례로 바르게 나타낸 것은? (길이의 단위는 $\\mathrm{cm}$이다.)",
+            "termId": 158
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "다음 표의 각 행에서 두 삼각형이 $\\triangle ABC\\sim\\triangle DEF$가 되도록 하려고 한다. $x$, $y$, $z$의 값을 차례로 바르게 나타낸 것은? (길이의 단위는 $\\mathrm{cm}$이다.)",
+            "termId": 215
+          },
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "| (나) | $AB=10,\\ AC=14,\\ \\angle A=55^\\circ$ | $DE=15,\\ DF=21,\\ \\angle D=y^\\circ$ |",
+            "termId": 174
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "다음 표의 각 행에서 두 삼각형이 $\\triangle ABC\\sim\\triangle DEF$가 되도록 하려고 한다. $x$, $y$, $z$의 값을 차례로 바르게 나타낸 것은? (길이의 단위는 $\\mathrm{cm}$이다.)",
+            "termId": 215
+          },
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "다음 표의 각 행에서 두 삼각형이 $\\triangle ABC\\sim\\triangle DEF$가 되도록 하려고 한다. $x$, $y$, $z$의 값을 차례로 바르게 나타낸 것은? (길이의 단위는 $\\mathrm{cm}$이다.)",
+            "termId": 174
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음조건",
+            "src": "solution",
+            "quote": "세 쌍의 대응변의 비가 같아야 하므로 $CA:FD=10:x=2:3$이다.",
+            "termId": 439,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "끼인각",
+            "src": "solution",
+            "quote": "두 변 사이의 각이 같아야 하므로 $\\angle D=\\angle A=55^\\circ$이다.",
+            "termId": 609,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "내각",
+            "src": "solution",
+            "quote": "(다) $\\angle C=180^\\circ-35^\\circ-75^\\circ=70^\\circ$이다.",
+            "termId": 714,
+            "evidenceType": "IMPLIED",
+            "justification": "삼각형의 내각합으로 C각을 구하여 대응 F각에 옮긴다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "대응각",
+            "src": "stem",
+            "quote": "다음 표의 각 행에서 두 삼각형이 $\\triangle ABC\\sim\\triangle DEF$가 되도록 하려고 한다. $x$, $y$, $z$의 값을 차례로 바르게 나타낸 것은? (길이의 단위는 $\\mathrm{cm}$이다.)",
+            "termId": 611
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "SSS의 남은 변비, SAS의 같은 끼인각, AA의 남은 대응각에 필요한 세 빈칸15,55,70을 직접 채운다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c8a6ce8f7ca6681cc1be6fa20fd0099afba4dbf3f3a29faf416f1e642cac044f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c8f9b16e86e9e661dd9443ee8354e4841d8b5eb03d2468cdc123e6cf652b6ab0"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 2,
+      "questionUid": "qid_v1_a6bfc71bfdd5b98648615d491919325520ac8b8270ce777e5c2e5cf533d2f498",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "세 삼각형의 변의 길이가 다음과 같다. $\\triangle ABC$와 닮음인 삼각형을 대응 순서에 맞게 쓰고, $\\triangle ABC$와 그 삼각형의 넓이의 비를 바르게 나타낸 것은?",
+            "termId": 158
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "세 삼각형의 변의 길이가 다음과 같다. $\\triangle ABC$와 닮음인 삼각형을 대응 순서에 맞게 쓰고, $\\triangle ABC$와 그 삼각형의 넓이의 비를 바르게 나타낸 것은?",
+            "termId": 215
+          }
+        ],
+        "goal": [
+          {
+            "term": "닮음",
+            "src": "stem",
+            "quote": "세 삼각형의 변의 길이가 다음과 같다. $\\triangle ABC$와 닮음인 삼각형을 대응 순서에 맞게 쓰고, $\\triangle ABC$와 그 삼각형의 넓이의 비를 바르게 나타낸 것은?",
+            "termId": 192
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "세 삼각형의 변의 길이가 다음과 같다. $\\triangle ABC$와 닮음인 삼각형을 대응 순서에 맞게 쓰고, $\\triangle ABC$와 그 삼각형의 넓이의 비를 바르게 나타낸 것은?",
+            "termId": 213
+          },
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "세 삼각형의 변의 길이가 다음과 같다. $\\triangle ABC$와 닮음인 삼각형을 대응 순서에 맞게 쓰고, $\\triangle ABC$와 그 삼각형의 넓이의 비를 바르게 나타낸 것은?",
+            "termId": 289
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음조건",
+            "src": "solution",
+            "quote": "세 쌍의 대응변의 비가 같으므로 $\\triangle ABC\\sim\\triangle RPQ$이다.",
+            "termId": 439,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대응각",
+            "src": "solution",
+            "quote": "대응 꼭짓점은 $A\\leftrightarrow R$, $B\\leftrightarrow P$, $C\\leftrightarrow Q$이다.",
+            "termId": 611,
+            "evidenceType": "IMPLIED",
+            "justification": "길이 대응을 따라 A↔R,B↔P,C↔Q의 꼭짓점 순서를 정한다."
+          },
+          {
+            "term": "닮음비",
+            "src": "solution",
+            "quote": "닮음비가 $2:3$이므로 넓이의 비는 $2^2:3^2=4:9$이다.",
+            "termId": 721,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "닮음비가 $2:3$이므로 넓이의 비는 $2^2:3^2=4:9$이다.",
+            "termId": 213,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "세 삼각형의 변의 길이가 다음과 같다. $\\triangle ABC$와 닮음인 삼각형을 대응 순서에 맞게 쓰고, $\\triangle ABC$와 그 삼각형의 넓이의 비를 바르게 나타낸 것은?",
+            "termId": 29
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "세 변의 같은비2:3으로 ABC와RPQ의 대응을 확인하고 세 번째 비가 다른XYZ를 제외한 뒤 넓이비4:9를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e19bb66742e0b30dbb85a9d47049cce660117c83f6aea41a99e7c20dc12465ae"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e1cf37c6e9f60fa042fd966dfd82cb5d6a265cba874e0fb69419a0fc2d2aabda"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 3,
+      "questionUid": "qid_v1_d242daf0963b8bb7cc7d20ba1f6ecde4e9134fad032bb04d7a660316e39c75a6",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "삼각형 $ABC$의 두 변 $AB$, $BC$ 위에 각각 점 $D$, $E$가 있고 $\\angle BAC=\\angle BED$이다. $AB=15\\mathrm{cm}$, $BD=6\\mathrm{cm}$, $BE=9\\mathrm{cm}$일 때, 비 $AD:CE$의 값은? [3점]",
+            "termId": 158
+          },
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "삼각형 $ABC$의 두 변 $AB$, $BC$ 위에 각각 점 $D$, $E$가 있고 $\\angle BAC=\\angle BED$이다. $AB=15\\mathrm{cm}$, $BD=6\\mathrm{cm}$, $BE=9\\mathrm{cm}$일 때, 비 $AD:CE$의 값은? [3점]",
+            "termId": 144
+          }
+        ],
+        "goal": [
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "삼각형 $ABC$의 두 변 $AB$, $BC$ 위에 각각 점 $D$, $E$가 있고 $\\angle BAC=\\angle BED$이다. $AB=15\\mathrm{cm}$, $BD=6\\mathrm{cm}$, $BE=9\\mathrm{cm}$일 때, 비 $AD:CE$의 값은? [3점]",
+            "termId": 289
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음조건",
+            "src": "solution",
+            "quote": "$\\angle ABC=\\angle EBD$이고 $\\angle BAC=\\angle BED$이다.",
+            "termId": 439,
+            "evidenceType": "IMPLIED",
+            "justification": "공통각과 주어진 각으로 두 대응각이 같음을 확인한다."
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "$15:9=BC:6$에서 $9BC=90$이다.",
+            "termId": 578,
+            "evidenceType": "IMPLIED",
+            "justification": "ABC↔EBD의 대응비로 전체BC를 구한다."
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "$CE=BC-BE=10-9=1\\mathrm{cm}$이다.",
+            "termId": 288,
+            "evidenceType": "IMPLIED",
+            "justification": "두 변에서 각각 알려진 부분을 빼AD와CE를 만든다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "삼각형 $ABC$의 두 변 $AB$, $BC$ 위에 각각 점 $D$, $E$가 있고 $\\angle BAC=\\angle BED$이다. $AB=15\\mathrm{cm}$, $BD=6\\mathrm{cm}$, $BE=9\\mathrm{cm}$일 때, 비 $AD:CE$의 값은? [3점]",
+            "termId": 144
+          },
+          {
+            "term": "대응각",
+            "src": "stem",
+            "quote": "삼각형 $ABC$의 두 변 $AB$, $BC$ 위에 각각 점 $D$, $E$가 있고 $\\angle BAC=\\angle BED$이다. $AB=15\\mathrm{cm}$, $BD=6\\mathrm{cm}$, $BE=9\\mathrm{cm}$일 때, 비 $AD:CE$의 값은? [3점]",
+            "termId": 611
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "AA 닮음비15:9로 BC=10을 구하고 CE=1,AD=9의 두 남은 부분을 비교한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "eb23af58ba8d1358768358c2d9d194a92dfce61fbb4057d9fabe808803848984"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d3746a7c03cd5852507c9234324a73baa8bb4317ee24f096d86628111238cbe0"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 4,
+      "questionUid": "qid_v1_e12d169eaad981c756bf00442903e08ee7c462bf1b07117758d88639dc1f2c66",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "두 삼각형 $ABC$, $DEF$에서 $\\angle A=\\angle D$, $AB=10\\mathrm{cm}$, $AC=14\\mathrm{cm}$, $DE=15\\mathrm{cm}$, $DF=21\\mathrm{cm}$이다. $\\triangle ABC$의 둘레가 $40\\mathrm{cm}$일 때, $BC+EF$의 값은? [4점]",
+            "termId": 158
+          },
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "두 삼각형 $ABC$, $DEF$에서 $\\angle A=\\angle D$, $AB=10\\mathrm{cm}$, $AC=14\\mathrm{cm}$, $DE=15\\mathrm{cm}$, $DF=21\\mathrm{cm}$이다. $\\triangle ABC$의 둘레가 $40\\mathrm{cm}$일 때, $BC+EF$의 값은? [4점]",
+            "termId": 214
+          },
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "두 삼각형 $ABC$, $DEF$에서 $\\angle A=\\angle D$, $AB=10\\mathrm{cm}$, $AC=14\\mathrm{cm}$, $DE=15\\mathrm{cm}$, $DF=21\\mathrm{cm}$이다. $\\triangle ABC$의 둘레가 $40\\mathrm{cm}$일 때, $BC+EF$의 값은? [4점]",
+            "termId": 174
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "두 삼각형 $ABC$, $DEF$에서 $\\angle A=\\angle D$, $AB=10\\mathrm{cm}$, $AC=14\\mathrm{cm}$, $DE=15\\mathrm{cm}$, $DF=21\\mathrm{cm}$이다. $\\triangle ABC$의 둘레가 $40\\mathrm{cm}$일 때, $BC+EF$의 값은? [4점]",
+            "termId": 215
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "두 삼각형 $ABC$, $DEF$에서 $\\angle A=\\angle D$, $AB=10\\mathrm{cm}$, $AC=14\\mathrm{cm}$, $DE=15\\mathrm{cm}$, $DF=21\\mathrm{cm}$이다. $\\triangle ABC$의 둘레가 $40\\mathrm{cm}$일 때, $BC+EF$의 값은? [4점]",
+            "termId": 286
+          }
+        ],
+        "method": [
+          {
+            "term": "둘레",
+            "src": "solution",
+            "quote": "$\\triangle ABC$의 둘레가 $40\\mathrm{cm}$이므로 $BC=40-10-14=16\\mathrm{cm}$이다.",
+            "termId": 214,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음조건",
+            "src": "solution",
+            "quote": "그 끼인각 $\\angle A$와 $\\angle D$도 같으므로 $\\triangle ABC\\sim\\triangle DEF$이다.",
+            "termId": 439,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음비",
+            "src": "solution",
+            "quote": "따라서 $BC:EF=2:3$이다.",
+            "termId": 721,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "대응각",
+            "src": "stem",
+            "quote": "두 삼각형 $ABC$, $DEF$에서 $\\angle A=\\angle D$, $AB=10\\mathrm{cm}$, $AC=14\\mathrm{cm}$, $DE=15\\mathrm{cm}$, $DF=21\\mathrm{cm}$이다. $\\triangle ABC$의 둘레가 $40\\mathrm{cm}$일 때, $BC+EF$의 값은? [4점]",
+            "termId": 611
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "둘레40에서 BC=16을 복원하고 주어진 두 변비2:3과 끼인각으로 SAS 닮음을 확인해 EF=24를 얻는다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:37:57.419Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4d32621a0535e41d1e5252bedb52e8c3aeac10a10044e42ce58e9f33a9196090"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b842112f2116a0ad982df7d6ba28c8ee5bbb008c19d531a4c82a59960071dfbe"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 5,
+      "questionUid": "qid_v1_92186e18365e9d1eb3665c4748bae605d18b44feaf008ce017b9ec7fdf4a2446",
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "$\\angle ABC=90^\\circ$인 삼각형 $ABC$에서 $AB=15$, $AC=25$이다. $B$에서 $AC$에 내린 수선의 발을 $D$라 하고 $AD=x$, $DC=y$, $BD=h$라 할 때, 다음 중 옳은 것은? [4점]",
+            "termId": 161
+          },
+          {
+            "term": "수선의발",
+            "src": "stem",
+            "quote": "$\\angle ABC=90^\\circ$인 삼각형 $ABC$에서 $AB=15$, $AC=25$이다. $B$에서 $AC$에 내린 수선의 발을 $D$라 하고 $AD=x$, $DC=y$, $BD=h$라 할 때, 다음 중 옳은 것은? [4점]",
+            "termId": 718
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "$\\angle ABC=90^\\circ$인 삼각형 $ABC$에서 $AB=15$, $AC=25$이다. $B$에서 $AC$에 내린 수선의 발을 $D$라 하고 $AD=x$, $DC=y$, $BD=h$라 할 때, 다음 중 옳은 것은? [4점]",
+            "termId": 215
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "$\\angle ABC=90^\\circ$인 삼각형 $ABC$에서 $AB=15$, $AC=25$이다. $B$에서 $AC$에 내린 수선의 발을 $D$라 하고 $AD=x$, $DC=y$, $BD=h$라 할 때, 다음 중 옳은 것은? [4점]",
+            "termId": 132
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "피타고라스 정리에 의해 $BC^2=25^2-15^2=625-225=400$이다.",
+            "termId": 195,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "$\\triangle ADB\\sim\\triangle ABC$이므로 $AD:AB=AB:AC$이다.",
+            "termId": 192,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "$y=AC-AD=25-9=16$이므로 ③은 옳지 않다.",
+            "termId": 288,
+            "evidenceType": "IMPLIED",
+            "justification": "전체 빗변에서 AD를 빼 DC를 구한다."
+          },
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "같은 삼각형의 넓이를 두 방식으로 쓰면 $\\dfrac12\\times15\\times20=\\dfrac12\\times25\\times h$이다.",
+            "termId": 752,
+            "evidenceType": "IMPLIED",
+            "justification": "두 직각변으로 쓴 넓이와 빗변·높이로 쓴 넓이를 같게 놓는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "$\\angle ABC=90^\\circ$인 삼각형 $ABC$에서 $AB=15$, $AC=25$이다. $B$에서 $AC$에 내린 수선의 발을 $D$라 하고 $AD=x$, $DC=y$, $BD=h$라 할 때, 다음 중 옳은 것은? [4점]",
+            "termId": 344
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "피타고라스로 BC=20을 구하고 닮음으로 AD=9, 차로 DC=16을 얻은 뒤 같은넓이의 두 식으로 높이12를 확인한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f62f5f601af52ac734079e148a8f98448745bb9b2c3b2e2f114dba9332bf2559"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ef00b80712a75ac45dd7fdce6f4cb7978b916ce75fb3a5f97049659850392118"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 6,
+      "questionUid": "qid_v1_59d4644a61d220ee546303cad879a101cc19e0f9424d43cfcf737ecad7643b66",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "삼각형 $ABC$의 두 변 $AB$, $AC$ 위에 점 $D$, $E$가 있고 $DE\\parallel BC$이다. $AB=15\\mathrm{cm}$, $DB=9\\mathrm{cm}$, $EC=12\\mathrm{cm}$, $BC=25\\mathrm{cm}$일 때, $\\triangle ADE$의 둘레는? [4점]",
+            "termId": 158
+          },
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "삼각형 $ABC$의 두 변 $AB$, $AC$ 위에 점 $D$, $E$가 있고 $DE\\parallel BC$이다. $AB=15\\mathrm{cm}$, $DB=9\\mathrm{cm}$, $EC=12\\mathrm{cm}$, $BC=25\\mathrm{cm}$일 때, $\\triangle ADE$의 둘레는? [4점]",
+            "termId": 144
+          }
+        ],
+        "goal": [
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "삼각형 $ABC$의 두 변 $AB$, $AC$ 위에 점 $D$, $E$가 있고 $DE\\parallel BC$이다. $AB=15\\mathrm{cm}$, $DB=9\\mathrm{cm}$, $EC=12\\mathrm{cm}$, $BC=25\\mathrm{cm}$일 때, $\\triangle ADE$의 둘레는? [4점]",
+            "termId": 214
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "$AD=AB-DB=15-9=6\\mathrm{cm}$이다.",
+            "termId": 288,
+            "evidenceType": "IMPLIED",
+            "justification": "전체AB에서DB를 빼 작은변AD를 구한다."
+          },
+          {
+            "term": "닮음비",
+            "src": "solution",
+            "quote": "닮음비는 $AD:AB=6:15=2:5$이다.",
+            "termId": 721,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "$AE:12=2:3$에서 $3AE=24$이다.",
+            "termId": 578,
+            "evidenceType": "IMPLIED",
+            "justification": "전체비2:5를 부분비2:3으로 바꾸어AE를 구한다."
+          },
+          {
+            "term": "둘레",
+            "src": "solution",
+            "quote": "따라서 $\\triangle ADE$의 둘레는 $6+8+10=24\\mathrm{cm}$이므로 정답은 ②이다.",
+            "termId": 214,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "삼각형 $ABC$의 두 변 $AB$, $AC$ 위에 점 $D$, $E$가 있고 $DE\\parallel BC$이다. $AB=15\\mathrm{cm}$, $DB=9\\mathrm{cm}$, $EC=12\\mathrm{cm}$, $BC=25\\mathrm{cm}$일 때, $\\triangle ADE$의 둘레는? [4점]",
+            "termId": 180
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "AD=6에서 닮음비2:5를 정하고 남은부분 EC=12와2:3비로 AE=8, 대응비로 DE=10을 얻어 둘레24를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6fb929970fdaebb1f829c674ebab07c36c886b9e6a41b07fbb39270968bc9319"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3f3ff945b7ab6cdb86c4447eb13bb39be7a19e22271f8e9ee76a8f48f63c0d64"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 7,
+      "questionUid": "qid_v1_dc0e761c9da197c403873c31106b56afea986e9664d38032e6ebac3efda0e221",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "$AD\\parallel BC$인 사다리꼴 $ABCD$에서 $E$, $G$는 변 $AB$ 위에 이 순서로 있고, $F$, $H$는 변 $DC$ 위에 있다. $EF\\parallel GH\\parallel BC$이며 $AD=12\\mathrm{cm}$, $BC=30\\mathrm{cm}$, $AE=2\\mathrm{cm}$, $EG=3\\mathrm{cm}$, $GB=4\\mathrm{cm}$일 때, $2EF-GH$의 값은? [4점]",
+            "termId": 167
+          },
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "$AD\\parallel BC$인 사다리꼴 $ABCD$에서 $E$, $G$는 변 $AB$ 위에 이 순서로 있고, $F$, $H$는 변 $DC$ 위에 있다. $EF\\parallel GH\\parallel BC$이며 $AD=12\\mathrm{cm}$, $BC=30\\mathrm{cm}$, $AE=2\\mathrm{cm}$, $EG=3\\mathrm{cm}$, $GB=4\\mathrm{cm}$일 때, $2EF-GH$의 값은? [4점]",
+            "termId": 144
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "$AD\\parallel BC$인 사다리꼴 $ABCD$에서 $E$, $G$는 변 $AB$ 위에 이 순서로 있고, $F$, $H$는 변 $DC$ 위에 있다. $EF\\parallel GH\\parallel BC$이며 $AD=12\\mathrm{cm}$, $BC=30\\mathrm{cm}$, $AE=2\\mathrm{cm}$, $EG=3\\mathrm{cm}$, $GB=4\\mathrm{cm}$일 때, $2EF-GH$의 값은? [4점]",
+            "termId": 215
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "$AD\\parallel BC$인 사다리꼴 $ABCD$에서 $E$, $G$는 변 $AB$ 위에 이 순서로 있고, $F$, $H$는 변 $DC$ 위에 있다. $EF\\parallel GH\\parallel BC$이며 $AD=12\\mathrm{cm}$, $BC=30\\mathrm{cm}$, $AE=2\\mathrm{cm}$, $EG=3\\mathrm{cm}$, $GB=4\\mathrm{cm}$일 때, $2EF-GH$의 값은? [4점]",
+            "termId": 288
+          }
+        ],
+        "method": [
+          {
+            "term": "보조선",
+            "src": "solution",
+            "quote": "$D$를 지나 $AB$에 평행한 직선이 $BC$, $EF$, $GH$와 만나는 점을 각각 $T$, $U$, $V$라 하자.",
+            "termId": 631,
+            "evidenceType": "IMPLIED",
+            "justification": "사다리꼴에서 공통길이를 떼기 위한 옆변 평행 보조선을 긋는다."
+          },
+          {
+            "term": "평행사변형",
+            "src": "solution",
+            "quote": "평행사변형의 성질에 의해 $BT=EU=GV=AD=12\\mathrm{cm}$이다.",
+            "termId": 163,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "$\\triangle DUF\\sim\\triangle DTC$이므로 $UF:TC=DU:DT=2:9$이다.",
+            "termId": 192,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "$\\triangle DVH\\sim\\triangle DTC$이므로 $VH:TC=DV:DT=5:9$이다.",
+            "termId": 578,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "$AD\\parallel BC$인 사다리꼴 $ABCD$에서 $E$, $G$는 변 $AB$ 위에 이 순서로 있고, $F$, $H$는 변 $DC$ 위에 있다. $EF\\parallel GH\\parallel BC$이며 $AD=12\\mathrm{cm}$, $BC=30\\mathrm{cm}$, $AE=2\\mathrm{cm}$, $EG=3\\mathrm{cm}$, $GB=4\\mathrm{cm}$일 때, $2EF-GH$의 값은? [4점]",
+            "termId": 180
+          },
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "$AD\\parallel BC$인 사다리꼴 $ABCD$에서 $E$, $G$는 변 $AB$ 위에 이 순서로 있고, $F$, $H$는 변 $DC$ 위에 있다. $EF\\parallel GH\\parallel BC$이며 $AD=12\\mathrm{cm}$, $BC=30\\mathrm{cm}$, $AE=2\\mathrm{cm}$, $EG=3\\mathrm{cm}$, $GB=4\\mathrm{cm}$일 때, $2EF-GH$의 값은? [4점]",
+            "termId": 29
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "옆변 평행 보조선으로 공통12를 분리하고 위치비2:9,5:9에 따라 늘어난부분4,10을 얻어2EF−GH=10을 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c95fcb8b1094c59f70e31c07d8cf320d70530f96a87e9cf2722716fc8230223c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4488afecaab20d27954a520b8503aeb839020ee48b2240be2b1a7df71907b579"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 8,
+      "questionUid": "qid_v1_d85b41a56216586c4cf49c25d4c180b02aae722a4e4a43f71ba7874613767edf",
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "삼각형 $ABC$에서 $D$는 $BC$의 중점이고, $E$, $M$, $N$은 각각 $AD$, $AB$, $AC$의 중점이다. $BE$와 $DM$의 교점을 $G$, $CE$와 $DN$의 교점을 $H$라 할 때, 다음 중 옳은 것을 모두 고르시오. (정답 2개) [4점]",
+            "termId": 158
+          },
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "삼각형 $ABC$에서 $D$는 $BC$의 중점이고, $E$, $M$, $N$은 각각 $AD$, $AB$, $AC$의 중점이다. $BE$와 $DM$의 교점을 $G$, $CE$와 $DN$의 교점을 $H$라 할 때, 다음 중 옳은 것을 모두 고르시오. (정답 2개) [4점]",
+            "termId": 188
+          },
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "삼각형 $ABC$에서 $D$는 $BC$의 중점이고, $E$, $M$, $N$은 각각 $AD$, $AB$, $AC$의 중점이다. $BE$와 $DM$의 교점을 $G$, $CE$와 $DN$의 교점을 $H$라 할 때, 다음 중 옳은 것을 모두 고르시오. (정답 2개) [4점]",
+            "termId": 181
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "삼각형 $ABC$에서 $D$는 $BC$의 중점이고, $E$, $M$, $N$은 각각 $AD$, $AB$, $AC$의 중점이다. $BE$와 $DM$의 교점을 $G$, $CE$와 $DN$의 교점을 $H$라 할 때, 다음 중 옳은 것을 모두 고르시오. (정답 2개) [4점]",
+            "termId": 132
+          },
+          {
+            "term": "평행",
+            "src": "choices",
+            "quote": "$GH\\parallel BC$",
+            "termId": 180
+          },
+          {
+            "term": "넓이",
+            "src": "choices",
+            "quote": "$\\triangle EGH$와 $\\triangle EBC$의 넓이의 비는 $1:9$이다.",
+            "termId": 213
+          }
+        ],
+        "method": [
+          {
+            "term": "무게중심",
+            "src": "solution",
+            "quote": "따라서 $BE$, $DM$은 $\\triangle ABD$의 중선이므로 $G$는 이 삼각형의 무게중심이다.",
+            "termId": 186,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음조건",
+            "src": "solution",
+            "quote": "$\\angle GEH=\\angle BEC$는 공통이고 그 양쪽 변의 비가 같으므로 $\\triangle EGH\\sim\\triangle EBC$이다.",
+            "termId": 439,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "평행",
+            "src": "solution",
+            "quote": "대응각이 같으므로 $GH\\parallel BC$이다.",
+            "termId": 180,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "넓이의 비는 닮음비의 제곱이므로 $[EGH]:[EBC]=1^2:3^2=1:9$이다.",
+            "termId": 213,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "삼각형 $ABC$에서 $D$는 $BC$의 중점이고, $E$, $M$, $N$은 각각 $AD$, $AB$, $AC$의 중점이다. $BE$와 $DM$의 교점을 $G$, $CE$와 $DN$의 교점을 $H$라 할 때, 다음 중 옳은 것을 모두 고르시오. (정답 2개) [4점]",
+            "termId": 188
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "삼각형 $ABC$에서 $D$는 $BC$의 중점이고, $E$, $M$, $N$은 각각 $AD$, $AB$, $AC$의 중점이다. $BE$와 $DM$의 교점을 $G$, $CE$와 $DN$의 교점을 $H$라 할 때, 다음 중 옳은 것을 모두 고르시오. (정답 2개) [4점]",
+            "termId": 129
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "두 부분삼각형의 무게중심G,H를 찾아 EG:EB=EH:EC=1:3을 얻고 SAS 닮음으로 GH평행과 넓이비1:9를 판정한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f5c81c7408918edd7fd8a7107bf59a57720b6a99c3ca49c3d9db1386b94ef9f3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "aea9072d51f89f4f8cc2a32c6396f34883f35bd704e4071b0293494688d056ca"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 9,
+      "questionUid": "qid_v1_a05778c6707ce4e882fc5915c75988a0379b8f66decfb7d8dc794c14763b4596",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $AB=12\\mathrm{cm}$, $AC=16\\mathrm{cm}$이고 $G$는 무게중심이다. 직선 $AG$와 $BC$의 교점을 $E$라 하자. 두 삼각형 $ABE$, $ACE$의 내심을 각각 $I$, $J$라 하고, 직선 $AI$, $AJ$가 $BC$와 만나는 점을 각각 $D$, $F$라 할 때, $\\dfrac{BE}{DE}+\\dfrac{CE}{EF}$의 값은? [5점]",
+            "termId": 161
+          },
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $AB=12\\mathrm{cm}$, $AC=16\\mathrm{cm}$이고 $G$는 무게중심이다. 직선 $AG$와 $BC$의 교점을 $E$라 하자. 두 삼각형 $ABE$, $ACE$의 내심을 각각 $I$, $J$라 하고, 직선 $AI$, $AJ$가 $BC$와 만나는 점을 각각 $D$, $F$라 할 때, $\\dfrac{BE}{DE}+\\dfrac{CE}{EF}$의 값은? [5점]",
+            "termId": 186
+          },
+          {
+            "term": "내심",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $AB=12\\mathrm{cm}$, $AC=16\\mathrm{cm}$이고 $G$는 무게중심이다. 직선 $AG$와 $BC$의 교점을 $E$라 하자. 두 삼각형 $ABE$, $ACE$의 내심을 각각 $I$, $J$라 하고, 직선 $AI$, $AJ$가 $BC$와 만나는 점을 각각 $D$, $F$라 할 때, $\\dfrac{BE}{DE}+\\dfrac{CE}{EF}$의 값은? [5점]",
+            "termId": 185
+          }
+        ],
+        "goal": [
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $AB=12\\mathrm{cm}$, $AC=16\\mathrm{cm}$이고 $G$는 무게중심이다. 직선 $AG$와 $BC$의 교점을 $E$라 하자. 두 삼각형 $ABE$, $ACE$의 내심을 각각 $I$, $J$라 하고, 직선 $AI$, $AJ$가 $BC$와 만나는 점을 각각 $D$, $F$라 할 때, $\\dfrac{BE}{DE}+\\dfrac{CE}{EF}$의 값은? [5점]",
+            "termId": 289
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $AB=12\\mathrm{cm}$, $AC=16\\mathrm{cm}$이고 $G$는 무게중심이다. 직선 $AG$와 $BC$의 교점을 $E$라 하자. 두 삼각형 $ABE$, $ACE$의 내심을 각각 $I$, $J$라 하고, 직선 $AI$, $AJ$가 $BC$와 만나는 점을 각각 $D$, $F$라 할 때, $\\dfrac{BE}{DE}+\\dfrac{CE}{EF}$의 값은? [5점]",
+            "termId": 286
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "피타고라스 정리에 의해 $BC^2=12^2+16^2=144+256=400$이다.",
+            "termId": 195,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중점",
+            "src": "solution",
+            "quote": "직각삼각형의 빗변의 중점은 세 꼭짓점에서 같은 거리에 있으므로 $AE=10\\mathrm{cm}$이다.",
+            "termId": 188,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "무게중심",
+            "src": "solution",
+            "quote": "$G$가 무게중심이므로 $E$는 $BC$의 중점이다.",
+            "termId": 186,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "각의이등분선정리",
+            "src": "solution",
+            "quote": "각의 이등분선 정리에 의해 $BD:DE=AB:AE=12:10=6:5$이다.",
+            "termId": 442,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "$BE=BD+DE$이므로 $BE:DE=(6+5):5=11:5$이다.",
+            "termId": 289,
+            "evidenceType": "IMPLIED",
+            "justification": "부분비6:5와5:8을 전체대부분의 비11:5,13:5로 바꾼다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $AB=12\\mathrm{cm}$, $AC=16\\mathrm{cm}$이고 $G$는 무게중심이다. 직선 $AG$와 $BC$의 교점을 $E$라 하자. 두 삼각형 $ABE$, $ACE$의 내심을 각각 $I$, $J$라 하고, 직선 $AI$, $AJ$가 $BC$와 만나는 점을 각각 $D$, $F$라 할 때, $\\dfrac{BE}{DE}+\\dfrac{CE}{EF}$의 값은? [5점]",
+            "termId": 344
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "빗변20과 중선 AE=10을 복원하고 두 각이등분선의 부분비를 전체BE/DE,CE/EF의 비11/5,13/5로 전환하여 합한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b0152285c54b5efe5428be3b6a92809bd738de8517d067e951432ad3e95a510b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3eaeee4d7d047b8d2f3ac4ce9eab1492149095f1444c38c6d3463630ceb7a4bb"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 10,
+      "questionUid": "qid_v1_397312e66d187b232f867f8dbba843b5ee192b69c6762f92d00d8f28f8c5da48",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "$\\angle C=90^\\circ$인 삼각형 $ABC$에서 $AC=9\\mathrm{cm}$, $BC=16\\mathrm{cm}$이고 $G$는 무게중심이다. $M$, $N$은 각각 선분 $GB$, $GC$의 중점일 때, $\\triangle GMN$의 넓이는? [5점]",
+            "termId": 161
+          },
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "$\\angle C=90^\\circ$인 삼각형 $ABC$에서 $AC=9\\mathrm{cm}$, $BC=16\\mathrm{cm}$이고 $G$는 무게중심이다. $M$, $N$은 각각 선분 $GB$, $GC$의 중점일 때, $\\triangle GMN$의 넓이는? [5점]",
+            "termId": 186
+          },
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "$\\angle C=90^\\circ$인 삼각형 $ABC$에서 $AC=9\\mathrm{cm}$, $BC=16\\mathrm{cm}$이고 $G$는 무게중심이다. $M$, $N$은 각각 선분 $GB$, $GC$의 중점일 때, $\\triangle GMN$의 넓이는? [5점]",
+            "termId": 188
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "$\\angle C=90^\\circ$인 삼각형 $ABC$에서 $AC=9\\mathrm{cm}$, $BC=16\\mathrm{cm}$이고 $G$는 무게중심이다. $M$, $N$은 각각 선분 $GB$, $GC$의 중점일 때, $\\triangle GMN$의 넓이는? [5점]",
+            "termId": 213
+          }
+        ],
+        "method": [
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "$\\triangle ABC$의 넓이는 $\\dfrac12\\times9\\times16=72\\mathrm{cm}^2$이다.",
+            "termId": 752,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "무게중심",
+            "src": "solution",
+            "quote": "무게중심의 성질에서 $AG:GD=2:1$이므로 $GD:AD=1:3$이다.",
+            "termId": 186,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음비",
+            "src": "solution",
+            "quote": "두 삼각형의 닮음비는 $1:2$이다.",
+            "termId": 721,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "넓이의 비는 $1^2:2^2=1:4$이다.",
+            "termId": 213,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "$\\angle C=90^\\circ$인 삼각형 $ABC$에서 $AC=9\\mathrm{cm}$, $BC=16\\mathrm{cm}$이고 $G$는 무게중심이다. $M$, $N$은 각각 선분 $GB$, $GC$의 중점일 때, $\\triangle GMN$의 넓이는? [5점]",
+            "termId": 188
+          },
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "$\\angle C=90^\\circ$인 삼각형 $ABC$에서 $AC=9\\mathrm{cm}$, $BC=16\\mathrm{cm}$이고 $G$는 무게중심이다. $M$, $N$은 각각 선분 $GB$, $GC$의 중점일 때, $\\triangle GMN$의 넓이는? [5점]",
+            "termId": 344
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "전체넓이72에 무게중심의 높이비1/3을 적용하여 GBC넓이24를 얻고 중점삼각형의 넓이비1/4로6을 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "894f38120a41a46f294d592e6114b941a6f37a89c1b43edad2e376ebf44f51f7"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2bc692163deffe5c68dcaea464531aa137caae3b3b69589c3bf5505bb43559c1"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 11,
+      "questionUid": "qid_v1_7499f58ee964088a5e36dc31cd86253d677d1a473d75827a69a01c0cc138b90f",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "직각삼각형의 두 직각변을 각각 한 변으로 하는 정사각형의 넓이가 $81\\mathrm{cm}^2$, $144\\mathrm{cm}^2$이다. 이 직각삼각형의 빗변을 한 변으로 하는 정사각형의 넓이는? [3점]",
+            "termId": 161
+          },
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "직각삼각형의 두 직각변을 각각 한 변으로 하는 정사각형의 넓이가 $81\\mathrm{cm}^2$, $144\\mathrm{cm}^2$이다. 이 직각삼각형의 빗변을 한 변으로 하는 정사각형의 넓이는? [3점]",
+            "termId": 166
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "직각삼각형의 두 직각변을 각각 한 변으로 하는 정사각형의 넓이가 $81\\mathrm{cm}^2$, $144\\mathrm{cm}^2$이다. 이 직각삼각형의 빗변을 한 변으로 하는 정사각형의 넓이는? [3점]",
+            "termId": 213
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "직각삼각형의 두 직각변을 각각 한 변으로 하는 정사각형의 넓이가 $81\\mathrm{cm}^2$, $144\\mathrm{cm}^2$이다. 이 직각삼각형의 빗변을 한 변으로 하는 정사각형의 넓이는? [3점]",
+            "termId": 213
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "피타고라스 정리에 의해 $c^2=81+144$이다.",
+            "termId": 195,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "피타고라스 정리의 넓이 해석으로81+144=225를 직접 구한다. 결정 방법은 피타고라스의 넓이 해석 하나이며, 마지막81+144는 별도 방법으로 세지 않는다.",
+        "condition": "No additional domain, sign, exclusivity or ordering constraint beyond the given quantities is stated."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:37:57.419Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c6e505aad96bc4700eb9946b09b3e878b1d4c6a26ee19b25b4f84bab5cde080a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2744edb685d73c31a449f836f8b660bb0dd21631564139a28c0998852be06165"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 12,
+      "questionUid": "qid_v1_e94f6f06dc27765259c2cf6298f6649820e8d445107b453ebe6f77bb65f0fa04",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $D$, $E$는 각각 변 $AB$, $AC$ 위의 점이다. $BC=13$, $DE=5$일 때, $BE^2+CD^2$의 값은? [4점]",
+            "termId": 161
+          },
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $D$, $E$는 각각 변 $AB$, $AC$ 위의 점이다. $BC=13$, $DE=5$일 때, $BE^2+CD^2$의 값은? [4점]",
+            "termId": 144
+          }
+        ],
+        "goal": [
+          {
+            "term": "제곱합",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $D$, $E$는 각각 변 $AB$, $AC$ 위의 점이다. $BC=13$, $DE=5$일 때, $BE^2+CD^2$의 값은? [4점]",
+            "termId": 336
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "[키포인트] 교차한 두 선분의 제곱합을 네 직각변의 제곱합으로 바꾸어 두 빗변의 제곱합에 연결한다.",
+            "termId": 195,
+            "evidenceType": "IMPLIED",
+            "justification": "각 작은 직각삼각형의 피타고라스 식을 두 번 세운다."
+          },
+          {
+            "term": "제곱합",
+            "src": "solution",
+            "quote": "따라서 $BE^2+CD^2=(AB^2+AC^2)+(AD^2+AE^2)$이다.",
+            "termId": 336,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "소거",
+            "src": "solution",
+            "quote": "그러므로 $BE^2+CD^2=BC^2+DE^2$이다.",
+            "termId": 368,
+            "evidenceType": "IMPLIED",
+            "justification": "공통 직각변들의 제곱을 재묶어 두 알려진 빗변의 제곱합으로 바꾼다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $D$, $E$는 각각 변 $AB$, $AC$ 위의 점이다. $BC=13$, $DE=5$일 때, $BE^2+CD^2$의 값은? [4점]",
+            "termId": 344
+          },
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $D$, $E$는 각각 변 $AB$, $AC$ 위의 점이다. $BC=13$, $DE=5$일 때, $BE^2+CD^2$의 값은? [4점]",
+            "termId": 144
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "교차선분의 제곱합을 두 직각삼각형의 빗변제곱합13²+5²로 재구성하여194를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f494e209e39ffb049e05664944a3ffe7589ffdf7ef4683277af994e594b27f92"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1f94d42e9f6cd695617fb96e131fa22776113cddc662110812a46eeb6538b8b2"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 13,
+      "questionUid": "qid_v1_53ac2930bad25a6de66a142abbd5d9fd2a1bf6bbd8fd8596450058a851249966",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "넓이가 각각 $16\\mathrm{cm}^2$, $36\\mathrm{cm}^2$인 두 정사각형 $ABCD$, $GCEF$를 그림과 같이 붙였다. 점 $B$, $C$, $E$는 한 직선 위에 있고, $D$는 선분 $CG$ 위에 있다. 선분 $BF$와 $CD$의 교점을 $P$라 할 때, 사각형 $ABPD$의 넓이는? [4점]",
+            "termId": 166
+          },
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "넓이가 각각 $16\\mathrm{cm}^2$, $36\\mathrm{cm}^2$인 두 정사각형 $ABCD$, $GCEF$를 그림과 같이 붙였다. 점 $B$, $C$, $E$는 한 직선 위에 있고, $D$는 선분 $CG$ 위에 있다. 선분 $BF$와 $CD$의 교점을 $P$라 할 때, 사각형 $ABPD$의 넓이는? [4점]",
+            "termId": 181
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "넓이가 각각 $16\\mathrm{cm}^2$, $36\\mathrm{cm}^2$인 두 정사각형 $ABCD$, $GCEF$를 그림과 같이 붙였다. 점 $B$, $C$, $E$는 한 직선 위에 있고, $D$는 선분 $CG$ 위에 있다. 선분 $BF$와 $CD$의 교점을 $P$라 할 때, 사각형 $ABPD$의 넓이는? [4점]",
+            "termId": 213
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "넓이가 각각 $16\\mathrm{cm}^2$, $36\\mathrm{cm}^2$인 두 정사각형 $ABCD$, $GCEF$를 그림과 같이 붙였다. 점 $B$, $C$, $E$는 한 직선 위에 있고, $D$는 선분 $CG$ 위에 있다. 선분 $BF$와 $CD$의 교점을 $P$라 할 때, 사각형 $ABPD$의 넓이는? [4점]",
+            "termId": 213
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "$CP\\parallel EF$이므로 $\\triangle BCP\\sim\\triangle BEF$이다.",
+            "termId": 192,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "$CP:EF=BC:BE$에서 $CP:6=4:10$이다.",
+            "termId": 578,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "$\\triangle BCP$는 $C$가 직각이므로 그 넓이는 $\\dfrac12\\times4\\times\\dfrac{12}{5}=\\dfrac{24}{5}\\mathrm{cm}^2$이다.",
+            "termId": 752,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "사각형 $ABPD$는 정사각형 $ABCD$에서 $\\triangle BCP$를 뺀 부분이다.",
+            "termId": 288,
+            "evidenceType": "IMPLIED",
+            "justification": "작은 정사각형의 넓이에서 닮음으로 얻은 삼각형 넓이를 제외한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "넓이가 각각 $16\\mathrm{cm}^2$, $36\\mathrm{cm}^2$인 두 정사각형 $ABCD$, $GCEF$를 그림과 같이 붙였다. 점 $B$, $C$, $E$는 한 직선 위에 있고, $D$는 선분 $CG$ 위에 있다. 선분 $BF$와 $CD$의 교점을 $P$라 할 때, 사각형 $ABPD$의 넓이는? [4점]",
+            "termId": 143
+          },
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "넓이가 각각 $16\\mathrm{cm}^2$, $36\\mathrm{cm}^2$인 두 정사각형 $ABCD$, $GCEF$를 그림과 같이 붙였다. 점 $B$, $C$, $E$는 한 직선 위에 있고, $D$는 선분 $CG$ 위에 있다. 선분 $BF$와 $CD$의 교점을 $P$라 할 때, 사각형 $ABPD$의 넓이는? [4점]",
+            "termId": 144
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "두 정사각형의 변4,6을 구하고 닮음비4:10으로 CP=12/5를 정하여 정사각형16에서 BCP넓이24/5를 뺀다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6d6b41363d16374f8b9eb52967082e126e3232a20a7663328baf448acc5ddba1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8e7759a197359f090d9c9262b8f836fadd80126cc0b5b4cbb7da722a85de4a17"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 14,
+      "questionUid": "qid_v1_f8d7a71a10082194f9e232b0d10889cbbe0a0b7d82b215fb45c50ad85daaf5a8",
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "사건",
+            "src": "stem",
+            "quote": "서로 다른 두 주사위를 동시에 던질 때, 다음 사건 중 경우의 수가 나머지와 다른 것은? [3점]",
+            "termId": 252
+          },
+          {
+            "term": "순서쌍",
+            "src": "stem",
+            "quote": "서로 다른 두 주사위를 동시에 던질 때, 다음 사건 중 경우의 수가 나머지와 다른 것은? [3점]",
+            "termId": 402
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "서로 다른 두 주사위를 동시에 던질 때, 다음 사건 중 경우의 수가 나머지와 다른 것은? [3점]",
+            "termId": 129
+          },
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "서로 다른 두 주사위를 동시에 던질 때, 다음 사건 중 경우의 수가 나머지와 다른 것은? [3점]",
+            "termId": 132
+          }
+        ],
+        "method": [
+          {
+            "term": "순서쌍",
+            "src": "solution",
+            "quote": "[키포인트] 서로 다른 두 주사위의 눈은 순서쌍으로 구별하여 각 사건의 경우를 센다.",
+            "termId": 402,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "[키포인트] 서로 다른 두 주사위의 눈은 순서쌍으로 구별하여 각 사건의 경우를 센다.",
+            "termId": 293,
+            "evidenceType": "IMPLIED",
+            "justification": "같은 눈, 합7, 첫눈3, 둘째눈4, 합6의 다섯 사건을 각각 열거한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구별가능",
+            "src": "stem",
+            "quote": "서로 다른 두 주사위를 동시에 던질 때, 다음 사건 중 경우의 수가 나머지와 다른 것은? [3점]",
+            "termId": 373
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "순서가 구별되는 두 눈의 유한한 순서쌍을 사건별로 직접 열거하여 합6만5가지이고 다른 사건은6가지임을 확인한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "344bb7068f0266196b5be45aee661d60a0baf0c1c6bf8b1d105daa0c0e7f598b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ab37232f1254b42a4997a1f8e0032d89a27dd16a0beda02fffcbb3c1f374ef5b"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 15,
+      "questionUid": "qid_v1_985bd1fd1f1282ec31b5d3a2e0260771a74f2a07c99b864b730b2c77cc853771",
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "정육면체",
+            "src": "stem",
+            "quote": "작은 정육면체 $27$개로 $3\\times3\\times3$ 모양의 큰 정육면체를 만들어 겉면 여섯 개를 모두 색칠했다. 작은 정육면체로 다시 나눈 뒤, 세 면이 색칠된 작은 정육면체를 모두 빼고 남은 것 중 한 개를 임의로 고른다. 다음 〈보기〉에서 옳은 것을 모두 고른 것은?<br><br>ㄱ. 남은 작은 정육면체는 $19$개이다.<br>ㄴ. 색칠된 면이 없는 것을 고를 확률은 $\\dfrac1{27}$이다.<br>ㄷ. 정확히 두 면이 색칠된 것을 고를 확률은 $\\dfrac{12}{19}$이다.<br>ㄹ. 한 면 이상 색칠된 것을 고를 확률은 $\\dfrac{18}{19}$이다. [5점]",
+            "termId": 601
+          },
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "작은 정육면체 $27$개로 $3\\times3\\times3$ 모양의 큰 정육면체를 만들어 겉면 여섯 개를 모두 색칠했다. 작은 정육면체로 다시 나눈 뒤, 세 면이 색칠된 작은 정육면체를 모두 빼고 남은 것 중 한 개를 임의로 고른다. 다음 〈보기〉에서 옳은 것을 모두 고른 것은?<br><br>ㄱ. 남은 작은 정육면체는 $19$개이다.<br>ㄴ. 색칠된 면이 없는 것을 고를 확률은 $\\dfrac1{27}$이다.<br>ㄷ. 정확히 두 면이 색칠된 것을 고를 확률은 $\\dfrac{12}{19}$이다.<br>ㄹ. 한 면 이상 색칠된 것을 고를 확률은 $\\dfrac{18}{19}$이다. [5점]",
+            "termId": 330
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "작은 정육면체 $27$개로 $3\\times3\\times3$ 모양의 큰 정육면체를 만들어 겉면 여섯 개를 모두 색칠했다. 작은 정육면체로 다시 나눈 뒤, 세 면이 색칠된 작은 정육면체를 모두 빼고 남은 것 중 한 개를 임의로 고른다. 다음 〈보기〉에서 옳은 것을 모두 고른 것은?<br><br>ㄱ. 남은 작은 정육면체는 $19$개이다.<br>ㄴ. 색칠된 면이 없는 것을 고를 확률은 $\\dfrac1{27}$이다.<br>ㄷ. 정확히 두 면이 색칠된 것을 고를 확률은 $\\dfrac{12}{19}$이다.<br>ㄹ. 한 면 이상 색칠된 것을 고를 확률은 $\\dfrac{18}{19}$이다. [5점]",
+            "termId": 130
+          },
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "작은 정육면체 $27$개로 $3\\times3\\times3$ 모양의 큰 정육면체를 만들어 겉면 여섯 개를 모두 색칠했다. 작은 정육면체로 다시 나눈 뒤, 세 면이 색칠된 작은 정육면체를 모두 빼고 남은 것 중 한 개를 임의로 고른다. 다음 〈보기〉에서 옳은 것을 모두 고른 것은?<br><br>ㄱ. 남은 작은 정육면체는 $19$개이다.<br>ㄴ. 색칠된 면이 없는 것을 고를 확률은 $\\dfrac1{27}$이다.<br>ㄷ. 정확히 두 면이 색칠된 것을 고를 확률은 $\\dfrac{12}{19}$이다.<br>ㄹ. 한 면 이상 색칠된 것을 고를 확률은 $\\dfrac{18}{19}$이다. [5점]",
+            "termId": 132
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "[키포인트] 위치별 색칠 면의 수를 분류하고, 일부를 빼고 뽑으므로 바뀐 전체 개수를 분모로 사용한다.",
+            "termId": 293,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "꼭짓점",
+            "src": "solution",
+            "quote": "세 면이 색칠된 것은 큰 정육면체의 꼭짓점에 놓인 $8$개이다.",
+            "termId": 311,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "모서리",
+            "src": "solution",
+            "quote": "정확히 두 면이 색칠된 것은 꼭짓점을 제외한 각 모서리의 가운데에 있다.",
+            "termId": 329,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률",
+            "src": "solution",
+            "quote": "뽑는 대상은 $19$개이므로 그 확률은 $\\dfrac1{19}$이다.",
+            "termId": 130,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "여사건",
+            "src": "solution",
+            "quote": "한 면 이상 색칠된 것은 $19-1=18$개이다.",
+            "termId": 253,
+            "evidenceType": "IMPLIED",
+            "justification": "남은 표본공간19에서 무색1개를 제외한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "작은 정육면체 $27$개로 $3\\times3\\times3$ 모양의 큰 정육면체를 만들어 겉면 여섯 개를 모두 색칠했다. 작은 정육면체로 다시 나눈 뒤, 세 면이 색칠된 작은 정육면체를 모두 빼고 남은 것 중 한 개를 임의로 고른다. 다음 〈보기〉에서 옳은 것을 모두 고른 것은?<br><br>ㄱ. 남은 작은 정육면체는 $19$개이다.<br>ㄴ. 색칠된 면이 없는 것을 고를 확률은 $\\dfrac1{27}$이다.<br>ㄷ. 정확히 두 면이 색칠된 것을 고를 확률은 $\\dfrac{12}{19}$이다.<br>ㄹ. 한 면 이상 색칠된 것을 고를 확률은 $\\dfrac{18}{19}$이다. [5점]",
+            "termId": 323
+          },
+          {
+            "term": "면",
+            "src": "stem",
+            "quote": "작은 정육면체 $27$개로 $3\\times3\\times3$ 모양의 큰 정육면체를 만들어 겉면 여섯 개를 모두 색칠했다. 작은 정육면체로 다시 나눈 뒤, 세 면이 색칠된 작은 정육면체를 모두 빼고 남은 것 중 한 개를 임의로 고른다. 다음 〈보기〉에서 옳은 것을 모두 고른 것은?<br><br>ㄱ. 남은 작은 정육면체는 $19$개이다.<br>ㄴ. 색칠된 면이 없는 것을 고를 확률은 $\\dfrac1{27}$이다.<br>ㄷ. 정확히 두 면이 색칠된 것을 고를 확률은 $\\dfrac{12}{19}$이다.<br>ㄹ. 한 면 이상 색칠된 것을 고를 확률은 $\\dfrac{18}{19}$이다. [5점]",
+            "termId": 330
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "세 면이 칠해진 꼭짓점8개를 먼저 제거하여 분모19로 바꾸고 내부1·모서리중간12·적어도 한면18의 확률을 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "59f032d04b4b49b68070085c136efc19c5d7bec45f188c4684bdb65d5461f32f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "392b9085cd0279bf92add7fcf172850bf3ae4fc974c4ef181d97c228038a2b6c"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 16,
+      "questionUid": "qid_v1_17faca29fd33d20140732f9a1608c91324fe4544be72038dba2b1ecb49554665",
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "$1$, $2$, $3$, $4$가 하나씩 적힌 네 장의 카드에서 두 장을 차례로 뽑는다. 먼저 뽑은 카드는 다시 넣지 않을 때, 다음 〈보기〉에서 옳은 것을 모두 고른 것은?<br><br>ㄱ. 가능한 순서쌍의 수는 $12$이다.<br>ㄴ. 뽑힌 두 수가 같을 확률은 $\\dfrac14$이다.<br>ㄷ. 뽑힌 두 수의 합이 $3$ 이상일 확률은 $1$이다.<br>ㄹ. 뽑힌 두 수가 모두 홀수일 확률은 $\\dfrac16$이다. [4점]",
+            "termId": 261
+          },
+          {
+            "term": "순서쌍",
+            "src": "stem",
+            "quote": "$1$, $2$, $3$, $4$가 하나씩 적힌 네 장의 카드에서 두 장을 차례로 뽑는다. 먼저 뽑은 카드는 다시 넣지 않을 때, 다음 〈보기〉에서 옳은 것을 모두 고른 것은?<br><br>ㄱ. 가능한 순서쌍의 수는 $12$이다.<br>ㄴ. 뽑힌 두 수가 같을 확률은 $\\dfrac14$이다.<br>ㄷ. 뽑힌 두 수의 합이 $3$ 이상일 확률은 $1$이다.<br>ㄹ. 뽑힌 두 수가 모두 홀수일 확률은 $\\dfrac16$이다. [4점]",
+            "termId": 402
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "$1$, $2$, $3$, $4$가 하나씩 적힌 네 장의 카드에서 두 장을 차례로 뽑는다. 먼저 뽑은 카드는 다시 넣지 않을 때, 다음 〈보기〉에서 옳은 것을 모두 고른 것은?<br><br>ㄱ. 가능한 순서쌍의 수는 $12$이다.<br>ㄴ. 뽑힌 두 수가 같을 확률은 $\\dfrac14$이다.<br>ㄷ. 뽑힌 두 수의 합이 $3$ 이상일 확률은 $1$이다.<br>ㄹ. 뽑힌 두 수가 모두 홀수일 확률은 $\\dfrac16$이다. [4점]",
+            "termId": 130
+          },
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "$1$, $2$, $3$, $4$가 하나씩 적힌 네 장의 카드에서 두 장을 차례로 뽑는다. 먼저 뽑은 카드는 다시 넣지 않을 때, 다음 〈보기〉에서 옳은 것을 모두 고른 것은?<br><br>ㄱ. 가능한 순서쌍의 수는 $12$이다.<br>ㄴ. 뽑힌 두 수가 같을 확률은 $\\dfrac14$이다.<br>ㄷ. 뽑힌 두 수의 합이 $3$ 이상일 확률은 $1$이다.<br>ㄹ. 뽑힌 두 수가 모두 홀수일 확률은 $\\dfrac16$이다. [4점]",
+            "termId": 132
+          }
+        ],
+        "method": [
+          {
+            "term": "곱의법칙",
+            "src": "solution",
+            "quote": "전체 경우의 수는 $4\\times3=12$이므로 ㄱ은 옳다.",
+            "termId": 371,
+            "evidenceType": "IMPLIED",
+            "justification": "비복원 선택으로 두 번째 선택 수가3이 됨을 반영한다."
+          },
+          {
+            "term": "최솟값",
+            "src": "solution",
+            "quote": "서로 다른 두 수의 가장 작은 합은 $1+2=3$이다.",
+            "termId": 128,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "홀수",
+            "src": "solution",
+            "quote": "홀수 카드는 $1$, $3$이다.",
+            "termId": 680,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률",
+            "src": "solution",
+            "quote": "그 확률은 $0$이므로 ㄴ은 옳지 않다.",
+            "termId": 130,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "중복불허",
+            "src": "stem",
+            "quote": "$1$, $2$, $3$, $4$가 하나씩 적힌 네 장의 카드에서 두 장을 차례로 뽑는다. 먼저 뽑은 카드는 다시 넣지 않을 때, 다음 〈보기〉에서 옳은 것을 모두 고른 것은?<br><br>ㄱ. 가능한 순서쌍의 수는 $12$이다.<br>ㄴ. 뽑힌 두 수가 같을 확률은 $\\dfrac14$이다.<br>ㄷ. 뽑힌 두 수의 합이 $3$ 이상일 확률은 $1$이다.<br>ㄹ. 뽑힌 두 수가 모두 홀수일 확률은 $\\dfrac16$이다. [4점]",
+            "termId": 375
+          },
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "$1$, $2$, $3$, $4$가 하나씩 적힌 네 장의 카드에서 두 장을 차례로 뽑는다. 먼저 뽑은 카드는 다시 넣지 않을 때, 다음 〈보기〉에서 옳은 것을 모두 고른 것은?<br><br>ㄱ. 가능한 순서쌍의 수는 $12$이다.<br>ㄴ. 뽑힌 두 수가 같을 확률은 $\\dfrac14$이다.<br>ㄷ. 뽑힌 두 수의 합이 $3$ 이상일 확률은 $1$이다.<br>ㄹ. 뽑힌 두 수가 모두 홀수일 확률은 $\\dfrac16$이다. [4점]",
+            "termId": 29
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "비복원으로 표본공간12를 정하고 같은수의 불가능성, 최소합3, 두 홀수 순서쌍2개의 확률을 검토한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fde47dfbdda77cc6cda2c94e4f7044ed97f1506408dfeebb7b8468117c8819ca"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6837ab95304a424ce30fc8af2f826d738d918e8385b9e0749add970cba5af6b8"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 17,
+      "questionUid": "qid_v1_af6bd4fcf8d040c5e12dec6ab837fff64e5b0a8f6bf2421c847aa8e75d61cf3b",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "순열",
+            "src": "stem",
+            "quote": "서로 다른 책 여섯 권을 책장 한 줄에 같은 정도로 가능하게 꽂는다. 그중 수학책과 과학책이 서로 이웃하고, 수학책이 과학책의 바로 왼쪽에 놓일 확률은? [4점]",
+            "termId": 245
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "서로 다른 책 여섯 권을 책장 한 줄에 같은 정도로 가능하게 꽂는다. 그중 수학책과 과학책이 서로 이웃하고, 수학책이 과학책의 바로 왼쪽에 놓일 확률은? [4점]",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "순열",
+            "src": "solution",
+            "quote": "여섯 권을 배열하는 전체 경우의 수는 $6\\times5\\times4\\times3\\times2\\times1=720$이다.",
+            "termId": 245,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "이웃",
+            "src": "solution",
+            "quote": "[키포인트] 이웃하는 두 책을 한 묶음으로 보되, 묶음 안의 순서가 정해져 있다는 조건을 지킨다.",
+            "termId": 386,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "순서",
+            "src": "solution",
+            "quote": "수학책이 과학책의 바로 왼쪽에 있어야 하므로 두 책의 묶음은 '수학책, 과학책' 순서 하나뿐이다.",
+            "termId": 29,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률",
+            "src": "solution",
+            "quote": "따라서 구하는 확률은 $\\dfrac{120}{720}=\\dfrac16$이므로 정답은 ③이다.",
+            "termId": 130,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "구별가능",
+            "src": "stem",
+            "quote": "서로 다른 책 여섯 권을 책장 한 줄에 같은 정도로 가능하게 꽂는다. 그중 수학책과 과학책이 서로 이웃하고, 수학책이 과학책의 바로 왼쪽에 놓일 확률은? [4점]",
+            "termId": 373
+          },
+          {
+            "term": "이웃",
+            "src": "stem",
+            "quote": "서로 다른 책 여섯 권을 책장 한 줄에 같은 정도로 가능하게 꽂는다. 그중 수학책과 과학책이 서로 이웃하고, 수학책이 과학책의 바로 왼쪽에 놓일 확률은? [4점]",
+            "termId": 386
+          },
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "서로 다른 책 여섯 권을 책장 한 줄에 같은 정도로 가능하게 꽂는다. 그중 수학책과 과학책이 서로 이웃하고, 수학책이 과학책의 바로 왼쪽에 놓일 확률은? [4점]",
+            "termId": 29
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "여섯 책의 일렬 배열",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "수학·과학 순서가 고정된 두 책의 블록을 나머지4권과 배열하여120/720을 구하며 블록 내부2배를 하지 않는다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b8647531ec6de4b01baa0185461427071a3a41e1c9d38c62387330f2f7b1e8fe"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "41a30e6d6b3f46dc16625203bb3356cb042b60248c5f6c4b5870e4b6edf5fd82"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 18,
+      "questionUid": "qid_v1_6c00c8362883c2005a09b666a44959154fe6b6f96d3aadd547a4d771d217a8b2",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "한 번의 슛을 성공할 확률이 $0.4$인 선수가 같은 조건에서 두 번 슛을 한다. 두 슛의 성공 여부는 서로 영향을 주지 않는다. 적어도 한 번 성공할 확률은? [4점]",
+            "termId": 130
+          },
+          {
+            "term": "사건",
+            "src": "stem",
+            "quote": "한 번의 슛을 성공할 확률이 $0.4$인 선수가 같은 조건에서 두 번 슛을 한다. 두 슛의 성공 여부는 서로 영향을 주지 않는다. 적어도 한 번 성공할 확률은? [4점]",
+            "termId": 252
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "한 번의 슛을 성공할 확률이 $0.4$인 선수가 같은 조건에서 두 번 슛을 한다. 두 슛의 성공 여부는 서로 영향을 주지 않는다. 적어도 한 번 성공할 확률은? [4점]",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "여사건",
+            "src": "solution",
+            "quote": "[키포인트] 적어도 한 번 성공하는 사건의 반대는 두 번 모두 실패하는 사건이다.",
+            "termId": 253,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "독립사건",
+            "src": "solution",
+            "quote": "두 슛의 성공 여부는 서로 영향을 주지 않는다.",
+            "termId": 633,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률의곱셈정리",
+            "src": "solution",
+            "quote": "따라서 두 번 모두 실패할 확률은 $0.6\\times0.6=0.36$이다.",
+            "termId": 523,
+            "evidenceType": "IMPLIED",
+            "justification": "두 독립 실패확률을 곱해 모두 실패확률을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립사건",
+            "src": "stem",
+            "quote": "한 번의 슛을 성공할 확률이 $0.4$인 선수가 같은 조건에서 두 번 슛을 한다. 두 슛의 성공 여부는 서로 영향을 주지 않는다. 적어도 한 번 성공할 확률은? [4점]",
+            "termId": 633
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "한 번의 슛을 성공할 확률이 $0.4$인 선수가 같은 조건에서 두 번 슛을 한다. 두 슛의 성공 여부는 서로 영향을 주지 않는다. 적어도 한 번 성공할 확률은? [4점]",
+            "termId": 129
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "성공의 여사건인 실패0.6을 두 번 곱하고 모두실패0.36의 여사건0.64를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "19318a771cd66815b7f09d6909044476ee82a9bc6b9c7a4078cac56945f98180"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "22cfe38c39145e64f3d34598f3d63674165051a059cd1cc189b9cba785427359"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 19,
+      "questionUid": "qid_v1_cd6487f6f3370bbe992a8f38c3b8ce093af3c356e8586f350ededde8a77ffeb3",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "src": "stem",
+            "quote": "한 개의 주사위를 두 번 던져 나온 눈을 차례로 $a$, $b$라 하자. 두 직선 $y=ax+b$, $y=3x+4$가 한 점에서 만나고, 그 교점의 $x$좌표가 음수일 확률은? [5점]",
+            "termId": 90
+          },
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "한 개의 주사위를 두 번 던져 나온 눈을 차례로 $a$, $b$라 하자. 두 직선 $y=ax+b$, $y=3x+4$가 한 점에서 만나고, 그 교점의 $x$좌표가 음수일 확률은? [5점]",
+            "termId": 181
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "한 개의 주사위를 두 번 던져 나온 눈을 차례로 $a$, $b$라 하자. 두 직선 $y=ax+b$, $y=3x+4$가 한 점에서 만나고, 그 교점의 $x$좌표가 음수일 확률은? [5점]",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "따라서 $(a-3)x=4-b$이다.",
+            "termId": 64,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "$x<0$이려면 $a-3$과 $4-b$의 부호가 반대여야 한다.",
+            "termId": 25,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "(1) $a-3<0$, $4-b>0$인 경우",
+            "termId": 293,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "곱의법칙",
+            "src": "solution",
+            "quote": "따라서 $2\\times3=6$가지이다.",
+            "termId": 371,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합의법칙",
+            "src": "solution",
+            "quote": "두 경우는 겹치지 않으므로 해당하는 경우는 $6+6=12$가지이다.",
+            "termId": 372,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률",
+            "src": "solution",
+            "quote": "따라서 구하는 확률은 $\\dfrac{12}{36}=\\dfrac13$이므로 정답은 ①이다.",
+            "termId": 130,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "한 개의 주사위를 두 번 던져 나온 눈을 차례로 $a$, $b$라 하자. 두 직선 $y=ax+b$, $y=3x+4$가 한 점에서 만나고, 그 교점의 $x$좌표가 음수일 확률은? [5점]",
+            "termId": 181
+          },
+          {
+            "term": "음수",
+            "src": "stem",
+            "quote": "한 개의 주사위를 두 번 던져 나온 눈을 차례로 $a$, $b$라 하자. 두 직선 $y=ax+b$, $y=3x+4$가 한 점에서 만나고, 그 교점의 $x$좌표가 음수일 확률은? [5점]",
+            "termId": 397
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "교점식(a−3)x=4−b에서 a≠3을 확인하고 x<0이 되는 반대부호 두 경우를6+6으로 세어12/36을 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "46df344f978230f4e7e9a0d5c04e79e364b7d5a36bc44f7a564315b29af4b8f1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0cf14c5f1a75ccb57a9153dccd67e02036d4d2cb5f49fdc66c78a69ad52d7d6e"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_b6a23edcd2a0846680aa23e7b8534f320a2f856e00c4723644293c88056c5f17",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "정사각형 $ABCD$의 꼭짓점을 $A\\to B\\to C\\to D\\to A$의 순서로 돈다. 점 $P$가 $A$에서 출발하여 주사위를 두 번 던져 나온 두 눈의 수의 곱만큼 꼭짓점 사이를 한 칸씩 이동할 때, $C$에 도착할 확률은? [5점]",
+            "termId": 166
+          },
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "정사각형 $ABCD$의 꼭짓점을 $A\\to B\\to C\\to D\\to A$의 순서로 돈다. 점 $P$가 $A$에서 출발하여 주사위를 두 번 던져 나온 두 눈의 수의 곱만큼 꼭짓점 사이를 한 칸씩 이동할 때, $C$에 도착할 확률은? [5점]",
+            "termId": 287
+          },
+          {
+            "term": "이동",
+            "src": "stem",
+            "quote": "정사각형 $ABCD$의 꼭짓점을 $A\\to B\\to C\\to D\\to A$의 순서로 돈다. 점 $P$가 $A$에서 출발하여 주사위를 두 번 던져 나온 두 눈의 수의 곱만큼 꼭짓점 사이를 한 칸씩 이동할 때, $C$에 도착할 확률은? [5점]",
+            "termId": 211
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "정사각형 $ABCD$의 꼭짓점을 $A\\to B\\to C\\to D\\to A$의 순서로 돈다. 점 $P$가 $A$에서 출발하여 주사위를 두 번 던져 나온 두 눈의 수의 곱만큼 꼭짓점 사이를 한 칸씩 이동할 때, $C$에 도착할 확률은? [5점]",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "나머지",
+            "src": "solution",
+            "quote": "[키포인트] $C$는 출발점에서 두 칸 떨어져 있으므로 곱을 $4$로 나눈 나머지가 $2$인 경우를 센다.",
+            "termId": 47,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "첫 번째 눈을 $a$, 두 번째 눈을 $b$라 하자.",
+            "termId": 293,
+            "evidenceType": "IMPLIED",
+            "justification": "첫눈별로 ab를4로 나눈 나머지가2인 둘째눈을 표로 센다."
+          },
+          {
+            "term": "합의법칙",
+            "src": "solution",
+            "quote": "해당하는 경우의 수는 $2+3+2+0+2+3=12$이다.",
+            "termId": 372,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률",
+            "src": "solution",
+            "quote": "구하는 확률은 $\\dfrac{12}{36}=\\dfrac13$이므로 정답은 ①이다.",
+            "termId": 130,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "정사각형 $ABCD$의 꼭짓점을 $A\\to B\\to C\\to D\\to A$의 순서로 돈다. 점 $P$가 $A$에서 출발하여 주사위를 두 번 던져 나온 두 눈의 수의 곱만큼 꼭짓점 사이를 한 칸씩 이동할 때, $C$에 도착할 확률은? [5점]",
+            "termId": 29
+          },
+          {
+            "term": "위치",
+            "src": "stem",
+            "quote": "정사각형 $ABCD$의 꼭짓점을 $A\\to B\\to C\\to D\\to A$의 순서로 돈다. 점 $P$가 $A$에서 출발하여 주사위를 두 번 던져 나온 두 눈의 수의 곱만큼 꼭짓점 사이를 한 칸씩 이동할 때, $C$에 도착할 확률은? [5점]",
+            "termId": 743
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "정사각형의4칸 주기에서 C도착을 ab의4에 대한 나머지2로 바꾸어12개 순서쌍을 센다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "cbf1ddec2813065276e66fd002699c87ee67ddcaf3935744b5aa37fc90f69a51"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4bdfddf16a638e7e8b1ba54b0ed21f48d1fe54477675841e406e8217dc30de88"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 21,
+      "questionUid": "qid_v1_a2ca08b8051f404066fbc7b870a5ea729eec2fd7455e89e2e950090dcf833892",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "[서술형 1] 서로 평행한 세 직선 $l$, $m$, $n$과 세 사선의 교점을 위에서부터 각각 $A,B,C$, $D,E,F$, $G,H,I$라 하자. $AC=15\\mathrm{cm}$, $AB=6\\mathrm{cm}$, $EF=12\\mathrm{cm}$, $GI=30\\mathrm{cm}$이고 $DE=x\\mathrm{cm}$, $HI=y\\mathrm{cm}$이다. $3x-y$의 값을 구하는 과정을 서술하시오. [4점]",
+            "termId": 143
+          },
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "[서술형 1] 서로 평행한 세 직선 $l$, $m$, $n$과 세 사선의 교점을 위에서부터 각각 $A,B,C$, $D,E,F$, $G,H,I$라 하자. $AC=15\\mathrm{cm}$, $AB=6\\mathrm{cm}$, $EF=12\\mathrm{cm}$, $GI=30\\mathrm{cm}$이고 $DE=x\\mathrm{cm}$, $HI=y\\mathrm{cm}$이다. $3x-y$의 값을 구하는 과정을 서술하시오. [4점]",
+            "termId": 144
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "[서술형 1] 서로 평행한 세 직선 $l$, $m$, $n$과 세 사선의 교점을 위에서부터 각각 $A,B,C$, $D,E,F$, $G,H,I$라 하자. $AC=15\\mathrm{cm}$, $AB=6\\mathrm{cm}$, $EF=12\\mathrm{cm}$, $GI=30\\mathrm{cm}$이고 $DE=x\\mathrm{cm}$, $HI=y\\mathrm{cm}$이다. $3x-y$의 값을 구하는 과정을 서술하시오. [4점]",
+            "termId": 215
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "[서술형 1] 서로 평행한 세 직선 $l$, $m$, $n$과 세 사선의 교점을 위에서부터 각각 $A,B,C$, $D,E,F$, $G,H,I$라 하자. $AC=15\\mathrm{cm}$, $AB=6\\mathrm{cm}$, $EF=12\\mathrm{cm}$, $GI=30\\mathrm{cm}$이고 $DE=x\\mathrm{cm}$, $HI=y\\mathrm{cm}$이다. $3x-y$의 값을 구하는 과정을 서술하시오. [4점]",
+            "termId": 131
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "$BC=AC-AB=15-6=9\\mathrm{cm}$이다.",
+            "termId": 288,
+            "evidenceType": "IMPLIED",
+            "justification": "전체AC에서AB를 빼 기준부분BC를 구한다."
+          },
+          {
+            "term": "평행선과선분의길이의비",
+            "src": "solution",
+            "quote": "평행선 사이의 선분의 길이의 비는 같으므로 $DE:EF=AB:BC=6:9=2:3$이다.",
+            "termId": 440,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "$x:12=2:3$에서 $3x=24$이다.",
+            "termId": 578,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "[서술형 1] 서로 평행한 세 직선 $l$, $m$, $n$과 세 사선의 교점을 위에서부터 각각 $A,B,C$, $D,E,F$, $G,H,I$라 하자. $AC=15\\mathrm{cm}$, $AB=6\\mathrm{cm}$, $EF=12\\mathrm{cm}$, $GI=30\\mathrm{cm}$이고 $DE=x\\mathrm{cm}$, $HI=y\\mathrm{cm}$이다. $3x-y$의 값을 구하는 과정을 서술하시오. [4점]",
+            "termId": 180
+          },
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "[서술형 1] 서로 평행한 세 직선 $l$, $m$, $n$과 세 사선의 교점을 위에서부터 각각 $A,B,C$, $D,E,F$, $G,H,I$라 하자. $AC=15\\mathrm{cm}$, $AB=6\\mathrm{cm}$, $EF=12\\mathrm{cm}$, $GI=30\\mathrm{cm}$이고 $DE=x\\mathrm{cm}$, $HI=y\\mathrm{cm}$이다. $3x-y$의 값을 구하는 과정을 서술하시오. [4점]",
+            "termId": 29
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "BC=9를 먼저 구해 부분비2:3과 전체비3:5를 두 사선에 적용하여 x=8,y=18을 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3148a476263c96ad0a2b1a72ecf37fc2f90cc6ad02dfc02a6a1c633a9043ca30"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ff7e8fff4b330952d4767de1e3460e55d9983f63182434b0ee026cd7f37a561a"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 22,
+      "questionUid": "qid_v1_741ad8c01258d796ae2c7209c14f5b810bbc95c3ca9966683ddbbcfa880647bc",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "[서술형 2] 두 선분 $DB$, $EC$가 점 $A$에서 만나며 $DE\\parallel BC$이다. $DB=21\\mathrm{cm}$, $AD=9\\mathrm{cm}$, $AE=6\\mathrm{cm}$, $BC=16\\mathrm{cm}$이고 $AC=x\\mathrm{cm}$, $DE=y\\mathrm{cm}$이다. 닮음인 두 삼각형과 그 이유를 밝히고, $x$, $y$의 값을 구하는 과정을 서술하시오. [5점]",
+            "termId": 144
+          },
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "[서술형 2] 두 선분 $DB$, $EC$가 점 $A$에서 만나며 $DE\\parallel BC$이다. $DB=21\\mathrm{cm}$, $AD=9\\mathrm{cm}$, $AE=6\\mathrm{cm}$, $BC=16\\mathrm{cm}$이고 $AC=x\\mathrm{cm}$, $DE=y\\mathrm{cm}$이다. 닮음인 두 삼각형과 그 이유를 밝히고, $x$, $y$의 값을 구하는 과정을 서술하시오. [5점]",
+            "termId": 181
+          }
+        ],
+        "goal": [
+          {
+            "term": "닮음",
+            "src": "stem",
+            "quote": "[서술형 2] 두 선분 $DB$, $EC$가 점 $A$에서 만나며 $DE\\parallel BC$이다. $DB=21\\mathrm{cm}$, $AD=9\\mathrm{cm}$, $AE=6\\mathrm{cm}$, $BC=16\\mathrm{cm}$이고 $AC=x\\mathrm{cm}$, $DE=y\\mathrm{cm}$이다. 닮음인 두 삼각형과 그 이유를 밝히고, $x$, $y$의 값을 구하는 과정을 서술하시오. [5점]",
+            "termId": 192
+          },
+          {
+            "term": "증명",
+            "src": "stem",
+            "quote": "[서술형 2] 두 선분 $DB$, $EC$가 점 $A$에서 만나며 $DE\\parallel BC$이다. $DB=21\\mathrm{cm}$, $AD=9\\mathrm{cm}$, $AE=6\\mathrm{cm}$, $BC=16\\mathrm{cm}$이고 $AC=x\\mathrm{cm}$, $DE=y\\mathrm{cm}$이다. 닮음인 두 삼각형과 그 이유를 밝히고, $x$, $y$의 값을 구하는 과정을 서술하시오. [5점]",
+            "termId": 133
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "[서술형 2] 두 선분 $DB$, $EC$가 점 $A$에서 만나며 $DE\\parallel BC$이다. $DB=21\\mathrm{cm}$, $AD=9\\mathrm{cm}$, $AE=6\\mathrm{cm}$, $BC=16\\mathrm{cm}$이고 $AC=x\\mathrm{cm}$, $DE=y\\mathrm{cm}$이다. 닮음인 두 삼각형과 그 이유를 밝히고, $x$, $y$의 값을 구하는 과정을 서술하시오. [5점]",
+            "termId": 215
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "$A$는 선분 $DB$ 위에 있으므로 $AB=DB-AD=21-9=12\\mathrm{cm}$이다.",
+            "termId": 288,
+            "evidenceType": "IMPLIED",
+            "justification": "교차점A를 기준으로 전체DB에서AD를 뺀다."
+          },
+          {
+            "term": "맞꼭지각",
+            "src": "solution",
+            "quote": "$\\angle DAE=\\angle BAC$는 맞꼭지각이므로 같다.",
+            "termId": 175,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "엇각",
+            "src": "solution",
+            "quote": "[키포인트] 교점을 사이에 둔 전체 선분을 두 부분으로 나누고, 엇각과 맞꼭지각으로 닮음을 증명한다.",
+            "termId": 716,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음조건",
+            "src": "solution",
+            "quote": "따라서 두 쌍의 대응각이 같아 $\\triangle ADE\\sim\\triangle ABC$이다.",
+            "termId": 439,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "$AE:AC=3:4$에서 $6:x=3:4$이다.",
+            "termId": 578,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "[서술형 2] 두 선분 $DB$, $EC$가 점 $A$에서 만나며 $DE\\parallel BC$이다. $DB=21\\mathrm{cm}$, $AD=9\\mathrm{cm}$, $AE=6\\mathrm{cm}$, $BC=16\\mathrm{cm}$이고 $AC=x\\mathrm{cm}$, $DE=y\\mathrm{cm}$이다. 닮음인 두 삼각형과 그 이유를 밝히고, $x$, $y$의 값을 구하는 과정을 서술하시오. [5점]",
+            "termId": 180
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "전체DB에서AB=12를 복원하고 맞꼭지각·엇각으로 AA 닮음을 증명하여3:4 대응비의 두 미지수를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2d5beebb1384ea6152e3650dc1829b95014fd5319733ea2583ac97d2aa7825bd"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "23e24006f8fc1fbc8162d30673da7f753d611b0ed66a10f9a79dd4b1267d6088"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 23,
+      "questionUid": "qid_v1_c8612c0560e395b61e7e2a26e6f2857071b09d188b5f40427ccf0e22a1884b21",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "[서술형 3] 서로 다른 두 주사위 $A$, $B$를 던져 나온 눈을 각각 $x$, $y$라 하자. 두 자리 자연수 $10x+y$가 $4$의 배수이고, 이 수가 자릿수를 바꾼 수 $10y+x$보다 작을 확률을 구하는 과정을 서술하시오. [5점]",
+            "termId": 1
+          },
+          {
+            "term": "배수",
+            "src": "stem",
+            "quote": "[서술형 3] 서로 다른 두 주사위 $A$, $B$를 던져 나온 눈을 각각 $x$, $y$라 하자. 두 자리 자연수 $10x+y$가 $4$의 배수이고, 이 수가 자릿수를 바꾼 수 $10y+x$보다 작을 확률을 구하는 과정을 서술하시오. [5점]",
+            "termId": 12
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "[서술형 3] 서로 다른 두 주사위 $A$, $B$를 던져 나온 눈을 각각 $x$, $y$라 하자. 두 자리 자연수 $10x+y$가 $4$의 배수이고, 이 수가 자릿수를 바꾼 수 $10y+x$보다 작을 확률을 구하는 과정을 서술하시오. [5점]",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "부등식",
+            "src": "solution",
+            "quote": "$10x+y<10y+x$를 정리하면 $9x<9y$이다.",
+            "termId": 63,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "따라서 $x<y$이어야 한다.",
+            "termId": 28,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "배수",
+            "src": "solution",
+            "quote": "| $x$ | $y>x$인 수 중 $4$의 배수 |",
+            "termId": 12,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "조건을 만족하는 수는 $12,16,24,36,56$의 $5$개이다.",
+            "termId": 293,
+            "evidenceType": "IMPLIED",
+            "justification": "자리조건x<y와4의 배수를 동시에 만족하는 유한값을 십의 자리별 표에서 열거한다."
+          },
+          {
+            "term": "확률",
+            "src": "solution",
+            "quote": "따라서 구하는 확률은 $\\dfrac5{36}$이다.",
+            "termId": 130,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "구별가능",
+            "src": "stem",
+            "quote": "[서술형 3] 서로 다른 두 주사위 $A$, $B$를 던져 나온 눈을 각각 $x$, $y$라 하자. 두 자리 자연수 $10x+y$가 $4$의 배수이고, 이 수가 자릿수를 바꾼 수 $10y+x$보다 작을 확률을 구하는 과정을 서술하시오. [5점]",
+            "termId": 373
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "[서술형 3] 서로 다른 두 주사위 $A$, $B$를 던져 나온 눈을 각각 $x$, $y$라 하자. 두 자리 자연수 $10x+y$가 $4$의 배수이고, 이 수가 자릿수를 바꾼 수 $10y+x$보다 작을 확률을 구하는 과정을 서술하시오. [5점]",
+            "termId": 1
+          },
+          {
+            "term": "배수",
+            "src": "stem",
+            "quote": "[서술형 3] 서로 다른 두 주사위 $A$, $B$를 던져 나온 눈을 각각 $x$, $y$라 하자. 두 자리 자연수 $10x+y$가 $4$의 배수이고, 이 수가 자릿수를 바꾼 수 $10y+x$보다 작을 확률을 구하는 과정을 서술하시오. [5점]",
+            "termId": 12
+          },
+          {
+            "term": "대소비교",
+            "src": "stem",
+            "quote": "[서술형 3] 서로 다른 두 주사위 $A$, $B$를 던져 나온 눈을 각각 $x$, $y$라 하자. 두 자리 자연수 $10x+y$가 $4$의 배수이고, 이 수가 자릿수를 바꾼 수 $10y+x$보다 작을 확률을 구하는 과정을 서술하시오. [5점]",
+            "termId": 28
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "두 자릿수의 크기 비교를 x<y로 정리하고4의 배수 조건과 함께12,16,24,36,56을 열거한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "63c5658898e3fb743ea5519e3b8e6feca0347cec513b458ef4da59aeaa8205e7"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "436a6b9a8b994fc0a2e193756d64a429929f758600b7b356d9ecb7351c95d3c1"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 24,
+      "questionUid": "qid_v1_2d5193aca89887225a89c1125ab7023930c410d42bf3131c2b45f7853d57700b",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "[서술형 4] 두 상자 $A$, $B$에서 공을 한 개씩 독립적으로 뽑아 적힌 자연수를 각각 $a$, $b$라 하자. $a$가 홀수일 확률은 $\\dfrac34$이고, $a+b$가 홀수일 확률은 $\\dfrac58$이다. $b$가 홀수일 확률을 구하는 과정을 서술하시오. [6점]",
+            "termId": 1
+          },
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "[서술형 4] 두 상자 $A$, $B$에서 공을 한 개씩 독립적으로 뽑아 적힌 자연수를 각각 $a$, $b$라 하자. $a$가 홀수일 확률은 $\\dfrac34$이고, $a+b$가 홀수일 확률은 $\\dfrac58$이다. $b$가 홀수일 확률을 구하는 과정을 서술하시오. [6점]",
+            "termId": 130
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "[서술형 4] 두 상자 $A$, $B$에서 공을 한 개씩 독립적으로 뽑아 적힌 자연수를 각각 $a$, $b$라 하자. $a$가 홀수일 확률은 $\\dfrac34$이고, $a+b$가 홀수일 확률은 $\\dfrac58$이다. $b$가 홀수일 확률을 구하는 과정을 서술하시오. [6점]",
+            "termId": 286
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "[서술형 4] 두 상자 $A$, $B$에서 공을 한 개씩 독립적으로 뽑아 적힌 자연수를 각각 $a$, $b$라 하자. $a$가 홀수일 확률은 $\\dfrac34$이고, $a+b$가 홀수일 확률은 $\\dfrac58$이다. $b$가 홀수일 확률을 구하는 과정을 서술하시오. [6점]",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "홀수",
+            "src": "solution",
+            "quote": "[키포인트] 합이 홀수인 두 경우의 확률을 미지수로 나타내어 일차방정식을 세운다.",
+            "termId": 680,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "여사건",
+            "src": "solution",
+            "quote": "그러면 $b$가 짝수일 확률은 $1-p$이다.",
+            "termId": 253,
+            "evidenceType": "IMPLIED",
+            "justification": "미지 홀수확률p에 대한 짝수확률을1−p로 놓는다."
+          },
+          {
+            "term": "확률의곱셈정리",
+            "src": "solution",
+            "quote": "독립적으로 뽑으므로 그 확률은 $\\dfrac34(1-p)$이다.",
+            "termId": 523,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "배반사건",
+            "src": "solution",
+            "quote": "두 경우는 동시에 일어나지 않으므로 $\\dfrac34(1-p)+\\dfrac14p=\\dfrac58$이다.",
+            "termId": 521,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "양변에 $8$을 곱하면 $6(1-p)+2p=5$이다.",
+            "termId": 64,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "[서술형 4] 두 상자 $A$, $B$에서 공을 한 개씩 독립적으로 뽑아 적힌 자연수를 각각 $a$, $b$라 하자. $a$가 홀수일 확률은 $\\dfrac34$이고, $a+b$가 홀수일 확률은 $\\dfrac58$이다. $b$가 홀수일 확률을 구하는 과정을 서술하시오. [6점]",
+            "termId": 1
+          },
+          {
+            "term": "독립사건",
+            "src": "stem",
+            "quote": "[서술형 4] 두 상자 $A$, $B$에서 공을 한 개씩 독립적으로 뽑아 적힌 자연수를 각각 $a$, $b$라 하자. $a$가 홀수일 확률은 $\\dfrac34$이고, $a+b$가 홀수일 확률은 $\\dfrac58$이다. $b$가 홀수일 확률을 구하는 과정을 서술하시오. [6점]",
+            "termId": 633
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "합이 홀수인 서로 다른 홀짝 두 경우를 독립곱으로 나타내어3/4(1−p)+1/4p=5/8의 일차방정식으로 p를 역산한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6c41b97b22d0a99e2d5a1a8493a8216ee33ed48fa5c59fe27163d293c78c5c76"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1ddfdcf488df5d6d1486f049bb84547b7fff2dfca1652e89b2cf9aa2764bc7a0"
+        }
+      ]
+    }
+  ]
+}

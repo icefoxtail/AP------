@@ -1,0 +1,52 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "xTitle": "독서 시간(분)",
+    "yTitle": "상대도수",
+    "grid": true,
+    "series": [
+      {
+        "name": "A",
+        "relativeFrequencies": [
+          "0.1",
+          "0.15",
+          "0.25",
+          "0.3",
+          "0.2"
+        ]
+      },
+      {
+        "name": "B",
+        "relativeFrequencies": [
+          "0.15",
+          "0.2",
+          "0.15",
+          "0.3",
+          "0.2"
+        ]
+      }
+    ]
+  },
+  "caption": "두 집단의 상대도수분포다각형",
+  "accessibilityDescription": "두 집단의 상대도수분포다각형이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 그래프는 두 학교 $A$, $B$ 학생들의 하루 독서 시간에 대한 상대도수의 분포를 나타낸 것이다. 조사한 $A$학교 학생 수는 $B$학교보다 $40$명 많다. $B$학교에서 독서 시간이 $30$분 이상 $40$분 미만인 학생이 $72$명일 때, 두 학교의 독서 시간이 $20$분 이상 $30$분 미만인 학생 수의 차는? (4점)",
+      "mappedTo": "chart",
+      "sourceQuote": "다음 그래프는 두 학교 $A$, $B$ 학생들의 하루 독서 시간에"
+    }
+  ],
+  "newVisualInformation": [
+    "두 집단의 기준 계급과 목표 계급의 상대도수를 서로 다른 선에서 판독해야 한다."
+  ]
+}

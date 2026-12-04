@@ -1,0 +1,1775 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "original/high/h2/2final/26_제일고_2학기_기말_고2_확률과통계_기출.js",
+  "sourceGitBlobSha": "282c3d70e4a2f268b1ac5e69da3a843688723eec",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "GPT",
+    "at": "2026-12-04"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_4fefec0693bfa075c134d408e3794ed79311ebca1e01e4a1eb5a602b259c02d7",
+      "sourceOrdinal": 1,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "확률변수",
+            "termId": 254,
+            "src": "stem",
+            "quote": "확률변수"
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "choices",
+            "quote": "관중 수"
+          },
+          {
+            "term": "연속확률변수",
+            "termId": 525,
+            "src": "choices",
+            "quote": "연필의 길이"
+          }
+        ],
+        "goal": [
+          {
+            "term": "이산확률변수",
+            "termId": 524,
+            "src": "stem",
+            "quote": "이산확률변수가"
+          }
+        ],
+        "method": [
+          {
+            "term": "정의",
+            "termId": 369,
+            "src": "solution",
+            "quote": "이산확률변수는 가질 수 있는 값을 하나씩 셀 수 있는",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분류",
+            "termId": 320,
+            "src": "solution",
+            "quote": "연속적으로 변할 수 있다",
+            "evidenceType": "IMPLIED",
+            "justification": "측정값이 연속인지 셀 수 있는지 분류"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "셀 수 있는 값과 연속 측정값 구분"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f6f844d08389dfbb7598189acf5204f49daa641c1753a7aab633f4bc0178ff56",
+      "sourceOrdinal": 2,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "모집단",
+            "termId": 528,
+            "src": "choices",
+            "quote": "모집단의 크기"
+          },
+          {
+            "term": "복원추출",
+            "termId": 531,
+            "src": "choices",
+            "quote": "복원추출"
+          },
+          {
+            "term": "비복원추출",
+            "termId": 532,
+            "src": "choices",
+            "quote": "비복원추출"
+          },
+          {
+            "term": "전수조사",
+            "termId": 731,
+            "src": "choices",
+            "quote": "전수조사"
+          },
+          {
+            "term": "표본조사",
+            "termId": 730,
+            "src": "choices",
+            "quote": "표본조사"
+          }
+        ],
+        "goal": [
+          {
+            "term": "전수조사",
+            "termId": 731,
+            "src": "choices",
+            "quote": "모든 경우에 실시할 수 있다"
+          }
+        ],
+        "method": [
+          {
+            "term": "정의",
+            "termId": 369,
+            "src": "solution",
+            "quote": "전수조사는 모든 대상을 조사하는 방법",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "solution",
+            "quote": "임의추출에서는 각 대상이 같은 확률로",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "조사 가능성과 표본추출 정의의 참거짓 판정"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_696cddd11080d5456867e756967f4d0d4342347efcfae94e08c956c10a7960f0",
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률분포표",
+            "termId": 636,
+            "src": "stem",
+            "quote": "확률분포표"
+          },
+          {
+            "term": "이산확률변수",
+            "termId": 524,
+            "src": "stem",
+            "quote": "여학생의 수를 확률변수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "$a$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "확률의총합",
+            "src": "solution",
+            "quote": "각 확률의 합은 $1$",
+            "evidenceType": "NAMED",
+            "termId": 757
+          },
+          {
+            "term": "등식의성질",
+            "termId": 433,
+            "src": "solution",
+            "quote": "$a+\\dfrac{4}{10}=1$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "임의로 뽑으려고"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "전체 확률 합이 1"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_a2cd9c7dc9c35431a9764ac5b95c7d90da5c29d4a14bec4d80ed9c1f5463b678",
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률분포표",
+            "termId": 636,
+            "src": "stem",
+            "quote": "확률분포표"
+          },
+          {
+            "term": "이산확률변수",
+            "termId": 524,
+            "src": "stem",
+            "quote": "이산확률변수"
+          },
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "$P(X=x)$",
+            "termId": 130
+          }
+        ],
+        "goal": [
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "stem",
+            "quote": "$E\\left(\\dfrac{3}{2}X+1\\right)$"
+          }
+        ],
+        "method": [
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "solution",
+            "quote": "각 값에 그 확률을 곱하여 모두 더한",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률변수의일차식",
+            "termId": 684,
+            "src": "solution",
+            "quote": "기댓값의 성질",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "가중평균으로 기댓값을 구한 뒤 일차변환"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f256c42a38faac668a28bb1e42266ac704b11b0596fee5ffddf22fe223497c37",
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "termId": 258,
+            "src": "stem",
+            "quote": "정규분포"
+          },
+          {
+            "term": "표본평균",
+            "termId": 259,
+            "src": "stem",
+            "quote": "표본평균"
+          },
+          {
+            "term": "표본의크기",
+            "termId": 638,
+            "src": "stem",
+            "quote": "9명을"
+          }
+        ],
+        "goal": [
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "평균과 표준편차"
+          },
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "stem",
+            "quote": "표준편차의 합"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "합은"
+          }
+        ],
+        "method": [
+          {
+            "term": "표본평균",
+            "termId": 259,
+            "src": "solution",
+            "quote": "표본평균의 평균은",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "solution",
+            "quote": "$\\dfrac{\\sigma}{\\sqrt n}$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "임의추출"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "표본평균의 평균과 표준편차 공식 직접 적용"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_ef911516440474f75f307164f25ea92764e35492a51c72fdaa185211b0273bb2",
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "stem",
+            "quote": "이항분포"
+          },
+          {
+            "term": "표준정규분포",
+            "termId": 527,
+            "src": "stem",
+            "quote": "표준정규분포표"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "$P(42\\le X\\le 51)$"
+          }
+        ],
+        "method": [
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "solution",
+            "quote": "$V(X)=",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정규근사",
+            "src": "solution",
+            "quote": "이항분포를 정규분포",
+            "evidenceType": "NAMED",
+            "termId": 758
+          },
+          {
+            "term": "표준화",
+            "termId": 729,
+            "src": "solution",
+            "quote": "표준화",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "solution",
+            "quote": "대칭성",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "42\\le X\\le 51"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "이항분포 평균·분산으로 정규근사 후 표준화"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_784ee2afa4cec0f66963e0ce349452f5c9dc4cbd55e2f0f6416cb6c7a8491af8",
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "표준점수",
+            "src": "stem",
+            "quote": "표준점수",
+            "termId": 759
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "평균"
+          },
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "stem",
+            "quote": "표준편차"
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서",
+            "termId": 29,
+            "src": "stem",
+            "quote": "높은 과목 순"
+          }
+        ],
+        "method": [
+          {
+            "term": "표준점수",
+            "src": "solution",
+            "quote": "표준점수 공식",
+            "evidenceType": "NAMED",
+            "termId": 759
+          },
+          {
+            "term": "대소비교",
+            "termId": 28,
+            "src": "solution",
+            "quote": "높은 순서는",
+            "evidenceType": "IMPLIED",
+            "justification": "세 표준점수 크기 비교"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "표준점수로 환산하여 순서 비교"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_9a0d00a81b655d008d3a5bac325dd379d58cb817b3dca0ac7d7bc6e5dcd44cd6",
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "termId": 258,
+            "src": "stem",
+            "quote": "정규분포"
+          },
+          {
+            "term": "표본의크기",
+            "termId": 638,
+            "src": "stem",
+            "quote": "36명을"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "40분 이상일 확률"
+          }
+        ],
+        "method": [
+          {
+            "term": "표본평균",
+            "termId": 259,
+            "src": "solution",
+            "quote": "표본의 크기가",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준화",
+            "termId": 729,
+            "src": "solution",
+            "quote": "표준화",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "여사건",
+            "termId": 253,
+            "src": "solution",
+            "quote": "0.5-P",
+            "evidenceType": "IMPLIED",
+            "justification": "오른쪽 꼬리에서 평균부터 경계까지 제외"
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "임의추출"
+          },
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "40분 이상"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "표본평균 표준편차와 오른쪽 꼬리 확률"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_558d49a037bc654ba91408b6910eff6d46fbd4771e733a8914224128f5301235",
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "모비율",
+            "termId": 639,
+            "src": "stem",
+            "quote": "비율이 $0.9$"
+          },
+          {
+            "term": "표본의크기",
+            "termId": 638,
+            "src": "stem",
+            "quote": "100명을"
+          },
+          {
+            "term": "표본비율",
+            "termId": 640,
+            "src": "stem",
+            "quote": "응답한 학생의 비율"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "이하일 확률"
+          }
+        ],
+        "method": [
+          {
+            "term": "표본비율",
+            "termId": 640,
+            "src": "solution",
+            "quote": "표본비율",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "solution",
+            "quote": "$V(",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정규근사",
+            "src": "solution",
+            "quote": "으로 근사한다",
+            "evidenceType": "NAMED",
+            "termId": 758
+          },
+          {
+            "term": "표준화",
+            "termId": 729,
+            "src": "solution",
+            "quote": "표준화",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "solution",
+            "quote": "대칭성",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "임의추출"
+          },
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "이하일"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "표본비율 표준오차로 정규근사"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_85f72defd82271178e59efc75c2caa313c9501adc659666a116c571db0d0874c",
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "termId": 258,
+            "src": "stem",
+            "quote": "정규분포"
+          },
+          {
+            "term": "확률변수",
+            "termId": 254,
+            "src": "stem",
+            "quote": "확률변수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "실수 $k$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "표준화",
+            "termId": 729,
+            "src": "solution",
+            "quote": "P\\left(-\\dfrac3k\\le Z\\le0\\right)",
+            "evidenceType": "IMPLIED",
+            "justification": "각 정규변수의 표준화"
+          },
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "solution",
+            "quote": "P\\left(0\\le Z\\le\\dfrac3k\\right)",
+            "evidenceType": "IMPLIED",
+            "justification": "정규분포 좌우 대칭"
+          },
+          {
+            "term": "이차방정식",
+            "termId": 65,
+            "src": "solution",
+            "quote": "k^2-k-12=0",
+            "evidenceType": "IMPLIED",
+            "justification": "이차방정식으로 매개변수 결정"
+          },
+          {
+            "term": "인수분해",
+            "termId": 42,
+            "src": "solution",
+            "quote": "(k-4)(k+3)=0",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "$k>1$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "두 확률의 표준화와 대칭성으로 이차방정식 구성"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_a7474258af334add56091743f59552ab36b1283cf53c78bf5106c87c0a5d0a1f",
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "연속확률변수",
+            "termId": 525,
+            "src": "stem",
+            "quote": "연속확률변수"
+          },
+          {
+            "term": "확률밀도함수",
+            "termId": 690,
+            "src": "stem",
+            "quote": "확률밀도함수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$a+b$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "확률의총합",
+            "src": "solution",
+            "quote": "전체 넓이는 $1$",
+            "evidenceType": "NAMED",
+            "termId": 757
+          },
+          {
+            "term": "삼각형넓이공식",
+            "termId": 752,
+            "src": "solution",
+            "quote": "삼각형의 넓이",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "직사각형의 넓이",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "양수"
+          },
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "0\\le X\\le 3"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "전체 넓이 1로 밀도 계수와 부분 넓이 계산"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d9fe924a0584d634b3c391924c6fb219cadab336caa27169cf9dc5acab340711",
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "stem",
+            "quote": "이항분포"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "stem",
+            "quote": "$V(7X-2)=84$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "비율",
+            "termId": 650,
+            "src": "stem",
+            "quote": "\\dfrac{P(X=1)}{P(X=0)}"
+          }
+        ],
+        "method": [
+          {
+            "term": "확률변수의일차식",
+            "termId": 684,
+            "src": "solution",
+            "quote": "분산의 성질",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "이차방정식",
+            "termId": 65,
+            "src": "solution",
+            "quote": "49p^2-49p+6=0",
+            "evidenceType": "IMPLIED",
+            "justification": "이차방정식으로 모수 복원"
+          },
+          {
+            "term": "인수분해",
+            "termId": 42,
+            "src": "solution",
+            "quote": "(7p-1)(7p-6)=0",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률질량함수",
+            "termId": 526,
+            "src": "solution",
+            "quote": "이항분포의 확률질량함수",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "0<p<\\dfrac{1}{2}"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "분산 변환에서 모수를 복원하고 확률질량의 비 계산"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_1de4fe7a8a7dd5d9ca93c778e995773a248365cebd0ec5b015c23fcf429ef88d",
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "신뢰구간",
+            "termId": 678,
+            "src": "stem",
+            "quote": "신뢰구간"
+          },
+          {
+            "term": "신뢰도",
+            "termId": 535,
+            "src": "stem",
+            "quote": "99%"
+          },
+          {
+            "term": "모비율",
+            "termId": 639,
+            "src": "stem",
+            "quote": "시민의 비율 $p$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "찬성한 사람의 수"
+          }
+        ],
+        "method": [
+          {
+            "term": "표본비율",
+            "termId": 640,
+            "src": "solution",
+            "quote": "중심은 표본비율",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "신뢰구간",
+            "termId": 678,
+            "src": "solution",
+            "quote": "반길이",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표본의크기",
+            "termId": 638,
+            "src": "solution",
+            "quote": "$\\sqrt n=20$",
+            "evidenceType": "IMPLIED",
+            "justification": "표본의 크기 역산"
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "임의추출"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "신뢰구간 중심·반길이에서 표본비율과 표본크기 복원"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_ecf87577ffd47af8a29c89cb375930511f9020053c81af82fc75c2fb4cd24bf7",
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "신뢰구간",
+            "termId": 678,
+            "src": "stem",
+            "quote": "신뢰구간"
+          },
+          {
+            "term": "신뢰도",
+            "termId": 535,
+            "src": "stem",
+            "quote": "신뢰도 95%"
+          },
+          {
+            "term": "모평균",
+            "termId": 676,
+            "src": "stem",
+            "quote": "모평균"
+          }
+        ],
+        "goal": [
+          {
+            "term": "신뢰구간",
+            "termId": 678,
+            "src": "stem",
+            "quote": "신뢰구간의 길이"
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "신뢰구간의 길이는",
+            "termId": 215
+          }
+        ],
+        "method": [
+          {
+            "term": "신뢰구간",
+            "termId": 678,
+            "src": "solution",
+            "quote": "신뢰구간의 길이",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정비례",
+            "termId": 290,
+            "src": "solution",
+            "quote": "$2\\times2.58\\times3=15.48$",
+            "evidenceType": "IMPLIED",
+            "justification": "동일 표준오차에서 신뢰계수와 길이가 비례"
+          }
+        ],
+        "condition": [
+          {
+            "term": "신뢰도",
+            "termId": 535,
+            "src": "stem",
+            "quote": "신뢰도 99%"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "신뢰구간 길이와 신뢰계수 비례관계"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_dedd18e3f335d4f232231fb339b105c54d10fcc1fddb20eabcdda0a16c58909b",
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률분포표",
+            "termId": 636,
+            "src": "stem",
+            "quote": "확률분포"
+          },
+          {
+            "term": "절댓값",
+            "termId": 24,
+            "src": "stem",
+            "quote": "\\lvert X-m\\rvert"
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "평균이 $m$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "stem",
+            "quote": "$V(2X-1)$"
+          }
+        ],
+        "method": [
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "solution",
+            "quote": "분산의 정의",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "solution",
+            "quote": "E(Y^2)",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률변수의일차식",
+            "termId": 684,
+            "src": "solution",
+            "quote": "분산의 성질",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "절댓값 제곱으로 분산을 제곱기댓값으로 재해석"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3802f6be41f56124c059f1d1caa71306c8ac8186abe1013214b4e77fd12d934e",
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률밀도함수",
+            "termId": 690,
+            "src": "stem",
+            "quote": "확률밀도함수"
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "stem",
+            "quote": "그래프"
+          },
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "조건을 만족시킬"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "$p+q$의 값"
+          },
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "P\\left(m\\le X\\le\\dfrac{12}{5}\\right)"
+          }
+        ],
+        "method": [
+          {
+            "term": "삼각형넓이공식",
+            "termId": 752,
+            "src": "solution",
+            "quote": "삼각형의 넓이",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "연립방정식",
+            "termId": 67,
+            "src": "solution",
+            "quote": "㉠, ㉡을 더하면",
+            "evidenceType": "IMPLIED",
+            "justification": "두 넓이 조건을 연립"
+          },
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "두 삼각형은 닮음",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음비",
+            "termId": 721,
+            "src": "solution",
+            "quote": "닮음비",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "양수"
+          },
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "0\\le X\\le 3"
+          },
+          {
+            "term": "서로소",
+            "termId": 19,
+            "src": "stem",
+            "quote": "서로소"
+          },
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "좌우 넓이 조건에서 계수 복원 후 닮음의 넓이비 활용"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_f40f0201fc0909330854a573a982814b730cdf58f9a1a872f995ade45fdde14f",
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이산확률변수",
+            "termId": 524,
+            "src": "stem",
+            "quote": "이산확률변수"
+          },
+          {
+            "term": "확률질량함수",
+            "termId": 526,
+            "src": "stem",
+            "quote": "확률질량함수"
+          },
+          {
+            "term": "기댓값",
+            "termId": 255,
+            "src": "stem",
+            "quote": "$E(X^2)=85$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "$n$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "치환",
+            "termId": 52,
+            "src": "solution",
+            "quote": "확률변수 $Y=",
+            "evidenceType": "IMPLIED",
+            "justification": "변수의 일차 치환"
+          },
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "solution",
+            "quote": "이항분포이므로",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률변수의일차식",
+            "termId": 684,
+            "src": "solution",
+            "quote": "기댓값의 성질",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "solution",
+            "quote": "$V(X)=E(X^2)",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "인수분해",
+            "termId": 42,
+            "src": "solution",
+            "quote": "(n-17)(n+20)=0",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "확률질량함수에서 이항분포 구조를 읽고 제곱기댓값과 분산 연결"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3f26ad28b49a4c271c61fd4836b1bc02a3da45fbe166db3d97c23ecd41df195f",
+      "sourceOrdinal": 18,
+      "format": "빈칸 채우기",
+      "slots": {
+        "given": [
+          {
+            "term": "모비율",
+            "termId": 639,
+            "src": "stem",
+            "quote": "모비율"
+          },
+          {
+            "term": "표본비율",
+            "termId": 640,
+            "src": "stem",
+            "quote": "표본비율"
+          },
+          {
+            "term": "신뢰구간",
+            "termId": 678,
+            "src": "stem",
+            "quote": "신뢰구간"
+          },
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "stem",
+            "quote": "이항분포"
+          }
+        ],
+        "goal": [
+          {
+            "term": "모비율",
+            "termId": 639,
+            "src": "stem",
+            "quote": "( 가 )"
+          },
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "stem",
+            "quote": "( 나 )"
+          },
+          {
+            "term": "신뢰구간",
+            "termId": 678,
+            "src": "stem",
+            "quote": "( 다 )"
+          },
+          {
+            "term": "표본의크기",
+            "termId": 638,
+            "src": "stem",
+            "quote": "( 라 )"
+          }
+        ],
+        "method": [
+          {
+            "term": "정의",
+            "termId": 369,
+            "src": "solution",
+            "quote": "모집단 전체에서 어떤 특성을 갖는 사건의 비율은 모비율",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "solution",
+            "quote": "$B(n,p)$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "신뢰구간",
+            "termId": 678,
+            "src": "solution",
+            "quote": "모평균의 신뢰구간 길이",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "신뢰도",
+            "termId": 535,
+            "src": "stem",
+            "quote": "신뢰도를 유지"
+          },
+          {
+            "term": "표본의크기",
+            "termId": 638,
+            "src": "stem",
+            "quote": "표본의 크기"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "모비율 정의와 이항분포, 신뢰도와 구간 길이의 성질"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_811e603662313cc5f4afcc197c4864b57034d8cbb69fa49bf1c7a415c97a9a1f",
+      "sourceOrdinal": 19,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "termId": 258,
+            "src": "stem",
+            "quote": "정규분포"
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "평균"
+          },
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "stem",
+            "quote": "표준편차"
+          },
+          {
+            "term": "표본의크기",
+            "termId": 638,
+            "src": "stem",
+            "quote": "9병"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "불량품으로 판정될 확률"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "용량의 합",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "solution",
+            "quote": "$V(S)=",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준화",
+            "termId": 729,
+            "src": "solution",
+            "quote": "표준화",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대칭성",
+            "termId": 110,
+            "src": "solution",
+            "quote": "P(Z<-2)",
+            "evidenceType": "IMPLIED",
+            "justification": "좌측 꼬리와 대칭성"
+          },
+          {
+            "term": "확률의덧셈정리",
+            "termId": 522,
+            "src": "solution",
+            "quote": "두 경우는 동시에 일어날 수 없으므로",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "임의추출"
+          },
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "미만이거나"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "정규변수의 합을 표준화하여 양쪽 꼬리 확률 합산"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_25520dd287b9868bc63cc09873561aeb2805ba234d788d52d47aa5703a3583fd",
+      "sourceOrdinal": 20,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "모비율",
+            "termId": 639,
+            "src": "stem",
+            "quote": "80%"
+          },
+          {
+            "term": "확률변수",
+            "termId": 254,
+            "src": "stem",
+            "quote": "확률변수 $X$"
+          },
+          {
+            "term": "표준정규분포",
+            "termId": 527,
+            "src": "stem",
+            "quote": "표준정규분포표"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "P(84\\le X\\le 90)"
+          }
+        ],
+        "method": [
+          {
+            "term": "이항분포",
+            "termId": 257,
+            "src": "solution",
+            "quote": "$Y\\sim B(n,0.2)$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정규근사",
+            "src": "solution",
+            "quote": "정규분포로 근사",
+            "evidenceType": "NAMED",
+            "termId": 758
+          },
+          {
+            "term": "표준화",
+            "termId": 729,
+            "src": "solution",
+            "quote": "표준화",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "치환",
+            "termId": 52,
+            "src": "solution",
+            "quote": "$t=\\sqrt n$이라 놓으면",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "인수분해",
+            "termId": 42,
+            "src": "solution",
+            "quote": "(t-10)(t+6)=0",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수"
+          },
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "12명 이상"
+          },
+          {
+            "term": "임의추출",
+            "termId": 665,
+            "src": "stem",
+            "quote": "임의로 택"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "불만족 인원 확률로 표본크기를 역추론한 뒤 만족 인원 확률 계산"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_9a951745cad98389a8039be9be60b8e5a47d76ea0176fcccc30716713ddf5a3c",
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "연속확률변수",
+            "termId": 525,
+            "src": "stem",
+            "quote": "연속확률변수"
+          },
+          {
+            "term": "확률밀도함수",
+            "termId": 690,
+            "src": "stem",
+            "quote": "확률밀도함수"
+          },
+          {
+            "term": "절댓값",
+            "termId": 24,
+            "src": "stem",
+            "quote": "\\lvert x-2\\rvert"
+          }
+        ],
+        "goal": [
+          {
+            "term": "매개변수",
+            "termId": 308,
+            "src": "stem",
+            "quote": "$a$와 $k$의 값"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "먼저 $0<a\\le2$인 경우",
+            "evidenceType": "IMPLIED",
+            "justification": "정의역 위치 분류"
+          },
+          {
+            "term": "사다리꼴",
+            "termId": 167,
+            "src": "solution",
+            "quote": "사다리꼴의 넓이",
+            "evidenceType": "IMPLIED",
+            "justification": "사다리꼴 넓이 공식 사용"
+          },
+          {
+            "term": "삼각형넓이공식",
+            "termId": 752,
+            "src": "solution",
+            "quote": "두 삼각형 넓이",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "등식의성질",
+            "termId": 433,
+            "src": "solution",
+            "quote": "양쪽 넓이가 같으므로",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "termId": 396,
+            "src": "stem",
+            "quote": "양수"
+          },
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "a-4\\le X\\le a"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "정의역 경우 분류 후 V자 그래프의 좌우 넓이로 매개변수 결정"
+      },
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "itemCount": 21,
+    "sourceGitBlobSha": "282c3d70e4a2f268b1ac5e69da3a843688723eec",
+    "matchedQuotes": 185,
+    "validatorFail": [],
+    "validatorWarn": []
+  }
+}

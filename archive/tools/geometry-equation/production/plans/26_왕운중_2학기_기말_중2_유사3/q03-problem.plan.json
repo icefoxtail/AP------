@@ -1,0 +1,227 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "18",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "24",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "B",
+    "A",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 480
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "a1x0",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 41.63353933657021,
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "a1x1",
+        "refs": [
+          "B",
+          "E",
+          "D"
+        ],
+        "value": 41.633539336570195,
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d1",
+        "from": "A",
+        "to": "B",
+        "label": "15",
+        "style": "CURVE",
+        "unit": "cm",
+        "side": "ABOVE"
+      },
+      {
+        "id": "d2",
+        "from": "B",
+        "to": "D",
+        "label": "6",
+        "style": "CURVE",
+        "unit": "cm",
+        "side": "BELOW"
+      },
+      {
+        "id": "d3",
+        "from": "B",
+        "to": "E",
+        "label": "9",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ]
+  },
+  "caption": "3번의 점과 선분 관계",
+  "accessibilityDescription": "3번의 점과 선분 관계이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "삼각형 $ABC$의 두 변 $AB$, $BC$ 위에 각각 점 $D$, $E$가 있고 $\\angle BAC=\\angle BED$이다. $AB=15\\mathrm{cm}$, $BD=6\\mathrm{cm}$, $BE=9\\mathrm{cm}$일 때, 비 $AD:CE$의 값은? [3점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "삼각형 $ABC$의 두 변 $AB$, $BC$ 위에 각각 점 $D"
+    }
+  ],
+  "newVisualInformation": [
+    "A↔E로 교차하는 대응각과 두 남은 구간 AD·CE를 확인해야 한다."
+  ],
+  "sourceQuote": "삼각형 $ABC$의 두 변 $AB$, $BC$ 위에 각각 점 $D"
+}

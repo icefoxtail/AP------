@@ -353,7 +353,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "밑면 넓이 12a²b²에 높이 6b를 곱하면 주어진 부피 72a²b³이다. 문자 길이의 개념도이며 높이 비율은 고정하지 않는다.",
+    "solutionImageCaption": "밑면 넓이 12a²b²에 높이 6b를 곱하면 주어진 부피 72a²b³이다. 문자 길이의 개념도이며 높이 비율은 고정하지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -485,7 +489,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "5는 열린 끝점이므로 포함되지 않고 1부터 4는 포함된다.",
+    "solutionImageCaption": "5는 열린 끝점이므로 포함되지 않고 1부터 4는 포함된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -573,7 +581,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "6≤a−3<7에서 9≤a<10이다. 9는 허용되지만 10에서는 자연수 해가 7개가 된다.",
+    "solutionImageCaption": "6≤a−3<7에서 9≤a<10이다. 9는 허용되지만 10에서는 자연수 해가 7개가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -617,7 +629,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "거리 x는 음이 아니고 최대 9/4 km이다. 왕복 이동시간과 체류시간의 합이 1시간을 넘지 않는 경계다.",
+    "solutionImageCaption": "거리 x는 음이 아니고 최대 9/4 km이다. 왕복 이동시간과 체류시간의 합이 1시간을 넘지 않는 경계다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -749,7 +765,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "세 식은 (1,2)에서 만난다. 마지막 식은 a=2를 대입한 뒤의 직선이다.",
+    "solutionImageCaption": "세 식은 (1,2)에서 만난다. 마지막 식은 a=2를 대입한 뒤의 직선이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -793,7 +813,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "분모를 없앤 두 직선의 유일한 공통점은 (2,−4)이다. 기울기가 가까워도 두 직선은 일치하지 않는다.",
+    "solutionImageCaption": "분모를 없앤 두 직선의 유일한 공통점은 (2,−4)이다. 기울기가 가까워도 두 직선은 일치하지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -837,7 +861,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "두 식은 동일한 직선을 나타낸다. 표시한 세 점은 예시이며 직선 위의 모든 점이 공통해이다.",
+    "solutionImageCaption": "두 식은 동일한 직선을 나타낸다. 표시한 세 점은 예시이며 직선 위의 모든 점이 공통해이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -881,7 +909,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "가로축은 과자 가격(원), 세로축은 음료수 가격(원)이다. 두 가격 조건의 공통점은 (700,1000)이다.",
+    "solutionImageCaption": "가로축은 과자 가격(원), 세로축은 음료수 가격(원)이다. 두 가격 조건의 공통점은 (700,1000)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -995,7 +1027,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "−2에 닫힌 점을 찍고 왼쪽으로 뻗는다. −2 자체도 해에 포함된다.",
+    "solutionImageCaption": "−2에 닫힌 점을 찍고 왼쪽으로 뻗는다. −2 자체도 해에 포함된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1033,6 +1069,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "두 방정식의 공통해는 (1,−2)이다.",
+    "solutionImageCaption": "두 방정식의 공통해는 (1,−2)이다.",
+    "solutionImageSize": "full"
   }
 ];

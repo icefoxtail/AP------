@@ -277,3 +277,27 @@ test('planner places a moved figure chunk last instead of failing when the head 
   assert.equal(placements.at(-1).chunkEnd, 3, 'the figure chunk is in the final piece');
   assert.equal(placements.filter(item => item.chunkStart <= 3 && item.chunkEnd >= 3).length, 1, 'figure chunk appears in exactly one piece');
 });
+
+test('the primary split probe waits for cloned figures before measuring any chunks', async () => {
+  const start = source.indexOf('    async function waitForClonedImages(');
+  const end = source.indexOf('    // Moves the loaded solution figure', start);
+  const waitForClonedImages = vm.runInNewContext(source.slice(start, end) + '\nwaitForClonedImages;');
+  const cached = {complete:true, naturalWidth:316};
+  const pending = {complete:false, naturalWidth:0, loading:'lazy'};
+  const images = [cached, pending];
+  let release;
+  const finished = waitForClonedImages({querySelectorAll: () => images}, {
+    waitForQuestionImage(image) {
+      assert.equal(image, pending);
+      assert.equal(image.loading, 'eager');
+      return new Promise(resolve => { release = () => { image.complete = true; image.naturalWidth = 316; resolve(); }; });
+    }
+  });
+  assert.equal(pending.naturalWidth, 0);
+  release();
+  await finished;
+  assert.equal(pending.naturalWidth, 316);
+  const split = source.slice(source.indexOf('const shell = query.primary'));
+  assert.ok(split.indexOf('await waitForClonedImages(shell, deps)') >= 0);
+  assert.ok(split.indexOf('await waitForClonedImages(shell, deps)') < split.indexOf('heights.push(flowHeight(shell'));
+});

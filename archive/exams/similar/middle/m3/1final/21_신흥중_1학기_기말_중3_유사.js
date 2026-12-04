@@ -589,7 +589,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "두 포물선 사이에 축과 평행한 정사각형 ABCD가 놓여 있다. 네 점의 좌표는 그림 아래 설명에 제시되어 있다.",
+    "solutionImageCaption": "해설: A=(1/3,1/9), B=(1/3,4/9), C=(2/3,4/9), D=(2/3,1/9)이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,

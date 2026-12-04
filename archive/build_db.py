@@ -2068,8 +2068,8 @@ def verify_existing_source_inventory(arguments):
     }
     for source, old_file in zip(arguments[::2], arguments[1::2]):
         relative = Path(source)
-        if relative.is_absolute() or ".." in relative.parts or not source.startswith("original/"):
-            raise ValueError(f"invalid registered original path: {source}")
+        if relative.is_absolute() or ".." in relative.parts or not source.startswith(("original/", "similar/")):
+            raise ValueError(f"invalid registered exam path: {source}")
         metadata = registered.get(source)
         if not metadata or not str(metadata.get("subject", "")).strip():
             raise ValueError(f"missing registered inventory metadata: {source}")

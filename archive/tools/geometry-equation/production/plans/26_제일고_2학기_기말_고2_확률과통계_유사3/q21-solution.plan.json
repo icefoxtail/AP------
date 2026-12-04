@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "1/10",
+          "-1/10"
+        ],
+        "domain": {
+          "from": "-1",
+          "to": "1",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      },
+      {
+        "id": "R",
+        "kind": "LINE",
+        "coefficients": [
+          "-1/10",
+          "1/10"
+        ],
+        "domain": {
+          "from": "1",
+          "to": "5",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      }
+    ],
+    "regions": [
+      {
+        "id": "S1",
+        "under": "L",
+        "from": "-1",
+        "to": "1",
+        "fill": "BLUE"
+      },
+      {
+        "id": "S2",
+        "under": "R",
+        "from": "1",
+        "to": "3",
+        "fill": "BLUE"
+      },
+      {
+        "id": "S3",
+        "under": "R",
+        "from": "3",
+        "to": "5",
+        "fill": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1",
+        "3",
+        "5"
+      ],
+      "y": [
+        "1/5",
+        "2/5"
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 8
+    },
+    "viewport": [
+      -1.7,
+      5.8,
+      -0.17,
+      0.55
+    ]
+  },
+  "caption": "꼭짓점 1 양쪽의 파란 두 삼각형이 3 이하의 확률 2/5를 이룬다. 오른쪽 3~5의 사다리꼴은 나머지 3/5이다.",
+  "accessibilityDescription": "꼭짓점 1 양쪽의 파란 두 삼각형이 3 이하의 확률 2/5를 이룬다. 오른쪽 3~5의 사다리꼴은 나머지 3/5이다.",
+  "sourceQuote": "$P(X\\le3)<1$이므로 오른쪽 끝 $a+6$은 3보다 크다",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점 1 양쪽의 파란 두 삼각형이 3 이하의 확률 2/5를 이룬다. 오른쪽 3~5의 사다리꼴은 나머지 3/5이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.regions",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점 1 양쪽의 파란 두 삼각형이 3 이하의 확률 2/5를 이룬다. 오른쪽 3~5의 사다리꼴은 나머지 3/5이다."
+  ]
+}

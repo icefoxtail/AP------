@@ -1,0 +1,108 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1/3"
+        ],
+        "domain": {
+          "from": "0",
+          "to": "2",
+          "fromState": "CLOSED",
+          "toState": "OPEN"
+        },
+        "hideLabel": true
+      },
+      {
+        "id": "R",
+        "kind": "LINE",
+        "coefficients": [
+          "1/3",
+          "0"
+        ],
+        "domain": {
+          "from": "2",
+          "to": "3",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -0.3,
+      3.4,
+      -0.12,
+      0.85
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 4
+    },
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3"
+      ],
+      "y": [
+        "1/3",
+        "2/3"
+      ]
+    },
+    "regions": [
+      {
+        "id": "left",
+        "under": "L",
+        "from": "0",
+        "to": "1",
+        "fill": "BLUE"
+      },
+      {
+        "id": "rest",
+        "under": "L",
+        "from": "1",
+        "to": "2",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "right",
+        "under": "R",
+        "from": "2",
+        "to": "3",
+        "fill": "WARM"
+      }
+    ]
+  },
+  "sourceQuote": "확률밀도함수의 그래프와 $x$축 사이의 전체 넓이는 $1$",
+  "caption": "a=1/3일 때 0~2는 삼각형, 2~3은 직사각형이고 0~1의 넓이가 b=1/6이다.",
+  "accessibilityDescription": "a=1/3일 때 0~2는 삼각형, 2~3은 직사각형이고 0~1의 넓이가 b=1/6이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "왼쪽 조각 y=x/3, 오른쪽 조각 y=1/3, x=2의 열린 끝과 닫힌 끝",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1",
+        "graphPlan.axisTickValues"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "0~1 삼각형과 나머지 전체 넓이",
+      "mappedTo": [
+        "graphPlan.regions.0",
+        "graphPlan.regions.1",
+        "graphPlan.regions.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "불연속 경계와 b의 영역을 나타낸다."
+  ]
+}

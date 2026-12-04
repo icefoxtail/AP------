@@ -1135,6 +1135,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_연향중_1학기_기말_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_연향중_1학기_기말_중3_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/17_연향중_1학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "가로축은 시간 t, 세로축은 삼각형 넓이 S이다. 포물선 S(t)=-4(t-5/2)²+25의 꼭짓점은 (5/2,25)이다.",
+    "solutionImageCaption": "삼각형 넓이는 S(t)=-4(t-5/2)²+25이고, t=5/2초일 때 최댓값 25cm²이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_연향중_1학기_기말_중3_유사/q25-solution.plan.json"
   }
 ];

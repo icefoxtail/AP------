@@ -18,6 +18,53 @@ const clinicSrc = fs.readFileSync(path.join(root, 'apmath/js/clinic-print.js'), 
 const LEGACY_COMMIT = 'f401c0478d'; // 공용 모듈로 옮기기 직전 main
 const NOW = '2026-11-29T12:00:00+09:00';
 
+test('기출과 모의고사의 동일 UID는 한 문항이며 두 응시의 순번을 보존한다', () => {
+  const core = require(CORE_PATH);
+  const uid = 'qid_v1_' + 'a'.repeat(64);
+  const original = { archiveFile: 'exams/original.js', questionNo: 8, sourceQuestionUid: uid,
+    sourceArchiveFile: 'exams/original.js', sourceQuestionOrdinal: 8,
+    sourceOriginRefs: [{ sessionId: 'original', assignmentId: 'a1', orderNo: 8 }] };
+  const mock = { archiveFile: 'MIXED:assessment_mock', questionNo: 12,
+    sourceOriginRefs: [{ sessionId: 'mock', assignmentId: 'a2', orderNo: 12 }] };
+  const blueprint = { archive_file: mock.archiveFile, question_no: 12, source_question_uid: uid };
+  for (const [items, blueprints] of [
+    [[{ ...mock, sourceQuestionUid: uid }, original], []],
+    [[mock, original], [blueprint]],
+  ]) {
+    const combined = core.dedupeWrongItemsBySource(items, { db: { exam_blueprints: blueprints } });
+    assert.equal(combined.length, 1);
+    assert.equal(combined[0].sourceQuestionUid, uid);
+    assert.deepEqual(combined[0].sourceOriginRefs, [...mock.sourceOriginRefs, ...original.sourceOriginRefs]);
+  }
+  const conflicting = { ...blueprint, source_question_uid: 'qid_v1_' + 'b'.repeat(64) };
+  assert.equal(core.dedupeWrongItemsBySource([mock, original], { db: { exam_blueprints: [blueprint, conflicting] } }).length, 2);
+  assert.equal(core.dedupeWrongItemsBySource([{ ...mock, questionNo: 8 }, original]).length, 2);
+});
+
+test('저장된 모의고사 키와 원본 UID가 확인되면 과거 응시의 중복도 출제 전에 정리한다', async () => {
+  const core = require(CORE_PATH);
+  const packs = require('../archive/assessment/assessment-pack-core.js');
+  const original = { archiveFile: 'exams/original.js', questionNo: 10,
+    sourceQuestionUid: 'qid_v1_' + 'a'.repeat(64),
+    sourceOriginRefs: [{ sessionId: 'original', orderNo: 10 }] };
+  const pack = { id: 'MOCK_FIXTURE', questions: [{ _sourceFile: 'original.js', _sourceQuestionNo: 10 }] };
+  const window = {
+    APMATH_ASSESSMENT_PACKS_MOCK_2SEM_FINAL: { packs: [pack] },
+    resolveQuestionIdentityReference(ref) {
+      assert.equal(ref.sourceArchiveFile, 'original.js');
+      assert.equal(ref.sourceQuestionNo, 10);
+      return { status: 'RESOLVED_LEGACY_UNAMBIGUOUS', questionUid: original.sourceQuestionUid };
+    },
+  };
+  const archiveFile = `MIXED:${packs.assignKey(pack)}`;
+  const origin = 'https://archive.example/';
+  const rows = await packs.loadAssignedSourceRows([archiveFile], window, origin);
+  const mock = { archiveFile, questionNo: 1, sourceOriginRefs: [{ sessionId: 'mock', orderNo: 1 }] };
+  const combined = core.dedupeWrongItemsBySource([mock, original], { db: { clinic_assessment_sources: rows } });
+  assert.deepEqual(combined, [{ ...original, sourceOriginRefs: [...mock.sourceOriginRefs, ...original.sourceOriginRefs] }]);
+  assert.deepEqual(await packs.loadAssignedSourceRows([archiveFile.replace(/_[a-f0-9]{8}$/, '_00000000')], window, origin), []);
+});
+
 function legacySource() {
   try {
     return execFileSync('git', ['show', `${LEGACY_COMMIT}:apmath/js/clinic-print.js`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });

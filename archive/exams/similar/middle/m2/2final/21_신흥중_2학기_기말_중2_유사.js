@@ -329,7 +329,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-101",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "합동인 5-12-13 삼각형 두 개에서 AC=CE=13이고 ∠ACE=90°이다. 따라서 삼각형 ACE의 넓이는 169/2 cm²이다.",
+    "solutionImageCaption": "두 합동 직각삼각형과 그 사이에 생긴 직각이등변삼각형 ACE를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -424,7 +430,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-091",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "무게중심과 내심의 같은 높이에서 DE=8cm를 구하는 닮음 관계를 나타낸다. AB=15, AC=9이고 G,I는 각각 무게중심과 내심이다. DE가 BC와 평행하고 내심의 높이는 3이다. BC=12, DE=8로 닮음비 2:3을 읽는다.",
+    "solutionImageCaption": "무게중심과 내심의 같은 높이에서 평행선과 닮음비를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q09-solution.plan.json"
   },
   {
     "id": 10,

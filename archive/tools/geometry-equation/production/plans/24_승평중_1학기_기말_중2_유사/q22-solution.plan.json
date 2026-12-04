@@ -48,19 +48,21 @@
           "id": "A",
           "x": "0",
           "y": "4",
-          "coordinates": true
+          "coordinates": true,
+          "labelDirection": "NW"
         },
         {
           "id": "B",
           "x": "-16",
           "y": "0",
-          "coordinates": true
+          "coordinates": false
         },
         {
           "id": "C",
           "x": "4",
           "y": "0",
-          "coordinates": true
+          "coordinates": true,
+          "labelDirection": "NE"
         },
         {
           "id": "O",
@@ -74,7 +76,8 @@
           "id": "base",
           "from": "B",
           "to": "C",
-          "length": true
+          "length": true,
+          "labelDirection": "S"
         },
         {
           "id": "height",
@@ -93,7 +96,8 @@
           ],
           "fill": "LIGHT"
         }
-      ]
+      ],
+      "callouts": []
     }
   },
   "caption": "y축 위의 교점 A와 밑변 BC: 높이 4, 밑변 20",
@@ -121,6 +125,7 @@
     }
   ],
   "newVisualInformation": [
-    "기존 문제 개형에 풀이로 확정한 절편과 밑변·높이를 추가한다."
+    "두 교점의 좌표로 삼각형 ABC를 그리고, 밑변 전체 BC를 선분으로 표시해 그 길이 20을 가운데에 붙인다.",
+    "높이 OA=4를 세로 선분으로 표시한다."
   ]
 }

@@ -1,19 +1,22 @@
 // 4칸 제출 파일 검사. node tools/4slot/validate-4slot.cjs <file.4slot.json> [사전경로]
 // (작업 브랜치 work/4slot-annotate-v1의 같은 이름 도구를 main으로 옮긴 것. 동작은 같고, 가져다 쓸 수 있게 validateData()를 내보낸다.)
 // 실패(종료코드 1): JSON·필드·문항 누락·인용 불일치·사전 밖 용어(후보 미선언)·format·evidence.
-// 한 칸 안에 같은 용어(동의어를 풀어 같은 번호)가 두 번 있으면 FAIL. v1.3~v1.6 선언을 보존하며 기본 검사는 기존 정의를 모두 유지한 v1.6으로 한다.
+// 한 칸 안에 같은 용어(동의어를 풀어 같은 번호)가 두 번 있으면 FAIL. v1.3~v1.7 선언을 보존하며 v1.6까지 작성한 자료와 기존 부분 제출은 기존 사전 결속을 유지한다.
 // 경고(종료코드 0, 다시 보기): goal 방법어, 용어 4개 이하, method 1개, 같은 4칸 문항, method의 사칙연산.
 const fs = require('fs'), path = require('path');
 const { loadExam, itemLookup } = require('./exam-items.cjs');
 const partial = require('./partial-submission.cjs');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
+// Historical private receipt formats import DEFAULT_DICT and bind that path and blob.
 const DEFAULT_DICT = 'docs/architecture/4slot/term-dictionary-v1.6.json';
+const CURRENT_DICT = 'docs/architecture/4slot/term-dictionary-v1.7.json';
 const DICT_FILES = {
   'term-dict-v1.3-2026-11-03': 'docs/architecture/4slot/term-dictionary-v1.3.json',
   'term-dict-v1.4-2026-11-03': 'docs/architecture/4slot/term-dictionary-v1.4.json',
   'term-dict-v1.5-2026-11-04': 'docs/architecture/4slot/term-dictionary-v1.5.json',
-  'term-dict-v1.6-2026-11-15': 'docs/architecture/4slot/term-dictionary-v1.6.json'
+  'term-dict-v1.6-2026-11-15': DEFAULT_DICT,
+  'term-dict-v1.7-2026-12-04': CURRENT_DICT
 };
 const OK_DICT_VERSIONS = Object.keys(DICT_FILES);
 const FORMATS = ['단일 정답', '옳은 것 고르기', '옳지 않은 것 고르기', '보기(ㄱㄴㄷ) 판정', '보기 판정', '빈칸 채우기', '단답', '서술', '증명', '소문항 묶음'];
@@ -34,7 +37,8 @@ function buildLookup(dict) {
 // d: 작업 브랜치 출력(archive-meta-4slot-v0). 반환 {fail, warn, stats}.
 function validateData(d, opts = {}) {
   const root = opts.root || REPO_ROOT;
-  const dict = opts.dict || loadDict(root, opts.dictPath || DEFAULT_DICT);
+  const defaultPath = DICT_FILES[d.dictionaryVersion] === CURRENT_DICT ? CURRENT_DICT : DEFAULT_DICT;
+  const dict = opts.dict || loadDict(root, opts.dictPath || defaultPath);
   const lut = opts.lut || buildLookup(dict);
   const fail = [], warn = [];
   for (const k of ['schemaVersion', 'sourceArchiveFile', 'sourceGitBlobSha', 'dictionaryVersion', 'judgedBy', 'items', 'candidates', 'selfCheck']) if (!(k in d)) fail.push('missing field ' + k);
@@ -99,13 +103,13 @@ function validateData(d, opts = {}) {
     ...(scope ? {scope:partial.SCOPE,unsubmitted:scope.unsubmitted.length,completeExam:false} : {}) } };
 }
 
-module.exports = { validateData, buildLookup, loadDict, norm, REPO_ROOT, DEFAULT_DICT, DICT_FILES, OK_DICT_VERSIONS, FORMATS, SLOTS };
+module.exports = { validateData, buildLookup, loadDict, norm, REPO_ROOT, DEFAULT_DICT, CURRENT_DICT, DICT_FILES, OK_DICT_VERSIONS, FORMATS, SLOTS };
 
 if (require.main === module) {
   const [file, dictArg] = process.argv.slice(2);
   if (!file) { console.error('usage: node tools/4slot/validate-4slot.cjs <file.4slot.json> [dictionary path]'); process.exit(2); }
   const d = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const { fail, warn, stats } = validateData(d, { root: process.cwd(), dictPath: dictArg || DEFAULT_DICT });
+  const { fail, warn, stats } = validateData(d, { root: process.cwd(), dictPath: dictArg });
   console.log(JSON.stringify({ file: path.basename(file), items: stats.items, examItems: stats.examItems, quotes: stats.quotes, fail: fail.length, warn: warn.length }));
   for (const x of fail) console.log('FAIL ' + x); for (const x of warn) console.log('WARN ' + x);
   process.exit(fail.length ? 1 : 0);

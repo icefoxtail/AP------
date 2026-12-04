@@ -837,7 +837,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천고_1학기_중간_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "로그·지수곡선과 A(3,4), B(5,4), C(6,8), D(5,8)의 사다리꼴을 그린다.",
+    "solutionImageCaption": "로그·지수곡선과 A(3,4), B(5,4), C(6,8), D(5,8)의 사다리꼴을 그린다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

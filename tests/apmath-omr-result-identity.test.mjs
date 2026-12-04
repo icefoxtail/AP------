@@ -110,6 +110,25 @@ test('student, teacher individual, and teacher bulk OMR keep one assignment sess
           const role = request.headers.get('X-Fixture-Role');
           const teacher = role ? { id: role, role: 'teacher', name: role } : null;
           const route = url.pathname.startsWith('/api/student-portal/') ? handleStudentPortal : handleExams;
+          if (url.pathname.endsWith('/bulk-omr') && url.searchParams.has('d1-budget')) {
+            const db = env.DB;
+            let calls = 0;
+            function charge() {
+              if (++calls > 50) throw new Error('D1 request budget exceeded');
+            }
+            function wrap(statement) {
+              return {
+                statement,
+                bind: (...values) => wrap(statement.bind(...values)),
+                first: (...args) => { charge(); return statement.first(...args); },
+                all: (...args) => { charge(); return statement.all(...args); },
+              };
+            }
+            env = { ...env, DB: {
+              prepare: sql => wrap(db.prepare(sql)),
+              batch: statements => { charge(); return db.batch(statements.map(item => item.statement)); }
+            } };
+          }
           try {
             return await route(request, env, teacher, url.pathname.split('/').filter(Boolean), url)
               || new Response('Not found', { status: 404 });
@@ -357,6 +376,77 @@ test('student, teacher individual, and teacher bulk OMR keep one assignment sess
     `).first();
     assert.equal(finalSessionCount.count, 1, 'all three input paths must resolve to the same assignment/session');
 
+    // Five existing sessions and one first submission in a 23-question class.
+    const roster = [{ student_id: 'student-a', session_id: sessionId, assignment_id: 'assignment-a', wrong_ids: [1, 4] }];
+    const seedRoster = [];
+    for (let i = 1; i <= 5; i++) {
+      const studentId = 'bulk-student-' + i;
+      const existingId = 'bulk-session-' + i;
+      seedRoster.push(
+        db.prepare("INSERT INTO class_students VALUES ('class-a',?)").bind(studentId),
+        db.prepare("INSERT INTO class_exam_assignment_recipients VALUES ('assignment-a',?)").bind(studentId)
+      );
+      const row = { student_id: studentId, wrong_ids: Array.from({ length: i + 4 }, (_, q) => q + 1) };
+      if (i < 5) {
+        row.session_id = existingId;
+        row.assignment_id = 'assignment-a';
+        seedRoster.push(db.prepare(`
+          INSERT INTO exam_sessions (id,student_id,class_id,exam_title,exam_date,question_count,archive_file,assignment_id,pack_id)
+          VALUES (?,?,'class-a',?,?,23,?,'assignment-a','pack-a')
+        `).bind(existingId, studentId, examTitle, examDate, archiveFile));
+      }
+      roster.push(row);
+    }
+    await db.batch(seedRoster);
+    const classPayload = {
+      exam_title: examTitle, exam_date: examDate, archive_file: archiveFile, question_count: 23,
+      rows: roster.map(row => ({ ...row, class_id: 'class-a' }))
+    };
+    const classSave = await requestJson(mf, 'http://local/api/exam-sessions/bulk-omr?d1-budget', 'POST', classPayload, 'teacher-a');
+    assert.equal(classSave.status, 200, JSON.stringify(classSave.body));
+    assert.equal(classSave.body.saved, roster.length);
+    for (const row of roster) {
+      const sessions = (await db.prepare('SELECT * FROM exam_sessions WHERE student_id=? AND assignment_id=?')
+        .bind(row.student_id, 'assignment-a').all()).results;
+      assert.equal(sessions.length, 1);
+      const saved = sessions[0];
+      if (row.session_id) assert.equal(saved.id, row.session_id);
+      assert.equal(saved.score, Math.round((23 - row.wrong_ids.length) * 100 / 23));
+      assert.deepEqual(await wrongIds(db, saved.id), row.wrong_ids);
+      const items = (await db.prepare('SELECT * FROM assessment_result_items WHERE session_id=? ORDER BY order_no')
+        .bind(saved.id).all()).results;
+      assert.deepEqual(resultIdentityRows(items), frozenIdentity);
+      assert.deepEqual(items.filter(item => item.is_correct === 0).map(item => item.order_no), row.wrong_ids);
+    }
+
+    const firstSubmission = (await db.prepare('SELECT id FROM exam_sessions WHERE student_id=? AND assignment_id=?')
+      .bind(roster.at(-1).student_id, 'assignment-a').first()).id;
+    const retry = await requestJson(mf, 'http://local/api/exam-sessions/bulk-omr?d1-budget', 'POST', classPayload, 'teacher-a');
+    assert.equal(retry.status, 200, JSON.stringify(retry.body));
+    assert.equal(retry.body.saved, roster.length);
+    const retriedSessions = (await db.prepare('SELECT id FROM exam_sessions WHERE student_id=? AND assignment_id=?')
+      .bind(roster.at(-1).student_id, 'assignment-a').all()).results;
+    assert.deepEqual(retriedSessions, [{ id: firstSubmission }]);
+
+    const beforeFailedBatch = await sessionIdentityState(db, sessionId);
+    await db.prepare(`
+      CREATE TRIGGER reject_fixture_result_item BEFORE INSERT ON assessment_result_items
+      WHEN NEW.session_id = 'bulk-session-4'
+      BEGIN SELECT RAISE(ABORT, 'fixture result item failure'); END
+    `).run();
+    const rolledBack = await requestJson(mf, 'http://local/api/exam-sessions/bulk-omr?d1-budget', 'POST', {
+      ...classPayload,
+      rows: classPayload.rows.map(row => ({ ...row, wrong_ids: [23] }))
+    }, 'teacher-a');
+    assert.equal(rolledBack.status, 500, JSON.stringify(rolledBack.body));
+    assert.match(rolledBack.body.error, /fixture result item failure/);
+    assert.deepEqual(await sessionIdentityState(db, sessionId), beforeFailedBatch);
+    const preservedWrong = await db.prepare(
+      'SELECT order_no FROM assessment_result_items WHERE session_id = ? AND is_correct = 0 ORDER BY order_no'
+    ).bind(sessionId).all();
+    assert.deepEqual(preservedWrong.results.map(item => item.order_no), [1, 4]);
+    await db.prepare('DROP TRIGGER reject_fixture_result_item').run();
+
     const newAssignmentSave = await requestJson(mf, 'http://local/api/exam-sessions/new', 'PATCH', {
       student_id: 'student-a', class_id: 'class-a', assignment_id: 'assignment-new', pack_id: 'pack-new',
       exam_title: '새 교사 배정', exam_date: examDate,
@@ -436,7 +526,7 @@ test('student, teacher individual, and teacher bulk OMR keep one assignment sess
   }
 });
 
-test('teacher OMR history keeps custom titles and selects the exact matching session for bulk edits', async () => {
+test('teacher bulk OMR lists class assignments, restores exact sessions and saves newly graded students against the assignment', async () => {
   const qrOmrPath = path.join(root, 'apmath', 'js', 'qr-omr.js');
   const qrOmrSource = fs.readFileSync(qrOmrPath, 'utf8');
   const archiveFile = 'exams/original/high/h2/1final/shared-source.js';
@@ -445,6 +535,15 @@ test('teacher OMR history keeps custom titles and selects the exact matching ses
     { id: 'session-a-23', student_id: 'student-a', class_id: 'class-a', assignment_id: 'assignment-a-23', exam_title: 'CUSTOM TEST A', exam_date: date, question_count: 23, archive_file: archiveFile, updated_at: '2026-10-16T10:00:00Z' },
     { id: 'session-b-23', student_id: 'student-a', class_id: 'class-a', assignment_id: 'assignment-b-23', exam_title: 'CUSTOM TEST B', exam_date: date, question_count: 23, archive_file: archiveFile, updated_at: '2026-10-16T10:01:00Z' },
     { id: 'session-a-7', student_id: 'student-a', class_id: 'class-a', assignment_id: 'assignment-a-7', exam_title: 'CUSTOM TEST A', exam_date: date, question_count: 7, archive_file: archiveFile, updated_at: '2026-10-16T10:02:00Z' }
+  ];
+  const assignments = sessions.map(({ assignment_id, student_id, ...row }) => ({ ...row, id: assignment_id }));
+  assignments.push({ ...assignments[0], id: 'assignment-new', exam_title: '출제만 된 시험' },
+    { ...assignments[0], id: 'assignment-other-class', class_id: 'class-b', exam_title: '다른 반 시험' },
+    { ...assignments[0], id: 'assignment-cancelled', cancelled_at: date, exam_title: '취소 시험' });
+  const wrongAnswers = [
+    { session_id: 'session-a-23', question_id: '1' },
+    { session_id: 'session-b-23', question_id: '2' },
+    { session_id: 'session-b-23', question_id: '5' }
   ];
   const selectedHistory = { value: '' };
   let modalHtml = '';
@@ -461,6 +560,7 @@ test('teacher OMR history keeps custom titles and selects the exact matching ses
   const context = {
     console,
     Date,
+    URLSearchParams,
     Set,
     Map,
     String,
@@ -479,18 +579,10 @@ test('teacher OMR history keeps custom titles and selects the exact matching ses
           { id: 'student-other', name: '합성 학생 B', grade: '고2', status: '재원' }
         ],
         exam_sessions: sessions,
-        wrong_answers: [
-          { session_id: 'session-a-23', question_id: '1' },
-          { session_id: 'session-b-23', question_id: '2' },
-          { session_id: 'session-b-23', question_id: '5' }
-        ]
+        wrong_answers: wrongAnswers
       },
       ui: {
-        omrInput: {
-          examTitle: 'CUSTOM TEST A', examDate: date, questionCount: 23,
-          grade: '고2', classId: 'class-a', archiveFile,
-          selectedHistoryQuestionCount: 23, answers: { 'student-a': { '1': true, '4': true } }, examSelected: true
-        },
+        omrInput: { grade: '고2', classId: 'class-a' },
         omrArchiveQuestionCountCache: { [archiveFile]: null }
       }
     },
@@ -505,6 +597,18 @@ test('teacher OMR history keeps custom titles and selects the exact matching ses
     getTodayExamConfig: () => null,
     showModal: (_title, html) => { modalHtml = html; },
     api: {
+      get: async resource => {
+        const [route, query] = resource.split('?');
+        const parameters = new URLSearchParams(query);
+        if (route === 'class-exam-assignments/recent-summary') return { success: true, assignments };
+        assert.equal(route, 'exam-sessions/by-class');
+        assert.equal(parameters.get('class'), 'class-a');
+        const assignmentId = parameters.get('assignment');
+        const attempt = sessions.filter(row => row.assignment_id === assignmentId);
+        return { success: true, assignments: assignments.filter(row => row.id === assignmentId), sessions: attempt,
+          wrong_answers: wrongAnswers.filter(row => attempt.some(session => session.id === row.session_id)),
+          coverage: { scope: 'assignment', assignment_id: assignmentId } };
+      },
       post: async (path, payload) => {
         bulkPayload = { path, payload: JSON.parse(JSON.stringify(payload)) };
         return { success: true, saved: 1 };
@@ -524,22 +628,18 @@ test('teacher OMR history keeps custom titles and selects the exact matching ses
   assert.equal((defaultRosterHtml.match(/class="omr-student-recipient"[^>]*checked/g) || []).length, 2,
     'all visible roster checkboxes are selected by default');
 
-  const historyRows = JSON.parse(JSON.stringify(vm.runInContext('getOmrHistoricalExamList()', context)));
-  const historyA = historyRows.find(item => item.originalExamTitle === 'CUSTOM TEST A' && item.questionCount === 23);
-  const historyB = historyRows.find(item => item.originalExamTitle === 'CUSTOM TEST B' && item.questionCount === 23);
-  assert.ok(historyA && historyB, 'history retains both custom exam titles for the same source/date/count');
-  const keyA = vm.runInContext('makeOmrHistoryKey', context)(historyA);
-  const keyB = vm.runInContext('makeOmrHistoryKey', context)(historyB);
-  assert.notEqual(keyA, keyB, 'custom exam title contributes to the history option key');
-  assert.equal(vm.runInContext('getOmrSelectedHistoryKey()', context), keyA);
+  await vm.runInContext('loadOmrClassAssignments()', context);
   const historyOptions = vm.runInContext('buildOmrHistoryOptions()', context);
-  assert.ok(historyOptions.includes('CUSTOM TEST A') && historyOptions.includes('CUSTOM TEST B'),
-    'history labels distinguish custom exam titles even when source display titles match');
+  assert.match(historyOptions, /CUSTOM TEST A/);
+  assert.match(historyOptions, /CUSTOM TEST B/);
+  assert.match(historyOptions, /출제만 된 시험/);
+  assert.doesNotMatch(historyOptions, /다른 반 시험|취소 시험/);
 
-  selectedHistory.value = keyB;
+  selectedHistory.value = 'assignment-b-23';
   await vm.runInContext('handleOmrHistoryChange()', context);
-  assert.equal(context.state.ui.omrInput.examTitle, 'CUSTOM TEST B', 'selecting history keeps the saved custom title, not the source display title');
-  assert.equal(vm.runInContext("getOmrExistingSession('student-a')?.id", context), 'session-b-23', 'selected title resolves to its own session ID');
+  assert.equal(context.state.ui.omrInput.examTitle, 'CUSTOM TEST B');
+  assert.equal(vm.runInContext("getOmrExistingSession('student-a')?.id", context), 'session-b-23');
+  assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify([...getOmrExistingWrongSet('student-a')])", context)), ['2', '5']);
 
   await vm.runInContext("openOMR('student-a', '', null, '', 'session-b-23')", context);
   assert.match(modalHtml, /id="omr-session-id-hidden"[^>]*value="session-b-23"/);
@@ -549,22 +649,21 @@ test('teacher OMR history keeps custom titles and selects the exact matching ses
   assert.doesNotMatch(modalHtml, /class="omr-q hidden" value="1" checked/,
     'individual edit pre-fills wrong answers for the selected session only');
 
-  context.state.ui.omrInput.examTitle = 'CUSTOM TEST A';
-  context.state.ui.omrInput.questionCount = 7;
-  context.state.ui.omrInput.selectedHistoryQuestionCount = 0;
-  assert.equal(vm.runInContext("getOmrExistingSession('student-a')?.id", context), 'session-a-7', 'when no history count is selected, current UI count scopes session lookup');
-  context.state.ui.omrInput.questionCount = 8;
-  assert.equal(vm.runInContext("getOmrExistingSession('student-a')", context), null, 'a different question count must not select a same-source history session');
-
-  context.state.ui.omrInput.examTitle = 'CUSTOM TEST B';
-  context.state.ui.omrInput.questionCount = 23;
-  context.state.ui.omrInput.selectedHistoryQuestionCount = 23;
-  vm.runInContext("toggleOmrStudentRecipient('student-other', false)", context);
-  assert.deepEqual(JSON.parse(JSON.stringify(context.state.ui.omrInput.selectedStudentIds)), ['student-a']);
-  await vm.runInContext('saveOmrInputBulk(null)', context);
+  await vm.runInContext('saveOmrInputBulk()', context);
   assert.equal(bulkPayload.path, 'exam-sessions/bulk-omr');
   assert.equal(bulkPayload.payload.exam_title, 'CUSTOM TEST B');
-  assert.equal(bulkPayload.payload.rows.length, 1);
-  assert.equal(bulkPayload.payload.rows[0].session_id, 'session-b-23');
-  assert.equal(bulkPayload.payload.rows[0].assignment_id, 'assignment-b-23');
+  assert.equal(bulkPayload.payload.rows.length, 2);
+  const stored = bulkPayload.payload.rows.find(row => row.student_id === 'student-a');
+  const fresh = bulkPayload.payload.rows.find(row => row.student_id === 'student-other');
+  assert.equal(stored.session_id, 'session-b-23');
+  assert.equal(stored.assignment_id, 'assignment-b-23');
+  assert.equal(fresh.session_id, undefined);
+  assert.equal(fresh.assignment_id, 'assignment-b-23');
+
+  elements['omr-class'].value = 'class-b';
+  await vm.runInContext('handleOmrClassChange()', context);
+  assert.equal(context.state.ui.omrInput.assignmentId, '');
+  assert.equal(vm.runInContext('isOmrExamReady()', context), false);
+  assert.match(vm.runInContext('buildOmrHistoryOptions()', context), /다른 반 시험/);
+  assert.doesNotMatch(vm.runInContext('buildOmrHistoryOptions()', context), /CUSTOM TEST B/);
 });

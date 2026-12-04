@@ -1,0 +1,39 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "CYLINDER",
+      "radius": 3,
+      "helix": {
+        "direction": "FRONT_FIRST",
+        "start": "A",
+        "end": "B",
+        "heightPi": 8
+      }
+    }
+  ],
+  "solidCaption": {
+    "text": "한 바퀴 경로의 한 예"
+  },
+  "caption": "밑면 반지름이 3cm이고 높이가 8πcm인 원기둥의 옆면을 아래 A에서 위 B까지 한 바퀴 도는 경로의 한 예이다.",
+  "accessibilityDescription": "같은 모선의 아래 A에서 위 B까지 원기둥을 한 바퀴 도는 경로의 한 예. 앞면의 경로는 실선, 뒷면의 경로는 점선으로 표시한다.",
+  "sourceQuote": "원기둥의 옆면 위에서 원둘레 방향으로 정확히 한 바퀴 감아",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반지름 3cm, 높이 8πcm",
+      "mappedTo": [
+        "solids[0].radius",
+        "solids[0].helix.heightPi"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "A와 B는 같은 모선의 아래와 위에 있고 한 바퀴 감는다.",
+      "mappedTo": "solids[0].helix"
+    }
+  ],
+  "newVisualInformation": [
+    "앞면과 뒷면의 한 바퀴 경로를 실선과 점선으로 구별한다."
+  ]
+}
