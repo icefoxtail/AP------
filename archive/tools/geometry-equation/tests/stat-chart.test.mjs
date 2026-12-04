@@ -457,3 +457,22 @@ test('render-plan routes a stat-chart plan and reports an unfaithful chart at it
   const r=await renderPlan({item:{sourcePath:'archive/exams/test-exam.js',ordinal:3,dir:'t'},plan:plan({...hist,boundaries:['20','25','31','35']}),outDir:out});
   assert.equal(r.status,'FAILED');assert.equal(r.stage,'stat-chart');assert.equal(r.capability,FIGURE_CAPABILITY);assert.match(r.detail,/STAT_CLASS_WIDTH_UNEQUAL/);
 });
+
+test('a standalone scatter chart binds at the width of its real solution box', async t => {
+  const exam = '24_신흥중_2학기_기말_중3_유사';
+  const sourcePath = 'archive/exams/similar/middle/m3/2final/' + exam + '.js';
+  const planUrl = new URL('../production/plans/' + exam + '/q17-solution.plan.json', import.meta.url);
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'stat-chart-in-page-'));
+  t.after(() => fs.rmSync(outDir, {recursive: true, force: true}));
+
+  const result = await renderPlan({
+    item: {sourcePath, ordinal: 17, figureRole: 'solution', dir: 'scatter'},
+    plan: JSON.parse(fs.readFileSync(planUrl, 'utf8')),
+    outDir
+  });
+
+  assert.equal(result.status, 'ARCHIVE_BOUND', result.detailFull);
+  const {capture} = JSON.parse(fs.readFileSync(path.join(outDir, 'scatter-state.json'), 'utf8'));
+  assert.equal(capture.checks.displayScale, 'PASS');
+  assert.equal(capture.phone.status, 'PASS');
+});
