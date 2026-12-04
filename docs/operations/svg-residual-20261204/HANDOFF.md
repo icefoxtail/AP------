@@ -56,3 +56,5 @@
 - #4381 왕의중 중2 유사 q17-P. 최신 계획의 미지원 equalUnits 및 이미 좌표 라벨에 적힌 y 눈금을 정리했다. 공식 린트·렌더·언어 계약·PNG·학생 시험지 화면 검수 통과. 발문이 주는 절편만 표시하고 교점값과 방정식은 숨겼다.
 - #4380의 기존 Python 검사 실패 `test_tick_label_requires_exact_axis_and_value_binding`는 main과 동일한 테스트·엔진 파일로 재현됐다. 오류는 잘못된 tick geometry fixture의 `TypeError: 'int' object is not iterable`이다. 기존 수리 PR #3756이 있으므로 별도 중복 수리는 하지 않는다.
 - #4247은 기존 타 역할 보존을 위해 실제 최신 main 슬롯에 24장만 덧붙이는 방식으로 수리 중이다. #4248은 여기서 이미 확인한 두 장을 제외한 두 해설 슬롯만 남았다.
+
+#4380의 Node SVG shard 실패 `Cindy refuses unsafe integer/rational and a manufactured double delta-zero PASS`도 수정 없는 main 엔진·테스트에서 단독 재현됐다. PR 본문과 CI에 표시된 오류를 본 작업 회귀와 구분한다. 도함수 활용 q13-S의 기존 alias SVG는 이차함수와 불연속 함수 그림으로, 현행 삼차함수 문항과 불일치한다. 올바른 기존 cubic plan으로 검수 중이며 잘못된 자산은 재사용 대상에서 제외했다.
