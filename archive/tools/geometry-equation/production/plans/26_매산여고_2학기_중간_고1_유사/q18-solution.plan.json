@@ -28,21 +28,105 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "H",
-        "op": "TRANSLATE_POINT",
-        "inputs": [
-          "C"
-        ],
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
         "args": {
-          "dx": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "l",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "expression",
+            "op": "add",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "3"
+              },
+              {
+                "kind": "expression",
+                "op": "mul",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "8"
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "sqrt",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "6"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "b": {
+            "kind": "expression",
+            "op": "sub",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "4"
+              },
+              {
+                "kind": "expression",
+                "op": "mul",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "sqrt",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "6"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "c": {
             "kind": "integer",
             "value": "0"
-          },
-          "dy": {
-            "kind": "integer",
-            "value": "-1"
           }
         },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "l"
+        ],
+        "args": {},
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
       },
@@ -54,12 +138,90 @@
         ],
         "args": {
           "dx": {
-            "kind": "integer",
-            "value": "-1"
+            "kind": "expression",
+            "op": "div",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "neg",
+                "args": [
+                  {
+                    "kind": "expression",
+                    "op": "sub",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "4"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "mul",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "6"
+                          },
+                          {
+                            "kind": "expression",
+                            "op": "sqrt",
+                            "args": [
+                              {
+                                "kind": "integer",
+                                "value": "6"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "integer",
+                "value": "25"
+              }
+            ]
           },
           "dy": {
-            "kind": "integer",
-            "value": "0"
+            "kind": "expression",
+            "op": "div",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "add",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "8"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "6"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "integer",
+                "value": "25"
+              }
+            ]
           }
         },
         "outputType": "POINT",
@@ -67,20 +229,12 @@
       },
       {
         "id": "B",
-        "op": "TRANSLATE_POINT",
+        "op": "POINT_REFLECTION",
         "inputs": [
+          "A",
           "H"
         ],
-        "args": {
-          "dx": {
-            "kind": "integer",
-            "value": "1"
-          },
-          "dy": {
-            "kind": "integer",
-            "value": "0"
-          }
-        },
+        "args": {},
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
       },
@@ -109,6 +263,7 @@
   },
   "displayPoints": [
     "C",
+    "O",
     "H",
     "A",
     "B"
@@ -144,13 +299,15 @@
       ]
     }
   ],
-  "displayLines": [],
+  "displayLines": [
+    "l"
+  ],
   "displayCircles": [
     "circ"
   ],
   "figureRole": "solution",
-  "caption": "중심각과 반현의 길이 관계만 보이도록 현을 수평으로 놓은 모식도이다.",
-  "accessibilityDescription": "중심각과 반현의 길이 관계만 보이도록 현을 수평으로 놓은 모식도이다.",
+  "caption": "원점에서 출발한 할선의 두 교점과 중심이 직각이등변삼각형을 이루는 두 경우 중 하나이다.",
+  "accessibilityDescription": "원점에서 출발한 할선의 두 교점과 중심이 직각이등변삼각형을 이루는 두 경우 중 하나이다.",
   "sourceQuote": "중심이 $(3,4)$이고 반지름이 $\\sqrt2$인 원을 직선 $y=mx$가 두 점",
   "sourceConditions": [
     {
@@ -160,10 +317,10 @@
     }
   ],
   "newVisualInformation": [
-    "중심각과 반현의 길이 관계만 보이도록 현을 수평으로 놓은 모식도이다."
+    "원점에서 출발한 할선의 두 교점과 중심이 직각이등변삼각형을 이루는 두 경우 중 하나이다."
   ],
   "coordinateCanvas": {
-    "width": 470,
-    "height": 390
+    "width": 600,
+    "height": 480
   }
 }

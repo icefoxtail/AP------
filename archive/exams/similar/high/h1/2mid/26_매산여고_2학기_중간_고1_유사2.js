@@ -683,10 +683,10 @@ window.questionBank = [
     "sourceQid": "qid_v1_b82db53c3ed39b3a5c90503c3819845eaf3bc4895ad723511883fc47397101dd",
     "sourceOrdinal": 21,
     "points": 6.0,
-    "content": "유한집합 $A\\subsetneq B$에 대해 $A\\cup X=X$, $B\\cap X=X$를 만족하면서 $A,B$ 어느 쪽과도 같지 않은 $X$가 14개이다. (1) $X$의 포함 관계, (2) $X=A,B$인 경우도 허용한 개수, (3) $B-A$의 원소 수를 차례대로 구하는 과정을 서술하시오. (각 2점) [6점]",
+    "content": "유한집합 $A\\subsetneq B$에 대해 $A\\cup X=X$, $B\\cap X=X$를 만족하면서 $A,B$ 어느 쪽과도 같지 않은 $X$가 14개이다. (1) 양 끝 집합을 제외했을 때 $X$의 포함 관계, (2) $X=A,B$인 경우도 허용한 개수, (3) $B-A$의 원소 수를 차례대로 구하는 과정을 서술하시오. (각 2점) [6점]",
     "choices": [],
-    "answer": "(1) $A\\subseteq X\\subseteq B$, (2) 16개, (3) 4개",
-    "solution": "(1) 합집합 조건은 $A\\subseteq X$, 교집합 조건은 $X\\subseteq B$입니다.\n(2) 제외한 양 끝 집합이 서로 다르므로 가능한 수는 $14+2=16$개입니다.\n(3) $B-A$의 원소만 각각 자유롭게 고릅니다.\n그 수를 $k$라 하면 $2^k=16$이므로 $k=4$입니다."
+    "answer": "(1) $A\\subsetneq X\\subsetneq B$, (2) 16개, (3) 4개",
+    "solution": "(1) 합집합 조건은 $A\\subseteq X$, 교집합 조건은 $X\\subseteq B$입니다.\n양 끝 집합이 제외되어 $A\\subsetneq X\\subsetneq B$입니다.\n(2) 제외한 양 끝 집합이 서로 다르므로 가능한 수는 $14+2=16$개입니다.\n(3) $B-A$의 원소만 각각 자유롭게 고릅니다.\n그 수를 $k$라 하면 $2^k=16$이므로 $k=4$입니다."
   },
   {
     "id": 22,

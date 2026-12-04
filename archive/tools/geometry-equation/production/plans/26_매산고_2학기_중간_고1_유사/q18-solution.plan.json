@@ -181,7 +181,10 @@
   "displayPoints": [
     "An",
     "Bn",
-    "Cn"
+    "Cn",
+    "A",
+    "B",
+    "C"
   ],
   "coordinateLabels": [
     "An",
@@ -209,9 +212,35 @@
         "Cn",
         "An"
       ]
+    },
+    {
+      "id": "before0",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "before1",
+      "refs": [
+        "B",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "before2",
+      "refs": [
+        "C",
+        "A"
+      ],
+      "dashed": true
     }
   ],
-  "displayLines": [],
+  "displayLines": [
+    "diag"
+  ],
   "displayCircles": [],
   "coordinatePlacement": "PANEL",
   "pointNames": {
@@ -234,7 +263,7 @@
     "이동한 기준점의 좌표와 연결 상태를 표시한 완성 도형이다."
   ],
   "coordinateCanvas": {
-    "width": 470,
-    "height": 390
+    "width": 640,
+    "height": 480
   }
 }
