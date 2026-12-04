@@ -100,3 +100,22 @@ else if (has('/issues') && args.includes('POST')) {
     assert.match(retried.stdout, /CREATED #3431 open/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('two failing SVGs on one UID stay one open issue until both files have explicitly passed', () => {
+  const issues = [];
+  const actions = {
+    save: (issue, fields) => ({ number: issue?.number || 3431, ...fields }),
+    canAdvance: () => true,
+  };
+  const first = check, second = { ...check, asset: 'archive/assets/images/q24-detail.svg' };
+  const apply = (id, checks) => reconcileCheckReport({ schemaVersion: 1, sha: revision(id), checks },
+    { repository: 'o/r', id }, issues, actions);
+  apply(1, [first, second]);
+  apply(2, [{ ...first, status: 'pass' }]);
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].state, 'open');
+  assert.ok(issues[0].body.includes(second.asset));
+  apply(3, [{ ...second, uid: undefined, status: 'pass' }]);
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].state, 'closed');
+});
