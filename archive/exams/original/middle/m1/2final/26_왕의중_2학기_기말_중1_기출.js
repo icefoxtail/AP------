@@ -33,7 +33,11 @@ window.questionBank = [
     "difficultyBucket": 1,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q1-solution.svg",
+    "solutionImageAlt": "합동인 삼각형 ABC와 DEF의 세 쌍의 대응변에 같은 눈금이 있고, 각 C와 F에는 각각 45°가 표시되어 있습니다.",
+    "solutionImageCaption": "합동 기호의 순서에 따라 C와 F는 대응합니다. 삼각형의 내각의 합에서 80°와 55°를 빼면 두 각은 모두 45°이므로 옳지 않은 것은 ④입니다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -67,7 +71,12 @@ window.questionBank = [
     "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q2-solution.svg",
+    "solutionImageAlt": "위쪽에는 공통변 AC를 가진 사각형에서 ASA와 SAS 조건을 표시했고, 아래쪽에는 삼각형 ABC와 ADC를 같은 방향으로 펼쳐 대응각과 대응변을 표시했습니다.",
+    "solutionImageCaption": "공통변 AC의 두 끝 각이 각각 같으면 ASA 합동이고, AB와 AD가 같으면 두 변과 끼인각이 각각 같아 SAS 합동입니다. 정답은 ⑤입니다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 3,
@@ -104,7 +113,11 @@ window.questionBank = [
       "CC_TRIANGLE_ANGLE_SUM"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q3-solution.svg",
+    "solutionImageAlt": "정삼각형 ABD와 ACE에서 합동으로 대응하는 두 각에 32°를 표시했고, 꼭짓점 D의 60°를 18°와 42°로 나누었습니다.",
+    "solutionImageCaption": "합동인 두 삼각형에서 ∠DCA는 32°입니다. ∠ADC는 18°이므로 ∠ADB의 60°에서 빼면 42°입니다. 정답은 ②입니다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -140,7 +153,11 @@ window.questionBank = [
       "CC_TRIANGLE_INEQUALITY"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q4-solution.svg",
+    "solutionImageAlt": "원 O에서 호 CD의 중점 P를 잡고 중심각 80°를 두 개의 40°로 나누었습니다. 현 AB, CP, PD에 같은 눈금이 있습니다.",
+    "solutionImageCaption": "중심각이 같은 세 현 AB, CP, PD의 길이는 같습니다. 삼각형 CPD에서 CD는 CP와 PD를 더한 값보다 짧습니다. 옳은 것은 ㄱ, ㄷ이므로 정답은 ②입니다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -207,7 +224,11 @@ window.questionBank = [
     "difficultyBucket": 4,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q6-solution.svg",
+    "solutionImageAlt": "정사각형 안에서 두 반원이 겹치는 렌즈 모양 부분과 원래 색칠된 부분을 같은 회색으로 나타냈습니다. 점선은 중심 M, N과 교점 P를 잇습니다.",
+    "solutionImageCaption": "두 반원의 겹친 부분과 원래 색칠한 부분의 넓이는 같습니다. 반지름 8 cm인 사분원 두 개의 넓이에서 한 변이 8 cm인 정사각형의 넓이를 빼면 (32π−64) cm²입니다. 정답은 ⑤입니다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -240,7 +261,12 @@ window.questionBank = [
     "difficultyBucket": 1,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q7-solution.svg",
+    "solutionImageAlt": "정사면체, 정육면체, 정팔면체, 정십이면체, 정이십면체에 꼭짓점 P를 하나씩 표시하고, 그곳에 모이는 면의 수를 순서대로 3, 3, 4, 3, 5개로 적었습니다.",
+    "solutionImageCaption": "정사면체, 정육면체, 정십이면체는 한 꼭짓점에 면이 3개씩 모입니다. 정팔면체는 4개, 정이십면체는 5개이므로 정답은 ④입니다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 8,
@@ -273,7 +299,12 @@ window.questionBank = [
     "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q8-solution.svg",
+    "solutionImageAlt": "같은 원뿔 두 개의 서로 다른 높이에서 자른 원 모양 단면을 파란색으로 표시했습니다. 꼭짓점에 가까운 단면이 더 작습니다.",
+    "solutionImageCaption": "원뿔을 회전축에 수직으로 자르면 단면은 원입니다. 꼭짓점에 가까이 자를수록 단면의 반지름이 작아지므로 옳지 않은 것은 ③입니다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 9,
@@ -377,7 +408,12 @@ window.questionBank = [
     "difficultyBucket": 3,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q11-solution.svg",
+    "solutionImageAlt": "밑면이 한 변 6 cm인 정사각형인 두 기둥을 나란히 놓았습니다. 우유가 찬 부분의 높이는 5 cm이고 빈 부분의 높이는 7 cm입니다.",
+    "solutionImageCaption": "바닥이 6 cm × 6 cm인 두 사각기둥에서 우유가 찬 부분의 높이는 5 cm이고 빈 부분의 높이는 7 cm입니다. 두 부피를 더하면 432 cm³이므로 정답은 ⑤입니다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 12,
@@ -447,7 +483,11 @@ window.questionBank = [
       "CC_CONE_VOLUME"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q13-solution.svg",
+    "solutionImageAlt": "축을 지나는 원뿔의 삼각형 단면에 밑면 반지름 9 cm, 높이 12 cm, 모선 15 cm가 표시되어 있습니다.",
+    "solutionImageCaption": "전개도의 호의 길이 18π cm가 밑면의 둘레이므로 반지름은 9 cm입니다. 높이가 12 cm인 원뿔의 부피는 324π cm³이므로 정답은 ①입니다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -481,7 +521,12 @@ window.questionBank = [
     "difficultyBucket": 4,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q14-solution.svg",
+    "solutionImageAlt": "전체 원뿔과 여기서 뺄 작은 원뿔, 가운데 원기둥, 아래 원기둥을 나누어 각 입체의 반지름과 높이를 표시했습니다.",
+    "solutionImageCaption": "큰 원뿔의 부피 432π cm³에서 작은 원뿔과 두 원기둥의 부피 16π, 64π, 98π cm³를 차례로 빼면 254π cm³입니다. 정답은 ②입니다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 15,
@@ -549,7 +594,11 @@ window.questionBank = [
     "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q16-solution.svg",
+    "solutionImageAlt": "반지름이 9 cm인 큰 반구와 3 cm인 작은 반구를 분리하여 각각의 반지름을 표시했습니다.",
+    "solutionImageCaption": "반지름이 9 cm와 3 cm인 두 반구의 부피는 각각 486π cm³와 18π cm³입니다. 두 부피의 합은 504π cm³이므로 정답은 ④입니다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -714,7 +763,12 @@ window.questionBank = [
       "CC_PARALLEL_LINE_ANGLES"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q21-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD의 대각선 AC 양쪽의 두 쌍의 엇각을 색과 호의 개수로 구분했습니다. 아래에는 삼각형 ABC와 CDA를 같은 방향으로 펼쳤습니다.",
+    "solutionImageCaption": "두 쌍의 엇각이 각각 같고 AC가 공통이므로 △ABC와 △CDA는 ASA 합동입니다. 대응변의 길이가 같아 둘레는 6+10+6+10=32 cm입니다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 22,
@@ -770,7 +824,12 @@ window.questionBank = [
     "difficultyBucket": 3,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_기출/q23-solution.svg",
+    "solutionImageAlt": "높이 7 cm인 사다리꼴기둥과 반지름 3 cm인 원기둥 모양의 구멍을 분리했습니다. 사다리꼴 밑면에는 네 변의 길이와 높이를 표시했습니다.",
+    "solutionImageCaption": "구멍을 뚫기 전 기둥의 겉넓이 652 cm²에서 두 원의 넓이 18π cm²를 빼고 구멍 안쪽 옆넓이 42π cm²를 더하면 (652+24π) cm²입니다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 24,

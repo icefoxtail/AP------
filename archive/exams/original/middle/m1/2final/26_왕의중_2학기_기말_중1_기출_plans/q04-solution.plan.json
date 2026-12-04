@@ -29,22 +29,22 @@
       },
       {
         "id": "X",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "1"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "k",

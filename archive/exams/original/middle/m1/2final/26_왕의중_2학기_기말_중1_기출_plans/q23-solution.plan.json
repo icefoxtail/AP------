@@ -40,32 +40,11 @@
           {
             "edge": [
               "#b0",
-              "#b1"
-            ]
-          },
-          {
-            "edge": [
-              "#b1",
-              "#b2"
-            ]
-          },
-          {
-            "edge": [
-              "#b2",
-              "#b3"
-            ]
-          },
-          {
-            "edge": [
-              "#b3",
-              "#b0"
-            ]
-          },
-          {
-            "edge": [
-              "#b1",
-              "#t1"
-            ]
+              "#t0"
+            ],
+            "side": "LEFT",
+            "line": 1,
+            "outside": true
           }
         ]
       }
@@ -93,6 +72,237 @@
           }
         ]
       }
+    },
+    {
+      "caption": {
+        "text": "사다리꼴 밑면"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "19"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "14"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "H",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        },
+        "displayLines": [],
+        "displayCircles": [],
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "H"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sDH",
+            "refs": [
+              "D",
+              "H"
+            ],
+            "dashed": true
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "dAB",
+              "from": "A",
+              "to": "B",
+              "label": "19",
+              "unit": "cm",
+              "side": "BELOW",
+              "style": "INLINE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "dBC",
+              "from": "B",
+              "to": "C",
+              "label": "13",
+              "unit": "cm",
+              "side": "RIGHT",
+              "style": "INLINE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "dDC",
+              "from": "D",
+              "to": "C",
+              "label": "5",
+              "unit": "cm",
+              "side": "ABOVE",
+              "style": "INLINE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "dAD",
+              "from": "A",
+              "to": "D",
+              "label": "15",
+              "unit": "cm",
+              "side": "LEFT",
+              "style": "INLINE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "dHD",
+              "from": "H",
+              "to": "D",
+              "label": "12",
+              "unit": "cm",
+              "side": "RIGHT",
+              "style": "INLINE",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 390,
+          "height": 345
+        },
+        "caption": "사다리꼴 밑면의 변과 높이",
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "H"
+        ],
+        "hiddenPointStyle": "NONE"
+      }
     }
   ],
   "caption": "사다리꼴 기둥과 구멍의 넓이 분해",
@@ -107,6 +317,11 @@
       "id": "c2",
       "condition": "구멍 반지름3 높이7",
       "mappedTo": "panels[1].plan.solids"
+    },
+    {
+      "id": "c3",
+      "condition": "밑면의 네 변과 높이",
+      "mappedTo": "panels[2].plan.planeMarks.dimensions"
     }
   ],
   "newVisualInformation": [

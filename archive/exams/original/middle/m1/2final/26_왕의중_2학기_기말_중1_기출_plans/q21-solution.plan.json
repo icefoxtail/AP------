@@ -1,232 +1,521 @@
 {
-  "capability": "construction-spike-v1",
-  "mathPlan": {
-    "schemaVersion": "construction-spike-v1",
-    "realization": {
-      "recipeId": "PLANE_FIGURE_v1",
-      "unit": "source-length",
-      "reflectionEquivalent": false
-    },
-    "nodes": [
-      {
-        "id": "B",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "평행선의 엇각"
       },
-      {
-        "id": "C",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "50"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "A",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "18"
-            },
-            {
-              "kind": "integer",
-              "value": "24"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "D",
-        "op": "TRANSLATE_POINT",
-        "inputs": [
-          "A"
-        ],
-        "args": {
-          "dx": {
-            "kind": "integer",
-            "value": "50"
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
           },
-          "dy": {
-            "kind": "integer",
-            "value": "0"
-          }
+          "nodes": [
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "50"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "18"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "24"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "A"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "50"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
         },
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        },
+        "displayLines": [],
+        "displayCircles": [],
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ],
+            "emphasis": "BOLD"
+          }
+        ],
+        "planeMarks": {
+          "parallels": [
+            {
+              "id": "p1",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sCD"
+              ]
+            },
+            {
+              "id": "p2",
+              "count": 2,
+              "segments": [
+                "sBC",
+                "sDA"
+              ]
+            }
+          ],
+          "angles": [
+            {
+              "id": "a1",
+              "refs": [
+                "B",
+                "A",
+                "C"
+              ],
+              "arcs": 1,
+              "equalGroup": 1,
+              "noLabel": true,
+              "style": "ARC",
+              "emphasisGroup": 1
+            },
+            {
+              "id": "a2",
+              "refs": [
+                "D",
+                "C",
+                "A"
+              ],
+              "arcs": 1,
+              "equalGroup": 1,
+              "noLabel": true,
+              "style": "ARC",
+              "emphasisGroup": 1
+            },
+            {
+              "id": "a3",
+              "refs": [
+                "B",
+                "C",
+                "A"
+              ],
+              "arcs": 2,
+              "equalGroup": 2,
+              "noLabel": true,
+              "style": "ARC",
+              "emphasisGroup": 2
+            },
+            {
+              "id": "a4",
+              "refs": [
+                "D",
+                "A",
+                "C"
+              ],
+              "arcs": 2,
+              "equalGroup": 2,
+              "noLabel": true,
+              "style": "ARC",
+              "emphasisGroup": 2
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        },
+        "caption": "평행선의 엇각 두 쌍과 공통변 AC"
       }
-    ]
-  },
-  "axisTickValues": {
-    "x": [],
-    "y": []
-  },
-  "displayLines": [],
-  "displayCircles": [],
-  "displayPoints": [
-    "A",
-    "B",
-    "C",
-    "D"
-  ],
-  "displaySegments": [
-    {
-      "id": "sAB",
-      "refs": [
-        "A",
-        "B"
-      ]
     },
     {
-      "id": "sBC",
-      "refs": [
-        "B",
-        "C"
-      ]
-    },
-    {
-      "id": "sCD",
-      "refs": [
-        "C",
-        "D"
-      ]
-    },
-    {
-      "id": "sDA",
-      "refs": [
-        "D",
-        "A"
-      ]
-    },
-    {
-      "id": "sAC",
-      "refs": [
-        "A",
-        "C"
-      ],
-      "emphasis": "BOLD"
+      "caption": {
+        "text": "같은 방향으로 펼친 두 삼각형"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A1",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B1",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C1",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "25"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C2",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "42"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D2",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "33"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A2",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "58"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        },
+        "displayLines": [],
+        "displayCircles": [],
+        "displayPoints": [
+          "A1",
+          "B1",
+          "C1",
+          "C2",
+          "D2",
+          "A2"
+        ],
+        "displaySegments": [
+          {
+            "id": "k00",
+            "refs": [
+              "A1",
+              "B1"
+            ]
+          },
+          {
+            "id": "k01",
+            "refs": [
+              "B1",
+              "C1"
+            ]
+          },
+          {
+            "id": "k02",
+            "refs": [
+              "C1",
+              "A1"
+            ],
+            "emphasis": "BOLD"
+          },
+          {
+            "id": "k10",
+            "refs": [
+              "C2",
+              "D2"
+            ]
+          },
+          {
+            "id": "k11",
+            "refs": [
+              "D2",
+              "A2"
+            ]
+          },
+          {
+            "id": "k12",
+            "refs": [
+              "A2",
+              "C2"
+            ],
+            "emphasis": "BOLD"
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "m00",
+              "refs": [
+                "B1",
+                "A1",
+                "C1"
+              ],
+              "arcs": 1,
+              "equalGroup": 1,
+              "emphasisGroup": 1,
+              "noLabel": true,
+              "style": "ARC"
+            },
+            {
+              "id": "m01",
+              "refs": [
+                "B1",
+                "C1",
+                "A1"
+              ],
+              "arcs": 2,
+              "equalGroup": 2,
+              "emphasisGroup": 2,
+              "noLabel": true,
+              "style": "ARC"
+            },
+            {
+              "id": "m10",
+              "refs": [
+                "D2",
+                "C2",
+                "A2"
+              ],
+              "arcs": 1,
+              "equalGroup": 1,
+              "emphasisGroup": 1,
+              "noLabel": true,
+              "style": "ARC"
+            },
+            {
+              "id": "m11",
+              "refs": [
+                "D2",
+                "A2",
+                "C2"
+              ],
+              "arcs": 2,
+              "equalGroup": 2,
+              "emphasisGroup": 2,
+              "noLabel": true,
+              "style": "ARC"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        },
+        "caption": "같은 방향으로 펼친 두 삼각형",
+        "pointNames": {
+          "A1": "A",
+          "B1": "B",
+          "C1": "C",
+          "C2": "C",
+          "D2": "D",
+          "A2": "A"
+        },
+        "pointNameGroups": [
+          [
+            "A1",
+            "B1",
+            "C1"
+          ],
+          [
+            "C2",
+            "D2",
+            "A2"
+          ]
+        ]
+      }
     }
   ],
-  "planeMarks": {
-    "parallels": [
-      {
-        "id": "p1",
-        "count": 1,
-        "segments": [
-          "sAB",
-          "sCD"
-        ]
-      },
-      {
-        "id": "p2",
-        "count": 2,
-        "segments": [
-          "sBC",
-          "sDA"
-        ]
-      }
-    ],
-    "angles": [
-      {
-        "id": "a1",
-        "refs": [
-          "B",
-          "A",
-          "C"
-        ],
-        "arcs": 1,
-        "equalGroup": 1,
-        "noLabel": true,
-        "style": "ARC"
-      },
-      {
-        "id": "a2",
-        "refs": [
-          "D",
-          "C",
-          "A"
-        ],
-        "arcs": 1,
-        "equalGroup": 1,
-        "noLabel": true,
-        "style": "ARC"
-      },
-      {
-        "id": "a3",
-        "refs": [
-          "B",
-          "C",
-          "A"
-        ],
-        "arcs": 2,
-        "equalGroup": 2,
-        "noLabel": true,
-        "style": "ARC"
-      },
-      {
-        "id": "a4",
-        "refs": [
-          "D",
-          "A",
-          "C"
-        ],
-        "arcs": 2,
-        "equalGroup": 2,
-        "noLabel": true,
-        "style": "ARC"
-      }
-    ]
-  },
-  "coordinateCanvas": {
-    "width": 600,
-    "height": 440
-  },
   "caption": "평행선의 엇각 두 쌍과 공통변 AC",
   "sourceQuote": "한 변의 길이와 그 양 끝 각의 크기가 각각 같으므로",
   "sourceConditions": [
     {
       "id": "c1",
       "condition": "평행 관계 및 길이비 6:10의 5배 대표 좌표",
-      "mappedTo": "mathPlan.nodes"
+      "mappedTo": "panels[0].plan.mathPlan.nodes"
     },
     {
       "id": "c2",
       "condition": "평행 표시와 엇각 두 쌍",
-      "mappedTo": "planeMarks"
+      "mappedTo": "panels[0].plan.planeMarks"
     },
     {
       "id": "c3",
       "condition": "공통변 AC",
-      "mappedTo": "displaySegments[4]"
+      "mappedTo": "panels[0].plan.displaySegments[4]"
     }
   ],
   "newVisualInformation": [
