@@ -48,12 +48,13 @@ const CANONICAL_GENERATED_DATA = new Set([
 const HISTORY_REWRITE_POLICY_PATH = 'tools/git-history-rewrite-policy.v1.json';
 const HEX_OID = /^[0-9a-f]{40}(?:[0-9a-f]{24})?$/i;
 
-function runGit(root, args, { encoding = 'utf8', input, metrics } = {}) {
+function runGit(root, args, { encoding = 'utf8', input, metrics, localOnly = false } = {}) {
   if (metrics) metrics.gitCommands = (metrics.gitCommands || 0) + 1;
   return execFileSync('git', ['-C', root, '-c', 'core.quotepath=false', ...args], {
     encoding,
     input,
-    stdio: ['ignore', 'pipe', 'pipe'],
+    env: localOnly ? { ...process.env, GIT_NO_LAZY_FETCH: '1' } : process.env,
+    stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'],
     maxBuffer: 128 * 1024 * 1024
   });
 }
@@ -86,18 +87,16 @@ function diffPaths(root, args, metrics) {
   }
 }
 
-function treeObjects(root, ref, metrics) {
-  const records = splitNul(runGit(root, ['ls-tree', '-r', '-l', '-z', ref], { metrics }));
+function treeObjects(root, ref, paths, metrics) {
+  const records = splitNul(runGit(root, ['ls-tree', '-r', '-z', ref], { metrics }));
   const objects = new Map();
   for (const record of records) {
     const separator = record.indexOf('\t');
     if (separator < 0) continue;
-    // `ls-tree -l` pads the size column, so metadata can contain repeated
-    // spaces. Normalize the header before reading the path's object and size.
-    const fields = record.slice(0, separator).trim().split(/\s+/);
     const repoPath = record.slice(separator + 1);
-    if (fields.length !== 4 || fields[1] !== 'blob' || !/^[0-9a-f]{40,64}$/i.test(fields[2]) || !/^\d+$/.test(fields[3])) continue;
-    objects.set(repoPath, { oid: fields[2], size: Number(fields[3]) });
+    if (!paths.has(repoPath)) continue;
+    const [, type, oid] = record.slice(0, separator).split(' ');
+    if (type === 'blob' && HEX_OID.test(oid)) objects.set(repoPath, { oid });
   }
   return objects;
 }
@@ -118,10 +117,11 @@ function indexObjects(root, metrics) {
   return objects;
 }
 
-function objectSizes(root, objects, metrics) {
+function objectSizes(root, objects, metrics, { localOnly = false } = {}) {
   const unique = [...new Set(objects)].filter(value => /^[0-9a-f]{40,64}$/i.test(value));
   if (unique.length === 0) return new Map();
   const output = runGit(root, ['cat-file', '--batch-check=%(objectname) %(objecttype) %(objectsize)'], {
+    localOnly,
     input: `${unique.join('\n')}\n`,
     metrics
   });
@@ -154,7 +154,10 @@ function workingSizeFromFilesystem(root, repoPath) {
 
 function baseObjectIds(root, base, metrics) {
   try {
-    return new Set(runGit(root, ['rev-list', '--objects', '--no-object-names', base], { metrics }).split(/\r?\n/).filter(Boolean));
+    // The trees already name every reachable blob. Ask Git to enumerate their
+    // OIDs (prefixed with '~') without downloading their contents from a promisor.
+    const output = runGit(root, ['rev-list', '--objects', '--no-object-names', '--filter=blob:none', '--filter-print-omitted', base], { metrics });
+    return new Set(output.split(/\r?\n/).filter(Boolean).map(oid => oid.replace(/^~/, '')));
   } catch {
     // A complete commit history is expected in CI. Keeping a missing-object
     // set empty is conservative: every changed blob counts toward the cap.
@@ -256,8 +259,8 @@ export function auditGitGrowth({ root, base = 'HEAD^', head = 'HEAD', metrics = 
   ]);
   const files = [];
   const errors = [];
-  const baseTree = treeObjects(root, normalizedBase, metrics);
-  const headTree = treeObjects(root, head, metrics);
+  const baseTree = treeObjects(root, normalizedBase, paths, metrics);
+  const headTree = treeObjects(root, head, paths, metrics);
   const stagedTree = indexObjects(root, metrics);
   const baseObjects = baseObjectIds(root, normalizedBase, metrics);
   const rewriteHistory = checkRewrittenHistoryFrontier(root, head, metrics);
@@ -279,17 +282,27 @@ export function auditGitGrowth({ root, base = 'HEAD^', head = 'HEAD', metrics = 
     candidates.push({ repoPath, headObject, stagedObject, currentWorkOid, uniqueCandidates });
   }
 
-  const knownSizes = new Map();
-  for (const objects of [baseTree, headTree]) {
-    for (const { oid, size } of objects.values()) knownSizes.set(oid, size);
+  // Only sizes used in a changed path's report or limits are needed. An
+  // unstaged, new hash may exist solely in the worktree; never fetch that
+  // hash from the promisor to learn it is absent.
+  const recorded = new Set();
+  const worktreeOnly = new Set();
+  for (const { repoPath, headObject, stagedObject, currentWorkOid } of candidates) {
+    for (const object of [baseTree.get(repoPath), headObject, stagedObject]) {
+      if (object) recorded.add(object.oid);
+    }
+    if (!currentWorkOid) continue;
+    if (baseObjects.has(currentWorkOid)) recorded.add(currentWorkOid);
+    else worktreeOnly.add(currentWorkOid);
   }
-  const unresolvedObjects = candidates.flatMap(candidate => candidate.uniqueCandidates.filter(oid => !knownSizes.has(oid)));
-  for (const [oid, size] of objectSizes(root, unresolvedObjects, metrics)) knownSizes.set(oid, size);
+  const knownSizes = objectSizes(root, recorded, metrics);
+  for (const oid of recorded) worktreeOnly.delete(oid);
+  for (const [oid, size] of objectSizes(root, worktreeOnly, metrics, { localOnly: true })) knownSizes.set(oid, size);
 
   for (const { repoPath, headObject, currentWorkOid, uniqueCandidates } of candidates) {
     const baseObject = baseTree.get(repoPath);
     const baseOid = baseObject?.oid ?? null;
-    const baseSize = baseObject?.size ?? null;
+    const baseSize = knownSizes.get(baseOid) ?? null;
     const workSize = currentWorkOid ? workingSizeFromFilesystem(root, repoPath) : null;
     const candidateSize = Math.max(...uniqueCandidates.map(oid => oid === currentWorkOid
       ? (knownSizes.get(oid) ?? workSize)
