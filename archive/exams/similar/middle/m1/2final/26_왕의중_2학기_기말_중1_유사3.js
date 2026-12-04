@@ -106,7 +106,9 @@ window.questionBank = [
     "problemTypeKey": "PT_M1_CONGRUENCE_DATA_TRANSFER",
     "templateKey": "TPL_M1_CONGRUENCE_DATA_TRANSFER_ORDERED_CORRESPONDENCE",
     "difficultyBucket": 4,
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_SEGMENT_MIDPOINT"
+    ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "content": "서로 다른 크기의 정삼각형 $ABC$, $ADE$를 한 꼭짓점 $A$에서 겹쳤다. $A$를 중심으로 반시계 방향으로 $60^\\circ$ 돌리면 $B$가 $C$에, $D$가 $E$에 포개진다. 선분 $BD$의 중점이 $M$이고 $BM=4$ cm일 때 선분 $CE$의 길이는 몇 cm인가? (5점)",
@@ -154,9 +156,7 @@ window.questionBank = [
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
     "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
     "difficultyBucket": 2,
-    "crossConceptKeys": [
-      "CC_TRIANGLE_INEQUALITY"
-    ],
+    "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "content": "한 원의 둘레를 길이의 비가 $1:2:3$인 세 호로 나누었다. 가장 긴 호의 양 끝점을 이으면 생기는 선분은? (3점)",
@@ -439,9 +439,7 @@ window.questionBank = [
     "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
     "templateKey": "TPL_M1_SOLID_FIGURE_STANDARD_MEASURE",
     "difficultyBucket": 2,
-    "crossConceptKeys": [
-      "CC_CIRCLE_SECTOR_AREA"
-    ],
+    "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "content": "반지름 3 cm, 중심각 $120^\\circ$인 부채꼴을 밑면으로 하는 곧은 기둥을 만든다. 높이 5 cm인 이 기둥에서 곡면인 옆면만 펼치면 넓이는 몇 $\\pi$ cm²인가? (4점)",
@@ -854,8 +852,7 @@ window.questionBank = [
     "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_STEM_LEAF_AUDIT",
     "difficultyBucket": 2,
     "crossConceptKeys": [
-      "CC_MEDIAN",
-      "CC_MODE"
+      "CC_MEDIAN"
     ],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -957,7 +954,7 @@ window.questionBank = [
     "templateKey": "TPL_M1_CONGRUENCE_DATA_TRANSFER_PROVE",
     "difficultyBucket": 2,
     "crossConceptKeys": [
-      "CC_PARALLEL_LINE_ANGLES"
+      "CC_PERPENDICULAR"
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",

@@ -4,7 +4,7 @@
   "examUid": "26_왕의중_2학기_기말_중1_유사3",
   "sourceArchiveFile": "archive/exams/similar/middle/m1/2final/26_왕의중_2학기_기말_중1_유사3.js",
   "expectedQuestionCount": 24,
-  "expectedSourceBlobSha1": "e1565c15fd22202efa51a6668d55183ed38fd6b8",
+  "expectedSourceBlobSha1": "ad561da14de37e4098e99a2d5ac9359ad55c347e",
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
     "metadataReviewed": false,
@@ -141,7 +141,9 @@
         "problemTypeKey": "PT_M1_CONGRUENCE_DATA_TRANSFER",
         "templateKey": "TPL_M1_CONGRUENCE_DATA_TRANSFER_ORDERED_CORRESPONDENCE",
         "difficultyBucket": 4,
-        "crossConceptKeys": [],
+        "crossConceptKeys": [
+          "CC_SEGMENT_MIDPOINT"
+        ],
         "conditionKeys": [],
         "integrationPattern": "SEQUENTIAL",
         "sourceQid": 3,
@@ -166,7 +168,7 @@
           "curriculum": "2022 개정 중1 수학 / 기본 도형 / 작도와 합동",
           "problemType": "합동인 삼각형의 대응 관계 적용 — 합동 순서 대응 — $M$은 $BD$의 중점이므로 $BD=2BM=8$ cm이다.",
           "difficulty": "원문 4단계. 새 문항은 한 번의 회전으로 두 끝점 $B,D$가 각각 $C,E$로 옮겨진다. 따라서 선분 $BD$와 $CE$가 포개져 길이가 같다. 이어서 $M$은 $BD$의 중점이므로 $BD=2BM=8$ cm이다.",
-          "crossConcept": "결정 단계는 작도와 합동 범위 안에서 해결한다.",
+          "crossConcept": "CC_SEGMENT_MIDPOINT",
           "condition": "서로 다른 크기의 정삼각형 $ABC$, $ADE$를 한 꼭짓점 $A$에서 겹쳤다",
           "integration": "SEQUENTIAL — 한 번의 회전으로 두 끝점 $B,D$가 각각 $C,E$로 옮겨진다. 따라서 선분 $BD$와 $CE$가 포개져 길이가 같다."
         },
@@ -196,9 +198,7 @@
         "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
         "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
         "difficultyBucket": 2,
-        "crossConceptKeys": [
-          "CC_TRIANGLE_INEQUALITY"
-        ],
+        "crossConceptKeys": [],
         "conditionKeys": [],
         "integrationPattern": "NONE",
         "sourceQid": 4,
@@ -223,7 +223,7 @@
           "curriculum": "2022 개정 중1 수학 / 평면도형의 성질 / 다각형과 원",
           "problemType": "원주각과 중심각 — 이 호의 중심각은 $180^\\circ$여서 두 끝점과 중심이 일직선 위에 있다. 두 끝점을 잇는 선분은 지름이다.",
           "difficulty": "원문 2단계. 새 문항은 가장 긴 호는 전체의 $3/(1+2+3)=1/2$이다. 이어서 이 호의 중심각은 $180^\\circ$여서 두 끝점과 중심이 일직선 위에 있다. 두 끝점을 잇는 선분은 지름이다.",
-          "crossConcept": "CC_TRIANGLE_INEQUALITY",
+          "crossConcept": "결정 단계는 다각형과 원 범위 안에서 해결한다.",
           "condition": "한 원의 둘레를 길이의 비가 $1:2:3$인 세 호로 나누었다",
           "integration": "NONE — 가장 긴 호는 전체의 $3/(1+2+3)=1/2$이다."
         },
@@ -528,9 +528,7 @@
         "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
         "templateKey": "TPL_M1_SOLID_FIGURE_STANDARD_MEASURE",
         "difficultyBucket": 2,
-        "crossConceptKeys": [
-          "CC_CIRCLE_SECTOR_AREA"
-        ],
+        "crossConceptKeys": [],
         "conditionKeys": [],
         "integrationPattern": "SEQUENTIAL",
         "sourceQid": 10,
@@ -555,7 +553,7 @@
           "curriculum": "2022 개정 중1 수학 / 입체도형의 성질 / 입체도형의 측정",
           "problemType": "기본 입체도형 공식 대입 — 높이 5 cm를 곱하면 $10\\pi$ cm²이다.",
           "difficulty": "원문 2단계. 새 문항은 곡면만 펼친 직사각형의 가로는 호의 길이이다. 이어서 높이 5 cm를 곱하면 $10\\pi$ cm²이다.",
-          "crossConcept": "CC_CIRCLE_SECTOR_AREA",
+          "crossConcept": "결정 단계는 입체도형의 측정 범위 안에서 해결한다.",
           "condition": "반지름 3 cm, 중심각 $120^\\circ$인 부채꼴을 밑면으로 하는 곧은 기둥을 만든다",
           "integration": "SEQUENTIAL — 곡면만 펼친 직사각형의 가로는 호의 길이이다."
         },
@@ -1028,8 +1026,7 @@
         "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_STEM_LEAF_AUDIT",
         "difficultyBucket": 2,
         "crossConceptKeys": [
-          "CC_MEDIAN",
-          "CC_MODE"
+          "CC_MEDIAN"
         ],
         "conditionKeys": [],
         "integrationPattern": "NONE",
@@ -1055,7 +1052,7 @@
           "curriculum": "2022 개정 중1 수학 / 자료의 정리와 해석 / 자료의 정리",
           "problemType": "줄기·잎 그림의 자료 해석 — 줄기 1의 네 잎 다음에 20과 22가 있으므로 여섯 번째 값은 22분이다.",
           "difficulty": "원문 2단계. 새 문항은 자료가 11개이므로 작은 쪽에서 여섯 번째 잎을 찾는다. 이어서 줄기 1의 네 잎 다음에 20과 22가 있으므로 여섯 번째 값은 22분이다.",
-          "crossConcept": "CC_MEDIAN, CC_MODE",
+          "crossConcept": "CC_MEDIAN",
           "condition": "그림은 열한 학생의 자율 학습 시간을 분 단위로 나타낸 줄기와 잎 그림이다",
           "integration": "NONE — 자료가 11개이므로 작은 쪽에서 여섯 번째 잎을 찾는다."
         },
@@ -1141,7 +1138,7 @@
         "templateKey": "TPL_M1_CONGRUENCE_DATA_TRANSFER_PROVE",
         "difficultyBucket": 2,
         "crossConceptKeys": [
-          "CC_PARALLEL_LINE_ANGLES"
+          "CC_PERPENDICULAR"
         ],
         "conditionKeys": [],
         "integrationPattern": "SEQUENTIAL",
@@ -1167,7 +1164,7 @@
           "curriculum": "2022 개정 중1 수학 / 기본 도형 / 작도와 합동",
           "problemType": "합동 증명 — 대응각 $\\angle PMA=\\angle PMB$이고 두 각의 합은 일직선의 각인 $180^\\circ$이다. 따라서 각각 $90^\\circ$이다.",
           "difficulty": "원문 2단계. 새 문항은 $PA=PB$, $AM=BM$이고 $PM$은 공통변이므로 두 삼각형은 SSS 합동이다. 이어서 대응각 $\\angle PMA=\\angle PMB$이고 두 각의 합은 일직선의 각인 $180^\\circ$이다. 따라서 각각 $90^\\circ$이다.",
-          "crossConcept": "CC_PARALLEL_LINE_ANGLES",
+          "crossConcept": "CC_PERPENDICULAR",
           "condition": "직선 $AB$ 위에 있지 않은 점 $P$가 $PA=PB$를 만족한다",
           "integration": "SEQUENTIAL — $PA=PB$, $AM=BM$이고 $PM$은 공통변이므로 두 삼각형은 SSS 합동이다."
         },

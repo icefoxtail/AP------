@@ -107,8 +107,7 @@ window.questionBank = [
     "templateKey": "TPL_M1_CONGRUENCE_DATA_TRANSFER_EQUILATERAL_SAS_TRANSFER",
     "difficultyBucket": 4,
     "crossConceptKeys": [
-      "CC_EQUILATERAL_TRIANGLE",
-      "CC_TRIANGLE_ANGLE_SUM"
+      "CC_EQUILATERAL_TRIANGLE"
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
@@ -160,7 +159,7 @@ window.questionBank = [
     "templateKey": "TPL_CIRCLE_ANGLE_DEFINITION_CLAIM_AUDIT",
     "difficultyBucket": 2,
     "crossConceptKeys": [
-      "CC_TRIANGLE_INEQUALITY"
+      "CC_CIRCLE_SECTOR_AREA"
     ],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -855,10 +854,7 @@ window.questionBank = [
     "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
     "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_STEM_LEAF_AUDIT",
     "difficultyBucket": 2,
-    "crossConceptKeys": [
-      "CC_MEDIAN",
-      "CC_MODE"
-    ],
+    "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "content": "그림은 열두 학생이 읽은 책의 쪽수를 줄기와 잎으로 나타낸 것이다. 쪽수가 큰 순서로 네 번째 학생과 다섯 번째 학생의 차는 몇 쪽인가? (4점)",
@@ -959,7 +955,7 @@ window.questionBank = [
     "templateKey": "TPL_M1_CONGRUENCE_DATA_TRANSFER_PROVE",
     "difficultyBucket": 2,
     "crossConceptKeys": [
-      "CC_PARALLEL_LINE_ANGLES"
+      "CC_ANGLE_BISECTOR"
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",

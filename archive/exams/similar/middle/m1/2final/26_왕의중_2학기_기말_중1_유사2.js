@@ -107,8 +107,7 @@ window.questionBank = [
     "templateKey": "TPL_M1_CONGRUENCE_DATA_TRANSFER_EQUILATERAL_SAS_TRANSFER",
     "difficultyBucket": 4,
     "crossConceptKeys": [
-      "CC_EQUILATERAL_TRIANGLE",
-      "CC_TRIANGLE_ANGLE_SUM"
+      "CC_EQUILATERAL_TRIANGLE"
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
@@ -159,9 +158,7 @@ window.questionBank = [
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
     "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
     "difficultyBucket": 2,
-    "crossConceptKeys": [
-      "CC_TRIANGLE_INEQUALITY"
-    ],
+    "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "content": "한 원에서 두 부채꼴의 중심각의 비가 $2:5$이고 두 호의 길이 차가 9 cm이다. 짧은 호의 길이는 몇 cm인가? (3점)",
@@ -439,9 +436,7 @@ window.questionBank = [
     "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
     "templateKey": "TPL_M1_SOLID_FIGURE_STANDARD_MEASURE",
     "difficultyBucket": 2,
-    "crossConceptKeys": [
-      "CC_CIRCLE_SECTOR_AREA"
-    ],
+    "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "content": "밑면이 반지름 4 cm인 사분원인 곧은 기둥에서 위아래의 밑면만 종이로 덮어 둔다. 높이 3 cm인 옆면을 남김없이 덮으려면 종이가 몇 cm² 더 필요한가? (4점)",
@@ -855,10 +850,7 @@ window.questionBank = [
     "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
     "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_STEM_LEAF_AUDIT",
     "difficultyBucket": 2,
-    "crossConceptKeys": [
-      "CC_MEDIAN",
-      "CC_MODE"
-    ],
+    "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "content": "그림은 동아리 학생의 달리기 시간을 초 단위로 기록한 줄기와 잎 그림이다. 20초 이상인 기록 중 가장 작은 값은 몇 초인가? (4점)",
@@ -959,7 +951,7 @@ window.questionBank = [
     "templateKey": "TPL_M1_CONGRUENCE_DATA_TRANSFER_PROVE",
     "difficultyBucket": 2,
     "crossConceptKeys": [
-      "CC_PARALLEL_LINE_ANGLES"
+      "CC_VERTICAL_ANGLES"
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
