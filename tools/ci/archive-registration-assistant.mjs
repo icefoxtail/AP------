@@ -236,12 +236,27 @@ function saveIssue(repository, issue, update) {
   return result;
 }
 
-function loadReports(repository, run) {
+function loadReports(repository, run, expectedArtifactId) {
   const name = `archive-content-checks-${run.id}-${run.run_attempt}`;
   const listing = api(repository, `actions/runs/${run.id}/artifacts?name=${name}`);
-  if (!listing.artifacts.some(artifact => artifact.name === name)) return [];
+  const artifact = listing.artifacts.find(item => item.name === name);
+  if (expectedArtifactId && (!artifact || String(artifact.id) !== expectedArtifactId || artifact.expired)) {
+    throw new Error('Requested Pages artifact is absent, expired or has a different ID');
+  }
+  if (!artifact) return [];
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-content-checks-'));
   try {
+    if (expectedArtifactId) {
+      // Read the fixed Pages report from the exact upload selected by the build.
+      const zip = path.join(dir, 'pages-checks.zip');
+      const descriptor = fs.openSync(zip, 'wx');
+      try {
+        execFileSync('gh', ['api', `repos/${repository}/actions/artifacts/${expectedArtifactId}/zip`],
+          { stdio: ['ignore', descriptor, 'pipe'] });
+      } finally { fs.closeSync(descriptor); }
+      const body = execFileSync('unzip', ['-p', zip, 'pages.json'], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
+      return [parseCheckReport(JSON.parse(body))];
+    }
     gh(['run', 'download', String(run.id), '--repo', repository, '--name', name, '--dir', dir]);
     const files = fs.readdirSync(dir, { recursive: true }).filter(file =>
       file.endsWith('.json') && fs.lstatSync(path.join(dir, file)).isFile());
@@ -292,14 +307,40 @@ function main() {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository)) throw new Error('GITHUB_REPOSITORY required');
   const specifiedId = process.argv[2];
   if (specifiedId && !/^\d+$/.test(specifiedId)) throw new Error('Invalid run ID');
+  const attempt = process.env.PAGES_CHECK_ATTEMPT;
+  const artifactId = process.env.PAGES_CHECK_ARTIFACT_ID;
+  const registeredSha = process.env.PAGES_CHECK_REGISTERED_SHA;
+  const pagesHandoff = Boolean(attempt || artifactId || registeredSha);
+  if (pagesHandoff && (!specifiedId || !/^[1-9]\d*$/.test(attempt || '') ||
+      !/^[1-9]\d*$/.test(artifactId || '') || !SHA.test(registeredSha || ''))) {
+    throw new Error('Invalid Pages check handoff');
+  }
   const run = specifiedId ? api(repository, `actions/runs/${specifiedId}`) : latestCompletedRun(repository);
-  if (!run || run.status !== 'completed' || ![REGISTRAR, PAGES].includes(run.path) ||
+  if (!run || ![REGISTRAR, PAGES].includes(run.path) ||
       run.head_branch !== 'main' || !['push', 'schedule', 'workflow_dispatch'].includes(run.event) ||
       run.head_repository?.full_name !== repository) {
     process.stdout.write('SKIPPED: not a trusted main registration or Pages run\n');
     return;
   }
-  const reports = loadReports(repository, run);
+  if (pagesHandoff) {
+    if (run.path !== PAGES || String(run.id) !== specifiedId) {
+      throw new Error('Pages check handoff does not match the requested run');
+    }
+    if (Number(attempt) < run.run_attempt) {
+      process.stdout.write('SKIPPED: a newer Pages attempt has started\n');
+      return;
+    }
+    if (String(run.run_attempt) !== attempt || !['in_progress', 'completed'].includes(run.status)) {
+      throw new Error('Requested Pages attempt is unavailable');
+    }
+  } else if (run.status !== 'completed') {
+    process.stdout.write('SKIPPED: registration or Pages run has not completed\n');
+    return;
+  }
+  const reports = loadReports(repository, run, artifactId);
+  if (pagesHandoff && reports.some(report => report.sha !== registeredSha)) {
+    throw new Error('Pages report does not match its registered SHA');
+  }
   if (run.path === PAGES && !reports.length) return;
   const issues = listIssues(repository);
   if (run.path === REGISTRAR) registrationExecution(repository, run, issues, reports);

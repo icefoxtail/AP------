@@ -7,8 +7,17 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: 'Completed main registration or Pages run ID (empty = latest registration)'
+        description: 'Main registration or Pages run ID (empty = latest completed registration)'
         required: false
+        type: string
+      pages_attempt:
+        description: 'Attempt that uploaded the Pages report'
+        type: string
+      pages_artifact_id:
+        description: 'Immutable Pages check artifact ID'
+        type: string
+      pages_registered_sha:
+        description: 'Registered SHA checked in the Pages report'
         type: string
 permissions:
   contents: read
@@ -36,4 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           REQUESTED_RUN_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.run_id || github.event.workflow_run.id }}
+          PAGES_CHECK_ATTEMPT: ${{ inputs.pages_attempt }}
+          PAGES_CHECK_ARTIFACT_ID: ${{ inputs.pages_artifact_id }}
+          PAGES_CHECK_REGISTERED_SHA: ${{ inputs.pages_registered_sha }}
         run: node tools/ci/archive-registration-assistant.mjs "$REQUESTED_RUN_ID"

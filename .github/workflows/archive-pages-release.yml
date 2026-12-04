@@ -37,6 +37,7 @@ jobs:
       ready: ${{ steps.registered.outputs.publishable }}
       needed: ${{ steps.identity.outputs.needed || 'true' }}
       registered_main_sha: ${{ steps.context.outputs.registered_main_sha }}
+      content_check_artifact_id: ${{ steps.public_svg_checks.outcome == 'success' && steps.content_check_artifact.outcome == 'success' && steps.content_check_artifact.outputs.artifact-id || '' }}
     defaults:
       run:
         shell: bash
@@ -403,3 +404,23 @@ jobs:
       - name: Deploy Pages artifact
         id: deployment
         uses: actions/deploy-pages@v4
+
+  reconcile_content_checks:
+    name: Send verified SVG checks to the registration assistant
+    continue-on-error: true
+    needs: build
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.build.outputs.content_check_artifact_id != '' }}
+    runs-on: ${{ vars.PAGES_BUILD_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch the immutable report from this Pages attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_ARTIFACT_ID: ${{ needs.build.outputs.content_check_artifact_id }}
+          REGISTERED_MAIN_SHA: ${{ needs.build.outputs.registered_main_sha }}
+        run: |
+          gh workflow run archive-registration-assistant.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f run_id="$GITHUB_RUN_ID" -f pages_attempt="$GITHUB_RUN_ATTEMPT" \
+            -f pages_artifact_id="$CHECK_ARTIFACT_ID" -f pages_registered_sha="$REGISTERED_MAIN_SHA"
