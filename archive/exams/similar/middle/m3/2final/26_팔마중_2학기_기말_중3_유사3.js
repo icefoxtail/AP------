@@ -689,8 +689,8 @@ window.questionBank = [
     "sourceQid": 17,
     "primaryMethod": "상관관계 · 관계",
     "decisiveStep": "배수 시간이 늘면 남은 물의 양이 줄어듭니다. 나머지 예는 두 양이 함께 늘어납니다.",
-    "difficultyConfidence": "medium",
-    "difficultyBoundaryFlag": "NONE",
+    "difficultyConfidence": "low",
+    "difficultyBoundaryFlag": "B12",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE"
@@ -727,10 +727,12 @@ window.questionBank = [
     "sourceQid": 18,
     "primaryMethod": "상관관계 · 분류",
     "decisiveStep": "이 세 점의 실수는 3, 6, 4회이므로 E보다 실수가 적은 학생은 C입니다. 연습량이 많을수록 점들이 대체로 오른쪽 아래로 향하므로 음의 상관관계입니다.",
-    "difficultyConfidence": "medium",
-    "difficultyBoundaryFlag": "NONE",
+    "difficultyConfidence": "low",
+    "difficultyBoundaryFlag": "B23",
     "crossConceptKeys": [],
-    "conditionKeys": [],
+    "conditionKeys": [
+      "COND_INEQUALITY_CONSTRAINT"
+    ],
     "integrationPattern": "NONE",
     "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q18.svg",
     "imageAlt": "가로축 연습량와 세로축 실수 횟수에 따른 학생별 기록",
@@ -815,10 +817,12 @@ window.questionBank = [
     "sourceQid": 20,
     "primaryMethod": "도수 · 분류",
     "decisiveStep": "이 중 연습 횟수가 4 이상인 점은 뒤의 두 개이므로 비율은 2/3입니다.",
-    "difficultyConfidence": "medium",
-    "difficultyBoundaryFlag": "NONE",
+    "difficultyConfidence": "low",
+    "difficultyBoundaryFlag": "B23",
     "crossConceptKeys": [],
-    "conditionKeys": [],
+    "conditionKeys": [
+      "COND_LOWER_BOUND"
+    ],
     "integrationPattern": "NONE",
     "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q20.svg",
     "imageAlt": "가로축 연습 횟수와 세로축 성공 횟수에 따른 학생별 기록",
@@ -955,11 +959,15 @@ window.questionBank = [
     "sourceQid": 24,
     "primaryMethod": "도수 · 분류",
     "decisiveStep": "y>x인 점은 (2,4), (3,5)입니다. 이 중 y=4인 점은 한 개이므로 비율은 1/2입니다.",
-    "difficultyConfidence": "medium",
-    "difficultyBoundaryFlag": "NONE",
-    "crossConceptKeys": [],
-    "conditionKeys": [],
-    "integrationPattern": "NONE",
+    "difficultyConfidence": "low",
+    "difficultyBoundaryFlag": "B34",
+    "crossConceptKeys": [
+      "CC_MODE"
+    ],
+    "conditionKeys": [
+      "COND_INEQUALITY_CONSTRAINT"
+    ],
+    "integrationPattern": "SEQUENTIAL",
     "image": "assets/images/26_팔마중_2학기_기말_중3_유사3/q24.svg",
     "imageAlt": "가로축 첫 기록와 세로축 둘째 기록에 따른 학생별 기록",
     "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사3/q24-solution.svg",

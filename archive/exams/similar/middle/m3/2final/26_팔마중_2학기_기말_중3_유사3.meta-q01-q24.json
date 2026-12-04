@@ -3,7 +3,7 @@
   "requestId": "26_팔마중_2학기_기말_중3_유사3-meta-v1",
   "examUid": "26_팔마중_2학기_기말_중3_유사3",
   "sourceArchiveFile": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사3.js",
-  "expectedSourceBlobSha1": "59a714bccd52844b6077fefcbcdcb73f22d37bc4",
+  "expectedSourceBlobSha1": "ebc3d0161ef1c7d944d0b25334c2ebf3b42b035e",
   "expectedQuestionCount": 24,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -480,8 +480,8 @@
         "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
         "templateKey": "TPL_M3_CORRELATION_TYPE_JUDGMENT",
         "difficultyBucket": 2,
-        "difficultyConfidence": "medium",
-        "difficultyBoundaryFlag": "NONE",
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B12",
         "crossConceptKeys": [],
         "conditionKeys": [],
         "integrationPattern": "NONE",
@@ -508,10 +508,12 @@
         "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
         "templateKey": "TPL_M3_CORRELATION_TYPE_JUDGMENT",
         "difficultyBucket": 3,
-        "difficultyConfidence": "medium",
-        "difficultyBoundaryFlag": "NONE",
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B23",
         "crossConceptKeys": [],
-        "conditionKeys": [],
+        "conditionKeys": [
+          "COND_INEQUALITY_CONSTRAINT"
+        ],
         "integrationPattern": "NONE",
         "primaryMethod": "상관관계 · 분류",
         "decisiveStep": "이 세 점의 실수는 3, 6, 4회이므로 E보다 실수가 적은 학생은 C입니다. 연습량이 많을수록 점들이 대체로 오른쪽 아래로 향하므로 음의 상관관계입니다."
@@ -564,10 +566,12 @@
         "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
         "templateKey": "TPL_M3_SCATTER_PLOT_READ_POINT_RATIO",
         "difficultyBucket": 3,
-        "difficultyConfidence": "medium",
-        "difficultyBoundaryFlag": "NONE",
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B23",
         "crossConceptKeys": [],
-        "conditionKeys": [],
+        "conditionKeys": [
+          "COND_LOWER_BOUND"
+        ],
         "integrationPattern": "NONE",
         "primaryMethod": "도수 · 분류",
         "decisiveStep": "이 중 연습 횟수가 4 이상인 점은 뒤의 두 개이므로 비율은 2/3입니다."
@@ -676,11 +680,15 @@
         "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
         "templateKey": "TPL_M3_SCATTER_PLOT_READ_POINT_RATIO",
         "difficultyBucket": 4,
-        "difficultyConfidence": "medium",
-        "difficultyBoundaryFlag": "NONE",
-        "crossConceptKeys": [],
-        "conditionKeys": [],
-        "integrationPattern": "NONE",
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B34",
+        "crossConceptKeys": [
+          "CC_MODE"
+        ],
+        "conditionKeys": [
+          "COND_INEQUALITY_CONSTRAINT"
+        ],
+        "integrationPattern": "SEQUENTIAL",
         "primaryMethod": "도수 · 분류",
         "decisiveStep": "y>x인 점은 (2,4), (3,5)입니다. 이 중 y=4인 점은 한 개이므로 비율은 1/2입니다."
       },
