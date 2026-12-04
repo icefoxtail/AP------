@@ -191,7 +191,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-077",
     "sourceQid": 4,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_기말_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "원에 내접한 오각형에서 작은 호 BC의 중심각 80°와 그 호를 보는 두 원주각을 표시한다.",
+    "solutionImageCaption": "원에 내접한 오각형에서 작은 호 BC의 중심각 80°와 그 호를 보는 두 원주각을 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,

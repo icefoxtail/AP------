@@ -149,7 +149,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-076",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "원주각 x=74°/2=37°.",
+    "solutionImageCaption": "원주각 x=74°/2=37°.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -463,7 +467,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "BP=BR이고 2BP=7+9+6=22, BP=11.",
+    "solutionImageCaption": "BP=BR이고 2BP=7+9+6=22, BP=11.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,

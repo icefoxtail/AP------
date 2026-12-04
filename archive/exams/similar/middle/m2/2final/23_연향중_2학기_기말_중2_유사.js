@@ -852,7 +852,11 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "M2-RPM-113",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "직선 2x−y=3을 만족하는 주사위 순서쌍 세 개",
+    "solutionImageCaption": "직선 2x−y=3을 만족하는 주사위 순서쌍 세 개",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

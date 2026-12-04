@@ -95,7 +95,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "다섯 직선의 x절편 비교",
+    "solutionImageCaption": "다섯 직선의 x절편 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -237,7 +241,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "교점이 없는 두 평행선",
+    "solutionImageCaption": "교점이 없는 두 평행선",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -988,7 +996,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-038",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "원래 직사각형과 두 추가 영역",
+    "solutionImageCaption": "원래 직사각형과 두 추가 영역",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

@@ -426,7 +426,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "음수 −3으로 나누면 방향이 뒤집혀 −3보다 작은 수가 해이다.",
+    "solutionImageCaption": "음수 −3으로 나누면 방향이 뒤집혀 −3보다 작은 수가 해이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -523,7 +527,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "양의 자연수 중 8 미만이 가능하며 8은 포함되지 않아 최대는 7이다.",
+    "solutionImageCaption": "양의 자연수 중 8 미만이 가능하며 8은 포함되지 않아 최대는 7이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,

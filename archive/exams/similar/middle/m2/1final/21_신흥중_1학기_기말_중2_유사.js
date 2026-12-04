@@ -537,7 +537,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "평행한 직선의 기울기",
+    "solutionImageCaption": "평행한 직선의 기울기",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -833,7 +837,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "주어진 점을 지나는 평행선",
+    "solutionImageCaption": "주어진 점을 지나는 평행선",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -880,7 +888,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "높이와 기온의 관계",
+    "solutionImageCaption": "높이와 기온의 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

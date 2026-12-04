@@ -27,7 +27,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "quadratic function graph",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사2/q1-solution.svg",
+    "solutionImageAlt": "a=4인 위로 열린 포물선과 a=-1인 아래로 열린 포물선이 모두 x축에 접한다.",
+    "solutionImageCaption": "a=4인 위로 열린 포물선과 a=-1인 아래로 열린 포물선이 모두 x축에 접한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 2,
@@ -443,7 +448,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사2/q15-solution.svg",
+    "solutionImageAlt": "정수해가 정확히 2개가 되는 양의 정수 k는 2,3,4이다.",
+    "solutionImageCaption": "정수해가 정확히 2개가 되는 양의 정수 k는 2,3,4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,

@@ -312,7 +312,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_순천고_1학기_기말_고2_수학I_유사/q7-solution.svg",
+    "solutionImageAlt": "가로축은 x/π이다. 열린 정의역 안에서 양 끝이 포함되는 해집합을 비교한다.",
+    "solutionImageCaption": "가로축은 x/π이다. 열린 정의역 안에서 양 끝이 포함되는 해집합을 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,

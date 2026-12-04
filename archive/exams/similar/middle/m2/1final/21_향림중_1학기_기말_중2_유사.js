@@ -49,7 +49,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "2를 제외한 왼쪽 범위에 주어진 수 0, 1만 속한다.",
+    "solutionImageCaption": "2를 제외한 왼쪽 범위에 주어진 수 0, 1만 속한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -192,7 +196,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "t=−3x−5의 범위는 −11 이상 −4 미만이다.",
+    "solutionImageCaption": "t=−3x−5의 범위는 −11 이상 −4 미만이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -498,7 +506,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "6 미만의 자연수 중 가장 큰 수는 5이다.",
+    "solutionImageCaption": "6 미만의 자연수 중 가장 큰 수는 5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,

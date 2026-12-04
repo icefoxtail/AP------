@@ -1157,6 +1157,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "독서 일수에 따른 남은 페이지",
+    "solutionImageCaption": "독서 일수에 따른 남은 페이지",
+    "solutionImageSize": "full"
   }
 ];

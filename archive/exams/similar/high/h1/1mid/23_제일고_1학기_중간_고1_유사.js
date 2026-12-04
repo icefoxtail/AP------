@@ -937,7 +937,12 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H1-RPM-061",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_제일고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "두 직선과 x축의 삼각형에서 C(12/25,84/25)와 AB의 중점 M(−1/2,0)을 이은 직선이 넓이를 이등분한다. 식은 24x−7y+12=0.",
+    "solutionImageCaption": "두 직선과 x축의 삼각형에서 C(12/25,84/25)와 AB의 중점 M(−1/2,0)을 이은 직선이 넓이를 이등분한다. 식은 24x−7y+12=0.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 22,
@@ -975,6 +980,11 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H1-RPM-057",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_제일고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "A(6,6), D(1,5), E(5,1). AD=AE이므로 AH는 DE의 수직이등분선이며 AH=3AG=3√2이다.",
+    "solutionImageCaption": "A(6,6), D(1,5), E(5,1). AD=AE이므로 AH는 DE의 수직이등분선이며 AH=3AG=3√2이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   }
 ];

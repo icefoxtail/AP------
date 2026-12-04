@@ -204,7 +204,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "월정액이 유리한 횟수",
+    "solutionImageCaption": "월정액이 유리한 횟수",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,

@@ -822,7 +822,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "기울기 3을 결정한 직선에서 두 번째 점의 y좌표를 읽는다.",
+    "solutionImageCaption": "기울기 3을 결정한 직선에서 두 번째 점의 y좌표를 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -866,7 +870,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "두 좌표축과 만나는 점에서 절편을 구분한다.",
+    "solutionImageCaption": "두 좌표축과 만나는 점에서 절편을 구분한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

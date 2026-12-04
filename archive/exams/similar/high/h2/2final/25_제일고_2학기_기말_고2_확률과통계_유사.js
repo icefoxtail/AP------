@@ -749,7 +749,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261101"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q13-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q13-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q13-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_확률과통계_유사/q13-solution.svg",
+    "solutionImageAlt": "같은 표본의 95% 신뢰구간 [62.16,77.84]가 99% 신뢰구간 [59.68,80.32]에 포함된다. 둘째 구간 자연수는 60~80이다.",
+    "solutionImageCaption": "같은 표본의 95% 신뢰구간 [62.16,77.84]가 99% 신뢰구간 [59.68,80.32]에 포함된다. 둘째 구간 자연수는 60~80이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -1344,6 +1348,10 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261101"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q23-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q23-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q23-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_확률과통계_유사/q23-solution.svg",
+    "solutionImageAlt": "두 95% 신뢰구간의 공통 상한 52와 서로 다른 중심 46,49를 비교한다. 첫 구간 [40,52], 둘째 [46,52].",
+    "solutionImageCaption": "두 95% 신뢰구간의 공통 상한 52와 서로 다른 중심 46,49를 비교한다. 첫 구간 [40,52], 둘째 [46,52].",
+    "solutionImageSize": "full"
   }
 ];

@@ -330,7 +330,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "4는 제외되며 자연수 해는 1, 2, 3이다.",
+    "solutionImageCaption": "4는 제외되며 자연수 해는 1, 2, 3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -1095,7 +1099,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "대표 사다리꼴에서 AD:BC=OD:OB=1:2이다. △ABD의 넓이 18cm²는 △ABO 12cm²와 △ADO 6cm²로 나뉜다.",
+    "solutionImageCaption": "대표 사다리꼴에서 AD:BC=OD:OB=1:2이다. △ABD의 넓이 18cm²는 △ABO 12cm²와 △ADO 6cm²로 나뉜다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 23,
@@ -1137,7 +1146,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "A=3x−5의 범위는 7 이상이다.",
+    "solutionImageCaption": "A=3x−5의 범위는 7 이상이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

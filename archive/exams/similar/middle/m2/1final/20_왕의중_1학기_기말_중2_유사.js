@@ -577,7 +577,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "아이스크림 개수는 음이 아닌 정수이며 최대 5개이다.",
+    "solutionImageCaption": "아이스크림 개수는 음이 아닌 정수이며 최대 5개이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -809,7 +813,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "기울기가 같고 절편이 달라 두 직선은 평행하다.",
+    "solutionImageCaption": "기울기가 같고 절편이 달라 두 직선은 평행하다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

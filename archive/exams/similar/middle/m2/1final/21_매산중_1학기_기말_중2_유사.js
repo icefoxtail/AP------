@@ -670,7 +670,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "증가량과 기울기",
+    "solutionImageCaption": "증가량과 기울기",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
