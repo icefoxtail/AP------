@@ -1160,7 +1160,7 @@ function freqSpec(m,ctx){
   const xLines=titleLines(m.xTitle),yLines=titleLines(m.yTitle),lineH=Math.ceil(1.5*fontPx),titleTopPad=Math.max(0,SAFE+lineH-AXIS_TOP),top=AXIS_TOP+(yLines.length-1)*lineH+titleTopPad;
   const right=Math.max(...xLines.map(line=>TITLE_X+textWidth(line,fontPx)),...(m.series.length>1?m.series.map(sr=>TITLE_X+27+textWidth(sr.name,fontPx)):[0])),extraWidth=Math.max(0,Math.ceil(right+SAFE)-W);
   const highU=bn+(poly?.8:.45)*w,PLOT_H=210,PT=top+18,BASE=PT+PLOT_H,H=sumRows?BASE+SUM_Y0+(sumRows-1)*pitch+(groups?SUM_JOIN_DROP:0)+SUM_TEXT_GAP+SUM_TEXT_H+SAFE:BASE+TICK+4+LABEL_BELOW+SAFE;
-  const px=u=>r6(MAPL+(u-lowU)/(highU-lowU)*(MAPR-MAPL)),T=N(m.y.top),py=v=>r6(BASE-v/T*PLOT_H),yAxisPx=px(yAxisU);
+  const px=u=>r6(MAPL+(u-lowU)/(highU-lowU)*(MAPR-MAPL)),T=N(m.y.top),py=v=>r6(BASE-v/T*PLOT_H),yAxisPx=px(yAxisU),yTickLabelGap=poly&&b0===0?12:0;
   const prims=[],labels=[];
   const ys=m.y.ticks.map(t=>({t,v:N(t)}));
   if(m.grid){
@@ -1188,7 +1188,7 @@ function freqSpec(m,ctx){
   }
   for(const {t,v} of ys){
     prims.push(L(`y-tick-${t.replace('/','_')}`,'y-tick','tick',yAxisPx-TICK,py(v),yAxisPx,py(v),{axis:'y',value:t}));
-    labels.push(math(`y-tick-${t.replace('/','_')}-label`,'y-tick',`y-tick-${t.replace('/','_')}`,DISPLAY+qtex(P(t)),t,'end','middle',yAxisPx-TICK-4,py(v),{value:t}));
+    labels.push(math(`y-tick-${t.replace('/','_')}-label`,'y-tick',`y-tick-${t.replace('/','_')}`,DISPLAY+qtex(P(t)),t,'end','middle',yAxisPx-TICK-4-yTickLabelGap,py(v),{value:t}));
   }
   if(breakU!==null)labels.push(math('origin','origin','x-axis','O','O','end','top',yAxisPx-6,BASE+4));
   xLines.forEach((line,j)=>labels.push(textLabel(j?`x-title-${j+1}`:'x-title','axis-title','x-axis',line,'start','middle',TITLE_X,BASE+(j-(xLines.length-1)/2)*lineH)));
