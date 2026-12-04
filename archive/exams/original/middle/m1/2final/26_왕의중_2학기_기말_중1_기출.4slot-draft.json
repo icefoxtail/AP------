@@ -1,7 +1,7 @@
 {
   "schemaVersion": "archive-meta-4slot-v0",
   "sourceArchiveFile": "original/middle/m1/2final/26_왕의중_2학기_기말_중1_기출.js",
-  "sourceGitBlobSha": "71c3407c18b5ada6bb89f887fec121973fa6be27",
+  "sourceGitBlobSha": "fd91d119281ca6fc92826360bf7256ae999df03f",
   "dictionaryVersion": "term-dict-v1.6-2026-11-15",
   "identityStatus": "PENDING_OFFICIAL_UID_BINDING",
   "approval": "DRAFT_SINGLE_MODEL",
@@ -41,20 +41,28 @@
             "evidenceType": "NAMED"
           },
           {
+            "term": "대응변",
+            "termId": 612,
+            "src": "solution",
+            "quote": "\\overline{DE}=\\overline{AB}",
+            "evidenceType": "IMPLIED",
+            "justification": "합동인 삼각형에서 대응변의 길이를 옮긴다."
+          },
+          {
+            "term": "대응각",
+            "termId": 611,
+            "src": "solution",
+            "quote": "\\angle F=\\angle C",
+            "evidenceType": "IMPLIED",
+            "justification": "대응각의 크기가 같음을 이용한다."
+          },
+          {
             "term": "각",
             "termId": 174,
             "src": "solution",
             "quote": "\\angle C=180",
             "evidenceType": "IMPLIED",
-            "justification": "인용된 풀이 단계에서 각 개념을 적용한다."
-          },
-          {
-            "term": "길이",
-            "termId": 215,
-            "src": "solution",
-            "quote": "\\overline{DE}",
-            "evidenceType": "IMPLIED",
-            "justification": "인용된 풀이 단계에서 길이 개념을 적용한다."
+            "justification": "인용한 풀이 단계에 해당 개념을 적용한다."
           }
         ],
         "condition": []
@@ -90,20 +98,19 @@
         ],
         "goal": [
           {
-            "term": "합동조건",
-            "termId": 723,
+            "term": "성립조건",
+            "termId": 141,
             "src": "stem",
-            "quote": "항상 합동"
+            "quote": "필요한 조건"
           }
         ],
         "method": [
           {
-            "term": "합동조건",
-            "termId": 723,
+            "term": "공통",
+            "termId": 322,
             "src": "solution",
-            "quote": "ASA 합동",
-            "evidenceType": "IMPLIED",
-            "justification": "인용된 풀이 단계에서 합동조건 개념을 적용한다."
+            "quote": "공통인 변",
+            "evidenceType": "NAMED"
           },
           {
             "term": "끼인각",
@@ -111,6 +118,14 @@
             "src": "solution",
             "quote": "끼인각",
             "evidenceType": "NAMED"
+          },
+          {
+            "term": "합동조건",
+            "termId": 723,
+            "src": "solution",
+            "quote": "ASA 합동",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 풀이 단계에 해당 개념을 적용한다."
           },
           {
             "term": "합동",
@@ -122,10 +137,10 @@
         ],
         "condition": [
           {
-            "term": "합동",
-            "termId": 193,
+            "term": "각",
+            "termId": 174,
             "src": "stem",
-            "quote": "항상 합동"
+            "quote": "\\angle\\text{BAC} = \\angle\\text{DAC}"
           }
         ]
       },
@@ -194,10 +209,10 @@
         ],
         "condition": [
           {
-            "term": "정삼각형",
-            "termId": 160,
+            "term": "각",
+            "termId": 174,
             "src": "stem",
-            "quote": "정삼각형"
+            "quote": "\\angle\\text{BAC} = 70^\\circ"
           }
         ]
       },
@@ -253,6 +268,13 @@
             "evidenceType": "NAMED"
           },
           {
+            "term": "현",
+            "termId": 154,
+            "src": "solution",
+            "quote": "현의 길이도 같",
+            "evidenceType": "NAMED"
+          },
+          {
             "term": "활꼴",
             "termId": 710,
             "src": "solution",
@@ -260,11 +282,12 @@
             "evidenceType": "NAMED"
           },
           {
-            "term": "현",
-            "termId": 154,
+            "term": "차",
+            "termId": 288,
             "src": "solution",
-            "quote": "현과 호",
-            "evidenceType": "NAMED"
+            "quote": "\\overline{CD}<\\overline{CP}+\\overline{PD}",
+            "evidenceType": "IMPLIED",
+            "justification": "두 현을 더한 길이와 한 현의 길이를 비교한다."
           }
         ],
         "condition": []
@@ -389,10 +412,18 @@
             "evidenceType": "NAMED"
           },
           {
-            "term": "넓이",
-            "termId": 213,
+            "term": "공통",
+            "termId": 322,
             "src": "solution",
-            "quote": "두 넓이의 합이 같으므로",
+            "quote": "겹친 부분은 두 번 계산",
+            "evidenceType": "IMPLIED",
+            "justification": "인용한 풀이 단계에 해당 개념을 적용한다."
+          },
+          {
+            "term": "정사각형",
+            "termId": 166,
+            "src": "solution",
+            "quote": "정사각형이다",
             "evidenceType": "NAMED"
           },
           {
@@ -408,7 +439,7 @@
             "src": "solution",
             "quote": "넓이를 뺀 것",
             "evidenceType": "IMPLIED",
-            "justification": "인용된 풀이 단계에서 차 개념을 적용한다."
+            "justification": "인용한 풀이 단계에 해당 개념을 적용한다."
           }
         ],
         "condition": [
@@ -464,6 +495,20 @@
           }
         ],
         "method": [
+          {
+            "term": "정다면체",
+            "termId": 413,
+            "src": "solution",
+            "quote": "각 정다면체",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "면",
+            "termId": 330,
+            "src": "solution",
+            "quote": "면의 개수",
+            "evidenceType": "NAMED"
+          },
           {
             "term": "정사면체",
             "termId": 600,
@@ -712,12 +757,6 @@
       "slots": {
         "given": [
           {
-            "term": "부피",
-            "termId": 219,
-            "src": "stem",
-            "quote": "우유갑 전체의 부피"
-          },
-          {
             "term": "높이",
             "termId": 218,
             "src": "stem",
@@ -738,6 +777,13 @@
             "termId": 410,
             "src": "solution",
             "quote": "사각기둥",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "밑넓이",
+            "termId": 653,
+            "src": "solution",
+            "quote": "밑넓이",
             "evidenceType": "NAMED"
           },
           {
@@ -1104,8 +1150,8 @@
         ],
         "condition": [
           {
-            "term": "대응",
-            "termId": 106,
+            "term": "중심",
+            "termId": 157,
             "src": "stem",
             "quote": "중심이 같도록"
           }
@@ -1144,12 +1190,19 @@
         ],
         "method": [
           {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "학생 수의 합",
+            "evidenceType": "NAMED"
+          },
+          {
             "term": "도수",
             "termId": 732,
             "src": "solution",
-            "quote": "학생 수의 합",
+            "quote": "야구를 좋아하는 학생 수",
             "evidenceType": "IMPLIED",
-            "justification": "인용된 풀이 단계에서 도수 개념을 적용한다."
+            "justification": "인용한 풀이 단계에 해당 개념을 적용한다."
           },
           {
             "term": "차",
@@ -1157,7 +1210,7 @@
             "src": "solution",
             "quote": "30-21=9",
             "evidenceType": "IMPLIED",
-            "justification": "인용된 풀이 단계에서 차 개념을 적용한다."
+            "justification": "인용한 풀이 단계에 해당 개념을 적용한다."
           },
           {
             "term": "최빈값",
@@ -1165,10 +1218,17 @@
             "src": "solution",
             "quote": "가장 많이 나타나는 값",
             "evidenceType": "IMPLIED",
-            "justification": "인용된 풀이 단계에서 최빈값 개념을 적용한다."
+            "justification": "인용한 풀이 단계에 해당 개념을 적용한다."
           }
         ],
-        "condition": []
+        "condition": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "학생 $30$명"
+          }
+        ]
       },
       "judgedBy": {
         "agent": "GPT-6.2",
@@ -1282,15 +1342,14 @@
             "term": "중앙값",
             "termId": 263,
             "src": "solution",
-            "quote": "평균이다",
-            "evidenceType": "IMPLIED",
-            "justification": "인용된 풀이 단계에서 중앙값 개념을 적용한다."
+            "quote": "중앙값은 $\\dfrac{18+22}{2}=20$회",
+            "evidenceType": "NAMED"
           },
           {
             "term": "최빈값",
             "termId": 264,
             "src": "solution",
-            "quote": "최빈값",
+            "quote": "최빈값은 $17$회",
             "evidenceType": "NAMED"
           },
           {
@@ -1299,7 +1358,7 @@
             "src": "solution",
             "quote": "학생은 $3+6+2=11$",
             "evidenceType": "IMPLIED",
-            "justification": "인용된 풀이 단계에서 도수 개념을 적용한다."
+            "justification": "인용한 풀이 단계에 해당 개념을 적용한다."
           },
           {
             "term": "차",
@@ -1662,12 +1721,19 @@
         ],
         "method": [
           {
+            "term": "평균",
+            "termId": 262,
+            "src": "solution",
+            "quote": "평균이 $6$시간",
+            "evidenceType": "NAMED"
+          },
+          {
             "term": "합",
             "termId": 286,
             "src": "solution",
             "quote": "a+b=16",
             "evidenceType": "IMPLIED",
-            "justification": "인용된 풀이 단계에서 합 개념을 적용한다."
+            "justification": "인용한 풀이 단계에 해당 개념을 적용한다."
           },
           {
             "term": "최빈값",
@@ -1677,20 +1743,19 @@
             "evidenceType": "NAMED"
           },
           {
-            "term": "순서",
-            "termId": 29,
+            "term": "오름차순",
+            "termId": 457,
             "src": "solution",
             "quote": "작은 값부터 나열",
             "evidenceType": "IMPLIED",
-            "justification": "인용된 풀이 단계에서 순서 개념을 적용한다."
+            "justification": "인용한 풀이 단계에 해당 개념을 적용한다."
           },
           {
             "term": "중앙값",
             "termId": 263,
             "src": "solution",
-            "quote": "네 번째 값",
-            "evidenceType": "IMPLIED",
-            "justification": "인용된 풀이 단계에서 중앙값 개념을 적용한다."
+            "quote": "중앙값은 네 번째 값",
+            "evidenceType": "NAMED"
           }
         ],
         "condition": [
@@ -1720,7 +1785,7 @@
       "reasons": {}
     }
   ],
-  "notes": "공식 UID/QBODY/QFULL 및 등록기 dry-run, 공식 validator CLI NOT_RUN. PT/TPL ACTIVE 및 2022 단원 바인딩 직접 확인. Q1 RPM 세부 행에는 합동 순서 대응 자체에 정확한 항목이 없어 신규 RPM 분류 필요; 임의 SAS 분류하지 않음. RPM 투영과 직접 판정 차이는 별도 메타 검토 항목.",
+  "notes": "2026-12-04 동일 모델의 별도 내용 재검토: 전체 24문항 정답 유지, 해설 q2/q4/q6/q11/q14 보강, 난도 q10/q13 3→2, 관련 개념 6문항 추가, 4-slot 의미 및 근거 보강. 별도 모델 블라인드 검수는 NOT_RUN. Q1 RPM 세부 행에 정확한 합동 순서 대응 항목 없음; 신규 RPM 후보는 삼각형의 합동 > 합동 기호 순서 및 대응변·대응각. 공유 등록부는 미변경. 공식 UID/QBODY/QFULL 및 등록기 dry-run, validator CLI NOT_RUN.",
   "judgedBy": {
     "agent": "GPT-6.2",
     "at": "2026-12-04"
@@ -1728,6 +1793,9 @@
   "candidates": [],
   "selfCheck": {
     "validated": true,
-    "independentReview": "NOT_RUN"
+    "independentReview": "SAME_MODEL_SECOND_PASS",
+    "quotes": 183,
+    "fail": 0,
+    "warn": 0
   }
 }
