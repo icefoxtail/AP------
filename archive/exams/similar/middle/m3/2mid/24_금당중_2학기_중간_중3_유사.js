@@ -387,7 +387,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 밑변 BC 옆에 길이 10이 적혀 있고, 꼭짓점 B에는 75도의 각 표시, C에는 60도의 각 표시가 있다. 변 AB 옆에는 길이를 나타내는 x가 붙어 있다.",
+    "solutionImageCaption": "삼각형 ABC에서 밑변 BC의 길이와 꼭짓점 B, C의 각이 주어진 그림이다. 변 AB의 길이는 문자로 두었다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
