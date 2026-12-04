@@ -1,0 +1,128 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "전체 큰 원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 12,
+            "height": 9
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "빼는 작은 원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 4,
+            "height": 3
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "빼는 가운데 원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 4,
+            "height": 4
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "빼는 아래 원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 7,
+            "height": 2
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "큰 원뿔에서 빼는 세 입체의 분해",
+  "sourceQuote": "여기서 색칠하지 않은 부분을 회전시킨 입체",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "큰 원뿔 반지름12 높이9",
+      "mappedTo": "panels[0].plan.solids"
+    },
+    {
+      "id": "c2",
+      "condition": "작은 원뿔 반지름4 높이3",
+      "mappedTo": "panels[1].plan.solids"
+    },
+    {
+      "id": "c3",
+      "condition": "가운데 원기둥 반지름4 높이4",
+      "mappedTo": "panels[2].plan.solids"
+    },
+    {
+      "id": "c4",
+      "condition": "아래 원기둥 반지름7 높이2",
+      "mappedTo": "panels[3].plan.solids"
+    }
+  ],
+  "newVisualInformation": [
+    "빼야 할 세 입체를 분리"
+  ]
+}
