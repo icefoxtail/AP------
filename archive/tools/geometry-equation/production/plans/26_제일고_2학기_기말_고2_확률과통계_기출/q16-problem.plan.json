@@ -35,8 +35,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            "0",
-            "2"
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
           ]
         },
         "outputType": "POINT",
@@ -48,8 +54,15 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            "2",
-            "0"
+            {
+              "kind": "rational",
+              "numerator": "9",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -61,8 +74,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            "3",
-            "1"
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
           ]
         },
         "outputType": "POINT",
@@ -74,8 +93,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            "0",
-            "1"
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
           ]
         },
         "outputType": "POINT",
@@ -87,8 +112,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            "3",
-            "0"
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -198,7 +229,7 @@
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "이전 사용자 제공 그래프의 꼭짓점 (0,2k),(a,0),(3,k), 0<a<3. 내부 좌표는 개형 배치용 대표값이며 실제 해가 아니다.",
+      "condition": "전사 기록상 꼭짓점은 (0,2k), (a,0), (3,k)이다. 가로 위치와 두 삼각형 넓이는 조건 (가)의 3:1 비율에 맞추고, 세로축은 k를 한 단위로 표시한다. 학생에게는 a, k, 2k로만 표시한다.",
       "mappedTo": [
         "mathPlan.nodes.2",
         "mathPlan.nodes.3",

@@ -153,7 +153,11 @@ window.questionBank = [
     "difficultyBucket": 1,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q5-solution.svg",
+    "solutionImageAlt": "모집단과 9명 표본평균의 중심은 174로 같고 표준편차는 각각 6과 2이다.",
+    "solutionImageCaption": "모집단과 9명 표본평균의 중심은 174로 같고 표준편차는 각각 6과 2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -186,7 +190,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_RANGE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q6-solution.svg",
+    "solutionImageAlt": "정규근사에서 42부터 48까지와 48부터 51까지의 넓이를 합한다.",
+    "solutionImageCaption": "정규근사에서 42부터 48까지와 48부터 51까지의 넓이를 합한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -249,7 +257,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_LOWER_BOUND"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q8-solution.svg",
+    "solutionImageAlt": "표본평균의 정규분포에서 40 이상은 z=2.5 이상의 오른쪽 꼬리이다.",
+    "solutionImageCaption": "표본평균의 정규분포에서 40 이상은 z=2.5 이상의 오른쪽 꼬리이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -281,7 +293,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_UPPER_BOUND"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q9-solution.svg",
+    "solutionImageAlt": "표본비율의 정규근사에서 0.87 이하는 z=-1 이하의 왼쪽 꼬리이다.",
+    "solutionImageCaption": "표본비율의 정규근사에서 0.87 이하는 z=-1 이하의 왼쪽 꼬리이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -316,7 +332,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_LOWER_BOUND"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q10-solution.svg",
+    "solutionImageAlt": "두 확률은 표준화 후 평균 양쪽의 같은 넓이이다. k=4이면 두 경계는 -0.75와 0.75이다.",
+    "solutionImageCaption": "두 확률은 표준화 후 평균 양쪽의 같은 넓이이다. k=4이면 두 경계는 -0.75와 0.75이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -351,7 +371,11 @@ window.questionBank = [
       "COND_POSITIVE",
       "COND_PIECEWISE_DOMAIN_PARTITION"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q11-solution.svg",
+    "solutionImageAlt": "a=1/3일 때 0~2는 삼각형, 2~3은 직사각형이고 0~1의 넓이가 b=1/6이다.",
+    "solutionImageCaption": "a=1/3일 때 0~2는 삼각형, 2~3은 직사각형이고 0~1의 넓이가 b=1/6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -417,7 +441,11 @@ window.questionBank = [
     "difficultyBucket": 3,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q13-solution.svg",
+    "solutionImageAlt": "비율을 백분율로 나타내면 신뢰구간은 86.13%~93.87%, 중심은 90%, 반길이는 3.87%p이다.",
+    "solutionImageCaption": "비율을 백분율로 나타내면 신뢰구간은 86.13%~93.87%, 중심은 90%, 반길이는 3.87%p이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -448,7 +476,11 @@ window.questionBank = [
     "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q14-solution.svg",
+    "solutionImageAlt": "같은 표본의 중심 206에서 95% 구간 길이는 11.76, 99% 구간 길이는 15.48이다.",
+    "solutionImageCaption": "같은 표본의 중심 206에서 95% 구간 길이는 11.76, 99% 구간 길이는 15.48이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -483,6 +515,8 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "image": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q16.svg",
+    "imageAlt": "확률밀도함수의 두 선분과 x축의 a, 3, y축의 k, 2k 및 점선 안내를 나타낸 개형이다.",
     "content": "양수 $a$, $k$에 대하여 연속확률변수 $X$가 갖는 값의 범위는 $0\\le X\\le 3$이고, $X$의 확률밀도함수 $y=f(x)$의 그래프는 그림과 같다.\n\n연속확률변수 $X$와 실수 $m$이 다음 조건을 만족시킬 때,\n\n<div class=\"question-note-box\">(가) $P(X\\le a)=\\dfrac{3}{4}$<br>(나) $P(X\\le m)=\\dfrac{9}{16}$</div>\n\n$P\\left(m\\le X\\le\\dfrac{12}{5}\\right)=\\dfrac{q}{p}$이다. $p+q$의 값은? (단, $p$와 $q$는 서로소인 자연수이다.) [4.6점]",
     "choices": [
       "$4$",
@@ -515,7 +549,11 @@ window.questionBank = [
       "COND_POSITIVE",
       "COND_NATURAL_NUMBER"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q16-solution.svg",
+    "solutionImageAlt": "a=9/5, k=5/12, m=9/10이다. m~a의 넓이 3/16과 a~12/5의 넓이 1/16을 합한다.",
+    "solutionImageCaption": "a=9/5, k=5/12, m=9/10이다. m~a의 넓이 3/16과 a~12/5의 넓이 1/16을 합한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -600,7 +638,11 @@ window.questionBank = [
     "difficultyBucket": 3,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q19-solution.svg",
+    "solutionImageAlt": "합계 용량 불량 기준은 1764 미만 또는 1854 초과이다. 표준화하면 -2 미만과 3 초과이며 넓이는 각각 0.0228, 0.0013이다.",
+    "solutionImageCaption": "합계 용량 불량 기준은 1764 미만 또는 1854 초과이다. 표준화하면 -2 미만과 3 초과이며 넓이는 각각 0.0228, 0.0013이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -629,7 +671,12 @@ window.questionBank = [
     "conditionKeys": [
       "COND_NATURAL_NUMBER"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q20-solution.svg",
+    "solutionImageAlt": "첫 패널은 n=100을 구한 뒤 불만족 학생 수 12 이상을, 둘째 패널은 만족 학생 수 84~90을 나타낸 정규근사이다.",
+    "solutionImageCaption": "첫 패널은 n=100을 구한 뒤 불만족 학생 수 12 이상을, 둘째 패널은 만족 학생 수 84~90을 나타낸 정규근사이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 21,
@@ -657,6 +704,10 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "CASE_BRANCH"
+    "integrationPattern": "CASE_BRANCH",
+    "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q21-solution.svg",
+    "solutionImageAlt": "a=3, k=1/5일 때 왼쪽 사다리꼴 넓이 1/2와 오른쪽 두 삼각형 넓이 2/5, 1/10의 합이 같다.",
+    "solutionImageCaption": "a=3, k=1/5일 때 왼쪽 사다리꼴 넓이 1/2와 오른쪽 두 삼각형 넓이 2/5, 1/10의 합이 같다.",
+    "solutionImageSize": "full"
   }
 ];

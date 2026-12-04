@@ -4,10 +4,10 @@
     "kind": "NORMAL_CURVE",
     "curves": [
       {
-        "id": "X",
+        "id": "S",
         "mean": "1800",
         "sd": "18",
-        "label": "X"
+        "label": "S"
       }
     ],
     "ticks": [
@@ -31,7 +31,15 @@
     "areaLabels": [
       {
         "shade": 0,
-        "text": "0.0228"
+        "text": "0.0228",
+        "source": "TABLE",
+        "placement": "LEADER"
+      },
+      {
+        "shade": 1,
+        "text": "0.0013",
+        "source": "TABLE",
+        "placement": "LEADER"
       }
     ]
   },
@@ -58,6 +66,6 @@
     }
   ],
   "newVisualInformation": [
-    "서로 겹치지 않는 두 꼬리를 비교한다. 좁은 3σ 꼬리 수치는 캡션으로 제공한다."
+    "왼쪽과 오른쪽 꼬리의 넓이를 각각 지시선으로 표시한다."
   ]
 }

@@ -4,7 +4,7 @@
     "rows": [
       {
         "kind": "SET",
-        "label": "99% 신뢰구간",
+        "label": "신뢰구간(%)",
         "pieces": [
           {
             "lo": {
@@ -17,11 +17,12 @@
             }
           }
         ],
-        "color": "BLUE"
+        "color": "BLUE",
+        "hideSetLabel": true
       },
       {
         "kind": "POINTS",
-        "label": "표본비율",
+        "label": "표본비율(%)",
         "band": false,
         "points": [
           {
@@ -34,7 +35,6 @@
     ],
     "axisVariable": false
   },
-  "sourceQuote": "모비율 $p$에 대한 신뢰구간의 중심은 표본비율 $\\hat",
   "caption": "비율을 백분율로 나타내면 신뢰구간은 86.13%~93.87%, 중심은 90%, 반길이는 3.87%p이다.",
   "accessibilityDescription": "비율을 백분율로 나타내면 신뢰구간은 86.13%~93.87%, 중심은 90%, 반길이는 3.87%p이다.",
   "sourceConditions": [
@@ -43,7 +43,8 @@
       "condition": "신뢰구간 0.8613~0.9387을 백분율로 환산",
       "mappedTo": [
         "numberLine.rows.0.pieces"
-      ]
+      ],
+      "sourceQuote": "모비율 $p$에 대한 신뢰구간의 중심은 표본비율 $\\hat"
     },
     {
       "id": "c2",
