@@ -248,7 +248,7 @@ export function resolveDimensionSides(plan,points,model){
     if (Object.hasOwn(plan.planeMarks,'dimensionBoundary')) bad('DIMENSION_BOUNDARY_DIMENSIONS_REQUIRED');
     return plan;
   }
-  const outline = selectDimensionOutline(plan,model,rows.some(row => dimensionSideAuto(row) && row?.boundaryLoop === undefined && row?.style !== 'INLINE'));
+  const outline = selectDimensionOutline(plan,model,rows.some(row => dimensionSideAuto(row) && row?.boundaryLoop === undefined && row?.style !== 'INLINE'),points);
   let shared;
   if (outline) {
     try { shared = prepareDimensionBoundary(outline.loop,points,plan.displaySegments,'figure'); }

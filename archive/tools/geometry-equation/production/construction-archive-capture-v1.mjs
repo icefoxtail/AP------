@@ -67,8 +67,17 @@ const rel=file=>path.relative(root,file).replaceAll('\\','/');
 const bare=sha=>sha.slice(7);
 const clone=value=>JSON.parse(JSON.stringify(value));
 const same=(a,b)=>canonicalJson(a)===canonicalJson(b);
-// The SHA of the one response in `list`, as the Archive recorded it; null if there is not exactly one or it is not a bare 64-hex digest.
-const responseSha=list=>{if(list.length!==1)return null;try{return 'sha256:'+archiveAssetSha256(list[0].sha256);}catch{return null;}};
+// Archive can fetch a URL more than once while laying out a question. Bind the digest only if every response succeeded with those bytes.
+export function recordedResponseSha(responses) {
+  if (!responses.length) return null;
+  const first = responses[0]?.sha256;
+  if (!responses.every(response => response?.status === 200 && response.sha256 === first)) return null;
+  try {
+    return 'sha256:' + archiveAssetSha256(first);
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Does the SHA of what the Archive received equal the bank this module wrote? Chrome hands a script's body to the page recorder as decoded text, so a file that starts with a
@@ -461,7 +470,7 @@ async function captureCore({composed,identity,sourcePath,ordinal,requestedSizeCl
     // the asset and the exam JS (the candidate bank) the Archive really received, as recorded by the page's own response listener
     const received=urlPath=>(row.responses||[]).filter(response=>normalizeArchiveImageUrlPath(response.url)===urlPath);
     const responses=received('/archive/'+archiveAssetRef),bankResponses=received('/'+sourcePath);
-    lineage.assetResponseSha256=responseSha(responses);
+    lineage.assetResponseSha256=recordedResponseSha(responses);
     const desktopRows=archive.rows.filter(item=>item.id===prefix),phoneRows=archive.rows.filter(item=>item.id===phonePrefix);
     if(desktopRows.some(item=>item.status!=='PASS'))throw new Stop('ARCHIVE_CAPTURE_FAIL',{rows:desktopRows,errors:desktopRows.flatMap(item=>item.errors??[])});
 
@@ -489,8 +498,8 @@ async function captureCore({composed,identity,sourcePath,ordinal,requestedSizeCl
     const pass=value=>value?'PASS':'FAIL';
     state.checks={
       network:pass(row.network?.policy==='LOCAL_ONLY'&&Array.isArray(row.network.externalRequests)&&row.network.externalRequests.length===0),
-      assetResponse:pass(responses.length===1&&responses[0].status===200&&lineage.assetResponseSha256===svgSha256),
-      bankResponse:pass(bankResponses.length===1&&bankResponses[0].status===200&&bankResponseMatches(responseSha(bankResponses),candidateBytes)),
+      assetResponse:pass(lineage.assetResponseSha256===svgSha256),
+      bankResponse:pass(bankResponseMatches(recordedResponseSha(bankResponses),candidateBytes)),
       naturalSize:pass(target?.loaded===true&&target.naturalWidth===intrinsic.width&&target.naturalHeight===intrinsic.height),
       displayScale:pass(finite&&difference.withinTolerance),
       layout:pass(layout.status==='PASS'||layout.scoredAccepted===true)

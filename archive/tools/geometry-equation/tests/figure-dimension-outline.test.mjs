@@ -64,3 +64,27 @@ test('explicitly inconsistent outer choice fails; invalid inferred contours reta
   const result=resolveDimensionSides({displaySegments:crossed,planeMarks:{dimensions:[label('dia','A','C')]}},points,{});
   assert.equal(result.planeMarks.dimensions[0].boundaryLoop,undefined);
 });
+
+test('a split triangular perimeter retains its exterior dimension when its internal chords cross', () => {
+  const points = Object.fromEntries(Object.entries({A:[0,0], B:[0,5], C:[12,0], D:[0,2.4], E:[3.2,0]})
+    .map(([name,approximation]) => [name,{approximation}]));
+  const segments = ['AD','DB','AE','EC','BC','DE','BE','CD'].map(pair => edge(...pair));
+  const input = {displaySegments:segments,planeMarks:{dimensions:[label('inner','D','E'),label('outer','B','C')]}};
+  const [inside,outside] = resolveDimensionSides(input,points,{}).planeMarks.dimensions;
+  assert.equal(inside.boundaryLoop,undefined);
+  assert.equal(outside.side,'ABOVE');
+  assert.deepEqual(new Set(outside.boundaryLoop),new Set(['A','B','C','D','E']));
+  const open={...input,displaySegments:segments.filter(segment=>segment.id!=='BC')};
+  assert.equal(resolveDimensionSides(open,points,{}).planeMarks.dimensions[1].boundaryLoop,undefined);
+});
+
+test('polygon fill on drawn vertices preserves the exterior; a curved fill still requires author input', () => {
+  const triangle={displaySegments:[edge('A','B'),edge('B','C'),edge('C','A')],planeMarks:{
+    dimensions:[label('left','A','B')],regions:[{shapes:[{polygon:['A','B','C']}]}]
+  }};
+  const [dimension]=resolveDimensionSides(triangle,points,{}).planeMarks.dimensions;
+  assert.equal(dimension.side,'LEFT');
+  assert.deepEqual(new Set(dimension.boundaryLoop),new Set(['A','B','C']));
+  triangle.planeMarks.regions[0].shapes=[{sector:{center:'A',from:'B',to:'C'}}];
+  assert.equal(resolveDimensionSides(triangle,points,{}).planeMarks.dimensions[0].boundaryLoop,undefined);
+});

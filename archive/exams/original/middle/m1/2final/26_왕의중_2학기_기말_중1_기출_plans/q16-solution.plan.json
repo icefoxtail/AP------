@@ -1,0 +1,44 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "HEMISPHERE",
+      "radius": 9,
+      "orientation": "APEX_DOWN"
+    },
+    {
+      "id": "s2",
+      "kind": "HEMISPHERE",
+      "radius": 3
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "center"
+    },
+    {
+      "solid": "s2",
+      "radius": "center"
+    }
+  ],
+  "caption": "부피를 더하는 두 반구의 분리",
+  "sourceQuote": "큰 반구의 반지름은 $3+6=9",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 반구 반지름 9와 3",
+      "mappedTo": "solids"
+    },
+    {
+      "id": "c2",
+      "condition": "각 반지름 치수",
+      "mappedTo": "dims"
+    }
+  ],
+  "newVisualInformation": [
+    "두 구성 반구를 따로 보여 부피 합을 설명"
+  ]
+}
