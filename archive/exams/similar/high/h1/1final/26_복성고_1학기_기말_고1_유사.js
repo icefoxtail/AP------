@@ -1286,6 +1286,10 @@ window.questionBank = [
     "sourceQid": 23,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q23-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q23-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_기말_고1_유사/q23-solution.plan.json",
+    "solutionImage": "assets/images/26_복성고_1학기_기말_고1_유사/q23-solution.svg",
+    "solutionImageAlt": "출발 지점 1·2에서 서로 다른 관광 코스 A부터 E까지 향하는 다섯 화살표와 각 코스에서 도착 1·2로 향하는 다섯 화살표를 모두 그린다.",
+    "solutionImageCaption": "출발 1에서 코스 A,B, 출발 2에서 코스 C,D,E가 각각 지정된 도착 1·2로 연결된다. 이 경로의 1회 이동 수는 행렬 A=[[1,1],[2,1]]에 대응한다.",
+    "solutionImageSize": "full"
   }
 ];
