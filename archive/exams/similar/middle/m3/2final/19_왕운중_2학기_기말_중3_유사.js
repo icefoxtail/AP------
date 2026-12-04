@@ -857,7 +857,11 @@ window.questionBank = [
     "image": "assets/images/19_왕운중_2학기_기말_중3_유사/q18-problem.svg",
     "imageAlt": "반원 AB 위의 점 T에서 접선 DC가 두 수직 접선 DA,CB와 만나며 DA는 9, CB는 4이다. 사다리꼴에서 반원을 뺀 부분이 색칠되어 있다.",
     "imageCaption": "문제 그림: 반원과 세 접선이 만든 사다리꼴에서 반원을 제외한 부분만 연하게 칠한다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/19_왕운중_2학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: DC=13, 접선의 높이차 5에서 AB=12를 구하고 반지름 6의 반원 넓이를 뺀다.",
+    "solutionImageCaption": "해설 그림: DC=13, 접선의 높이차 5에서 AB=12를 구하고 반지름 6의 반원 넓이를 뺀다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
