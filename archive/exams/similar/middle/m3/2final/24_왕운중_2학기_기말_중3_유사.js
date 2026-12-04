@@ -328,7 +328,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 7,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "현 AB에 내린 수선의 발 M에서 현이 이등분된다. 반지름 13 cm와 거리 5 cm로부터 반현 AM은 12 cm, 현 AB는 24 cm이다.",
+    "solutionImageCaption": "현 AB에 내린 수선의 발 M에서 현이 이등분된다. 반지름 13 cm와 거리 5 cm로부터 반현 AM은 12 cm, 현 AB는 24 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
