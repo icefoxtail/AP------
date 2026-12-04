@@ -1,0 +1,639 @@
+{
+ "schema": 1,
+ "sourcePlan": "baselinePlanBlob",
+ "caption": "svg.title",
+ "accessibilityDescription": "svg.desc",
+ "plans": {
+  "p0073-problem": {
+   "set": {
+    "rightAngles": [
+     {
+      "id": "rD",
+      "refs": [
+       "C",
+       "D",
+       "B"
+      ]
+     }
+    ]
+   },
+   "remove": []
+  },
+  "p0162-problem": {
+   "set": {
+    "capability": "multi-curve-figure-v1",
+    "graphPlan": {
+     "family": "multi-curve",
+     "curves": [
+      {
+       "id": "f",
+       "kind": "RATIONAL",
+       "numerator": [
+        "5",
+        "2"
+       ],
+       "denominator": [
+        "-2",
+        "1"
+       ],
+       "domain": [
+        "29/10",
+        "9"
+       ],
+       "label": "y=f(x)"
+      }
+     ],
+     "viewport": [
+      -1,
+      9,
+      -1,
+      12
+     ],
+     "axisTickValues": {
+      "x": [
+       "2"
+      ],
+      "y": []
+     },
+     "overlays": {
+      "points": [
+       {
+        "id": "O",
+        "x": "0",
+        "y": "0"
+       },
+       {
+        "id": "Q",
+        "x": "4",
+        "y": "0"
+       },
+       {
+        "id": "P",
+        "x": "4",
+        "y": "13/2"
+       },
+       {
+        "id": "R",
+        "x": "0",
+        "y": "13/2"
+       }
+      ],
+      "segments": [
+       {
+        "id": "OQ",
+        "from": "O",
+        "to": "Q"
+       },
+       {
+        "id": "QP",
+        "from": "Q",
+        "to": "P"
+       },
+       {
+        "id": "PR",
+        "from": "P",
+        "to": "R"
+       },
+       {
+        "id": "RO",
+        "from": "R",
+        "to": "O"
+       }
+      ]
+     }
+    }
+   },
+   "remove": []
+  },
+  "p0200-problem": {
+   "set": {
+    "capability": "piecewise-polynomial-spike-v1",
+    "graphPlan": {
+     "family": "piecewise-polynomial",
+     "pieces": [
+      {
+       "coefficients": [
+        "-4",
+        "1",
+        "1/2"
+       ]
+      }
+     ],
+     "breakpoints": [],
+     "sourceDomain": {
+      "kind": "ALL_REALS"
+     },
+     "requiredPoints": [
+      {
+       "id": "A",
+       "x": "-4",
+       "y": "0",
+       "marker": "NONE"
+      },
+      {
+       "id": "B",
+       "x": "2",
+       "y": "0",
+       "marker": "NONE"
+      },
+      {
+       "id": "C",
+       "x": "0",
+       "y": "-4",
+       "marker": "NONE"
+      },
+      {
+       "id": "V",
+       "x": "-1",
+       "y": "-9/2",
+       "marker": "NONE"
+      }
+     ],
+     "axisTickValues": {
+      "x": [
+       "-4",
+       "2"
+      ],
+      "y": [
+       "-4"
+      ]
+     }
+    }
+   },
+   "remove": [
+    "curve",
+    "points"
+   ]
+  },
+  "p0201-problem": {
+   "set": {
+    "capability": "multi-curve-figure-v1",
+    "graphPlan": {
+     "family": "multi-curve",
+     "curves": [
+      {
+       "id": "l",
+       "kind": "LINE",
+       "coefficients": [
+        "2",
+        "-1"
+       ],
+       "domain": [
+        "-4",
+        "6"
+       ],
+       "label": "y=ax+b"
+      }
+     ],
+     "viewport": [
+      -3,
+      5,
+      -3,
+      5
+     ],
+     "axisTickValues": {
+      "x": [],
+      "y": []
+     },
+     "overlays": {
+      "points": [
+       {
+        "id": "O",
+        "x": "0",
+        "y": "0",
+        "coordinates": true
+       }
+      ]
+     }
+    }
+   },
+   "remove": [
+    "line"
+   ]
+  },
+  "p0208-problem": {
+   "set": {
+    "capability": "piecewise-polynomial-spike-v1",
+    "graphPlan": {
+     "family": "piecewise-polynomial",
+     "pieces": [
+      {
+       "coefficients": [
+        "5",
+        "-4",
+        "-1"
+       ]
+      }
+     ],
+     "breakpoints": [],
+     "sourceDomain": {
+      "kind": "ALL_REALS"
+     },
+     "requiredPoints": [
+      {
+       "id": "V",
+       "x": "-2",
+       "y": "9",
+       "marker": "NONE"
+      }
+     ],
+     "overlays": {
+      "points": [
+       {
+        "id": "O",
+        "x": "0",
+        "y": "0",
+        "coordinates": false
+       },
+       {
+        "id": "A",
+        "x": "-2",
+        "y": "9",
+        "coordinates": false
+       },
+       {
+        "id": "B",
+        "x": "-5",
+        "y": "0",
+        "coordinates": false
+       },
+       {
+        "id": "C",
+        "x": "0",
+        "y": "5",
+        "coordinates": false
+       }
+      ],
+      "segments": [
+       {
+        "id": "AB",
+        "from": "A",
+        "to": "B"
+       },
+       {
+        "id": "BO",
+        "from": "B",
+        "to": "O"
+       },
+       {
+        "id": "OC",
+        "from": "O",
+        "to": "C"
+       },
+       {
+        "id": "CA",
+        "from": "C",
+        "to": "A"
+       }
+      ]
+     },
+     "axisTickValues": {
+      "x": [],
+      "y": []
+     }
+    },
+    "coordinateBand": {
+     "hide": [
+      "V"
+     ]
+    }
+   },
+   "remove": [
+    "curve",
+    "points"
+   ]
+  },
+  "p0209-problem": {
+   "set": {
+    "capability": "piecewise-polynomial-spike-v1",
+    "graphPlan": {
+     "family": "piecewise-polynomial",
+     "pieces": [
+      {
+       "coefficients": [
+        "2",
+        "-4",
+        "1"
+       ]
+      }
+     ],
+     "breakpoints": [],
+     "sourceDomain": {
+      "kind": "ALL_REALS"
+     },
+     "requiredPoints": [
+      {
+       "id": "V",
+       "x": "2",
+       "y": "-2",
+       "marker": "NONE"
+      },
+      {
+       "id": "Y",
+       "x": "0",
+       "y": "2",
+       "marker": "NONE"
+      }
+     ],
+     "axisTickValues": {
+      "x": [],
+      "y": []
+     },
+     "overlays": {
+      "points": [
+       {
+        "id": "O",
+        "x": "0",
+        "y": "0",
+        "coordinates": true
+       }
+      ]
+     }
+    }
+   },
+   "remove": [
+    "curve"
+   ]
+  },
+  "p0231-problem": {
+   "set": {
+    "graphPlan": {
+     "family": "piecewise-polynomial",
+     "pieces": [
+      {
+       "coefficients": [
+        "-5",
+        "-4",
+        "1"
+       ]
+      }
+     ],
+     "breakpoints": [],
+     "sourceDomain": {
+      "kind": "ALL_REALS"
+     },
+     "requiredPoints": [
+      {
+       "id": "V",
+       "x": "2",
+       "y": "-9",
+       "marker": "NONE"
+      }
+     ],
+     "overlays": {
+      "points": [
+       {
+        "id": "O",
+        "x": "0",
+        "y": "0",
+        "coordinates": false
+       },
+       {
+        "id": "A",
+        "x": "0",
+        "y": "-5",
+        "coordinates": false
+       },
+       {
+        "id": "B",
+        "x": "2",
+        "y": "-9",
+        "coordinates": false
+       },
+       {
+        "id": "C",
+        "x": "5",
+        "y": "0",
+        "coordinates": false
+       }
+      ],
+      "segments": [
+       {
+        "id": "OA",
+        "from": "O",
+        "to": "A"
+       },
+       {
+        "id": "AB",
+        "from": "A",
+        "to": "B"
+       },
+       {
+        "id": "BC",
+        "from": "B",
+        "to": "C"
+       },
+       {
+        "id": "CO",
+        "from": "C",
+        "to": "O"
+       }
+      ]
+     },
+     "axisTickValues": {
+      "x": [
+       "5"
+      ],
+      "y": []
+     }
+    }
+   },
+   "remove": []
+  },
+  "p0864-problem": {
+   "set": {
+    "displaySegments": [
+     {
+      "id": "sPA",
+      "refs": [
+       "P",
+       "A"
+      ]
+     },
+     {
+      "id": "sAC",
+      "refs": [
+       "A",
+       "C"
+      ]
+     },
+     {
+      "id": "sPB",
+      "refs": [
+       "P",
+       "B"
+      ]
+     },
+     {
+      "id": "sBD",
+      "refs": [
+       "B",
+       "D"
+      ]
+     },
+     {
+      "id": "rOA",
+      "refs": [
+       "O",
+       "A"
+      ]
+     },
+     {
+      "id": "rOB",
+      "refs": [
+       "O",
+       "B"
+      ]
+     },
+     {
+      "id": "rOC",
+      "refs": [
+       "O",
+       "C"
+      ]
+     },
+     {
+      "id": "rOD",
+      "refs": [
+       "O",
+       "D"
+      ]
+     }
+    ]
+   },
+   "remove": []
+  },
+  "p0929-problem": {
+   "set": {
+    "mathPlan": {
+     "schemaVersion": "construction-spike-v1",
+     "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+     },
+     "nodes": [
+      {
+       "id": "O",
+       "op": "NORMALIZATION_ORIGIN",
+       "inputs": [],
+       "args": {},
+       "outputType": "POINT",
+       "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+       "id": "X",
+       "op": "NORMALIZATION_AXIS",
+       "inputs": [],
+       "args": {
+        "length": {
+         "kind": "integer",
+         "value": "1"
+        }
+       },
+       "outputType": "POINT",
+       "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+       "id": "B",
+       "op": "SOURCE_POINT",
+       "inputs": [],
+       "args": {
+        "coordinates": [
+         {
+          "kind": "integer",
+          "value": "-3"
+         },
+         {
+          "kind": "integer",
+          "value": "2"
+         }
+        ]
+       },
+       "outputType": "POINT",
+       "factRole": "GIVEN"
+      },
+      {
+       "id": "C",
+       "op": "SOURCE_POINT",
+       "inputs": [],
+       "args": {
+        "coordinates": [
+         {
+          "kind": "integer",
+          "value": "2"
+         },
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       },
+       "outputType": "POINT",
+       "factRole": "GIVEN"
+      }
+     ]
+    },
+    "displayPoints": [
+     "O",
+     "X",
+     "B",
+     "C"
+    ],
+    "displaySegments": [
+     {
+      "id": "sAB",
+      "refs": [
+       "O",
+       "B"
+      ]
+     },
+     {
+      "id": "sBC",
+      "refs": [
+       "B",
+       "C"
+      ]
+     },
+     {
+      "id": "sCA",
+      "refs": [
+       "C",
+       "O"
+      ]
+     }
+    ],
+    "rightAngles": [],
+    "hiddenPointNames": [
+     "X"
+    ],
+    "pointNames": {
+     "O": "A"
+    }
+   },
+   "remove": []
+  },
+  "p1000-problem": {
+   "set": {
+    "dims": [
+     {
+      "from": "A",
+      "to": "B",
+      "label": "15"
+     },
+     {
+      "from": "A",
+      "to": "C",
+      "label": "AC=20"
+     },
+     {
+      "from": "P",
+      "to": "A",
+      "label": "5"
+     }
+    ]
+   },
+   "remove": []
+  }
+ }
+}
