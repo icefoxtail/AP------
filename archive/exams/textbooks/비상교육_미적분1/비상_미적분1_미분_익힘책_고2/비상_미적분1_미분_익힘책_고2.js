@@ -649,7 +649,11 @@ window.questionBank = [
     "content": "다음 그림과 같이 곡선 $y=x^2-5$ 위를 움직이는 점 $\\mathrm{P}$와 원 $(x-6)^2+(y+2)^2=1$ 위를 움직이는 점 $\\mathrm{Q}$에 대하여 선분 $\\mathrm{PQ}$의 길이의 최솟값을 구하시오.\n<img src=\"q23.png\" width=\"300\" />",
     "choices": [],
     "answer": "$\\sqrt{17}-1$",
-    "solution": "[풀이 전략]\n점 $\\mathrm{P}$와 원의 중심 $\\mathrm{C}(6,-2)$ 사이의 거리의 최솟값에서 원의 반지름 $1$을 뺀 것이 $\\overline{\\mathrm{PQ}}$의 최솟값이다.\n[단계별 풀이]\n점 $\\mathrm{P}(t,t^2-5)$라 하면 $\\overline{\\mathrm{PC}}^2=(t-6)^2+(t^2-5+2)^2=(t-6)^2+(t^2-3)^2=t^4-5t^2-12t+45$이다.\n$g(t)=t^4-5t^2-12t+45$라 하면 $g'(t)=4t^3-10t-12=(t-2)(4t^2+8t+6)$이다. $4t^2+8t+6$은 판별식이 음수이므로 항상 양수이다.\n따라서 $t=2$에서 $g'(t)$의 부호가 $-\\to+$로 바뀌어 최소이다. $g(2)=16-20-24+45=17$이다.\n$\\overline{\\mathrm{PC}}$의 최솟값은 $\\sqrt{17}$이므로 $\\overline{\\mathrm{PQ}}$의 최솟값은 $\\sqrt{17}-1$이다.\n[결론]\n$\\sqrt{17}-1$"
+    "solution": "[풀이 전략]\n점 $\\mathrm{P}$와 원의 중심 $\\mathrm{C}(6,-2)$ 사이의 거리의 최솟값에서 원의 반지름 $1$을 뺀 것이 $\\overline{\\mathrm{PQ}}$의 최솟값이다.\n[단계별 풀이]\n점 $\\mathrm{P}(t,t^2-5)$라 하면 $\\overline{\\mathrm{PC}}^2=(t-6)^2+(t^2-5+2)^2=(t-6)^2+(t^2-3)^2=t^4-5t^2-12t+45$이다.\n$g(t)=t^4-5t^2-12t+45$라 하면 $g'(t)=4t^3-10t-12=(t-2)(4t^2+8t+6)$이다. $4t^2+8t+6$은 판별식이 음수이므로 항상 양수이다.\n따라서 $t=2$에서 $g'(t)$의 부호가 $-\\to+$로 바뀌어 최소이다. $g(2)=16-20-24+45=17$이다.\n$\\overline{\\mathrm{PC}}$의 최솟값은 $\\sqrt{17}$이므로 $\\overline{\\mathrm{PQ}}$의 최솟값은 $\\sqrt{17}-1$이다.\n[결론]\n$\\sqrt{17}-1$",
+    "solutionImage": "assets/images/비상_미적분1_미분_익힘책_고2/q23-solution.svg",
+    "solutionImageAlt": "가장 가까운 P=(2,−1), 원 중심 C=(6,−2), 원 위 Q가 일직선에 놓이고 PC=√17, CQ=1로 PQ=√17−1이다.",
+    "solutionImageCaption": "가장 가까운 P=(2,−1), 원 중심 C=(6,−2), 원 위 Q가 일직선에 놓이고 PC=√17, CQ=1로 PQ=√17−1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
