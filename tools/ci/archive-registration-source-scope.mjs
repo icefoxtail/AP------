@@ -19,6 +19,11 @@ const ID_FIELDS = ['id', 'number', 'qid', 'questionUid', 'uid'];
 const SHA = /^[a-f0-9]{40}$/;
 const QUESTION_UID = /^qid_v1_[a-f0-9]{64}$/;
 const QUESTION_BANK = Symbol('question bank');
+const similarPresentationFields = new Set([
+  'solution', 'image', 'imageRef', 'imageAlt', 'imageCaption', 'imageSize', 'visualAsset',
+  'problemImage', 'problemImageRef', 'originalProblemImage', 'problemPlanRef',
+  'solutionImage', 'solutionImageRef', 'solutionImageAlt', 'solutionImageCaption', 'solutionImageSize', 'solutionPlanRef',
+]);
 const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const git = (root, ...args) => execFileSync('git', args, {
@@ -134,7 +139,7 @@ function compareSource({ root, previous, current, exam, identities, ordinalRows,
 
   const beforeBindings = before.bank.map(questionBinding.bindingSerialize);
   const beforeIds = new Set();
-  const changedOrdinals = [], changedUids = [], changedFields = new Set();
+  const changedOrdinals = [], changedUids = [], changedFields = new Set(), visualIndexChanges = [];
   let indexInputsUnchanged = true;
   let identityInputsUnchanged = true;
   for (const [index, left] of before.bank.entries()) {
@@ -155,11 +160,20 @@ function compareSource({ root, previous, current, exam, identities, ordinalRows,
     changedOrdinals.push(ordinal);
     changedUids.push(uid);
     fields.forEach(field => changedFields.add(field));
-    indexInputsUnchanged &&= isDeepStrictEqual(questionIndexSourceFields(left, exam.primaryStandardCourse),
-      questionIndexSourceFields(right, exam.primaryStandardCourse));
+    const leftIndex = questionIndexSourceFields(left, exam.primaryStandardCourse);
+    const rightIndex = questionIndexSourceFields(right, exam.primaryStandardCourse);
+    if (!isDeepStrictEqual(leftIndex, rightIndex)) {
+      indexInputsUnchanged = false;
+      if (sourceFile.startsWith('similar/') && fields.every(key => similarPresentationFields.has(key))) {
+        const visual = ({ hasImage, hasSolutionImage, _vis }) => ({ hasImage, hasSolutionImage, explicitImage: _vis.explicitImage });
+        visualIndexChanges.push({ ordinal, id: leftIndex.id, before: visual(leftIndex), after: visual(rightIndex) });
+      }
+    }
     if (explicit) identityInputsUnchanged &&= sourceFingerprint(left) === sourceFingerprint(right);
   }
+  if (sourceFile.startsWith('similar/') && [...changedFields].some(key => !similarPresentationFields.has(key))) return null;
   return {
+    ...(visualIndexChanges.length ? { visualIndexChanges } : {}),
     sourceFile, beforeBlob: previous.blob, afterBlob: current.blob,
     beforeSha256: digest(beforeBytes), afterSha256: digest(afterBytes),
     changedOrdinals, changedUids, changedFields: [...changedFields].sort(),
@@ -208,7 +222,7 @@ export function planSourceRegistration(options) {
   const { currentRows, cachedShared, sharedLane, outputFingerprint } = options;
   if (outputFingerprint(currentRows, sharedLane.outputs) !== cachedShared?.outputDigest) return null;
   return withVerifiedDelta(options, ({ root, baseCommit, edits, after }) => {
-    if (edits.some(({ current }) => !/^archive\/exams\/original\/(?:[^/]+\/)*[^/]+\.js$/.test(current.path)
+    if (edits.some(({ current }) => !/^archive\/exams\/(?:original|similar)\/(?:[^/]+\/)*[^/]+\.js$/.test(current.path)
       || /[\\\x00-\x1f]/.test(current.path))) return null;
     const db = runSource(decoder.decode(readBoundFile(root, after.get(DB))), DB);
     if (!Array.isArray(db.window?.mainDB?.exams)) return null;
@@ -218,6 +232,14 @@ export function planSourceRegistration(options) {
       exams.set(exam.file, exam);
     }
     const sourceFiles = edits.map(({ current }) => current.path.slice(EXAMS.length));
+    // The native legacy ledger producer also updates identities, metadata and source links.
+    // Send its bound files through that producer even for an otherwise presentation-only edit.
+    if (sourceFiles.some(file => file.startsWith('similar/'))) {
+      for (const row of currentRows.filter(row => row.path.startsWith('archive/data/legacy-similar-reviewed/') && row.path.endsWith('.review.json'))) {
+        const ledger = JSON.parse(decoder.decode(readBoundFile(root, row)));
+        if (typeof ledger.sourceFile !== 'string' || sourceFiles.includes(ledger.sourceFile.replaceAll('\\', '/'))) return null;
+      }
+    }
     const identities = registeredRows(JSON.parse(decoder.decode(readBoundFile(root, after.get(IDENTITY)))), sourceFiles);
     const sources = edits.map(({ previous, current }, index) => {
       const sourceFile = sourceFiles[index];
