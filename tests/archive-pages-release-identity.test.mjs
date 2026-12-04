@@ -1,3 +1,4 @@
+import { publishedInputsMatch } from '../tools/ci/archive-pages-live-inputs.mjs';
 import { seedSourceQualityHoldFixture } from './helpers/source-quality-hold-fixture.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -605,4 +606,48 @@ test("catalog shards: when they cannot be built the package, its identity and th
   assert.equal(report.inventory.some(entry => entry.path.startsWith("archive/data/archive2-catalog-shards-v1/")), false);
   assert.equal(warnings.length, 2, "one warning from the identity probe, one from the build");
   assert.match(warnings[0], /^::warning title=Optional catalog shards skipped::/);
+});
+
+test("the Git preflight matches a real sealed-format receipt before package assembly", async t => {
+  const f = fixture(t);
+  f.git("add", "-f", "archive/data/meta-foundation/evidence");
+  f.commit();
+  const receipt = f.live(await f.identity());
+  const run = (live = receipt) => {
+    const registeredMainSHA = f.git("rev-parse", "HEAD");
+    f.git("update-ref", "refs/remotes/origin/main", registeredMainSHA);
+    return publishedInputsMatch({ sourceRoot: f.root, registeredMainSHA, env: { GITHUB_REPOSITORY: "o/r" }, readLive: async () => live });
+  };
+  assert.equal((await run()).unchanged, true);
+  f.put("docs/operations/notes.md", "registered documentation"); f.commit();
+  assert.equal((await run()).unchanged, true);
+  assert.equal((await run({ ...receipt, externalDependencyDigest: "0".repeat(64) })).unchanged, false);
+  assert.equal((await run({ ...receipt, validatorDigest: "0".repeat(64) })).unchanged, false);
+  assert.equal((await run({ ...receipt, releaseGate: "FAILED" })).unchanged, false);
+  assert.equal((await run({ ...receipt, registeredMainSHA: "0".repeat(40) })).unchanged, false);
+  f.put("archive/exams/unregistered.js", "unregistered student file");
+  assert.equal((await run()).unchanged, false, "untracked package input");
+  fs.unlinkSync(path.join(f.root, "archive/exams/unregistered.js"));
+  f.put("archive/exams/a.js", "new student question");
+  assert.equal((await run()).unchanged, false, "dirty checkout");
+  f.commit();
+  assert.equal((await run()).unchanged, false, "changed student question");
+  assert.equal(compareReleaseIdentity(await f.identity(), receipt).needed, true);
+});
+
+test("Git preflight falls back on Worker, R2, runtime or package-manifest inputs, including shipped markdown", async t => {
+  const f = fixture(t);
+  f.git("add", "-f", "archive/data/meta-foundation/evidence");
+  f.commit();
+  f.manifest.trees.push({ path: "docs/operations/student" });
+  f.put("docs/operations/student/help.md", "before");
+  f.put("tools/archive-pages-release-manifest.json", JSON.stringify(f.manifest)); f.commit();
+  const receipt = f.live(await f.identity());
+  for (const file of ["archive/assets/images/a.png", "apmath/worker-backup/index.js", "archive/runtime.js", "docs/operations/student/help.md", "tools/ci/new-validator.mjs"]) {
+    f.git("reset", "--hard", receipt.registeredMainSHA);
+    f.put(file, "changed"); const registeredMainSHA = f.commit();
+    f.git("update-ref", "refs/remotes/origin/main", registeredMainSHA);
+    const result = await publishedInputsMatch({ sourceRoot: f.root, registeredMainSHA, env: { GITHUB_REPOSITORY: "o/r" }, readLive: async () => receipt });
+    assert.equal(result.unchanged, false, file);
+  }
 });

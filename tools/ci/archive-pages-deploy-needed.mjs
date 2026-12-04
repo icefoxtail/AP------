@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { compareReleaseIdentity, computeReleaseIdentity, RELEASE_RECEIPT, validateReleaseIdentity } from "./archive-pages-release-identity.mjs";
+import { compareReleaseIdentity, computeReleaseIdentity, validateReleaseIdentity } from "./archive-pages-release-identity.mjs";
 
 // Kept for the independent APMS Worker and R2 ordering gates.
 export async function latestSuccessfulDeploymentSha(get, repo, { readLive = readLiveReceipt,
@@ -42,49 +42,8 @@ export function makeGet(token) {
   };
 }
 
-export function receiptUrl({ repo, configured = "" }) {
-  if (configured) {
-    const parsed = new URL(configured);
-    if (!["https:", "http:"].includes(parsed.protocol) || parsed.username || parsed.password)
-      throw new Error("release receipt URL must be an HTTP(S) URL without credentials");
-    return parsed.href;
-  }
-  const [owner, name, extra] = String(repo || "").split("/");
-  if (!owner || !name || extra || !/^[a-z0-9_.-]+$/i.test(owner) || !/^[a-z0-9_.-]+$/i.test(name))
-    throw new Error("GITHUB_REPOSITORY is missing or invalid");
-  const sitePath = name.toLowerCase() === `${owner.toLowerCase()}.github.io` ? "" : `${encodeURIComponent(name)}/`;
-  return `https://${owner.toLowerCase()}.github.io/${sitePath}${RELEASE_RECEIPT}`;
-}
-
-export async function readLiveReceipt(url, { fetchImpl = fetch, timeoutMs = 20000 } = {}) {
-  const response = await fetchImpl(url, { cache: "no-store", headers: { "Cache-Control": "no-cache" }, signal: AbortSignal.timeout(timeoutMs) });
-  if (response.status !== 200) {
-    const error = new Error(`live release receipt HTTP ${response.status}`);
-    error.status = response.status;
-    throw error;
-  }
-  const chunks = [];
-  let bytes = 0;
-  if (!response.body) throw new Error("live release receipt has no body");
-  for await (const chunk of response.body) {
-    bytes += chunk.length;
-    if (bytes > 16384) throw new Error("live release receipt is unexpectedly large");
-    chunks.push(Buffer.from(chunk));
-  }
-  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
-}
-
-export function releaseAncestry({ candidateSHA, liveSHA, sourceRoot = process.cwd() }) {
-  if (candidateSHA === liveSHA) return "equal";
-  for (const sha of [candidateSHA, liveSHA]) execFileSync("git", ["cat-file", "-e", `${sha}^{commit}`], { cwd: sourceRoot, stdio: ["ignore", "pipe", "pipe"] });
-  const ancestor = (before, after) => {
-    try { execFileSync("git", ["merge-base", "--is-ancestor", before, after], { cwd: sourceRoot, stdio: ["ignore", "pipe", "pipe"] }); return true; }
-    catch (error) { if (error.status === 1) return false; throw error; }
-  };
-  if (ancestor(candidateSHA, liveSHA)) return "superseded";
-  if (ancestor(liveSHA, candidateSHA)) return "forward";
-  return "diverged";
-}
+import { readLiveReceipt, receiptUrl, releaseAncestry } from "./archive-pages-live-inputs.mjs";
+export { readLiveReceipt, receiptUrl, releaseAncestry };
 
 function unknownLiveIdentity({ candidate, fixedMainSHA, reason }) {
   const current = SHA.test(String(fixedMainSHA || "")) && candidate.registeredMainSHA === fixedMainSHA;
