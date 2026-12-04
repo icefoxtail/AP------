@@ -1,0 +1,155 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "problem",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "281907786235773",
+              "denominator": "1000000000000"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "281907786235773",
+              "denominator": "1000000000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "102606042997701",
+              "denominator": "1000000000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "gAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "gBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "gCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "hiddenPointNames": [],
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 380
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "incline",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 20,
+        "label": "20"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "length",
+        "ownerSegment": "gCA",
+        "text": "300",
+        "unit": "m"
+      }
+    ]
+  },
+  "caption": "비탈길과 수평면의 각",
+  "accessibilityDescription": "A와 C를 잇는 비탈길의 길이는 300미터이다. 수평선 AB와 비탈길 AC가 이루는 각은 20도이며 C에서 B까지의 선분은 수평면에 수직이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "A와 C를 잇는 비탈길의 길이는 300미터이다. 수평선 AB와 비탈길 AC가 이루는 각은 20도이며 C에서 B까지의 선분은 수평면에 수직이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [],
+  "rightAngles": [
+    {
+      "id": "foot",
+      "refs": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ]
+}
