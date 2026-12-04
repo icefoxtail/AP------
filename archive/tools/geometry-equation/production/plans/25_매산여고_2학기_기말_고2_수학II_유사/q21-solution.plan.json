@@ -1,64 +1,68 @@
 {
-  "capability": "polynomial-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "polynomial",
-    "coefficients": [
-      "-4",
-      "9",
-      "-6",
-      "1"
-    ],
-    "domain": [
-      -0.5,
-      4.8
-    ],
-    "viewport": [
-      -1,
-      5.3,
-      -7,
-      6
-    ],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
-    },
-    "requiredPoints": [
+    "family": "multi-curve",
+    "curves": [
       {
-        "id": "H",
-        "x": 1,
-        "y": 0
-      },
-      {
-        "id": "L",
-        "x": 3,
-        "y": -4
-      },
-      {
-        "id": "Z",
-        "x": 4,
-        "y": 0
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3-6*x^2+9*x-4",
+        "domain": [
+          "-1/5",
+          "9/2"
+        ],
+        "hideLabel": true
       }
     ],
+    "viewport": [
+      -0.25,
+      4.6,
+      -5.4,
+      2.8
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 1
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "H",
+          "x": "1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "L",
+          "x": "3",
+          "y": "-4",
+          "coordinates": true
+        },
+        {
+          "id": "Z",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    },
     "axisTickValues": {
       "x": [],
       "y": []
     }
   },
-  "caption": "a=−4이면 F′(x)=f(x)=(x−1)²(x−4)이며 x=1에서는 부호가 유지되고 x=4에서만 바뀐다.",
+  "caption": "a가 −4이면 도함수의 그래프는 x가 1일 때 가로축에 접하고, x가 4일 때 가로축을 통과한다.",
   "accessibilityDescription": "삼차함수 f가 (1,0)에서 x축에 접하고 (3,−4)에서 극소, (4,0)에서 x축을 관통한다.",
   "sourceConditions": [
     {
-      "id": "boundary",
-      "condition": "a의 가능한 최댓값 −4",
-      "mappedTo": [
-        "graphPlan.coefficients"
-      ]
+      "id": "derivative",
+      "condition": "F의 도함수는 (x−1)²(x−4)이다.",
+      "mappedTo": "graphPlan.curves[0]"
     },
     {
-      "id": "one_extremum",
-      "condition": "F′=f=(x−1)²(x−4), 부호는 x=4에서만 바뀜",
-      "mappedTo": [
-        "graphPlan.requiredPoints"
-      ]
+      "id": "min",
+      "condition": "1에서 극대, 3에서 극소이며 4에서 부호가 바뀐다.",
+      "mappedTo": "graphPlan.overlays.points"
     }
   ],
   "newVisualInformation": [

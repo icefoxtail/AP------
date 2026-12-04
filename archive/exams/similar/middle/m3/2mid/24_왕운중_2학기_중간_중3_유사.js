@@ -226,7 +226,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 포물선은 원점에서 만나 아래로 열린다. 같은 높이에서 점선이 실선보다 바깥쪽에 있어 점선의 계수는 절댓값이 더 작다.",
+    "solutionImageCaption": "점선은 실선보다 폭이 넓은 포물선의 예이다. 두 포물선이 모두 아래로 열리므로 a는 -4/3보다 크고 0보다 작다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
