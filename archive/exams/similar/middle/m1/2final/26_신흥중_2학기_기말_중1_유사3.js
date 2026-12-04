@@ -737,14 +737,14 @@ window.questionBank = [
     "id": 17,
     "content": "모선의 길이가 $12\\,\\mathrm{cm}$인 원뿔의 옆넓이가 $48\\pi\\,\\mathrm{cm}^2$이다. 이 원뿔의 옆면을 펼쳐 만든 부채꼴의 중심각의 크기는? [4점]",
     "choices": [
-      "$30\\degree$",
-      "$60\\degree$",
-      "$90\\degree$",
-      "$120\\degree$",
-      "$180\\degree$"
+      "$30^{\\circ}$",
+      "$60^{\\circ}$",
+      "$90^{\\circ}$",
+      "$120^{\\circ}$",
+      "$180^{\\circ}$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 옆넓이로 밑면 반지름을 구하고, 밑면의 둘레와 부채꼴의 호를 연결한다.\n밑면의 반지름을 $r\\,\\mathrm{cm}$라 하면 원뿔의 옆넓이는 $\\pi r\\times12$이다.\n$12\\pi r=48\\pi$이므로 $r=4$이다.\n부채꼴의 반지름은 모선과 같아 $12\\,\\mathrm{cm}$이고, 호의 길이는 밑면의 둘레인 $2\\pi\\times4=8\\pi\\,\\mathrm{cm}$이다.\n반지름이 $12\\,\\mathrm{cm}$인 원 전체의 둘레는 $24\\pi\\,\\mathrm{cm}$이다.\n따라서 중심각은 $360\\degree\\times\\dfrac{8\\pi}{24\\pi}=120\\degree$이다.\n따라서 정답은 ④이다.",
+    "solution": "[키포인트] 옆넓이로 밑면 반지름을 구하고, 밑면의 둘레와 부채꼴의 호를 연결한다.\n밑면의 반지름을 $r\\,\\mathrm{cm}$라 하면 원뿔의 옆넓이는 $\\pi r\\times12$이다.\n$12\\pi r=48\\pi$이므로 $r=4$이다.\n부채꼴의 반지름은 모선과 같아 $12\\,\\mathrm{cm}$이고, 호의 길이는 밑면의 둘레인 $2\\pi\\times4=8\\pi\\,\\mathrm{cm}$이다.\n반지름이 $12\\,\\mathrm{cm}$인 원 전체의 둘레는 $24\\pi\\,\\mathrm{cm}$이다.\n따라서 중심각은 $360^{\\circ}\\times\\dfrac{8\\pi}{24\\pi}=120^{\\circ}$이다.\n따라서 정답은 ④이다.",
     "image": "assets/images/26_신흥중_2학기_기말_중1_유사3/q17-problem.svg",
     "imageAlt": "원뿔의 옆면이 되는 부채꼴이다.",
     "imageCaption": "원뿔의 옆면이 되는 부채꼴",
