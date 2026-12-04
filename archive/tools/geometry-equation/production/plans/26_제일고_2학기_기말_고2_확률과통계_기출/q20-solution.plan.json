@@ -1,0 +1,108 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "불만족 학생 수"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "Y",
+              "mean": "20",
+              "sd": "4",
+              "label": "Y"
+            }
+          ],
+          "ticks": [
+            "12",
+            "20"
+          ],
+          "zAxis": true,
+          "shades": [
+            {
+              "from": "12",
+              "to": null,
+              "color": "BLUE"
+            }
+          ],
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.5+0.4772"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "만족 학생 수"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "X",
+              "mean": "80",
+              "sd": "4",
+              "label": "X"
+            }
+          ],
+          "ticks": [
+            "80",
+            "84",
+            "90"
+          ],
+          "zAxis": true,
+          "shades": [
+            {
+              "from": "84",
+              "to": "90",
+              "color": "BLUE"
+            }
+          ],
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.4938-0.3413"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "급식에 만족한다고 응답하지 않은 학생의 수를 $Y$라 하자",
+  "caption": "첫 패널은 n=100을 구한 뒤 불만족 학생 수 12 이상을, 둘째 패널은 만족 학생 수 84~90을 나타낸 정규근사이다.",
+  "accessibilityDescription": "첫 패널은 n=100을 구한 뒤 불만족 학생 수 12 이상을, 둘째 패널은 만족 학생 수 84~90을 나타낸 정규근사이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "Y~B(100,0.2), 평균20 표준편차4, z=-2 이상",
+      "mappedTo": [
+        "panels.0.plan.chart.curves",
+        "panels.0.plan.chart.ticks",
+        "panels.0.plan.chart.shades",
+        "panels.0.plan.chart.areaLabels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "X~B(100,0.8), 평균80 표준편차4, z=1~2.5",
+      "mappedTo": [
+        "panels.1.plan.chart.curves",
+        "panels.1.plan.chart.ticks",
+        "panels.1.plan.chart.shades",
+        "panels.1.plan.chart.areaLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "n을 찾는 첫 확률과 구하려는 둘째 확률을 별도 패널에서 비교한다."
+  ]
+}

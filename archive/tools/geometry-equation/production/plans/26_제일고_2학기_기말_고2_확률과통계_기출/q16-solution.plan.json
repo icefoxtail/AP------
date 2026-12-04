@@ -1,0 +1,146 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5/6",
+          "-25/54"
+        ]
+      },
+      {
+        "coefficients": [
+          "-5/8",
+          "25/72"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "9/5",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "3"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      0,
+      3
+    ],
+    "viewport": [
+      -0.4,
+      3.4,
+      -0.12,
+      1
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 4
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": "5/6"
+      },
+      {
+        "id": "B",
+        "x": "9/5",
+        "y": 0
+      },
+      {
+        "id": "C",
+        "x": 3,
+        "y": "5/12"
+      },
+      {
+        "id": "M",
+        "x": "9/10",
+        "y": "5/12"
+      },
+      {
+        "id": "T",
+        "x": "12/5",
+        "y": "5/24"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "9/10",
+        "9/5",
+        "12/5",
+        "3"
+      ],
+      "y": [
+        "5/12",
+        "5/6"
+      ]
+    },
+    "regions": [
+      {
+        "id": "S1",
+        "upper": "f",
+        "lower": "axis",
+        "from": "9/10",
+        "to": "9/5",
+        "fill": "LIGHT",
+        "label": "3/16"
+      },
+      {
+        "id": "S2",
+        "upper": "f",
+        "lower": "axis",
+        "from": "9/5",
+        "to": "12/5",
+        "fill": "MEDIUM",
+        "label": "1/16"
+      }
+    ]
+  },
+  "sourceQuote": "확률은 확률밀도함수의 그래프와 $x$축 사이의 넓이이다.\n",
+  "caption": "a=9/5, k=5/12, m=9/10이다. m~a의 넓이 3/16과 a~12/5의 넓이 1/16을 합한다.",
+  "accessibilityDescription": "a=9/5, k=5/12, m=9/10이다. m~a의 넓이 3/16과 a~12/5의 넓이 1/16을 합한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "조건 (가), 전체 넓이 1에서 a=9/5, k=5/12",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.requiredPoints.0",
+        "graphPlan.requiredPoints.1",
+        "graphPlan.requiredPoints.2"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "조건 (나)에서 왼쪽 잔여 넓이 3/16, 닮음비 1:2로 m=9/10",
+      "mappedTo": [
+        "graphPlan.requiredPoints.3",
+        "graphPlan.regions.0"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "a~12/5의 작은 삼각형 넓이 1/16",
+      "mappedTo": [
+        "graphPlan.requiredPoints.4",
+        "graphPlan.regions.1",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 목표 확률 영역을 분리해 경계와 넓이를 표시한다."
+  ]
+}

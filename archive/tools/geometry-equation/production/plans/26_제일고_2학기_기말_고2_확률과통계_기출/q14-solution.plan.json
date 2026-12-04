@@ -1,0 +1,64 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "m",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "95% 신뢰구간",
+        "pieces": [
+          {
+            "lo": {
+              "value": "200.12",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "211.88",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "99% 신뢰구간",
+        "pieces": [
+          {
+            "lo": {
+              "value": "198.26",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "213.74",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "WARM"
+      }
+    ]
+  },
+  "sourceQuote": "신뢰도 95%인 모평균의 신뢰구간의 길이는\n$2\\times",
+  "caption": "같은 표본의 중심 206에서 95% 구간 길이는 11.76, 99% 구간 길이는 15.48이다.",
+  "accessibilityDescription": "같은 표본의 중심 206에서 95% 구간 길이는 11.76, 99% 구간 길이는 15.48이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "95% 신뢰구간 200.12~211.88",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "표준오차 3, 99% 반길이 7.74, 구간 198.26~213.74",
+      "mappedTo": [
+        "numberLine.rows.1.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "신뢰도가 커지면 같은 중심을 유지하면서 양쪽으로 넓어지는 것을 비교한다."
+  ]
+}

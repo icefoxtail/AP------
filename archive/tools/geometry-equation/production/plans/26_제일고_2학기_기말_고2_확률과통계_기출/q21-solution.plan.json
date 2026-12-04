@@ -1,0 +1,141 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "2/5",
+          "-1/5"
+        ]
+      },
+      {
+        "coefficients": [
+          "-2/5",
+          "1/5"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "2",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-1",
+        "3"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      -1,
+      3
+    ],
+    "viewport": [
+      -1.4,
+      3.4,
+      -0.1,
+      0.75
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 5
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": "3/5"
+      },
+      {
+        "id": "B",
+        "x": 0,
+        "y": "2/5"
+      },
+      {
+        "id": "C",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "id": "D",
+        "x": 3,
+        "y": "1/5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "2",
+        "3"
+      ],
+      "y": [
+        "1/5",
+        "2/5",
+        "3/5"
+      ]
+    },
+    "regions": [
+      {
+        "id": "S1",
+        "upper": "f",
+        "lower": "axis",
+        "from": "-1",
+        "to": "0",
+        "fill": "LIGHT",
+        "label": "1/2"
+      },
+      {
+        "id": "S2",
+        "upper": "f",
+        "lower": "axis",
+        "from": "0",
+        "to": "2",
+        "fill": "MEDIUM",
+        "label": "2/5"
+      },
+      {
+        "id": "S3",
+        "upper": "f",
+        "lower": "axis",
+        "from": "2",
+        "to": "3",
+        "fill": "MEDIUM",
+        "label": "1/10"
+      }
+    ]
+  },
+  "sourceQuote": "확률밀도함수 $y=k|x-2|$의 그래프는 꼭짓점이 $(2",
+  "caption": "a=3, k=1/5일 때 왼쪽 사다리꼴 넓이 1/2와 오른쪽 두 삼각형 넓이 2/5, 1/10의 합이 같다.",
+  "accessibilityDescription": "a=3, k=1/5일 때 왼쪽 사다리꼴 넓이 1/2와 오른쪽 두 삼각형 넓이 2/5, 1/10의 합이 같다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a=3, k=1/5, 정의역 [-1,3]과 꼭짓점 (2,0)",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.sourceDomain",
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "왼쪽 사다리꼴과 오른쪽 두 삼각형 넓이",
+      "mappedTo": [
+        "graphPlan.regions.0",
+        "graphPlan.regions.1",
+        "graphPlan.regions.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 확률을 이루는 양쪽 영역을 보여 준다."
+  ]
+}

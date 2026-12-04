@@ -1,0 +1,41 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "X",
+        "mean": "174",
+        "sd": "6",
+        "label": "X"
+      },
+      {
+        "id": "M",
+        "mean": "174",
+        "sd": "2",
+        "label": "표본평균"
+      }
+    ],
+    "ticks": [
+      "168",
+      "174",
+      "180"
+    ]
+  },
+  "sourceQuote": "모평균을 $m$, 모표준편차를 $\\sigma$, 표본의 크",
+  "caption": "모집단과 9명 표본평균의 중심은 174로 같고 표준편차는 각각 6과 2이다.",
+  "accessibilityDescription": "모집단과 9명 표본평균의 중심은 174로 같고 표준편차는 각각 6과 2이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평균 174, 모표준편차 6, 표본평균 표준편차 2",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "중심은 같지만 표본평균 곡선이 더 좁고 높다."
+  ]
+}
