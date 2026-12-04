@@ -1,0 +1,1343 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m1/2final/26_팔마중_2학기_기말_중1_유사3.js",
+  "sourceGitBlobSha": "330135e27d7980241a217b94d8eda7a7be02734c",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "judgedBy": {
+    "agent": "GPT",
+    "at": "2026-12-04"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "questionUid": "qid_v1_ee90ac1c473002ffbd1b2a760f3d860811224f060a88e3813f3dc658df5534ef",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "각뿔",
+            "termId": 713,
+            "src": "stem",
+            "quote": "어떤 각기둥의 꼭짓점 수가 팔각뿔보다 하나 적다면 각기둥의 면은 모두 몇 개인가?"
+          },
+          {
+            "term": "각기둥",
+            "termId": 410,
+            "src": "stem",
+            "quote": "어떤 각기둥의 꼭짓점 수가 팔각뿔보다 하나 적다면 각기둥의 면은 모두 몇 개인가?"
+          },
+          {
+            "term": "꼭짓점",
+            "termId": 311,
+            "src": "stem",
+            "quote": "어떤 각기둥의 꼭짓점 수가 팔각뿔보다 하나 적다면 각기둥의 면은 모두 몇 개인가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "면",
+            "termId": 330,
+            "src": "stem",
+            "quote": "어떤 각기둥의 꼭짓점 수가 팔각뿔보다 하나 적다면 각기둥의 면은 모두 몇 개인가?"
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "어떤 각기둥의 꼭짓점 수가 팔각뿔보다 하나 적다면 각기둥의 면은 모두 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "꼭짓점",
+            "termId": 311,
+            "src": "solution",
+            "quote": "팔각뿔은 밑면의 꼭짓점 8개와 꼭대기 1개를 합해 꼭짓점이 9개이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "solution",
+            "quote": "사각기둥의 면은 두 밑면과 네 옆면을 합해 6개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "팔각뿔은 밑면의 꼭짓점 8개와 꼭대기 1개를 합해 꼭짓점이 9개이다. 사각기둥의 면은 두 밑면과 네 옆면을 합해 6개이다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 2,
+      "questionUid": "qid_v1_1c56502cc962e30800c8ad4f185634d64ad17220b124de19f201ed3911309a21",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "반원",
+            "termId": 620,
+            "src": "stem",
+            "quote": "원 O의 한 반원 위에 두 점 P, Q를 잡아 이 반원을 세 호로 나누었다."
+          },
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "stem",
+            "quote": "원 O의 한 반원 위에 두 점 P, Q를 잡아 이 반원을 세 호로 나누었다."
+          },
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "stem",
+            "quote": "왼쪽부터 세 호의 길이의 비는 2 : 3 : 4이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "중심각",
+            "termId": 724,
+            "src": "stem",
+            "quote": "첫 호와 마지막 호의 중심각의 차는 몇 도인가?"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "stem",
+            "quote": "첫 호와 마지막 호의 중심각의 차는 몇 도인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "비례배분",
+            "termId": 579,
+            "src": "solution",
+            "quote": "첫 호와 마지막 호의 중심각은 40°와 80°이므로 차는 40°이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "반원에 대응하는 전체 중심각은 180°이다. 첫 호와 마지막 호의 중심각은 40°와 80°이므로 차는 40°이다."
+          },
+          {
+            "term": "중심각",
+            "termId": 724,
+            "src": "solution",
+            "quote": "반원에 대응하는 전체 중심각은 180°이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 3,
+      "questionUid": "qid_v1_773cb9043aa330052d3c6a5402c8bff3ca327071cbcf8a14d4c174d8865502f6",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정다각형",
+            "termId": 169,
+            "src": "stem",
+            "quote": "한 내각이 150°인 정다각형에서 한 꼭짓점을 중심으로 이웃한 두 변을 반지름으로 하여 작은 부채꼴을 그렸다."
+          },
+          {
+            "term": "내각",
+            "termId": 714,
+            "src": "stem",
+            "quote": "한 내각이 150°인 정다각형에서 한 꼭짓점을 중심으로 이웃한 두 변을 반지름으로 하여 작은 부채꼴을 그렸다."
+          },
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "stem",
+            "quote": "호의 길이는 5π cm이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "둘레",
+            "termId": 214,
+            "src": "stem",
+            "quote": "정다각형의 둘레는 몇 cm인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부채꼴",
+            "termId": 156,
+            "src": "solution",
+            "quote": "부채꼴의 호의 길이는 2πr×150/360이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "외각",
+            "termId": 715,
+            "src": "solution",
+            "quote": "한 외각이 30°이므로 정다각형은 12각형이다. 둘레는 12×6=72 cm이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 4,
+      "questionUid": "qid_v1_616afdaf8c814f18212c0a58f1e3b365ce293a998f73ae059e4ddcd91a66e243",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정다면체",
+            "termId": 413,
+            "src": "stem",
+            "quote": "합동인 정삼각형 20장으로 정다면체를 만들었다."
+          },
+          {
+            "term": "정삼각형",
+            "termId": 160,
+            "src": "stem",
+            "quote": "합동인 정삼각형 20장으로 정다면체를 만들었다."
+          },
+          {
+            "term": "면",
+            "termId": 330,
+            "src": "stem",
+            "quote": "합동인 정삼각형 20장으로 정다면체를 만들었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "모서리",
+            "termId": 329,
+            "src": "stem",
+            "quote": "모든 모서리에 붙일 스티커는 몇 장인가?"
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "모든 모서리에 붙일 스티커는 몇 장인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "따라서 서로 다른 모서리는 60/2=30개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 삼각형에 변이 3개이므로 면을 따로 세면 변은 20×3=60개이다. 따라서 서로 다른 모서리는 60/2=30개이다."
+          },
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "solution",
+            "quote": "따라서 서로 다른 모서리는 60/2=30개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 삼각형에 변이 3개이므로 면을 따로 세면 변은 20×3=60개이다. 따라서 서로 다른 모서리는 60/2=30개이다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 5,
+      "questionUid": "qid_v1_4146379c9a11ec2fc4654b57faf93ccf72e7cc95225cbb36c1a767379058441c",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "회전체",
+            "termId": 172,
+            "src": "stem",
+            "quote": "회전축에 수직으로 자른 모든 내부 단면이 크기가 같은 원인 입체를 골랐다."
+          },
+          {
+            "term": "단면",
+            "termId": 334,
+            "src": "stem",
+            "quote": "회전축에 수직으로 자른 모든 내부 단면이 크기가 같은 원인 입체를 골랐다."
+          },
+          {
+            "term": "직사각형",
+            "termId": 165,
+            "src": "stem",
+            "quote": "이 입체를 축을 포함하는 평면으로 잘랐더니 가로 10 cm, 세로 6 cm인 직사각형이 되었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "회전축 방향의 길이가 6 cm라면 원 모양 단면의 넓이는 몇 π cm²인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "지름",
+            "termId": 708,
+            "src": "solution",
+            "quote": "축 방향의 6 cm가 높이이고 나머지 10 cm는 밑면의 지름이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "solution",
+            "quote": "반지름은 5 cm이므로 원 모양 단면의 넓이는 25π cm²이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "반지름은 5 cm이므로 원 모양 단면의 넓이는 25π cm²이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 6,
+      "questionUid": "qid_v1_ae8ca3ac39a481e0b4a6bfd8d72ed087f4fe85aec73ecde5b717194c09a51861",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "termId": 165,
+            "src": "stem",
+            "quote": "가로 6 cm, 세로 10 cm인 직사각형을 세로 변을 축으로 한 바퀴 돌린 뒤, 생긴 원기둥에 옆면만 한 겹 감싸는 종이를 붙인다."
+          },
+          {
+            "term": "원기둥",
+            "termId": 711,
+            "src": "stem",
+            "quote": "가로 6 cm, 세로 10 cm인 직사각형을 세로 변을 축으로 한 바퀴 돌린 뒤, 생긴 원기둥에 옆면만 한 겹 감싸는 종이를 붙인다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "위아래 밑면에도 종이를 붙이려면 기존 옆면용 종이보다 추가로 몇 π cm²가 필요한가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "밑넓이",
+            "termId": 653,
+            "src": "solution",
+            "quote": "추가로 필요한 넓이는 2×6²π=72π cm²이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "축에서 반대편 변까지의 거리인 가로 6 cm가 원기둥 밑면의 반지름이다. 추가로 필요한 넓이는 2×6²π=72π cm²이다."
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "옆면은 이미 덮었으므로 남은 부분은 서로 합동인 두 원이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 7,
+      "questionUid": "qid_v1_a622f8673be35fc134dfc3e5a08e313f2b4ac33af220c10cfc147df16693667f",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "termId": 166,
+            "src": "stem",
+            "quote": "한 변이 10 cm인 정사각형의 왼쪽 아래 꼭짓점을 중심으로 반지름 10 cm인 사분원을 정사각형 안에 그렸다."
+          },
+          {
+            "term": "사분원",
+            "termId": 621,
+            "src": "stem",
+            "quote": "한 변이 10 cm인 정사각형의 왼쪽 아래 꼭짓점을 중심으로 반지름 10 cm인 사분원을 정사각형 안에 그렸다."
+          },
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "stem",
+            "quote": "한 변이 10 cm인 정사각형의 왼쪽 아래 꼭짓점을 중심으로 반지름 10 cm인 사분원을 정사각형 안에 그렸다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "두 사분원의 호 사이에 있는 띠의 넓이는 몇 π cm²인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "사분원",
+            "termId": 621,
+            "src": "solution",
+            "quote": "두 사분원은 중심과 두 직선 경계가 같으므로 두 넓이의 차가 띠의 넓이이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "두 사분원은 중심과 두 직선 경계가 같으므로 두 넓이의 차가 띠의 넓이이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 8,
+      "questionUid": "qid_v1_09340ab5f83d22142aa39a3d7ace3941333cb3ecd28aa0815f1701e23b3cb448",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "각뿔",
+            "termId": 713,
+            "src": "stem",
+            "quote": "삼각뿔의 밑면은 밑변이 9 cm인 삼각형이고, 그 삼각형의 밑변에 대한 높이는 4 cm이다."
+          },
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "삼각뿔의 밑면은 밑변이 9 cm인 삼각형이고, 그 삼각형의 밑변에 대한 높이는 4 cm이다."
+          },
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "꼭대기를 밑면과 평행한 평면 위에서 옆으로 옮기되 밑면은 고정했다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "높이",
+            "termId": 218,
+            "src": "stem",
+            "quote": "옮긴 뒤 부피가 42 cm³일 때 원래 삼각뿔의 높이는 몇 cm인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "밑넓이",
+            "termId": 653,
+            "src": "solution",
+            "quote": "밑넓이는 9×4/2=18 cm²이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "부피",
+            "termId": 219,
+            "src": "solution",
+            "quote": "부피는 18h/3=42이므로 원래 높이도 7 cm이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 9,
+      "questionUid": "qid_v1_6ef589857340bccca14e9dfd883cc6e43843b2faeb7475e99f8947d04fdc19a6",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "각뿔",
+            "termId": 713,
+            "src": "stem",
+            "quote": "한 변의 길이가 6 cm인 정사각형 위에 정사각뿔을 만들었다."
+          },
+          {
+            "term": "정사각형",
+            "termId": 166,
+            "src": "stem",
+            "quote": "한 변의 길이가 6 cm인 정사각형 위에 정사각뿔을 만들었다."
+          },
+          {
+            "term": "겉넓이",
+            "termId": 220,
+            "src": "stem",
+            "quote": "겉넓이를 유지하면서 밑면 한 변을 8 cm로 바꾸었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "높이",
+            "termId": 218,
+            "src": "stem",
+            "quote": "원래 옆면 삼각형의 높이가 9 cm였다면 새 옆면 삼각형의 높이는 몇 cm인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "밑넓이",
+            "termId": 653,
+            "src": "solution",
+            "quote": "원래 겉넓이는 밑넓이 36에 네 옆면의 합 4×6×9/2=108을 더한 144 cm²이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "옆넓이",
+            "termId": 652,
+            "src": "solution",
+            "quote": "새 밑넓이는 64이므로 옆넓이는 144−64=80 cm²이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "새 옆면 높이를 h라 하면 4×8×h/2=80이므로 h=5 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원래 겉넓이는 밑넓이 36에 네 옆면의 합 4×6×9/2=108을 더한 144 cm²이다. 새 옆면 높이를 h라 하면 4×8×h/2=80이므로 h=5 cm이다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 10,
+      "questionUid": "qid_v1_d033c238c1c3624ec925bc7bed59a50a8dbd62405f997531993fb405e1892fb0",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "구",
+            "termId": 415,
+            "src": "stem",
+            "quote": "반지름 3 cm인 반구 두 개가 있다."
+          },
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "stem",
+            "quote": "반지름 3 cm인 반구 두 개가 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "비율",
+            "termId": 650,
+            "src": "stem",
+            "quote": "두 반구를 따로 놓았을 때의 겉넓이 합은 평평한 면끼리 붙여 구 하나를 만들었을 때 겉넓이의 몇 배인가?"
+          },
+          {
+            "term": "겉넓이",
+            "termId": 220,
+            "src": "stem",
+            "quote": "두 반구를 따로 놓았을 때의 겉넓이 합은 평평한 면끼리 붙여 구 하나를 만들었을 때 겉넓이의 몇 배인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "겉넓이",
+            "termId": 220,
+            "src": "solution",
+            "quote": "두 반구의 겉넓이 합은 6πr²이고 붙인 구의 겉넓이는 4πr²이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "solution",
+            "quote": "6πr²/(4πr²)=1.5이므로 1.5배이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "따로 놓인 반구 한 개는 굽은 면 2πr²와 밑면 πr²를 모두 가진다. 6πr²/(4πr²)=1.5이므로 1.5배이다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 11,
+      "questionUid": "qid_v1_b31322e3d3841caef7fc8761daccff9ab26b5686e281bafda588bae568e7227e",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "구",
+            "termId": 415,
+            "src": "stem",
+            "quote": "원기둥 통 안에 같은 금속구 두 개를 넣고 통을 물로 가득 채웠다."
+          },
+          {
+            "term": "원기둥",
+            "termId": 711,
+            "src": "stem",
+            "quote": "원기둥 통 안에 같은 금속구 두 개를 넣고 통을 물로 가득 채웠다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "부피",
+            "termId": 219,
+            "src": "stem",
+            "quote": "처음에 두 구가 차지했던 부피의 합은 몇 π cm³인가?"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "stem",
+            "quote": "처음에 두 구가 차지했던 부피의 합은 몇 π cm³인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부피",
+            "termId": 219,
+            "src": "solution",
+            "quote": "완전히 물속에 있던 구 하나를 꺼내면 빈 부피가 그 구의 부피와 같다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "같은 구 두 개의 부피 합은 2×36π=72π cm³이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 12,
+      "questionUid": "qid_v1_1ee6f3ef15f8adc3c4c10d8712783024a227ef03138bdcf880257521789d4b2f",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정삼각형",
+            "termId": 160,
+            "src": "stem",
+            "quote": "정삼각형 공원의 바깥 경계를 따라 둥근 원판을 굴려 출발점으로 되돌아왔다."
+          },
+          {
+            "term": "원",
+            "termId": 152,
+            "src": "stem",
+            "quote": "정삼각형 공원의 바깥 경계를 따라 둥근 원판을 굴려 출발점으로 되돌아왔다."
+          },
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "stem",
+            "quote": "원판의 반지름을 2 cm에서 5 cm로 바꾸었을 때, 원판 중심이 움직이는 경로의 길이는 몇 π cm 늘어나는가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "원판의 반지름을 2 cm에서 5 cm로 바꾸었을 때, 원판 중심이 움직이는 경로의 길이는 몇 π cm 늘어나는가?"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "stem",
+            "quote": "원판의 반지름을 2 cm에서 5 cm로 바꾸었을 때, 원판 중심이 움직이는 경로의 길이는 몇 π cm 늘어나는가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "둘레",
+            "termId": 214,
+            "src": "solution",
+            "quote": "변을 따라 곧게 가는 부분의 길이는 공원의 둘레이므로 원판 크기에 영향을 받지 않는다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "원주",
+            "termId": 622,
+            "src": "solution",
+            "quote": "바뀌는 길이는 2π×(5−2)=6π cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "변을 따라 곧게 가는 부분의 길이는 공원의 둘레이므로 원판 크기에 영향을 받지 않는다. 바뀌는 길이는 2π×(5−2)=6π cm이다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 13,
+      "questionUid": "qid_v1_7a86997222e8bd1f5c431e99124c538295a0069924f18b2c039a645a760e25d6",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "순서",
+            "termId": 29,
+            "src": "stem",
+            "quote": "다섯 개의 서로 다른 자연수를 작은 순서로 쓰면 2, 4, x, 9, 13이다."
+          },
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "다섯 개의 서로 다른 자연수를 작은 순서로 쓰면 2, 4, x, 9, 13이다."
+          },
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "stem",
+            "quote": "여기에 4를 한 번 더 넣었더니 중앙값이 5가 되었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "x의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "순서",
+            "termId": 29,
+            "src": "solution",
+            "quote": "x는 4보다 크고 9보다 작으므로 여섯 자료의 순서는 2, 4, 4, x, 9, 13이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "solution",
+            "quote": "(4+x)/2=5에서 x=6이고 주어진 순서를 만족한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "x는 4보다 크고 9보다 작으므로 여섯 자료의 순서는 2, 4, 4, x, 9, 13이다. (4+x)/2=5에서 x=6이고 주어진 순서를 만족한다."
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "(4+x)/2=5에서 x=6이고 주어진 순서를 만족한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "x는 4보다 크고 9보다 작으므로 여섯 자료의 순서는 2, 4, 4, x, 9, 13이다. (4+x)/2=5에서 x=6이고 주어진 순서를 만족한다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 14,
+      "questionUid": "qid_v1_35fa6710bcb5181bd0388d3650c9a694f3157512fc82838295a82fc5d88b0119",
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "자료 4, 6, 6, 8, 11에서 가장 큰 값 11을 21로 고쳤다."
+          },
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "stem",
+            "quote": "자료 4, 6, 6, 8, 11에서 가장 큰 값 11을 21로 고쳤다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "대푯값",
+            "termId": 265,
+            "src": "stem",
+            "quote": "세 대푯값에 대한 설명 중 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "solution",
+            "quote": "따라서 평균은 10/5=2만큼 커진다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "solution",
+            "quote": "수의 순서에서 가운데 값은 여전히 6이고 6의 횟수도 그대로이므로 중앙값과 최빈값은 변하지 않는다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "최빈값",
+            "termId": 264,
+            "src": "solution",
+            "quote": "수의 순서에서 가운데 값은 여전히 6이고 6의 횟수도 그대로이므로 중앙값과 최빈값은 변하지 않는다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 15,
+      "questionUid": "qid_v1_999efedebf12c1789ca8494b653446ff18aa69d49ef43e3e72b88211acf8f968",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "줄기와잎",
+            "termId": 268,
+            "src": "stem",
+            "quote": "한 줄기와 잎 그림에서 30점 이상 40점 미만의 잎은 1, 3, 6, 8이고, 40점 이상 50점 미만의 잎은 0, 2, 7이다."
+          },
+          {
+            "term": "계급",
+            "termId": 418,
+            "src": "stem",
+            "quote": "한 줄기와 잎 그림에서 30점 이상 40점 미만의 잎은 1, 3, 6, 8이고, 40점 이상 50점 미만의 잎은 0, 2, 7이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "같은 자료의 도수분포표를 만들면 35점 이상 45점 미만은 몇 명인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "계급",
+            "termId": 418,
+            "src": "solution",
+            "quote": "해당하는 잎을 합하면 2+2=4명이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "줄기 3의 값 중 35점 이상은 36, 38점이다. 해당하는 잎을 합하면 2+2=4명이다."
+          },
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "solution",
+            "quote": "해당하는 잎을 합하면 2+2=4명이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "줄기 3의 값 중 35점 이상은 36, 38점이다. 해당하는 잎을 합하면 2+2=4명이다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 16,
+      "questionUid": "qid_v1_ad2971ef9b541820a448d250b8dd7265ae2b300b2a0d8f4943387d2fc5f3ba54",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "도수분포표",
+            "termId": 266,
+            "src": "stem",
+            "quote": "세 계급으로 나눈 도수분포표에서 첫째 계급의 도수는 5명, 마지막 계급은 9명이다."
+          },
+          {
+            "term": "계급",
+            "termId": 418,
+            "src": "stem",
+            "quote": "세 계급으로 나눈 도수분포표에서 첫째 계급의 도수는 5명, 마지막 계급은 9명이다."
+          },
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "stem",
+            "quote": "세 계급으로 나눈 도수분포표에서 첫째 계급의 도수는 5명, 마지막 계급은 9명이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "바뀐 가운데 계급의 도수가 16명이면 원래 전체 인원은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "따라서 원래 총인원은 5+10+9=24명이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "새로 들어온 6명을 가운데 계급에서 먼저 빼면 원래 도수는 16−6=10이다. 따라서 원래 총인원은 5+10+9=24명이다."
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "따라서 원래 총인원은 5+10+9=24명이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "새로 들어온 6명을 가운데 계급에서 먼저 빼면 원래 도수는 16−6=10이다. 따라서 원래 총인원은 5+10+9=24명이다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 17,
+      "questionUid": "qid_v1_0d1864368c98a97afc93b794a98596a528517d5302ecc99c8b31a54f7255ac18",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "히스토그램",
+            "termId": 416,
+            "src": "stem",
+            "quote": "히스토그램은 학생들이 하루 동안 푼 문제의 수를 나타낸다."
+          },
+          {
+            "term": "계급",
+            "termId": 418,
+            "src": "stem",
+            "quote": "계급의 크기를 5에서 10으로 바꾸어 인접한 두 계급씩 합쳤다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "stem",
+            "quote": "새 표에서 도수가 가장 큰 계급의 도수는?"
+          },
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "stem",
+            "quote": "새 표에서 도수가 가장 큰 계급의 도수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "각 계급에 속한 두 막대의 높이를 더하면 3+4=7, 8+5=13, 6+2=8이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "새 계급마다 이웃한 두 원래 계급의 도수를 더한다."
+          },
+          {
+            "term": "대소비교",
+            "termId": 28,
+            "src": "solution",
+            "quote": "세 수 중 가장 큰 값은 13이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "새 계급은 0 이상 10 미만, 10 이상 20 미만, 20 이상 30 미만이다. 세 수 중 가장 큰 값은 13이다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 18,
+      "questionUid": "qid_v1_0e43af88c8007cc14ab7cdc79f7865bf6b5d2c58350603f6f278f691595e817d",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "termId": 267,
+            "src": "stem",
+            "quote": "A의 도수는 8이고 B의 도수는 A보다 4 크며, C의 상대도수는 0.5이다."
+          },
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "stem",
+            "quote": "A의 도수는 8이고 B의 도수는 A보다 4 크며, C의 상대도수는 0.5이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "상대도수",
+            "termId": 267,
+            "src": "stem",
+            "quote": "B의 상대도수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "B는 8+4=12이다. A와 B를 합한 20은 전체의 1−0.5=0.5이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비율",
+            "termId": 650,
+            "src": "solution",
+            "quote": "B의 상대도수는 12/40=0.3이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "B는 8+4=12이다. A와 B를 합한 20은 전체의 1−0.5=0.5이다. B의 상대도수는 12/40=0.3이다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 19,
+      "questionUid": "qid_v1_8e0e2eb778fb1b34fd0382f50bbe55ba27a7a97b67f74e510e6581f3c65996e2",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "termId": 267,
+            "src": "stem",
+            "quote": "일정 기준을 넘은 학생의 상대도수는 A반 0.50, B반 0.40이었다."
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "A반 20명과 B반 30명의 기록을 비교했다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "비율",
+            "termId": 650,
+            "src": "stem",
+            "quote": "두 반을 합치면 기준을 넘은 학생의 비율은 몇 %인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "전체 50명 중 22명이므로 비율은 44%이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 반의 크기가 달라 상대도수의 평균을 바로 쓰지 않는다. 전체 50명 중 22명이므로 비율은 44%이다."
+          },
+          {
+            "term": "상대도수",
+            "termId": 267,
+            "src": "solution",
+            "quote": "두 반의 크기가 달라 상대도수의 평균을 바로 쓰지 않는다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_3ff19dc242b4a960e03fb62d4e93493e11ff94fe490f2e4b39ea3b40c0ad21e5",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "termId": 267,
+            "src": "stem",
+            "quote": "상대도수 0.24로 표시한 계급의 도수 12개 중 3개가 바로 다음 계급으로 옮겨졌다."
+          },
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "stem",
+            "quote": "상대도수 0.24로 표시한 계급의 도수 12개 중 3개가 바로 다음 계급으로 옮겨졌다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "stem",
+            "quote": "옮기기 전 다음 계급의 상대도수가 0.30이었다면 옮긴 뒤 그 계급의 도수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "상대도수",
+            "termId": 267,
+            "src": "solution",
+            "quote": "3개가 들어오므로 이동 후에는 18개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "12개가 전체의 0.24이므로 전체 도수는 12/0.24=50이다. 3개가 들어오므로 이동 후에는 18개이다."
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "3개가 들어오므로 이동 후에는 18개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "12개가 전체의 0.24이므로 전체 도수는 12/0.24=50이다. 3개가 들어오므로 이동 후에는 18개이다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 21,
+      "questionUid": "qid_v1_f279008fcbf5063e1507b083cf80a1daf55c582234779dfcb7da0a05a7db8396",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "원뿔",
+            "termId": 712,
+            "src": "stem",
+            "quote": "모선 길이 15 cm인 원뿔의 전개도에서 옆면의 부채꼴은 반원의 넓이와 같다."
+          },
+          {
+            "term": "모선",
+            "termId": 414,
+            "src": "stem",
+            "quote": "모선 길이 15 cm인 원뿔의 전개도에서 옆면의 부채꼴은 반원의 넓이와 같다."
+          },
+          {
+            "term": "반원",
+            "termId": 620,
+            "src": "stem",
+            "quote": "모선 길이 15 cm인 원뿔의 전개도에서 옆면의 부채꼴은 반원의 넓이와 같다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "지름",
+            "termId": 708,
+            "src": "stem",
+            "quote": "이 원뿔의 밑면 지름과 옆넓이를 구하시오."
+          },
+          {
+            "term": "옆넓이",
+            "termId": 652,
+            "src": "stem",
+            "quote": "이 원뿔의 밑면 지름과 옆넓이를 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "solution",
+            "quote": "부채꼴의 호 길이는 반지름 15 cm인 원의 반둘레인 15π cm이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "원주",
+            "termId": 622,
+            "src": "solution",
+            "quote": "이 호가 원뿔 밑면의 둘레이므로 지름은 15 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "반지름이 같은 반원과 부채꼴의 넓이가 같으므로 중심각은 180°이다. 옆넓이는 반원의 넓이 15²π/2=112.5π cm²이다."
+          },
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "solution",
+            "quote": "반지름이 같은 반원과 부채꼴의 넓이가 같으므로 중심각은 180°이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 22,
+      "questionUid": "qid_v1_c59f904d2d8bdf6df321b8cbf55b7038fade039872da48656ab9355ac62f6395",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "원뿔",
+            "termId": 712,
+            "src": "stem",
+            "quote": "반지름과 높이가 각각 4 cm, 9 cm인 원뿔에 가득 담긴 물을 원기둥 A, B에 나누어 부었다."
+          },
+          {
+            "term": "원기둥",
+            "termId": 711,
+            "src": "stem",
+            "quote": "반지름과 높이가 각각 4 cm, 9 cm인 원뿔에 가득 담긴 물을 원기둥 A, B에 나누어 부었다."
+          },
+          {
+            "term": "부피",
+            "termId": 219,
+            "src": "stem",
+            "quote": "이때 물의 높이와 A에 담긴 물의 부피를 구하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "높이",
+            "termId": 218,
+            "src": "stem",
+            "quote": "이때 물의 높이와 A에 담긴 물의 부피를 구하시오."
+          },
+          {
+            "term": "부피",
+            "termId": 219,
+            "src": "stem",
+            "quote": "이때 물의 높이와 A에 담긴 물의 부피를 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "밑넓이",
+            "termId": 653,
+            "src": "solution",
+            "quote": "20πh=48π이므로 h=2.4 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원뿔에 가득 든 물의 부피는 16π×9/3=48π cm³이다. A에는 4π×2.4=9.6π cm³가 담긴다."
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "20πh=48π이므로 h=2.4 cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원뿔에 가득 든 물의 부피는 16π×9/3=48π cm³이다. A에는 4π×2.4=9.6π cm³가 담긴다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 23,
+      "questionUid": "qid_v1_84b973cbaa6fc3ec3f4cc9baf3d811b2d7254638219377cbe0cc3f8b58d694ea",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "자료 3, 5, 7, 9와 자연수 x 하나로 이루어진 다섯 자료의 평균과 중앙값이 같다."
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "자료 3, 5, 7, 9와 자연수 x 하나로 이루어진 다섯 자료의 평균과 중앙값이 같다."
+          },
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "stem",
+            "quote": "자료 3, 5, 7, 9와 자연수 x 하나로 이루어진 다섯 자료의 평균과 중앙값이 같다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "가능한 x의 값을 모두 구하고 각 경우에 중앙값이 무엇인지 설명하시오."
+          },
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "stem",
+            "quote": "가능한 x의 값을 모두 구하고 각 경우에 중앙값이 무엇인지 설명하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "5<x<7이면 중앙값은 x이다. (24+x)/5=x에서 x=6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "먼저 네 수의 합은 24이므로 평균은 (24+x)/5이다. x≥7이면 중앙값은 7이다. 평균을 7로 두면 x=11이다. 세 경우가 모든 자연수를 포함한다."
+          },
+          {
+            "term": "일차방정식",
+            "termId": 64,
+            "src": "solution",
+            "quote": "5<x<7이면 중앙값은 x이다. (24+x)/5=x에서 x=6이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "먼저 네 수의 합은 24이므로 평균은 (24+x)/5이다. x≥7이면 중앙값은 7이다. 평균을 7로 두면 x=11이다. 세 경우가 모든 자연수를 포함한다."
+          }
+        ],
+        "condition": []
+      }
+    },
+    {
+      "sourceOrdinal": 24,
+      "questionUid": "qid_v1_0af225622e18cf4f253ee91c11cf41cd1913f30af179c4a2b756acae5fb2df0a",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "termId": 267,
+            "src": "stem",
+            "quote": "두 명 모두 도보로 통학하여 도보 통학생의 상대도수가 0.4가 되었다."
+          },
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "도보 통학을 하는 학생이 8명이던 반에 학생 두 명이 전학 왔다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "전학 오기 전 학급의 전체 학생 수와 도보 통학생의 상대도수를 구하시오."
+          },
+          {
+            "term": "상대도수",
+            "termId": 267,
+            "src": "stem",
+            "quote": "전학 오기 전 학급의 전체 학생 수와 도보 통학생의 상대도수를 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "상대도수",
+            "termId": 267,
+            "src": "solution",
+            "quote": "전학 전 도보 통학생은 8명이므로 상대도수는 8/23이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "전학 전 도보 통학생은 8명이므로 상대도수는 8/23이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전학 후 도보 통학생은 8+2=10명이고 이들이 전체의 0.4이다. 확인하면 전학 뒤에는 10/25=0.4가 된다."
+          }
+        ],
+        "condition": []
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "sourceItemCount": 24,
+    "independentReview": {
+      "at": "2026-12-04",
+      "sampled": [
+        3,
+        5,
+        10,
+        11,
+        17,
+        23
+      ],
+      "basis": "독립 담당자 둘이 새 문항의 발문과 작은 칠판 해설을 인용에 대조하여 확인했다."
+    }
+  }
+}

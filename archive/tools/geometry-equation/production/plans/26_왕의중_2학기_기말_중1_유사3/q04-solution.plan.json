@@ -1,0 +1,137 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kO",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "O",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arctop",
+        "circle": "kO",
+        "center": "O",
+        "from": "B",
+        "to": "A",
+        "side": "CCW"
+      },
+      {
+        "id": "arcbottom",
+        "circle": "kO",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CCW"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 415
+  },
+  "caption": "원의 절반인 호의 두 끝 A와 B를 이은 지름이 중심 O를 지난다.",
+  "accessibilityDescription": "원의 절반인 호의 두 끝 A와 B를 이은 지름이 중심 O를 지난다.",
+  "sourceQuote": "가장 긴 호는 전체의 $3/(1+2+3)=1/2$이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "가장 긴 호는 전체의 $3/(1+2+3)=1/2$이다.",
+      "condition": "원의 절반인 호의 두 끝 A와 B를 이은 지름이 중심 O를 지난다.",
+      "mappedTo": [
+        "mathPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원의 절반인 호의 두 끝 A와 B를 이은 지름이 중심 O를 지난다."
+  ]
+}

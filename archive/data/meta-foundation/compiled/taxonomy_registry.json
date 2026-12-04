@@ -28,15 +28,15 @@
     },
     {
       "packId": "PROBABILITY_STATISTICS",
-      "version": "1.0.11"
+      "version": "1.0.12"
     },
     {
       "packId": "MIDDLE_GEOMETRY",
-      "version": "1.0.18"
+      "version": "1.0.20"
     },
     {
       "packId": "MIDDLE1",
-      "version": "1.0.18"
+      "version": "1.0.19"
     },
     {
       "packId": "H1_FOUNDATION",
@@ -64,7 +64,7 @@
     },
     {
       "packId": "MIDDLE3",
-      "version": "1.0.10"
+      "version": "1.0.12"
     },
     {
       "packId": "MIDDLE2",
@@ -72,7 +72,7 @@
     }
   ],
   "problemTypeCount": 531,
-  "templateCount": 1529,
+  "templateCount": 1536,
   "problemTypes": [
     {
       "problemTypeKey": "PT_AREA_BISECTING_LINE",
@@ -32887,6 +32887,24 @@
       "internalSkeleton": "모비율과 표본 크기로 표본비율의 평균과 표준오차를 구한다. 비율 경계를 표준화하여 정규근사 구간 또는 꼬리 확률을 읽거나, 주어진 확률에서 경계를 역산한다."
     },
     {
+      "templateKey": "TPL_M2_BASIC_COUNTING_OVERLAP_EXCLUSION",
+      "parentProblemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+      "canonicalLabelKo": "겹치는 경우와 제외할 경우 처리",
+      "definition": "두 조건에 모두 해당하는 경우를 한 번만 세도록 조정하거나, 전체 경우에서 제외 조건을 만족하는 경우를 빼서 원하는 경우의 수를 구한다.",
+      "aliases": [],
+      "sourceUnits": [
+        "M2-08"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_807f68b156a74c71e3e4a01d09fbbc51feb9af8170f9130e2789549992c9e52c",
+        "qid_v1_9bc31bcbe71a2dd362a99630030dceb247d87495b4c3db6eef17387c4faa3711",
+        "qid_v1_1f0fbf464b93baf235351bc673af469324a713bd5a20c6c201c9da19e814287e"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "PROBABILITY_STATISTICS"
+    },
+    {
       "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
       "parentProblemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
       "canonicalLabelKo": "원주각과 중심각",
@@ -35440,6 +35458,23 @@
       "sourceUnits": [
         "M2-06"
       ]
+    },
+    {
+      "templateKey": "TPL_M2_CENTROID_SINGLE_MEDIAN_RATIO",
+      "parentProblemTypeKey": "PT_M2_CENTROID",
+      "canonicalLabelKo": "무게중심의 중선 길이 분할",
+      "definition": "삼각형의 한 중선에서 꼭짓점과 무게중심 사이의 길이, 무게중심과 변의 중점 사이의 길이가 2:1임을 이용하여 선분의 길이를 구한다.",
+      "aliases": [],
+      "sourceUnits": [
+        "M2-06"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_b96320baf34d398923124b6fccf3b1171bff149f2f44bafe1fd8fa093d109c21",
+        "qid_v1_1499040733ab9307aa5880fe9f268e05821e0ad118ce6a85396bd54d1beedeed"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE_GEOMETRY"
     },
     {
       "templateKey": "TPL_ABSOLUTE_VALUE_SIGN_EXTREMES_CORE",
@@ -45466,6 +45501,58 @@
       "supportingItemCount": 0,
       "supportingQuestionUids": [],
       "sourceUnits": []
+    },
+    {
+      "templateKey": "TPL_M1_CYLINDER_DIMENSION_FROM_ORTHOGONAL_SECTIONS",
+      "parentProblemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
+      "canonicalLabelKo": "두 단면의 치수로 원기둥의 길이 구하기",
+      "definition": "축을 포함한 직사각형과 축에 수직인 원이 공유하는 지름을 이용한다. 한 단면의 넓이나 둘레로 반지름 또는 지름을 구한 뒤 다른 단면의 조건으로 높이 등 미지의 길이를 정한다.",
+      "internalSkeleton": "원 또는 직사각형의 단면 치수 → 지름으로 연결 → 다른 단면의 미지 길이 계산",
+      "aliases": [],
+      "sourceUnits": [
+        "M1-07"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_b2f5aaf70ed6a1c8c3548b9ee0ad6079858375b7c97673e999e43d5cba32d865"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RELATIVE_FREQUENCY_POPULATION_CHANGE_EQUATION",
+      "parentProblemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+      "canonicalLabelKo": "상대도수 변화로 원래 집단의 크기 구하기",
+      "definition": "인원 변화 전후의 전체 도수와 해당 범주의 도수를 같은 미지수로 나타낸다. 추가되거나 빠진 인원과 비율을 반영한 방정식을 풀어 처음 또는 바뀐 집단의 크기를 구한다.",
+      "internalSkeleton": "원래 집단의 크기를 미지수로 설정 → 전후 범주 도수와 전체 도수 표현 → 상대도수 방정식으로 역산",
+      "aliases": [],
+      "sourceUnits": [
+        "M1-08"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_b6b286106b929c8f02aeff836a2f1bc8fecb3ace24908a9874f1d9219003c8cd"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RELATIVE_FREQUENCY_POOLED_GROUPS",
+      "parentProblemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+      "canonicalLabelKo": "두 집단을 합친 상대도수 구하기",
+      "definition": "집단별로 해당 범주에 속한 인원을 확인하거나 각 집단의 크기와 상대도수로 환산한다. 해당 인원의 합을 집단 전체 인원의 합으로 나누어 합친 집단의 상대도수를 구한다.",
+      "internalSkeleton": "집단별 해당 도수 확인 또는 환산 → 범주 도수와 총도수 각각 합산 → 합친 집단의 상대도수 계산",
+      "aliases": [],
+      "sourceUnits": [
+        "M1-08"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_e4500c15863df6c230f46d7f25051a1ff5ab38d732cfbe28136111fe8709ce59",
+        "qid_v1_8e0e2eb778fb1b34fd0382f50bbe55ba27a7a97b67f74e510e6581f3c65996e2"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
     },
     {
       "templateKey": "TPL_H1_ABSOLUTE_DIRECT_INTERVAL",
@@ -60333,6 +60420,41 @@
           "decisiveEvidence": "7개 합 56으로 평균 8, 편차 6-8=-2를 구한다"
         }
       ]
+    },
+    {
+      "templateKey": "TPL_M3_SCATTER_PLOT_COORDINATE_SUMMARIES_AND_POINT_COUNTS",
+      "parentProblemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+      "canonicalLabelKo": "산점도 두 변량의 대푯값과 좌표 조건 비교",
+      "definition": "각 좌표열의 대푯값을 따로 구해 비교한 뒤, 대응되는 두 좌표가 주어진 관계를 만족하는 점을 원래 짝에서 센다. 두 자료 전체의 통계와 짝지어진 점의 개수를 함께 이용해 진술을 판정한다.",
+      "internalSkeleton": "두 좌표열 분리 → 변량별 통계 비교 → 원래 짝의 조건별 점수 집계 → 진술 판정",
+      "aliases": [],
+      "sourceUnits": [
+        "M3-07"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_479c3c84858e1c2d2ba8956961c9414d887b4907248e3032ef6bd54189d83024"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3"
+    },
+    {
+      "templateKey": "TPL_M3_SCATTER_PLOT_POINT_SELECTION_AND_COUNT",
+      "parentProblemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+      "canonicalLabelKo": "좌표 조건에 맞는 점 찾기와 개수 비교",
+      "definition": "각 점의 두 좌표 사이 관계나 가로축 순서에 따른 이웃 점의 변화를 확인한다. 조건을 만족하는 개별 점을 찾거나, 조건별로 점을 분류하여 수 또는 그 차를 구한다.",
+      "internalSkeleton": "좌표쌍 또는 이웃한 관측값 비교 → 조건에 따른 점 선택·분류 → 점이나 개수 결정",
+      "aliases": [],
+      "sourceUnits": [
+        "M3-07"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_545ae37b9ac0676b2fab3a6a2b2a57da7d9d510ae448f5d8f7feb5ecf29340ed",
+        "qid_v1_27a1bcbe67654a81eb3b1e9f5f7352b36120ff4147dd999005d2ee5ecd5efd02"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3"
     },
     {
       "templateKey": "TPL_M2_CALCULATE_AREA_BOUNDED_BY_TWO_LINES_AND_AXES",

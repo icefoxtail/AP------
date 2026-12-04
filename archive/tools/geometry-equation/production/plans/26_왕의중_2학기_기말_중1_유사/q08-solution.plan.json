@@ -1,0 +1,63 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "아래쪽 단면"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 4,
+            "height": 8
+          }
+        ],
+        "dims": [],
+        "section": {
+          "kind": "LEVEL",
+          "at": "1/4"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "위쪽 단면"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 4,
+            "height": 8
+          }
+        ],
+        "dims": [],
+        "section": {
+          "kind": "LEVEL",
+          "at": "3/4"
+        }
+      }
+    }
+  ],
+  "caption": "같은 원뿔을 축에 수직으로 잘랐을 때 단면인 원의 반지름이 높이에 따라 달라진다.",
+  "sourceQuote": "각기둥의 수평 단면은 다각형이다. 직원기둥은 어느 높이",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "각기둥의 수평 단면은 다각형이다. 직원기둥은 어느 높이",
+      "condition": "같은 원뿔을 축에 수직으로 잘랐을 때 단면인 원의 반지름이 높이에 따라 달라진다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 원뿔을 축에 수직으로 잘랐을 때 단면인 원의 반지름이 높이에 따라 달라진다."
+  ],
+  "accessibilityDescription": "같은 원뿔을 축에 수직으로 잘랐을 때 단면인 원의 반지름이 높이에 따라 달라진다."
+}

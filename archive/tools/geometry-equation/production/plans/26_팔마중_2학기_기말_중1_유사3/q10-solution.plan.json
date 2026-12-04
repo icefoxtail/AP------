@@ -1,0 +1,42 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "HEMISPHERE",
+      "radius": 3
+    },
+    {
+      "id": "s2",
+      "kind": "SPHERE",
+      "radius": 3
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "center"
+    },
+    {
+      "solid": "s2",
+      "radius": "center"
+    }
+  ],
+  "caption": "반구의 경계와 구의 표면",
+  "accessibilityDescription": "반구를 떼어 놓은 때에는 평평한 원판도 겉에 드러나며 완전한 구에는 이 면이 보이지 않는다.",
+  "sourceQuote": "반지름 3 cm인 반구 두 개가 있다. 두 반구를 따로 놓았을 때의 겉넓이 합은 평평한 면끼리 붙여 구 하나를 만들었을 때 겉넓이의 몇 배인가?",
+  "sourceConditions": [
+    {
+      "id": "model",
+      "condition": "반구를 떼어 놓은 때에는 평평한 원판도 겉에 드러나며 완전한 구에는 이 면이 보이지 않는다.",
+      "sourceQuote": "반지름 3 cm인 반구 두 개가 있다. 두 반구를 따로 놓았을 때의 겉넓이 합은 평평한 면끼리 붙여 구 하나를 만들었을 때 겉넓이의 몇 배인가?",
+      "mappedTo": [
+        "solids"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "반구를 떼어 놓은 때에는 평평한 원판도 겉에 드러나며 완전한 구에는 이 면이 보이지 않는다."
+  ]
+}

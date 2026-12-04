@@ -1,0 +1,61 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 4,
+            "height": 6
+          }
+        ],
+        "dims": [],
+        "section": {
+          "kind": "AXIAL"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 4,
+            "height": 6
+          }
+        ],
+        "dims": [],
+        "section": {
+          "kind": "AXIAL"
+        }
+      }
+    }
+  ],
+  "caption": "회전축을 포함하는 평면에서 원기둥은 직사각형, 원뿔은 삼각형으로 잘린다.",
+  "accessibilityDescription": "회전축을 포함하는 평면에서 원기둥은 직사각형, 원뿔은 삼각형으로 잘린다.",
+  "sourceQuote": "구의 중심을 지나는 평면에서는 단면의 중심에서 경계까지",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "구의 중심을 지나는 평면에서는 단면의 중심에서 경계까지",
+      "condition": "회전축을 포함하는 평면에서 원기둥은 직사각형, 원뿔은 삼각형으로 잘린다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "회전축을 포함하는 평면에서 원기둥은 직사각형, 원뿔은 삼각형으로 잘린다."
+  ]
+}

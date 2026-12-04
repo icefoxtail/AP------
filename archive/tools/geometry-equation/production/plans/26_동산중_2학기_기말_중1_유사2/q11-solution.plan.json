@@ -1,0 +1,40 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CYLINDER",
+      "radius": 3,
+      "height": 8
+    },
+    {
+      "id": "s2",
+      "kind": "HEMISPHERE",
+      "radius": 3,
+      "on": "s1"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "height": true
+    }
+  ],
+  "caption": "원기둥과 반구의 접합면",
+  "accessibilityDescription": "원기둥 위에 같은 반지름의 반구가 맞닿으며 두 입체는 원 모양 경계에서 분리된다.",
+  "sourceQuote": "반지름 3 cm, 높이 8 cm인 원기둥의 윗면에 같은 반지름의 반구를 붙였다. 이 모형을 위아래 두 조각으로 다시 떼어 두면, 두 조각의 겉넓이 합은 붙어 있을 때보다 몇 π cm² 늘어나는가?",
+  "sourceConditions": [
+    {
+      "id": "model",
+      "condition": "원기둥 위에 같은 반지름의 반구가 맞닿으며 두 입체는 원 모양 경계에서 분리된다.",
+      "sourceQuote": "반지름 3 cm, 높이 8 cm인 원기둥의 윗면에 같은 반지름의 반구를 붙였다. 이 모형을 위아래 두 조각으로 다시 떼어 두면, 두 조각의 겉넓이 합은 붙어 있을 때보다 몇 π cm² 늘어나는가?",
+      "mappedTo": [
+        "solids"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원기둥 위에 같은 반지름의 반구가 맞닿으며 두 입체는 원 모양 경계에서 분리된다."
+  ]
+}
