@@ -1,27 +1,109 @@
 {
   "capability": "number-line-figure-v1",
-  "numberLine": {
-    "axisVariable": false,
-    "rows": [{
-      "kind": "POINTS",
-      "label": "중선 AD (cm)",
-      "points": [
-        {"id":"A", "value":"0", "showValue":false},
-        {"id":"D", "value":"27", "showValue":false},
-        {"id":"G", "divides":{"from":"A","to":"D","ratio":["2","1"]}, "showValue":false},
-        {"id":"H", "value":"24", "showValue":false}
-      ]
-    }]
-  },
-  "pointNames": {"H":"G'"},
-  "caption": "AG=18이므로 GD=9, AD=27이다. G'은 GD를 G에서부터 2:1로 나누어 GG'=6, 따라서 AG'=24이다.",
-  "accessibilityDescription": "선분 AD 위의 위치 A, G, G프라임, D를 순서대로 나타내어 AG 18, GG프라임 6, G프라임D 3의 길이 관계를 보여 주는 해설 수직선이다.",
+  "caption": "첫 중선은 AG=18 cm, GD=9 cm로 나뉜다. 둘째 중선 GD는 다시 6 cm와 3 cm로 나뉘므로 AG′는 18+6=24 cm이다. 두 줄의 오른쪽 끝은 모두 D이다.",
+  "accessibilityDescription": "첫째 줄에서 A, G, D는 같은 직선 위에 있고 AG는 18센티미터, GD는 9센티미터이다. 둘째 줄에서 GD를 다시 나누어 G에서 G프라임까지 6센티미터, 거기서 D까지 3센티미터임을 표시했다. 두 줄에서 점 D의 위치는 같다.",
   "sourceConditions": [
-    {"id":"given", "condition":"AG=18cm", "mappedTo":"numberLine.rows[0].points[2].divides"},
-    {"id":"median", "condition":"G는 ABC의 무게중심이므로 AG:GD=2:1, AD=27", "mappedTo":["numberLine.rows[0].points[1].value","numberLine.rows[0].points[2].divides"]},
-    {"id":"second", "condition":"G'은 BCG의 무게중심이므로 GG':G'D=2:1, G'의 위치는 24", "mappedTo":"numberLine.rows[0].points[3].value"}
+    {
+      "id": "first",
+      "condition": "AG:GD=2:1, AG=18",
+      "mappedTo": "numberLine.rows[0]"
+    },
+    {
+      "id": "second",
+      "condition": "GG′:G′D=2:1",
+      "mappedTo": "numberLine.rows[1]"
+    }
   ],
   "newVisualInformation": [
-    "두 번의 무게중심 내분을 하나의 중선 위에서 잇고 18, 6, 3의 연속 구간을 비교한다."
-  ]
+    "두 무게중심에서 연속 적용되는 2:1 내분과 각 부분의 길이를 표시한다."
+  ],
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "0",
+            "showValue": false,
+            "hideName": false
+          },
+          {
+            "id": "G",
+            "value": "18",
+            "showValue": false,
+            "hideName": false
+          },
+          {
+            "id": "D",
+            "value": "27",
+            "showValue": false,
+            "hideName": false
+          }
+        ],
+        "spans": [
+          {
+            "from": "A",
+            "to": "G",
+            "label": "18",
+            "style": "BRACE"
+          },
+          {
+            "from": "G",
+            "to": "D",
+            "label": "9",
+            "style": "BRACE"
+          }
+        ],
+        "label": "첫 중선"
+      },
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "G",
+            "value": "18",
+            "showValue": false,
+            "hideName": false
+          },
+          {
+            "id": "H",
+            "value": "24",
+            "showValue": false,
+            "hideName": false
+          },
+          {
+            "id": "D",
+            "value": "27",
+            "showValue": false,
+            "hideName": true
+          }
+        ],
+        "spans": [
+          {
+            "from": "G",
+            "to": "H",
+            "label": "6",
+            "style": "BRACE"
+          },
+          {
+            "from": "H",
+            "to": "D",
+            "label": "3",
+            "style": "BRACE"
+          }
+        ],
+        "label": "둘째 중선"
+      }
+    ]
+  },
+  "pointNames": {
+    "H": "G'"
+  },
+  "numberLineCaption": {
+    "text": "무게중심의 거리 (cm)"
+  }
 }

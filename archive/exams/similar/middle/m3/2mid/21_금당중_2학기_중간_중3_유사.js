@@ -453,6 +453,11 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "image": "assets/images/21_금당중_2학기_중간_중3_유사/q10-problem.svg",
+    "imageAlt": "가로축의 왼쪽에 직선과 만나는 A가 있고 세로축 위쪽에는 직선과 만나는 B가 있다. A에서 직선 AB와 가로축 사이에 각 a가, B에서 직선 BA와 세로축 사이에 각 b가 표시되어 있다. O는 원점이다.",
+    "imageCaption": "직선과 두 좌표축이 만드는 삼각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/21_금당중_2학기_중간_중3_유사/q10-problem.plan.json",
     "category": "삼각비",
     "standardCourse": "중3",
     "curriculum": "2015",

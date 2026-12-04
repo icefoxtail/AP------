@@ -10,51 +10,60 @@
           {
             "id": "A",
             "value": "1/4",
-            "showValue": false
+            "showValue": true,
+            "hideName": true,
+            "valueSide": "ABOVE"
           },
           {
             "id": "B",
             "value": "1/2",
-            "showValue": false
+            "showValue": true,
+            "hideName": true,
+            "valueSide": "BELOW"
           },
           {
             "id": "C",
             "value": "1",
-            "showValue": true
+            "showValue": true,
+            "hideName": true,
+            "valueSide": "ABOVE"
           },
           {
             "id": "D",
-            "value": "2",
-            "showValue": false
+            "value": "5/4",
+            "showValue": true,
+            "hideName": true,
+            "valueSide": "BELOW"
           },
           {
             "id": "E",
-            "value": "4",
-            "showValue": false
+            "value": "25/16",
+            "showValue": true,
+            "hideName": true,
+            "valueSide": "ABOVE"
           }
         ]
       }
     ]
   },
-  "caption": "예시 a=1/4, b=4에서 a, √a, 1, √b, b의 순서를 확인하는 수직선이다.",
-  "accessibilityDescription": "예시 a=1/4, b=4에서 a, √a, 1, √b, b의 순서를 확인하는 수직선이다.",
+  "caption": "예를 들어 a=1/4, b=25/16이면 a, √a, 1, √b, b는 차례로 1/4, 1/2, 1, 5/4, 25/16이다. 제곱근은 각각 원래 수와 1 사이에 놓인다.",
+  "accessibilityDescription": "수직선의 다섯 점은 왼쪽부터 1/4, 1/2, 1, 5/4, 25/16이다. 1/4의 제곱근은 원래 수보다 크고 25/16의 제곱근은 원래 수보다 작으며 두 제곱근은 모두 원래 수와 1 사이에 놓인다.",
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "0<a<1<b",
-      "mappedTo": [
-        "numberLine.rows"
-      ]
+      "id": "order",
+      "condition": "0<a<1<b 이면 a<√a<1<√b<b",
+      "mappedTo": "numberLine.rows[0]"
     },
     {
-      "id": "c2",
-      "condition": "예시: a=1/4, b=4",
-      "mappedTo": [
-        "numberLine.rows"
-      ]
+      "id": "example",
+      "condition": "a=1/4,b=25/16인 예",
+      "mappedTo": "numberLine.rows[0].points"
     }
   ],
   "newVisualInformation": [
-    "a<√a<1<√b<b의 일반적 방향을 수치 예시로 확인한다."
-  ]
+    "제곱근이 두 경우 모두 원래 수와 1 사이에 있는 관계를 같은 눈금에서 비교한다."
+  ],
+  "numberLineCaption": {
+    "text": "제곱근과 1의 순서"
+  }
 }
