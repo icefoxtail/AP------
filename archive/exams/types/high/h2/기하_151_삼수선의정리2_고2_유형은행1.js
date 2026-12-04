@@ -101,6 +101,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/기하_151_삼수선의정리2_고2_유형은행1/q03-problem.svg",
+    "imageAlt": "평면 위의 삼각형 ABC는 점 A에서 직각이고 AB와 AC의 길이는 각각 15와 20이다. 평면 밖의 점 P와 점 A 사이의 거리는 5이다. 점 H는 A에서 BC에 내린 수선의 발이며 P와 H도 선분으로 연결되어 있다.",
+    "imageCaption": "점 P에서 평면 α에 내린 수선은 삼각형 ABC의 꼭짓점 A에서 평면과 만난다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_151_삼수선의정리2_고2_유형은행1/q03-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",

@@ -277,10 +277,10 @@
   ],
   "coordinateCanvas": {
     "width": 720,
-    "height": 560
+    "height": 600
   },
   "caption": "반지름 3인 원 안의 정육각형과 삼각형 OBC·OEF의 두 무게중심",
-  "accessibilityDescription": "정육각형 ABCDEF는 A가 꼭대기이며 반지름 3의 원에 내접한다. 두 삼각형 OBC, OEF의 무게중심 G₁,G₂가 표시되고 A에서 두 무게중심으로 향하는 벡터 화살표가 있다.",
+  "accessibilityDescription": "원에 내접한 정육각형에서 꼭짓점 A가 맨 위에 있다. 오른쪽 치수선은 반지름의 길이 3을 나타낸다. 삼각형 OBC와 OEF 안에 각각 무게중심이 표시되어 있고, A에서 두 무게중심을 향하는 화살표가 그려져 있다.",
   "sourceConditions": [
     {
       "id": "c1",
@@ -326,17 +326,6 @@
     "k"
   ],
   "planeMarks": {
-    "dimensions": [
-      {
-        "id": "dR",
-        "from": "O",
-        "to": "A",
-        "label": "3",
-        "side": "RIGHT",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      }
-    ],
     "vectors": [
       {
         "id": "vAG1",
@@ -347,6 +336,31 @@
         "id": "vAG2",
         "from": "A",
         "to": "G2"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "Radius",
+        "kind": "SEGMENT",
+        "path": [
+          "O",
+          "A"
+        ],
+        "at": "RIGHT",
+        "scale": 1,
+        "link": "ENDS",
+        "orientation": "VERTICAL",
+        "dimensions": [
+          {
+            "id": "dR",
+            "from": "O",
+            "to": "A",
+            "label": "3",
+            "side": "RIGHT",
+            "style": "BAR",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },

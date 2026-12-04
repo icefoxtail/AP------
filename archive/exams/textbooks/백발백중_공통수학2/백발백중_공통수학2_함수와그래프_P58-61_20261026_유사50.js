@@ -56,7 +56,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P058_Q05_PIECEWISE_INVERSE_EXISTENCE",
     "targetChoiceSlot": 1,
-    "metaRationale": "분기별 단조성과 치역의 경계 연결(일대일·전사)을 모두 확인하고 역함숫값을 계산해야 한다."
+    "metaRationale": "분기별 단조성과 치역의 경계 연결(일대일·전사)을 모두 확인하고 역함숫값을 계산해야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P58-Q05-T1-R1-solution.svg",
+    "solutionImageAlt": "x<2의 직선과 x≥2의 포물선은 (2,-2)에서 이어진다. 해설의 (4,2)도 표시한다.",
+    "solutionImageCaption": "x<2의 직선과 x≥2의 포물선은 (2,-2)에서 이어진다. 해설의 (4,2)도 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P58-Q05-S1-R1",
@@ -114,7 +118,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P058_Q05_PIECEWISE_INVERSE_EXISTENCE",
     "targetChoiceSlot": 3,
-    "metaRationale": "분기별 단조성과 치역의 경계 연결(일대일·전사)을 모두 확인하고 역함숫값을 계산해야 한다."
+    "metaRationale": "분기별 단조성과 치역의 경계 연결(일대일·전사)을 모두 확인하고 역함숫값을 계산해야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P58-Q05-S1-R1-solution.svg",
+    "solutionImageAlt": "x<3의 직선과 x≥3의 포물선은 (3,-3)에서 이어진다. 해설의 (5,1)도 표시한다.",
+    "solutionImageCaption": "x<3의 직선과 x≥3의 포물선은 (3,-3)에서 이어진다. 해설의 (5,1)도 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P58-Q05-S2-R1",
@@ -172,7 +180,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P058_Q05_PIECEWISE_INVERSE_EXISTENCE",
     "targetChoiceSlot": 5,
-    "metaRationale": "분기별 단조성과 치역의 경계 연결(일대일·전사)을 모두 확인하고 역함숫값을 계산해야 한다."
+    "metaRationale": "분기별 단조성과 치역의 경계 연결(일대일·전사)을 모두 확인하고 역함숫값을 계산해야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P58-Q05-S2-R1-solution.svg",
+    "solutionImageAlt": "x<1의 직선과 x≥1의 포물선은 (1,-3)에서 이어진다. 해설의 (3,1)도 표시한다.",
+    "solutionImageCaption": "x<1의 직선과 x≥1의 포물선은 (1,-3)에서 이어진다. 해설의 (3,1)도 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P58-Q05-S3-R1",
@@ -230,7 +242,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P058_Q05_PIECEWISE_INVERSE_EXISTENCE",
     "targetChoiceSlot": 2,
-    "metaRationale": "분기별 단조성과 치역의 경계 연결(일대일·전사)을 모두 확인하고 역함숫값을 계산해야 한다."
+    "metaRationale": "분기별 단조성과 치역의 경계 연결(일대일·전사)을 모두 확인하고 역함숫값을 계산해야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P58-Q05-S3-R1-solution.svg",
+    "solutionImageAlt": "x<2의 직선과 x≥2의 포물선은 (2,-1)에서 이어진다. 해설의 (3,0)도 표시한다.",
+    "solutionImageCaption": "x<2의 직선과 x≥2의 포물선은 (2,-1)에서 이어진다. 해설의 (3,0)도 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P58-Q06-T1-R1",
@@ -288,7 +304,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P058_Q06_PIECEWISE_INVERSE_PARAMETER",
     "targetChoiceSlot": 4,
-    "metaRationale": "이차함수의 단조구간과 두 가지의 치역 경계를 함께 판단해 일대일·전사성을 모두 확인해야 한다."
+    "metaRationale": "이차함수의 단조구간과 두 가지의 치역 경계를 함께 판단해 일대일·전사성을 모두 확인해야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P58-Q06-T1-R1-solution.svg",
+    "solutionImageAlt": "x<3의 직선과 x≥3의 포물선은 (3,-1)에서 이어진다. 해설의 (4,0)도 표시한다.",
+    "solutionImageCaption": "x<3의 직선과 x≥3의 포물선은 (3,-1)에서 이어진다. 해설의 (4,0)도 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P58-Q06-S1-R1",
@@ -346,7 +366,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P058_Q06_PIECEWISE_INVERSE_PARAMETER",
     "targetChoiceSlot": 1,
-    "metaRationale": "이차함수의 단조구간과 두 가지의 치역 경계를 함께 판단해 일대일·전사성을 모두 확인해야 한다."
+    "metaRationale": "이차함수의 단조구간과 두 가지의 치역 경계를 함께 판단해 일대일·전사성을 모두 확인해야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P58-Q06-S1-R1-solution.svg",
+    "solutionImageAlt": "x<1의 직선과 x≥1의 포물선은 (1,-1)에서 이어진다. 해설의 (2,0)도 표시한다.",
+    "solutionImageCaption": "x<1의 직선과 x≥1의 포물선은 (1,-1)에서 이어진다. 해설의 (2,0)도 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P58-Q06-S2-R1",
@@ -404,7 +428,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P058_Q06_PIECEWISE_INVERSE_PARAMETER",
     "targetChoiceSlot": 3,
-    "metaRationale": "이차함수의 단조구간과 두 가지의 치역 경계를 함께 판단해 일대일·전사성을 모두 확인해야 한다."
+    "metaRationale": "이차함수의 단조구간과 두 가지의 치역 경계를 함께 판단해 일대일·전사성을 모두 확인해야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P58-Q06-S2-R1-solution.svg",
+    "solutionImageAlt": "x<2의 직선과 x≥2의 포물선은 (2,1)에서 이어진다. 해설의 (3,2)도 표시한다.",
+    "solutionImageCaption": "x<2의 직선과 x≥2의 포물선은 (2,1)에서 이어진다. 해설의 (3,2)도 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P58-Q06-S3-R1",
@@ -462,7 +490,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P058_Q06_PIECEWISE_INVERSE_PARAMETER",
     "targetChoiceSlot": 5,
-    "metaRationale": "이차함수의 단조구간과 두 가지의 치역 경계를 함께 판단해 일대일·전사성을 모두 확인해야 한다."
+    "metaRationale": "이차함수의 단조구간과 두 가지의 치역 경계를 함께 판단해 일대일·전사성을 모두 확인해야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P58-Q06-S3-R1-solution.svg",
+    "solutionImageAlt": "x<4의 직선과 x≥4의 포물선은 (4,3)에서 이어진다. 해설의 (5,4)도 표시한다.",
+    "solutionImageCaption": "x<4의 직선과 x≥4의 포물선은 (4,3)에서 이어진다. 해설의 (5,4)도 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P59-Q07-T1-R1",
@@ -519,7 +551,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P059_Q07_INVERSE_GRAPH_INTERSECTIONS",
     "targetChoiceSlot": 2,
-    "metaRationale": "증가함수라는 전제에서 교점이 y=x 위에 있음을 증명한 뒤 이차방정식과 거리공식을 적용한다."
+    "metaRationale": "증가함수라는 전제에서 교점이 y=x 위에 있음을 증명한 뒤 이차방정식과 거리공식을 적용한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P59-Q07-T1-R1-solution.svg",
+    "solutionImageAlt": "파란 곡선은 원래 함수의 그래프이고 주황 곡선은 역함수의 그래프이다. 두 그래프의 교점이 초록색 직선 위에 있다. f(x)=(x²+2)/3 (x≥0), g=f⁻¹. y=x 위 교점 (1,1),(2,2); 제곱거리 2.",
+    "solutionImageCaption": "f(x)=(x²+2)/3 (x≥0), g=f⁻¹. y=x 위 교점 (1,1),(2,2); 제곱거리 2.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P59-Q07-S1-R1",
@@ -576,7 +612,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P059_Q07_INVERSE_GRAPH_INTERSECTIONS",
     "targetChoiceSlot": 4,
-    "metaRationale": "증가함수라는 전제에서 교점이 y=x 위에 있음을 증명한 뒤 이차방정식과 거리공식을 적용한다."
+    "metaRationale": "증가함수라는 전제에서 교점이 y=x 위에 있음을 증명한 뒤 이차방정식과 거리공식을 적용한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P59-Q07-S1-R1-solution.svg",
+    "solutionImageAlt": "파란 곡선은 원래 함수의 그래프이고 주황 곡선은 역함수의 그래프이다. 두 그래프의 교점이 초록색 직선 위에 있다. f(x)=(x²+4)/5 (x≥0), g=f⁻¹. y=x 위 교점 (1,1),(4,4); 제곱거리 18.",
+    "solutionImageCaption": "f(x)=(x²+4)/5 (x≥0), g=f⁻¹. y=x 위 교점 (1,1),(4,4); 제곱거리 18.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P59-Q07-S2-R1",
@@ -633,7 +673,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P059_Q07_INVERSE_GRAPH_INTERSECTIONS",
     "targetChoiceSlot": 1,
-    "metaRationale": "증가함수라는 전제에서 교점이 y=x 위에 있음을 증명한 뒤 이차방정식과 거리공식을 적용한다."
+    "metaRationale": "증가함수라는 전제에서 교점이 y=x 위에 있음을 증명한 뒤 이차방정식과 거리공식을 적용한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P59-Q07-S2-R1-solution.svg",
+    "solutionImageAlt": "파란 곡선은 원래 함수의 그래프이고 주황 곡선은 역함수의 그래프이다. 두 그래프의 교점이 초록색 직선 위에 있다. f(x)=(x²+5)/6 (x≥0), g=f⁻¹. y=x 위 교점 (1,1),(5,5); 제곱거리 32.",
+    "solutionImageCaption": "f(x)=(x²+5)/6 (x≥0), g=f⁻¹. y=x 위 교점 (1,1),(5,5); 제곱거리 32.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P59-Q07-S3-R1",
@@ -690,7 +734,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P059_Q07_INVERSE_GRAPH_INTERSECTIONS",
     "targetChoiceSlot": 3,
-    "metaRationale": "증가함수라는 전제에서 교점이 y=x 위에 있음을 증명한 뒤 이차방정식과 거리공식을 적용한다."
+    "metaRationale": "증가함수라는 전제에서 교점이 y=x 위에 있음을 증명한 뒤 이차방정식과 거리공식을 적용한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P59-Q07-S3-R1-solution.svg",
+    "solutionImageAlt": "파란 곡선은 원래 함수의 그래프이고 주황 곡선은 역함수의 그래프이다. 두 그래프의 교점이 초록색 직선 위에 있다. f(x)=(x²+6)/7 (x≥0), g=f⁻¹. y=x 위 교점 (1,1),(6,6); 제곱거리 50.",
+    "solutionImageCaption": "f(x)=(x²+6)/7 (x≥0), g=f⁻¹. y=x 위 교점 (1,1),(6,6); 제곱거리 50.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P59-Q08-T1-R1",
@@ -747,7 +795,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P059_Q08_INVERSE_INTERSECTION_PARAMETER",
     "targetChoiceSlot": 5,
-    "metaRationale": "증가성을 이용한 교점의 대각선 귀속, 이차방정식 인수분해, 거리식과 매개변수 조건을 함께 판단한다."
+    "metaRationale": "증가성을 이용한 교점의 대각선 귀속, 이차방정식 인수분해, 거리식과 매개변수 조건을 함께 판단한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P59-Q08-T1-R1-solution.svg",
+    "solutionImageAlt": "교점 부근을 확대한 그림이다. 파란 포물선은 원래 함수이고 주황색 곡선은 역함수이다. f(x)=4(x+1)²−1 (x≥−1), g=f⁻¹. y=x에서 A(−1,−1), B(-3/4,-3/4)와 만난다.",
+    "solutionImageCaption": "f(x)=4(x+1)²−1 (x≥−1), g=f⁻¹. y=x에서 A(−1,−1), B(-3/4,-3/4)와 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P59-Q08-S1-R1",
@@ -804,7 +856,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P059_Q08_INVERSE_INTERSECTION_PARAMETER",
     "targetChoiceSlot": 2,
-    "metaRationale": "증가성을 이용한 교점의 대각선 귀속, 이차방정식 인수분해, 거리식과 매개변수 조건을 함께 판단한다."
+    "metaRationale": "증가성을 이용한 교점의 대각선 귀속, 이차방정식 인수분해, 거리식과 매개변수 조건을 함께 판단한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P59-Q08-S1-R1-solution.svg",
+    "solutionImageAlt": "교점 부근을 확대한 그림이다. 파란 포물선은 원래 함수이고 주황색 곡선은 역함수이다. f(x)=2(x+1)²−1 (x≥−1), g=f⁻¹. y=x에서 A(−1,−1), B(-1/2,-1/2)와 만난다.",
+    "solutionImageCaption": "f(x)=2(x+1)²−1 (x≥−1), g=f⁻¹. y=x에서 A(−1,−1), B(-1/2,-1/2)와 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P59-Q08-S2-R1",
@@ -861,7 +917,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P059_Q08_INVERSE_INTERSECTION_PARAMETER",
     "targetChoiceSlot": 4,
-    "metaRationale": "증가성을 이용한 교점의 대각선 귀속, 이차방정식 인수분해, 거리식과 매개변수 조건을 함께 판단한다."
+    "metaRationale": "증가성을 이용한 교점의 대각선 귀속, 이차방정식 인수분해, 거리식과 매개변수 조건을 함께 판단한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P59-Q08-S2-R1-solution.svg",
+    "solutionImageAlt": "교점 부근을 확대한 그림이다. 파란 포물선은 원래 함수이고 주황색 곡선은 역함수이다. f(x)=6(x+1)²−1 (x≥−1), g=f⁻¹. y=x에서 A(−1,−1), B(-5/6,-5/6)와 만난다.",
+    "solutionImageCaption": "f(x)=6(x+1)²−1 (x≥−1), g=f⁻¹. y=x에서 A(−1,−1), B(-5/6,-5/6)와 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P59-Q08-S3-R1",
@@ -918,7 +978,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P059_Q08_INVERSE_INTERSECTION_PARAMETER",
     "targetChoiceSlot": 1,
-    "metaRationale": "증가성을 이용한 교점의 대각선 귀속, 이차방정식 인수분해, 거리식과 매개변수 조건을 함께 판단한다."
+    "metaRationale": "증가성을 이용한 교점의 대각선 귀속, 이차방정식 인수분해, 거리식과 매개변수 조건을 함께 판단한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P59-Q08-S3-R1-solution.svg",
+    "solutionImageAlt": "파란 곡선은 원래 함수의 그래프이고 주황 곡선은 역함수의 그래프이다. 두 그래프의 교점이 초록색 직선 위에 있다. f(x)=1(x+1)²−1 (x≥−1), g=f⁻¹. y=x에서 A(−1,−1), B(0,0)와 만난다.",
+    "solutionImageCaption": "f(x)=1(x+1)²−1 (x≥−1), g=f⁻¹. y=x에서 A(−1,−1), B(0,0)와 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P60-Q01-T1-R1",
@@ -1206,7 +1270,11 @@ window.questionBank = [
     "metaRationale": "그래프의 두 좌표를 읽고 x,y 평행이동을 역적용해 두 함숫값을 계산한다.",
     "problemImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P60-Q02-T1-R1-problem.svg",
     "problemImageAlt": "문항 그래프·도형",
-    "problemImageSize": "large"
+    "problemImageSize": "large",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P60-Q02-T1-R1-solution.svg",
+    "solutionImageAlt": "평행이동한 그래프에서 표시된 두 점의 좌표를 읽고 이동량을 되돌려 원래 함수값을 구한다. g(x)=f(x−2)+1; g(-1)=1,g(3)=4. 따라서 f 값의 합은 3.",
+    "solutionImageCaption": "g(x)=f(x−2)+1; g(-1)=1,g(3)=4. 따라서 f 값의 합은 3.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P60-Q02-S1-R1",
@@ -1266,7 +1334,11 @@ window.questionBank = [
     "metaRationale": "그래프의 두 좌표를 읽고 x,y 평행이동을 역적용해 두 함숫값을 계산한다.",
     "problemImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P60-Q02-S1-R1-problem.svg",
     "problemImageAlt": "문항 그래프·도형",
-    "problemImageSize": "large"
+    "problemImageSize": "large",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P60-Q02-S1-R1-solution.svg",
+    "solutionImageAlt": "평행이동한 그래프에서 표시된 두 점의 좌표를 읽고 이동량을 되돌려 원래 함수값을 구한다. g(x)=f(x−3)+2; g(-2)=2,g(3)=7. 따라서 f 값의 합은 5.",
+    "solutionImageCaption": "g(x)=f(x−3)+2; g(-2)=2,g(3)=7. 따라서 f 값의 합은 5.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P60-Q02-S2-R1",
@@ -1326,7 +1398,11 @@ window.questionBank = [
     "metaRationale": "그래프의 두 좌표를 읽고 x,y 평행이동을 역적용해 두 함숫값을 계산한다.",
     "problemImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P60-Q02-S2-R1-problem.svg",
     "problemImageAlt": "문항 그래프·도형",
-    "problemImageSize": "large"
+    "problemImageSize": "large",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P60-Q02-S2-R1-solution.svg",
+    "solutionImageAlt": "평행이동한 그래프에서 표시된 두 점의 좌표를 읽고 이동량을 되돌려 원래 함수값을 구한다. g(x)=f(x−1)+3; g(-2)=4,g(2)=8. 따라서 f 값의 합은 6.",
+    "solutionImageCaption": "g(x)=f(x−1)+3; g(-2)=4,g(2)=8. 따라서 f 값의 합은 6.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P60-Q02-S3-R1",
@@ -1386,7 +1462,11 @@ window.questionBank = [
     "metaRationale": "그래프의 두 좌표를 읽고 x,y 평행이동을 역적용해 두 함숫값을 계산한다.",
     "problemImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P60-Q02-S3-R1-problem.svg",
     "problemImageAlt": "문항 그래프·도형",
-    "problemImageSize": "large"
+    "problemImageSize": "large",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P60-Q02-S3-R1-solution.svg",
+    "solutionImageAlt": "평행이동한 그래프에서 표시된 두 점의 좌표를 읽고 이동량을 되돌려 원래 함수값을 구한다. g(x)=f(x−2)+2; g(-1)=3,g(2)=5. 따라서 f 값의 합은 4.",
+    "solutionImageCaption": "g(x)=f(x−2)+2; g(-1)=3,g(2)=5. 따라서 f 값의 합은 4.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P60-Q03-T1-R1",
@@ -2016,7 +2096,11 @@ window.questionBank = [
     "metaRationale": "각 $f(i)$가 두 번, 각 $g(j)$가 두 번 등장한다. 행렬의 각 성분도 직접 나열해 확인한다.",
     "problemImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q06-T1-R1-problem.svg",
     "problemImageAlt": "문항 그래프·도형",
-    "problemImageSize": "large"
+    "problemImageSize": "large",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q06-T1-R1-solution.svg",
+    "solutionImageAlt": "f(1)=-1, f(2)=2, g(1)=1, g(2)=3의 대응을 두 패널로 보인다.",
+    "solutionImageCaption": "f(1)=-1, f(2)=2, g(1)=1, g(2)=3의 대응을 두 패널로 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q06-S1-R1",
@@ -2076,7 +2160,11 @@ window.questionBank = [
     "metaRationale": "각 $f(i)$가 두 번, 각 $g(j)$가 두 번 등장한다. 행렬의 각 성분도 직접 나열해 확인한다.",
     "problemImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q06-S1-R1-problem.svg",
     "problemImageAlt": "문항 그래프·도형",
-    "problemImageSize": "large"
+    "problemImageSize": "large",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q06-S1-R1-solution.svg",
+    "solutionImageAlt": "f(1)=-2, f(2)=1, g(1)=2, g(2)=3의 대응을 두 패널로 보인다.",
+    "solutionImageCaption": "f(1)=-2, f(2)=1, g(1)=2, g(2)=3의 대응을 두 패널로 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q06-S2-R1",
@@ -2136,7 +2224,11 @@ window.questionBank = [
     "metaRationale": "각 $f(i)$가 두 번, 각 $g(j)$가 두 번 등장한다. 행렬의 각 성분도 직접 나열해 확인한다.",
     "problemImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q06-S2-R1-problem.svg",
     "problemImageAlt": "문항 그래프·도형",
-    "problemImageSize": "large"
+    "problemImageSize": "large",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q06-S2-R1-solution.svg",
+    "solutionImageAlt": "f(1)=1, f(2)=2, g(1)=2, g(2)=4의 대응을 두 패널로 보인다.",
+    "solutionImageCaption": "f(1)=1, f(2)=2, g(1)=2, g(2)=4의 대응을 두 패널로 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q06-S3-R1",
@@ -2196,7 +2288,11 @@ window.questionBank = [
     "metaRationale": "각 $f(i)$가 두 번, 각 $g(j)$가 두 번 등장한다. 행렬의 각 성분도 직접 나열해 확인한다.",
     "problemImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q06-S3-R1-problem.svg",
     "problemImageAlt": "문항 그래프·도형",
-    "problemImageSize": "large"
+    "problemImageSize": "large",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q06-S3-R1-solution.svg",
+    "solutionImageAlt": "f(1)=-2, f(2)=-1, g(1)=2, g(2)=4의 대응을 두 패널로 보인다.",
+    "solutionImageCaption": "f(1)=-2, f(2)=-1, g(1)=2, g(2)=4의 대응을 두 패널로 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q07-T1-R1",
@@ -2253,7 +2349,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P061_Q07_SOURCE_STRUCTURE",
     "targetChoiceSlot": 2,
-    "metaRationale": "대칭축에 의한 단조성과 $f(a)\\le-a$라는 공역 포함 조건을 동시에 만족시킨다."
+    "metaRationale": "대칭축에 의한 단조성과 $f(a)\\le-a$라는 공역 포함 조건을 동시에 만족시킨다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q07-T1-R1-solution.svg",
+    "solutionImageAlt": "x≤−5에서 f(x)=−x²−4x+10의 끝점 f(−5)=5가 최대 허용치 −a이다.",
+    "solutionImageCaption": "x≤−5에서 f(x)=−x²−4x+10의 끝점 f(−5)=5가 최대 허용치 −a이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q07-S1-R1",
@@ -2310,7 +2410,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P061_Q07_SOURCE_STRUCTURE",
     "targetChoiceSlot": 4,
-    "metaRationale": "대칭축에 의한 단조성과 $f(a)\\le-a$라는 공역 포함 조건을 동시에 만족시킨다."
+    "metaRationale": "대칭축에 의한 단조성과 $f(a)\\le-a$라는 공역 포함 조건을 동시에 만족시킨다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q07-S1-R1-solution.svg",
+    "solutionImageAlt": "x≤−4에서 f(x)=−x²−2x+12, 최대 허용치 4가 −a이다.",
+    "solutionImageCaption": "x≤−4에서 f(x)=−x²−2x+12, 최대 허용치 4가 −a이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q07-S2-R1",
@@ -2367,7 +2471,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P061_Q07_SOURCE_STRUCTURE",
     "targetChoiceSlot": 1,
-    "metaRationale": "대칭축에 의한 단조성과 $f(a)\\le-a$라는 공역 포함 조건을 동시에 만족시킨다."
+    "metaRationale": "대칭축에 의한 단조성과 $f(a)\\le-a$라는 공역 포함 조건을 동시에 만족시킨다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q07-S2-R1-solution.svg",
+    "solutionImageAlt": "x≤−3에서 f(x)=−x²−2x+6, 최대 허용치 3이 −a이다.",
+    "solutionImageCaption": "x≤−3에서 f(x)=−x²−2x+6, 최대 허용치 3이 −a이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q08-T1-R1",
@@ -2424,7 +2532,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P061_Q08_SOURCE_STRUCTURE",
     "targetChoiceSlot": 3,
-    "metaRationale": "이차함수의 대칭축 오른쪽에서 단조 증가하고, 정의역 시작점의 함숫값이 공역 하한과 같아야 한다."
+    "metaRationale": "이차함수의 대칭축 오른쪽에서 단조 증가하고, 정의역 시작점의 함숫값이 공역 하한과 같아야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q08-T1-R1-solution.svg",
+    "solutionImageAlt": "x≥2에서 f(x)=x²−4x+1, 꼭짓점 (2,−3)이 최솟값을 준다.",
+    "solutionImageCaption": "x≥2에서 f(x)=x²−4x+1, 꼭짓점 (2,−3)이 최솟값을 준다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q08-S1-R1",
@@ -2481,7 +2593,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P061_Q08_SOURCE_STRUCTURE",
     "targetChoiceSlot": 5,
-    "metaRationale": "이차함수의 대칭축 오른쪽에서 단조 증가하고, 정의역 시작점의 함숫값이 공역 하한과 같아야 한다."
+    "metaRationale": "이차함수의 대칭축 오른쪽에서 단조 증가하고, 정의역 시작점의 함숫값이 공역 하한과 같아야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q08-S1-R1-solution.svg",
+    "solutionImageAlt": "x≥4에서 f(x)=x²−6x+6, 꼭짓점 x=3은 범위 밖이고 경계 (4,−2)가 최솟값이다.",
+    "solutionImageCaption": "x≥4에서 f(x)=x²−6x+6, 꼭짓점 x=3은 범위 밖이고 경계 (4,−2)가 최솟값이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q08-S2-R1",
@@ -2538,7 +2654,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P061_Q08_SOURCE_STRUCTURE",
     "targetChoiceSlot": 2,
-    "metaRationale": "이차함수의 대칭축 오른쪽에서 단조 증가하고, 정의역 시작점의 함숫값이 공역 하한과 같아야 한다."
+    "metaRationale": "이차함수의 대칭축 오른쪽에서 단조 증가하고, 정의역 시작점의 함숫값이 공역 하한과 같아야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q08-S2-R1-solution.svg",
+    "solutionImageAlt": "x≥5에서 f(x)=x²−8x+10, 꼭짓점 x=4는 범위 밖이고 경계 (5,−5)가 최솟값이다.",
+    "solutionImageCaption": "x≥5에서 f(x)=x²−8x+10, 꼭짓점 x=4는 범위 밖이고 경계 (5,−5)가 최솟값이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q09-T1-R1",
@@ -2595,7 +2715,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P061_Q09_SOURCE_STRUCTURE",
     "targetChoiceSlot": 4,
-    "metaRationale": "항등함수이면 모든 정의역 원소가 $f(x)=x$를 만족하고, 주어진 원소 수 3개를 모두 사용해야 한다."
+    "metaRationale": "항등함수이면 모든 정의역 원소가 $f(x)=x$를 만족하고, 주어진 원소 수 3개를 모두 사용해야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q09-T1-R1-solution.svg",
+    "solutionImageAlt": "x<0: x²+3x, x≥0: x²−4x. 직선 y=x와 세 교점의 입력 -2, 0, 5을 정확히 표시한다.",
+    "solutionImageCaption": "x<0: x²+3x, x≥0: x²−4x. 직선 y=x와 세 교점의 입력 -2, 0, 5을 정확히 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q09-S1-R1",
@@ -2652,7 +2776,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P061_Q09_SOURCE_STRUCTURE",
     "targetChoiceSlot": 1,
-    "metaRationale": "항등함수이면 모든 정의역 원소가 $f(x)=x$를 만족하고, 주어진 원소 수 3개를 모두 사용해야 한다."
+    "metaRationale": "항등함수이면 모든 정의역 원소가 $f(x)=x$를 만족하고, 주어진 원소 수 3개를 모두 사용해야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q09-S1-R1-solution.svg",
+    "solutionImageAlt": "x<0: x²+2x, x≥0: x²−2x. 직선 y=x와 세 교점의 입력 -1, 0, 3을 정확히 표시한다.",
+    "solutionImageCaption": "x<0: x²+2x, x≥0: x²−2x. 직선 y=x와 세 교점의 입력 -1, 0, 3을 정확히 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q09-S2-R1",
@@ -2709,7 +2837,11 @@ window.questionBank = [
     "sourceProvenanceStatus": "SOURCE_PDF_TEXT_STRUCTURE_MATCHED_IMAGE_UNKNOWN",
     "sourceMatch": "MATCHED_P061_Q09_SOURCE_STRUCTURE",
     "targetChoiceSlot": 3,
-    "metaRationale": "항등함수이면 모든 정의역 원소가 $f(x)=x$를 만족하고, 주어진 원소 수 3개를 모두 사용해야 한다."
+    "metaRationale": "항등함수이면 모든 정의역 원소가 $f(x)=x$를 만족하고, 주어진 원소 수 3개를 모두 사용해야 한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_함수와그래프_P58-61_20261026_유사50/BV-BAKBAL-H-COM2-HA-P61-Q09-S2-R1-solution.svg",
+    "solutionImageAlt": "x<0: x²+4x, x≥0: x²−3x. 직선 y=x와 세 교점의 입력 -3, 0, 4을 정확히 표시한다.",
+    "solutionImageCaption": "x<0: x²+4x, x≥0: x²−3x. 직선 y=x와 세 교점의 입력 -3, 0, 4을 정확히 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P61-Q10-T1-R1",

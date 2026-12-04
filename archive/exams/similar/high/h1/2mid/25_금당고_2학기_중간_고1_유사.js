@@ -450,6 +450,11 @@ window.questionBank = [
   },
       {
     "id": 12,
+    "image": "assets/images/25_금당고_2학기_중간_고1_유사/q12-problem.svg",
+    "imageAlt": "원의 중심에서 접점 A와 B까지 반지름을 각각 그었다. 점 A의 좌표는 (4, 2), 점 B의 좌표는 (5, −5)이다. 각 접선은 해당 접점의 반지름과 수직이며 점 P에서 만난다.",
+    "imageCaption": "원 위의 두 점 A와 B에서 그은 접선이 점 P에서 만난다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사/q12-problem.plan.json",
     "level": "중",
     "category": "원의 방정식",
     "originalCategory": "원의 방정식",

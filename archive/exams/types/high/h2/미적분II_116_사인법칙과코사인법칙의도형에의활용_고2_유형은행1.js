@@ -183,6 +183,12 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/미적분II_116_사인법칙과코사인법칙의도형에의활용_고2_유형은행1/q05-problem.svg",
+    "imageAlt": "지름 AB의 길이는 6이다. 지름의 끝점 A에서 반원 위 점 P를 보는 각이 세타이다. P에서 PA와 PO가 이루는 각을 x로 표시하고, PO와 PC 사이에는 두 배인 2x를 표시했다.",
+    "imageCaption": "반원의 호 위에 점 P가 있고 선분 OB 위에 점 C가 있다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_116_사인법칙과코사인법칙의도형에의활용_고2_유형은행1/q05-problem.plan.json",
+    "imageScale": 90,
     "category": "삼각함수의 미분",
     "standardCourse": "미적분II",
     "curriculum": "2022",

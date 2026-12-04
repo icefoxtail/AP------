@@ -596,6 +596,11 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "image": "assets/images/24_연향중_2학기_중간_중3_유사/q13-problem.svg",
+    "imageAlt": "점 A는 원점에 있다. 점 B의 좌표는 (−3, 2), 점 C의 좌표는 (2, 3)이며 세 점을 꼭짓점으로 하는 삼각형이 그려져 있다.",
+    "imageCaption": "좌표평면에서 세 점 A, B, C를 선분으로 이었다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q13-problem.plan.json",
     "category": "삼각비의 활용",
     "standardCourse": "",
     "curriculum": "2015",

@@ -399,7 +399,11 @@ window.questionBank = [
       "sourceLocationId"
     ],
     "targetChoiceSlot": 2,
-    "metaRationale": "여러 집합 조건 또는 두 계산 단계를 결합: 교집합 조건에서 미지수 후보를 결정하고 합집합의 중복 원소를 제거해 계산한다."
+    "metaRationale": "여러 집합 조건 또는 두 계산 단계를 결합: 교집합 조건에서 미지수 후보를 결정하고 합집합의 중복 원소를 제거해 계산한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_집합과명제_P134-137_20261023_유사50/BV-BAKBAL-H-COM2-B32-INF-G02-T1-R2-solution.svg",
+    "solutionImageAlt": "교집합 조건으로 정한 매개변수 값을 반영하여 두 집합과 중복 없는 합집합을 표시한다.",
+    "solutionImageCaption": "벤 다이어그램",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-B32-INF-G02-S1-R2",
@@ -455,7 +459,11 @@ window.questionBank = [
       "sourceLocationId"
     ],
     "targetChoiceSlot": 4,
-    "metaRationale": "기본 정의나 공식의 직접 적용: 교집합 조건에서 미지수 후보를 결정하고 합집합의 중복 원소를 제거해 계산한다."
+    "metaRationale": "기본 정의나 공식의 직접 적용: 교집합 조건에서 미지수 후보를 결정하고 합집합의 중복 원소를 제거해 계산한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_집합과명제_P134-137_20261023_유사50/BV-BAKBAL-H-COM2-B32-INF-G02-S1-R2-solution.svg",
+    "solutionImageAlt": "교집합 조건으로 정한 매개변수 값을 반영하여 두 집합과 중복 없는 합집합을 표시한다.",
+    "solutionImageCaption": "벤 다이어그램",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-B32-INF-G02-S2-R2",
@@ -511,7 +519,11 @@ window.questionBank = [
       "sourceLocationId"
     ],
     "targetChoiceSlot": 5,
-    "metaRationale": "기본 정의나 공식의 직접 적용: 교집합 조건에서 미지수 후보를 결정하고 합집합의 중복 원소를 제거해 계산한다."
+    "metaRationale": "기본 정의나 공식의 직접 적용: 교집합 조건에서 미지수 후보를 결정하고 합집합의 중복 원소를 제거해 계산한다.",
+    "solutionImage": "assets/images/백발백중_공통수학2_집합과명제_P134-137_20261023_유사50/BV-BAKBAL-H-COM2-B32-INF-G02-S2-R2-solution.svg",
+    "solutionImageAlt": "교집합 조건으로 정한 매개변수 값을 반영하여 두 집합과 중복 없는 합집합을 표시한다.",
+    "solutionImageCaption": "벤 다이어그램",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-B32-INF-G03-T1-R2",

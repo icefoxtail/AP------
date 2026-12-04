@@ -837,6 +837,11 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "image": "assets/images/21_풍덕중_1학기_기말_중3_유사/q19-problem.svg",
+    "imageAlt": "점 O는 원점이고, 점 A는 포물선이 세로축과 만나는 점, 점 B는 포물선의 꼭짓점이다. 점 C는 가로축의 양의 부분에 있으며 좌표는 (5, 0)이다. 사각형은 O, A, B, C의 순서로 이어진다.",
+    "imageCaption": "포물선과 두 좌표축 위의 점을 이용해 만든 사각형 OABC이다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q19-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

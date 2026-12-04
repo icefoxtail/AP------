@@ -404,6 +404,12 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "image": "assets/images/25_왕운중_2학기_중간_중2_유사/q09-problem.svg",
+    "imageAlt": "첫 패널은 길이 조건 두 쌍을 가진 직각삼각형 두 개, 둘째는 한 변을 포개 B-C-E가 직선이 된 그림이다.",
+    "imageCaption": "직각 C,F와 AB=DE, AC=DF 조건을 두 단계로 나타낸다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q09-problem.plan.json",
+    "imageScale": 94,
     "category": "삼각형의 성질",
     "standardCourse": "중2",
     "curriculum": "2015",
