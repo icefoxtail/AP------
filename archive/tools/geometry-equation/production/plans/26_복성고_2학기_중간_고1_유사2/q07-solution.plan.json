@@ -1,0 +1,109 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "figureRole": "solution",
+  "sourceQuote": "직선의 두 절편으로 정해진 점 $A(6,0)$, $B(0,9)$를 잇는 선분에서 점 $C$의 $x$좌표는 $2$이다. $AC:CB=p:1$이라 할 때 $p$와 $C$의 $y$좌표의 합은?",
+  "caption": "좌표축 위 두 점 A, B를 잇는 선분에서 C가 가로와 세로 변화량을 같은 비로 나눈다.",
+  "accessibilityDescription": "좌표축 위 두 점 A, B를 잇는 선분에서 C가 가로와 세로 변화량을 같은 비로 나눈다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "직선의 두 절편으로 정해진 점 $A(6,0)$, $B(0,9)$를 잇는 선분에서 점 $C$의 $x$좌표는 $2$이다. $AC:CB=p:1$이라 할 때 $p$와 $C$의 $y$좌표의 합은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "좌표축 위 두 점 A, B를 잇는 선분에서 C가 가로와 세로 변화량을 같은 비로 나눈다."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-1"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B"
+  ],
+  "displaySegments": [],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayLines": [
+    "L1"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "직선 $ax+by+c=0$은 제2사분면을 지나지 않으며 $x$절편과 $y$절편은 모두 $0$이 아니다. $a>0$일 때 $b,c$의 부호는 각각 무엇인가?",
+  "caption": "발문의 부호 조건을 만족하는 대표 직선 한 예이다. 축과의 교점과 직선이 차지하는 사분면을 함께 확인한다.",
+  "accessibilityDescription": "발문의 부호 조건을 만족하는 대표 직선 한 예이다. 축과의 교점과 직선이 차지하는 사분면을 함께 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "직선 $ax+by+c=0$은 제2사분면을 지나지 않으며 $x$절편과 $y$절편은 모두 $0$이 아니다. $a>0$일 때 $b,c$의 부호는 각각 무엇인가?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "발문의 부호 조건을 만족하는 대표 직선 한 예이다. 축과의 교점과 직선이 차지하는 사분면을 함께 확인한다."
+  ]
+}

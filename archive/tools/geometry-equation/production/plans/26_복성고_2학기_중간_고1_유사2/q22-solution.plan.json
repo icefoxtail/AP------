@@ -135,6 +135,48 @@
         },
         "outputType": "LINE",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L4",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L5",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-3"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -145,7 +187,9 @@
   "displayLines": [
     "L1",
     "L2",
-    "L3"
+    "L3",
+    "L4",
+    "L5"
   ],
   "displayCircles": [
     "circle"
@@ -161,8 +205,8 @@
   ],
   "figureRole": "solution",
   "sourceQuote": "좌표평면에서 $A$는 원 $x^2+y^2=5$ 위의 점, $B$는 직선 $x=k$ 위의 점, $C$는 두 직선 $y=1$ 또는 $y=-1$ 위의 점 전체의 집합이다. $(A\\cap B)\\cup C=C$를 만족하는 모든 $k$를 구하고 이유를 설명하시오.",
-  "caption": "세로선 x=2와 원의 두 교점이 각각 y=1과 y=−1 위에 놓이는 경우를 표시하였다.",
-  "accessibilityDescription": "세로선 x=2와 원의 두 교점이 각각 y=1과 y=−1 위에 놓이는 경우를 표시하였다.",
+  "caption": "세로선 x=−2와 x=2는 원을 y=±1에서 만나고, 오른쪽의 x=3에서는 교점이 없다.",
+  "accessibilityDescription": "세로선 x=−2와 x=2는 원을 y=±1에서 만나고, 오른쪽의 x=3에서는 교점이 없다.",
   "sourceConditions": [
     {
       "id": "condition",
@@ -171,6 +215,17 @@
     }
   ],
   "newVisualInformation": [
-    "세로선 x=2와 원의 두 교점이 각각 y=1과 y=−1 위에 놓이는 경우를 표시하였다."
-  ]
+    "세로선 x=−2와 x=2는 원을 y=±1에서 만나고, 오른쪽의 x=3에서는 교점이 없다."
+  ],
+  "axisTickValues": {
+    "x": [
+      "-2",
+      "2",
+      "3"
+    ],
+    "y": [
+      "-1",
+      "1"
+    ]
+  }
 }

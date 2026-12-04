@@ -1,5 +1,4 @@
 window.examTitle = "26_팔마고_2학기_중간_고1_유사";
-
 window.questionBank = [
   {
     "id": 1,
@@ -21,7 +20,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 1,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$1$",
@@ -31,7 +30,12 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "③",
-    "solution": "양의 약수가 정확히 두 개인 자연수는 소수이다.\n한 자리 소수는 $2,3,5,7$이다. 이 중 $3$의 배수인 원소는 $3$이다.\n따라서 정답은 ③이다."
+    "solution": "양의 약수가 정확히 두 개인 자연수는 소수이다.\n한 자리 소수는 $2,3,5,7$이다. 이 중 $3$의 배수인 원소는 $3$이다.\n따라서 정답은 ③이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 1,
+    "questionUid": "qid_v1_61bea87bb11b72339ca80949182b3d0771c2378270eee1bb93f5d32ffd4d11d1",
+    "rpmPrimaryRecordId": "H1-RPM-231",
+    "standardUnitOrder": 5
   },
   {
     "id": 2,
@@ -49,11 +53,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "difficultyBucket": 2,
     "content": "집합 $\\{a-1,4,7\\}$과 $\\{2,b+1,7\\}$이 같고 두 집합의 원소 수는 각각 $3$이다. $ab$의 값은? [4점]",
-    "points": 4.0,
+    "points": 4,
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 2,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$4$",
@@ -63,7 +67,12 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "④",
-    "solution": "왼쪽 집합에 $2$가 있어야 하므로 $a-1=2$, 즉 $a=3$이다.\n오른쪽 집합에서 남은 원소 $4$는 $b+1$이므로 $b=3$이다. 따라서 $ab=9$이다.\n따라서 정답은 ④이다."
+    "solution": "왼쪽 집합에 $2$가 있어야 하므로 $a-1=2$, 즉 $a=3$이다.\n오른쪽 집합에서 남은 원소 $4$는 $b+1$이므로 $b=3$이다. 따라서 $ab=9$이다.\n따라서 정답은 ④이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 2,
+    "questionUid": "qid_v1_4005238d6c5b33940ead4fbe9f97bbaafc93a4f1d897d72da34e39a89df29f99",
+    "rpmPrimaryRecordId": "H1-RPM-236",
+    "standardUnitOrder": 5
   },
   {
     "id": 3,
@@ -81,11 +90,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyBucket": 1,
     "content": "점 $(2,-1)$에서 직선 $3x+4y-17=0$에 내린 수선의 길이는? [4점]",
-    "points": 4.0,
+    "points": 4,
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 3,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$2$",
@@ -95,7 +104,12 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "②",
-    "solution": "수선의 길이는 점과 직선 사이의 거리이다.\n분자는 $|3\\cdot2+4\\cdot(-1)-17|=15$, 분모는 $\\sqrt{3^2+4^2}=5$이다. 거리는 $15/5=3$이다.\n따라서 정답은 ②이다."
+    "solution": "수선의 길이는 점과 직선 사이의 거리이다.\n분자는 $|3\\cdot2+4\\cdot(-1)-17|=15$, 분모는 $\\sqrt{3^2+4^2}=5$이다. 거리는 $15/5=3$이다.\n따라서 정답은 ②이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 3,
+    "questionUid": "qid_v1_f31a498102479bbf31928765c6a6c1993c6d793e3993c06d186711276a9fe521",
+    "rpmPrimaryRecordId": "H1-RPM-215",
+    "standardUnitOrder": 2
   },
   {
     "id": 4,
@@ -117,7 +131,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 4,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$8$",
@@ -127,7 +141,12 @@ window.questionBank = [
       "$12$"
     ],
     "answer": "②",
-    "solution": "$A$에서 $B$로 갈 때 $x$좌표는 $3$, $y$좌표는 $4$만큼 증가한다.\n같은 이동을 $P$에 적용하면 $Q=(-2+3,4+4)=(1,8)$이다. 따라서 $a+b=9$이다.\n따라서 정답은 ②이다."
+    "solution": "$A$에서 $B$로 갈 때 $x$좌표는 $3$, $y$좌표는 $4$만큼 증가한다.\n같은 이동을 $P$에 적용하면 $Q=(-2+3,4+4)=(1,8)$이다. 따라서 $a+b=9$이다.\n따라서 정답은 ②이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 4,
+    "questionUid": "qid_v1_69f6f8756ead03e79010b08f15c5e00ffec3654c8ba92d8a994084e2a4bda94a",
+    "rpmPrimaryRecordId": "H1-RPM-225",
+    "standardUnitOrder": 4
   },
   {
     "id": 5,
@@ -149,7 +168,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 5,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$6$",
@@ -159,7 +178,12 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "③",
-    "solution": "완전제곱식으로 바꾸면 $(x+3)^2+(y-2)^2=25$이다.\n중심 $(-3,2)$에서 $y$축까지의 거리는 $|-3|=3$이고 반지름은 $5$이다. 합은 $8$이다.\n따라서 정답은 ③이다."
+    "solution": "완전제곱식으로 바꾸면 $(x+3)^2+(y-2)^2=25$이다.\n중심 $(-3,2)$에서 $y$축까지의 거리는 $|-3|=3$이고 반지름은 $5$이다. 합은 $8$이다.\n따라서 정답은 ③이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 5,
+    "questionUid": "qid_v1_115cd8e858df1c4f71969fc59b6202b3321fe91963987ad3f4df151175af5d4e",
+    "rpmPrimaryRecordId": "H1-RPM-218",
+    "standardUnitOrder": 3
   },
   {
     "id": 6,
@@ -181,7 +205,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 6,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$3$",
@@ -191,7 +215,12 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "⑤",
-    "solution": "원점 중심인 원 위의 점 $(3,4)$에서의 접선은 $3x+4y=25$이다.\n점 $(a,1)$을 대입하면 $3a+4=25$이므로 $a=7$이다.\n따라서 정답은 ⑤이다."
+    "solution": "원점 중심인 원 위의 점 $(3,4)$에서의 접선은 $3x+4y=25$이다.\n점 $(a,1)$을 대입하면 $3a+4=25$이므로 $a=7$이다.\n따라서 정답은 ⑤이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 6,
+    "questionUid": "qid_v1_f6d7a3afc1a9210b20c2a98702e65caf4272e299ccdfaafec400b9f7f78d47e3",
+    "rpmPrimaryRecordId": "H1-RPM-221",
+    "standardUnitOrder": 3
   },
   {
     "id": 7,
@@ -215,7 +244,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 7,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$1$",
@@ -225,7 +254,12 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "⑤",
-    "solution": "평행한 직선의 기울기는 같으므로 $a=2$이다.\n둘째 직선의 기울기 $-b/2$와 $2$의 곱은 $-1$이다. 따라서 $b=1$이고 $3a-b=6-1=5$이다.\n따라서 정답은 ⑤이다."
+    "solution": "평행한 직선의 기울기는 같으므로 $a=2$이다.\n둘째 직선의 기울기 $-b/2$와 $2$의 곱은 $-1$이다. 따라서 $b=1$이고 $3a-b=6-1=5$이다.\n따라서 정답은 ⑤이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 7,
+    "questionUid": "qid_v1_d26ab9079d20218408b1e451cd1edf0cdbfa3e77e95769b97843bb0a74edec59",
+    "rpmPrimaryRecordId": "H1-RPM-213",
+    "standardUnitOrder": 2
   },
   {
     "id": 8,
@@ -249,7 +283,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 8,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$3$",
@@ -259,7 +293,16 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "②",
-    "solution": "$y=x$에 대한 대칭이동에서는 좌표를 서로 바꾼다. 옮긴 직선은 $2y+ax=10$이다.\n$(2,1)$을 대입하면 $2+2a=10$이므로 $a=4$이다.\n따라서 정답은 ②이다."
+    "solution": "$y=x$에 대한 대칭이동에서는 좌표를 서로 바꾼다. 옮긴 직선은 $2y+ax=10$이다.\n$(2,1)$을 대입하면 $2+2a=10$이므로 $a=4$이다.\n따라서 정답은 ②이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 8,
+    "questionUid": "qid_v1_75c845ed8c6b348678e9750e805cb70caf17f262f285d43ed34780722303257d",
+    "rpmPrimaryRecordId": "H1-RPM-228",
+    "standardUnitOrder": 4,
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q08-solution.svg",
+    "solutionImageAlt": "대칭축 y=x를 사이에 두고 원래 직선 위의 A와 옮긴 직선 위의 B가 좌표를 서로 바꾼다.",
+    "solutionImageCaption": "대칭축 y=x를 사이에 두고 원래 직선 위의 A와 옮긴 직선 위의 B가 좌표를 서로 바꾼다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -283,7 +326,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 9,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$6$",
@@ -293,7 +336,16 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "①",
-    "solution": "중점을 $M$, 무게중심을 $G$라 하면 $AG:GM=2:1$이다.\n$A$의 좌표는 $(3\\cdot3-2\\cdot4,3\\cdot1-2\\cdot(-1))=(1,5)$이다. 두 좌표의 합은 $6$이다.\n따라서 정답은 ①이다."
+    "solution": "중점을 $M$, 무게중심을 $G$라 하면 $AG:GM=2:1$이다.\n$A$의 좌표는 $(3\\cdot3-2\\cdot4,3\\cdot1-2\\cdot(-1))=(1,5)$이다. 두 좌표의 합은 $6$이다.\n따라서 정답은 ①이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 9,
+    "questionUid": "qid_v1_a1da44e5efdec909c6f0c35d7643ee0bbd7d9192a8fcce233ec086360da6eeff",
+    "rpmPrimaryRecordId": "H1-RPM-208",
+    "standardUnitOrder": 1,
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q09-solution.svg",
+    "solutionImageAlt": "중선 위의 무게중심 G가 꼭짓점 A와 변의 중점 M 사이에서 AG:GM=2:1로 선분을 나눈다.",
+    "solutionImageCaption": "중선 위의 무게중심 G가 꼭짓점 A와 변의 중점 M 사이에서 AG:GM=2:1로 선분을 나눈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -315,7 +367,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 10,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$3$",
@@ -325,7 +377,12 @@ window.questionBank = [
       "$-1$"
     ],
     "answer": "⑤",
-    "solution": "$y$축과 평행한 직선은 $y$의 계수가 $0$이고 $x$의 계수는 $0$이 아니다.\n$k^2-1=0$에서 $k=-1,1$이다. $k=1$은 $0=4$가 되므로 제외하고 $k=-1$만 남는다.\n따라서 정답은 ⑤이다."
+    "solution": "$y$축과 평행한 직선은 $y$의 계수가 $0$이고 $x$의 계수는 $0$이 아니다.\n$k^2-1=0$에서 $k=-1,1$이다. $k=1$은 $0=4$가 되므로 제외하고 $k=-1$만 남는다.\n따라서 정답은 ⑤이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 10,
+    "questionUid": "qid_v1_26a563e09152f2469e7071478b5a0f1e8fb4c2d06291b3a2f805badd43411cb1",
+    "rpmPrimaryRecordId": "H1-RPM-210",
+    "standardUnitOrder": 2
   },
   {
     "id": 11,
@@ -347,7 +404,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 11,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$A\\cap B$",
@@ -357,7 +414,17 @@ window.questionBank = [
       "$B\\cap A^C$"
     ],
     "answer": "⑤",
-    "solution": "$A$에 속하지 않는 조건은 $A^C$에 속한다는 뜻이다.\n이 조건과 $B$에 속한다는 조건을 동시에 만족시켜야 하므로 색칠한 영역은 $B\\cap A^C$이다.\n따라서 정답은 ⑤이다."
+    "solution": "$A$에 속하지 않는 조건은 $A^C$에 속한다는 뜻이다.\n이 조건과 $B$에 속한다는 조건을 동시에 만족시켜야 하므로 색칠한 영역은 $B\\cap A^C$이다.\n따라서 정답은 ⑤이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 11,
+    "questionUid": "qid_v1_abdcc87caad78bce584cc4107dd879665bf489beb481f18f0c32de5dac3c2d4d",
+    "rpmPrimaryRecordId": "H1-RPM-242",
+    "standardUnitOrder": 5,
+    "image": "assets/images/26_팔마고_2학기_중간_고1_유사/q11-problem.svg",
+    "problemImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q11-problem.svg",
+    "problemImageAlt": "두 원 중 B에만 속하는 부분을 색칠한 벤다이어그램.",
+    "problemImageCaption": "두 원 중 B에만 속하는 부분을 색칠한 벤다이어그램.",
+    "problemImageSize": "full"
   },
   {
     "id": 12,
@@ -379,7 +446,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 12,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$8$",
@@ -389,7 +456,12 @@ window.questionBank = [
       "$32$"
     ],
     "answer": "①",
-    "solution": "첫 조건에 의해 $1,3$은 반드시 들어가고, 둘째 조건에 의해 $6,7$은 들어갈 수 없다.\n남은 $2,4,5$는 각각 넣거나 뺄 수 있어서 $2^3=8$가지이다.\n따라서 정답은 ①이다."
+    "solution": "첫 조건에 의해 $1,3$은 반드시 들어가고, 둘째 조건에 의해 $6,7$은 들어갈 수 없다.\n남은 $2,4,5$는 각각 넣거나 뺄 수 있어서 $2^3=8$가지이다.\n따라서 정답은 ①이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 12,
+    "questionUid": "qid_v1_8c7b784a9a0199d0f796a1dc1979af8c518556968e6c219e13cf2b3610cffcbb",
+    "rpmPrimaryRecordId": "H1-RPM-234",
+    "standardUnitOrder": 5
   },
   {
     "id": 13,
@@ -414,7 +486,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 13,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$7$",
@@ -424,7 +496,16 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "③",
-    "solution": "반지름이 $3$이므로 두 축까지의 거리가 모두 $3$인 제2사분면의 중심은 $(-3,3)$이다.\n대칭이동 직전 중심은 $(3,-3)$이다. 따라서 $-2+a=3$, $1+b=-3$에서 $a=5$, $b=-4$이고 그 차는 $9$이다.\n따라서 정답은 ③이다."
+    "solution": "반지름이 $3$이므로 두 축까지의 거리가 모두 $3$인 제2사분면의 중심은 $(-3,3)$이다.\n대칭이동 직전 중심은 $(3,-3)$이다. 따라서 $-2+a=3$, $1+b=-3$에서 $a=5$, $b=-4$이고 그 차는 $9$이다.\n따라서 정답은 ③이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 13,
+    "questionUid": "qid_v1_a297242cc49e5f6551c11fc50f56efeeab62177fbe9af73873a0274166a84737",
+    "rpmPrimaryRecordId": "H1-RPM-229",
+    "standardUnitOrder": 4,
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "원 중심의 처음 위치 A, 첫 이동 뒤 B, 마지막 위치 C를 잇고 마지막 원이 두 좌표축에 접하는 모습을 표시하였다.",
+    "solutionImageCaption": "원 중심의 처음 위치 A, 첫 이동 뒤 B, 마지막 위치 C를 잇고 마지막 원이 두 좌표축에 접하는 모습을 표시하였다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -448,7 +529,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 14,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$\\dfrac{5}{2}$",
@@ -458,7 +539,16 @@ window.questionBank = [
       "$\\dfrac{25}{2}$"
     ],
     "answer": "④",
-    "solution": "접선을 $y=m(x-5)$라 두면 중심과 직선 사이의 거리는 $|5m|/\\sqrt{m^2+1}$이다.\n이 값이 $3$이므로 $25m^2=9m^2+9$, 즉 $m=\\pm3/4$이다. 수직선 $x=5$는 접하지 않는다.\n두 절편은 $15/4,-15/4$이므로 차는 $15/2$이다.\n따라서 정답은 ④이다."
+    "solution": "접선을 $y=m(x-5)$라 두면 중심과 직선 사이의 거리는 $|5m|/\\sqrt{m^2+1}$이다.\n이 값이 $3$이므로 $25m^2=9m^2+9$, 즉 $m=\\pm3/4$이다. 수직선 $x=5$는 접하지 않는다.\n두 절편은 $15/4,-15/4$이므로 차는 $15/2$이다.\n따라서 정답은 ④이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 14,
+    "questionUid": "qid_v1_5e9558a1049046c64ad803415e9fe168c01609637ca99336659fc6399703263a",
+    "rpmPrimaryRecordId": "H1-RPM-222",
+    "standardUnitOrder": 3,
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "가로축 위의 한 점에서 그은 두 접선은 세로축을 서로 대칭인 두 점에서 만난다.",
+    "solutionImageCaption": "가로축 위의 한 점에서 그은 두 접선은 세로축을 서로 대칭인 두 점에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -483,7 +573,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 15,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$-2$",
@@ -493,7 +583,16 @@ window.questionBank = [
       "$2$"
     ],
     "answer": "⑤",
-    "solution": "모든 직선은 $P(2,1)$을 지난다. $A$에서 직선까지의 거리는 $AP$ 이하이며 $AP$가 그 직선에 수직일 때 등호가 성립한다.\n$AP=\\sqrt{3^2+4^2}=5$이고 $AP$의 기울기는 $4/3$이다. 따라서 $t=-3/4$이고 $4t+d=-3+5=2$이다.\n따라서 정답은 ⑤이다."
+    "solution": "모든 직선은 $P(2,1)$을 지난다. $A$에서 직선까지의 거리는 $AP$ 이하이며 $AP$가 그 직선에 수직일 때 등호가 성립한다.\n$AP=\\sqrt{3^2+4^2}=5$이고 $AP$의 기울기는 $4/3$이다. 따라서 $t=-3/4$이고 $4t+d=-3+5=2$이다.\n따라서 정답은 ⑤이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 15,
+    "questionUid": "qid_v1_a9874abebfd62b80d6d9936235893dc18a25704ec18aaed4285d22399d78c21b",
+    "rpmPrimaryRecordId": "H1-RPM-216",
+    "standardUnitOrder": 2,
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "고정점 P를 지나는 직선 중 선분 AP와 수직인 직선에서 점 A와의 거리가 최대가 된다.",
+    "solutionImageCaption": "고정점 P를 지나는 직선 중 선분 AP와 수직인 직선에서 점 A와의 거리가 최대가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -520,7 +619,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 16,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$4$",
@@ -530,7 +629,12 @@ window.questionBank = [
       "$8$"
     ],
     "answer": "③",
-    "solution": "$8$과 $12$의 최소공배수는 $24$이므로 왼쪽은 $M_{24}$이다.\n$24$ 자신이 $M_k$에 속해야 하므로 $k$는 $24$의 약수이다. 그 역도 성립한다.\n$24=2^3\\cdot3$의 짝수 약수는 $2$의 지수 선택이 세 가지, $3$의 지수 선택이 두 가지이므로 $6$개이다.\n따라서 정답은 ③이다."
+    "solution": "$8$과 $12$의 최소공배수는 $24$이므로 왼쪽은 $M_{24}$이다.\n$24$ 자신이 $M_k$에 속해야 하므로 $k$는 $24$의 약수이다. 그 역도 성립한다.\n$24=2^3\\cdot3$의 짝수 약수는 $2$의 지수 선택이 세 가지, $3$의 지수 선택이 두 가지이므로 $6$개이다.\n따라서 정답은 ③이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 16,
+    "questionUid": "qid_v1_7407146cc2975e392a81a70fa58bbc7b8ed2124fb25ec7ad484b9cb0eeda11d3",
+    "rpmPrimaryRecordId": "H1-RPM-235",
+    "standardUnitOrder": 5
   },
   {
     "id": 17,
@@ -555,7 +659,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 17,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$6$",
@@ -565,7 +669,16 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "①",
-    "solution": "접힌 자국은 $OO'$의 수직이등분선이다. $O$에서 현에 내린 수선의 발 $H$는 현의 중점이기도 하다.\n$OH^2=5^2-4^2=9$이므로 $OH=3$이다. 따라서 $OO'=2OH=6$이다.\n따라서 정답은 ①이다."
+    "solution": "접힌 자국은 $OO'$의 수직이등분선이다. $O$에서 현에 내린 수선의 발 $H$는 현의 중점이기도 하다.\n$OH^2=5^2-4^2=9$이므로 $OH=3$이다. 따라서 $OO'=2OH=6$이다.\n따라서 정답은 ①이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 17,
+    "questionUid": "qid_v1_69dfbbb99b804c84a116c42135f7699976facd3877e27d1206d6d8c29673eefc",
+    "rpmPrimaryRecordId": "H1-RPM-228",
+    "standardUnitOrder": 4,
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "접힌 직선이 두 중심 O와 C를 이은 선분을 H에서 수직이등분한다. 중심에서 현에 내린 수선은 현도 이등분한다.",
+    "solutionImageCaption": "접힌 직선이 두 중심 O와 C를 이은 선분을 H에서 수직이등분한다. 중심에서 현에 내린 수선은 현도 이등분한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -588,11 +701,11 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "difficultyBucket": 5,
     "content": "점 $A(-2,1)$과 사분원호 $x^2+y^2=9$ ($x,y\\ge0$) 위의 점 $P$에 대하여 세 점 $A,P,Q$의 좌표 평균이 원점이 되도록 $Q$를 정한다. $A$를 원점에 대칭이동한 점을 $B$라 하자. 삼각형 $BQP$의 넓이의 최댓값과 최솟값을 $M,m$이라 할 때 $M^2-m^2$의 값은? [5점]",
-    "points": 5.0,
+    "points": 5,
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 18,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$6$",
@@ -602,7 +715,16 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "④",
-    "solution": "$P=(u,v)$라 하면 $B=(2,-1)$, $Q=(2-u,-1-v)$이다. $BQ$는 $OP$와 평행하고 길이도 $3$이다.\n직선 $BQ$의 식은 $v(x-2)-u(y+1)=0$이다. $P$에서 이 직선까지의 거리는 $(u+2v)/3$이므로 넓이는 $(u+2v)/2$이다.\n$(u+2v)^2\\le5(u^2+v^2)=45$이고 $v=2u$에서 등호가 성립한다. 또 $u+2v\\ge u+v\\ge3$이며 $(u,v)=(3,0)$에서 $3$이다.\n따라서 $M^2-m^2=(45-9)/4=9$이다.\n따라서 정답은 ④이다."
+    "solution": "$P=(u,v)$라 하면 $B=(2,-1)$, $Q=(2-u,-1-v)$이다. $BQ$는 $OP$와 평행하고 길이도 $3$이다.\n직선 $BQ$의 식은 $v(x-2)-u(y+1)=0$이다. $P$에서 이 직선까지의 거리는 $(u+2v)/3$이므로 넓이는 $(u+2v)/2$이다.\n$(u+2v)^2\\le5(u^2+v^2)=45$이고 $v=2u$에서 등호가 성립한다. 또 $u+2v\\ge u+v\\ge3$이며 $(u,v)=(3,0)$에서 $3$이다.\n따라서 $M^2-m^2=(45-9)/4=9$이다.\n따라서 정답은 ④이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 18,
+    "questionUid": "qid_v1_7aeab9e237f47ff42ed70646adf2e962ea3b31ec118d76ac2439399d6142ba37",
+    "rpmPrimaryRecordId": "H1-RPM-209",
+    "standardUnitOrder": 1,
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "사분원 위의 P 한 예에 대하여 대칭점 B와 좌표 평균에서 정해진 Q를 이으면 삼각형 BQP가 된다.",
+    "solutionImageCaption": "사분원 위의 P 한 예에 대하여 대칭점 B와 좌표 평균에서 정해진 Q를 이으면 삼각형 BQP가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -622,15 +744,24 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "difficultyBucket": 2,
     "content": "점 $A(-2,1)$과 $B(4,5)$까지의 거리가 같은 점 $P(x,y)$의 자취의 방정식을 구하고, 그 자취가 선분 $AB$의 중점을 지남을 확인하시오. [4점]",
-    "points": 4.0,
+    "points": 4,
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 19,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "answer": "$3x+2y-9=0$",
     "choices": [],
-    "solution": "$PA=PB$이므로 $(x+2)^2+(y-1)^2=(x-4)^2+(y-5)^2$이다.\n전개하여 공통항을 없애면 $12x+8y=36$이므로 $3x+2y-9=0$이다.\n선분의 중점 $(1,3)$을 대입하면 $3+6-9=0$이므로 이 점은 자취 위에 있다."
+    "solution": "$PA=PB$이므로 $(x+2)^2+(y-1)^2=(x-4)^2+(y-5)^2$이다.\n전개하여 공통항을 없애면 $12x+8y=36$이므로 $3x+2y-9=0$이다.\n선분의 중점 $(1,3)$을 대입하면 $3+6-9=0$이므로 이 점은 자취 위에 있다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 19,
+    "questionUid": "qid_v1_c2d2fd580e80a665f3a1abd4e513149630a67431cd6b78eebd7756487bd10222",
+    "rpmPrimaryRecordId": "H1-RPM-213",
+    "standardUnitOrder": 2,
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "선분 AB의 중점 M을 지나는 수직이등분선 위의 점은 A와 B에서 같은 거리에 있다.",
+    "solutionImageCaption": "선분 AB의 중점 M을 지나는 수직이등분선 위의 점은 A와 B에서 같은 거리에 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -648,15 +779,24 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "difficultyBucket": 2,
     "content": "학생 $36$명 중 도서부 가입자는 $20$명, 방송부 가입자는 $15$명이고 정확히 한 부에만 가입한 학생은 $23$명이다. ⑴ 두 부에 모두 가입한 학생 수 ⑵ 어느 부에도 가입하지 않은 학생 수를 각각 풀이와 함께 구하시오. (⑴ 3점, ⑵ 2점) [5점]",
-    "points": 5.0,
+    "points": 5,
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 20,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "answer": "⑴ $6$명, ⑵ $7$명",
     "choices": [],
-    "solution": "⑴ 두 부에 모두 가입한 인원을 $x$라 하면 정확히 한 부에 든 인원은 $(20-x)+(15-x)=23$이다. 따라서 $2x=12$, $x=6$명이다.\n⑵ 적어도 한 부에 가입한 인원은 $20+15-6=29$명이다. 어느 부에도 가입하지 않은 인원은 $36-29=7$명이다."
+    "solution": "⑴ 두 부에 모두 가입한 인원을 $x$라 하면 정확히 한 부에 든 인원은 $(20-x)+(15-x)=23$이다. 따라서 $2x=12$, $x=6$명이다.\n⑵ 적어도 한 부에 가입한 인원은 $20+15-6=29$명이다. 어느 부에도 가입하지 않은 인원은 $36-29=7$명이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 20,
+    "questionUid": "qid_v1_459125298ad43b6286b700191d67ccfb0767800aedd5e5cf2f139ced1561038a",
+    "rpmPrimaryRecordId": "H1-RPM-238",
+    "standardUnitOrder": 5,
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "두 동아리 가입자를 한쪽만 가입, 양쪽 가입, 미가입의 네 영역에 나눈 그림.",
+    "solutionImageCaption": "두 동아리 가입자를 한쪽만 가입, 양쪽 가입, 미가입의 네 영역에 나눈 그림.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -677,15 +817,24 @@ window.questionBank = [
     "integrationPattern": "REINTERPRETATION",
     "difficultyBucket": 5,
     "content": "서로 $45^\\circ$로 만나는 두 반직선의 꼭짓점을 $O$라 하고, 그 사이의 점 $P$는 $OP=5$이며 각 변과의 각이 모두 양수이다. 각 반직선에서 점 $Q,R$을 하나씩 택할 때 $PQ+QR+RP$의 최솟값과 그 이유를 서술하시오. [5점]",
-    "points": 5.0,
+    "points": 5,
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 21,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "answer": "$5\\sqrt2$",
     "choices": [],
-    "solution": "$P$를 두 반직선이 놓인 직선에 대하여 각각 대칭이동한 점을 $P_1,P_2$라 한다. 같은 거리를 바꾸어 쓰면 $PQ+QR+RP=P_1Q+QR+RP_2\\ge P_1P_2$이다.\n$OP_1=OP_2=5$이고 두 반사각을 더하면 $\\angle P_1OP_2=90^\\circ$이다. 따라서 $P_1P_2=5\\sqrt2$이다.\n두 반직선은 이 직각의 내부에 순서대로 있으므로 선분 $P_1P_2$와 만난다. 그 교점을 $Q,R$로 택하면 등호가 성립한다."
+    "solution": "$P$를 두 반직선이 놓인 직선에 대하여 각각 대칭이동한 점을 $P_1,P_2$라 한다. 같은 거리를 바꾸어 쓰면 $PQ+QR+RP=P_1Q+QR+RP_2\\ge P_1P_2$이다.\n$OP_1=OP_2=5$이고 두 반사각을 더하면 $\\angle P_1OP_2=90^\\circ$이다. 따라서 $P_1P_2=5\\sqrt2$이다.\n두 반직선은 이 직각의 내부에 순서대로 있으므로 선분 $P_1P_2$와 만난다. 그 교점을 $Q,R$로 택하면 등호가 성립한다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 21,
+    "questionUid": "qid_v1_ceba812e14562085e5f9f285b277a4b13ad6afba873a5ab67adb02fe07c9505f",
+    "rpmPrimaryRecordId": "H1-RPM-228",
+    "standardUnitOrder": 4,
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "각 내부의 P 한 예와 두 대칭점 S, T. 선분 ST가 차례로 두 반직선과 만나므로 접힌 경로의 거리 합과 직선거리가 같다.",
+    "solutionImageCaption": "각 내부의 P 한 예와 두 대칭점 S, T. 선분 ST가 차례로 두 반직선과 만나므로 접힌 경로의 거리 합과 직선거리가 같다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -708,14 +857,23 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "difficultyBucket": 5,
     "content": "원 $(x-1)^2+(y-4)^2=4$와 직선 $y=1$이 있다. 이 직선 위에 길이 $4$인 선분 $AB$를 고정한다. ⑴ 중심과 직선 사이의 거리를 구하시오. ⑵ 원 위의 점 $P$ 중 삼각형 $PAB$의 넓이가 홀수인 점의 개수를 구하시오. (⑴ 2점, ⑵ 4점) [6점]",
-    "points": 6.0,
+    "points": 6,
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 22,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "answer": "⑴ $3$, ⑵ $8$개",
     "choices": [],
-    "solution": "⑴ 중심은 $(1,4)$이므로 직선 $y=1$까지의 거리는 $3$이다.\n⑵ 원 위에서 $2\\le y\\le6$이므로 높이는 $1\\le y-1\\le5$이다. 넓이는 $2(y-1)$로 $2$부터 $10$ 사이이다.\n홀수 넓이는 $3,5,7,9$이다. 각각의 높이는 $1.5,2.5,3.5,4.5$로 양 끝 사이에 있어 대응하는 수평선이 원과 두 점에서 만난다. 그러므로 $4\\times2=8$개이다."
+    "solution": "⑴ 중심은 $(1,4)$이므로 직선 $y=1$까지의 거리는 $3$이다.\n⑵ 원 위에서 $2\\le y\\le6$이므로 높이는 $1\\le y-1\\le5$이다. 넓이는 $2(y-1)$로 $2$부터 $10$ 사이이다.\n홀수 넓이는 $3,5,7,9$이다. 각각의 높이는 $1.5,2.5,3.5,4.5$로 양 끝 사이에 있어 대응하는 수평선이 원과 두 점에서 만난다. 그러므로 $4\\times2=8$개이다.",
+    "curriculum": "2022",
+    "sourceOrdinal": 22,
+    "questionUid": "qid_v1_4b4eda79657673acb132b4e0a18a561fa3c7c8b02f242da5cbc50d3ac3b9a2e0",
+    "rpmPrimaryRecordId": "H1-RPM-219",
+    "standardUnitOrder": 3,
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "밑변이 놓인 수평선과 넓이 3과 9에 해당하는 두 높이의 예를 표시하였다. 각 수평선은 원과 두 점에서 만난다.",
+    "solutionImageCaption": "밑변이 놓인 수평선과 넓이 3과 9에 해당하는 두 높이의 예를 표시하였다. 각 수평선은 원과 두 점에서 만난다.",
+    "solutionImageSize": "full"
   }
 ];

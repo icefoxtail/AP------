@@ -1,0 +1,98 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B"
+  ],
+  "displaySegments": [],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayLines": [
+    "L1"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "$a>0$이고 $ax+by+c=0$의 그래프는 오른쪽으로 갈수록 내려가며 $y$축의 음의 부분을 지난다. 이 직선이 지나지 않는 사분면은?",
+  "caption": "발문의 부호 조건을 만족하는 대표 직선 한 예이다. 축과의 교점과 직선이 차지하는 사분면을 함께 확인한다.",
+  "accessibilityDescription": "발문의 부호 조건을 만족하는 대표 직선 한 예이다. 축과의 교점과 직선이 차지하는 사분면을 함께 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "$a>0$이고 $ax+by+c=0$의 그래프는 오른쪽으로 갈수록 내려가며 $y$축의 음의 부분을 지난다. 이 직선이 지나지 않는 사분면은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "발문의 부호 조건을 만족하는 대표 직선 한 예이다. 축과의 교점과 직선이 차지하는 사분면을 함께 확인한다."
+  ]
+}

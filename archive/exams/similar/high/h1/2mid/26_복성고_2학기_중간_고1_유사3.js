@@ -1,5 +1,4 @@
 window.examTitle = "26_복성고_2학기_중간_고1_유사3";
-
 window.questionBank = [
   {
     "id": 1,
@@ -22,7 +21,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 1,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$-1$",
@@ -32,7 +31,11 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "⑤",
-    "solution": "기울기는 $(-5-7)/(4+2)=-2$이다. 직선은 $y-7=-2(x+2)$, 즉 $y=-2x+3$이다.\n$y=0$일 때 $2x=3$이므로 $2t=3$이다.\n따라서 정답은 ⑤이다."
+    "solution": "기울기는 $(-5-7)/(4+2)=-2$이다. 직선은 $y-7=-2(x+2)$, 즉 $y=-2x+3$이다.\n$y=0$일 때 $2x=3$이므로 $2t=3$이다.\n따라서 정답은 ⑤이다.",
+    "sourceOrdinal": 1,
+    "questionUid": "qid_v1_792371f21ce8cda7f1cabf6e01465b1193cd8057186d2888293a1cb0794b924b",
+    "rpmPrimaryRecordId": "H1-RPM-211",
+    "standardUnitOrder": 2
   },
   {
     "id": 2,
@@ -55,7 +58,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 2,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$\\{1,3\\}$",
@@ -65,7 +68,11 @@ window.questionBank = [
       "$\\{2,7\\}$"
     ],
     "answer": "②",
-    "solution": "$A$의 부분집합이려면 모든 원소가 $1,3,5,7,9$ 가운데 있어야 한다. 이 조건에 맞는 보기는 $\\{1,3\\}$과 $\\{1,5\\}$이다.\n$1,3$은 모두 $B$에 속하지만 $5$는 $B$에 속하지 않는다. 따라서 $\\{1,5\\}$이다.\n따라서 정답은 ②이다."
+    "solution": "$A$의 부분집합이려면 모든 원소가 $1,3,5,7,9$ 가운데 있어야 한다. 이 조건에 맞는 보기는 $\\{1,3\\}$과 $\\{1,5\\}$이다.\n$1,3$은 모두 $B$에 속하지만 $5$는 $B$에 속하지 않는다. 따라서 $\\{1,5\\}$이다.\n따라서 정답은 ②이다.",
+    "sourceOrdinal": 2,
+    "questionUid": "qid_v1_3c2b8a401e2db3ab98f408553af5953038853512f917df0db26373dbccd4d4c4",
+    "rpmPrimaryRecordId": "H1-RPM-233",
+    "standardUnitOrder": 5
   },
   {
     "id": 3,
@@ -90,7 +97,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 3,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$5$",
@@ -100,7 +107,11 @@ window.questionBank = [
       "$10$"
     ],
     "answer": "①",
-    "solution": "두 거리의 분모는 모두 $5$이다. 분자를 같게 두면 $|k-5|=|k|$이다.\n제곱하면 $k^2-10k+25=k^2$이므로 $2k=5$이다.\n따라서 정답은 ①이다."
+    "solution": "두 거리의 분모는 모두 $5$이다. 분자를 같게 두면 $|k-5|=|k|$이다.\n제곱하면 $k^2-10k+25=k^2$이므로 $2k=5$이다.\n따라서 정답은 ①이다.",
+    "sourceOrdinal": 3,
+    "questionUid": "qid_v1_2c2ffdf15f4d1123c5d52d068dd3326593bbe656e7dab1faba37e41ea61a6dcd",
+    "rpmPrimaryRecordId": "H1-RPM-215",
+    "standardUnitOrder": 2
   },
   {
     "id": 4,
@@ -123,7 +134,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 4,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$2$",
@@ -133,7 +144,11 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "②",
-    "solution": "새 식은 $(x-a)+2(y-a-1)=1$이므로 $x+2y=3a+3$이다.\n$x=0$, $y=6$을 대입하면 $12=3a+3$이다. 따라서 $a=3$이다.\n따라서 정답은 ②이다."
+    "solution": "새 식은 $(x-a)+2(y-a-1)=1$이므로 $x+2y=3a+3$이다.\n$x=0$, $y=6$을 대입하면 $12=3a+3$이다. 따라서 $a=3$이다.\n따라서 정답은 ②이다.",
+    "sourceOrdinal": 4,
+    "questionUid": "qid_v1_b9f8c0480643427192be8ffe8a25ad477d4ce17526587b5166668f263313674f",
+    "rpmPrimaryRecordId": "H1-RPM-225",
+    "standardUnitOrder": 4
   },
   {
     "id": 5,
@@ -158,7 +173,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 5,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$2$",
@@ -168,7 +183,11 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "⑤",
-    "solution": "$t>-4$이므로 $t=-4+7=3$이다. 거리의 제곱을 쓰면 $9+(s+1)^2=25$이다.\n$s+1>0$이므로 $s+1=4$, $s=3$이다. 따라서 $t+s=6$이다.\n따라서 정답은 ⑤이다."
+    "solution": "$t>-4$이므로 $t=-4+7=3$이다. 거리의 제곱을 쓰면 $9+(s+1)^2=25$이다.\n$s+1>0$이므로 $s+1=4$, $s=3$이다. 따라서 $t+s=6$이다.\n따라서 정답은 ⑤이다.",
+    "sourceOrdinal": 5,
+    "questionUid": "qid_v1_1ae0b2685f16cc6a92d0d2419a35f8f59e54ea16e645374b849e7caae1e3c47f",
+    "rpmPrimaryRecordId": "H1-RPM-204",
+    "standardUnitOrder": 1
   },
   {
     "id": 6,
@@ -191,7 +210,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 6,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$5$",
@@ -201,7 +220,11 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "④",
-    "solution": "평행 조건에서 첫째 직선의 기울기는 $a=3$이다.\n수직 조건 $ab=-1$로부터 $b=-1/3$이므로 $3(a+b)=9-1=8$이다.\n따라서 정답은 ④이다."
+    "solution": "평행 조건에서 첫째 직선의 기울기는 $a=3$이다.\n수직 조건 $ab=-1$로부터 $b=-1/3$이므로 $3(a+b)=9-1=8$이다.\n따라서 정답은 ④이다.",
+    "sourceOrdinal": 6,
+    "questionUid": "qid_v1_d70bfb9558f498bb0b7e101e9ec9dd3efdaefae6cf9f41b7820ab9c7ace2bb04",
+    "rpmPrimaryRecordId": "H1-RPM-213",
+    "standardUnitOrder": 2
   },
   {
     "id": 7,
@@ -226,7 +249,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 7,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$1$",
@@ -236,7 +259,15 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "②",
-    "solution": "$x=y$를 직선 식에 넣으면 $3x=12$이므로 $C=(4,4)$이다.\n$A$에서 $C$까지 $x$가 $2$ 감소하고 $C$에서 $B$까지는 $4$ 감소한다. 따라서 $AC:CB=2:4=1:2$이고 $k=2$이다.\n따라서 정답은 ②이다."
+    "solution": "$x=y$를 직선 식에 넣으면 $3x=12$이므로 $C=(4,4)$이다.\n$A$에서 $C$까지 $x$가 $2$ 감소하고 $C$에서 $B$까지는 $4$ 감소한다. 따라서 $AC:CB=2:4=1:2$이고 $k=2$이다.\n따라서 정답은 ②이다.",
+    "sourceOrdinal": 7,
+    "questionUid": "qid_v1_64ea3b1e9270cbfea4dee66c98cd4ca40da6a5ab0d8c17a4a1c53d1b3b0c547b",
+    "rpmPrimaryRecordId": "H1-RPM-206",
+    "standardUnitOrder": 1,
+    "solutionImage": "assets/images/26_복성고_2학기_중간_고1_유사3/q07-solution.svg",
+    "solutionImageAlt": "좌표축 위 두 점 A, B를 잇는 선분에서 C가 가로와 세로 변화량을 같은 비로 나눈다.",
+    "solutionImageCaption": "좌표축 위 두 점 A, B를 잇는 선분에서 C가 가로와 세로 변화량을 같은 비로 나눈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -261,7 +292,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 8,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$60$",
@@ -271,7 +302,15 @@ window.questionBank = [
       "$70$"
     ],
     "answer": "③",
-    "solution": "두 절편이 $a,13$이므로 접선은 $13x+ay-13a=0$이다. 중심에서 이 직선까지의 거리는 $13a/\\sqrt{169+a^2}=5$이다.\n제곱하면 $169a^2=25(169+a^2)$, 즉 $144a^2=65^2$이다. $a>0$이므로 $12a=65$이다.\n따라서 정답은 ③이다."
+    "solution": "두 절편이 $a,13$이므로 접선은 $13x+ay-13a=0$이다. 중심에서 이 직선까지의 거리는 $13a/\\sqrt{169+a^2}=5$이다.\n제곱하면 $169a^2=25(169+a^2)$, 즉 $144a^2=65^2$이다. $a>0$이므로 $12a=65$이다.\n따라서 정답은 ③이다.",
+    "sourceOrdinal": 8,
+    "questionUid": "qid_v1_7de9b7678d96c249a6c7fddead3e644d42a6329b750199db814c1de921306009",
+    "rpmPrimaryRecordId": "H1-RPM-222",
+    "standardUnitOrder": 3,
+    "solutionImage": "assets/images/26_복성고_2학기_중간_고1_유사3/q08-solution.svg",
+    "solutionImageAlt": "두 양의 절편을 잇는 접선과 중심에서 그 접선에 내린 수선을 나타낸 그림.",
+    "solutionImageCaption": "두 양의 절편을 잇는 접선과 중심에서 그 접선에 내린 수선을 나타낸 그림.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -294,7 +333,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 9,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$b<0,\\ c<0$",
@@ -304,7 +343,15 @@ window.questionBank = [
       "$b=0,\\ c<0$"
     ],
     "answer": "①",
-    "solution": "수직선 또는 수평선은 두 절편을 모두 가질 수 없으므로 $b\\ne0$이다. 제2사분면을 지나지 않으려면 기울기는 양수이고 $y$절편은 음수여야 한다.\n$-a/b>0$과 $a>0$이므로 $b<0$이다. $-c/b<0$에서 $c<0$이다.\n따라서 정답은 ①이다."
+    "solution": "수직선 또는 수평선은 두 절편을 모두 가질 수 없으므로 $b\\ne0$이다. 제2사분면을 지나지 않으려면 기울기는 양수이고 $y$절편은 음수여야 한다.\n$-a/b>0$과 $a>0$이므로 $b<0$이다. $-c/b<0$에서 $c<0$이다.\n따라서 정답은 ①이다.",
+    "sourceOrdinal": 9,
+    "questionUid": "qid_v1_2309733e4210dc63b7323a6db9a7922f5080bf84bb1cfe68941b510775865e1a",
+    "rpmPrimaryRecordId": "H1-RPM-210",
+    "standardUnitOrder": 2,
+    "solutionImage": "assets/images/26_복성고_2학기_중간_고1_유사3/q09-solution.svg",
+    "solutionImageAlt": "발문의 부호 조건을 만족하는 대표 직선 한 예이다. 축과의 교점과 직선이 차지하는 사분면을 함께 확인한다.",
+    "solutionImageCaption": "발문의 부호 조건을 만족하는 대표 직선 한 예이다. 축과의 교점과 직선이 차지하는 사분면을 함께 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -330,7 +377,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 10,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$-14$",
@@ -340,7 +387,11 @@ window.questionBank = [
       "$-8$"
     ],
     "answer": "⑤",
-    "solution": "제곱합이 점 하나만 나타내려면 우변이 $0$이어야 한다.\n$(k-1)^2=9$에서 $k=-2$ 또는 $4$이다. 곱은 $-8$이다.\n따라서 정답은 ⑤이다."
+    "solution": "제곱합이 점 하나만 나타내려면 우변이 $0$이어야 한다.\n$(k-1)^2=9$에서 $k=-2$ 또는 $4$이다. 곱은 $-8$이다.\n따라서 정답은 ⑤이다.",
+    "sourceOrdinal": 10,
+    "questionUid": "qid_v1_014f93e9c5f9a290b648e27fd16ed13ae336f8d264f4b13cf20e4ee64b0ee6c5",
+    "rpmPrimaryRecordId": "H1-RPM-218",
+    "standardUnitOrder": 3
   },
   {
     "id": 11,
@@ -365,7 +416,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 11,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$3$",
@@ -375,7 +426,15 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "④",
-    "solution": "$A$의 대칭점은 $A'=(4,0)$이다. $AP+PB=A'P+PB$가 최소가 되려면 $P$가 선분 $A'B$ 위에 있어야 한다.\n이 선분의 기울기는 $-3$이므로 $y=-3x+12$이다. $y=x$와 만나면 $x=y=3$이므로 $2t=6$이다.\n따라서 정답은 ④이다."
+    "solution": "$A$의 대칭점은 $A'=(4,0)$이다. $AP+PB=A'P+PB$가 최소가 되려면 $P$가 선분 $A'B$ 위에 있어야 한다.\n이 선분의 기울기는 $-3$이므로 $y=-3x+12$이다. $y=x$와 만나면 $x=y=3$이므로 $2t=6$이다.\n따라서 정답은 ④이다.",
+    "sourceOrdinal": 11,
+    "questionUid": "qid_v1_e8bb7052a381f43e2b5a77cc7ab6520e7e85629062f04ae23d92614d57e4dbb5",
+    "rpmPrimaryRecordId": "H1-RPM-228",
+    "standardUnitOrder": 4,
+    "solutionImage": "assets/images/26_복성고_2학기_중간_고1_유사3/q11-solution.svg",
+    "solutionImageAlt": "점 A를 반사한 점 S에서 B로 가는 직선이 대칭축과 만나는 P에서 두 구간의 합이 최소가 된다.",
+    "solutionImageCaption": "점 A를 반사한 점 S에서 B로 가는 직선이 대칭축과 만나는 P에서 두 구간의 합이 최소가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -402,7 +461,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 12,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$5$",
@@ -412,7 +471,15 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "⑤",
-    "solution": "직선을 $y=2x+b$라 두면 교점 방정식은 $x^2-8x+13-b=0$이다. 중근 조건에서 $64-4(13-b)=0$이므로 $b=-3$이다.\n원점과 접선 $2x-y-3=0$ 사이의 거리가 반지름이므로 $r=3/\\sqrt5$이다. 따라서 $5r^2=9$이다.\n따라서 정답은 ⑤이다."
+    "solution": "직선을 $y=2x+b$라 두면 교점 방정식은 $x^2-8x+13-b=0$이다. 중근 조건에서 $64-4(13-b)=0$이므로 $b=-3$이다.\n원점과 접선 $2x-y-3=0$ 사이의 거리가 반지름이므로 $r=3/\\sqrt5$이다. 따라서 $5r^2=9$이다.\n따라서 정답은 ⑤이다.",
+    "sourceOrdinal": 12,
+    "questionUid": "qid_v1_33769e6264105d1a35e87a49b9dce4edae1703ace7cd32d94f1ee2cf7593c185",
+    "rpmPrimaryRecordId": "H1-RPM-222",
+    "standardUnitOrder": 3,
+    "solutionImage": "assets/images/26_복성고_2학기_중간_고1_유사3/q12-solution.svg",
+    "solutionImageAlt": "원의 중심과 직선 사이의 거리에서 정한 공통 접선과 포물선의 교점은 T 하나이다. 접선과 포물선의 식을 연립하면 중근을 얻는다.",
+    "solutionImageCaption": "원의 중심과 직선 사이의 거리에서 정한 공통 접선과 포물선의 교점은 T 하나이다. 접선과 포물선의 식을 연립하면 중근을 얻는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -437,7 +504,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 13,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$26$",
@@ -447,7 +514,15 @@ window.questionBank = [
       "$32$"
     ],
     "answer": "②",
-    "solution": "대칭인 직선은 $x+2y=9$이다. 두 식을 빼면 $x=y$이고 $P=(3,3)$이다.\n$x$절편은 $9/2$와 $9$이므로 밑변은 $9/2$, 높이는 $3$이다. 넓이는 $27/4$이므로 네 배는 $27$이다.\n따라서 정답은 ②이다."
+    "solution": "대칭인 직선은 $x+2y=9$이다. 두 식을 빼면 $x=y$이고 $P=(3,3)$이다.\n$x$절편은 $9/2$와 $9$이므로 밑변은 $9/2$, 높이는 $3$이다. 넓이는 $27/4$이므로 네 배는 $27$이다.\n따라서 정답은 ②이다.",
+    "sourceOrdinal": 13,
+    "questionUid": "qid_v1_0c78b5281235f4f42a4ee3a68e723b788247a301867cc16f6590f133bc79eb22",
+    "rpmPrimaryRecordId": "H1-RPM-228",
+    "standardUnitOrder": 4,
+    "solutionImage": "assets/images/26_복성고_2학기_중간_고1_유사3/q13-solution.svg",
+    "solutionImageAlt": "서로 대칭인 두 직선의 교점 P와 두 절편 A, B가 만드는 삼각형에서 축을 밑변으로 잡는다.",
+    "solutionImageCaption": "서로 대칭인 두 직선의 교점 P와 두 절편 A, B가 만드는 삼각형에서 축을 밑변으로 잡는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -476,7 +551,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 14,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$11$",
@@ -486,7 +561,11 @@ window.questionBank = [
       "$15$"
     ],
     "answer": "④",
-    "solution": "$3$의 배수는 $33$개이다. 이 중 $2$ 또는 $5$로 나누어지는 수를 제외한다.\n$6$의 배수는 $16$개, $15$의 배수는 $6$개이며, $30$의 배수 $3$개는 두 번 제외된다. 따라서 $33-16-6+3=14$개이다.\n따라서 정답은 ④이다."
+    "solution": "$3$의 배수는 $33$개이다. 이 중 $2$ 또는 $5$로 나누어지는 수를 제외한다.\n$6$의 배수는 $16$개, $15$의 배수는 $6$개이며, $30$의 배수 $3$개는 두 번 제외된다. 따라서 $33-16-6+3=14$개이다.\n따라서 정답은 ④이다.",
+    "sourceOrdinal": 14,
+    "questionUid": "qid_v1_bf323da2c80472cc0efeb27a0babd1fa96083c3b7c85c3ce7df115a0b21b0f1e",
+    "rpmPrimaryRecordId": "H1-RPM-238",
+    "standardUnitOrder": 5
   },
   {
     "id": 15,
@@ -511,7 +590,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 15,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$30$",
@@ -521,7 +600,15 @@ window.questionBank = [
       "$34$"
     ],
     "answer": "③",
-    "solution": "$B$ 응답자 수를 $t$라 하면 교집합은 $42+t-70=t-28$명이다.\n$38\\le t\\le50$이므로 교집합은 최소 $10$명, 최대 $22$명이다. 각 끝값은 실제로 가능하고 합은 $32$이다.\n따라서 정답은 ③이다."
+    "solution": "$B$ 응답자 수를 $t$라 하면 교집합은 $42+t-70=t-28$명이다.\n$38\\le t\\le50$이므로 교집합은 최소 $10$명, 최대 $22$명이다. 각 끝값은 실제로 가능하고 합은 $32$이다.\n따라서 정답은 ③이다.",
+    "sourceOrdinal": 15,
+    "questionUid": "qid_v1_43dac485d9988d48861b2894e964bd7983a99148c70dce893e8edb81b35c1816",
+    "rpmPrimaryRecordId": "H1-RPM-238",
+    "standardUnitOrder": 5,
+    "solutionImage": "assets/images/26_복성고_2학기_중간_고1_유사3/q15-solution.svg",
+    "solutionImageAlt": "전체 응답자의 합집합 안에서 두 항목에 공통인 영역을 표시하였다.",
+    "solutionImageCaption": "전체 응답자의 합집합 안에서 두 항목에 공통인 영역을 표시하였다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -548,7 +635,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 16,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$28$",
@@ -558,7 +645,11 @@ window.questionBank = [
       "$33$"
     ],
     "answer": "④",
-    "solution": "두 합을 더하면 공통 원소가 두 번 세어져 $28+(1+3)=32$이다. 같은 합을 갖는 경우에 곱이 가장 크다.\n남은 $2,4,5,6,7$을 $5+7=2+4+6=12$로 배분하면 $S(A)=S(B)=16$이 실제로 가능하다. 따라서 차는 $0$이고 구하는 값은 $32$이다.\n따라서 정답은 ④이다."
+    "solution": "두 합을 더하면 공통 원소가 두 번 세어져 $28+(1+3)=32$이다. 같은 합을 갖는 경우에 곱이 가장 크다.\n남은 $2,4,5,6,7$을 $5+7=2+4+6=12$로 배분하면 $S(A)=S(B)=16$이 실제로 가능하다. 따라서 차는 $0$이고 구하는 값은 $32$이다.\n따라서 정답은 ④이다.",
+    "sourceOrdinal": 16,
+    "questionUid": "qid_v1_e9a42a6d64d64ec69c3aaf2242722c6ef8789b274bcb3d29cdea660fe5792e43",
+    "rpmPrimaryRecordId": "H1-RPM-237",
+    "standardUnitOrder": 5
   },
   {
     "id": 17,
@@ -581,7 +672,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 17,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$A$",
@@ -591,7 +682,15 @@ window.questionBank = [
       "$A\\cap B$"
     ],
     "answer": "②",
-    "solution": "합집합은 $A$만의 영역, 두 집합의 공통 영역, $B$만의 영역으로 나뉜다.\n$A-B$는 $A$만의 영역이므로 이를 빼면 공통 영역과 $B$만의 영역이 남는다. 두 영역을 합치면 $B$이다.\n따라서 정답은 ②이다."
+    "solution": "합집합은 $A$만의 영역, 두 집합의 공통 영역, $B$만의 영역으로 나뉜다.\n$A-B$는 $A$만의 영역이므로 이를 빼면 공통 영역과 $B$만의 영역이 남는다. 두 영역을 합치면 $B$이다.\n따라서 정답은 ②이다.",
+    "sourceOrdinal": 17,
+    "questionUid": "qid_v1_f61be04e1792da087c65c7b5ac1b6ac83d90d46cb00472bdd1adfdc12048cc30",
+    "rpmPrimaryRecordId": "H1-RPM-242",
+    "standardUnitOrder": 5,
+    "solutionImage": "assets/images/26_복성고_2학기_중간_고1_유사3/q17-solution.svg",
+    "solutionImageAlt": "합집합에서 A만의 영역을 제외하면 B 전체가 남는다.",
+    "solutionImageCaption": "합집합에서 A만의 영역을 제외하면 B 전체가 남는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -610,11 +709,11 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "difficultyBucket": 4,
     "content": "점 $(0,0)$에서 각 단계마다 $x\\le y$이면 가로로 $1$만큼 움직이고 $x>y$이면 $y=x$에 대하여 대칭이동한다. 이동거리의 누적합이 처음으로 $8+4\\sqrt2$가 되는 것은 몇 번째 이동 직후인가? [5.0점]",
-    "points": 5.0,
+    "points": 5,
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 18,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$12$",
@@ -624,7 +723,15 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "①",
-    "solution": "대각선 위 $(t,t)$에서 $(t+1,t)$, $(t,t+1)$, $(t+1,t+1)$ 순서로 움직인다. 세 이동의 합은 $2+\\sqrt2$이다.\n이 구조를 네 번 반복하면 $8+4\\sqrt2$가 된다. 이동거리는 매번 양수이므로 처음 도달하는 때는 $3\\times4=12$번째이다.\n따라서 정답은 ①이다."
+    "solution": "대각선 위 $(t,t)$에서 $(t+1,t)$, $(t,t+1)$, $(t+1,t+1)$ 순서로 움직인다. 세 이동의 합은 $2+\\sqrt2$이다.\n이 구조를 네 번 반복하면 $8+4\\sqrt2$가 된다. 이동거리는 매번 양수이므로 처음 도달하는 때는 $3\\times4=12$번째이다.\n따라서 정답은 ①이다.",
+    "sourceOrdinal": 18,
+    "questionUid": "qid_v1_1bfdebac48519b2bed5737ddea99d137a1a4e3057ce5f90760ac0bc6bb698c71",
+    "rpmPrimaryRecordId": "H1-RPM-229",
+    "standardUnitOrder": 4,
+    "solutionImage": "assets/images/26_복성고_2학기_중간_고1_유사3/q18-solution.svg",
+    "solutionImageAlt": "세 이동을 순서대로 잇고 대각선에 대한 대칭이동과 가로 이동이 다시 같은 구조로 이어지는 것을 나타냈다.",
+    "solutionImageCaption": "세 이동을 순서대로 잇고 대각선에 대한 대칭이동과 가로 이동이 다시 같은 구조로 이어지는 것을 나타냈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -647,7 +754,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 19,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "choices": [
       "$12$",
@@ -657,7 +764,15 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "①",
-    "solution": "원점에서 출발한 수직선은 원과 만나지 않는다. 접선을 $y=tx$라 두면 $(3t-2)^2=4(t^2+1)$이다.\n정리하면 $5t^2-12t=0$이므로 $t=0,12/5$이다. 큰 값은 $12/5$이므로 $5M=12$이다.\n따라서 정답은 ①이다."
+    "solution": "원점에서 출발한 수직선은 원과 만나지 않는다. 접선을 $y=tx$라 두면 $(3t-2)^2=4(t^2+1)$이다.\n정리하면 $5t^2-12t=0$이므로 $t=0,12/5$이다. 큰 값은 $12/5$이므로 $5M=12$이다.\n따라서 정답은 ①이다.",
+    "sourceOrdinal": 19,
+    "questionUid": "qid_v1_bdd7aebe9984aee760a43ea0b7f99ecd2cac5bbc03b2c3363f95e3882dcacc9b",
+    "rpmPrimaryRecordId": "H1-RPM-222",
+    "standardUnitOrder": 3,
+    "solutionImage": "assets/images/26_복성고_2학기_중간_고1_유사3/q19-solution.svg",
+    "solutionImageAlt": "원점에서 원에 그은 두 접선이 원 위의 점을 잇는 직선 기울기의 양 끝을 결정한다.",
+    "solutionImageCaption": "원점에서 원에 그은 두 접선이 원 위의 점을 잇는 직선 기울기의 양 끝을 결정한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -682,15 +797,23 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "difficultyBucket": 3,
     "content": "점 $P(1,7)$을 직선 $x+2y=5$에 대하여 대칭이동한 점을 $Q$라 한다. ⑴ $P$에서 직선에 내린 수선의 발 $H$ ⑵ 점 $Q$의 좌표를 구하고 풀이를 쓰시오. (각 2점) [4점]",
-    "points": 4.0,
+    "points": 4,
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 20,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "answer": "⑴ $H=(-1,3)$, ⑵ $Q=(-3,-1)$",
     "choices": [],
-    "solution": "⑴ 원래 직선의 기울기가 $-1/2$이므로 $PH$의 기울기는 $2$이다. $y-7=2(x-1)$을 $x+2y=5$와 연립하면 $H=(-1,3)$이다.\n⑵ 대칭축은 $PQ$의 수직이등분선이므로 $H$가 $PQ$의 중점이다. 따라서 $Q=(2\\cdot(-1)-1,2\\cdot3-7)=(-3,-1)$이다."
+    "solution": "⑴ 원래 직선의 기울기가 $-1/2$이므로 $PH$의 기울기는 $2$이다. $y-7=2(x-1)$을 $x+2y=5$와 연립하면 $H=(-1,3)$이다.\n⑵ 대칭축은 $PQ$의 수직이등분선이므로 $H$가 $PQ$의 중점이다. 따라서 $Q=(2\\cdot(-1)-1,2\\cdot3-7)=(-3,-1)$이다.",
+    "sourceOrdinal": 20,
+    "questionUid": "qid_v1_d5719f89665bbc71b8e8257b1882aa488012ac493bd8679a4daba836600aa581",
+    "rpmPrimaryRecordId": "H1-RPM-213",
+    "standardUnitOrder": 2,
+    "solutionImage": "assets/images/26_복성고_2학기_중간_고1_유사3/q20-solution.svg",
+    "solutionImageAlt": "점 P에서 직선에 내린 수선이 H에서 직선과 직각으로 만난다.",
+    "solutionImageCaption": "점 P에서 직선에 내린 수선이 H에서 직선과 직각으로 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -714,15 +837,19 @@ window.questionBank = [
     "integrationPattern": "INTERDEPENDENT",
     "difficultyBucket": 4,
     "content": "$U=\\{1,2,3,4,5,6,7,8,9\\}$의 부분집합 $X$는 소수 하나와 소수가 아닌 수 두 개로 이루어진다. 모든 원소의 곱에서 서로 다른 소인수가 $2$와 $3$뿐이고 둘 다 실제로 나타나는 $X$의 개수를 구하시오. [8점]",
-    "points": 8.0,
+    "points": 8,
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 21,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "answer": "$16$개",
     "choices": [],
-    "solution": "소수 원소는 $2$나 $3$이어야 한다. 비소수 후보 $1,4,6,8,9$ 중 두 개를 택하는 방법은 $10$가지이다.\n소수 $2$를 넣는 경우 곱에 $3$이 없으면 안 된다. $3$의 인수가 없는 후보 $1,4,8$에서 두 개를 고르는 $3$가지를 빼면 $7$가지이다.\n소수 $3$을 넣는 경우 $2$의 인수가 없는 후보 $1,9$를 함께 고르는 한 가지를 빼서 $9$가지이다. 따라서 $7+9=16$개이다."
+    "solution": "소수 원소는 $2$나 $3$이어야 한다. 비소수 후보 $1,4,6,8,9$ 중 두 개를 택하는 방법은 $10$가지이다.\n소수 $2$를 넣는 경우 곱에 $3$이 없으면 안 된다. $3$의 인수가 없는 후보 $1,4,8$에서 두 개를 고르는 $3$가지를 빼면 $7$가지이다.\n소수 $3$을 넣는 경우 $2$의 인수가 없는 후보 $1,9$를 함께 고르는 한 가지를 빼서 $9$가지이다. 따라서 $7+9=16$개이다.",
+    "sourceOrdinal": 21,
+    "questionUid": "qid_v1_9eba96f5eb26b7266b7a6bb18507d1cb10388fd3055d8ad428b6492436a5f47f",
+    "rpmPrimaryRecordId": "H1-RPM-234",
+    "standardUnitOrder": 5
   },
   {
     "id": 22,
@@ -741,14 +868,22 @@ window.questionBank = [
     "integrationPattern": "REINTERPRETATION",
     "difficultyBucket": 4,
     "content": "$A$는 원 $(x-1)^2+y^2=9$ 위의 점들의 집합, $B$는 직선 $y=k$ 위의 점들의 집합, $C$는 반평면 $x\\ge0$에 속하는 점들의 집합이다. $(A\\cup C)\\cap(B\\cup C)=C$를 만족하는 실수 $k$의 범위를 구하고 경계가 포함되는지 설명하시오. [8점]",
-    "points": 8.0,
+    "points": 8,
     "layoutTag": "grid",
     "wide": false,
     "sourceQid": 22,
-    "variationType": "EXAM_FOLLOWUP",
+    "variationType": "CONFIRMATION",
     "tags": [],
     "answer": "$k\\le-2\\sqrt2$ 또는 $k\\ge2\\sqrt2$",
     "choices": [],
-    "solution": "조건은 분배법칙에 의해 $A\\cap B\\subseteq C$이다. $|k|>3$인 경우에는 교점이 없어 성립한다.\n$|k|\\le3$이면 두 교점 중 작은 $x$좌표는 $1-\\sqrt{9-k^2}$이다. 모두 $x\\ge0$에 있으려면 $\\sqrt{9-k^2}\\le1$, 즉 $k^2\\ge8$이어야 한다.\n$|k|=2\\sqrt2$에서는 작은 $x$좌표가 $0$이므로 경계를 포함한다. 두 경우를 합하면 $|k|\\ge2\\sqrt2$이다."
+    "solution": "조건은 분배법칙에 의해 $A\\cap B\\subseteq C$이다. $|k|>3$인 경우에는 교점이 없어 성립한다.\n$|k|\\le3$이면 두 교점 중 작은 $x$좌표는 $1-\\sqrt{9-k^2}$이다. 모두 $x\\ge0$에 있으려면 $\\sqrt{9-k^2}\\le1$, 즉 $k^2\\ge8$이어야 한다.\n$|k|=2\\sqrt2$에서는 작은 $x$좌표가 $0$이므로 경계를 포함한다. 두 경우를 합하면 $|k|\\ge2\\sqrt2$이다.",
+    "sourceOrdinal": 22,
+    "questionUid": "qid_v1_e7c0ca785cab7693fc418a81555bb6e0701b570e4c6f757036818e98c8da29fe",
+    "rpmPrimaryRecordId": "H1-RPM-219",
+    "standardUnitOrder": 3,
+    "solutionImage": "assets/images/26_복성고_2학기_중간_고1_유사3/q22-solution.svg",
+    "solutionImageAlt": "경계 높이에서 원과 수평선이 만나는 두 점 가운데 왼쪽 점이 y축 위에 놓인다.",
+    "solutionImageCaption": "경계 높이에서 원과 수평선이 만나는 두 점 가운데 왼쪽 점이 y축 위에 놓인다.",
+    "solutionImageSize": "full"
   }
 ];

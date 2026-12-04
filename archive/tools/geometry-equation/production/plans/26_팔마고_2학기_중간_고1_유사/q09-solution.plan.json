@@ -1,0 +1,109 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "G",
+    "M"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "G",
+        "M"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "figureRole": "solution",
+  "sourceQuote": "삼각형 $ABC$에서 변 $BC$의 중점은 $(4,-1)$, 무게중심은 $(3,1)$이다. 꼭짓점 $A$의 두 좌표의 합은?",
+  "caption": "중선 위의 무게중심 G가 꼭짓점 A와 변의 중점 M 사이에서 AG:GM=2:1로 선분을 나눈다.",
+  "accessibilityDescription": "중선 위의 무게중심 G가 꼭짓점 A와 변의 중점 M 사이에서 AG:GM=2:1로 선분을 나눈다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "삼각형 $ABC$에서 변 $BC$의 중점은 $(4,-1)$, 무게중심은 $(3,1)$이다. 꼭짓점 $A$의 두 좌표의 합은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "중선 위의 무게중심 G가 꼭짓점 A와 변의 중점 M 사이에서 AG:GM=2:1로 선분을 나눈다."
+  ]
+}
