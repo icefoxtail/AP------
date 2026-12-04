@@ -289,7 +289,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "2를 포함하는 왼쪽 해집합 x≤2.",
+    "solutionImageCaption": "2를 포함하는 왼쪽 해집합 x≤2.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -336,7 +340,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "4/3을 포함하는 오른쪽 해집합.",
+    "solutionImageCaption": "4/3을 포함하는 오른쪽 해집합.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -383,7 +391,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "a=4에서 두 해집합의 경계 −2와 방향이 일치한다.",
+    "solutionImageCaption": "a=4에서 두 해집합의 경계 −2와 방향이 일치한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -433,7 +445,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "a는 7을 포함하고 15/2는 포함하지 않는다.",
+    "solutionImageCaption": "a는 7을 포함하고 15/2는 포함하지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -531,7 +547,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "거리 x는 0 이상 4km 이하이다.",
+    "solutionImageCaption": "거리 x는 0 이상 4km 이하이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -1102,7 +1122,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "7/2를 제외한 왼쪽 해집합.",
+    "solutionImageCaption": "7/2를 제외한 왼쪽 해집합.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1145,7 +1169,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "음수로 나누면 1을 포함하는 왼쪽 범위가 된다.",
+    "solutionImageCaption": "음수로 나누면 1을 포함하는 왼쪽 범위가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 25,

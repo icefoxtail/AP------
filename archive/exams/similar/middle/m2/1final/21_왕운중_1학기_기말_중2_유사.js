@@ -49,7 +49,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "부등식의 해와 최소 자연수",
+    "solutionImageCaption": "부등식의 해와 최소 자연수",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -1133,7 +1137,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "삼각형이 생기지 않는 세 경우",
+    "solutionImageCaption": "삼각형이 생기지 않는 세 경우",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 24,
@@ -1175,6 +1184,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "엄격한 부등식의 해",
+    "solutionImageCaption": "엄격한 부등식의 해",
+    "solutionImageSize": "full"
   }
 ];

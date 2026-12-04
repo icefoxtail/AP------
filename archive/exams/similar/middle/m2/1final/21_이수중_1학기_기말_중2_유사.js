@@ -237,7 +237,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_1학기_기말_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "해는 x≤−7이다. −7을 포함하고 왼쪽으로 뻗는다.",
+    "solutionImageCaption": "해는 x≤−7이다. −7을 포함하고 왼쪽으로 뻗는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -286,7 +290,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_1학기_기말_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "해는 x>2이므로 2를 포함하지 않고 오른쪽으로 뻗는다.",
+    "solutionImageCaption": "해는 x>2이므로 2를 포함하지 않고 오른쪽으로 뻗는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -334,7 +342,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "a=0이면 두 부등식의 해가 모두 x≤−2로 일치한다.",
+    "solutionImageCaption": "a=0이면 두 부등식의 해가 모두 x≤−2로 일치한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -1008,7 +1020,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_1학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "x≤3이므로 경계 3에 채운 원을 놓고 왼쪽으로 뻗는다.",
+    "solutionImageCaption": "x≤3이므로 경계 3에 채운 원을 놓고 왼쪽으로 뻗는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

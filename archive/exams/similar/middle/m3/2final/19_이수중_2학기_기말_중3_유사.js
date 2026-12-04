@@ -690,7 +690,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "19_이수중_2학기_기말_중3_유사 14번 풀이 관계의 원과 선분 도식",
+    "solutionImageCaption": "19_이수중_2학기_기말_중3_유사 14번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

@@ -544,7 +544,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "직각삼각형을 y축으로 회전하면 반지름 2, 높이 6인 원뿔이 된다. 부피는 8π이다.",
+    "solutionImageCaption": "직각삼각형을 y축으로 회전하면 반지름 2, 높이 6인 원뿔이 된다. 부피는 8π이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -996,7 +1000,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "m=−3은 평행하여 교점이 없고 m=−1은 교점이 x축 위에 있다. 제2사분면 조건은 −3<m<−1이다.",
+    "solutionImageCaption": "m=−3은 평행하여 교점이 없고 m=−1은 교점이 x축 위에 있다. 제2사분면 조건은 −3<m<−1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

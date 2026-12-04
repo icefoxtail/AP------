@@ -353,7 +353,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "밑면 넓이 12a²b²에 높이 6b를 곱하면 주어진 부피 72a²b³이다. 문자 길이의 개념도이며 높이 비율은 고정하지 않는다.",
+    "solutionImageCaption": "밑면 넓이 12a²b²에 높이 6b를 곱하면 주어진 부피 72a²b³이다. 문자 길이의 개념도이며 높이 비율은 고정하지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -485,7 +489,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "5는 열린 끝점이므로 포함되지 않고 1부터 4는 포함된다.",
+    "solutionImageCaption": "5는 열린 끝점이므로 포함되지 않고 1부터 4는 포함된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -573,7 +581,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "6≤a−3<7에서 9≤a<10이다. 9는 허용되지만 10에서는 자연수 해가 7개가 된다.",
+    "solutionImageCaption": "6≤a−3<7에서 9≤a<10이다. 9는 허용되지만 10에서는 자연수 해가 7개가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -617,7 +629,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "거리 x는 음이 아니고 최대 9/4 km이다. 왕복 이동시간과 체류시간의 합이 1시간을 넘지 않는 경계다.",
+    "solutionImageCaption": "거리 x는 음이 아니고 최대 9/4 km이다. 왕복 이동시간과 체류시간의 합이 1시간을 넘지 않는 경계다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -1011,7 +1027,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "−2에 닫힌 점을 찍고 왼쪽으로 뻗는다. −2 자체도 해에 포함된다.",
+    "solutionImageCaption": "−2에 닫힌 점을 찍고 왼쪽으로 뻗는다. −2 자체도 해에 포함된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

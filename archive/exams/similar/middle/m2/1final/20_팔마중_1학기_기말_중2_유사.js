@@ -661,7 +661,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_팔마중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "40개월에는 구입과 대여 비용이 같고, 41개월부터 구입이 더 저렴하다. 열린 경계 40과 최초의 정수 41을 구별한다.",
+    "solutionImageCaption": "40개월에는 구입과 대여 비용이 같고, 41개월부터 구입이 더 저렴하다. 열린 경계 40과 최초의 정수 41을 구별한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -705,7 +709,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_팔마중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "t=(a−5)/2라 두면 네 번째 기약분수 7/2는 포함하고 다섯 번째 9/2는 제외해야 한다. 따라서 7/2≤t<9/2, 즉 12≤a<14이다.",
+    "solutionImageCaption": "t=(a−5)/2라 두면 네 번째 기약분수 7/2는 포함하고 다섯 번째 9/2는 제외해야 한다. 따라서 7/2≤t<9/2, 즉 12≤a<14이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -1013,7 +1021,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_팔마중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "세 줄은 서로 독립인 부등식이다. 첫째는 최대 정수 4, 둘째는 최소 자연수 4, 셋째는 최소 자연수 2를 읽는다. 넷째 자리는 연립식에서 따로 계산한 4이다.",
+    "solutionImageCaption": "세 줄은 서로 독립인 부등식이다. 첫째는 최대 정수 4, 둘째는 최소 자연수 4, 셋째는 최소 자연수 2를 읽는다. 넷째 자리는 연립식에서 따로 계산한 4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

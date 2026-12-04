@@ -622,7 +622,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_신흥중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "3을 포함하고 오른쪽으로 뻗는 해집합이다.",
+    "solutionImageCaption": "3을 포함하고 오른쪽으로 뻗는 해집합이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -666,7 +670,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_신흥중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "−7은 제외하며 가장 작은 정수 해는 −6이다.",
+    "solutionImageCaption": "−7은 제외하며 가장 작은 정수 해는 −6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -710,7 +718,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_신흥중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "a=5일 때 2a−3=7이고 두 열린 경계가 일치한다.",
+    "solutionImageCaption": "a=5일 때 2a−3=7이고 두 열린 경계가 일치한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,

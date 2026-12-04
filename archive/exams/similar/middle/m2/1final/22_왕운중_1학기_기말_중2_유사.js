@@ -337,7 +337,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "음수로 나눈 뒤의 해집합",
+    "solutionImageCaption": "음수로 나눈 뒤의 해집합",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -932,7 +936,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "이동 가능한 거리의 상한",
+    "solutionImageCaption": "이동 가능한 거리의 상한",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

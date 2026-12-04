@@ -486,7 +486,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_순천고_1학기_기말_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "최댓값 성립 조건 AB=AC: A가 현 BC의 긴 호 중점에 있을 때 두 변이 같다.",
+    "solutionImageCaption": "최댓값 성립 조건 AB=AC: A가 현 BC의 긴 호 중점에 있을 때 두 변이 같다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,

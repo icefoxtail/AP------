@@ -96,7 +96,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "4보다 작은 자연수",
+    "solutionImageCaption": "4보다 작은 자연수",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -145,7 +149,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 3,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q3-solution.svg",
+    "solutionImageAlt": "4를 포함하는 오른쪽 반직선",
+    "solutionImageCaption": "4를 포함하는 오른쪽 반직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -192,7 +200,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "두 해집합의 열린 경계가 일치",
+    "solutionImageCaption": "두 해집합의 열린 경계가 일치",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,

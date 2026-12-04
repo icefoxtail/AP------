@@ -1169,6 +1169,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "출발 2초 후 사다리꼴 ABCP",
+    "solutionImageCaption": "출발 2초 후 사다리꼴 ABCP",
+    "solutionImageSize": "full"
   }
 ];

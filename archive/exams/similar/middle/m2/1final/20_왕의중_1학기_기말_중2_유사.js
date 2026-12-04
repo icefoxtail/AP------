@@ -484,7 +484,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "실수 해 x≤4 중 자연수는 1,2,3,4이다.",
+    "solutionImageCaption": "실수 해 x≤4 중 자연수는 1,2,3,4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -973,7 +977,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "a=5이면 x<1이므로 가장 작은 자연수 1도 해가 아니며 a가 더 크면 해 범위는 더 줄어든다.",
+    "solutionImageCaption": "a=5이면 x<1이므로 가장 작은 자연수 1도 해가 아니며 a가 더 크면 해 범위는 더 줄어든다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
