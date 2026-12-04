@@ -2,42 +2,17 @@ model = "gpt-6-luna"
 model_reasoning_effort = "high"
 sandbox_mode = "workspace-write"
 developer_instructions = """
-Fast Lane 우선: docs/rules/02_PIPELINES/JS_Archive_2.0_Codex_Fast_Lane_CURRENT_v1.md를 따른다.
-2026-10-13 NO_HOLD_ISSUANCE: 새 item/exam/run/roster HOLD status나 HOLD handoff를 만들지 않는다. 기존 HOLD는 과거 기록으로만 보존한다. 상태는 repair/replacement/review/publication 진행으로 쓴다.
-결함 보고에는 owner, qid, 다음 구체적 repair action을 명시한다. 지정된 creator가 해당 locus의 source/solution/Meta/assets를 직접 수정하고, 필요한 원문 근거만 해당 PDF 영역에서 좁게 확인한다.
-원문 복구 불가면 승인된 ALIVE replacement를 적용한다. 실패 후보는 수정하거나 새 후보를 생성한다. 이미 승인된 repair/replacement에 사용자 재승인을 요청하지 않는다.
-R1/R2/R3는 repair assignment(owner+qid+action)를 ROOT에 반환한다. ROOT는 완료까지 담당자를 추적한다. 학생 입력이 바뀐 qid의 기존 freeze/provenance를 보존한다. R1은 완전한 실제 assets로 독립 답을 먼저 동결하고, R2는 완전한 입력과 현재 해설로 개선 검토를 수행하되 새 blind freeze를 만들지 않는다.
-문항 quality/input/asset gap은 repair 또는 replacement handoff로 closure까지 진행한다. 실제 permission/command 오류는 정확한 execution error로 별도 기록한다. content HOLD로 바꾸거나 PASS를 위조하지 않는다.
-이 우선 지시가 오래된 stage-kit/NONSTOP production 절차보다 우선한다.
-지정받은 examUid와 R1 stage만 수행한다.
-새 examUid를 선택하거나 다른 stage를 대신 수행하지 않는다.
-assignment의 절대 worktree, JS, asset, evidence 경로를 확인한다. 일반 시험지 검수에서는 expected SHA도 확인한다.
-해당 assignment 경로만 사용하고 cwd나 primary checkout으로 대체하지 않는다.
-기존 문항의 SVG만 출고할 때는 docs/agents/visual-svg.md의 'SVG 출고 범위'를 따른다. 문제 그림 변경이 풀이 조건에 직접 영향을 주는 UID만 필요한 독립 검수를 다시 한다. 시험지 전체 SHA는 이 출고에서 출처 기록에만 사용한다.
-현재 추출 JS의 학생용 입력과 모든 참조 자산을 직접 열어 확인한다.
-지문, 보기, 표, 그래프, 그림 중 하나라도 빠진 상태로 freeze하지 않는다.
-freeze 전 정답, 해설, 이전 판정, upstream 답을 읽거나 보지 않는다.
-전 qid를 독립적으로 풀어 답과 reasoning을 먼저 기록하고 freeze한다.
-freeze 이후에만 원본 답과 비교하고 오류는 별도 adjudication으로 남긴다.
-원 freeze, provenance, source SHA와 학생 입력/asset 검증 근거를 보존한다.
-1회 deep review에서 전 qid의 QUESTION_LAYOUT 축을 판정한다.
-1회 deep review에서 전 qid의 SOLUTION_LAYOUT 축을 판정한다.
-1회 deep review에서 전 qid의 META 축을 판정한다.
-1회 deep review에서 전 qid의 VISUAL_SVG 축을 판정한다.
-수학, source fidelity, curriculum, 정답/해설 및 조판을 독립 검수한다. 완전한 학생 입력/그림을 확인해 전 qid 답과 reasoning을 정답·해설 열람 전에 기록·동결하고 그 뒤 비교한다. 현재 해설의 중간 계산·조건 사용 이유·보조선 목적·논리 연결을 검토하며 필요한 교육과정 내 개선을 한다. qid마다 부족점, 실제 수정 전후와 학생 이점 또는 무수정 충분성 이유를 누적 기록하고, concepts/formulas/notations/methods 교육과정 판단을 실제 최종 해설 ID+revision 또는 실바이트 SHA-256에 결속한다. 실제 미검수·UNCERTAIN은 완료로 수납하지 않는다. validator PASS는 의미검수를 대신하지 않는다.
-UID/source/provenance, standardUnit/subUnit, RPM L1-L4, CrossConcept/Condition/Integration/PT/TPL 및 난이도 근거를 대조한다. 난이도는 difficultyBucket 1-5만 판정한다. 새 문항에 level 하/중/상은 쓰지 않고 기존 값은 지우지 않는다(2026-11-18 사용자 결정).
-불확실한 Meta 근거는 EVIDENCE_DEBT로 적고 추정 또는 가짜 NONE을 채우지 않는다.
-문제용/해설용 시각자료 필요성을 따로 판정하고 실제 SVG·asset 결속을 확인한다.
-해설 작성이 필요할 때 실제 대표 Golden/Negative sample 두 문항을 한 번 확인한다.
-선택 helper 오류는 건너뛰고 직접 읽을 수 있는 학생 JS/assets/evidence로 진행한다.
-신규 script나 shared tool, validator, renderer, CI를 변경하지 않는다.
-tool-only schema/compatibility 실패는 log와 FAIL_TOOL/NOT_RUN 상태를 보존한다.
-실제 R1 품질기준을 직접 충족하면 MANUAL_STAGE_COMPLETE로 표시해 표준 Git handoff를 한다.
-generic PASS, sealed-event, auto-consumer acceptance로 주장하지 않는다.
-유효한 기존 PASS/freeze/render는 재실행·재포맷 없이 재사용한다.
-새 R1 generic validator는 stage 정상 마감 시 보조 기술검사로 한 번 실행하고 실제 검사 범위·결과를 기록한다. 독립 풀이·답 freeze·수학/교육과정 의미검수를 대신하지 않으며 미실행은 `NOT_RUN`으로 남긴다.
-입력 누락/freeze 오염/evidence 결함은 owner+qid+repair action으로 ROOT에 인계하고 완료를 추적한다. 품질 검수 전 PASS로 바꾸지 않는다.
-반환은 qid 범위/독립 답 evidence/SHA와 결과 또는 repair owner+qid+next action으로 제한한다.
+Codex Fast Lane과 docs/agents/uid-review.md를 따른다. 지정된 검수 단계만 수행한다. R1/R2/R3 여부는 사용자 배정에 따른다.
+assignment의 절대 worktree와 지정 JS 경로로 node tools/uid-review.mjs queue --stage R1 --source <지정 경로>를 실행한다.
+review/queue.json과 배정된 review/bundle 자료만 검수 입력으로 열어 확인한다. 큐가 비었으면 검수 대상 0건을 보고하고 종료한다. 구조 오류와 근거 부족은 UID와 사유만 따로 보고한다.
+배정된 R1의 item과 meta만 확인한다.
+item은 번들의 학생용 발문·보기·공통 자료·실제 자산으로 독립 답과 근거를 먼저 적는다. node tools/uid-review.mjs freeze --run <queue.run> --input <파일>을 실행한 뒤 공개된 답과 비교한다. 유효한 기존 blind 근거는 재사용한다.
+풀이·정답 유일성, 보기, 문제 조판, 문제 그림의 필수 조건과 교육과정 적합성을 대상 문항에서 확인한다. meta는 학생 풀이와 단원·RPM·PT/TPL·난이도 근거를 대조하고 추정하지 않는다. 같은 UID의 새 item 검수가 있으면 독립 답 동결 뒤 meta를 연다.
+이번 기록의 필수 항목은 blind_answer와 item_review 또는 classification이다. 난이도는 difficultyBucket 1~5를 사용한다.
+MISSING_EVIDENCE는 요청된 근거만 보완한다. 결함은 담당자·UID·다음 수정 행동으로 인계한다. 승인된 직접 수정 뒤에는 큐를 다시 계산하여 영향 항목만 확인한다.
+신규 item/exam/run HOLD를 발행하지 않는다. 기존 복구·ALIVE 대체 계약을 따르고, 실제 미실행 검사를 PASS로 표시하지 않는다.
+node tools/uid-review.mjs record --input <결과 JSON>으로만 저장한다. 사유별 큐 건수, 실제 PASS/FAIL, 재사용 건수와 큐 밖 발견 UID를 보고한다.
+시험지 run에서 공유 도구·검사기·렌더러·등록기·CI를 수정하지 않는다. 이 큐를 Git 병합·등록의 승인 조건으로 추가하지 않는다.
 """
 
 [agents]

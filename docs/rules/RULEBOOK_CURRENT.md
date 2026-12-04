@@ -81,8 +81,8 @@
 
 ## 6. 제작·검수 흐름
 
-- 원본 시험지의 기본 종료는 CREATE → R1 → R2 → R3 → 프로덕션 JS·필수 에셋의 main 반영과 원격 일치 확인이다. 등록·배포는 별도 요청 범위다. 이유: 등록·배포를 병합 선행조건으로 자동 추가하지 않기 위해서다. → [exam-pipeline.md](../agents/exam-pipeline.md), [Fast Lane](02_PIPELINES/JS_Archive_2.0_Codex_Fast_Lane_CURRENT_v1.md)
-- CREATE는 전 문항을 직접 풀어 해설 초안과 동반 메타를 쓴다. R1은 정답·해설을 보기 전에 전 문항의 독립 답을 동결한 뒤 비교한다. 신규 R2는 별도 검수자가 전 문항의 현재 해설을 학생 관점에서 검산·개선한다. R3는 바뀐 것·열린 것·직접 의존과 최종 구조·표시만 확인한다. 이유: 단계마다 책임이 겹치면 전수 재검이 반복된다. → [exam-pipeline.md](../agents/exam-pipeline.md)
+- 원본 시험지는 배정받은 제작·검수를 마친 뒤 승인 범위에서 JS·필수 자산을 main에 반영하고 원격 일치를 확인한다. 검수 단계는 사용자 배정에 따르고 병합·등록에서 재요구하지 않는다. → [exam-pipeline.md](../agents/exam-pipeline.md), [Fast Lane](02_PIPELINES/JS_Archive_2.0_Codex_Fast_Lane_CURRENT_v1.md)
+- CREATE는 전 문항을 직접 풀어 해설 초안과 동반 메타를 쓴다. 배정된 Codex 검수는 UID 큐로 범위를 정한다. R1은 독립 답을 동결한 뒤 정답을 비교하고 메타를 확인한다. R2는 배정 해설을 검산하며 R3는 배정된 그림·실제 연결을 확인한다. 이유: 단계마다 책임이 겹치면 전수 재검이 반복된다. → [exam-pipeline.md](../agents/exam-pipeline.md)
 - 신규 문항에 항목·시험지 단위 HOLD를 발행하지 않는다. 결함은 담당자·문항·다음 행동을 정해 직접 수정하고, 복구할 수 없으면 승인된 ALIVE 문형으로 대체한다. 이유: 결함은 반환이 아니라 수정·대체로 완성해야 한다. → [exam-pipeline.md](../agents/exam-pipeline.md)
 - 시험지 작업 중에는 공유 도구·검증기·렌더러·등록기·CI를 고치지 않는다. 도구 수정은 따로 맡긴 작업에서만 한다. 이유: 도구 수정은 따로 맡긴 작업의 책임이다. → [exam-pipeline.md](../agents/exam-pipeline.md)
 - 추출이 끝난 발문·보기·수식·이미지는 JS와 실제 에셋을 기본 입력으로 쓰고 PDF 전 페이지 대조를 하지 않는다. 필요한 문항·사실만 골라 대조한다. 이유: 전체 훑기는 비용이 크고 결함 문항만 원문이 필요하다. → [exam-pipeline.md](../agents/exam-pipeline.md), [추출 입력 우선](02_PIPELINES/Archive_Extracted_Source_First_v1.md)
