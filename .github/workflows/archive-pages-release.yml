@@ -127,7 +127,8 @@ jobs:
             if [[ -d archive/data/question-metadata/v1 ]]; then
               node archive/tools/meta-foundation/question-metadata-format.mjs assemble
             fi
-            node archive/tools/build-archive2-catalog.mjs --package-only
+            # Match the catalog heap budget used for registered source leaves.
+            node --max-old-space-size=6144 archive/tools/build-archive2-catalog.mjs --package-only
             printf 'root=%s\n' "$GITHUB_WORKSPACE" >> "$GITHUB_OUTPUT"
             exit 0
           fi
