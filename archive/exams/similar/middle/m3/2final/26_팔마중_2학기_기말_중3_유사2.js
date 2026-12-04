@@ -365,7 +365,7 @@ window.questionBank = [
     "conceptClusterKey": "STATISTICS_REPRESENTATIVE",
     "rpmPrimaryRecordId": "M3-RPM-081",
     "problemTypeKey": "PT_M3_STATISTICS_CONCEPTS_TRUE_FALSE",
-    "templateKey": "TPL_M3_STATISTICS_CONCEPTS_TRUE_FALSE_DEFINITION",
+    "templateKey": "TPL_M3_STATISTICS_CONCEPTS_TRUE_FALSE_CALCULATE",
     "difficultyBucket": 2,
     "category": "통계",
     "questionType": "객관식",
