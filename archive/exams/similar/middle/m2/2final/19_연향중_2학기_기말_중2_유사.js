@@ -935,7 +935,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "첫째 줄에서 A, G, D는 같은 직선 위에 있고 AG는 18센티미터, GD는 9센티미터이다. 둘째 줄에서 GD를 다시 나누어 G에서 G프라임까지 6센티미터, 거기서 D까지 3센티미터임을 표시했다. 두 줄에서 점 D의 위치는 같다.",
+    "solutionImageCaption": "첫 중선은 AG=18 cm, GD=9 cm로 나뉜다. 둘째 중선 GD는 다시 6 cm와 3 cm로 나뉘므로 AG′는 18+6=24 cm이다. 두 줄의 오른쪽 끝은 모두 D이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
