@@ -102,6 +102,17 @@
         },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -109,7 +120,8 @@
     "O",
     "A",
     "B",
-    "C"
+    "C",
+    "M"
   ],
   "displayLines": [],
   "displayCircles": [
@@ -158,12 +170,12 @@
   },
   "caption": "두 선분으로 얻은 각 AOB의 크기 66도를 표시한 풀이 그림",
   "accessibilityDescription": "두 선분으로 얻은 각 AOB의 크기 66도를 표시한 풀이 그림",
-  "sourceQuote": "원 O에서 반지름 OA와 현 BC가 평행하고 A, B, C가 이 순서로 같은 반원",
+  "sourceQuote": "중심에서 현의 중점 M에 이으면 OM은 BC에 수직이고",
   "sourceConditions": [
     {
       "id": "c1",
       "condition": "원 O에서 반지름 OA와 현 BC가 평행하고 A, B, C가 이 순서로 같은 반원 안에 놓인다. 현 BC의 중점이 M이며 ∠BOC=48°이다. ∠OAB의 크기는 몇 도인가? [4점]",
-      "sourceQuote": "원 O에서 반지름 OA와 현 BC가 평행하고 A, B, C가 이 순서로 같은 반원",
+      "sourceQuote": "원 O에서 반지름 OA와 현 BC가 평행하고 A, B,",
       "mappedTo": [
         "mathPlan.nodes"
       ]

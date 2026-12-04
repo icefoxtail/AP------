@@ -102,6 +102,17 @@
         },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -109,7 +120,8 @@
     "O",
     "A",
     "B",
-    "C"
+    "C",
+    "M"
   ],
   "displayLines": [],
   "displayCircles": [
@@ -158,12 +170,12 @@
   },
   "caption": "반지름 OA와 평행한 현 BC 및 두 반지름",
   "accessibilityDescription": "반지름 OA와 평행한 현 BC 및 두 반지름",
-  "sourceQuote": "원 O에서 반지름 OA와 현 BC가 평행하고 A, B, C가 이 순서로 같은 반원",
+  "sourceQuote": "원 O에서 반지름 OA와 현 BC가 평행하고 A, B,",
   "sourceConditions": [
     {
       "id": "c1",
       "condition": "원 O에서 반지름 OA와 현 BC가 평행하고 A, B, C가 이 순서로 같은 반원 안에 놓인다. 현 BC의 중점이 M이며 ∠BOC=48°이다. ∠OAB의 크기는 몇 도인가? [4점]",
-      "sourceQuote": "원 O에서 반지름 OA와 현 BC가 평행하고 A, B, C가 이 순서로 같은 반원",
+      "sourceQuote": "원 O에서 반지름 OA와 현 BC가 평행하고 A, B,",
       "mappedTo": [
         "mathPlan.nodes"
       ]

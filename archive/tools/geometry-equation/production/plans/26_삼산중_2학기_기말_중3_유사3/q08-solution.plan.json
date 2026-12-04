@@ -102,6 +102,17 @@
         },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -109,7 +120,8 @@
     "O",
     "A",
     "B",
-    "C"
+    "C",
+    "M"
   ],
   "displayLines": [],
   "displayCircles": [
@@ -158,12 +170,12 @@
   },
   "caption": "두 선분으로 얻은 각 AOB의 크기 56도를 표시한 풀이 그림",
   "accessibilityDescription": "두 선분으로 얻은 각 AOB의 크기 56도를 표시한 풀이 그림",
-  "sourceQuote": "반지름 OA와 현 BC가 평행하고 A, B, C는 같은 반원 위에 이 순서로 놓인",
+  "sourceQuote": "OA=OB이므로 ∠AOB=180°−2×62°=56°입니",
   "sourceConditions": [
     {
       "id": "c1",
       "condition": "반지름 OA와 현 BC가 평행하고 A, B, C는 같은 반원 위에 이 순서로 놓인다. ∠OAB=62°일 때 호 BC에 대한 작은 중심각은 몇 도인가? [4점]",
-      "sourceQuote": "반지름 OA와 현 BC가 평행하고 A, B, C는 같은 반원 위에 이 순서로 놓인",
+      "sourceQuote": "반지름 OA와 현 BC가 평행하고 A, B, C는 같은",
       "mappedTo": [
         "mathPlan.nodes"
       ]

@@ -102,6 +102,17 @@
         },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -109,7 +120,8 @@
     "O",
     "A",
     "B",
-    "C"
+    "C",
+    "M"
   ],
   "displayLines": [],
   "displayCircles": [
@@ -158,12 +170,12 @@
   },
   "caption": "반지름 OA에 평행한 현을 따라 이루어진 원주 위의 점",
   "accessibilityDescription": "반지름 OA에 평행한 현을 따라 이루어진 원주 위의 점",
-  "sourceQuote": "반지름 OA와 현 BC가 평행하고 A, B, C는 같은 반원 위에 이 순서로 놓인",
+  "sourceQuote": "반지름 OA와 현 BC가 평행하고 A, B, C는 같은",
   "sourceConditions": [
     {
       "id": "c1",
       "condition": "반지름 OA와 현 BC가 평행하고 A, B, C는 같은 반원 위에 이 순서로 놓인다. ∠OAB=62°일 때 호 BC에 대한 작은 중심각은 몇 도인가? [4점]",
-      "sourceQuote": "반지름 OA와 현 BC가 평행하고 A, B, C는 같은 반원 위에 이 순서로 놓인",
+      "sourceQuote": "반지름 OA와 현 BC가 평행하고 A, B, C는 같은",
       "mappedTo": [
         "mathPlan.nodes"
       ]
