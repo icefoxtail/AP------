@@ -32,7 +32,11 @@ window.questionBank = [
       "$18$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 내분점의 좌표는 양 끝점의 좌표에 반대쪽 비를 곱하여 구한다.\n$AP:PB=3:1$이다.\n$P$의 $x$좌표는 $(-2+3\\times10)/4=7$이다.\n따라서 $7-(-2)=9$이다.\n따라서 정답은 ②이다."
+    "solution": "[키포인트] 내분점의 좌표는 양 끝점의 좌표에 반대쪽 비를 곱하여 구한다.\n$AP:PB=3:1$이다.\n$P$의 $x$좌표는 $(-2+3\\times10)/4=7$이다.\n따라서 $7-(-2)=9$이다.\n따라서 정답은 ②이다.",
+    "sourceOrdinal": 1,
+    "questionUid": "qid_v1_6b179ee93ce76f14c2967865546296ab2d4ec79a52f0a60481143e204c99f42a",
+    "rpmPrimaryRecordId": "H1-RPM-206",
+    "points": 3.8
   },
   {
     "category": "원의 방정식",
@@ -66,7 +70,11 @@ window.questionBank = [
       "$12$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 원의 방정식을 완전제곱식으로 바꾸면 중심과 반지름이 드러난다.\n정리하면 $(x+a)^2+(y-3)^2=a^2+8$이므로 중심은 $(-a,3)$이다.\n$-a+3=1$에서 $a=2$이다.\n반지름의 제곱은 $4+8=12$이다.\n따라서 정답은 ⑤이다."
+    "solution": "[키포인트] 원의 방정식을 완전제곱식으로 바꾸면 중심과 반지름이 드러난다.\n정리하면 $(x+a)^2+(y-3)^2=a^2+8$이므로 중심은 $(-a,3)$이다.\n$-a+3=1$에서 $a=2$이다.\n반지름의 제곱은 $4+8=12$이다.\n따라서 정답은 ⑤이다.",
+    "sourceOrdinal": 2,
+    "questionUid": "qid_v1_d44ae03e46b66d1b61492a2be2304f998cb0d70b24fb822466f4105d4e7f5ec8",
+    "rpmPrimaryRecordId": "H1-RPM-218",
+    "points": 3.8
   },
   {
     "category": "집합",
@@ -100,7 +108,11 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 공집합은 원소가 하나도 없는 집합이며 공집합 자체도 다른 집합의 원소가 될 수 있다.\n후보 중 양의 자연수의 제곱인 수는 $1,4$이다.\n이 두 경우에만 자연수 해가 있고 나머지 다섯 경우에는 해가 없다.\n따라서 정답은 ③이다."
+    "solution": "[키포인트] 공집합은 원소가 하나도 없는 집합이며 공집합 자체도 다른 집합의 원소가 될 수 있다.\n후보 중 양의 자연수의 제곱인 수는 $1,4$이다.\n이 두 경우에만 자연수 해가 있고 나머지 다섯 경우에는 해가 없다.\n따라서 정답은 ③이다.",
+    "sourceOrdinal": 3,
+    "questionUid": "qid_v1_d9555eb7d5117ae92be9062aa4b9321ec90a62c569421ac050e9783cc83312b9",
+    "rpmPrimaryRecordId": "H1-RPM-231",
+    "points": 3.8
   },
   {
     "category": "평면좌표",
@@ -134,7 +146,11 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 거리의 제곱을 비교하면 제곱근 없이 같은 거리 조건을 쓸 수 있다.\n$PA=3$이고 $PB=|b-3|$이다.\n$|b-3|=3$에서 $b=0,6$이므로 큰 값은 $6$이다.\n따라서 정답은 ⑤이다."
+    "solution": "[키포인트] 거리의 제곱을 비교하면 제곱근 없이 같은 거리 조건을 쓸 수 있다.\n$PA=3$이고 $PB=|b-3|$이다.\n$|b-3|=3$에서 $b=0,6$이므로 큰 값은 $6$이다.\n따라서 정답은 ⑤이다.",
+    "sourceOrdinal": 4,
+    "questionUid": "qid_v1_94e212a135b097ac513163886768c3908a9334884ea8dca44fe5eb2504a88613",
+    "rpmPrimaryRecordId": "H1-RPM-204",
+    "points": 3.8
   },
   {
     "category": "원의 방정식",
@@ -168,7 +184,11 @@ window.questionBank = [
       "$25$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 원의 중심에서 접선까지의 거리는 반지름과 같다.\n점과 직선 사이 거리로 $5|m|/\\sqrt{m^2+1}=3$이다.\n제곱하면 $25m^2=9m^2+9$이므로 $16m^2=9$이다.\n따라서 정답은 ③이다."
+    "solution": "[키포인트] 원의 중심에서 접선까지의 거리는 반지름과 같다.\n점과 직선 사이 거리로 $5|m|/\\sqrt{m^2+1}=3$이다.\n제곱하면 $25m^2=9m^2+9$이므로 $16m^2=9$이다.\n따라서 정답은 ③이다.",
+    "sourceOrdinal": 5,
+    "questionUid": "qid_v1_a3d2b04a11b77a47841baad40878c5297e8038536dc2efc39760df9e4f26f276",
+    "rpmPrimaryRecordId": "H1-RPM-222",
+    "points": 3.8
   },
   {
     "category": "도형의 이동",
@@ -202,7 +222,11 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 직선의 상은 원래 직선 위 점의 대칭점을 이용해 확인할 수 있다.\n$(3,-6)$의 원점 대칭점 $(-3,6)$은 원래 직선 위에 있다.\n따라서 $-3a+12=6$에서 $a=2$이다.\n따라서 정답은 ④이다."
+    "solution": "[키포인트] 직선의 상은 원래 직선 위 점의 대칭점을 이용해 확인할 수 있다.\n$(3,-6)$의 원점 대칭점 $(-3,6)$은 원래 직선 위에 있다.\n따라서 $-3a+12=6$에서 $a=2$이다.\n따라서 정답은 ④이다.",
+    "sourceOrdinal": 6,
+    "questionUid": "qid_v1_2434398f0efe30074b5dd719053023b65fba08535c30f1be54fc2d9a55993b1f",
+    "rpmPrimaryRecordId": "H1-RPM-227",
+    "points": 3.9
   },
   {
     "category": "도형의 이동",
@@ -236,7 +260,11 @@ window.questionBank = [
       "$-5$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 평행이동을 하면 원의 중심과 원 위의 점이 모두 같은 양만큼 이동한다.\n원래 원은 $(x-1)^2+(y+2)^2=9$이다.\n이동량이 $(4,-3)$이므로 중심 $(1,-2)$는 $(5,-5)$로 간다.\n새 중심의 $x$좌표는 $5$이다.\n따라서 정답은 ①이다."
+    "solution": "[키포인트] 평행이동을 하면 원의 중심과 원 위의 점이 모두 같은 양만큼 이동한다.\n원래 원은 $(x-1)^2+(y+2)^2=9$이다.\n이동량이 $(4,-3)$이므로 중심 $(1,-2)$는 $(5,-5)$로 간다.\n새 중심의 $x$좌표는 $5$이다.\n따라서 정답은 ①이다.",
+    "sourceOrdinal": 7,
+    "questionUid": "qid_v1_5e6974678414b79f654319f4082584a6823fdc680f1787aaaa105845cf4ef43f",
+    "rpmPrimaryRecordId": "H1-RPM-226",
+    "points": 4
   },
   {
     "category": "직선의 방정식",
@@ -270,7 +298,11 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 평행한 두 직선은 기울기가 같고 수직인 두 직선의 기울기의 곱은 -1이다.\n$x+3y=9$의 기울기는 $-1/3$이다.\n여기에 수직인 직선의 기울기 $b=3$이고 $a-1=3$이므로 $ab=12$이다.\n따라서 정답은 ④이다."
+    "solution": "[키포인트] 평행한 두 직선은 기울기가 같고 수직인 두 직선의 기울기의 곱은 -1이다.\n$x+3y=9$의 기울기는 $-1/3$이다.\n여기에 수직인 직선의 기울기 $b=3$이고 $a-1=3$이므로 $ab=12$이다.\n따라서 정답은 ④이다.",
+    "sourceOrdinal": 8,
+    "questionUid": "qid_v1_aa38a21f23e72a12099c415670f7cc7e272def40af1c7d8e9c546dd44a66b737",
+    "rpmPrimaryRecordId": "H1-RPM-213",
+    "points": 4
   },
   {
     "category": "직선의 방정식",
@@ -304,7 +336,11 @@ window.questionBank = [
       "$20$"
     ],
     "answer": "⑤",
-    "solution": "[키포인트] 평행선의 두 방정식에서 x와 y의 계수를 같게 맞추면 상수항의 차이로 거리를 구한다.\n거리 조건 $|c-1|/5=2$에서 $c=11,-9$이다.\n따라서 두 값의 차의 절댓값은 $20$이다.\n따라서 정답은 ⑤이다."
+    "solution": "[키포인트] 평행선의 두 방정식에서 x와 y의 계수를 같게 맞추면 상수항의 차이로 거리를 구한다.\n거리 조건 $|c-1|/5=2$에서 $c=11,-9$이다.\n따라서 두 값의 차의 절댓값은 $20$이다.\n따라서 정답은 ⑤이다.",
+    "sourceOrdinal": 9,
+    "questionUid": "qid_v1_82483aeb809bd1a1202c649d1b3397d4a4d164ee3aec17245f9c0b0e97688da1",
+    "rpmPrimaryRecordId": "H1-RPM-215",
+    "points": 4
   },
   {
     "category": "원의 방정식",
@@ -338,7 +374,11 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 접점에서 그은 반지름은 접선에 수직이므로 접선의 평행 관계는 반지름의 방향으로 판단한다.\n두 반지름도 서로 수직이다.\n$(1,3)$에 수직이면서 $x$좌표가 양수인 방향은 $(3,-1)$이다.\n반지름이 두 배이므로 $(a,b)=(6,-2)$이고 $a-b=8$이다.\n따라서 정답은 ②이다."
+    "solution": "[키포인트] 접점에서 그은 반지름은 접선에 수직이므로 접선의 평행 관계는 반지름의 방향으로 판단한다.\n두 반지름도 서로 수직이다.\n$(1,3)$에 수직이면서 $x$좌표가 양수인 방향은 $(3,-1)$이다.\n반지름이 두 배이므로 $(a,b)=(6,-2)$이고 $a-b=8$이다.\n따라서 정답은 ②이다.",
+    "sourceOrdinal": 10,
+    "questionUid": "qid_v1_aa8b6bb95a88e6deb15c7f44363d9c251276c47bb029adc0ded9c19ac59a9b56",
+    "rpmPrimaryRecordId": "H1-RPM-221",
+    "points": 4
   },
   {
     "category": "평면좌표",
@@ -372,7 +412,15 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 각의 이등분선은 맞은편 변을 두 이웃 변의 길이의 비로 나눈다.\n각의 이등분선 정리에 의해 $AD:DC=6:c$이다.\n내분점의 $x$좌표는 $6c/(6+c)=2$이므로 $6c=12+2c$에서 $c=3$이다.\n따라서 정답은 ④이다."
+    "solution": "[키포인트] 각의 이등분선은 맞은편 변을 두 이웃 변의 길이의 비로 나눈다.\n각의 이등분선 정리에 의해 $AD:DC=6:c$이다.\n내분점의 $x$좌표는 $6c/(6+c)=2$이므로 $6c=12+2c$에서 $c=3$이다.\n따라서 정답은 ④이다.",
+    "sourceOrdinal": 11,
+    "questionUid": "qid_v1_acf422d1dc7976f1efbda441334839669d12483dde11894d3bff6f04fbbfa3d0",
+    "rpmPrimaryRecordId": "H1-RPM-206",
+    "points": 4,
+    "solutionImage": "assets/images/26_강남여고_2학기_중간_고1_유사2/q11-solution.svg",
+    "solutionImageAlt": "이등분선 BD가 변 AC를 나눈 위치와 양쪽 변을 함께 본다.",
+    "solutionImageCaption": "이등분선 BD가 변 AC를 나눈 위치와 양쪽 변을 함께 본다.",
+    "solutionImageSize": "full"
   },
   {
     "category": "직선의 방정식",
@@ -406,7 +454,15 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 평행한 단면으로 잘라 얻은 닮은 삼각형의 넓이비는 닮음비의 제곱이다.\n점 $A$ 쪽의 삼각형은 전체와 닮았고 닮음비는 $t/6$이다.\n넓이비가 $1/2$이므로 $t^2/36=1/2$에서 $t^2=18$이다.\n따라서 정답은 ①이다."
+    "solution": "[키포인트] 평행한 단면으로 잘라 얻은 닮은 삼각형의 넓이비는 닮음비의 제곱이다.\n점 $A$ 쪽의 삼각형은 전체와 닮았고 닮음비는 $t/6$이다.\n넓이비가 $1/2$이므로 $t^2/36=1/2$에서 $t^2=18$이다.\n따라서 정답은 ①이다.",
+    "sourceOrdinal": 12,
+    "questionUid": "qid_v1_78466274a01faad5068a513f4a2cbffb1f102ead844cda3379b6147fb04f3c24",
+    "rpmPrimaryRecordId": "H1-RPM-216",
+    "points": 4,
+    "solutionImage": "assets/images/26_강남여고_2학기_중간_고1_유사2/q12-solution.svg",
+    "solutionImageAlt": "평행한 단면으로 나눈 작은 삼각형과 전체 삼각형의 대응하는 두 변을 비교한다.",
+    "solutionImageCaption": "평행한 단면으로 나눈 작은 삼각형과 전체 삼각형의 대응하는 두 변을 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "category": "도형의 이동",
@@ -440,7 +496,11 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "②",
-    "solution": "[키포인트] 좌표를 차례로 기록해 처음으로 같은 점이 나타나는 위치와 주기를 찾는다.\n$(0,2)\\to(1,1)\\to(2,0)\\to(0,2)$로 세 번마다\n출발점으로 돌아온다.\n$15$는 $3$의 배수이므로 마지막 $x$좌표는 $0$이다.\n따라서 정답은 ②이다."
+    "solution": "[키포인트] 좌표를 차례로 기록해 처음으로 같은 점이 나타나는 위치와 주기를 찾는다.\n$(0,2)\\to(1,1)\\to(2,0)\\to(0,2)$로 세 번마다\n출발점으로 돌아온다.\n$15$는 $3$의 배수이므로 마지막 $x$좌표는 $0$이다.\n따라서 정답은 ②이다.",
+    "sourceOrdinal": 13,
+    "questionUid": "qid_v1_e17ea907f1aa0e55c1b2f12e3a4578bbf77f85cf62cafd3bc839249b125545f7",
+    "rpmPrimaryRecordId": "H1-RPM-229",
+    "points": 4
   },
   {
     "category": "평면좌표",
@@ -474,7 +534,15 @@ window.questionBank = [
       "$1$"
     ],
     "answer": "①",
-    "solution": "[키포인트] 넓이의 비는 밑변이 같으면 높이의 비이고 높이가 같으면 밑변의 비이다.\n같은 밑변 $BC$에 대한 높이가 $d,8$이므로 $d/8=3/4$이고 $d=6$이다.\n$(6,0),(0,6)$을 이은 직선의 기울기는 $-1$이다.\n따라서 정답은 ①이다."
+    "solution": "[키포인트] 넓이의 비는 밑변이 같으면 높이의 비이고 높이가 같으면 밑변의 비이다.\n같은 밑변 $BC$에 대한 높이가 $d,8$이므로 $d/8=3/4$이고 $d=6$이다.\n$(6,0),(0,6)$을 이은 직선의 기울기는 $-1$이다.\n따라서 정답은 ①이다.",
+    "sourceOrdinal": 14,
+    "questionUid": "qid_v1_e5b426998606fa77caca0f5dd72d253be032ea12d673251d665f6ffb952be44f",
+    "rpmPrimaryRecordId": "H1-RPM-206",
+    "points": 4,
+    "solutionImage": "assets/images/26_강남여고_2학기_중간_고1_유사2/q14-solution.svg",
+    "solutionImageAlt": "두 삼각형의 같은 높이를 기준으로 밑변의 길이를 비교한다.",
+    "solutionImageCaption": "두 삼각형의 같은 높이를 기준으로 밑변의 길이를 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "category": "원의 방정식",
@@ -508,7 +576,15 @@ window.questionBank = [
       "$15$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 서로 떨어진 두 원에서 가장 가깝거나 먼 두 점은 두 중심을 잇는 직선 위에 놓인다.\n중심 거리는 $10$이다.\n두 반지름의 합이 $15-10=5$이므로 최소 거리는 $10-5=5$이다.\n따라서 정답은 ③이다."
+    "solution": "[키포인트] 서로 떨어진 두 원에서 가장 가깝거나 먼 두 점은 두 중심을 잇는 직선 위에 놓인다.\n중심 거리는 $10$이다.\n두 반지름의 합이 $15-10=5$이므로 최소 거리는 $10-5=5$이다.\n따라서 정답은 ③이다.",
+    "sourceOrdinal": 15,
+    "questionUid": "qid_v1_868946b57ab2bd6f1b55640df1bb834c7323f40dbf2c986b73d2b554f4ba1d43",
+    "rpmPrimaryRecordId": "H1-RPM-223",
+    "points": 4,
+    "solutionImage": "assets/images/26_강남여고_2학기_중간_고1_유사2/q15-solution.svg",
+    "solutionImageAlt": "두 중심을 잇는 직선에서 양쪽 반지름이 두 점 사이 거리에 더해지거나 빠진다.",
+    "solutionImageCaption": "두 중심을 잇는 직선에서 양쪽 반지름이 두 점 사이 거리에 더해지거나 빠진다.",
+    "solutionImageSize": "full"
   },
   {
     "category": "집합",
@@ -542,7 +618,11 @@ window.questionBank = [
       "$4$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 차집합을 교집합과 여집합으로 바꾸고 같은 원소가 양변에 속하는지 확인한다.\n식은 $A,B$ 중 정확히 한쪽에만 속한 원소들의 집합이다.\n(가)는 두 차집합의 합, (나)는 차집합 정의로 같은 집합이다.\n(다)는 양쪽 모두 밖에, (라)는 양쪽 모두에 속한 부분이므로 항상 같은 것은 두 개이다.\n따라서 정답은 ③이다."
+    "solution": "[키포인트] 차집합을 교집합과 여집합으로 바꾸고 같은 원소가 양변에 속하는지 확인한다.\n식은 $A,B$ 중 정확히 한쪽에만 속한 원소들의 집합이다.\n(가)는 두 차집합의 합, (나)는 차집합 정의로 같은 집합이다.\n(다)는 양쪽 모두 밖에, (라)는 양쪽 모두에 속한 부분이므로 항상 같은 것은 두 개이다.\n따라서 정답은 ③이다.",
+    "sourceOrdinal": 16,
+    "questionUid": "qid_v1_0402aa15852526afb8778df5aa1a688154994519b4cdf71542295112797d6f18",
+    "rpmPrimaryRecordId": "H1-RPM-242",
+    "points": 4
   },
   {
     "category": "원의 방정식",
@@ -576,7 +656,15 @@ window.questionBank = [
       "$24$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 원의 중심에서 현에 내린 수선이 현을 반으로 나누므로 반지름, 수선, 반현이 직각삼각형을 이룬다.\n반지름 $5$, 중심에서 현까지 거리 $4$이므로 반현은 $\\sqrt{25-16}=3$이다.\n현 $AB=6$과 높이 $4$를 쓰면 넓이는 $12$이다.\n따라서 정답은 ④이다."
+    "solution": "[키포인트] 원의 중심에서 현에 내린 수선이 현을 반으로 나누므로 반지름, 수선, 반현이 직각삼각형을 이룬다.\n반지름 $5$, 중심에서 현까지 거리 $4$이므로 반현은 $\\sqrt{25-16}=3$이다.\n현 $AB=6$과 높이 $4$를 쓰면 넓이는 $12$이다.\n따라서 정답은 ④이다.",
+    "sourceOrdinal": 17,
+    "questionUid": "qid_v1_f9b66c3ca45eefb5bafe4c87359f04e4be58bb2521cd96a06a155119605bb3d9",
+    "rpmPrimaryRecordId": "H1-RPM-220",
+    "points": 4.2,
+    "solutionImage": "assets/images/26_강남여고_2학기_중간_고1_유사2/q17-solution.svg",
+    "solutionImageAlt": "가능한 두 현 중 중심 오른쪽에 놓인 경우이다. 중심에서 현의 중점에 내린 수선과 반현이 직각삼각형을 이룬다.",
+    "solutionImageCaption": "가능한 두 현 중 중심 오른쪽에 놓인 경우이다. 중심에서 현의 중점에 내린 수선과 반현이 직각삼각형을 이룬다.",
+    "solutionImageSize": "full"
   },
   {
     "category": "평면좌표",
@@ -610,7 +698,11 @@ window.questionBank = [
       "$351$"
     ],
     "answer": "③",
-    "solution": "[키포인트] 평행사변형의 두 대각선은 중점이 같고 삼각형의 무게중심은 세 꼭짓점 좌표의 평균이다.\n두 무게중심의 좌표 차에서 공통 꼭짓점 $A,C$가 사라진다.\n$D-B=3((5,1)-(2,3))=(9,-6)$이므로 $BD^2=81+36=117$이다.\n따라서 정답은 ③이다."
+    "solution": "[키포인트] 평행사변형의 두 대각선은 중점이 같고 삼각형의 무게중심은 세 꼭짓점 좌표의 평균이다.\n두 무게중심의 좌표 차에서 공통 꼭짓점 $A,C$가 사라진다.\n$D-B=3((5,1)-(2,3))=(9,-6)$이므로 $BD^2=81+36=117$이다.\n따라서 정답은 ③이다.",
+    "sourceOrdinal": 18,
+    "questionUid": "qid_v1_34c931c32f36e04ff7992a9b775516c52dd7706e02de8ce177f3fb4a16d9df56",
+    "rpmPrimaryRecordId": "H1-RPM-209",
+    "points": 4.2
   },
   {
     "category": "원의 방정식",
@@ -644,7 +736,11 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 중심과 직선 사이 거리의 제곱을 반지름의 제곱과 비교하여 교점 수를 가른다.\n중심에서 직선까지 거리는 $4|m|/\\sqrt{1+m^2}$이다.\n이 값이 $2$보다\n작다는 식을 제곱하면 $3m^2<1$이다.\n$m=k/4$이므로 $3k^2<16$이고 $k=-2,-1,0,1,2$이다.\n따라서 정답은 ④이다."
+    "solution": "[키포인트] 중심과 직선 사이 거리의 제곱을 반지름의 제곱과 비교하여 교점 수를 가른다.\n중심에서 직선까지 거리는 $4|m|/\\sqrt{1+m^2}$이다.\n이 값이 $2$보다\n작다는 식을 제곱하면 $3m^2<1$이다.\n$m=k/4$이므로 $3k^2<16$이고 $k=-2,-1,0,1,2$이다.\n따라서 정답은 ④이다.",
+    "sourceOrdinal": 19,
+    "questionUid": "qid_v1_787ae5148dcced6a7f96b5146b2e143e8e6c1fa29208ea8fbb25db6c80699cf8",
+    "rpmPrimaryRecordId": "H1-RPM-219",
+    "points": 4.3
   },
   {
     "category": "원의 방정식",
@@ -678,7 +774,15 @@ window.questionBank = [
       "$52$"
     ],
     "answer": "④",
-    "solution": "[키포인트] 대칭이동으로 꼭짓점의 좌표를 정하고 직각삼각형의 외접원 반지름은 빗변의 절반임을 이용한다.\n$C=(1,-a)$이고 $OA,OC$가 수직이다.\n빗변 $AC$의 제곱은 $(a-1)^2+(a+1)^2=2a^2+2$이다.\n반지름의 제곱이 $13$이므로 $2a^2+2=52$, 따라서 $a^2=25$이다.\n따라서 정답은 ④이다."
+    "solution": "[키포인트] 대칭이동으로 꼭짓점의 좌표를 정하고 직각삼각형의 외접원 반지름은 빗변의 절반임을 이용한다.\n$C=(1,-a)$이고 $OA,OC$가 수직이다.\n빗변 $AC$의 제곱은 $(a-1)^2+(a+1)^2=2a^2+2$이다.\n반지름의 제곱이 $13$이므로 $2a^2+2=52$, 따라서 $a^2=25$이다.\n따라서 정답은 ④이다.",
+    "sourceOrdinal": 20,
+    "questionUid": "qid_v1_b8de9926ad184c1fa11f497bf8cf5b423bb4d304006320a5e3d52f8824b462c2",
+    "rpmPrimaryRecordId": "H1-RPM-217",
+    "points": 4.4,
+    "solutionImage": "assets/images/26_강남여고_2학기_중간_고1_유사2/q20-solution.svg",
+    "solutionImageAlt": "두 번 대칭한 점으로 삼각형을 그리고 세 꼭짓점을 지나는 외접원을 함께 확인한다.",
+    "solutionImageCaption": "두 번 대칭한 점으로 삼각형을 그리고 세 꼭짓점을 지나는 외접원을 함께 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "category": "집합",
@@ -706,7 +810,11 @@ window.questionBank = [
     "content": "$A$는 $20$ 이하의 $3$의 양의 배수의 집합이고 $B$는 $20$의 양의 약수의 집합이다. $n(A\\cup B)$를 풀이와 함께 구하시오. [4점]",
     "choices": [],
     "answer": "$12$",
-    "solution": "[키포인트] 집합을 원소로 나타내어 겹치는 원소를 확인하면 합집합과 차집합의 크기를 셀 수 있다.\n$A=\\{3,6,9,12,15,18\\}$, $B=\\{1,2,4,5,10,20\\}$이다.\n두 집합은 공통 원소가 없으므로 $n(A\\cup B)=6+6=12$이다."
+    "solution": "[키포인트] 집합을 원소로 나타내어 겹치는 원소를 확인하면 합집합과 차집합의 크기를 셀 수 있다.\n$A=\\{3,6,9,12,15,18\\}$, $B=\\{1,2,4,5,10,20\\}$이다.\n두 집합은 공통 원소가 없으므로 $n(A\\cup B)=6+6=12$이다.",
+    "sourceOrdinal": 21,
+    "questionUid": "qid_v1_4f96e698ae626253f44c96a85d11b66af9aef51766509340c8864a2555bfca46",
+    "rpmPrimaryRecordId": "H1-RPM-238",
+    "points": 4
   },
   {
     "category": "도형의 이동",
@@ -734,7 +842,16 @@ window.questionBank = [
     "content": "포물선 $y=2x^2$을 $x$축에 대칭이동하고 오른쪽으로 $s$, 위로 $9$만큼 옮겼더니 원래 포물선과 한 점에서 만났다. 양수 $s$를 풀이와 함께 구하시오. [5점]",
     "choices": [],
     "answer": "$3$",
-    "solution": "[키포인트] 이동 뒤의 포물선과 원래 포물선의 식을 연립하여 이차방정식의 중근 조건을 적용한다.\n교점에서는 $2x^2+2(x-s)^2=9$이다.\n좌변을 정리하면 $4(x-s/2)^2+s^2$이다.\n해가 한 개이려면 $s^2=9$여야 하므로 $s=3$이다."
+    "solution": "[키포인트] 이동 뒤의 포물선과 원래 포물선의 식을 연립하여 이차방정식의 중근 조건을 적용한다.\n교점에서는 $2x^2+2(x-s)^2=9$이다.\n좌변을 정리하면 $4(x-s/2)^2+s^2$이다.\n해가 한 개이려면 $s^2=9$여야 하므로 $s=3$이다.",
+    "sourceOrdinal": 22,
+    "questionUid": "qid_v1_d6928cb20c37a6a169af0f58530d6f3df60e73581ce57da17635e18fba8d399d",
+    "rpmPrimaryRecordId": "H1-RPM-229",
+    "points": 5,
+    "solutionImage": "assets/images/26_강남여고_2학기_중간_고1_유사2/q22-solution.svg",
+    "solutionImageAlt": "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다.",
+    "solutionImageCaption": "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85
   },
   {
     "category": "원의 방정식",
@@ -762,7 +879,11 @@ window.questionBank = [
     "content": "중심이 직선 $y=x$ 위에 있고 $x$축에 접하는 원이 $(2,4)$를 지난다. 두 중심의 $x$좌표의 합을 풀이와 함께 구하시오. [5점]",
     "choices": [],
     "answer": "$12$",
-    "solution": "[키포인트] 좌표축에 접하는 원에서는 중심에서 그 축까지의 거리가 반지름이다.\n중심을 $(t,t)$로 두면 반지름이 $|t|$이다.\n$(2-t)^2+(4-t)^2=t^2$를 정리해 $t^2-12t+20=0$을 얻는다.\n두 근은 $2,10$이므로 합은 $12$이다."
+    "solution": "[키포인트] 좌표축에 접하는 원에서는 중심에서 그 축까지의 거리가 반지름이다.\n중심을 $(t,t)$로 두면 반지름이 $|t|$이다.\n$(2-t)^2+(4-t)^2=t^2$를 정리해 $t^2-12t+20=0$을 얻는다.\n두 근은 $2,10$이므로 합은 $12$이다.",
+    "sourceOrdinal": 23,
+    "questionUid": "qid_v1_2426c5f1e4b619bbe2adebe1f69233705f203c5d94c2b014052aa89c9d172105",
+    "rpmPrimaryRecordId": "H1-RPM-217",
+    "points": 5
   },
   {
     "category": "함수",
@@ -790,6 +911,14 @@ window.questionBank = [
     "content": "포물선 $y=-x^2+6x$ 위의 $A=(1,5),B=(5,5)$ 사이에서 $P$가 움직인다. 삼각형 $ABP$의 넓이가 최대일 때 $P$의 $y$좌표를 풀이와 함께 구하시오. [6점]",
     "choices": [],
     "answer": "$9$",
-    "solution": "[키포인트] 포물선과 두 끝점을 이은 직선 사이의 높이 차를 이차식으로 나타내어 꼭짓점을 찾는다.\n밑변 $AB$가 수평이므로 넓이는 $P$에서 $y=5$까지의 높이가 가장 클 때 최대이다.\n$y=9-(x-3)^2$이므로 $x=3$일 때 $P$의 $y$좌표는 $9$이다."
+    "solution": "[키포인트] 포물선과 두 끝점을 이은 직선 사이의 높이 차를 이차식으로 나타내어 꼭짓점을 찾는다.\n밑변 $AB$가 수평이므로 넓이는 $P$에서 $y=5$까지의 높이가 가장 클 때 최대이다.\n$y=9-(x-3)^2$이므로 $x=3$일 때 $P$의 $y$좌표는 $9$이다.",
+    "sourceOrdinal": 24,
+    "questionUid": "qid_v1_ab5de4690b42c89b9a6d1d7ee7e0ca4653a012c1d4b1409f477489578e3e79cb",
+    "rpmPrimaryRecordId": "H1-RPM-171",
+    "points": 6,
+    "solutionImage": "assets/images/26_강남여고_2학기_중간_고1_유사2/q24-solution.svg",
+    "solutionImageAlt": "두 끝점을 잇는 밑변과 그 사이의 포물선 호에서 삼각형 높이가 변하는 모습을 비교한다.",
+    "solutionImageCaption": "두 끝점을 잇는 밑변과 그 사이의 포물선 호에서 삼각형 높이가 변하는 모습을 비교한다.",
+    "solutionImageSize": "full"
   }
 ];
