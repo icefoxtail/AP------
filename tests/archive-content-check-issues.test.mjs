@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { reconcileCheckReport } from '../tools/ci/archive-registration-assistant.mjs';
 
@@ -74,7 +74,8 @@ test('an issue API failure is visible in the independent assistant and a later s
 const fs = require('node:fs'), path = require('node:path');
 const args = process.argv.slice(2);
 const has = value => args.some(arg => arg.includes(value));
-if (has('/artifacts?name=')) console.log(JSON.stringify({ artifacts: [{ name: 'archive-content-checks-123-2' }] }));
+if (has('/artifacts?name=')) console.log(JSON.stringify({ artifacts: [{ id: 44, name: 'archive-content-checks-123-2' }] }));
+else if (has('/actions/artifacts/44/zip')) process.stdout.write(fs.readFileSync(process.env.PAGES_TEST_ZIP));
 else if (args[0] === 'run' && args[1] === 'download') {
   fs.writeFileSync(path.join(args[args.indexOf('--dir') + 1], 'checks.json'), process.env.EXAMPLE_REPORT);
 } else if (args.includes('repos/o/r/actions/runs/123')) console.log(process.env.EXAMPLE_RUN);
@@ -98,6 +99,42 @@ else if (has('/issues') && args.includes('POST')) {
     const retried = execute();
     assert.equal(retried.status, 0, retried.stderr);
     assert.match(retried.stdout, /CREATED #3431 open/);
+
+    // A checked Pages report can arrive while the separate release deployment is still running.
+    const artifact = path.join(dir, 'checks.zip');
+    fs.writeFileSync(path.join(dir, 'pages.json'), JSON.stringify(report));
+    execFileSync('zip', ['-q', artifact, 'pages.json'], { cwd: dir });
+    Object.assign(env, { PAGES_TEST_ZIP: artifact, PAGES_CHECK_ATTEMPT: '2',
+      PAGES_CHECK_ARTIFACT_ID: '44', PAGES_CHECK_REGISTERED_SHA: report.sha });
+    const verify = (runChanges, inputChanges = {}) => {
+      const result = spawnSync(process.execPath, ['tools/ci/archive-registration-assistant.mjs', '123'],
+        { cwd: root, encoding: 'utf8', env: { ...env, EXAMPLE_RUN: JSON.stringify({ ...run, status: 'in_progress', ...runChanges }), ...inputChanges } });
+      return result;
+    };
+    assert.match(verify({}).stdout, /CREATED #3431 open/);
+    for (const [overrides, inputs, reason] of [
+      [{ path: '.github/workflows/archive-main-auto-meta.yml' }, {}, /does not match the requested run/],
+      [{ id: 456 }, {}, /does not match the requested run/],
+      [{}, { PAGES_CHECK_ATTEMPT: '3' }, /attempt is unavailable/],
+      [{}, { PAGES_CHECK_ARTIFACT_ID: '45' }, /different ID/],
+      [{}, { PAGES_CHECK_REGISTERED_SHA: revision(3) }, /does not match its registered SHA/],
+      [{}, { PAGES_CHECK_ATTEMPT: '' }, /Invalid Pages check handoff/],
+    ]) {
+      const result = verify(overrides, inputs);
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, reason);
+      assert.doesNotMatch(result.stdout, /CREATED|UPDATED/);
+    }
+    for (const overrides of [{ head_branch: 'feature' }, { event: 'pull_request' },
+      { head_repository: { full_name: 'outside/fork' } }, { run_attempt: 3 }]) {
+      const result = verify(overrides);
+      assert.equal(result.status, 0, result.stderr);
+      assert.match(result.stdout, /SKIPPED:/);
+      assert.doesNotMatch(result.stdout, /CREATED|UPDATED/);
+    }
+    const withoutHandoff = verify({ path: '.github/workflows/archive-main-auto-meta.yml' },
+      { PAGES_CHECK_ATTEMPT: '', PAGES_CHECK_ARTIFACT_ID: '', PAGES_CHECK_REGISTERED_SHA: '' });
+    assert.match(withoutHandoff.stdout, /has not completed/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
