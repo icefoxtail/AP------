@@ -41,14 +41,15 @@
     const kinds = { original: '학교 기출', similar: '유사 시험지', types: '유형 자료', textbooks: '교재 평가' };
     const examKind = file => kinds[file.split('/')[0]] || '편집 시험지';
 
-    function examGroups(rows, classes = [], catalog = []) {
+    function examGroups(rows, classes = [], catalog = [], linkedAssignmentId = '') {
         const classById = new Map(list(classes).map(row => [text(row.id), row]));
         const assignments = new Map();
         for (const row of list(rows)) {
             const id = text(row.id);
             const classId = text(row.class_id);
             const file = fileKey(row.archive_file);
-            if (!id || !classId || !file || row.cancelled_at || row.replacement_assignment_id) continue;
+            const manualTarget = id === linkedAssignmentId && !text(row.archive_file);
+            if (!id || !classId || (!file && !manualTarget) || row.cancelled_at || row.replacement_assignment_id) continue;
             if (file.startsWith('MIXED:') && !row.archive2_write_key && !row.saved_paper_id && row.source_type !== 'mixed') continue;
             const cls = classById.get(classId);
             assignments.set(id, {
@@ -76,7 +77,7 @@
             const title = text(source?.identityTitle).replaceAll('_', ' ') || file.split('/').at(-1).replace(/\.js$/, '').replaceAll('_', ' ');
             const subject = text(source?.subject);
             groups.push({
-                file, kind: examKind(file), title: exam ? [exam.title, exam.grade.startsWith('고') ? subject : ''].filter(Boolean).join(' · ')
+                file, kind: file ? examKind(file) : '원내평가', title: exam ? [exam.title, exam.grade.startsWith('고') ? subject : ''].filter(Boolean).join(' · ')
                     : (members[0]?.title || title),
                 grade: text(source?.effectiveBrowseGrade || exam?.grade || source?.grade || members[0]?.grade),
                 school: text(source?.school || exam?.school), subject, year: source?.year || exam?.year || null,

@@ -723,7 +723,7 @@
       ? (cls) => button("derive-mock-open", "모의고사", `type="button" class="mock-entry ${cls}" data-exam="${index}" aria-label="${esc(title)} 기본·응용·심화 모의고사 만들기" title="이 시험과 같은 유형으로 기본·응용·심화 모의고사 만들기"`) : () => "";
     // 넓은 줄(920px 이상)은 오른쪽 유사문제 칸, 그보다 좁으면 행동 단추 줄 끝(CSS가 하나만 보인다). 새 줄을 만들지 않는다.
     const analysisLink = kind === "exam" && /^original\//.test(exam.file || "")
-      ? `<a class="exam-row-analysis" href="../apmath/?${esc(new URLSearchParams({ examAnalysis: exam.file }).toString())}" target="_blank" rel="noopener" aria-label="${esc(label)} 난도·분석표">난도·분석표</a>`
+      ? `<a class="exam-row-analysis" href="../apmath/?${esc(new URLSearchParams({ examAnalysis: exam.file }).toString())}" target="_blank" rel="noopener" aria-label="${esc(label)} 분석표">분석표</a>`
       : "";
     const picked = options.multi && multiPicked.includes(exam.file);
     const more = options.more

@@ -526,7 +526,7 @@ test('student, teacher individual, and teacher bulk OMR keep one assignment sess
   }
 });
 
-test('teacher OMR history keeps custom titles and selects the exact matching session for bulk edits', async () => {
+test('teacher bulk OMR lists class assignments, restores exact sessions and saves newly graded students against the assignment', async () => {
   const qrOmrPath = path.join(root, 'apmath', 'js', 'qr-omr.js');
   const qrOmrSource = fs.readFileSync(qrOmrPath, 'utf8');
   const archiveFile = 'exams/original/high/h2/1final/shared-source.js';
@@ -535,6 +535,15 @@ test('teacher OMR history keeps custom titles and selects the exact matching ses
     { id: 'session-a-23', student_id: 'student-a', class_id: 'class-a', assignment_id: 'assignment-a-23', exam_title: 'CUSTOM TEST A', exam_date: date, question_count: 23, archive_file: archiveFile, updated_at: '2026-10-16T10:00:00Z' },
     { id: 'session-b-23', student_id: 'student-a', class_id: 'class-a', assignment_id: 'assignment-b-23', exam_title: 'CUSTOM TEST B', exam_date: date, question_count: 23, archive_file: archiveFile, updated_at: '2026-10-16T10:01:00Z' },
     { id: 'session-a-7', student_id: 'student-a', class_id: 'class-a', assignment_id: 'assignment-a-7', exam_title: 'CUSTOM TEST A', exam_date: date, question_count: 7, archive_file: archiveFile, updated_at: '2026-10-16T10:02:00Z' }
+  ];
+  const assignments = sessions.map(({ assignment_id, student_id, ...row }) => ({ ...row, id: assignment_id }));
+  assignments.push({ ...assignments[0], id: 'assignment-new', exam_title: '출제만 된 시험' },
+    { ...assignments[0], id: 'assignment-other-class', class_id: 'class-b', exam_title: '다른 반 시험' },
+    { ...assignments[0], id: 'assignment-cancelled', cancelled_at: date, exam_title: '취소 시험' });
+  const wrongAnswers = [
+    { session_id: 'session-a-23', question_id: '1' },
+    { session_id: 'session-b-23', question_id: '2' },
+    { session_id: 'session-b-23', question_id: '5' }
   ];
   const selectedHistory = { value: '' };
   let modalHtml = '';
@@ -551,6 +560,7 @@ test('teacher OMR history keeps custom titles and selects the exact matching ses
   const context = {
     console,
     Date,
+    URLSearchParams,
     Set,
     Map,
     String,
@@ -569,18 +579,10 @@ test('teacher OMR history keeps custom titles and selects the exact matching ses
           { id: 'student-other', name: '합성 학생 B', grade: '고2', status: '재원' }
         ],
         exam_sessions: sessions,
-        wrong_answers: [
-          { session_id: 'session-a-23', question_id: '1' },
-          { session_id: 'session-b-23', question_id: '2' },
-          { session_id: 'session-b-23', question_id: '5' }
-        ]
+        wrong_answers: wrongAnswers
       },
       ui: {
-        omrInput: {
-          examTitle: 'CUSTOM TEST A', examDate: date, questionCount: 23,
-          grade: '고2', classId: 'class-a', archiveFile,
-          selectedHistoryQuestionCount: 23, answers: { 'student-a': { '1': true, '4': true } }, examSelected: true
-        },
+        omrInput: { grade: '고2', classId: 'class-a' },
         omrArchiveQuestionCountCache: { [archiveFile]: null }
       }
     },
@@ -595,6 +597,18 @@ test('teacher OMR history keeps custom titles and selects the exact matching ses
     getTodayExamConfig: () => null,
     showModal: (_title, html) => { modalHtml = html; },
     api: {
+      get: async resource => {
+        const [route, query] = resource.split('?');
+        const parameters = new URLSearchParams(query);
+        if (route === 'class-exam-assignments/recent-summary') return { success: true, assignments };
+        assert.equal(route, 'exam-sessions/by-class');
+        assert.equal(parameters.get('class'), 'class-a');
+        const assignmentId = parameters.get('assignment');
+        const attempt = sessions.filter(row => row.assignment_id === assignmentId);
+        return { success: true, assignments: assignments.filter(row => row.id === assignmentId), sessions: attempt,
+          wrong_answers: wrongAnswers.filter(row => attempt.some(session => session.id === row.session_id)),
+          coverage: { scope: 'assignment', assignment_id: assignmentId } };
+      },
       post: async (path, payload) => {
         bulkPayload = { path, payload: JSON.parse(JSON.stringify(payload)) };
         return { success: true, saved: 1 };
@@ -614,22 +628,18 @@ test('teacher OMR history keeps custom titles and selects the exact matching ses
   assert.equal((defaultRosterHtml.match(/class="omr-student-recipient"[^>]*checked/g) || []).length, 2,
     'all visible roster checkboxes are selected by default');
 
-  const historyRows = JSON.parse(JSON.stringify(vm.runInContext('getOmrHistoricalExamList()', context)));
-  const historyA = historyRows.find(item => item.originalExamTitle === 'CUSTOM TEST A' && item.questionCount === 23);
-  const historyB = historyRows.find(item => item.originalExamTitle === 'CUSTOM TEST B' && item.questionCount === 23);
-  assert.ok(historyA && historyB, 'history retains both custom exam titles for the same source/date/count');
-  const keyA = vm.runInContext('makeOmrHistoryKey', context)(historyA);
-  const keyB = vm.runInContext('makeOmrHistoryKey', context)(historyB);
-  assert.notEqual(keyA, keyB, 'custom exam title contributes to the history option key');
-  assert.equal(vm.runInContext('getOmrSelectedHistoryKey()', context), keyA);
+  await vm.runInContext('loadOmrClassAssignments()', context);
   const historyOptions = vm.runInContext('buildOmrHistoryOptions()', context);
-  assert.ok(historyOptions.includes('CUSTOM TEST A') && historyOptions.includes('CUSTOM TEST B'),
-    'history labels distinguish custom exam titles even when source display titles match');
+  assert.match(historyOptions, /CUSTOM TEST A/);
+  assert.match(historyOptions, /CUSTOM TEST B/);
+  assert.match(historyOptions, /출제만 된 시험/);
+  assert.doesNotMatch(historyOptions, /다른 반 시험|취소 시험/);
 
-  selectedHistory.value = keyB;
+  selectedHistory.value = 'assignment-b-23';
   await vm.runInContext('handleOmrHistoryChange()', context);
-  assert.equal(context.state.ui.omrInput.examTitle, 'CUSTOM TEST B', 'selecting history keeps the saved custom title, not the source display title');
-  assert.equal(vm.runInContext("getOmrExistingSession('student-a')?.id", context), 'session-b-23', 'selected title resolves to its own session ID');
+  assert.equal(context.state.ui.omrInput.examTitle, 'CUSTOM TEST B');
+  assert.equal(vm.runInContext("getOmrExistingSession('student-a')?.id", context), 'session-b-23');
+  assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify([...getOmrExistingWrongSet('student-a')])", context)), ['2', '5']);
 
   await vm.runInContext("openOMR('student-a', '', null, '', 'session-b-23')", context);
   assert.match(modalHtml, /id="omr-session-id-hidden"[^>]*value="session-b-23"/);
@@ -639,22 +649,21 @@ test('teacher OMR history keeps custom titles and selects the exact matching ses
   assert.doesNotMatch(modalHtml, /class="omr-q hidden" value="1" checked/,
     'individual edit pre-fills wrong answers for the selected session only');
 
-  context.state.ui.omrInput.examTitle = 'CUSTOM TEST A';
-  context.state.ui.omrInput.questionCount = 7;
-  context.state.ui.omrInput.selectedHistoryQuestionCount = 0;
-  assert.equal(vm.runInContext("getOmrExistingSession('student-a')?.id", context), 'session-a-7', 'when no history count is selected, current UI count scopes session lookup');
-  context.state.ui.omrInput.questionCount = 8;
-  assert.equal(vm.runInContext("getOmrExistingSession('student-a')", context), null, 'a different question count must not select a same-source history session');
-
-  context.state.ui.omrInput.examTitle = 'CUSTOM TEST B';
-  context.state.ui.omrInput.questionCount = 23;
-  context.state.ui.omrInput.selectedHistoryQuestionCount = 23;
-  vm.runInContext("toggleOmrStudentRecipient('student-other', false)", context);
-  assert.deepEqual(JSON.parse(JSON.stringify(context.state.ui.omrInput.selectedStudentIds)), ['student-a']);
-  await vm.runInContext('saveOmrInputBulk(null)', context);
+  await vm.runInContext('saveOmrInputBulk()', context);
   assert.equal(bulkPayload.path, 'exam-sessions/bulk-omr');
   assert.equal(bulkPayload.payload.exam_title, 'CUSTOM TEST B');
-  assert.equal(bulkPayload.payload.rows.length, 1);
-  assert.equal(bulkPayload.payload.rows[0].session_id, 'session-b-23');
-  assert.equal(bulkPayload.payload.rows[0].assignment_id, 'assignment-b-23');
+  assert.equal(bulkPayload.payload.rows.length, 2);
+  const stored = bulkPayload.payload.rows.find(row => row.student_id === 'student-a');
+  const fresh = bulkPayload.payload.rows.find(row => row.student_id === 'student-other');
+  assert.equal(stored.session_id, 'session-b-23');
+  assert.equal(stored.assignment_id, 'assignment-b-23');
+  assert.equal(fresh.session_id, undefined);
+  assert.equal(fresh.assignment_id, 'assignment-b-23');
+
+  elements['omr-class'].value = 'class-b';
+  await vm.runInContext('handleOmrClassChange()', context);
+  assert.equal(context.state.ui.omrInput.assignmentId, '');
+  assert.equal(vm.runInContext('isOmrExamReady()', context), false);
+  assert.match(vm.runInContext('buildOmrHistoryOptions()', context), /다른 반 시험/);
+  assert.doesNotMatch(vm.runInContext('buildOmrHistoryOptions()', context), /CUSTOM TEST B/);
 });

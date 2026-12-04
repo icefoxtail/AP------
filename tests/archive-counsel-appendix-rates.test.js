@@ -14,7 +14,7 @@ const deferred = () => {
 
 function fixture(options = {}) {
     const file = 'original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js';
-    const assignment = { id: 'assignment', class_id: 'class', archive_file: 'exams/' + file,
+    const assignment = { id: 'assignment', class_id: 'class', archive_file: options.manual ? '' : 'exams/' + file,
         exam_title: '왕운중 기말', class_name: '수학반', question_count: 2, exam_date: '2026-12-03' };
     const session = { id: 'session', assignment_id: assignment.id, class_id: 'class', student_id: 'student',
         question_count: 2, exam_date: '2026-12-03', score: 0 };
@@ -23,14 +23,14 @@ function fixture(options = {}) {
         result_items: [{ session_id: session.id, assignment_id: assignment.id, order_no: 1, result_status: 'wrong' }],
         wrong_answers: [], exclusions: [], coverage: { scope: 'assignment', assignment_id: assignment.id } };
     const bank = options.bank || [1, 2].map(id => ({ id, standardUnit: '평면도형의 성질', subUnit: '다각형', difficultyBucket: id }));
-    const group = Model.examGroups([assignment])[0];
+    const group = Model.examGroups([assignment], [], [], options.manual ? assignment.id : '')[0];
     const pack = Model.buildPack(payload, group.assignments[0]);
     const entry = Model.analyzeStudent(pack, pack.submitted[0], bank);
     const saved = { id: 'saved', created_at: '2026-12-03T08:00:00Z', snapshot:
         Model.publicationSnapshot(group, entry, bank, null, '보관한 의견',
             Model.appendixRows(Model.sourceQuestions(bank), new Map([[1, 13]]))) };
     const events = new Map(), nodes = new Map(), rateRequests = [], publications = [], outputs = [], taxonomyRequests = [];
-    let printedPage, toolbar;
+    let printedPage, toolbar, modalTitle;
     const node = key => {
         if (!nodes.has(key)) nodes.set(key, {
             innerHTML: '', textContent: '', value: '', dataset: {}, isConnected: true,
@@ -46,6 +46,8 @@ function fixture(options = {}) {
     const host = node('host');
     const context = vm.createContext({
         URL, URLSearchParams, console,
+        location: { search: '?' + new URLSearchParams(options.studentLink ||
+            { examAnalysis: file }) },
         ArchiveCounselModel: Model,
         ArchiveCounselStore: { ...Store, create: (request, changed) => Store.create(request, changed, () => 'issued') },
         state: { db: { class_exam_assignments: [assignment], students, classes: [] } },
@@ -57,7 +59,7 @@ function fixture(options = {}) {
         },
         addEventListener() {}, removeEventListener() {}, requestAnimationFrame: callback => callback(),
         print: () => outputs.push(printedPage.innerHTML),
-        reportCenterExitSchoolExamPrintMode() {}, reportCenterShowWideModal() {},
+        reportCenterExitSchoolExamPrintMode() {}, reportCenterShowWideModal(title) { modalTitle = title; },
         reportCenterFetchArchiveBankByFile: async () => ({ ok: true, list: bank }),
         ...(options.loadLabels ? { reportCenterLoadQuestionTypeLabels: options.loadLabels } : {}),
         fetch: async url => {
@@ -94,10 +96,14 @@ function fixture(options = {}) {
         return toolbar;
     };
     vm.runInContext(readFileSync(require.resolve('../apmath/js/archive-counsel-center.js'), 'utf8'), context);
-    context.ArchiveCounselCenter.open();
+    if (options.fromArchive || options.studentLink) context.ArchiveCounselCenter.openFromArchive();
+    else context.ArchiveCounselCenter.open();
     return {
         file, rateRequests, publications, outputs, taxonomyRequests,
         panel: () => node('#ac-panel').innerHTML,
+        modalTitle: () => modalTitle,
+        finderMarkup: () => host.innerHTML,
+        status: () => node('.ac-live').textContent,
         toolbar: () => toolbar,
         click(action, value = '') {
             const target = { dataset: { acAction: action, value },
@@ -109,6 +115,41 @@ function fixture(options = {}) {
         }
     };
 }
+
+test('아카이브 분석표 링크는 시험을 자동 선택하고 시험지 찾기를 접어 둔다', async () => {
+    const linked = fixture({ fromArchive: true });
+    assert.equal(linked.modalTitle(), '시험지 분석표');
+    assert.match(linked.finderMarkup(), /<details class="find-more" data-ac-linked-finder><summary>다른 시험지 찾기<\/summary>/);
+    assert.match(linked.status(), /시험지 분석표를 불러오는 중/);
+    await tick();
+    assert.match(linked.panel(), /시험지별 분석/);
+    assert.match(linked.panel(), /왕운중/);
+
+    const normal = fixture();
+    assert.equal(normal.modalTitle(), '출제 결과 상담');
+    assert.doesNotMatch(normal.finderMarkup(), /data-ac-linked-finder/);
+    await tick();
+    assert.doesNotMatch(normal.panel(), /시험지별 분석/);
+});
+
+test('OMR 상담지는 연결된 출제 회차와 학생의 정확한 응시를 연다', async () => {
+    const target = { counselClass: 'class', counselAssignment: 'assignment', counselStudent: 'student', counselSession: 'session' };
+    const matching = fixture({ studentLink: target });
+    assert.match(matching.status(), /학생 상담지를 불러오는 중/);
+    await tick();
+    assert.match(matching.panel(), /가학생/);
+    assert.match(matching.panel(), /오답 문항의 풀이 핵심/);
+
+    const manual = fixture({ studentLink: target, manual: true });
+    await tick();
+    assert.match(manual.panel(), /가학생/);
+    assert.match(manual.panel(), /오답 문항의 풀이 핵심/);
+
+    const differentAttempt = fixture({ studentLink: { ...target, counselSession: 'other-session' } });
+    await tick();
+    assert.match(differentAttempt.status(), /연결된 학생 상담지를 확인하지 못했습니다/);
+    assert.doesNotMatch(differentAttempt.panel(), /오답 문항의 풀이 핵심/);
+});
 
 test('부록 조회 실패는 기록 없음으로 출력·발행되지 않고 재조회와 보관본 출력은 유지된다', async () => {
     const h = fixture();
