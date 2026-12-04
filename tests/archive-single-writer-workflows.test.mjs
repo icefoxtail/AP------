@@ -343,7 +343,7 @@ test('Pages checks and packages the fixed registered tree, then gates receipt an
   assert.match(build, /persist-credentials: false/);
   assert.match(build, /git merge-base --is-ancestor "\$REGISTERED_MAIN_SHA" origin\/main/);
   assert.match(step(build, /^        id: registered$/m), /archive-registration-writer\.mjs --check/);
-  assert.match(step(build, /^        id: package_shards$/m), /build-archive2-catalog\.mjs --package-only/);
+  assert.match(step(build, /^        id: package_shards$/m), /node --max-old-space-size=6144 archive\/tools\/build-archive2-catalog\.mjs --package-only/);
   assert.match(step(build, /^        id: archive2_runtime$/m), /check-archive2-runtime\.cjs --registered/);
   assert.doesNotMatch(build, /archive\/build_db\.py|archive-pages-registration-derive\.sh|reviewed-meta-register-pass\.sh|archive-main-auto-meta-pass\.sh/);
   assert.match(step(build, /^        id: snapshot_guard$/m), /git diff --exit-code HEAD --/);
