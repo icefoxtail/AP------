@@ -1,0 +1,64 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "colFaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rowFaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cell": "EXPR",
+    "cellExpr": "a+b",
+    "highlightGroups": [
+      {
+        "cells": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "tone": 2
+      }
+    ],
+    "colVar": "첫째 눈",
+    "rowVar": "둘째 눈"
+  },
+  "figureRole": "solution",
+  "caption": "합과 차 조건을 모두 만족하는 칸의 관계",
+  "accessibilityDescription": "합과 차 조건을 모두 만족하는 칸의 관계",
+  "sourceQuote": "합이 7인 순서쌍은 6개이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "합과 차 조건을 모두 만족하는 칸",
+      "sourceQuote": "합이 7인 순서쌍은 6개이다.",
+      "mappedTo": "chart"
+    }
+  ],
+  "newVisualInformation": [
+    "합과 차 조건을 모두 만족하는 칸의 관계"
+  ]
+}
