@@ -988,6 +988,7 @@ window.examData = {
   },
   {
     "id": 23,
+    "problemImageRef": "assets/images/21_팔마중_2학기_중간_중2_수학/q23-problem.svg",
     "score": 4,
     "question": "<p>[서술형 3] 오른쪽 그림과 같은 평행사변형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{AD}}=5\\text{cm}$이고 $\\overline{\\mathrm{CD}}$의 중점을 $\\mathrm{M}$, $\\overline{\\mathrm{AM}}$의 연장선과 $\\overline{\\mathrm{BC}}$의 연장선의 교점을 $\\mathrm{P}$라 할 때, $\\overline{\\mathrm{BP}}$의 길이를 구하려고 합니다. 다음 물음에 답하시오. [4점]</p><p><img src=\"assets/images/21_팔마중_2학기_중간_중2_수학/q23-problem.svg\" /></p><p>(1) $\\triangle\\mathrm{AMD}$와 $\\triangle\\mathrm{PMC}$가 합동임을 설명하시오. [2점]</p><p>(2) $\\overline{\\mathrm{BP}}$의 길이를 구하는 풀이과정과 답을 쓰시오. [2점]</p>",
     "choices": [],

@@ -377,6 +377,7 @@ window.examData = {
   },
   {
     "id": 12,
+    "problemImageRef": "assets/images/18_연향중_2학기_기말_중2_수학/q12-problem.svg",
     "score": 4.5,
     "question": "다음 그림과 같은 평행사변형 $\\text{ABCD}$에서 $\\overline{\\text{AE}}$ 위의 점 $\\text{P}$에 대하여 $\\overline{\\text{AP}} : \\overline{\\text{PE}} = 2 : 3$이고 $\\triangle\\text{PBC}=36\\text{ cm}^2$일 때, $\\triangle\\text{PAD}$의 넓이를 구하면?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q12-problem.svg\" />",
     "choices": [
@@ -427,6 +428,7 @@ window.examData = {
   },
   {
     "id": 14,
+    "problemImageRef": "assets/images/18_연향중_2학기_기말_중2_수학/q14-problem.svg",
     "score": 4,
     "question": "다음 그림과 같은 두 평행사변형 $\\text{ABCD}$, $\\text{EFGH}$에 대하여 $\\square\\text{ABCD} \\sim \\square\\text{EFGH}$이고 그 닮음비가 $2:3$이라고 할 때, $\\square\\text{EFGH}$의 둘레의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q14-problem.svg\" />",
     "choices": [
@@ -527,6 +529,7 @@ window.examData = {
   },
   {
     "id": 17,
+    "problemImageRef": "assets/images/18_연향중_2학기_기말_중2_수학/q17-problem.svg",
     "score": 4,
     "question": "다음 그림과 같이 $\\triangle\\text{ABC}$의 꼭짓점 $\\text{B}$, $\\text{C}$에서 $\\overline{\\text{AC}}$, $\\overline{\\text{AB}}$에 내린 수선의 발을 각각 $\\text{E}$, $\\text{D}$라고 하고, $\\overline{\\text{AD}}=3\\text{cm}$, $\\overline{\\text{AC}}=12\\text{cm}$, $\\overline{\\text{EC}}=8\\text{cm}$일 때, $\\overline{\\text{BD}}$의 길이는?<br><img src=\"assets/images/18_연향중_2학기_기말_중2_수학/q17-problem.svg\" />",
     "choices": [
