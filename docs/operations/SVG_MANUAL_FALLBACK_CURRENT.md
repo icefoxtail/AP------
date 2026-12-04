@@ -60,3 +60,13 @@
 - 복성고 카드 그림은 기출 Q11 카드 배치와 Q01 공식 엔진 대응도의 흰 바탕·선·안전 여백을 대조했다. 고정 Noto Sans KR 윤곽을 사용했으며, 해설의 밑줄은 계획에 명시된 카드만 표시한다.
 - 팔마고 Q04 3장은 패키지 자산과 기존 `image` 연결을 그대로 사용했다.
 - 9개 SVG의 XML·언어 계약·연결과 Chromium PNG를 확인했다.
+
+## 2022 순천고 고2 수학Ⅱ 기말 11번 해설
+
+| 상태 | JS·문항 | SVG | 필요한 엔진 기능과 검수 |
+|---|---|---|---|
+| MANUAL_ACTIVE_ENGINE_PENDING | [기출 11번](../../archive/exams/original/high/h2/2final/22_순천고_2학기_기말_고2_수학II.js) | [이등분 그래프](../../archive/assets/images/22_순천고_2학기_기말_고2_수학II/q11-solution-equal-area.svg) | [대응 플랜](../../archive/tools/geometry-equation/production/plans/22_순천고_2학기_기말_고2_수학II/q11-solution-equal-area.engine-pending.json). 양의 세제곱근을 두 그래프의 교점·기울기·영역 끝점에 공유한다. 전체 넓이 8/3, 위·아래 각 4/3을 검산했다. 공식 MathJax 윤곽을 사용했고 Chromium에서 해설 슬롯 연결과 축소 그림을 확인했다. |
+
+## 2019 복성고 고1 2학기 중간 16번 해설
+
+[16번 해설](../../archive/exams/original/high/h1/2mid/19_복성고_2학기_중간_고1_기출.js)의 [명제표](../../archive/assets/images/19_복성고_2학기_중간_고1_기출/q16-solution-v2.svg)는 ㄱ의 원명제와 역을 구분하고 반례 (0, 1, 1)을 표시한다. ㄴ의 역만 참이므로 정답은 ②이다. 공용 수식·한글 조판기로 표를 제작하고 휴대폰과 A4 인쇄 크기에서 확인했다. 현재 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이며, 명제·역·판정·반례를 원문에 연결하는 기능은 [대응 플랜](../../archive/tools/geometry-equation/production/plans/19_복성고_2학기_중간_고1_기출/q16-solution.pending.json)에 기록했다.

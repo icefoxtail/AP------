@@ -164,34 +164,27 @@
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "g=f+|f|=2*max(f,0) is nonnegative; (a)-(d) and the integer-root condition reduce the candidates to f1=(x-1)(x-2)(x-3) and f2=(x-1)(x-3)^2.",
+      "condition": "두 패널은 각각 f₁=(x-1)(x-2)(x-3), f₂=(x-1)(x-3)^2를 나타낸다. 서로 다른 두 함수를 하나의 조각함수로 잇지 않는다.",
       "mappedTo": [
-        "panels[0].plan.graphPlan.coefficients",
-        "panels[1].plan.graphPlan.coefficients",
+        "panels[0].plan.graphPlan.pieces[0].coefficients",
+        "panels[1].plan.graphPlan.pieces[0].coefficients",
         "panels[0].caption",
         "panels[1].caption"
       ]
     },
     {
       "id": "c2",
-      "condition": "For f1 the three roots are simple and the sign pattern is negative, positive, negative, positive. For f2, 1 is a simple root and 3 is a double root, so f2 remains positive on both sides of 3.",
+      "condition": "첫째 패널의 근 1,2,3은 단순근이다. 둘째 패널에서 1은 단순근, 3은 중근이다. 각 패널의 requiredPoints는 해당 다항식의 정확한 근과 극점을 담는다.",
       "mappedTo": [
+        "panels[0].plan.graphPlan.requiredPoints",
+        "panels[1].plan.graphPlan.requiredPoints",
         "panels[0].caption",
         "panels[1].caption"
-      ]
-    },
-    {
-      "id": "c3",
-      "condition": "Integral from 1 to 3 of f1 is 0; integral from 1 to 3 of f2 is 4/3. Thus the maximum is 4/3.",
-      "mappedTo": [
-        "panels[0].caption",
-        "panels[1].caption",
-        "caption"
       ]
     }
   ],
   "newVisualInformation": [
-    "The two valid source-derived cubics are shown in separate exact panels, with their roots, repeated-root distinction, and corresponding exact integral values. They are not spliced into one function."
+    "조건에서 유도한 두 삼차함수를 별도 패널로 비교하고 정확한 근·극점 및 단순근과 중근의 차이를 보여 준다."
   ],
-  "sourceQuote": "[단답형3] 최고차항의 계수가 $1$인 삼차함수 $f(x)$에 대하여 $g(x)=f(x)+|f(x)|$가 다음 조건을 만족시킬 때, $\\displaystyle\\int_1^3 f(x)dx$의 최댓값을 구하시오. [6점]\n(가) $g(0)+g(3)=0$\n(나) $\\displaystyle\\int_0^x g(t)dt=0$을 만족시키는 자연수 $x$의 개수는 $1$이다.\n(다) $x\\ge3$인 실수 $x$에 대하여 $\\displaystyle\\int_3^x f(t)dt\\ge0$이다.\n(라) $f(x)=0$의 근은 모두 정수이다."
+  "sourceQuote": "최고차항의 계수가 $1$인 삼차함수 $f(x)$"
 }
