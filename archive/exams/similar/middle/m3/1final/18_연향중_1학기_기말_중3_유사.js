@@ -464,7 +464,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "지면에서 출발한 물체가 높이 120 m를 지나는 시각은 4초와 6초이다. 먼저 만나는 점의 가로좌표는 4이므로 정답은 4초이다.",
+    "solutionImageCaption": "지면에서 출발한 물체가 높이 120 m를 지나는 시각은 4초와 6초이다. 먼저 만나는 점의 가로좌표는 4이므로 정답은 4초이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
