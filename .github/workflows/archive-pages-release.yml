@@ -327,6 +327,16 @@ jobs:
             --package-report "$RELEASE_EVIDENCE_DIR/pages-site-package.json" \
             --gate-evidence "$RELEASE_EVIDENCE_DIR/context.txt"
 
+      - name: Upload item and visual check results for issue reconciliation
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-content-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/archive-content-checks/*.json
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload release diagnostics, including failed and deferred runs
         if: always()
         uses: actions/upload-artifact@v4

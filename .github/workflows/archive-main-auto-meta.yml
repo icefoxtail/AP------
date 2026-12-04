@@ -180,6 +180,8 @@ jobs:
       # First save: only the lanes publication needs (publishable), so a long reviewed/inbox pass cannot hold a release back.
       - name: Prepare only the required lanes first
         id: prepare_required
+        env:
+          ARCHIVE_SVG_DEFECT_REPORT: ${{ runner.temp }}/archive-content-checks/required.json
         timeout-minutes: 60
         run: node tools/ci/archive-registration-writer.mjs --required-only --work-dir "$WRITER_WORK_DIR"
       - name: Persist the required lanes before the long pass
@@ -219,6 +221,8 @@ jobs:
       # merge's work, which the registration run queued by its push does from the latest main. Stop here instead of computing it twice.
       - name: Prepare only changed native registration lanes in one transaction
         id: prepare
+        env:
+          ARCHIVE_SVG_DEFECT_REPORT: ${{ runner.temp }}/archive-content-checks/continuation.json
         if: success() && steps.persist_required.outputs.overlaid != 'true'
         timeout-minutes: 150
         run: node tools/ci/archive-registration-writer.mjs --work-dir "$WRITER_WORK_DIR"
@@ -293,6 +297,15 @@ jobs:
         with:
           path: ${{ runner.temp }}/uid-image-roster.json
           key: uid-image-roster-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload item and visual check results for issue reconciliation
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-content-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/archive-content-checks/*.json
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Upload registration evidence including isolated failures and no-op decisions
         if: always()
         uses: actions/upload-artifact@v4
