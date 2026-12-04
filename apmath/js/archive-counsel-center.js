@@ -10,6 +10,7 @@
     const pageSize = 60;
     let taxonomy;
     let examList;
+    const hasSource = file => Boolean(file && !file.startsWith('MIXED:'));
 
     function registeredExams() {
         if (!examList) {
@@ -41,7 +42,7 @@
     }
 
     async function readBank(file) {
-        if (!file || file.startsWith('MIXED:')) return null;
+        if (!hasSource(file)) return null;
         const payload = await reportCenterFetchArchiveBankByFile(sourceUrl(file));
         return payload?.ok ? payload.list : null;
     }
@@ -65,20 +66,34 @@
         return taxonomy;
     }
 
-    function open(initialFile = '') {
+    function open(initialFile = '', initialStudent = null) {
         reportCenterExitSchoolExamPrintMode();
-        if (reportCenterShowWideModal('출제 결과 상담', '<div id="archive-counsel-center" class="ac-center"></div>') === false) return;
+        const title = initialFile ? '시험지 분석표' : '출제 결과 상담';
+        if (reportCenterShowWideModal(title, '<div id="archive-counsel-center" class="ac-center"></div>') === false) return;
         const host = document.getElementById('archive-counsel-center');
-        if (host) mount(host, state.db, path => api.get(path), (path, body) => api.post(path, body), initialFile);
+        if (host) mount(host, state.db, path => api.get(path), (path, body) => api.post(path, body), initialFile, initialStudent);
     }
 
     function openFromArchive() {
-        const file = new URLSearchParams(root.location.search).get('examAnalysis');
-        if (file) open(file);
+        const query = new URLSearchParams(root.location.search);
+        const file = query.get('examAnalysis');
+        if (file) {
+            open(file);
+            return;
+        }
+        const target = {
+            classId: query.get('counselClass'),
+            assignmentId: query.get('counselAssignment'),
+            sessionId: query.get('counselSession'),
+            studentId: query.get('counselStudent')
+        };
+        if (Object.values(target).every(Boolean)) open('', target);
     }
 
-    function mount(host, db, request, write, initialFile) {
+    function mount(host, db, request, write, initialFile, initialStudent) {
         let linkedFile = initialFile;
+        let studentLinkStatus = initialStudent ? '학생 상담지를 불러오는 중입니다.' : '';
+        const linked = Boolean(initialFile || initialStudent);
         const appendices = new Map();
         const ratesBySession = new Map();
         const raw = new Map((db.class_exam_assignments || []).map(row => [String(row.id), row]));
@@ -113,8 +128,7 @@
         let disposed = false;
         const filters = { grade: '', school: '', year: '', kind: '' };
 
-        host.innerHTML = '<section class="ac-finder find-panel" aria-label="상담할 시험 찾기">' +
-            '<div class="find-search-row"><input type="search" data-ac-search aria-label="시험 검색" placeholder="학교명 또는 시험 이름 검색" autocomplete="off"></div>' +
+        const finder = '<div class="find-search-row"><input type="search" data-ac-search aria-label="시험 검색" placeholder="학교명 또는 시험 이름 검색" autocomplete="off"></div>' +
             '<div class="find-grades" role="group" aria-label="학년">' + ['', ...grades].map(grade =>
                 '<button type="button" class="find-grade" data-grade="' + grade + '" data-ac-action="grade" data-value="' + grade +
                 '" aria-pressed="' + !grade + '">' + (grade || '전체') + '</button>').join('') + '</div>' +
@@ -123,7 +137,10 @@
             '<label class="finder-field"><span>연도</span><select data-ac-select="year"></select></label>' +
             '<label class="finder-field"><span>자료 구분</span><select data-ac-select="kind"></select></label></div>' +
             '<div class="find-resultbar"><h2>등록 시험지</h2><span data-ac-count role="status"></span></div>' +
-            '<div class="exam-rows" data-ac-exams aria-label="등록 시험지 목록"></div>' +
+            '<div class="exam-rows" data-ac-exams aria-label="등록 시험지 목록"></div>';
+        host.innerHTML = '<section class="ac-finder find-panel" aria-label="상담할 시험 찾기">' +
+            (linked ? '<details class="find-more" data-ac-linked-finder><summary>다른 시험지 찾기</summary>' +
+                '<div class="find-panel">' + finder + '</div></details>' : finder) +
             '<label class="finder-field" data-ac-assignment-label hidden><span>반 · 출제 회차</span><select data-ac-select="assignment"></select></label></section>' +
             '<div class="ac-tabs" role="tablist" aria-label="결과 보기" hidden>' +
             tabKeys.map(key => '<button type="button" role="tab" id="ac-tab-' + key + '" aria-controls="ac-panel" data-ac-action="tab" data-value="' +
@@ -133,6 +150,7 @@
 
         const find = selector => host.querySelector(selector);
         const valueOf = type => find('[data-ac-select="' + type + '"]');
+        const linkedFinder = find('[data-ac-linked-finder]');
         const panel = find('#ac-panel');
         const live = find('.ac-live');
         const documents = root.ArchiveCounselStore.create((method, path, body) => method === 'GET'
@@ -171,6 +189,18 @@
             dispose();
             return true;
         };
+
+        function selectStudent(id) {
+            resetPublication();
+            sessionId = id;
+            rosterStudentId = '';
+            questionNo = 0;
+            tab = 'student';
+            updateAssignmentOptions();
+            render();
+            loadDraft();
+            void loadAppendixRates(selectedContext());
+        }
 
         function selectedContext() {
             const session = selectedPack()?.submitted.find(row => row.id === sessionId);
@@ -240,7 +270,7 @@
         }
 
         async function loadAppendixRates(context, retry = false) {
-            if (!context || group.file.startsWith('MIXED:')) return;
+            if (!context || !hasSource(group.file)) return;
             const key = context.session_id;
             const current = appendixRateState(key);
             if (current.status === 'loading' || !retry && current.status !== 'idle') return;
@@ -263,7 +293,7 @@
         }
 
         function updateGroups() {
-            groups = Model.examGroups([...raw.values()], db.classes, catalog);
+            groups = Model.examGroups([...raw.values()], db.classes, catalog, initialStudent?.assignmentId);
             if (group) {
                 group = groups.find(row => row.file === group.file) || group;
                 assignment = group.assignments.find(row => row.id === assignment?.id) || group.assignments[0] || null;
@@ -293,7 +323,7 @@
             const tokens = find('[data-ac-search]').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
             const filtered = bySchool.filter(row => (!filters.year || String(row.year) === filters.year) &&
                 tokens.every(token => ([row.year, row.title, row.school, row.grade, row.subject, row.kind].join(' ') + ' ' + row.assignments.map(item => item.title + ' ' + item.className).join(' ')).toLowerCase().includes(token)));
-            if (group && !filtered.some(row => row.file === group.file)) chooseExam('');
+            if (group && !filtered.some(row => row.file === group.file)) chooseExam(null);
             find('[data-ac-count]').textContent = starting && !groups.length ? '' : filtered.length + '개';
             const list = find('[data-ac-exams]');
             const offset = group ? list.scrollTop : 0;
@@ -355,22 +385,22 @@
             return true;
         }
 
-        function chooseExam(file) {
+        function chooseExam(file, assignmentId) {
             const requestId = ++paperRequest;
             group = groups.find(row => row.file === file) || null;
             selectedBank = null;
             previousBank = null;
             bankStatus = '';
-            tab = group?.file.startsWith('MIXED:') ? 'student' : 'analysis';
-            chooseAssignment(group?.assignments[0]?.id);
+            tab = group && !hasSource(group.file) ? 'student' : 'analysis';
+            chooseAssignment(assignmentId || group?.assignments[0]?.id);
             if (!group) return;
             const key = group.file;
-            bankStatus = key.startsWith('MIXED:') ? '' : '문항 분석을 불러오는 중입니다.';
+            bankStatus = hasSource(key) ? '문항 분석을 불러오는 중입니다.' : '';
             render();
             readBank(key).then(bank => {
                 if (!host.isConnected || paperRequest !== requestId) return;
                 selectedBank = bank;
-                bankStatus = bank || key.startsWith('MIXED:') ? '' : '문항 원본을 불러오지 못했습니다.';
+                bankStatus = bank || !hasSource(key) ? '' : '문항 원본을 불러오지 못했습니다.';
                 render();
             });
             if (group.previousFile) readBank(group.previousFile).then(bank => {
@@ -402,7 +432,7 @@
 
         function visibleTabs() {
             if (!group) return [];
-            if (group.file.startsWith('MIXED:')) return tabKeys.slice(1);
+            if (!hasSource(group.file)) return tabKeys.slice(1);
             return assignment ? tabKeys : ['analysis'];
         }
 
@@ -420,7 +450,7 @@
             const requestId = ++gradeRequest;
             discoveringGrade = true;
             gradeError = false;
-            if (assignment.file.startsWith('MIXED:')) void loadPack(assignment);
+            if (!hasSource(assignment.file)) void loadPack(assignment);
             render();
             try {
                 const result = await request('counsel-reports/grade-analysis?' + new URLSearchParams({ assignment_id: assignment.id }));
@@ -487,7 +517,7 @@
                 (image ? '<img src="' + esc(image) + '" alt="' + esc(rawQuestion.imageAlt || question.no + '번 문제 그림') + '" loading="lazy" decoding="async">' : '') +
                 (choices.length ? '<ol>' + choices.map(choice => '<li>' + reportCenterArchiveTextToHtml(choice) + '</li>').join('') + '</ol>' : '') +
                 '</div>' : '';
-            const links = assignment.file.startsWith('MIXED:') ? '' : '<div class="ac-actions"><a target="_blank" rel="noopener" href="' +
+            const links = !hasSource(assignment.file) ? '' : '<div class="ac-actions"><a target="_blank" rel="noopener" href="' +
                 esc(sourceUrl(assignment.file, 'exam')) + '">원본 시험지</a><a target="_blank" rel="noopener" href="' +
                 esc(sourceUrl(assignment.file, 'sol')) + '">해설 열기</a></div>';
             target.innerHTML = '<h3>' + question.no + '번 <span class="' + (mark === 'wrong' ? 'ac-orange' : '') + '">' + View.marks[mark] +
@@ -511,7 +541,7 @@
             const rateStatus = appendixRateState().status;
             return '<div class="ac-student-view">' + studentList(pack, true) + '<div class="ac-result">' +
                 (entry ? '<div data-ac-counsel-tools>' + saveControls() + '</div>' +
-                    (!group.file.startsWith('MIXED:') ? '<div class="ac-actions ac-output-options">' +
+                    (hasSource(group.file) ? '<div class="ac-actions ac-output-options">' +
                         action('시험지 분석표 보기', 'tab', 'analysis') +
                         '<label><input type="checkbox" data-ac-appendix' + (selectedAppendix() ? ' checked' : '') +
                         (!selectedBank?.length || rateStatus === 'loading' || row.pendingPublication ? ' disabled' : '') +
@@ -525,7 +555,9 @@
                     View.attemptPage(group, entry, row.memo, true) +
                     '<label class="ac-memo">선생님 의견 <small>상담 저장을 누르면 이번 응시에 보관됩니다.</small><textarea data-ac-memo maxlength="180" rows="2"' +
                     (entry.session.archived ? ' readonly' : '') + '>' + esc(row.memo) + '</textarea></label>' +
-                    View.examPage(group, entry, selectedBank, previousBank, true) +
+                    (hasSource(group.file) && bankStatus.includes('불러오는 중')
+                        ? '<p class="ac-state" role="status">시험지 분석을 불러오는 중입니다.</p>'
+                        : View.examPage(group, entry, selectedBank, previousBank, true)) +
                     '<div data-ac-appendix-preview>' + appendixPreview() + '</div>'
                     : '<p class="ac-empty">' + (rosterStudentId ? '이 학생의 선택한 회차에 저장된 결과가 없습니다.' :
                         '학생을 선택하면 상담지가 표시됩니다.') + '</p>') + '</div></div>';
@@ -558,10 +590,11 @@
                 button.tabIndex = active ? 0 : -1;
             }
             panel.setAttribute('aria-labelledby', 'ac-tab-' + tab);
-            if (catalogError) live.innerHTML = '등록 시험지 목록을 불러오지 못했습니다. ' + action('목록 다시 불러오기', 'catalog');
-            else live.textContent = '';
+            if (studentLinkStatus) live.textContent = studentLinkStatus;
+            else if (catalogError) live.innerHTML = '등록 시험지 목록을 불러오지 못했습니다. ' + action('목록 다시 불러오기', 'catalog');
+            else live.textContent = linkedFile && !group ? '시험지 분석표를 불러오는 중입니다.' : '';
             if (!group) {
-                if (!catalogError && refreshError) live.textContent = '최신 출제 이력을 불러오지 못했습니다.';
+                if (!studentLinkStatus && !linkedFile && !catalogError && refreshError) live.textContent = '최신 출제 이력을 불러오지 못했습니다.';
                 panel.replaceChildren();
                 return;
             }
@@ -704,9 +737,11 @@
                 updateExamOptions();
             }
             if (acAction === 'exam') {
+                studentLinkStatus = '';
                 linkedFile = '';
                 if (value !== group?.file) chooseExam(value);
                 else if (tab !== 'analysis') showTab('analysis');
+                if (linkedFinder) linkedFinder.open = false;
                 updateExamOptions();
                 find('.ac-tabs button[aria-selected="true"]')?.focus();
             }
@@ -715,14 +750,7 @@
                 find('#ac-tab-' + value)?.focus({ preventScroll: true });
             }
             if (acAction === 'student') {
-                resetPublication();
-                sessionId = value;
-                rosterStudentId = '';
-                questionNo = 0;
-                tab = 'student';
-                render();
-                loadDraft();
-                void loadAppendixRates(selectedContext());
+                selectStudent(value);
                 [...host.querySelectorAll('[data-ac-action="student"]')].find(row => row.dataset.value === value)?.focus({ preventScroll: true });
             }
             if (acAction === 'roster-student') {
@@ -821,8 +849,9 @@
                         if (groups.some(row => row.file === linkedFile && row.file.startsWith('original/'))) {
                             chooseExam(linkedFile);
                             updateExamOptions();
-                            find('#ac-tab-analysis')?.focus();
+                            find('#ac-tab-analysis')?.focus({ preventScroll: true });
                         } else {
+                            linkedFinder.open = true;
                             toast('연결된 시험지를 등록 목록에서 찾지 못했습니다.', 'warn');
                         }
                         linkedFile = '';
@@ -834,9 +863,40 @@
             }
         }
 
+        async function loadLinkedStudent(target, catalogLoaded) {
+            try {
+                const query = new URLSearchParams({ class: target.classId, assignment: target.assignmentId });
+                const [reply] = await Promise.all([request('exam-sessions/by-class?' + query), catalogLoaded]);
+                if (!host.isConnected || !studentLinkStatus) return;
+                const rawAssignment = reply?.success === true && reply.assignments?.find(row =>
+                    String(row.id) === target.assignmentId && String(row.class_id) === target.classId);
+                if (!rawAssignment) throw new Error('출제 회차 미확인');
+                raw.set(target.assignmentId, rawAssignment);
+                updateGroups();
+                const targetGroup = groups.find(row => row.assignments.some(item => item.id === target.assignmentId));
+                const targetAssignment = targetGroup?.assignments.find(item => item.id === target.assignmentId);
+                if (!targetAssignment) throw new Error('상담 가능한 출제 회차 미확인');
+                const pack = Model.buildPack(reply, targetAssignment, db.students);
+                if (!pack.submitted.some(row => row.id === target.sessionId && row.studentId === target.studentId)) {
+                    throw new Error('학생 응시 미확인');
+                }
+                packs.set(targetAssignment.id, pack);
+                studentLinkStatus = '';
+                chooseExam(targetGroup.file, targetAssignment.id);
+                selectStudent(target.sessionId);
+                find('#ac-tab-student')?.focus({ preventScroll: true });
+            } catch {
+                if (!host.isConnected || !studentLinkStatus) return;
+                studentLinkStatus = '연결된 학생 상담지를 확인하지 못했습니다.';
+                linkedFinder.open = true;
+                render();
+            }
+        }
+
         updateGroups();
         render();
-        void loadCatalog();
+        const catalogLoaded = loadCatalog();
+        if (initialStudent) void loadLinkedStudent(initialStudent, catalogLoaded);
         discover().then(ok => { refreshError = !ok; }).catch(() => { refreshError = true; }).finally(render);
     }
 

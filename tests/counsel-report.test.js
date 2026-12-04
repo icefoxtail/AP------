@@ -148,8 +148,9 @@ const ids = { classId: 'C1', assignmentId: 'as1', studentId: 'S1' };
 {
   const ws = read('apmath/js/ws-exam-workspace.js');
   const fn = ws.match(/function wsxCounselLink\(row\) \{[\s\S]*?\n\}/)[0];
-  assert.match(fn, /counsel-report\.html\?/);
-  assert.match(fn, /student=\$\{encodeURIComponent\(row\.sid\)\}/);
+  assert.match(fn, /href="\.\/\?/);
+  assert.match(fn, /counselClass: wsx\.classId, counselAssignment: assignmentId/);
+  assert.match(fn, /counselSession: sessionId, counselStudent: row\.sid/);
   assert.ok(!/\.name|studentName/.test(fn), 'link carries ids only, never a name');
   assert.match(fn, /assignment_id/);
   const manifest = JSON.parse(read('tools/archive-pages-release-manifest.json'));

@@ -279,23 +279,25 @@
         const knownProfile = profile && !profile.stages[0];
         const comparison = knownProfile && before && !before.stages[0];
         const hard = entry.questions.filter(q => q.difficulty >= 4);
-        const focused = hard.filter(q => entry.marks[q.no - 1] === 'wrong');
-        const focusRows = [...focused, ...hard.filter(q => entry.marks[q.no - 1] !== 'wrong')].slice(0, 7);
+        const wrongQuestions = entry.questions.filter(q => entry.marks[q.no - 1] === 'wrong');
+        const focusRows = wrongQuestions.length <= 6 ? wrongQuestions : wrongQuestions
+            .sort((a, b) => (b.difficulty ?? 0) - (a.difficulty ?? 0) || a.no - b.no)
+            .slice(0, 6);
+        const hardWrongs = hard.filter(q => entry.marks[q.no - 1] === 'wrong');
         const first = hard.filter(q => q.no <= Math.ceil(entry.questions.length * 0.6));
         const confirmed = entry.report.totals.correct + entry.report.totals.wrong;
         const naturalCopy = entry.parentCopyVersion === 1;
-        const focusDetail = !naturalCopy ? '학생의 오답을 먼저 표시' : focused.length
-            ? '오답으로 확인된 문항부터 표시했습니다.'
-            : hard.some(q => entry.marks[q.no - 1] === 'correct')
-                ? '문항 순서로 표시했습니다.' : '이 문항들의 결과는 아직 확인되지 않았습니다.';
+        const focusDetail = wrongQuestions.length > focusRows.length
+            ? '오답 ' + wrongQuestions.length + '개 중 난도가 높은 6개'
+            : '오답 ' + focusRows.length + '개';
         const burden = naturalCopy
             ? (hard.length ? '4~5단계 문항은 ' + hard.map(q => q.no).join(', ') + '번에 나왔습니다.' : '')
             : hard.length && first.length > hard.length / 2
             ? '고난도 ' + hard.length + '문항 중 ' + first.length + '문항이 ' + Math.ceil(entry.questions.length * 0.6) + '번 안에 나왔습니다. 이 구간에서 오래 막히면 뒤 문항의 풀이 시간이 줄어들 수 있습니다.'
             : hard.length ? '고난도 문항은 ' + hard.map(q => q.no + '번').join(' · ') + '에 배치됐습니다. 각 문항의 풀이 단계와 서술 부담을 확인합니다.' : '';
-        const rows = focusRows.map(q => '<tr><th scope="row">' + q.no + '번</th><td>' + q.difficulty + '단계</td><td class="' +
-            (entry.marks[q.no - 1] === 'wrong' ? 'ac-orange' : '') + '">' + marks[entry.marks[q.no - 1]] +
-            '</td><td>' + esc((naturalCopy && parentMethods.get(q.method)) || q.method || q.type || q.unit || '분류 미확인') + '</td></tr>').join('');
+        const rows = focusRows.map(q => '<tr><th scope="row">' + q.no + '번</th><td>' +
+            (q.difficulty ? q.difficulty + '단계' : '—') + '</td><td class="ac-orange">오답</td><td>' +
+            esc((naturalCopy && parentMethods.get(q.method)) || q.method || q.type || q.unit || '분류 미확인') + '</td></tr>').join('');
         return '<article class="ac-paper ac-exam">' + paperHeader(group.title.includes('기말') ? '기말 시험지 분석' : '시험지 분석', group.title, entry.session.name + ' · ' + entry.pack.assignment.className, '2 / 2') +
             '<section>' + rowTitle(comparison ? '전년 같은 시험과 비교' : '이번 시험 난도 분포', '학원 문항 분석 기준') +
             (knownProfile ? '<div class="ac-compare-callout"><span>4·5단계 고난도</span><strong>' +
@@ -309,8 +311,8 @@
             '</div><p class="ac-key"><b>O</b> 정답 <b class="ac-orange">×</b> 오답 <b>·</b> 미확인 <span>점선: 서술형</span></p></section>' +
             (burden ? '<aside class="ac-burden"><b>' + (naturalCopy ? '난도가 높았던 문항' : '풀이 부담이 컸던 구간') +
                 '</b><p>' + esc(burden) +
-                (!naturalCopy && confirmed && focused.length ? ' 이 학생은 고난도 문항 중 ' + focused.map(q => q.no + '번').join(' · ') + '에서 오답이 확인됐습니다.' : '') + '</p></aside>' : '') +
-            (rows ? '<section>' + rowTitle(naturalCopy ? '고난도 문항의 풀이 핵심' : '고난도 문항 풀이 근거', focusDetail) +
+                (!naturalCopy && confirmed && hardWrongs.length ? ' 이 학생은 고난도 문항 중 ' + hardWrongs.map(q => q.no + '번').join(' · ') + '에서 오답이 확인됐습니다.' : '') + '</p></aside>' : '') +
+            (rows ? '<section>' + rowTitle('오답 문항의 풀이 핵심', focusDetail) +
                 '<table class="ac-focus-table"><thead><tr><th scope="col">문항</th><th scope="col">난도</th><th scope="col">결과</th><th scope="col">' +
                 (naturalCopy ? '풀이 핵심' : '요구한 풀이') + '</th></tr></thead><tbody>' +
                 rows + '</tbody></table></section>' : '') +

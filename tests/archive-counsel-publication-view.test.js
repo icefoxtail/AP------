@@ -116,33 +116,31 @@ test('모두 확인된 0점 결과는 미확인 표시로 바꾸지 않는다', 
     assert.doesNotMatch(html, /결과 미확인|채점 진행/);
 });
 
-test('고난도 결과에 맞는 안내를 표시하고 검토된 풀이 표현만 자연스럽게 바꾼다', () => {
+test('상담지 풀이 표에는 실제 오답만 난도순으로 최대 6개 표시한다', () => {
     const entry = resultEntry();
-    entry.questions = Array.from({ length: 12 }, (_, i) => ({ no: i + 1, difficulty: 2 }));
-    entry.questions[7] = { no: 8, difficulty: 4, method: '반원의 세 호를 길이비로 나눠 중심각을 복원한다' };
-    entry.questions[11] = { no: 12, difficulty: 4, method: '남은 구의 부피로 반지름을 찾고 곡면·절단면을 합한다' };
+    entry.questions = [1, 2, null, 4, 4, 5, 3, 4, 4, 5, 5, 4].map((difficulty, i) => ({ no: i + 1, difficulty }));
+    entry.questions[7].method = '반원의 세 호를 길이비로 나눠 중심각을 복원한다';
+    entry.questions[11].method = '<직접 작성한 복원·결합 설명>';
+    const render = () => view.examPage({ title: '학교 기말' }, entry, [], [], false, { current: null, previous: null });
+    const focus = html => html.match(/<table class="ac-focus-table">.*?<\/table>/)?.[0] || '';
+    const numbers = html => [...focus(html).matchAll(/<th scope="row">(\d+)번/g)].map(match => Number(match[1]));
+
+    entry.marks = Array(12).fill('correct');
+    assert.equal(focus(render()), '', '만점이면 표가 없다');
     entry.marks = Array(12).fill('unchecked');
-    entry.report.totals = { total: 12, correct: 0, wrong: 0, unchecked: 12 };
-    const originalMethods = entry.questions.map(q => q.method);
-    const render = value => view.examPage({ title: '학교 기말' }, value, [], [], false, { current: null, previous: null });
-    const unknown = render(entry);
-    assert.match(unknown, /고난도 문항의 풀이 핵심/);
-    assert.match(unknown, /이 문항들의 결과는 아직 확인되지 않았습니다/);
-    assert.doesNotMatch(unknown, /학생의 오답을 먼저|오답으로 확인된 문항부터/);
-    assert.match(unknown, /반원을 이루는 세 호의 길이 비를 이용해 중심각을 구합니다/);
-    assert.match(unknown, /남은 부분의 부피로 반지름을 구하고, 곡면과 잘린 면의 넓이를 더합니다/);
-    assert.deepEqual(entry.questions.map(q => q.method), originalMethods);
+    assert.equal(focus(render()), '', '미확인 문항은 오답으로 표시하지 않는다');
 
-    entry.marks[11] = 'wrong';
-    const wrong = render(entry);
-    assert.match(wrong, /오답으로 확인된 문항부터 표시했습니다/);
-    assert.ok(wrong.indexOf('<th scope="row">12번') < wrong.indexOf('<th scope="row">8번'));
-    entry.marks[11] = 'correct';
-    const correct = render(entry);
-    assert.match(correct, /문항 순서로 표시했습니다/);
-    assert.doesNotMatch(correct, /이 문항들의 결과는 아직 확인되지 않았습니다/);
+    [1, 3, 5, 8, 9, 12].forEach(no => { entry.marks[no - 1] = 'wrong'; });
+    const six = render();
+    assert.deepEqual(numbers(six), [1, 3, 5, 8, 9, 12]);
+    assert.match(focus(six), /3번<\/th><td>—<\/td>/);
+    assert.match(focus(six), /반원을 이루는 세 호의 길이 비를 이용해 중심각을 구합니다/);
+    assert.match(focus(six), /&lt;직접 작성한 복원·결합 설명&gt;/);
 
-    entry.questions[7].method = '<직접 작성한 복원·결합 설명>';
-    assert.match(render(entry), /&lt;직접 작성한 복원·결합 설명&gt;/);
-    assert.match(render({ ...entry, parentCopyVersion: undefined }), /남은 구의 부피로 반지름을 찾고 곡면·절단면을 합한다/);
+    [4, 6, 7].forEach(no => { entry.marks[no - 1] = 'wrong'; });
+    entry.marks[10] = 'correct';
+    const many = render();
+    assert.deepEqual(numbers(many), [6, 4, 5, 8, 9, 12]);
+    assert.match(many, /오답 9개 중 난도가 높은 6개/);
+    assert.equal((focus(many).match(/class="ac-orange">오답</g) || []).length, 6);
 });
