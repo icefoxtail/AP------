@@ -46,7 +46,7 @@ window.questionBank = [
       "ㄷ, ㄹ"
     ],
     "answer": "⑤",
-    "solution": "두 삼각형에서 $\\overline{AC}$는 공통인 변이다.\n또 $\\angle BAC=\\angle DAC$이다.\nㄱ. $\\angle ABC$와 $\\angle ACD$는 서로 대응하는 각이 아니므로 합동이 보장되지 않는다.\nㄴ. 두 변과 그 사이가 아닌 각이 각각 같아도 항상 합동인 것은 아니다.\nㄷ. $\\angle ACB=\\angle ACD$이면 한 변과 그 양 끝 각이 각각 같으므로 ASA 합동이다.\nㄹ. $\\overline{AB}=\\overline{AD}$이면 두 변과 그 끼인각이 각각 같으므로 SAS 합동이다.\n따라서 ㄷ, ㄹ이 옳다.",
+    "solution": "두 삼각형에서 $\\overline{AC}$는 공통인 변이다.\n또 $\\angle BAC=\\angle DAC$이다.\nㄱ. 두 삼각형의 대응 순서는 $A\\leftrightarrow A$, $B\\leftrightarrow D$, $C\\leftrightarrow C$이다.\n$\\angle ABC$와 $\\angle ACD$는 서로 대응하는 각이 아니므로 합동이 보장되지 않는다.\nㄱ의 조건에서 같은 크기가 되는 두 각만으로는 공통변 $AC$의 양 끝 각이 모두 같다고 할 수 없다.\nㄴ. $\\overline{AC}$와 $\\overline{BC}$가 각각 $\\overline{AC}$와 $\\overline{DC}$에 대응한다.\n그러나 같은 각인 $\\angle BAC$와 $\\angle DAC$는 이 두 변의 끼인각이 아니다.\n따라서 두 변과 그 사이가 아닌 각이 각각 같아도 항상 합동인 것은 아니다.\nㄷ. $\\angle ACB=\\angle ACD$이면 한 변과 그 양 끝 각이 각각 같으므로 ASA 합동이다.\nㄹ. $\\overline{AB}=\\overline{AD}$이면 두 변과 그 끼인각이 각각 같으므로 SAS 합동이다.\n따라서 ㄷ, ㄹ이 옳다.",
     "questionType": "객관식",
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
@@ -99,9 +99,12 @@ window.questionBank = [
     "problemTypeKey": "PT_M1_CONGRUENCE_DATA_TRANSFER",
     "templateKey": "TPL_M1_CONGRUENCE_DATA_TRANSFER_EQUILATERAL_SAS_TRANSFER",
     "difficultyBucket": 4,
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_EQUILATERAL_TRIANGLE",
+      "CC_TRIANGLE_ANGLE_SUM"
+    ],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 4,
@@ -114,7 +117,7 @@ window.questionBank = [
       "ㄱ, ㄷ, ㄹ"
     ],
     "answer": "②",
-    "solution": "중심각의 크기의 비는 $40:80=1:2$이다.\nㄱ. 호의 길이는 중심각의 크기에 정비례하므로 호 $CD$의 길이는 $4\\times2=8\\text{ cm}$이다.\nㄴ. 호 $CD$의 중점을 $P$라 하면 $\\overline{CP}=\\overline{PD}=\\overline{AB}$이다.\n삼각형 $CPD$에서 $\\overline{CD}<\\overline{CP}+\\overline{PD}=2\\overline{AB}$이므로 틀리다.\nㄷ. 부채꼴의 넓이도 중심각의 크기에 정비례하므로 옳다.\nㄹ. 현과 호로 둘러싸인 도형은 활꼴이다.\n따라서 ㄱ, ㄷ이 옳다.",
+    "solution": "중심각의 크기의 비는 $40:80=1:2$이다.\nㄱ. 호의 길이는 중심각의 크기에 정비례하므로 호 $CD$의 길이는 $4\\times2=8\\text{ cm}$이다.\nㄴ. 호 $CD$의 중점을 $P$라 하자.\n$\\angle COP=\\angle POD=40^\\circ$이다.\n한 원에서 중심각의 크기가 같으면 현의 길이도 같으므로\n$\\overline{CP}=\\overline{PD}=\\overline{AB}$이다.\n삼각형 $CPD$에서 $\\overline{CD}<\\overline{CP}+\\overline{PD}=2\\overline{AB}$이므로 틀리다.\nㄷ. 부채꼴의 넓이도 중심각의 크기에 정비례하므로 옳다.\nㄹ. 현과 호로 둘러싸인 도형은 활꼴이다.\n따라서 ㄱ, ㄷ이 옳다.",
     "questionType": "객관식",
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
@@ -133,9 +136,11 @@ window.questionBank = [
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
     "templateKey": "TPL_CIRCLE_ANGLE_DEFINITION_CLAIM_AUDIT",
     "difficultyBucket": 2,
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_TRIANGLE_INEQUALITY"
+    ],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 5,
@@ -181,7 +186,7 @@ window.questionBank = [
       "$(32\\pi - 64)\\text{ cm}^2$"
     ],
     "answer": "⑤",
-    "solution": "반지름이 $16\\text{ cm}$인 사분원의 넓이는\n$\\pi\\times16^2\\times\\dfrac14=64\\pi$\n반지름이 $8\\text{ cm}$인 반원 두 개의 넓이의 합은\n$2\\times\\pi\\times8^2\\times\\dfrac12=64\\pi$\n두 넓이의 합이 같으므로 사분원 안에서 두 반원에 모두 포함되지 않는 색칠 부분의 넓이는 두 반원이 겹친 부분의 넓이와 같다.\n$AB$, $BC$의 중점을 각각 $M$, $N$이라 하고, 정사각형의 중심을 $P$라 하자.\n$MBNP$는 한 변이 $8\\text{ cm}$인 정사각형이다.\n겹친 부분은 중심이 각각 $M$, $N$인 반지름 $8\\text{ cm}$의 사분원 두 개의 넓이에서 정사각형 $MBNP$의 넓이를 뺀 것과 같다.\n따라서 색칠한 부분의 넓이는\n$2\\times\\pi\\times8^2\\times\\dfrac14-8\\times8$\n$=(32\\pi-64)\\text{ cm}^2$이다.",
+    "solution": "반지름이 $16\\text{ cm}$인 사분원의 넓이는\n$\\pi\\times16^2\\times\\dfrac14=64\\pi$\n반지름이 $8\\text{ cm}$인 반원 두 개의 넓이의 합은\n$2\\times\\pi\\times8^2\\times\\dfrac12=64\\pi$\n두 반원의 넓이를 더할 때 겹친 부분은 두 번 계산된다.\n두 반원이 덮은 넓이 = $64\\pi-$ (겹친 부분의 넓이)\n색칠한 부분의 넓이 = $64\\pi-$ (두 반원이 덮은 넓이)\n따라서 색칠한 부분의 넓이는 두 반원이 겹친 부분의 넓이와 같다.\n$AB$, $BC$의 중점을 각각 $M$, $N$이라 하고, 정사각형의 중심을 $P$라 하자.\n$MBNP$는 한 변이 $8\\text{ cm}$인 정사각형이다.\n$\\overline{MP}=\\overline{NP}=8\\text{ cm}$이므로 $P$는 두 반원의 공통점이다.\n$B$와 $P$를 잇는 선분을 기준으로 겹친 부분을 두 조각으로 나눈다.\n겹친 부분은 중심이 각각 $M$, $N$인 반지름 $8\\text{ cm}$의 사분원 두 개의 넓이에서 정사각형 $MBNP$의 넓이를 뺀 것과 같다.\n따라서 색칠한 부분의 넓이는\n$2\\times\\pi\\times8^2\\times\\dfrac14-8\\times8$\n$=(32\\pi-64)\\text{ cm}^2$이다.",
     "questionType": "객관식",
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
@@ -333,10 +338,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M1-RPM-213",
     "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
     "templateKey": "TPL_M1_SOLID_FIGURE_STANDARD_MEASURE",
-    "difficultyBucket": 3,
-    "crossConceptKeys": [],
+    "difficultyBucket": 2,
+    "crossConceptKeys": [
+      "CC_CIRCLE_SECTOR_AREA"
+    ],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 11,
@@ -349,7 +356,7 @@ window.questionBank = [
       "$432\\text{ cm}^3$"
     ],
     "answer": "⑤",
-    "solution": "우유갑을 바로 세웠을 때 우유가 차 있는 부분은 사각기둥이다.\n우유의 부피는 $6\\times6\\times5=180\\text{ cm}^3$\n우유갑을 거꾸로 세워도 우유의 부피는 변하지 않는다.\n거꾸로 세웠을 때 우유가 없는 부분도 사각기둥이다.\n빈 부분의 부피는 $6\\times6\\times7=252\\text{ cm}^3$\n우유갑 전체의 부피는 우유의 부피와 빈 부분의 부피의 합이다.\n따라서 $180+252=432\\text{ cm}^3$이다.",
+    "solution": "우유갑을 바로 세웠을 때 우유가 차 있는 부분은 사각기둥이다.\n밑넓이는 $6\\times6=36$이고 우유의 높이는 $5\\text{ cm}$이다.\n우유의 부피는 $6\\times6\\times5=180\\text{ cm}^3$\n우유갑을 거꾸로 세워도 우유의 부피는 변하지 않는다.\n거꾸로 세웠을 때 우유가 없는 부분도 사각기둥이다.\n빈 부분의 부피는 $6\\times6\\times7=252\\text{ cm}^3$\n우유갑 전체의 부피는 우유의 부피와 빈 부분의 부피의 합이다.\n따라서 $180+252=432\\text{ cm}^3$이다.",
     "questionType": "객관식",
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
@@ -435,10 +442,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M1-RPM-216",
     "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
     "templateKey": "TPL_M1_SOLID_FIGURE_NET_MEASURE",
-    "difficultyBucket": 3,
-    "crossConceptKeys": [],
+    "difficultyBucket": 2,
+    "crossConceptKeys": [
+      "CC_CONE_VOLUME"
+    ],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 14,
@@ -451,7 +460,7 @@ window.questionBank = [
       "$334\\pi\\text{ cm}^3$"
     ],
     "answer": "②",
-    "solution": "색칠한 부분을 포함하는 큰 직각삼각형을 회전시키면 원뿔이 된다.\n큰 원뿔의 반지름은 $5+3+4=12\\text{ cm}$\n높이는 $2+4+3=9\\text{ cm}$\n큰 원뿔의 부피는\n$\\dfrac13\\times\\pi\\times12^2\\times9=432\\pi$\n여기서 색칠하지 않은 부분을 회전시킨 입체의 부피를 빼자.\n맨 위의 작은 원뿔: $\\dfrac13\\times\\pi\\times4^2\\times3=16\\pi$\n가운데 원기둥: $\\pi\\times4^2\\times4=64\\pi$\n맨 아래 원기둥: $\\pi\\times(4+3)^2\\times2=98\\pi$\n따라서 구하는 부피는\n$432\\pi-(16\\pi+64\\pi+98\\pi)=254\\pi\\text{ cm}^3$이다.",
+    "solution": "색칠한 부분을 포함하는 큰 직각삼각형을 회전시키면 원뿔이 된다.\n큰 원뿔의 반지름은 $5+3+4=12\\text{ cm}$\n높이는 $2+4+3=9\\text{ cm}$\n큰 원뿔의 부피는\n$\\dfrac13\\times\\pi\\times12^2\\times9=432\\pi$\n여기서 색칠하지 않은 부분을 회전시킨 입체의 부피를 빼자.\n맨 위의 작은 원뿔: $\\dfrac13\\times\\pi\\times4^2\\times3=16\\pi$\n가운데 원기둥: $\\pi\\times4^2\\times4=64\\pi$\n맨 아래 원기둥의 반지름은 $4+3=7\\text{ cm}$이다.\n맨 아래 원기둥: $\\pi\\times(4+3)^2\\times2=98\\pi$\n따라서 구하는 부피는\n$432\\pi-(16\\pi+64\\pi+98\\pi)=254\\pi\\text{ cm}^3$이다.",
     "questionType": "객관식",
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
@@ -637,9 +646,12 @@ window.questionBank = [
     "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
     "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_STEM_LEAF_AUDIT",
     "difficultyBucket": 2,
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_MEDIAN",
+      "CC_MODE"
+    ],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "INTERDEPENDENT"
   },
   {
     "id": 20,
@@ -698,9 +710,11 @@ window.questionBank = [
     "problemTypeKey": "PT_M1_CONGRUENCE_DATA_TRANSFER",
     "templateKey": "TPL_M1_CONGRUENCE_DATA_TRANSFER_PROVE",
     "difficultyBucket": 2,
-    "crossConceptKeys": [],
+    "crossConceptKeys": [
+      "CC_PARALLEL_LINE_ANGLES"
+    ],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 22,
