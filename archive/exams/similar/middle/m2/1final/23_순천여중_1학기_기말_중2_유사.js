@@ -331,7 +331,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 7,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_순천여중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "두 식을 만족하는 교점 (3,1)",
+    "solutionImageCaption": "두 식을 만족하는 교점 (3,1)",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -709,7 +713,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 15,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_순천여중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "가로 4, 세로 2의 기울기 삼각형",
+    "solutionImageCaption": "가로 4, 세로 2의 기울기 삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -756,7 +764,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_순천여중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "위로 4 이동한 평행선과 x절편 6",
+    "solutionImageCaption": "위로 4 이동한 평행선과 x절편 6",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -803,7 +815,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_순천여중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "평행한 두 직선의 기울기와 변화량",
+    "solutionImageCaption": "평행한 두 직선의 기울기와 변화량",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -854,7 +870,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 18,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_순천여중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "y축 대칭인 두 대표 직선",
+    "solutionImageCaption": "y축 대칭인 두 대표 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -905,7 +925,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 19,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_순천여중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "밑변 8, 높이 3인 삼각형 ABC",
+    "solutionImageCaption": "밑변 8, 높이 3인 삼각형 ABC",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1078,7 +1102,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_순천여중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "두 점의 변화량과 두 절편",
+    "solutionImageCaption": "두 점의 변화량과 두 절편",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

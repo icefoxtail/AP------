@@ -706,7 +706,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "a=−3에서 두 직선은 (3,2)에서 만난다.",
+    "solutionImageCaption": "a=−3에서 두 직선은 (3,2)에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -750,7 +754,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "①의 해 (2,0)과 ②의 해 (3,1)는 다르다. ③~⑤도 ②와 같은 해이다.",
+    "solutionImageCaption": "①의 해 (2,0)과 ②의 해 (3,1)는 다르다. ③~⑤도 ②와 같은 해이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -838,7 +846,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "x−y=4와 둘째 식으로 교점 (13,9)를 얻고 a=2.1인 첫째 식도 이 점을 지난다.",
+    "solutionImageCaption": "x−y=4와 둘째 식으로 교점 (13,9)를 얻고 a=2.1인 첫째 식도 이 점을 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1034,6 +1046,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "비례 조건과 첫째 식의 교점은 (−20,5)이다. a=−17/20인 둘째 식도 이 점을 지난다.",
+    "solutionImageCaption": "비례 조건과 첫째 식의 교점은 (−20,5)이다. a=−17/20인 둘째 식도 이 점을 지난다.",
+    "solutionImageSize": "full"
   }
 ];

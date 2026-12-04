@@ -334,7 +334,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "두 절편과 직선",
+    "solutionImageCaption": "두 절편과 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -621,7 +625,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "옳은 보기의 직선",
+    "solutionImageCaption": "옳은 보기의 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -671,7 +679,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 14,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "양의 기울기와 양의 절편의 대표 예",
+    "solutionImageCaption": "양의 기울기와 양의 절편의 대표 예",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -719,7 +731,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "시간과 삼각형 넓이",
+    "solutionImageCaption": "시간과 삼각형 넓이",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -766,7 +782,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "교점을 지나는 세로 직선",
+    "solutionImageCaption": "교점을 지나는 세로 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -861,7 +881,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "기울기가 같고 절편이 다른 직선",
+    "solutionImageCaption": "기울기가 같고 절편이 다른 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

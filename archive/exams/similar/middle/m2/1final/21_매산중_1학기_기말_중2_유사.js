@@ -568,7 +568,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "평행이동 전후 직선",
+    "solutionImageCaption": "평행이동 전후 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -615,7 +619,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "평행과 절편",
+    "solutionImageCaption": "평행과 절편",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -712,7 +720,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 15,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "음의 기울기와 음의 절편 — 대표 예",
+    "solutionImageCaption": "음의 기울기와 음의 절편 — 대표 예",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -852,7 +864,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "x축과 평행한 직선",
+    "solutionImageCaption": "x축과 평행한 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -900,7 +916,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "연립방정식의 교점",
+    "solutionImageCaption": "연립방정식의 교점",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -947,7 +967,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "두 직선의 일치",
+    "solutionImageCaption": "두 직선의 일치",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1031,7 +1055,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "수준별 2-1 자연수 해",
+    "solutionImageCaption": "수준별 2-1 자연수 해",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1073,7 +1101,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "수준별 3-2 넓이 차",
+    "solutionImageCaption": "수준별 3-2 넓이 차",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1117,6 +1149,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "수준별 4-2 제2사분면 경계",
+    "solutionImageCaption": "수준별 4-2 제2사분면 경계",
+    "solutionImageSize": "full"
   }
 ];

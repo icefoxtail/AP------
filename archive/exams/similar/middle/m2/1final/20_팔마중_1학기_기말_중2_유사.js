@@ -749,7 +749,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_팔마중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "a=5로 결정되면 두 직선은 주어진 x=2에서 만나고 b=2이다.",
+    "solutionImageCaption": "a=5로 결정되면 두 직선은 주어진 x=2에서 만나고 b=2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,

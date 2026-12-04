@@ -915,7 +915,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "가로 증가 5, 세로 감소 15",
+    "solutionImageCaption": "가로 증가 5, 세로 감소 15",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1177,6 +1181,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q25-solution.svg",
+    "solutionImageAlt": "음의 기울기와 양의 y절편",
+    "solutionImageCaption": "음의 기울기와 양의 y절편",
+    "solutionImageSize": "full"
   }
 ];

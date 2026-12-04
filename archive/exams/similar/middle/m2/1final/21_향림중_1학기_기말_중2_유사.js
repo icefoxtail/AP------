@@ -721,7 +721,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "두 직선의 교점 (3,2)가 연립방정식의 해이다.",
+    "solutionImageCaption": "두 직선의 교점 (3,2)가 연립방정식의 해이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -955,7 +959,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "a=3에서 두 방정식과 비례식 y=2x가 (−3,−6)에서 만난다.",
+    "solutionImageCaption": "a=3에서 두 방정식과 비례식 y=2x가 (−3,−6)에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1179,7 +1187,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q25-solution.svg",
+    "solutionImageAlt": "연속 직선 위에서 두 좌표가 자연수인 세 점 (1,8), (3,5), (5,2)만 해이다.",
+    "solutionImageCaption": "연속 직선 위에서 두 좌표가 자연수인 세 점 (1,8), (3,5), (5,2)만 해이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 26,

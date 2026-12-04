@@ -762,7 +762,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "y=−2x를 위로 7만큼 옮기면 (3,−6)이 (3,1)로 이동한다.",
+    "solutionImageCaption": "y=−2x를 위로 7만큼 옮기면 (3,−6)이 (3,1)로 이동한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -856,7 +860,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "x가 2 증가하는 동안 y는 4 감소한다. 기울기는 −2이고 y절편은 −4이다.",
+    "solutionImageCaption": "x가 2 증가하는 동안 y는 4 감소한다. 기울기는 −2이고 y절편은 −4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -903,7 +911,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "y=3x−4의 절편은 4/3과 −4이며 x=2일 때 y=2이다. (2,1)은 지나지 않는다.",
+    "solutionImageCaption": "y=3x−4의 절편은 4/3과 −4이며 x=2일 때 y=2이다. (2,1)은 지나지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -950,7 +962,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "x 증가량 4에 대한 y 증가량 12이므로 기울기는 3이다.",
+    "solutionImageCaption": "x 증가량 4에 대한 y 증가량 12이므로 기울기는 3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1033,7 +1049,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "x+y=5와 2x+y=9의 교점은 (4,1)로 연립방정식의 해이다.",
+    "solutionImageCaption": "x+y=5와 2x+y=9의 교점은 (4,1)로 연립방정식의 해이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1118,6 +1138,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "x절편 6, y절편 2인 감소 직선은 제1·2·4사분면을 지난다.",
+    "solutionImageCaption": "x절편 6, y절편 2인 감소 직선은 제1·2·4사분면을 지난다.",
+    "solutionImageSize": "full"
   }
 ];

@@ -617,7 +617,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "결정된 직선과 y=5x/3의 공통점에서 p=6이다.",
+    "solutionImageCaption": "결정된 직선과 y=5x/3의 공통점에서 p=6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -661,7 +665,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "승패 두 조건의 공통 해는 (10,6)이며 전체 횟수는 두 값의 합이다.",
+    "solutionImageCaption": "승패 두 조건의 공통 해는 (10,6)이며 전체 횟수는 두 값의 합이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -837,7 +845,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "두 점으로 기울기 −1을 구하고 y절편 4를 읽는다.",
+    "solutionImageCaption": "두 점으로 기울기 −1을 구하고 y절편 4를 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -881,7 +893,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "양의 기울기이므로 증가하며 제1·3·4사분면을 지난다.",
+    "solutionImageCaption": "양의 기울기이므로 증가하며 제1·3·4사분면을 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1033,6 +1049,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "밑변 3/2, 높이 3인 직각삼각형의 넓이는 9/4이다.",
+    "solutionImageCaption": "밑변 3/2, 높이 3인 직각삼각형의 넓이는 9/4이다.",
+    "solutionImageSize": "full"
   }
 ];
