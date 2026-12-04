@@ -1,0 +1,265 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-18",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "24",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "E"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "12"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "E",
+          "A"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "D",
+          "A"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sED",
+      "refs": [
+        "E",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dED",
+        "from": "E",
+        "to": "D",
+        "label": "12",
+        "unit": "cm",
+        "side": "ABOVE",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dAE",
+        "from": "A",
+        "to": "E",
+        "label": "6",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dAC",
+        "from": "A",
+        "to": "C",
+        "label": "10",
+        "unit": "cm",
+        "side": "RIGHT",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "20",
+        "unit": "cm",
+        "side": "BELOW",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "parallels": [
+      {
+        "id": "p1",
+        "count": 1,
+        "segments": [
+          "sBC",
+          "sED"
+        ]
+      }
+    ],
+    "segmentColors": [
+      {
+        "color": "BLUE",
+        "segments": [
+          "sBC",
+          "sED"
+        ]
+      },
+      {
+        "color": "WARM",
+        "segments": [
+          "sAC",
+          "sAE"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 520
+  },
+  "caption": "평행선과 맞꼭지각으로 얻는 대응변",
+  "accessibilityDescription": "교차하는 두 삼각형에서 평행한 두 밑변과 같은 직선 위의 대응변을 비교한다.",
+  "sourceQuote": "$BC\\parallel DE$이므로 $\\angle ABC=\\angle ADE$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대표 좌표의 두 평행 밑변",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "$BC\\parallel DE$이므로 $\\angle ABC=\\angle ADE$이다."
+    },
+    {
+      "id": "c2",
+      "condition": "대응변의 비",
+      "mappedTo": "planeMarks.segmentColors",
+      "sourceQuote": "대응변의 길이의 비가 같으므로 $BC:DE=AC:AE$이다."
+    },
+    {
+      "id": "c3",
+      "condition": "풀이에서 얻은 밑변 길이",
+      "mappedTo": "planeMarks.dimensions[3]",
+      "sourceQuote": "$x=20$이므로 정답은 ①이다."
+    }
+  ],
+  "newVisualInformation": [
+    "교차하는 두 삼각형에서 평행한 두 밑변과 같은 직선 위의 대응변을 비교한다."
+  ]
+}
