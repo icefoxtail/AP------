@@ -134,20 +134,40 @@
     }
   ],
   "planeMarks": {
-    "expressionLabels": [
+    "callouts": [
       {
-        "id": "length",
-        "ownerSegment": "AB",
-        "text": "24",
-        "unit": "cm",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "unknown",
-        "ownerSegment": "AM",
-        "text": "x",
-        "unit": "cm",
-        "factRole": "GIVEN"
+        "id": "K",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "M",
+          "B"
+        ],
+        "at": "BELOW",
+        "scale": 1,
+        "link": "ENDS",
+        "dimensions": [
+          {
+            "id": "dAM",
+            "from": "A",
+            "to": "M",
+            "label": "x",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "ARROW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "dAB",
+            "from": "A",
+            "to": "B",
+            "label": "24",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "ARROW",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
@@ -162,11 +182,11 @@
     }
   ],
   "coordinateCanvas": {
-    "width": 600,
+    "width": 620,
     "height": 500
   },
-  "caption": "원 O에서 길이가 24 cm인 현 AB의 중점 M과 중심에서 내린 수선 OM, 구할 길이 AM을 나타낸다.",
-  "accessibilityDescription": "원 O에서 길이가 24 cm인 현 AB의 중점 M과 중심에서 내린 수선 OM, 구할 길이 AM을 나타낸다.",
+  "caption": "원 O의 중심에서 현 AB에 내린 수선은 점 M에서 현과 만난다. 아래에는 현 AB를 다시 표시했다.",
+  "accessibilityDescription": "위쪽 원의 현 AB에 점 M이 있고, 중심 O와 M을 잇는 선분은 현과 수직이다. 아래쪽에 다시 그린 현에서 A부터 B까지는 24센티미터이고 A부터 M까지는 x센티미터이다.",
   "newVisualInformation": [
     "원 O에서 길이가 24 cm인 현 AB의 중점 M과 중심에서 내린 수선 OM, 구할 길이 AM을 나타낸다."
   ],
@@ -244,13 +264,13 @@
     },
     {
       "id": "f15",
-      "condition": "원문 expressionLabels 1",
-      "mappedTo": "planeMarks.expressionLabels[0]"
+      "condition": "현 AB 전체 길이는 24센티미터이다.",
+      "mappedTo": "planeMarks.callouts[0].dimensions[1]"
     },
     {
       "id": "f16",
-      "condition": "원문 expressionLabels 2",
-      "mappedTo": "planeMarks.expressionLabels[1]"
+      "condition": "선분 AM 길이는 x센티미터이다.",
+      "mappedTo": "planeMarks.callouts[0].dimensions[0]"
     }
   ]
 }

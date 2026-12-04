@@ -49,6 +49,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/20_순천고_1학기_중간_고1_유사/q02-problem.svg",
+    "imageAlt": "윗면과 아랫면의 네 꼭짓점을 모서리로 연결한 상자이다. 선분 AG는 한 꼭짓점에서 맞은편 꼭짓점까지 상자 내부를 가로지른다.",
+    "imageCaption": "직육면체 안에서 서로 마주 보는 두 꼭짓점 A와 G를 점선으로 연결했다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/20_순천고_1학기_중간_고1_유사/q02-problem.plan.json",
     "category": "다항식의 기본 연산",
     "standardCourse": "수학(상)",
     "curriculum": "2015",

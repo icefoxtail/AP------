@@ -52,6 +52,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/비상_기하_이차곡선_대단원학습평가_고2/q02-problem.svg",
+    "imageAlt": "포물선의 꼭짓점은 원점이다. 점 A의 좌표는 (4, 5), 점 B의 좌표는 (3, 0)이며, 포물선 위의 점 P와 두 선분 PA, PB가 표시되어 있다.",
+    "imageCaption": "오른쪽으로 열린 포물선 위에 점 P가 있고 두 점 A, B에서 각각 점 P까지 선분을 그었다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/비상_기하_이차곡선_대단원학습평가_고2/q02-problem.plan.json",
     "displayNo": 2,
     "setKey": "비상_기하_이차곡선_대단원학습평가_고2",
     "sourceQuestionNo": 2,

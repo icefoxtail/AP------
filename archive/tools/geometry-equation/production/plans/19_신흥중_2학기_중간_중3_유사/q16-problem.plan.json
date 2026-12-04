@@ -302,23 +302,35 @@
   "displayLines": [],
   "displayCircles": [],
   "planeMarks": {
-    "expressionLabels": [
+    "dimensions": [
       {
-        "id": "L0",
-        "ownerSegment": "sAB",
-        "text": "5",
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "5",
+        "style": "ARROW",
+        "side": "LEFT",
+        "offset": "AUTO",
         "factRole": "GIVEN"
       },
       {
-        "id": "L1",
-        "ownerSegment": "sAC",
-        "text": "5",
+        "id": "dAC",
+        "from": "A",
+        "to": "C",
+        "label": "5",
+        "style": "ARROW",
+        "side": "RIGHT",
+        "offset": "AUTO",
         "factRole": "GIVEN"
       },
       {
-        "id": "L2",
-        "ownerSegment": "sBC",
-        "text": "2sqrt(5)",
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "2√5",
+        "style": "ARROW",
+        "side": "BELOW",
+        "offset": "AUTO",
         "factRole": "GIVEN"
       }
     ]
@@ -353,8 +365,8 @@
       "mappedTo": "mathPlan.nodes"
     }
   ],
-  "caption": "문제 조건: AB=AC=5, BC=2√5이고 P에서 AB·AC로 내린 두 수선",
-  "accessibilityDescription": "신흥중 16번 문제 그림. AB=AC=5, BC=2√5이고 P에서 AB·AC로 내린 두 수선",
+  "caption": "이등변삼각형 ABC의 밑변 위 점 P에서 양쪽 변에 수선을 내렸다.",
+  "accessibilityDescription": "삼각형의 두 변 AB와 AC의 길이는 각각 5센티미터이고 밑변 BC의 길이는 2루트5센티미터이다. 점 P에서 두 변 AB와 AC에 내린 수선의 발은 각각 D와 E이다.",
   "newVisualInformation": [
     "실제 선분 7개: sAB, sAC, sBC, sPD, sPE, sAD, sAE",
     "원 0개, 각호 0개, 원호 0개, 길이라벨 3개"
