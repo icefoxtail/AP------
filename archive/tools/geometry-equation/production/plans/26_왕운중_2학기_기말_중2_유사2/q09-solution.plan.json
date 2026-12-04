@@ -1,0 +1,1063 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "iIK",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "B",
+          "E"
+        ],
+        "args": {
+          "m": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "add",
+                "args": [
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "integer",
+                            "value": "9"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "n": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "add",
+                "args": [
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "expression",
+                            "op": "div",
+                            "args": [
+                              {
+                                "kind": "integer",
+                                "value": "9"
+                              },
+                              {
+                                "kind": "integer",
+                                "value": "2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "integer",
+                            "value": "6"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "iIL",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "E"
+        ],
+        "args": {
+          "m": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "add",
+                "args": [
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "integer",
+                            "value": "9"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "n": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "add",
+                "args": [
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "9"
+                          },
+                          {
+                            "kind": "expression",
+                            "op": "div",
+                            "args": [
+                              {
+                                "kind": "integer",
+                                "value": "9"
+                              },
+                              {
+                                "kind": "integer",
+                                "value": "2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "integer",
+                            "value": "6"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "iJK",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "C",
+          "E"
+        ],
+        "args": {
+          "m": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "add",
+                "args": [
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "integer",
+                            "value": "12"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "n": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "add",
+                "args": [
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "expression",
+                            "op": "div",
+                            "args": [
+                              {
+                                "kind": "integer",
+                                "value": "9"
+                              },
+                              {
+                                "kind": "integer",
+                                "value": "2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "integer",
+                            "value": "6"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "iJL",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "E"
+        ],
+        "args": {
+          "m": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "add",
+                "args": [
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "integer",
+                            "value": "12"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "n": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "add",
+                "args": [
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "0"
+                          },
+                          {
+                            "kind": "expression",
+                            "op": "div",
+                            "args": [
+                              {
+                                "kind": "integer",
+                                "value": "9"
+                              },
+                              {
+                                "kind": "integer",
+                                "value": "2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "pow",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "sub",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "12"
+                          },
+                          {
+                            "kind": "integer",
+                            "value": "6"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bisectorBAE",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "B",
+          "A",
+          "E"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bisectorABE",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "A",
+          "B",
+          "E"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bisectorCAE",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "C",
+          "A",
+          "E"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bisectorACE",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "A",
+          "C",
+          "E"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "iIa",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "iIK"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "iIb",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "iIL"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "I",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "bisectorBAE",
+          "bisectorABE"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "iJa",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "iJK"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "iJb",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "iJL"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "J",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "bisectorCAE",
+          "bisectorACE"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "bisectorBAE",
+          "lineBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "bisectorCAE",
+          "lineBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "G",
+    "D",
+    "F",
+    "I",
+    "J"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sAF",
+      "refs": [
+        "A",
+        "F"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "rightAngles": [
+    {
+      "id": "r1",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "bis1x0",
+        "refs": [
+          "B",
+          "A",
+          "D"
+        ],
+        "value": 26.565051177077994,
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC"
+      },
+      {
+        "id": "bis1x1",
+        "refs": [
+          "D",
+          "A",
+          "E"
+        ],
+        "value": 26.565051177077994,
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC"
+      },
+      {
+        "id": "bis2x0",
+        "refs": [
+          "E",
+          "A",
+          "F"
+        ],
+        "value": 18.434948822922017,
+        "noLabel": true,
+        "arcs": 2,
+        "equalGroup": 2,
+        "style": "ARC"
+      },
+      {
+        "id": "bis2x1",
+        "refs": [
+          "F",
+          "A",
+          "C"
+        ],
+        "value": 18.434948822922,
+        "noLabel": true,
+        "arcs": 2,
+        "equalGroup": 2,
+        "style": "ARC"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d2",
+        "from": "A",
+        "to": "C",
+        "label": "12",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d3",
+        "from": "B",
+        "to": "E",
+        "label": "15/2",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d4",
+        "from": "E",
+        "to": "C",
+        "label": "15/2",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "middle",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "E"
+        ],
+        "at": "ABOVE",
+        "scale": 2.5,
+        "dimensions": [
+          {
+            "id": "d5",
+            "from": "A",
+            "to": "E",
+            "label": "15/2",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "ABOVE",
+            "offset": "AUTO"
+          }
+        ]
+      },
+      {
+        "id": "cd6",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "D"
+        ],
+        "at": "LEFT",
+        "scale": 2,
+        "dimensions": [
+          {
+            "id": "d6",
+            "from": "B",
+            "to": "D",
+            "label": "45/11",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          }
+        ]
+      },
+      {
+        "id": "cd7",
+        "kind": "SEGMENT",
+        "path": [
+          "F",
+          "C"
+        ],
+        "at": "BELOW",
+        "scale": 2.5,
+        "dimensions": [
+          {
+            "id": "d7",
+            "from": "F",
+            "to": "C",
+            "label": "60/13",
+            "style": "CURVE",
+            "unit": "cm",
+            "side": "BELOW"
+          }
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "d1",
+        "ownerSegment": "sAB",
+        "text": "9",
+        "unit": "cm",
+        "labelAt": "MID"
+      }
+    ]
+  },
+  "caption": "9번의 점과 선분 관계",
+  "accessibilityDescription": "9번의 점과 선분 관계이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $AB=9\\mathrm{cm}$, $AC=12\\mathrm{cm}$이고 $G$는 무게중심이다. 직선 $AG$와 변 $BC$의 교점을 $E$라 하자. $\\triangle ABE$, $\\triangle ACE$의 내심을 각각 $I$, $J$라 하고, 직선 $AI$, $AJ$가 $BC$와 만나는 점을 각각 $D$, $F$라 할 때, $BD:FC$를 비의 값으로 나타낸 것은? [5점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $AB"
+    }
+  ],
+  "newVisualInformation": [
+    "AE=BE=EC, BD:DE=6:5, EF:FC=5:8을 함께 표시하면 양 끝 구간을 선택하는 이유가 드러난다."
+  ],
+  "sourceQuote": "$\\angle A=90^\\circ$인 삼각형 $ABC$에서 $AB"
+}

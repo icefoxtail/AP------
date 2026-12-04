@@ -1,0 +1,406 @@
+{
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "회전 전 도형 · 가로 3cm"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "13"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "F",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "sEB",
+            "refs": [
+              "E",
+              "B"
+            ]
+          },
+          {
+            "id": "sFC",
+            "refs": [
+              "F",
+              "C"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 360
+        },
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "hiddenPointStyle": "NONE",
+        "planeMarks": {
+          "dimensions": [],
+          "textLabels": [],
+          "regions": [
+            {
+              "id": "shape",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "polygon": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                }
+              ]
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "axis",
+              "ownerSegment": "sDA",
+              "text": "l",
+              "labelAt": "END"
+            }
+          ]
+        },
+        "caption": "두 직각삼각형과 직사각형을 붙인 회전 전 도형"
+      }
+    },
+    {
+      "caption": {
+        "text": "회전축 전체와 부분 길이"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "F",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "13"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "E",
+          "F",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "axisline",
+            "refs": [
+              "A",
+              "D"
+            ]
+          }
+        ],
+        "hiddenPointNames": [
+          "A",
+          "E",
+          "F",
+          "D"
+        ],
+        "hiddenPointStyle": "NONE",
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        },
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "all",
+              "from": "A",
+              "to": "D",
+              "label": "13",
+              "style": "BAR",
+              "side": "BELOW",
+              "unit": "cm",
+              "offset": "AUTO"
+            },
+            {
+              "id": "lower",
+              "from": "A",
+              "to": "E",
+              "label": "3",
+              "style": "BAR",
+              "unit": "cm",
+              "side": "BELOW",
+              "offset": "AUTO"
+            },
+            {
+              "id": "upper",
+              "from": "F",
+              "to": "D",
+              "label": "4",
+              "style": "BAR",
+              "unit": "cm",
+              "side": "BELOW",
+              "offset": "AUTO"
+            }
+          ]
+        },
+        "caption": "회전축 전체와 위아래 길이"
+      }
+    }
+  ],
+  "caption": "두 직각삼각형과 직사각형을 붙인 회전 전 도형",
+  "accessibilityDescription": "두 직각삼각형과 직사각형을 붙인 회전 전 도형이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 평면도형은 직사각형의 위아래에 직각삼각형을 하나씩 붙인 것이다. 회전축 $l$ 위의 두 끝점 사이의 거리는 $13\\,\\mathrm{cm}$이고, 위쪽 삼각형의 높이는 $4\\,\\mathrm{cm}$, 아래쪽 삼각형의 높이는 $3\\,\\mathrm{cm}$이다. 직사각형의 가로의 길이는 $3\\,\\mathrm{cm}$이다. 이 도형을 $l$을 회전축으로 하여 한 바퀴 회전시킨 입체도형의 부피는? (4점)",
+      "mappedTo": "panels",
+      "sourceQuote": "다음 평면도형은 직사각형의 위아래에 직각삼각형을 하나씩 붙인 것이"
+    }
+  ],
+  "newVisualInformation": [
+    "위·아래 삼각형과 직사각형의 공통 반지름 및 회전축 위치를 그림으로 지정해야 한다."
+  ],
+  "sourceQuote": "다음 평면도형은 직사각형의 위아래에 직각삼각형을 하나씩 붙인 것이"
+}

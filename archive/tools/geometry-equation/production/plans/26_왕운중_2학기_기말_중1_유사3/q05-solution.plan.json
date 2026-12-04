@@ -1,0 +1,92 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "P: 각기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "REGULAR",
+              "n": 5,
+              "side": 3
+            },
+            "height": 5,
+            "names": "..........",
+            "count": {
+              "vertices": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "Q: 각뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PYRAMID",
+            "base": {
+              "kind": "REGULAR",
+              "n": 7,
+              "side": 3
+            },
+            "height": 5,
+            "names": "........",
+            "count": {
+              "vertices": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "R: 각뿔대"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "FRUSTUM",
+            "base": {
+              "kind": "REGULAR",
+              "n": 6,
+              "side": 3
+            },
+            "height": 5,
+            "names": "............",
+            "count": {
+              "vertices": true
+            },
+            "topScale": 0.5
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "복원한 밑면과 꼭짓점의 개수",
+  "accessibilityDescription": "복원한 밑면과 꼭짓점의 개수이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "각기둥 $P$의 면은 $7$개, 각뿔 $Q$의 모서리는 $14$개, 각뿔대 $R$의 꼭짓점은 $12$개이다. 세 입체도형에 대한 설명으로 옳은 것은? (3점)",
+      "mappedTo": "panels",
+      "sourceQuote": "각기둥 $P$의 면은 $7$개, 각뿔 $Q$의 모서리는 $14$개"
+    }
+  ],
+  "newVisualInformation": [
+    "면·모서리·꼭짓점이라는 세 계수의 소유 부분을 구별해 복원 논리를 보인다."
+  ],
+  "sourceQuote": "각기둥 $P$의 면은 $7$개, 각뿔 $Q$의 모서리는 $14$개"
+}

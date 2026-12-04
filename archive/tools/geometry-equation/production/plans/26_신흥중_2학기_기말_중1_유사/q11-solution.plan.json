@@ -1,0 +1,75 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "POLYGON",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ]
+      },
+      "height": 18,
+      "apex": [
+        0,
+        0
+      ],
+      "names": "PEFA"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "P",
+        "refs": [
+          "E",
+          "F"
+        ]
+      },
+      {
+        "at": "P",
+        "refs": [
+          "A",
+          "E"
+        ]
+      }
+    ]
+  },
+  "dims": [
+    {
+      "edge": "PE"
+    },
+    {
+      "edge": "PF"
+    },
+    {
+      "edge": "PA"
+    }
+  ],
+  "caption": "세 점이 합쳐진 꼭짓점과 삼각뿔의 밑면 및 높이",
+  "accessibilityDescription": "세 점이 합쳐진 꼭짓점과 삼각뿔의 밑면 및 높이이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "둘레가 $72\\,\\mathrm{cm}$인 정사각형 $ABCD$가 있다. 변 $BC$, $CD$의 중점을 각각 $E$, $F$라 한다. 선분 $AE$, $EF$, $AF$를 따라 접어 세 점 $B$, $C$, $D$가 하나의 꼭짓점에서 만나도록 삼각뿔을 만들었다. 종이의 두께를 무시할 때, 이 삼각뿔의 부피는? [4점]",
+      "mappedTo": "solids",
+      "sourceQuote": "둘레가 $72\\,\\mathrm{cm}$인 정사각형 $ABCD$가 "
+    }
+  ],
+  "newVisualInformation": [
+    "접기 전의 B,C,D가 P로 합쳐지고 AP가 높이가 되는 직각 관계를 보여 준다."
+  ],
+  "sourceQuote": "둘레가 $72\\,\\mathrm{cm}$인 정사각형 $ABCD$가 "
+}

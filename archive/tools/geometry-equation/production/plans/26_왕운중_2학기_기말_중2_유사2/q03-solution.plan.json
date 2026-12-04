@@ -1,0 +1,268 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "54",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "72",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "12",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "16",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "B",
+    "A",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 576
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "a1x0",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 41.63353933657019,
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "a1x1",
+        "refs": [
+          "B",
+          "E",
+          "D"
+        ],
+        "value": 41.63353933657021,
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d1",
+        "from": "B",
+        "to": "C",
+        "label": "12",
+        "style": "BAR",
+        "unit": "cm",
+        "side": "BELOW",
+        "offset": "AUTO"
+      },
+      {
+        "id": "d2",
+        "from": "B",
+        "to": "E",
+        "label": "6",
+        "style": "BAR",
+        "unit": "cm",
+        "side": "BELOW",
+        "offset": "AUTO"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "diag",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "D",
+          "A"
+        ],
+        "at": "RIGHT",
+        "scale": 1.3,
+        "dimensions": [
+          {
+            "id": "d3",
+            "from": "B",
+            "to": "D",
+            "label": "4",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "d4",
+            "from": "A",
+            "to": "D",
+            "label": "14",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "d5",
+            "from": "A",
+            "to": "B",
+            "label": "18",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "3번의 점과 선분 관계",
+  "accessibilityDescription": "3번의 점과 선분 관계이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "삼각형 $ABC$에서 점 $D$는 변 $AB$ 위에, 점 $E$는 변 $BC$ 위에 있다. $\\angle BAC=\\angle BED$이고 $BC=12\\mathrm{cm}$, $BE=6\\mathrm{cm}$, $BD=4\\mathrm{cm}$일 때, 선분 $AD$의 길이는? [3점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "삼각형 $ABC$에서 점 $D$는 변 $AB$ 위에, 점 $E$는"
+    }
+  ],
+  "newVisualInformation": [
+    "큰 삼각형 ABC와 작은 삼각형 EBD의 대응변을 같은 색으로 표시하면 역산 비례식을 따라가기 쉽다."
+  ],
+  "sourceQuote": "삼각형 $ABC$에서 점 $D$는 변 $AB$ 위에, 점 $E$는"
+}

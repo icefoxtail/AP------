@@ -1,0 +1,46 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "STEM_LEAF",
+    "values": [
+      4,
+      7,
+      9,
+      10,
+      12,
+      12,
+      15,
+      21,
+      26,
+      30
+    ],
+    "unitText": "분",
+    "title": "운동 시간",
+    "key": {
+      "stem": 1,
+      "leaf": 2
+    },
+    "marks": [
+      {
+        "ranks": [
+          3,
+          8
+        ]
+      }
+    ],
+    "rankLabels": "FROM_SMALLEST"
+  },
+  "caption": "자료의 줄기와 잎 및 중앙의 두 자료",
+  "accessibilityDescription": "자료의 줄기와 잎 및 중앙의 두 자료이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 줄기와 잎 그림은 학생들의 하루 운동 시간(분)이다. 줄기 $1$과 잎 $2$는 $12$분을 뜻한다. 운동 시간이 세 번째로 긴 학생과 세 번째로 짧은 학생의 운동 시간 차는?\n\n| 줄기 | 잎 |\n|---|---|\n| $0$ | $4\\quad7\\quad9$ |\n| $1$ | $0\\quad2\\quad2\\quad5$ |\n| $2$ | $1\\quad6$ |\n| $3$ | $0$ | [4점]",
+      "mappedTo": "chart",
+      "sourceQuote": "다음 줄기와 잎 그림은 학생들의 하루 운동 시간(분)이다. 줄기 "
+    }
+  ],
+  "newVisualInformation": [
+    "세 번째로 작은9와 큰21을 별도 표시한다."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "자르기 전"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 4,
+              "depth": 4
+            },
+            "height": 4,
+            "names": "ABCDEFGH"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "두 번 자른 뒤"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 4,
+              "depth": 4
+            },
+            "height": 4,
+            "names": "ABCDEFGH",
+            "cuts": [
+              {
+                "through": [
+                  [
+                    "AB",
+                    "1/4",
+                    "."
+                  ],
+                  [
+                    "AD",
+                    "1/4",
+                    "."
+                  ],
+                  [
+                    "AE",
+                    "1/4",
+                    "."
+                  ]
+                ]
+              },
+              {
+                "through": [
+                  [
+                    "GF",
+                    "1/4",
+                    "."
+                  ],
+                  [
+                    "GH",
+                    "1/4",
+                    "."
+                  ],
+                  [
+                    "GC",
+                    "1/4",
+                    "."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "정육면체의 절단 전후 면 비교",
+  "accessibilityDescription": "정육면체의 절단 전후 면 비교이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "정육면체 $ABCD-EFGH$에서 서로 마주 보는 꼭짓점 $A$와 $G$를 각각 평면으로 조금씩 잘라 냈다. 두 절단면은 서로 만나지 않고 원래의 여섯 면은 모두 일부씩 남아 있다. 남은 입체도형의 면의 개수는? [3점]",
+      "mappedTo": "panels",
+      "sourceQuote": "정육면체 $ABCD-EFGH$에서 서로 마주 보는 꼭짓점 $A$와"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 면6개와 새 삼각형2개를 구별한다."
+  ],
+  "sourceQuote": "정육면체 $ABCD-EFGH$에서 서로 마주 보는 꼭짓점 $A$와"
+}

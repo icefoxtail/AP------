@@ -1,0 +1,56 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "xTitle": "운동 시간(분)",
+    "yTitle": "상대도수",
+    "grid": true,
+    "series": [
+      {
+        "name": "A(180명)",
+        "relativeFrequencies": [
+          "0.1",
+          "0.2",
+          "0.3",
+          "0.3",
+          "0.1"
+        ]
+      },
+      {
+        "name": "B(220명)",
+        "relativeFrequencies": [
+          "0.1",
+          "0.15",
+          "0.25",
+          "0.35",
+          "0.15"
+        ]
+      }
+    ],
+    "highlightClasses": [
+      1,
+      4
+    ]
+  },
+  "caption": "두 집단의 상대도수분포다각형",
+  "accessibilityDescription": "두 집단의 상대도수분포다각형이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 그래프는 두 동아리 $A$, $B$ 학생들의 하루 운동 시간에 대한 상대도수의 분포를 나타낸 것이다. 조사한 두 동아리 학생 수의 합은 $400$명이고, $A$에서 운동 시간이 $10$분 이상 $20$분 미만인 학생은 $36$명이다. 두 동아리에서 운동 시간이 $40$분 이상 $50$분 미만인 학생은 모두 몇 명인가? (4점)",
+      "mappedTo": "chart",
+      "sourceQuote": "다음 그래프는 두 동아리 $A$, $B$ 학생들의 하루 운동 시간"
+    }
+  ],
+  "newVisualInformation": [
+    "기준 계급으로 구한 전체180명·220명이 마지막 계급의18명·33명으로 연결됨을 보여 준다."
+  ]
+}

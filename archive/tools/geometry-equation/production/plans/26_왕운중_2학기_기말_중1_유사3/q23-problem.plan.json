@@ -1,0 +1,45 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "22"
+    ],
+    "xTitle": "기록(초)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          4,
+          8,
+          10,
+          6,
+          8,
+          4
+        ]
+      }
+    ],
+    "showValues": true
+  },
+  "caption": "계급 경계와 도수의 분포",
+  "accessibilityDescription": "계급 경계와 도수의 분포이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "서답형 3. 다음은 어느 반 학생들의 달리기 기록을 조사한 도수분포다각형이다. 기록이 작을수록 빠른 학생이다. 다음 물음에 답하고 그 과정을 서술하시오.\n\n(a) 기록이 $14$초 미만인 학생 수를 구하시오. (2점)\n(b) 빠른 순서로 전체 학생의 $30\\%$를 뽑으려고 한다. 마지막으로 뽑히는 학생이 속하는 계급을 구하시오. (3점)\n(c) 기록이 $16$초 이상 $20$초 미만인 학생의 상대도수를 구하는 과정을 서술하시오. (2점) (7점)",
+      "mappedTo": "chart",
+      "sourceQuote": "서답형 3. 다음은 어느 반 학생들의 달리기 기록을 조사한 도수분"
+    }
+  ],
+  "newVisualInformation": [
+    "계급경계와도수를읽고선발순위를누적해야한다."
+  ]
+}
