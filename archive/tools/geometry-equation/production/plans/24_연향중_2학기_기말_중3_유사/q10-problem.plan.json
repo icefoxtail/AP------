@@ -200,6 +200,27 @@
         "O",
         "B"
       ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
     }
   ],
   "planeMarks": {
@@ -284,10 +305,10 @@
     "width": 580,
     "height": 460
   },
-  "caption": "원 O의 지름 AB와 같은 길이인 다섯 호 AC, CD, DE, EF, FB를 실제 반원 위에 표시한 그림.",
-  "accessibilityDescription": "원 O의 지름 AB와 같은 길이인 다섯 호 AC, CD, DE, EF, FB를 실제 반원 위에 표시한 그림.",
+  "caption": "지름 AB 위쪽 반원은 점 C, D, E, F에서 같은 길이의 다섯 호로 나뉜다. 점 A에서는 현 AC, AD, AE가 이어진다.",
+  "accessibilityDescription": "원 O의 지름은 AB이다. 위쪽 반원에서 A, C, D, E, F, B가 차례로 놓이며 이웃한 점 사이의 다섯 호의 길이가 같다. 점 A에서 현 AD와 AE 사이에 x, 현 AC와 AD 사이에 y가 표시되어 있다.",
   "newVisualInformation": [
-    "원 O의 지름 AB와 같은 길이인 다섯 호 AC, CD, DE, EF, FB를 실제 반원 위에 표시한 그림."
+    "위쪽 반원을 나누는 다섯 호와 점 A에서 두 원주각을 이루는 세 현을 표시한다."
   ],
   "capability": "construction-spike-v1",
   "sourceQuote": "다음 그림에서 선분 $\\overline{AB}$는 원 $O$의 지름이",
@@ -386,6 +407,21 @@
       "id": "node-7",
       "condition": "원문의 작도 관계 cO",
       "mappedTo": "mathPlan.nodes[7]"
+    },
+    {
+      "id": "chordAC",
+      "condition": "원주각의 변인 현 AC",
+      "mappedTo": "displaySegments[3]"
+    },
+    {
+      "id": "chordAD",
+      "condition": "원주각의 변인 현 AD",
+      "mappedTo": "displaySegments[4]"
+    },
+    {
+      "id": "chordAE",
+      "condition": "원주각의 변인 현 AE",
+      "mappedTo": "displaySegments[5]"
     }
   ]
 }
