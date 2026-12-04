@@ -1,0 +1,270 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "problem",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "gAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "gBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "gCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "gDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "gBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "gEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "gFC",
+      "refs": [
+        "F",
+        "C"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 410
+  },
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "rA",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        ],
+        "label": "거실 6a²+a−2",
+        "labelKind": "TEXT",
+        "labelPlacement": "AUTO_LEADER"
+      },
+      {
+        "id": "rB",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "polygon": [
+              "B",
+              "E",
+              "F",
+              "C"
+            ]
+          }
+        ],
+        "label": "발코니 6a−3",
+        "labelKind": "TEXT",
+        "labelPlacement": "AUTO_LEADER"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAD",
+        "from": "A",
+        "to": "D",
+        "label": "2a-1",
+        "side": "LEFT"
+      },
+      {
+        "id": "dAE",
+        "from": "A",
+        "to": "E",
+        "label": "x",
+        "side": "BELOW"
+      }
+    ]
+  },
+  "caption": "거실과 발코니의 평면도",
+  "accessibilityDescription": "왼쪽 거실과 오른쪽 발코니를 세로 길이가 같은 두 직사각형으로 표시한다. 세로는 2a−1, 전체 가로는 x이며 두 넓이는 각각 6a²+a−2와 6a−3이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "왼쪽 거실과 오른쪽 발코니를 세로 길이가 같은 두 직사각형으로 표시한다. 세로는 2a−1, 전체 가로는 x이며 두 넓이는 각각 6a²+a−2와 6a−3이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

@@ -545,6 +545,11 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "image": "assets/images/21_금당중_1학기_기말_중3_유사/q13-problem.svg",
+    "imageAlt": "좌표평면에서 포물선이 (−3, 0), (0, 6), (3, 0)을 지난다.",
+    "imageCaption": "이차함수의 그래프",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/21_금당중_1학기_기말_중3_유사/q13-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -872,6 +877,11 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "image": "assets/images/21_금당중_1학기_기말_중3_유사/q20-problem.svg",
+    "imageAlt": "가로축의 −2에서 만나는 포물선이다. 가로축의 −3과 1에서 각각 곡선이 축 위쪽과 아래쪽에 있다.",
+    "imageCaption": "이차함수의 그래프",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/21_금당중_1학기_기말_중3_유사/q20-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

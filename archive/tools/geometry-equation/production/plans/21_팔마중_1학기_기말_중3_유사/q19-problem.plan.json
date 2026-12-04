@@ -1,0 +1,48 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      6,
+      -3,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "이차함수의 그래프",
+  "accessibilityDescription": "포물선이 위로 열려 있고, 꼭짓점은 제4사분면에 있으며 세로축과 만나는 점은 가로축 위에 있다.",
+  "sourceQuote": "이차함수",
+  "sourceConditions": [
+    {
+      "id": "given-graph",
+      "condition": "포물선이 위로 열려 있고, 꼭짓점은 제4사분면에 있으며 세로축과 만나는 점은 가로축 위에 있다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

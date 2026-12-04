@@ -146,7 +146,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q03-problem.plan.json", "solutionImage":"assets/images/20_연향중_2학기_중간_중3_유사/q3-solution.svg","solutionImageAlt":"해설 그림: A 직각인 30°·60°·90° 삼각형에서 AC=2√3","solutionImageCaption":"해설 그림: A 직각인 30°·60°·90° 삼각형에서 AC=2√3","solutionImageSize":"full"
   },
   {
     "id": 4,
@@ -194,6 +194,11 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/20_연향중_2학기_중간_중3_유사/q05-problem.svg",
+    "imageAlt": "A를 중심으로 한 사분원에서 AC와 AD는 길이 1인 반지름이다. C와 E는 A에서 뻗어 나간 같은 직선에 있으며 B와 D에 각각 직각이 있다. 각 BAC, ACB, AED에 x, y, z를 표시하였다.",
+    "imageCaption": "사분원에 놓인 두 직각삼각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_2학기_중간_중3_유사/q05-problem.plan.json",
     "category": "삼각비",
     "standardCourse": "중3",
     "curriculum": "2015",

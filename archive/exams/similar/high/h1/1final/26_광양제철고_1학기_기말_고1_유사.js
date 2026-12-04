@@ -477,7 +477,11 @@ window.questionBank = [
     "sourceQid": 8,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사_plans/q08-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사_plans/q08-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사_plans/q08-solution.plan.json",
+    "solutionImage": "assets/images/26_광양제철고_1학기_기말_고1_유사/q8-solution.svg",
+    "solutionImageAlt": "수직선의 마이너스 칠부터 마이너스 이까지 여섯 정수에 점을 찍었다. 이들이 판별식 조건을 만족하는 정수 전체이다.",
+    "solutionImageCaption": "수직선의 마이너스 칠부터 마이너스 이까지 여섯 정수에 점을 찍었다. 이들이 판별식 조건을 만족하는 정수 전체이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,

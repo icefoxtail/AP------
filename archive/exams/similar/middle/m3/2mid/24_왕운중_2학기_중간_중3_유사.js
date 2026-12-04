@@ -999,7 +999,7 @@ window.questionBank = [
     "solutionImageAlt": "꼭짓점 P(-1,4)와 y절편 (0,2)를 지나는 y=-2(x+1)²+4.",
     "solutionImageCaption": "꼭짓점 P(-1,4)와 y절편 (0,2)를 지나는 y=-2(x+1)²+4.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q21-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q21-solution.plan.json", "image":"assets/images/24_왕운중_2학기_중간_중3_유사/q21-problem.svg","imageAlt":"포물선의 꼭짓점 P(−1, 4)와 세로축 위의 점 (0, 2)가 표시되어 있다.","imageCaption":"이차함수의 그래프","imageSize":"full","imagePlanRef":"archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q21-problem.plan.json"
   },
   {
     "id": 22,

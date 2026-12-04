@@ -1,0 +1,47 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -5,
+      2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "아래로 열린 포물선의 개형",
+  "accessibilityDescription": "세로축 오른쪽에 대칭축이 있는 포물선의 한 가지 개형이다. 포물선은 아래로 열리고 세로축과 만나는 점은 가로축 아래쪽에 놓인다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "세로축 오른쪽에 대칭축이 있는 포물선이 아래로 열린다. 세로축과 만나는 점은 가로축 아래에 있다. 대칭축과 세로축의 위치 관계를 나타낸 개형이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

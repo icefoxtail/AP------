@@ -525,6 +525,11 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "image": "assets/images/19_서울봉원중_1학기_중간_중3_유사/q12-problem.svg",
+    "imageAlt": "정사각형 타일의 넓이는 x², 긴 직사각형 타일의 넓이는 x, 작은 정사각형 타일의 넓이는 1이다. 각 종류의 타일은 왼쪽부터 2개, 5개, 2개이다.",
+    "imageCaption": "종류별 타일의 모양과 개수",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/19_서울봉원중_1학기_중간_중3_유사/q12-problem.plan.json",
     "category": "인수분해",
     "standardCourse": "중3",
     "curriculum": "2015",

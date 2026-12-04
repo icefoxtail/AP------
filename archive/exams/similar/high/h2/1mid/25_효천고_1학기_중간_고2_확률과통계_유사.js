@@ -4,6 +4,11 @@ window.examDisplayTitle = "25년 효천고 1학기 중간 고2 확률과통계 �
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/25_효천고_1학기_중간_고2_확률과통계_유사/q01-problem.svg",
+    "imageAlt": "정팔각형 탁자의 여덟 변 가운데에 각각 하나씩 바깥쪽으로 자리가 있다. 원 모양 표시는 사람이 앉는 자리이다.",
+    "imageCaption": "정팔각형 탁자와 여덟 자리",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_중간_고2_확률과통계_유사/q01-problem.plan.json",
     "category": "순열과 조합 핵심 개념",
     "standardCourse": "확률과 통계",
     "curriculum": "2022",

@@ -458,7 +458,7 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "", "solutionImage":"assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q10-solution.svg","solutionImageAlt":"각을 육분의 파이 단위로 바꾼 수직선이다. 첫 줄에는 탄젠트가 양수인 두 구간, 둘째 줄에는 코사인 조건의 구간이 있다. 겹치는 부분은 육과 칠 사이의 열린 구간이다.","solutionImageCaption":"각을 육분의 파이 단위로 바꾼 수직선이다. 첫 줄에는 탄젠트가 양수인 두 구간, 둘째 줄에는 코사인 조건의 구간이 있다. 겹치는 부분은 육과 칠 사이의 열린 구간이다.","solutionImageSize":"full"
   },
   {
     "id": 11,

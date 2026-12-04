@@ -1,0 +1,48 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -5,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1",
+          "-2",
+          "1/2"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "이차함수의 그래프",
+  "accessibilityDescription": "포물선이 위로 열리고, 대칭축은 세로축 오른쪽에 있다. 세로축과 만나는 점은 가로축 아래에 있다.",
+  "sourceQuote": "이차함수",
+  "sourceConditions": [
+    {
+      "id": "given-graph",
+      "condition": "포물선이 위로 열리고, 대칭축은 세로축 오른쪽에 있다. 세로축과 만나는 점은 가로축 아래에 있다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

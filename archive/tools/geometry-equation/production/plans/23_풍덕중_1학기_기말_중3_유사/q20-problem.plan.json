@@ -1,0 +1,114 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      5,
+      -4,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-3",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-24",
+          "18",
+          "-3"
+        ],
+        "domain": [
+          "1",
+          "5"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "label": "y=3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "coordinates": false,
+          "x": "0",
+          "y": "-3"
+        },
+        {
+          "id": "B",
+          "coordinates": false,
+          "x": "3",
+          "y": "3"
+        },
+        {
+          "id": "C",
+          "axis": "y",
+          "value": "3",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선의 꼭짓점과 삼각형",
+  "accessibilityDescription": "두 포물선의 꼭짓점을 A와 B로 표시하였다. 가로 직선 y=3 위에서 세로축과 만나는 점 C를 잡아 A, B, C를 선분으로 이었다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 포물선의 꼭짓점을 A와 B로 표시하였다. 가로 직선 y=3 위에서 세로축과 만나는 점 C를 잡아 A, B, C를 선분으로 이었다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

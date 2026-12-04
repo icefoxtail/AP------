@@ -1,0 +1,104 @@
+{
+  "capability": "number-line-figure-v1",
+  "figureRole": "problem",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "-6"
+          },
+          {
+            "id": "P",
+            "value": "-6+2*sqrt(5)",
+            "showValue": false
+          },
+          {
+            "id": "C",
+            "value": "2"
+          },
+          {
+            "id": "Q",
+            "value": "2+sqrt(5)",
+            "showValue": false
+          }
+        ]
+      }
+    ],
+    "constructions": [
+      {
+        "id": "cA",
+        "center": "A",
+        "radius": {
+          "value": "2*sqrt(5)"
+        },
+        "arc": {
+          "side": "RIGHT"
+        },
+        "hits": [
+          {
+            "id": "P",
+            "branch": "RIGHT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            -6,
+            0
+          ],
+          "to": [
+            -2,
+            2
+          ],
+          "toName": "B"
+        }
+      },
+      {
+        "id": "cC",
+        "center": "C",
+        "radius": {
+          "value": "sqrt(5)"
+        },
+        "arc": {
+          "side": "RIGHT"
+        },
+        "hits": [
+          {
+            "id": "Q",
+            "branch": "RIGHT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            2,
+            0
+          ],
+          "to": [
+            4,
+            1
+          ],
+          "toName": "D"
+        }
+      }
+    ]
+  },
+  "caption": "수직선 위의 점과 작도",
+  "accessibilityDescription": "수직선의 −6에 있는 A에서 오른쪽 네 칸, 위 두 칸의 B를 잇고, 2에 있는 C에서 오른쪽 두 칸, 위 한 칸의 D를 잇는다. 두 선분의 길이를 오른쪽으로 옮긴 호가 P와 Q를 지난다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "수직선의 −6에 있는 A에서 오른쪽 네 칸, 위 두 칸의 B를 잇고, 2에 있는 C에서 오른쪽 두 칸, 위 한 칸의 D를 잇는다. 두 선분의 길이를 오른쪽으로 옮긴 호가 P와 Q를 지난다.",
+      "mappedTo": [
+        "numberLine.rows",
+        "numberLine.constructions"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

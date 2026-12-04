@@ -1,0 +1,54 @@
+{
+  "capability": "solid-figure-v1",
+  "figureRole": "problem",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "box",
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 3.4641016151377544,
+        "depth": 3.872983346207417
+      },
+      "height": 2.23606797749979,
+      "names": "........"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#b0",
+        "#b1"
+      ],
+      "label": "\\sqrt{12}"
+    },
+    {
+      "edge": [
+        "#b1",
+        "#b2"
+      ],
+      "label": "\\sqrt{15}"
+    },
+    {
+      "edge": [
+        "#b1",
+        "#t1"
+      ],
+      "label": "x"
+    }
+  ],
+  "caption": "직육면체의 세 모서리",
+  "accessibilityDescription": "직육면체의 밑면에서 서로 수직인 두 모서리의 길이는 각각 √12 cm와 √15 cm이고, 밑면과 수직인 모서리의 길이는 x cm로 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "edges",
+      "condition": "밑면의 가로·세로와 수직 모서리의 주어진 길이",
+      "mappedTo": [
+        "solids",
+        "dims"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

@@ -991,6 +991,11 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "image": "assets/images/19_금당중_1학기_중간_중3_유사/q22-problem.svg",
+    "imageAlt": "수직선에서 P의 좌표는 2이고 R의 좌표는 4이다. 한 변이 1인 두 정사각형의 대각선 PQ와 RS의 길이를 각각 왼쪽과 오른쪽으로 옮긴 점이 A와 B이다.",
+    "imageCaption": "두 정사각형의 대각선을 옮긴 수직선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/19_금당중_1학기_중간_중3_유사/q22-problem.plan.json",
     "category": "수직선 위의 실수 표현",
     "standardCourse": "중3",
     "curriculum": "2015",

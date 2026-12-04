@@ -692,7 +692,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "AD와 BC가 평행한 등변사다리꼴 ABCD에서 E는 CB를 B 너머로 연장한 곳에 있다. AE와 DB가 평행하고 AE, DB, AC는 서로 같은 길이로 표시된다. ∠BCA와 ∠AEB는 둘 다 39도다.",
+    "solutionImageCaption": "AD와 BC가 평행한 등변사다리꼴 ABCD에서 E는 CB를 B 너머로 연장한 곳에 있다. AE와 DB가 평행하고 AE, DB, AC는 서로 같은 길이로 표시된다. ∠BCA와 ∠AEB는 둘 다 39도다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
