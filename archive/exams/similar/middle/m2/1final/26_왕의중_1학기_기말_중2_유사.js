@@ -816,7 +816,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/26_왕의중_1학기_기말_중2_유사/q17-problem.svg",
+    "imageAlt": "직선 l은 (8, 0)과 (0, 8)을 지나고 직선 m은 (-2, 0)과 (0, 2)를 지나는 좌표평면이다. 교점의 좌표는 표시하지 않았다.",
+    "imageCaption": "주어진 네 절편을 지나는 두 직선 l과 m",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q17-problem.plan.json"
   },
   {
     "id": 18,
