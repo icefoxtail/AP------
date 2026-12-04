@@ -17,7 +17,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q01.png"
   },
   {
     "id": 2,
@@ -35,7 +36,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q02.png"
   },
   {
     "id": 3,
@@ -53,7 +55,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q03.png"
   },
   {
     "id": 4,
@@ -71,7 +74,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q04.png"
   },
   {
     "id": 5,
@@ -107,7 +111,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q06.png"
   },
   {
     "id": 7,
@@ -161,7 +166,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q09.png"
   },
   {
     "id": 10,
@@ -179,7 +185,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q10.png"
   },
   {
     "id": 11,
@@ -197,7 +204,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q11.png"
   },
   {
     "id": 12,
@@ -215,7 +223,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q12.png"
   },
   {
     "id": 13,
@@ -233,7 +242,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q13.png"
   },
   {
     "id": 14,
@@ -251,7 +261,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q14.png"
   },
   {
     "id": 15,
@@ -269,7 +280,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q15.png"
   },
   {
     "id": 16,
@@ -287,7 +299,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q16.png"
   },
   {
     "id": 17,
@@ -371,7 +384,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q21.png"
   },
   {
     "id": 22,
@@ -383,7 +397,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q22.png"
   },
   {
     "id": 23,
@@ -395,7 +410,8 @@ window.questionBank = [
     "standardCourse": "중1 수학",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "image": "assets/images/26_왕의중_2학기_기말_중1_기출/q23.png"
   },
   {
     "id": 24,
