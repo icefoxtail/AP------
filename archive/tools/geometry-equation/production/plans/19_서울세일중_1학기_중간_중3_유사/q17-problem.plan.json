@@ -1,0 +1,75 @@
+{
+  "capability": "number-line-figure-v1",
+  "figureRole": "problem",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "P",
+            "value": "1"
+          },
+          {
+            "id": "A",
+            "value": "1-sqrt(5)",
+            "showValue": false
+          },
+          {
+            "id": "B",
+            "value": "1+sqrt(5)",
+            "showValue": false
+          }
+        ]
+      }
+    ],
+    "constructions": [
+      {
+        "id": "k",
+        "center": "P",
+        "radius": {
+          "value": "sqrt(5)"
+        },
+        "arc": {
+          "side": "BOTH"
+        },
+        "hits": [
+          {
+            "id": "A",
+            "branch": "LEFT"
+          },
+          {
+            "id": "B",
+            "branch": "RIGHT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            1,
+            0
+          ],
+          "to": [
+            2,
+            2
+          ]
+        }
+      }
+    ]
+  },
+  "caption": "수직선 위의 점과 작도",
+  "accessibilityDescription": "P는 수직선의 1에 있다. 모눈에서 P를 출발해 오른쪽 한 칸, 위로 두 칸 간 곳까지 선분이 이어지고, 그 길이를 옮긴 양쪽 호가 A와 B를 지난다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "P는 수직선의 1에 있다. 모눈에서 P를 출발해 오른쪽 한 칸, 위로 두 칸 간 곳까지 선분이 이어지고, 그 길이를 옮긴 양쪽 호가 A와 B를 지난다.",
+      "mappedTo": [
+        "numberLine.rows",
+        "numberLine.constructions"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}
