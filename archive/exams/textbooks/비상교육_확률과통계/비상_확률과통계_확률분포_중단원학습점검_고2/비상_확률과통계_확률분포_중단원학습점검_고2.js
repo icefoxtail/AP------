@@ -408,7 +408,11 @@ window.questionBank = [
     "image": "assets/images/비상_확률과통계_확률분포_중단원학습점검_고2/q11-problem.svg",
     "imageAlt": "원본의 f(x) 그래프는 (0,2k)에서 (2,0)으로 내려갔다가 (3,k)로 증가하고 k 높이에 점선이 있다.",
     "imageCaption": "원본의 f(x) 그래프는 (0,2k)에서 (2,0)으로 내려갔다가 (3,k)로 증가하고 k 높이에 점선이 있다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/비상_확률과통계_확률분포_중단원학습점검_고2/q11-solution.svg",
+    "solutionImageAlt": "세로축의 값은 확률밀도의 다섯 배이다. 두 직선은 점 (0,4)에서 (2,0)으로 내려간 뒤 (3,2)까지 올라간다. 1부터 2까지와 2부터 3까지 색칠된 영역은 각각 밑변이 1이고 높이가 2인 삼각형이다.",
+    "solutionImageCaption": "가로축은 확률변수 x이고 세로축 u는 확률밀도 f(x)의 5배이다. 1에서 2까지와 2에서 3까지의 삼각형은 각각 면적이 1이다. 확률은 두 면적의 합을 5로 나눈 2/5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
