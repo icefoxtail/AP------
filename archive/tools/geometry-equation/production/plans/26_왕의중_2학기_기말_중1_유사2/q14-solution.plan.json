@@ -1,0 +1,55 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "바깥 원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 6,
+            "height": 5
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "빈 원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 2,
+            "height": 5
+          }
+        ],
+        "dims": []
+      }
+    }
+  ],
+  "caption": "높이가 같은 두 원기둥의 밑면 반지름은 각각 6 cm와 2 cm이다.",
+  "accessibilityDescription": "높이가 같은 두 원기둥의 밑면 반지름은 각각 6 cm와 2 cm이다.",
+  "sourceQuote": "회전하면 바깥 반지름이 6 cm, 안쪽 반지름이 2 c",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "회전하면 바깥 반지름이 6 cm, 안쪽 반지름이 2 c",
+      "condition": "높이가 같은 두 원기둥의 밑면 반지름은 각각 6 cm와 2 cm이다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "높이가 같은 두 원기둥의 밑면 반지름은 각각 6 cm와 2 cm이다."
+  ]
+}

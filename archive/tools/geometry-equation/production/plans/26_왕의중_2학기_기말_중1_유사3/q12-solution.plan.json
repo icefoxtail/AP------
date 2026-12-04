@@ -1,0 +1,63 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "위쪽 뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PYRAMID",
+            "base": {
+              "kind": "RECT",
+              "width": 6,
+              "depth": 6
+            },
+            "height": 4
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "아래쪽 뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PYRAMID",
+            "base": {
+              "kind": "RECT",
+              "width": 6,
+              "depth": 6
+            },
+            "height": 4
+          }
+        ],
+        "dims": []
+      }
+    }
+  ],
+  "caption": "정사각뿔 둘을 밑면끼리 붙이면 밑면은 가려지고 옆면 삼각형 여덟 개가 겉에 남는다.",
+  "accessibilityDescription": "정사각뿔 둘을 밑면끼리 붙이면 밑면은 가려지고 옆면 삼각형 여덟 개가 겉에 남는다.",
+  "sourceQuote": "붙인 두 밑면은 겉에서 보이지 않는다. 겉에는 삼각형이",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "붙인 두 밑면은 겉에서 보이지 않는다. 겉에는 삼각형이",
+      "condition": "정사각뿔 둘을 밑면끼리 붙이면 밑면은 가려지고 옆면 삼각형 여덟 개가 겉에 남는다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정사각뿔 둘을 밑면끼리 붙이면 밑면은 가려지고 옆면 삼각형 여덟 개가 겉에 남는다."
+  ]
+}
