@@ -49,8 +49,8 @@ test('the frame is as wide as its labels need and the size is known before compo
 test('the observer passes widened frames and broken titles, and catches each one wrong',async()=>{
   const browser=await launchBrowser();
   try{
-    const compose=async(chart,n)=>{
-      const composed=await composeStatChartFigure({plan:plan(wire(chart)),model:solveStatChart(chart),identity:assetIdentity('26_테스트|'+(5000+n),'SOLUTION_VISUAL','decisive-relation'),typographyPolicy:policy,browser});
+    const compose=async(chart,n,typographyPolicy=policy)=>{
+      const composed=await composeStatChartFigure({plan:plan(wire(chart)),model:solveStatChart(chart),identity:assetIdentity('26_테스트|'+(5000+n),'SOLUTION_VISUAL','decisive-relation'),typographyPolicy,browser});
       assert.equal(composed.status,'COMPOSED',JSON.stringify(composed.detail));
       assertAccessibleNames(composed.svg);
       assert.equal(composed.staticAudit.status,'PASS',JSON.stringify(composed.staticAudit.errors));assert.equal(composed.renderedLayout.status,'PASS');
@@ -94,5 +94,12 @@ test('the observer passes widened frames and broken titles, and catches each one
     // a chart whose labels fit keeps the standard frame and one label per title
     const plain=await compose({...longTitles,xTitle:'시간(분)',yTitle:'도수(명)'},4);
     assert.equal(sizeOf(plain)[0],548);assert.ok(!/id="x-title-2"|id="y-title-2"/.test(plain));
+
+    // A one-line vertical title at the production font size stays inside the 12 px safe margin.
+    const edgeHistogram={kind:'HISTOGRAM',boundaries:['10','15','20','25','30','35','40'],
+      series:[{name:'학생',frequencies:[3,5,null,9,7,4]}],xTitle:'운동 시간(분)',yTitle:'도수(명)',grid:true,showValues:true};
+    const edgeSvg=await compose(edgeHistogram,5,{...policy,baseFontPx:27});
+    await pass(edgeHistogram,edgeSvg);
+    assert.ok(boxOf(edgeSvg,'y-title')[1]>=12-0.01,'one-line y title stays inside the safe top margin: '+boxOf(edgeSvg,'y-title'));
   }finally{await browser.close();}
 });
