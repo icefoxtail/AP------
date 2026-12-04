@@ -1,0 +1,16 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "net": {"kind":"CONE","radius":4,"slant":10,"dims":[{"part":"slant"},{"part":"radius"},{"part":"arc"},{"part":"angle"}]},
+  "solidCaption": {"text":"원뿔 전개도의 부채꼴 호와 밑면 둘레"},
+  "caption": "원뿔의 옆면 전개도는 반지름 10cm인 부채꼴이며, 그 호의 길이는 밑면 원 둘레 8πcm와 같다. 중심각은 이 비를 360도에 곱한다.",
+  "accessibilityDescription": "부채꼴과 밑면의 원이 이어진 원뿔 전개도다. 부채꼴의 반지름 10센티미터와 밑면 원의 반지름 4센티미터를 표시한다.",
+  "sourceQuote": "원뿔의 전개도에서 부채꼴의 중심각의 크기",
+  "sourceConditions": [
+    {"id":"slant","condition":"부채꼴의 반지름은 모선 10cm","mappedTo":["net.slant","net.dims[0]"]},
+    {"id":"base-radius","condition":"밑면 원 반지름 4cm","mappedTo":["net.radius","net.dims[1]"]},
+    {"id":"arc-equality","condition":"옆면 호 길이 2π×4=8πcm는 밑면 둘레와 같다","mappedTo":"net.dims[2]"},
+    {"id":"angle","condition":"중심각은 360×4/10=144도","mappedTo":"net.dims[3]"}
+  ],
+  "newVisualInformation": ["원뿔의 옆면 호와 밑면 둘레가 동일한 길이라는 공간-평면 대응을 전개도로 보인다."]
+}

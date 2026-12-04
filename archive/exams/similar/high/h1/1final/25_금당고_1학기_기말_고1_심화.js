@@ -566,7 +566,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-HIGHER_EQUATION",
     "subUnit": "higher equation",
     "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate"
+    "subUnitClassificationDepth": "complete_candidate",
+    "solutionImage": "assets/images/25_금당고_1학기_기말_고1_심화/q19-solution.svg",
+    "solutionImageAlt": "사차함수 그래프가 x축과 만나는 −1과 3은 가로지르고, 중근 1에서는 x축을 스치고 돌아가는 모습을 나타낸다.",
+    "solutionImageCaption": "사차식 (x²−2x)²−2(x²−2x)−3은 x=−1과 x=3에서 축을 통과하고 x=1에서 축과 접한다. 중근을 포함해 네 실근이다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_1학기_기말_고1_심화/q19-solution.plan.json"
   },
   {
     "id": 20,

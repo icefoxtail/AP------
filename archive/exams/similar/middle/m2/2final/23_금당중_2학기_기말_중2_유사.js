@@ -711,7 +711,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당중_2학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "가로 네 칸, 세로 세 칸의 도로망에서 A, P, B를 표시한다. A에서 P까지는 오른쪽 두 칸과 위쪽 한 칸이며, P에서 B까지는 오른쪽 두 칸과 위쪽 두 칸이다.",
+    "solutionImageCaption": "A에서 P까지 3가지, P에서 B까지 6가지인 최단 경로의 구간별 경우의 수",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_금당중_2학기_기말_중2_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -799,7 +804,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당중_2학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "서로 다른 두 주사위의 36가지 합 중 4의 배수인 경우를 강조한 표",
+    "solutionImageCaption": "서로 다른 두 주사위의 36가지 합 중 4의 배수인 경우를 강조한 표",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -1008,7 +1017,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당중_2학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "시간 x에 따른 물체 A의 위치 y=x/2+5와 물체 B의 위치 y=x+1을 같은 좌표평면에 그려 교점 (8,9)를 나타낸다.",
+    "solutionImageCaption": "두 물체 A와 B의 위치 직선이 8분 후 위치 9에서 만나는 해설 그래프",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_금당중_2학기_기말_중2_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1084,6 +1098,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당중_2학기_기말_중2_유사/q25-solution.svg",
+    "solutionImageAlt": "가로축 a, 세로축 b를 각각 1부터 6까지 둔 36칸 표에서 방정식의 자연수 해가 생기는 15개 순서쌍을 강조한다.",
+    "solutionImageCaption": "두 주사위 눈 a, b에 대하여 a가 b+2의 약수인 15개 순서쌍",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_금당중_2학기_기말_중2_유사/q25-solution.plan.json"
   }
 ];

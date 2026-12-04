@@ -97,22 +97,10 @@
     {
       "from": "A",
       "to": "B"
-    },
-    {
-      "from": "D",
-      "to": "P"
-    },
-    {
-      "from": "B",
-      "to": "Q"
-    },
-    {
-      "from": "G",
-      "to": "R"
     }
   ],
-  "caption": "기하 유형은행 168번 유형 6번: 한 모서리 5인 정육면체에서 각 모서리에서 1 떨어진 P Q R과 색칠된 삼각형.",
-  "accessibilityDescription": "한 모서리 5인 정육면체에서 각 모서리에서 1 떨어진 P Q R과 색칠된 삼각형.",
+  "caption": "한 모서리 5인 정육면체에서 DP=BQ=GR=1인 점 P,Q,R과 삼각형 PQR.",
+  "accessibilityDescription": "한 모서리 5인 정육면체에서 DP=BQ=GR=1인 점 P,Q,R과 삼각형 PQR.",
   "sourceQuote": "[그림: 한 모서리의 길이가 $5$인 정육면체 $\\mathrm{ABCD-EFGH}$에서 세 모서리 $\\mathrm{AD}$, $\\mathrm{BC}$, $\\mathrm{GF}$ 위에 각각 $\\overline{\\mathrm{DP}}=1$, $\\overline{\\mathrm{BQ}}=1$, $\\overline{\\mathrm{GR}}=1$인 점 $\\math",
   "sourceConditions": [
     {
@@ -123,17 +111,17 @@
     {
       "id": "c2",
       "condition": "DP=1 on DA",
-      "mappedTo": "solids[0].points[0];segments[3];dims[1]"
+      "mappedTo": "solids[0].points[0];segments[3];caption"
     },
     {
       "id": "c3",
       "condition": "BQ=1 on BC",
-      "mappedTo": "solids[0].points[1];segments[4];dims[2]"
+      "mappedTo": "solids[0].points[1];segments[4];caption"
     },
     {
       "id": "c4",
       "condition": "GR=1 on GF",
-      "mappedTo": "solids[0].points[2];segments[5];dims[3]"
+      "mappedTo": "solids[0].points[2];segments[5];caption"
     },
     {
       "id": "c5",

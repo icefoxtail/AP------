@@ -1,12 +1,7 @@
 {
-  "capability": "polynomial-spike-v1",
+  "capability": "piecewise-polynomial-spike-v1",
   "graphPlan": {
-    "family": "polynomial",
-    "coefficients": [
-      "0",
-      "-8",
-      "1"
-    ],
+    "family": "piecewise-polynomial",
     "domain": [
       0,
       8.3
@@ -46,24 +41,54 @@
       "x": [],
       "y": []
     },
-    "axisVariable": "t",
-    "functionName": "v"
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-8",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "axisTitles": {
+      "x": "t",
+      "y": "v(t)"
+    },
+    "regions": [
+      {
+        "id": "S",
+        "upper": "axis",
+        "lower": "f",
+        "from": "0",
+        "to": "3",
+        "fill": "LIGHT",
+        "label": "27"
+      }
+    ]
   },
-  "caption": "시각 t≥0에서 속도 v(t)=t²−8t의 부호가 t=0부터 3까지 음수임을 나타낸다.",
-  "accessibilityDescription": "가로축 t에서 속도 포물선은 (0,0)을 지나 (4,−16)에서 최소, (8,0)에서 다시 0이 된다. t=3에서 속도는 −15이다.",
+  "caption": "속도 그래프의 0≤t≤3에서 x축 아래 넓이는 27이며 위치 변화량은 −27이다.",
+  "accessibilityDescription": "시간 t=0부터3까지 속도 그래프와 시간축 사이의 아래쪽 영역을 표시한다.",
   "sourceConditions": [
     {
       "id": "velocity",
       "condition": "t≥0, v(t)=t²−8t",
-      "mappedTo": "graphPlan.coefficients;graphPlan.axisVariable"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.axisTitles"
+      ]
     },
     {
       "id": "signed_integral",
-      "condition": "위치 변화 ∫₀³ v(t)dt=−27",
-      "mappedTo": "graphPlan.requiredPoints[T] and caption; no area-fill approximation"
+      "condition": "0≤t≤3에서 속도는 0 이하이고, 음의 영역 넓이는 27이므로 위치 변화는 −27이다.",
+      "mappedTo": [
+        "graphPlan.regions.0",
+        "graphPlan.requiredPoints"
+      ]
     }
   ],
   "newVisualInformation": [
-    "운동 방향과 위치 변화의 음의 부호를 정적으로 보조한다. 넓이 음영을 지시하지 않아 시각화되지 않은 적분값을 면적처럼 주장하지 않는다."
-  ]
+    "초기 위치 2와 부호 있는 변화량 −27을 구분하여 마지막 위치 −25를 구한다."
+  ],
+  "sourceQuote": "좌표가 $2$인 점을 출발하여 수직선 위를 움직이는 점 $P$의 시각"
 }

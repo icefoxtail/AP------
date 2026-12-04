@@ -13,6 +13,7 @@ const path = require('path');
 const { loadExam } = require('../tools/4slot/exam-items.cjs');
 const runtime = require('../tools/4slot/build-4slot-runtime.cjs');
 const partial = require('../tools/4slot/partial-submission.cjs');
+const { DICT_FILES, loadDict } = require('../tools/4slot/validate-4slot.cjs');
 
 const root = path.resolve(__dirname, '..');
 const identities = JSON.parse(fs.readFileSync(path.join(root, 'archive/data/question_identity_map.json'), 'utf8')).records;
@@ -26,19 +27,21 @@ assert.ok(yeonhyangItems.every(q => typeof q.stem === 'string' && q.stem.trim())
 const dataDir = path.join(root, 'archive/data/item-4slot');
 const SCHEMA = 'archive-meta-4slot-compact-v1';
 const SLOTS = ['given', 'goal', 'method', 'condition'];
-const DICT_BY_VERSION = {
-  'term-dict-v1.3-2026-11-03': 'docs/architecture/4slot/term-dictionary-v1.3.json',
-  'term-dict-v1.4-2026-11-03': 'docs/architecture/4slot/term-dictionary-v1.4.json',
-  'term-dict-v1.5-2026-11-04': 'docs/architecture/4slot/term-dictionary-v1.5.json',
-  'term-dict-v1.6-2026-11-15': 'docs/architecture/4slot/term-dictionary-v1.6.json'
-};
 const FORMATS = ['단일 정답', '옳은 것 고르기', '옳지 않은 것 고르기', '보기(ㄱㄴㄷ) 판정', '보기 판정', '빈칸 채우기', '단답', '서술', '증명', '소문항 묶음'];
-const v15 = JSON.parse(fs.readFileSync(path.join(root, DICT_BY_VERSION['term-dict-v1.5-2026-11-04']), 'utf8'));
-const v16 = JSON.parse(fs.readFileSync(path.join(root, DICT_BY_VERSION['term-dict-v1.6-2026-11-15']), 'utf8'));
+const v15 = loadDict(root, DICT_FILES['term-dict-v1.5-2026-11-04']);
+const v16 = loadDict(root, DICT_FILES['term-dict-v1.6-2026-11-15']);
 assert.deepStrictEqual(v16.terms.slice(0, v15.terms.length), v15.terms, 'v1.6 must preserve every previous term, definition and alias');
 assert.ok(v16.terms.slice(v15.terms.length).every(t => t.id > Math.max(...v15.terms.map(x => x.id))), 'new term IDs must be append-only');
 assert.strictEqual(new Set(v16.terms.map(t => t.id)).size, v16.terms.length, 'dictionary IDs must be unique');
 assert.strictEqual(v16.terms.find(t => t.id === 750).ko, '문자식의연산기호생략', 'reviewed method candidate retains its exact concept');
+
+const v17 = loadDict(root, DICT_FILES['term-dict-v1.7-2026-12-04']);
+assert.deepStrictEqual(v17.terms.slice(0, v16.terms.length), v16.terms, 'v1.7 must preserve every v1.6 term, definition and alias');
+assert.deepStrictEqual(
+  v17.terms.slice(v16.terms.length).map(({ id, ko, status }) => [id, ko, status]),
+  [[757, '확률의총합', 'ACTIVE'], [758, '정규근사', 'ACTIVE'], [759, '표준점수', 'ACTIVE']],
+  'v1.7 must append the three reviewed probability terms with their assigned IDs'
+);
 
 function walk(dir) {
   const out = [];
@@ -53,9 +56,9 @@ function walk(dir) {
 const dictCache = new Map();
 function dictionary(version) {
   if (!dictCache.has(version)) {
-    const rel = DICT_BY_VERSION[version];
-    if (!rel) return null;
-    const dict = JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
+    if (!Object.hasOwn(DICT_FILES, version)) return null;
+    const dict = loadDict(root, DICT_FILES[version]);
+    assert.strictEqual(dict.dictionaryVersion, version, 'dictionary file must declare its registered version');
     dictCache.set(version, new Map(dict.terms.map(t => [t.id, t])));
   }
   return dictCache.get(version);
@@ -153,7 +156,7 @@ for (const file of files) {
   const nativeBank = runtime.loadBank(fs.readFileSync(examFile));
   let submissionScope = null;
   if (partial.hasScope(d)) {
-    try { submissionScope = partial.publicEvidence(root,d,{bank:nativeBank,identity:{records:identities},dictPath:DICT_BY_VERSION[d.dictionaryVersion]}); }
+    try { submissionScope = partial.publicEvidence(root,d,{bank:nativeBank,identity:{records:identities},dictPath:DICT_FILES[d.dictionaryVersion]}); }
     catch(e) {
       // 2026-11-24: 그림 파일이 새로 그려져 재결속 검토가 본 그림 바이트와 달라진 것은 실패가 아니라 STALE 안내다(그림이 바뀌어도 판정은 유효,
       // 새 그림을 게시할 때의 검수가 곧 새 승인). 문항 지문·UID 같은 다른 사유는 그대로 실패한다.

@@ -1,6 +1,6 @@
 // Turn this run's failed tests into an OPEN list and compare it with the previous main list:
 // "new / still open / resolved". It only reports; it never blocks (exit code is always 0).
-// The single `test` verdict (aggregate-test-shards.mjs) is unchanged.
+// Incomplete reports can list observed failures, but cannot resolve earlier OPEN entries.
 //
 //   node tools/ci/test-open-list.mjs --dir <shard results> [--baseline <previous open-list.json>]
 //        [--sha <commit>] [--out <open-list.json>] [--complete-only] [--markdown <open-list.md>] [--summary <file>] [--warn-new]
@@ -20,7 +20,7 @@ function hasFullCoverage(results) {
   const shards = new Set();
   let covered = 0;
   for (const result of results) {
-    if (result.mode !== 'full' || result.of !== first.of || result.fullTotal !== first.fullTotal ||
+    if (result.completed === false || result.mode !== 'full' || result.of !== first.of || result.fullTotal !== first.fullTotal ||
         !Number.isInteger(result.shard) || result.shard < 1 || result.shard > first.of || shards.has(result.shard) ||
         !Number.isInteger(result.total) || result.total < 1 || !Number.isInteger(result.passed) || result.passed < 0 ||
         !Array.isArray(result.failed) || !Array.isArray(result.knownFailed) ||
@@ -120,7 +120,7 @@ function main(args) {
   if (summary) fs.appendFileSync(summary, markdown);
   process.stdout.write(markdown);
   if (args.includes('--warn-new') && comparison.baselineAvailable) {
-    for (const entry of comparison.added) console.log(`::warning title=New test failure (not on main)::${entry.test}${entry.firstLine || entry.exit ? ' - ' + (entry.firstLine || entry.exit) : ''}`);
+    for (const entry of comparison.added) console.log(`::warning title=New test OPEN (not on main)::${entry.test}${entry.firstLine || entry.exit ? ' - ' + (entry.firstLine || entry.exit) : ''}`);
   }
 }
 

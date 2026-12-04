@@ -1,0 +1,92 @@
+{
+  "capability": "ellipse-figure-v1",
+  "sourceQuote": "두 조건을 동시에 만족시키는 순서쌍",
+  "conics": [
+    {
+      "id": "c1",
+      "kind": "CIRCLE",
+      "center": [
+        "2",
+        "0"
+      ],
+      "rSquared": "4",
+      "label": "(x-2)^2+y^2=4"
+    },
+    {
+      "id": "c2",
+      "kind": "CIRCLE",
+      "center": [
+        "0",
+        "2"
+      ],
+      "rSquared": "4",
+      "label": "x^2+(y-2)^2=4"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l0",
+      "y": "0",
+      "hidden": true
+    },
+    {
+      "id": "l2",
+      "y": "2",
+      "label": "y=2",
+      "dashed": true
+    }
+  ],
+  "points": [
+    {
+      "id": "O",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "c1",
+        "c2"
+      ],
+      "which": 1
+    },
+    {
+      "id": "P",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "c1",
+        "c2"
+      ],
+      "which": 2,
+      "coordinates": true
+    }
+  ],
+  "caption": "z=x+yi로 두면 첫째 조건은 x축 또는 중심 (2,0)의 반지름 2인 원, 둘째 조건은 y=2 또는 중심 (0,2)의 반지름 2인 원이다. 두 조건의 공통 후보는 O(0,0)과 P(2,2)이며 z≠0으로 원점은 제외한다.",
+  "accessibilityDescription": "두 반지름 2인 원의 교점이 원점 O와 P(2,2)이다. x축과 수평선 y=2를 함께 비교하며 원점은 조건에서 제외된다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "첫 조건의 자취는 y=0 또는 (x−2)²+y²=4이다.",
+      "mappedTo": [
+        "conics[0]",
+        "lines[0]"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "둘째 조건의 자취는 y=2 또는 x²+(y−2)²=4이다.",
+      "mappedTo": [
+        "conics[1]",
+        "lines[1]"
+      ]
+    },
+    {
+      "id": "S3",
+      "condition": "공통 후보는 (0,0)과 (2,2)이고 z≠0이므로 (2,2)만 남는다.",
+      "mappedTo": [
+        "points[0]",
+        "points[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 원과 두 수평 조건을 같은 좌표계에서 비교해 공통 후보를 표시한다.",
+    "원점과 유일한 비영 후보를 구분한다."
+  ]
+}

@@ -153,7 +153,7 @@
         "id": "lBC",
         "ownerSegment": "sBC",
         "text": "2",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "lAC",
@@ -167,17 +167,23 @@
     "width": 460,
     "height": 390
   },
-  "caption": "두 변과 끼인 각 135°에서 코사인법칙으로 나머지 변을 찾은 삼각형",
+  "caption": "주어진 두 변과 둔각 135°에서 코사인법칙으로 나머지 변 BC를 찾은 삼각형",
   "accessibilityDescription": "삼각형 ABC에서 AB=√2, AC=√10, BC=2이고 끼인 각 ABC가 135도로 표시된다.",
   "sourceConditions": [
     {
       "id": "source",
       "condition": "삼각형 $ABC$에서 $b = \\sqrt{10}$, $c = \\sqrt{2}$, $\\angle B = 135^\\circ$일 때, 삼각형 $ABC$의 넓이는?",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.angles[0]",
+        "planeMarks.expressionLabels"
+      ]
     }
   ],
   "newVisualInformation": [
     "b=AC=√10, c=AB=√2, ∠B=135°",
     "코사인법칙의 결과 a=BC=2"
-  ]
+  ],
+  "sourceQuote": "삼각형 $ABC$에서 $b = \\sqrt{10}$, $c = \\sqr"
 }

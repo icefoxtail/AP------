@@ -3142,7 +3142,7 @@ def piecewise_discontinuous_crossings(pieces,level,jump_values):
         if pp_same(y_value,level) and not any(pp_same(x_value,other) for other in found):found.append(x_value)
     return sorted(found,key=lambda value:float(value))
 
-PIECEWISE_SHARED_CURVE_FIELDS={'id','name','style','pieces','step','jumpValues','limitArrows','nameLabel','color'}
+PIECEWISE_SHARED_CURVE_FIELDS={'id','name','style','pieces','step','jumpValues','limitArrows','nameLabel','color','requiredPoints','exactCoordinates'}
 PIECEWISE_NAME_LABEL_FIELDS={'text','placement','anchorX'}
 PIECEWISE_SHARED_STYLES=('DASHED','ACCENT')
 PIECEWISE_SHARED_MIN_DOT_GAP_PX=4.0
@@ -3204,7 +3204,7 @@ def fit_piecewise_discontinuous_shared(plan):
     if plan.get('functionName')==shared['id']:raise ValueError('PAIR_SHARED_CURVE_INVALID')
     own={key:value for key,value in plan.items() if key not in ('sharedCurve','sharedFeatures','overlays','overlayAnchors')}
     name_label=_pd_name_label(plan,shared)
-    second={'family':plan['family'],'requiredPoints':[],'axisTickValues':{'x':[],'y':[]},'functionName':shared['id'],**{key:value for key,value in shared.items() if key in ('pieces','step','jumpValues','limitArrows')}}
+    second={'family':plan['family'],'requiredPoints':[],'axisTickValues':{'x':[],'y':[]},'functionName':shared['id'],**{key:value for key,value in shared.items() if key in ('pieces','step','jumpValues','limitArrows','requiredPoints','exactCoordinates')}}
     for key in ('xWindow','plotHeightLimit','axisTitles'):
         if key in plan:second[key]=plan[key]
     first_probe=fit_piecewise_discontinuous(own,probe=True);second_probe=fit_piecewise_discontinuous(second,probe=True)
@@ -3228,6 +3228,16 @@ def fit_piecewise_discontinuous_shared(plan):
             gap=math.hypot((ax-bx)*scale,(ay-by)*scale*ratio)
             if gap<=1e-6:coincident.append({'first':a['id'],'second':b['id'],'x':a['x'],'y':a['y'],'firstState':a['state'],'secondState':b['state']})
             elif gap<PIECEWISE_SHARED_MIN_DOT_GAP_PX:raise ValueError('PIECEWISE_DISCONTINUOUS_FEATURES_BELOW_RESOLUTION')
+    # A key-point dot must not cover another function's endpoint or key point.
+    # Unlike two endpoint markers, key points do not have the nested-ring rendering.
+    first_keys=first.get('requiredPoints',[]);second_keys=other.get('requiredPoints',[])
+    first_endpoints=[(pp_exact_float(m['x']),pp_exact_float(m['y'])) for m in first_markers]
+    second_endpoints=[(pp_exact_float(m['x']),pp_exact_float(m['y'])) for m in second_markers]
+    pairs=[(a,(b['x'],b['y'])) for a in first_endpoints for b in second_keys]
+    pairs += [((a['x'],a['y']),b) for a in first_keys for b in second_endpoints]
+    pairs += [((a['x'],a['y']),(b['x'],b['y'])) for a in first_keys for b in second_keys]
+    if any(math.hypot((a[0]-b[0])*scale,(a[1]-b[1])*scale*ratio)<8.0 for a,b in pairs):
+        raise ValueError('PAIR_SHARED_REQUIRED_POINT_OVERLAP')
     other={**other,'id':shared['id'],'style':shared['style']}
     if 'name' in shared:other['name']=shared['name']
     if name_label is not None:other['nameLabel']=name_label
@@ -4571,7 +4581,7 @@ def _overlay_anchor_points(plan):
 # (vertical squeeze at most 1/2), freezes every branch's exact x interval and sampling expression, and refuses a
 # curve it cannot represent. The independent observer recomputes every branch from the same coefficients and reads
 # the final SVG; it never trusts a frozen expression.
-MULTI_CURVE_FIELDS={'family','curves','axisTickValues','domain','viewport','plotCanvas','axisSqueeze','plotHeightLimit','overlays','overlayAnchors','axisTitles','axisTickLabels','regions','axisScale'}
+MULTI_CURVE_FIELDS={'family','curves','axisTickValues','domain','viewport','plotCanvas','axisSqueeze','plotHeightLimit','overlays','overlayAnchors','axisTitles','axisTickLabels','regions','axisScale','namedIntersections'}
 # G18a: besides the two quadratic kinds a curve may be LINE (y=c0+c1*x), RATIONAL (y=(a0+a1*x)/(d0+d1*x)) or SQRT (y=offset+amplitude*sqrt(c0+c1*x)), each with
 # its own look (color, weight, style, label, hideLabels), or the inverse of another curve (inverseOf). These kinds are not bounded by their own shape, so the
 # author names the window (graphPlan.viewport = [xmin,xmax,ymin,ymax]) and a curve is clipped to the frame built around that window.
@@ -5350,6 +5360,19 @@ def fit_multi_curve(plan):
     else:raise ValueError('MULTI_CURVE_TOO_NARROW')
     rows=[_mc_row(curve) for curve in curves]
     features={'schemaVersion':'MULTI_CURVE_FEATURES_v1','curves':rows}
+    if 'namedIntersections' in plan:
+        from named_curve_intersections import solve
+        raw=plan['namedIntersections']
+        if not isinstance(raw,list) or not 1<=len(raw)<=6 or window is None:raise ValueError('INTERSECTION_LIST_INVALID')
+        named=[];seen=set();pairs=set(); curve_map={c['id']:c for c in curves}
+        existing={entry.get('id') for entry in (plan.get('overlays') or {}).get('points',[]) if isinstance(entry,dict)}
+        for spec in raw:
+            point=solve(curve_map,spec,(window[0],window[1]));name=point['id']
+            pair=frozenset(point['curves'])
+            if name in seen or name in existing or name in curve_map or pair in pairs:raise ValueError('INTERSECTION_ID_DUPLICATE')
+            if not (float(window[0])<point['x']<float(window[1]) and float(window[2])<point['y']<float(window[3]) and viewport[0]<point['x']<viewport[1] and viewport[2]<point['y']<viewport[3]):raise ValueError('INTERSECTION_OUTSIDE_VIEWPORT')
+            seen.add(name);pairs.add(pair);named.append(point)
+        features['namedIntersections']=named
     regions=_mc_regions(plan,curves,viewport)
     if regions:features['regions']=regions
     fitted={key:value for key,value in plan.items() if key not in ('domain','viewport')}

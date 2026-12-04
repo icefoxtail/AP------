@@ -1,7 +1,6 @@
 {
   "capability": "number-line-figure-v1",
   "numberLine": {
-    "axisVariable": false,
     "rows": [
       {
         "kind": "SET",
@@ -48,7 +47,8 @@
           }
         ]
       }
-    ]
+    ],
+    "variable": "t"
   },
   "numberLineCaption": {
     "text": "t=4를 기준으로 운동 방향 변경"
@@ -59,17 +59,28 @@
     {
       "id": "v",
       "condition": "v(t)=2t−8, t=4에서 방향 변화",
-      "mappedTo": "numberLine.rows[2].points[T]"
+      "mappedTo": [
+        "numberLine.rows.2.points.0"
+      ]
     },
     {
       "id": "before",
       "condition": "0≤t<4에서는 v<0, 이동거리 16",
-      "mappedTo": "numberLine.rows[0].pieces"
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
     },
     {
       "id": "after",
       "condition": "4<t≤7에서는 v>0, 이동거리 9",
-      "mappedTo": "numberLine.rows[1].pieces"
+      "mappedTo": [
+        "numberLine.rows.1.pieces"
+      ]
+    },
+    {
+      "id": "source-quote",
+      "condition": "수직선 위를 움직이는 점 $P$의 시각 $t$ $(t\\ge0)$에서의",
+      "mappedTo": "numberLine.rows"
     }
   ],
   "newVisualInformation": [

@@ -2057,58 +2057,89 @@ def run_pipeline_command(label, command, cwd):
     print(f"✅ {label}")
 
 
-def run_archive_registration_sync():
+def verify_existing_source_inventory(arguments):
+    """Check only the affected rows and inherited ranges before reusing db.js."""
+    if not arguments or len(arguments) % 2:
+        raise ValueError("--verify-existing-source-inventory requires SOURCE BEFORE pairs")
+    _, exams_path, output_path = resolve_project_paths()
+    registered = {
+        item["file"]: item
+        for item in load_existing_db(output_path).get("exams", [])
+    }
+    for source, old_file in zip(arguments[::2], arguments[1::2]):
+        relative = Path(source)
+        if relative.is_absolute() or ".." in relative.parts or not source.startswith(("original/", "similar/")):
+            raise ValueError(f"invalid registered exam path: {source}")
+        metadata = registered.get(source)
+        if not metadata or not str(metadata.get("subject", "")).strip():
+            raise ValueError(f"missing registered inventory metadata: {source}")
+        current_file = exams_path / relative
+
+        def inputs(filepath):
+            parsed = parse_source_metadata(relative.name, source, filepath)
+            if not parsed or normalize_meta_file_path(parsed, source).get("file") != source:
+                raise ValueError(f"invalid current inventory row: {source}")
+            return (
+                parsed,
+                extract_qcount_from_js(filepath),
+                has_runtime_question_filter(filepath),
+                extract_range_meta_from_js(filepath, parsed, origin_range_map={}),
+            )
+
+        before = inputs(Path(old_file))
+        after = inputs(current_file)
+        if before != after or not after[1] or after[1] != metadata.get("qCount"):
+            raise ValueError(f"source inventory or inherited ranges changed: {source}")
+    print(json.dumps({"status": "PASS", "sources": arguments[::2]}, ensure_ascii=False))
+
+
+def run_archive_registration_sync(metadata_only=False):
     archive_dir, _, _ = resolve_project_paths()
     repo_root = archive_dir.parent
     intelligence = archive_dir / "tools" / "intelligence"
 
     print("============================================================")
-    print(" Archive 등록 자동 동기화: DB → UID → META HOLD → INDEX → CATALOG")
+    if metadata_only:
+        print(" Archive 등록 자동 동기화: META HOLD → CATALOG")
+    else:
+        print(" Archive 등록 자동 동기화: DB → UID → META HOLD → INDEX → CATALOG")
     print("============================================================")
 
-    # Source JS is the inventory authority. Existing DB metadata is preserved
-    # by build_engine_db(); genuinely new source files are registered.
-    build_engine_db()
+    if not metadata_only:
+        # Source JS is the inventory authority. Existing DB metadata is preserved
+        # by build_engine_db(); genuinely new source files are registered.
+        build_engine_db()
 
-    run_pipeline_command(
-        "문항 UID 증분 동기화",
-        ["node", intelligence / "sync-question-identity-map-v1.mjs"],
-        repo_root,
-    )
+        run_pipeline_command(
+            "문항 UID 증분 동기화",
+            ["node", intelligence / "sync-question-identity-map-v1.mjs"],
+            repo_root,
+        )
     run_pipeline_command(
         "신규 문항 metadata HOLD 동기화",
         ["node", intelligence / "sync-pending-question-metadata-v1.mjs"],
         repo_root,
     )
-    run_pipeline_command(
-        "문항 UID runtime 갱신",
-        ["node", intelligence / "build-question-identity-runtime.mjs"],
-        repo_root,
-    )
-    run_pipeline_command(
-        "Question index 갱신",
-        ["node", archive_dir / "tools" / "build-question-index.mjs"],
-        repo_root,
-    )
+    if not metadata_only:
+        run_pipeline_command(
+            "문항 UID runtime 갱신",
+            ["node", intelligence / "build-question-identity-runtime.mjs"],
+            repo_root,
+        )
+        run_pipeline_command(
+            "Question index 갱신",
+            ["node", archive_dir / "tools" / "build-question-index.mjs"],
+            repo_root,
+        )
     run_pipeline_command(
         "Meta Foundation runtime source rename 동기화",
         ["node", archive_dir / "tools" / "meta-foundation" / "sync-runtime-source-path-renames.mjs"],
         repo_root,
     )
-    # Parent links bind to the runtime authority inputs, including readiness.
-    # Settle those inputs before recording their fingerprint in the links.
+    # The ready-catalog command settles runtime readiness, regenerates parent links,
+    # and rebuilds the bound catalog when the parent links change.
     run_pipeline_command(
-        "Archive 2.0 intermediate catalog/runtime readiness 갱신",
-        ["node", archive_dir / "tools" / "build-archive2-ready-catalog.mjs"],
-        repo_root,
-    )
-    run_pipeline_command(
-        "기본 L1/L2 부모 연결 갱신",
-        ["node", archive_dir / "tools" / "build-basic-scope-parent-links.mjs"],
-        repo_root,
-    )
-    run_pipeline_command(
-        "Archive 2.0 final catalog/runtime readiness 고정점 갱신",
+        "Archive 2.0 catalog/runtime readiness 및 부모 연결 갱신",
         ["node", archive_dir / "tools" / "build-archive2-ready-catalog.mjs"],
         repo_root,
     )
@@ -2140,13 +2171,18 @@ def run_archive_registration_sync():
     )
 
     print("\n✅ ARCHIVE REGISTRATION SYNC PASS")
-    print("   - 신규 시험지 DB/UID/Archive2 노출은 자동 동기화")
+    if not metadata_only:
+        print("   - 신규 시험지 DB/UID/Archive2 노출은 자동 동기화")
     print("   - 기존 Meta Foundation canonical은 자동 수정하지 않음")
     print("   - 신규 semantic L3/L4/difficulty는 review_required HOLD로 보존")
 
 
 if __name__ == "__main__":
-    if "--db-only" in sys.argv:
+    if len(sys.argv) > 1 and sys.argv[1] == "--verify-existing-source-inventory":
+        verify_existing_source_inventory(sys.argv[2:])
+    elif sys.argv[1:] == ["--metadata-only"]:
+        run_archive_registration_sync(metadata_only=True)
+    elif "--db-only" in sys.argv:
         build_engine_db()
     else:
         run_archive_registration_sync()

@@ -1,0 +1,288 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "240"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "320"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "20"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "DC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "CB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "BA",
+      "refs": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "OD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "OC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "d40",
+        "refs": [
+          "O",
+          "D",
+          "C"
+        ],
+        "value": 40,
+        "color": "BLUE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "b110",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 110,
+        "color": "GREEN",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "xC",
+        "refs": [
+          "A",
+          "C",
+          "D"
+        ],
+        "value": 60,
+        "noLabel": false,
+        "style": "ARC",
+        "ring": 2,
+        "color": "VIOLET",
+        "factRole": "CONCLUSION",
+        "label": "60"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eR",
+        "count": 1,
+        "segments": [
+          "OD",
+          "OC"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 560
+  },
+  "caption": "원 O의 원주 위에 네 점 A, B, C, D가 있고, 각 ODC가 40도, 각 ABC가 110도로 주어진 그림이다. 풀이 확인: ∠ACD = 60°.",
+  "accessibilityDescription": "원 O의 원주 위에 A, B, C, D가 있다. 현 DC, CB, BA, AC와 반지름 OD, OC를 그었고, 각 ODC는 40도, 각 ABC는 110도로 표시되어 있다. 풀이 단계의 결론은 ∠ACD = 60°이다.",
+  "newVisualInformation": [
+    "원 위의 네 점 A, B, C, D와 현·반지름",
+    "각 ODC 40도, 각 ABC 110도 표시",
+    "풀이에서 검산한 관계: ∠ACD = 60°"
+  ],
+  "sourceConditions": [
+    {
+      "id": "problem-source",
+      "condition": "원 $O$의 원주 위의 네 점 $A, B, C, D$에 대하여 $\\angle ODC = 40^\\circ$, $\\angle ABC = 110^\\circ$일 때, 호 $\\wideparen{AD}$에 대한 원주각 $\\angle ACD$의 크기는?",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "solution-derivation",
+      "condition": "$\\overline{OD} = \\overline{OC}$는 원 $O$의 반지름이므로 $\\triangle ODC$는 이등변삼각형이다. $$\\angle OCD = \\angle ODC = 40^\\circ$$ 따라서 호 $\\wideparen{DC}$에 대한 중심각은 $$\\angle DOC = 180^\\circ - (40^\\circ + 40^\\circ) = 100^\\circ$$ 원주각 $\\angle ABC = 110^\\circ$가 바라보는 큰 호 $\\wideparen{ADC}$의 크기는 $$2 \\times 110^\\circ = 220^\\circ$$ 큰 호 $\\wideparen{ADC}$는 호 $\\wideparen{AD}$와 호 $\\wideparen{DC}$의 합이므로 호 $\\wideparen{AD}$의 중심각은 $$220^\\circ - 100^\\circ = 120^\\circ$$ 따라서 호 $\\wideparen{AD}$에 대한 원주각 $\\angle ACD$의 크기는 중심각의 절반이므로 $$\\angle ACD = \\dfrac{120^\\circ}{2} = 60^\\circ$$",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "sourceQuote": "$\\overline{OD} = \\overline{OC}$는 원 $O$의"
+}

@@ -1,9 +1,72 @@
 {
-  "capability":"multi-curve-figure-v1",
-  "graphPlan":{"family":"multi-curve","viewport":[-2,5,-4,15],"curves":[{"id":"f","kind":"Y_OF_X","coefficients":["-2","0","3"],"domain":["-1","2"],"color":"BLUE","label":"y=3x^2-2"},{"id":"g","kind":"Y_OF_X","coefficients":["12","-12","3"],"domain":["0","4"],"color":"WARM","label":"y=3(x-2)^2"}],"axisTickValues":{"x":["2"],"y":["-2"]}},
-  "caption":"두 포물선의 폭과 열리는 방향은 같지만 꼭짓점 (0,-2), (2,0)은 다르다.",
-  "accessibilityDescription":"같은 방향으로 열리고 같은 폭을 가지는 두 포물선이 서로 다른 꼭짓점에 그려져 있다.",
-  "sourceQuote":"그래프의 공통점은?",
-  "sourceConditions":[{"id":"first","condition":"y=3x²-2","mappedTo":["graphPlan.curves[0]"]},{"id":"second","condition":"y=3(x-2)²","mappedTo":["graphPlan.curves[1]"]}],
-  "newVisualInformation":["이차항 계수 3에 따른 동일 폭·방향을 한 좌표계에서 비교한다."]
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      5,
+      -4,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-2",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-1",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=3x^2-2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "-12",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "WARM",
+        "label": "y=3(x-2)^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": []
+    }
+  },
+  "caption": "두 포물선의 폭과 열리는 방향은 같지만 꼭짓점 (0,-2), (2,0)은 다르다.",
+  "accessibilityDescription": "같은 방향으로 열리고 같은 폭을 가지는 두 포물선이 서로 다른 꼭짓점에 그려져 있다.",
+  "sourceQuote": "그래프의 공통점은?",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "y=3x²-2",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "second",
+      "condition": "y=3(x-2)²",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이차항 계수 3에 따른 동일 폭·방향을 한 좌표계에서 비교한다."
+  ]
 }

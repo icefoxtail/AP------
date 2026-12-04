@@ -616,7 +616,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-018",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_복성고_1학기_기말_고2_수학I_유사/q14-solution.svg",
+    "solutionImageAlt": "한 원 위의 A,B,C,D에서 AB=3, BC=4, CD=5, DA=6이 성립하고 대각선 AC가 사각형을 나눈다.",
+    "solutionImageCaption": "한 원 위의 A,B,C,D에서 AB=3, BC=4, CD=5, DA=6이 성립하고 대각선 AC가 사각형을 나눈다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_복성고_1학기_기말_고2_수학I_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -661,7 +666,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-003",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_복성고_1학기_기말_고2_수학I_유사/q15-solution.svg",
+    "solutionImageAlt": "원의 접점 C에서 반지름 OC와 접선 CP가 직각이고, B-O-P가 일직선이므로 중심각 BOC와 θ를 연결할 수 있다.",
+    "solutionImageCaption": "원의 접점 C에서 반지름 OC와 접선 CP가 직각이고, B-O-P가 일직선이므로 중심각 BOC와 θ를 연결할 수 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_복성고_1학기_기말_고2_수학I_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -837,7 +847,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-023",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_복성고_1학기_기말_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "원점 O와 곡선의 세 교점 A,B,C에서 AB와 BC가 같은 길이가 되는 실제 거리 관계를 정밀 좌표의 보조선으로 나타낸다.",
+    "solutionImageCaption": "원점 O와 곡선의 세 교점 A,B,C에서 AB와 BC가 같은 길이가 되는 실제 거리 관계를 정밀 좌표의 보조선으로 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_복성고_1학기_기말_고2_수학I_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -913,7 +928,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-027",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_복성고_1학기_기말_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "한 주기의 사인 곡선과 수평선 y=1/2의 교점을 기준으로 사인 함수가 1/2 이상인 구간을 읽는 그래프이다.",
+    "solutionImageCaption": "0≤x<2π에서 y=sin x와 y=1/2의 두 교점 사이가 주어진 부등식의 해 구간임을 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_복성고_1학기_기말_고2_수학I_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -952,6 +972,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-056",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_복성고_1학기_기말_고2_수학I_유사/q22-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 C의 빗변 수선 CD가 나누는 삼각형의 넓이 조건으로 AD=2DB라는 길이비를 얻는다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 C의 빗변 수선 CD가 나누는 삼각형의 넓이 조건으로 AD=2DB라는 길이비를 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_복성고_1학기_기말_고2_수학I_유사/q22-solution.plan.json"
   }
 ];

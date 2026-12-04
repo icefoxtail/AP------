@@ -1,0 +1,120 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -2,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-1"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-3",
+          "7"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-3"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-3",
+          "7"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P",
+          "x": "-1",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": false
+        }
+      ],
+      "polygons": [
+        {
+          "id": "Q",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "제1사분면에서 큰 삼각형과 작은 삼각형 사이의 사각형 넓이는 25/2−3/2=11이다. 교점은 제2사분면 (−1,6)이다.",
+  "accessibilityDescription": "두 직선과 두 좌표축으로 둘러싸인 제1사분면의 사각형만 색칠.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "두 일차함수 $y = -x + 5$, $y = -3x + 3$"
+    },
+    {
+      "id": "c2",
+      "condition": "절편과 교점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "두 직선의 교점은 $-x + 5 = -3x + 3 \\impli"
+    },
+    {
+      "id": "c3",
+      "condition": "넓이의 차",
+      "mappedTo": "graphPlan.overlays.polygons",
+      "sourceQuote": "구하는 도형의 넓이는 $\\dfrac{25}{2} - \\dfra"
+    }
+  ],
+  "newVisualInformation": [
+    "두 직선과 두 좌표축으로 둘러싸인 제1사분면의 사각형만 색칠."
+  ]
+}

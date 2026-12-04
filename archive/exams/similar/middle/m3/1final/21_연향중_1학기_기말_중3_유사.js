@@ -754,7 +754,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "x축 교점 (−2,0), (4,0)과 y축 점 (0,−16)을 지나는 포물선, 꼭짓점 (1,−18).",
+    "solutionImageCaption": "해설: 세 점을 지나는 이차함수 y=2(x−1)²−18의 꼭짓점 (1,−18).",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -956,6 +962,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "아래로 열리는 포물선의 꼭짓점과 두 x축 교점을 이은 삼각형 ABC, 계산된 세 점 좌표와 높이 점선.",
+    "solutionImageCaption": "해설: 꼭짓점 A(2,9), 두 x절편 B(−1,0), C(5,0), 삼각형 넓이 27.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_1학기_기말_중3_유사/q22-solution.plan.json"
   }
 ];

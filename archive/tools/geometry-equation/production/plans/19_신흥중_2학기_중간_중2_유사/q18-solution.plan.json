@@ -1,0 +1,340 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sFD",
+      "refs": [
+        "F",
+        "D"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "rF",
+      "refs": [
+        "D",
+        "F",
+        "E"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aA",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 53.1301023542,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "noLabel": true,
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aD",
+        "refs": [
+          "E",
+          "D",
+          "F"
+        ],
+        "value": 53.1301023542,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "noLabel": true,
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 36.8698976458,
+        "arcs": 2,
+        "equalGroup": 2,
+        "style": "ARC",
+        "noLabel": true,
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aE",
+        "refs": [
+          "D",
+          "E",
+          "F"
+        ],
+        "value": 36.8698976458,
+        "arcs": 2,
+        "equalGroup": 2,
+        "style": "ARC",
+        "noLabel": true,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "ab15",
+        "ownerSegment": "sAB",
+        "text": "15",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bc12",
+        "ownerSegment": "sBC",
+        "text": "12",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ca9",
+        "ownerSegment": "sCA",
+        "text": "9",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "de5",
+        "ownerSegment": "sDE",
+        "text": "5",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ef4",
+        "ownerSegment": "sEF",
+        "text": "4",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "fd3",
+        "ownerSegment": "sFD",
+        "text": "3",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 500
+  },
+  "caption": "안쪽 삼각형 DEF를 떼어 원래 삼각형 ABC와 비교하면 대응변이 1:3이어서 DEF의 세 변은 5, 4, 3이고 둘레는 12이다.",
+  "accessibilityDescription": "서로 떨어진 두 닮은 직각삼각형 ABC와 DEF를 나란히 비교한다. AB, BC, CA는 15, 12, 9이고 대응하는 DE, EF, FD는 각각 5, 4, 3이다.",
+  "sourceQuote": "$\\triangle DEF \\sim \\triangle ABC$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB=15",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    },
+    {
+      "id": "c1b",
+      "condition": "BC=12",
+      "mappedTo": "planeMarks.expressionLabels[1]"
+    },
+    {
+      "id": "c1c",
+      "condition": "CA=9",
+      "mappedTo": "planeMarks.expressionLabels[2]"
+    },
+    {
+      "id": "c2",
+      "condition": "DE=5",
+      "mappedTo": "planeMarks.expressionLabels[3]"
+    },
+    {
+      "id": "c3",
+      "condition": "∠FED=∠B, ∠EFD=∠C, ∠FDE=∠A",
+      "mappedTo": "planeMarks.angles"
+    },
+    {
+      "id": "c4",
+      "condition": "DE:AB=5:15=1:3",
+      "mappedTo": "planeMarks.expressionLabels"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 안쪽 삼각형 DEF를 분리해 원래 삼각형 ABC와 꼭짓점 D↔A, E↔B, F↔C의 대응을 보여 준다.",
+    "DE:AB=5:15=1:3에서 나머지 두 대응변 EF=4, FD=3을 따로 표기한다."
+  ]
+}

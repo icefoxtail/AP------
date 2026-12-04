@@ -1,0 +1,91 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": { "text": "일대일대응 f" },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "MAPPING",
+          "columns": [
+            { "id": "X", "elements": ["1", "2", "3"] },
+            { "id": "Y", "name": "X", "elements": ["1", "2", "3"] }
+          ],
+          "arrows": [
+            { "from": { "column": 0, "element": 0 }, "to": { "column": 1, "element": 1 } },
+            { "from": { "column": 0, "element": 1 }, "to": { "column": 1, "element": 2 } },
+            { "from": { "column": 0, "element": 2 }, "to": { "column": 1, "element": 0 } }
+          ],
+          "arrowGroups": [{ "name": "f", "from": "X", "to": "Y" }],
+          "highlight": { "arrows": [2] }
+        }
+      }
+    },
+    {
+      "caption": { "text": "항등함수 g" },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "MAPPING",
+          "columns": [
+            { "id": "X", "elements": ["1", "2", "3"] },
+            { "id": "Y", "name": "X", "elements": ["1", "2", "3"] }
+          ],
+          "arrows": [
+            { "from": { "column": 0, "element": 0 }, "to": { "column": 1, "element": 0 } },
+            { "from": { "column": 0, "element": 1 }, "to": { "column": 1, "element": 1 } },
+            { "from": { "column": 0, "element": 2 }, "to": { "column": 1, "element": 2 } }
+          ],
+          "arrowGroups": [{ "name": "g", "from": "X", "to": "Y" }]
+        }
+      }
+    },
+    {
+      "caption": { "text": "상수함수 h" },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "MAPPING",
+          "columns": [
+            { "id": "X", "elements": ["1", "2", "3"] },
+            { "id": "Y", "name": "X", "elements": ["1", "2", "3"] }
+          ],
+          "arrows": [
+            { "from": { "column": 0, "element": 0 }, "to": { "column": 1, "element": 1 } },
+            { "from": { "column": 0, "element": 1 }, "to": { "column": 1, "element": 1 } },
+            { "from": { "column": 0, "element": 2 }, "to": { "column": 1, "element": 1 } }
+          ],
+          "arrowGroups": [{ "name": "h", "from": "X", "to": "Y" }]
+        }
+      }
+    }
+  ],
+  "caption": "g(2)=2에서 f(1)=2, h(x)=2가 결정된다. h(1)+g(1)=3이므로 f(2)=3, 남은 f(3)=1이다.",
+  "accessibilityDescription": "집합 1, 2, 3에서 세 함수 f, g, h를 따로 그린 대응도이다. f는 1을 2로, 2를 3으로, 3을 1로 보내고 마지막 화살표가 강조된다. g는 각 원소를 자기 자신으로, h는 세 원소를 모두 2로 보낸다.",
+  "sourceConditions": [
+    {
+      "id": "domain-and-kinds",
+      "condition": "X={1,2,3}이며 f는 일대일대응, g는 항등함수, h는 상수함수이다.",
+      "mappedTo": ["panels[0].plan.diagram.columns", "panels[1].plan.diagram.columns", "panels[2].plan.diagram.columns"]
+    },
+    {
+      "id": "first-condition",
+      "condition": "f(1)=g(2)=h(3)=2이므로 f(1)=2이고 모든 x에서 h(x)=2이다.",
+      "mappedTo": ["panels[0].plan.diagram.arrows[0]", "panels[1].plan.diagram.arrows[1]", "panels[2].plan.diagram.arrows"]
+    },
+    {
+      "id": "second-condition",
+      "condition": "h(1)+g(1)=f(2)에서 f(2)=2+1=3이다.",
+      "mappedTo": ["panels[0].plan.diagram.arrows[1]", "panels[1].plan.diagram.arrows[0]"]
+    },
+    {
+      "id": "remaining-output",
+      "condition": "일대일대응 f의 사용된 값이 2,3이므로 남은 f(3)=1이다.",
+      "mappedTo": ["panels[0].plan.diagram.arrows[2]", "panels[0].plan.diagram.highlight.arrows"]
+    }
+  ],
+  "newVisualInformation": [
+    "f의 세 화살표가 공역의 1,2,3을 모두 한 번씩 차지하므로 남은 대응 3→1이 확정됨을 보여 준다.",
+    "항등함수 g와 상수함수 h의 서로 다른 화살표 모양을 f와 나란히 비교한다."
+  ]
+}

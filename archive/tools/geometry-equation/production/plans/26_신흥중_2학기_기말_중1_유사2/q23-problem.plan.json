@@ -1,0 +1,340 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "-5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "L",
+    "M"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "oa",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "ab",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "bo",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "ac",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "cd",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "de",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "eo",
+      "refs": [
+        "E",
+        "O"
+      ]
+    },
+    {
+      "id": "axis",
+      "refs": [
+        "M",
+        "L"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 520
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "r",
+        "from": "O",
+        "to": "A",
+        "label": "4",
+        "unit": "cm",
+        "style": "CURVE"
+      },
+      {
+        "id": "th",
+        "from": "O",
+        "to": "B",
+        "label": "3",
+        "unit": "cm",
+        "style": "CURVE"
+      },
+      {
+        "id": "hyp",
+        "from": "A",
+        "to": "B",
+        "label": "5",
+        "unit": "cm",
+        "style": "CURVE"
+      },
+      {
+        "id": "R",
+        "from": "E",
+        "to": "D",
+        "label": "6",
+        "unit": "cm",
+        "style": "CURVE"
+      },
+      {
+        "id": "h",
+        "from": "C",
+        "to": "D",
+        "label": "5",
+        "unit": "cm",
+        "style": "CURVE"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "axisname",
+        "at": "L",
+        "text": "l",
+        "labelKind": "MATH",
+        "anchor": "N"
+      }
+    ],
+    "regions": [
+      {
+        "id": "profile",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "A",
+              "B"
+            ]
+          },
+          {
+            "polygon": [
+              "O",
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "L",
+    "M"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "직각삼각형과 직사각형을 합친 회전 전 도형",
+  "accessibilityDescription": "직각삼각형과 직사각형을 합친 회전 전 도형이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "수직선 $l$ 위의 점 $O$에서 오른쪽으로 $4\\,\\mathrm{cm}$, 위로 $3\\,\\mathrm{cm}$인 두 선분을 직각을 낀 변으로 하는 직각삼각형을 그렸다. 빗변의 길이는 $5\\,\\mathrm{cm}$이다. 또 $O$에서 오른쪽으로 $6\\,\\mathrm{cm}$, 아래로 $5\\,\\mathrm{cm}$인 직사각형을 그렸다. 두 도형의 내부를 합친 평면도형은 모두 $l$의 오른쪽에 있다. 이 평면도형을 $l$ 둘레로 $1$회전시킬 때 생기는 회전체의 겉넓이와 부피를 구하는 과정을 서술하시오. [6점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "수직선 $l$ 위의 점 $O$에서 오른쪽으로 $4\\,\\mathrm"
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형과 직사각형의 위치와 공통 선분을 보여 준다."
+  ],
+  "sourceQuote": "수직선 $l$ 위의 점 $O$에서 오른쪽으로 $4\\,\\mathrm"
+}

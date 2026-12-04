@@ -1,0 +1,45 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": {
+          "range": [
+            "1",
+            "3"
+          ]
+        }
+      }
+    ]
+  },
+  "caption": "4보다 작은 자연수",
+  "accessibilityDescription": "부등식 x<4의 끝점 4는 제외되고 그보다 작은 자연수 1,2,3을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "boundary",
+      "condition": "해집합 x<4",
+      "mappedTo": "numberLine.rows[0].pieces[0]",
+      "sourceQuote": "양변을 음수 $-2$로 나누면 부등호의 방향이 바뀌므로  \n$"
+    },
+    {
+      "id": "naturals",
+      "condition": "조건에 맞는 자연수 1,2,3",
+      "mappedTo": "numberLine.rows[0].integerPoints",
+      "sourceQuote": "이를 만족하는 자연수 $x$는 $1, 2, 3$의 $3$개이다"
+    }
+  ],
+  "newVisualInformation": [
+    "열린 끝점과 해집합에 속하는 세 자연수를 구분한다."
+  ]
+}

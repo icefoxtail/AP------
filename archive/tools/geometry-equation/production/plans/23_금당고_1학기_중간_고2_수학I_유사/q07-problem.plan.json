@@ -1,0 +1,144 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -2,
+      19
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/8",
+          "5"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "16",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "cA",
+          "point": "A",
+          "text": "(a,0)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cB",
+          "point": "B",
+          "text": "(a,c)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cC",
+          "point": "C",
+          "text": "(b,c)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cD",
+          "point": "D",
+          "text": "(b,d)",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "두 함수의 곡선 위에 주어진 문자 좌표의 네 점과 세 수직·수평 연결을 표시한다. a,b,c,d의 값과 곱은 표시하지 않는다.",
+  "accessibilityDescription": "두 함수의 곡선 위에 주어진 문자 좌표의 네 점과 세 수직·수평 연결을 표시한다. a,b,c,d의 값과 곱은 표시하지 않는다.",
+  "sourceQuote": "두 함수 $y=2^x$, $y=\\log_2 x$의 ",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "발문에 주어진 지수·로그 함수",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "positions",
+      "condition": "주어진 네 점의 문자 좌표와 위치 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.callouts",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "숫자가 없는 문자 좌표와 계단 관계"
+  ]
+}

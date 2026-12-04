@@ -1022,7 +1022,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_동산중_2학기_중간_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "가로축은 울음소리 횟수, 세로축은 화씨온도이다. (0,36)에서 (40,48)까지의 측정점 다섯 개와 관계식을 연장한 (100,66)의 점이 한 직선 위에 있다.",
+    "solutionImageCaption": "측정점 5개에서 10회당 3화씨도 상승하므로 y=(3/10)x+36이다. 화씨온도 66일 때 x=100회인 점 T를 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_동산중_2학기_중간_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

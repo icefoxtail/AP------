@@ -6,8 +6,10 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {APPROVAL_MANIFEST} from '../archive/tools/generated-meta/active-generated-approval-source.mjs';
 import {recordRejection} from '../tools/ci/register-reviewed-meta-requests.mjs';
 import {producerClosure} from '../tools/ci/registration-producer-closure.mjs';
+import {LEAF_DIRECTORY,LEAF_INDEX,INDEX_SCHEMA,leafPath} from '../archive/tools/archive2-registration-source-leaves.mjs';
 import {prepareRegistration,checkRegistration,nativeLanes,matches,registrationPictureInputs,EXCLUDED_CODE_DIRS,CODE_TREE,matchesReference,compilePatterns,fingerprint,indexRows,executeCommands,renderRegistrationSummary,readStageTimes,staleMaterializedPayloads,laneInstrumentation,inferRegistrationMode,STATE} from '../tools/ci/archive-registration-writer.mjs';
 
 // Orchestration fixtures, not student questions or mathematical review. Native producers are deliberately
@@ -97,6 +99,37 @@ test('new source fixture: one staged transaction joins source, UID, consumer, cu
   assert.equal(checked.inputDigest,result.inputDigest);assert.equal(checked.outputDigest,result.outputDigest);
 });
 
+test('required preparation runs shared once without a build checkpoint and the full pass keeps checkpoint reuse',async t=>{
+  const f=fixture(t),contexts=[];
+  const assembled='archive/data/question_metadata.json';
+  write(f.root,'.gitignore',`/${assembled}\n`);
+  write(f.root,'archive/data/question-metadata/v1/_head.json',{recordsPosition:0,fixture:true});
+  commit(f.root,'add metadata shards');
+  const options={...f.options,env:{ARCHIVE_REGISTRATION_BUILD_PREPARE_ID:'stale',ARCHIVE_REGISTRATION_BUILD_CACHE_DIR:'stale'},
+    execute:async context=>{
+      contexts.push(context.env);
+      assert.deepEqual(readJson(f.root,assembled),{records:[],fixture:true});
+      return f.execute(context);
+    }};
+  const required=await prepareRegistration({...options,requiredOnly:true});
+  assert.equal(required.publishable,true);
+  assert.deepEqual(f.calls,['generated','shared']);
+  assert.ok(contexts.every(env=>!env.ARCHIVE_REGISTRATION_BUILD_PREPARE_ID&&!env.ARCHIVE_REGISTRATION_BUILD_CACHE_DIR));
+  commit(f.root,'verified required output');
+  fs.unlinkSync(path.join(f.root,assembled));
+  contexts.length=0;
+  assert.equal((await prepareRegistration({...options,requiredOnly:true})).status,'NO_OP');
+  assert.deepEqual(contexts,[]);
+  assert.equal(fs.existsSync(path.join(f.root,assembled)),false);
+  const full=await prepareRegistration(options);
+  assert.equal(full.publishable,true);
+  assert.ok(contexts.length>0);
+  const prepareId=contexts[0].ARCHIVE_REGISTRATION_BUILD_PREPARE_ID;
+  assert.match(prepareId,/^[a-f0-9-]{36}$/);
+  assert.ok(contexts.every(env=>env.ARCHIVE_REGISTRATION_BUILD_PREPARE_ID===prepareId
+    &&env.ARCHIVE_REGISTRATION_BUILD_CACHE_DIR===path.join(f.work,'build-cache',prepareId)));
+});
+
 test('multi-megabyte native summaries stay complete in artifacts without reaching the GitHub step summary',async t=>{
   const f=fixture(t),step=path.join(f.dir,'github-step-summary.md'),payload='원시 검증 결과\n'.repeat(100000);
   fs.writeFileSync(step,'existing workflow summary\n');
@@ -139,6 +172,159 @@ test('same event and unrelated main commits reuse exact input/tool/output bytes 
     assert.equal(result.status,'NO_OP');assert.equal(result.changedPaths.length,0);assert.equal(result.publishable,true);
     assert.equal(read(f.root,STATE),state);assert.equal(read(f.root,cursor),priorCursor);assert.deepEqual(f.calls,[]);
   }
+});
+
+test('a registered original edit selects scoped registration and a failed scope rolls back before ordinary preparation',async t=>{
+  const f=fixture(t);
+  const edit='archive/exams/original/middle/m1/fixture.js';
+  const catalog='archive/data/archive2-catalog.json',evidence='archive/data/archive2-catalog-evidence.json';
+  const db='archive/db.js',identity='archive/data/question_identity_map.json';
+  const shortFile=edit.slice('archive/exams/'.length),questionUid='qid_v1_'+'4'.repeat(64);
+  const sourceText=solution=>`window.questions = [${JSON.stringify({ id:1,content:'2+3',answer:'5',solution })}];\n`;
+  write(f.root,edit,sourceText('Add.'));
+  write(f.root,db,`window.mainDB = ${JSON.stringify({exams:[{file:shortFile,qCount:1}]})};\n`);
+  write(f.root,identity,{records:[{questionUid,sourceArchiveFile:shortFile,sourceOrdinal:1,sourceQuestionNo:1}]});
+  write(f.root,catalog,{catalog:'verified'});
+  write(f.root,evidence,{evidence:'verified'});
+  commit(f.root,'registered source inputs');
+  const lanes=[{id:'shared',required:true,inputs:['archive/exams/',db,identity],outputs:[catalog,evidence],
+    commands:[{program:'fixture',args:['full']}],scopedCommands:[{program:'fixture',args:['scoped']}]}];
+  const calls=[];
+  let failScoped=false;
+  const options={...f.options,lanes,env:{ARCHIVE_REGISTRATION_MODE:'merge'},execute:async({lane,env})=>{
+    const mode=lane.commands[0].args[0];
+    calls.push(mode);
+    if(mode==='scoped') {
+      const scope=JSON.parse(fs.readFileSync(env.ARCHIVE_REGISTRATION_SOURCE_SCOPE,'utf8'));
+      assert.deepEqual(scope.sources.map(row=>[row.sourceFile,row.changedOrdinals,row.changedFields]),[[shortFile,[1],['solution']]]);
+      assert.equal(read(scope.baselineDir,evidence),read(f.root,evidence));
+      write(f.root,catalog,{catalog:failScoped?'failed scoped write':'scoped final'});
+      if(failScoped)throw Error('SCOPED_COMMAND_FAILED');
+    } else if(failScoped) assert.equal(readJson(f.root,catalog).catalog,'scoped final');
+  }};
+  await prepareRegistration(options);
+  commit(f.root,'published writer proof');
+  assert.deepEqual(calls,['full']);
+  calls.length=0;
+  write(f.root,edit,sourceText('Add the two numbers.'));
+  commit(f.root,'correct explanation');
+  const result=await prepareRegistration(options);
+  assert.equal(result.publishable,true);
+  assert.equal(result.lanes[0].preparation,'SCOPED_SOURCE');
+  assert.deepEqual(calls,['scoped']);
+  commit(f.root,'published scoped registration');
+  calls.length=0;
+  failScoped=true;
+  write(f.root,edit,sourceText('Add 2 and 3.'));
+  commit(f.root,'clarify explanation');
+  const fallback=await prepareRegistration(options);
+  assert.equal(fallback.publishable,true);
+  assert.equal(fallback.lanes[0].scopedFallback,'SCOPED_COMMAND_FAILED');
+  assert.deepEqual(calls,['scoped','full']);
+});
+
+test('similar figure registration reuses generated approvals only while their actual source and outputs match', async t => {
+  const f = fixture(t);
+  const sourceFile = 'similar/middle/m2/fixture.js', edit = 'archive/exams/' + sourceFile;
+  const active = 'archive/exams/original/active.js', generated = 'out/generated.json';
+  const catalog = 'archive/data/archive2-catalog.json', evidence = 'archive/data/archive2-catalog-evidence.json';
+  const db = 'archive/db.js', identity = 'archive/data/question_identity_map.json';
+  const sourceText = image => 'window.questions = ' + JSON.stringify([{ id: 1, content: '2+3', solutionImage: image }]) + ';\n';
+  write(f.root, edit, sourceText('assets/a.svg'));
+  write(f.root, active, sourceText('assets/original.svg'));
+  write(f.root, APPROVAL_MANIFEST, { originalSourceExam: active });
+  write(f.root, db, 'window.mainDB=' + JSON.stringify({exams:[{file:sourceFile,qCount:1}]}) + ';\n');
+  write(f.root, identity, {records:[{questionUid:'qid_v1_'+'3'.repeat(64),sourceArchiveFile:sourceFile,sourceOrdinal:1,sourceQuestionNo:1}]});
+  write(f.root, catalog, { sample: true });
+  write(f.root, evidence, { sample: true });
+  commit(f.root, 'register existing similar source');
+  const lanes = [
+    { id: 'shared', required: true, inputs: [edit, db, identity], outputs: [catalog, evidence],
+      commands: [], scopedCommands: [{program:'fixture',args:['scope']}] },
+    { id: 'generated', required: true, inputs: [edit, active, APPROVAL_MANIFEST], outputs: [catalog, generated], commands: [] },
+  ];
+  const calls = [];
+  const options = {...f.options, lanes, env:{ARCHIVE_REGISTRATION_MODE:'merge'}, execute: async ({ lane, env }) => {
+    calls.push(lane.id);
+    if (lane.id === 'shared' && env.ARCHIVE_REGISTRATION_SOURCE_SCOPE)
+      write(f.root, catalog, { source: hash(read(f.root, edit)) });
+  }};
+  await prepareRegistration(options);
+  commit(f.root, 'save initial proof');
+  for (const change of ['similar', 'active', 'generated output']) {
+    calls.length = 0;
+    write(f.root, edit, sourceText('assets/' + change + '.svg'));
+    if (change === 'active') write(f.root, active, sourceText('assets/new-original.svg'));
+    if (change === 'generated output') write(f.root, generated, { changed: true });
+    commit(f.root, change);
+    const prepared = await prepareRegistration(options);
+    assert.equal(prepared.publishable, true);
+    assert.equal(prepared.lanes[0].preparation, 'SCOPED_SOURCE');
+    assert.deepEqual(calls, change === 'similar' ? ['shared'] : ['shared', 'generated']);
+    if (change === 'similar') assert.equal(prepared.lanes[1].preparation, 'UNCHANGED_GENERATED_APPROVAL_SOURCE');
+    commit(f.root, 'save verified inputs');
+  }
+});
+
+test('required source leaf keeps optional work queued, then routes independent inbox input and retires the leaf on a full refresh',async t=>{
+  const f=fixture(t),shortFile='original/middle/m1/fixture.js',file='archive/exams/'+shortFile;
+  const db='archive/db.js',identity='archive/data/question_identity_map.json',catalog='archive/data/archive2-catalog.json';
+  const questionUid='qid_v1_'+'6'.repeat(64),inbox='inputs/semantic-retry.json';
+  const sourceText=(solution,extra='')=>'window.questions = '+JSON.stringify([{id:1,content:'2+3',answer:'5',solution}])+';\n'+extra;
+  write(f.root,file,sourceText('Add.'));
+  write(f.root,db,'window.mainDB = '+JSON.stringify({exams:[{file:shortFile,qCount:1}]})+';\n');
+  write(f.root,identity,{records:[{questionUid,sourceArchiveFile:shortFile,sourceOrdinal:1,sourceQuestionNo:1}]});
+  write(f.root,catalog,{catalog:'verified'});
+  commit(f.root,'registered source inputs');
+  const lanes=[
+    {id:'semantic',required:false,inputs:[file,inbox],outputs:[cursor],commands:[{program:'fixture',args:['semantic']}]},
+    {id:'shared',required:true,inputs:[file,db,identity],outputs:[catalog,LEAF_DIRECTORY+'/'],
+      commands:[{program:'fixture',args:['full']}],scopedCommands:[{program:'fixture',args:['scoped']}],
+      sourceLeafCommands:[{program:'fixture',args:['leaf']}]},
+  ];
+  const calls=[];
+  const options={...f.options,lanes,env:{ARCHIVE_REGISTRATION_MODE:'merge'},execute:async({lane,env})=>{
+    const mode=lane.commands[0].args[0];
+    calls.push(mode);
+    if(mode==='leaf') {
+      const [edit]=JSON.parse(fs.readFileSync(env.ARCHIVE_REGISTRATION_SOURCE_SCOPE,'utf8')).sources;
+      const old=fs.existsSync(path.join(f.root,LEAF_INDEX))?readJson(f.root,LEAF_INDEX).sources[0]:null;
+      assert.deepEqual(edit.changedUids,[questionUid]);
+      const leaf={source:edit.afterSha256},leafBytes=JSON.stringify(leaf,null,2)+'\n';
+      write(f.root,leafPath(shortFile),leafBytes);
+      write(f.root,LEAF_INDEX,{schemaVersion:INDEX_SCHEMA,baseCatalogSha256:hash(read(f.root,catalog)),
+        sources:[{sourceFile:shortFile,sha256:hash(leafBytes),baseSourceBlob:old?.baseSourceBlob||edit.beforeBlob,answerSolutionOnly:true}]});
+    } else if(mode==='semantic') write(f.root,cursor,{lastProcessedCommit:git(f.root,'rev-parse','HEAD')});
+    else if(mode==='full'&&fs.existsSync(path.join(f.root,LEAF_INDEX))) write(f.root,catalog,{catalog:'rebuilt from current input'});
+  }};
+  await prepareRegistration(options);
+  commit(f.root,'save baseline proof');
+  const baselineCursor=read(f.root,cursor);
+  calls.length=0;
+  for(const solution of ['Add the numbers.','Add 2 and 3.']) {
+    write(f.root,file,sourceText(solution));commit(f.root,'solution edit');
+    const required=await prepareRegistration({...options,requiredOnly:true});
+    assert.equal(required.publishable,true);
+    assert.equal(required.lanes[0].preparation,'SCOPED_SOURCE_LEAVES');
+    commit(f.root,'save source leaf');
+    const optional=await prepareRegistration(options);
+    assert.equal(optional.lanes[0].status,'DEFERRED_TO_DIGEST');
+    assert.equal(read(f.root,cursor),baselineCursor);
+  }
+  assert.deepEqual(calls,['leaf','leaf']);
+  const scheduled=await prepareRegistration({...options,env:{ARCHIVE_REGISTRATION_MODE:'digest'}});
+  assert.equal(scheduled.lanes[0].status,'VERIFIED');
+  assert.notEqual(read(f.root,cursor),baselineCursor);
+  commit(f.root,'save independent semantic work');
+  calls.length=0;
+  write(f.root,inbox,{ordinaryRetry:true});
+  write(f.root,file,'window.questions = [{id:1,content:"different value",answer:"7",solution:"Compute."}];\n');
+  commit(f.root,'independent retry and a projection-changing exam edit');
+  const fallback=await prepareRegistration(options);
+  assert.equal(fallback.publishable,true);
+  assert.deepEqual(calls,['semantic','full']);
+  assert.equal(fs.existsSync(path.join(f.root,LEAF_INDEX)),false);
+  assert.equal(readJson(f.root,catalog).catalog,'rebuilt from current input');
 });
 
 test('existing-vector carrier bytes invalidate a VERIFIED fourSlot cache while unchanged observed pending stays stable',async t=>{
@@ -467,6 +653,13 @@ test('required lanes alone are enough to publish; the other lanes, their cache a
 test('native proof includes external canonical authority, consumer policy and core runtime dependencies',()=>{
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),lanes=nativeLanes(root);
   const shared=lanes.find(l=>l.id==='shared');
+  const semantic=lanes.find(l=>l.id==='semantic');
+  assert.equal(semantic.commands[0].timeoutMs,60*60_000,
+    'semantic pre/post DB builds need a bounded timeout above the generic 25-minute limit');
+  for(const commands of [shared.commands,shared.finalCommands]) {
+    assert.equal(commands[0].timeoutMs,35*60_000);
+    assert.ok(commands.slice(1).every(command=>command.timeoutMs===undefined));
+  }
   for(const input of [
     'docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json',
     'archive/data/basic-scope-parent-links.json','archive/data/archive2-canonical-projection-policy.json',
@@ -852,7 +1045,7 @@ function copyClosure(repoRoot,entry,dest) {
   }
   for(const file of seen){const rel=path.relative(repoRoot,file);fs.mkdirSync(path.dirname(path.join(dest,rel)),{recursive:true});fs.copyFileSync(file,path.join(dest,rel));}
 }
-function passHarness(t,{changeExam}) {
+function passHarness(t,{changeExam,changeCompiled=false}) {
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'auto-meta-pass-')),repo=path.join(dir,'repo'),temp=path.join(dir,'runner');
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));fs.mkdirSync(repo);fs.mkdirSync(temp);
   const here=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -861,7 +1054,9 @@ function passHarness(t,{changeExam}) {
   // Stand-ins for the heavy native producers (compile / materialize): only those two command lines are swapped; the planning,
   // the shortcut and everything after it run as shipped. build_db only records that it ran.
   const stub=(rel,body)=>write(repo,rel,body);
-  stub('stub-compile.mjs','console.log("{}");\n');
+  stub('stub-compile.mjs',changeCompiled
+    ? 'import fs from "node:fs";fs.writeFileSync("compiled.json","changed by producer");\n'
+    : 'console.log("{}");\n');
   const shipped=lf(fs.readFileSync(path.join(here,'tools/ci/archive-main-auto-meta-pass.sh'),'utf8'));
   const swapped=shipped.replace('node archive/tools/meta-foundation/compile-meta-foundation.mjs --write','node stub-compile.mjs').replace('node archive/tools/meta-foundation/materialize-meta-v2-payloads.mjs --write','node stub-compile.mjs');
   assert.notEqual(swapped,shipped);fs.writeFileSync(path.join(repo,'tools/ci/archive-main-auto-meta-pass.sh'),swapped);
@@ -879,8 +1074,9 @@ function passHarness(t,{changeExam}) {
   write(repo,'.archive-meta-register/auto/config.json',{schemaVersion:'archive-main-merge-meta-v1',enabled:true,bootstrapBase:base,maxQuestionsPerRun:100,pilotTargets:[]});
   commit(repo,'cursor');
   const stateBytes=fs.readFileSync(path.join(repo,'.archive-meta-register/auto/state.json'));
-  const run=mode=>spawnSync('bash',['tools/ci/archive-main-auto-meta-pass.sh'],{cwd:repo,encoding:'utf8',
-    env:{...process.env,RUNNER_TEMP:temp.split(path.sep).join('/'),GITHUB_ACTIONS:'',GITHUB_EVENT_NAME:'',GITHUB_STEP_SUMMARY:'',...(mode?{ARCHIVE_REGISTRATION_MODE:mode}:{ARCHIVE_REGISTRATION_MODE:''})}});
+  const run=(mode,sharedVerified='')=>spawnSync('bash',['tools/ci/archive-main-auto-meta-pass.sh'],{cwd:repo,encoding:'utf8',
+    env:{...process.env,RUNNER_TEMP:temp.split(path.sep).join('/'),GITHUB_ACTIONS:'',GITHUB_EVENT_NAME:'',GITHUB_STEP_SUMMARY:'',
+      ARCHIVE_REGISTRATION_MODE:mode||'',ARCHIVE_REGISTRATION_SHARED_VERIFIED:sharedVerified}});
   const buildCalls=()=>{try{return fs.readFileSync(path.join(temp,'build-db-calls'),'utf8').trim().split('\n').filter(Boolean).length;}catch{return 0;}};
   return {repo,temp,run,buildCalls,stateBytes,work:path.join(temp,'archive-main-auto-meta')};
 }
@@ -907,6 +1103,19 @@ test('merge pass with a changed exam question takes the full path; digest pass n
   const digest=passHarness(t,{changeExam:false}),digestRun=digest.run('');
   assert.ok(digest.buildCalls()>=1,'a digest (or unset) mode still runs everything');assert.doesNotMatch(digestRun.stdout,/NO_TARGETS/);
   assert.deepEqual(readStageTimes(path.join(digest.work,'stage-times.jsonl')).map(s=>s.stage).slice(0,3),['compile-meta-foundation','materialize-meta-v2','build-db-before'],'no plan stage outside merge mode');
+});
+test('semantic merge reuses verified shared data only while its inputs stay clean',{skip:!bashOk()&&'bash is not available'},t=>{
+  const clean=passHarness(t,{changeExam:true});
+  const mockMissingRegistry=clean.run('merge','true');
+  assert.notEqual(mockMissingRegistry.status,0);
+  assert.equal(clean.buildCalls(),0);
+  assert.match(read(clean.work,'build-before.log'),/^SHARED_SNAPSHOT_VERIFIED/);
+  const dirty=passHarness(t,{changeExam:true,changeCompiled:true});
+  assert.notEqual(dirty.run('merge','true').status,0);
+  assert.ok(dirty.buildCalls()>=1);
+  const digest=passHarness(t,{changeExam:true});
+  assert.notEqual(digest.run('digest','true').status,0);
+  assert.ok(digest.buildCalls()>=1);
 });
 test('the 4slot pass writes its per-step times next to the existing report and keeps its exit code',{skip:(!bashOk()&&'bash is not available')||(!pyOk()&&'python is not available')},t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'four-slot-pass-')),repo=path.join(dir,'repo'),temp=path.join(dir,'runner');
@@ -1032,12 +1241,18 @@ test('no lane runs or imports a path its inputs exclude, and edits to excluded p
   const lanes=nativeLanes(root);
   assert.ok(EXCLUDED_CODE_DIRS.length>=1&&EXCLUDED_CODE_DIRS.every(d=>d.startsWith(CODE_TREE)&&d.endsWith('/')));
   const codeLanes=lanes.filter(l=>l.inputs.includes(CODE_TREE));
-  assert.deepEqual(codeLanes.map(l=>l.id).sort(),['generated','reviewed','semantic','shared','studentIndexes']);
+  assert.deepEqual(codeLanes.map(l=>l.id).sort(),['generated','reviewed','semantic','shared']);
+  const suiteChange=[{path:'archive/tools/pipeline-core/tests/gold-work-batch.test.mjs',mode:'100644',blob:'1'.repeat(40)}];
+  for(const lane of codeLanes)assert.equal(fingerprint(suiteChange,lane.inputs,lane.excludeInputs),
+    fingerprint([],lane.inputs,lane.excludeInputs),lane.id+': a test-only edit triggered production registration');
   const rows=indexRows(root),withRow=p=>[...rows,{path:p,mode:'100644',blob:'1'.repeat(40)}];
   let followed=0;
   for(const lane of lanes) {
     // The scripts this lane's commands run and everything they import or spawn, computed now from the tracked files.
     const {entries,visited,parent}=producerClosure(root,[lane]);
+    // This dispatcher discovers its tests at runtime, beyond the static import closure.
+    assert.ok(!visited.includes('archive/tools/pipeline-core/run-checks.mjs'),
+      lane.id+': include pipeline-core tests in the inputs if its dispatcher is used');
     const chain=f=>{const out=[f];while(parent.has(out[out.length-1])&&out.length<12)out.push(parent.get(out[out.length-1]));return out.join(' <- ');};
     assert.ok(entries.length>=1,`${lane.id}: lane commands resolve to real scripts`);
     followed+=visited.length;
@@ -1167,4 +1382,24 @@ test('a required lane is never deferred, and a digestOnly lane that never ran ge
   assert.ok(first.lanes.find(l=>l.id==='shared').status!=='DEFERRED_TO_DIGEST','required lanes ignore digestOnly');
   assert.equal(first.lanes.find(l=>l.id==='fourSlot').status,'DEFERRED_TO_DIGEST','a lane that never ran is deferred too');
   assert.equal(readJson(f.root,STATE).lanes.fourSlot,undefined,'no proof is invented for a lane that never ran');
+});
+
+test('shared DB input tracks only the normalized enrollment selection in auto config', t => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const config = path.join(root, '.archive-meta-register/auto/config.json');
+  const original = fs.readFileSync.bind(fs);
+  const settings = JSON.parse(original(config, 'utf8'));
+  delete settings.explicitQuestionUidEnrollments;
+  t.mock.method(fs, 'readFileSync', (file, ...args) =>
+    file === config ? JSON.stringify(settings) : original(file, ...args));
+  const shared = () => nativeLanes(root).find(lane => lane.id === 'shared');
+  const initial = shared();
+  assert.equal(matches('.archive-meta-register/auto/config.json', initial.inputs), false);
+  settings.maxQuestionsPerRun = 7;
+  assert.deepEqual(shared().parameters, initial.parameters);
+  const a = 'original/high/a.js', b = 'similar/high/b.js';
+  settings.explicitQuestionUidEnrollments = [b, a];
+  assert.deepEqual(shared().parameters.explicitQuestionUidEnrollments, [a, b]);
+  settings.explicitQuestionUidEnrollments = [a, b];
+  assert.deepEqual(shared().parameters.explicitQuestionUidEnrollments, [a, b]);
 });

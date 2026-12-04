@@ -296,9 +296,20 @@
     if (noAnswer) {
       return { kind: "unknown", message: "서버에서 응답을 받지 못했습니다. 출제가 되었는지 확인이 필요합니다." };
     }
-    if (/취소된 Assignment/.test(text(error?.data?.error || error?.message)))
+    const raw = text(error?.data?.error || error?.message);
+    if (ctx.history && status === 409) {
+      if (/당시 시험지 사본이 없어/.test(raw))
+        return { kind: "failed", noRetry: true, message: "출제 당시의 시험지 사본이 없어 이 내역에서는 다시 출제할 수 없습니다." };
+      if (/원래 시험지의 쪽당 문항 수/.test(raw))
+        return { kind: "failed", noRetry: true, message: "출제 당시의 인쇄 설정을 확인할 수 없습니다. 관리자에게 알려 주세요." };
+      if (/학생의 반 소속 또는 원래 시험지가 변경/.test(raw))
+        return { kind: "failed", noRetry: true, message: "학생 명단이나 시험지가 바뀌었습니다. 출제 창을 다시 열어 확인해 주세요." };
+      if (/이 출제는 이미 취소/.test(raw))
+        return { kind: "cancelled", message: CANCELLED_MESSAGE };
+    }
+    if (/취소된 Assignment/.test(raw))
       return { kind: "cancelled", message: ctx.original || ctx.unit ? ORIGINAL_CANCELLED_MESSAGE : CANCELLED_MESSAGE };
-    const stale = INDEX_STALE_PATTERN.test(text(error?.data?.error || error?.message));
+    const stale = INDEX_STALE_PATTERN.test(raw);
     return { kind: "failed", message: friendlyMessage(error, status, ctx), ...(stale ? { stale: true } : {}) };
   }
 
@@ -403,6 +414,12 @@
   }
   const sharedRecent = createRecentCache();
 
+  // 선택한 학생이 달라진 재출제는 같은 날 같은 반이어도 별도의 요청이다.
+  function batchPaperKey(paper, studentIds) {
+    if (paper.kind !== "history") return paper.id;
+    return "history:" + JSON.stringify([paper.id, [...studentIds].sort()]);
+  }
+
   function normalizePapers(input) {
     const seen = new Set();
     const out = [];
@@ -423,6 +440,7 @@
       const count = Number(row.count ?? row.question_count);
       out.push({
         id,
+        ...(row.kind === "history" ? { kind: "history" } : {}),
         title: text(row.library_display_name || row.title) || "저장한 시험지",
         // 서버는 원래 제목(archive_saved_papers.title = 출제의 exam_title)으로 응시 여부를 가른다. 보관함에서 바꾼 이름과 따로 둔다.
         originalTitle: text(row.title),
@@ -451,6 +469,7 @@
     const recentCache = options.recentCache || sharedRecent;
     const hasOriginal = papers.some((paper) => paper.kind === "original");
     const hasUnit = papers.some((paper) => paper.kind === "unit");
+    const fromHistory = papers.length === 1 && papers[0].kind === "history";
     // 저장본이 아닌 항목(원본·단원별)은 보관함 이력이 없어 최근 출제 목록을 따로 받고, 한 쪽 문항 수를 정한다.
     const unsaved = (paper) => paper.kind === "original" || paper.kind === "unit";
     const usesRecent = hasOriginal || hasUnit;
@@ -517,7 +536,8 @@
       return { sameDate: rows.find((row) => row.date === state.date) || null, latest: rows[0] || null, count: rows.length, cancelledSameDate };
     }
     function pendingNotes(paperId, cls) {
-      return store.unknownFor(paperId, cls.id);
+      const paper = papers.find((item) => item.id === paperId);
+      return paper ? store.unknownFor(batchPaperKey(paper, selectedIds(cls)), cls.id) : [];
     }
 
     // 원본 시험지의 이전 출제 기록. 실패해도 출제는 할 수 있다(기록 확인만 못 한다). 서버가 같은 건은 같은 건으로 받으므로
@@ -632,7 +652,9 @@
       const token = ++cls.token;
       cls.rosterState = "loading";
       emit();
-      const query = `class_id=${encodeURIComponent(cls.id)}&exam_title=${encodeURIComponent(papers[0]?.originalTitle || "")}&exam_date=${encodeURIComponent(state.date)}`;
+      const classQuery = `class_id=${encodeURIComponent(cls.id)}`;
+      const query = fromHistory ? classQuery
+        : `${classQuery}&exam_title=${encodeURIComponent(papers[0]?.originalTitle || "")}&exam_date=${encodeURIComponent(state.date)}`;
       let data;
       try {
         data = await request(`/class-exam-assignments/roster?${query}`, { method: "GET", timeoutMs: READ_TIMEOUT_MS });
@@ -681,16 +703,17 @@
       cls.studentIds = next.size === cls.roster.length ? null : next;
       emit();
     }
-    function selectAllStudents(classId) {
+    function selectAllStudents(classId, included = true) {
       const cls = classById(classId);
       if (!cls || state.phase !== "select" || state.starting) return;
-      cls.studentIds = null;
+      cls.studentIds = included ? null : new Set();
       emit();
     }
     // '아직 안 본 학생만': 이 시험을 이미 제출한 학생(roster의 already_submitted, 옛 모달의 '이 시험 미응시자만'과 같은 필드)을 뺀다.
     // 결석생에게 며칠 뒤 따로 낼 때 쓴다. 모두 제출했으면 아무것도 바꾸지 않는다.
     // 원래 제목을 알 수 없으면(또는 여러 권이면) 응시 여부를 믿을 수 없으니 빠른 선택과 "응시함" 표시를 숨긴다.
-    const canCompareSubmitted = () => papers.length === 1 && Boolean(papers[0].originalTitle);
+    // 내역에서는 제목과 날짜가 같은 다른 시험의 응시 기록을 이 시험의 기록으로 표시하지 않는다.
+    const canCompareSubmitted = () => papers.length === 1 && papers[0].kind !== "history" && Boolean(papers[0].originalTitle);
     function unsubmittedCount(cls) {
       return cls?.roster ? cls.roster.filter((student) => !student.submitted).length : 0;
     }
@@ -721,6 +744,8 @@
       const pending = [];
       for (const cls of state.classes) {
         if (cls.checked) applyAutoExclusion(cls);
+        // 내역 재출제의 명단은 날짜와 무관하므로 개별 선택을 유지한다.
+        if (fromHistory) continue;
         // 출제일이 바뀌면 명단의 '이미 제출' 표시가 달라지므로 켜진 반의 명단을 다시 받는다.
         if (cls.rosterState !== "idle") { cls.token += 1; cls.rosterState = "idle"; cls.roster = null; cls.studentIds = null; }
         if (cls.checked) pending.push(loadRoster(cls.id));
@@ -780,7 +805,7 @@
       // 옛 모달(saved paper 경로)과 같은 키 이름·순서.
       return Object.freeze({
         contract_version: CONTRACT,
-        saved_paper_id: job.paperId,
+        ...(job.kind === "history" ? { source_assignment_id: job.paperId } : { saved_paper_id: job.paperId }),
         assignment_batch_id: job.batchId,
         class_id: job.classId,
         student_ids: job.studentIds.slice(),
@@ -858,10 +883,11 @@
       return current.combos.slice().sort((a, b) => order(a) - order(b)).map((combo) => {
         const original = combo.paper.kind === "original";
         const unit = combo.paper.kind === "unit";
-        const batch = original || unit ? null : store.ensure(combo.paper.id, combo.cls.id, state.date);
+        const batchKey = batchPaperKey(combo.paper, combo.studentIds);
+        const batch = original || unit ? null : store.ensure(batchKey, combo.cls.id, state.date);
         if (original || unit) store.touch(combo.paper.id, combo.cls.id, state.date);
         const job = {
-          key: combo.key, paperId: combo.paper.id, paperTitle: combo.paper.title, paperFile: combo.paper.file || "", kind: original ? "original" : unit ? "unit" : "saved",
+          key: combo.key, batchKey, paperId: combo.paper.id, paperTitle: combo.paper.title, paperFile: combo.paper.file || "", kind: combo.paper.kind || "saved",
           classId: combo.cls.id, className: combo.cls.name, studentIds: combo.studentIds.slice(),
           date: state.date, batchId: batch ? batch.id : "", status: "queued", attempts: 0,
           assignmentId: "", message: "", pdfError: "", pdfBusy: false, already: false, auth: false, rebuild: false,
@@ -898,7 +924,7 @@
         job.status = "cancelled";
         job.message = ORIGINAL_CANCELLED_MESSAGE;
         job.noReissue = true;
-        store.mark(job.paperId, job.classId, job.date, "failed");
+        store.mark(job.batchKey, job.classId, job.date, "failed");
         return;
       }
       job.assignmentId = text(assignment.id);
@@ -913,26 +939,26 @@
         warnRaw(text(assignment.pdf_error || response?.error));
         job.pdfError = PDF_DELAY_MESSAGE;
       } else job.status = "ok";
-      store.clear(job.paperId, job.classId, job.date);
+      store.clear(job.batchKey, job.classId, job.date);
       issuedHere.add(job.paperId, job.classId, job.date);
       if (job.kind !== "saved") recentCache.reset(); // 다음에 열 때 방금 낸 건이 이력에 보이게 한다
       state.dirty = true;
     }
     function applyFailure(job, error) {
-      const info = classifyError(error, { original: job.kind === "original", unit: job.kind === "unit" });
+      const info = classifyError(error, { original: job.kind === "original", unit: job.kind === "unit", history: job.kind === "history" });
       job.auth = Boolean(info.auth);
       // 원본·단원별 출제는 batch id가 없어 취소된 건과 같은 키를 피할 길이 날짜뿐이다: '새로 출제'를 주지 않는다.
-      job.noReissue = job.kind !== "saved";
+      job.noReissue = job.kind === "original" || job.kind === "unit";
       // 단원별: 같은 날 같은 이름의 확정 배부가 이미 있어 서버가 바꿀 수 없다고 하면 같은 본문을 다시 보내도 같은 409다.
       job.noRetry = job.kind === "unit" && info.kind === "failed" && /확정 배부는 원본을 변경할 수 없/.test(text(error?.data?.error || error?.message));
       // 문항 목록 기준이 갱신됐다는 거절: 같은 요청을 다시 보내도 또 거절되므로 다시 시도에서 빼고 페이지 새로고침을 안내한다.
       job.stale = info.kind === "failed" && Boolean(info.stale);
-      if (job.stale) job.noRetry = true;
+      if (job.stale || info.noRetry) job.noRetry = true;
       if (info.kind === "ok-pdf" && job.kind === "unit" && isCancelledAssignment(error?.data?.assignment)) {
         job.assignmentId = text(error.data.assignment.id);
         job.status = "cancelled";
         job.message = ORIGINAL_CANCELLED_MESSAGE;
-        store.mark(job.paperId, job.classId, job.date, "failed");
+        store.mark(job.batchKey, job.classId, job.date, "failed");
         return;
       }
       if (info.kind === "ok-pdf") {
@@ -941,7 +967,7 @@
         warnRaw(info.raw);
         job.pdfError = info.message;
         job.message = "";
-        store.clear(job.paperId, job.classId, job.date);
+        store.clear(job.batchKey, job.classId, job.date);
         issuedHere.add(job.paperId, job.classId, job.date);
         if (job.kind !== "saved") recentCache.reset();
         state.dirty = true;
@@ -951,7 +977,7 @@
       job.message = info.message;
       // 서버가 보낸 원문·응답 상태를 시험지 이름과 함께 접힌 상세로 남긴다(화면 문구는 위 message 그대로).
       job.detail = describeFailure(error, { file: job.paperFile, title: job.paperTitle });
-      if (info.kind === "failed" || info.kind === "cancelled") store.mark(job.paperId, job.classId, job.date, "failed");
+      if (info.kind === "failed" || info.kind === "cancelled") store.mark(job.batchKey, job.classId, job.date, "failed");
     }
     // 원본 출제가 문항 목록 기준 갱신(409)을 받았을 때만, 현재 배포된 기준으로 index_version만 바꾼 새 본문을 돌려준다(아니면 null).
     // 서버가 원본 문항 하나하나의 해시·개수·순서·메타를 새 기준으로 다시 검증하므로(validateOriginalSnapshot) 문항은 그대로 보낸다:
@@ -970,9 +996,9 @@
     async function sendJob(job) {
       if (job.rebuild) {
         // 교사가 '새로 출제'를 직접 눌렀을 때만: 취소된 건의 번호를 버리고 새 번호를 만든다.
-        store.clear(job.paperId, job.classId, job.date);
+        store.clear(job.batchKey, job.classId, job.date);
         try {
-          job.batchId = store.ensure(job.paperId, job.classId, job.date).id;
+          job.batchId = store.ensure(job.batchKey, job.classId, job.date).id;
         } catch {
           job.status = "cancelled";
           job.message = ID_ERROR_MESSAGE;
@@ -989,7 +1015,7 @@
       job.noRetry = false;
       job.stale = false;
       const startedAt = now();
-      store.mark(job.paperId, job.classId, job.date, "sent");
+      store.mark(job.batchKey, job.classId, job.date, "sent");
       emit();
       // 단원별 출제는 계약 헤더 없이 보낸다(서버의 헤더 경로는 단원별 문제지를 받지 못한다).
       const post = () => request("/class-exam-assignments", job.kind === "unit"
@@ -1301,7 +1327,7 @@
   function renderHead(model) {
     const { papers, phase } = model.state;
     const busy = model.isBusy();
-    const heading = phase === "done" ? "출제 결과" : "반에 출제";
+    const heading = phase === "done" ? "출제 결과" : papers[0]?.kind === "history" ? "같은 시험지 출제" : "반에 출제";
     const sub = papers.length === 1
       ? `${esc(papers[0].title)} · ${papers[0].count}문항`
       : `문제지 ${papers.length}권 · ${totalQuestions(papers)}문항`;
@@ -1353,8 +1379,13 @@
       const unsubmitted = model.unsubmittedCount(cls);
       const onlyUnsubmitted = Boolean(cls.studentIds) && cls.studentIds.size === unsubmitted && cls.roster.every((student) => cls.studentIds.has(student.id) !== Boolean(student.submitted));
       // 빠른 선택은 문제지가 한 권일 때만 뜻이 분명하다(제출 여부는 그 시험 기준).
-      const quick = model.canCompareSubmitted()
-        ? `<div class="assign-quick" role="group" aria-label="빠른 선택"><button type="button" class="small" data-assign-action="students-all" data-class-id="${id}" data-focus="all-${id}" aria-pressed="${cls.studentIds ? "false" : "true"}">전체</button><button type="button" class="small" data-assign-action="students-unsubmitted" data-class-id="${id}" data-focus="unsub-${id}" aria-pressed="${onlyUnsubmitted ? "true" : "false"}"${unsubmitted ? "" : " disabled"}>아직 안 본 학생만</button>${unsubmitted ? "" : '<span class="assign-muted">모두 응시했습니다</span>'}</div>` : "";
+      const fromHistory = papers.length === 1 && papers[0].kind === "history";
+      const allButton = `<button type="button" class="small" data-assign-action="students-all" data-class-id="${id}" data-focus="all-${id}" aria-pressed="${cls.studentIds ? "false" : "true"}">${fromHistory ? "전체 선택" : "전체"}</button>`;
+      const noneButton = `<button type="button" class="small" data-assign-action="students-none" data-class-id="${id}" data-focus="none-${id}" aria-pressed="${students === 0}">전체 해제</button>`;
+      const quick = fromHistory
+        ? `<div class="assign-quick" role="group" aria-label="빠른 선택">${allButton}${noneButton}</div>`
+        : model.canCompareSubmitted()
+        ? `<div class="assign-quick" role="group" aria-label="빠른 선택">${allButton}<button type="button" class="small" data-assign-action="students-unsubmitted" data-class-id="${id}" data-focus="unsub-${id}" aria-pressed="${onlyUnsubmitted ? "true" : "false"}"${unsubmitted ? "" : " disabled"}>아직 안 본 학생만</button>${unsubmitted ? "" : '<span class="assign-muted">모두 응시했습니다</span>'}</div>` : "";
       const grid = cls.expanded
         ? `${quick}<ul class="assign-student-grid">${cls.roster.map((student) => {
           const on = !cls.studentIds || cls.studentIds.has(student.id);
@@ -1432,9 +1463,12 @@
   function summaryMarkup(model, plan) {
     const total = plan.combos.length;
     if (plan.loading) return '<p class="assign-summary" role="status">명단을 확인하는 중…</p>';
+    if (!total && plan.skipped.some((cls) => cls.rosterState === "ready"))
+      return '<p class="assign-summary is-empty" role="status">출제할 학생을 선택하세요.</p>';
     if (!total) return '<p class="assign-summary is-empty" role="status">반을 고르면 여기에 출제 요약이 나옵니다.</p>';
+    const skippedLabel = plan.skipped.some((cls) => cls.rosterState === "ready") ? "선택한 학생이 없거나 명단을 못 불러온 반" : "명단을 못 불러온 반";
     const skipped = plan.skipped.length
-      ? `<span class="assign-warn">명단을 못 불러온 반은 빼고 출제합니다: ${esc(plan.skipped.map((cls) => cls.name).join(", "))}</span>` : "";
+      ? `<span class="assign-warn">${skippedLabel}은 빼고 출제합니다: ${esc(plan.skipped.map((cls) => cls.name).join(", "))}</span>` : "";
     const line = model.state.papers.length > 1
       ? `<span class="assign-summary-text">문제지 ${plan.paperCount}권 × ${plan.classCount}개 반 = ${total}건, 학생 ${plan.studentCount}명</span>`
       : `<span class="assign-summary-count">${plan.studentCount}명</span> <span>${plan.classCount}개 반</span>`;
@@ -1673,7 +1707,7 @@
       else if (action === "refresh-page") { try { win.location.reload(); } catch { /* 새로고침이 막히면 안내 문구대로 직접 누른다 */ } }
       else if (action === "roster-retry") model.retryRoster(classId);
       else if (action === "students-toggle") model.toggleStudentList(classId);
-      else if (action === "students-all") model.selectAllStudents(classId);
+      else if (action === "students-all" || action === "students-none") model.selectAllStudents(classId, action === "students-all");
       else if (action === "students-unsubmitted") model.selectUnsubmitted(classId);
       else if (action === "reissue") model.reissue(el.dataset.key).catch(() => {});
       else if (action === "retry") { el.disabled = true; model.retryFailed().catch(() => {}); }

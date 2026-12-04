@@ -247,8 +247,8 @@
     "width": 620,
     "height": 440
   },
-  "caption": "동산중 13번 문제 조건: 원문 13번 문제에 필요한 점·선·라벨.",
-  "accessibilityDescription": "원문 13번 문제에 필요한 점·선·라벨",
+  "caption": "중심이 A인 사분원에서 반지름 AP의 길이는 3이고, ∠CAB=x이다. 점 D에서 DP는 AP에 수직인 도식이다.",
+  "accessibilityDescription": "A를 중심으로 하는 사분원의 반지름 AP는 3이다. ∠CAB=x(0°<x<90°)이고, 점 D에서 선분 DP가 AP에 수직으로 놓인다. 그림은 각의 위치를 나타낸다.",
   "sourceConditions": [
     {
       "id": "q13-problem",
@@ -257,7 +257,7 @@
     }
   ],
   "newVisualInformation": [
-    "원문 13번 문제에 필요한 점·선·라벨"
+    "각 x는 미지의 예각이며 그림의 방향은 위치를 나타내는 도식이다."
   ],
   "hiddenPointNames": [
     "Q"
@@ -279,14 +279,7 @@
         "factRole": "GIVEN"
       }
     ],
-    "expressionLabels": [
-      {
-        "id": "lAP",
-        "ownerSegment": "sAP",
-        "text": "3",
-        "factRole": "GIVEN"
-      }
-    ],
+    "expressionLabels": [],
     "arcs": [
       {
         "id": "arcQP",
@@ -296,6 +289,18 @@
         "to": "Q",
         "side": "CCW",
         "highlight": false
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAP",
+        "from": "A",
+        "to": "P",
+        "label": "3",
+        "side": "BELOW",
+        "style": "CURVE",
+        "value": "3",
+        "factRole": "GIVEN"
       }
     ]
   },

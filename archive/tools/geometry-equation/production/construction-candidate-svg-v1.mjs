@@ -54,6 +54,35 @@ function restoreCurveBranches(svg,tags){
   }
   return svg;
 }
+
+// Reuse the existing curve-contact rule for a repeated y-axis intercept.
+// The graph model has already been checked against the plan. Only its two
+// continuous exponential curves can receive the conventional f/g object IDs.
+export function sharedExponentialTickSpec(plan,spec,unresolved){
+  if(plan.capability!=='multi-curve-figure-v1'||unresolved?.length!==1)return null;
+  const curves=plan.graphPlan?.multiCurveFeatures?.curves;
+  if(curves?.length!==2||!['f','g'].every(id=>curves.some(curve=>curve.id===id)))return null;
+  const intercepts=[];
+  for(const curve of curves){
+    const branch=curve.branches?.[0],coefficients=curve.coefficients;
+    if(curve.kind!=='EXPONENTIAL'||curve.shiftX!=='0'||curve.branches?.length!==1||branch.side!=='FUNCTION'
+      ||!Array.isArray(coefficients)||coefficients.length!==3
+      ||![coefficients[0],coefficients[2]].every(value=>typeof value==='string'&&/^-?\d{1,9}$/.test(value)))return null;
+    intercepts.push(Number(coefficients[0])+Number(coefficients[2]));
+  }
+  const [intercept,other]=intercepts;
+  if(intercept!==other||String(unresolved[0]?.id??unresolved[0])!=='tick-y-'+intercept+'-label')return null;
+  const axis=spec.viewport;
+  if(!(axis.xMin<0&&axis.xMax>0&&axis.yMin<intercept&&intercept<axis.yMax))return null;
+  const replacements=new Map();
+  for(const id of ['f','g']){
+    if(spec.objects.some(object=>object.id===id))return null;
+    const graphs=spec.objects.filter(object=>object.kind==='FUNCTION_GRAPH'&&object.branch==='CURVE_'+id);
+    if(graphs.length!==1||graphs[0].id!=='f-'+id||!(graphs[0].domain[0]<0&&graphs[0].domain[1]>0))return null;
+    replacements.set(graphs[0],id);
+  }
+  return {...spec,objects:spec.objects.map(object=>replacements.has(object)?{...object,id:replacements.get(object)}:object)};
+}
 const LINEAGE_KEYS=['planSha256','modelSha256','typographyPolicySha256','specSha256','fragmentSha256s','measurementsSha256','svgSha256','witnessSha256','staticAuditSha256','renderedLayoutSha256'];
 
 // Internal control flow only: every domain outcome is returned as a status; anything else is a defect and propagates.
@@ -159,11 +188,11 @@ export async function composeConstructionCandidate({plan,model,identity,typograp
     // NON_JSON_VALUE on spec. Name the real cause (the figure needs the plan-level caption string, also its SVG <title>).
     if(spec.title===undefined)throw new Stop('SPEC_ERROR',{code:'PLAN_CAPTION_REQUIRED',path:'caption'});
     lineage.specSha256=digest(spec,'spec','OUTPUT_NOT_CANONICAL');
-    const bridged=reserveCurveBranches(spec);
+    let bridged=reserveCurveBranches(spec);
     if(diagnostic)diagnostic.spec=bridged.spec;
     // runPhase2 633-670 widens the formula panel to the measured formula; here the panel keeps the spec width and the composed layout audit
     // (inventory + rendered layout) rejects a formula that does not fit, so graph families without a HEADER_BAND (cubic/quartic) compose too.
-    const prepared=await call(worker,'prepare',{action:'prepare',spec:bridged.spec});
+    let prepared=await call(worker,'prepare',{action:'prepare',spec:bridged.spec});
     if(diagnostic)diagnostic.prepared=prepared;
 
     // Re-enactment of runPhase2 (phase2.mjs, base commit d0bd40de6) 622-628: owner-bound fragments at the policy base font.
@@ -197,7 +226,25 @@ export async function composeConstructionCandidate({plan,model,identity,typograp
     // allowance in user units even when the requested display size rounds down.
     const minimumDisplayScale=typographyPolicy.displayScale-1/(64*Math.min(spec.viewport.width,spec.viewport.height));
     const tickLeaderClearance=6+.25/Math.max(Number.EPSILON,minimumDisplayScale)+1e-3;
-    const built=await call(worker,'build',{action:'build',spec:bridged.spec,measurements,fragments,tickLeaderClearance,...(lastResort?{lastResort:true}:{})});
+    const build=spec=>call(worker,'build',{action:'build',spec,measurements,fragments,tickLeaderClearance,...(lastResort?{lastResort:true}:{})});
+    let built=await build(bridged.spec);
+    const retrySpec=sharedExponentialTickSpec(plan,spec,built.witness?.layout?.unresolved);
+    if(retrySpec&&!built.witness.layout.suppressed?.length){
+      const retryBridge=reserveCurveBranches(retrySpec);
+      try{
+        const retryPrepared=await call(worker,'prepare',{action:'prepare',spec:retryBridge.spec});
+        // Reuse the measured fragments only when their exact label inventory is untouched.
+        if(objectSha(retryPrepared.labels)===objectSha(prepared.labels)){
+          const retryBuilt=await build(retryBridge.spec);
+          const layout=retryBuilt.witness?.layout;
+          if(layout?.unresolved?.length===0&&layout.suppressed?.length===0){
+            spec=retrySpec;bridged=retryBridge;prepared=retryPrepared;built=retryBuilt;
+            lineage.specSha256=digest(spec,'spec','OUTPUT_NOT_CANONICAL');
+            if(diagnostic)Object.assign(diagnostic,{spec:bridged.spec,prepared});
+          }
+        }
+      }catch(error){if(!(error instanceof Stop))throw error;}
+    }
     // Freeze the raw worker return before branch restoration/text-free decoration mutates built.svg.
     if(diagnostic){diagnostic.built=structuredClone(built);diagnostic.builtSvgStage='RAW_WORKER_BUILD';}
     if(typeof built.svg!=='string'||!built.svg.includes('<svg')||!built.witness?.layout)throw new Stop('WORKER_ERROR',{stage:'build',code:'BUILD_RESULT_INVALID'});
@@ -277,7 +324,7 @@ export async function composeConstructionCandidate({plan,model,identity,typograp
     // runPhase2 715: graphs also need the graph observer on the final SVG at the intrinsic scale.
     const graphAudit=graph?await call(pythonWorker,'graphAudit',{graphPlan:plan.graphPlan,svg,transform:{...observerFrame(witness.coordinateModel),displayScale:1}},{script:GRAPH_OBSERVER_SCRIPT,timeoutMs:120000}):null;
     // The plane-marks observer recomputes every stated angle, length, parallel and arc fact from the Cindy peer's points and the drawn primitives.
-    const planeAudit=!graph&&usesPlaneMarks(plan)?await call(pythonWorker,'planeMarksAudit',{svg,points:peer.points,marks:(hasAutoDimensionSide(plan)?resolveDimensionSides(plan,displayGeometryInventory(plan,model).points,model).planeMarks:plan.planeMarks)||{},hiddenPointNames:plan.hiddenPointNames||[],pointNames:plan.pointNames||{},unmarkedPoints:unmarkedPointIds(plan),segments:plan.displaySegments||[],rightAngles:plan.rightAngles||[],transform:witness.coordinateModel,...(Array.isArray(spec.displayFacts.axisBounds)?{axisBounds:spec.displayFacts.axisBounds}:{})},{script:PLANE_MARKS_OBSERVER_SCRIPT}):null;
+    const planeAudit=!graph&&usesPlaneMarks(plan)?await call(pythonWorker,'planeMarksAudit',{svg,points:peer.points,marks:(hasAutoDimensionSide(plan)?resolveDimensionSides(plan,displayGeometryInventory(plan,model).points,model).planeMarks:plan.planeMarks)||{},hiddenPointNames:plan.hiddenPointNames||[],pointNames:plan.pointNames||{},unmarkedPoints:unmarkedPointIds(plan),segments:plan.displaySegments||[],rightAngles:plan.rightAngles||[],transform:witness.coordinateModel,...(plan.planeMarks?.pointRings?{ringViewport:{width:spec.viewport.width,height:spec.viewport.height}}:{}),...(Array.isArray(spec.displayFacts.axisBounds)?{axisBounds:spec.displayFacts.axisBounds}:{})},{script:PLANE_MARKS_OBSERVER_SCRIPT}):null;
     lineage.staticAuditSha256=digest(graph?{primitive:audit,graph:graphAudit}:planeAudit?{primitive:audit,planeMarks:planeAudit}:audit,'staticAudit','OUTPUT_NOT_CANONICAL');
     let softStop=null;const softViolations=[];
     const auditErrors=Array.isArray(audit.errors)?[...audit.errors]:[];

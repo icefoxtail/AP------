@@ -132,7 +132,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-039",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_매산고_1학기_중간_고2_수학I_유사/q3-solution.svg",
+    "solutionImageAlt": "증가하는 지수곡선의 왼쪽 가지가 점선 y=-4에 접근하고 두 선은 만나지 않는다.",
+    "solutionImageCaption": "지수함수 y=5·3^(x-1)-4가 왼쪽에서 수평선 y=-4에 가까워지는 해설 그래프.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_매산고_1학기_중간_고2_수학I_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -859,6 +864,11 @@ window.questionBank = [
     "solutionImage": "assets/images/19_매산고_1학기_중간_고2_수학I_유사/q20-solution.svg",
     "solutionImageAlt": "해설 그림: 단위원의 제4사분면에서 두 수선을 그린 후 삼각형 OCD와 ABC의 서로 다른 넓이를 두 색으로 표시한다.",
     "solutionImageCaption": "대표 배치에서 파란 직각삼각형 OCD와 주황 직각삼각형 ABC를 분리해 밑변·높이의 비를 비교한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_매산고_1학기_중간_고2_수학I_유사/q20-problem.svg",
+    "imageAlt": "원점 중심 단위원의 제4사분면에 P가 있고, x=1에서 B가 만나는 광선과 A에서 광선에 내린 수선, C에서 x축에 내린 수선이 모두 그려져 있다.",
+    "imageCaption": "제4사분면에 있는 P를 대표적으로 배치해 단위원, x=1, 두 수선 AC와 CD, 점 O,A,B,C,D의 위치 관계만 나타낸 조건 도식.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_매산고_1학기_중간_고2_수학I_유사/q20-problem.plan.json"
   }
 ];

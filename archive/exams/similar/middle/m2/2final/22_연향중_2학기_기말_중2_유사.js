@@ -712,7 +712,13 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "M2-RPM-113",
     "sourceQid": 16,
-    "variationType": "STRUCTURAL"
+    "variationType": "STRUCTURAL",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "세 번 갈라지는 앞면과 뒷면의 수형도에서 앞-앞-앞을 제외한 일곱 경로를 강조한 확률 해설 그림이다.",
+    "solutionImageCaption": "서로 다른 세 동전의 여덟 경로 가운데 적어도 한 번 뒷면이 나오는 일곱 경로를 강조한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_기말_중2_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -800,7 +806,12 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "M2-RPM-113",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "주사위를 두 번 던진 36가지 순서쌍을 나타낸 표에서 (2,6), (3,4), (4,2)를 강조한 해설 그림이다.",
+    "solutionImageCaption": "첫째 눈 a와 둘째 눈 b를 순서대로 기록하여 2a+b=10인 세 칸을 강조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_기말_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -888,7 +899,12 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "M2-RPM-113",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "가로 1부터 4, 세로 1부터 6의 서로 다른 두 주사위 24가지 조합에서 두 눈의 합이 7 이상인 열 칸을 강조한 표이다.",
+    "solutionImageCaption": "정사면체 눈 a=1~4와 정육면체 눈 b=1~6의 24칸에서 합이 7 이상인 열 칸을 강조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

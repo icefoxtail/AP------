@@ -155,7 +155,7 @@ export function curriculumForQuestion(question) {
   return '';
 }
 
-export function validateActiveMetaFields(question, registry, { requireFields = false } = {}) {
+export function validateActiveMetaFields(question, registry, { requireFields = false, currentDifficultyOnly = false } = {}) {
   const errors = [];
   const problemTypeKey = text(question?.problemTypeKey);
   const templateKey = text(question?.templateKey);
@@ -169,10 +169,13 @@ export function validateActiveMetaFields(question, registry, { requireFields = f
     || (question?.difficultyBucket !== undefined && question?.difficultyBucket !== 'UNKNOWN')
     || (question?.difficultyConfidence !== undefined && question?.difficultyConfidence !== 'UNKNOWN')
     || (question?.difficultyBoundaryFlag !== undefined && question?.difficultyBoundaryFlag !== 'UNKNOWN')
-    || (question?.legacyLevelCompatibility !== undefined && question?.legacyLevelCompatibility !== 'UNKNOWN'));
-  const required = ['problemTypeKey', 'templateKey', 'crossConceptKeys', 'conditionKeys', 'integrationPattern', 'difficultyBucket', 'difficultyConfidence', 'difficultyBoundaryFlag', 'legacyLevelCompatibility'];
+    || (!currentDifficultyOnly && question?.legacyLevelCompatibility !== undefined && question?.legacyLevelCompatibility !== 'UNKNOWN'));
+  const required = ['problemTypeKey', 'templateKey', 'crossConceptKeys', 'conditionKeys', 'integrationPattern', 'difficultyBucket'];
+  if (!currentDifficultyOnly) required.push('difficultyConfidence', 'difficultyBoundaryFlag', 'legacyLevelCompatibility');
   if (requireFields) for (const key of required) if (!Object.hasOwn(question || {}, key)) errors.push(`ADVANCED_META_FIELD_MISSING:${key}`);
-  for (const key of ['problemTypeKey', 'templateKey', 'integrationPattern', 'difficultyConfidence', 'difficultyBoundaryFlag', 'legacyLevelCompatibility']) {
+  const textFields = ['problemTypeKey', 'templateKey', 'integrationPattern', 'difficultyConfidence', 'difficultyBoundaryFlag'];
+  if (!currentDifficultyOnly) textFields.push('legacyLevelCompatibility');
+  for (const key of textFields) {
     if (question?.[key] !== undefined && typeof question[key] !== 'string') errors.push(`ADVANCED_META_FIELD_TYPE_INVALID:${key}`);
   }
   if (crossConceptKeys !== undefined && !Array.isArray(crossConceptKeys)) errors.push('CROSS_CONCEPT_ARRAY_REQUIRED');
@@ -209,11 +212,12 @@ export function validateActiveMetaFields(question, registry, { requireFields = f
   if (question?.difficultyBucket !== undefined && !DIFFICULTY_BUCKETS.includes(question.difficultyBucket)) errors.push('ADVANCED_META_DIFFICULTY_BUCKET_INVALID');
   if (question?.difficultyConfidence !== undefined && !DIFFICULTY_CONFIDENCE.includes(question.difficultyConfidence)) errors.push('ADVANCED_META_DIFFICULTY_CONFIDENCE_INVALID');
   if (question?.difficultyBoundaryFlag !== undefined && !DIFFICULTY_BOUNDARY_FLAGS.includes(question.difficultyBoundaryFlag)) errors.push('ADVANCED_META_DIFFICULTY_BOUNDARY_INVALID');
-  if (question?.legacyLevelCompatibility !== undefined && !LEGACY_LEVEL_COMPATIBILITY.includes(question.legacyLevelCompatibility)) errors.push('ADVANCED_META_LEGACY_COMPATIBILITY_INVALID');
-  const difficultyComplete = Number.isInteger(question?.difficultyBucket) && question.difficultyBucket >= 1 && question.difficultyBucket <= 5
-    && ['high', 'medium', 'low'].includes(question?.difficultyConfidence)
+  if (!currentDifficultyOnly && question?.legacyLevelCompatibility !== undefined && !LEGACY_LEVEL_COMPATIBILITY.includes(question.legacyLevelCompatibility)) errors.push('ADVANCED_META_LEGACY_COMPATIBILITY_INVALID');
+  const hasCurrentDifficulty = Number.isInteger(question?.difficultyBucket) && question.difficultyBucket >= 1 && question.difficultyBucket <= 5;
+  const difficultyComplete = hasCurrentDifficulty && (currentDifficultyOnly || (
+    ['high', 'medium', 'low'].includes(question?.difficultyConfidence)
     && ['NONE', 'B12', 'B23', 'B34', 'B45'].includes(question?.difficultyBoundaryFlag)
-    && ['NORMAL', 'BORDERLINE_ACCEPTABLE', 'STRONG_CONFLICT'].includes(question?.legacyLevelCompatibility);
+    && ['NORMAL', 'BORDERLINE_ACCEPTABLE', 'STRONG_CONFLICT'].includes(question?.legacyLevelCompatibility)));
   const activeBinding = Boolean(problemTypeKey && registry?.status === 'ACTIVE' && curriculum && standardUnitKey
     && registry.bindings.has(bindingKey({ curriculum, standardUnitKey, subUnitKey: subUnitKey || null, problemTypeKey })));
   return {

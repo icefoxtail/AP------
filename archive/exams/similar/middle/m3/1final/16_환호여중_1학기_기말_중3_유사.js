@@ -417,7 +417,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-029",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "y절편 −4를 공유하는 두 후보 직선 중 기울기 2인 그래프는 제2사분면을 지나지 않고, 기울기 −3인 그래프는 지난다.",
+    "solutionImageCaption": "가능한 두 후보 a=2, a=−3을 비교한다. a=2인 직선은 제2사분면을 지나지 않고 a=−3인 직선은 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -512,7 +517,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "포물선의 좌우 대칭점 L(−1,−3), R(1,−3)을 점선으로 잇고, 왼쪽 가지가 원점 방향으로 증가함을 보인다.",
+    "solutionImageCaption": "x<0에서 x가 증가하면 y도 증가한다. L과 R은 y축에 대하여 대칭이고 같은 높이에 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -559,7 +569,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "좌측 원점 꼭짓점의 포물선을 오른쪽으로 4 옮기면 (2,−2)를 지나며 꼭짓점은 (4,0)이다.",
+    "solutionImageCaption": "오른쪽 4 평행이동한 그래프의 통과점 (2,−2)를 보여 준다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -605,7 +620,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선은 꼭짓점 V(−2,3), 점 P(−1,1), 점 Q(−4,−5)를 지난다. P를 이용해 계수를 찾고 Q의 y좌표를 구한다.",
+    "solutionImageCaption": "꼭짓점이 (−2,3)이고 P(−1,1)을 지나는 포물선은 Q(−4,−5)를 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -699,7 +719,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "수치 좌표가 없는 대표 포물선으로 꼭짓점이 x축의 음의 부분에 있고 위로 열리는 개형만 표시한다.",
+    "solutionImageCaption": "대표 개형의 꼭짓점은 x축의 음의 부분에 있고 포물선은 위로 열린다. 따라서 a>0, p>0이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -794,7 +819,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "y=16에서 두 포물선의 네 교점은 −4, −4/3, 4/3, 4이고 각 간격은 동일하다.",
+    "solutionImageCaption": "수평선 y=16에서 A,B,C,D가 8/3씩 떨어지는 사실을 좌표와 선분으로 확인한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -840,7 +870,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선 f(x)의 꼭짓점은 (2,−8)이고, x절편은 (−2,0), (6,0)이다.",
+    "solutionImageCaption": "위로 열린 f(x)=1/2(x−2)²−8은 꼭짓점 (2,−8)에서 x축과 서로 다른 두 점 (−2,0), (6,0)에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -933,7 +968,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q20-problem.plan.json",
+    "image": "assets/images/16_환호여중_1학기_기말_중3_유사/q20-problem.svg",
+    "imageAlt": "아래로 열린 포물선이 주어진 두 점 (−2,0), (4,0)을 지나며, 계수에 따른 꼭짓점과 함숫값은 숫자로 표시하지 않는다.",
+    "imageCaption": "주어진 두 x절편 (−2,0), (4,0)만 좌표로 표시한 아래로 열린 대표 개형이다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "대표 개형은 x절편 −2와 4 사이에서 x축 위에 있고, 오른쪽 근 4보다 큰 x=5에서는 x축 아래에 있다. 임의의 계수값은 쓰지 않는다.",
+    "solutionImageCaption": "a<0인 대표 포물선에서 두 근 사이의 함숫값은 양수이고, x=5>4일 때는 음수이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -986,7 +1030,12 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q21-problem.plan.json",
     "image": "assets/images/16_환호여중_1학기_기말_중3_유사/q21-problem.svg",
     "imageAlt": "문제 풀이에 필요한 그림",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "포물선 아래에 놓인 최대 둘레의 직사각형 ABCD에서 꼭짓점 이름을 표시한다. 변의 길이는 BC=2, AB=15이다.",
+    "solutionImageCaption": "둘레가 최대일 때 사각형 ABCD의 가로 BC=2, 세로 AB=15이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1070,7 +1119,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "B C E가 일직선에 놓이고 BC=4, CE=5이다. 각 선분을 밑변으로 하는 두 정사각형의 높이도 각각 4, 5이다.",
+    "solutionImageCaption": "BE=9인 선분 위에서 두 정사각형의 한 변은 각각 4와 5이고 넓이 합은 16+25=41이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1148,7 +1202,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 꼭짓점은 (2,7), 위로 열린 포물선의 꼭짓점은 (1,−2)이다.",
+    "solutionImageCaption": "한 그래프의 최댓값 7과 다른 그래프의 최솟값 −2를 같은 좌표평면에서 읽는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q25-solution.plan.json"
   },
   {
     "id": 26,
@@ -1189,6 +1248,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 26,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q26-solution.svg",
+    "solutionImageAlt": "원래 꼭짓점 O(0,0)과 이동한 꼭짓점 V(−4,3)을 중심으로 두 포물선을 확대해 비교한다.",
+    "solutionImageCaption": "꼭짓점 O(0,0)이 V(−4,3)으로 이동했다. 두 곡선은 같은 모양이며 왼쪽 4, 위 3만큼 평행이동했다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q26-solution.plan.json"
   }
 ];

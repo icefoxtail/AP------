@@ -1,0 +1,1957 @@
+{
+  "schemaVersion": "archive-meta-4slot-stage-draft-v1",
+  "status": "STAGE_DRAFT_UID_BINDING_PENDING",
+  "sourceArchiveFile": "original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+  "sourceRepoPath": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+  "sourceGitBlobSha": "f36bf4cd928a724ec5af4d3533f2b5afdcd53c67",
+  "sourceBranchHeadAtJudgment": "5ad4374713c769973959548d9d832ac194dbc8ef",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "evidenceScope": "DRAFT_NOT_REGISTRATION",
+  "identityBinding": "24 source ordinal + QBODY/QFULL hashes; canonical questionUid binding required before importer",
+  "items": [
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 1,
+      "sourceQuestionNo": "1",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c94f94cd6807231f37a0a7fca456175f73e38dc7949aafe56c5a14dad6e8cff4"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fa8777c6567ea54b6e9b205ec934e540ac5649f33c0b1e6c8080327ae335b39c"
+        }
+      ],
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "\\triangle ABC"
+          },
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "solution",
+            "quote": "BC:EF=10:6"
+          }
+        ],
+        "goal": [
+          {
+            "term": "닮음조건",
+            "termId": 439,
+            "src": "stem",
+            "quote": "어느 조건을 추가해야"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "두 삼각형의 닮음",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "ㄹ에서는 대응각이 모두 같아 닮음이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 'ㄹ에서는' 단계에서 경우분류 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "닮음조건",
+            "termId": 439,
+            "src": "stem",
+            "quote": "\\triangle ABC\\sim\\triangle DEF"
+          },
+          {
+            "term": "대응각",
+            "termId": 611,
+            "src": "solution",
+            "quote": "대응각이 모두 같아"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "대응각과 두 변의 끼인각을 각각 적용해 ㄹ·ㅁ·ㅂ의 닮음을 판별"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 2,
+      "sourceQuestionNo": "2",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "da8a7df6a4971e406e6df7640e24c1de636a52ada2ed35946342a95ec72f9e00"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fea24b38efeb9a2d6b06e56f9b6e651d51b5a6fcd0baf17ee21c673d37a5af2e"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "두 삼각형을 찾아 기호로 나타내고 넓이의"
+          },
+          {
+            "term": "대응변",
+            "termId": 612,
+            "src": "solution",
+            "quote": "대응변의 길이의 비"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "넓이의 비를 바르게 구한 것을 고르면? "
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "세 쌍의 대응변의 길이의 비",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음비",
+            "termId": 721,
+            "src": "solution",
+            "quote": "닮음비가 $2:1$이면 넓이의 비는 $2",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "solution",
+            "quote": "AB:ED=14:7"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "세 대응변 2:1 확인 후 넓이비를 제곱해 4:1 계산"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 3,
+      "sourceQuestionNo": "3",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6bed713901cd93438f14cf84163098cab3554dbd67fb507e17c8f5c047908f3a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bff1496cb988a5771477f2739d82d562c3d83e8b31238e268193de856d643e7d"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "stem",
+            "quote": "\\triangle ABC"
+          },
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "\\angle BAC=\\angle BED"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "$\\overline{CE}$의 길이"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "두 쌍의 대응각이 같으므로",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '두 쌍의 대응각이 같으므로' 단계에서 닮음 개념을 활용한다."
+          },
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "solution",
+            "quote": "10:6=BC:4",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '10:6=BC:4' 단계에서 비 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "대응각",
+            "termId": 611,
+            "src": "solution",
+            "quote": "대응각이 같으므로"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "두 쌍의 각으로 닮음을 만든 뒤 BC와 CE 길이 산출"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b6cd63d163b4df7f75feac7a64a90794d4bbd414c032dfa2b60ed3537f9a3a1d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "70cafe98f16a27bcb1f926f4f76ea551f870d0cc92965b98b9e4e324dd47a7dd"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "termId": 158,
+            "src": "solution",
+            "quote": "두 삼각형 $BDE$, $BCA$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "$x$의 값을 구하면? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "\\triangle BDE\\sim\\triangle BCA",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '\\triangle BDE\\sim\\triangle BCA' 단계에서 닮음 개념을 활용한다."
+          },
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "solution",
+            "quote": "DE:CA=1:2",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 'DE:CA=1:2' 단계에서 비 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공통",
+            "termId": 322,
+            "src": "solution",
+            "quote": "$\\angle B$를 공통으로"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "공통각·두 변의 비로 닮음을 인정하고 x 계산"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 5,
+      "sourceQuestionNo": "5",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "abc2fef85d68db7d05ace57a4a45188e47fd692e2cfaef4cafe1d2119279b82c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2a1553307a67becbfffa3a307b3aa29183db89115187c58d1a6ab6766103f31c"
+        }
+      ],
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "termId": 161,
+            "src": "stem",
+            "quote": "직각삼각형 $ABC$"
+          },
+          {
+            "term": "직각",
+            "termId": 344,
+            "src": "stem",
+            "quote": "\\angle B=90^\\circ"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "옳지 않은 것을 고르면"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "피타고라스 정리에 의해",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형넓이공식",
+            "termId": 752,
+            "src": "solution",
+            "quote": "삼각형 $ABC$의 넓이는",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '삼각형 $ABC$의 넓이는' 단계에서 삼각형넓이공식 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "수선",
+            "termId": 179,
+            "src": "stem",
+            "quote": "\\overline{AC}\\perp\\overline{BD}"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "피타고라스와 같은 삼각형의 두 넓이식을 비교하여 bh 오류 검출"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 6,
+      "sourceQuestionNo": "6",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "81af27fba972934d3fa23ce04347508d053a3f7b46bb2a300a544dbebadb5457"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "332bc0e34c66326fb8092ceddec43df2df79c4207e085d7e66443d0da191dba4"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "\\overline{BC}\\parallel\\overline{DE}"
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "stem",
+            "quote": "$x-y$의 값을"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "\\triangle ADE\\sim\\triangle ABC",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '\\triangle ADE\\sim\\triangle ABC' 단계에서 닮음 개념을 활용한다."
+          },
+          {
+            "term": "비례식",
+            "termId": 578,
+            "src": "solution",
+            "quote": "6:y=2:3$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '6:y=2:3' 단계에서 비례식 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행선과선분의길이의비",
+            "termId": 440,
+            "src": "solution",
+            "quote": "대응변의 길이의 비는"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "평행선의 선분비를 x와 y에 따로 적용"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 7,
+      "sourceQuestionNo": "7",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "28530136b06d5445c9637b9d5c2ac8aab1b21312077d77de6a29cbeb0c924787"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bafb501649c7551624e0e94317c357b230b8309ac1bfec28b74da12c78fdb9ed"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "사다리꼴",
+            "termId": 167,
+            "src": "stem",
+            "quote": "사다리꼴이다. $\\overline{EF}"
+          },
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "\\overline{EF}\\parallel\\overline{GH}"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "\\overline{GH}-\\overline{EF}"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행선과선분의길이의비",
+            "termId": 440,
+            "src": "solution",
+            "quote": "평행선 사이의 닮음에 의해",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '평행선 사이의 닮음에 의해' 단계에서 평행선과선분의길이의비 개념을 활용한다."
+          },
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "solution",
+            "quote": "(GH-EF):6=5:18",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '(GH-EF):6=5:18' 단계에서 비 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "\\overline{AD}\\parallel\\overline{BC}"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "사다리꼴 두 내부 평행선의 길이 증가분을 EG:AB와 비교"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 8,
+      "sourceQuestionNo": "8",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f1d23fdaec9eb67c6dde334e3d0df81a792eb48e758b32dbdce1eaea8f9d39f4"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "465b7298da86ec161c3243c5815889d33aca77cab542e21959bf6805470ff657"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "중점",
+            "termId": 188,
+            "src": "stem",
+            "quote": "$\\overline{BC}$의 중점"
+          },
+          {
+            "term": "무게중심",
+            "termId": 186,
+            "src": "solution",
+            "quote": "교점 $G$는 무게중심"
+          }
+        ],
+        "goal": [
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "solution",
+            "quote": "두 비가 다르므로"
+          }
+        ],
+        "method": [
+          {
+            "term": "무게중심",
+            "termId": 186,
+            "src": "solution",
+            "quote": "중선을 꼭짓점 쪽에서 $2:1$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중점연결정리",
+            "termId": 441,
+            "src": "solution",
+            "quote": "두 변의 중점을 잇는 $EM$",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '두 변의 중점을 잇는 $EM$' 단계에서 중점연결정리 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "solution",
+            "quote": "$GH\\parallel MN$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "두 부분삼각형의 무게중심·중점연결·평행을 병행 검증"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 9,
+      "sourceQuestionNo": "9",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9a6c01e4b396bf7e8fb19ee3079a3df0941ca2926ed37ffe0b9bf2d675549d79"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "484228fbcd09578834a133e96ab3f461ecdc748394bdc514823019a1b54f21bd"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무게중심",
+            "termId": 186,
+            "src": "stem",
+            "quote": "직각삼각형 $ABC$의 무게중심"
+          },
+          {
+            "term": "내심",
+            "termId": 185,
+            "src": "stem",
+            "quote": "각각 $\\triangle ABE$, $\\triangle ACE$의 내심"
+          }
+        ],
+        "goal": [
+          {
+            "term": "비",
+            "termId": 289,
+            "src": "stem",
+            "quote": "\\overline{DE}\\times"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "피타고라스 정리에 의해",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "각의이등분선정리",
+            "termId": 442,
+            "src": "solution",
+            "quote": "각의 이등분선 정리에 의해",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "termId": 344,
+            "src": "stem",
+            "quote": "\\angle A=90^\\circ"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "무게중심으로 빗변 중점을 구하고 두 각 이등분선 정리로 DE/EF 계산"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bb943956f776bbf4d6a928d819d6ea847c1221a4e502165b90c54c5980f02361"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "779860a55eb5512a7ca642a8e61a802205b5022b0c66f2b5ac09d4fce5f29cc3"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "termId": 161,
+            "src": "stem",
+            "quote": "직각삼각형 $ABC$"
+          },
+          {
+            "term": "무게중심",
+            "termId": 186,
+            "src": "stem",
+            "quote": "무게중심이고, 점 $C$에서 $G$를 지"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "\\triangle AMG$의 넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "무게중심",
+            "termId": 186,
+            "src": "solution",
+            "quote": "중선을 꼭짓점 쪽에서 $2:1$",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형넓이공식",
+            "termId": 752,
+            "src": "solution",
+            "quote": "\\triangle ABC$의 넓이는",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '\\triangle ABC$의 넓이는' 단계에서 삼각형넓이공식 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "중선",
+            "termId": 191,
+            "src": "stem",
+            "quote": "점 $C$에서 $G$를 지나"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "무게중심 높이 1/3과 삼등분 밑변을 곱하여 부분 넓이 계산"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 11,
+      "sourceQuestionNo": "11",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "abae3b2bb775a87f87c002d0609b2686b653ad3125b3501f3ca5433eb9e7c4ce"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f03d949785723a261915d1726ae2700e63e1125fecc887a0d5684212ddba6c05"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "termId": 166,
+            "src": "stem",
+            "quote": "세 정사각형을 그려 그 넓이를 나타낸 것"
+          },
+          {
+            "term": "직각삼각형",
+            "termId": 161,
+            "src": "stem",
+            "quote": "직각삼각형 $ABC$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "그 넓이를 나타낸"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "피타고라스 정리에 의해",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합",
+            "termId": 286,
+            "src": "solution",
+            "quote": "넓이의 합과 같다",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '넓이의 합과 같다' 단계에서 합 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "termId": 344,
+            "src": "solution",
+            "quote": "\\angle C=90^\\circ"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "세 변 위 정사각형의 넓이 합 관계에서 x=62"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 12,
+      "sourceQuestionNo": "12",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "62636040b6083598f204ad6bbf48032067ccb6674daee4f2e7ab72ff86ab1477"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "635346afb30ae2db61b897d8a5b1e6a7c3baa320d3582a69e509c3b549b70ff0"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "termId": 161,
+            "src": "stem",
+            "quote": "직각삼각형 $ABC$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "제곱합",
+            "termId": 336,
+            "src": "stem",
+            "quote": "\\overline{BE}^{2}+\\overline{CD}^{2}"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "termId": 195,
+            "src": "solution",
+            "quote": "피타고라스 정리에 의해",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "제곱합",
+            "termId": 336,
+            "src": "solution",
+            "quote": "두 식을 더하면",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '두 식을 더하면' 단계에서 제곱합 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "termId": 344,
+            "src": "stem",
+            "quote": "\\angle A=90^\\circ"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "세 직각삼각형의 제곱합을 소거하여 x²=25"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 13,
+      "sourceQuestionNo": "13",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a2d597d6c54f31b8ca1187edb1efd7161f8baf94eb9b4258e54fc3578cdeb824"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "835806c60ad26cf014607ef15a72f4ca75fcdf77323617462c59bdb062238b6b"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "termId": 166,
+            "src": "stem",
+            "quote": "두 정사각형 $ABCD$, $GCEF$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "termId": 213,
+            "src": "stem",
+            "quote": "\\triangle GPF$의 넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "두 직각삼각형 $BCP$, $BEF$는 닮음",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형넓이공식",
+            "termId": 752,
+            "src": "solution",
+            "quote": "밑변 $GF=4$이고 높이는",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '밑변 $GF=4$이고 높이는' 단계에서 삼각형넓이공식 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일직선",
+            "termId": 627,
+            "src": "stem",
+            "quote": "세 점 $B$, $C$, $E$가 한 직선"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "정사각형 변 길이 5·4와 닮음으로 CP를 구해 삼각형 넓이 계산"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 14,
+      "sourceQuestionNo": "14",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4c210a287e227f6ff0bc9b0ad06475922ccef6d0f4e7a0fc491efee47ec70aa8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "17cbe37556e4f52f03f5d56c194f6658660c5115c4180d1a8a316a532d1a12b1"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "1부터 11까지의 자연수"
+          },
+          {
+            "term": "소수",
+            "termId": 9,
+            "src": "solution",
+            "quote": "소수는 $2,3,5,7,11$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "경우의 수가 나머지와 다른"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "나머지 네 사건의 경우의 수",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '나머지 네 사건의 경우의 수' 단계에서 경우분류 개념을 활용한다."
+          },
+          {
+            "term": "약수",
+            "termId": 11,
+            "src": "solution",
+            "quote": "$8$의 약수는",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '$8$의 약수는' 단계에서 약수 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "termId": 297,
+            "src": "stem",
+            "quote": "1부터 11까지의 자연수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "카드의 조건별 원소 개수를 각각 직접 열거하여 비교"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 15,
+      "sourceQuestionNo": "15",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "63dabe80974bd9aa4731d3c45acafefc5a9dc75981ec13c20b9a61b60e2bc6c0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2506e94e5d93c70843c1c8833e8c07dd652a292143e65ab5de67f42b4211d0b4"
+        }
+      ],
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "정육면체",
+            "termId": 601,
+            "src": "stem",
+            "quote": "125개의 쌓기나무"
+          },
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "확률은 0이야.<br>경렬: 맞아. 반대"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "모두 고른 것은"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "정확히 한 면인 쌓기나무",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '정확히 한 면인 쌓기나무' 단계에서 경우분류 개념을 활용한다."
+          },
+          {
+            "term": "수학적확률",
+            "termId": 516,
+            "src": "solution",
+            "quote": "그 확률은 $\\dfrac{98}{125}",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '그 확률은' 단계에서 수학적확률 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "적어도",
+            "termId": 361,
+            "src": "solution",
+            "quote": "한 면 이상인 경우의 수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "5×5×5 쌓기나무의 내부·면·모서리·꼭짓점 개수를 비교"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 16,
+      "sourceQuestionNo": "16",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "48243717450451a8f721ed51b23d65967fb85263c0f3270a952a09768a6cefb1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1526e7670953127c604311ae8e71c5fce5800d69b9658e4bd0f9647b5a903ff7"
+        }
+      ],
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "주사위",
+            "termId": 370,
+            "src": "stem",
+            "quote": "주사위 2개를 동시에 던질 때, 다음 〈"
+          },
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "확률은 $\\dfrac{11}{12}$이다"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "옳은 것을 모두 고른"
+          }
+        ],
+        "method": [
+          {
+            "term": "여사건",
+            "termId": 253,
+            "src": "solution",
+            "quote": "$36-3=33$",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '$36-3=33$' 단계에서 여사건 개념을 활용한다."
+          },
+          {
+            "term": "곱의법칙",
+            "termId": 371,
+            "src": "solution",
+            "quote": "$6\\times6=36$",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '$6\\times6=36$' 단계에서 곱의법칙 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "적어도",
+            "termId": 361,
+            "src": "stem",
+            "quote": "적어도 4일 확률"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "서로 다른 두 주사위 36가지에서 4개 확률 명제 각각 검증"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": "17",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2487fd537f33bec7ca513606e560327a564336168d47f361ee403b79d264f2db"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9c983d32221e4a436f2ff2144b9b09c88ec501fd6575cbb34aa37482bfce9768"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "개수",
+            "termId": 129,
+            "src": "stem",
+            "quote": "4개의 좌석에 일렬로 앉을 때, 민주와 "
+          },
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "확률은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "나란히 앉게 될 확률"
+          }
+        ],
+        "method": [
+          {
+            "term": "순열",
+            "termId": 245,
+            "src": "solution",
+            "quote": "$4\\times3\\times2\\times1=24$",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '$4\\times3\\times2\\times1=24$' 단계에서 순열 개념을 활용한다."
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "두 사람을 하나의 묶음",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '두 사람을 하나의 묶음' 단계에서 경우분류 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "인접",
+            "termId": 378,
+            "src": "stem",
+            "quote": "나란히 앉게 될"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "두 사람을 묶어 3!×2 가지 좌석배치 후 전체 4!로 나눔"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": "18",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "56b9232b364d1fe6e5f4559508fea5123f9f3a8d4a4c1d7a57fc18fdd2a98dea"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "433f33a05b04f46846fdf34b5e56245da95366b04656cb1820a744de7e37460e"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "합격할 확률이 $0.2$, $0.4$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "$A$학교만 합격할 확률"
+          }
+        ],
+        "method": [
+          {
+            "term": "여사건",
+            "termId": 253,
+            "src": "solution",
+            "quote": "$1-0.4=0.6$",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '$1-0.4=0.6$' 단계에서 여사건 개념을 활용한다."
+          },
+          {
+            "term": "확률의곱셈정리",
+            "termId": 523,
+            "src": "solution",
+            "quote": "$0.2\\times0.6=0.12$",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '$0.2\\times0.6=0.12$' 단계에서 확률의곱셈정리 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립사건",
+            "termId": 633,
+            "src": "solution",
+            "quote": "서로 독립인 사건으로 보고"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "B 불합격 여사건과 A 합격을 곱하나 독립 근거는 발문에 없음"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 19,
+      "sourceQuestionNo": "19",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "26ed22d1b0a08189151a9c91098ab5c0a08af3b5db5aa69ff6dcd7b7989fa561"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f45f3e4e5ddb0f434e10f1582fa557dff1eb5cd2db7d11802aa0dd9cbf57de3b"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "주사위",
+            "termId": 370,
+            "src": "stem",
+            "quote": "주사위를 두 번 던져"
+          },
+          {
+            "term": "일차함수",
+            "termId": 90,
+            "src": "stem",
+            "quote": "일차함수 $y=ax+b$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "교점이 생길 확률"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "기울기가 다른 경우",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '기울기가 다른 경우' 단계에서 경우분류 개념을 활용한다."
+          },
+          {
+            "term": "기울기",
+            "termId": 150,
+            "src": "solution",
+            "quote": "기울기가 같은 $a=3$",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '기울기가 같은 $a=3$' 단계에서 기울기 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "해가무수히많다",
+            "termId": 655,
+            "src": "solution",
+            "quote": "교점이 무수히 많으므로"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "a≠3의 30가지와 a=3,b=2 일치 1가지를 구분"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": "20",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f651de3880d69dd5bb115eafb4856200b401c16e9659b808dcdd5c5f309dab81"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "24e5e3d2e009bbb58f34ddc47fda4550d24fce139e5d8e1074c8709d30cfcaf9"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정오각형",
+            "termId": 604,
+            "src": "stem",
+            "quote": "정오각형 $ABCDE$"
+          },
+          {
+            "term": "주사위",
+            "termId": 370,
+            "src": "stem",
+            "quote": "주사위를 두 번 던져"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "위치할 확률은? [5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "나머지",
+            "termId": 47,
+            "src": "solution",
+            "quote": "나머지가 $2$여야",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '나머지가 $2$여야' 단계에서 나머지 개념을 활용한다."
+          },
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "가능한 순서쌍은",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '가능한 순서쌍은' 단계에서 경우분류 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "termId": 29,
+            "src": "stem",
+            "quote": "화살표 방향으로 움직일"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "주사위 눈의 곱을 5로 나눈 나머지 2인 순서쌍 6가지 셈"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 21,
+      "sourceQuestionNo": "서술형 1",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0fbc6a66d9e39c762b1f1fdd3aa304b89617bfe0e077b721149d91192a94745a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ea124171964b06ea3dd0a7ffdd5c1a98f97c6c97d84a9dda3e8df967ad398da4"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "$l\\parallel m\\parallel n$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "stem",
+            "quote": "$4x-y$의 값을"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행선과선분의길이의비",
+            "termId": 440,
+            "src": "solution",
+            "quote": "평행선 사이에서 사선이 나뉘는 길이의 비",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '평행선 사이에서 사선이 나뉘는 길이의 비' 단계에서 평행선과선분의길이의비 개념을 활용한다."
+          },
+          {
+            "term": "비례식",
+            "termId": 578,
+            "src": "solution",
+            "quote": "$10:x=8:6$",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '$10:x=8:6$' 단계에서 비례식 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "solution",
+            "quote": "서로 평행하다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "세 평행선 사이의 선분비 8:6을 두 사선의 구간에 각각 대응"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 22,
+      "sourceQuestionNo": "서술형 2",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c248d59b3b8dd32d6a3d3b08ff223eacf44bcc2347fd49c326bbd8bc6547abbb"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e00321aa1db3f37c97a00745208fc1278104513efbd3157fece8c57a2b85142f"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "평행",
+            "termId": 180,
+            "src": "stem",
+            "quote": "\\overline{BC}\\parallel\\overline{DE}"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "termId": 215,
+            "src": "stem",
+            "quote": "$x$, $y$의 값을"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "termId": 192,
+            "src": "solution",
+            "quote": "\\triangle ADE\\sim\\triangle ABC",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "평행선과선분의길이의비",
+            "termId": 440,
+            "src": "solution",
+            "quote": "대응변의 길이의 비에서",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '대응변의 길이의 비에서' 단계에서 평행선과선분의길이의비 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "일직선",
+            "termId": 627,
+            "src": "solution",
+            "quote": "한 직선 위에 있고"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "엇각으로 닮음을 보인 뒤 대응변 2:3의 비례식으로 x·y 계산"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 23,
+      "sourceQuestionNo": "서술형 3",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "99c50b0680f28cba5199336692fe3c6a354b1116a695c0979bcb3abbe95f3fe8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "51ca18da9af76eaad42c6d98460286cb71acf403ecbcf2627d5fb1f0913d745f"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "주사위",
+            "termId": 370,
+            "src": "stem",
+            "quote": "서로 다른 두 개의 주사위"
+          },
+          {
+            "term": "배수",
+            "termId": 12,
+            "src": "stem",
+            "quote": "$4$의 배수일 확률을 구하시오. [5점"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "확률을 구하시오"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "termId": 293,
+            "src": "solution",
+            "quote": "$x=1$일 때",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '$x=1$일 때' 단계에서 경우분류 개념을 활용한다."
+          },
+          {
+            "term": "배수",
+            "termId": 12,
+            "src": "solution",
+            "quote": "$4$의 배수인 경우의 수",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '$4$의 배수인 경우의 수' 단계에서 배수 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구별가능",
+            "termId": 373,
+            "src": "stem",
+            "quote": "서로 다른 두 개의 주사위"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "두 주사위의 십·일의 자리에서 4의 배수 아홉 개를 나열"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    },
+    {
+      "questionUid": null,
+      "uidStatus": "PENDING_CANONICAL_IDENTITY",
+      "sourceOrdinal": 24,
+      "sourceQuestionNo": "서술형 4",
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bd31d49357526de48586e6cc0c786a3362d38fcc0788c65e0b36a718b2236693"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9febeeedb4c50a8c77c1e8efb0cebec27bb68e18e2782046d7949dd594521b3e"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "termId": 1,
+            "src": "stem",
+            "quote": "자연수가 각각 하나씩"
+          },
+          {
+            "term": "홀수",
+            "termId": 680,
+            "src": "stem",
+            "quote": "$a$가 홀수일 확률"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "termId": 130,
+            "src": "stem",
+            "quote": "$a+b$가 홀수일 확률"
+          }
+        ],
+        "method": [
+          {
+            "term": "확률의곱셈정리",
+            "termId": 523,
+            "src": "solution",
+            "quote": "$\\dfrac34\\times\\dfrac13",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '$\\dfrac34\\times\\dfrac13' 단계에서 확률의곱셈정리 개념을 활용한다."
+          },
+          {
+            "term": "합의법칙",
+            "termId": 372,
+            "src": "solution",
+            "quote": "두 경우는 동시에 일어날 수 없으므로 확률을 더한다",
+            "evidenceType": "IMPLIED",
+            "justification": "해설의 '두 경우는 동시에 일어날 수 없으므로 확률을 더한다' 단계에서 합의법칙 개념을 활용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "홀짝",
+            "termId": 26,
+            "src": "solution",
+            "quote": "하나는 홀수이고 다른 하나는 짝수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "홀짝 두 배반 경우의 확률을 곱하고 더함"
+      },
+      "judgedBy": {
+        "agent": "Codex GPT-6",
+        "at": "2026-12-01",
+        "role": "STAGE7_SEMANTIC_DRAFT"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "공식 UID 결속 및 독립 검토 전 단계 초안"
+      }
+    }
+  ]
+}

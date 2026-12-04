@@ -1,7 +1,7 @@
 # 왕지교육 도메인 이전 — 선택 과제 A(주소 설정 통합) 작업 지시서 (구 단계 1)
 
 - 상태: **보류 — 선택 과제로 이동(v2)**
-- 계획서: [WangjiEdu_Domain_Migration_Plan_v1.md](WangjiEdu_Domain_Migration_Plan_v1.md) (v2, 3절 선택 과제 A)
+- 계획서: [WangjiEdu_Domain_Migration_Plan_v1.md](WangjiEdu_Domain_Migration_Plan_v1.md#선택-과제) (v3의 선택 과제 A)
 
 > **v2 안내 (2026-10-30):** v2 계획에서 1-B·1-C·1-D(대기열 비우기 화면, 초안 내보내기, 이전 안내 배너)는 폐기되었고, 1-A(주소 설정 통합)만 선택 과제로 남는다. 이전(도메인 연결)은 이 작업과 무관하게 진행할 수 있다. 이 지시서는 1-A를 할 때만 쓰며, 1-B~1-D 절은 기록으로만 남겨 둔다.
 

@@ -460,7 +460,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_왕운중_1학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_왕운중_1학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/19_왕운중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "중심 O가 같은 두 원의 반지름이 각각 6과 9로 표시된다. 반지름이 늘어난 길이는 9 빼기 6으로 3이다.",
+    "solutionImageCaption": "반지름 6 cm의 원과, 넓이가 45π cm² 증가한 뒤 반지름 9 cm의 동심원. 반지름 차는 3 cm이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_1학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -600,7 +605,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_왕운중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 포물선의 꼭짓점은 V(−2,−9)이며 x축에서 −4와 0을 지난다. x가 양수인 구간에서 그래프는 x축 위에 있다.",
+    "solutionImageCaption": "경계값 a=9/4일 때 꼭짓점 (−2,−9)에서 올라온 포물선은 원점에 닿고 제4사분면으로 들어가지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -692,7 +702,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_왕운중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_왕운중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/19_왕운중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "포물선과 직선의 교점은 A(-2,4), B(3,9)이고 y절편은 P(0,6)이다. OP=6은 두 삼각형의 공통 밑변이며, A와 B에서 y축까지의 수직거리는 각각 2와 3이다.",
+    "solutionImageCaption": "해설: OP=6은 △AOP와 △BOP의 공통 밑변이다. y축에 수직인 높이는 각각 2와 3이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -882,7 +898,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_왕운중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 꼭짓점 V가 (3,5)이고 y절편은 −13이다. 식은 y=−2(x−3)²+5이다.",
+    "solutionImageCaption": "y=2x²를 x축에 대칭이동한 뒤 오른쪽으로 3, 위쪽으로 5 이동하여 꼭짓점 (3,5)를 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -929,7 +950,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_왕운중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_1학기_기말_중3_유사/q20-problem.plan.json",
+    "image": "assets/images/19_왕운중_1학기_기말_중3_유사/q20-problem.svg",
+    "imageAlt": "꼭짓점이 원점인 아래로 열린 포물선으로, 오른쪽 가지 위에 x좌표 2, y좌표 −8의 점이 표시되어 있다.",
+    "imageCaption": "원점이 꼭짓점이며 점 (2,−8)을 지나는 위로 볼록한 포물선. 문제 그림의 함수 식은 표시하지 않는다.",
+    "imageSize": "full"
   },
   {
     "id": 21,
@@ -1013,7 +1038,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_왕운중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_왕운중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/19_왕운중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "O에서 A까지 기울기 2 직선 위에 P가 있고 A와 P에서 x축으로, P에서 AC로 수선을 내린다. P는 (5,10), APR의 직각 두 변은 3과 6이다.",
+    "solutionImageCaption": "y=2x 위 A(8,16), P(5,10), 수선의 발 C(8,0), Q(5,0), R(8,10). APR 넓이 9, POQ 넓이 25.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1093,6 +1123,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_왕운중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "위로 볼록한 포물선은 원점과 (4,0)을 지나며 꼭짓점은 (2,8), 세로 점선 대칭축은 x=2이다.",
+    "solutionImageCaption": "y=−2x²+8x의 꼭짓점 V(2,8), 대칭축 x=2와 두 x절편 (0,0), (4,0)을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_1학기_기말_중3_유사/q24-solution.plan.json"
   }
 ];

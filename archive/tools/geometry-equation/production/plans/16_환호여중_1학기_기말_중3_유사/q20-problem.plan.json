@@ -1,0 +1,73 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      7,
+      -10,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-5",
+          "7"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "주어진 두 x절편 (−2,0), (4,0)만 좌표로 표시한 아래로 열린 대표 개형이다.",
+  "accessibilityDescription": "아래로 열린 포물선이 주어진 두 점 (−2,0), (4,0)을 지나며, 계수에 따른 꼭짓점과 함숫값은 숫자로 표시하지 않는다.",
+  "sourceQuote": "두 점 $(-2, 0)$, $(4, 0)$을 지날 때",
+  "sourceConditions": [
+    {
+      "id": "roots",
+      "condition": "x절편 (−2,0), (4,0)의 위치",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "direction",
+      "condition": "원본·해설의 아래로 열린 개형(a<0); −(x+2)(x−4)은 부호와 근만 같은 예시",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "ticks",
+      "condition": "주어진 x절편 (−2,0), (4,0)은 두 점의 좌표로 표시한다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "정답 진술을 노출하지 않고 두 x절편과 개구 방향만 표시"
+  ]
+}

@@ -530,7 +530,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천고_1학기_중간_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선 M(a)의 꼭짓점 V(1/2,−6)가 최소를 나타낸다.",
+    "solutionImageCaption": "M(a)=4(a−1/2)²−6은 a=1/2에서 최솟값 −6을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천고_1학기_중간_고1_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -665,7 +671,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "닫힌 구간 [0,4]의 아래로 열린 포물선에서 양 끝 (0,−3),(4,−3)과 꼭짓점 (2,5)를 표시한다.",
+    "solutionImageCaption": "y=−2(x−2)²+5에서 k가 가능한 가장 큰 값 4일 때 범위 [0,4]의 최대는 5, 최소는 −3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천고_1학기_중간_고1_유사/q15-solution-reviewed.plan.json"
   },
   {
     "id": 16,
@@ -709,7 +720,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-035",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "원래 위로 열린 포물선과 두 접선의 접점 T(−2,6), U(2,14)를 보이고, 아래쪽에 놓인 k=−3의 포물선은 두 접선과 교차하지 않는다.",
+    "solutionImageCaption": "두 접선은 y=−2x+2, y=6x+2이고, 허용 예시 k=−3인 y=−2x²−3은 어느 접선과도 만나지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천고_1학기_중간_고1_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -886,7 +902,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-038",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "t가 0에서 4까지인 위로 열린 포물선의 꼭짓점 V(5/4,−5/8)과 닫힌 양 끝 (0,0),(4,12/5)을 표시한다.",
+    "solutionImageCaption": "그림에서 BP=BQ=t로 두면 PQ²−BP=(2/5)t²−t이며 t=5/4에서 최소 −5/8을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천고_1학기_중간_고1_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

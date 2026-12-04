@@ -132,7 +132,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-102",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고2_대수_유사/q3-solution.svg",
+    "solutionImageAlt": "사인곡선과 높이 √3/2의 수평선이 처음 한 주기의 π/3, 2π/3 두 곳에서 교차한다.",
+    "solutionImageCaption": "0≤x<2π에서 y=sin x와 y=√3/2의 두 교점의 가로좌표는 π/3과 2π/3이고, 합은 π이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고2_대수_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -485,7 +490,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-105",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고2_대수_유사/q11-solution.svg",
+    "solutionImageAlt": "y=2 중심선을 기준으로 진폭 3인 사인곡선이 π/2 간격으로 반복되고 두 최고점은 π/4 및 3π/4이다.",
+    "solutionImageCaption": "a=3, b=4, c=3π/2, d=2인 함수 y=3sin(4x+3π/2)+2의 중심선 높이 2, 진폭 3, 주기 π/2를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고2_대수_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -770,7 +781,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-096",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고2_대수_유사/q18-solution.svg",
+    "solutionImageAlt": "선분 AC의 길이 x에 따른 넓이의 아래로 볼록한 이차곡선은 x=9에서 높이 81로 최고가 된다.",
+    "solutionImageCaption": "둘레 36에서 유도한 넓이 S(x)=−x²+18x는 0<x<18에서 x=9에 정점 M(9,81)을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고2_대수_유사/q18-solution.plan.json"
   },
   {
     "id": 19,

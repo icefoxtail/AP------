@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      3,
+      -7,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "-2/3"
+        ],
+        "domain": [
+          "-8",
+          "3"
+        ],
+        "label": "y=-2x/3-4",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-6",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-4",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "R",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "좌표축과 직선이 만드는 삼각형",
+  "accessibilityDescription": "절편의 절댓값 6,4를 두 직각변으로 하는 넓이 12의 삼각형을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x절편",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "$y = 0$일 때 $0 = -\\dfrac{2}{3}x - 4 \\impl"
+    },
+    {
+      "id": "c2",
+      "condition": "y절편",
+      "mappedTo": "graphPlan.overlays.points[2]",
+      "sourceQuote": "$x = 0$일 때 $y = -4$"
+    },
+    {
+      "id": "c3",
+      "condition": "삼각형 넓이",
+      "mappedTo": "graphPlan.overlays.polygons",
+      "sourceQuote": "$\\dfrac{1}{2} \\times |-6| \\times |-4| ="
+    }
+  ],
+  "newVisualInformation": [
+    "절편의 절댓값 6,4를 두 직각변으로 하는 넓이 12의 삼각형을 표시한다."
+  ]
+}

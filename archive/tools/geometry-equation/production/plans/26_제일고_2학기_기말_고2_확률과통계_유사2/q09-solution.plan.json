@@ -1,0 +1,44 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "Z",
+        "mean": "0",
+        "sd": "1",
+        "label": "Z"
+      }
+    ],
+    "ticks": [
+      "-1",
+      "0",
+      "1.5"
+    ],
+    "zAxis": false,
+    "shades": [
+      {
+        "from": "-1",
+        "to": "1.5",
+        "color": "BLUE"
+      }
+    ]
+  },
+  "caption": "당첨 표본비율 0.16과 0.26을 표준화한 경계 −1과 1.5 사이의 넓이를 구한다.",
+  "accessibilityDescription": "당첨 표본비율 0.16과 0.26을 표준화한 경계 −1과 1.5 사이의 넓이를 구한다.",
+  "sourceQuote": "당첨 표본비율을 $\\hat p$라 하면 평균은 $p=0.2$이다",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "당첨 표본비율 0.16과 0.26을 표준화한 경계 −1과 1.5 사이의 넓이를 구한다.",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "당첨 표본비율 0.16과 0.26을 표준화한 경계 −1과 1.5 사이의 넓이를 구한다."
+  ]
+}

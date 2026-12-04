@@ -1,0 +1,58 @@
+name: Archive UID Shadow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사.js'
+      - 'archive/data/item-4slot/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사.4slot.json'
+      - 'archive/data/question-metadata/v1/418dde020efb6aa89dc3b8b369492e22e6a8cdb51c7f3bd2b3536b43801cbfa0.json'
+      - 'archive/tools/intelligence/backfill-question-uids.mjs'
+      - 'archive/tools/intelligence/question-uid-backfill-evidence.mjs'
+      - 'archive/tools/intelligence/sync-question-identity-map-v1.mjs'
+      - 'archive/tools/meta-foundation/uid-metadata-projection.mjs'
+      - 'tools/ci/archive-uid-sync-shadow.mjs'
+      - 'tools/ci/archive-uid-shadow-report.mjs'
+      - '.github/workflows/archive-uid-shadow.yml'
+  workflow_dispatch:
+    inputs:
+      before_sha:
+        description: 'Full SHA of the earlier main snapshot'
+        required: true
+        type: string
+      after_sha:
+        description: 'Full SHA of the target main snapshot'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, archive-registration-pilot]
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      BEFORE_SHA: ${{ github.event_name == 'push' && github.event.before || inputs.before_sha }}
+      AFTER_SHA: ${{ github.event_name == 'push' && github.event.after || inputs.after_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare the representative source and committed outputs
+        run: |
+          set -euo pipefail
+          [[ "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ && "$AFTER_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$AFTER_SHA" "$GITHUB_SHA"
+          node tools/ci/archive-uid-shadow-report.mjs "$BEFORE_SHA" "$AFTER_SHA" |
+            tee -a "$GITHUB_STEP_SUMMARY" | sed '/^<details>/,$d'
+          git diff --exit-code HEAD --

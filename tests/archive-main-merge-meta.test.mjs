@@ -310,8 +310,26 @@ test('a partial receipt cannot lend native approval to a UID outside its selecte
   const before=JSON.stringify({current:f.current,identity:f.identity,runtime:f.nativeSource.runtimeRecord});
   const r=planQuestion(f);
   assert.equal(r.status,'SUPPLEMENT_PENDING',JSON.stringify(r));assert.equal(r.nativeReviewReceipt,undefined);
-  assert.equal(r.final,undefined);assert.ok(r.reasons.includes('DIFFICULTY_INCOMPLETE'));
+  assert.equal(r.final,undefined);assert.deepEqual(r.reasons,['NATIVE_REVIEW_RECEIPT_REVALIDATION_FAILED']);
   assert.equal(JSON.stringify({current:f.current,identity:f.identity,runtime:f.nativeSource.runtimeRecord}),before);
+});
+test('matching automatic receipt replays without rewriting existing native evidence',t=>{
+  const f=nativeReviewFixture(t,{omitFields:['difficultyBoundaryFlag','legacyLevelCompatibility'],officialValidator:true});
+  f.previous=structuredClone(f.question);
+  Object.assign(f.current,{curriculumKey:'2015',courseKey:'중3 수학',L1:'Numbers',L2:'Roots'});
+  delete f.current.primaryMethod;
+  delete f.current.decisiveStep;
+  const first=planQuestion(f);
+  assert.equal(first.status,'APPLY',JSON.stringify(first));
+  assert.equal(first.preserveReview,true);
+  assert.deepEqual(first.changedFields,['primaryMethod','decisiveStep']);
+  f.current={...first.final,metadataRevision:'archive-main-merge-meta-v1:issued-receipt'};
+  f.priorReceipt={metadataRegistrationStatus:'REGISTERED',inputHash:first.inputHash};
+  const replay=planQuestion(f);
+  assert.equal(replay.status,'ALREADY_REGISTERED',JSON.stringify(replay));
+  assert.equal(replay.inputHash,first.inputHash);
+  delete f.priorReceipt;
+  assert.deepEqual(planQuestion(f).reasons,['NATIVE_REVIEW_RECEIPT_REVALIDATION_FAILED']);
 });
 test('partial native reuse rejects malformed scope and tampering in any selected row',async t=>{
   const cases=[
@@ -473,7 +491,7 @@ test('read-only native receipt proof binds its identity number and official runt
   f.nativeSource.runtimeRecord.sourceQuestionNo='23';f.receipt.runtimeRecords[22].sourceQuestionNo='23';
   f.saveReceipt();assert.equal(verify(),null);
 });
-test('missing producer fields still refuse absent or stale native proof through the original strict validator',async t=>{
+test('a missing current difficulty bucket stays rejected when existing native proof cannot be reused',async t=>{
   const cases=[
     ['no native input',f=>{f.nativeSource=undefined;}],
     ['missing receipt link',f=>{f.current.approvalEvidence=[];}],
@@ -487,13 +505,12 @@ test('missing producer fields still refuse absent or stale native proof through 
     ['changed prior student payload',f=>{f.previous.content='changed student content';}],
   ];
   for(const [name,mutate] of cases)await t.test(name,t=>{
-    const f=nativeReviewFixture(t,{omitFields:['difficultyBoundaryFlag','legacyLevelCompatibility'],officialValidator:true});
+    const f=nativeReviewFixture(t,{omitFields:['difficultyBucket'],officialValidator:true});
     mutate(f);f.saveReceipt();const calls=[];
     f.validate=(q,registry,options)=>{calls.push(options.requireFields);return validateActiveMetaFields(q,registry,options);};
     const r=planQuestion(f);
     assert.equal(r.status,'SUPPLEMENT_PENDING');assert.equal(r.nativeReviewReceipt,undefined);assert.equal(r.final,undefined);
-    assert.ok(r.reasons.includes('ADVANCED_META_FIELD_MISSING:difficultyBoundaryFlag'));
-    assert.ok(r.reasons.includes('ADVANCED_META_FIELD_MISSING:legacyLevelCompatibility'));
+    assert.ok(r.reasons.includes('ADVANCED_META_FIELD_MISSING:difficultyBucket'));
     assert.ok(r.reasons.includes('DIFFICULTY_INCOMPLETE'));assert.equal(calls.at(-1),true);
   });
 });
@@ -501,7 +518,7 @@ test('exact native proof never excuses an invalid supplied key, enum or value',a
   const cases=[['unknown PT',{problemTypeKey:'UNKNOWN'}],['unknown TPL',{templateKey:'UNKNOWN'}],
     ['unknown CC',{crossConceptKeys:['CC_UNKNOWN']}],['unknown condition',{conditionKeys:['COND_UNKNOWN']}],
     ['invalid integration',{integrationPattern:'INVALID'}],['invalid difficulty confidence',{difficultyConfidence:'INVALID'}],
-    ['invalid boundary',{difficultyBoundaryFlag:'INVALID'}],['invalid legacy compatibility',{legacyLevelCompatibility:'INVALID'}]];
+    ['invalid boundary',{difficultyBoundaryFlag:'INVALID'}]];
   for(const [name,questionOverrides] of cases)await t.test(name,t=>{
     // The source/current/receipt all contain the same invalid value. Rejection
     // must come from the official ACTIVE field validator, not a stale fixture.
@@ -539,6 +556,30 @@ function gitFixture(fn) {const dir=fs.mkdtempSync(path.join(os.tmpdir(),'auto-me
 test('missed push events are caught up from durable cursor; only changed ordinal selected',()=>gitFixture(({dir,put,commit})=>{put([{id:1,a:1},{id:2,a:1}]);const base=commit();put([{id:1,a:2},{id:2,a:1}]);commit();put([{id:1,a:3},{id:2,a:1}]);const head=commit();const targets=selectTargets(dir,{lastProcessedCommit:base},{bootstrapBase:base},head);assert.equal(targets.length,1);assert.equal(targets[0][1].sourceOrdinal,1);}));
 test('pending work survives a newer cursor and completed pilots are not replayed',()=>gitFixture(({dir,put,commit})=>{put([{id:1}]);const head=commit(),key=source+'#1';const targets=selectTargets(dir,{lastProcessedCommit:head,pending:{[key]:{sourceArchiveFile:source,sourceOrdinal:1,baseCommit:head}},completedPilots:[key]},{bootstrapBase:head,pilotTargets:[{sourceArchiveFile:source,sourceOrdinal:1}]},head);assert.equal(targets.length,1);}));
 test('derived-only commits do not select the whole archive',()=>gitFixture(({dir,put,commit})=>{put([{id:1}]);const base=commit();fs.writeFileSync(path.join(dir,'derived.json'),'{}');const head=commit();assert.equal(selectTargets(dir,{lastProcessedCommit:base},{bootstrapBase:base},head).length,0);}));
+test('an opted-in canonical UID stamp does not target unchanged metadata', () => gitFixture(({ dir, put, commit }) => {
+  const id = 'qid_v1_' + '1'.repeat(64);
+  const original = { id: 1, content: 'Question one.', solution: 'First solution.', tags: ['regular'] };
+  put([original]);
+  const base = commit();
+  const map = path.join(dir, 'archive/data/question_identity_map.json');
+  fs.mkdirSync(path.dirname(map), { recursive: true });
+  const row = { questionUid: id, sourceArchiveFile: source, sourceOrdinal: 1, sourceQuestionNo: 1 };
+  const saveMap = records => fs.writeFileSync(map, JSON.stringify({ records }));
+  saveMap([row]);
+  put([{ ...original, questionUid: id }]);
+  const stamped = commit();
+  const state = { lastProcessedCommit: base };
+  const config = { bootstrapBase: base, explicitQuestionUidEnrollments: [source] };
+  assert.deepEqual(selectTargets(dir, state, config, stamped, undefined, 'merge'), []);
+  assert.equal(selectTargets(dir, state, { bootstrapBase: base }, stamped, undefined, 'merge').length, 1);
+  saveMap([row, { ...row, sourceArchiveFile: 'other.js' }]);
+  assert.equal(selectTargets(dir, state, config, stamped, undefined, 'merge').length, 1);
+  saveMap([row]);
+  put([{ ...original, questionUid: id, solution: 'Updated solution.' }]);
+  assert.equal(selectTargets(dir, state, config, commit(), undefined, 'merge').length, 1);
+  put([{ id: 2, questionUid: id, content: 'Different question.' }, original]);
+  assert.equal(selectTargets(dir, state, config, commit(), undefined, 'merge').length, 2);
+}));
 test('reordering cannot reuse another ordinal identity',()=>{const f=fixture();f.previous.id=2;assert.deepEqual(planQuestion(f).reasons,['SOURCE_ORDINAL_CHANGED']);});
 test('explicit source hold is never auto released',()=>{const f=fixture();f.current.metadataStatus='SOURCE_HOLD';assert.deepEqual(planQuestion(f).reasons,['EXPLICIT_SOURCE_HOLD']);});
 test('competing approved values cannot be overwritten by a stale source base',()=>{const f=fixture();f.current.reviewStatus='reviewed_pass';f.current.problemTypeKey='OTHER_REVIEWED_PT';assert.deepEqual(planQuestion(f).reasons,['FIELD_AUTHORITY_CONFLICT:problemTypeKey']);});

@@ -1,0 +1,99 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "두 교점",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "8",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "한 교점",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "2",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "8",
+            "hideName": true
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "교점 없음",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "8",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "매개변수와 교점의 개수"
+  },
+  "caption": "양수 k에서 d²−5의 부호는 (k−2)(k−8)의 부호와 같다. 2<k<8이면 교점 두 개, k=2 또는 8이면 한 개, 0<k<2 또는 k>8이면 교점이 없다. 문제에서는 자연수 k만 사용한다.",
+  "accessibilityDescription": "첫 수직선은 2와 8 사이 열린 구간, 둘째 수직선은 2와 8의 두 접선 경계, 셋째 수직선은 0과 2 사이 및 8보다 큰 열린 구간을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "secant",
+      "condition": "$2<k<8$이면",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[0]"
+      ]
+    },
+    {
+      "id": "tangent",
+      "condition": "$k=2$ 또는 $k=8$이면",
+      "mappedTo": [
+        "numberLine.rows[1].points[0]",
+        "numberLine.rows[1].points[1]"
+      ]
+    },
+    {
+      "id": "outside",
+      "condition": "분모가 양수이므로 0<k<2 또는 k>8에서 d²−5>0이다.",
+      "mappedTo": [
+        "numberLine.rows[2].pieces[0]",
+        "numberLine.rows[2].pieces[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 다섯 직선의 그림에서 드러나지 않는 매개변수 전체의 접선 경계와 교점 개수 분류를 비교한다."
+  ]
+}

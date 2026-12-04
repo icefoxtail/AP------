@@ -1,0 +1,543 @@
+{
+ "meta": {
+  "dir": "p3-q07-solution",
+  "ordinal": 7,
+  "sourcePath": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사3.js",
+  "figureRole": "solution"
+ },
+ "identity": {
+  "questionUid": "26_팔마중_2학기_기말_중3_유사3|7",
+  "surface": "SOLUTION_VISUAL",
+  "visualRole": "decisive-relation",
+  "visualAssetKey": "sha256:7f5f33e122ab2044dd119d078f7b6dcfed9a5feca24855ff54a651694bd0893b",
+  "assetId": "va-a472a183554d8a1e6dbe367af6345abe95546bbde38b8b9162ef335537d64519"
+ },
+ "plan": {
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+   "schemaVersion": "construction-spike-v1",
+   "realization": {
+    "recipeId": "PLANE_FIGURE_v1",
+    "unit": "source-length",
+    "reflectionEquivalent": false
+   },
+   "nodes": [
+    {
+     "id": "O",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "0"
+       },
+       {
+        "kind": "integer",
+        "value": "0"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "C",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "6"
+       },
+       {
+        "kind": "integer",
+        "value": "0"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "circle",
+     "op": "CIRCLE_CENTER_RADIUS",
+     "inputs": [
+      "O"
+     ],
+     "args": {
+      "radius": {
+       "kind": "integer",
+       "value": "6"
+      }
+     },
+     "outputType": "CIRCLE",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "B",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "O",
+      "C"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "6"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "60"
+      },
+      "turn": "CCW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+     "id": "D",
+     "op": "POLAR_POINT",
+     "inputs": [
+      "O",
+      "C"
+     ],
+     "args": {
+      "length": {
+       "kind": "integer",
+       "value": "6"
+      },
+      "angleDeg": {
+       "kind": "integer",
+       "value": "300"
+      },
+      "turn": "CCW"
+     },
+     "outputType": "POINT",
+     "factRole": "DERIVED_INTERMEDIATE"
+    }
+   ]
+  },
+  "displayPoints": [
+   "O",
+   "C",
+   "B",
+   "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+   "circle"
+  ],
+  "displaySegments": [
+   {
+    "id": "sBD",
+    "refs": [
+     "B",
+     "D"
+    ]
+   },
+   {
+    "id": "sBC",
+    "refs": [
+     "B",
+     "C"
+    ]
+   },
+   {
+    "id": "sCD",
+    "refs": [
+     "C",
+     "D"
+    ]
+   },
+   {
+    "id": "sOC",
+    "refs": [
+     "O",
+     "C"
+    ]
+   },
+   {
+    "id": "sBO",
+    "refs": [
+     "B",
+     "O"
+    ],
+    "dashed": true
+   }
+  ],
+  "coordinateCanvas": {
+   "width": 550,
+   "height": 440
+  },
+  "caption": "두 선분으로 얻은 각 BOC의 크기 60도를 표시한 풀이 그림",
+  "accessibilityDescription": "두 선분으로 얻은 각 BOC의 크기 60도를 표시한 풀이 그림",
+  "sourceQuote": "접으면 BC=BO이고 DC=DO입니다. OC, OB, ",
+  "sourceConditions": [
+   {
+    "id": "c1",
+    "condition": "중심 O인 원판에서 원주 위의 점 C가 O에 겹치도록 접었다. 접는 선이 원과 만나는 두 점을 B, D라 한다. 작은 호 BCD의 길이가 8π cm일 때 원의 반지름은 몇 cm인가? [5점]",
+    "sourceQuote": "중심 O인 원판에서 원주 위의 점 C가 O에 겹치도록 ",
+    "mappedTo": [
+     "mathPlan.nodes"
+    ]
+   }
+  ],
+  "newVisualInformation": [
+   "두 선분으로 얻은 각 BOC의 크기 60도를 표시한 풀이 그림"
+  ],
+  "planeMarks": {
+   "angles": [
+    {
+     "id": "resultAngle",
+     "refs": [
+      "B",
+      "O",
+      "C"
+     ],
+     "value": 60,
+     "label": "60",
+     "arcs": 1,
+     "factRole": "DERIVED_INTERMEDIATE"
+    }
+   ]
+  }
+ },
+ "model": {
+  "engine": "SymPy",
+  "version": "1.14.0",
+  "points": {
+   "C": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "6"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     6,
+     0
+    ],
+    "precisionDigits": 17
+   },
+   "O": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     0,
+     0
+    ],
+    "precisionDigits": 17
+   },
+   "B": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "3"
+     },
+     {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "3"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     3,
+     5.196152422706632
+    ],
+    "precisionDigits": 17
+   },
+   "D": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "3"
+     },
+     {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "-3"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "approximation": [
+     3,
+     -5.196152422706632
+    ],
+    "precisionDigits": 17
+   }
+  },
+  "scalars": {},
+  "lines": {},
+  "circles": {
+   "circle": {
+    "centerExact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "radiusExact": {
+     "kind": "integer",
+     "value": "6"
+    },
+    "approximation": [
+     0,
+     0,
+     6
+    ]
+   }
+  },
+  "pointSets": {},
+  "conditionAudits": [],
+  "transcript": [
+   {
+    "nodeId": "C",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "O",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "B",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "C",
+     "O"
+    ]
+   },
+   {
+    "nodeId": "D",
+    "op": "POLAR_POINT",
+    "dependencies": [
+     "C",
+     "O"
+    ]
+   },
+   {
+    "nodeId": "circle",
+    "op": "CIRCLE_CENTER_RADIUS",
+    "dependencies": [
+     "O"
+    ]
+   }
+  ],
+  "order": [
+   "C",
+   "O",
+   "B",
+   "D",
+   "circle"
+  ],
+  "coordinateMode": "CONSTRUCTED_REALIZATION"
+ },
+ "composed": {
+  "schemaVersion": "construction-candidate-svg-v1",
+  "status": "COMPOSED",
+  "detail": null,
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 440\" width=\"550\" height=\"440\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-labelledby=\"visual-title visual-desc\" data-engine-version=\"geometry-visual-v1\" data-geometry-style-version=\"AP_GEOMETRY_PRINT_V1_0_DRAFT\" data-geometry-preset=\"GEOMETRY_STANDARD\" data-graph-style-version=\"AP_GRAPH_PRINT_V1_1_DRAFT\" data-geometry-mode=\"COORDINATE_GEOMETRY_HYBRID\" data-axis-scale-mode=\"EQUAL_UNIT\" data-geometry-fact-hash=\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\" data-visual-provenance=\"independent-facts-python\" style=\"max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round\" data-publication-profile=\"fragment-publication-spike-v1\" data-safe-margin=\"12\"><title id=\"visual-title\">두 선분으로 얻은 각 BOC의 크기 60도를 표시한 풀이 그림</title><desc id=\"visual-desc\">두 선분으로 얻은 각 BOC의 크기 60도를 표시한 풀이 그림</desc><rect width=\"550\" height=\"440\" fill=\"#fff\"/><g data-layer=\"12\"><polygon id=\"resultAngle-sector\" data-role=\"angleSector\" stroke=\"none\" stroke-width=\"1.6\" fill=\"#d9d9d9\" data-owner-points=\"B O C\" data-mark=\"angle\" data-mark-id=\"resultAngle\" data-mark-index=\"0\" data-mark-count=\"1\" data-mark-side=\"INNER\" points=\"266.578649522,220 280.578649522,195.751288694 282.134616046,196.718850856 283.623969534,197.786106472 285.040332345,198.948485391 286.377639395,200.201010127 287.630164131,201.538317177 288.79254305,202.954679988 289.859798666,204.444033475 290.827360828,206 291.691086285,207.615916674 292.447276432,209.284863894 293.092693148,210.999694972 293.624572658,212.753066737 294.040637373,214.537470984 294.33910564,216.345266618 294.518699373,218.168712382 294.578649522,220\"/></g><g data-layer=\"30\"><line id=\"sBD\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"347.61313228\" y1=\"79.644158697\" x2=\"347.61313228\" y2=\"360.355841303\"/></g><g data-layer=\"30\"><line id=\"sBC\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"347.61313228\" y1=\"79.644158697\" x2=\"428.647615039\" y2=\"220\"/></g><g data-layer=\"30\"><line id=\"sCD\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"428.647615039\" y1=\"220\" x2=\"347.61313228\" y2=\"360.355841303\"/></g><g data-layer=\"30\"><line id=\"sOC\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"266.578649522\" y1=\"220\" x2=\"428.647615039\" y2=\"220\"/></g><g data-layer=\"30\"><line id=\"sBO\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" stroke-dasharray=\"6 4\" x1=\"347.61313228\" y1=\"79.644158697\" x2=\"266.578649522\" y2=\"220\"/></g><g data-layer=\"40\"><circle id=\"circle\" data-role=\"circle\" stroke=\"#111\" stroke-width=\"2.05\" fill=\"none\" cx=\"266.578649522\" cy=\"220\" r=\"162.068965517\"/></g><g data-layer=\"60\"><polyline id=\"resultAngle-arc-1\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" data-owner-points=\"B O C\" data-mark=\"angle\" data-mark-id=\"resultAngle\" data-mark-index=\"1\" data-mark-count=\"1\" data-mark-side=\"INNER\" points=\"280.578649522,195.751288694 282.134616046,196.718850856 283.623969534,197.786106472 285.040332345,198.948485391 286.377639395,200.201010127 287.630164131,201.538317177 288.79254305,202.954679988 289.859798666,204.444033475 290.827360828,206 291.691086285,207.615916674 292.447276432,209.284863894 293.092693148,210.999694972 293.624572658,212.753066737 294.040637373,214.537470984 294.33910564,216.345266618 294.518699373,218.168712382 294.578649522,220\"/></g><g data-layer=\"70\"><circle id=\"O\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"266.578649522\" cy=\"220\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"C\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"428.647615039\" cy=\"220\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"B\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"347.61313228\" cy=\"79.644158697\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"D\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"347.61313228\" cy=\"360.355841303\" r=\"3.2\"/></g><g data-layer=\"90\"><g id=\"resultAngle-label\" data-label-kind=\"EQUATION_LABEL\" data-priority=\"0\" data-font-px=\"24.5\" data-owner=\"resultAngle\" data-fragment-sha=\"sha256:4def8a61fd73c09781937b9915156024ee79abce026ed195aaac3a40583c23b7\" transform=\"translate(297.477722134 183.06975)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"35.1967\" height=\"17.8605\" viewBox=\"0 0 35.1967 17.8605\" data-outline-width=\"35.1967\" data-outline-height=\"17.8605\" id=\"lb-265d94456e283fc66704a0c5cab9d41e94362ca5bac3b5d62b1eaeeeb5c69c1c\" data-owner=\"resultAngle\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 17.3215) scale(0.0245)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msup\"><g data-mml-node=\"mn\"><path data-c=\"36\" d=\"M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z\"></path><path data-c=\"30\" d=\"M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z\" transform=\"translate(500,0)\"></path></g><g data-mml-node=\"TeXAtom\" transform=\"translate(1033,393.1) scale(0.707)\" data-mjx-texclass=\"ORD\"><g data-mml-node=\"mo\"><path data-c=\"2218\" d=\"M55 251Q55 328 112 386T249 444T386 388T444 249Q444 171 388 113T250 55Q170 55 113 112T55 251ZM245 403Q188 403 142 361T96 250Q96 183 141 140T250 96Q284 96 313 109T354 135T375 160Q403 197 403 250Q403 313 360 358T245 403Z\"></path></g></g></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"B-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"24.5\" data-owner=\"B\" data-fragment-sha=\"sha256:29fd8952ee0cfe99fa7df16940be3136a0aea76c9db0039f0d8c2ab6efedaef5\" transform=\"translate(359.61313228 50.910658697)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18.5955\" height=\"16.7335\" viewBox=\"0 0 18.5955 16.7335\" data-outline-width=\"18.5955\" data-outline-height=\"16.7335\" id=\"lb-84a3cd96aeeb8f90e1482a22068a63650d3dba96b1f46b68cc3e3fa80c311bec\" data-owner=\"B\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 16.7335) scale(0.0245)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D435\" d=\"M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"C-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"24.5\" data-owner=\"C\" data-fragment-sha=\"sha256:ff512b39375afb4f2de2201b0491090d72a95e8127657a23fd1e0e6a29f080ea\" transform=\"translate(440.647615039 190.1885)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18.62\" height=\"17.8115\" viewBox=\"0 0 18.62 17.8115\" data-outline-width=\"18.62\" data-outline-height=\"17.8115\" id=\"lb-0a8ff74aa19c54fa79713cdfbbefae36b556d7b9ecb105e5d3e54cf3d77e68e5\" data-owner=\"C\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 17.2725) scale(0.0245)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D436\" d=\"M50 252Q50 367 117 473T286 641T490 704Q580 704 633 653Q642 643 648 636T656 626L657 623Q660 623 684 649Q691 655 699 663T715 679T725 690L740 705H746Q760 705 760 698Q760 694 728 561Q692 422 692 421Q690 416 687 415T669 413H653Q647 419 647 422Q647 423 648 429T650 449T651 481Q651 552 619 605T510 659Q484 659 454 652T382 628T299 572T226 479Q194 422 175 346T156 222Q156 108 232 58Q280 24 350 24Q441 24 512 92T606 240Q610 253 612 255T628 257Q648 257 648 248Q648 243 647 239Q618 132 523 55T319 -22Q206 -22 128 53T50 252Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"D-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"24.5\" data-owner=\"D\" data-fragment-sha=\"sha256:532f13efa0fba7ec92ff319e53fe8b95e0146ce416cba3b490f88d2a8882ce92\" transform=\"translate(359.61313228 372.355841303)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20.286\" height=\"16.7335\" viewBox=\"0 0 20.286 16.7335\" data-outline-width=\"20.286\" data-outline-height=\"16.7335\" id=\"lb-94c6fcdfbb2ece6d9cbc8b78ec2c7d91fbec7e4819ccd3f74b7db6f3d63fb035\" data-owner=\"D\" data-fact-role=\"DERIVED_INTERMEDIATE\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 16.7335) scale(0.0245)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D437\" d=\"M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"O-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"24.5\" data-owner=\"O\" data-fragment-sha=\"sha256:65c5e17a038d249bc6b794eb2800bcfec3ada432e1374713887075d9400518e5\" transform=\"translate(278.578649522 232)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18.6935\" height=\"17.787\" viewBox=\"0 0 18.6935 17.787\" data-outline-width=\"18.6935\" data-outline-height=\"17.787\" id=\"lb-db4b7625ae0fdd4f0eb920e6a4ad889dadf7048f5d05f062560997b00b959faf\" data-owner=\"O\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 17.248) scale(0.0245)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D442\" d=\"M740 435Q740 320 676 213T511 42T304 -22Q207 -22 138 35T51 201Q50 209 50 244Q50 346 98 438T227 601Q351 704 476 704Q514 704 524 703Q621 689 680 617T740 435ZM637 476Q637 565 591 615T476 665Q396 665 322 605Q242 542 200 428T157 216Q157 126 200 73T314 19Q404 19 485 98T608 313Q637 408 637 476Z\"></path></g></g></g></g></svg></g></g></svg>\n",
+  "lineage": {
+   "planSha256": "sha256:a03d23db84de3f01eb81c035f12a28a38abdbd6bb0def875df413d11f89efb18",
+   "modelSha256": "sha256:4e255100c20d996ef42cca7ae5dc55adfb2da20e9cc72d053889fd6bd55e5334",
+   "typographyPolicySha256": "sha256:11fb6a3993eab560319849c599d192b9a4b467777f80ef23304cbdcd786a6317",
+   "specSha256": "sha256:64622a22742434541b86a94aaed31bbb53cf595b11fccb7437229b506f2f3ea5",
+   "fragmentSha256s": {
+    "O-name": "sha256:65c5e17a038d249bc6b794eb2800bcfec3ada432e1374713887075d9400518e5",
+    "C-name": "sha256:ff512b39375afb4f2de2201b0491090d72a95e8127657a23fd1e0e6a29f080ea",
+    "B-name": "sha256:29fd8952ee0cfe99fa7df16940be3136a0aea76c9db0039f0d8c2ab6efedaef5",
+    "D-name": "sha256:532f13efa0fba7ec92ff319e53fe8b95e0146ce416cba3b490f88d2a8882ce92",
+    "resultAngle-label": "sha256:4def8a61fd73c09781937b9915156024ee79abce026ed195aaac3a40583c23b7"
+   },
+   "measurementsSha256": "sha256:51e9d70c7164495ecaf8a5e2c162b7998b52d881bfba0c85904e51e22a46fab9",
+   "svgSha256": "sha256:ec0d39b37b4f5cd0bd63cf5f438b0ce7a2cfb26b547ea52cba1b3690eb12401e",
+   "witnessSha256": "sha256:c14ec4d57fea7fb1d3e9bc57b5893f47f420e38105c2bdea75498a5a5f504005",
+   "staticAuditSha256": "sha256:307cb5c672bde7cf346dcce92c38531428c7a67d88fe5940b8a66952ea3cc8b2",
+   "renderedLayoutSha256": "sha256:ae07f93ecfe68cf2dba7a9b71ae8914617513173d0f4339377e5f6b1a0c24fe4"
+  },
+  "staticAudit": {
+   "status": "PASS",
+   "errors": [],
+   "planeMarks": {
+    "status": "PASS",
+    "errors": [],
+    "observations": [
+     {
+      "id": "resultAngle-sector",
+      "type": "ANGLE_SECTOR",
+      "drawnDegrees": 59.99999999971806,
+      "radius": 1.0365957446797809,
+      "atVertex": true
+     },
+     {
+      "id": "resultAngle",
+      "type": "ANGLE",
+      "drawnDegrees": 59.99999999971806,
+      "pointsDegrees": 59.99999999999999,
+      "arcs": 1,
+      "style": "SECTOR"
+     }
+    ]
+   }
+  },
+  "renderedLayout": {
+   "status": "PASS",
+   "display": {
+    "width": 252.90625,
+    "height": 202.32500000000002
+   },
+   "errors": []
+  },
+  "layoutRepairs": [],
+  "typographyPolicyProvenance": "CALLER_SUPPLIED_UNVERIFIED",
+  "sizeSelection": "NOT_RUN",
+  "actualArchive": "NOT_RUN",
+  "independentVisualReview": "NOT_RUN",
+  "productionAuthorized": false,
+  "qualification": "NOT_RUN"
+ },
+ "capture": {
+  "schemaVersion": "construction-archive-capture-v1",
+  "status": "ARCHIVE_BOUND",
+  "detail": null,
+  "lineage": {
+   "l1SvgSha256": "sha256:ec0d39b37b4f5cd0bd63cf5f438b0ce7a2cfb26b547ea52cba1b3690eb12401e",
+   "policySha256": "sha256:11fb6a3993eab560319849c599d192b9a4b467777f80ef23304cbdcd786a6317",
+   "candidateBankSha256": "sha256:6a3923ee1a1ca462a5e919270e57bd66f1d5f6f885bb77434559376f0d402f8f",
+   "assetPath": ".tmp/archive/pilot-capture-e6f87c4f/26_팔마중_2학기_기말_중3_유사3/assets/images/26_팔마중_2학기_기말_중3_유사3/q07-solution.svg",
+   "assetResponseSha256": "sha256:ec0d39b37b4f5cd0bd63cf5f438b0ce7a2cfb26b547ea52cba1b3690eb12401e",
+   "archiveRowSha256": "sha256:c609868b8c1988450e8661a4486c7e5105e99a60bb44924722e9a0cd9bbea38c",
+   "screenshotSha256s": {
+    "image": "sha256:a27429e823325a2cab6fcd882e537737bd66ba002fcd84b9fc6bd6b57d97f8e4",
+    "context": "sha256:06edf7843e8eca5b87c4a915616ea672b067fe350f691fe5f0d43b01cec54e2a",
+    "page": "sha256:5dc11b7958768f8791d49593c2aec72944cc1e5fe06a6d5aa0ea905fa726d491"
+   },
+   "matrixSha256": "sha256:d6e0eb61c31ae99ac02819a46b5330c6c643f7a10f970df0edcb3062016ea1d1",
+   "engineSha256": "sha256:6462b1caff91f350e15272810e43c67efbeca7679cc0793bfe58c7577f0cc46a"
+  },
+  "paths": {
+   "runRoot": ".tmp/archive/pilot-capture-e6f87c4f",
+   "asset": ".tmp/archive/pilot-capture-e6f87c4f/26_팔마중_2학기_기말_중3_유사3/assets/images/26_팔마중_2학기_기말_중3_유사3/q07-solution.svg",
+   "candidateBank": ".tmp/archive/pilot-capture-e6f87c4f/26_팔마중_2학기_기말_중3_유사3/candidates/26_팔마중_2학기_기말_중3_유사3.js",
+   "matrix": ".tmp/archive/pilot-capture-e6f87c4f/26_팔마중_2학기_기말_중3_유사3/visual-engine/production/archive-capture/archive-render-matrix.json",
+   "archiveRow": ".tmp/archive/pilot-capture-e6f87c4f/26_팔마중_2학기_기말_중3_유사3/visual-engine/production/archive-capture/archive-render/attempt-01/va-a472a183554d8a1e6dbe367af6345abe95546bbde38b8b9162ef335537d64519-sol-desktop.json",
+   "screenshots": {
+    "image": ".tmp/archive/pilot-capture-e6f87c4f/26_팔마중_2학기_기말_중3_유사3/visual-engine/production/archive-capture/archive-render/attempt-01/va-a472a183554d8a1e6dbe367af6345abe95546bbde38b8b9162ef335537d64519-sol-desktop-va-a472a183554d8a1e6dbe367af6345abe95546bbde38b8b9162ef335537d64519.png",
+    "context": ".tmp/archive/pilot-capture-e6f87c4f/26_팔마중_2학기_기말_중3_유사3/visual-engine/production/archive-capture/archive-render/attempt-01/va-a472a183554d8a1e6dbe367af6345abe95546bbde38b8b9162ef335537d64519-sol-desktop-va-a472a183554d8a1e6dbe367af6345abe95546bbde38b8b9162ef335537d64519-context.png",
+    "page": ".tmp/archive/pilot-capture-e6f87c4f/26_팔마중_2학기_기말_중3_유사3/visual-engine/production/archive-capture/archive-render/attempt-01/va-a472a183554d8a1e6dbe367af6345abe95546bbde38b8b9162ef335537d64519-sol-desktop.png"
+   }
+  },
+  "protectedParity": {
+   "status": "PASS",
+   "sourceRef": {
+    "path": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사3.js",
+    "bytes": 38257,
+    "sha256": "sha256:6e2c2cecf084adbf165365186850b6c0858a75cf090ebbd17cdd2fcc960800a0"
+   },
+   "originalQuestionSha256": "sha256:b8e60477d465f918812dbc90501167bcb2637c1ade46853d0fc3dec50977ba4a",
+   "questionCount": 24,
+   "protectedFields": [
+    "content",
+    "choices",
+    "answer",
+    "solution",
+    "image"
+   ],
+   "changedFields": [
+    "solutionImage",
+    "solutionImageSize",
+    "solutionImageAlt"
+   ],
+   "targetOrdinal": 7
+  },
+  "sizeClass": "full",
+  "observedDisplayScale": 0.45982954545454546,
+  "expectedDisplayScale": 0.45982954545454546,
+  "displayScaleDeltaCssPx": 0,
+  "layout": {
+   "source": "ARCHIVE_ROW_ISOLATED_REPLAY",
+   "status": "PASS",
+   "errors": []
+  },
+  "checks": {
+   "network": "PASS",
+   "assetResponse": "PASS",
+   "bankResponse": "PASS",
+   "naturalSize": "PASS",
+   "displayScale": "PASS",
+   "layout": "PASS"
+  },
+  "phone": {
+   "status": "PASS",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "imageRect": {
+    "x": 42.28125,
+    "y": 3111.21875,
+    "width": 305.421875,
+    "height": 244.34375
+   },
+   "displayScale": 0.5553125,
+   "outsideScreenPx": 0,
+   "reasons": [],
+   "errors": []
+  },
+  "fixtureClassification": "PILOT_AUTHOR_PLAN_CANDIDATE",
+  "evidenceIntegrity": "NO_CALLER_HOOK",
+  "uidAuthority": "STRUCTURAL_ONLY",
+  "independentInverseObservation": "NOT_RUN",
+  "qualification": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "productionAuthorized": false
+ }
+}

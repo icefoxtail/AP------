@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -5,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "f",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "g",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "C",
+          "x": "0",
+          "y": "2",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "y축 대칭인 두 대표 직선",
+  "accessibilityDescription": "a=-1,b=-2인 예시에서 f는 y=-x+2, g는 y=x+2이다. 동일한 양의 y절편을 유지한 채 기울기 부호가 바뀌고 g는 제4사분면을 지나지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "음의 기울기와 양의 절편의 원래 개형",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]"
+      ],
+      "sourceQuote": "그래프가 오른쪽 아래로 향하고 $y$축과 원점 위에서 만날 때, "
+    },
+    {
+      "id": "reflected",
+      "condition": "기울기 부호를 바꾼 개형",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "기울기 $-a > 0$, $y$절편 $-b > 0$  \n기울기가 "
+    }
+  ],
+  "newVisualInformation": [
+    "y축 대칭과 제외 사분면을 시각적으로 비교한다. 계수는 예시이다."
+  ]
+}

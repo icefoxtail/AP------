@@ -1,0 +1,281 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "24"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "G"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAG",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "sGD",
+      "refs": [
+        "G",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "radius",
+        "count": 1,
+        "segments": [
+          "sBD",
+          "sDC",
+          {
+            "path": [
+              "sAG",
+              "sGD"
+            ]
+          }
+        ],
+        "pathMark": "TICK"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAC",
+        "from": "A",
+        "to": "C",
+        "value": 24,
+        "label": "24",
+        "side": "LEFT",
+        "style": "CURVE",
+        "factRole": "GIVEN",
+        "unit": "cm"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "value": 30,
+        "label": "30",
+        "side": "AUTO",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      },
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "value": 18,
+        "label": "18",
+        "side": "BELOW",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "median",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "G",
+          "D"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "cAG",
+            "from": "A",
+            "to": "G",
+            "value": 10,
+            "label": "10",
+            "side": "BELOW",
+            "style": "BAR",
+            "unit": "cm",
+            "offset": "AUTO"
+          },
+          {
+            "id": "cGD",
+            "from": "G",
+            "to": "D",
+            "value": 5,
+            "label": "5",
+            "side": "BELOW",
+            "style": "BAR",
+            "unit": "cm",
+            "offset": "AUTO"
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "caption": "중선과 빗변 중점의 외심 성질을 이용한 직각변 길이 관계를 나타낸다.",
+  "accessibilityDescription": "중선 AD=15와 빗변 BC=30에서 직각변 AB=18을 구한다. A의 직각, D의 빗변 중점과 G의 무게중심 조건을 작도한다. GD=5에서 AG=10, 빗변 30 및 AB=18의 치수를 표시한다.",
+  "sourceQuote": "직각삼각형 $ABC$($\\angle A = 90^\\circ$)에서",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A의 직각, D의 빗변 중점과 G의 무게중심 조건을 작도한다.",
+      "sourceQuote": "게중심이고 점 $D$는 빗변 $BC$의 중점이다. 선분 $\\ove",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "rightAngles[0]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "GD=5에서 AG=10, 빗변 30 및 AB=18의 치수를 표시한다.",
+      "sourceQuote": " $G$는 중선 $AD$를 $2 : 1$로 내분하므로  \n$$\\b",
+      "mappedTo": [
+        "planeMarks.dimensions",
+        "planeMarks.callouts"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A의 직각, D의 빗변 중점과 G의 무게중심 조건을 작도한다.",
+    "GD=5에서 AG=10, 빗변 30 및 AB=18의 치수를 표시한다.",
+    "중선 AD 전체와 BD, DC의 같은 길이를 경로 눈금으로 연결한다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    }
+  ]
+}

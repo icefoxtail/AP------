@@ -176,7 +176,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-167",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q4-solution.svg",
+    "solutionImageAlt": "두 포물선 y=(x+1)²과 y=(x+5)²이 서로 다른 위치에서 x축에 접하는 두 패널.",
+    "solutionImageCaption": "a²−6a+5=0의 두 해 a=1, 5에서 포물선이 각각 x축에 접한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -352,7 +358,13 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H1-RPM-170",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q8-solution.svg",
+    "solutionImageAlt": "두 패널에서 a=1과 a=3일 때 구간 안 꼭짓점에서 최댓값을 얻는 포물선을 비교한다.",
+    "solutionImageCaption": "0≤x≤4에서 a=1과 a=3의 두 포물선은 구간 안의 꼭짓점에서 각각 −4와 4의 최댓값을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -440,7 +452,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-168",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q10-solution.svg",
+    "solutionImageAlt": "포물선과 직선이 두 점 A, B에서 만나며 교점의 x좌표 합이 4인 그래프.",
+    "solutionImageCaption": "k=24에서 포물선 y=x²−6x와 직선 y=−2x+24는 x=2±2√7에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -484,7 +502,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-171",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "a를 가로축으로 한 아래로 열린 포물선이 (5,100)에 꼭짓점을 가지며 a의 양끝 0과 10은 포함하지 않는다.",
+    "solutionImageCaption": "b²=−4(a−5)²+100이고 0<a<10이므로 꼭짓점 (5,100)에서 최댓값을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -528,7 +552,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-170",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선에 대칭인 x절편 −1과 5, 꼭짓점 (2,9), 구간 양 끝점을 표시한다.",
+    "solutionImageCaption": "대칭축 x=2, 꼭짓점 (2,9)이며 구간 [4,5]에서 (4,5)에서 (5,0)으로 감소한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -662,7 +691,13 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H1-RPM-168",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "왼쪽 위로 열린 포물선과 오른쪽 아래로 열린 포물선이 x=0에서 끊기고 수평선 y=2가 세 서로 다른 점과 만나는 그림.",
+    "solutionImageCaption": "a=5,b=2에서 g=f−x는 x=0에서 불연속이며 y=t=2가 x=−4, 0, 2에서 만난다.",
+    "solutionImageSize": "medium",
+    "solutionImageScale": 85,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -740,7 +775,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-161",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "수직선에서 0과 5는 제외하고 그 사이 네 정수 1, 2, 3, 4를 정수 후보로 표시한다.",
+    "solutionImageCaption": "b=a²이고 0<b<25이므로 자연수 a는 0<a<5의 정수 1,2,3,4뿐이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -778,7 +818,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-168",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "m=10인 포물선과 y=2x, 교점 A,B에서 x축까지의 두 수선, 삼각형 두 개를 실제 교점에 맞춰 나타낸다.",
+    "solutionImageCaption": "두 교점의 x좌표 합 −2, 곱 −10이므로 두 삼각형 넓이 합 α²+β²=4+2m=24이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -855,6 +901,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-169",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/25_매산고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/25_매산고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "아래로 열린 하나의 포물선에 기울기가 다른 세 직선이 각각 서로 다른 접점에서 만나는 모습.",
+    "solutionImageCaption": "f(x)=−3x²−2x−1/3에는 m=−1,0,1의 직선 y=−6x+1, y=0, y=6x+5가 각각 한 점에서 접한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q20-solution.plan.json"
   }
 ];

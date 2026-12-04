@@ -696,7 +696,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_동원중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "직선 y=-2x+12가 x축의 6과 y축의 12를 지나며 두 축과 직각삼각형을 이룬다.",
+    "solutionImageCaption": "해설: a=10을 대입한 직선의 두 절편으로 삼각형 넓이 36을 확인한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_동원중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -934,7 +939,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_동원중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_동원중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/16_동원중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설용 대표 예시 a=-1, p=-2, q=3: 아래쪽으로 열리고 꼭짓점은 제2사분면이다.",
+    "solutionImageCaption": "해설용 대표 예시 a=-1, p=-2, q=3: 아래쪽으로 열리고 꼭짓점은 제2사분면이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -980,7 +989,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_동원중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "꼭짓점 (4,-2)에서 아래로 열리는 포물선이 x축 아래에 있고 x가 음수와 양수인 부분을 모두 지난다.",
+    "solutionImageCaption": "해설: y=-3(x-4)²-2의 꼭짓점과 음의 함수값으로 제3·4사분면 통과를 확인한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_동원중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1028,7 +1043,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_동원중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "꼭짓점이 각각 (-3,0)과 (3,0)인 두 포물선이 y축의 (0,18)을 공통으로 지난다.",
+    "solutionImageCaption": "해설: 이동 전후 두 포물선의 y절편은 18로 같다. p=0은 제외되므로 p=6이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_동원중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1171,6 +1191,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_동원중_1학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "가로축 a, 세로축 꼭짓점 높이 v(a)이다. 곡선과 직선의 두 교점 중 (4,3)만 제1사분면에 있다.",
+    "solutionImageCaption": "꼭짓점 높이 v(a)=a²−3a−1과 직선 2a−5의 교점은 (1,−3), (4,3)이며 제1사분면 점은 (4,3)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_동원중_1학기_기말_중3_유사/q25-solution.plan.json"
   }
 ];

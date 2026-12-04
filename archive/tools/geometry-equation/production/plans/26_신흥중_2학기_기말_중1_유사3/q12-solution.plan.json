@@ -1,0 +1,62 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "사용 가능한 금속의 사분의 삼"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "SPHERE",
+            "radius": 4,
+            "cut": {
+              "kind": "THREE_QUARTERS"
+            }
+          }
+        ],
+        "dims": [
+          {
+            "radius": "center"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "작은 구 6개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "SPHERE",
+            "radius": 2
+          }
+        ],
+        "dims": [
+          {
+            "radius": "center"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "사용할 수 있는 금속과 작은 구들의 부피 보존",
+  "accessibilityDescription": "사용할 수 있는 금속과 작은 구들의 부피 보존이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "반지름의 길이가 $4\\,\\mathrm{cm}$인 금속 구를 녹였으나 전체 금속의 $\\dfrac14$은 사용하지 못하였다. 남은 금속을 모두 사용하여 반지름의 길이가 $2\\,\\mathrm{cm}$인 작은 구를 만들면 몇 개를 만들 수 있는가? (녹이거나 굳힐 때 부피는 변하지 않는다.) [4점]",
+      "mappedTo": "panels",
+      "sourceQuote": "반지름의 길이가 $4\\,\\mathrm{cm}$인 금속 구를 녹였으"
+    }
+  ],
+  "newVisualInformation": [
+    "전체 구의3/4만 작은 구로 바뀌는 부피 관계를 나타낸다."
+  ],
+  "sourceQuote": "반지름의 길이가 $4\\,\\mathrm{cm}$인 금속 구를 녹였으"
+}

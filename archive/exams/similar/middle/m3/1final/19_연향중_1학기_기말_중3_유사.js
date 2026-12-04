@@ -512,7 +512,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_연향중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "원점을 공유하는 위로 열린 포물선 두 개 중 계수 1/2의 곡선이 3/4의 곡선보다 넓다.",
+    "solutionImageCaption": "해설: 같은 원점을 가진 포물선에서 a=1/2가 a=3/4보다 폭이 넓다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -559,7 +564,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_연향중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q12-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "꼭짓점 V(-2,0)과 y절편 I(0,12)를 가진 y=3(x+2)² 포물선이다.",
+    "solutionImageCaption": "해설: 꼭짓점 (-2,0)에서 p=-2, y절편 12에서 a=3이므로 a+p=1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q12-solution.plan.json",
+    "image": "assets/images/19_연향중_1학기_기말_중3_유사/q12-problem.svg",
+    "imageAlt": "꼭짓점 V의 x좌표는 -2이고 y절편 I는 12인 위로 열린 포물선이다.",
+    "imageCaption": "문제: 꼭짓점과 y절편을 눈금으로 읽을 수 있는 포물선이며 a와 p의 값은 적지 않는다.",
+    "imageSize": "full"
   },
   {
     "id": 13,
@@ -603,7 +617,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_연향중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "x=-4를 축으로 하는 위로 열린 포물선의 꼭짓점 V가 (-4,-5)에 있다.",
+    "solutionImageCaption": "해설: 완전제곱으로 바꾼 축 x=-4와 꼭짓점 (-4,-5)를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -647,7 +666,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_연향중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "꼭짓점 x=4 왼쪽에서는 증가하고 오른쪽에서는 감소하는 아래로 열린 포물선이다.",
+    "solutionImageCaption": "해설: 아래로 열린 포물선은 x<4에서 증가하고 x>4에서 감소한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -742,7 +766,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_연향중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "꼭짓점 V(4,3)과 주어진 점 P(2,11)이 표시된 위로 열린 포물선이다.",
+    "solutionImageCaption": "해설: (2,11)을 지나며 제1사분면에 꼭짓점 (4,3)을 갖는 포물선이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -790,7 +819,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "포물선의 x절편 A, B와 y절편 C를 이은 삼각형, AB의 중점 M과 C를 잇는 점선이 보인다.",
+    "solutionImageCaption": "해설: AB의 중점 M(-1,0)과 C(0,-8)를 잇는 중선의 기울기는 -8이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -839,7 +873,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_연향중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_연향중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 x=2에서 높이가 양수, x=-1/2에서 높이가 음수인 두 점을 비교한다.",
+    "solutionImageCaption": "해설: f(2)=3>0이고 f(-1/2)=-2<0이므로 ⑤가 틀렸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -885,7 +924,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_연향중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "최솟값 -3의 꼭짓점을 공유하는 두 포물선이 있으며 a=1/2의 y절편은 음수, 경계 a=3/4의 y절편은 영이다.",
+    "solutionImageCaption": "해설: a=1/2는 네 사분면을 지나며 경계 a=3/4는 원점을 통과한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -931,7 +975,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_연향중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "y=3인 선분 AB와 만나는 경계 포물선 두 개가 각각 A(1,3), B(3,3)을 지난다.",
+    "solutionImageCaption": "해설: 두 경계 포물선은 선분 AB의 양 끝점에서 각각 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1014,7 +1063,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_연향중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "두 포물선과 직선 한 개가 동일한 두 교점 A와 B를 지나도록 그려진 그래프이다.",
+    "solutionImageCaption": "해설: 두 포물선의 교점 (-1,7), (3,-1)은 모두 직선 y=-2x+5 위에 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1055,6 +1109,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_연향중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_연향중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "원점 O에서 직선 위의 최대 넓이 위치 P(1,3)까지 두 축에 내린 수선이 직사각형을 이룬다.",
+    "solutionImageCaption": "해설: S=x(6-3x)=-3(x-1)²+3에서 P(1,3)일 때 최대 넓이 3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q23-solution.plan.json"
   }
 ];

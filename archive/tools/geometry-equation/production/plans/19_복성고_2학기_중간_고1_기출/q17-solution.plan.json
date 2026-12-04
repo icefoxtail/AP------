@@ -1,0 +1,29 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MEMBERSHIP_TABLE",
+    "sets": [{ "id": "A" }, { "id": "B" }, { "id": "C" }],
+    "elements": [
+      { "text": "1", "in": ["A", "C"] },
+      { "text": "2", "in": ["B"] }
+    ]
+  },
+  "caption": "ㄷ의 반례: A={1}, B={2}, C={1}이면 A∪C={1}⊂B∪C={1,2}, B∩C=∅⊂A∩C={1}이지만 A와 B는 같지 않다.",
+  "accessibilityDescription": "1은 A와 C에 속하지만 B에는 속하지 않고, 2는 B에만 속하는 집합 원소 소속 표이다. 조건 ㄷ의 두 포함관계가 성립하면서도 A와 B가 다름을 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "현행 해설 ㄷ의 반례는 A={1}, B={2}, C={1}이다. 원소 1은 A,C에, 2는 B에만 속한다.",
+      "mappedTo": ["diagram.sets", "diagram.elements[0].in", "diagram.elements[1].in"]
+    },
+    {
+      "id": "s2",
+      "condition": "A∪C={1}은 B∪C={1,2}에 진포함되고 B∩C=∅은 A∩C={1}에 진포함되지만 A≠B이다.",
+      "mappedTo": ["diagram.elements"]
+    }
+  ],
+  "newVisualInformation": [
+    "세 집합 A, B, C의 원소별 소속을 한 표에 놓아 ㄷ의 두 포함관계를 직접 재구성할 수 있다.",
+    "A와 B가 다름에도 두 포함관계가 참일 수 있다는 반례의 결정적 차이(1과 2의 소속)를 표시한다."
+  ]
+}

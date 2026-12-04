@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      11,
+      -1,
+      23
+    ],
+    "curves": [
+      {
+        "id": "a",
+        "kind": "LINE",
+        "coefficients": [
+          "12",
+          "1/2"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "label": "A",
+        "color": "BLUE"
+      },
+      {
+        "id": "b",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "7/4"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "label": "B",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "x(분)",
+      "y": "y"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "8",
+          "y": "16",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gP",
+          "from": "P",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "caption": "두 물체의 위치가 같아지는 지점은 (8,16)이며 8분 후에 만난다.",
+  "accessibilityDescription": "문제 그림의 4분 이후 구간을 연장한 두 위치 그래프와 교점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A 위치",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "y = \\dfrac{14 - 12}{4}x + 12 = 0.5x + 12"
+    },
+    {
+      "id": "c2",
+      "condition": "B 위치",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "y = \\dfrac{9 - 2}{4}x + 2 = 1.75x + 2"
+    },
+    {
+      "id": "c3",
+      "condition": "만나는 시각",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "x = 8"
+    }
+  ],
+  "newVisualInformation": [
+    "문제 그림의 4분 이후 구간을 연장한 두 위치 그래프와 교점."
+  ]
+}

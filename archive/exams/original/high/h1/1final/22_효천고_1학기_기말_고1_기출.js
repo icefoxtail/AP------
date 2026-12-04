@@ -250,7 +250,12 @@ window.questionBank = [
     "subUnitKey": "H15-SA-09-COORDINATE_METRIC",
     "subUnit": "좌표와 거리",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/22_효천고_1학기_기말_고1_기출/q7-solution.svg",
+    "solutionImageAlt": "좌표평면의 x축 위에 B, M, C가 순서대로 놓이고 M은 BC의 중점이자 원점이다. 위쪽 점 A에서 B와 C로 변을 잇고 중점 M까지 점선 중선을 그린다. 수치 좌표는 일반 문자 a, b, c를 이해하기 위한 예시 배치이다.",
+    "solutionImageCaption": "예시 배치에서 BC의 중점 M은 원점이고 B, C는 x축 위에서 대칭이다. AB²+AC²=2(AM²+BM²)의 중선 관계를 본다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_효천고_1학기_기말_고1_기출/q07-solution.plan.json"
   },
   {
     "id": 8,

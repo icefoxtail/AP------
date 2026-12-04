@@ -1,0 +1,40 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CYLINDER",
+      "radius": 3,
+      "height": 6
+    },
+    {
+      "id": "s2",
+      "kind": "SPHERE",
+      "radius": 3,
+      "inside": "s1"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "height": true
+    }
+  ],
+  "caption": "수면 아래의 원기둥과 구",
+  "accessibilityDescription": "수면까지의 높이와 공의 지름은 6센티미터이며 완전히 잠긴 구의 부피를 빼야 한다.",
+  "sourceQuote": "반지름 3 cm인 공 하나가 지름 6 cm, 높이 10 cm인 원기둥 모양 통의 바닥에 놓여 있다. 공이 완전히 잠기도록 물을 높이 6 cm까지만 채웠다. 넣은 물은 몇 π cm³인가?",
+  "sourceConditions": [
+    {
+      "id": "model",
+      "condition": "수면까지의 높이와 공의 지름은 6센티미터이며 완전히 잠긴 구의 부피를 빼야 한다.",
+      "sourceQuote": "반지름 3 cm인 공 하나가 지름 6 cm, 높이 10 cm인 원기둥 모양 통의 바닥에 놓여 있다. 공이 완전히 잠기도록 물을 높이 6 cm까지만 채웠다. 넣은 물은 몇 π cm³인가?",
+      "mappedTo": [
+        "solids"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수면까지의 높이와 공의 지름은 6센티미터이며 완전히 잠긴 구의 부피를 빼야 한다."
+  ]
+}

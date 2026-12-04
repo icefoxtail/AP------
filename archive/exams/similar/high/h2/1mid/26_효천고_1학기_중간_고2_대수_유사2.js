@@ -131,7 +131,12 @@ window.questionBank = [
     content: "함수 $f(x)=\\begin{cases}2^x+4&(x>3)\\\\20-2^x&(x\\le3)\\end{cases}$에 대하여 방정식 $4^{f(x)}-5\\times2^{n+f(x)}+2^{2n+2}=0$의 서로 다른 실근이 정확히 $3$개가 되도록 하는 모든 자연수 $n$의 합은? [4.9점]",
     choices: ["$43$", "$46$", "$49$", "$52$", "$55$"], answer: "③",
     solution: "$t=2^{f(x)}$, $A=2^n$이라 두면 방정식은 $t^2-5At+4A^2=0$이다.\n$(t-A)(t-4A)=0$이므로 $f(x)=n$ 또는 $f(x)=n+2$이다.\n$x\\le3$에서 $f(x)=20-2^x$의 치역은 $[12,20)$이고, $x>3$에서 $f(x)=2^x+4$의 치역은 $(12,\\infty)$이다.\n따라서 수평선 $y=c$와의 교점 수는 $c<12$일 때 $0$, $c=12$일 때 $1$, $12<c<20$일 때 $2$, $c\\ge20$일 때 $1$이다.\n이제 서로 다른 두 값 $n,n+2$의 교점 수를 합한다. $n=12$이면 $1+2=3$개, $n=13,\\ldots,17$이면 $2+2=4$개, $n=18,19$이면 $2+1=3$개이다. 그 밖의 자연수에서는 $3$개가 될 수 없다.\n따라서 $n=12,18,19$이고 합은 $12+18+19=49$이다. 정답은 ③이다.",
-    points: 4.9, curriculum: "2022", rpmPrimaryRecordId: "H2-M1-RPM-082", problemTypeKey: "PT_H22A_02_EXP_EQUATION", templateKey: "TPL_H22A_02_EXP_EQUATION_082", crossConceptKeys: [], conditionKeys: [], integrationPattern: "DEEP_COMPOSITE", difficultyBucket: 4, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE", sourceQid: 16, variationType: "EXAM_FOLLOWUP", provenance: "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_효천고_1학기_중간_고2_대수.js#q16"
+    points: 4.9, curriculum: "2022", rpmPrimaryRecordId: "H2-M1-RPM-082", problemTypeKey: "PT_H22A_02_EXP_EQUATION", templateKey: "TPL_H22A_02_EXP_EQUATION_082", crossConceptKeys: [], conditionKeys: [], integrationPattern: "DEEP_COMPOSITE", difficultyBucket: 4, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE", sourceQid: 16, variationType: "EXAM_FOLLOWUP", provenance: "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_효천고_1학기_중간_고2_대수.js#q16",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고2_대수_유사2/q16-solution.svg",
+    "solutionImageAlt": "왼쪽에서는 지수곡선이 높이 20을 향해 감소하다가 3, 12에 도달한다. 오른쪽에서는 증가하며 높이 20을 지나간다. 높이 12는 한 점, 높이 12 초과 20 미만은 두 점에서 만난다.",
+    "solutionImageCaption": "조각함수의 두 가지는 (3,12)에서 만나며 높이 12와 20을 경계로 수평선 교점 개수가 달라진다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고2_대수_유사2/q16-solution.plan.json"
   },
   {
     id: 17, category: "구간별 지수·로그함수의 일대일 대응", standardCourse: "대수", standardUnitKey: "H22-A-03", standardUnit: "로그함수", subUnitKey: "H22-A-03-LOGARITHMIC_FUNCTION", subUnit: "로그함수", subUnitClassificationDepth: "complete_category",

@@ -1097,7 +1097,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_왕운중_2학기_중간_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD의 대각선 AC와 각 DAC의 이등분선 AE를 나타낸다. B는 68도, ACD는 52도이며 DAE와 CAE는 각각 30도이다. AD와 BC가 평행하고 E는 BC의 연장선 위이므로 CEA도 30도이다.",
+    "solutionImageCaption": "평행사변형의 대각선과 각의 이등분선에서 30도의 엇각을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_왕운중_2학기_중간_중2_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

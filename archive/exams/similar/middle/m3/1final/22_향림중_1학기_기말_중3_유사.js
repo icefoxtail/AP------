@@ -961,7 +961,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_향림중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_향림중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "t=3이면 OP=6cm, OQ=7cm, 삼각형 OPQ 넓이는 21㎠이다.",
+    "solutionImageCaption": "t=3이면 OP=6cm, OQ=7cm, 삼각형 OPQ 넓이는 21㎠이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_향림중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1132,6 +1137,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_향림중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_향림중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "2(x−4)²=242에서 원래 한 변 15cm, 밑면 11cm, 높이 2cm이다.",
+    "solutionImageCaption": "2(x−4)²=242에서 원래 한 변 15cm, 밑면 11cm, 높이 2cm이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_향림중_1학기_기말_중3_유사/q24-solution.plan.json"
   }
 ];

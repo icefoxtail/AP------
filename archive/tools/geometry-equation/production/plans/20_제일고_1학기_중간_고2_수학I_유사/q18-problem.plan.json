@@ -315,20 +315,27 @@
       }
     }
   ],
-  "caption": "부채꼴 A의 중심각은 1/3 rad, 호의 길이는 2이고, 부채꼴 B의 중심각은 2 rad, 넓이는 16이다.",
+  "caption": "두 부채꼴의 라디안 중심각을 각각 1/3과 2로 나타낸다. A의 호 길이는 2이고 B의 넓이는 16이다.",
   "sourceConditions": [
     {
       "id": "A",
       "condition": "중심각 1/3 rad, 호 길이 2",
-      "mappedTo": "panel-1"
+      "mappedTo": [
+        "panels[0].plan.mathPlan.nodes",
+        "panels[0].plan.planeMarks"
+      ]
     },
     {
       "id": "B",
       "condition": "중심각 2 rad, 넓이 16",
-      "mappedTo": "panel-2"
+      "mappedTo": [
+        "panels[1].plan.mathPlan.nodes",
+        "panels[1].plan.planeMarks"
+      ]
     }
   ],
   "newVisualInformation": [
     "두 부채꼴의 중심각과 호, 반지름의 관계를 나란히 보인다"
-  ]
+  ],
+  "accessibilityDescription": "부채꼴 A는 중심각 1/3라디안과 호의 길이 2를, 부채꼴 B는 중심각 2라디안과 넓이 16을 표시한다. 각 조건을 두 도형에서 비교한다."
 }

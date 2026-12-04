@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -5,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=5-x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=2x-4",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "첫째 직선과 a=2일 때의 셋째 직선은 일치하고 둘째 직선과 (3,2)에서 만난다.",
+  "accessibilityDescription": "두 고정식의 교점과 세 번째 조건이 첫 식과 같아지는 관계.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$x + y = 5$"
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 식",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "$2x - y = 4$"
+    },
+    {
+      "id": "c3",
+      "condition": "교점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$(3, 2)$"
+    },
+    {
+      "id": "c4",
+      "condition": "셋째 식의 일치",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "6 + 2a - 10 = 0 \\implies 2a = 4 \\implies a = 2"
+    }
+  ],
+  "newVisualInformation": [
+    "두 고정식의 교점과 세 번째 조건이 첫 식과 같아지는 관계."
+  ]
+}

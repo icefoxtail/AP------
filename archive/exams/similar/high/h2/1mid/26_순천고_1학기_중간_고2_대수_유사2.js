@@ -446,7 +446,11 @@ window.questionBank = [
     "followupKind": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_순천고_1학기_중간_고2_대수.js#q10",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/26_순천고_1학기_중간_고2_대수_유사2_plans/q10-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1mid/26_순천고_1학기_중간_고2_대수_유사2_plans/q10-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_중간_고2_대수_유사2/q10-solution.plan.json",
+    "solutionImage": "assets/images/26_순천고_1학기_중간_고2_대수_유사2/q10-solution.svg",
+    "solutionImageAlt": "첫째 줄은 마이너스 2부터 6 사이 열린 구간, 둘째 줄은 2 빼기 루트 7 이하 또는 2 더하기 루트 7 이상이다. 공통 구간의 정수는 마이너스 1과 5이다.",
+    "solutionImageCaption": "진수 조건 −2<x<6과 이차부등식의 두 바깥 구간을 겹쳐 정수 −1, 5를 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "curriculum": "2022",
@@ -490,7 +494,11 @@ window.questionBank = [
     "followupKind": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_순천고_1학기_중간_고2_대수.js#q11",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/26_순천고_1학기_중간_고2_대수_유사2_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1mid/26_순천고_1학기_중간_고2_대수_유사2_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_중간_고2_대수_유사2/q11-solution.plan.json",
+    "solutionImage": "assets/images/26_순천고_1학기_중간_고2_대수_유사2/q11-solution.svg",
+    "solutionImageAlt": "파란색 F는 지수항 계수 2에 수평 점근선 y=3을 가지고, 주황색 G는 계수 18에 점근선 y=8을 갖는다. G는 F를 오른쪽 한 칸, 위쪽 다섯 칸 이동한 그래프다.",
+    "solutionImageCaption": "같은 감소 지수곡선 F와 G는 오른쪽 1, 위쪽 5만큼의 평행이동 관계이다.",
+    "solutionImageSize": "full"
   },
   {
     "curriculum": "2022",
@@ -990,7 +998,11 @@ window.questionBank = [
     "followupKind": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_순천고_1학기_중간_고2_대수.js#q22",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/26_순천고_1학기_중간_고2_대수_유사2_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1mid/26_순천고_1학기_중간_고2_대수_유사2_plans/q22-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_중간_고2_대수_유사2/q22-solution.plan.json",
+    "solutionImage": "assets/images/26_순천고_1학기_중간_고2_대수_유사2/q22-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선 T의 꼭짓점은 2, 25이고 왼쪽 끝점은 마이너스 1, 16이다. 이 정의역에서 진수는 16 이상 25 이하이다.",
+    "solutionImageCaption": "−1≤x≤4에서 진수 T(x)=25−(x−2)²은 x=−1에서 16, x=2에서 25이다.",
+    "solutionImageSize": "full"
   },
   {
     "curriculum": "2022",

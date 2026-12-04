@@ -1,0 +1,218 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBP",
+      "refs": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "id": "sPC",
+      "refs": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "ab",
+        "ownerSegment": "sAB",
+        "text": "8"
+      },
+      {
+        "id": "ad",
+        "ownerSegment": "sDA",
+        "text": "12"
+      },
+      {
+        "id": "pc",
+        "ownerSegment": "sPC",
+        "text": "4"
+      },
+      {
+        "id": "bp",
+        "ownerSegment": "sBP",
+        "text": "8"
+      }
+    ]
+  },
+  "caption": "사다리꼴 APCD의 윗변 12, 아랫변 4, 높이 8",
+  "accessibilityDescription": "P는 B에서 8cm 이동했고 PC는 4cm이다. 사다리꼴 APCD의 평행변 AD와 PC 및 높이 AB를 보인다.",
+  "sourceConditions": [
+    {
+      "id": "rect",
+      "condition": "직사각형의 주어진 두 길이",
+      "sourceQuote": "직사각형 $ABCD$에서 가로 $BC = 12\\,\\mathrm{c",
+      "mappedTo": [
+        "planeMarks.expressionLabels[0]",
+        "planeMarks.expressionLabels[1]"
+      ]
+    },
+    {
+      "id": "move",
+      "condition": "4초 후 BP=8, PC=4",
+      "sourceQuote": "점 $P$가 점 $B$를 출발하여 점 $C$를 향해 변 $BC$ ",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "displaySegments[1]",
+        "displaySegments[2]"
+      ]
+    },
+    {
+      "id": "region",
+      "condition": "APCD의 경계",
+      "sourceQuote": "사다리꼴 $APCD$의 넓이가 $64\\,\\mathrm{cm}^2$",
+      "mappedTo": "displaySegments[5]"
+    }
+  ],
+  "newVisualInformation": [
+    "평행변의 실제 길이 12, 4와 높이 8로 넓이 64를 설명한다."
+  ]
+}

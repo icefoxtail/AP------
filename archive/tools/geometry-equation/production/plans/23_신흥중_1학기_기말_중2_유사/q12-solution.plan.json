@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      8,
+      -16,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-3"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=-3x+5",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "-1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "-13",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "6",
+          "y": "-1",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "H",
+          "dashed": true,
+          "length": true
+        },
+        {
+          "id": "rise",
+          "from": "H",
+          "to": "B",
+          "dashed": true,
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "가로 증가량 4와 세로 감소량 12",
+  "accessibilityDescription": "x=2에서 x=6으로 증가할 때 y는 -1에서 -13으로 감소한다. 기울기는 -3이다.",
+  "sourceConditions": [
+    {
+      "id": "run",
+      "condition": "x 증가량4",
+      "mappedTo": "graphPlan.overlays.segments[0]",
+      "sourceQuote": "x$의 값이 $2$에서 $6$까지 증가할 때, $y$의 값이 $1"
+    },
+    {
+      "id": "rise",
+      "condition": "y 감소량12와 기울기 -3",
+      "mappedTo": [
+        "graphPlan.overlays.segments[1]",
+        "graphPlan.curves[0]"
+      ],
+      "sourceQuote": "기울기는 $\\dfrac{-12}{4} = -3$  \n기울기가 $-"
+    }
+  ],
+  "newVisualInformation": [
+    "감소량과 가로 증가량의 방향을 표시한다."
+  ]
+}

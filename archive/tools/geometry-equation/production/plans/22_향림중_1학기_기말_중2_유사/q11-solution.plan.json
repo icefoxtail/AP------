@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      3,
+      -1,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "13/2",
+          "3/2"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "label": "y=3x/2+13/2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "label": "y=x+5",
+        "color": "BLUE"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "label": "y=x+6",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-3",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "잘못 읽은 상수에 따른 교점 변화",
+  "accessibilityDescription": "첫째 식은 그대로이고 둘째 식의 절편을 5에서 6으로 바꾸면 교점이 (-3,2)에서 (-1,5)로 바뀐다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "변하지 않은 첫째 식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "3x - 2y = -13 \\\\ -x + y = 5 \\end{c"
+    },
+    {
+      "id": "c2",
+      "condition": "원래 둘째 식과 잘못 읽은 식",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.curves[2]"
+      ],
+      "sourceQuote": "-x + y = k \\end{cases}$의 해에서 $y = "
+    },
+    {
+      "id": "c3",
+      "condition": "잘못 읽었을 때의 교점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "해 $(-1, 5)$를 $-x + y = k$에 대입하면  \n"
+    }
+  ],
+  "newVisualInformation": [
+    "두 평행한 둘째 직선의 이동으로 교점이 바뀌는 관계를 표시한다."
+  ]
+}

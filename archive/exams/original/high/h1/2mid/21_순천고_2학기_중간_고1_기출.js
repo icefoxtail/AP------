@@ -550,7 +550,13 @@ window.questionBank = [
     "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
     "subUnit": "함수의 뜻과 대응",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/21_순천고_2학기_중간_고1_기출/q15-solution.svg",
+    "solutionImageAlt": "집합 1, 2, 3에서 세 함수 f, g, h를 따로 그린 대응도이다. f는 1을 2로, 2를 3으로, 3을 1로 보내고 마지막 화살표가 강조된다. g는 각 원소를 자기 자신으로, h는 세 원소를 모두 2로 보낸다.",
+    "solutionImageCaption": "g(2)=2에서 f(1)=2, h(x)=2가 결정된다. h(1)+g(1)=3이므로 f(2)=3, 남은 f(3)=1이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_순천고_2학기_중간_고1_기출/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -617,7 +623,13 @@ window.questionBank = [
     "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
     "subUnit": "합성함수",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/21_순천고_2학기_중간_고1_기출/q17-solution.svg",
+    "solutionImageAlt": "세 원소 a, b, c의 함수 g를 네 개의 대응도로 나타낸다. 첫째는 모두 자기 자신으로, 나머지 셋은 각각 a와 b, a와 c, b와 c만 서로 바꾼다. 네 대응 모두 두 번 적용하면 원래 원소로 돌아간다.",
+    "solutionImageCaption": "g∘g가 항등함수이므로 g는 모든 원소를 고정하거나 두 원소만 서로 바꾼다. 항등 1가지와 교환 3가지, 총 4가지이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_순천고_2학기_중간_고1_기출/q17-solution.plan.json"
   },
   {
     "id": 18,

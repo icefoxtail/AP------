@@ -1,0 +1,461 @@
+{
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "① 연장선 위의 등변"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "100"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "49"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "200"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "DIVISION_POINT",
+              "inputs": [
+                "B",
+                "A"
+              ],
+              "args": {
+                "m": {
+                  "kind": "integer",
+                  "value": "27599"
+                },
+                "n": {
+                  "kind": "integer",
+                  "value": "15198"
+                },
+                "mode": "EXTERNAL"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "250"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sAD",
+            "refs": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sCE",
+            "refs": [
+              "C",
+              "E"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "isoTwo",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sAC",
+                "sCD"
+              ]
+            }
+          ],
+          "angles": [
+            {
+              "id": "aABC",
+              "refs": [
+                "A",
+                "B",
+                "C"
+              ],
+              "value": 26,
+              "label": "26",
+              "style": "ARC",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "② 접어서 A와 B 겹침"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "32"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "75"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "64"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "DIVISION_POINT",
+              "inputs": [
+                "B",
+                "A"
+              ],
+              "args": {
+                "m": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "n": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "mode": "INTERNAL"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "rational",
+                    "numerator": "253616",
+                    "denominator": "4601"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "191475",
+                    "denominator": "9202"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sDE",
+            "refs": [
+              "D",
+              "E"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "sEB",
+            "refs": [
+              "E",
+              "B"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "iso",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sAC"
+              ]
+            }
+          ],
+          "angles": [
+            {
+              "id": "aEBC",
+              "refs": [
+                "E",
+                "B",
+                "C"
+              ],
+              "value": 21,
+              "label": "21",
+              "style": "ARC",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
+      }
+    }
+  ],
+  "caption": "서술형 두 소문항의 주어진 이등변삼각형, 연장선과 접기 조건을 각각 나타낸다.",
+  "accessibilityDescription": "첫 번째 패널은 B의 각이 26도인 이등변삼각형 ABC와 연장선의 D, E를 보여 준다. 두 번째 패널은 이등변삼각형에서 DE를 따라 접어 A를 B와 겹치게 하는 상황 및 ∠EBC 21도를 나타낸다. 구해야 할 각의 크기는 적지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "p1_iso",
+      "condition": "첫 번째 문제에서 AB=AC이다.",
+      "sourceQuote": "$\\overline{AB}=\\overline{AC}$",
+      "mappedTo": "panels[0].plan.planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "p1_B",
+      "condition": "첫 번째 문제에서 ∠B=26°이다.",
+      "sourceQuote": "$\\angle B=26^\\circ$",
+      "mappedTo": "panels[0].plan.planeMarks.angles[0]"
+    },
+    {
+      "id": "p1_D",
+      "condition": "D는 BA 연장선에 있고 AC=CD이다.",
+      "sourceQuote": "$\\overline{BA}$의 연장선 위에 점 $D$",
+      "mappedTo": [
+        "panels[0].plan.mathPlan.nodes[3]",
+        "panels[0].plan.displaySegments[3]"
+      ]
+    },
+    {
+      "id": "p1_CDequal",
+      "condition": "AC=CD이다.",
+      "sourceQuote": "$\\overline{AC}=\\overline{CD}$",
+      "mappedTo": "panels[0].plan.planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "p1_E",
+      "condition": "E는 BC 연장선에 있다.",
+      "sourceQuote": "$\\overline{BC}$의 연장선 위의 한 점을 $E$",
+      "mappedTo": "panels[0].plan.mathPlan.nodes[4]"
+    },
+    {
+      "id": "p2_fold",
+      "condition": "두 번째 문제는 DE를 접는 선으로 A와 B를 일치시킨다.",
+      "sourceQuote": "접는 선으로 하여 점 $A$와 점 $B$가 겹치도록",
+      "mappedTo": [
+        "panels[1].plan.mathPlan.nodes[3]",
+        "panels[1].plan.displaySegments[3]"
+      ]
+    },
+    {
+      "id": "p2_iso",
+      "condition": "두 번째 문제는 AB=AC인 이등변삼각형이다.",
+      "sourceQuote": "$\\overline{AB}=\\overline{AC}$",
+      "mappedTo": "panels[1].plan.planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "p2_given",
+      "condition": "두 번째 문제의 ∠EBC=21°이다.",
+      "sourceQuote": "$\\angle EBC=21^\\circ$",
+      "mappedTo": "panels[1].plan.planeMarks.angles[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "①은 A를 지나 BA가 D로, BC가 C 너머 E로 연장되는 순서와 AB=AC=CD 길이 관계를 실제 점·선분·같은 길이 눈금으로 표시한다.",
+    "②는 접는 선 DE를 점선으로 그리고 D가 AB의 중점, E가 AC 위에 놓인 조건 및 ∠EBC 21°를 보여 주되 ∠A의 미지 정답은 숨긴다."
+  ]
+}

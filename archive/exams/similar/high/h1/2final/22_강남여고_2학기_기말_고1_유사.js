@@ -496,7 +496,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-119",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_강남여고_2학기_기말_고1_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_강남여고_2학기_기말_고1_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/22_강남여고_2학기_기말_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "오른쪽으로 증가하는 제곱근 곡선과 그 역곡선이 y=x 위 점 (2,2),(4,4)에서 만나고 두 점이 한 선분으로 연결된다.",
+    "solutionImageCaption": "원함수와 역함수는 직선 y=x에 대해 대칭이고, 교점 A(2,2)와 P(4,4) 사이 거리는 2√2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_강남여고_2학기_기말_고1_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -676,7 +681,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-108",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_강남여고_2학기_기말_고1_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_강남여고_2학기_기말_고1_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/22_강남여고_2학기_기말_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "분수함수 곡선의 점근선이 (1,2)에서 만나고 해당 점을 지나는 기울기 1과 −1의 두 직선이 곡선의 대칭축이다.",
+    "solutionImageCaption": "유리곡선 y=2−1/(x−1)의 점근선 x=1,y=2와 두 대칭축 y=x+1,y=−x+3을 실제 직선으로 표시했다. 보기의 y=x+2는 대칭축이 아니다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_강남여고_2학기_기말_고1_유사/q15-solution.plan.json"
   },
   {
     "id": 16,

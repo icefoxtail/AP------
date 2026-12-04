@@ -486,7 +486,12 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H1-RPM-034",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "포물선 y=x²−7의 꼭짓점 (0,−7)과 x축 교점 두 곳 (−√7,0), (√7,0)이 표시되어 있다.",
+    "solutionImageCaption": "a=−5일 때 y=x²−7은 원점을 기준으로 대칭인 두 영점 −√7, √7을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산고_1학기_중간_고1_유사/q11-solution-reviewed.plan.json"
   },
   {
     "id": 12,
@@ -533,7 +538,12 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H1-RPM-028",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산고_1학기_중간_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "위로 열린 이차함수가 x축과 오직 한 점 T(−4/5,0)에서 만나는 중근 상황을 보여 준다.",
+    "solutionImageCaption": "m=1과 k=3/5인 최솟값 경우의 함수 y=(x+4/5)²는 T(−4/5,0)에서 x축에 접한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산고_1학기_중간_고1_유사/q12-solution-reviewed.plan.json"
   },
   {
     "id": 13,
@@ -668,7 +678,13 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "이차함수의 닫힌 구간 −3부터 3까지의 곡선에 왼쪽 끝 (−3,36), 꼭짓점 (1,−28), 오른쪽 끝 (3,−12)가 표시되어 있다.",
+    "solutionImageCaption": "−3≤t≤3에서 8f(t)−4g(t)=4(t−1)²−28의 최솟값은 −28, 최댓값은 36이므로 합은 8이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산고_1학기_중간_고1_유사/q15-solution-reviewed.plan.json"
   },
   {
     "id": 16,
@@ -708,7 +724,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-028",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "k 수직선에서 6은 열린 경계이고 1,2,3,4,5는 각각 조건에 포함되는 자연수로 표시되어 있다.",
+    "solutionImageCaption": "D/4=6−k>0에서 k<6이며 가능한 자연수 1,2,3,4,5의 합은 15이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산고_1학기_중간_고1_유사/q16-solution-reviewed.plan.json"
   },
   {
     "id": 17,
@@ -746,7 +767,12 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H1-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "삼차함수의 x절편은 (−1/2,0)과 (1,0)이고 극솟점은 (1/2,−1/2)이며, 서로 다른 두 실근이 보인다.",
+    "solutionImageCaption": "a=1/12이면 (x−1)(x+1/2)²=0: x=−1/2에서 x축에 접하고 x=1에서 가로지른다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산고_1학기_중간_고1_유사/q17-solution-reviewed.plan.json"
   },
   {
     "id": 18,
@@ -865,6 +891,11 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H1-RPM-034",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "포물선이 A(2,1), B(4,3)을 지나며, 수평 직선 y=1과 A 및 이름 없는 다른 한 점에서 교차한다.",
+    "solutionImageCaption": "주어진 두 점을 지나는 f(x)=x²−5x+7과 n=0의 예시 직선 g(x)=1은 x=2,3에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산고_1학기_중간_고1_유사/q20-solution-reviewed.plan.json"
   }
 ];

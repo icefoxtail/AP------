@@ -6038,6 +6038,10 @@ def multi_curve_audit(plan,svg,transform,model=False):
                 or node.get('fill')!=('#111' if state=='CLOSED' else '#fff') or node.get('stroke')!='black' or abs(radius-4)>1e-6 or abs(stroke_width-1)>1e-6
                 or abs(got[0]-want_x)*sx*display>.35 or abs(got[1]-want_y)*sy*display>.35):errors.append('MULTI_CURVE_DOMAIN_ENDPOINT_MISMATCH:'+ident)
         errors.extend(multi_curve_region_errors(plan,transform,root,by_id,features,model))   # (G18c) shaded regions
+        if plan.get('namedIntersections'):
+            from named_curve_intersections_observer import audit_named
+            check=(lambda root,name: []) if model else _exp_log_pair_reference_name_errors
+            errors.extend(audit_named(plan,root,transform,check,model=model))
         status='UNSUPPORTED' if unsupported else 'FAIL' if errors else 'PASS'
         return {'status':status,'errors':sorted(set(errors+unsupported)),'curveCount':len(curves),'branchCount':sum(len(curve['branches']) for curve in curves),'mathMethod':'INDEPENDENT_EXACT_COEFFICIENTS_AND_FINAL_SVG_POLYLINES'}
     except (ValueError,KeyError,TypeError,ZeroDivisionError) as error:
@@ -6045,7 +6049,7 @@ def multi_curve_audit(plan,svg,transform,model=False):
 
 SHARED_ACCENT_STROKE='#c0392b'
 
-def _pd_shared_errors(plan,shared,svg):
+def _pd_shared_errors(plan,shared,svg,transform):
     """Two functions on one pair of axes: one common frame, the second curve really drawn in its stated line style (different from f's), and the dots both
     curves share drawn at different sizes, all recomputed from the two plans and read from the final SVG."""
     errors=[]
@@ -6066,6 +6070,16 @@ def _pd_shared_errors(plan,shared,svg):
         first_markers=_pd_markers(first_pieces,_pd_jumps(plan,first_pieces));second_markers=_pd_markers(second_pieces,_pd_jumps(shared,second_pieces))
     except ValueError:
         return errors+['PAIR_SHARED_SOURCE_INVALID']
+    # Recompute cross-curve key-point/endpoint proximity from the source plans,
+    # independently of the producer's feature inventory.
+    sx,sy=transform['sx'],transform['sy']
+    first_keys=plan.get('requiredPoints',[]);second_keys=shared.get('requiredPoints',[])
+    first_ends=[(float(a),float(b)) for a,b,_ in first_markers]
+    second_ends=[(float(a),float(b)) for a,b,_ in second_markers]
+    pairs=[(a,(b['x'],b['y'])) for a in first_ends for b in second_keys]
+    pairs += [((a['x'],a['y']),b) for a in first_keys for b in second_ends]
+    pairs += [((a['x'],a['y']),(b['x'],b['y'])) for a in first_keys for b in second_keys]
+    if any(math.hypot((a[0]-b[0])*sx,(a[1]-b[1])*sy)<8.0 for a,b in pairs):errors.append('PAIR_SHARED_REQUIRED_POINT_OVERLAP')
     circles={node.get('id'):node for node in root.iter() if node.tag.split('}')[-1]=='circle'}
     found=0
     for index,(ax,ay,_) in enumerate(first_markers,1):
@@ -6126,7 +6140,7 @@ def piecewise_discontinuous_audit(plan,svg,transform):
     first=_pd_audit_curve({key:value for key,value in plan.items() if key not in ('sharedCurve','sharedFeatures')},svg,transform,'',True)
     second=_pd_audit_curve(shared,svg,transform,'g-',True)
     errors=[*first.get('errors',[]),*second.get('errors',[])]
-    try:extra=_pd_shared_errors(plan,shared,svg)
+    try:extra=_pd_shared_errors(plan,shared,svg,transform)
     except (ET.ParseError,KeyError,TypeError,ValueError):extra=['PAIR_SHARED_SOURCE_INVALID']
     extra=[*extra,*_pd_name_label_errors(plan,shared,svg,transform)]
     errors+=extra

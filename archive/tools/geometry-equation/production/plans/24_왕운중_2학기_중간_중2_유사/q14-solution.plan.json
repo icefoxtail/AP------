@@ -1,0 +1,341 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAM",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "M"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lDC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAM",
+          "lDC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "M",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBM",
+      "refs": [
+        "B",
+        "M"
+      ]
+    },
+    {
+      "id": "sMC",
+      "refs": [
+        "M",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sME",
+      "refs": [
+        "M",
+        "E"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sDM",
+      "refs": [
+        "D",
+        "M"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqBMCM",
+        "count": 1,
+        "segments": [
+          "sBM",
+          "sMC"
+        ]
+      },
+      {
+        "id": "eqAMME",
+        "count": 2,
+        "segments": [
+          "sAM",
+          "sME"
+        ]
+      },
+      {
+        "id": "eqABCE",
+        "count": 3,
+        "segments": [
+          "sAB",
+          "sCE",
+          "sCD"
+        ]
+      }
+    ],
+    "parallels": [
+      {
+        "id": "pABCE",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sCE"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "rABMD",
+        "fill": "LIGHT",
+        "label": "36",
+        "labelName": "ABMD",
+        "unit": "cm^2",
+        "factRole": "CONCLUSION",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "M",
+              "D"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rDME",
+        "fill": "MEDIUM",
+        "label": "24",
+        "labelName": "△DME",
+        "unit": "cm^2",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "D",
+              "M",
+              "E"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "중점과 합동을 이용한 사각형 ABMD의 넓이 36제곱센티미터",
+  "accessibilityDescription": "평행사변형에서 BC의 중점 M, AM과 DC 연장선의 교점 E를 표시한다. 주어진 삼각형 DME 넓이는 24이고, 같은 길이와 평행 관계로 사각형 ABMD 넓이 36을 설명한다.",
+  "sourceQuote": "$\\overline{AB}\\parallel\\overline{C",
+  "sourceConditions": [
+    {
+      "id": "middle",
+      "condition": "M이 BC의 중점이다.",
+      "sourceQuote": "\\overline{BM}=\\overline{CM}$, $\\an",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "parallel",
+      "condition": "AB는 CE와 평행하고 같은 길이다.",
+      "sourceQuote": "\\overline{AB}\\parallel\\overline{CE",
+      "mappedTo": [
+        "planeMarks.parallels[0]",
+        "planeMarks.equalLengths[2]"
+      ]
+    },
+    {
+      "id": "congruence",
+      "condition": "△ABM과 △ECM은 합동이다.",
+      "sourceQuote": "\\triangle ABM \\equiv \\triangle ECM",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]",
+        "planeMarks.equalLengths[1]",
+        "displaySegments[5]",
+        "displaySegments[6]"
+      ]
+    },
+    {
+      "id": "area",
+      "condition": "DME=24, ABMD=36 제곱센티미터이다.",
+      "sourceQuote": "24\\text{ cm}^2$이고 $\\triangle ADE=4",
+      "mappedTo": [
+        "planeMarks.regions[0]",
+        "planeMarks.regions[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "BC 중점 M 및 DC 연장 교점 E를 이용하여 주어진 △DME 넓이 24와 목표 ABMD 넓이 36을 서로 겹치지 않는 두 영역으로 표시한다."
+  ]
+}

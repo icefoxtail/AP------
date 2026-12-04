@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.12,
+      0.17,
+      -4.5,
+      1
+    ],
+    "axisScale": {
+      "x": 32,
+      "y": 1
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "ln(-3*x+1/72)/ln(3)",
+        "domain": [
+          "-1/9",
+          "49/13500"
+        ],
+        "color": "BLUE",
+        "label": "f"
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "ln(x/3-1/72)/ln(9)",
+        "domain": [
+          "16/375",
+          "1/6"
+        ],
+        "color": "WARM",
+        "label": "g"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "lone",
+          "x": "1/216",
+          "style": "DASHED",
+          "label": "x=1/216"
+        },
+        {
+          "id": "ltwo",
+          "x": "1/24",
+          "style": "DASHED",
+          "label": "x=1/24"
+        },
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "-2",
+          "style": "DASHED",
+          "label": "y=-2"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "-7/216",
+          "y": "-2"
+        },
+        {
+          "id": "B",
+          "x": "1/216",
+          "y": "-2"
+        },
+        {
+          "id": "C",
+          "x": "1/24",
+          "y": "-2"
+        },
+        {
+          "id": "D",
+          "x": "17/216",
+          "y": "-2"
+        }
+      ]
+    }
+  },
+  "caption": "풀이에서 k=1/72, m=-2인 두 로그곡선과 점근선 l1, l2를 나타낸다. 수평선 위 A,B,C,D의 가로 간격은 모두 1/27이다. 작은 가로 간격을 읽기 위해 가로 배율만 확대한다.",
+  "accessibilityDescription": "풀이에서 k=1/72, m=-2인 두 로그곡선과 점근선 l1, l2를 나타낸다. 수평선 위 A,B,C,D의 가로 간격은 모두 1/27이다. 작은 가로 간격을 읽기 위해 가로 배율만 확대한다.",
+  "sourceQuote": "양의 상수 $k$에 대하여 곡선 $y=\\log_3(",
+  "sourceConditions": [
+    {
+      "id": "logs",
+      "condition": "k=1/72인 두 로그곡선 및 진수 0에서의 점근선",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.lines[1]"
+      ]
+    },
+    {
+      "id": "meet",
+      "condition": "수평선 y=-2와 네 교점",
+      "mappedTo": [
+        "graphPlan.overlays.lines[2]",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "distance",
+      "condition": "네 점의 연속 가로 간격은 모두 1/27",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.axisScale"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 로그곡선과 정확히 선언한 두 수직 점근선의 위치",
+    "수평선 y=-2 위 네 점의 순서와 동일한 세 가로 간격"
+  ]
+}

@@ -471,7 +471,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "직선 y=-2x+4와 y=x/2-1, y축 사이에 생기는 삼각형을 연하게 표시한다. y축의 절편은 4와 -1, 두 직선의 교점은 (2,0)이다.",
+    "solutionImageCaption": "두 직선은 (2,0)에서 만나고 y축에서 각각 4와 -1을 지난다. 삼각형의 밑변은 5, 높이는 2이므로 넓이는 5이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_향림중_2학기_중간_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -1128,7 +1133,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "A(1,6)와 B(4,3)를 잇는 선분이 있고, 두 점을 각각 통과하는 기울기 2의 평행선 y=2x+4와 y=2x-5가 경계로 표시되어 있다.",
+    "solutionImageCaption": "기울기 2인 직선이 선분 AB에 닿는 경계는 A에서 b=4, B에서 b=-5이다. 두 경계 사이이므로 -5≤b≤4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_향림중_2학기_중간_중2_유사/q24-solution.plan.json"
   },
   {
     "id": 25,
@@ -1171,7 +1181,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중2_유사/q25-solution.svg",
+    "solutionImageAlt": "시간에 따른 수조 물높이 직선 y=3x+6이 (4,18), (12,42)를 지나고 (24,78)에서 목표 높이에 도달한다.",
+    "solutionImageCaption": "4분에 18cm, 12분에 42cm이므로 높이는 분당 3cm 증가한다. 처음 높이는 6cm이고 높이 78cm에는 24분이 걸린다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_향림중_2학기_중간_중2_유사/q25-solution.plan.json"
   },
   {
     "id": 26,

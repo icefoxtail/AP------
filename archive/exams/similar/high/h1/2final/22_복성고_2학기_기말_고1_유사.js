@@ -544,7 +544,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-108",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_복성고_2학기_기말_고1_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_복성고_2학기_기말_고1_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_2학기_기말_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "평행이동 전후 유리곡선과 두 점근선 중심 (-2,3), (-1,1)이 표시되며 두 번째 중심은 첫 곡선을 통과한다.",
+    "solutionImageCaption": "f의 점근선 교점 (-2,3)을 (1,-2)만큼 옮긴 g의 교점 (-1,1)은 원래 f 곡선 위에도 놓인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_복성고_2학기_기말_고1_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -589,7 +594,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-115",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_복성고_2학기_기말_고1_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_복성고_2학기_기말_고1_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_2학기_기말_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "제곱근의 두 원본 특징점과 제한 구간의 유리함수 양 끝의 최댓값·최솟값을 한 좌표평면의 실제 곡선과 네 점으로 나타낸다.",
+    "solutionImageCaption": "해설의 원함수 y=−3√(x+3)+3은 (-3,3)에서 시작해 (-2,0)을 지나며, h(x)=(-3x+1)/(x+3)는 [-1,1]에서 2에서 −1/2까지 감소한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_복성고_2학기_기말_고1_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -903,7 +913,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-119",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_복성고_2학기_기말_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_복성고_2학기_기말_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_2학기_기말_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "제곱근 곡선과 평행한 세 직선이 각각 두 점에서 교차, 한 점에서 접함, 만나지 않음의 차이를 보여 준다.",
+    "solutionImageCaption": "k=3에서는 (1,2),(3,0) 두 교점, k=7/2에서는 (5/2,1) 접점 하나이고 k=4에서는 만나지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_복성고_2학기_기말_고1_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -942,7 +957,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-108",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_복성고_2학기_기말_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_복성고_2학기_기말_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_2학기_기말_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "양수 가지 y=9/x와 음수 가지 y=4/x, 대각선 y=−x 위 점 Q 및 수직 PQ·수평 QR과 삼각형 닫는 변 RP가 표시된다.",
+    "solutionImageCaption": "등호 조건 |t|=√6의 양수 가지를 택하면 P=(√6,3√6/2), Q=(√6,−√6), R=(−2√6/3,−√6)로 △PQR 넓이는 25/2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_복성고_2학기_기말_고1_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

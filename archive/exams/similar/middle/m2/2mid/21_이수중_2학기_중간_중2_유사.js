@@ -375,7 +375,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-101",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_2학기_중간_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "큰 직각삼각형 ABC는 AB=18, AC=24, BC=30이다. 빗변 위 점 E에서 BE=6, DE=8이며 DE는 BE에 수직이므로 BD=10이다.",
+    "solutionImageCaption": "빗변을 6과 24로 나누고 그 빗변에 수직인 8의 선분으로 6-8-10 삼각형을 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_이수중_2학기_중간_중2_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -810,7 +815,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_2학기_중간_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD에서 A의 이등분선은 BC의 점 F, D의 이등분선은 점 E에 닿는다. B-E-F-C 순서이고 BE=4, EF=6, FC=4이다.",
+    "solutionImageCaption": "평행사변형에서 두 각의 이등분선이 윗변을 각각 길이 10의 구간으로 나누며 가운데 6이 남는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_이수중_2학기_중간_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -1217,6 +1227,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 26,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_이수중_2학기_중간_중2_유사/q26-solution.svg",
+    "solutionImageAlt": "9-12-15 직각삼각형 ABC의 내심 I에서 BC에 내린 수선은 3이다. 삼각형 IBC의 밑변 BC는 12이므로 넓이는 18이다.",
+    "solutionImageCaption": "내심에서 변 BC까지의 거리가 3이므로 밑변 12인 삼각형의 높이가 곧 반지름이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_이수중_2학기_중간_중2_유사/q26-solution.plan.json"
   }
 ];

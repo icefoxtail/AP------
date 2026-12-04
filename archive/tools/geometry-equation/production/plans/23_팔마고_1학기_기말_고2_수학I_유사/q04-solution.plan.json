@@ -201,7 +201,7 @@
         "id": "lBC",
         "ownerSegment": "sBC",
         "text": "8sqrt(3)",
-        "factRole": "GIVEN"
+        "factRole": "CONCLUSION"
       }
     ]
   },
@@ -215,12 +215,19 @@
     {
       "id": "source",
       "condition": "반지름의 길이가 $8$인 원에 내접하는 삼각형 $ABC$가 있다. $\\angle A = 120^\\circ$일 때, 이 삼각형의 가장 긴 변의 길이는?",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles[0]",
+        "displaySegments",
+        "planeMarks.angles[0]",
+        "planeMarks.expressionLabels"
+      ]
     }
   ],
   "newVisualInformation": [
     "원의 반지름 8",
     "내접각 A=120°와 마주 보는 가장 긴 현 BC",
     "사인법칙의 결과 BC=8√3"
-  ]
+  ],
+  "sourceQuote": "반지름의 길이가 $8$인 원에 내접하는 삼각형 $ABC$가 있다. $"
 }

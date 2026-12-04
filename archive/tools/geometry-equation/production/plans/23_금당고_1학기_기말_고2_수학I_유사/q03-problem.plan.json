@@ -304,16 +304,22 @@
     "width": 550,
     "height": 450
   },
-  "caption": "변의 길이가 6인 정육각형 ABCDEF에서 M은 BC의 중점이고 ME가 연결된 그림이다.",
-  "accessibilityDescription": "변의 길이가 6인 정육각형 ABCDEF에서 M은 BC의 중점이고 ME가 연결된 그림이다.",
+  "caption": "정육각형에서 변 BC의 중점 M과 꼭짓점 E를 잇는다. 한 변의 길이는 6이다.",
+  "accessibilityDescription": "정육각형에서 변 BC의 중점 M과 꼭짓점 E를 선분으로 연결한다. 한 변의 길이는 6이다.",
   "sourceConditions": [
     {
       "id": "source",
       "condition": "한 변 6인 정육각형 ABCDEF와 BC의 중점 M; ME 길이를 질문",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.expressionLabels",
+        "planeMarks.equalLengths"
+      ]
     }
   ],
   "newVisualInformation": [
     "정육각형의 변·중점과 선분 ME"
-  ]
+  ],
+  "sourceQuote": "한 변의 길이가 $6$인 정육각형 $ABCDEF$에서"
 }

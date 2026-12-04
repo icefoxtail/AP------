@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      3,
+      -10,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-6",
+          "-3/2"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "label": "y=-3x/2-6",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "O",
+          "length": true,
+          "dashed": true
+        },
+        {
+          "id": "rise",
+          "from": "O",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "가로 4 증가, 세로 6 감소",
+  "accessibilityDescription": "좌표평면에서 직선의 두 점 (−4,0)과 (0,−6) 사이에 가로 4 증가, 세로 6 감소가 나타난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 점을 잇는 직선",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "두 점 $(-4, 0)$, $(0, -6)$을 지나는 직선의 "
+    },
+    {
+      "id": "c2",
+      "condition": "가로 변화와 세로 변화",
+      "mappedTo": "graphPlan.overlays.segments",
+      "sourceQuote": "-6 - 0}{0 - (-4)} = \\dfrac{-6}{4} "
+    }
+  ],
+  "newVisualInformation": [
+    "기울기 계산을 가로·세로 변화량으로 표시한다."
+  ]
+}

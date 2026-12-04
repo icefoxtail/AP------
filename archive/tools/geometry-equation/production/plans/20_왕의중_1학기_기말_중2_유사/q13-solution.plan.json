@@ -1,0 +1,45 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true,
+        "label": "가능 개수",
+        "color": "BLUE"
+      }
+    ]
+  },
+  "caption": "아이스크림 개수는 음이 아닌 정수이며 최대 5개이다.",
+  "accessibilityDescription": "수직선에서 0부터 5까지의 정수 위치를 표시하고, 5를 포함하는 닫힌 경계로 최대 개수를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "가능한 개수",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "아이스크림을 $x$개 산다고 하면 사탕은 $(12-x)$개이므로 "
+    },
+    {
+      "id": "c2",
+      "condition": "최대 경계",
+      "mappedTo": "numberLine.rows[0].pieces[0].hi",
+      "sourceQuote": "x \\le 5  \n\\end{aligned}\n$$\n\n  \n따라서 아"
+    }
+  ],
+  "newVisualInformation": [
+    "0에서 5까지의 정수 선택과 닫힌 최대 경계."
+  ]
+}

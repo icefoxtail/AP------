@@ -1,0 +1,648 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "7"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "7"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "30"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "30"
+                },
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "6"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "30"
+                },
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "PL0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-4478460969082653",
+              "denominator": "1000000000000000"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "PR0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "30229611541307907",
+              "denominator": "500000000000000"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "PL1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-4478460969082653",
+              "denominator": "1000000000000000"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "PR1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "30229611541307907",
+              "denominator": "500000000000000"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "PL2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-4478460969082653",
+              "denominator": "1000000000000000"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "PR2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "30229611541307907",
+              "denominator": "500000000000000"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "PL0",
+    "PR0",
+    "PL1",
+    "PR1",
+    "PL2",
+    "PR2"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sDF",
+      "refs": [
+        "D",
+        "F"
+      ]
+    },
+    {
+      "id": "sGI",
+      "refs": [
+        "G",
+        "I"
+      ]
+    },
+    {
+      "id": "sPL0PR0",
+      "refs": [
+        "PL0",
+        "PR0"
+      ],
+      "arrow": "BOTH"
+    },
+    {
+      "id": "sPL1PR1",
+      "refs": [
+        "PL1",
+        "PR1"
+      ],
+      "arrow": "BOTH"
+    },
+    {
+      "id": "sPL2PR2",
+      "refs": [
+        "PL2",
+        "PR2"
+      ],
+      "arrow": "BOTH"
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "hiddenPointNames": [
+    "PL0",
+    "PR0",
+    "PL1",
+    "PR1",
+    "PL2",
+    "PR2"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "dimensions": [],
+    "textLabels": [
+      {
+        "id": "line0",
+        "at": [
+          -5.877980021920982,
+          15
+        ],
+        "text": "l",
+        "labelKind": "MATH",
+        "anchor": "W"
+      },
+      {
+        "id": "line1",
+        "at": [
+          -7,
+          10
+        ],
+        "text": "m",
+        "labelKind": "MATH",
+        "anchor": "W"
+      },
+      {
+        "id": "line2",
+        "at": [
+          -5.877980021920982,
+          0
+        ],
+        "text": "n",
+        "labelKind": "MATH",
+        "anchor": "W"
+      }
+    ],
+    "parallels": [
+      {
+        "id": "parallelLines",
+        "count": 1,
+        "segments": [
+          "sPL0PR0",
+          "sPL1PR1",
+          "sPL2PR2"
+        ]
+      }
+    ],
+    "callouts": [
+      {
+        "id": "leftln",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "B",
+          "C"
+        ],
+        "at": "LEFT",
+        "scale": 2.5,
+        "dimensions": [
+          {
+            "id": "d1",
+            "from": "A",
+            "to": "C",
+            "label": "15",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "d2",
+            "from": "A",
+            "to": "B",
+            "label": "6",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          }
+        ]
+      },
+      {
+        "id": "cd4",
+        "kind": "SEGMENT",
+        "path": [
+          "D",
+          "E",
+          "F"
+        ],
+        "at": "ABOVE",
+        "scale": 2,
+        "dimensions": [
+          {
+            "id": "d4",
+            "from": "D",
+            "to": "E",
+            "label": "8",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "d3",
+            "from": "E",
+            "to": "F",
+            "label": "12",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          }
+        ]
+      },
+      {
+        "id": "rightln",
+        "kind": "SEGMENT",
+        "path": [
+          "G",
+          "H",
+          "I"
+        ],
+        "at": "BELOW",
+        "scale": 1.5,
+        "dimensions": [
+          {
+            "id": "d5",
+            "from": "G",
+            "to": "I",
+            "label": "30",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "d6",
+            "from": "H",
+            "to": "I",
+            "label": "18",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "21번의 점과 선분 관계",
+  "accessibilityDescription": "21번의 점과 선분 관계이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "[서술형 1] 서로 평행한 세 직선 $l$, $m$, $n$과 세 사선의 교점을 위에서부터 각각 $A,B,C$, $D,E,F$, $G,H,I$라 하자. $AC=15\\mathrm{cm}$, $AB=6\\mathrm{cm}$, $EF=12\\mathrm{cm}$, $GI=30\\mathrm{cm}$이고 $DE=x\\mathrm{cm}$, $HI=y\\mathrm{cm}$이다. $3x-y$의 값을 구하는 과정을 서술하시오. [4점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "[서술형 1] 서로 평행한 세 직선 $l$, $m$, $n$과 세"
+    }
+  ],
+  "newVisualInformation": [
+    "2:3부분비와3:5부분전체비를서로다른괄호로명확히표시한다."
+  ],
+  "sourceQuote": "[서술형 1] 서로 평행한 세 직선 $l$, $m$, $n$과 세"
+}

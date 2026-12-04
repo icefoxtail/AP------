@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      33,
+      -20,
+      325
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "300",
+          "-10"
+        ],
+        "domain": [
+          "0",
+          "30"
+        ],
+        "label": "y=300-10x",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "5",
+        "10",
+        "20",
+        "25"
+      ],
+      "y": [
+        "50",
+        "100",
+        "200",
+        "250"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "300",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "15",
+          "y": "150",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "30",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "p",
+          "from": "B",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 10,
+      "y": 1
+    }
+  },
+  "caption": "독서 일수에 따른 남은 페이지",
+  "accessibilityDescription": "독서 일수가 늘어날수록 남은 쪽수가 줄어드는 직선이며, (0,300), (15,150), (30,0)을 지난다.",
+  "sourceConditions": [
+    {
+      "id": "model",
+      "condition": "남은 분량 일차식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = 300-10x$  \n(4-2) $x=15$를 대입하면"
+    },
+    {
+      "id": "mid",
+      "condition": "15일 후 150쪽",
+      "mappedTo": [
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.guides[0]"
+      ],
+      "sourceQuote": "$x=15$를 대입하면 $y = 300-10(15) = 150"
+    },
+    {
+      "id": "end",
+      "condition": "30일 후 0쪽",
+      "mappedTo": "graphPlan.overlays.points[2]",
+      "sourceQuote": "다 읽었을 때 남은 분량은 $0$쪽이므로 $0 = 300-10"
+    }
+  ],
+  "newVisualInformation": [
+    "세 시점의 남은 분량을 같은 감소 그래프에 표시한다."
+  ]
+}

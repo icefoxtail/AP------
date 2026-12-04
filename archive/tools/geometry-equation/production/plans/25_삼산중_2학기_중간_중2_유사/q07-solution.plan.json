@@ -1,0 +1,262 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "4",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPD",
+      "refs": [
+        "P",
+        "D"
+      ]
+    },
+    {
+      "id": "sBP",
+      "refs": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "id": "sPC",
+      "refs": [
+        "P",
+        "C"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rPDC",
+      "refs": [
+        "P",
+        "D",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eSides",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sAC"
+        ]
+      },
+      {
+        "id": "eBaseDistances",
+        "count": 2,
+        "segments": [
+          "sBP",
+          "sPC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aACP",
+        "refs": [
+          "A",
+          "C",
+          "P"
+        ],
+        "value": 18.43494882,
+        "noLabel": true,
+        "style": "ARC",
+        "arcs": 1,
+        "equalGroup": 1,
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aPCD",
+        "refs": [
+          "P",
+          "C",
+          "D"
+        ],
+        "value": 18.43494882,
+        "noLabel": true,
+        "style": "ARC",
+        "arcs": 1,
+        "equalGroup": 1,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 440
+  },
+  "caption": "AB=AC이므로 AD는 BC의 수직이등분선이고, ㄷ의 조건까지 성립하면 P는 내심이다.",
+  "accessibilityDescription": "이등변삼각형 ABC에서 AD는 밑변 BC를 수직이등분하고 그 위의 P는 B, C까지 같은 거리에 있다. 조건 ㄷ의 두 C각이 같은 예시로 P가 내심임을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "isosceles",
+      "condition": "AB=AC인 이등변삼각형이다.",
+      "sourceQuote": "$\\overline{AB} = \\overline{AC}$인 이등변삼각형",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "bisector",
+      "condition": "AD는 꼭짓각 A의 이등분선이며 밑변 BC를 수직이등분한다.",
+      "sourceQuote": "$\\angle A$의 이등분선과 변 $BC$의 교점을",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "rightAngles[0]"
+      ]
+    },
+    {
+      "id": "equal",
+      "condition": "수직이등분선 위의 P는 PB=PC이다.",
+      "sourceQuote": "$\\triangle BPC$는 이등변삼각형이다",
+      "mappedTo": "planeMarks.equalLengths[1]"
+    },
+    {
+      "id": "conditional",
+      "condition": "ㄷ의 ∠ACP=∠PCD를 더 가정한 경우의 그림이다.",
+      "sourceQuote": "$\\angle ACP = \\angle PCD$이면",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AD가 BC를 수직이등분한다는 직각, PB=PC의 실제 같은 길이 표식과 ㄷ의 조건을 추가한 사례의 ∠ACP=∠PCD 같은 각 호를 구별해 보인다."
+  ]
+}

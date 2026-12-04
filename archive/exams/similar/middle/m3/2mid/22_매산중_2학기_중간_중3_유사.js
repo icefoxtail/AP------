@@ -266,6 +266,10 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "두 그래프가 모두 아래로 볼록하므로 $a > 0$이다. 이차함수 $y = ax^2$의 그래프는 $|a|$의 값이 클수록 폭이 좁아지므로, $y = 2x^2$보다 폭이 좁으려면 $$|a| > 2$$ $a > 0$이므로 $a > 2$이다. 보기 중 $a > 2$를 만족하는 수는 $3$뿐이므로 정답은 ⑤이다.",
+    "image": "assets/images/22_매산중_2학기_중간_중3_유사/q6-problem.svg",
+    "imageAlt": "실선 y=2x²과 계수가 a인 이차함수의 점선 그래프를 비교한다. 두 그래프는 원점을 꼭짓점으로 하며 점선이 더 좁다.",
+    "imageCaption": "실선 y=2x²과 그것보다 폭이 좁은 점선 y=ax²의 개형.",
+    "imageSize": "full",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -569,7 +573,12 @@ window.questionBank = [
     "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
     "solutionImageCaption": "직각 C, ∠A=30°, BC=8cm인 삼각형.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_매산중_2학기_중간_중3_유사/q12-problem.svg",
+    "imageAlt": "삼각형 ABC에서 C는 직각이고, A의 각은 30°, 변 BC는 8cm이다.",
+    "imageCaption": "직각 C, ∠A=30°, BC=8cm인 삼각형.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_매산중_2학기_중간_중3_유사/q12-problem.plan.json"
   },
   {
     "id": 13,
@@ -619,7 +628,12 @@ window.questionBank = [
     "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q13-solution.svg",
     "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
     "solutionImageCaption": "공통변 BC=12에 대한 45° 및 30°의 두 직각삼각형.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_매산중_2학기_중간_중3_유사/q13-problem.svg",
+    "imageAlt": "두 직각삼각형 ABC와 BCD를 나타낸다. 공통변 BC는 12이고, 각 ACB는 45°, 각 DBC는 30°이다.",
+    "imageCaption": "공통변 BC=12에 대한 45° 및 30°의 두 직각삼각형.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_매산중_2학기_중간_중3_유사/q13-problem.plan.json"
   },
   {
     "id": 14,

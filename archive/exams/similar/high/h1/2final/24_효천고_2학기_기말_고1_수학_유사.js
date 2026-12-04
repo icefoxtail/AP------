@@ -433,7 +433,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_효천고_2학기_기말_고1_수학.js#q8",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q08-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q08-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_효천고_2학기_기말_고1_수학_유사/q08-solution.plan.json",
+    "solutionImage": "assets/images/24_효천고_2학기_기말_고1_수학_유사/q8-solution.svg",
+    "solutionImageAlt": "쌍곡선과 원점을 지나는 기울기 2 직선, 두 교점 A B 및 길이 4√5인 선분 AB를 표시한다.",
+    "solutionImageCaption": "최솟값을 주는 k=0에서 y=8/x와 y=2x는 A(2,4), B(−2,−4)에서 만난다. 두 점 사이 거리는 4√5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -595,7 +599,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_효천고_2학기_기말_고1_수학.js#q11",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_효천고_2학기_기말_고1_수학_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/24_효천고_2학기_기말_고1_수학_유사/q11-solution.svg",
+    "solutionImageAlt": "6√x−9 무리함수, 역함수 포물선 가지, 대칭축 y=x와 공동 접점 (9,9)을 그린다.",
+    "solutionImageCaption": "k=−9일 때 f(x)=6√x−9와 역함수는 y=x에 대칭이며 T(9,9)에서 공통접선 y=x를 갖는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -759,7 +767,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_효천고_2학기_기말_고1_수학.js#q14",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_효천고_2학기_기말_고1_수학_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/24_효천고_2학기_기말_고1_수학_유사/q14-solution.svg",
+    "solutionImageAlt": "절댓값 유리함수의 두 가지, 수직점근선 x=−2, 수평 비교선 y=2·3, 해당 교점과 원점을 표시한다.",
+    "solutionImageCaption": "f(x)=|−3x/(x+2)|는 x=−2에서 정의되지 않는다. 수평선 y=2와의 교점은 x=−4/5, 4이고 y=3과는 x=−1에서만 만난다. y=0은 원점만 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -919,7 +931,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_효천고_2학기_기말_고1_수학.js#q17",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q17-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q17-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_효천고_2학기_기말_고1_수학_유사/q17-solution.plan.json",
+    "solutionImage": "assets/images/24_효천고_2학기_기말_고1_수학_유사/q17-solution.svg",
+    "solutionImageAlt": "x=0,4에서 영이 되고 x=2에서 높이 2인 절댓값 이차함수 그래프와 서로 다른 세 수평선이 교차하는 위치를 표현한다.",
+    "solutionImageCaption": "f(x)=|x²−4x|/2에 수평선 t₁=2−√2, t₂=2+√2, t₃=2+√6을 겹쳐 그렸다. 세 높이의 교점 수는 각각 4, 2, 2로 합이 8이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -1025,7 +1041,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_효천고_2학기_기말_고1_수학.js#q19",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_효천고_2학기_기말_고1_수학_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/24_효천고_2학기_기말_고1_수학_유사/q19-solution.svg",
+    "solutionImageAlt": "√(3x+1)−2와 그 역함수, 대칭선 y=x 및 주어진 세 점을 하나의 좌표계에 나타낸다.",
+    "solutionImageCaption": "두 조건에서 a=3, b=1이다. f는 (5,2),(8,3)을 지나고 역함수는 (3,8)을 지난다. (8,3)과 (3,8)은 y=x 대칭쌍이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1173,8 +1193,12 @@ window.questionBank = [
     "sourceQid": 22,
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_효천고_2학기_기말_고1_수학.js#q22",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q22-solution.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_효천고_2학기_기말_고1_수학_유사/q22-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q22-solution.plan.json",
+    "image": "assets/images/24_효천고_2학기_기말_고1_수학_유사/q22-problem.svg",
+    "imageAlt": "안쪽 F는 오각형이고, 둘레의 A B C D E는 각기 다른 모양의 사변형이다. 다섯 영역은 A-B-C-D-E-A 순으로 이웃하며 F는 모두와 이웃한다. 답이나 색은 표시하지 않는다.",
+    "imageCaption": "F를 둘러싼 A–B–C–D–E의 고리와 다섯 개의 서로 다른 사변형 영역을 그렸다. F는 A~E 모두와 변을 공유한다. 색칠이나 경우의 수는 표시하지 않았다.",
+    "imageSize": "full"
   },
   {
     "id": 23,

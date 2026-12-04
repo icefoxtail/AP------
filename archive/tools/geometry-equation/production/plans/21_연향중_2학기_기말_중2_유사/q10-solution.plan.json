@@ -1,0 +1,254 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Gp",
+        "op": "CENTROID",
+        "inputs": [
+          "G",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "G",
+    "Gp",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAG",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "sGGp",
+      "refs": [
+        "G",
+        "Gp"
+      ]
+    },
+    {
+      "id": "sGpD",
+      "refs": [
+        "Gp",
+        "D"
+      ]
+    },
+    {
+      "id": "sGB",
+      "refs": [
+        "G",
+        "B"
+      ]
+    },
+    {
+      "id": "sGC",
+      "refs": [
+        "G",
+        "C"
+      ]
+    },
+    {
+      "id": "sGpB",
+      "refs": [
+        "Gp",
+        "B"
+      ]
+    },
+    {
+      "id": "sGpC",
+      "refs": [
+        "Gp",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "target",
+        "shapes": [
+          {
+            "polygon": [
+              "G",
+              "Gp",
+              "C"
+            ]
+          }
+        ],
+        "fill": "BLUE",
+        "label": "8",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm^2"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "caption": "두 무게중심이 만드는 삼각형들의 넓이 분할을 나타낸다.",
+  "accessibilityDescription": "두 무게중심으로 넓이가 72에서 24, 다시 8이 되는 분할을 나타낸다. 두 무게중심 G,G′를 각각 원문 삼각형에서 작도한다. GG′C의 실제 영역과 넓이 8을 표시한다.",
+  "sourceQuote": "점 $G$는 삼각형 $ABC$의 무게중심이고, 점 $G'$는 삼각",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 무게중심 G,G′를 각각 원문 삼각형에서 작도한다.",
+      "sourceQuote": "중심이고, 점 $G'$는 삼각형 $GBC$의 무게중심이다. 삼각형",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "pointNames.Gp"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "GG′C의 실제 영역과 넓이 8을 표시한다.",
+      "sourceQuote": "GBC$를 넓이가 같은 세 삼각형으로 나눈다.  \n$$\\begin",
+      "mappedTo": [
+        "planeMarks.regions[0]",
+        "displaySegments[5]",
+        "displaySegments[10]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 무게중심 G,G′를 각각 원문 삼각형에서 작도한다.",
+    "GG′C의 실제 영역과 넓이 8을 표시한다."
+  ],
+  "pointNames": {
+    "Gp": "G'"
+  },
+  "hiddenPointNames": [
+    "D"
+  ],
+  "hiddenPointStyle": "NONE"
+}

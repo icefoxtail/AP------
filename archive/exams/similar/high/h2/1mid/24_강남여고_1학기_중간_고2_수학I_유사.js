@@ -176,7 +176,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_강남여고_1학기_중간_고2_수학I_유사/q4-solution.svg",
+    "solutionImageAlt": "두 반지름 길이가 8인 선분이 중심각 45도로 만나고 그 끝점이 같은 원호로 연결되어 있다.",
+    "solutionImageCaption": "해설에서 호의 길이 2π와 중심각 π/4로 계산한 반지름 8의 부채꼴이다. 넓이 8π는 그림에 표시하지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_1학기_중간_고2_수학I_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -748,7 +753,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_강남여고_1학기_중간_고2_수학I_유사/q17-solution.svg",
+    "solutionImageAlt": "좌우 대칭인 두 감소 지수형 곡선이 x=16에서 높이 15로 만나며, x축의 A=12와 B=20을 지난다.",
+    "solutionImageCaption": "해설에서 구한 a=16인 함수 f(x)=−2^|x−16|+16의 두 가지와 x절편 A(12,0), B(20,0), 꼭짓점(16,15)을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_1학기_중간_고2_수학I_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -793,7 +803,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_강남여고_1학기_중간_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "두 로그 곡선 f와 g가 있고, 세로 점근선 x=2 위의 점 A에서 기울기 -1인 직선이 점 B까지 이어진 모습이 보인다.",
+    "solutionImageCaption": "해설 단계: 점근선과 g의 교점 A(2,6), 기울기 −1인 직선상의 B(5,3), 여기서 계산한 k=2를 반영한 두 로그곡선을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_1학기_중간_고2_수학I_유사/q18-solution.plan.json"
   },
   {
     "id": 19,

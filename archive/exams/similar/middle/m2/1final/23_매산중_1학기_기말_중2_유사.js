@@ -612,7 +612,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "주어진 두 점을 지나는 직선과 원점을 지나는 비교 직선이 평행함을 보인다.",
+    "solutionImageCaption": "기울기 -2인 평행한 두 직선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -660,7 +665,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 14,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "x절편 3, y절편 -4, 가로 변화 3과 세로 변화 4를 표시한다.",
+    "solutionImageCaption": "두 절편과 기울기 삼각형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -710,7 +720,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "예시 a=-1,b=2일 때 y=-x-2이다. 제2,3,4사분면을 지나는 개형이며 수치는 예시이다.",
+    "solutionImageCaption": "음의 기울기와 음의 y절편인 대표 직선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -803,7 +818,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 17,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "두 주어진 직선이 (-4,1)에서 교차하며 두 식을 동시에 만족한다.",
+    "solutionImageCaption": "두 직선의 교점 (-4,1)",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -943,7 +963,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "동생의 거리 f(x)=5x+300, 형의 거리 g(x)=8x이다. 동생의 시작점은 (0,300), 결승점은 (180,1200)이고 형의 결승점 C는 (150,1200)이다. 두 직선은 (100,800)에서 만난다.",
+    "solutionImageCaption": "동생의 거리 f(x)=5x+300, 형의 거리 g(x)=8x와 출발·결승 시각 및 추월 지점을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1029,7 +1054,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 22,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "정육각형 한 개는 6개, 두 개는 11개, 세 개는 16개 성냥개비를 쓴다. 새 육각형을 붙일 때 기존 변 하나를 공유한다.",
+    "solutionImageCaption": "한 변씩 공유하는 정육각형 세 개의 배열을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1116,6 +1146,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "첫 그림은 가로 5, 세로 3인 직사각형이다. 둘째 그림은 두 직선의 공통점 (0,1) 위아래에 m=3,-1인 경우를 예시한다. 밑변과 높이가 각각 2인 두 삼각형이며 m=1은 퇴화하여 제외한다. m=0,2도 조건을 만족한다.",
+    "solutionImageCaption": "수준별 4-①의 직사각형과 4-②의 상하 삼각형",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q24-solution.plan.json"
   }
 ];

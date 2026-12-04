@@ -1,0 +1,71 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "p",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "5",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "k=5",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "5",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "k=6",
+        "color": "GREEN",
+        "pieces": [
+          {
+            "lo": {
+              "value": "6",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "p의 범위 x>5가 q의 범위에 모두 들어가려면 k≤5이다. k=5는 포함하고 k=6은 5와 6 사이의 p를 놓친다.",
+  "accessibilityDescription": "세 수직선에서 x>5, x≥5, x≥6을 비교한다. 5의 열린 점과 닫힌 점, 6의 닫힌 점을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$k=5$이면 $x>5$인 모든 실수에 대해",
+      "mappedTo": "numberLine.rows[1]"
+    },
+    {
+      "id": "p",
+      "condition": "p의 해집합 x>5",
+      "mappedTo": "numberLine.rows[0]"
+    },
+    {
+      "id": "counter",
+      "condition": "k>5이면 p가 참이고 q가 거짓인 수가 존재한다. k=6은 그 예시이다.",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "충분조건의 포함관계와 경계 5의 열린 점·닫힌 점을 나란히 나타내고 경계를 넘긴 반례를 비교한다."
+  ]
+}

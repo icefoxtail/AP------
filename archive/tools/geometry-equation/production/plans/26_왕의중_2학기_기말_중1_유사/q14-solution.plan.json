@@ -1,0 +1,55 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "정사각형 전체"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 6,
+            "height": 6
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "빼는 부분"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 6,
+            "height": 6
+          }
+        ],
+        "dims": []
+      }
+    }
+  ],
+  "caption": "정사각형의 회전으로 생긴 원기둥에서 같은 반지름과 높이의 원뿔을 뺀다.",
+  "accessibilityDescription": "정사각형의 회전으로 생긴 원기둥에서 같은 반지름과 높이의 원뿔을 뺀다.",
+  "sourceQuote": "정사각형 전체를 돌리면 반지름과 높이가 각각 6 cm인",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "정사각형 전체를 돌리면 반지름과 높이가 각각 6 cm인",
+      "condition": "정사각형의 회전으로 생긴 원기둥에서 같은 반지름과 높이의 원뿔을 뺀다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정사각형의 회전으로 생긴 원기둥에서 같은 반지름과 높이의 원뿔을 뺀다."
+  ]
+}

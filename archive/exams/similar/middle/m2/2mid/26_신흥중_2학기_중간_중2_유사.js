@@ -49,7 +49,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. AB와 AC의 길이가 같고, AD가 A에서 BC 위의 점 D로 이어진다. 각 BAD는 35도로 표시되어 있고, 각 C는 x로 표시되어 있다.",
+    "solutionImageCaption": "해설: 각 C = 55° (꼭짓각 70°, 두 밑각 같음). 이등변삼각형 ABC에서 꼭짓점 A의 각 이등분선 AD가 BC와 만나는 점 D를 보여 준다. 각 BAD는 35도이고 각 C는 x로 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -98,7 +103,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-209",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 왼쪽에 사각형 ABCD, 오른쪽에 사각형 EFGH가 그려져 있다. 왼쪽 사각형의 아래쪽 변 BC에 15 cm, 오른쪽 사각형의 아래쪽 변 FG에 x가 표시되어 있다.",
+    "solutionImageCaption": "해설: FG = 20 cm (닮음비 3:4). 서로 닮은 사각형 ABCD와 EFGH를 나란히 나타낸 그림이다. 사각형 ABCD의 변 BC는 15 cm이고, 사각형 EFGH에서 변 BC에 대응하는 변 FG는 x cm로 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -146,7 +156,18 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q3-solution.svg",
+    "solutionImageAlt": "해설용: 인접각 B=72°, C=108°이고 대각 A=C=108°.; 원문의 점선·길이·각·점 표기 유지.",
+    "solutionImageCaption": "해설: 인접각 B=72°, C=108°이고 대각 A=C=108°. 이웃각의 합 180°에서 2t+3t=180°, t=36°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q03-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_중간_중2_유사/q3-problem.svg",
+    "imageAlt": "도형의 점·선·각·길이를 전부 표시. 평행사변형 ABCD; 인접한 각 B:C=2:3.",
+    "imageCaption": "원문 조건 기반 중등 유사 기하 도형: 평행사변형 ABCD; 인접한 각 B:C=2:3.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q03-problem.plan.json"
   },
   {
     "id": 4,
@@ -195,7 +216,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 직사각형 ABCD의 네 변과 두 대각선이 그려져 있고, 두 대각선이 만나는 점 O가 표시되어 있다. 왼쪽 변 AB 옆에 10 cm, 대각선 BD 옆에 16 cm가 표시되어 있다.",
+    "solutionImageCaption": "해설: OA = OB = 8 cm, 둘레 26 cm. 직사각형 ABCD와 두 대각선의 교점 O를 나타낸 그림이다. 대각선 BD는 16 cm이고 변 AB는 10 cm로 주어져 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -244,7 +270,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q5-solution.followup.svg",
+    "solutionImageAlt": "삼각형 ABC에서 각 B=40°, 각 C=70°를 나타내고, 변 AB에는 2x+1, 변 BC에는 x+6이 표시되어 있다.",
+    "solutionImageCaption": "해설: 각 A = 각 C = 70°, AB = BC, x = 5. 삼각형 ABC에서 각 B는 40도, 각 C는 70도이고, 변 AB와 BC의 길이가 식으로 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q05-solution-reviewed-alt.plan.json"
   },
   {
     "id": 6,
@@ -293,7 +324,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. I가 삼각형 ABC 내부에 있고, B와 C에서 I로 선분이 이어진다. 각 ABI는 35도, BCI는 20도, BAC는 x로 적혀 있다.",
+    "solutionImageCaption": "해설: 각 B = 70°, 각 C = 40°, 각 BAC = 70°. 삼각형 ABC의 내심 I와 각 ABI, BCI를 보여 준다. 각 ABI는 35도, BCI는 20도이고, 각 BAC는 x로 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -342,7 +378,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. O에서 A, B, C로 선분이 이어지고, OAC는 40도, OBC는 25도, ACB는 x로 적혀 있다.",
+    "solutionImageCaption": "해설: OA = OB = OC, 각 ACB = 65°. 삼각형 ABC와 외심 O를 보여 준다. 각 OAC는 40도, OBC는 25도이고, 각 ACB는 x로 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -391,7 +432,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q8-solution.followup.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 AB=14cm, BD=8cm, DC=12cm와 AD와 EC의 평행 관계, B의 직각, 사각형 ABDE를 확인한다.",
+    "solutionImageCaption": "해설: 삼각형 ADE와 ADC는 등적, 사각형 ABDE 넓이 140 cm². 직각삼각형 ABC에서 점 D가 변 BC 위에 있고, AD와 평행한 선분 EC가 그려진 사각형 ABDE를 나타낸 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q08-solution-reviewed-alt.plan.json"
   },
   {
     "id": 9,
@@ -440,7 +486,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. O에서 두 대각선이 수직으로 만나고, AO는 10센티미터, BO는 15센티미터로 적혀 있다. AE와 EB에는 2와 1의 비를 나타내는 표시가 있다.",
+    "solutionImageCaption": "해설: BD = 30 cm, 넓이 EBD = 50 cm². 마름모 ABCD의 두 대각선이 만나는 점 O와 변 AB 위의 점 E를 나타낸 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -490,7 +541,13 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "해설용: AB=AF=10 cm, FD=5 cm, 닮음 ABF∼DEF에서 DE=5 cm.; 원문의 점선·길이·각·점 표기 유지.",
+    "solutionImageCaption": "해설: AB=AF=10 cm, FD=5 cm, 닮음 ABF∼DEF에서 DE=5 cm. BF가 ∠B를 이등분하고, AD∥BC, AB∥DE.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -539,7 +596,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-209",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 두 삼각형 ABC와 DEF가 나란히 있고, 대응하는 변 AB와 DE 옆에 각각 3과 4가 적혀 있으며, 삼각형 ABC 안에는 넓이 36 제곱센티미터가 표시되어 있다.",
+    "solutionImageCaption": "해설: 넓이비 9:16, 넓이 DEF = 64 cm². 닮음비가 3 대 4인 두 삼각형 ABC와 DEF를 나타낸 것이고, 삼각형 ABC의 넓이는 36 제곱센티미터로 주어져 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -588,7 +650,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 한 직선 위에 A, B, C가 왼쪽부터 순서대로 놓여 있고, A와 B 사이 위쪽에 점 D가 있다. D에서 A, B, C로 선분이 이어지며, C에서 D를 지나 왼쪽 위로 뻗은 직선 끝에 E가 있다. 선분 AD, DB, BC에는 같은 길이 표시가 있고, D의 각 ADE에는 84, C의 각 ACD에는 x가 적혀 있다.",
+    "solutionImageCaption": "해설: 이등변삼각형 각 관계 3x = 84°, 각 ACD = 28°. 한 직선 위에 세 점 A, B, C가 순서대로 있고, 그 위쪽의 점 D와 직선 CD를 D 너머로 늘인 점 E를 이어 만든 그림. 선분 AD, DB, BC에 같은 길이 표시가 있고, 각 ADE에 84, 각 ACD에 x가 적혀 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -637,7 +704,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. AB는 15센티미터, AD는 22센티미터로 적혀 있고, B, F, E, C가 한 직선 위에 순서대로 보인다.",
+    "solutionImageCaption": "해설: BE = CF = 15 cm, BF = 7 cm, FE = 8 cm. 평행사변형 ABCD에서 각 A와 각 D의 이등분선이 변 BC와 만나는 점 E, F를 나타낸 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -687,7 +759,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 14,
-    "variationType": "STRUCTURAL"
+    "variationType": "STRUCTURAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 사각형, 사다리꼴, 평행사변형, 직사각형, 마름모, 정사각형이 화살표로 연결되어 있다.",
+    "solutionImageCaption": "해설: ③ 마름모의 두 대각선 길이가 같으면 정사각형. 여러 가지 사각형이 더 특별한 사각형으로 이어지는 관계를 나타낸 도식이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -834,7 +911,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 삼각형 ABC 안에 내심 I가 있고, 세 꼭짓점 A, B, C의 각에 각각 x, 2x, 3x가 적혀 있다. I에서 B와 C로 선분이 그어져 있고, 각 BIC에는 값 없는 호 표시가 있다.",
+    "solutionImageCaption": "해설: 각 A = 30°, 각 BIC = 105°. 세 내각의 크기의 비가 1 대 2 대 3인 삼각형 ABC와 그 내심 I를 나타낸 것이고, 세 각을 x, 2x, 3x로 표시하였다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -883,7 +965,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 삼각형 ABC의 세 꼭짓점과 내부의 외심 O가 있고, O에서 세 꼭짓점으로 선분이 그어져 있다. 세 반지름에 같은 길이 표시가 있고, 각 A에는 70이 적혀 있으며 각 BOC에는 값 없는 호 표시가 있다.",
+    "solutionImageCaption": "해설: 외심 중심각 BOC = 140°. 삼각형 ABC의 외심 O와 각 A의 크기 70도를 나타낸 것이다. 각 BOC에는 크기를 쓰지 않은 호 표시가 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -985,7 +1072,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. AF는 15센티미터, CG는 9센티미터로 적혀 있고, B, F, G가 직선 위에 순서대로 보인다.",
+    "solutionImageCaption": "해설: BF = 9 cm, BG = 15 cm, FG = 6 cm, 넓이 AFG = 45 cm². 정사각형 ABCD와 점 B를 지나는 직선, 그리고 A와 C에서 그 직선에 내린 수선의 발 F, G를 나타낸 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1029,7 +1121,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 삼각형 ABC의 밑변 BC의 중점 M이 있고, M에서 AB에 내린 수선의 발 D와 AC에 내린 수선의 발 E가 보인다. 각 A 옆에 72가 표시되어 있고, DM과 EM, BM과 MC에 각각 같은 길이 표시가 있으며 각 BMD에 x 표시가 있다.",
+    "solutionImageCaption": "해설: 수선의 발 D,E와 중점 M을 이용해 AB = AC; 각 BMD = 36°. 삼각형 ABC에서 변 BC의 중점 M과, M에서 두 변 AB, AC에 내린 수선의 발 D, E를 나타낸 그림이다. 각 A의 크기를 72로 표시하고 DM과 EM의 길이가 같음을 나타내었다. 구하는 각 BMD는 x로 표시하였다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1073,7 +1170,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 마름모 ABCD의 네 꼭짓점 A, B, C, D와 네 변, 대각선 AC가 그려져 있고 대각선 위에 중점 O가 표시되어 있다. 변 AB 위의 점 E와 변 CD 위의 점 F를 잇는 선분 EF가 점 O를 지나며, 선분 AC와 선분 EF에는 같은 길이임을 나타내는 눈금 표시가 각각 되어 있다. 꼭짓점 A에서 선분 AE와 선분 AO가 이루는 각이 50으로 적혀 있고, 꼭짓점 E에서 선분 EC와 선분 EF가 이루는 각은 표시 없이 그려져 있다.",
+    "solutionImageCaption": "해설: AECF는 직사각형, 각 CEF = 40°. 마름모 ABCD에서 대각선 AC의 중점 O를 지나도록 그은 선분 EF가 변 AB와 변 CD 위에 각각 점 E, F를 만드는 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1117,6 +1219,11 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 삼각형 ABC의 외심 O와 삼각형 ABO의 내심 I가 있다. 꼭짓점 A에서 선분 AI, AO, AC가 순서대로 놓여 있으며 각 BAI는 y, 각 OAC는 x로 표시되어 있다.",
+    "solutionImageCaption": "해설: (1) 각 IAC = x+y; (2) y = 35°. 삼각형 ABC의 외심 O와 삼각형 ABO의 내심 I가 표시되어 있고 각 BAI와 각 OAC가 각각 y와 x로 주어진 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q23-solution.plan.json"
   }
 ];

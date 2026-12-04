@@ -9,8 +9,9 @@
   },
   "caption":"0≤x≤2π에서 코사인 곡선과 y=1/2의 두 교점을 α, β로 보는 그래프",
   "accessibilityDescription":"0에서 2π까지 코사인 곡선과 수평선 y=1/2가 서로 다른 두 점에서 만난다.",
+  "sourceQuote": "이 만나는 두 점의 $x$좌표를 각각",
   "sourceConditions":[
-    {"id":"p1","condition":"0≤x≤2π, y=cos x", "mappedTo":"graphPlan.function/sourceDomain"},
+    {"id":"p1","condition":"0≤x≤2π, y=cos x", "mappedTo":["graphPlan.function","graphPlan.sourceDomain"]},
     {"id":"p2","condition":"y=1/2와의 교점 두 개", "mappedTo":"graphPlan.referenceLines[0]"}
   ],
   "newVisualInformation":["교점은 두 개임을 보이지만 해의 좌표 및 β−α 값은 표기하지 않는다."]

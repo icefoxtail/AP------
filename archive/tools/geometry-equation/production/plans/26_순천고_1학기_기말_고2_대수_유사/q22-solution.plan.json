@@ -40,18 +40,16 @@
         "1/6",
         "5/6",
         "3/2",
-        "13/6",
-        "17/6"
+        "13/6"
       ],
       "y": [
         "-1",
-        "1/2",
         "1"
       ]
     },
     "displaySize": "full"
   },
-  "caption": "(2sin x−1)(sin x+1)≥0은 sin x≥1/2 또는 sin x=−1이다. 경계각과 −1에 접하는 점을 비교한다.",
+  "caption": "해는 [π/6,5π/6] ∪ {3π/2} ∪ [13π/6,17π/6]이다. y=1/2와 y=−1의 교점을 그래프에서 비교한다.",
   "accessibilityDescription": "0부터 3π까지 사인곡선과 y=1/2, y=-1 직선을 함께 보여 주며 두 구간과 고립해 한 점을 구분한다.",
   "sourceConditions": [
     {
@@ -67,7 +65,10 @@
     {
       "id": "sc3",
       "condition": "경계각 π/6,5π/6,3π/2,13π/6,17π/6",
-      "mappedTo": "graphPlan.axisTickValues.x"
+      "mappedTo": [
+        "graphPlan.axisTickValues.x",
+        "caption"
+      ]
     }
   ],
   "newVisualInformation": [

@@ -1,0 +1,63 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원래 입체"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 12,
+              "depth": 8
+            },
+            "height": 5
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "뚫어 낸 각기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 2,
+              "depth": 2
+            },
+            "height": 5
+          }
+        ],
+        "dims": []
+      }
+    }
+  ],
+  "caption": "원래 상자와 뚫어 낸 각기둥의 높이가 같고 정사각형 두 면은 겉에서 사라진다.",
+  "accessibilityDescription": "원래 상자와 뚫어 낸 각기둥의 높이가 같고 정사각형 두 면은 겉에서 사라진다.",
+  "sourceQuote": "원래 겉넓이는 $2(12\\times8+12\\times5",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "원래 겉넓이는 $2(12\\times8+12\\times5",
+      "condition": "원래 상자와 뚫어 낸 각기둥의 높이가 같고 정사각형 두 면은 겉에서 사라진다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원래 상자와 뚫어 낸 각기둥의 높이가 같고 정사각형 두 면은 겉에서 사라진다."
+  ]
+}

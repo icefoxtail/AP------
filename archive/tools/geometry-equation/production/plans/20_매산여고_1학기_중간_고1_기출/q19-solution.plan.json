@@ -1,0 +1,37 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "PRISM",
+      "base": { "kind": "RECT", "width": 4, "depth": 3.618033988749895 },
+      "height": 1.381966011250105,
+      "names": "........"
+    }
+  ],
+  "segments": [
+    { "from": "#b0", "to": "#b2", "style": "AUTO", "role": "REF" },
+    { "from": "#b0", "to": "#t2", "style": "AUTO", "role": "ACCENT" }
+  ],
+  "dims": [
+    { "edge": ["#b0", "#b1"], "label": "a" },
+    { "edge": ["#b0", "#b3"], "label": "b" },
+    { "edge": ["#b0", "#t0"], "label": "c" },
+    { "from": "#b0", "to": "#t2", "label": "d" }
+  ],
+  "solidCaption": { "text": "직육면체의 세 변과 공간대각선" },
+  "sourceQuote": "어느 직육면체의 모든 모서리의 길이의 합이 $36$이고",
+  "caption": "서로 수직인 모서리 a, b, c와 공간대각선 d의 위치를 구분한다. 밑면 대각선을 거쳐 두 번 피타고라스 정리를 적용하면 d²=a²+b²+c²이다. 길이 비례는 주어진 합·겉넓이 조건을 만족하는 가능한 한 예를 근사한 것이며 원문이 각 길이를 지정했다는 뜻은 아니다.",
+  "accessibilityDescription": "직육면체에서 한 꼭짓점으로부터 서로 직각인 세 모서리 a, b, c와 반대편 윗꼭짓점까지 잇는 공간대각선 d를 표시한다. 밑면 대각선도 별도 선으로 표시해 두 차례 직각삼각형 관계를 확인할 수 있다.",
+  "sourceConditions": [
+    { "id": "shape", "condition": "입체는 직육면체이다.", "mappedTo": "solids[0].kind" },
+    { "id": "edge_a", "condition": "직육면체의 서로 수직인 첫 모서리의 길이를 a라 둔다.", "mappedTo": "dims[0].label" },
+    { "id": "edge_b", "condition": "둘째 모서리의 길이를 b라 둔다.", "mappedTo": "dims[1].label" },
+    { "id": "edge_c", "condition": "셋째 모서리의 길이를 c라 둔다.", "mappedTo": "dims[2].label" },
+    { "id": "space_diagonal", "condition": "구하는 직육면체의 공간대각선을 d라 둔다.", "mappedTo": "dims[3].label" }
+  ],
+  "newVisualInformation": [
+    "서로 직교하는 세 모서리 a, b, c가 같은 꼭짓점에서 출발하도록 위치를 보인다.",
+    "밑면 대각선과 공간대각선 d를 서로 다른 선으로 표시하여 두 단계 피타고라스 관계를 보인다."
+  ]
+}

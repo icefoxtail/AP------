@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      7,
+      -10,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-2/3"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "label": "y=-2x/3",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "-2/3"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "label": "y=-2x/3-5",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 직선은 기울기가 같고 y절편이 0에서 −5로 변한다.",
+  "accessibilityDescription": "원래 직선과 아래로 5만큼 옮긴 직선을 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원래 식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "y = -\\dfrac{2}{3}x$"
+    },
+    {
+      "id": "c2",
+      "condition": "이동한 식",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "y = -\\dfrac{2}{3}x - 5"
+    }
+  ],
+  "newVisualInformation": [
+    "원래 직선과 아래로 5만큼 옮긴 직선을 비교한다."
+  ]
+}

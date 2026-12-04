@@ -1,0 +1,67 @@
+{
+  "capability": "rational-spike-v1",
+  "graphPlan": {
+    "family": "rational",
+    "numerator": [
+      "3",
+      "1"
+    ],
+    "denominator": [
+      "1",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -7,
+      8
+    ],
+    "viewport": [
+      -7,
+      8,
+      -6,
+      8
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "제4사분면은 지나지 않는다.",
+  "accessibilityDescription": "점근선과 가지의 위치를 같이 보여 사분면 배제의 부호 판단을 확인한다.",
+  "sourceQuote": "$y=1+\\dfrac{2}{x+1}$",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$y=1+\\dfrac{2}{x+1}$",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    },
+    {
+      "id": "derived",
+      "condition": "제4사분면은 지나지 않는다.",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점근선과 가지의 위치를 같이 보여 사분면 배제의 부호 판단을 확인한다."
+  ]
+}

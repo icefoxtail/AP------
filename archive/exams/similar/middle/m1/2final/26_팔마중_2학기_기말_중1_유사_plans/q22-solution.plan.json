@@ -1,0 +1,47 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CYLINDER",
+      "radius": 3,
+      "height": 4
+    },
+    {
+      "kind": "CONE",
+      "radius": 6,
+      "height": 3
+    }
+  ],
+  "dims": [
+    {
+      "radius": "bottom",
+      "solid": "s1"
+    },
+    {
+      "height": true,
+      "solid": "s1"
+    },
+    {
+      "radius": "bottom",
+      "solid": "s2"
+    },
+    {
+      "height": true,
+      "solid": "s2",
+      "label": "h"
+    }
+  ],
+  "caption": "서로 다른 두 그릇의 밑면 반지름과 높이를 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "c22",
+      "sourceQuote": "옮긴 물의 부피는 변하지 않으므로",
+      "mappedTo": "solids",
+      "condition": "서로 다른 두 그릇의 밑면 반지름과 높이를 비교한다."
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 두 그릇의 밑면 반지름과 높이를 비교한다."
+  ]
+}

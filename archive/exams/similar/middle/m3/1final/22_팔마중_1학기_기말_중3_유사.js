@@ -713,7 +713,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "두 그래프는 아래쪽으로 열린 포물선(위로 볼록한 포물선)이며, 폭이 같고 서로 평행이동한 관계다.",
+    "solutionImageCaption": "f(x)=−3x²과 g(x)=−3(x−2)²+5는 폭이 같고 평행이동으로 포개진다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_팔마중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,

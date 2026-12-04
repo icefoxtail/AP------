@@ -1,0 +1,92 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vertex",
+        "x": "0",
+        "y": "0"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "-1/3",
+          "y": "1/3",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-1/3",
+          "y": "1",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": ["-1/3"],
+      "y": ["1/3", "1"]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B"
+  },
+  "caption": "8번의 y=3x² 그래프에서 A(-1/3, 1/3)와 보기 ⑤의 B(-1/3, 1)을 비교한다.",
+  "accessibilityDescription": "y=3x² 위의 A(-1/3, 1/3)와 보기 ⑤의 B(-1/3, 1)을 좌표와 눈금으로 비교한다.",
+  "newVisualInformation": [
+    "함수 계수로 그린 포물선",
+    "A(-1/3, 1/3)와 보기 ⑤의 B(-1/3, 1)의 이름·좌표·눈금",
+    "보기 ⑤가 그래프 위 점이 아님을 확인하는 비교 관계"
+  ],
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "원문 이차함수 y=3x²의 실제 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "함수에서 독립 계산한 꼭짓점",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point1",
+      "condition": "보기 ⑤와 같은 x좌표에서 그래프 위 대응점 A=(-1/3,1/3)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "point2",
+      "condition": "보기 ⑤의 그래프 밖 점 B=(-1/3,1)",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "ticks",
+      "condition": "두 점의 x=-1/3 및 y=1/3,1을 읽기 위한 최소 좌표 눈금",
+      "mappedTo": "graphPlan.axisTickValues"
+    }
+  ],
+  "sourceQuote": "다음 중 이차함수 $y = 3x^2$의 그래프 위의 점이 아닌 것은? [4점]"
+}

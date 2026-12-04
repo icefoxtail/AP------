@@ -414,7 +414,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q09-problem.plan.json",
+    "image": "assets/images/17_대구오성중_1학기_기말_중3_유사/q9-problem.svg",
+    "imageAlt": "기울기 3/4, y절편 3인 직선 위의 P와 수선의 발 A, y축 점 B 및 원점 O가 사다리꼴을 이룬다. P의 미지 좌표는 표시하지 않는다.",
+    "imageCaption": "주어진 직선 위의 P와 x축의 A, y절편 B로 만든 사다리꼴 PBOA.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "점 P(8,9), A(8,0), B(0,3), O(0,0)이 사다리꼴 PBOA를 이룬다. 높이 OA=8, 평행한 두 변은 BO=3과 AP=9이므로 넓이는 48이다.",
+    "solutionImageCaption": "사다리꼴 PBOA의 높이는 OA=8이고, 평행한 두 변의 길이는 BO=3, AP=9이다. 넓이는 (3+9)×8÷2=48이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -552,7 +561,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "y=-3(x-2)²의 꼭짓점은 (2,0)이고 y축과 (0,-12)에서 만난다. 보기의 (0,-3)과 다르다.",
+    "solutionImageCaption": "꼭짓점 (2,0)과 실제 y절편 (0,-12).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -598,7 +612,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "y=-3x²/4+5는 (-2,2)를 지나고 꼭짓점 V(0,5)를 갖는다.",
+    "solutionImageCaption": "점 (-2,2)를 지나는 포물선과 꼭짓점 (0,5).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -644,7 +663,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "세 포물선 중 y=-2(x-2)²+1은 꼭짓점 (2,1)을 첫 곡선과 공유하고 (0,-7)에서 셋째 곡선과 만난다.",
+    "solutionImageCaption": "구하는 포물선은 y=-2(x-2)²+1이며, 꼭짓점 (2,1)과 y절편 (0,-7)을 만족한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -690,7 +714,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "y=(x+2)²/2-8의 꼭짓점은 (-2,-8)이고 (2,0)을 지나며 y절편은 -6이다.",
+    "solutionImageCaption": "축 x=-2와 점 (2,0)을 이용한 그래프.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -734,7 +763,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선 y=2(x-2)²-7의 꼭짓점은 (2,-7)이고 점 (5,11)을 지난다.",
+    "solutionImageCaption": "최솟값 (2,-7)과 통과점 (5,11).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -826,7 +860,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "A(-2,9), B(-5,0), O(0,0), C(0,5)를 잇는 사각형의 넓이가 55/2가 된다.",
+    "solutionImageCaption": "꼭짓점 A, 음의 x절편 B, y절편 C와 사각형 ABOC.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -874,7 +913,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q19-problem.plan.json",
+    "image": "assets/images/17_대구오성중_1학기_기말_중3_유사/q19-problem.svg",
+    "imageAlt": "원점과 정사각형의 윗꼭짓점 A,D를 지나는 아래로 열린 포물선. B는 (2,0), 한 변의 길이는 4이며 미지 계수는 숨긴다.",
+    "imageCaption": "포물선이 O,A,D를 지나고 B의 x좌표가 2인 정사각형 ABCD.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "B(2,0), C(6,0), A(2,4), D(6,4) 및 포물선의 꼭짓점 (4,16/3)을 나타낸다.",
+    "solutionImageCaption": "정사각형의 세로 4와 꼭짓점의 대칭축 x=4.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -966,7 +1014,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "a=1인 곡선은 y절편 -6으로 제3사분면을 지나고 a=5/2인 경계곡선은 원점을 통과한다.",
+    "solutionImageCaption": "모든 사분면 통과 여부를 y절편의 부호로 비교.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1011,7 +1064,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q22-problem.plan.json",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "t=3에서 P(3,-2), Q(9/2,-2), 수평거리 PQ=3/2로 최소가 된다.",
+    "solutionImageCaption": "최소 수평거리 PQ와 Q(9/2,-2).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q22-solution.plan.json",
+    "image": "assets/images/17_대구오성중_1학기_기말_중3_유사/q22-problem.svg",
+    "imageAlt": "포물선 y=x²-4x+1 위의 점 P와 직선 y=2x-11 위의 점 Q가 같은 높이에 있고, 선분 PQ는 수평이다.",
+    "imageCaption": "포물선 위의 점 P와 직선 위의 점 Q를 같은 높이의 수평 선분으로 이은 그림이다.",
+    "imageSize": "full"
   },
   {
     "id": 23,
@@ -1060,7 +1122,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q23-problem.plan.json",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "넓이 S(x)=-3x²+18x는 x=3에서 27로 최대가 되며 이때 가로=9, 세로=3이다.",
+    "solutionImageCaption": "직사각형 넓이 함수 S(x)의 최고점.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q23-solution.plan.json",
+    "image": "assets/images/17_대구오성중_1학기_기말_중3_유사/q23-problem.svg",
+    "imageAlt": "삼각형 ABC의 밑변 BC 위에 H가 있고 AH는 BC에 수직이다. AH=6, BH=12, CH=6이며 삼각형 안에 직사각형 PQRS가 놓여 있다.",
+    "imageCaption": "삼각형 ABC 안에 직사각형 PQRS가 있다. AH⊥BC이고 AH=6, BH=12, CH=6이다.",
+    "imageSize": "full"
   },
   {
     "id": 24,

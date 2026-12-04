@@ -1,0 +1,227 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "떼어 낸 한 조각"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "SPHERE",
+            "radius": 4,
+            "names": {
+              "center": "O"
+            },
+            "cut": {
+              "kind": "OCTANT"
+            }
+          }
+        ],
+        "dims": [
+          {
+            "radius": "center"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "절단면 한 개"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "C0",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P0",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P1",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "C0",
+                "P0"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "90"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "circ",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "C0"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "4"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "C0",
+          "P0",
+          "P1"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "r1",
+            "refs": [
+              "C0",
+              "P0"
+            ]
+          },
+          {
+            "id": "r2",
+            "refs": [
+              "C0",
+              "P1"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 400
+        },
+        "hiddenPointNames": [
+          "C0",
+          "P0",
+          "P1"
+        ],
+        "hiddenPointStyle": "NONE",
+        "planeMarks": {
+          "arcs": [
+            {
+              "id": "arc",
+              "circle": "circ",
+              "center": "C0",
+              "from": "P0",
+              "to": "P1",
+              "side": "MINOR",
+              "highlight": false
+            }
+          ],
+          "angles": [
+            {
+              "id": "angle",
+              "refs": [
+                "P0",
+                "C0",
+                "P1"
+              ],
+              "value": 90,
+              "label": "90",
+              "style": "ARC",
+              "factRole": "GIVEN"
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "radius",
+              "from": "C0",
+              "to": "P0",
+              "label": "4",
+              "style": "CURVE",
+              "unit": "cm"
+            }
+          ],
+          "regions": [
+            {
+              "id": "area",
+              "fill": "LIGHT",
+              "label": "4pi",
+              "unit": "cm^2",
+              "factRole": "GIVEN",
+              "shapes": [
+                {
+                  "sector": {
+                    "center": "C0",
+                    "from": "P0",
+                    "to": "P1",
+                    "side": "MINOR"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "caption": "부채꼴의 두 반지름과 호"
+      }
+    }
+  ],
+  "caption": "팔분구 한 조각과 사분원 절단면 하나의 보조도",
+  "accessibilityDescription": "팔분구 한 조각과 사분원 절단면 하나의 보조도이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "구를 중심을 지나고 서로 수직인 세 평면으로 $8$등분하였다. 이 중 중심에 대하여 서로 마주 보는 두 조각을 떼어 내었더니 남은 입체도형의 부피가 $64\\pi\\,\\mathrm{cm}^3$이었다. 남은 입체도형의 겉넓이는? (4점)",
+      "mappedTo": "panels",
+      "sourceQuote": "구를 중심을 지나고 서로 수직인 세 평면으로 $8$등분하였다. 이"
+    }
+  ],
+  "newVisualInformation": [
+    "팔분구 한 조각과 사분원 한 면을 공식 보조도로 보여 준다. 두 조각이 면을 공유하지 않아 3×2=6면이라는 관계는 해설에서 설명한다."
+  ],
+  "sourceQuote": "구를 중심을 지나고 서로 수직인 세 평면으로 $8$등분하였다. 이"
+}

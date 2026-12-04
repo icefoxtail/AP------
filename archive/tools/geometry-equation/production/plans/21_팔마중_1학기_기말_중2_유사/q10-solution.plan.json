@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      5,
+      -6,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "-3/4"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-6",
+          "5"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-8/3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "보기 ②의 직선은 오른쪽 아래로 향하고 x절편 −8/3은 음수이다.",
+  "accessibilityDescription": "음의 기울기 및 음의 x절편을 갖는 직선.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "음의 기울기",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "기울기가 음수여야 하므로 ①, ②, ⑤ 중 하나이다.  \n(나"
+    },
+    {
+      "id": "c2",
+      "condition": "음의 x절편",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "(음수 만족)  \n⑤ $0 = -2x + 3 \\implies "
+    }
+  ],
+  "newVisualInformation": [
+    "음의 기울기 및 음의 x절편을 갖는 직선."
+  ]
+}

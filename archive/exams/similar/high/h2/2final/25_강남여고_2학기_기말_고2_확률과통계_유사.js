@@ -167,7 +167,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q03-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q03-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_확률과통계_유사/q03-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q3-solution.svg",
+    "solutionImageAlt": "표준정규분포 z=−1.5와 1.5 사이 대칭 두 영역 0.4332씩",
+    "solutionImageCaption": "표준정규분포 z=−1.5와 1.5 사이 대칭 두 영역 0.4332씩",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -220,7 +224,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q04-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q04-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_확률과통계_유사/q04-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q4-solution.svg",
+    "solutionImageAlt": "N(20,4²)에서 X≤14의 왼쪽 꼬리와 표준화 z=−1.5",
+    "solutionImageCaption": "N(20,4²)에서 X≤14의 왼쪽 꼬리와 표준화 z=−1.5",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -278,7 +286,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q05-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q05-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_확률과통계_유사/q05-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q5-solution.svg",
+    "solutionImageAlt": "N(60,6²)의 확률 구간 [51,66]을 z=−1.5,0,1의 두 색으로 분리",
+    "solutionImageCaption": "N(60,6²)의 확률 구간 [51,66]을 z=−1.5,0,1의 두 색으로 분리",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -510,7 +522,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_확률과통계_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q9-solution.svg",
+    "solutionImageAlt": "세 학교 A(70,10), B(80,10), C(80,15)의 평균 이동과 표준편차에 따른 봉우리 높이·폭 비교",
+    "solutionImageCaption": "세 학교 A(70,10), B(80,10), C(80,15)의 평균 이동과 표준편차에 따른 봉우리 높이·폭 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -567,7 +583,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q10-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q10-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_확률과통계_유사/q10-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q10-solution.svg",
+    "solutionImageAlt": "이항분포 B(400,1/5)의 정규근사 N(80,8²): a=68과 88 사이 두 면적 0.4332·0.3413",
+    "solutionImageCaption": "이항분포 B(400,1/5)의 정규근사 N(80,8²): a=68과 88 사이 두 면적 0.4332·0.3413",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -624,7 +644,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_확률과통계_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q11-solution.svg",
+    "solutionImageAlt": "표본평균 N(80,2²)의 X̄≥77, z≥−1.5 오른쪽 누적 면적",
+    "solutionImageCaption": "표본평균 N(80,2²)의 X̄≥77, z≥−1.5 오른쪽 누적 면적",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -972,7 +996,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q17-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q17-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_확률과통계_유사/q17-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q17-solution.svg",
+    "solutionImageAlt": "판별식 (X−16)(X−26)≥0의 두 꼬리 P(X≤16)+P(X≥26)를 정규근사 곡선에 별도 음영",
+    "solutionImageCaption": "판별식 (X−16)(X−26)≥0의 두 꼬리 P(X≤16)+P(X≥26)를 정규근사 곡선에 별도 음영",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -1088,7 +1116,12 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q19-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q19-solution.svg",
+    "solutionImageAlt": "한 상자의 두 꼬리에서 불량 확률 0.20을 구하고, 불량 상자 수의 정규근사에서 54 이상인 오른쪽 꼬리를 읽는다.",
+    "solutionImageCaption": "한 상자의 두 꼬리에서 불량 확률 0.20을 구하고, 불량 상자 수의 정규근사에서 54 이상인 오른쪽 꼬리를 읽는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 20,
@@ -1146,7 +1179,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_확률과통계_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q20-solution.svg",
+    "solutionImageAlt": "f(0)=0.95를 제외하면 f(2.4)≤0.025, 정규분포 왼쪽 꼬리 z≤−1.96과 주어진 z=1.64의 기준값",
+    "solutionImageCaption": "f(0)=0.95를 제외하면 f(2.4)≤0.025, 정규분포 왼쪽 꼬리 z≤−1.96과 주어진 z=1.64의 기준값",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1198,7 +1235,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q21-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q21-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q21-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q21-solution.svg",
+    "solutionImageAlt": "동전을 64회 던질 때 앞면 횟수 X의 정규근사 N(32,4²), X≥38의 오른쪽 꼬리.",
+    "solutionImageCaption": "동전을 64회 던질 때 앞면 횟수 X의 정규근사 N(32,4²), X≥38의 오른쪽 꼬리.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1249,7 +1290,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q22-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_확률과통계_유사/q22-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q22-solution.svg",
+    "solutionImageAlt": "일차변환 Y=2X−30의 평균70·표준편차10 및 P(Y≥55), z≥−1.5",
+    "solutionImageCaption": "일차변환 Y=2X−30의 평균70·표준편차10 및 P(Y≥55), z≥−1.5",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1301,7 +1346,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q23-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q23-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_확률과통계_유사/q23-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q23-solution.svg",
+    "solutionImageAlt": "n=225의 표본평균 N(50,(2/3)²): 49·50·51의 좌우 대칭 구간 넓이 0.4332씩",
+    "solutionImageCaption": "n=225의 표본평균 N(50,(2/3)²): 49·50·51의 좌우 대칭 구간 넓이 0.4332씩",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

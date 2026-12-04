@@ -850,7 +850,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_금당중_2학기_중간_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 중선 AD 위에 무게중심 G와 G'이 있으며 작은 삼각형 G'BD의 넓이 5제곱센티미터를 표시한다. 두 번의 무게중심 성질로 원래 삼각형의 넓이를 90으로 얻는다.",
+    "solutionImageCaption": "G'BD의 넓이 5에서 G'BC는 10, GBC는 30, ABC는 90으로 세 단계 확대해 계산한다. 좌표는 넓이비를 설명하기 위한 예이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_금당중_2학기_중간_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -897,7 +902,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_금당중_2학기_중간_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 중선 AD에 무게중심 G와 G'가 놓이고, 선분 GG'은 6, G'D는 3, AG는 18로 표시되어 AD의 길이 27을 구한다.",
+    "solutionImageCaption": "같은 중선 A-G-G'-D에서 GG'=6, G'D=3, AG=18이므로 AD=27이다. 좌표는 길이비를 나타내기 위한 예이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_금당중_2학기_중간_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1156,6 +1166,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 25,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_금당중_2학기_중간_중2_유사/q25-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 세 중점 L M N과 중선 AL 위의 점 P, 무게중심 G가 표시되어 있다. AP, PG, GL은 차례로 3k, k, 2k이고 세 삼각형의 넓이비는 3 대 1 대 4이다.",
+    "solutionImageCaption": "M,N은 중점이라 P가 AL의 중점이고, G는 무게중심이다. AP:PG:GL=3:1:2이며 AMN:MGN:GBC의 넓이비는 3:1:4이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_금당중_2학기_중간_중2_유사/q25-solution.plan.json"
   }
 ];

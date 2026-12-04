@@ -1,0 +1,392 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "위 반원에 접하여 한 점이 더 생기므로",
+  "caption": "a=√3/3일 때 오른쪽 위 반원에 접한다. 큰 원의 두 교점 A, B와 아래 반원의 교점 L, 접점 T를 합하면 네 점이다.",
+  "accessibilityDescription": "원점 중심 반지름 4의 원, 왼쪽 아래 반원과 오른쪽 위 반원, 점 P(-2,0)을 지나는 접선. 큰 원과의 교점 A, B, 아래 반원과의 교점 L, 위 반원과의 접점 T가 표시된다. 중심 C에서 T로 그은 반지름은 접선과 수직이다.",
+  "sourceConditions": [
+    {
+      "id": "outer",
+      "condition": "큰 원은 중심 O, 반지름 4이다. 직선과 두 점에서 만난다.",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[9]",
+        "mathPlan.nodes[10]",
+        "mathPlan.nodes[11]",
+        "displayCircles[0]"
+      ]
+    },
+    {
+      "id": "arcs",
+      "condition": "중심 (2,0)의 위 반원과 원점 대칭인 중심 (-2,0)의 아래 반원, 각각 반지름 2.",
+      "mappedTo": [
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]",
+        "planeMarks.arcs"
+      ]
+    },
+    {
+      "id": "boundary",
+      "condition": "a=√3/3인 직선이 오른쪽 위 반원에 접한다.",
+      "mappedTo": [
+        "mathPlan.nodes[8]",
+        "mathPlan.nodes[14]",
+        "displayLines[0]",
+        "displaySegments[0]",
+        "rightAngles[0]"
+      ]
+    },
+    {
+      "id": "count",
+      "condition": "서로 다른 네 교점 A,B,L,T를 표시한다.",
+      "mappedTo": [
+        "mathPlan.nodes[10]",
+        "mathPlan.nodes[11]",
+        "mathPlan.nodes[13]",
+        "mathPlan.nodes[14]",
+        "displayPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 그림의 a=1/2 다섯 교점 사례와 달리, 정확한 경계 a=√3/3에서 두 교점이 하나의 접점 T로 합쳐지는 관계를 표시한다.",
+    "중심 C에서 접점 T로 내린 반지름과 직각 표시로 중심-직선 거리 2의 접촉 조건을 보여 준다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "C",
+          "O"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "E",
+          "O"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "big",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "up",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "low",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "P"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "l",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "3"
+              }
+            ]
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-3"
+          },
+          "c": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "2"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "outer",
+        "op": "INTERSECTION",
+        "inputs": [
+          "l",
+          "big"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "outer"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "E"
+          ],
+          "sign": -1
+        }
+      },
+      {
+        "id": "B",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "outer"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "E"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "inner",
+        "op": "INTERSECTION",
+        "inputs": [
+          "l",
+          "low"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "inner"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "E"
+          ],
+          "sign": -1
+        }
+      },
+      {
+        "id": "T",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "l"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "C",
+    "P",
+    "E",
+    "D",
+    "A",
+    "B",
+    "L",
+    "T"
+  ],
+  "hiddenPointNames": [
+    "E",
+    "D"
+  ],
+  "unmarkedPointNames": [
+    "E",
+    "D"
+  ],
+  "displayCircles": [
+    "big"
+  ],
+  "displayLines": [
+    "l"
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "l",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "displaySegments": [
+    {
+      "id": "CT",
+      "refs": [
+        "C",
+        "T"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rt",
+      "refs": [
+        "C",
+        "T",
+        "P"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "aUp",
+        "circle": "up",
+        "center": "C",
+        "from": "E",
+        "to": "O",
+        "side": "CCW",
+        "highlight": false
+      },
+      {
+        "id": "aLow",
+        "circle": "low",
+        "center": "P",
+        "from": "D",
+        "to": "O",
+        "side": "CCW",
+        "highlight": false
+      }
+    ]
+  },
+  "coordinateLabels": [
+    "P",
+    "C",
+    "T"
+  ],
+  "coordinatePlacement": "PANEL",
+  "coordinateCanvas": {
+    "width": 780,
+    "height": 600
+  }
+}

@@ -1,0 +1,1705 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h1/2final/26_복성고_2학기_기말_고1_유사.js",
+  "sourceGitBlobSha": "2d67abfa85d9825f67e0ed76a4069c70a6b9b31a",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "judgedBy": {
+    "agent": "GPT-6 Astra /root/bokseong_author",
+    "at": "2026-12-03"
+  },
+  "candidates": [
+    {
+      "term": "서로 다른 두 점",
+      "parent": "조건",
+      "note": "교점의 수뿐 아니라 서로 다른 두 점이라는 중복 배제 조건을 보존한다.",
+      "usedIn": [
+        20
+      ],
+      "status": "CANDIDATE"
+    }
+  ],
+  "selfCheck": {
+    "note": "문항별 실제 본문·해설을 근거로 작성한 단일 모델 초안. 인용 포함·사전 용어·goal/method·UID·QBODY/QFULL을 로컬 자체 검사하였다. 독립 메타 검수와 운영 identity 등록은 아직 수행하지 않았다."
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_af6b1f25b629802555b961a12304ffe344f390f9cde0c0e8f7ae04adf66293a0",
+      "sourceOrdinal": 1,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a146ad6cb416d2a98e28f3f3f7a2012534a81b638f6412acee773e114e662fa0"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "9760b3a903301248f1138fc1e6e687e10cd3e1daf6fced91aa037615e695867d"
+        }
+      ],
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "src": "choices",
+            "quote": "이 대응은 함수가 아니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "집합 $X=\\{1,2,3\\}$, $Y=\\{a,b,c,d\\}$ 사이의 대응이 $1\\to b$, $2\\to b$, $3\\to d$로 주어져 있다. 이 대응에 대한 설명으로 옳은 것은? [3.7점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "정의역",
+            "src": "solution",
+            "quote": "[키포인트] 함수인지 판단할 때는 정의역의 각 원소에 대응하는 원소가 정확히 하나 있는지 확인한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "치역",
+            "src": "solution",
+            "quote": "따라서 치역은 $\\{b,d\\}$이고, 공역 $Y$와 다르므로 일대일대응도 아니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일대일대응",
+            "src": "solution",
+            "quote": "따라서 치역은 $\\{b,d\\}$이고, 공역 $Y$와 다르므로 일대일대응도 아니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "집합 $X=\\{1,2,3\\}$, $Y=\\{a,b,c,d\\}$ 사이의 대응이 $1\\to b$, $2\\to b$, $3\\to d$로 주어져 있다. 이 대응에 대한 설명으로 옳은 것은?",
+        "method": "[키포인트] 함수인지 판단할 때는 정의역의 각 원소에 대응하는 원소가 정확히 하나 있는지 확인한다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_780328bbbbdf32ce13a1220d6411dabb79fb70ecc9b9165bbfd037e7b1a9ca0c",
+      "sourceOrdinal": 2,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e0ea28ede01fb4e210eb2b73c352adc9124643391370b62b9e3a629fd3450fdc"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ba6356f9b1809d28cf42a99ad92f1df0df9fa230f261c3747bee267a88e0f0db"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "src": "stem",
+            "quote": "함수 $f(x)=3x-4$에 대하여 $f^{-1}(a)=2$일 때, $a$의 값은? [3.8점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "src": "stem",
+            "quote": "함수 $f(x)=3x-4$에 대하여 $f^{-1}(a)=2$일 때, $a$의 값은? [3.8점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "src": "solution",
+            "quote": "[키포인트] $f^{-1}(a)=2$이면 $f(2)=a$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "입력과 출력의 대응을 뒤집어 정함수 관계로 바꾼다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "함수 $f(x)=3x-4$에 대하여 $f^{-1}(a)=2$일 때, $a$의 값은?",
+        "method": "[키포인트] $f^{-1}(a)=2$이면 $f(2)=a$이다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b0b6be8c7bda4cedc38889890aaff73f4c0cf2046b302d93cd29c8a6af55f1d9",
+      "sourceOrdinal": 3,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "044e803673bf89bf6b3510a0ed4ed666e2b747564fd72de0d94575acb1fb8cfd"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f2017645937ffcac98e672362e5ac9e74180009064f78ca209a1fd561b82afa1"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리식",
+            "src": "stem",
+            "quote": "$\\dfrac1{\\sqrt{x}-1}+\\dfrac1{\\sqrt{x}+1}-\\dfrac{2\\sqrt{x}}{x+1}-\\dfrac{4\\sqrt{x}}{x^2+1}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "src": "stem",
+            "quote": "을 간단히 하면 $\\dfrac{A\\sqrt{x}}{x^4-1}$이다. 상수 $A$의 값은? [3.8점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "통분",
+            "src": "solution",
+            "quote": "[키포인트] 합차 공식으로 분모를 묶고 앞에서부터 차례로 통분한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합차공식",
+            "src": "solution",
+            "quote": "[키포인트] 합차 공식으로 분모를 묶고 앞에서부터 차례로 통분한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "$x>1$일 때, 식"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "을 간단히 하면 $\\dfrac{A\\sqrt{x}}{x^4-1}$이다. 상수 $A$의 값은?",
+        "method": "[키포인트] 합차 공식으로 분모를 묶고 앞에서부터 차례로 통분한다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_6405e57866515c30df24f87c04718dae99bcb0da481e8a141008750afa93f957",
+      "sourceOrdinal": 4,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "af3dc8b89efbdd4e8ea2c3854620b043a2145d4a5ac7dc01e866b9ce55ea4051"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3ce4ff77ef1fadc84e2afed7372f5d96df0fdf5f63171019d48064c62765fb92"
+        }
+      ],
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "src": "stem",
+            "quote": "실수 $x,y$에 대한 다음 명제 중 참인 것은? [3.8점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "실수 $x,y$에 대한 다음 명제 중 참인 것은? [3.8점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "반례",
+            "src": "solution",
+            "quote": "[키포인트] 가정이 참인데 결론이 거짓인 반례가 있으면 거짓인 명제이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대우",
+            "src": "solution",
+            "quote": "[키포인트] 가정이 참인데 결론이 거짓인 반례가 있으면 거짓인 명제이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가정이 참이고 결론이 거짓인 경우를 막는 조건으로 함의를 판단한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "실수 $x,y$에 대한 다음 명제 중 참인 것은? [3.8점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "실수 $x,y$에 대한 다음 명제 중 참인 것은?",
+        "method": "[키포인트] 가정이 참인데 결론이 거짓인 반례가 있으면 거짓인 명제이다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_e9749feb890acdc9b068276debf9f39ebf54659a00f2fbda97bfdb3242a30297",
+      "sourceOrdinal": 5,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e6ace92e67687b82159414565f21d55bb6a03215184f797e62ca901b4e272687"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "20884f1dd97dd0862c631d2b63510695a367c24cc2e5deba731c1355181b8568"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "src": "stem",
+            "quote": "정의역이 $\\{-1,1\\}$인 두 함수 $f(x)=ax+b$, $g(x)=|x-2|+1$이 서로 같다. 상수 $b$의 값은? [3.9점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "src": "stem",
+            "quote": "정의역이 $\\{-1,1\\}$인 두 함수 $f(x)=ax+b$, $g(x)=|x-2|+1$이 서로 같다. 상수 $b$의 값은? [3.9점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "연립방정식",
+            "src": "solution",
+            "quote": "두 식을 더하면 $2b=6$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "유한 정의역의 서로 다른 입력에서 얻은 두 등식을 동시에 만족시킨다."
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "$x=-1$에서 $-a+b=|-3|+1=4$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "정해진 입력에서 절댓값의 부호를 판정하여 식을 푼다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정의역제한",
+            "src": "stem",
+            "quote": "정의역이 $\\{-1,1\\}$인 두 함수 $f(x)=ax+b$, $g(x)=|x-2|+1$이 서로 같다. 상수 $b$의 값은? [3.9점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "정의역이 $\\{-1,1\\}$인 두 함수 $f(x)=ax+b$, $g(x)=|x-2|+1$이 서로 같다. 상수 $b$의 값은?",
+        "method": "[키포인트] 정의역의 각 원소에서 함숫값을 같게 놓는다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_a518eaf6fd3dc10cd550a7d3c8a21ecb805a4031f3b3c50942b6e81280c9e8b1",
+      "sourceOrdinal": 6,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1608db5de23c8f7c0b149b7ae01afa0bf0dbf363b6197a36310e0c6f93b3929c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a3b546770117146c363a682966f3ae0be68cc5f3f4ee9c0ad11b9cad4659880a"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "유리함수",
+            "src": "stem",
+            "quote": "함수 $y=\\dfrac{3x-5}{x+1}$의 그래프를 $x$축 방향으로 $a$만큼, $y$축 방향으로 $b$만큼 평행이동했더니 두 점근선이 $x=2$, $y=-1$이 되었다. $a-b$의 값은? [3.9점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "함수 $y=\\dfrac{3x-5}{x+1}$의 그래프를 $x$축 방향으로 $a$만큼, $y$축 방향으로 $b$만큼 평행이동했더니 두 점근선이 $x=2$, $y=-1$이 되었다. $a-b$의 값은? [3.9점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "점근선",
+            "src": "solution",
+            "quote": "[키포인트] 유리함수를 표준형으로 바꾸면 점근선의 이동을 바로 읽을 수 있다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "평행이동",
+            "src": "solution",
+            "quote": "[키포인트] 유리함수를 표준형으로 바꾸면 점근선의 이동을 바로 읽을 수 있다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가로 이동은 입력에 반영하고 세로 이동은 함수값에 더한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "함수 $y=\\dfrac{3x-5}{x+1}$의 그래프를 $x$축 방향으로 $a$만큼, $y$축 방향으로 $b$만큼 평행이동했더니 두 점근선이 $x=2$, $y=-1$이 되었다. $a-b$의 값은?",
+        "method": "[키포인트] 유리함수를 표준형으로 바꾸면 점근선의 이동을 바로 읽을 수 있다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_ab93c788556daeb58bc39acc84450b321fecb9406afbd7341d6049dceac16f10",
+      "sourceOrdinal": 7,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1e8bb332b90f98fe2ef52724ff965e07ca57ff81885a25ddbe4af1c56608f608"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6d343ab8f871e7e002cae4aeb216be411586ad4e72916ca806aa7bf9da083e33"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리식",
+            "src": "stem",
+            "quote": "무리식 $\\dfrac{\\sqrt{12-3x}}{\\sqrt{x+2}}$의 값이 실수인 정수 $x$ 중 최댓값과 최솟값의 차는? [3.9점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "무리식 $\\dfrac{\\sqrt{12-3x}}{\\sqrt{x+2}}$의 값이 실수인 정수 $x$ 중 최댓값과 최솟값의 차는? [3.9점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "연립부등식",
+            "src": "solution",
+            "quote": "따라서 공통 범위는 $-2<x\\le4$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "분자와 분모의 근호 실수 조건을 동시에 적용하여 공통 범위를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "무리식 $\\dfrac{\\sqrt{12-3x}}{\\sqrt{x+2}}$의 값이 실수인 정수 $x$ 중 최댓값과 최솟값의 차는? [3.9점]"
+          },
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "무리식 $\\dfrac{\\sqrt{12-3x}}{\\sqrt{x+2}}$의 값이 실수인 정수 $x$ 중 최댓값과 최솟값의 차는? [3.9점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "무리식 $\\dfrac{\\sqrt{12-3x}}{\\sqrt{x+2}}$의 값이 실수인 정수 $x$ 중 최댓값과 최솟값의 차는?",
+        "method": "[키포인트] 분자 근호 안은 $0$ 이상, 분모 근호 안은 $0$보다 커야 한다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_c088c3b4d249b2e48b4a8d818a9dab72724c36effab71a1e6932266f085085ac",
+      "sourceOrdinal": 8,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8176c022d26087e13f58e550f5075f51d774bf21a78cb9192d7bc163a91b2c93"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4be1334501cd8fa5ee707d75e7cf6bc4207d49bfa5aff1655462de61c5ee2761"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "src": "stem",
+            "quote": "정수 $a$가 $-5\\le a\\le5$를 만족시킨다. 명제 \"모든 실수 $x$에 대하여 $x^2+2ax+9>0$이다.\"의 부정이 참이 되도록 하는 $a$의 개수는? [4.1점]"
+          },
+          {
+            "term": "이차식",
+            "src": "stem",
+            "quote": "정수 $a$가 $-5\\le a\\le5$를 만족시킨다. 명제 \"모든 실수 $x$에 대하여 $x^2+2ax+9>0$이다.\"의 부정이 참이 되도록 하는 $a$의 개수는? [4.1점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "정수 $a$가 $-5\\le a\\le5$를 만족시킨다. 명제 \"모든 실수 $x$에 대하여 $x^2+2ax+9>0$이다.\"의 부정이 참이 되도록 하는 $a$의 개수는? [4.1점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "부정",
+            "src": "solution",
+            "quote": "[키포인트] \"모든\"의 부정은 \"어떤\"이고 $>0$의 부정은 $\\le0$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "$x^2+2ax+9=(x+a)^2+9-a^2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이차식을 제곱항과 상수항으로 고쳐 최솟값·최댓값 또는 항상 성립하는 조건을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "정수 $a$가 $-5\\le a\\le5$를 만족시킨다. 명제 \"모든 실수 $x$에 대하여 $x^2+2ax+9>0$이다.\"의 부정이 참이 되도록 하는 $a$의 개수는? [4.1점]"
+          },
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "정수 $a$가 $-5\\le a\\le5$를 만족시킨다. 명제 \"모든 실수 $x$에 대하여 $x^2+2ax+9>0$이다.\"의 부정이 참이 되도록 하는 $a$의 개수는? [4.1점]"
+          },
+          {
+            "term": "양화",
+            "src": "stem",
+            "quote": "정수 $a$가 $-5\\le a\\le5$를 만족시킨다. 명제 \"모든 실수 $x$에 대하여 $x^2+2ax+9>0$이다.\"의 부정이 참이 되도록 하는 $a$의 개수는? [4.1점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "정수 $a$가 $-5\\le a\\le5$를 만족시킨다. 명제 \"모든 실수 $x$에 대하여 $x^2+2ax+9>0$이다.\"의 부정이 참이 되도록 하는 $a$의 개수는?",
+        "method": "[키포인트] \"모든\"의 부정은 \"어떤\"이고 $>0$의 부정은 $\\le0$이다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_bce7fa79bbfb64f905794e972d521b6f53cbfa628b2e1512b18b221cde761ad3",
+      "sourceOrdinal": 9,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "11121d1d39aed87ea3c1750d5694a4a2aa08e788facd245aa89558e336636137"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d6f3fce28cf13d68c11ded7754a771c7b9a4e072d6ab359d70e359ab277afe1c"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "두 양수 $x,y$에 대하여 $x^2-8x+\\dfrac{2x}{y}+\\dfrac{8y}{x}$가 $x=a$, $y=b$일 때 최솟값 $k$를 갖는다. $a-b-k$의 값은? [4.1점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "두 양수 $x,y$에 대하여 $x^2-8x+\\dfrac{2x}{y}+\\dfrac{8y}{x}$가 $x=a$, $y=b$일 때 최솟값 $k$를 갖는다. $a-b-k$의 값은? [4.1점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "[키포인트] 완전제곱식과 산술평균과 기하평균의 관계를 쓰고 두 등호 조건을 동시에 맞춘다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "산술기하평균",
+            "src": "solution",
+            "quote": "[키포인트] 완전제곱식과 산술평균과 기하평균의 관계를 쓰고 두 등호 조건을 동시에 맞춘다.",
+            "evidenceType": "IMPLIED",
+            "justification": "양수 두 항의 합을 곱의 제곱근으로 평가하고 등호 조건을 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "두 양수 $x,y$에 대하여 $x^2-8x+\\dfrac{2x}{y}+\\dfrac{8y}{x}$가 $x=a$, $y=b$일 때 최솟값 $k$를 갖는다. $a-b-k$의 값은? [4.1점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "두 양수 $x,y$에 대하여 $x^2-8x+\\dfrac{2x}{y}+\\dfrac{8y}{x}$가 $x=a$, $y=b$일 때 최솟값 $k$를 갖는다. $a-b-k$의 값은?",
+        "method": "[키포인트] 완전제곱식과 산술평균과 기하평균의 관계를 쓰고 두 등호 조건을 동시에 맞춘다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_cbfdb9d5bd687f19ff410275d1ad6470a1fd4494a60f2e7366ae44fcb61bc8e1",
+      "sourceOrdinal": 10,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1545ccfa6be95a33cac9288171b86bcbeecf3cc0ddc0318fed3aea102cf5d530"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ced233943621ba5841d03acee27982aea1410456681e5f109fca6ce67c21d045"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "src": "stem",
+            "quote": "두 함수"
+          },
+          {
+            "term": "합성함수",
+            "src": "stem",
+            "quote": "에 대하여 $(f\\circ g)(1)+(g\\circ f)(0)$의 값은? [4.2점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "함숫값",
+            "src": "stem",
+            "quote": "$f(x)=\\begin{cases}x^2-4&(x<2)\\\\3x-5&(x\\ge2)\\end{cases}$, $g(x)=2x+1$"
+          }
+        ],
+        "method": [
+          {
+            "term": "합성함수",
+            "src": "solution",
+            "quote": "$3\\ge2$이므로 $f(g(1))=f(3)=3\\times3-5=4$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "안쪽 함수의 출력으로 바깥 함수의 입력 또는 구간을 정한다."
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "[키포인트] 안쪽 함수를 먼저 계산한 뒤 그 값이 어느 구간에 속하는지 판단한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "구간·부호·원소 수에 따라 서로 다른 조건을 나누어 합친다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "에 대하여 $(f\\circ g)(1)+(g\\circ f)(0)$의 값은?",
+        "method": "[키포인트] 안쪽 함수를 먼저 계산한 뒤 그 값이 어느 구간에 속하는지 판단한다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_b6c5c6cf2421a236a5ba0efca65a2f4c12863eecef5c9b4252b5116c795c4b1d",
+      "sourceOrdinal": 11,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "01ab3d1131dea5664d639641a3c0d211fc928babf4314bce01b8e8053e91fae1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "36c37396adcb2feab68e254c9f895137bb6262cab76e05d562bbce07de28b059"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "src": "stem",
+            "quote": "\"알파벳이 자음이면 다른 면의 수는 홀수이다.\"라는 명제가 참인지 확인하려고 한다. 최소한으로 뒤집어야 할 카드를 모두 고른 것은? [4.2점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "\"알파벳이 자음이면 다른 면의 수는 홀수이다.\"라는 명제가 참인지 확인하려고 한다. 최소한으로 뒤집어야 할 카드를 모두 고른 것은? [4.2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대우",
+            "src": "solution",
+            "quote": "대우는 \"짝수이면 모음\"이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반례",
+            "src": "solution",
+            "quote": "[키포인트] 명제를 어기는 경우는 가정이 참이고 결론이 거짓인 경우이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "조건을 만족하지만 결론이 거짓인 값을 제시하여 진술을 배제한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "네 장의 카드에 현재 보이는 면은 각각 A, K, $4$, $7$이다. 카드의 한 면에는 알파벳 하나, 다른 면에는 자연수 하나가 적혀 있다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "\"알파벳이 자음이면 다른 면의 수는 홀수이다.\"라는 명제가 참인지 확인하려고 한다. 최소한으로 뒤집어야 할 카드를 모두 고른 것은?",
+        "method": "[키포인트] 명제를 어기는 경우는 가정이 참이고 결론이 거짓인 경우이다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d5a3e6e5758f998e0ef7444cedfbd018ee8d26e4d3f93e2fe94370e371f5d1e6",
+      "sourceOrdinal": 12,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d832b2135177a4bf7e584ea0c31ea0377a8e0eea841c1f7b432101771d09fa02"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3b87b3b95102ff34d22230a73906891d0746c441acfbcfc18832270d9da85990"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "조건",
+            "src": "stem",
+            "quote": "실수 $x$에 대한 조건 $p:3x+2=0$, $q:9x^2+ax+b\\le0$에 대하여 $p\\Rightarrow q$와 $q\\Rightarrow p$가 모두 참이다. 두 상수 $a,b$에 대하여 $ab$의 값은? [4.3점]"
+          },
+          {
+            "term": "이차부등식",
+            "src": "stem",
+            "quote": "실수 $x$에 대한 조건 $p:3x+2=0$, $q:9x^2+ax+b\\le0$에 대하여 $p\\Rightarrow q$와 $q\\Rightarrow p$가 모두 참이다. 두 상수 $a,b$에 대하여 $ab$의 값은? [4.3점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "실수 $x$에 대한 조건 $p:3x+2=0$, $q:9x^2+ax+b\\le0$에 대하여 $p\\Rightarrow q$와 $q\\Rightarrow p$가 모두 참이다. 두 상수 $a,b$에 대하여 $ab$의 값은? [4.3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "진리집합",
+            "src": "solution",
+            "quote": "[키포인트] 두 방향의 명제가 모두 참이면 두 조건의 진리집합이 같다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중근",
+            "src": "solution",
+            "quote": "최고차항의 계수가 양수인 이차식이므로 이 점에서 중근을 가져야 한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "$9x^2+ax+b=9\\left(x+\\dfrac23\\right)^2$",
+            "evidenceType": "IMPLIED",
+            "justification": "이차식을 제곱항과 상수항으로 고쳐 최솟값·최댓값 또는 항상 성립하는 조건을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "실수 $x$에 대한 조건 $p:3x+2=0$, $q:9x^2+ax+b\\le0$에 대하여 $p\\Rightarrow q$와 $q\\Rightarrow p$가 모두 참이다. 두 상수 $a,b$에 대하여 $ab$의 값은? [4.3점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "실수 $x$에 대한 조건 $p:3x+2=0$, $q:9x^2+ax+b\\le0$에 대하여 $p\\Rightarrow q$와 $q\\Rightarrow p$가 모두 참이다. 두 상수 $a,b$에 대하여 $ab$의 값은?",
+        "method": "[키포인트] 두 방향의 명제가 모두 참이면 두 조건의 진리집합이 같다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_6f9b7c69b5298d026f296581fd2c432657663fc5583e62ac0fa0795266ee6602",
+      "sourceOrdinal": 13,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c2466d3bcae684623bef3dbc4d520eb009861c96ab1ce11120439e5bab59d65d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d4a6778cacb7f82ab3974b540d91998fd27d44ac55209a13600292a68800843c"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "역함수",
+            "src": "stem",
+            "quote": "함수 $f$의 역함수가 $g$이다. 함수 $h(x)=3f(2x-1)+4$의 역함수를 $h^{-1}(x)=ag(bx+c)+d$로 나타낸다. 이 식이 $f$의 구체적인 식에 관계없이 성립하도록 하는 상수 $a,b,c,d$에 대하여 $\\dfrac{b+c}{a}+d$의 값은? [4.4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "함수 $f$의 역함수가 $g$이다. 함수 $h(x)=3f(2x-1)+4$의 역함수를 $h^{-1}(x)=ag(bx+c)+d$로 나타낸다. 이 식이 $f$의 구체적인 식에 관계없이 성립하도록 하는 상수 $a,b,c,d$에 대하여 $\\dfrac{b+c}{a}+d$의 값은? [4.4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "src": "solution",
+            "quote": "양변에 역함수 $g$를 적용하면 $g\\left(\\dfrac{x-4}{3}\\right)=2y-1$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "$y=3f(2x-1)+4$에서 $x,y$를 바꾼다.",
+            "evidenceType": "IMPLIED",
+            "justification": "해당 변수를 식에 넣어 입력 또는 계수 사이의 식을 얻는다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "함수 $f$의 역함수가 $g$이다. 함수 $h(x)=3f(2x-1)+4$의 역함수를 $h^{-1}(x)=ag(bx+c)+d$로 나타낸다. 이 식이 $f$의 구체적인 식에 관계없이 성립하도록 하는 상수 $a,b,c,d$에 대하여 $\\dfrac{b+c}{a}+d$의 값은?",
+        "method": "[키포인트] $x,y$를 바꾼 뒤 바깥 연산부터 거꾸로 풀고 마지막에 $g$를 적용한다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_feb562b1b1c6ecc27982b66135249a3b9fca417603478afa87bc76e3409f8d05",
+      "sourceOrdinal": 14,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c9501ad13996cff0cda5e0b64ee1e3216877b787eae8c3ea3f65bdce3695c931"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1f8eb50081cea1fdc339bb40a5267a1566e37ffa6646cad8a98c9cd374197081"
+        }
+      ],
+      "format": "빈칸 채우기",
+      "slots": {
+        "given": [
+          {
+            "term": "명제",
+            "src": "stem",
+            "quote": "다음은 모든 자연수 $n$에 대하여 $\\sqrt{n^2+n+1}$이 무리수임을 보이는 과정이다."
+          },
+          {
+            "term": "무리수",
+            "src": "stem",
+            "quote": "다음은 모든 자연수 $n$에 대하여 $\\sqrt{n^2+n+1}$이 무리수임을 보이는 과정이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "증명",
+            "src": "stem",
+            "quote": "다음은 모든 자연수 $n$에 대하여 $\\sqrt{n^2+n+1}$이 무리수임을 보이는 과정이다."
+          }
+        ],
+        "method": [
+          {
+            "term": "귀류법",
+            "src": "solution",
+            "quote": "$p>1$이면 $p$의 소인수가 $q$도 나누어 모순이므로 $p=1$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "유리수라고 가정한 뒤 정수·서로소 조건과의 모순을 만든다."
+          },
+          {
+            "term": "서로소",
+            "src": "solution",
+            "quote": "$p^2$이 $q^2$의 약수인데 $p,q$는 서로소이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "완전제곱수",
+            "src": "solution",
+            "quote": "$p^2$이 $q^2$의 약수인데 $p,q$는 서로소이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "연속한 정수의 제곱 사이에는 다른 정수의 제곱이 없음을 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "다음은 모든 자연수 $n$에 대하여 $\\sqrt{n^2+n+1}$이 무리수임을 보이는 과정이다."
+          },
+          {
+            "term": "양화",
+            "src": "stem",
+            "quote": "다음은 모든 자연수 $n$에 대하여 $\\sqrt{n^2+n+1}$이 무리수임을 보이는 과정이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "(가), (나)에 알맞은 것을 차례로 쓴 것은?",
+        "method": "[키포인트] 기약분수의 제곱이 정수이면 분모가 $1$이고, 연속한 두 정수 사이에는 정수가 없다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d917dfdce657fe289e74e0c03c6c24d8146f0af71b6289a1439b538189be7ff6",
+      "sourceOrdinal": 15,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f2b427c45c61c921a86c5a85aba8d92ff65198ece7a959ba05d25ba21da1df7e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5d1bba155ca89c0fc03418a20f9732e55c8812d5df3cfcafc7fe4a5d54122cf5"
+        }
+      ],
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "src": "stem",
+            "quote": "다음 설명 중 옳은 것은? (단, 각 설명의 함수는 제시된 정의역과 공역에서 생각한다.) [4.5점]"
+          },
+          {
+            "term": "역함수",
+            "src": "choices",
+            "quote": "일대일대응 $f:X\\to Y$에 대하여 $f\\circ f^{-1}$의 정의역은 항상 $X$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 설명 중 옳은 것은? (단, 각 설명의 함수는 제시된 정의역과 공역에서 생각한다.) [4.5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "정의역",
+            "src": "solution",
+            "quote": "[키포인트] 함수가 같다는 말에는 정의역이 같은 조건도 포함되며, 역함수와 같다고 반드시 항등함수는 아니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "치역",
+            "src": "solution",
+            "quote": "모든 $y\\le0$에 대하여 $x=-y^2$를 넣으면 그 값을 얻으므로 치역도 $(-\\infty,0]$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반례",
+            "src": "solution",
+            "quote": "또 실수 전체에서 $f(x)=-x$는 $f=f^{-1}$이지만 항등함수는 아니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "조건을 만족하지만 결론이 거짓인 값을 제시하여 진술을 배제한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "다음 설명 중 옳은 것은? (단, 각 설명의 함수는 제시된 정의역과 공역에서 생각한다.)",
+        "method": "[키포인트] 함수가 같다는 말에는 정의역이 같은 조건도 포함되며, 역함수와 같다고 반드시 항등함수는 아니다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_fc4c30a6f657ef18dc31d7da876e097630ad19c2cf7c9b76ce921628ebbc1e62",
+      "sourceOrdinal": 16,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0a27016dea9851efd2293d1ca0cbfc5e4d7713e7fc3f9f7f721a5c0b293b78f9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "274867b5fc4f245e629bd3f589ffca8c1899172d3b93feac088ece231ffdb021"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "src": "stem",
+            "quote": "정의역과 공역이 각각 실수 전체인 함수"
+          },
+          {
+            "term": "유리함수",
+            "src": "stem",
+            "quote": "$f(x)=\\begin{cases}\\dfrac{4x-5}{x-2}&(x<a)\\\\\\sqrt{x-a}+b&(x\\ge a)\\end{cases}$"
+          },
+          {
+            "term": "무리함수",
+            "src": "stem",
+            "quote": "$f(x)=\\begin{cases}\\dfrac{4x-5}{x-2}&(x<a)\\\\\\sqrt{x-a}+b&(x\\ge a)\\end{cases}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "의 치역이 공역과 같다. $2a+b$의 최댓값은? [4.5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "정의역",
+            "src": "solution",
+            "quote": "[키포인트] 함수가 모든 실수에서 정의되어야 하며 두 구간의 치역이 함께 실수 전체를 덮어야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "허용되는 입력을 확인해 함수와 합성의 정의 조건을 적용한다."
+          },
+          {
+            "term": "치역",
+            "src": "solution",
+            "quote": "[키포인트] 함수가 모든 실수에서 정의되어야 하며 두 구간의 치역이 함께 실수 전체를 덮어야 한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "점근선",
+            "src": "solution",
+            "quote": "분모가 $0$인 $x=2$가 첫 구간에 들어가면 안 되므로 $a\\le2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "유리함수의 분모 영점과 상수항으로 치역 경계 또는 이동을 판정한다."
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "[키포인트] 함수가 모든 실수에서 정의되어야 하며 두 구간의 치역이 함께 실수 전체를 덮어야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "구간·부호·원소 수에 따라 서로 다른 조건을 나누어 합친다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "정의역과 공역이 각각 실수 전체인 함수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "의 치역이 공역과 같다. $2a+b$의 최댓값은?",
+        "method": "[키포인트] 함수가 모든 실수에서 정의되어야 하며 두 구간의 치역이 함께 실수 전체를 덮어야 한다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0f3fe281e6b1c8c6a6ad2a12ba39636c9c7379977c8ff87864a0eb513ac3882c",
+      "sourceOrdinal": 17,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "32e5a93b3be85a910e2a1a5acd6cfe3276819798c65e562015c23dd2cd28dea2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "660edea901116d53777127255855f1a9a92568d9b396062acc62e9d7e8a8793f"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "$X=\\{a,b,c\\}$, $Y=\\{1,2,3,4,5,6,7\\}$이다. 공집합이 아닌 집합 $A$에 대하여 $f:A\\to X$와 $g:Y-\\{7\\}\\to Y$가 있다. $f$의 역함수와 합성함수 $g\\circ f^{-1}$가 존재하도록 하는 집합 $A$의 개수는? [4.8점]"
+          },
+          {
+            "term": "함수",
+            "src": "stem",
+            "quote": "$X=\\{a,b,c\\}$, $Y=\\{1,2,3,4,5,6,7\\}$이다. 공집합이 아닌 집합 $A$에 대하여 $f:A\\to X$와 $g:Y-\\{7\\}\\to Y$가 있다. $f$의 역함수와 합성함수 $g\\circ f^{-1}$가 존재하도록 하는 집합 $A$의 개수는? [4.8점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "$X=\\{a,b,c\\}$, $Y=\\{1,2,3,4,5,6,7\\}$이다. 공집합이 아닌 집합 $A$에 대하여 $f:A\\to X$와 $g:Y-\\{7\\}\\to Y$가 있다. $f$의 역함수와 합성함수 $g\\circ f^{-1}$가 존재하도록 하는 집합 $A$의 개수는? [4.8점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "역함수",
+            "src": "solution",
+            "quote": "[키포인트] 역함수의 존재로 원소 수를 정하고, 합성함수의 정의역 조건으로 원소를 고를 범위를 정한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합성함수",
+            "src": "solution",
+            "quote": "[키포인트] 역함수의 존재로 원소 수를 정하고, 합성함수의 정의역 조건으로 원소를 고를 범위를 정한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "조합",
+            "src": "solution",
+            "quote": "이 여섯 원소 중 세 원소를 고르면 되므로",
+            "evidenceType": "IMPLIED",
+            "justification": "선택 순서와 관계없는 원소의 집합을 세므로 중복 없는 부분집합 선택 수를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "$X=\\{a,b,c\\}$, $Y=\\{1,2,3,4,5,6,7\\}$이다. 공집합이 아닌 집합 $A$에 대하여 $f:A\\to X$와 $g:Y-\\{7\\}\\to Y$가 있다. $f$의 역함수와 합성함수 $g\\circ f^{-1}$가 존재하도록 하는 집합 $A$의 개수는?",
+        "method": "[키포인트] 역함수의 존재로 원소 수를 정하고, 합성함수의 정의역 조건으로 원소를 고를 범위를 정한다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_9864b021ca9b410206712c5911ced24aacb634a00988b105be5bbaf77ca1c4c3",
+      "sourceOrdinal": 18,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ab630d23725fd5e880d7e0f78e9ada1f10f42302672e45a1de32b86c39ff7d4f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a377a3c5348aa01ab92d4857223d8c022a0abc67f5b4a954ff10cb2678d40c49"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "전체집합 $U=\\{1,2,3,4,5\\}$에서 $A$는 공집합이 아닌 부분집합이고, $B$는 원소가 $2$개인 부분집합이다."
+          },
+          {
+            "term": "명제",
+            "src": "stem",
+            "quote": "명제 1: \"$A$의 어떤 원소 $x$에 대하여 $x^2-5x+4\\ge0$이다.\""
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "두 명제의 부정이 모두 참이 되도록 하는 순서쌍 $(A,B)$의 개수는? [4.8점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "부정",
+            "src": "solution",
+            "quote": "[키포인트] 부정으로 가능한 $A$를 정한 뒤 원소 수가 정해진 $B$를 센다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "진리집합",
+            "src": "solution",
+            "quote": "$1<x<4$이므로 $A$는 $\\{2\\},\\{3\\},\\{2,3\\}$ 중 하나이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "명제를 만족하는 실수의 집합을 구하여 논리 관계를 포함·일치 관계로 바꾼다."
+          },
+          {
+            "term": "조합",
+            "src": "solution",
+            "quote": "이 중 $A$와 서로소인 것은 $U-A$의 세 원소 중 두 개를 고르는 ${}_3C_2=3$개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "선택 순서와 관계없는 원소의 집합을 세므로 중복 없는 부분집합 선택 수를 사용한다."
+          },
+          {
+            "term": "여사건",
+            "src": "solution",
+            "quote": "따라서 이 경우는 $10-3=7$개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가능한 전체 선택 수에서 조건을 만족하지 않는 선택 수를 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공집합",
+            "src": "stem",
+            "quote": "전체집합 $U=\\{1,2,3,4,5\\}$에서 $A$는 공집합이 아닌 부분집합이고, $B$는 원소가 $2$개인 부분집합이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "두 명제의 부정이 모두 참이 되도록 하는 순서쌍 $(A,B)$의 개수는?",
+        "method": "[키포인트] 부정으로 가능한 $A$를 정한 뒤 원소 수가 정해진 $B$를 센다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_9d92279d1a93af9f3a2fbcd54a921eda3659a5a3423cc375e26a6537712393f3",
+      "sourceOrdinal": 19,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d2521a95a921b4aeb8432e3d9fe9f63dbb6b28745380951a2892ee34fbbaac8d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "97ceb5defb284b717764f717614c3af53dcff6ae5357f4f7af11ba88c66404ed"
+        }
+      ],
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "src": "stem",
+            "quote": "무리함수 $y=2\\sqrt{x+2}-1$의 그래프 위의 점 $P(a,b)$에 대하여 $2a-b$가 최소가 될 때, $a+b$의 값은? [4.9점]"
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "무리함수 $y=2\\sqrt{x+2}-1$의 그래프 위의 점 $P(a,b)$에 대하여 $2a-b$가 최소가 될 때, $a+b$의 값은? [4.9점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "무리함수 $y=2\\sqrt{x+2}-1$의 그래프 위의 점 $P(a,b)$에 대하여 $2a-b$가 최소가 될 때, $a+b$의 값은? [4.9점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "치환",
+            "src": "solution",
+            "quote": "$t=\\sqrt{a+2}$라 놓으면 $t\\ge0$이고 $a=t^2-2$, $b=2t-1$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "근호 또는 안쪽 함수값을 하나의 변수로 두고 허용 범위를 함께 이월한다."
+          },
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "[키포인트] 근호를 새로운 문자로 바꾸어 완전제곱식을 만든 뒤 최소가 되는 점을 찾는다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "무리함수 $y=2\\sqrt{x+2}-1$의 그래프 위의 점 $P(a,b)$에 대하여 $2a-b$가 최소가 될 때, $a+b$의 값은?",
+        "method": "[키포인트] 근호를 새로운 문자로 바꾸어 완전제곱식을 만든 뒤 최소가 되는 점을 찾는다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_60944936746d56e4c60c10fa93ac3cd495d75bc74ba499b4a663b5cdab567b02",
+      "sourceOrdinal": 20,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8eb9fb56354fcfa7284e023306d58482346ac519a810b884c8a44ecab72679c8"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "561101927e0957c7f1a418cd5c5d82cc166280a1493bdc221e77c583c1fd2b24"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "무리함수",
+            "src": "stem",
+            "quote": "[서·논술형 1] 무리함수 $y=\\sqrt{2x+4}-3$의 그래프와 직선 $y=x+k$가 서로 다른 두 점에서 만나도록 하는 실수 $k$의 범위를 구하는 과정을 서술하시오. [5점]"
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "[서·논술형 1] 무리함수 $y=\\sqrt{2x+4}-3$의 그래프와 직선 $y=x+k$가 서로 다른 두 점에서 만나도록 하는 실수 $k$의 범위를 구하는 과정을 서술하시오. [5점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "[서·논술형 1] 무리함수 $y=\\sqrt{2x+4}-3$의 그래프와 직선 $y=x+k$가 서로 다른 두 점에서 만나도록 하는 실수 $k$의 범위를 구하는 과정을 서술하시오. [5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "치환",
+            "src": "solution",
+            "quote": "[키포인트] 근호 전체를 치환하면 교점 조건을 반직선 위의 이차함수로 바꿀 수 있다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "따라서 $k=-\\dfrac12t^2+t-1=-\\dfrac12(t-1)^2-\\dfrac12$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이차식을 제곱항과 상수항으로 고쳐 최솟값·최댓값 또는 항상 성립하는 조건을 구한다."
+          },
+          {
+            "term": "교점",
+            "src": "solution",
+            "quote": "[키포인트] 근호 전체를 치환하면 교점 조건을 반직선 위의 이차함수로 바꿀 수 있다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "서로 다른 두 점",
+            "src": "stem",
+            "quote": "[서·논술형 1] 무리함수 $y=\\sqrt{2x+4}-3$의 그래프와 직선 $y=x+k$가 서로 다른 두 점에서 만나도록 하는 실수 $k$의 범위를 구하는 과정을 서술하시오. [5점]"
+          },
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "[서·논술형 1] 무리함수 $y=\\sqrt{2x+4}-3$의 그래프와 직선 $y=x+k$가 서로 다른 두 점에서 만나도록 하는 실수 $k$의 범위를 구하는 과정을 서술하시오. [5점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "[서·논술형 1] 무리함수 $y=\\sqrt{2x+4}-3$의 그래프와 직선 $y=x+k$가 서로 다른 두 점에서 만나도록 하는 실수 $k$의 범위를 구하는 과정을 서술하시오.",
+        "method": "[키포인트] 근호 전체를 치환하면 교점 조건을 반직선 위의 이차함수로 바꿀 수 있다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_725ae431bd5eb9574d5db5939fb22a77c4226819f8069d9c14671662dfa68016",
+      "sourceOrdinal": 21,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c0a99cbf1a7ea0cf7598c87506f97f2f1b0139b17ead38f4253cb634d8395d4d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ff2fe7766a59a557b4c9841b672b1e5df1a3bbfa0a0a03a2d80c7dca4efda012"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "조건",
+            "src": "stem",
+            "quote": "[서·논술형 2] 실수 $x$에 대한 두 조건 $p:(x+1)(x-3)\\le0$, $q:(x-a)(x+2a)>0$이 있다. $q$가 $\\sim p$이기 위한 충분조건이 되도록 하는 실수 $a$의 범위를 구하는 과정을 서술하시오. [7점]"
+          },
+          {
+            "term": "이차부등식",
+            "src": "stem",
+            "quote": "[서·논술형 2] 실수 $x$에 대한 두 조건 $p:(x+1)(x-3)\\le0$, $q:(x-a)(x+2a)>0$이 있다. $q$가 $\\sim p$이기 위한 충분조건이 되도록 하는 실수 $a$의 범위를 구하는 과정을 서술하시오. [7점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "[서·논술형 2] 실수 $x$에 대한 두 조건 $p:(x+1)(x-3)\\le0$, $q:(x-a)(x+2a)>0$이 있다. $q$가 $\\sim p$이기 위한 충분조건이 되도록 하는 실수 $a$의 범위를 구하는 과정을 서술하시오. [7점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "충분조건",
+            "src": "solution",
+            "quote": "[키포인트] $q\\Rightarrow\\sim p$의 대우는 $p\\Rightarrow\\sim q$이므로 $P\\subseteq Q^C$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "p가 q의 충분조건이면 p의 진리집합이 q의 진리집합에 포함된다."
+          },
+          {
+            "term": "대우",
+            "src": "solution",
+            "quote": "[키포인트] $q\\Rightarrow\\sim p$의 대우는 $p\\Rightarrow\\sim q$이므로 $P\\subseteq Q^C$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "진리집합",
+            "src": "solution",
+            "quote": "[키포인트] $q\\Rightarrow\\sim p$의 대우는 $p\\Rightarrow\\sim q$이므로 $P\\subseteq Q^C$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "명제를 만족하는 실수의 집합을 구하여 논리 관계를 포함·일치 관계로 바꾼다."
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "(1) $a>0$이면 $-2a<a$이므로 $Q^C=[-2a,a]$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "구간·부호·원소 수에 따라 서로 다른 조건을 나누어 합친다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "[서·논술형 2] 실수 $x$에 대한 두 조건 $p:(x+1)(x-3)\\le0$, $q:(x-a)(x+2a)>0$이 있다. $q$가 $\\sim p$이기 위한 충분조건이 되도록 하는 실수 $a$의 범위를 구하는 과정을 서술하시오. [7점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "[서·논술형 2] 실수 $x$에 대한 두 조건 $p:(x+1)(x-3)\\le0$, $q:(x-a)(x+2a)>0$이 있다. $q$가 $\\sim p$이기 위한 충분조건이 되도록 하는 실수 $a$의 범위를 구하는 과정을 서술하시오.",
+        "method": "[키포인트] $q\\Rightarrow\\sim p$의 대우는 $p\\Rightarrow\\sim q$이므로 $P\\subseteq Q^C$이다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_4ef9304b5d349e53ee5b3e0e20d83b13e05bb8e933323560fc8a626c059a2e0c",
+      "sourceOrdinal": 22,
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d33b9a4899d52e4ab180ef462105fdcf40cadbdd3597fbf86a013e8202c42a41"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3bcd64f9dfe42446e4633bf6dbc8e5ec8ceb92048cb7345ff5e014f4e73f5dae"
+        }
+      ],
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "함수",
+            "src": "stem",
+            "quote": "[서·논술형 3] $x>0$에서 함수 $h$를"
+          },
+          {
+            "term": "합성함수",
+            "src": "stem",
+            "quote": "로 정의한다. 자연수 $n$에 대하여 방정식 $h(h(x))+h(x)=n$의 서로 다른 실근의 개수를 $A(n)$이라 하자. $A(m+1)<A(m)$을 만족하는 자연수 $m$의 최솟값을 구하고, 그때의 $A(m)+A(m+1)$을 구하는 과정을 서술하시오. [8점]"
+          },
+          {
+            "term": "방정식",
+            "src": "stem",
+            "quote": "로 정의한다. 자연수 $n$에 대하여 방정식 $h(h(x))+h(x)=n$의 서로 다른 실근의 개수를 $A(n)$이라 하자. $A(m+1)<A(m)$을 만족하는 자연수 $m$의 최솟값을 구하고, 그때의 $A(m)+A(m+1)$을 구하는 과정을 서술하시오. [8점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "로 정의한다. 자연수 $n$에 대하여 방정식 $h(h(x))+h(x)=n$의 서로 다른 실근의 개수를 $A(n)$이라 하자. $A(m+1)<A(m)$을 만족하는 자연수 $m$의 최솟값을 구하고, 그때의 $A(m)+A(m+1)$을 구하는 과정을 서술하시오. [8점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "치환",
+            "src": "solution",
+            "quote": "[키포인트] $t=h(x)$로 놓고 $h(t)+t=n$을 푼 뒤, 각 $t$가 몇 개의 $x$에서 나오는지 센다.",
+            "evidenceType": "IMPLIED",
+            "justification": "근호 또는 안쪽 함수값을 하나의 변수로 두고 허용 범위를 함께 이월한다."
+          },
+          {
+            "term": "치역",
+            "src": "solution",
+            "quote": "(1) $h$의 치역과 원상 개수",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "원상",
+            "src": "solution",
+            "quote": "(1) $h$의 치역과 원상 개수",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "$3\\le t<6$이면",
+            "evidenceType": "IMPLIED",
+            "justification": "구간·부호·원소 수에 따라 서로 다른 조건을 나누어 합친다."
+          },
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "$0<x<6$에서 $h(x)=\\dfrac14(x-6)^2+3$은 감소하고 치역은 $(3,12)$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이차식을 제곱항과 상수항으로 고쳐 최솟값·최댓값 또는 항상 성립하는 조건을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "[서·논술형 3] $x>0$에서 함수 $h$를"
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "로 정의한다. 자연수 $n$에 대하여 방정식 $h(h(x))+h(x)=n$의 서로 다른 실근의 개수를 $A(n)$이라 하자. $A(m+1)<A(m)$을 만족하는 자연수 $m$의 최솟값을 구하고, 그때의 $A(m)+A(m+1)$을 구하는 과정을 서술하시오. [8점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "최종 발문과 보기에서 주어진 대상만 추출하였다.",
+        "goal": "로 정의한다. 자연수 $n$에 대하여 방정식 $h(h(x))+h(x)=n$의 서로 다른 실근의 개수를 $A(n)$이라 하자. $A(m+1)<A(m)$을 만족하는 자연수 $m$의 최솟값을 구하고, 그때의 $A(m)+A(m+1)$을 구하는 과정을 서술하시오.",
+        "method": "[키포인트] $t=h(x)$로 놓고 $h(t)+t=n$을 푼 뒤, 각 $t$가 몇 개의 $x$에서 나오는지 센다.",
+        "condition": "수의 범위·양화·정의역·교점 중복 배제를 발문의 실제 구절로 결속하였다."
+      },
+      "judgedBy": {
+        "agent": "GPT-6 Astra /root/bokseong_author",
+        "at": "2026-12-03"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ]
+}

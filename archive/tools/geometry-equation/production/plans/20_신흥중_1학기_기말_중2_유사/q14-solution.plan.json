@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "3을 포함하고 오른쪽으로 뻗는 해집합이다.",
+  "accessibilityDescription": "3의 채운 점과 오른쪽 해집합.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "닫힌 경계와 방향",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$x \\ge 3$은 $3$을 포함하므로 $3$에 색칠한 동그라미를"
+    }
+  ],
+  "newVisualInformation": [
+    "3의 채운 점과 오른쪽 해집합."
+  ]
+}

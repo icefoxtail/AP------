@@ -1,0 +1,44 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "X",
+        "mean": "20",
+        "sd": "4",
+        "label": "X"
+      }
+    ],
+    "ticks": [
+      "16",
+      "20",
+      "26"
+    ],
+    "zAxis": true,
+    "shades": [
+      {
+        "from": "16",
+        "to": "26",
+        "color": "BLUE"
+      }
+    ]
+  },
+  "caption": "예약자 수 16~26에 대응하는 넓이는 평균 20 양쪽에 걸쳐 있다. 두 바깥 꼬리를 전체에서 빼도 같은 넓이가 된다.",
+  "accessibilityDescription": "예약자 수 16~26에 대응하는 넓이는 평균 20 양쪽에 걸쳐 있다. 두 바깥 꼬리를 전체에서 빼도 같은 넓이가 된다.",
+  "sourceQuote": "예약자 수 $X$는 이항분포 $B(100,0.2)$를 따른다",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "예약자 수 16~26에 대응하는 넓이는 평균 20 양쪽에 걸쳐 있다. 두 바깥 꼬리를 전체에서 빼도 같은 넓이가 된다.",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "예약자 수 16~26에 대응하는 넓이는 평균 20 양쪽에 걸쳐 있다. 두 바깥 꼬리를 전체에서 빼도 같은 넓이가 된다."
+  ]
+}

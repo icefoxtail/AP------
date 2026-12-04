@@ -1,0 +1,318 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "45"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ks",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kl",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "8"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "O",
+    "B",
+    "I",
+    "C"
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "I",
+    "C"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAI",
+      "refs": [
+        "A",
+        "I"
+      ]
+    },
+    {
+      "id": "sIC",
+      "refs": [
+        "I",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "semiAIB",
+        "circle": "ks",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CW",
+        "highlight": false
+      },
+      {
+        "id": "sectorBC",
+        "circle": "kl",
+        "center": "A",
+        "from": "B",
+        "to": "C",
+        "side": "CCW",
+        "highlight": false
+      }
+    ],
+    "regions": [
+      {
+        "id": "leftCrescent",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "loop": {
+              "start": "A",
+              "steps": [
+                {
+                  "to": "I",
+                  "arc": {
+                    "center": "O",
+                    "side": "CW"
+                  }
+                },
+                {
+                  "to": "A"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "rightCrescent",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "loop": {
+              "start": "I",
+              "steps": [
+                {
+                  "to": "C"
+                },
+                {
+                  "to": "B",
+                  "arc": {
+                    "center": "A",
+                    "side": "CW"
+                  }
+                },
+                {
+                  "to": "I",
+                  "arc": {
+                    "center": "O",
+                    "side": "CCW"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "angle45",
+        "refs": [
+          "B",
+          "A",
+          "I"
+        ],
+        "value": 45,
+        "label": "45",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "r4",
+        "from": "O",
+        "to": "B",
+        "label": "4",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "BELOW"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 480
+  },
+  "caption": "반원과 45° 부채꼴의 넓이가 모두 8π라서, 양쪽의 회색 활꼴 두 조각은 각각 4π−8이다.",
+  "accessibilityDescription": "반원(반지름 4센티미터)과 왼쪽 끝을 중심으로 하는 반지름 8센티미터의 45도 부채꼴이 겹친다. 반원 왼쪽 위와 부채꼴 오른쪽 위에 생긴 두 조각을 같은 색으로 나타냈다.",
+  "sourceQuote": "다음 그림에서 색칠한 부분의 넓이는?",
+  "sourceConditions": [
+    {
+      "id": "semi",
+      "condition": "반원 중심 O, 반지름 4cm",
+      "mappedTo": [
+        "ks",
+        "semiAIB",
+        "r4"
+      ]
+    },
+    {
+      "id": "sector",
+      "condition": "A를 중심으로 하는 반지름 8cm·중심각 45도 부채꼴",
+      "mappedTo": [
+        "kl",
+        "sectorBC",
+        "angle45"
+      ]
+    },
+    {
+      "id": "crescent",
+      "condition": "두 도형의 서로 겹치지 않는 두 회색 조각",
+      "mappedTo": [
+        "leftCrescent",
+        "rightCrescent"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "반원과 45° 부채꼴의 넓이가 모두 8π라서, 양쪽의 회색 활꼴 두 조각은 각각 4π−8이다."
+  ]
+}

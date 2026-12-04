@@ -808,7 +808,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/15_신흥중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/15_신흥중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/15_신흥중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "15_신흥중_2학기_기말_중3_유사 16번 해설 그림. 원에 접하는 직선 PT와 두 점 A, B를 지나는 할선이 있으며, 각 APT는 32도, 각 BAT는 74도로 주어져 있다. 각 ATB는 x로 표시되어 있다.",
+    "solutionImageCaption": "원에 접하는 직선 PT와 두 점 A, B를 지나는 할선이 있으며, 각 APT는 32도, 각 BAT는 74도로 주어져 있다. 각 ATB는 x로 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/15_신흥중_2학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -1051,7 +1057,12 @@ window.questionBank = [
     "solutionImage": "assets/images/15_신흥중_2학기_기말_중3_유사/q21-solution.svg",
     "solutionImageAlt": "해설 그림: 15_신흥중_2학기_기말_중3_유사 21번 해설 그림. 반지름 3인 세 접하는 원과 외접 큰 원",
     "solutionImageCaption": "반지름 3인 세 접하는 원과 외접 큰 원",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/15_신흥중_2학기_기말_중3_유사/q21-problem.svg",
+    "imageAlt": "반지름 3인 세 원이 서로 외접하고 세 원을 감싸는 큰 원에 각각 내접한다. 작은 원 한 개의 반지름 3이 표시되어 있다.",
+    "imageCaption": "반지름 3인 세 접하는 원과 외접 큰 원",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/15_신흥중_2학기_기말_중3_유사/q21-problem.plan.json"
   },
   {
     "id": 22,
@@ -1140,11 +1151,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/15_신흥중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/15_신흥중_2학기_기말_중3_유사/q23-problem.plan.json",
     "solutionImage": "assets/images/15_신흥중_2학기_기말_중3_유사/q23-solution.svg",
     "solutionImageAlt": "해설 그림: 15_신흥중_2학기_기말_중3_유사 23번 해설 그림. 반지름 8인 외접원과 BH=2√7, AH⊥BC",
     "solutionImageCaption": "반지름 8인 외접원과 BH=2√7, AH⊥BC",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/15_신흥중_2학기_기말_중3_유사/q23-problem.svg",
+    "imageAlt": "15_신흥중_2학기_기말_중3_유사 23번 문제 그림. 반지름 8인 외접원과 BH=2√7, AH⊥BC",
+    "imageCaption": "반지름 8인 외접원과 BH=2√7, AH⊥BC",
+    "imageSize": "full"
   },
   {
     "id": 24,

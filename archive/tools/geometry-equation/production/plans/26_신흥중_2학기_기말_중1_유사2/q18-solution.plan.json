@@ -1,0 +1,393 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "사각형 면 6개"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "P0",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P1",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P2",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P3",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "e0",
+            "refs": [
+              "P0",
+              "P1"
+            ]
+          },
+          {
+            "id": "e1",
+            "refs": [
+              "P1",
+              "P2"
+            ]
+          },
+          {
+            "id": "e2",
+            "refs": [
+              "P2",
+              "P3"
+            ]
+          },
+          {
+            "id": "e3",
+            "refs": [
+              "P3",
+              "P0"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        },
+        "planeMarks": {
+          "textLabels": [
+            {
+              "id": "kind",
+              "at": [
+                1.5,
+                1.5
+              ],
+              "text": "사각형",
+              "labelKind": "TEXT"
+            }
+          ]
+        },
+        "hiddenPointNames": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "hiddenPointStyle": "NONE",
+        "caption": "새로 생긴 사각형 면"
+      }
+    },
+    {
+      "caption": {
+        "text": "육각형 면 8개"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "P0",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P1",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P2",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "rational",
+                    "numerator": "7",
+                    "denominator": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P3",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "rational",
+                    "numerator": "5",
+                    "denominator": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P4",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "rational",
+                    "numerator": "3",
+                    "denominator": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P5",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "rational",
+                    "numerator": "1",
+                    "denominator": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "e0",
+            "refs": [
+              "P0",
+              "P1"
+            ]
+          },
+          {
+            "id": "e1",
+            "refs": [
+              "P1",
+              "P2"
+            ]
+          },
+          {
+            "id": "e2",
+            "refs": [
+              "P2",
+              "P3"
+            ]
+          },
+          {
+            "id": "e3",
+            "refs": [
+              "P3",
+              "P4"
+            ]
+          },
+          {
+            "id": "e4",
+            "refs": [
+              "P4",
+              "P5"
+            ]
+          },
+          {
+            "id": "e5",
+            "refs": [
+              "P5",
+              "P0"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        },
+        "planeMarks": {
+          "textLabels": [
+            {
+              "id": "kind",
+              "at": [
+                2.0,
+                1.3333333333333333
+              ],
+              "text": "육각형",
+              "labelKind": "TEXT"
+            }
+          ]
+        },
+        "hiddenPointNames": [
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "hiddenPointStyle": "NONE",
+        "caption": "삼각형에서 남은 육각형 면"
+      }
+    }
+  ],
+  "caption": "잘라 생긴 면과 원래 면에서 남은 부분의 대응",
+  "accessibilityDescription": "잘라 생긴 면과 원래 면에서 남은 부분의 대응이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "정팔면체의 모든 꼭짓점을 같은 방식으로 조금씩 잘라 냈다. 서로 다른 꼭짓점에서 자른 면들은 서로 만나지 않는다. 남은 입체도형에서 각 꼭짓점에는 세 면이 모인다. 이 입체도형의 꼭짓점의 개수는? [5점]",
+      "mappedTo": "panels",
+      "sourceQuote": "정팔면체의 모든 꼭짓점을 같은 방식으로 조금씩 잘라 냈다. 서로 "
+    }
+  ],
+  "newVisualInformation": [
+    "사각형6개·육각형8개의 꼭짓점 합과 실제 꼭짓점의 세 번 중복을 구별한다."
+  ],
+  "sourceQuote": "정팔면체의 모든 꼭짓점을 같은 방식으로 조금씩 잘라 냈다. 서로 "
+}

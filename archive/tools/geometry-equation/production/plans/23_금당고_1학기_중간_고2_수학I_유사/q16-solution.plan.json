@@ -1,0 +1,145 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -1,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "36/25",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "25/36",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1/2",
+        "2"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "one",
+          "slope": "0",
+          "intercept": "1",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "U",
+          "x": "6",
+          "y": "2176782336/244140625",
+          "unnamed": true
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "1296/625",
+          "unnamed": true
+        },
+        {
+          "id": "W",
+          "x": "1/2",
+          "y": "5/6",
+          "unnamed": true
+        },
+        {
+          "id": "Z",
+          "x": "2",
+          "y": "625/1296",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "cU",
+          "point": "U",
+          "text": "a^(3k)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cV",
+          "point": "V",
+          "text": "a^k",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cW",
+          "point": "W",
+          "text": "a^(-1/k)",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cZ",
+          "point": "Z",
+          "text": "(1/a)^k",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "예시 a=36/25, k=2에서 두 지수곡선의 증가·감소와 높이 1을 경계로 한 네 값의 순서를 보인다. 일반 a>1, k>1에서의 엄밀한 비교는 해설의 단조성 논증으로 완결한다.",
+  "accessibilityDescription": "예시 a=36/25, k=2에서 두 지수곡선의 증가·감소와 높이 1을 경계로 한 네 값의 순서를 보인다. 일반 a>1, k>1에서의 엄밀한 비교는 해설의 단조성 논증으로 완결한다.",
+  "sourceQuote": "$1$보다 큰 실수 $a, k$에 대하여 $(a^3",
+  "sourceConditions": [
+    {
+      "id": "increase",
+      "condition": "예시에서 a>1인 증가곡선 및 역수 밑의 감소곡선",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "values",
+      "condition": "예시의 지수 3k=6, k=2, 1/k=1/2와 네 대응값",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.callouts",
+        "graphPlan.axisTickValues.x"
+      ]
+    },
+    {
+      "id": "boundary",
+      "condition": "높이 1의 기준선",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "예시 두 지수곡선과 1의 경계",
+    "네 지수식의 상대적 높이 비교"
+  ]
+}

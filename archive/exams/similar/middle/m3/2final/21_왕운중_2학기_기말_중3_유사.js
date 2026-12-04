@@ -238,7 +238,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-092",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_왕운중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_기말_중3_유사/q05-problem.plan.json",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_유사/q5-problem.svg",
+    "imageAlt": "열두 학생의 두 학기 봉사 시간 자료가 좌표점으로 놓였고, 두 시간이 같은 경우를 알려 주는 점선이 있다.",
+    "imageCaption": "문제 그림: 학생 12명의 1학기와 2학기 봉사 시간 산점도 및 두 학기가 같은 기준선 y=x.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_왕운중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "산점도에서 x는 1학기 봉사활동 시간, y는 2학기 봉사활동 시간이다. 오른쪽 아래로 놓인 세 점은 1학기 시간이 더 긴 학생들이다.",
+    "solutionImageCaption": "해설 그림: 기준선 y=x 아래의 (15,12), (16,14), (18,15) 세 점이 1학기 시간이 더 긴 학생이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_기말_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -677,7 +686,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_왕운중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_기말_중3_유사/q14-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "원호를 2 대 1로 나누는 점 P에서 중심 O로 보조반지름을 긋고 중심각 POB 40도와 원주각 PAB 20도를 비교한다.",
+    "solutionImageCaption": "해설 그림: 작은 호 AB는 120도이고 PB 호는 40도이므로 원주각 PAB는 20도이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_기말_중3_유사/q14-solution.plan.json",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_유사/q14-problem.svg",
+    "imageAlt": "원의 중심 O에서 A와 B로 반지름이 그려져 큰 중심각 240도가 표시되며, 작은 호 AB 위에 점 P가 있고 각 PAB가 질문 대상이다.",
+    "imageCaption": "문제 그림: 원의 큰 중심각 AOB는 240도이고 작은 호 AB 위의 점 P가 호 PA와 PB를 2 대 1로 나눈다.",
+    "imageSize": "full"
   },
   {
     "id": 15,
@@ -725,7 +743,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-076",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_왕운중_2학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_기말_중3_유사/q15-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "중심각 BOC 40도와 점 B에서 접선과 현이 이루는 각 CBD 20도를 함께 표시하고, 두 각의 2 대 1 관계를 보여 준다.",
+    "solutionImageCaption": "해설 그림: 반원의 2/9인 호 BC에 대한 중심각은 40도이며, 접현각 CBD는 20도이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_기말_중3_유사/q15-solution.plan.json",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_유사/q15-problem.svg",
+    "imageAlt": "원 O의 지름 AB, 원 위 점 C, C와 A를 잇는 직선의 연장선과 B에서의 접선이 만나는 점 D가 그려져 있다. 호의 크기는 조건의 비로 주어진다.",
+    "imageCaption": "문제 그림: AB를 지름으로 하는 원과 호 BC가 반원 호 AB의 2/9인 점 C, 접선 BD 및 직선 ACD를 그린다.",
+    "imageSize": "full"
   },
   {
     "id": 16,

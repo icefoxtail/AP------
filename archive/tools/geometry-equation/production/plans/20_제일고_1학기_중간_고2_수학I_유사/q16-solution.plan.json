@@ -1,5 +1,5 @@
 {
-  "sourceQuote": "$\\pi < \\theta < \\frac{3}{2}\\pi$에서 $\\frac{1+\\cos\\theta}{\\sin\\theta}+\\frac{\\sin\\theta}{1+\\cos\\theta}=-\\frac{13}{6}$",
+  "sourceQuote": "$\\pi < \\theta < \\frac{3}{2}\\pi$일 때",
   "capability": "construction-spike-v1",
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
@@ -104,6 +104,7 @@
       "dashed": true
     }
   ],
+  "axisTickValues": {"x": [], "y": []},
   "rightAngles": [
     {
       "id": "r",
@@ -144,7 +145,7 @@
     {
       "id": "j16s",
       "condition": "π<θ<3π/2, 삼각비 합식=-13/6에서 sinθ=-12/13",
-      "mappedTo": "제3사분면의 5-12-13 수선·직각·길이"
+      "mappedTo": ["mathPlan.nodes[1]", "mathPlan.nodes[2]", "displaySegments", "planeMarks.dimensions"]
     }
   ],
   "newVisualInformation": [

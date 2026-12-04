@@ -7,7 +7,7 @@
         "id": "X",
         "mean": "73",
         "sd": "2",
-        "label": "X"
+        "label": "표본평균"
       }
     ],
     "ticks": [
@@ -17,30 +17,41 @@
     "zAxis": true,
     "shades": [
       {
-        "curve": "X",
         "from": null,
         "to": "70",
-        "tone": 2
+        "color": "BLUE"
       }
     ],
     "areaLabels": [
       {
         "shade": 0,
-        "text": "0.0668",
-        "source": "TABLE"
+        "text": "0.5-0.4332"
       }
     ]
   },
-  "caption": "표본평균 N(73,2²)의 왼쪽 꼬리 X≤70은 z≤−1.5, 확률 0.0668이다.",
-  "accessibilityDescription": "표본평균 N(73,2²)의 왼쪽 꼬리 X≤70은 z≤−1.5, 확률 0.0668이다.",
+  "sourceQuote": "0.0668$을 만족시키는 $m$의 값을",
+  "caption": "표본평균 N(73,2²)의 70 이하 왼쪽 꼬리는 z=−1.5 이하, 표 확률 0.0668이다.",
+  "accessibilityDescription": "표본평균 N(73,2²)의 70 이하 왼쪽 꼬리는 z=−1.5 이하, 표 확률 0.0668이다.",
+  "newVisualInformation": [
+    "표본평균 N(73,2²)의 70 이하 왼쪽 꼬리는 z=−1.5 이하, 표 확률 0.0668이다."
+  ],
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "표본평균 표준편차 12/√36=2, P(Xbar≤70)=0.0668로부터 m=73.",
-      "mappedTo": "chart"
+      "id": "q7c1",
+      "condition": "표본평균 표준편차 12/√36=2, 평균 73",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "q7c2",
+      "condition": "70의 z값 −1.5와 왼쪽 꼬리 0.0668",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.zAxis",
+        "chart.shades.0",
+        "chart.areaLabels.0"
+      ]
     }
-  ],
-  "newVisualInformation": [
-    "평균 73에서 3만큼 왼쪽인 70의 누적꼬리 확률"
   ]
 }

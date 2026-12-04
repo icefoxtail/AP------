@@ -1,0 +1,31 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-8, 8, -1, 5],
+    "curves": [
+      {"id": "outerL", "kind": "EXPRESSION", "expression": "2*abs(x)-10", "domain": ["-7", "-5"], "color": "BLUE", "hideLabel": true},
+      {"id": "middleL", "kind": "EXPRESSION", "expression": "2-abs(abs(x)-3)", "domain": ["-5", "-1"], "color": "BLUE", "hideLabel": true},
+      {"id": "inner", "kind": "EXPRESSION", "expression": "1-abs(x)", "domain": ["-1", "1"], "color": "BLUE", "label": "f"},
+      {"id": "middleR", "kind": "EXPRESSION", "expression": "2-abs(abs(x)-3)", "domain": ["1", "5"], "color": "BLUE", "hideLabel": true},
+      {"id": "outerR", "kind": "EXPRESSION", "expression": "2*abs(x)-10", "domain": ["5", "7"], "color": "BLUE", "hideLabel": true},
+      {"id": "decrease", "kind": "EXPRESSION", "expression": "2^(-x/4)", "domain": ["-7", "7"], "color": "WARM", "weight": "BOLD", "label": "g"}
+    ],
+    "axisTickValues": {"x": ["-7", "-5", "-3", "-1", "1", "3", "5", "7"], "y": ["1", "2", "4"]}
+  },
+  "sourceQuote": "$y = f(x)$는 $y$축에 대하여 대칭이고",
+  "caption": "짝함수 f와 감소하는 지수함수 g=2^(-x/4)를 같은 축에서 비교한다. 음의 구간 세 교점, x=0의 한 교점, 양의 구간 세 교점으로 총 7개다.",
+  "accessibilityDescription": "파란 다섯 조각은 좌우 대칭인 f, 주황 곡선은 왼쪽에서 오른쪽으로 감소하는 2의 -x/4승이다. 양쪽에서 각각 세 차례 만나고 x=0에서도 만나 일곱 교점이다.",
+  "sourceConditions": [
+    {"id": "leftOuter", "condition": "-7≤x≤-5에서 f(x)=-2x-10이다.", "mappedTo": "graphPlan.curves[0].expression"},
+    {"id": "leftMiddle", "condition": "-5<x<-1에서 f(x)=2-||x|-3|이다.", "mappedTo": "graphPlan.curves[1].domain"},
+    {"id": "center", "condition": "-1≤x≤1에서 f(x)=1-|x|이다.", "mappedTo": "graphPlan.curves[2].expression"},
+    {"id": "rightMiddle", "condition": "1<x<5에서 f(x)=2-|x-3|이다.", "mappedTo": "graphPlan.curves[3].expression"},
+    {"id": "rightOuter", "condition": "5≤x≤7에서 f(x)=2x-10이다.", "mappedTo": "graphPlan.curves[4].domain"},
+    {"id": "exponential", "condition": "비교할 함수는 g(x)=2^(-x/4)이다.", "mappedTo": "graphPlan.curves[5].expression"}
+  ],
+  "newVisualInformation": [
+    "좌우 대칭인 f의 다섯 조각과 감소하는 지수곡선을 동일한 좌표축에서 비교",
+    "교점이 놓이는 음의 세 구간, x=0, 양의 세 구간을 식과 곡선의 실제 교차로 설명"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "24",
+      "-2"
+    ],
+    "domain": [
+      0,
+      12
+    ],
+    "viewport": [
+      0,
+      12,
+      0,
+      80
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        12
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 6,
+        "y": 72
+      }
+    ],
+    "applicationAxes": true,
+    "axisVariable": "x",
+    "axisTickValues": {
+      "x": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "y": [
+        20,
+        40,
+        60,
+        80
+      ]
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "가로 x와 넓이 S=x(24−2x)의 관계이다. x=0,12는 넓이가 0인 한계값이다. 꼭짓점 (6,72)에서 넓이가 최대이고 세로는 12이다.",
+  "accessibilityDescription": "가로 길이와 직사각형 넓이의 아래로 열린 포물선에서 최대 넓이를 주는 꼭짓점을 표시한다.",
+  "sourceQuote": "$=-2(x-6)^2+72$이다.",
+  "sourceConditions": [
+    {
+      "id": "area",
+      "condition": "$=-2(x-6)^2+72$이다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints[0]"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "condition": "밑변 12, 높이 24, 가로가 양수인 직사각형의 가능한 길이 범위의 양 끝을 포함해 연장한 넓이 그래프.",
+      "mappedTo": [
+        "graphPlan.domain",
+        "graphPlan.sourceDomain.range"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 직각삼각형 안의 직사각형 예시에서는 확인할 수 없는 넓이 이차함수의 꼭짓점과 최대 넓이를 보여 준다."
+  ]
+}

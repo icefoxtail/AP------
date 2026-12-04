@@ -1,0 +1,54 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      2,
+      -1,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "4",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "label": "f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": []
+    }
+  },
+  "figureRole": "solution",
+  "caption": "대표 개형의 꼭짓점은 x축의 음의 부분에 있고 포물선은 위로 열린다. 따라서 a>0, p>0이다.",
+  "accessibilityDescription": "수치 좌표가 없는 대표 포물선으로 꼭짓점이 x축의 음의 부분에 있고 위로 열리는 개형만 표시한다.",
+  "sourceQuote": "이차함수 $y = a(x + p)^2$의 그래프가 다음 그림과 같을 때, $a, p$의 부호는? [4점]",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: f(x)",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점이 x축 음의 부분에 있고 위로 열려 a>0,p>0임을 확인한다."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      5,
+      -8,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "2"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "label": "y=2x-1",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "-5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "1/2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "-1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 점과 x절편",
+  "accessibilityDescription": "두 점을 지나는 직선은 x축과 (1/2,0), y축과 (0,-1)에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 두 점",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "두 점 $(-2, -5)$, $(3, 5)$를 지나는 직선의 "
+    },
+    {
+      "id": "c2",
+      "condition": "구한 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "y=2x-1$이고, $y=0$일 때 $x=\\dfrac{1}{2"
+    },
+    {
+      "id": "c3",
+      "condition": "두 절편",
+      "mappedTo": [
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.points[3]"
+      ],
+      "sourceQuote": "y=0$일 때 $x=\\dfrac{1}{2}$이므로 $x$절편은"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 두 점 그림에 확정 식과 절편을 추가한다."
+  ]
+}

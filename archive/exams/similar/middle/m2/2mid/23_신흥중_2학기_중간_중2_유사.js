@@ -335,7 +335,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/23_신흥중_2학기_중간_중2_유사/q7-problem.svg",
+    "imageAlt": "B와 D의 직각, BC와 DC의 같은 길이, A의 주어진 각 52도를 표시한다.",
+    "imageCaption": "직각삼각형 ABC와 빗변 위의 점 D, 수선과 변 AB가 만나는 점 E를 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_신흥중_2학기_중간_중2_유사/q07-problem.plan.json"
   },
   {
     "id": 8,
@@ -945,7 +950,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_신흥중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "같은 원 위의 A, B, C에서 그은 두 현을 각각 이등분한 M과 N에 직각 표식을 두고, 수직이등분선 OM과 ON의 교점 O를 중심으로 원을 나타낸다.",
+    "solutionImageCaption": "현 AB와 BC의 수직이등분선이 O에서 만나며, O를 중심으로 원을 완성한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_신흥중_2학기_중간_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

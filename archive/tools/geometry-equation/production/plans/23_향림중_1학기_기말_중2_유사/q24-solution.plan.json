@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -7,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-2"
+        ],
+        "domain": [
+          "-3",
+          "6"
+        ],
+        "label": "y=-2x+3",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "7",
+          "-2"
+        ],
+        "domain": [
+          "-3",
+          "6"
+        ],
+        "label": "y=-2x+7",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "move",
+          "from": "A",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "위로 4만큼 이동한 평행선",
+  "accessibilityDescription": "같은 x=1에서 이동 전 높이 1과 이동 후 높이 5의 차는 4이다. 이동한 직선은 (2,3)도 지난다.",
+  "sourceConditions": [
+    {
+      "id": "shift",
+      "condition": "이동 전후 두 직선과 수직 거리 4",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.segments[0]"
+      ],
+      "sourceQuote": "$y=-2x+a$의 그래프를 $y$축의 방향으로 $4$만큼 평"
+    },
+    {
+      "id": "point",
+      "condition": "이동 후 두 점",
+      "mappedTo": [
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]"
+      ],
+      "sourceQuote": "따라서 식은 $y = -2x+7$이고 점 $(2, b)$를 지"
+    }
+  ],
+  "newVisualInformation": [
+    "이동 전후의 수직 차와 주어진 두 점을 한 좌표계에서 비교한다."
+  ]
+}

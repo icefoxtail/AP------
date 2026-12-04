@@ -380,7 +380,13 @@ window.questionBank = [
     "content": "함수 $y = a\\cos bx + c$의 그래프가 다음 그림과 같을 때, 실수 $a, b, c$의 값을 구하시오. (단, $a>0, b>0$)\n<img src=\"q13.png\" />",
     "choices": [],
     "answer": "$a=2,\\ b=3,\\ c=-1$",
-    "solution": "그래프에서 최댓값이 $1$, 최솟값이 $-3$이다. $a>0$이므로 $a+c=1$, $-a+c=-3$이고 두 식을 풀면 $a=2,\\ c=-1$이다.\n최댓값을 갖는 $x$가 $0$과 $\\frac{2}{3}\\pi$이므로 주기는 $\\frac{2}{3}\\pi$이다. $\\frac{2\\pi}{b}=\\frac{2}{3}\\pi$에서 $b=3$\n따라서 $a=2,\\ b=3,\\ c=-1$ (최솟값은 $x=\\frac{\\pi}{3}$에서 $-3$으로 그림과 일치한다.)"
+    "solution": "그래프에서 최댓값이 $1$, 최솟값이 $-3$이다. $a>0$이므로 $a+c=1$, $-a+c=-3$이고 두 식을 풀면 $a=2,\\ c=-1$이다.\n최댓값을 갖는 $x$가 $0$과 $\\frac{2}{3}\\pi$이므로 주기는 $\\frac{2}{3}\\pi$이다. $\\frac{2\\pi}{b}=\\frac{2}{3}\\pi$에서 $b=3$\n따라서 $a=2,\\ b=3,\\ c=-1$ (최솟값은 $x=\\frac{\\pi}{3}$에서 $-3$으로 그림과 일치한다.)",
+    "solutionImage": "assets/images/비상_대수_삼각함수_중단원학습점검_고2/q13-solution.svg",
+    "solutionImageAlt": "코사인 곡선이 원점 위에서 y=1의 최댓값, π/3에서 y=−3의 최솟값, 2π/3에서 다음 최댓값을 가지며 점선이 이어진다.",
+    "solutionImageCaption": "y=2cos3x−1의 최댓값은 1, 최솟값은 −3, 주기는 2π/3이다. 원본의 π/3, 2π/3 눈금과 세로·가로 보조선을 한 주기 안에 배치한다.",
+    "solutionImageSize": "medium",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_대수_삼각함수_중단원학습점검_고2/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -464,7 +470,12 @@ window.questionBank = [
     "content": "다음 그림과 같이 $0\\le x\\le 6$에서 함수 $y = \\frac{5}{2}\\sin\\frac{\\pi}{2}x$의 그래프와 직선 $y = \\frac{5\\sqrt{2}}{4}$가 만나는 네 점을 $x$좌표가 작은 것부터 차례로 $\\mathrm{A, B, C, D}$라고 할 때, 삼각형 $\\mathrm{BOC}$의 넓이를 구하시오. (단, $\\mathrm{O}$는 원점)\n<img src=\"q16.png\" />",
     "choices": [],
     "answer": "$\\frac{15\\sqrt{2}}{8}$",
-    "solution": "$y=\\frac{5}{2}\\sin\\frac{\\pi}{2}x$의 주기는 $\\frac{2\\pi}{\\frac{\\pi}{2}}=4$이다.\n$\\frac{5}{2}\\sin\\frac{\\pi}{2}x=\\frac{5\\sqrt{2}}{4}$에서 $\\sin\\frac{\\pi}{2}x=\\frac{\\sqrt{2}}{2}$이고 $0\\le x\\le 6$에서 $\\frac{\\pi}{2}x=\\frac{\\pi}{4},\\ \\frac{3}{4}\\pi,\\ \\frac{9}{4}\\pi,\\ \\frac{11}{4}\\pi$이므로\n$$x=\\frac{1}{2},\\ \\frac{3}{2},\\ \\frac{9}{2},\\ \\frac{11}{2}$$\n따라서 $\\mathrm{B}\\left(\\frac{3}{2},\\ \\frac{5\\sqrt{2}}{4}\\right)$, $\\mathrm{C}\\left(\\frac{9}{2},\\ \\frac{5\\sqrt{2}}{4}\\right)$이다. $\\overline{\\mathrm{BC}}=3$이고 원점에서 직선 $\\mathrm{BC}$까지의 거리는 $\\frac{5\\sqrt{2}}{4}$이므로\n$$\\frac{1}{2}\\times 3\\times\\frac{5\\sqrt{2}}{4}=\\frac{15\\sqrt{2}}{8}$$"
+    "solution": "$y=\\frac{5}{2}\\sin\\frac{\\pi}{2}x$의 주기는 $\\frac{2\\pi}{\\frac{\\pi}{2}}=4$이다.\n$\\frac{5}{2}\\sin\\frac{\\pi}{2}x=\\frac{5\\sqrt{2}}{4}$에서 $\\sin\\frac{\\pi}{2}x=\\frac{\\sqrt{2}}{2}$이고 $0\\le x\\le 6$에서 $\\frac{\\pi}{2}x=\\frac{\\pi}{4},\\ \\frac{3}{4}\\pi,\\ \\frac{9}{4}\\pi,\\ \\frac{11}{4}\\pi$이므로\n$$x=\\frac{1}{2},\\ \\frac{3}{2},\\ \\frac{9}{2},\\ \\frac{11}{2}$$\n따라서 $\\mathrm{B}\\left(\\frac{3}{2},\\ \\frac{5\\sqrt{2}}{4}\\right)$, $\\mathrm{C}\\left(\\frac{9}{2},\\ \\frac{5\\sqrt{2}}{4}\\right)$이다. $\\overline{\\mathrm{BC}}=3$이고 원점에서 직선 $\\mathrm{BC}$까지의 거리는 $\\frac{5\\sqrt{2}}{4}$이므로\n$$\\frac{1}{2}\\times 3\\times\\frac{5\\sqrt{2}}{4}=\\frac{15\\sqrt{2}}{8}$$",
+    "solutionImage": "assets/images/비상_대수_삼각함수_중단원학습점검_고2/q16-solution.svg",
+    "solutionImageAlt": "사인 곡선과 수평 기준선이 네 번 만나며 그중 B와 C=(9/2,5√2/4)를 원점 O에 연결한 삼각형만 연하게 칠해져 있다.",
+    "solutionImageCaption": "B=(3/2,5√2/4), C=(9/2,5√2/4), BC=3, 높이 5√2/4인 삼각형 BOC의 넓이를 구한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_대수_삼각함수_중단원학습점검_고2/q16-solution.plan.json"
   },
   {
     "id": 17,

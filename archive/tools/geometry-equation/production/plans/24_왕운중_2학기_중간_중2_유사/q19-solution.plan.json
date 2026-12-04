@@ -1,0 +1,456 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "M"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "24"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "M"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "74"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "T"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "U"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lMB",
+        "op": "PARALLEL_THROUGH",
+        "inputs": [
+          "M",
+          "lCD"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lCB",
+          "lMB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "B",
+          "M"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAD",
+        "op": "PARALLEL_THROUGH",
+        "inputs": [
+          "A",
+          "lCB"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lDC",
+        "op": "PARALLEL_THROUGH",
+        "inputs": [
+          "C",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAD",
+          "lDC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCM",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "M"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "D",
+          "lCM"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "M",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sCP",
+      "refs": [
+        "C",
+        "P"
+      ]
+    },
+    {
+      "id": "sPM",
+      "refs": [
+        "P",
+        "M"
+      ]
+    },
+    {
+      "id": "sDP",
+      "refs": [
+        "D",
+        "P"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rDP",
+      "refs": [
+        "D",
+        "P",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqAMMB",
+        "count": 1,
+        "segments": [
+          "sAM",
+          "sMB"
+        ]
+      }
+    ],
+    "parallels": [
+      {
+        "id": "pABDC",
+        "count": 1,
+        "segments": [
+          "sAM",
+          "sCD"
+        ]
+      },
+      {
+        "id": "pBCDA",
+        "count": 2,
+        "segments": [
+          "sBC",
+          "sDA"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aCDP",
+        "refs": [
+          "C",
+          "D",
+          "P"
+        ],
+        "value": 16,
+        "label": "16",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aBCM",
+        "refs": [
+          "B",
+          "C",
+          "M"
+        ],
+        "value": 24,
+        "label": "24",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aDCP",
+        "refs": [
+          "D",
+          "C",
+          "P"
+        ],
+        "value": 74,
+        "label": "74",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aBCD",
+        "refs": [
+          "B",
+          "C",
+          "D"
+        ],
+        "value": 98,
+        "label": "98",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aABC",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 82,
+        "label": "82",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "수선 삼각형과 평행사변형의 내각으로 얻는 82도",
+  "accessibilityDescription": "DPC의 직각과 CDP 16도에서 DCP는 74도이다. BCD는 24도와 74도의 합인 98도, 이웃한 B각은 82도임을 각 호로 보여 준다.",
+  "sourceQuote": "$\\triangle DCP$에서 $\\angle DPC=90^\\",
+  "sourceConditions": [
+    {
+      "id": "parallelogram",
+      "condition": "ABCD는 평행사변형이다.",
+      "sourceQuote": "평행사변형 $ABCD$에서 변 $AB$의 중점을 $M$이라 하",
+      "mappedTo": [
+        "mathPlan.nodes[9]",
+        "mathPlan.nodes[10]",
+        "mathPlan.nodes[11]",
+        "mathPlan.nodes[12]",
+        "planeMarks.parallels[0]",
+        "planeMarks.parallels[1]"
+      ]
+    },
+    {
+      "id": "midpoint",
+      "condition": "M은 AB의 중점이다.",
+      "sourceQuote": "중점을 $M$이라 하고, 꼭짓점 $D$에서 선분 $CM$에 내",
+      "mappedTo": [
+        "mathPlan.nodes[8]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "perpfoot",
+      "condition": "D에서 CM에 내린 수선의 발은 P이다.",
+      "sourceQuote": "수선의 발을 $P$라 하자. $\\angle CDP=16^\\ci",
+      "mappedTo": [
+        "mathPlan.nodes[13]",
+        "mathPlan.nodes[14]",
+        "rightAngles[0]"
+      ]
+    },
+    {
+      "id": "angles",
+      "condition": "CDP=16도, BCM=24도이다.",
+      "sourceQuote": "\\angle CDP=16^\\circ$, $\\angle BCM=",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ]
+    },
+    {
+      "id": "righttriangle",
+      "condition": "DCP 삼각형에서 DCP=74도이다.",
+      "sourceQuote": "\\angle DCP=180^\\circ-90^\\circ-16^\\",
+      "mappedTo": [
+        "planeMarks.angles[2]",
+        "rightAngles[0]"
+      ]
+    },
+    {
+      "id": "otherangles",
+      "condition": "C각=98도, B각=82도이다.",
+      "sourceQuote": "\\angle BCD=\\angle BCM+\\angle DCP=2",
+      "mappedTo": [
+        "planeMarks.angles[3]",
+        "planeMarks.angles[4]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수선 삼각형에서 DCP=74도, C각이 98도, 이웃한 B각이 82도임을 단계별 호로 표시한다."
+  ]
+}

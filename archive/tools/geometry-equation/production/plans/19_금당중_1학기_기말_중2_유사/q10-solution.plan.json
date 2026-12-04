@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      12,
+      -1,
+      17
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "30",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "10"
+        ],
+        "label": "y=30/x",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "10",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "5",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "10",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "넓이가 30으로 일정한 직사각형에서는 가로와 세로의 관계가 반비례이므로 일차함수의 직선과 다르다.",
+  "accessibilityDescription": "양의 가로 길이에서 반비례 그래프와 세 점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반비례식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "y = \\dfrac{30}{x}"
+    },
+    {
+      "id": "c2",
+      "condition": "같은 넓이인 세 예",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$xy = 30"
+    }
+  ],
+  "newVisualInformation": [
+    "양의 가로 길이에서 반비례 그래프와 세 점."
+  ]
+}

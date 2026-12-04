@@ -1,0 +1,36 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-11",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "-4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "t=−3x−5의 범위는 −11 이상 −4 미만이다.",
+  "accessibilityDescription": "수직선에서 t의 값은 −11 이상 −4 미만인 닫힌 왼쪽·열린 오른쪽 구간으로 나타난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "변환된 범위",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$-11 \\le -3x - 5 < -4$  \n따라서 $a = -11,"
+    }
+  ],
+  "newVisualInformation": [
+    "t=−3x−5의 범위는 −11 이상 −4 미만이다."
+  ]
+}

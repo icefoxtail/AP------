@@ -7,6 +7,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from worker import read_request,VERSION
+from dimension_exterior_observer import exterior_violations
 from plane_regions_observer import audit_regions,PALETTE_FILLS,drawn_fill
 
 ANGLE_TOLERANCE=0.5          # degrees: a drawn angle against its stated value
@@ -435,6 +436,85 @@ def expand_callouts(p,elements,inverse,errors,observations):
     marks['dimensions']=dims;marks['equalLengths']=equal;marks['expressionLabels']=labels;marks['angles']=angles
     return points,marks,segments
 
+def marker_visible(node,root):
+    parents={child:parent for parent in root.iter() for child in parent}
+    while node is not None:
+        style={}
+        for declaration in (node.get('style') or '').split(';'):
+            if ':' in declaration:
+                key,value=declaration.split(':',1);style[key.strip().lower()]=value.strip().lower()
+        # Inline styling of geometry is not emitted by the engine; refuse it
+        # when it can override the inspected presentation attributes.
+        if any(key in style for key in ('fill','stroke','stroke-width','opacity','fill-opacity','stroke-opacity','display','visibility','clip-path','mask','transform')):return False
+        if node.get('transform') or any(node.get(key) not in (None,'','none') for key in ('clip-path','mask')):return False
+        if (node.get('display') or '').strip().lower()=='none' or (node.get('visibility') or '').strip().lower() in ('hidden','collapse'):return False
+        for key in ('opacity','fill-opacity','stroke-opacity'):
+            value=node.get(key)
+            if value is not None:
+                try:
+                    if not math.isfinite(float(value)) or float(value)<1:return False
+                except ValueError:return False
+        node=parents.get(node)
+    return True
+
+def audit_arc_open_ends(row,root,elements,peer_point,forward,errors):
+    for end in row.get('openEnds',[]):
+        pid=row[end]; node=elements.get(pid); expected=forward(peer_point(pid))
+        try:
+            good=(node is not None and tag(node)=='circle' and node.get('data-role')=='point' and node.get('data-state')=='OPEN'
+                  and node.get('fill') in ('#fff','#ffffff','white') and node.get('stroke') in ('#111','#000','#000000','black')
+                      and math.isfinite(float(node.get('stroke-width') or 0)) and float(node.get('stroke-width') or 0)>=1.8
+                      and math.isfinite(float(node.get('r') or 0)) and float(node.get('r') or 0)>=3.2 and marker_visible(node,root)
+                  and math.dist((float(node.get('cx')),float(node.get('cy'))),expected)<=0.5)
+        except (TypeError,ValueError):good=False
+        if not good:errors.append('ARC_OPEN_END_MARKER_MISMATCH:'+str(pid))
+        for other in root.iter():
+            if other is node or tag(other)!='circle' or other.get('data-role')!='point':continue
+            try:overlaps=math.dist((float(other.get('cx')),float(other.get('cy'))),expected)<=0.5
+            except (TypeError,ValueError):overlaps=False
+            if overlaps:errors.append('ARC_OPEN_END_SHARED_MARKER:'+str(pid))
+
+def audit_point_rings(marks,root,peer_point,forward,errors,viewport=None):
+    group=marks.get('pointRings') or {}; expected=group.get('points') or []
+    rings=[n for n in root.iter() if n.get('data-role')=='point-ring']
+    bounds=None
+    if expected or rings:
+        try:
+            values=[float(x) for x in (root.get('viewBox') or '').replace(',',' ').split()]
+            width,height=float(viewport['width']),float(viewport['height'])
+            good=(len(values)==4 and all(math.isfinite(x) for x in values+[width,height]) and width>0 and height>0
+                  and all(abs(a-b)<=1e-6 for a,b in zip(values,[0,0,width,height]))
+                  and abs(float(root.get('width'))-width)<=1e-6 and abs(float(root.get('height'))-height)<=1e-6
+                  and root.get('preserveAspectRatio')=='xMidYMid meet')
+            if good:bounds=(width,height)
+        except (TypeError,ValueError,KeyError):good=False
+        if not good:errors.append('POINT_RING_VIEWPORT_INVALID')
+    for pid in expected:
+        point_nodes=[n for n in root.iter() if n.get('id')==pid and n.get('data-role')=='point']
+        found=[n for n in rings if n.get('data-owner')==pid]; at=forward(peer_point(pid))
+        if len(found)!=1:errors.append('POINT_RING_COUNT:'+str(pid));continue
+        n=found[0];dot=None
+        try:
+            dot=point_nodes[0];cx,cy,r,sw=[float(n.get(k) or 0) for k in ('cx','cy','r','stroke-width')]
+            dx,dy,dr=[float(dot.get(k) or 0) for k in ('cx','cy','r')]
+            good=(len(point_nodes)==1 and tag(n)=='circle' and all(math.isfinite(v) for v in (cx,cy,r,sw,dx,dy,dr))
+                  and bounds is not None and min(cx,cy,bounds[0]-cx,bounds[1]-cy)>=r+sw/2
+                  and math.dist((cx,cy),at)<=0.5 and math.dist((dx,dy),at)<=0.5 and abs(r-7)<=0.1 and abs(sw-2)<=0.1
+                  and dr>=3.2 and dot.get('data-state')!='OPEN' and (dot.get('fill') or '').lower() in ('#111','#000','#000000','black')
+                  and (n.get('fill') or '').lower()=='none' and (n.get('stroke') or '').lower() in ('#111','#000','#000000','black')
+                  and marker_visible(n,root) and marker_visible(dot,root))
+        except (IndexError,TypeError,ValueError):good=False
+        if not good:errors.append('POINT_RING_LOOK:'+str(pid))
+        for other in root.iter():
+            if other is dot or other.get('data-role')!='point':continue
+            try:
+                distance=math.dist((float(other.get('cx')),float(other.get('cy'))),at)
+                other_radius=7 if other.get('id') in expected else float(other.get('r') or 0)
+            except (TypeError,ValueError):continue
+            if distance<7+other_radius+2:errors.append('POINT_RING_NEIGHBOR_TOO_CLOSE:'+str(pid)+':'+str(other.get('id')))
+    for n in rings:
+        if n.get('data-owner') not in expected:errors.append('POINT_RING_UNDECLARED:'+str(n.get('data-owner')))
+
 def audit(p):
     root=ET.fromstring(p['svg']);errors=[];observations=[]
     violation_degrees={}   # score gate: how far past its limit a finding was (output only; no check reads it)
@@ -457,6 +537,7 @@ def audit(p):
         n=elements.get(sid)
         if n is None or tag(n)!='line':errors.append('SEGMENT_MISSING:'+sid);return None
         return line_model(n)
+    audit_point_rings(marks,root,peer_point,forward,errors,p.get('ringViewport'))
     by_mark={}
     for n in root.iter():
         if n.get('data-mark'):by_mark.setdefault((n.get('data-mark'),n.get('data-mark-id')),[]).append(n)
@@ -1196,6 +1277,8 @@ def audit(p):
     dimension_rows=[row for row in marks.get('dimensions',[]) if isinstance(row,dict)]
     dimension_tiers=resolve_dimension_tiers(dimension_rows,peer_point)
     dimension_inline=set()
+    split_curves={}       # actual disjoint polylines; never bridge the label for ownership/crossing checks
+    requested_gaps={}     # id -> effective placement for the observation and label audit
     arc_stroke_ids={n.get('id') for n in root.iter() if n.get('data-role') in ('circularArc','circle') and n.get('id')}
     for row in dimension_rows:
         oid=row['id'];tol=DIM_POSITION_TOLERANCE_PX
@@ -1220,7 +1303,24 @@ def audit(p):
         frame=lambda q:((q[0]-a[0])*d[0]+(q[1]-a[1])*d[1],(q[0]-a[0])*n[0]+(q[1]-a[1])*n[1])   # (along p->q, across toward the declared side) of an svg point
         parts={}
         for node in by_mark.get(('dimension',oid),[]):parts.setdefault(node.get('data-mark-part'),[]).append(node)
-        wanted=['curve'] if style=='CURVE' else ['brace'] if style=='BRACE' else ['arrow-from','arrow-to'] if style=='INLINE' else (['ext-from','ext-to'] if extension!='NONE' else [])+['line']+(['tick-from','tick-to'] if style=='BAR' else ['arrow-from','arrow-to'])
+        placement=row.get('labelPlacement','OUTSIDE')
+        if 'labelPlacement' in row and (style!='CURVE' or placement not in ('CENTER_GAP','OUTSIDE')):
+            errors.append('DIMENSION_LABEL_PLACEMENT_INVALID:'+oid);continue
+        split=False
+        if placement=='CENTER_GAP':
+            label_box=label_boxes.get(oid+'-label')
+            if label_box is None:
+                errors.append('MARK_LABEL_MISSING:'+oid+'-label');continue
+            if elements[oid+'-label'].get('data-owner')!=oid:errors.append('DIMENSION_LABEL_OWNER_MISMATCH:'+oid)
+            # The curved indicator ends 5 screen units before each chord end along the circle.
+            # Compute available space independently from the peer endpoints, not from observed marks.
+            radius=(length*length/4+dist*dist)/(2*dist)
+            half_angle=2*math.atan2(2*dist,length)
+            half_reach=radius*math.sin(half_angle-min(5/radius,half_angle/2))
+            half_gap=(abs(d[0])*label_box[2]+abs(d[1])*label_box[3])/2+10.0
+            split=half_reach-half_gap>=10.0-1e-7
+            requested_gaps[oid]='CENTER_GAP' if split else 'OUTSIDE_SHORT'
+        wanted=['curve-from','curve-to'] if split else ['curve'] if style=='CURVE' else ['brace'] if style=='BRACE' else ['arrow-from','arrow-to'] if style=='INLINE' else (['ext-from','ext-to'] if extension!='NONE' else [])+['line']+(['tick-from','tick-to'] if style=='BAR' else ['arrow-from','arrow-to'])
         missing=[part for part in wanted if len(parts.get(part,[]))!=1]
         for part in missing:errors.append('DIMENSION_PART_MISSING:'+oid+':'+part)
         for part in parts:
@@ -1246,7 +1346,32 @@ def audit(p):
         elif style=='CURVE':
             # a length curve: every sample on the declared side, its top at the bulge over the middle, all on the one circle through the two points
             # with that bulge, both ends a little short of the points, the stroke dashed
-            points=polygon_points('curve')
+            if split:
+                arms=[polygon_points(part) for part in wanted]
+                if any(arm is None or len(arm)<2 for arm in arms):
+                    errors.append('DIMENSION_GAP_ARM_MISSING:'+oid);continue
+                observed_arms=[[frame(q) for q in arm] for arm in arms]
+                first,last=observed_arms
+                mid=length/2
+                if abs(first[-1][0]-(mid-half_gap))>0.5 or abs(last[0][0]-(mid+half_gap))>0.5:
+                    errors.append('DIMENSION_GAP_WIDTH_MISMATCH:'+oid)
+                for part,arm in zip(wanted,observed_arms):
+                    node=parts[part][0]
+                    if (tag(node)!='polyline' or node.get('stroke-dasharray')!='5 4'
+                        or node.get('fill')!='none' or node.get('mask') is not None):
+                        errors.append('DIMENSION_GAP_ARM_STYLE:'+oid+':'+part)
+                    if any(x[0]>=y[0] for x,y in zip(arm,arm[1:])):
+                        errors.append('DIMENSION_GAP_ARM_ORDER:'+oid+':'+part)
+                    if arm[-1][0]-arm[0][0]<9.99:errors.append('DIMENSION_GAP_ARM_TOO_SHORT:'+oid+':'+part)
+                    if any(y<0 or abs(math.hypot(x-mid,y-dist+radius)-radius)>DIM_CURVE_TOLERANCE_PX for x,y in arm):
+                        errors.append('DIMENSION_CURVE_MISMATCH:'+oid)
+                if not all(DIM_CURVE_GAP_RANGE[0]<=g<=DIM_CURVE_GAP_RANGE[1] for g in (math.hypot(*first[0]),math.hypot(last[-1][0]-length,last[-1][1]))):
+                    errors.append('DIMENSION_END_MISMATCH:'+oid)
+                split_curves[oid]=arms
+                dimension_lines[oid]=arms[0]
+                points=None
+            else:
+                points=polygon_points('curve')
             if points is not None:
                 observed=[frame(q) for q in points];radius=(length*length/4+dist*dist)/(2*dist);centre=(length/2,dist-radius);ctol=DIM_CURVE_TOLERANCE_PX
                 if len(observed)<3 or any(across<-ctol for _a,across in observed):errors.append('DIMENSION_SIDE_MISMATCH:'+oid)
@@ -1295,7 +1420,7 @@ def audit(p):
                     ok=ok and near(left[0],along-out*DIM_ARROW_LENGTH_PX) and near(right[0],along-out*DIM_ARROW_LENGTH_PX)
                     ok=ok and near(abs(left[1]-right[1]),2*DIM_ARROW_HALF_WIDTH_PX) and near((left[1]+right[1])/2,dist)
                     if not ok:errors.append('DIMENSION_ARROW_MISMATCH:'+oid+':'+part)
-        observations.append({'id':oid,'type':'DIMENSION','style':style,'side':side,'offset':offset,'lengthPx':length,'distancePx':dist})
+        observations.append({'id':oid,'type':'DIMENSION','style':style,'side':side,'offset':offset,'lengthPx':length,'distancePx':dist,**({'labelPlacement':requested_gaps[oid]} if oid in requested_gaps else {})})
     for row in dimension_rows:
         oid=row['id']
         if oid not in dimension_lines:continue
@@ -1308,22 +1433,35 @@ def audit(p):
         if box is not None:
             corners=[(box[0],box[1]),(box[0]+box[2],box[1]),(box[0],box[1]+box[3]),(box[0]+box[2],box[1]+box[3])]
             along,_across=frame((box[0]+box[2]/2,box[1]+box[3]/2));near_edge=min(frame(q)[1] for q in corners)
-            if near_edge<dist-0.5:errors.append('DIMENSION_LABEL_NOT_OUTSIDE:'+oid)
+            if oid in split_curves:
+                if abs(along-length/2)>0.5 or abs(_across-dist)>0.5:errors.append('DIMENSION_LABEL_NOT_IN_GAP:'+oid)
+            elif near_edge<dist-0.5:errors.append('DIMENSION_LABEL_NOT_OUTSIDE:'+oid)
             elif near_edge-dist>DIM_LABEL_MAX_GAP_PX:errors.append('DIMENSION_LABEL_TOO_FAR:'+oid)
             if abs(along-length/2)>DIM_LABEL_MAX_SLIDE*length:errors.append('DIMENSION_LABEL_OFF_CENTER:'+oid)
-            mine=box_polyline_distance(box,dimension_lines[oid])
+            mine=min(box_polyline_distance(box,part) for part in split_curves.get(oid,[dimension_lines[oid]]))
             for other,line in dimension_lines.items():
-                if other!=oid and box_polyline_distance(box,line)+1e-9<mine:errors.append('DIMENSION_LABEL_AMBIGUOUS_OWNER:'+oid+':'+other)
+                if other!=oid and min(box_polyline_distance(box,part) for part in split_curves.get(other,[line]))+1e-9<mine:errors.append('DIMENSION_LABEL_AMBIGUOUS_OWNER:'+oid+':'+other)
+        if 'boundaryLoop' in row:
+            polygon=[forward(peer_point(pid)) for pid in row['boundaryLoop']]
+            # Read each visible part, including extensions and tips. A split arc has no stroke through its label gap.
+            paths=[]
+            for node in by_mark.get(('dimension',oid),[]):
+                if tag(node)=='line':
+                    paths.append([(float(node.get('x1')),float(node.get('y1'))),(float(node.get('x2')),float(node.get('y2')))])
+                elif tag(node) in ('polyline','polygon'):
+                    path=[tuple(map(float,point.split(','))) for point in node.get('points','').split()]
+                    paths.append(path+path[:1] if tag(node)=='polygon' else path)
+            for code in exterior_violations(polygon,paths,box):errors.append(code+':'+oid)
         label,unit=dimension_label_parts(row)
         label_content(oid+'-label',row.get('labelKind','MATH'),label,unit,row.get('labelWeight'))
         # the dimension line itself (or the brace) never crosses a drawn stroke: its own parts and another dimension's extension lines excepted
-        line=dimension_lines[oid]
+        visible_parts=split_curves.get(oid,[dimension_lines[oid]])
         if oid in dimension_inline:continue      # an inline dimension has no line of its own: the segment it stands on is drawn anyway
         for sid,pts in strokes:
             sid=str(sid)
             if sid.startswith(oid+'-') or re.fullmatch(r'.+-ext-(?:from|to)',sid):continue
             if row.get('crossArcs') is True and sid in arc_stroke_ids:continue      # crossArcs: the dimension line may cross circular arcs
-            if any(properly_cross(c,e,q0,q1) for c,e in zip(line,line[1:]) for q0,q1 in zip(pts,pts[1:])):errors.append('DIMENSION_CROSSES_STROKE:'+oid+':'+sid)
+            if any(properly_cross(c,e,q0,q1) for line in visible_parts for c,e in zip(line,line[1:]) for q0,q1 in zip(pts,pts[1:])):errors.append('DIMENSION_CROSSES_STROKE:'+oid+':'+sid)
 
     # ---- path total-length labels: one label for a bent path (consecutive drawn segments), tied to the path by a visible leader that starts on it
     for row in marks.get('pathLabels',[]):
@@ -1444,6 +1582,7 @@ def audit(p):
         if kind=='DEGREE' and row.get('label') is not None:degree_label_check(oid+'-label',str(row['label']))
     arc_color_lengths={}     # (G13c) palette colour -> (arc id, arc length in model units): arcs of one colour are one relation and have one length
     for row in marks.get('arcs',[]):
+        audit_arc_open_ends(row,root,elements,peer_point,forward,errors)
         oid=row['id'];nodes=by_mark.get(('arc',oid),[])
         if row.get('color') is not None and (row['color'] not in PALETTE_LINES or row.get('highlight',True) is False):errors.append('ARC_COLOR_INVALID:'+oid)
         if row.get('highlight',True) is not True and row.get('highlight') is not None:continue

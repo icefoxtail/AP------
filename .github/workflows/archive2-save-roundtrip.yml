@@ -22,6 +22,9 @@ on:
     branches: [main]
     paths:
       - 'archive/archive2-*.js'
+      - 'archive/tools/build-archive2-catalog.mjs'
+      - 'archive/tools/build-archive2-ready-catalog.mjs'
+      - 'archive/tools/archive2-registration-source-leaves.mjs'
       - 'archive/workspace.html'
       - 'archive/data/**'
       - 'archive/problem-bank-*.js'
@@ -30,6 +33,7 @@ on:
       - 'archive/rpm-middle-toc.js'
       - 'archive/unit-past-exams-core.js'
       - 'apmath/worker-backup/**'
+      - 'tools/ci/archive-pages-registration-projection.mjs'
       - 'tests/archive2-save-roundtrip.e2e.mjs'
       - 'tests/archive-saved-papers-many-images.test.mjs'
       - 'tests/helpers/archive2-save-roundtrip-harness.mjs'
@@ -81,11 +85,12 @@ jobs:
             count=$((count + 1))
             case "$changed" in
               archive/archive2-*.js|archive/workspace.html|archive/data/*|archive/problem-bank-*.js|\
-              archive/tools/build-archive2-catalog.mjs|archive/tools/materialize-archive-package-shards.mjs|\
+              archive/tools/build-archive2-catalog.mjs|archive/tools/build-archive2-ready-catalog.mjs|\
+              archive/tools/archive2-registration-source-leaves.mjs|archive/tools/materialize-archive-package-shards.mjs|\
               archive/tools/meta-foundation/question-metadata-format.mjs|\
               archive/meta-foundation-runtime.js|archive/mixer-selector.js|archive/rpm-middle-toc.js|\
               archive/unit-past-exams-core.js|apmath/worker-backup/*|\
-              tests/archive2-save-roundtrip.e2e.mjs|tests/archive-saved-papers-many-images.test.mjs|\
+              tools/ci/archive-pages-registration-projection.mjs|tests/archive2-save-roundtrip.e2e.mjs|tests/archive-saved-papers-many-images.test.mjs|\
               tests/helpers/archive2-save-roundtrip-harness.mjs|tests/helpers/archive2-scope-harness.cjs|\
               .github/workflows/archive2-save-roundtrip.yml)
                 matched=true
@@ -116,23 +121,35 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Same preparation as the Worker tests in the full CI job: miniflare and esbuild come from the Worker package.
       - name: Assemble question metadata (git holds its shards)
         run: if [ -d archive/data/question-metadata/v1 ]; then node archive/tools/meta-foundation/question-metadata-format.mjs assemble; fi
-      - name: Install Worker test dependencies
-        run: npm ci --prefix apmath/worker-backup/worker --no-audit --no-fund
       # The mixed verification shards are build output (gitignored); the Worker reads them to verify every saved question.
-      # A pull request carries only sources (original exam JS, meta): the registered generated files are written by the registrar
-      # after the merge. So on a pull request the checkout's own build generates them (temporary, never committed) and the same
-      # computation as --package-only runs inside that build (a broken exam JS still stops it). main and manual runs keep
-      # --package-only, which also requires the registered files to match their inputs.
-      - name: Generate the ignored package shards (pull request, build from sources)
-        if: github.event_name == 'pull_request'
-        run: node archive/tools/build-archive2-catalog.mjs
-      - name: Generate the ignored package shards (registered files must match)
-        if: github.event_name != 'pull_request'
-        run: node archive/tools/build-archive2-catalog.mjs --package-only
+      - name: Prepare package inputs for the exact test checkout
+        id: package_shards
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            node archive/tools/build-archive2-catalog.mjs
+          elif [[ -f archive/data/archive2-registration-leaves/index.json ]]; then
+            report="$RUNNER_TEMP/archive2-save-roundtrip-registration"
+            node tools/ci/archive-registration-writer.mjs --check --work-dir "$report"
+            node -e 'if (require(process.argv[1]).publishable !== true) throw Error("Registered archive inputs are incomplete")' "$report/report.json"
+            node tools/ci/archive-pages-registration-projection.mjs prepare-worktree "$(git rev-parse HEAD)"
+            exit 0
+          else
+            node archive/tools/build-archive2-catalog.mjs --package-only
+          fi
+          printf 'root=%s\n' "$GITHUB_WORKSPACE" >> "$GITHUB_OUTPUT"
+      # Same preparation as full CI: miniflare and esbuild come from the Worker package.
+      - name: Install Worker test dependencies
+        working-directory: ${{ steps.package_shards.outputs.root }}
+        run: npm ci --prefix apmath/worker-backup/worker --no-audit --no-fund
       - name: Save a paper, read it back, save again, open as revision, assign
+        working-directory: ${{ steps.package_shards.outputs.root }}
         run: node --test tests/archive2-save-roundtrip.e2e.mjs
       - name: Save image-heavy papers (20 and 50 questions) and a paper with one unreadable picture
+        working-directory: ${{ steps.package_shards.outputs.root }}
         run: node --test tests/archive-saved-papers-many-images.test.mjs
+      - name: Remove the isolated archive projection worktree
+        if: always() && env.ARCHIVE_PAGES_PROJECTION_ROOT != ''
+        run: node tools/ci/archive-pages-registration-projection.mjs remove-worktree

@@ -48,7 +48,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q01-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 5-12-13 직각삼각형 ABC의 모든 주어진 변",
     "solutionImageCaption": "해설: 5-12-13 직각삼각형 ABC의 모든 주어진 변",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q1-problem.svg",
+    "imageAlt": "5-12-13 직각삼각형 ABC의 모든 주어진 변",
+    "imageCaption": "5-12-13 직각삼각형 ABC의 모든 주어진 변",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q01-problem.plan.json"
   },
   {
     "id": 2,
@@ -239,7 +244,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q05-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: C가 직각, A=60도, 빗변 AB=12cm인 삼각형과 미지 x, y",
     "solutionImageCaption": "해설: C가 직각, A=60도, 빗변 AB=12cm인 삼각형과 미지 x, y",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q5-problem.svg",
+    "imageAlt": "C가 직각, A=60도, 빗변 AB=12cm인 삼각형과 미지 x, y",
+    "imageCaption": "C가 직각, A=60도, 빗변 AB=12cm인 삼각형과 미지 x, y",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q05-problem.plan.json"
   },
   {
     "id": 6,
@@ -543,7 +553,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q11-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 은행 꼭대기 A와 병원 벽 BC의 수평거리 30m, 올려다본 60도·내려다본 45도",
     "solutionImageCaption": "해설: 은행 꼭대기 A와 병원 벽 BC의 수평거리 30m, 올려다본 60도·내려다본 45도",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q11-problem.svg",
+    "imageAlt": "은행 꼭대기 A와 병원 벽 BC의 수평거리 30m, 올려다본 60도·내려다본 45도",
+    "imageCaption": "은행 꼭대기 A와 병원 벽 BC의 수평거리 30m, 올려다본 60도·내려다본 45도",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q11-problem.plan.json"
   },
   {
     "id": 12,
@@ -590,11 +605,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q12-problem.plan.json",
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 좌표평면에서 2x-3y+6=0의 직선과 양의 x축이 이루는 각 a",
     "solutionImageCaption": "해설: 좌표평면에서 2x-3y+6=0의 직선과 양의 x축이 이루는 각 a",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q12-problem.svg",
+    "imageAlt": "좌표평면에서 2x-3y+6=0의 직선과 양의 x축이 이루는 각 a",
+    "imageCaption": "좌표평면에서 2x-3y+6=0의 직선과 양의 x축이 이루는 각 a",
+    "imageSize": "full"
   },
   {
     "id": 13,
@@ -642,7 +661,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q13-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 직각삼각형 ABC에서 BC=9, tan A=3/4",
     "solutionImageCaption": "해설: 직각삼각형 ABC에서 BC=9, tan A=3/4",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q13-problem.svg",
+    "imageAlt": "직각삼각형 ABC에서 주어진 BC=9와 tan A=3/4, 꼭짓점 C의 직각을 표시한다.",
+    "imageCaption": "직각삼각형 ABC에서 ∠C=90°, BC=9, tan A=3/4를 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q13-problem.plan.json"
   },
   {
     "id": 14,
@@ -690,7 +714,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q14-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 원 O의 반지름 10cm, 현 AB의 중심 수선 OM=6cm",
     "solutionImageCaption": "해설: 원 O의 반지름 10cm, 현 AB의 중심 수선 OM=6cm",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q14-problem.svg",
+    "imageAlt": "원 O의 반지름 10cm, 현 AB의 중심 수선 OM=6cm",
+    "imageCaption": "원 O의 반지름 10cm, 현 AB의 중심 수선 OM=6cm",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q14-problem.plan.json"
   },
   {
     "id": 15,
@@ -738,7 +767,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q15-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 현 AB=24cm, 중심 수선 OM=5cm인 원 O",
     "solutionImageCaption": "해설: 현 AB=24cm, 중심 수선 OM=5cm인 원 O",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q15-problem.svg",
+    "imageAlt": "원 O에서 현 AB의 길이 24cm와 중심 O에서 현 AB에 내린 수선 OM=5cm를 표시한다.",
+    "imageCaption": "원 O의 현 AB=24cm와 중심에서 내린 수선 OM=5cm를 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q15-problem.plan.json"
   },
   {
     "id": 16,
@@ -789,7 +823,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q16-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 원 밖 P의 두 접선 PA=3x+2, PB=7x-10",
     "solutionImageCaption": "해설: 원 밖 P의 두 접선 PA=3x+2, PB=7x-10",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q16-problem.svg",
+    "imageAlt": "접선 PA=3x+2와 PB=7x−10이 한 점 P에서 원에 그어진 그림이다.",
+    "imageCaption": "원 밖의 점 P에서 원에 그은 두 접선 PA, PB의 길이식을 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q16-problem.plan.json"
   },
   {
     "id": 17,
@@ -840,7 +879,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q17-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 동심원 두 개와 작은 원에 접하는 큰 원의 현 AB=12cm",
     "solutionImageCaption": "해설: 동심원 두 개와 작은 원에 접하는 큰 원의 현 AB=12cm",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q17-problem.svg",
+    "imageAlt": "동심원 두 개와 작은 원에 접하는 큰 원의 현 AB=12cm",
+    "imageCaption": "동심원 두 개와 작은 원에 접하는 큰 원의 현 AB=12cm",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q17-problem.plan.json"
   },
   {
     "id": 18,
@@ -891,7 +935,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q18-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 변 AB=10, BC=12, CA=14인 삼각형의 내접원 O와 접점 D,E,F",
     "solutionImageCaption": "해설: 변 AB=10, BC=12, CA=14인 삼각형의 내접원 O와 접점 D,E,F",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q18-problem.svg",
+    "imageAlt": "변 AB=10, BC=12, CA=14인 삼각형의 내접원 O와 접점 D,E,F",
+    "imageCaption": "변 AB=10, BC=12, CA=14인 삼각형의 내접원 O와 접점 D,E,F",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q18-problem.plan.json"
   },
   {
     "id": 19,
@@ -941,7 +990,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q19-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 원의 접점 A에서 OA⊥AP, 반지름 OA=8cm, OP=17cm",
     "solutionImageCaption": "해설: 원의 접점 A에서 OA⊥AP, 반지름 OA=8cm, OP=17cm",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q19-problem.svg",
+    "imageAlt": "원의 접점 A에서 OA⊥AP, 반지름 OA=8cm, OP=17cm",
+    "imageCaption": "원의 접점 A에서 OA⊥AP, 반지름 OA=8cm, OP=17cm",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q19-problem.plan.json"
   },
   {
     "id": 20,
@@ -1034,7 +1088,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 도형: 두 수준별 문항의 삼각형과 주어진 변·각을 각각 표시",
+    "solutionImageCaption": "해설: 두 수준별 문항의 삼각형과 주어진 변·각을 각각 표시",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1076,7 +1135,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 도형: 그림자 문제와 이등변삼각형 각 이등분 문제를 각 패널에 표시",
+    "solutionImageCaption": "해설: 그림자 문제와 이등변삼각형 각 이등분 문제를 각 패널에 표시",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1158,6 +1222,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q24-problem.svg",
+    "imageAlt": "∠C=90°인 삼각형 ABC에서 주어진 AB=25cm, BC=7cm, C에서 AB에 내린 수선 CF와 내접원 O의 접점 D,E를 표시한다.",
+    "imageCaption": "직각삼각형 ABC에서 AB=25cm, BC=7cm, 수선의 발 F와 내접원 O의 접점 D,E를 표시한다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q24-problem.plan.json"
   }
 ];

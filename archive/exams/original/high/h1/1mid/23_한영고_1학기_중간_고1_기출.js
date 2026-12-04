@@ -441,7 +441,12 @@ window.questionBank = [
     "subUnitKey": "H15-SA-03-FACTORIZATION",
     "subUnit": "인수분해",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/23_한영고_1학기_중간_고1_기출/q12-solution.svg",
+    "solutionImageAlt": "원기둥의 밑면 반지름이 2, 높이가 9인 모습을 실제 비율로 그리고 각 치수선에 값을 나타낸 해설 그림이다.",
+    "solutionImageCaption": "x=4에서 반지름은 2이고 높이는 9인 원기둥의 치수 관계를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_한영고_1학기_중간_고1_기출/q12-solution.plan.json"
   },
   {
     "id": 13,

@@ -1,0 +1,87 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "더하는 원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 3,
+            "height": 9
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "더하는 반구"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "HEMISPHERE",
+            "radius": 3
+          }
+        ],
+        "dims": [
+          {
+            "radius": "center"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "빼는 원뿔 공간"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 3,
+            "height": 3
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "회전체의 부피를 더하고 빼는 세 기본입체",
+  "accessibilityDescription": "회전체의 부피를 더하고 빼는 세 기본입체이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $AD=9\\,\\mathrm{cm}$이다. 점 $E$는 $AD$ 위에 있고 $AE=3\\,\\mathrm{cm}$이다. 직사각형에서 삼각형 $ABE$를 떼어 내고, 중심이 $D$이고 선분 $DC$를 한 반지름으로 하는 사분원을 직사각형의 바깥쪽에 붙였다. 사분원의 다른 반지름은 선분 $AD$를 $D$ 쪽으로 연장한 부분에 놓인다. 이 평면도형을 직선 $AD$를 회전축으로 하여 한 바퀴 회전시킬 때 생기는 입체도형의 부피는? (4점)",
+      "mappedTo": "panels",
+      "sourceQuote": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $"
+    }
+  ],
+  "newVisualInformation": [
+    "세 기본입체의 부피 중 원뿔만 빼야 하는 구조를 보인다."
+  ],
+  "sourceQuote": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $"
+}

@@ -547,7 +547,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "두 곡선의 x축 대칭과 각 곡선의 y축 대칭을 구별",
+    "solutionImageCaption": "해설: y=-x²와 y=x²의 x축 대칭을 보고 각 곡선의 대칭축 y축과 구별한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -593,7 +598,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "평행이동과 점 대입의 관계",
+    "solutionImageCaption": "해설: x방향 2 이동과 주어진 점 (5,3)에서 계수 1/3을 계산한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -637,7 +647,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "매개변수가 두 그래프에 공유되는 과정",
+    "solutionImageCaption": "해설: 첫 함수의 접점 조건 m=6, 두 번째 함수의 꼭짓점 (-3,-3).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -681,7 +696,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "x절편과 4사분면 통과를 구분",
+    "solutionImageCaption": "해설: 꼭짓점 (0,-2)이고 x절편이 -1,1이므로 제4사분면도 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -728,7 +748,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "CONTEXT"
+    "variationType": "CONTEXT",
+    "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "두 그림은 합성함수가 아니라 각각의 독립된 가능 사례",
+    "solutionImageCaption": "해설: m,n의 부호가 반대인 두 독립 대표 사례가 모두 네 사분면을 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -824,7 +849,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_신흥중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_신흥중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "원본 함수식을 확정한 것이 아닌 부호 판정용 대표 개형",
+    "solutionImageCaption": "해설: 대표 -4x²-2x+1에서 f(-1)<0, f(-1/2)>0, f(1/2)<0이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -868,7 +899,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "두 단계 최댓값·최솟값의 마지막 과정을 시각화",
+    "solutionImageCaption": "해설: f(k)=9(k+1/3)²-6의 최솟값은 꼭짓점 -6이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -917,7 +954,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_신흥중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_신흥중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "두 바닥점 (20,0), (60,0) 사이 대칭축 x=40에서 공의 높이가 80cm로 가장 높다.",
+    "solutionImageCaption": "바닥점 (20,0), (60,0)의 중점은 x=40이다. 대칭축에서 h(40)=-1/5(20)(-20)=80이므로 최고 높이는 80cm이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1035,7 +1077,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "폭과 최대 조건이 방향과 꼭짓점을 함께 결정",
+    "solutionImageCaption": "해설: y=-3/4(x-2)²+5의 꼭짓점은 (2,5)이며 최대값을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1076,6 +1123,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_신흥중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q24-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "좌표 세 개와 삼각형 면을 연결해 넓이 42의 근거를 보여 줌",
+    "solutionImageCaption": "해설: A(3,16), B(0,7), C(7,0)의 삼각형 면적을 계산하면 42이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q24-solution.plan.json",
+    "image": "assets/images/19_신흥중_1학기_기말_중3_유사/q24-problem.svg",
+    "imageAlt": "A는 꼭짓점, B는 y절편, C는 양의 x절편이며 세 점을 이은 삼각형을 나타낸다.",
+    "imageCaption": "문제: A는 꼭짓점, B는 y절편, C는 오른쪽 x절편인 삼각형. 좌표와 넓이는 표기하지 않는다.",
+    "imageSize": "full"
   }
 ];

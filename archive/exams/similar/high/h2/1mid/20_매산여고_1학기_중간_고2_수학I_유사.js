@@ -766,7 +766,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고2_수학I_유사/q17-solution.svg",
+    "solutionImageAlt": "n의 열린 구간 4에서 12와 그 안의 홀수 5, 7, 9, 11을 같은 수직선 기준으로 보여 주며 네 가지 해를 빠짐없이 구분한다.",
+    "solutionImageCaption": "n=8θ/π는 4보다 크고 12보다 작은 홀수여야 하므로 가능한 값은 5, 7, 9, 11이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_매산여고_1학기_중간_고2_수학I_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -887,7 +892,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-038",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "사인곡선 y=4sin(πx/8) 위에 O(0,0), A(4,4), B(8,0)를 표시했다. A에서 ∠OAB=90°이고 OA=AB이다.",
+    "solutionImageCaption": "한 주기 사인곡선과 직선 y=4가 이루는 직각이등변삼각형 OAB를 나타낸다. A=(4,4), B=(8,0), 넓이는 16이다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_매산여고_1학기_중간_고2_수학I_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

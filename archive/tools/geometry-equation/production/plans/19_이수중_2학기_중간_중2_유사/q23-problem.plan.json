@@ -1,0 +1,12 @@
+{
+  "capability":"solid-figure-v1","unit":"cm",
+  "solids":[{"kind":"PRISM","base":{"kind":"RECT","width":4,"depth":6},"height":8,"names":"ABCDEFGH"},{"kind":"PRISM","base":{"kind":"RECT","width":6,"depth":9},"height":12,"names":"A′B′C′D′E′F′G′H′"}],
+  "dims":[{"edge":"AB"},{"edge":"BC"},{"edge":"BF"},{"from":"A′","to":"B′"},{"from":"B′","to":"C′","label":"x"},{"from":"B′","to":"F′","label":"y"}],
+  "highlights":[{"polygon":["B","F","G","C"]}],
+  "solidCaption":{"text":"두 닮은 직육면체"},
+  "caption":"두 직육면체의 대응 모서리를 표시했다. 첫 입체의 AB=4, BC=6, BF=8과 둘째 입체의 A′B′=6만 알려져 있고 x, y는 미지수이다.",
+  "accessibilityDescription":"직육면체 ABCD-EFGH와 프라임 기호가 붙은 직육면체 A′B′C′D′-E′F′G′H′를 나란히 나타낸다. 첫 직육면체의 면 BFGC를 강조하고 둘째의 두 모서리를 x,y로 표시한다.",
+  "sourceQuote":"두 직육면체 $ABCD-EFGH$와",
+  "sourceConditions":[{"id":"c1","condition":"첫 직육면체의 세 방향 4,6,8","mappedTo":"solids[0]"},{"id":"c2","condition":"둘째 직육면체의 A′B′=6","mappedTo":"dims[3]"},{"id":"c3","condition":"B′C′=x","mappedTo":"dims[4]"},{"id":"c4","condition":"B′F′=y","mappedTo":"dims[5]"},{"id":"c5","condition":"비교 대상 면 BFGC","mappedTo":"highlights[0]"}],
+  "newVisualInformation":["그림 없는 서답형에 정확한 꼭짓점 이름이 있는 두 직육면체를 나란히 제공한다.","비교 대상으로 주어진 원래 면 BFGC만 표시하며, 대응 면과 x,y의 값은 드러내지 않는다."]
+}

@@ -346,23 +346,18 @@
   },
   "caption": "원의 반지름과 BD의 길이가 2이고, A·E·D가 일직선이며 E는 BC 위에 있다.",
   "accessibilityDescription": "원의 반지름과 BD의 길이가 2이고, A·E·D가 일직선이며 E는 BC 위에 있다. 도형의 점·선과 주어진 조건을 시각적으로 나타낸다.",
-  "sourceQuote": "반지름의 길이가 $R$인 원 $C$에 내접하는 삼각형 $ABC$와 직선 $AE$가 변 $BC$와 만나는 점 $E$, 원 $C$와 다시 만나는 점 $D$가 다음 조건을 만족시킨다. 삼각형 $ABC$의 넓이가 삼각형 $BDE$의 넓이의 $4$배가 되도록 하는 모든 $\\overline{BE}$의 값들의 곱은?\n\n(가) $\\angle DBE = \\frac{\\pi}{6}$  \n(나) $\\overline{BD} = R = 2$  \n(다) $\\overline{AB} : \\overline{AC} = \\overline{BE} : \\overline{CE}$  \n(라) $\\overline{AB}^2 + \\overline{AC}^2 = \\overline{AB} \\cdot \\overline{AC} + 12$",
+  "sourceQuote": "반지름의 길이가 $R$인 원 $C$에 내접하는 삼각형 $ABC$와 직",
   "sourceConditions": [
     {
       "id": "src18problem",
       "condition": "R=BD=2; ∠DBE=30°; AB/AC=BE/CE; AB²+AC²−AB·AC=12; [ABC]=4[BDE]",
       "mappedTo": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E",
-        "sAB",
-        "sAC",
-        "sBC",
-        "sAD",
-        "sBD",
-        "k"
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.angles",
+        "planeMarks.expressionLabels",
+        "planeMarks.facts",
+        "displayCircles"
       ]
     }
   ],

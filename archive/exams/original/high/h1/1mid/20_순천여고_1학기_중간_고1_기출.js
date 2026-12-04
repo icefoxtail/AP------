@@ -648,7 +648,12 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/20_순천여고_1학기_중간_고1_기출/q15-solution.svg",
+    "solutionImageAlt": "수직선에 11/2부터 오른쪽으로 이어진 닫힌 구간과 조건에 맞는 자연수 6, 7, 8, 9, 10이 표시되어 있다. 첫 자연수는 6이다.",
+    "solutionImageCaption": "x+y=3이면 x²+y²≥9/2이므로 k−1≥9/2, 즉 k≥11/2이다. 조건을 만족하는 첫 자연수는 6이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_순천여고_1학기_중간_고1_기출/q15-solution.plan.json"
   },
   {
     "id": 16,

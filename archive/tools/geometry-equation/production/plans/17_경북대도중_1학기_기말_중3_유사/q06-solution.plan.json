@@ -1,11 +1,56 @@
 {
-  "capability": "multi-curve-figure-v1", "figureRole": "solution",
-  "graphPlan": {"family": "multi-curve", "viewport": [-1, 7, -2, 20], "curves": [
-    {"id": "f", "kind": "Y_OF_X", "coefficients": ["36", "-24", "4"], "domain": ["-1", "7"], "label": "y=4(x-3)^2"}
-  ], "axisTickValues": {"x": ["3"], "y": []}, "overlays": {"points": [{"id": "V", "x": "3", "y": "0", "coordinates": true}]}},
-  "caption": "꼭짓점 (3,0)의 오른쪽에서 x가 증가할수록 함수값이 증가한다.",
-  "accessibilityDescription": "위로 열린 포물선의 꼭짓점 V가 x축의 3에 있고 오른쪽 가지가 증가한다.",
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "36",
+      "-24",
+      "4"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      7
+    ],
+    "viewport": [
+      -1,
+      7,
+      -2,
+      20
+    ],
+    "axisSqueeze": true,
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        3
+      ],
+      "y": []
+    }
+  },
+  "caption": "꼭짓점 V(3,0)의 오른쪽 가지는 x>3에서 증가한다.",
+  "accessibilityDescription": "위로 열린 포물선 y=4(x-3)²의 꼭짓점은 V(3,0)이고, 꼭짓점 오른쪽 가지는 증가한다.",
   "sourceQuote": "$y = 4(x - 3)^2$",
-  "sourceConditions": [{"id": "vertex", "condition": "이차함수의 꼭짓점 (3,0)과 증가구간 x>3", "mappedTo": ["graphPlan.curves[0]", "graphPlan.overlays.points[0]", "graphPlan.axisTickValues.x[0]"]}],
-  "newVisualInformation": ["꼭짓점과 그 오른쪽으로 증가하는 포물선 가지"]
+  "sourceConditions": [
+    {
+      "id": "vertex",
+      "condition": "이차함수의 꼭짓점 (3,0)과 증가구간 x>3",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.axisTickValues.x[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점과 그 오른쪽으로 증가하는 포물선 가지"
+  ]
 }

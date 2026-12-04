@@ -1,0 +1,83 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "parameter": {
+      "name": "a",
+      "value": "3"
+    },
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "아래끝",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "위끝",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "param": {
+                "mul": "-1",
+                "add": "7"
+              },
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "세 정수해의 공통 범위"
+  },
+  "caption": "x≥1과 x<7−a의 공통 범위. 허용되는 사례 a=3에서 1≤x<4이고 정수 1, 2, 3만 포함한다.",
+  "accessibilityDescription": "첫째 수직선은 1에서 닫힌 점으로 오른쪽을, 둘째는 7−a에서 열린 점으로 왼쪽을 표시한다. a=3인 사례에서 공통 범위는 1 이상 4 미만이며 정수점 1, 2, 3을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "lower-bound",
+      "condition": "7−5x≤x+1에서 x≥1이며 1은 포함된다.",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[0].lo",
+        "numberLine.rows[0].color"
+      ]
+    },
+    {
+      "id": "upper-bound",
+      "condition": "a−4x<7−5x에서 x<7−a이며 위 끝은 포함되지 않는다.",
+      "mappedTo": [
+        "numberLine.parameter",
+        "numberLine.rows[1].pieces[0].hi"
+      ]
+    },
+    {
+      "id": "three-integers",
+      "condition": "공통 해집합의 정수 x가 정확히 3개이며 a=3은 허용되는 사례이다.",
+      "mappedTo": [
+        "numberLine.rows[2].integerPoints",
+        "numberLine.rows[2].kind"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x≥1의 닫힌 아래 경계와 x<7−a의 열린 위 경계를 서로 다른 색의 두 줄로 보인다.",
+    "검산용 a=3에서 교집합 [1,4)의 정수점 1, 2, 3을 결과 줄에서 표시한다."
+  ]
+}

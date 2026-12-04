@@ -1,0 +1,46 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "12",
+      "14",
+      "16",
+      "18",
+      "20",
+      "22",
+      "24"
+    ],
+    "series": [
+      {
+        "name": "지호네 반",
+        "frequencies": [
+          2,
+          9,
+          7,
+          6,
+          4,
+          2
+        ]
+      }
+    ],
+    "grid": true,
+    "showValues": true,
+    "highlightClasses": [
+      1,
+      4
+    ],
+    "xTitle": "기록(초)",
+    "yTitle": "도수(명)"
+  },
+  "caption": "모든 계급의 도수를 표시하고 5번째로 빠른 계급(14~16초, 9명)과 4번째로 느린 계급(20~22초, 4명)을 강조한 그림",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "frequencies 2,9,7,6,4,2 labeled and classes 1 and 4 highlighted"
+    }
+  ],
+  "newVisualInformation": [
+    "총도수 30명, 14~16초(상대도수 0.3), 20~22초 계급 확인"
+  ]
+}

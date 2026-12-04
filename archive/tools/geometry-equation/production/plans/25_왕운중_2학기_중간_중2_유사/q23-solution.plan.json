@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      4,
+      -3,
+      6
+    ],
+    "curves": [
+      {
+        "id": "lineL",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "1/2"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=x/2+2"
+      },
+      {
+        "id": "lineM",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "3"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "color": "WARM",
+        "label": "y=3x-2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "0",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "I",
+          "x": "8/5",
+          "y": "14/5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "직선 l: y=x/2+2, m: y=3x-2와 교점 (8/5,14/5)",
+  "accessibilityDescription": "직선 l은 (2,3)을 지나고 기울기 1/2, 직선 m은 (0,-2)를 지나고 기울기 3이다. 두 직선은 (8/5,14/5)에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "lineL",
+      "condition": "직선 l의 기울기는 1/2, y절편은 2이다.",
+      "sourceQuote": "직선 $l$의 기울기는 $\\dfrac{3 - 1}{2 - (-2)}",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "pointL",
+      "condition": "직선 l은 (2,3)을 지난다.",
+      "sourceQuote": "점 $(2, 3)$을 지나므로 $3 = \\dfrac{1}{2",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "lineM",
+      "condition": "직선 m의 기울기는 3, y절편은 -2이다.",
+      "sourceQuote": "직선 $m$의 기울기는 $\\dfrac{1 - (-2)}{1 - 0",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "pointM",
+      "condition": "직선 m은 (0,-2)를 지난다.",
+      "sourceQuote": "$y$절편이 $-2$이므로 $y = 3x - 2$ 두 식을 연립",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "intersection",
+      "condition": "교점은 (8/5,14/5)이다.",
+      "sourceQuote": "따라서 두 직선의 교점은 $\\left(\\dfrac{8}{5}, \\dfra",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "직선 l과 m의 기울기·절편 차이를 한 좌표평면에 구분해 나타낸다.",
+    "두 직선이 만나는 점의 정확한 유리수 좌표 (8/5,14/5)를 표시한다."
+  ]
+}

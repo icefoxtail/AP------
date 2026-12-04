@@ -1,0 +1,271 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-18",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "24",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "32",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "24",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "27",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-36",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-48",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-36",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "D",
+    "E",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sDB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 576
+  },
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "p1",
+        "count": 1,
+        "segments": [
+          "sDE",
+          "sBC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d5",
+        "from": "B",
+        "to": "C",
+        "label": "15",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d6",
+        "from": "D",
+        "to": "E",
+        "label": "10",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "cross1",
+        "kind": "SEGMENT",
+        "path": [
+          "D",
+          "A",
+          "B"
+        ],
+        "at": "LEFT",
+        "scale": 1.3,
+        "dimensions": [
+          {
+            "id": "d1",
+            "from": "A",
+            "to": "D",
+            "label": "6",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "d2",
+            "from": "A",
+            "to": "B",
+            "label": "9",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          }
+        ]
+      },
+      {
+        "id": "cross2",
+        "kind": "SEGMENT",
+        "path": [
+          "E",
+          "A",
+          "C"
+        ],
+        "at": "RIGHT",
+        "scale": 1.3,
+        "dimensions": [
+          {
+            "id": "d3",
+            "from": "A",
+            "to": "E",
+            "label": "8",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "d4",
+            "from": "A",
+            "to": "C",
+            "label": "12",
+            "style": "BAR",
+            "unit": "cm",
+            "side": "BELOW",
+            "offset": "AUTO"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "22번의 점과 선분 관계",
+  "accessibilityDescription": "22번의 점과 선분 관계이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "[서술형 2] 두 선분 $DB$, $EC$가 점 $A$에서 만나며 $DE\\parallel BC$이다. $AD=6\\mathrm{cm}$, $AB=9\\mathrm{cm}$, $AE=8\\mathrm{cm}$, $BC=15\\mathrm{cm}$이고 $AC=x\\mathrm{cm}$, $DE=y\\mathrm{cm}$이다. 닮음인 두 삼각형과 그 이유를 밝히고, $x$, $y$의 값을 구하는 과정을 서술하시오. [5점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "[서술형 2] 두 선분 $DB$, $EC$가 점 $A$에서 만나며"
+    }
+  ],
+  "newVisualInformation": [
+    "옆변6:9를 시작점으로 두 나머지 대응변에 같은 비를 표시한다."
+  ],
+  "sourceQuote": "[서술형 2] 두 선분 $DB$, $EC$가 점 $A$에서 만나며"
+}

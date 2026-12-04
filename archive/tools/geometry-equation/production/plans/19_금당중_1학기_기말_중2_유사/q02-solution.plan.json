@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -10,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "3"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=3x-5",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "1/2"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=x/2+5",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "4",
+          "y": "7",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 직선의 교점에서 x=4, y=7을 동시에 읽는다.",
+  "accessibilityDescription": "가감 또는 대입법으로 얻은 공통해의 좌표.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = 3x - 5$"
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 식",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "-x + 2y = 10"
+    },
+    {
+      "id": "c3",
+      "condition": "공통해",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$a = 4, b = 7$"
+    }
+  ],
+  "newVisualInformation": [
+    "가감 또는 대입법으로 얻은 공통해의 좌표."
+  ]
+}

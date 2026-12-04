@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6.5,
+      2.5,
+      -1,
+      14
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=2x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "35",
+          "16",
+          "2"
+        ],
+        "domain": [
+          "-6",
+          "-2"
+        ],
+        "label": "y=2(x+4)^2+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "-4",
+          "y": "3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "꼭짓점 O(0,0)이 V(−4,3)으로 이동했다. 두 곡선은 같은 모양이며 왼쪽 4, 위 3만큼 평행이동했다.",
+  "accessibilityDescription": "원래 꼭짓점 O(0,0)과 이동한 꼭짓점 V(−4,3)을 중심으로 두 포물선을 확대해 비교한다.",
+  "sourceQuote": "서술형5. 이차함수 $y = 2x^2$의 그래프를 $x$축의 방향으로 $-4$만큼, $y$축의 방향으로 $3$만큼 평행이동하면 점",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=2x^2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve-g",
+      "condition": "식과 개형: y=2(x+4)^2+3",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 4 위 3만큼의 평행이동과 k=−4를 꼭짓점에서 확인한다."
+  ]
+}

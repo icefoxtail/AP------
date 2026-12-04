@@ -484,7 +484,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "실수 해 x≤4 중 자연수는 1,2,3,4이다.",
+    "solutionImageCaption": "실수 해 x≤4 중 자연수는 1,2,3,4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -573,7 +577,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "아이스크림 개수는 음이 아닌 정수이며 최대 5개이다.",
+    "solutionImageCaption": "아이스크림 개수는 음이 아닌 정수이며 최대 5개이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -617,7 +625,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "결정된 직선과 y=5x/3의 공통점에서 p=6이다.",
+    "solutionImageCaption": "결정된 직선과 y=5x/3의 공통점에서 p=6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -661,7 +673,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "승패 두 조건의 공통 해는 (10,6)이며 전체 횟수는 두 값의 합이다.",
+    "solutionImageCaption": "승패 두 조건의 공통 해는 (10,6)이며 전체 횟수는 두 값의 합이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -705,7 +721,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "입력 1은 대응값이 없고 입력 3은 두 값에 대응한다.",
+    "solutionImageCaption": "입력 1은 대응값이 없고 입력 3은 두 값에 대응한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -793,7 +813,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "기울기가 같고 절편이 달라 두 직선은 평행하다.",
+    "solutionImageCaption": "기울기가 같고 절편이 달라 두 직선은 평행하다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -837,7 +861,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "두 점으로 기울기 −1을 구하고 y절편 4를 읽는다.",
+    "solutionImageCaption": "두 점으로 기울기 −1을 구하고 y절편 4를 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -881,7 +909,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "양의 기울기이므로 증가하며 제1·3·4사분면을 지난다.",
+    "solutionImageCaption": "양의 기울기이므로 증가하며 제1·3·4사분면을 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -957,7 +989,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "a=5이면 x<1이므로 가장 작은 자연수 1도 해가 아니며 a가 더 크면 해 범위는 더 줄어든다.",
+    "solutionImageCaption": "a=5이면 x<1이므로 가장 작은 자연수 1도 해가 아니며 a가 더 크면 해 범위는 더 줄어든다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1033,6 +1069,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "밑변 3/2, 높이 3인 직각삼각형의 넓이는 9/4이다.",
+    "solutionImageCaption": "밑변 3/2, 높이 3인 직각삼각형의 넓이는 9/4이다.",
+    "solutionImageSize": "full"
   }
 ];

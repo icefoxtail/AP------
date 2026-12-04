@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      7,
+      -9,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "3/2"
+        ],
+        "domain": [
+          "-6",
+          "7"
+        ],
+        "label": "y=3x/2+3",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "3/2"
+        ],
+        "domain": [
+          "-6",
+          "7"
+        ],
+        "label": "y=3x/2-5",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "같은 기울기와 다른 절편",
+  "accessibilityDescription": "두 평행선의 기울기는 3/2이고 구하는 직선의 x절편은 -2이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 직선 평행",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "평행하므로 $a=\\dfrac{3}{2}$이다.  \n$y=\\df"
+    },
+    {
+      "id": "c2",
+      "condition": "구한 x절편",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "b = -2$  \n따라서 $a+b = \\dfrac{3}{2}+"
+    }
+  ],
+  "newVisualInformation": [
+    "평행 조건과 x축과 만나는 점을 보여 준다."
+  ]
+}

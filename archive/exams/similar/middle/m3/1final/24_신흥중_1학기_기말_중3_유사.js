@@ -600,7 +600,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "y=3x²과 y=-5x²은 원점에서 만나며, 같은 높이에서 계수 절댓값이 작은 쪽의 폭이 더 넓다.",
+    "solutionImageCaption": "y=3x²과 y=-5x²은 원점에서 만나며, 같은 높이에서 계수 절댓값이 작은 쪽의 폭이 더 넓다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -647,7 +651,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "y=3x²-4의 꼭짓점은 (0,-4)이고 주어진 점 (2,8)을 지난다.",
+    "solutionImageCaption": "y=3x²-4의 꼭짓점은 (0,-4)이고 주어진 점 (2,8)을 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -692,7 +700,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원점의 꼭짓점이 오른쪽 4, 아래쪽 5만큼 이동하여 (4,-5)가 된다.",
+    "solutionImageCaption": "원점의 꼭짓점이 오른쪽 4, 아래쪽 5만큼 이동하여 (4,-5)가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -739,7 +751,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "a<0이고 b>0이면 y=(x-a)²+b의 꼭짓점 (a,b)는 제2사분면에 있다. 예시 a=-1, b=2이다.",
+    "solutionImageCaption": "a<0이고 b>0이면 y=(x-a)²+b의 꼭짓점 (a,b)는 제2사분면에 있다. 예시 a=-1, b=2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -832,7 +848,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "y=x²/3-2x의 x절편은 0과 6이고 꼭짓점은 (3,-3)이다.",
+    "solutionImageCaption": "y=x²/3-2x의 x절편은 0과 6이고 꼭짓점은 (3,-3)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -880,7 +900,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "a=2, b=8, c=5, abc=80인 포물선",
+    "solutionImageCaption": "a=2, b=8, c=5, abc=80인 포물선",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -929,7 +953,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "BC=6, 꼭짓점 A=(4,9), 삼각형 넓이 27",
+    "solutionImageCaption": "BC=6, 꼭짓점 A=(4,9), 삼각형 넓이 27",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1098,6 +1126,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_신흥중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "꼭짓점 T(4,2)는 직선 y=x-2 위에 있고 포물선은 주어진 점 (2,10)을 지난다.",
+    "solutionImageCaption": "꼭짓점 T(4,2)는 직선 y=x-2 위에 있고 포물선은 주어진 점 (2,10)을 지난다.",
+    "solutionImageSize": "full"
   }
 ];

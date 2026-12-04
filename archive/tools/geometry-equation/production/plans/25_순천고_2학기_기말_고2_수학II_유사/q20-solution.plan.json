@@ -14,15 +14,7 @@
     ],
     "breakpoints": [],
     "sourceDomain": {
-      "kind": "INTERVAL",
-      "range": [
-        "-4",
-        "6"
-      ],
-      "states": [
-        "CLOSED",
-        "CLOSED"
-      ]
+      "kind": "ALL_REALS"
     },
     "formula": "x^3-3*x^2-9*x+11",
     "functionName": "h",
@@ -59,7 +51,17 @@
     "axisTickValues": {
       "x": [],
       "y": []
-    }
+    },
+    "domain": [
+      -4,
+      6
+    ],
+    "viewport": [
+      -4.5,
+      6.5,
+      -35,
+      35
+    ]
   },
   "caption": "h(x)=f(x)−f(1)의 극댓값 16·극솟값 −16과 수평선 y=±16의 접점·교점",
   "accessibilityDescription": "삼차함수 그래프 위 극댓점과 극솟점에 각각 접하는 두 수평선을 그린 해설용 그림",
@@ -67,10 +69,15 @@
     {
       "id": "c1",
       "condition": "h(x)=x³−3x²−9x+11, h(-1)=16, h(3)=−16; |h(x)|=16은 중복 없는 실근 네 개.",
-      "mappedTo": "graphPlan"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.referenceLines",
+        "graphPlan.requiredPoints"
+      ]
     }
   ],
   "newVisualInformation": [
     "수평선 y=16·y=−16과 곡선 h의 접점 각 하나와 다른 교점 각 하나를 확인"
-  ]
+  ],
+  "sourceQuote": "최고차항의 계수가 $1$인 삼차함수 $f(x)$에 대하여 함수 $f("
 }

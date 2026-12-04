@@ -1,0 +1,64 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ],
+    "functionName": "f"
+  },
+  "caption": "원점에서 함께 시작하는 y=2x²과 y=3x²을 비교하면 y=2x² 쪽의 폭이 넓다.",
+  "accessibilityDescription": "원점에서 시작하는 두 위로 열린 포물선의 폭을 비교한 해설 그림.",
+  "sourceQuote": "다음 중 이차함수 $y=2x^2$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "y=2x²",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "g",
+      "condition": "y=3x²",
+      "mappedTo": "graphPlan.referenceCurves[0].coefficients"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 원점과 서로 다른 폭을 하나의 좌표축으로 보인다."
+  ]
+}

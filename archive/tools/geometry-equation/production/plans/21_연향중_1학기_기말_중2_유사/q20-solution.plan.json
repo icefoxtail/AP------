@@ -1,0 +1,77 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      27,
+      -5,
+      105
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "25",
+          "3"
+        ],
+        "color": "BLUE",
+        "domain": {
+          "from": "0",
+          "to": "25",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        }
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "25",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "37",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "25",
+          "y": "100",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "가열 시간과 온도",
+  "accessibilityDescription": "시간과 온도의 관계를 직선으로 나타내며, 25℃에서 시작해 4분마다 12℃씩 올라 25분에 100℃에 도달한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "온도 관계식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "y = 3x + 25$\n\n(2) $y = 100$을 대입하면 "
+    },
+    {
+      "id": "c2",
+      "condition": "처음과 끝",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "처음 온도가 $25^\\circ\\text{C}$이므로 관계식은 "
+    }
+  ],
+  "newVisualInformation": [
+    "처음 25도에서 4분마다 12도씩 상승해 25분에 100도에 도달한다."
+  ]
+}

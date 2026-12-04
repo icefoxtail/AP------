@@ -399,7 +399,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_금당중_1학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_금당중_1학기_기말_중3_유사/q09-problem.plan.json",
+    "image": "assets/images/21_금당중_1학기_기말_중3_유사/q9-problem.svg",
+    "imageAlt": "달력의 같은 요일 세로 칸에 위 날짜 x−7, 아래 날짜 x, 두 날짜의 곱 260을 표시한다.",
+    "imageCaption": "달력에서 같은 요일의 위아래 날짜 두 개는 7일 차이다. 그림은 위 날짜 x−7, 아래 날짜 x와 두 날짜의 곱 260을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 10,
@@ -676,7 +680,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_금당중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "파란 f(x)는 원래 포물선이고 주황 g(x)는 왼쪽 4칸, 위쪽 5칸 이동한 그래프이다.",
+    "solutionImageCaption": "파란 f(x)는 원래 포물선이고 주황 g(x)는 왼쪽 4칸, 위쪽 5칸 이동한 그래프이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_금당중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,

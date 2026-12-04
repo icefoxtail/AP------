@@ -1,0 +1,39 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [{ "id": "A" }, { "id": "B" }],
+    "elements": [
+      { "text": "5", "in": ["A", "B"] },
+      { "text": "7", "in": ["A", "B"] },
+      { "text": "6", "in": ["A"] },
+      { "text": "9", "in": ["A"] },
+      { "text": "8", "in": ["B"] },
+      { "text": "10", "in": ["B"] }
+    ],
+    "shade": "B-A"
+  },
+  "caption": "A∩B={5,7}, A-B={6,9}, B-A={8,10}으로 합이 각각 12, 15, 18이고 합집합에는 6개가 있다. 색칠한 B-A의 원소의 곱은 8×10=80이다.",
+  "accessibilityDescription": "A만의 영역에 6과 9, A와 B의 교집합에 5와 7, B만의 영역에 8과 10이 들어 있는 벤다이어그램. B만의 영역 B-A를 색칠한다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "세 영역 C=A∩B, X=A-B, Y=B-A는 서로소이고 합집합 원소가 여섯 개이므로 각각 두 개이다.",
+      "mappedTo": ["diagram.sets", "diagram.elements"]
+    },
+    {
+      "id": "s2",
+      "condition": "원소합이 C=12, X=15, Y=18이므로 각각 {5,7}, {6,9}, {8,10}이다.",
+      "mappedTo": ["diagram.elements[0].in", "diagram.elements[1].in", "diagram.elements[2].in", "diagram.elements[3].in", "diagram.elements[4].in", "diagram.elements[5].in"]
+    },
+    {
+      "id": "s3",
+      "condition": "문제가 구하는 것은 B-A 원소의 곱이므로 B에만 속한 8과 10을 시각적으로 구분한다.",
+      "mappedTo": ["diagram.shade", "diagram.elements[4]", "diagram.elements[5]"]
+    }
+  ],
+  "newVisualInformation": [
+    "합집합 여섯 원소를 두 집합의 세 서로소 영역에 정확히 배치해 각 영역의 역할을 한눈에 나타낸다.",
+    "곱을 구하는 B-A 영역만 의미에 따라 색칠하여 8과 10을 다른 영역의 원소와 구별한다."
+  ]
+}

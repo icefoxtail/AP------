@@ -146,6 +146,47 @@ function inspect(page) {
 }
 const keyOf = entries => entries.map(({ student, questionNo, sourceNo, part, code }) => `${student}|${questionNo}|${sourceNo}|${part}|${code}`).sort();
 
+test('교사용 오답지는 기출과 출제 키가 일치하는 평가팩을 함께 복원한다', async t => {
+  const launched = await launch();
+  if (!launched.browser) {
+    assert.ok(process.env.ARCHIVE_ONE_ITEM_REQUIRE_BROWSER !== '1', 'Chrome required: ' + launched.reason);
+    t.skip('NOT_RUN: ' + launched.reason);
+    return;
+  }
+  const { browser } = launched;
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const { assignKey } = require('../archive/assessment/assessment-pack-core.js');
+  const packWindow = {};
+  vm.runInNewContext(read('archive/assessment/assessment-packs-2sem-final-mock.generated.js'), { window: packWindow });
+  const [first, second] = packWindow.APMATH_ASSESSMENT_PACKS_MOCK_2SEM_FINAL.packs
+    .filter(pack => pack.id.startsWith('MOCK_2026_2SEM_FINAL_M2_'));
+  assert.ok(first && second);
+  const item = (archiveFile, questionNo) => ({ archiveFile, questionNo, examTitle: '시험' });
+  const exact = item(`MIXED:${assignKey(first)}`, 2);
+  const secondFile = `MIXED:${assignKey(second)}`;
+  const payload = items => ({ mode: 'student', students: [{ studentName: '가상 학생', wrongItems: items }] });
+  try {
+    for (const mode of ['exam', 'sol', 'ans']) {
+      const result = await open(browser, origin, payload([item(FAULT, 1), exact, item(secondFile, 4)]), mode);
+      assert.equal(result.outcome.ok, true, mode);
+      assert.equal(await result.page.locator('#print-area .sol-load-warn').count(), 0, mode);
+      assert.equal((await inspect(result.page)).printDisabled, false, mode);
+      if (mode === 'exam') assert.equal((await inspect(result.page)).boxes, 3);
+      await result.context.close();
+    }
+    const badKey = secondFile.replace(/_[a-f0-9]{8}$/, '_00000000');
+    const invalid = await open(browser, origin, payload([exact, item(badKey, 4)]), 'exam');
+    assert.equal((await inspect(invalid.page)).status, 'partial');
+    assert.equal(await invalid.page.locator('#print-area .sol-load-warn').count(), 1);
+    assert.equal((await inspect(invalid.page)).printDisabled, true);
+    await invalid.context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
 test('오류 수식 하나가 있어도 오답 엔진이 시험지·해설지·복습지를 연다 (학생·원본 문항 식별, 인쇄 준비까지)', async t => {
   const launched = await launch();
   if (!launched.browser) {
@@ -234,4 +275,73 @@ test('오류가 없는 오답지에는 표식·띠·진단이 없고 그대로 �
       await context.close();
     }
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test('학생의 보관함 조합 시험 오답은 배정별 저장 문항으로 복원하고 다른 학생의 배정은 조회하지 않는다', async t => {
+  const launched = await launch();
+  if (!launched.browser) {
+    assert.ok(process.env.ARCHIVE_ONE_ITEM_REQUIRE_BROWSER !== '1', 'Chrome required: ' + launched.reason);
+    t.skip('NOT_RUN: ' + launched.reason);
+    return;
+  }
+  const { browser } = launched;
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const worker = 'https://ap-math-os-v2612.js-pdf.workers.dev';
+  const ids = ['round-1', 'round-2', 'round-3'];
+  const items = ids.map((assignmentId, index) => {
+    const archiveFile = `MIXED:${assignmentId}`;
+    return { archiveFile, displayArchiveFile: archiveFile, questionNo: 1,
+      examTitle: `모의고사 ${index + 1}회`, sourceOriginRefs: [{ assignmentId, archiveFile, orderNo: 1 }] };
+  });
+  try {
+    for (const ownPacket of [true, false]) {
+      const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
+      const reads = [];
+      let pseudoFileRequests = 0;
+      await context.addInitScript(own => localStorage.setItem('APMATH_STUDENT_PORTAL_SESSION',
+        JSON.stringify({ student_id: own ? 's1' : 'different-student', student_token: 'fixture' })), ownPacket);
+      await context.route('**/*', route => {
+        const req = route.request(), url = new URL(req.url());
+        if (url.origin === origin) {
+          if (/MIXED%3A/i.test(url.pathname)) pseudoFileRequests++;
+          return route.continue();
+        }
+        const json = payload => route.fulfill({ json: payload, headers: { 'access-control-allow-origin': '*' } });
+        if (url.origin === worker && url.pathname === '/api/wrong-clinics/packet/TEST_ONLY') {
+          return json({ success: true, payload: { mode: 'student', students: [{
+            studentId: 's1', studentName: '가상 학생',
+            wrongItems: ownPacket ? items : [{ archiveFile: FAULT, questionNo: 1 }, ...items],
+          }] } });
+        }
+        if (url.origin === worker && url.pathname === '/api/student-portal/exams') {
+          const id = url.searchParams.get('assignment_id');
+          reads.push({ id, student: url.searchParams.get('student_id'), token: req.headers()['x-student-token'] });
+          const question = { content: `저장 문항 ${id}`, answer: '1', solution: '정해진 풀이' };
+          return json({ success: true, exams: [{ assignment_id: id, is_submitted: 1, archive_file: `MIXED:${id}`,
+            question_count: 1, mixed_payload_json: JSON.stringify({ questions: [question] }) }] });
+        }
+        return route.abort();
+      });
+      const page = await context.newPage();
+      await page.goto(`${origin}/apmath/wrong_print_engine.html?packet=TEST_ONLY&mode=exam&studentReview=1&fit=screen&prewarm=0`);
+      await page.waitForFunction(() => ['ready', 'partial', 'error'].includes(document.getElementById('clinic-render-status')?.dataset.status));
+      const view = await inspect(page);
+      assert.equal(pseudoFileRequests, 0);
+      assert.equal(view.status, ownPacket ? 'ready' : 'partial');
+      assert.equal(view.printDisabled, !ownPacket);
+      if (ownPacket) {
+        assert.deepEqual(reads.sort((a, b) => a.id.localeCompare(b.id)), ids.map(id => ({ id, student: 's1', token: 'fixture' })));
+        assert.deepEqual(await page.locator('#print-area .q-content').allTextContents(), ids.map(id => `저장 문항 ${id}`));
+      } else {
+        assert.deepEqual(reads, []);
+        assert.equal(await page.locator('#print-area .sol-load-warn').count(), items.length);
+        assert.equal(view.boxes, items.length + 1);
+      }
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
 });

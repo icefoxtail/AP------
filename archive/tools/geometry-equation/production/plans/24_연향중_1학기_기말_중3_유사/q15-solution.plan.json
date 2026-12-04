@@ -1,0 +1,59 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "14",
+          "-8",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "4",
+        "y": "-2",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "4",
+          "y": "-2",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "y=(x-4)²-2로 완전제곱하면 꼭짓점은 (4,-2)이다.",
+  "accessibilityDescription": "이차함수 y=(x-4)²-2의 꼭짓점 (4,-2)을 표시한 해설 그림.",
+  "sourceQuote": "이차함수 $y=x^2-4ax+3a^2+b$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "complete",
+      "condition": "완전제곱식 y=(x-4)²-2",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 (4,-2)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "대수식의 완전제곱 결과를 꼭짓점 위치에 연결한다."
+  ]
+}

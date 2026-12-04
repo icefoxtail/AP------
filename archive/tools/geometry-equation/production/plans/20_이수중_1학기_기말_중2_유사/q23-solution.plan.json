@@ -1,0 +1,41 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-2",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "해의 범위",
+        "color": "BLUE"
+      }
+    ]
+  },
+  "caption": "−2에 닫힌 점을 찍고 왼쪽으로 뻗는다. −2 자체도 해에 포함된다.",
+  "accessibilityDescription": "왼쪽 반직선과 닫힌 끝점 −2.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "음수로 나눌 때 방향 전환",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "-x &\\ge 2 \\implies x \\le -2"
+    },
+    {
+      "id": "c2",
+      "condition": "닫힌 끝점",
+      "mappedTo": "numberLine.rows[0].pieces[0].hi",
+      "sourceQuote": "$-2$에 색칠한 동그라미(●)를 표시하고 왼쪽으로 뻗은 반직선"
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 반직선과 닫힌 끝점 −2."
+  ]
+}

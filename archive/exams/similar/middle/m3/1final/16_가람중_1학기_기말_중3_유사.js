@@ -271,7 +271,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 6,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_가람중_1학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q06-problem.plan.json",
+    "image": "assets/images/16_가람중_1학기_기말_중3_유사/q6-problem.svg",
+    "imageAlt": "위로 열린 포물선의 꼭짓점 V가 제2사분면에 있다.",
+    "imageCaption": "위로 열린 포물선의 꼭짓점 V는 y축 왼쪽, x축 위쪽에 있다.",
+    "imageSize": "full"
   },
   {
     "id": 7,
@@ -315,7 +319,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_가람중_1학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 포물선의 꼭짓점은 (2,-4)이며 축의 오른쪽 가지가 강조된다.",
+    "solutionImageCaption": "y=(x-2)²-4는 x=2 오른쪽에서 증가하므로 x>2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -359,7 +368,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_가람중_1학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "위로 볼록한 포물선이 점 (-2,11)에서 가장 높고 양쪽으로 내려간다.",
+    "solutionImageCaption": "y=-5(x+2)²+11의 최고점은 (-2,11)이고 최솟값은 없다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -541,7 +556,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_가람중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "위로 볼록한 포물선의 최고점은 (-2,5)이고 y절편은 3이다.",
+    "solutionImageCaption": "꼭짓점 (-2,5)에서 읽어 b=-2, c=3이므로 b+c=1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -859,7 +879,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_가람중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "점 (2,0)에서 최고점을 갖는 포물선이 점 (4,-8)을 통과한다.",
+    "solutionImageCaption": "꼭짓점 (2,0)과 점 (4,-8)을 대입하면 a=-2인 포물선이 된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -938,7 +963,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_가람중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q22-problem.plan.json",
+    "image": "assets/images/16_가람중_1학기_기말_중3_유사/q22-problem.svg",
+    "imageAlt": "위로 열린 포물선의 꼭짓점 V는 (1,-2)이고 y축과 B(0,1)에서 만난다.",
+    "imageCaption": "꼭짓점 (1,-2)과 y절편 (0,1)을 지나는 포물선을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 23,
@@ -1136,7 +1165,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 27,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_가람중_1학기_기말_중3_유사/q27-solution.svg",
+    "solutionImageAlt": "지면에서 출발해 3초에 최고점에 도달하고 6초에 지면으로 내려오는 공의 높이 그래프다.",
+    "solutionImageCaption": "공의 높이 y=-4x²+24x는 3초에 최대 36m이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q27-solution.plan.json"
   },
   {
     "id": 28,

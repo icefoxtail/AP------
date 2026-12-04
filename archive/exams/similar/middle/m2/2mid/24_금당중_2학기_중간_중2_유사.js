@@ -138,7 +138,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/24_금당중_2학기_중간_중2_유사/q3-problem.svg",
+    "imageAlt": "삼각형 ABC의 변 AB 위에 중점 M이 있고, M을 지나 BC와 평행한 선분 MN이 변 AC와 점 N에서 만난다. AB는 9센티미터, BC는 13센티미터이며 AM은 x, MN은 y로 표시한다.",
+    "imageCaption": "삼각형 ABC에서 중점 M과 BC에 평행한 MN",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_금당중_2학기_중간_중2_유사/q03-problem.plan.json"
   },
   {
     "id": 4,
@@ -280,7 +285,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에 DE와 BC, DF와 BE의 두 평행 관계가 있고 AF 8, FE 4에서 EC 6을 구하는 해설이다.",
+    "solutionImageCaption": "두 평행선 비례식으로 구한 EC",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당중_2학기_중간_중2_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -372,7 +382,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "중선 AD에서 AG=16cm, GD=8cm이므로 AD=24cm이다. DC의 중점 E를 지나는 EF는 AD의 절반이어서 12cm다.",
+    "solutionImageCaption": "AG=16cm에서 AD=24cm, 중점연결 EF=12cm를 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당중_2학기_중간_중2_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -467,7 +482,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-105",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD를 BE로 접으면 C가 AD 위의 C프라임에 놓이며 BC와 BC프라임이 같고 AC프라임은 9, DC프라임은 6이다.",
+    "solutionImageCaption": "접은 직사각형에서 생긴 직각삼각형",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당중_2학기_중간_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,

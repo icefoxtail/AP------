@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      5,
+      -4,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-3/2"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "y=(8-3x)/2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "y=x/2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "1",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "밑을 통일한 첫 식과 x=2y의 공통점은 (2,1)이다. 이 점을 둘째 지수식에 대입해 3a=−3을 얻는다.",
+  "accessibilityDescription": "지수 비교로 얻은 일차식과 두 배 조건의 교점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "밑 2 지수 비교",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "3x + 2y = 8"
+    },
+    {
+      "id": "c2",
+      "condition": "두 배 조건",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "$x = 2y$"
+    },
+    {
+      "id": "c3",
+      "condition": "공통해",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "y = 1, \\; x = 2"
+    }
+  ],
+  "newVisualInformation": [
+    "지수 비교로 얻은 일차식과 두 배 조건의 교점."
+  ]
+}

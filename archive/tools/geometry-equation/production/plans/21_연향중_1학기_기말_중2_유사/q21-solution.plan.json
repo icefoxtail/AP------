@@ -1,0 +1,177 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "두 직선이 평행"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -2,
+            8,
+            -5,
+            5
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "LINE",
+              "coefficients": [
+                "4",
+                "-1"
+              ],
+              "color": "BLUE",
+              "domain": [
+                "-2",
+                "8"
+              ]
+            },
+            {
+              "id": "g",
+              "kind": "LINE",
+              "coefficients": [
+                "-1",
+                "0"
+              ],
+              "color": "BLUE",
+              "domain": [
+                "-2",
+                "8"
+              ]
+            },
+            {
+              "id": "h",
+              "kind": "LINE",
+              "coefficients": [
+                "3",
+                "-1"
+              ],
+              "color": "WARM",
+              "domain": [
+                "-2",
+                "8"
+              ]
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "P",
+                "x": "5",
+                "y": "-1",
+                "coordinates": true,
+                "unnamed": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "세 직선이 한 점에서 만남"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -2,
+            8,
+            -5,
+            5
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "LINE",
+              "coefficients": [
+                "4",
+                "-1"
+              ],
+              "color": "BLUE",
+              "domain": [
+                "-2",
+                "8"
+              ]
+            },
+            {
+              "id": "g",
+              "kind": "LINE",
+              "coefficients": [
+                "-1",
+                "0"
+              ],
+              "color": "BLUE",
+              "domain": [
+                "-2",
+                "8"
+              ]
+            },
+            {
+              "id": "h",
+              "kind": "LINE",
+              "coefficients": [
+                "3/2",
+                "-1/2"
+              ],
+              "color": "WARM",
+              "domain": [
+                "-2",
+                "8"
+              ],
+              "label": "x+2y=3"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "P",
+                "x": "5",
+                "y": "-1",
+                "coordinates": true,
+                "unnamed": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "caption": "삼각형이 생기지 않는 두 경우",
+  "accessibilityDescription": "a=1이면 두 경사진 직선이 평행하고 a=2이면 세 직선이 (5,-1)에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행 a=1",
+      "mappedTo": "panels[0].plan.graphPlan.curves",
+      "sourceQuote": "a = 1$  \n(3) 세 직선이 한 점에서 만날 때:  \n$"
+    },
+    {
+      "id": "c2",
+      "condition": "공통교점 a=2",
+      "mappedTo": "panels[1].plan.graphPlan.curves",
+      "sourceQuote": "a = 2$  \n따라서 모든 $a$의 값의 합은 $1 + 2 "
+    },
+    {
+      "id": "c3",
+      "condition": "교점",
+      "mappedTo": "panels[1].plan.graphPlan.overlays.points",
+      "sourceQuote": "교점은 $(5, -1)$이므로 이를 $x + ay - 3 = "
+    }
+  ],
+  "newVisualInformation": [
+    "a=1이면 두 경사진 직선이 평행하고 a=2이면 세 직선이 (5,-1)에서 만난다."
+  ]
+}

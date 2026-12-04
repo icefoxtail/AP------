@@ -502,6 +502,25 @@
         },
         "outputType": "CIRCLE",
         "factRole": "GIVEN"
+      },
+      {
+        "id": "T2",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "C2"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-3"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -521,7 +540,8 @@
     "C2",
     "C3",
     "C4",
-    "C5"
+    "C5",
+    "T2"
   ],
   "displaySegments": [
     {
@@ -544,31 +564,75 @@
         "C",
         "A"
       ]
+    },
+    {
+      "id": "r2",
+      "refs": [
+        "C2",
+        "T2"
+      ]
     }
   ],
-  "planeMarks": {},
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "r",
+        "ownerSegment": "r2",
+        "text": "3",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
   "coordinateCanvas": {
-    "width": 560,
-    "height": 420
+    "width": 760,
+    "height": 520
   },
   "hiddenPointNames": [
-    "C1",
-    "C2",
-    "C3",
-    "C4",
-    "C5"
+    "T2"
   ],
   "hiddenPointStyle": "NONE",
-  "caption": "삼각형 ABC의 내부에 반지름이 3인 다섯 개의 원이 서로 외접하거나 삼각형의 변에 접하도록 놓여 있다.",
-  "accessibilityDescription": "삼각형 ABC와 꼭짓점 A, B, C, 그리고 그 내부에 서로 외접하거나 변에 접하고 있는 다섯 개의 원이 보인다.",
+  "caption": "삼각형 ABC 내부의 다섯 원과 각각의 중심 이름, 반지름 3 및 주어진 접촉 관계.",
+  "accessibilityDescription": "삼각형 ABC 내부의 다섯 원과 각각의 중심 이름, 반지름 3 및 주어진 접촉 관계.",
   "newVisualInformation": [
-    "삼각형 ABC 내부의 반지름이 3인 원 다섯 개"
+    "원 이름과 반지름을 식별할 수 있는 배치"
   ],
   "sourceConditions": [
     {
-      "id": "source",
-      "condition": "반지름의 길이가 $3$인 $5$개의 원 $C_1, C_2, C_3, C_4, C_5$가 삼각형 $\\mathrm{ABC}$의 내부에 있고 다음 조건을 만족시킨다.\n\n(가) 원 $C_1$은 두 선분 $\\mathrm{AB, CA}$와 접하고, 원 $C_2$는 두 선분 $\\mathrm{AB, BC}$와 접하고, 원 $C_5$는 두 선분 $\\mathrm{BC, CA}$와 접한다.  \n(나) 두 원 $C_3, C_4$는 선분 $\\mathrm{BC}$와 접하며, 네 원 $C_2, C_3, C_4, C_5$의 중심은 $\\mathrm{B}$에서 $\\mathrm{C}$ 방향으로 이 순서대로 놓여 있다.  \n(다) 두 원 $C_1, C_5$는 한 점에서 외접하고, 원 $C_4$는 두 원 $C_1, C_5$와 각각 한 점에서 외접하며, 원 $C_3$은 두 원 $C_2, C_4$와 각각 한 점에서 외접한다.\n\n$\\overline{\\mathrm{AB}} = 2k\\sqrt{7}$일 때, 삼각형 $\\mathrm{ABC}$의 넓이는? (단, $k$는 양의 상수이다.)",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "id": "c1",
+      "condition": "반지름 3인 다섯 원과 삼각형 세 변",
+      "mappedTo": [
+        "displayCircles",
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.expressionLabels[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "C1은 AB, CA에, C2는 AB, BC에, C5는 BC, CA에 접함",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "BC 방향의 C2,C3,C4,C5 순서와 접촉",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayPoints",
+        "displayCircles"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "C1,C4,C5 및 C2,C3,C4의 주어진 외접 관계",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles"
+      ]
     }
-  ]
+  ],
+  "sourceQuote": "반지름의 길이가 $3$인 $5$개의 원 $C_1, C_2, C_3, C_"
 }

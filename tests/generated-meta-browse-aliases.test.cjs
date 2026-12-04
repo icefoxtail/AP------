@@ -9,6 +9,7 @@ const { buildPlan } = require('../archive/tools/build-generated-meta-browse-alia
 
 const root = path.resolve(__dirname, '..');
 const indexRel = 'archive/data/generated-lite-consumer/v1/index.json';
+const crosswalkPath = path.join(root, 'archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json');
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
 test('post-cutover aliases are exact, UID-scoped, digest-bound, and leave Meta/source bytes unchanged', () => {
@@ -63,6 +64,36 @@ test('post-cutover aliases are exact, UID-scoped, digest-bound, and leave Meta/s
   const withdrawn = withdrawalPlan.dispositions.find(row => row.uid === 'ALITE-B01-2025PALMA-0001');
   assert.equal(withdrawn.status, 'INACTIVE_WITHDRAWN_FROM_INDEX');
   assert.equal(withdrawalPlan.dispositions.length, 23);
+});
+
+test('browse aliases survive unrelated crosswalk additions and reject changes to a dependent row', () => {
+  const readCrosswalk = () => JSON.parse(fs.readFileSync(crosswalkPath, 'utf8'));
+  const base = buildPlan(root);
+  const document = readCrosswalk();
+  const dependentIds = new Set(base.aliases.map(item => item.metaBrowsePath.recordId).filter(Boolean));
+  const dependent = document.records.find(row => dependentIds.has(row.id));
+  const unrelated = document.records.find(row => !dependentIds.has(row.id));
+  assert.ok(dependent, 'at least one live alias has a corresponding crosswalk row');
+  assert.ok(unrelated, 'the crosswalk has a row outside the alias dependencies');
+
+  const addition = { ...document, records: [...document.records,
+    { ...structuredClone(unrelated), id: 'H1-RPM-TEST-UNRELATED' }] };
+  const added = buildPlan(root, { crosswalkDocument: addition });
+  const outcomes = plan => plan.dispositions.map(row => [row.uid, row.status, row.L4]);
+  assert.equal(added.aliasCount, base.aliasCount);
+  assert.deepEqual(outcomes(added), outcomes(base));
+
+  const changed = readCrosswalk();
+  const changedRow = changed.records.find(row => row.id === dependent.id);
+  changedRow.rpmPath = { ...changedRow.rpmPath, l4: `${changedRow.rpmPath.l4} (changed)` };
+  const changedPlan = buildPlan(root, { crosswalkDocument: changed });
+  const dependentUids = new Set(base.aliases.filter(item => item.metaBrowsePath.recordId === dependent.id).map(item => item.uid));
+  assert.ok(changedPlan.dispositions.some(row => dependentUids.has(row.uid) &&
+    row.status === 'EVIDENCE_DEBT' && row.reason === 'RPM_LABEL_MISMATCH'));
+  assert.ok(changedPlan.aliasCount < base.aliasCount);
+
+  const missing = { ...document, records: document.records.filter(row => row.id !== dependent.id) };
+  assert.ok(buildPlan(root, { crosswalkDocument: missing }).aliasCount < base.aliasCount);
 });
 
 function canonicalMeta(meta) {

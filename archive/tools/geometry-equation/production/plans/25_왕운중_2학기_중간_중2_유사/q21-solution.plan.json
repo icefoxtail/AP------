@@ -1,0 +1,473 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "마름모의 직각삼각형"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-10"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "rational",
+                    "numerator": "2752763841",
+                    "denominator": "200000000"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "rational",
+                    "numerator": "-2752763841",
+                    "denominator": "200000000"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "O"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sAO",
+            "refs": [
+              "A",
+              "O"
+            ]
+          },
+          {
+            "id": "sOC",
+            "refs": [
+              "O",
+              "C"
+            ]
+          },
+          {
+            "id": "sBO",
+            "refs": [
+              "B",
+              "O"
+            ]
+          },
+          {
+            "id": "sOD",
+            "refs": [
+              "O",
+              "D"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rO",
+            "refs": [
+              "B",
+              "O",
+              "C"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aBCO",
+              "refs": [
+                "B",
+                "C",
+                "O"
+              ],
+              "value": 54,
+              "label": "54",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aCBO",
+              "refs": [
+                "C",
+                "B",
+                "O"
+              ],
+              "value": 36,
+              "label": "36",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        },
+        "caption": "마름모의 직교 대각선으로 x=36°이다.",
+        "accessibilityDescription": "마름모 BOC에서 O는 직각, C는 54도이므로 B각 x는 36도이다."
+      }
+    },
+    {
+      "caption": {
+        "text": "FH=14cm, EO′=7cm"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "7"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "F",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "7"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "G",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-7"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "H",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-7"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "E",
+          "F",
+          "G",
+          "H",
+          "O"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sEF",
+            "refs": [
+              "E",
+              "F"
+            ]
+          },
+          {
+            "id": "sFG",
+            "refs": [
+              "F",
+              "G"
+            ]
+          },
+          {
+            "id": "sGH",
+            "refs": [
+              "G",
+              "H"
+            ]
+          },
+          {
+            "id": "sHE",
+            "refs": [
+              "H",
+              "E"
+            ]
+          },
+          {
+            "id": "sEO",
+            "refs": [
+              "E",
+              "O"
+            ]
+          },
+          {
+            "id": "sOG",
+            "refs": [
+              "O",
+              "G"
+            ]
+          },
+          {
+            "id": "sFO",
+            "refs": [
+              "F",
+              "O"
+            ]
+          },
+          {
+            "id": "sOH",
+            "refs": [
+              "O",
+              "H"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rO",
+            "refs": [
+              "E",
+              "O",
+              "F"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [],
+          "equalLengths": [
+            {
+              "id": "half",
+              "count": 1,
+              "segments": [
+                "sEO",
+                "sOG",
+                "sFO",
+                "sOH"
+              ]
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        },
+        "caption": "정사각형의 대각선 FH=14에서 반대각선 EO′=7이다.",
+        "accessibilityDescription": "정사각형의 두 대각선은 서로 같은 길이로 수직이등분하므로 FH=14이고 EO′=7이다.",
+        "pointNames": {
+          "O": "O′"
+        }
+      }
+    }
+  ],
+  "caption": "마름모에서 x=36, 정사각형에서 y=7이므로 x+y=43이다.",
+  "accessibilityDescription": "첫 패널은 마름모의 대각선 직교와 54°, 36°를 보이고 둘째 패널은 정사각형의 두 대각선과 14의 반인 7을 보인다.",
+  "sourceConditions": [
+    {
+      "id": "angle",
+      "condition": "마름모 BOC에서 x는 36도이다.",
+      "sourceQuote": "마름모의 두 대각선은 서로 수직이므로 $\\ang",
+      "mappedTo": "panels[0].plan.planeMarks.angles[1]"
+    },
+    {
+      "id": "length",
+      "condition": "정사각형 FH는 14, EO′는 7이다.",
+      "sourceQuote": "정사각형의 두 대각선은 길이가 같고 서로 다른 ",
+      "mappedTo": [
+        "panels[1].caption",
+        "panels[1].plan.planeMarks.equalLengths[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "마름모의 36°와 정사각형의 길이7을 별도 패널에 배치한다.",
+    "각도와 길이를 더한 43의 근거를 시각적으로 분리한다."
+  ],
+  "columns": 1
+}

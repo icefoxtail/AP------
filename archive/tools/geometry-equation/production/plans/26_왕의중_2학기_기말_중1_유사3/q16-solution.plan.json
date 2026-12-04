@@ -1,0 +1,54 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "가운데 원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 3,
+            "height": 5
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "두 반구의 합"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "SPHERE",
+            "radius": 3
+          }
+        ],
+        "dims": []
+      }
+    }
+  ],
+  "caption": "캡슐을 가운데 원기둥과 반구 둘을 합친 구로 나누었다.",
+  "accessibilityDescription": "캡슐을 가운데 원기둥과 반구 둘을 합친 구로 나누었다.",
+  "sourceQuote": "양 끝의 두 반구를 합치면 부피 $36\\pi$ cm³인",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "양 끝의 두 반구를 합치면 부피 $36\\pi$ cm³인",
+      "condition": "캡슐을 가운데 원기둥과 반구 둘을 합친 구로 나누었다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "캡슐을 가운데 원기둥과 반구 둘을 합친 구로 나누었다."
+  ]
+}

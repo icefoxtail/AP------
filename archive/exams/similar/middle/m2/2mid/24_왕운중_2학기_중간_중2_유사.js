@@ -429,7 +429,18 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "정십각형의 이등변삼각형에서 18도인 두 각을 찾고 APB와 맞꼭지각 CPJ가 각각 144도임을 보여 준다.",
+    "solutionImageCaption": "정십각형의 대각선 교차각 144도",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q09-solution.plan.json",
+    "image": "assets/images/24_왕운중_2학기_중간_중2_유사/q9-problem.svg",
+    "imageAlt": "정십각형의 꼭짓점 A부터 J까지와 두 대각선 AC, BJ, 그 교점 P가 있다. 구하는 CPJ 각은 표시하지 않는다.",
+    "imageCaption": "정십각형의 두 대각선 AC와 BJ의 교점 P",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q09-problem.plan.json"
   },
   {
     "id": 10,
@@ -476,7 +487,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/24_왕운중_2학기_중간_중2_유사/q10-problem.svg",
+    "imageAlt": "직사각형 ABCD의 두 대각선이 나타나고 각 ACB는 34도로 주어졌다. 물은 각 BDC의 수치는 보이지 않는다.",
+    "imageCaption": "직사각형 ABCD의 대각선과 주어진 각 ACB",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q10-problem.plan.json"
   },
   {
     "id": 11,
@@ -667,7 +683,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "평행사변형에서 BC의 중점 M, AM과 DC 연장선의 교점 E를 표시한다. 주어진 삼각형 DME 넓이는 24이고, 같은 길이와 평행 관계로 사각형 ABMD 넓이 36을 설명한다.",
+    "solutionImageCaption": "중점과 합동을 이용한 사각형 ABMD의 넓이 36제곱센티미터",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -809,7 +830,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "D에서 45도와 21도의 차가 24도, APD의 꼭짓각 PAD가 132도, PAB가 42도여서 PBA가 69도임을 각 호로 표시한다.",
+    "solutionImageCaption": "정사각형의 45도와 이등변삼각형으로 구한 69도",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -905,7 +931,17 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "DPC의 직각과 CDP 16도에서 DCP는 74도이다. BCD는 24도와 74도의 합인 98도, 이웃한 B각은 82도임을 각 호로 보여 준다.",
+    "solutionImageCaption": "수선 삼각형과 평행사변형의 내각으로 얻는 82도",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q19-solution.plan.json",
+    "image": "assets/images/24_왕운중_2학기_중간_중2_유사/q19-problem.svg",
+    "imageAlt": "평행사변형 ABCD에서 M은 AB의 중점이다. D에서 CM에 내린 수선발 P가 있고 CDP 각은 16도, BCM 각은 24도이다. 물은 B각은 표시하지 않는다.",
+    "imageCaption": "평행사변형의 중점과 수선발을 이용한 두 주어진 각",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q19-problem.plan.json"
   },
   {
     "id": 20,
@@ -954,7 +990,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "B,A,D,F는 이 순서로 한 직선 위에, B,C,E도 이 순서로 놓인다. 네 선분의 길이 동일과 DE=FE를 표시하고, 71도에서 38도를 구하는 각 관계를 나타낸다.",
+    "solutionImageCaption": "네 등변과 점의 순서에서 구한 각 ABC 38도",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -996,7 +1037,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 21,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "A를 지나는 직선 위에 수선발 D와 E가 있다. 두 직각과 같게 주어진 빗변 AB, AC, 대응하는 45도 예각을 표시하여 두 삼각형의 RHA 합동을 보인다.",
+    "solutionImageCaption": "두 직각삼각형 ABD와 CAE의 RHA 합동",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1039,7 +1085,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "내심 I를 지나는 DE는 BC와 평행하다. DB=DI, EC=EI이므로 위 작은 삼각형의 둘레 22는 AB와 AC의 합이며, 큰 삼각형 둘레 31과의 차인 BC는 9센티미터이다.",
+    "solutionImageCaption": "내심을 지나는 평행선과 같은 길이로 구한 BC 9센티미터",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1122,6 +1173,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 AB=10cm, AC=6cm, BC=8cm이다. 합동인 삼각형에서 AE=AC=6cm이고 DE=DC=3cm임을 표시한다.",
+    "solutionImageCaption": "AB=10, AC=6, BC=8, BE=4와 합동으로 얻은 DC=3을 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q24-solution.plan.json"
   }
 ];

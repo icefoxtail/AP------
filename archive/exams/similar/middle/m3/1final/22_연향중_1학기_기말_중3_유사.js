@@ -914,7 +914,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD의 왼쪽 변에 P, 아래쪽 변에 Q가 있고, B에서 직각으로 만나는 삼각형 PBQ가 색칠되어 면적 48과 두 변 8,12가 보인다.",
+    "solutionImageCaption": "최초 넓이 48cm²가 되는 6초 후 PB=8cm, BQ=12cm이므로 직각삼각형 PBQ의 넓이는 1/2×8×12=48cm²이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,

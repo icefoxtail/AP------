@@ -1,0 +1,349 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "8"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "26"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "41"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "29"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "12"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "frame1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "21"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "frame1"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sFD",
+      "refs": [
+        "F",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "a1x0",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 81.78678929826181,
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "a1x1",
+        "refs": [
+          "E",
+          "D",
+          "F"
+        ],
+        "value": 81.78678929826181,
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d1",
+        "from": "A",
+        "to": "B",
+        "label": "10",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d2",
+        "from": "A",
+        "to": "C",
+        "label": "14",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d3",
+        "from": "D",
+        "to": "E",
+        "label": "15",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d4",
+        "from": "D",
+        "to": "F",
+        "label": "21",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d6",
+        "from": "B",
+        "to": "C",
+        "label": "16",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d7",
+        "from": "E",
+        "to": "F",
+        "label": "24",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "perim",
+        "at": [
+          4,
+          18
+        ],
+        "text": "△ABC 둘레 40cm",
+        "labelKind": "TEXT"
+      }
+    ],
+    "pathLabels": []
+  },
+  "caption": "4번의 점과 선분 관계",
+  "accessibilityDescription": "4번의 점과 선분 관계이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "두 삼각형 $ABC$, $DEF$에서 $\\angle A=\\angle D$, $AB=10\\mathrm{cm}$, $AC=14\\mathrm{cm}$, $DE=15\\mathrm{cm}$, $DF=21\\mathrm{cm}$이다. $\\triangle ABC$의 둘레가 $40\\mathrm{cm}$일 때, $BC+EF$의 값은? [4점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "두 삼각형 $ABC$, $DEF$에서 $\\angle A=\\angl"
+    }
+  ],
+  "newVisualInformation": [
+    "BC=16,EF=24와 대응비2:3을 표시하여 둘레 정보의 사용 위치를 보여 준다."
+  ],
+  "sourceQuote": "두 삼각형 $ABC$, $DEF$에서 $\\angle A=\\angl",
+  "hiddenPointNames": [
+    "frame1"
+  ],
+  "hiddenPointStyle": "NONE"
+}

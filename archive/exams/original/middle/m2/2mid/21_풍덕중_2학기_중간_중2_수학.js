@@ -646,7 +646,13 @@ window.examData = {
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "공통각과 같은40도의 삼각형 닮음",
-    "decisiveStep": "ABD와ACB의 대응을 맞춰x:6=6:8로 놓는다."
+    "decisiveStep": "ABD와ACB의 대응을 맞춰x:6=6:8로 놓는다.",
+    "solutionImage": "assets/images/21_풍덕중_2학기_중간_중2_수학/q15-solution.svg",
+    "solutionImageAlt": "삼각형 ABD와 ACB의 같은 각과 대응변 AB=6 cm, AC=8 cm, AD=9/2 cm를 표시한다.",
+    "solutionImageCaption": "닮음으로 구한 대응변의 길이 9/2 cm와 두 같은 각을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중2_수학/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -728,7 +734,12 @@ window.examData = {
     "images": ["assets/images/21_풍덕중_2학기_중간_중2_수학/q17-problem-visual-v2.svg"],
     "answer": "④",
     "solution": "평행사변형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{AD}}=5\\text{ cm}, \\overline{\\mathrm{AB}}=6\\text{ cm}$이고, $\\overline{\\mathrm{AB}}$의 연장선 위의 점 $\\mathrm{F}$에 대하여 $\\overline{\\mathrm{BF}}=4\\text{ cm}$일 때, $\\overline{\\mathrm{DF}}$와 $\\overline{\\mathrm{BC}}$의 교점 $\\mathrm{E}$에 대한 선분 $\\overline{\\mathrm{EC}}$의 길이를 구한다.\n\n- $\\overline{\\mathrm{BE}} \\parallel \\overline{\\mathrm{AD}}$이므로 $\\triangle\\mathrm{FBE} \\sim \\triangle\\mathrm{FAD}$ ($\\mathrm{AA}$ 닮음)이다.\n- 닮음비를 이용하여 $\\overline{\\mathrm{BE}}$의 길이를 구한다.\n- 평행사변형의 대변의 성질 $\\overline{\\mathrm{BC}} = \\overline{\\mathrm{AD}} = 5\\text{ cm}$에서 $\\overline{\\mathrm{EC}} = \\overline{\\mathrm{BC}} - \\overline{\\mathrm{BE}}$를 계산한다.\n\n1단계: $\\overline{\\mathrm{AF}}$의 전체 길이\n$\\overline{\\mathrm{AF}} = \\overline{\\mathrm{AB}} + \\overline{\\mathrm{BF}} = 6 + 4 = 10\\text{ cm}$\n\n2단계: $\\triangle\\mathrm{FBE} \\sim \\triangle\\mathrm{FAD}$ 닮음비 적용하여 $\\overline{\\mathrm{BE}}$ 구하기\n$\\dfrac{\\overline{\\mathrm{BE}}}{\\overline{\\mathrm{AD}}} = \\dfrac{\\overline{\\mathrm{FB}}}{\\overline{\\mathrm{FA}}}$\n$\\dfrac{\\overline{\\mathrm{BE}}}{5} = \\dfrac{4}{10} = \\dfrac{2}{5}$\n$\\overline{\\mathrm{BE}} = 5 \\times \\dfrac{2}{5} = 2\\text{ cm}$\n\n3단계: $\\overline{\\mathrm{EC}}$의 길이 계산하기\n평행사변형에서 대변의 길이는 같으므로 $\\overline{\\mathrm{BC}} = \\overline{\\mathrm{AD}} = 5\\text{ cm}$이다.\n따라서:\n$\\overline{\\mathrm{EC}} = \\overline{\\mathrm{BC}} - \\overline{\\mathrm{BE}} = 5 - 2 = 3\\text{ cm}$\n\n각 선지를 확인하면 다음과 같다.\n① $2\\text{ cm}$: $\\overline{\\mathrm{BE}}$의 길이이다.\n② $\\dfrac{12}{5}\\text{ cm}$: 오답\n③ $\\dfrac{13}{5}\\text{ cm}$: 오답\n④ $3\\text{ cm}$: 구한 $\\overline{\\mathrm{EC}}$의 길이와 정확히 일치함\n⑤ $\\dfrac{16}{5}\\text{ cm}$: 오답\n\n따라서 $\\overline{\\mathrm{EC}}$의 길이는 ④ $3\\text{ cm}$이다.",
-    "imageCaption": "평행사변형 ABCD에서 F는 AB의 연장선에 있고 D, E, F는 한 직선에 있다. AD=5, AB=6, BF=4 cm."
+    "imageCaption": "평행사변형 ABCD에서 F는 AB의 연장선에 있고 D, E, F는 한 직선에 있다. AD=5, AB=6, BF=4 cm.",
+    "solutionImage": "assets/images/21_풍덕중_2학기_중간_중2_수학/q17-solution.svg",
+    "solutionImageAlt": "△FBE∼△FAD에서 BE=2 cm이고 BC=AD=5 cm이므로 EC=3 cm이다.",
+    "solutionImageCaption": "△FBE∼△FAD에서 BE=2 cm이고 BC=AD=5 cm이므로 EC=3 cm이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중2_수학/q17-solution.plan.json"
   },
   {
     "id": 18,

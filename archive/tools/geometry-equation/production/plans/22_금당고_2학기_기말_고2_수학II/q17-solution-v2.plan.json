@@ -75,26 +75,26 @@
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "For the solved example a=2, f(x)=2x^3-6x^2+10 and f' has critical points x=0,2 with local maximum (0,10) and local minimum (2,2).",
+      "condition": "그림은 a=2를 대입한 함수 f(x)=2x³-6x²+10을 나타낸다.",
       "mappedTo": [
-        "graphPlan.pieces",
-        "graphPlan.formula",
-        "graphPlan.requiredPoints"
+        "graphPlan.pieces[0].coefficients"
       ]
     },
     {
       "id": "c2",
-      "condition": "The horizontal levels y=1,2,3 have respectively 1,2,3 distinct intersections. At y=2 the exact intersections are x=-1 and x=2; no non-closed roots at y=1 or y=3 are asserted.",
+      "condition": "a=2일 때 극대점은 (0,10), 극소점은 (2,2)이다. 수평선 y=1,2,3의 서로 다른 교점 수는 각각 1,2,3이고 y=2의 교점 x좌표는 -1,2이다. y=1,3의 근을 유리수 좌표로 지어내지 않는다.",
       "mappedTo": [
-        "graphPlan.overlays",
         "graphPlan.requiredPoints",
-        "caption"
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.lines[1]",
+        "graphPlan.overlays.lines[2]"
       ]
     },
     {
       "id": "c3",
-      "condition": "The displayed a=2 is a solved example satisfying the original condition, not a general parameter graph.",
+      "condition": "그림의 계수는 유일한 해 a=2를 대입한 값이다. 원문의 일반 매개변수 그래프 전체를 그렸다고 해석하지 않는다.",
       "mappedTo": [
+        "graphPlan.pieces[0].coefficients",
         "caption"
       ]
     }
@@ -102,5 +102,5 @@
   "newVisualInformation": [
     "삼차함수의 극대·극소와 세 높이의 교점 개수 관계를 표시한다."
   ],
-  "sourceQuote": "[단답형1] 삼차함수 $f(x)=2x^3-3ax^2+2a^2+a$와 실수 $t$에 대하여 곡선 $y=f(x)$와 직선 $y=t$가 만나는 점의 개수를 $g(t)$라 하자. $g(1) < g(2) < g(3)$이 성립하도록 하는 양수 $a$의 값을 구하시오. [5.0점]"
+  "sourceQuote": "$g(1) < g(2) < g(3)$이 성립하도록 하는 양수"
 }

@@ -1,7 +1,117 @@
 {
- "capability":"stat-chart-figure-v1",
- "caption":"Y의 평균 30 왼쪽 경계 25부터 오른쪽까지의 확률 영역이다.",
- "chart":{"kind":"NORMAL_CURVE","curves":[{"id":"Y","mean":"30","sd":"10","label":"Y"}],"ticks":["20","25","30"],"zAxis":true,"shades":[{"curve":"Y","from":"25","to":null,"color":"BLUE"}]},
- "sourceConditions":[{"id":"norm","condition":"X의 대칭에서 m=15, Y의 분산에서 σ=10을 얻고 P(Y>25)를 구한다.","mappedTo":["chart.curves","chart.shades"]}],
- "newVisualInformation":["Y의 평균 30과 경계 25, 오른쪽 넓이"],"accessibilityDescription":"평균 30 표준편차 10인 정규분포 곡선에서 25보다 큰 영역을 색칠했다."
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "X의 오른쪽 꼬리"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "X",
+              "mean": "15",
+              "sd": "5",
+              "label": "X"
+            }
+          ],
+          "ticks": [
+            "15",
+            "20"
+          ],
+          "zAxis": true,
+          "shades": [
+            {
+              "from": "20",
+              "to": null,
+              "color": "BLUE"
+            }
+          ],
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.5-0.3413"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "Y의 두 확률 영역"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "Y",
+              "mean": "30",
+              "sd": "10",
+              "label": "Y"
+            }
+          ],
+          "ticks": [
+            "20",
+            "25",
+            "30"
+          ],
+          "zAxis": true,
+          "shades": [
+            {
+              "from": null,
+              "to": "20",
+              "color": "BLUE"
+            },
+            {
+              "from": "25",
+              "to": null,
+              "color": "WARM"
+            }
+          ],
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.5-0.3413"
+            },
+            {
+              "shade": 1,
+              "text": "0.5+0.1915"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "P(X\\ge20)=P(Y\\le20)$</div>",
+  "caption": "X~N(15,5²)의 20 이상 꼬리와 Y~N(30,10²)의 20 이하 꼬리는 동일 확률 0.1587이다. Y의 25 초과 목표 영역도 별도로 표시한다.",
+  "accessibilityDescription": "X~N(15,5²)의 20 이상 꼬리와 Y~N(30,10²)의 20 이하 꼬리는 동일 확률 0.1587이다. Y의 25 초과 목표 영역도 별도로 표시한다.",
+  "newVisualInformation": [
+    "X~N(15,5²)의 20 이상 꼬리와 Y~N(30,10²)의 20 이하 꼬리는 동일 확률 0.1587이다. Y의 25 초과 목표 영역도 별도로 표시한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q14c1",
+      "condition": "f의 대칭축 15, X의 표준편차 5, 20의 z=1",
+      "mappedTo": [
+        "panels.0.plan.chart.curves",
+        "panels.0.plan.chart.ticks",
+        "panels.0.plan.chart.shades",
+        "panels.0.plan.chart.areaLabels"
+      ]
+    },
+    {
+      "id": "q14c2",
+      "condition": "Y의 20 이하와 X의 20 이상 확률 같음, σ=10; Y>25에서 z>−0.5",
+      "mappedTo": [
+        "panels.1.plan.chart.curves",
+        "panels.1.plan.chart.ticks",
+        "panels.1.plan.chart.shades",
+        "panels.1.plan.chart.areaLabels"
+      ]
+    }
+  ]
 }

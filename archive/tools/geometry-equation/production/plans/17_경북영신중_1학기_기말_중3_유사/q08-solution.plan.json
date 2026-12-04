@@ -1,9 +1,91 @@
 {
-  "capability": "polynomial-spike-v1",
-  "graphPlan": {"family":"polynomial","coefficients":["0","32","-4"],"sourceDomain":{"kind":"ALL_REALS"},"domain":[0,8],"viewport":[-1,9,-2,70],"requiredPoints":[{"id":"V","x":4,"y":64}],"axisTickValues":{"x":[4],"y":[64]}},
-  "caption": "높이 h=32t-4t²의 최고점은 t=4초, h=64m이다.",
-  "accessibilityDescription": "시간에 따른 높이 포물선이 t=4에서 최고점 V에 닿은 뒤 내려온다.",
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "32",
+          "-4"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        8
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "formula": "32*x-4*x^2",
+    "functionName": "h",
+    "nameVariable": "t",
+    "domain": [
+      0,
+      8
+    ],
+    "viewport": [
+      0,
+      9,
+      0,
+      70
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 4,
+        "y": 64
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        4,
+        8
+      ],
+      "y": [
+        64
+      ]
+    },
+    "axisTitles": {
+      "x": "t(초)",
+      "y": "h(m)"
+    }
+  },
+  "caption": "높이 h(t)=32t-4t²의 꼭짓점은 t=4초, h=64m이다.",
+  "accessibilityDescription": "가로축은 시간 t(초), 세로축은 높이 h(m)이다. 포물선 h(t)=32t-4t²의 최고점은 (4,64)이다.",
   "sourceQuote": "이 물체의 높이가",
-  "sourceConditions": [{"id":"model","condition":"h=32t-4t²","mappedTo":["graphPlan.coefficients"]},{"id":"peak","condition":"h=64가 되는 때 t=4","mappedTo":["graphPlan.requiredPoints[0]","graphPlan.axisTickValues.y[0]"]}],
-  "newVisualInformation": ["시간-높이 포물선의 중근과 최고점을 연결한다."]
+  "sourceConditions": [
+    {
+      "id": "model",
+      "condition": "h=32t-4t²",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients"
+      ]
+    },
+    {
+      "id": "peak",
+      "condition": "h=64가 되는 때 t=4",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.axisTickValues.y[0]"
+      ]
+    },
+    {
+      "id": "flight-interval",
+      "condition": "지면에서 출발하여 t=8초에 지면에 도달하는 시간 구간",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.domain"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "시간-높이 포물선의 중근과 최고점을 연결한다."
+  ]
 }

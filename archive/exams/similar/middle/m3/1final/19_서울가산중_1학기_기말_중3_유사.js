@@ -501,7 +501,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_서울가산중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 가장 낮은 점 V(3,-18)을 나타낸 그래프이다.",
+    "solutionImageCaption": "해설: 두 근 2와 12를 계수로 대입하면 꼭짓점은 (3,-18)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_서울가산중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -589,7 +594,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_서울가산중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "같은 원점을 가지며 x축을 사이에 두고 대칭인 위아래 두 포물선이다.",
+    "solutionImageCaption": "해설: 계수 5와 -5의 두 포물선은 x축 대칭이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_서울가산중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -635,7 +645,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_서울가산중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "원점을 공유한 두 포물선의 폭을 비교하는 그림으로 계수의 절댓값이 7인 곡선이 더 좁다.",
+    "solutionImageCaption": "해설: |a|=7인 포물선은 |a|=5인 포물선보다 축에 더 가깝다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_서울가산중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -725,7 +740,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_서울가산중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "이차함수의 두 x절편 A, B와 꼭짓점 C를 선분으로 연결해 넓이를 구할 삼각형만 옅게 칠했다.",
+    "solutionImageCaption": "해설: AB=6, 높이 18인 삼각형 ABC의 넓이는 54이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_서울가산중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -771,7 +791,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_서울가산중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "꼭짓점 V(-3,2)와 y절편 I(0,20)를 통과하는 위로 열린 포물선이다.",
+    "solutionImageCaption": "해설: 최솟값 2와 y절편 20으로부터 a=2, b=12를 구한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_서울가산중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -817,7 +842,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_서울가산중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "꼭짓점이 (-2,5)인 아래로 열린 포물선이 원점에서 y축과 만나는 경계 사례이다.",
+    "solutionImageCaption": "해설: 제1사분면을 지나지 않는 경계는 y절편이 0인 a=-5/4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_서울가산중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -903,6 +933,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_서울가산중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_서울가산중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/19_서울가산중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "같은 모양의 포물선 두 개와 y=5, y=-4가 둘러싼 가로 폭 5, 세로 높이 9의 영역이다.",
+    "solutionImageCaption": "두 포물선은 같은 모양이고 가로로 5만큼 떨어져 있다. y=5부터 y=-4까지의 높이는 9이므로 넓이는 5×9=45이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_서울가산중_1학기_기말_중3_유사/q20-solution.plan.json"
   }
 ];

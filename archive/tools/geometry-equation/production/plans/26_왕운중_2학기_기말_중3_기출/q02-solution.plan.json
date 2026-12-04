@@ -1,0 +1,46 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "X", "op": "TRANSLATE_POINT", "inputs": ["O"], "args": {"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "k", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": {"radius":{"kind":"integer","value":"5"}}, "outputType": "CIRCLE", "factRole": "GIVEN"},
+      {"id": "A", "op": "POLAR_POINT", "inputs": ["O","X"], "args": {"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"270"},"turn":"CCW"}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "POLAR_POINT", "inputs": ["O","X"], "args": {"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"150"},"turn":"CCW"}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "T", "op": "TRANSLATE_POINT", "inputs": ["A"], "args": {"dx":{"kind":"integer","value":"-5"},"dy":{"kind":"integer","value":"0"}}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "axisTickValues": {"x":[],"y":[]},
+  "displayLines": [],
+  "displayCircles": ["k"],
+  "displaySegments": [
+    {"id":"sAT","refs":["A","T"]},
+    {"id":"sAC","refs":["A","C"]},
+    {"id":"sOA","refs":["O","A"]},
+    {"id":"sOC","refs":["O","C"]}
+  ],
+  "displayPoints": ["O","A","C","T"],
+  "rightAngles": [{"id":"rA","refs":["O","A","T"]}],
+  "planeMarks": {
+    "angles": [
+      {"id":"aCAT","refs":["C","A","T"],"value":60,"label":"60","ring":2,"style":"ARC","factRole":"GIVEN"},
+      {"id":"aO","refs":["C","O","A"],"value":120,"label":"120","style":"ARC","factRole":"CONCLUSION"}
+    ],
+    "equalLengths": [{"id":"eRadius","count":1,"segments":["sOA","sOC"]}],
+    "facts": [
+      {"kind":"ON_CIRCLE","circle":"k","points":["A","C"]},
+      {"kind":"TANGENT_PERPENDICULAR","center":"O","contact":"A","tangent":"sAT"}
+    ]
+  },
+  "coordinateCanvas": {"width":480,"height":400},
+  "caption": "접점 A의 직각에서 60°를 빼면 밑각 30°이고, OA=OC이므로 중심각은 120°이다.",
+  "accessibilityDescription": "원 O에 접하는 AT와 현 AC가 60도를 이룬다. 반지름 OA와 접선 AT가 직각이고 OA와 OC의 길이가 같아 중심각 COA가 120도임을 나타낸다.",
+  "sourceQuote": "직선 $AT$가 원 $O$의 접선이고",
+  "sourceConditions": [
+    {"id":"c1","condition":"AT는 원 O의 A에서 접선, ∠CAT=60°","mappedTo":["sAT","rA","aCAT"]},
+    {"id":"c2","condition":"OA=OC는 반지름, ∠COA=120°","mappedTo":["sOA","sOC","eRadius","aO"]}
+  ],
+  "newVisualInformation": ["접선과 반지름의 직각, 반지름의 같은 길이 눈금, 중심각 120°"]
+}

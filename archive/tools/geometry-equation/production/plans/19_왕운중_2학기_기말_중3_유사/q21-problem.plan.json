@@ -1,0 +1,87 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 6,
+        "depth": 6
+      },
+      "height": 4.242640687119285,
+      "names": "ABCDV",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "edge": [
+              "A",
+              "B"
+            ],
+            "t": "1/2"
+          }
+        },
+        {
+          "id": "N",
+          "at": {
+            "edge": [
+              "C",
+              "D"
+            ],
+            "t": "1/2"
+          }
+        }
+      ]
+    }
+  ],
+  "dims": [
+    {
+      "edge": "AB"
+    }
+  ],
+  "segments": [
+    {
+      "from": "V",
+      "to": "M",
+      "style": "SOLID"
+    },
+    {
+      "from": "V",
+      "to": "N",
+      "style": "SOLID"
+    },
+    {
+      "from": "M",
+      "to": "N",
+      "style": "SOLID"
+    }
+  ],
+  "solidCaption": {
+    "text": "정사각뿔"
+  },
+  "caption": "문제 그림: 모든 모서리 6인 정사각뿔의 반대쪽 밑변 중점 M,N과 각 VMN의 위치.",
+  "accessibilityDescription": "밑면 정사각형 ABCD와 꼭짓점 V를 가진 정사각뿔에서 AB, CD의 중점 M,N을 잇고 VM, VN을 그렸다.",
+  "sourceConditions": [
+    {
+      "id": "pyramid",
+      "condition": "모든 모서리의 길이가 $6$인 정사각뿔",
+      "mappedTo": [
+        "solids",
+        "dims"
+      ]
+    },
+    {
+      "id": "mids",
+      "condition": "점 $M, N$은 각각 모서리 $AB, CD$의 중점이고",
+      "mappedTo": [
+        "solids",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "모든 모서리 길이 6, 반대 밑변의 중점 M,N과 VMN의 위치만 보여 주며 삼각비 계산값은 미표시."
+  ],
+  "sourceQuote": "모든 모서리의 길이가 $6$인 정사각뿔"
+}

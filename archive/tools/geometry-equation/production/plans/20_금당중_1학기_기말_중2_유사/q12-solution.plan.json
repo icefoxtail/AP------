@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "5",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "5를 제외하고 오른쪽으로 뻗는 반직선이다.",
+  "accessibilityDescription": "5의 열린 점과 오른쪽 해집합.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "5 미포함, 오른쪽",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$x > 5$는 $5$를 포함하지 않으므로 $5$에 빈 동그라미를"
+    }
+  ],
+  "newVisualInformation": [
+    "5의 열린 점과 오른쪽 해집합."
+  ]
+}

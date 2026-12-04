@@ -7,7 +7,7 @@
         "id": "X",
         "mean": "50",
         "sd": "1",
-        "label": "X"
+        "label": "표본평균"
       }
     ],
     "ticks": [
@@ -18,41 +18,50 @@
     "zAxis": true,
     "shades": [
       {
-        "curve": "X",
         "from": "48.5",
         "to": "50",
-        "tone": 1
+        "color": "BLUE"
       },
       {
-        "curve": "X",
         "from": "50",
         "to": "52",
-        "tone": 2
+        "color": "WARM"
       }
     ],
     "areaLabels": [
       {
         "shade": 0,
-        "text": "0.4332",
-        "source": "TABLE"
+        "text": "0.4332"
       },
       {
         "shade": 1,
-        "text": "0.4772",
-        "source": "TABLE"
+        "text": "0.4772"
       }
     ]
   },
-  "caption": "표본평균 N(50,1²)에서 48.5 이상 52 이하의 두 면적을 구별한다.",
-  "accessibilityDescription": "표본평균 N(50,1²)에서 48.5 이상 52 이하의 두 면적을 구별한다.",
+  "sourceQuote": "$48.5$ 이상 $52$ 이하일 확률을 구하",
+  "caption": "표본평균 N(50,1²)의 48.5~50 및 50~52를 분리한다.",
+  "accessibilityDescription": "표본평균 N(50,1²)의 48.5~50 및 50~52를 분리한다.",
+  "newVisualInformation": [
+    "표본평균 N(50,1²)의 48.5~50 및 50~52를 분리한다."
+  ],
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "표본평균 표준편차 6/√36=1, z=−1.5와 z=2, 표의 0.4332와 0.4772를 더한다.",
-      "mappedTo": "chart"
+      "id": "q8c1",
+      "condition": "모평균 50, 표본표준오차 6/√36=1",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "q8c2",
+      "condition": "z=−1.5,0,2; 두 영역 0.4332,0.4772",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades",
+        "chart.areaLabels",
+        "chart.zAxis"
+      ]
     }
-  ],
-  "newVisualInformation": [
-    "평균 50의 양쪽 서로 다른 두 부분을 색으로 분리"
   ]
 }

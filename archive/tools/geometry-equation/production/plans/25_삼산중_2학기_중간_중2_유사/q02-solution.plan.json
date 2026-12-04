@@ -1,0 +1,315 @@
+{
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "△OAD"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "7",
+                    "denominator": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sOA",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "sOD",
+            "refs": [
+              "O",
+              "D"
+            ]
+          },
+          {
+            "id": "sAD",
+            "refs": [
+              "A",
+              "D"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rODA",
+            "refs": [
+              "O",
+              "D",
+              "A"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "segmentColors": [
+            {
+              "segments": [
+                "sOA"
+              ],
+              "color": "BLUE"
+            },
+            {
+              "segments": [
+                "sOD"
+              ],
+              "color": "WARM"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "△OBD"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "7",
+                    "denominator": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "B",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sOB",
+            "refs": [
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "sOD",
+            "refs": [
+              "O",
+              "D"
+            ]
+          },
+          {
+            "id": "sBD",
+            "refs": [
+              "B",
+              "D"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rODB",
+            "refs": [
+              "O",
+              "D",
+              "B"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "segmentColors": [
+            {
+              "segments": [
+                "sOB"
+              ],
+              "color": "BLUE"
+            },
+            {
+              "segments": [
+                "sOD"
+              ],
+              "color": "WARM"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
+      }
+    }
+  ],
+  "caption": "파란 OA와 OB는 같은 반지름이고 주황 OD는 공통이며, D의 두 직각으로 RHS 합동을 보인다.",
+  "accessibilityDescription": "두 패널에 OAD와 OBD를 따로 그리고, 각 D의 직각과 대응하는 OA·OB, 공통변 OD를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "circumcenter",
+      "condition": "O가 삼각형 ABC의 외심이므로 OA=OB=OC이다.",
+      "sourceQuote": "점 $O$가 예각삼각형 $ABC$의 외심이고",
+      "mappedTo": [
+        "panels[0].plan.planeMarks.segmentColors[0]",
+        "panels[1].plan.planeMarks.segmentColors[0]"
+      ]
+    },
+    {
+      "id": "foot",
+      "condition": "D는 O에서 AB에 내린 수선의 발이다.",
+      "sourceQuote": "세 변 $AB$, $BC$, $CA$에 내린 수선의 발을",
+      "mappedTo": [
+        "panels[0].plan.rightAngles[0]",
+        "panels[1].plan.rightAngles[0]"
+      ]
+    },
+    {
+      "id": "radii",
+      "condition": "외심에서 세 꼭짓점까지의 거리는 같다.",
+      "sourceQuote": "$\\overline{OA} = \\overline{OB}$",
+      "mappedTo": "caption"
+    },
+    {
+      "id": "rhs",
+      "condition": "두 직각과 빗변 OA=OB, 공통변 OD에 따라 RHS 합동이다.",
+      "sourceQuote": "$\\triangle OAD \\equiv \\triangle OBD$",
+      "mappedTo": "caption"
+    }
+  ],
+  "newVisualInformation": [
+    "직각삼각형 OAD와 OBD를 같은 방향으로 분리하고, 파란 OA·OB와 주황 공통변 OD를 비교한다."
+  ]
+}

@@ -79,7 +79,12 @@ window.questionBank = [
       "CC_GEOMETRIC_SEQUENCE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_064_등비급수의활용-점의좌표_고2_유형은행1/q2-problem.svg",
+    "imageAlt": "시작점 (1,2)에서 네 번의 직각 방향 이동을 연결하며 선분이 각각 1/3로 줄어든다.",
+    "imageCaption": "(1,2)에서 오른쪽으로 3만큼 이동한 뒤 위, 왼쪽, 아래로 차례로 이동하는 모습.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/미적분II_064_등비급수의활용-점의좌표_고2_유형은행1/q02-problem.plan.json"
   },
   {
     "id": 3,

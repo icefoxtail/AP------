@@ -1,0 +1,203 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "25"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "D",
+    "C",
+    "B"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 480
+  },
+  "rightAngles": [
+    {
+      "id": "r1",
+      "refs": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "r2",
+      "refs": [
+        "A",
+        "D",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "d1",
+        "from": "A",
+        "to": "D",
+        "label": "9",
+        "style": "CURVE"
+      },
+      {
+        "id": "d2",
+        "from": "D",
+        "to": "C",
+        "label": "16",
+        "style": "CURVE"
+      },
+      {
+        "id": "d3",
+        "from": "A",
+        "to": "B",
+        "label": "15",
+        "style": "CURVE"
+      },
+      {
+        "id": "d4",
+        "from": "B",
+        "to": "C",
+        "label": "20",
+        "style": "CURVE"
+      },
+      {
+        "id": "d5",
+        "from": "B",
+        "to": "D",
+        "label": "12",
+        "style": "INLINE",
+        "side": "LEFT"
+      }
+    ]
+  },
+  "caption": "5번의 점과 선분 관계",
+  "accessibilityDescription": "5번의 점과 선분 관계이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$\\angle ABC=90^\\circ$인 직각삼각형에서 $B$에서 빗변 $AC$에 내린 수선의 발을 $D$라 하자. $AD=9$, $DC=16$이고 $AB=x$, $BC=y$, $BD=h$일 때, 다음 중 옳지 않은 것은? [4점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "$\\angle ABC=90^\\circ$인 직각삼각형에서 $B$에서"
+    }
+  ],
+  "newVisualInformation": [
+    "두 작은 직각삼각형의 대응과 h²=AD·DC의 관계를 표시하면 길이비를 제곱비로 오해하는 것을 막는다."
+  ],
+  "sourceQuote": "$\\angle ABC=90^\\circ$인 직각삼각형에서 $B$에서"
+}

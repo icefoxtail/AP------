@@ -1,0 +1,58 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CYLINDER",
+      "radius": 6,
+      "height": 10,
+      "stack": {
+        "radius": 3,
+        "layers": [
+          2
+        ]
+      }
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "top"
+    },
+    {
+      "solid": "s1",
+      "level": true,
+      "side": "RIGHT"
+    },
+    {
+      "solid": "s1b1",
+      "radius": "center"
+    }
+  ],
+  "section": {
+    "solid": "s1",
+    "kind": "LEVEL",
+    "at": "7/10",
+    "fill": "BOTTOM"
+  },
+  "caption": "공 두 개가 잠긴 뒤의 물높이",
+  "accessibilityDescription": "공 두 개가 바닥에서 수평으로 접한 상태이며 반지름 3, 원기둥 반지름 6, 계산된 물높이 7이다. 그릇 높이는 표현용이다.",
+  "sourceConditions": [
+    {
+      "id": "placement",
+      "condition": "바닥에 나란히 놓인 공 두 개",
+      "mappedTo": "solids[0].stack",
+      "sourceQuote": "그릇 바닥에 나란히 놓이도록 넣어"
+    },
+    {
+      "id": "newLevel",
+      "condition": "공 두 개를 넣은 뒤 물높이",
+      "mappedTo": "section.at",
+      "sourceQuote": "따라서 물의 높이는 5+2=7cm이다."
+    }
+  ],
+  "newVisualInformation": [
+    "두 공이 수평으로 배치되어 모두 수면 아래에 있음을 보여 준다."
+  ]
+}

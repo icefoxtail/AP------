@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -8,
+      16
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "3"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=3x-4",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "5",
+          "y": "11",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gP",
+          "from": "P",
+          "axis": "BOTH"
+        },
+        {
+          "id": "gQ",
+          "from": "Q",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "caption": "x=2와 x=5에서 함수값 2와 11을 읽고 더한다.",
+  "accessibilityDescription": "두 입력의 함수값을 좌표와 안내선으로 읽는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "함수",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$f(x) = 3x - 4$"
+    },
+    {
+      "id": "c2",
+      "condition": "첫 값",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$f(2) = 3(2) - 4 = 2$"
+    },
+    {
+      "id": "c3",
+      "condition": "둘째 값",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "$f(5) = 3(5) - 4 = 11$"
+    }
+  ],
+  "newVisualInformation": [
+    "두 입력의 함수값을 좌표와 안내선으로 읽는다."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -6,
+      21
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "4"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=4x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "4"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=4x-5",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "16",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "11",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "move",
+          "from": "A",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "아래로 5만큼 이동한 직선",
+  "accessibilityDescription": "같은 x=4에서 이동 전 높이는 16, 이동 후 높이는 11이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행이동 전후의 식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "y = 4x - 5$  \n이 그래프가 점 $(k, 11)$을 "
+    },
+    {
+      "id": "c2",
+      "condition": "확정된 점과 이동량",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ],
+      "sourceQuote": "11 = 4k - 5 \\implies 4k = 16 \\impl"
+    }
+  ],
+  "newVisualInformation": [
+    "평행이동과 주어진 높이 11을 연결한다."
+  ]
+}

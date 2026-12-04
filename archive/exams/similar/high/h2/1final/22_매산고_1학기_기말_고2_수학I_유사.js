@@ -484,7 +484,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_매산고_1학기_기말_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "최솟값이 성립하는 P의 위치: AP=6, PC=2. BP와 두 부분 선분을 비교한다.",
+    "solutionImageCaption": "최솟값이 성립하는 P의 위치: AP=6, PC=2. BP와 두 부분 선분을 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -616,7 +620,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-018",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_매산고_1학기_기말_고2_수학I_유사/q14-solution.svg",
+    "solutionImageAlt": "첫 단계에서 세로 선분을 3:1로 내분하고 수평 이동하면 다음 점의 높이는 1/4배가 된다.",
+    "solutionImageCaption": "첫 단계에서 세로 선분을 3:1로 내분하고 수평 이동하면 다음 점의 높이는 1/4배가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -705,7 +713,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_매산고_1학기_기말_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "접한 원의 중심을 이으면 길이 6인 정삼각형과 밑변에 평행한 중심열이 드러난다.",
+    "solutionImageCaption": "접한 원의 중심을 이으면 길이 6인 정삼각형과 밑변에 평행한 중심열이 드러난다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 17,

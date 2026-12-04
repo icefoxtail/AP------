@@ -8,7 +8,7 @@ excluded: `MANIFEST.md`, design plans, legacy snapshots, drafts, and historical 
 The hashes below are recomputed from the current working tree. A source-pack or review-pack gate must fail closed if a listed file is missing or its byte count/hash differs.
 
 ## files
-- 04_VISUAL/JS_Archive_GPT_Visual_Production_Contract_v1.md | 16938 bytes | sha256 aca7c23683f3fb75c7b8fc93eda7ef6267091be2f1aea1a53dc3fefc26fce4e4
+- 04_VISUAL/JS_Archive_GPT_Visual_Production_Contract_v1.md | 18236 bytes | sha256 9c0d7df024e4fda663ce1ed092a6a8e7db4b893e77a88227a62ec36dfd24f073
 - 00_RULES_INDEX.md | 57279 bytes | sha256 d886d7aae43ae9a300fb417ede072c09924dc02668c0af2a9a6aa7ad74be2208
 - 02_PIPELINES/Archive_Authority_Write_Pending_Materialization_v1.md | 7541 bytes | sha256 51676f7c508240880da0060d148e021ca6c669dab251118b6fb6cdf46b5e7e9c
 - 02_PIPELINES/공통파이프라인_실행계약_v1.md | 11721 bytes | sha256 dd6c8d7dbc69a8b09e996091c78fcb2a84ea5effa6a503ddd0c731c0a1c8c618
@@ -18,8 +18,8 @@ The hashes below are recomputed from the current working tree. A source-pack or 
 - 01_CANONICAL/JS아카이브_세부단원_운영규칙_v1.md | 16671 bytes | sha256 119555a95335390da37e1e8be3685467bc5b7039c3959293ec581531e5d31e55
 - 01_CANONICAL/JS아카이브_문항메타_파운데이션_운영규칙_v1.md | 59213 bytes | sha256 f24566984b8d7bc9fdeb43f36cddc8d643ed4b36e3c85dd595e81b5e6ee79ac9
 - 01_CANONICAL/taxonomy/rpm-primary-v1.0/README.md | 1839 bytes | sha256 3e093ce89158ec59a7a97477334de49861a5709fa93d700e95f27634bacb3332
-- 01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json | 577088 bytes | sha256 c3a58efc27fba4a1330f2d6ef58c827187ab565eeda27eb0e23fe2bcb9778226
-- 01_CANONICAL/JS아카이브_표준단원키_마스터테이블.md | 70509 bytes | sha256 89f195e5eb6e959837bd90b482583225cc7d77e33b64eef5414b18f13ee8af4e
+- 01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json | 578227 bytes | sha256 be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5
+- 01_CANONICAL/JS아카이브_표준단원키_마스터테이블.md | 76091 bytes | sha256 2174d13773a66d4f2120cfb1196051632802b3bf53fc7c2281518f5c24eb2712
 - 01_CANONICAL/JS아카이브룰북_v2.6.md | 95682 bytes | sha256 670645d73151fa69debc43b4bb1c6f6d0d84f58047c07f340f4cff1ec2a88833
 - 01_CANONICAL/JS아카이브_difficultyBucket_5단계_운영규칙_v1.3.md | 38634 bytes | sha256 3afb7c110d922847a058a550117b4abd6035b26683771ece21ebcd2f3985f638
 - 02_PIPELINES/COMMON_PROTOCOL_v1.2.10.md | 203308 bytes | sha256 96d82f4f937ea70a4644f808a35f246375cc030a78979829689324e3f5435c9f
@@ -42,7 +42,7 @@ The hashes below are recomputed from the current working tree. A source-pack or 
 - 03_REVIEW/JS아카이브_2차검수_프로토콜.md | 33475 bytes | sha256 c6cb1a144c85e5269fc6569ad66d1e5a2eecaa77fee63e07c8fce0c7c136c8ba
 - 03_REVIEW/JS아카이브_3차검수_프로토콜.md | 39407 bytes | sha256 44c2036546d2b7b37dfc5ad2c643f0324e1a22cc12932c8f018e049947b8d943
 - 03_REVIEW/JS아카이브_PHYSICAL_EVIDENCE_BEFORE_PASS_v1.md | 21255 bytes | sha256 47b6e6a7b3a1645704cfb775cfb711c854860d401f0c1892eea2c680de5f85df
-- 04_VISUAL/도형추출.md | 66288 bytes | sha256 86b40e2dcdc88e18556749bedbff9b6e04556cccde676f3b1dd1ebf7aa39c863
+- 04_VISUAL/도형추출.md | 66366 bytes | sha256 915c96f56f0ebf04ede6b65f0c26b14513982a6bbc27558452047bedeb923211
 - 04_VISUAL/기하_시각자료_해설_독립검수_통합운영규정_v1.1_QUALIFICATION_READY.md | 78714 bytes | sha256 5667d3835a7a892d60df2e9abd76ca6f412dd3047befc4cc4a3faaf768a28b26
 - 04_VISUAL/AP_MATH_OS_집합_명제_논리시각자료_Semantic_Overlay_v1.4_QUALIFICATION_READY.md | 66253 bytes | sha256 0155abcb370afdcf0d177fece9afa8f66b3cdfd7be619af5fed71e725a919e3b
 - 04_VISUAL/도형의방정식_해설_SVG_독립검수_운영규정_v1.1.md | 106288 bytes | sha256 6888fb6c390b565891c50449cc0275919884e038d452e024eb64fc044f730f26
@@ -52,5 +52,5 @@ The hashes below are recomputed from the current working tree. A source-pack or 
 
 - 02_PIPELINES/JS_Archive_2.0_Codex_Execution_v1.md | 56405 bytes | sha256 0c00925f91246c8a497182a871198ae3ce587d6aeeb55b086e00acea9da73a58
 
-- 02_PIPELINES/JS_Archive_2.0_Common_Quality_Contract_v1.md | 23903 bytes | sha256 5b4de3f085193eee8fb055ac2571f2cfc9f76addc9154ac24bc93c6c1bb2cdda
+- 02_PIPELINES/JS_Archive_2.0_Common_Quality_Contract_v1.md | 25855 bytes | sha256 0c9932186f8901c09f4142737313e3bca27b1c911c49eb0c5f60e4d8c6446c3a
 - 02_PIPELINES/JS_Archive_2.0_Codex_Canary_Canonical_v1.md | 15818 bytes | sha256 85092178397557c2c91cde831cca3c14f3abdd4933fabdb5eddcd41a14666270

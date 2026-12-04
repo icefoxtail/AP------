@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      23,
+      -5,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-2",
+          "3"
+        ],
+        "denominator": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "23"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "gm",
+        "kind": "SQRT",
+        "radicand": [
+          "2",
+          "1"
+        ],
+        "offset": "2",
+        "domain": [
+          "-2",
+          "23"
+        ],
+        "label": "y=sqrt(x+2)+2",
+        "color": "WARM"
+      },
+      {
+        "id": "gp",
+        "kind": "SQRT",
+        "radicand": [
+          "-1",
+          "1"
+        ],
+        "offset": "-1",
+        "domain": [
+          "1",
+          "23"
+        ],
+        "label": "y=sqrt(x-1)-1",
+        "color": "GREEN"
+      }
+    ]
+  },
+  "caption": "k=−2와 k=1일 때 무리함수의 시작점 (−2,2), (1,−1)이 각각 유리함수의 왼쪽 가지 위에 있다. 두 경우 모두 오른쪽 가지와도 한 번 만나므로 양쪽 경계값을 포함한다.",
+  "accessibilityDescription": "유리함수와 두 무리함수를 한 좌표축에 그린다. 왼쪽 가지의 두 시작점은 각각 경계 교점이며 오른쪽 가지에는 각각 교점이 하나 있다.",
+  "sourceQuote": "$-2\\le k\\le1$이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$-2\\le k\\le1$이다.",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.curves[2]"
+      ]
+    },
+    {
+      "id": "rational",
+      "condition": "유리함수 f(x)=(3x−2)/(x−2)",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "lower",
+      "condition": "k=−2에서 g(x)=√(x+2)+2, 시작점 (−2,2)",
+      "mappedTo": [
+        "graphPlan.curves[1].radicand",
+        "graphPlan.curves[1].offset",
+        "graphPlan.curves[1].domain"
+      ]
+    },
+    {
+      "id": "upper",
+      "condition": "k=1에서 g(x)=√(x−1)−1, 시작점 (1,−1)",
+      "mappedTo": [
+        "graphPlan.curves[2].radicand",
+        "graphPlan.curves[2].offset",
+        "graphPlan.curves[2].domain"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 k=0 예시에는 없는 두 끝값에서 정의역 시작점이 실제 교점이 되는 모습을 비교한다."
+  ]
+}

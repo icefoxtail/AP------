@@ -97,7 +97,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_연향중_2학기_중간_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "같은 길이인 선분과 삼각형에 나타난 여러 각의 관계를 보여 준다.",
+    "solutionImageCaption": "같은 길이인 선분들이 만든 이등변삼각형의 각 관계를 차례로 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_중간_중2_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -382,7 +388,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/23_연향중_2학기_중간_중2_유사/q8-problem.svg",
+    "imageAlt": "ADP, BCP, CDP 내부에 주어진 넓이 21, 15, 19를 각각 표시한다. 단위는 제곱센티미터이다.",
+    "imageCaption": "평행사변형 ABCD의 내부점 P를 각 꼭짓점과 이은 도형이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_중간_중2_유사/q08-problem.plan.json"
   },
   {
     "id": 9,
@@ -525,7 +536,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/23_연향중_2학기_중간_중2_유사/q11-problem.svg",
+    "imageAlt": "E에서 시작하는 두 변이 각각 BC와 CD를 만나 I와 J가 된다. 주어진 대각선 AC의 길이 8 cm를 표시한다.",
+    "imageCaption": "정사각형 ABCD의 대각선 교점 E에 합동인 정사각형 EFGH를 겹쳐 놓은 도형이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_중간_중2_유사/q11-problem.plan.json"
   },
   {
     "id": 12,

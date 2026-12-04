@@ -680,7 +680,12 @@ window.questionBank = [
     "templateKey": "TPL_RATIONAL_NESTED_FRACTION",
     "rpmPrimaryRecordId": "H1-RPM-261",
     "sourceQid": 16,
-    "variationType": "STRICT_VARIANT"
+    "variationType": "STRICT_VARIANT",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고1_유사2/q16-solution.svg",
+    "solutionImageAlt": "좌표축과 함수 곡선 없이 수직 점선 x=−1과 수평 점선 y=2가 교차해 보인다.",
+    "solutionImageCaption": "정리한 식의 수직 점근선 x=−1과 수평 점근선 y=2를 서로 교차하는 두 점선으로 나타낸 해설 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고1_유사2/q16-solution-reviewed.plan.json"
   },
   {
     "id": 17,

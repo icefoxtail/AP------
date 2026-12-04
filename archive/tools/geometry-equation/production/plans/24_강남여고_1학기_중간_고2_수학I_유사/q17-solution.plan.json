@@ -7,7 +7,7 @@
       {"id": "left", "kind": "EXPONENTIAL", "base": "2", "coefficients": ["-1", "-1", "16"], "shiftX": "16", "domain": ["11", "16"], "color": "BLUE", "label": "fL"},
       {"id": "right", "kind": "EXPONENTIAL", "base": "2", "coefficients": ["-1", "1", "16"], "shiftX": "16", "domain": ["16", "21"], "color": "BLUE", "label": "fR"}
     ],
-    "axisTickValues": {"x": ["12", "16", "20"], "y": ["15"]},
+    "axisTickValues": {"x": ["16"], "y": ["15"]},
     "overlays": {
       "points": [
         {"id": "A", "x": "12", "y": "0"},
@@ -19,6 +19,7 @@
   },
   "caption": "해설에서 구한 a=16인 함수 f(x)=−2^|x−16|+16의 두 가지와 x절편 A(12,0), B(20,0), 꼭짓점(16,15)을 나타낸다.",
   "accessibilityDescription": "좌우 대칭인 두 감소 지수형 곡선이 x=16에서 높이 15로 만나며, x축의 A=12와 B=20을 지난다.",
+  "sourceQuote": "함수 $f(x) = -2^{|x - a|} + a$",
   "sourceConditions": [
     {"id": "m17-left", "condition": "a=16일 때 절댓값 지수의 왼쪽 가지", "mappedTo": ["graphPlan.curves[0]"]},
     {"id": "m17-right", "condition": "a=16일 때 오른쪽 가지", "mappedTo": ["graphPlan.curves[1]"]},

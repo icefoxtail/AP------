@@ -1,0 +1,115 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "EXPRESSION",
+        "domain": [
+          "-4",
+          "1"
+        ],
+        "label": "y=-sqrt(1-x)",
+        "expression": "-sqrt(1-x)",
+        "color": "BLUE",
+        "emphasis": [
+          {
+            "fromState": "OPEN",
+            "toState": "OPEN",
+            "color": "BLUE"
+          }
+        ]
+      },
+      {
+        "id": "f2",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-1",
+          "1"
+        ],
+        "denominator": [
+          "3",
+          "1"
+        ],
+        "domain": {
+          "from": "1",
+          "to": "8",
+          "fromState": "CLOSED"
+        },
+        "label": "y=(x-1)/(x+3)",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -5,
+      9,
+      -3,
+      2
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "1/2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "guideA",
+          "from": "A",
+          "axis": "BOTH"
+        },
+        {
+          "id": "guideB",
+          "from": "B",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "caption": "두 구간에서 역함숫값을 역추적",
+  "accessibilityDescription": "서로 다른 두 함수 조각에서 주어진 두 높이에 해당하는 입력을 찾아 비교한다.",
+  "sourceQuote": "$f^{-1}\\left(\\frac{1}{2}\\right)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "음의 무리함수와 제한 구간",
+      "mappedTo": [
+        "graphPlan.curves.0"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "유리함수와 제한 구간",
+      "mappedTo": [
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "높이 -2, 1/2의 원상",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 두 함수 조각에서 주어진 두 높이에 해당하는 입력을 찾아 비교한다."
+  ]
+}

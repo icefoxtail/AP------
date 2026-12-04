@@ -278,7 +278,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "꼭짓점 (0,-5), 통과점 (3,4), 점 (-4,11)이 포물선 위에 표시되어 있다.",
+    "solutionImageCaption": "꼭짓점과 통과점을 이용해 이차항 계수를 정하고 세 번째 점의 높이를 구한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -373,7 +378,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북환호여중_1학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북환호여중_1학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "포물선 위의 B,C 및 y=8 위의 A,D로 이루어진 한 변 4의 정사각형.",
+    "solutionImageCaption": "포물선 y=x²와 직선 y=8 사이의 정사각형은 대칭이며 한 변의 길이는 4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -419,7 +429,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "두 포물선 y=-(x-3)²+5와 y=-(x+2)²-1의 꼭짓점은 각각 (3,5), (-2,-1)이다.",
+    "solutionImageCaption": "y=-(x-3)²+5를 x축 방향 -5, y축 방향 -6만큼 옮기면 y=-(x+2)²-1이 된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -509,7 +524,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "꼭짓점 (-2,5)을 기준으로 포물선이 왼쪽에서 올라가고 오른쪽에서 내려간다.",
+    "solutionImageCaption": "꼭짓점 왼쪽에서는 증가하고 오른쪽에서는 감소하므로 x<2 전체가 증가 구간은 아니다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -646,7 +666,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "가로축은 k, 세로축은 최솟값 m이다. m(k)=-(k+3)²+12의 최고점은 (-3,12)이다.",
+    "solutionImageCaption": "m(k)=-(k+3)²+12의 그래프에서 꼭짓점은 k=-3, m=12이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -1014,7 +1039,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 최저점은 V(3,-4)이고, 점선이 대칭축 x=3을 나타낸다.",
+    "solutionImageCaption": "완전제곱식 y=(x-3)²-4의 꼭짓점은 V(3,-4)이고, 대칭축은 x=3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1055,7 +1085,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북환호여중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q23-problem.plan.json",
+    "image": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q23-problem.svg",
+    "imageAlt": "위로 열린 포물선의 꼭짓점 V(2,-1), y절편 I(0,7), 그리고 꼭짓점에서 x축으로 내린 수선이 표시되어 있다.",
+    "imageCaption": "좌표평면에 주어진 꼭짓점 (2,-1)과 y절편 (0,7)을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 24,
@@ -1095,7 +1129,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선 y=-3x²와 두 점 (-2,-12), (3,-27).",
+    "solutionImageCaption": "점 (-2,−12)로 이차항 계수를 −3으로 정하면 다른 점의 높이는 −27이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q24-solution.plan.json"
   },
   {
     "id": 25,

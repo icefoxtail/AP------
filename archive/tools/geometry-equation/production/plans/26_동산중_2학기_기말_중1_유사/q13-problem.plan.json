@@ -1,0 +1,62 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CYLINDER",
+      "radius": 6,
+      "height": 10
+    },
+    {
+      "id": "s2",
+      "kind": "SPHERE",
+      "radius": 3
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "top"
+    },
+    {
+      "solid": "s1",
+      "level": true,
+      "side": "LEFT"
+    },
+    {
+      "solid": "s2",
+      "radius": "center"
+    }
+  ],
+  "section": {
+    "solid": "s1",
+    "kind": "LEVEL",
+    "at": "1/2",
+    "fill": "BOTTOM"
+  },
+  "caption": "물이 5 cm 높이까지 담긴 원기둥 그릇과, 넣기 전 공 두 개 중 한 개를 대표로 나타낸다.",
+  "accessibilityDescription": "반지름 6cm인 원기둥에 물 높이 5cm를 표시하고, 반지름 3cm인 공 한 개를 옆에 대표로 그렸다. 실제 조건의 공은 같은 크기 두 개이다.",
+  "sourceConditions": [
+    {
+      "id": "vessel",
+      "condition": "물의 처음 높이와 그릇 반지름",
+      "mappedTo": [
+        "solids[0].radius",
+        "section.at"
+      ],
+      "sourceQuote": "반지름 6cm인 원기둥 그릇에 물이 5cm"
+    },
+    {
+      "id": "balls",
+      "condition": "같은 공 두 개",
+      "mappedTo": [
+        "solids[1].radius"
+      ],
+      "sourceQuote": "반지름 3cm인 공 2개를 그릇 바닥에"
+    }
+  ],
+  "newVisualInformation": [
+    "처음 물높이와 공의 크기를 비교하며, 그림에는 같은 크기 공 두 개 가운데 한 개를 대표로 표시한다."
+  ]
+}

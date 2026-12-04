@@ -337,7 +337,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "한 장은 가로와 세로가 각각 8cm입니다. 두 장을 2cm 겹쳐 붙이면 새로 더해지는 가로 길이는 6cm이고, 세로 길이는 계속 8cm입니다. 이 규칙으로 필요한 장수를 구합니다.",
+    "solutionImageCaption": "색종이 두 장을 2cm 겹치면, 다음 장부터 가로가 6cm씩 늘어나고 세로는 8cm로 유지됩니다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_1학기_기말_중2_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -433,7 +438,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_1학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "두 사람의 속력비 1:2에 따라 만남까지의 두 호는 120도와 240도이다. 반지름 4km인 원 둘레 전체가 두 이동 거리의 합이다. 파랑은 느린 사람, 주황은 빠른 사람의 이동 호이다.",
+    "solutionImageCaption": "파랑 120도 호와 주황 240도 호가 만드는 한 바퀴",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_1학기_기말_중2_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -1004,7 +1014,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_1학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "수직선에서 -4를 포함하여 오른쪽으로 이어지는 해집합을 표시하고 -4부터 2까지의 정수점을 나타낸다.",
+    "solutionImageCaption": "해집합의 닫힌 왼쪽 끝",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_1학기_기말_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1130,6 +1145,11 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "원래 직선과 위로 6만큼 옮긴 직선, 그 위의 두 점 (-4,-6),(-6,-12)를 표시한다.",
+    "solutionImageCaption": "평행이동한 직선 위의 두 점",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_1학기_기말_중2_유사/q24-solution.plan.json"
   }
 ];

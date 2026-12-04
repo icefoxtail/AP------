@@ -1,0 +1,42 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "거리 x는 0 이상 4km 이하이다.",
+  "accessibilityDescription": "거리 x는 0 이상 4km 이하이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "거리는 음이 아닌 양",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "역에서 상점까지의 거리를 $x\\text{km}$라 하면  \n$\\dfr"
+    },
+    {
+      "id": "c2",
+      "condition": "상한 4",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "양변에 $12$를 곱하면 $3x + 2x \\le 20 \\implies"
+    }
+  ],
+  "newVisualInformation": [
+    "거리 x는 0 이상 4km 이하이다."
+  ]
+}

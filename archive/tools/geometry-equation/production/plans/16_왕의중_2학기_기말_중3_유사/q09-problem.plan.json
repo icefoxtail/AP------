@@ -283,59 +283,10 @@
       ]
     },
     {
-      "id": "sOV0",
+      "id": "diameterV0V4",
       "refs": [
-        "O",
-        "V0"
-      ]
-    },
-    {
-      "id": "sOV1",
-      "refs": [
-        "O",
-        "V1"
-      ]
-    },
-    {
-      "id": "sOV2",
-      "refs": [
-        "O",
-        "V2"
-      ]
-    },
-    {
-      "id": "sOV3",
-      "refs": [
-        "O",
-        "V3"
-      ]
-    },
-    {
-      "id": "sOV4",
-      "refs": [
-        "O",
+        "V0",
         "V4"
-      ]
-    },
-    {
-      "id": "sOV5",
-      "refs": [
-        "O",
-        "V5"
-      ]
-    },
-    {
-      "id": "sOV6",
-      "refs": [
-        "O",
-        "V6"
-      ]
-    },
-    {
-      "id": "sOV7",
-      "refs": [
-        "O",
-        "V7"
       ]
     }
   ],
@@ -343,9 +294,22 @@
   "planeMarks": {
     "arcs": [],
     "angles": [],
-    "expressionLabels": []
+    "expressionLabels": [],
+    "dimensions": [
+      {
+        "id": "diameter16",
+        "from": "V0",
+        "to": "V4",
+        "label": "16",
+        "unit": "cm",
+        "side": "ABOVE",
+        "style": "ARROW",
+        "offset": 2,
+        "factRole": "GIVEN"
+      }
+    ]
   },
-  "caption": "반지름 8인 원에 내접한 정팔각형을 여덟 합동 삼각형으로 분할",
+  "caption": "지름이 16cm인 원에 내접한 정팔각형이다. 중심에서 꼭짓점으로 잇는 보조선은 그리지 않는다.",
   "sourceQuote": "지름의 길이가 $16\\text{ cm}$인 원에 내접하는 정팔각형의 넓이는?",
   "sourceConditions": [
     {
@@ -389,52 +353,20 @@
       "mappedTo": "displaySegments[7]"
     },
     {
-      "id": "q09_problem_s8",
-      "condition": "실제 그리는 선분 O–V0",
-      "mappedTo": "displaySegments[8]"
-    },
-    {
-      "id": "q09_problem_s9",
-      "condition": "실제 그리는 선분 O–V1",
-      "mappedTo": "displaySegments[9]"
-    },
-    {
-      "id": "q09_problem_s10",
-      "condition": "실제 그리는 선분 O–V2",
-      "mappedTo": "displaySegments[10]"
-    },
-    {
-      "id": "q09_problem_s11",
-      "condition": "실제 그리는 선분 O–V3",
-      "mappedTo": "displaySegments[11]"
-    },
-    {
-      "id": "q09_problem_s12",
-      "condition": "실제 그리는 선분 O–V4",
-      "mappedTo": "displaySegments[12]"
-    },
-    {
-      "id": "q09_problem_s13",
-      "condition": "실제 그리는 선분 O–V5",
-      "mappedTo": "displaySegments[13]"
-    },
-    {
-      "id": "q09_problem_s14",
-      "condition": "실제 그리는 선분 O–V6",
-      "mappedTo": "displaySegments[14]"
-    },
-    {
-      "id": "q09_problem_s15",
-      "condition": "실제 그리는 선분 O–V7",
-      "mappedTo": "displaySegments[15]"
-    },
-    {
       "id": "q09_problem_c0",
       "condition": "원 circ의 실제 원 테두리",
       "mappedTo": "displayCircles[0]"
+    },
+    {
+      "id": "q09_problem_diameter",
+      "condition": "주어진 지름 V0V4=16cm",
+      "mappedTo": [
+        "displaySegments[8]",
+        "planeMarks.dimensions[0]"
+      ]
     }
   ],
-  "accessibilityDescription": "16_왕의중_2학기_기말_중3_유사 9번 문제의 주어진 조건을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+  "accessibilityDescription": "지름 16cm가 표시된 원과 그 안에 내접한 정팔각형을 나타낸다.",
   "newVisualInformation": [
     "주어진 관계와 구해야 할 요소를 엔진 도형의 그리기 필드에 대응"
   ],

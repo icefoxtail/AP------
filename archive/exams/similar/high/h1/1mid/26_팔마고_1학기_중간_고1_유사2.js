@@ -210,7 +210,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_팔마고_1학기_중간_고1_유사2/q4-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선 y=-2(x-2)²-1의 꼭짓점은 (2,-1)이고 그래프 전체가 x축 아래에 놓여 교점이 없다.",
+    "solutionImageCaption": "해설: 최대 정수 k=-4를 넣으면 아래로 열린 포물선의 꼭짓점 V(2,-1)조차 x축 아래에 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_중간_고1_유사2/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -262,7 +267,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_팔마고_1학기_중간_고1_유사2/q5-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선에 수평 접선 y=1과 기울기 -4인 접선이 각각 T(1,1), U(-1,5)에서 닿는다. 두 직선은 모두 P(0,1)을 지난다.",
+    "solutionImageCaption": "해설: 점 P(0,1)을 지나는 두 접선 y=1과 y=-4x+1은 각각 T(1,1), U(-1,5)에서 포물선에 접한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_중간_고1_유사2/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -796,7 +806,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_팔마고_1학기_중간_고1_유사2/q15-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 좌우 높이가 같은 두 점 B(-1,4), C(3,4)가 대칭축 x=1을 정한다. 제한구간 왼끝 A(-2,19)가 가장 높고 꼭짓점 V(1,-8)이 가장 낮다.",
+    "solutionImageCaption": "해설: f(-1)=f(3)=4인 포물선은 대칭축 x=1을 가지며 [-2,3]의 최대는 A(-2,19), 최소는 V(1,-8)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_중간_고1_유사2/q15-solution.plan.json"
   },
   {
     "id": 16,

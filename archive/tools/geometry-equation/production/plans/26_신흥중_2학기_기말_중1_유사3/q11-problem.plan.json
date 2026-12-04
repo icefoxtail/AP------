@@ -1,0 +1,253 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "ab",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "be",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "ec",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "cf",
+      "refs": [
+        "C",
+        "F"
+      ]
+    },
+    {
+      "id": "fd",
+      "refs": [
+        "F",
+        "D"
+      ]
+    },
+    {
+      "id": "da",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "fold0",
+      "refs": [
+        "A",
+        "E"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "fold1",
+      "refs": [
+        "E",
+        "F"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "fold2",
+      "refs": [
+        "F",
+        "A"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 400
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "mid1",
+        "segments": [
+          "be",
+          "ec"
+        ],
+        "count": 1
+      },
+      {
+        "id": "mid2",
+        "segments": [
+          "cf",
+          "fd"
+        ],
+        "count": 2
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "side",
+        "from": "A",
+        "to": "B",
+        "label": "12",
+        "unit": "cm",
+        "style": "CURVE"
+      }
+    ]
+  },
+  "caption": "정사각형을 접는 세 선과 두 변의 중점",
+  "accessibilityDescription": "정사각형을 접는 세 선과 두 변의 중점이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "한 변의 길이가 $12\\,\\mathrm{cm}$인 정사각형 $ABCD$에서 $E$, $F$는 각각 변 $BC$, $CD$의 중점이다. 선분 $AE$, $EF$, $FA$를 접는 선으로 하여 세 모퉁이의 삼각형을 접었더니 $B,C,D$가 한 점 $P$에서 만나는 삼각뿔이 되었다. 이 삼각뿔의 부피는 한 모서리의 길이가 $12\\,\\mathrm{cm}$인 정육면체 부피의 몇 배인가? [4점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "한 변의 길이가 $12\\,\\mathrm{cm}$인 정사각형 $AB"
+    }
+  ],
+  "newVisualInformation": [
+    "중점 E,F와 세 접는 선을 표시하여 B,C,D의 합쳐짐을 추적한다."
+  ],
+  "sourceQuote": "한 변의 길이가 $12\\,\\mathrm{cm}$인 정사각형 $AB"
+}

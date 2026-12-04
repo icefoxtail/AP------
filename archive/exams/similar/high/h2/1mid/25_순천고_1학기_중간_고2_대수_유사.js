@@ -220,7 +220,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-080",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수_유사/q5-solution.svg",
+    "solutionImageAlt": "밑 3의 증가하는 지수함수가 점 (0,6)을 지나고 수평점근선 y=−3에 가까워진다.",
+    "solutionImageCaption": "점근선 y=−3과 주어진 점 (0,6)을 이용하면 평행이동된 지수곡선은 y=3^(x+2)−3이다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_1학기_중간_고2_대수_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -264,7 +269,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-074",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수_유사/q6-solution.svg",
+    "solutionImageAlt": "수직선 세 줄에 로그의 밑 조건, 진수 양수 조건, 공통 정수해 0에서 6까지가 표시되어 있다.",
+    "solutionImageCaption": "밑 조건 x>−2 및 x≠−1과 진수 조건 −5<x<7의 공통 범위에서 정수는 0부터 6까지다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_1학기_중간_고2_대수_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -308,7 +318,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-093",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수_유사/q7-solution.svg",
+    "solutionImageAlt": "수직선에 열린 끝점 5/2보다 큰 범위와 열린 끝점 3보다 작은 범위가 겹쳐 나타난다.",
+    "solutionImageCaption": "밑 1/2에서 부등호가 바뀌어 x>5/2이며 진수 양수인 x<3과 교집합을 취한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_1학기_중간_고2_대수_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -352,7 +367,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-096",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수_유사/q8-solution.svg",
+    "solutionImageAlt": "제2사분면의 점 P에서 x축으로 내린 수선과 원점에서 P로 향하는 동경이 직각삼각형을 이룬다.",
+    "solutionImageCaption": "해설 예시점 P(−1,√3)를 잡으면 제2사분면에서 OP=2, 수평변 길이 1이므로 cosθ=−1/2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_1학기_중간_고2_대수_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -396,7 +416,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-088",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수_유사/q9-solution.svg",
+    "solutionImageAlt": "밑 2인 로그 곡선과 지수 곡선이 점선 y=x를 기준으로 서로 대칭이며 좌표 (3,0)과 (0,3)이 표시된다.",
+    "solutionImageCaption": "y=log₂(x−2)와 역함수 y=2^x+2는 직선 y=x에 대하여 대칭이고 x=2가 로그의 수직점근선이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_1학기_중간_고2_대수_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -793,7 +818,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-085",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수_유사/q18-solution.svg",
+    "solutionImageAlt": "수직선에 A의 정수 1부터 5, B의 정수 3과 4, 공통 정수 3과 4가 세 줄로 표시된다.",
+    "solutionImageCaption": "A={1,2,3,4,5}, B={3,4}의 공통 정수는 3과 4이며, 선은 정수점의 범위만 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_1학기_중간_고2_대수_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -919,7 +949,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-095",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수_유사/q21-solution.svg",
+    "solutionImageAlt": "원점에서 아래 왼쪽과 아래 오른쪽으로 뻗은 두 동경은 y축에 대하여 대칭이고 수평 점선이 두 끝을 잇는다.",
+    "solutionImageCaption": "sinθ+cosθ<0에서 선택되는 제3사분면의 동경(225°)과 이를 y축에 대해 대칭한 3θ의 동경(315°)을 해설용 예시로 그렸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_1학기_중간_고2_대수_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1034,6 +1069,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-081",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수_유사/q24-solution.svg",
+    "solutionImageAlt": "지수·로그 두 곡선과 감소하는 직선, 대칭축이 보이고 A와 B의 중점 M 및 y절편 C가 좌표로 표시된다.",
+    "solutionImageCaption": "해설에서 얻은 a=2를 대입하면 A(3,4), B(5,2)의 중점 M(4,3)이 대칭축 y=x−1과 직선 y=−x+7의 교점이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_1학기_중간_고2_대수_유사/q24-solution.plan.json"
   }
 ];

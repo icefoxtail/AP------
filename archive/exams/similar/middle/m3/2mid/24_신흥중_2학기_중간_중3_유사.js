@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC의 세 변 5, 12, 13에서 삼각비를 읽는다.",
+    "solutionImageCaption": "직각삼각형 ABC의 세 변 5, 12, 13에서 삼각비를 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -92,7 +96,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "직각삼각형의 빗변에 수선을 내리고 두 각을 x와 y로 표시한 그림이다.",
+    "solutionImageCaption": "직각삼각형의 빗변에 수선을 내리고 두 각을 x와 y로 표시한 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -170,6 +178,10 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "오른쪽 아래로 향하므로 기울기는 음수이고, 절댓값은 $\\tan 30^\\circ=\\dfrac{\\sqrt{3}}{3}$이다. 기울기가 $-\\dfrac{\\sqrt{3}}{3}$, $y$절편이 $6$이므로 직선의 방정식은 $y=-\\dfrac{\\sqrt{3}}{3}x+6$이다. 양변에 $\\sqrt{3}$을 곱하여 정리하면 $x+\\sqrt{3}y-6\\sqrt{3}=0$이다. 정답은 ④이다.",
+    "image": "assets/images/24_신흥중_2학기_중간_중3_유사/q4-problem.svg",
+    "imageAlt": "y절편 6에서 x축으로 내려가는 직선과 x축의 예각 30°",
+    "imageCaption": "y절편 6에서 x축으로 내려가는 직선과 x축의 예각 30°",
+    "imageSize": "full",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -181,7 +193,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "기울기는 -tan30°=-√3/3이며 y절편은 6이다.",
+    "solutionImageCaption": "기울기는 -tan30°=-√3/3이며 y절편은 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -271,7 +287,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "사분원에서 50°의 탄젠트와 40°의 코사인을 각각 읽는다. 원문의 소수는 근삿값이다.",
+    "solutionImageCaption": "사분원에서 50°의 탄젠트와 40°의 코사인을 각각 읽는다. 원문의 소수는 근삿값이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -315,7 +335,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "7번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "7번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -361,7 +385,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "8번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "8번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -407,7 +436,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "9번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "9번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -453,7 +487,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "10번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "10번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -544,7 +583,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "12번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "12번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -590,7 +634,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "13번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "13번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -636,7 +685,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "14번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "14번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -682,7 +736,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원의 중심 O에서 위아래 두 현에 수선이 내려져 있고, 두 수선의 길이는 모두 3으로 표시되어 있다. 아래 현의 왼쪽 절반은 6, 위 현 전체는 x로 표시되어 있다.",
+    "solutionImageCaption": "원 O 안의 두 현이 중심에서 같은 거리 3에 놓여 있다. 아래 현의 한쪽 절반은 6, 위 현의 전체 길이는 x로 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -728,7 +787,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "중심이 같은 큰 원과 작은 원이 있고, 작은 원의 아래쪽에 접하는 수평선이 큰 원과 만나는 두 점 A, B가 표시되어 있다.",
+    "solutionImageCaption": "중심 O를 공유하는 두 원에서 작은 원에 접하는 직선이 큰 원과 만나는 두 점을 A, B로 표시한 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -774,7 +838,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "17번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "17번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -808,6 +877,10 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "원의 지름이 $AB=10,\\mathrm{cm}$이므로 반지름은 $5,\\mathrm{cm}$이다. $AD$, $AB$, $BC$, $DH$와 원 $O$의 접점을 각각 $E$, $F$, $G$, $I$라 하면 $AF=AE=5$, $BF=BG=5$이다. $DE = 16-5 = 11$이므로 $DI=11$이고, $GH=HI=x$라 하면 $DH=11+x$, $HC=16-(5+x)=11-x$이다. 따라서 $\\triangle CDH$의 둘레의 길이는 $10 + (11+x) + (11-x) = 32,\\mathrm{cm}$이다. 정답은 ①이다.",
+    "image": "assets/images/24_신흥중_2학기_중간_중3_유사/q18-problem.svg",
+    "imageAlt": "18번 문제에서 필요한 선분·각·원 구조",
+    "imageCaption": "18번 문제에서 필요한 선분·각·원 구조",
+    "imageSize": "full",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
@@ -819,7 +892,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "18번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "18번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -853,6 +931,10 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "중심 $O$에 겹쳐지는 점을 $Q$라 하면 $\\triangle AOQ$, $\\triangle BOQ$는 정삼각형이므로 $\\angle AOB=120^\\circ$이다. 원주각은 중심각의 절반이므로 $\\angle APB=60^\\circ$이다. 따라서 $\\triangle PAB$의 넓이는 $\\dfrac{1}{2}\\times 6\\times 5\\times\\sin 60^\\circ = \\dfrac{15\\sqrt{3}}{2}$이므로 정답은 ③이다.",
+    "image": "assets/images/24_신흥중_2학기_중간_중3_유사/q19-problem.svg",
+    "imageAlt": "19번 문제에서 필요한 선분·각·원 구조",
+    "imageCaption": "19번 문제에서 필요한 선분·각·원 구조",
+    "imageSize": "full",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,
@@ -864,7 +946,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "19번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "19번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -910,7 +997,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "오른쪽 아래 꼭짓점 C가 직각인 삼각형 ABC가 있고, 세 변에 접하는 원의 중심 O가 삼각형 안에 있다. 변 BC에는 8cm, 변 CA에는 6cm가 적혀 있다.",
+    "solutionImageCaption": "직각삼각형 ABC와 그 내부에 접하는 원 O를 나타낸 그림이다. 변 BC와 CA의 길이와 직각 C가 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -950,7 +1042,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "21번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "21번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -990,7 +1087,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "수평선 위의 점 B, D에서 건물 꼭대기 A로 선분이 그려져 있고, B에는 30도, D에는 45도의 각 표시가 있다. 건물의 밑부분에는 직각 표시가 있으며, B와 D 사이에 거리 16이, 건물의 높이를 나타내는 선분 옆에 x가 적혀 있다.",
+    "solutionImageCaption": "수평선 위의 두 지점 B, D에서 건물의 꼭대기 A를 올려다본 각과 두 지점 사이의 거리를 나타낸 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1030,7 +1132,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "원의 중심 O에서 삼각형 ABC의 세 변에 수선을 내려 발을 L, M, N으로 표시하였다. 세 수선 OL, OM, ON에는 같은 길이를 뜻하는 짧은 눈금이 세 개씩 있고, 변 AB 옆에 8cm가, 선분 OL 옆에 3이 적혀 있다.",
+    "solutionImageCaption": "원 O에 내접하는 삼각형 ABC와, 중심 O에서 세 변 AB, BC, CA에 내린 수선의 발 L, M, N을 나타낸 그림이다. 세 선분 OL, OM, ON에 같은 길이 표시가 있고 변 AB의 길이가 주어져 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

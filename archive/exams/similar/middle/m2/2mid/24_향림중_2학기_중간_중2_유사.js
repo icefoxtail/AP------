@@ -143,7 +143,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 3,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q3-solution.svg",
+    "solutionImageAlt": "양의 기울기를 가진 두 직선 y=x+1과 y=x−1을 비교한다. 위 직선은 제4사분면, 아래 직선은 제2사분면을 지나지 않는 대표적인 위치관계이다.",
+    "solutionImageCaption": "a=b=1인 대표 예시에서 y=x+1은 제4사분면을 지나지 않고 y=x−1은 제2사분면을 지나지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -283,7 +288,17 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "직선 y=x, y=3x와 수직선 x=5의 교점 세 개를 표시한다. 세로 밑변은 10, 가로 높이는 5이므로 넓이는 25이다.",
+    "solutionImageCaption": "교점 (0,0), (5,5), (5,15)으로 만든 삼각형의 넓이 25",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q06-solution.plan.json",
+    "image": "assets/images/24_향림중_2학기_중간_중2_유사/q6-problem.svg",
+    "imageAlt": "두 직선 y=x, y=3x와 수직선 x=5 사이의 삼각형 영역이 연하게 표시되어 있다.",
+    "imageCaption": "두 일차함수와 x=5로 둘러싸인 삼각형",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q06-problem.plan.json"
   },
   {
     "id": 7,
@@ -470,7 +485,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "기울기가 모두 1/2인 두 직선 y=x/2-3/2과 y=x/2+5/6이 서로 평행하여 만나지 않는다.",
+    "solutionImageCaption": "⑤의 두 일차방정식을 정리하면 기울기는 1/2로 같고 y절편이 달라 두 직선이 평행하다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -566,7 +586,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "이등변삼각형 ABC의 B와 C각 이등분선이 F에서 만난다. ADB는 72도이고 FBC와 FCB는 각각 24도, BFE는 외각 48도이다.",
+    "solutionImageCaption": "이등변삼각형의 밑각은 48°, 두 이등분 각은 24°이므로 외각 BFE는 48°이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -614,7 +639,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 13,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "직각 C와 F를 가진 두 직각삼각형의 대응 변 중 하나는 3, 다른 하나는 6인 반례이다.",
+    "solutionImageCaption": "각이 모두 같은 직각삼각형이라도 크기가 다르면 합동이라고 할 수 없다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -710,7 +740,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC의 꼭짓점 A, B, C가 반지름 6인 외접원 위에 있고 O는 빗변 AB의 중점이다. C는 직각, A와 B는 각 45도이며 AB=12이다.",
+    "solutionImageCaption": "직각삼각형의 외심 O는 빗변 AB의 중점이므로 AB=12, AC=BC이고 삼각형의 넓이는 36이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -856,7 +891,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "AD=BC=7cm, CD=CE=11cm이고 E-B-C 순서이므로 BE=4cm이다.",
+    "solutionImageCaption": "평행사변형의 각 이등분선과 평행선이 만드는 삼각형의 길이 관계를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -904,7 +944,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD에서 E는 BC 위, F는 CD 위의 수선의 발이다. AE는 AB에서 27도, AF는 AB와 직각이므로 EAF는 63도이다.",
+    "solutionImageCaption": "AB∥CD이고 AF⊥CD이므로 BAF=90°, 따라서 EAF=90°−27°=63°이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1037,7 +1082,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD의 변 위 P와 Q가 4초 동안 이동한 위치에서 사다리꼴 PCDQ를 색칠하고 두 평행변 12cm, 16cm, 높이 10cm를 표시한다.",
+    "solutionImageCaption": "x=4초일 때 PC=12cm, DQ=16cm, 높이 CD=10cm이므로 사다리꼴의 넓이는 140cm²이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

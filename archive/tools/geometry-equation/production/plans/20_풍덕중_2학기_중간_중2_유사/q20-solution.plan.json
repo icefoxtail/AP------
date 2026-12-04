@@ -1,0 +1,33 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"G","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"rational","numerator":"3","denominator":"2"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["A","B","C","D","G","E"],
+  "displayLines": [], "displayCircles": [],
+  "displaySegments": [
+    {"id":"sAB","refs":["A","B"]},{"id":"sAC","refs":["A","C"]},{"id":"sBD","refs":["B","D"]},{"id":"sDC","refs":["D","C"]},
+    {"id":"sAG","refs":["A","G"]},{"id":"sGD","refs":["G","D"]},{"id":"sBG","refs":["B","G"]},{"id":"sGE","refs":["G","E"]},{"id":"sEC","refs":["E","C"]},{"id":"sDE","refs":["D","E"]}
+  ],
+  "planeMarks": {"equalLengths":[{"id":"mGC","count":1,"segments":["sGE","sEC"]}]},
+  "coordinateCanvas": {"width":660,"height":460},
+  "caption": "무게중심 G와 BC의 중점 D를 이으면 삼각형 GDC는 전체 넓이의 1/6이고, GC의 중점 E에서 다시 절반으로 나뉜다.",
+  "accessibilityDescription": "삼각형 ABC에서 D는 BC의 중점, G는 AD 위의 무게중심이며 E는 GC의 중점이다. 삼각형 GDC와 그 절반인 EDC의 경계를 함께 보여 준다.",
+  "sourceQuote": "점 $E$가 $\\overline{GC}$의 중점이므로",
+  "sourceConditions": [
+    {"id":"midBC","condition":"D는 BC의 중점","mappedTo":"mathPlan.nodes[3]"},
+    {"id":"centroid","condition":"G는 ABC의 무게중심","mappedTo":"mathPlan.nodes[4]"},
+    {"id":"midGC","condition":"E는 GC의 중점","mappedTo":"planeMarks.equalLengths[0]"},
+    {"id":"smallArea","condition":"EDC는 GDC의 절반 넓이","mappedTo":"displaySegments[9]"}
+  ],
+  "newVisualInformation": ["넓이 72인 삼각형을 좌표 예시로 구현해 GDC의 높이가 원래 높이의 1/3임을 드러낸다.","GC 중점 양쪽의 같은 길이 표시와 DE를 함께 두어 EDC 넓이 6이 생기는 구조를 보여 준다."]
+}

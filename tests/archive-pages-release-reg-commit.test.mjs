@@ -62,6 +62,7 @@ test("Pages has no shared-data Git writer, write credential, or moving-main chec
   assert.match(buildJob, /persist-credentials: false/);
   assert.doesNotMatch(buildJob, /id: reg_commit|git (?:add|commit|push|fetch)|git-push-derived-with-retry|archive-pages-registration-derive\.sh/);
   assert.match(step("registered"), /archive-registration-writer\.mjs --check/);
+  assert.match(step("package_shards"), /timeout-minutes: 15/);
   assert.match(step("package_shards"), /build-archive2-catalog\.mjs --package-only/);
   assert.match(step("archive2_runtime"), /check-archive2-runtime\.cjs --registered/);
   assert.doesNotMatch(buildJob, /(?:compile-qid9-main-source|auto-register-approved-qid9|rebuild-main-source-consumer)\.mjs --write/);

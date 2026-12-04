@@ -244,14 +244,14 @@ test('engine test comparison: names that hold the snapshot path match across bas
 // ---- a green gate must have compared something -------------------------------------------------------------------------------
 const failRec = (more = {}) => rec('FAILED', {code: 'UNSUPPORTED_DISPLAY_ENVELOPE', stage: 'compose', detailFull: '{"status":"COMPOSITE_PANEL_NOT_COMPOSED","detail":{"status":"X"}}', ...more});
 
-test('209 identical failures break nothing, but no bytes were compared and the run says so', () => {
+test('identical failures break nothing, but no bytes were compared and the run says so', () => {
   const rows = items.map(i => compareItem(i.dir, failRec(), failRec()));
   assert.equal(rows.every(r => r.verdict === 'BOTH_FAIL_SAME'), true);
   const s = summarize(rows);
-  assert.equal(s.total, 209); assert.equal(s.byteCompared, 0); assert.equal(s.pass, true);
+  assert.equal(s.total, rows.length); assert.equal(s.byteCompared, 0); assert.equal(s.pass, true);
   assert.match(decide({rows, summary: s, changedCount: 1}).reason, /no figure was drawn on both sides/);
   const cover = evaluate(rows, {kindOf: d => planKinds(plans[d])});
-  assert.equal(cover.byteCompared, 0); assert.equal(cover.cannotVouch, true); assert.equal(cover.selected, 209);
+  assert.equal(cover.byteCompared, 0); assert.equal(cover.cannotVouch, true); assert.equal(cover.selected, rows.length);
 });
 
 test('a changed kind with no byte comparison is NOT_COVERED, even when other kinds were compared', () => {
@@ -847,3 +847,30 @@ test('comparison sheets: only pairs with a figure on both sides and a change bec
 });
 
 test('zz fixture cleanup', () => { if (fxCache) { fs.rmSync(fxCache.root, {recursive: true, force: true}); fxCache = null; } });
+
+// The same source asset is classified for both items and also referenced by both.
+test('commit snapshot reuses leaf digests without changing item keys or missing evidence', () => {
+  const root=fs.mkdtempSync(path.join(TMP_ROOT,'memo-snapshot-'));
+  try {
+    const asset='archive/assets/images/aaa/q01.png',missing='archive/assets/images/aaa/q01-solution.svg';
+    const setup=name=>{
+      const dir=mkSnap(root,name,{drop:missing});
+      const mf=path.join(dir,MANIFEST),m=JSON.parse(fs.readFileSync(mf,'utf8'));
+      m.items[1].sourcePath=m.items[0].sourcePath;fs.writeFileSync(mf,JSON.stringify(m));
+      return dir;
+    };
+    const commitDir=setup('commit'),workDir=setup('worktree');
+    const counts=new Map(),read=fs.readFileSync;
+    fs.readFileSync=function(file,...args){
+      const s=String(file);if(s===path.join(commitDir,asset)||s===path.join(workDir,asset))counts.set(s,(counts.get(s)||0)+1);
+      return read.call(this,file,...args);
+    };
+    let c,w;try{c=describeSnapshot(commitDir,'c',{type:'commit',sha:'fixture'});w=describeSnapshot(workDir,'w',{type:'worktree'});}finally{fs.readFileSync=read;}
+    assert.equal(counts.get(path.join(commitDir,asset)),1);
+    assert.equal(counts.get(path.join(workDir,asset)),4);
+    assert.equal(c.commonKey,w.commonKey);
+    assert.deepEqual(c.blocked,w.blocked);
+    assert.ok(c.blocked.itemA.includes(missing));assert.ok(c.blocked.itemB.includes(missing));
+    for(let i=0;i<c.items.length;i++)assert.equal(c.itemKey(c.items[i]),w.itemKey(w.items[i]));
+  }finally{fs.rmSync(root,{recursive:true,force:true});}
+});

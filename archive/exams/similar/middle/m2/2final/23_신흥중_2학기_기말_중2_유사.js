@@ -717,7 +717,12 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_신흥중_2학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "가로와 세로가 각각 1부터 6인 주사위 순서쌍 36칸 중 두 눈의 차가 2 또는 5인 10칸을 강조한다.",
+    "solutionImageCaption": "두 주사위 눈의 차가 2 또는 5인 순서쌍 10개",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_신흥중_2학기_기말_중2_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -765,7 +770,12 @@ window.questionBank = [
     "image": "assets/images/23_신흥중_2학기_기말_중2_유사/q17-problem.svg",
     "imageAlt": "정오각형 ABCDE의 꼭짓점 A에 점 P가 있다.",
     "imageCaption": "정오각형 ABCDE의 꼭짓점 A에 점 P가 있다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/23_신흥중_2학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "두 주사위 합이 3 또는 8이 되는 순서쌍 일곱 개를 36칸의 주사위 표에서 강조한다. 정오각형에서는 이 합만큼 움직이면 A에서 D에 도착한다.",
+    "solutionImageCaption": "정오각형 A에서 D까지 세 칸 이동하도록 합이 3 또는 8인 주사위 순서쌍 7개",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_신흥중_2학기_기말_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

@@ -224,7 +224,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "꼭짓점 (−4,0)에서 왼쪽은 증가하고 오른쪽은 감소하는 y=−(x+4)²/3의 그래프.",
+    "solutionImageCaption": "해설: 축 x=−4를 경계로 증가·감소가 바뀌는 아래로 열린 포물선.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_1학기_기말_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -404,7 +409,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "원점을 공유하는 위로 열린 세 포물선의 폭을 비교하여 중간 계수 2/3을 설명한다.",
+    "solutionImageCaption": "해설: y=x²/2와 y=x² 사이의 y=2x²/3을 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_1학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -448,7 +458,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "원점에서 만나는 위·아래의 두 포물선과 주어진 점 (−1,−5/2)을 그렸다.",
+    "solutionImageCaption": "해설: x축에 대하여 y=−5x²/2와 y=5x²/2가 대칭이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_1학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -584,7 +600,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "축 x=1/3인 아래로 열린 포물선과 꼭짓점 (1/3,4)의 위치를 보여 준다.",
+    "solutionImageCaption": "해설: 꼭짓점 (1/3,4)의 오른쪽에서 함수가 감소한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -630,7 +651,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_왕운중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_왕운중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "y=−(x−2)²의 꼭짓점과 y절편을 좌표 숫자로 확인한다. 해설 단계에서만 미지수 값을 말한다.",
+    "solutionImageCaption": "해설: V(2,0)·P(0,−4)에서 a=−1, p=−2를 구한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -764,7 +790,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_왕운중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_왕운중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "㉠의 계수는 양수, ㉡은 그 부호가 반대이며 절댓값이 더 작아 그래프가 더 넓다.",
+    "solutionImageCaption": "해설: 개형에 부합하는 예시 a=3일 때 두 곡선은 y=3x², y=−x²다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

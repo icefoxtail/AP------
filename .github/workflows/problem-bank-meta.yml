@@ -31,7 +31,7 @@ jobs:
       - name: Meta persistence, recovery and shared consumer contracts
         id: meta_diagnostics
         continue-on-error: true
-        run: node --test tests/problem-bank-meta.test.cjs tests/problem-bank-meta-consumers.test.cjs tests/generated-meta-backfill.test.cjs tests/generated-meta-browse-aliases.test.cjs
+        run: node --test tests/problem-bank-meta.test.cjs tests/problem-bank-meta-consumers.test.cjs tests/generated-meta-backfill.test.cjs tests/generated-meta-browse-aliases.test.cjs tests/meta-foundation-middle1-b01-b16-promotion.test.cjs tests/sealed-crosswalk-digest-registry.test.cjs
       - name: Record metadata repair debt
         if: always()
         env:
@@ -39,7 +39,8 @@ jobs:
         run: |
           echo "metadata_integrity=$META_OUTCOME" >> "$GITHUB_STEP_SUMMARY"
           if [[ "$META_OUTCOME" != success ]]; then
-            echo "::warning title=Metadata supplement required::Student availability checks continue; review failed meta diagnostics."
+            echo 'OPEN metadata_integrity: see the Meta persistence, recovery and shared consumer contracts step log.' >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning title=Metadata supplement required::Student availability checks continue; review failed meta diagnostics."
           fi
       - uses: browser-actions/setup-chrome@v1
         id: chrome

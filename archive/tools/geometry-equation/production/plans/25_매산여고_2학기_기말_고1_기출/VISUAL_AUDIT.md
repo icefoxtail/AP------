@@ -1,10 +1,10 @@
 # 2025 순천매산여고 고1 2학기 기말 — 문제·해설 46축 SVG 판정
 
 - 대상: `archive/exams/original/high/h1/2final/25_매산여고_2학기_기말_고1_기출.js`
-- 상태: **공식 production plan 14건 작성·lint 완료**, 실제 SVG 제작·학생 출고 판정은 아님. `main` 병합 금지(최종 검수 전).
+- 상태: **공식 production plan 16건**. q23 해설 2개 plan은 lint·엔진 렌더·PNG 확인·학생용 연결까지 완료했고, 기존 14건의 실제 SVG 제작·학생 출고 판정은 별도 미완료 상태다.
 - 입력: 원본 시험지 6쪽과 현행 JS 23문항. 기출 원본 그림은 3번·15번의 함수 대응도.
 - 플랜 원칙: 수작업 SVG 및 시험지 PDF에서 그림 PNG 절취 금지. 공식 `set-diagram-figure-v1` 등 엔진 JSON만 작성한다.
-- 검사 진실값: 본 감사는 문제·해설 필요성의 정적 판정이다. 공식 엔진 shallow lint **14/14 PASS**, full lint **14/14 PASS**(2026-11-28, 기존 문제 plan 2건 포함), SVG render **NOT_RUN**, 390px/A4 PNG 실물 검수 **NOT_RUN**, 학생 UI **NOT_RUN**.
+- 검사 진실값: 기존 14건은 공식 엔진 shallow/full lint **14/14 PASS**(2026-11-28, 기존 문제 plan 2건 포함)이며 실제 SVG render·학생 출고 검수는 **NOT_RUN**이다. q23의 두 plan은 shallow/full lint **PASS**, 공식 엔진 render **ARCHIVE_BOUND**, SVG 언어 계약 **PASS**, PNG 실물 검수 **PASS**. 실제 Chrome 해설 화면의 desktop·390px mobile에서 두 SVG가 모두 로드되고 가로 넘침은 없었다.
 
 | qid | 문제 그림 | 해설 그림 | 개별 판정 이유와 플랜 상태 |
 | --- | --- | --- | --- |
@@ -30,14 +30,14 @@
 | 20 | EXEMPT | BENEFICIAL | `p`·`q`의 열린구간과 정수 반례 0, 1, 2, 3을 같은 수직선에 표시하면 경계 조건을 확인하기 쉬움. 해설 plan 작성. |
 | 21 | EXEMPT | EXEMPT | 명제 부정과 완전제곱 최소값 판단으로 완결. |
 | 22 | EXEMPT | BENEFICIAL | 무리함수와 직선의 두 교점 및 `k=2` 경계 상황을 보여 주면 `t≥0` 조건을 이해하기 쉬움. 해설 plan 작성. |
-| 23 | EXEMPT | EXEMPT | 유리함수의 두 방정식을 풀고 양의 근을 순서대로 비교하는 계산으로 완결. 원문 '오직 한 개의 음의 실근만'은 양의 근 추가를 배제하지 않아 정답이 불유일하므로, JS 발문에서 실근이 정확히 하나임을 최소 명확화함(원문과 다름; R1 검증 필요). |
+| 23 | EXEMPT | BENEFICIAL | `a=3`을 대수적으로 확정한 뒤, 넓은 원래 유리함수의 두 가지와 `y=±11`을 먼저 보고, 별도 절댓값 그래프에서 음수 가지가 접힌 뒤 `y=11`과 만나는 두 교점을 비교하면 `β=1`, `γ=15/4`가 되는 마지막 단계를 재현하기 쉽다. 문제 그림은 정답 정보를 드러내므로 만들지 않는다. |
 
 ## 계획 파일 현황
 
 1. 문제 필수: `q03-problem.plan.json` — 기존 원문 6화살표 plan 보존, 공식 shallow/full lint **PASS**.
 2. 문제 필수: `q15-problem.plan.json` — 기존 원문 4화살표 plan 보존, 공식 shallow/full lint **PASS**.
-3. 해설 필요 12축: q03·q06·q10·q11·q13·q14·q16·q17·q18·q19·q20·q22 — 공식 production JSON **12개 신규 작성**, shallow/full lint **12/12 PASS**.
-4. 학생 표시 연결: JS `image`·`solutionImage`는 엔진 생성 SVG가 아직 없으므로 비워 둠. 존재하지 않는 경로를 쓰지 않음.
+3. 해설 필요 13축: q03·q06·q10·q11·q13·q14·q16·q17·q18·q19·q20·q22·q23 — q03~q22의 공식 production JSON **12개**, q23의 원래·절댓값 해설 plan **2개**를 작성했다. 기존 12개는 shallow/full lint **12/12 PASS**, q23의 두 plan도 shallow/full lint **PASS**.
+4. 학생 표시 연결: q23은 엔진 산출물 `q23-solution.svg`, `q23-absolute-solution.svg`을 JS `solutionImage`·`solutionImages`에 연결했다. 나머지 plan은 엔진 생성 SVG가 아직 없으므로 연결하지 않았다.
 
 ## 다음 단계
 

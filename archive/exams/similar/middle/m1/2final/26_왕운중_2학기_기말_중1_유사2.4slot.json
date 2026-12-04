@@ -1,0 +1,2476 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m1/2final/26_왕운중_2학기_기말_중1_유사2.js",
+  "sourceGitBlobSha": "e6c4c3f7ea1951864cdaaa50d13b0ebeaadfc51b",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "judgedBy": {
+    "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+    "at": "2026-12-03T14:32:06.835Z"
+  },
+  "candidates": [
+    {
+      "term": "삼각형부등식",
+      "en": [
+        "TRIANGLE_INEQUALITY"
+      ],
+      "synonyms": [
+        "삼각형의 두 변의 합"
+      ],
+      "kind": "방법",
+      "parent": "삼각형",
+      "note": "삼각형에서 한 변의 길이는 나머지 두 변의 길이의 합보다 작다는 성질. 사전의 삼각부등식(TRIGONOMETRIC_INEQUALITY)과 구별한다.",
+      "usedIn": [
+        6
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "term": "미끄럼없는굴림",
+      "en": [
+        "ROLLING_WITHOUT_SLIPPING"
+      ],
+      "synonyms": [],
+      "kind": "조건",
+      "parent": "이동",
+      "note": "평면 도형의 경계가 직선에 차례로 닿으며 미끄러지지 않아 한 주기의 이동거리가 경계의 길이가 되는 조건.",
+      "usedIn": [
+        3
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "term": "반구",
+      "en": [
+        "HEMISPHERE"
+      ],
+      "synonyms": [],
+      "kind": "대상",
+      "parent": "구",
+      "status": "CANDIDATE",
+      "note": "구를 중심을 지나는 평면으로 이등분한 한쪽 입체.",
+      "usedIn": [
+        13
+      ]
+    }
+  ],
+  "selfCheck": {
+    "note": "Final item stems, each choice and solutions were read before semantic annotation. The serializer restores exact quotes and checks the current dictionary/registry. Self-check is not independent metadata or 4-slot approval.",
+    "termExistence": "PASS",
+    "quoteContainment": "PASS",
+    "goalAndMethodNonempty": "PASS",
+    "independentReview": "NOT_RUN",
+    "validator": {
+      "command": "node tools/4slot/validate-4slot.cjs archive/exams/similar/middle/m1/2final/26_왕운중_2학기_기말_중1_유사2.4slot.json",
+      "failures": 0,
+      "warnings": 2
+    }
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "questionUid": "qid_v1_f5252c3d4ce4df626b282860cd6e6460fbada1b87c12ae92a6c906dea4fa8802",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다각형",
+            "src": "stem",
+            "quote": "어떤 볼록다각형의 내각의 크기의 합이 $1440^\\circ$이다. 이 다각형의 변의 개수는? (4점)",
+            "termId": 168
+          },
+          {
+            "term": "내각",
+            "src": "stem",
+            "quote": "어떤 볼록다각형의 내각의 크기의 합이 $1440^\\circ$이다. 이 다각형의 변의 개수는? (4점)",
+            "termId": 714
+          }
+        ],
+        "goal": [
+          {
+            "term": "변",
+            "src": "stem",
+            "quote": "어떤 볼록다각형의 내각의 크기의 합이 $1440^\\circ$이다. 이 다각형의 변의 개수는? (4점)",
+            "termId": 328
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "어떤 볼록다각형의 내각의 크기의 합이 $1440^\\circ$이다. 이 다각형의 변의 개수는? (4점)",
+            "termId": 129
+          }
+        ],
+        "method": [
+          {
+            "term": "내각",
+            "src": "solution",
+            "quote": "삼각형 한 개의 내각의 합은 $180^\\circ$이므로, 나누어진 삼각형의 개수는",
+            "termId": 714,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분할",
+            "src": "solution",
+            "quote": "한 꼭짓점에서 나머지 꼭짓점으로 대각선을 그으면 $n-2$개의 삼각형으로 나누어진다.",
+            "termId": 335,
+            "evidenceType": "IMPLIED",
+            "justification": "한 꼭짓점에서의 삼각분할 수를 내각합으로 복원하고 두 개를 더해 변 수를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "다각형",
+            "src": "stem",
+            "quote": "어떤 볼록다각형의 내각의 크기의 합이 $1440^\\circ$이다. 이 다각형의 변의 개수는? (4점)",
+            "termId": 168
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "내각합1440도를180도로 나누어 삼각형8개를 복원하고 n−2=8에서 다각형의 변10개를 정한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a02073103b339d4d97e9835d48f6b6c2a310a5d3231ed69fedc47353f1a80586"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e2148fb6ed45e67908ba2be20808a815bb85d28a3407a0db33da1ce601273761"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 2,
+      "questionUid": "qid_v1_9b9a4a66b1ec445369b8969ca26579fb8a9384669f07c0c88ef55e35c3ccc5f9",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다각형",
+            "src": "stem",
+            "quote": "볼록오각형의 각 꼭짓점에서 한 개씩 택한 외각의 크기가 차례로 $40^\\circ$, $65^\\circ$, $75^\\circ$, $x^\\circ$, $2x^\\circ$이다. $x$의 값은? (3점)",
+            "termId": 168
+          },
+          {
+            "term": "외각",
+            "src": "stem",
+            "quote": "볼록오각형의 각 꼭짓점에서 한 개씩 택한 외각의 크기가 차례로 $40^\\circ$, $65^\\circ$, $75^\\circ$, $x^\\circ$, $2x^\\circ$이다. $x$의 값은? (3점)",
+            "termId": 715
+          }
+        ],
+        "goal": [
+          {
+            "term": "외각",
+            "src": "stem",
+            "quote": "볼록오각형의 각 꼭짓점에서 한 개씩 택한 외각의 크기가 차례로 $40^\\circ$, $65^\\circ$, $75^\\circ$, $x^\\circ$, $2x^\\circ$이다. $x$의 값은? (3점)",
+            "termId": 715
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "볼록오각형의 각 꼭짓점에서 한 개씩 택한 외각의 크기가 차례로 $40^\\circ$, $65^\\circ$, $75^\\circ$, $x^\\circ$, $2x^\\circ$이다. $x$의 값은? (3점)",
+            "termId": 131
+          }
+        ],
+        "method": [
+          {
+            "term": "외각",
+            "src": "solution",
+            "quote": "[키포인트] 볼록다각형에서 각 꼭짓점의 한 외각을 같은 방향으로 택하면 그 합은 $360^\\circ$이다.",
+            "termId": 715,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "따라서 $180+3x=360$이다.",
+            "termId": 64,
+            "evidenceType": "IMPLIED",
+            "justification": "다섯 외각의 합360에 두 문자항 x,2x를 합하여 일차식을 세운다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "외각",
+            "src": "stem",
+            "quote": "볼록오각형의 각 꼭짓점에서 한 개씩 택한 외각의 크기가 차례로 $40^\\circ$, $65^\\circ$, $75^\\circ$, $x^\\circ$, $2x^\\circ$이다. $x$의 값은? (3점)",
+            "termId": 715
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "볼록오각형의 외각합 360도에서 알려진 세 각을 빼고 x와 2x를 하나의 식으로 묶는다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2bdd357237775dd937c335fe14479339d2743c810c48e1bed6dcb8d022c88f5a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "79727ac028a37f6ff95e2d2c47a5af486950dc897d62c2beacd7a8914dbd0230"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 3,
+      "questionUid": "qid_v1_97bd3415a49b163045752f257bac5c760d500e86c31bb780c2b7aaed71c2a6ab",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "부채꼴",
+            "src": "stem",
+            "quote": "중심각의 크기가 $120^\\circ$인 부채꼴 모양의 판을 직선 위에서 미끄러지지 않게 $2$바퀴 굴렸더니 $(24+8\\pi)\\,\\mathrm{cm}$ 이동하였다. 처음과 같은 자세로 돌아오는 것을 한 바퀴라 할 때, 이 부채꼴의 넓이는? (4점)",
+            "termId": 156
+          },
+          {
+            "term": "중심각",
+            "src": "stem",
+            "quote": "중심각의 크기가 $120^\\circ$인 부채꼴 모양의 판을 직선 위에서 미끄러지지 않게 $2$바퀴 굴렸더니 $(24+8\\pi)\\,\\mathrm{cm}$ 이동하였다. 처음과 같은 자세로 돌아오는 것을 한 바퀴라 할 때, 이 부채꼴의 넓이는? (4점)",
+            "termId": 724
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "중심각의 크기가 $120^\\circ$인 부채꼴 모양의 판을 직선 위에서 미끄러지지 않게 $2$바퀴 굴렸더니 $(24+8\\pi)\\,\\mathrm{cm}$ 이동하였다. 처음과 같은 자세로 돌아오는 것을 한 바퀴라 할 때, 이 부채꼴의 넓이는? (4점)",
+            "termId": 215
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "중심각의 크기가 $120^\\circ$인 부채꼴 모양의 판을 직선 위에서 미끄러지지 않게 $2$바퀴 굴렸더니 $(24+8\\pi)\\,\\mathrm{cm}$ 이동하였다. 처음과 같은 자세로 돌아오는 것을 한 바퀴라 할 때, 이 부채꼴의 넓이는? (4점)",
+            "termId": 213
+          }
+        ],
+        "method": [
+          {
+            "term": "둘레",
+            "src": "solution",
+            "quote": "[키포인트] 한 바퀴의 이동 거리는 부채꼴의 둘레이므로, 이동 거리에서 반지름을 먼저 구한다.",
+            "termId": 214,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "호",
+            "src": "solution",
+            "quote": "호의 길이는",
+            "termId": 155,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "오른쪽은 $6\\left(4+\\dfrac43\\pi\\right)$이므로 $r=6$이다.",
+            "termId": 64,
+            "evidenceType": "IMPLIED",
+            "justification": "공통인수 4+4π/3로 양변을 나누어 반지름을 역산한다."
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "부채꼴의 넓이는",
+            "termId": 213,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "이동",
+            "src": "stem",
+            "quote": "중심각의 크기가 $120^\\circ$인 부채꼴 모양의 판을 직선 위에서 미끄러지지 않게 $2$바퀴 굴렸더니 $(24+8\\pi)\\,\\mathrm{cm}$ 이동하였다. 처음과 같은 자세로 돌아오는 것을 한 바퀴라 할 때, 이 부채꼴의 넓이는? (4점)",
+            "termId": 211
+          },
+          {
+            "term": "미끄럼없는굴림",
+            "src": "stem",
+            "quote": "중심각의 크기가 $120^\\circ$인 부채꼴 모양의 판을 직선 위에서 미끄러지지 않게 $2$바퀴 굴렸더니 $(24+8\\pi)\\,\\mathrm{cm}$ 이동하였다. 처음과 같은 자세로 돌아오는 것을 한 바퀴라 할 때, 이 부채꼴의 넓이는? (4점)"
+          },
+          {
+            "term": "회전이동",
+            "src": "stem",
+            "quote": "중심각의 크기가 $120^\\circ$인 부채꼴 모양의 판을 직선 위에서 미끄러지지 않게 $2$바퀴 굴렸더니 $(24+8\\pi)\\,\\mathrm{cm}$ 이동하였다. 처음과 같은 자세로 돌아오는 것을 한 바퀴라 할 때, 이 부채꼴의 넓이는? (4점)",
+            "termId": 381
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "두 바퀴 이동거리를 두 번의 부채꼴 둘레로 모델링하고 r=6을 역산한 뒤 120도 부채꼴 넓이를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8a5c8950b41986b932b56155d2696ac999e4a7ecd440e31b25990c0b2dfcf887"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "16ec74428adc982a76d89d4e415c22b19d7361a65fb004539b8eff42cc68fb5b"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 4,
+      "questionUid": "qid_v1_786141411bd0979b7f391a13d08b1bc95be39a18c40b68d6a8228356f6242da8",
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "정다각형",
+            "src": "stem",
+            "quote": "정다각형을 한 꼭짓점에 모아 정다면체를 만들 수 있는지 토의한 내용이다. 잘못 설명한 것을 모두 고르면? (정답 $2$개) (4점)",
+            "termId": 169
+          },
+          {
+            "term": "정다면체",
+            "src": "stem",
+            "quote": "정다각형을 한 꼭짓점에 모아 정다면체를 만들 수 있는지 토의한 내용이다. 잘못 설명한 것을 모두 고르면? (정답 $2$개) (4점)",
+            "termId": 413
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "정다각형을 한 꼭짓점에 모아 정다면체를 만들 수 있는지 토의한 내용이다. 잘못 설명한 것을 모두 고르면? (정답 $2$개) (4점)",
+            "termId": 132
+          }
+        ],
+        "method": [
+          {
+            "term": "내각",
+            "src": "solution",
+            "quote": "[키포인트] 정다면체의 한 꼭짓점에는 적어도 세 면이 모이고, 그곳의 내각의 합은 $360^\\circ$보다 작아야 한다.",
+            "termId": 714,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경계조건",
+            "src": "solution",
+            "quote": "[키포인트] 정다면체의 한 꼭짓점에는 적어도 세 면이 모이고, 그곳의 내각의 합은 $360^\\circ$보다 작아야 한다.",
+            "termId": 359,
+            "evidenceType": "IMPLIED",
+            "justification": "한 꼭짓점의 면각 합이360도보다 작아야 한다는 경계로 가능성을 판정한다."
+          },
+          {
+            "term": "정다면체",
+            "src": "solution",
+            "quote": "정팔면체의 면은 정삼각형이므로 이 설명은 틀리다.",
+            "termId": 413,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "정다각형을 한 꼭짓점에 모아 정다면체를 만들 수 있는지 토의한 내용이다. 잘못 설명한 것을 모두 고르면? (정답 $2$개) (4점)",
+            "termId": 129
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "정오각형4개와 정사각형4개의 면각 합이360도 이상임을 각각 확인하여 두 틀린 진술을 고른다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "d69ce9f627e5317a40bff1c2b16917faab070291ab79eb4d74fea71e6dc17410"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b102d2c14472d716991c036b2745ad6be5775edbb8da6a83267a921b6ddef87f"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 5,
+      "questionUid": "qid_v1_f622a18012a6e7643ffd8d1d0de2ce121d548c822060ec6d5e5d3b20ede4623b",
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "각기둥",
+            "src": "stem",
+            "quote": "각기둥 $P$의 모서리는 $18$개이고, 각뿔 $Q$의 꼭짓점은 $7$개이다. 각뿔대 $R$의 두 밑면은 오각형이다. 세 입체도형에 대한 설명으로 옳은 것은? (3점)",
+            "termId": 410
+          },
+          {
+            "term": "각뿔",
+            "src": "stem",
+            "quote": "각기둥 $P$의 모서리는 $18$개이고, 각뿔 $Q$의 꼭짓점은 $7$개이다. 각뿔대 $R$의 두 밑면은 오각형이다. 세 입체도형에 대한 설명으로 옳은 것은? (3점)",
+            "termId": 713
+          },
+          {
+            "term": "각뿔대",
+            "src": "stem",
+            "quote": "각기둥 $P$의 모서리는 $18$개이고, 각뿔 $Q$의 꼭짓점은 $7$개이다. 각뿔대 $R$의 두 밑면은 오각형이다. 세 입체도형에 대한 설명으로 옳은 것은? (3점)",
+            "termId": 411
+          },
+          {
+            "term": "모서리",
+            "src": "stem",
+            "quote": "각기둥 $P$의 모서리는 $18$개이고, 각뿔 $Q$의 꼭짓점은 $7$개이다. 각뿔대 $R$의 두 밑면은 오각형이다. 세 입체도형에 대한 설명으로 옳은 것은? (3점)",
+            "termId": 329
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "각기둥 $P$의 모서리는 $18$개이고, 각뿔 $Q$의 꼭짓점은 $7$개이다. 각뿔대 $R$의 두 밑면은 오각형이다. 세 입체도형에 대한 설명으로 옳은 것은? (3점)",
+            "termId": 132
+          }
+        ],
+        "method": [
+          {
+            "term": "변",
+            "src": "solution",
+            "quote": "[키포인트] 밑면의 변의 수를 먼저 구한 뒤 꼭짓점·모서리·면의 수를 센다.",
+            "termId": 328,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "꼭짓점",
+            "src": "solution",
+            "quote": "따라서 $P$는 육각기둥이고 꼭짓점은 $12$개, 면은 $8$개이다.",
+            "termId": 311,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "면",
+            "src": "solution",
+            "quote": "따라서 $Q$의 모서리는 $12$개, 면은 $7$개이다.",
+            "termId": 330,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "모서리",
+            "src": "solution",
+            "quote": "$R$은 오각뿔대이므로 꼭짓점은 $10$개, 모서리는 $15$개, 면은 $7$개이다.",
+            "termId": 329,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "P의 모서리18개, Q의 꼭짓점7개, R의 오각형 밑면을 각각 밑면 변 수로 환산한 뒤 구성요소 수를 비교한다.",
+        "condition": "No additional domain, sign, exclusivity or ordering constraint beyond the given quantities is stated."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e37c4f35679854009cdb77a0360d5c3f008503cd9f8722cf1265c65f89ff81a1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "826268b96dc48f307040a85d7e7f4b1588b678bbd8976fb73218cfbe44703eb0"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 6,
+      "questionUid": "qid_v1_f8c97fc92bc81dc002a6b49f0c216adcd169919ec8a04487e6cb0243ff420845",
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "한 원의 중심을 $O$라 하고, 원 위의 세 점이 $A$, $B$, $C$의 순서로 놓여 있다. $\\angle AOB=\\angle BOC=45^\\circ$이다. 한 학생이 “호 $AC$의 길이가 호 $AB$의 길이의 $2$배이므로 현 $AC$의 길이도 현 $AB$의 길이의 $2$배이다.”라고 말했다. 이 주장이 옳지 않음을 설명한 것으로 알맞은 것은? (호 $AC$는 $B$를 지나는 짧은 호이다.) (4점)",
+            "termId": 152
+          },
+          {
+            "term": "호",
+            "src": "stem",
+            "quote": "한 원의 중심을 $O$라 하고, 원 위의 세 점이 $A$, $B$, $C$의 순서로 놓여 있다. $\\angle AOB=\\angle BOC=45^\\circ$이다. 한 학생이 “호 $AC$의 길이가 호 $AB$의 길이의 $2$배이므로 현 $AC$의 길이도 현 $AB$의 길이의 $2$배이다.”라고 말했다. 이 주장이 옳지 않음을 설명한 것으로 알맞은 것은? (호 $AC$는 $B$를 지나는 짧은 호이다.) (4점)",
+            "termId": 155
+          },
+          {
+            "term": "현",
+            "src": "stem",
+            "quote": "한 원의 중심을 $O$라 하고, 원 위의 세 점이 $A$, $B$, $C$의 순서로 놓여 있다. $\\angle AOB=\\angle BOC=45^\\circ$이다. 한 학생이 “호 $AC$의 길이가 호 $AB$의 길이의 $2$배이므로 현 $AC$의 길이도 현 $AB$의 길이의 $2$배이다.”라고 말했다. 이 주장이 옳지 않음을 설명한 것으로 알맞은 것은? (호 $AC$는 $B$를 지나는 짧은 호이다.) (4점)",
+            "termId": 154
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "한 원의 중심을 $O$라 하고, 원 위의 세 점이 $A$, $B$, $C$의 순서로 놓여 있다. $\\angle AOB=\\angle BOC=45^\\circ$이다. 한 학생이 “호 $AC$의 길이가 호 $AB$의 길이의 $2$배이므로 현 $AC$의 길이도 현 $AB$의 길이의 $2$배이다.”라고 말했다. 이 주장이 옳지 않음을 설명한 것으로 알맞은 것은? (호 $AC$는 $B$를 지나는 짧은 호이다.) (4점)",
+            "termId": 132
+          }
+        ],
+        "method": [
+          {
+            "term": "중심각",
+            "src": "solution",
+            "quote": "두 중심각 $\\angle AOB$, $\\angle BOC$의 크기가 같다.",
+            "termId": 724,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "현",
+            "src": "solution",
+            "quote": "따라서 두 현의 길이는",
+            "termId": 154,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형",
+            "src": "solution",
+            "quote": "삼각형에서 한 변의 길이는 나머지 두 변의 길이의 합보다 작다.",
+            "termId": 158,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형부등식",
+            "src": "solution",
+            "quote": "삼각형에서 한 변의 길이는 나머지 두 변의 길이의 합보다 작다.",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각형의 두 변의 합이 나머지 한 변보다 크다는 성질을 실제 현AB,BC,AC에 적용한다."
+          },
+          {
+            "term": "정비례",
+            "src": "solution",
+            "quote": "호의 길이는 중심각과 정비례하므로 호 $AC$의 길이는 호 $AB$의 길이의 $2$배이다.",
+            "termId": 290,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "한 원의 중심을 $O$라 하고, 원 위의 세 점이 $A$, $B$, $C$의 순서로 놓여 있다. $\\angle AOB=\\angle BOC=45^\\circ$이다. 한 학생이 “호 $AC$의 길이가 호 $AB$의 길이의 $2$배이므로 현 $AC$의 길이도 현 $AB$의 길이의 $2$배이다.”라고 말했다. 이 주장이 옳지 않음을 설명한 것으로 알맞은 것은? (호 $AC$는 $B$를 지나는 짧은 호이다.) (4점)",
+            "termId": 29
+          },
+          {
+            "term": "호",
+            "src": "stem",
+            "quote": "한 원의 중심을 $O$라 하고, 원 위의 세 점이 $A$, $B$, $C$의 순서로 놓여 있다. $\\angle AOB=\\angle BOC=45^\\circ$이다. 한 학생이 “호 $AC$의 길이가 호 $AB$의 길이의 $2$배이므로 현 $AC$의 길이도 현 $AB$의 길이의 $2$배이다.”라고 말했다. 이 주장이 옳지 않음을 설명한 것으로 알맞은 것은? (호 $AC$는 $B$를 지나는 짧은 호이다.) (4점)",
+            "termId": 155
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "중심각이 같은 두 현 AB와 BC의 길이를 같게 놓고 삼각형 부등식 AC<AB+BC=2AB로 현의 정비례 주장을 반박한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3289adcafa82a4f50d2a12b27b67ad118c62e94b8e6804c3b13fa48fe7088279"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "681e27e000f54979945710c66bbcbbe20cedd6b9d4262e6ad26b92b0f390ec01"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 7,
+      "questionUid": "qid_v1_4fa6259242d90b855825cc03b7d833e9a90557e54f6c67ebac80cca67c7c5f66",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정육각형",
+            "src": "stem",
+            "quote": "한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형의 각 꼭짓점을 중심으로 반지름이 $3\\,\\mathrm{cm}$인 원의 일부를 그어, 그림과 같이 합동인 꽃잎 모양 $6$개를 만들었다. 정육각형 전체의 넓이가 $S\\,\\mathrm{cm}^2$일 때, 정육각형에서 꽃잎 $6$개를 제외한 부분의 넓이를 $(aS-b\\pi)\\,\\mathrm{cm}^2$로 나타내었다. $a+b$의 값은? (단, $a$, $b$는 자연수이다.) (4점)",
+            "termId": 605
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형의 각 꼭짓점을 중심으로 반지름이 $3\\,\\mathrm{cm}$인 원의 일부를 그어, 그림과 같이 합동인 꽃잎 모양 $6$개를 만들었다. 정육각형 전체의 넓이가 $S\\,\\mathrm{cm}^2$일 때, 정육각형에서 꽃잎 $6$개를 제외한 부분의 넓이를 $(aS-b\\pi)\\,\\mathrm{cm}^2$로 나타내었다. $a+b$의 값은? (단, $a$, $b$는 자연수이다.) (4점)",
+            "termId": 152
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형의 각 꼭짓점을 중심으로 반지름이 $3\\,\\mathrm{cm}$인 원의 일부를 그어, 그림과 같이 합동인 꽃잎 모양 $6$개를 만들었다. 정육각형 전체의 넓이가 $S\\,\\mathrm{cm}^2$일 때, 정육각형에서 꽃잎 $6$개를 제외한 부분의 넓이를 $(aS-b\\pi)\\,\\mathrm{cm}^2$로 나타내었다. $a+b$의 값은? (단, $a$, $b$는 자연수이다.) (4점)",
+            "termId": 213
+          }
+        ],
+        "goal": [
+          {
+            "term": "계수",
+            "src": "stem",
+            "quote": "한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형의 각 꼭짓점을 중심으로 반지름이 $3\\,\\mathrm{cm}$인 원의 일부를 그어, 그림과 같이 합동인 꽃잎 모양 $6$개를 만들었다. 정육각형 전체의 넓이가 $S\\,\\mathrm{cm}^2$일 때, 정육각형에서 꽃잎 $6$개를 제외한 부분의 넓이를 $(aS-b\\pi)\\,\\mathrm{cm}^2$로 나타내었다. $a+b$의 값은? (단, $a$, $b$는 자연수이다.) (4점)",
+            "termId": 50
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형의 각 꼭짓점을 중심으로 반지름이 $3\\,\\mathrm{cm}$인 원의 일부를 그어, 그림과 같이 합동인 꽃잎 모양 $6$개를 만들었다. 정육각형 전체의 넓이가 $S\\,\\mathrm{cm}^2$일 때, 정육각형에서 꽃잎 $6$개를 제외한 부분의 넓이를 $(aS-b\\pi)\\,\\mathrm{cm}^2$로 나타내었다. $a+b$의 값은? (단, $a$, $b$는 자연수이다.) (4점)",
+            "termId": 286
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형의 각 꼭짓점을 중심으로 반지름이 $3\\,\\mathrm{cm}$인 원의 일부를 그어, 그림과 같이 합동인 꽃잎 모양 $6$개를 만들었다. 정육각형 전체의 넓이가 $S\\,\\mathrm{cm}^2$일 때, 정육각형에서 꽃잎 $6$개를 제외한 부분의 넓이를 $(aS-b\\pi)\\,\\mathrm{cm}^2$로 나타내었다. $a+b$의 값은? (단, $a$, $b$는 자연수이다.) (4점)",
+            "termId": 213
+          }
+        ],
+        "method": [
+          {
+            "term": "분할",
+            "src": "solution",
+            "quote": "정육각형의 중심과 꼭짓점을 이으면 합동인 정삼각형 $6$개가 생긴다.",
+            "termId": 335,
+            "evidenceType": "IMPLIED",
+            "justification": "정육각형을 중심에서 여섯 합동 정삼각형으로 분할한다."
+          },
+          {
+            "term": "부채꼴",
+            "src": "solution",
+            "quote": "부채꼴 한 개의 넓이는",
+            "termId": 156,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "따라서 꽃잎을 제외한 부분의 넓이는",
+            "termId": 288,
+            "evidenceType": "IMPLIED",
+            "justification": "꽃잎 하나의 두 활꼴 넓이를 구한 뒤 여섯 꽃잎을 전체에서 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "합동",
+            "src": "stem",
+            "quote": "한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형의 각 꼭짓점을 중심으로 반지름이 $3\\,\\mathrm{cm}$인 원의 일부를 그어, 그림과 같이 합동인 꽃잎 모양 $6$개를 만들었다. 정육각형 전체의 넓이가 $S\\,\\mathrm{cm}^2$일 때, 정육각형에서 꽃잎 $6$개를 제외한 부분의 넓이를 $(aS-b\\pi)\\,\\mathrm{cm}^2$로 나타내었다. $a+b$의 값은? (단, $a$, $b$는 자연수이다.) (4점)",
+            "termId": 193
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형의 각 꼭짓점을 중심으로 반지름이 $3\\,\\mathrm{cm}$인 원의 일부를 그어, 그림과 같이 합동인 꽃잎 모양 $6$개를 만들었다. 정육각형 전체의 넓이가 $S\\,\\mathrm{cm}^2$일 때, 정육각형에서 꽃잎 $6$개를 제외한 부분의 넓이를 $(aS-b\\pi)\\,\\mathrm{cm}^2$로 나타내었다. $a+b$의 값은? (단, $a$, $b$는 자연수이다.) (4점)",
+            "termId": 1
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "전체넓이 S를 여섯 정삼각형으로 나누고 한 꽃잎=3π−S/3을 얻어 여집합 3S−18π의 두 계수를 합한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0174b767e51f50b962c4c65b6c8032d6ddfc46669aad1086fd2dfa46b0df04aa"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "13b47efc51e8addb47cecf1582555c3afdf953b3aa9fac2dc11aeffa91868818"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 8,
+      "questionUid": "qid_v1_9c5825813fdd67012aaef59ee0db8c742424b382c5ec3401eb8a49b1d1db75b1",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "반원",
+            "src": "stem",
+            "quote": "지름이 $AB$인 반원의 중심은 $O$이고, 반원 위에 $A$, $P$, $Q$, $B$가 이 순서로 놓여 있다. 호 $AP$와 호 $QB$의 길이의 비는 $1:2$이고 $\\angle PQO=54^\\circ$이다. 부채꼴 $AOQ$와 부채꼴 $QOB$의 넓이의 비는? (5점)",
+            "termId": 620
+          },
+          {
+            "term": "호",
+            "src": "stem",
+            "quote": "지름이 $AB$인 반원의 중심은 $O$이고, 반원 위에 $A$, $P$, $Q$, $B$가 이 순서로 놓여 있다. 호 $AP$와 호 $QB$의 길이의 비는 $1:2$이고 $\\angle PQO=54^\\circ$이다. 부채꼴 $AOQ$와 부채꼴 $QOB$의 넓이의 비는? (5점)",
+            "termId": 155
+          },
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "지름이 $AB$인 반원의 중심은 $O$이고, 반원 위에 $A$, $P$, $Q$, $B$가 이 순서로 놓여 있다. 호 $AP$와 호 $QB$의 길이의 비는 $1:2$이고 $\\angle PQO=54^\\circ$이다. 부채꼴 $AOQ$와 부채꼴 $QOB$의 넓이의 비는? (5점)",
+            "termId": 174
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "지름이 $AB$인 반원의 중심은 $O$이고, 반원 위에 $A$, $P$, $Q$, $B$가 이 순서로 놓여 있다. 호 $AP$와 호 $QB$의 길이의 비는 $1:2$이고 $\\angle PQO=54^\\circ$이다. 부채꼴 $AOQ$와 부채꼴 $QOB$의 넓이의 비는? (5점)",
+            "termId": 213
+          },
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "지름이 $AB$인 반원의 중심은 $O$이고, 반원 위에 $A$, $P$, $Q$, $B$가 이 순서로 놓여 있다. 호 $AP$와 호 $QB$의 길이의 비는 $1:2$이고 $\\angle PQO=54^\\circ$이다. 부채꼴 $AOQ$와 부채꼴 $QOB$의 넓이의 비는? (5점)",
+            "termId": 289
+          }
+        ],
+        "method": [
+          {
+            "term": "이등변삼각형",
+            "src": "solution",
+            "quote": "$OP=OQ$는 반지름이므로 삼각형 $OPQ$는 이등변삼각형이다.",
+            "termId": 159,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중심각",
+            "src": "solution",
+            "quote": "호의 길이의 비가 $1:2$이므로 중심각의 비도 $1:2$이다.",
+            "termId": 724,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례배분",
+            "src": "solution",
+            "quote": "[키포인트] 이등변삼각형의 밑각으로 가운데 호의 중심각을 구하고 남은 중심각을 비례배분한다.",
+            "termId": 579,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정비례",
+            "src": "solution",
+            "quote": "반지름이 같은 부채꼴의 넓이는 중심각에 정비례한다.",
+            "termId": 290,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "지름이 $AB$인 반원의 중심은 $O$이고, 반원 위에 $A$, $P$, $Q$, $B$가 이 순서로 놓여 있다. 호 $AP$와 호 $QB$의 길이의 비는 $1:2$이고 $\\angle PQO=54^\\circ$이다. 부채꼴 $AOQ$와 부채꼴 $QOB$의 넓이의 비는? (5점)",
+            "termId": 29
+          },
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "지름이 $AB$인 반원의 중심은 $O$이고, 반원 위에 $A$, $P$, $Q$, $B$가 이 순서로 놓여 있다. 호 $AP$와 호 $QB$의 길이의 비는 $1:2$이고 $\\angle PQO=54^\\circ$이다. 부채꼴 $AOQ$와 부채꼴 $QOB$의 넓이의 비는? (5점)",
+            "termId": 289
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "밑각54도로 가운데 중심각72도를 먼저 복원하고 나머지108도를1:2로 배분하여 AOQ와 QOB의 넓이비를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a86f61ea61b7169985957dad00587667c5269b95805a94ccfb71681dc095c782"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8be1a280d99648233a164d28c168efb354a0b5e9087768f393bdb53cbfe1bf93"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 9,
+      "questionUid": "qid_v1_693f1b0bb53f2670a03ff82a0f5b8072f12ff927add5a1adb6b6382a04e723f7",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "직각사다리꼴을 두 평행한 변에 수직인 옆변을 회전축으로 하여 한 바퀴 회전시켰다. 두 평행한 변의 길이는 각각 $3\\,\\mathrm{cm}$, $7\\,\\mathrm{cm}$이다. 만들어진 회전체를 회전축을 포함하는 평면으로 자른 단면의 넓이가 $100\\,\\mathrm{cm}^2$일 때, 회전축으로 삼은 옆변의 길이는? (4점)",
+            "termId": 167
+          },
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "직각사다리꼴을 두 평행한 변에 수직인 옆변을 회전축으로 하여 한 바퀴 회전시켰다. 두 평행한 변의 길이는 각각 $3\\,\\mathrm{cm}$, $7\\,\\mathrm{cm}$이다. 만들어진 회전체를 회전축을 포함하는 평면으로 자른 단면의 넓이가 $100\\,\\mathrm{cm}^2$일 때, 회전축으로 삼은 옆변의 길이는? (4점)",
+            "termId": 172
+          },
+          {
+            "term": "단면",
+            "src": "stem",
+            "quote": "직각사다리꼴을 두 평행한 변에 수직인 옆변을 회전축으로 하여 한 바퀴 회전시켰다. 두 평행한 변의 길이는 각각 $3\\,\\mathrm{cm}$, $7\\,\\mathrm{cm}$이다. 만들어진 회전체를 회전축을 포함하는 평면으로 자른 단면의 넓이가 $100\\,\\mathrm{cm}^2$일 때, 회전축으로 삼은 옆변의 길이는? (4점)",
+            "termId": 334
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "직각사다리꼴을 두 평행한 변에 수직인 옆변을 회전축으로 하여 한 바퀴 회전시켰다. 두 평행한 변의 길이는 각각 $3\\,\\mathrm{cm}$, $7\\,\\mathrm{cm}$이다. 만들어진 회전체를 회전축을 포함하는 평면으로 자른 단면의 넓이가 $100\\,\\mathrm{cm}^2$일 때, 회전축으로 삼은 옆변의 길이는? (4점)",
+            "termId": 215
+          }
+        ],
+        "method": [
+          {
+            "term": "단면",
+            "src": "solution",
+            "quote": "단면의 두 평행한 변의 길이는",
+            "termId": 334,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "사다리꼴",
+            "src": "solution",
+            "quote": "사다리꼴의 넓이 공식에 따라",
+            "termId": 167,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "$10h=100$이므로 $h=10$이다.",
+            "termId": 64,
+            "evidenceType": "IMPLIED",
+            "justification": "축단면의 두 지름6,14와 높이h로 넓이100을 나타내어 h를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "직각사다리꼴을 두 평행한 변에 수직인 옆변을 회전축으로 하여 한 바퀴 회전시켰다. 두 평행한 변의 길이는 각각 $3\\,\\mathrm{cm}$, $7\\,\\mathrm{cm}$이다. 만들어진 회전체를 회전축을 포함하는 평면으로 자른 단면의 넓이가 $100\\,\\mathrm{cm}^2$일 때, 회전축으로 삼은 옆변의 길이는? (4점)",
+            "termId": 172
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "축을 포함한 단면의 두 밑변을 원래3,7의 두 배6,14로 놓고 사다리꼴 넓이100에서 축길이10을 역산한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c39332b94d1266d34f351819109cf803a263374b4f4b811f4b38822ee5158729"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "eda2219c0b7673f83b54790d12762b6cd5f629d5bb0dde4c86852726bbde21a9"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 10,
+      "questionUid": "qid_v1_d1f99eff1009f78c093eadc4e3fc159159f39a1b4a0dd3fc92a6c4b53e7accc4",
+      "format": "빈칸 채우기",
+      "slots": {
+        "given": [
+          {
+            "term": "다각형",
+            "src": "stem",
+            "quote": "볼록 $n$각형의 한 변의 내부에 점 $P$를 잡고, $P$를 그 변의 양 끝점 이외의 모든 꼭짓점과 연결하였다. 다음 설명의 빈칸 (가), (나), (다)에 알맞은 것을 차례로 고른 것은?",
+            "termId": 168
+          },
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "다각형은 (가) 개의 삼각형으로 나누어진다. 이 삼각형들의 내각의 합에서 점 $P$에 모인 각의 합인 (나)를 빼면 원래 다각형의 내각의 합이다. 따라서 외각의 합은 $180^\\circ n-\\{180^\\circ\\times\\text{(가)}-\\text{(나)}\\}=$ (다) 이다. (4점)",
+            "termId": 158
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "다각형은 (가) 개의 삼각형으로 나누어진다. 이 삼각형들의 내각의 합에서 점 $P$에 모인 각의 합인 (나)를 빼면 원래 다각형의 내각의 합이다. 따라서 외각의 합은 $180^\\circ n-\\{180^\\circ\\times\\text{(가)}-\\text{(나)}\\}=$ (다) 이다. (4점)",
+            "termId": 129
+          },
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "다각형은 (가) 개의 삼각형으로 나누어진다. 이 삼각형들의 내각의 합에서 점 $P$에 모인 각의 합인 (나)를 빼면 원래 다각형의 내각의 합이다. 따라서 외각의 합은 $180^\\circ n-\\{180^\\circ\\times\\text{(가)}-\\text{(나)}\\}=$ (다) 이다. (4점)",
+            "termId": 174
+          },
+          {
+            "term": "외각",
+            "src": "stem",
+            "quote": "다각형은 (가) 개의 삼각형으로 나누어진다. 이 삼각형들의 내각의 합에서 점 $P$에 모인 각의 합인 (나)를 빼면 원래 다각형의 내각의 합이다. 따라서 외각의 합은 $180^\\circ n-\\{180^\\circ\\times\\text{(가)}-\\text{(나)}\\}=$ (다) 이다. (4점)",
+            "termId": 715
+          }
+        ],
+        "method": [
+          {
+            "term": "분할",
+            "src": "solution",
+            "quote": "$P$에서 나머지 꼭짓점으로 연결하면 삼각형은 $n-1$개 생긴다.",
+            "termId": 335,
+            "evidenceType": "IMPLIED",
+            "justification": "변 위의 점에서 나머지 꼭짓점을 연결하여 생긴 삼각형 수를 센다."
+          },
+          {
+            "term": "평각",
+            "src": "solution",
+            "quote": "$P$에 모인 각의 합은 일직선의 각인 $180^\\circ$이다.",
+            "termId": 406,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "내각",
+            "src": "solution",
+            "quote": "다각형의 내각의 합은",
+            "termId": 714,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "외각",
+            "src": "solution",
+            "quote": "한 꼭짓점에서 내각과 외각의 합은 $180^\\circ$이므로 외각의 합은",
+            "termId": 715,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "볼록 $n$각형의 한 변의 내부에 점 $P$를 잡고, $P$를 그 변의 양 끝점 이외의 모든 꼭짓점과 연결하였다. 다음 설명의 빈칸 (가), (나), (다)에 알맞은 것을 차례로 고른 것은?",
+            "termId": 144
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "변 위 점에서 n−1개의 삼각형으로 분할하고 원래 꼭짓점이 아닌 P의 평각180도를 빼 내각합과 외각합을 유도한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4c5ae40db12fb2be8f1fb2272a90726f1dd94e11643524966ac6180600b578dd"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "01a00171deca219e6f6f48c8a1343d6df11c8cdea797d7aaf4d78fae54e816c3"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 11,
+      "questionUid": "qid_v1_966b15cde21c2f1d25a936467ddba172e51dad5fcc45f2a2eca72e6ea8b39362",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정다각형",
+            "src": "stem",
+            "quote": "정십팔각형의 꼭짓점을 둘레를 따라 $A_1,A_2,\\ldots,A_{18}$이라 하자. 이 정십팔각형의 대각선 중 양 끝점의 정확히 한 점만 $A_1,A_2,A_4,A_5$ 중에 있는 대각선의 개수는? (4점)",
+            "termId": 169
+          },
+          {
+            "term": "대각선",
+            "src": "stem",
+            "quote": "정십팔각형의 꼭짓점을 둘레를 따라 $A_1,A_2,\\ldots,A_{18}$이라 하자. 이 정십팔각형의 대각선 중 양 끝점의 정확히 한 점만 $A_1,A_2,A_4,A_5$ 중에 있는 대각선의 개수는? (4점)",
+            "termId": 310
+          }
+        ],
+        "goal": [
+          {
+            "term": "대각선",
+            "src": "stem",
+            "quote": "정십팔각형의 꼭짓점을 둘레를 따라 $A_1,A_2,\\ldots,A_{18}$이라 하자. 이 정십팔각형의 대각선 중 양 끝점의 정확히 한 점만 $A_1,A_2,A_4,A_5$ 중에 있는 대각선의 개수는? (4점)",
+            "termId": 310
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "정십팔각형의 꼭짓점을 둘레를 따라 $A_1,A_2,\\ldots,A_{18}$이라 하자. 이 정십팔각형의 대각선 중 양 끝점의 정확히 한 점만 $A_1,A_2,A_4,A_5$ 중에 있는 대각선의 개수는? (4점)",
+            "termId": 129
+          }
+        ],
+        "method": [
+          {
+            "term": "대각선",
+            "src": "solution",
+            "quote": "정십팔각형의 한 꼭짓점에서 그을 수 있는 대각선은",
+            "termId": 310,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "이웃",
+            "src": "solution",
+            "quote": "이 중 $A_1A_2$, $A_4A_5$는 이웃한 꼭짓점을 잇는 변이다.",
+            "termId": 386,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "포함배제의원리",
+            "src": "solution",
+            "quote": "이 네 대각선은 처음에 각각 두 번씩 세었으며, 정확히 한 끝점만 지정된다는 조건에 맞지 않는다.",
+            "termId": 472,
+            "evidenceType": "IMPLIED",
+            "justification": "지정한 두 끝점 사이 대각선4개는 두 번 세였고 목표에서 완전히 제외해야 하므로8을 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "정십팔각형의 꼭짓점을 둘레를 따라 $A_1,A_2,\\ldots,A_{18}$이라 하자. 이 정십팔각형의 대각선 중 양 끝점의 정확히 한 점만 $A_1,A_2,A_4,A_5$ 중에 있는 대각선의 개수는? (4점)",
+            "termId": 129
+          },
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "정십팔각형의 꼭짓점을 둘레를 따라 $A_1,A_2,\\ldots,A_{18}$이라 하자. 이 정십팔각형의 대각선 중 양 끝점의 정확히 한 점만 $A_1,A_2,A_4,A_5$ 중에 있는 대각선의 개수는? (4점)",
+            "termId": 311
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "지정4점에서의60개를 센 후 그4점 사이6개 선분 중 인접변2개를 제외한 대각선4개의 두 번 셈8을 모두 빼52를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "33fc63598e87f797a07ebaccf0b0886035b6d60f4dab3cc8531896cf49833117"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "56729498dcfb0753c4c514f21823e0a4c59b3575e80341f652430fe257a9488d"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 12,
+      "questionUid": "qid_v1_f4d17e88d7b62462dbb9c88427a0e450755cfc902b380a5bb897b0c5ab647e46",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "구",
+            "src": "stem",
+            "quote": "구를 중심을 지나고 서로 수직인 세 평면으로 $8$등분하였다. 이 중 중심에 대하여 서로 마주 보는 두 조각을 떼어 내었더니 남은 입체도형의 부피가 $64\\pi\\,\\mathrm{cm}^3$이었다. 남은 입체도형의 겉넓이는? (4점)",
+            "termId": 415
+          },
+          {
+            "term": "부피",
+            "src": "stem",
+            "quote": "구를 중심을 지나고 서로 수직인 세 평면으로 $8$등분하였다. 이 중 중심에 대하여 서로 마주 보는 두 조각을 떼어 내었더니 남은 입체도형의 부피가 $64\\pi\\,\\mathrm{cm}^3$이었다. 남은 입체도형의 겉넓이는? (4점)",
+            "termId": 219
+          },
+          {
+            "term": "입체도형",
+            "src": "stem",
+            "quote": "구를 중심을 지나고 서로 수직인 세 평면으로 $8$등분하였다. 이 중 중심에 대하여 서로 마주 보는 두 조각을 떼어 내었더니 남은 입체도형의 부피가 $64\\pi\\,\\mathrm{cm}^3$이었다. 남은 입체도형의 겉넓이는? (4점)",
+            "termId": 171
+          }
+        ],
+        "goal": [
+          {
+            "term": "겉넓이",
+            "src": "stem",
+            "quote": "구를 중심을 지나고 서로 수직인 세 평면으로 $8$등분하였다. 이 중 중심에 대하여 서로 마주 보는 두 조각을 떼어 내었더니 남은 입체도형의 부피가 $64\\pi\\,\\mathrm{cm}^3$이었다. 남은 입체도형의 겉넓이는? (4점)",
+            "termId": 220
+          }
+        ],
+        "method": [
+          {
+            "term": "부피",
+            "src": "solution",
+            "quote": "$8$조각 중 $6$조각이 남으므로 남은 부피는 구 전체의 $\\dfrac34$이다.",
+            "termId": 219,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "구의 반지름을 $r\\,\\mathrm{cm}$라 하자.",
+            "termId": 153,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "겉넓이",
+            "src": "solution",
+            "quote": "따라서 겉넓이는",
+            "termId": 220,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "사분원",
+            "src": "solution",
+            "quote": "떼어 낸 조각 하나마다 반지름 $4\\,\\mathrm{cm}$인 사분원 모양의 평면이 $3$개 생긴다.",
+            "termId": 621,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "여섯 평면의 넓이는",
+            "termId": 286,
+            "evidenceType": "IMPLIED",
+            "justification": "남은 곡면에 새로 드러난 여섯 절단면 넓이를 합한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "분할",
+            "src": "stem",
+            "quote": "구를 중심을 지나고 서로 수직인 세 평면으로 $8$등분하였다. 이 중 중심에 대하여 서로 마주 보는 두 조각을 떼어 내었더니 남은 입체도형의 부피가 $64\\pi\\,\\mathrm{cm}^3$이었다. 남은 입체도형의 겉넓이는? (4점)",
+            "termId": 335
+          },
+          {
+            "term": "위치관계",
+            "src": "stem",
+            "quote": "구를 중심을 지나고 서로 수직인 세 평면으로 $8$등분하였다. 이 중 중심에 대하여 서로 마주 보는 두 조각을 떼어 내었더니 남은 입체도형의 부피가 $64\\pi\\,\\mathrm{cm}^3$이었다. 남은 입체도형의 겉넓이는? (4점)",
+            "termId": 307
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "남은6/8구의 부피로 r=4를 구하고 곡면3/4와 서로 마주 보는 결손이 만드는 사분원 절단면6개의 넓이를 합한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6f8375526f9de7a11a526e728486833a4b3c844b0d079fd2497e1fc174c010b6"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f0bfc14bc91bf5517e67687a604abfc7b742ade69e399b67401c5259aebca617"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 13,
+      "questionUid": "qid_v1_b174581af283c59db213e58db294d4c2a6aed46ac3b64eda95b1b033f09c536b",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $AD=9\\,\\mathrm{cm}$이다. 점 $E$는 $AD$ 위에 있고 $AE=3\\,\\mathrm{cm}$이다. 직사각형에서 삼각형 $ABE$를 떼어 내고, 중심이 $D$이고 선분 $DC$를 한 반지름으로 하는 사분원을 직사각형의 바깥쪽에 붙였다. 사분원의 다른 반지름은 선분 $AD$를 $D$ 쪽으로 연장한 부분에 놓인다. 이 평면도형을 직선 $AD$를 회전축으로 하여 한 바퀴 회전시킬 때 생기는 입체도형의 부피는? (4점)",
+            "termId": 165
+          },
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $AD=9\\,\\mathrm{cm}$이다. 점 $E$는 $AD$ 위에 있고 $AE=3\\,\\mathrm{cm}$이다. 직사각형에서 삼각형 $ABE$를 떼어 내고, 중심이 $D$이고 선분 $DC$를 한 반지름으로 하는 사분원을 직사각형의 바깥쪽에 붙였다. 사분원의 다른 반지름은 선분 $AD$를 $D$ 쪽으로 연장한 부분에 놓인다. 이 평면도형을 직선 $AD$를 회전축으로 하여 한 바퀴 회전시킬 때 생기는 입체도형의 부피는? (4점)",
+            "termId": 158
+          },
+          {
+            "term": "사분원",
+            "src": "stem",
+            "quote": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $AD=9\\,\\mathrm{cm}$이다. 점 $E$는 $AD$ 위에 있고 $AE=3\\,\\mathrm{cm}$이다. 직사각형에서 삼각형 $ABE$를 떼어 내고, 중심이 $D$이고 선분 $DC$를 한 반지름으로 하는 사분원을 직사각형의 바깥쪽에 붙였다. 사분원의 다른 반지름은 선분 $AD$를 $D$ 쪽으로 연장한 부분에 놓인다. 이 평면도형을 직선 $AD$를 회전축으로 하여 한 바퀴 회전시킬 때 생기는 입체도형의 부피는? (4점)",
+            "termId": 621
+          },
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $AD=9\\,\\mathrm{cm}$이다. 점 $E$는 $AD$ 위에 있고 $AE=3\\,\\mathrm{cm}$이다. 직사각형에서 삼각형 $ABE$를 떼어 내고, 중심이 $D$이고 선분 $DC$를 한 반지름으로 하는 사분원을 직사각형의 바깥쪽에 붙였다. 사분원의 다른 반지름은 선분 $AD$를 $D$ 쪽으로 연장한 부분에 놓인다. 이 평면도형을 직선 $AD$를 회전축으로 하여 한 바퀴 회전시킬 때 생기는 입체도형의 부피는? (4점)",
+            "termId": 172
+          }
+        ],
+        "goal": [
+          {
+            "term": "부피",
+            "src": "stem",
+            "quote": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $AD=9\\,\\mathrm{cm}$이다. 점 $E$는 $AD$ 위에 있고 $AE=3\\,\\mathrm{cm}$이다. 직사각형에서 삼각형 $ABE$를 떼어 내고, 중심이 $D$이고 선분 $DC$를 한 반지름으로 하는 사분원을 직사각형의 바깥쪽에 붙였다. 사분원의 다른 반지름은 선분 $AD$를 $D$ 쪽으로 연장한 부분에 놓인다. 이 평면도형을 직선 $AD$를 회전축으로 하여 한 바퀴 회전시킬 때 생기는 입체도형의 부피는? (4점)",
+            "termId": 219
+          }
+        ],
+        "method": [
+          {
+            "term": "원기둥",
+            "src": "solution",
+            "quote": "[키포인트] 직사각형은 원기둥, 사분원은 반구, 떼어 낸 직각삼각형은 원뿔 모양의 빈 공간이 된다.",
+            "termId": 711,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "구",
+            "src": "solution",
+            "quote": "반구의 부피는",
+            "termId": 415,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반구",
+            "src": "solution",
+            "quote": "반구의 부피는",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "원뿔",
+            "src": "solution",
+            "quote": "[키포인트] 직사각형은 원기둥, 사분원은 반구, 떼어 낸 직각삼각형은 원뿔 모양의 빈 공간이 된다.",
+            "termId": 712,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "$81\\pi+18\\pi-9\\pi=90\\pi\\,\\mathrm{cm}^3$이다.",
+            "termId": 288,
+            "evidenceType": "IMPLIED",
+            "justification": "붙인 반구의 부피를 더하고 회전하여 생긴 빈 원뿔을 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $AD=9\\,\\mathrm{cm}$이다. 점 $E$는 $AD$ 위에 있고 $AE=3\\,\\mathrm{cm}$이다. 직사각형에서 삼각형 $ABE$를 떼어 내고, 중심이 $D$이고 선분 $DC$를 한 반지름으로 하는 사분원을 직사각형의 바깥쪽에 붙였다. 사분원의 다른 반지름은 선분 $AD$를 $D$ 쪽으로 연장한 부분에 놓인다. 이 평면도형을 직선 $AD$를 회전축으로 하여 한 바퀴 회전시킬 때 생기는 입체도형의 부피는? (4점)",
+            "termId": 172
+          },
+          {
+            "term": "위치관계",
+            "src": "stem",
+            "quote": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $AD=9\\,\\mathrm{cm}$이다. 점 $E$는 $AD$ 위에 있고 $AE=3\\,\\mathrm{cm}$이다. 직사각형에서 삼각형 $ABE$를 떼어 내고, 중심이 $D$이고 선분 $DC$를 한 반지름으로 하는 사분원을 직사각형의 바깥쪽에 붙였다. 사분원의 다른 반지름은 선분 $AD$를 $D$ 쪽으로 연장한 부분에 놓인다. 이 평면도형을 직선 $AD$를 회전축으로 하여 한 바퀴 회전시킬 때 생기는 입체도형의 부피는? (4점)",
+            "termId": 307
+          },
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "직사각형 $ABCD$에서 $AB=3\\,\\mathrm{cm}$, $AD=9\\,\\mathrm{cm}$이다. 점 $E$는 $AD$ 위에 있고 $AE=3\\,\\mathrm{cm}$이다. 직사각형에서 삼각형 $ABE$를 떼어 내고, 중심이 $D$이고 선분 $DC$를 한 반지름으로 하는 사분원을 직사각형의 바깥쪽에 붙였다. 사분원의 다른 반지름은 선분 $AD$를 $D$ 쪽으로 연장한 부분에 놓인다. 이 평면도형을 직선 $AD$를 회전축으로 하여 한 바퀴 회전시킬 때 생기는 입체도형의 부피는? (4점)",
+            "termId": 144
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "직사각형·붙인 사분원·뺀 삼각형을 원기둥81π, 반구18π, 빈 원뿔9π로 대응시켜 합차90π를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8db8e00d8c1f7cc7de9798d12f261f62c9b32074f00eaaa8805edaee7210b537"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8caa310444683d3f4d0d1a20883f312be39a68f994fd31e39b634780af3dd8f3"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 14,
+      "questionUid": "qid_v1_186350f84e505a068bf6866924ac0e18ac2d968efd76498416289408f116c4db",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "각뿔",
+            "src": "stem",
+            "quote": "밑면이 정사각형이고 옆면이 모두 합동인 사각뿔 모양의 종이 모형을 밑면부터 수평인 물속에 일부 담갔다. 물에 잠긴 부분은 사각뿔대 모양이고, 밑면의 한 변은 $6\\,\\mathrm{cm}$, 수면과 모형이 만나는 정사각형의 한 변은 $4\\,\\mathrm{cm}$이다. 물에 젖은 종이의 넓이가 $156\\,\\mathrm{cm}^2$일 때, 젖은 사다리꼴 옆면 한 개의 높이는? (4점)",
+            "termId": 713
+          },
+          {
+            "term": "각뿔대",
+            "src": "stem",
+            "quote": "밑면이 정사각형이고 옆면이 모두 합동인 사각뿔 모양의 종이 모형을 밑면부터 수평인 물속에 일부 담갔다. 물에 잠긴 부분은 사각뿔대 모양이고, 밑면의 한 변은 $6\\,\\mathrm{cm}$, 수면과 모형이 만나는 정사각형의 한 변은 $4\\,\\mathrm{cm}$이다. 물에 젖은 종이의 넓이가 $156\\,\\mathrm{cm}^2$일 때, 젖은 사다리꼴 옆면 한 개의 높이는? (4점)",
+            "termId": 411
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "밑면이 정사각형이고 옆면이 모두 합동인 사각뿔 모양의 종이 모형을 밑면부터 수평인 물속에 일부 담갔다. 물에 잠긴 부분은 사각뿔대 모양이고, 밑면의 한 변은 $6\\,\\mathrm{cm}$, 수면과 모형이 만나는 정사각형의 한 변은 $4\\,\\mathrm{cm}$이다. 물에 젖은 종이의 넓이가 $156\\,\\mathrm{cm}^2$일 때, 젖은 사다리꼴 옆면 한 개의 높이는? (4점)",
+            "termId": 213
+          }
+        ],
+        "goal": [
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "밑면이 정사각형이고 옆면이 모두 합동인 사각뿔 모양의 종이 모형을 밑면부터 수평인 물속에 일부 담갔다. 물에 잠긴 부분은 사각뿔대 모양이고, 밑면의 한 변은 $6\\,\\mathrm{cm}$, 수면과 모형이 만나는 정사각형의 한 변은 $4\\,\\mathrm{cm}$이다. 물에 젖은 종이의 넓이가 $156\\,\\mathrm{cm}^2$일 때, 젖은 사다리꼴 옆면 한 개의 높이는? (4점)",
+            "termId": 167
+          },
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "밑면이 정사각형이고 옆면이 모두 합동인 사각뿔 모양의 종이 모형을 밑면부터 수평인 물속에 일부 담갔다. 물에 잠긴 부분은 사각뿔대 모양이고, 밑면의 한 변은 $6\\,\\mathrm{cm}$, 수면과 모형이 만나는 정사각형의 한 변은 $4\\,\\mathrm{cm}$이다. 물에 젖은 종이의 넓이가 $156\\,\\mathrm{cm}^2$일 때, 젖은 사다리꼴 옆면 한 개의 높이는? (4점)",
+            "termId": 218
+          }
+        ],
+        "method": [
+          {
+            "term": "밑넓이",
+            "src": "solution",
+            "quote": "아랫면의 넓이는",
+            "termId": 653,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "제외",
+            "src": "solution",
+            "quote": "[키포인트] 물에 젖은 부분은 밑면과 네 옆면의 아래쪽이다. 수면은 모형의 면이 아니므로 넓이에 포함하지 않는다.",
+            "termId": 323,
+            "evidenceType": "IMPLIED",
+            "justification": "모형에 속하지 않는 수면은 젖은 종이 넓이에서 제외한다."
+          },
+          {
+            "term": "합동",
+            "src": "solution",
+            "quote": "옆면은 모두 합동이므로 한 개의 넓이는",
+            "termId": 193,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "사다리꼴",
+            "src": "solution",
+            "quote": "구하는 사다리꼴의 높이를 $h\\,\\mathrm{cm}$라 하면",
+            "termId": 167,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "$5h=30$이므로 $h=6$이다.",
+            "termId": 64,
+            "evidenceType": "IMPLIED",
+            "justification": "젖은 옆면 하나의 넓이30을 두 밑변6,4의 사다리꼴 넓이식에 넣는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "합동",
+            "src": "stem",
+            "quote": "밑면이 정사각형이고 옆면이 모두 합동인 사각뿔 모양의 종이 모형을 밑면부터 수평인 물속에 일부 담갔다. 물에 잠긴 부분은 사각뿔대 모양이고, 밑면의 한 변은 $6\\,\\mathrm{cm}$, 수면과 모형이 만나는 정사각형의 한 변은 $4\\,\\mathrm{cm}$이다. 물에 젖은 종이의 넓이가 $156\\,\\mathrm{cm}^2$일 때, 젖은 사다리꼴 옆면 한 개의 높이는? (4점)",
+            "termId": 193
+          },
+          {
+            "term": "위치관계",
+            "src": "stem",
+            "quote": "밑면이 정사각형이고 옆면이 모두 합동인 사각뿔 모양의 종이 모형을 밑면부터 수평인 물속에 일부 담갔다. 물에 잠긴 부분은 사각뿔대 모양이고, 밑면의 한 변은 $6\\,\\mathrm{cm}$, 수면과 모형이 만나는 정사각형의 한 변은 $4\\,\\mathrm{cm}$이다. 물에 젖은 종이의 넓이가 $156\\,\\mathrm{cm}^2$일 때, 젖은 사다리꼴 옆면 한 개의 높이는? (4점)",
+            "termId": 307
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "젖은종이156에서 밑면36을 빼 네 합동 옆면에 나누고 각 사다리꼴의 넓이30으로 높이6을 역산한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "717685d9061625ee767df428b864cb35d074438dced1f7242e4084b384f4ec10"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "14cdc1f1d856fbcb13c9045491e5f1fc5cba5587056e783ecb1b51c6cf63d102"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 15,
+      "questionUid": "qid_v1_648d10c8ba7f02bb731f11af67f8dd61cb6995980019038bce6dbe01e357d54b",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "학생 $40$명의 통학 시간을 조사하였다. 통학 시간이 $20$분 이상 $30$분 미만인 계급의 상대도수가 $0.15$일 때, 이 계급의 학생 수는? (4점)",
+            "termId": 267
+          },
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "학생 $40$명의 통학 시간을 조사하였다. 통학 시간이 $20$분 이상 $30$분 미만인 계급의 상대도수가 $0.15$일 때, 이 계급의 학생 수는? (4점)",
+            "termId": 261
+          }
+        ],
+        "goal": [
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "학생 $40$명의 통학 시간을 조사하였다. 통학 시간이 $20$분 이상 $30$분 미만인 계급의 상대도수가 $0.15$일 때, 이 계급의 학생 수는? (4점)",
+            "termId": 732
+          }
+        ],
+        "method": [
+          {
+            "term": "상대도수",
+            "src": "solution",
+            "quote": "[키포인트] 한 계급의 도수는 전체 도수에 그 계급의 상대도수를 곱한 값이다.",
+            "termId": 267,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "$40\\times0.15=6$명이다.",
+            "termId": 732,
+            "evidenceType": "IMPLIED",
+            "justification": "전체도수40에 계급 상대도수0.15를 곱해 실제 인원6을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "학생 $40$명의 통학 시간을 조사하였다. 통학 시간이 $20$분 이상 $30$분 미만인 계급의 상대도수가 $0.15$일 때, 이 계급의 학생 수는? (4점)",
+            "termId": 296
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "전체도수40과 계급 상대도수0.15의 곱으로 해당 인원6을 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c26929dd71c53516999d25135f0ad63e053a737eef0fc95238bb18e843df5bf2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "47b46ad35877894cc4e4643d8b390d21d885cc69830f623b70bc7107e6e5fccb"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 16,
+      "questionUid": "qid_v1_4755e9f44b97b24cdcd517ddb58bbc47e42ffdca97ff1b7a0ad097900d4dce99",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "도수분포표",
+            "src": "stem",
+            "quote": "다음은 두 반 학생들의 하루 독서 시간을 조사한 표이다. $1$반은 $40$명이고, $2$반의 전체 학생 수는 표에서 구할 수 있다. 빈칸 $a$, $b$에 대하여 $b-10a$의 값은?",
+            "termId": 266
+          },
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "| 시간(분) | 1반 도수(명) | 1반 상대도수 | 2반 도수(명) | 2반 상대도수 |",
+            "termId": 267
+          },
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "| 시간(분) | 1반 도수(명) | 1반 상대도수 | 2반 도수(명) | 2반 상대도수 |",
+            "termId": 732
+          }
+        ],
+        "goal": [
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "다음은 두 반 학생들의 하루 독서 시간을 조사한 표이다. $1$반은 $40$명이고, $2$반의 전체 학생 수는 표에서 구할 수 있다. 빈칸 $a$, $b$에 대하여 $b-10a$의 값은?",
+            "termId": 732
+          },
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "다음은 두 반 학생들의 하루 독서 시간을 조사한 표이다. $1$반은 $40$명이고, $2$반의 전체 학생 수는 표에서 구할 수 있다. 빈칸 $a$, $b$에 대하여 $b-10a$의 값은?",
+            "termId": 267
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "다음은 두 반 학생들의 하루 독서 시간을 조사한 표이다. $1$반은 $40$명이고, $2$반의 전체 학생 수는 표에서 구할 수 있다. 빈칸 $a$, $b$에 대하여 $b-10a$의 값은?",
+            "termId": 131
+          }
+        ],
+        "method": [
+          {
+            "term": "상대도수",
+            "src": "solution",
+            "quote": "[키포인트] 두 반의 전체 학생 수를 구분하여 상대도수와 도수를 계산한다.",
+            "termId": 267,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "$1$반의 전체 학생 수는 $40$명이므로",
+            "termId": 732,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "$6\\div0.10=60$명이다.",
+            "termId": 289,
+            "evidenceType": "IMPLIED",
+            "justification": "한 계급 도수6을 상대도수0.10으로 나누어2반의 전체60을 복원한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "| $10$ 이상 $20$ 미만 | $8$ | $a$ | $12$ | $0.20$ |",
+            "termId": 296
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "1반의 비8/40과2반의 전체6/0.10을 각각 구분하여 a=0.2,b=15를 복원한 뒤 b−10a를 계산한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "6c01089c24bc09a574a3b8b50bec6242c69d09c250e5419b6b0f2c60241fced1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "498357652946d9ebc984604359356baca03d1813ee48228b2538f5242fe5808f"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 17,
+      "questionUid": "qid_v1_c1530f0133e23a6118566264d921c0692630858bf409ba5a297dc459a8b792cc",
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "두 학교의 학생들을 조사하였다. $A$학교는 $40$명 중 $12$명, $B$학교는 $60$명 중 $18$명의 통학 시간이 $20$분 이상이었다. 이에 대한 설명으로 옳지 않은 것은? (4점)",
+            "termId": 261
+          },
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "두 학교의 학생들을 조사하였다. $A$학교는 $40$명 중 $12$명, $B$학교는 $60$명 중 $18$명의 통학 시간이 $20$분 이상이었다. 이에 대한 설명으로 옳지 않은 것은? (4점)",
+            "termId": 732
+          }
+        ],
+        "goal": [
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "두 학교의 학생들을 조사하였다. $A$학교는 $40$명 중 $12$명, $B$학교는 $60$명 중 $18$명의 통학 시간이 $20$분 이상이었다. 이에 대한 설명으로 옳지 않은 것은? (4점)",
+            "termId": 267
+          },
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "두 학교의 학생들을 조사하였다. $A$학교는 $40$명 중 $12$명, $B$학교는 $60$명 중 $18$명의 통학 시간이 $20$분 이상이었다. 이에 대한 설명으로 옳지 않은 것은? (4점)",
+            "termId": 132
+          }
+        ],
+        "method": [
+          {
+            "term": "상대도수",
+            "src": "solution",
+            "quote": "$A$학교의 상대도수는",
+            "termId": 267,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "③ $18>12$이므로 학생 수는 $B$학교가 더 많다. 옳다.",
+            "termId": 28,
+            "evidenceType": "IMPLIED",
+            "justification": "실제 학생수18과12를 비교하는 판단과 비율0.3의 비교를 분리한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "⑤ 두 학교를 합친 전체 학생 수는 $40+60=100$명이다.",
+            "termId": 286,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비율",
+            "src": "solution",
+            "quote": "비율은 $\\dfrac{30}{100}\\times100=30\\%$이므로 옳다.",
+            "termId": 650,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "두 학교의 학생들을 조사하였다. $A$학교는 $40$명 중 $12$명, $B$학교는 $60$명 중 $18$명의 통학 시간이 $20$분 이상이었다. 이에 대한 설명으로 옳지 않은 것은? (4점)",
+            "termId": 296
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "두 집단의12/40,18/60과 합친30/100이 모두0.3임을 확인하면서 실제 인원수는 다름을 구별한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c76cbf43b827b98c15373a81ab2a98f0c47675555f89c4406a3c1cc216ac6628"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fca4b599c4ee5eb55e74ca4854b632abfe09e49fae4ba20f91577fdec4c5be0c"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 18,
+      "questionUid": "qid_v1_3bd773256534076e07806d61a8cbd9bcf0ec866fb933f4294fb3b7bf1536d237",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "히스토그램",
+            "src": "stem",
+            "quote": "다음은 어느 동아리 학생들의 하루 운동 시간을 나타낸 히스토그램이다. $20$분 이상 $25$분 미만인 계급의 막대가 지워졌다. 운동 시간이 $10$분 이상 $20$분 미만인 학생이 전체의 $20\\%$일 때, 지워진 계급의 학생 수는? (4점)",
+            "termId": 416
+          },
+          {
+            "term": "계급",
+            "src": "stem",
+            "quote": "다음은 어느 동아리 학생들의 하루 운동 시간을 나타낸 히스토그램이다. $20$분 이상 $25$분 미만인 계급의 막대가 지워졌다. 운동 시간이 $10$분 이상 $20$분 미만인 학생이 전체의 $20\\%$일 때, 지워진 계급의 학생 수는? (4점)",
+            "termId": 418
+          },
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "다음은 어느 동아리 학생들의 하루 운동 시간을 나타낸 히스토그램이다. $20$분 이상 $25$분 미만인 계급의 막대가 지워졌다. 운동 시간이 $10$분 이상 $20$분 미만인 학생이 전체의 $20\\%$일 때, 지워진 계급의 학생 수는? (4점)",
+            "termId": 650
+          }
+        ],
+        "goal": [
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "다음은 어느 동아리 학생들의 하루 운동 시간을 나타낸 히스토그램이다. $20$분 이상 $25$분 미만인 계급의 막대가 지워졌다. 운동 시간이 $10$분 이상 $20$분 미만인 학생이 전체의 $20\\%$일 때, 지워진 계급의 학생 수는? (4점)",
+            "termId": 732
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "$3+5=8$명이다.",
+            "termId": 286,
+            "evidenceType": "IMPLIED",
+            "justification": "두 알려진 계급의 도수를 합한다."
+          },
+          {
+            "term": "상대도수",
+            "src": "solution",
+            "quote": "이 $8$명이 전체의 $20\\%=0.2$이므로 전체 학생 수는",
+            "termId": 267,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "이 $8$명이 전체의 $20\\%=0.2$이므로 전체 학생 수는",
+            "termId": 732,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "$40-28=12$명이다.",
+            "termId": 288,
+            "evidenceType": "IMPLIED",
+            "justification": "복원한 전체40에서 보이는 다섯 계급28을 뺀다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "다음은 어느 동아리 학생들의 하루 운동 시간을 나타낸 히스토그램이다. $20$분 이상 $25$분 미만인 계급의 막대가 지워졌다. 운동 시간이 $10$분 이상 $20$분 미만인 학생이 전체의 $20\\%$일 때, 지워진 계급의 학생 수는? (4점)",
+            "termId": 296
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "비율20%에 해당하는 두 막대의 도수합8로 전체40을 복원하고 나머지 보이는 도수합28을 빼누락12를 얻는다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "165a19df586ce09a2bcb11c9f0cb2e6ca49e2a1ff0dcc08339e770832bed6272"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "bb27bb1a954edfcafc21375deba52bd5899185d16e5bf0493d342126870024c0"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 19,
+      "questionUid": "qid_v1_25093981976dfc05796c5bde78739cec081b049b4e25e5b3d8656c5e05651b7c",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "다음 그래프는 두 학교 $A$, $B$ 학생들의 하루 독서 시간에 대한 상대도수의 분포를 나타낸 것이다. 조사한 $A$학교 학생 수는 $B$학교보다 $40$명 많다. $B$학교에서 독서 시간이 $30$분 이상 $40$분 미만인 학생이 $72$명일 때, 두 학교의 독서 시간이 $20$분 이상 $30$분 미만인 학생 수의 차는? (4점)",
+            "termId": 267
+          },
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "다음 그래프는 두 학교 $A$, $B$ 학생들의 하루 독서 시간에 대한 상대도수의 분포를 나타낸 것이다. 조사한 $A$학교 학생 수는 $B$학교보다 $40$명 많다. $B$학교에서 독서 시간이 $30$분 이상 $40$분 미만인 학생이 $72$명일 때, 두 학교의 독서 시간이 $20$분 이상 $30$분 미만인 학생 수의 차는? (4점)",
+            "termId": 261
+          },
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "다음 그래프는 두 학교 $A$, $B$ 학생들의 하루 독서 시간에 대한 상대도수의 분포를 나타낸 것이다. 조사한 $A$학교 학생 수는 $B$학교보다 $40$명 많다. $B$학교에서 독서 시간이 $30$분 이상 $40$분 미만인 학생이 $72$명일 때, 두 학교의 독서 시간이 $20$분 이상 $30$분 미만인 학생 수의 차는? (4점)",
+            "termId": 732
+          }
+        ],
+        "goal": [
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "다음 그래프는 두 학교 $A$, $B$ 학생들의 하루 독서 시간에 대한 상대도수의 분포를 나타낸 것이다. 조사한 $A$학교 학생 수는 $B$학교보다 $40$명 많다. $B$학교에서 독서 시간이 $30$분 이상 $40$분 미만인 학생이 $72$명일 때, 두 학교의 독서 시간이 $20$분 이상 $30$분 미만인 학생 수의 차는? (4점)",
+            "termId": 732
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "다음 그래프는 두 학교 $A$, $B$ 학생들의 하루 독서 시간에 대한 상대도수의 분포를 나타낸 것이다. 조사한 $A$학교 학생 수는 $B$학교보다 $40$명 많다. $B$학교에서 독서 시간이 $30$분 이상 $40$분 미만인 학생이 $72$명일 때, 두 학교의 독서 시간이 $20$분 이상 $30$분 미만인 학생 수의 차는? (4점)",
+            "termId": 288
+          }
+        ],
+        "method": [
+          {
+            "term": "상대도수",
+            "src": "solution",
+            "quote": "그래프에서 $B$학교의 $30$분 이상 $40$분 미만인 계급의 상대도수는 $0.30$이다.",
+            "termId": 267,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "이 계급의 학생이 $72$명이므로 $B$학교의 전체는",
+            "termId": 732,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "다음 그래프는 두 학교 $A$, $B$ 학생들의 하루 독서 시간에 대한 상대도수의 분포를 나타낸 것이다. 조사한 $A$학교 학생 수는 $B$학교보다 $40$명 많다. $B$학교에서 독서 시간이 $30$분 이상 $40$분 미만인 학생이 $72$명일 때, 두 학교의 독서 시간이 $20$분 이상 $30$분 미만인 학생 수의 차는? (4점)",
+            "termId": 288
+          },
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "다음 그래프는 두 학교 $A$, $B$ 학생들의 하루 독서 시간에 대한 상대도수의 분포를 나타낸 것이다. 조사한 $A$학교 학생 수는 $B$학교보다 $40$명 많다. $B$학교에서 독서 시간이 $30$분 이상 $40$분 미만인 학생이 $72$명일 때, 두 학교의 독서 시간이 $20$분 이상 $30$분 미만인 학생 수의 차는? (4점)",
+            "termId": 296
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "B의72/0.30으로 전체240을 구하고 차40으로 A전체280을 복원하여 각 대상 계급70,36의 차를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ff1e09017e9b596ad43b91a813414535b029c6de860407e4237b772d77a43a6c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "541494fca21167999dbf79817aff0976681c6a4bb18f8b151b9416108acc769a"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_7ffeb777202a680bb114068905815a9a83c09db6d79080bc9acfb61dd2b30feb",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "학생 $20$명의 점수를 나타낸 상대도수의 분포표가 다음 조건을 모두 만족시킨다. $a-c$의 값은?",
+            "termId": 267
+          },
+          {
+            "term": "중앙값",
+            "src": "stem",
+            "quote": "(다) 중앙값은 $20.5$점이다.",
+            "termId": 263
+          },
+          {
+            "term": "최빈값",
+            "src": "stem",
+            "quote": "(라) 최빈값은 $20$점으로 유일하며, $20$점을 받은 학생은 $3$명 이상이다.",
+            "termId": 264
+          }
+        ],
+        "goal": [
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "학생 $20$명의 점수를 나타낸 상대도수의 분포표가 다음 조건을 모두 만족시킨다. $a-c$의 값은?",
+            "termId": 267
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "학생 $20$명의 점수를 나타낸 상대도수의 분포표가 다음 조건을 모두 만족시킨다. $a-c$의 값은?",
+            "termId": 288
+          }
+        ],
+        "method": [
+          {
+            "term": "중앙값",
+            "src": "solution",
+            "quote": "점수를 작은 순서로 나열하면 중앙값은 $10$번째와 $11$번째 점수의 평균이다.",
+            "termId": 263,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "최빈값",
+            "src": "solution",
+            "quote": "$20$점인 학생이 적어도 $3$명이므로 $8$, $9$, $10$번째 점수는 모두 $20$점이다.",
+            "termId": 264,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "순서",
+            "src": "solution",
+            "quote": "$20$점인 학생이 적어도 $3$명이므로 $8$, $9$, $10$번째 점수는 모두 $20$점이다.",
+            "termId": 29,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정수",
+            "src": "solution",
+            "quote": "한편 $v<u\\le7$이고 도수는 정수이므로 $v\\le6$이다.",
+            "termId": 2,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "부등식",
+            "src": "solution",
+            "quote": "두 부등식을 함께 만족하려면 $u+v=13$이어야 한다.",
+            "termId": 63,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "(가) 모든 점수는 자연수이다.",
+            "termId": 1
+          },
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "(나) $c<0.2<b<a<1$이다.",
+            "termId": 297
+          },
+          {
+            "term": "최빈값",
+            "src": "stem",
+            "quote": "(라) 최빈값은 $20$점으로 유일하며, $20$점을 받은 학생은 $3$명 이상이다.",
+            "termId": 264
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "중앙 두 값의 합41과20점 반복3회로 u≤7을 얻고 정수도수 w≤3,v<u,총합16을 결합하여 (7,6,4,3)을 유일하게 복원한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "81babd845cce9522038660b195debd36dab4de1e6c92dfd1f736dc68f9eaa218"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "155d8bb7c0c31016dbb22bfd07602929b18f41ea3c8e883b6374fb738472b1ff"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 21,
+      "questionUid": "qid_v1_0dc2b4ed125128d4486287c26cdfbde698a2f65c2586c31d82796c260acbe8e2",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "서답형 1. 삼각형 $ABC$에서 점 $D$는 선분 $BC$의 내부에 있고 $AD=BD=AC$이다. $\\angle BAD+\\angle ACD=102^\\circ$일 때, $\\angle DAC$의 크기를 구하는 과정을 서술하시오. (6점)",
+            "termId": 158
+          },
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "서답형 1. 삼각형 $ABC$에서 점 $D$는 선분 $BC$의 내부에 있고 $AD=BD=AC$이다. $\\angle BAD+\\angle ACD=102^\\circ$일 때, $\\angle DAC$의 크기를 구하는 과정을 서술하시오. (6점)",
+            "termId": 144
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "서답형 1. 삼각형 $ABC$에서 점 $D$는 선분 $BC$의 내부에 있고 $AD=BD=AC$이다. $\\angle BAD+\\angle ACD=102^\\circ$일 때, $\\angle DAC$의 크기를 구하는 과정을 서술하시오. (6점)",
+            "termId": 174
+          }
+        ],
+        "method": [
+          {
+            "term": "이등변삼각형",
+            "src": "solution",
+            "quote": "$AD=BD$이므로 삼각형 $ABD$는 이등변삼각형이다.",
+            "termId": 159,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "평각",
+            "src": "solution",
+            "quote": "$B$, $D$, $C$가 한 직선 위에 있으므로",
+            "termId": 406,
+            "evidenceType": "IMPLIED",
+            "justification": "B,D,C가 일직선이어서 ADC와 ADB가 보각임을 쓴다."
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "$x+2x=102^\\circ$이다.",
+            "termId": 64,
+            "evidenceType": "IMPLIED",
+            "justification": "두 등변삼각형의 밑각 관계를 각의 합102에 연결한다."
+          },
+          {
+            "term": "내각",
+            "src": "solution",
+            "quote": "삼각형 $ADC$의 내각의 합에 따라",
+            "termId": 714,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "서답형 1. 삼각형 $ABC$에서 점 $D$는 선분 $BC$의 내부에 있고 $AD=BD=AC$이다. $\\angle BAD+\\angle ACD=102^\\circ$일 때, $\\angle DAC$의 크기를 구하는 과정을 서술하시오. (6점)",
+            "termId": 144
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "서답형 1. 삼각형 $ABC$에서 점 $D$는 선분 $BC$의 내부에 있고 $AD=BD=AC$이다. $\\angle BAD+\\angle ACD=102^\\circ$일 때, $\\angle DAC$의 크기를 구하는 과정을 서술하시오. (6점)",
+            "termId": 215
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "첫 등변삼각형의 밑각x에서 평각을 통해 다음 밑각2x를 얻고 x+2x=102를 풀어 목표 꼭지각44를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "292c9014240b9df483be9dfd3c0aaef248126c2463862da5b6e4cd163a348d4a"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "130b3405e6bca5d98f187a175099fd7b7b88baa96ff90570f28ee0fbec6c0615"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 22,
+      "questionUid": "qid_v1_557120ae7433527dd52ec18ef424b0604e82dfff8177a32e603d46e9a1e7dbac",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "원기둥",
+            "src": "stem",
+            "quote": "서답형 2. 바깥 반지름이 $10\\,\\mathrm{cm}$, 가운데 뚫린 원기둥의 반지름이 $4\\,\\mathrm{cm}$, 높이가 $20\\,\\mathrm{cm}$인 물통이 있다. 두 원기둥의 중심축과 높이는 같고, 용기의 두께는 생각하지 않는다. 처음에는 물이 물통 용량의 $\\dfrac14$만큼 들어 있었다. 일정한 속도로 물을 넣어 $7$분 만에 가득 채웠다면 $1$분에 넣은 물의 부피를 구하는 과정을 서술하시오. (7점)",
+            "termId": 711
+          },
+          {
+            "term": "부피",
+            "src": "stem",
+            "quote": "서답형 2. 바깥 반지름이 $10\\,\\mathrm{cm}$, 가운데 뚫린 원기둥의 반지름이 $4\\,\\mathrm{cm}$, 높이가 $20\\,\\mathrm{cm}$인 물통이 있다. 두 원기둥의 중심축과 높이는 같고, 용기의 두께는 생각하지 않는다. 처음에는 물이 물통 용량의 $\\dfrac14$만큼 들어 있었다. 일정한 속도로 물을 넣어 $7$분 만에 가득 채웠다면 $1$분에 넣은 물의 부피를 구하는 과정을 서술하시오. (7점)",
+            "termId": 219
+          },
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "서답형 2. 바깥 반지름이 $10\\,\\mathrm{cm}$, 가운데 뚫린 원기둥의 반지름이 $4\\,\\mathrm{cm}$, 높이가 $20\\,\\mathrm{cm}$인 물통이 있다. 두 원기둥의 중심축과 높이는 같고, 용기의 두께는 생각하지 않는다. 처음에는 물이 물통 용량의 $\\dfrac14$만큼 들어 있었다. 일정한 속도로 물을 넣어 $7$분 만에 가득 채웠다면 $1$분에 넣은 물의 부피를 구하는 과정을 서술하시오. (7점)",
+            "termId": 153
+          }
+        ],
+        "goal": [
+          {
+            "term": "부피",
+            "src": "stem",
+            "quote": "서답형 2. 바깥 반지름이 $10\\,\\mathrm{cm}$, 가운데 뚫린 원기둥의 반지름이 $4\\,\\mathrm{cm}$, 높이가 $20\\,\\mathrm{cm}$인 물통이 있다. 두 원기둥의 중심축과 높이는 같고, 용기의 두께는 생각하지 않는다. 처음에는 물이 물통 용량의 $\\dfrac14$만큼 들어 있었다. 일정한 속도로 물을 넣어 $7$분 만에 가득 채웠다면 $1$분에 넣은 물의 부피를 구하는 과정을 서술하시오. (7점)",
+            "termId": 219
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "[키포인트] 두 원기둥의 부피의 차로 용량을 구하고, 처음 들어 있던 물을 뺀 양을 시간으로 나눈다.",
+            "termId": 288,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "부피",
+            "src": "solution",
+            "quote": "추가로 넣은 물의 부피는",
+            "termId": 219,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비율",
+            "src": "solution",
+            "quote": "처음에는 용량의 $\\dfrac14$이 들어 있으므로 더 넣을 양은 용량의 $\\dfrac34$이다.",
+            "termId": 650,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "$1260\\pi\\div7=180\\pi\\,\\mathrm{cm}^3$이다.",
+            "termId": 289,
+            "evidenceType": "IMPLIED",
+            "justification": "주입량1260π를 일정한 주입시간7분으로 나눈다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "공통",
+            "src": "stem",
+            "quote": "서답형 2. 바깥 반지름이 $10\\,\\mathrm{cm}$, 가운데 뚫린 원기둥의 반지름이 $4\\,\\mathrm{cm}$, 높이가 $20\\,\\mathrm{cm}$인 물통이 있다. 두 원기둥의 중심축과 높이는 같고, 용기의 두께는 생각하지 않는다. 처음에는 물이 물통 용량의 $\\dfrac14$만큼 들어 있었다. 일정한 속도로 물을 넣어 $7$분 만에 가득 채웠다면 $1$분에 넣은 물의 부피를 구하는 과정을 서술하시오. (7점)",
+            "termId": 322
+          },
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "서답형 2. 바깥 반지름이 $10\\,\\mathrm{cm}$, 가운데 뚫린 원기둥의 반지름이 $4\\,\\mathrm{cm}$, 높이가 $20\\,\\mathrm{cm}$인 물통이 있다. 두 원기둥의 중심축과 높이는 같고, 용기의 두께는 생각하지 않는다. 처음에는 물이 물통 용량의 $\\dfrac14$만큼 들어 있었다. 일정한 속도로 물을 넣어 $7$분 만에 가득 채웠다면 $1$분에 넣은 물의 부피를 구하는 과정을 서술하시오. (7점)",
+            "termId": 650
+          },
+          {
+            "term": "정비례",
+            "src": "stem",
+            "quote": "서답형 2. 바깥 반지름이 $10\\,\\mathrm{cm}$, 가운데 뚫린 원기둥의 반지름이 $4\\,\\mathrm{cm}$, 높이가 $20\\,\\mathrm{cm}$인 물통이 있다. 두 원기둥의 중심축과 높이는 같고, 용기의 두께는 생각하지 않는다. 처음에는 물이 물통 용량의 $\\dfrac14$만큼 들어 있었다. 일정한 속도로 물을 넣어 $7$분 만에 가득 채웠다면 $1$분에 넣은 물의 부피를 구하는 과정을 서술하시오. (7점)",
+            "termId": 290
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "두 동축 원기둥의 부피 차1680π에서 남은3/4만 주입하고7분으로 나누어 분당180π를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "771d8540f7d907e2a030c6a53a6dbff681a05a28ea5531e239b2c7149148d5fb"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e067f07aaad0b7a4362244e9b360c7bd60d0d927b0dbdb860e7970a2d47e649e"
+        }
+      ]
+    },
+    {
+      "sourceOrdinal": 23,
+      "questionUid": "qid_v1_e188091e9b9a0042f52f5d717be8aa352a5d6897c7afeedd8c99add3c03ae9dc",
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "도수분포다각형",
+            "src": "stem",
+            "quote": "서답형 3. 다음은 어느 반 학생들의 하루 독서 시간을 조사한 도수분포다각형이다. 다음 물음에 답하고 그 과정을 서술하시오.",
+            "termId": 417
+          }
+        ],
+        "goal": [
+          {
+            "term": "계급",
+            "src": "stem",
+            "quote": "(a) 독서 시간이 긴 순서로 $8$번째인 학생이 속하는 계급을 $a$분 이상 $b$분 미만이라 할 때, $a$, $b$의 값을 구하시오. (2점)",
+            "termId": 418
+          },
+          {
+            "term": "도수",
+            "src": "stem",
+            "quote": "(b) 조사한 학생 전체의 수를 구하시오. (3점)",
+            "termId": 732
+          },
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "(c) 독서 시간이 $30$분 미만인 학생의 상대도수를 구하는 과정을 서술하시오. (2점) (7점)",
+            "termId": 267
+          }
+        ],
+        "method": [
+          {
+            "term": "계급값",
+            "src": "solution",
+            "quote": "[키포인트] 도수분포다각형의 점은 계급의 가운데 값과 도수를 나타내며, 순위는 필요한 방향에서 도수를 누적하여 찾는다.",
+            "termId": 671,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "누적도수",
+            "src": "solution",
+            "quote": "$40$분 이상 $50$분 미만에 $4$명이 있어 누적하면 $2+4=6$명이다.",
+            "termId": 733,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "(b) 전체 학생 수는 모든 계급의 도수의 합이다.",
+            "termId": 286,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "상대도수",
+            "src": "solution",
+            "quote": "따라서 상대도수는",
+            "termId": 267,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "(a) 독서 시간이 긴 순서로 $8$번째인 학생이 속하는 계급을 $a$분 이상 $b$분 미만이라 할 때, $a$, $b$의 값을 구하시오. (2점)",
+            "termId": 29
+          },
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "(c) 독서 시간이 $30$분 미만인 학생의 상대도수를 구하는 과정을 서술하시오. (2점) (7점)",
+            "termId": 296
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "The cited stem/choice defines the mathematical object supplied in this item.",
+        "goal": "The cited final request identifies the actual mathematical target.",
+        "method": "큰 시간부터 도수를 누적해8번째의 계급을 찾고 전체30명과30분미만16명의 상대도수를 구한다.",
+        "condition": "Explicit domain, geometric and selection restrictions are retained from the current text."
+      },
+      "judgedBy": {
+        "agent": "wangun_inventory_meta (GPT-6 Astra Pro)",
+        "at": "2026-12-03T14:32:06.835Z"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "ac312e82e792cde8c3d8a0135bb97f065599297af6fb7915ddde1395789ee0ca"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "0704dee48dccfd44a6f4a61a3012c662c6a0017fd4fb441d940e0fa6bb7d9df8"
+        }
+      ]
+    }
+  ]
+}

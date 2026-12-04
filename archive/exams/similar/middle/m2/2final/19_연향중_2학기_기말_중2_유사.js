@@ -537,7 +537,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "첫째 주사위 x와 둘째 주사위 y의 36개 순서쌍 중 부등식 x+2y가 15보다 커서 제외되는 네 칸만 진하게 표시한 경우의 수 표이다.",
+    "solutionImageCaption": "전체 36칸 중 x+2y가 15보다 큰 네 칸을 강조한 여사건 표이다. 따라서 x+2y가 15 이하인 경우는 나머지 32칸이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_2학기_기말_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,

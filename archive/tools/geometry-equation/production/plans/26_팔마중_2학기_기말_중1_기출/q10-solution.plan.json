@@ -1,0 +1,15 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [{"id":"sphere","kind":"SPHERE","radius":6,"cut":{"kind":"THREE_QUARTERS","facing":"CUT"}}],
+  "solidCaption": {"text":"구의 4분의 1을 제거한 남은 입체"},
+  "caption": "반지름 6cm인 구에서 4분의 1을 없애면 구의 곡면은 4분의 3이 남고, 반원 모양의 절단면 두 개가 생긴다.",
+  "accessibilityDescription": "반지름 6센티미터인 구에서 사분의 일 조각을 제거해 남은 곡면과 서로 수직인 반원형 평평한 절단면 두 개가 보인다.",
+  "sourceQuote": "반지름의 길이가 $6\\,\\mathrm{cm}$인 구의 $\\dfrac14$을 잘라 낸 것이다.",
+  "sourceConditions": [
+    {"id":"radius","condition":"구의 반지름 6cm","mappedTo":"solids[0].radius"},
+    {"id":"fraction","condition":"1/4을 제거하고 3/4을 남긴 구","mappedTo":"solids[0].cut.kind"},
+    {"id":"cut-faces","condition":"반원인 절단면 두 개가 겉넓이에 추가됨","mappedTo":"solids[0].cut.facing"}
+  ],
+  "newVisualInformation": ["곡면 3/4과 두 반원 평면을 분리하여 전체 표면적 항 108π와 36π의 출처를 구별한다."]
+}

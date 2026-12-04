@@ -17,19 +17,22 @@
     ],
     "requiredPoints": [
       {
-        "id": "A",
+        "id": "R1",
         "x": 2,
-        "y": 32
+        "y": 32,
+        "marker": "NONE"
       },
       {
-        "id": "B",
+        "id": "R2",
         "x": -2,
-        "y": 0
+        "y": 0,
+        "marker": "NONE"
       },
       {
-        "id": "C",
+        "id": "R3",
         "x": 6,
-        "y": 0
+        "y": 0,
+        "marker": "NONE"
       }
     ],
     "overlays": {
@@ -47,20 +50,17 @@
         {
           "id": "PA",
           "x": "2",
-          "y": "32",
-          "unnamed": true
+          "y": "32"
         },
         {
           "id": "PB",
           "x": "-2",
-          "y": "0",
-          "unnamed": true
+          "y": "0"
         },
         {
           "id": "PC",
           "x": "6",
-          "y": "0",
-          "unnamed": true
+          "y": "0"
         }
       ]
     },
@@ -73,7 +73,8 @@
         ]
       }
     ],
-    "breakpoints": []
+    "breakpoints": [],
+    "axisSqueeze": true
   },
   "caption": "동산중 23번 문제: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC",
   "accessibilityDescription": "동산중 23번 문제: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC",
@@ -91,5 +92,10 @@
       "condition": "그림은 이차함수 $y = -2x^2 + 8x + 24$의 그래프이다. 꼭짓점을 $\\mathrm{A}$, $x$축과의 두 교점을 각각 $\\mathrm{B}$, $\\mathrm{C}$라 할 때, $\\triangle\\mathrm{ABC}$의 넓이를 구하여라.",
       "mappedTo": "PROBLEM_AXIS_INDEPENDENT_REVIEW"
     }
-  ]
+  ],
+  "pointNames": {
+    "PA": "A",
+    "PB": "B",
+    "PC": "C"
+  }
 }

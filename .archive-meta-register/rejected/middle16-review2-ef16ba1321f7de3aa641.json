@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "middle16-review2-ef16ba1321f7de3aa641",
+  "scope": "PARTIAL_UIDS",
+  "examUid": "26_삼산중_2학기_기말_중3_유사3",
+  "sourceArchiveFile": "similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사3.js",
+  "expectedQuestionCount": 24,
+  "expectedSourceBlobSha1": "480879b0a62e67a2445126b97720b9d447daec8b",
+  "approval": {
+    "type": "REVIEW2",
+    "metadataReviewed": true,
+    "reviewPassCount": 2,
+    "approvedBy": "1차 독립 메타 검수자 · 최종 판본 재대조 / Independent metadata reader 2 (remote investigation and source re-solving)",
+    "evidenceRefs": [
+      {
+        "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge1.json",
+        "sha256": "069d4496b035eb131d0ce0986dd56fac5b60b058cb45828749742fbdd3f0f899"
+      },
+      {
+        "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge2.json",
+        "sha256": "e11dc75c27b315c0a4222a66be66ac4f829b56d376390de1030ae597b5108646"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_9a0511185fb632e6a5ca63b3c7b811daede341ceb92f037871040a6c7877eacd",
+      "sourceOrdinal": 15,
+      "reason": "1차 독립 메타 검수자 · 최종 판본 재대조 — 개별 점의 예외와 산점도 전체의 경향을 구분합니다. 마지막 구간에서 y가 낮아져도 점 전체는 대체로 오른쪽 위로 향합니다. 풀이 유형 ‘상관관계의 종류 판정과 근거 설명’이 이 결정 단계를 포괄합니다. 같은 교육과정에서 해당 유형·템플릿을 함께 지정한 RPM 행의 상위 분류 ‘통계 / 상관관계’를 확인했습니다. 문제·해설 산점도의 전체 점을 SVG 축 눈금과 대조했습니다. / Independent metadata reader 2 (remote investigation and source re-solving) — 세 점은 함께 증가하고 마지막 값은 낮아져도 전체 오른쪽 위 경향과 양립한다. 반례 한 점과 전체 양의 경향의 차이를 판별한다. 최종 키·난이도와 결정 단계를 발문에 다시 대입했다. 그림의 눈금에서 역산한 모든 점이 발문의 좌표쌍과 일치한다.",
+      "before": {
+        "curriculum": null,
+        "rpmPrimaryRecordId": null,
+        "difficultyConfidence": null,
+        "difficultyBoundaryFlag": null,
+        "primaryMethod": null,
+        "decisiveStep": null,
+        "courseKey": null,
+        "L1": null,
+        "L2": null,
+        "L3": null,
+        "L4": null
+      },
+      "after": {
+        "curriculum": "2015",
+        "rpmPrimaryRecordId": "M3-RPM-090-S2P-8569",
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "primaryMethod": "상관관계 · 관계",
+        "decisiveStep": "상관관계는 점 전체의 경향을 보는 것이어서 모든 이웃한 쌍이 같은 방향으로 바뀔 필요는 없습니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "상관관계의 종류 판정과 근거 설명"
+      },
+      "evidenceRefs": [
+        {
+          "path": "archive/exams/similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사3.meta-q01-q24.json",
+          "sha256": "123eaecbdc1028ef57af96ceace87fe35c3b6fd7feab37126fbd260e98b1d08e"
+        },
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
+          "sha256": "d8ee242091b66c8fea50db26f07a2efa0a30f83d0aeda6785ef8d30c89aedcdb"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge1.json",
+          "sha256": "069d4496b035eb131d0ce0986dd56fac5b60b058cb45828749742fbdd3f0f899"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge2.json",
+          "sha256": "e11dc75c27b315c0a4222a66be66ac4f829b56d376390de1030ae597b5108646"
+        }
+      ],
+      "targetParentRef": {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "curriculum": "2015",
+        "scope": "M3-2",
+        "majorUnit": "통계",
+        "midUnit": "상관관계",
+        "crosswalkRef": {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
+          "sha256": "d8ee242091b66c8fea50db26f07a2efa0a30f83d0aeda6785ef8d30c89aedcdb",
+          "recordId": "M3-RPM-090-S2P-8569"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_493f129ddab7727f8f422ee59cc066dd047cc34d23a8ab98f6eacff815e6310f",
+      "sourceOrdinal": 16,
+      "reason": "1차 독립 메타 검수자 · 최종 판본 재대조 — 세로 변량을 고정된 처음 양에서 뺀 값으로 바꾼 효과를 판단합니다. y가 감소하는 경향이면 같은 상수 c에서 뺀 c−y는 증가합니다. 풀이 유형 ‘상관관계의 종류 판정과 근거 설명’이 이 결정 단계를 포괄합니다. 같은 교육과정에서 해당 유형·템플릿을 함께 지정한 RPM 행의 상위 분류 ‘통계 / 상관관계’를 확인했습니다. / Independent metadata reader 2 (remote investigation and source re-solving) — 사용량=같은 초기량−잔량이므로 사용시간과 잔량 사이의 음의 경향은 사용시간과 사용량 사이의 양의 경향으로 바뀐다. 결과의 양의 방향에 대해 PT/TPL이 명확한 활성 090-S2P-8569 선택을 인정한다.",
+      "before": {
+        "curriculum": null,
+        "rpmPrimaryRecordId": null,
+        "difficultyConfidence": null,
+        "difficultyBoundaryFlag": null,
+        "primaryMethod": null,
+        "decisiveStep": null,
+        "courseKey": null,
+        "L1": null,
+        "L2": null,
+        "L3": null,
+        "L4": null
+      },
+      "after": {
+        "curriculum": "2015",
+        "rpmPrimaryRecordId": "M3-RPM-090-S2P-8569",
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "primaryMethod": "산점도 · 변환",
+        "decisiveStep": "따라서 시간이 지날수록 남은 양이 감소하는 경향은 시간을 가로축, 사용한 양을 세로축으로 그렸을 때 증가하는 경향으로 바뀝니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "상관관계의 종류 판정과 근거 설명"
+      },
+      "evidenceRefs": [
+        {
+          "path": "archive/exams/similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사3.meta-q01-q24.json",
+          "sha256": "123eaecbdc1028ef57af96ceace87fe35c3b6fd7feab37126fbd260e98b1d08e"
+        },
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
+          "sha256": "d8ee242091b66c8fea50db26f07a2efa0a30f83d0aeda6785ef8d30c89aedcdb"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge1.json",
+          "sha256": "069d4496b035eb131d0ce0986dd56fac5b60b058cb45828749742fbdd3f0f899"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge2.json",
+          "sha256": "e11dc75c27b315c0a4222a66be66ac4f829b56d376390de1030ae597b5108646"
+        }
+      ],
+      "targetParentRef": {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "curriculum": "2015",
+        "scope": "M3-2",
+        "majorUnit": "통계",
+        "midUnit": "상관관계",
+        "crosswalkRef": {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
+          "sha256": "d8ee242091b66c8fea50db26f07a2efa0a30f83d0aeda6785ef8d30c89aedcdb",
+          "recordId": "M3-RPM-090-S2P-8569"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_545ae37b9ac0676b2fab3a6a2b2a57da7d9d510ae448f5d8f7feb5ecf29340ed",
+      "sourceOrdinal": 20,
+      "reason": "1차 독립 메타 검수자 · 최종 판본 재대조 — 기준선 y=x 양쪽의 점 개수를 나눠 셉니다. 위쪽 3개에서 아래쪽 2개를 빼면 1입니다. 풀이 유형 ‘좌표 조건에 맞는 점 찾기와 개수 비교’이 이 결정 단계를 포괄합니다. 정식 등록기의 단원 기본값 ‘통계 / 통계 자료 해석’와 별도 RPM 경로를 각각 확인했습니다. 문제·해설 산점도의 전체 점을 SVG 축 눈금과 대조했습니다. / Independent metadata reader 2 (remote investigation and source re-solving) — 각 좌표를 대각선 위쪽/아래쪽/선 위(같음)으로 구분하면 y>x는 3개, y<x는 2개. 추가된 점 선택·개수 TPL이 상하 조건에 따른 두 집단 수의 차를 명시한다. 그림의 눈금에서 역산한 모든 점이 발문의 좌표쌍과 일치한다.",
+      "before": {
+        "curriculum": null,
+        "rpmPrimaryRecordId": null,
+        "difficultyConfidence": null,
+        "difficultyBoundaryFlag": null,
+        "primaryMethod": null,
+        "decisiveStep": null,
+        "L1": null,
+        "L2": null,
+        "L3": null,
+        "L4": null
+      },
+      "after": {
+        "curriculum": "2015",
+        "rpmPrimaryRecordId": "M3-RPM-088",
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "primaryMethod": "도수 · 분류",
+        "decisiveStep": "y가 x보다 작은 점은 (4,2), (5,4)로 두 개입니다. 같은 점수인 경우는 양쪽에서 제외하므로 차는 3−2=1입니다.",
+        "L1": "통계",
+        "L2": "통계 자료 해석",
+        "L3": "산점도와 상관관계",
+        "L4": "좌표 조건에 맞는 점 찾기와 개수 비교"
+      },
+      "evidenceRefs": [
+        {
+          "path": "archive/exams/similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사3.meta-q01-q24.json",
+          "sha256": "123eaecbdc1028ef57af96ceace87fe35c3b6fd7feab37126fbd260e98b1d08e"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge1.json",
+          "sha256": "069d4496b035eb131d0ce0986dd56fac5b60b058cb45828749742fbdd3f0f899"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge2.json",
+          "sha256": "e11dc75c27b315c0a4222a66be66ac4f829b56d376390de1030ae597b5108646"
+        }
+      ]
+    }
+  ],
+  "registryChanges": []
+}

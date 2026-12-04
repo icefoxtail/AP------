@@ -1,0 +1,63 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "3"
+        ],
+        "domain": [
+          null,
+          0
+        ],
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "3",
+          "1"
+        ],
+        "domain": [
+          0,
+          null
+        ],
+        "start": "CLOSED"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "P",
+        "x": 0,
+        "y": 3
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "두 치역이 겹치지 않고 합하면 실수 전체이다.",
+  "caption": "a=2에서는 x<0인 모든 입력이 3에 대응하고 x=0의 함수값도 3이다. 따라서 경계 a=2는 일대일대응이 아니다.",
+  "accessibilityDescription": "x<0 구간은 높이 3의 수평선, x≥0 구간은 (0,3)에서 출발하는 증가 직선이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a=2이면 x<0에서 f(x)=3",
+      "mappedTo": "graphPlan.pieces.0"
+    },
+    {
+      "id": "c2",
+      "condition": "x≥0에서 f(x)=x+3",
+      "mappedTo": "graphPlan.pieces.1"
+    },
+    {
+      "id": "c3",
+      "condition": "두 구간이 (0,3)에서 이어지고 여러 입력이 3을 가짐",
+      "mappedTo": "graphPlan.requiredPoints.0"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 a=0의 성립 예시와 달리 제외 경계 a=2에서 상수 조각 때문에 일대일성이 사라지는 모습을 나타낸다."
+  ]
+}

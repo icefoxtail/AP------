@@ -191,6 +191,25 @@
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -198,7 +217,8 @@
     "A",
     "B",
     "C",
-    "O"
+    "O",
+    "T"
   ],
   "displayLines": [],
   "displayCircles": [
@@ -209,53 +229,14 @@
   ],
   "displaySegments": [
     {
-      "id": "sAB",
+      "id": "radius",
       "refs": [
         "A",
-        "B"
-      ]
-    },
-    {
-      "id": "sBC",
-      "refs": [
-        "B",
-        "C"
-      ]
-    },
-    {
-      "id": "sCA",
-      "refs": [
-        "C",
-        "A"
-      ]
-    },
-    {
-      "id": "sOA",
-      "refs": [
-        "O",
-        "A"
+        "T"
       ]
     }
   ],
   "rightAngles": [],
-  "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "ab",
-        "ownerSegment": "sAB",
-        "text": "6",
-        "ownership": "NEAREST",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "oa",
-        "ownerSegment": "sOA",
-        "text": "R-3",
-        "ownership": "NEAREST",
-        "factRole": "GIVEN"
-      }
-    ]
-  },
   "caption": "반지름 3인 세 접하는 원과 외접 큰 원",
   "sourceQuote": "[서술형 1] 반지름의 길이가 $3$인 세 개의 원이 서로 외접",
   "sourceConditions": [
@@ -265,9 +246,31 @@
       "mappedTo": "mathPlan.nodes"
     }
   ],
-  "accessibilityDescription": "15_신흥중_2학기_기말_중3_유사 21번 문제 그림. 반지름 3인 세 접하는 원과 외접 큰 원",
+  "accessibilityDescription": "반지름 3인 세 원이 서로 외접하고 세 원을 감싸는 큰 원에 각각 내접한다. 작은 원 한 개의 반지름 3이 표시되어 있다.",
   "newVisualInformation": [
-    "construction-spike-v1의 실제 도형 그리기 필드에 원문 조건 배치",
-    "주어진 수학 조건만 표시하며 정답 선공개 없음"
-  ]
+    "서로 외접하는 같은 크기의 원 세 개, 이들에 내접하는 바깥 원과 주어진 반지름 3을 나타낸다."
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "O",
+    "T"
+  ],
+  "unmarkedPointNames": [
+    "B",
+    "C",
+    "O",
+    "T"
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "r3",
+        "ownerSegment": "radius",
+        "text": "3",
+        "factRole": "GIVEN"
+      }
+    ]
+  }
 }

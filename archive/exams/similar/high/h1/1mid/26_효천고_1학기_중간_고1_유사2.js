@@ -369,7 +369,12 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "두 식을 연립하면 $x^2-8x+7-k=0$이다.\n그래프가 접할 때 교점의 $x$좌표는 하나이므로 판별식이 $0$이다.\n$D=(-8)^2-4(7-k)=36+4k=0$에서 $k=-9$이다. 정답은 ⑤이다.",
-    "variationType": "EXAM_FOLLOWUP"
+    "variationType": "EXAM_FOLLOWUP",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사2/q9-solution.svg",
+    "solutionImageAlt": "파란 포물선의 꼭짓점 V와 주황색 직선이 만나는 유일한 접점 T를 표시한 좌표평면이다.",
+    "solutionImageCaption": "포물선 y=x²−6x+7과 직선 y=2x−9가 T(4,−1)에서 접하고, 포물선의 꼭짓점은 V(3,−2)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사2/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -574,7 +579,12 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "$z=u+vi$ ($u,v$는 실수)라 하자. 실계수 이차방정식의 허근은 켤레근과 짝을 이루므로, 상수항이 $16$이면 허근 $w$는 $|w|^2=16$을 만족한다.\n먼저 $v=0$이면 (나)의 허근은 $u-4i$이므로 $u^2+16=16$, 즉 $z=0$이 되어 제외된다.\n$v=4$이면 (가)의 허근은 $(u-4)+4i$이므로 $(u-4)^2+16=16$에서 $u=4$이다.\n$v\\ne0,4$이면 (가)와 (나) 모두 허근이므로 $(u-4)^2+v^2=16$, $u^2+(v-4)^2=16$이다. 두 식을 빼면 $u=v$이며, 대입하면 $2u(u-4)=0$이다. $z\\ne0$이므로 $u=v=4$이다.\n따라서 유일하게 $z=4+4i$이다. (가)의 근 $z-4=4i$와 $-4i$의 합은 $0$이어서 $a=0$이다.\n(나)의 근 $z-4i=4$는 중근이므로 $b=8$이다. 따라서 $a-b=-8$이다. 정답은 ④이다.",
-    "variationType": "EXAM_FOLLOWUP"
+    "variationType": "EXAM_FOLLOWUP",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사2/q14-solution.svg",
+    "solutionImageAlt": "실수축과 허수축 위 중심이 각각 (4,0)과 (0,4)이고 반지름이 4인 두 원을 표시하고, 원점은 제외라 표기하며 나머지 교점 Z(4,4)를 보인다.",
+    "solutionImageCaption": "복소수 z=u+vi에 대응하는 평면에서 두 원 |z−4|=4, |z−4i|=4는 (0,0)과 (4,4)에서 만나며, 조건 z≠0에 의해 원점은 제외한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사2/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -701,7 +711,12 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "꼭짓점은 $(1,1)$이다. 최솟값 $5$는 꼭짓점의 함수값보다 크므로 구간은 꼭짓점을 포함하지 않는다.\n구간이 꼭짓점 오른쪽에 있을 때 최솟값은 왼쪽 끝 $x=k$에서 갖는다. $(k-1)^2+1=5$와 $k>1$에서 $k=3$이다. 오른쪽 끝 $6$에서의 값은 $f(6)=26$으로 조건에 맞는다.\n구간이 꼭짓점 왼쪽에 있을 때 최솟값은 오른쪽 끝 $x=k+3$에서 갖는다. $(k+2)^2+1=5$와 $k+3<1$에서 $k=-4$이다. 왼쪽 끝에서 $f(-4)=26$으로 조건에 맞는다.\n두 경우 외에는 없으므로 모든 $k$의 곱은 $3\\times(-4)=-12$이다. 정답은 ①이다.",
-    "variationType": "EXAM_FOLLOWUP"
+    "variationType": "EXAM_FOLLOWUP",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사2/q17-solution.svg",
+    "solutionImageAlt": "꼭짓점 V를 사이에 두고 포물선의 왼쪽과 오른쪽에 길이가 각각 3인 두 닫힌 구간을 다른 색으로 강조하고, 양 끝의 함수값 5와 26을 표시한다.",
+    "solutionImageCaption": "f(x)=(x−1)²+1에서 왼쪽 구간 [−4,−1]과 오른쪽 구간 [3,6]의 양 끝 높이는 각각 26과 5이며, 두 구간은 꼭짓점 V(1,1)을 피한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사2/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -888,7 +903,12 @@ window.questionBank = [
     "choices": [],
     "answer": "$(6,2),\\ (-6,-2),\\ (-2\\sqrt5,2\\sqrt5),\\ (2\\sqrt5,-2\\sqrt5)$",
     "solution": "첫째 식을 인수분해하면 $(a-3b)(a+b)=0$이므로 $a=3b$ 또는 $a=-b$이다.\n$a=3b$이면 $10b^2=40$에서 $b=\\pm2$, $a=\\pm6$이므로 $(6,2),(-6,-2)$이다.\n$a=-b$이면 $2b^2=40$에서 $b=\\pm2\\sqrt5$, $a=\\mp2\\sqrt5$이므로 $(-2\\sqrt5,2\\sqrt5),(2\\sqrt5,-2\\sqrt5)$이다.\n모두 원래 두 식을 만족하며 네 순서쌍이 전부다.",
-    "variationType": "EXAM_FOLLOWUP"
+    "variationType": "EXAM_FOLLOWUP",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사2/q22-solution.svg",
+    "solutionImageAlt": "원점을 중심으로 반지름 제곱이 40인 원과 기울기 삼분의 일 및 마이너스 일인 두 직선이 만나 만드는 네 점을 표시한다.",
+    "solutionImageCaption": "원 a²+b²=40과 두 직선 a=3b, a=−b가 만나는 점은 네 개이며, 각 교점이 연립방정식의 한 실수해를 나타낸다. 가로축은 a, 세로축은 b이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사2/q22-solution.plan.json"
   },
   {
     "id": 23,

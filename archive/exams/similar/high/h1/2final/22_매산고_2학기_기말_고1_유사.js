@@ -404,6 +404,10 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "$6$개 팀을 왼쪽 조 $2$팀과 오른쪽 조 $4$팀으로 나누는 경우의 수: ${}_6C_2 \\times {}_4C_4 = 15$ 오른쪽 조 $4$팀을 $2$팀씩 두 묶음(좌우 구별 없음)으로 나누는 경우의 수: $\\dfrac{{}_4C_2 \\times {}_2C_2}{2!} = \\dfrac{6}{2} = 3$ $\\therefore 15 \\times 3 = 45$ (④)",
+    "image": "assets/images/22_매산고_2학기_기말_고1_유사/q9-problem.svg",
+    "imageAlt": "왼쪽 두 팀 L1 L2의 선이 LW로 합쳐지고 다시 결승으로 간다. 오른쪽 네 팀 R1 R2, R3 R4 각각 합쳐진 두 승자 RW1 RW2가 RW로 합쳐진 뒤 결승에 진출한다.",
+    "imageCaption": "왼쪽 두 팀은 첫 경기 승자가 곧 결승으로, 오른쪽 네 팀은 두 개의 첫 경기 승자가 다음 경기를 거쳐 결승으로 향하는 비대칭 대진표이다. 대진 슬롯만 표시한다.",
+    "imageSize": "full",
     "score": 4.5,
     "points": 4.5,
     "difficultyBucket": 2,
@@ -550,7 +554,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-104",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/22_매산고_2학기_기말_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "대각선 y=x를 기준으로 점 A와 B, 점 C와 D가 각각 대칭이고, A B D를 이은 삼각형의 밑변이 수평선 y=3에 놓인다.",
+    "solutionImageCaption": "역함수의 점 C(3,-5)는 원함수의 점 D(-5,3)와 y=x 대칭이고, △ABD의 밑변 BD는 9·높이는 1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_매산고_2학기_기말_고1_유사/q12-solution.plan.json"
   },
   {
     "id": 13,

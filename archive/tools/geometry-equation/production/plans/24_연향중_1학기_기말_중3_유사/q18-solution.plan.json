@@ -1,0 +1,70 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-4",
+          "6",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "3",
+        "y": "5",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "3",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "-4",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "y=-(x-3)²+5의 꼭짓점은 (3,5), y절편은 -4, 축은 x=3이다.",
+  "accessibilityDescription": "아래로 열린 포물선의 꼭짓점 (3,5)와 y절편 (0,-4)을 나타낸 해설 그림.",
+  "sourceQuote": "이차함수 $y=-x^2+6x-4$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=-x²+6x-4",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 (3,5)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "yintercept",
+      "condition": "y절편 (0,-4)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "문항의 다섯 설명과 꼭짓점·축·절편을 그림에서 대조한다."
+  ]
+}

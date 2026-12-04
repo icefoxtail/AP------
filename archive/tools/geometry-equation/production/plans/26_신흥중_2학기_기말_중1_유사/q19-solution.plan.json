@@ -1,0 +1,79 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "남은 원뿔대 (윗반지름 3cm)"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE_FRUSTUM",
+            "radius": 6,
+            "topRadius": 3,
+            "height": 4
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "radius": "top",
+            "label": "r"
+          },
+          {
+            "height": true,
+            "side": "RIGHT"
+          },
+          {
+            "slant": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "작은 밑면 넓이 9πcm²"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "net": {
+          "kind": "CONE_FRUSTUM",
+          "radius": 6,
+          "topRadius": 3,
+          "slant": 5,
+          "faceLabels": [
+            {
+              "face": "side"
+            },
+            {
+              "face": "large"
+            },
+            {
+              "face": "small",
+              "text": "S"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "원뿔대와 펼친 옆면 및 두 원형 밑면",
+  "accessibilityDescription": "원뿔대와 펼친 옆면 및 두 원형 밑면이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "반지름 $6\\,\\mathrm{cm}$, 높이 $8\\,\\mathrm{cm}$, 모선 $10\\,\\mathrm{cm}$인 원뿔에서 꼭짓점 쪽의 작은 원뿔을 밑면과 평행하게 잘라 냈다. 작은 원뿔의 반지름, 높이, 모선은 각각 $3\\,\\mathrm{cm}$, $4\\,\\mathrm{cm}$, $5\\,\\mathrm{cm}$이다. 남은 원뿔대의 겉넓이를 $a\\,\\mathrm{cm}^2$, 부피를 $b\\,\\mathrm{cm}^3$라 할 때, $a-b$의 값은? [5점]",
+      "mappedTo": "panels",
+      "sourceQuote": "반지름 $6\\,\\mathrm{cm}$, 높이 $8\\,\\mathrm"
+    }
+  ],
+  "newVisualInformation": [
+    "옆면 차와 두 원형 밑면의 합을 분리하여 겉넓이 계산을 보여 준다."
+  ],
+  "sourceQuote": "반지름 $6\\,\\mathrm{cm}$, 높이 $8\\,\\mathrm"
+}

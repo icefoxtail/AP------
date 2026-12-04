@@ -49,7 +49,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "원 O와 두 현 AB, AC, 중심 O에서 두 현에 내린 수선 OM, ON이 보인다. 두 수선의 길이가 같다는 표시와 각 B 55도가 있으며, 각 A는 x로 표시되어 있다. 풀이 단계의 결론은 ∠BAC = 70°이다.",
+    "solutionImageCaption": "원 O에서 중심 O에서 두 현 AB, AC에 내린 수선의 길이가 서로 같다. 각 B는 55도이다. 풀이 확인: ∠BAC = 70°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -97,7 +102,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "원 O와 현 AB, 중심에서 현에 내린 수선 OM이 보이며, 반지름 8 cm와 수선 4 cm가 표시되어 있다. 현 AB의 길이는 x로 표시되어 있다. 풀이 단계의 결론은 AB = 8√3 cm이다.",
+    "solutionImageCaption": "원 O의 반지름의 길이가 8 cm이고, 중심 O와 현 AB 사이의 거리가 4 cm이다. 풀이 확인: AB = 8√3 cm.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -146,7 +156,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "원호의 양 끝점 A, B를 잇는 현 AB가 있고 현 AB의 중점 M에서 호 위의 점으로 수선이 그어져 있다. 현 AB의 길이는 8 cm이고 중점 M에서 호까지의 거리는 2 cm이며 수직 기호가 표시되어 있다. 풀이 단계의 결론은 원의 반지름 R = 5 cm이다.",
+    "solutionImageCaption": "원형 거울의 일부분인 호와 현 AB, 중점 M에서 호까지의 수선이 나타난 그림이다. 풀이 확인: 원의 반지름 R = 5 cm.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -195,7 +210,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "삼각형 ABC 안에 중심이 O인 원이 세 변과 점 D, E, F에서 접해 있다. 반지름 OD와 점선 OA를 그었고, 점 D에 직각 표시가 있으며, AD는 3, BE는 6, CF는 4, OA는 제곱근 13으로 표시되어 있다. 풀이 단계의 결론은 내접원의 반지름 r = 2 cm, 넓이 26이다.",
+    "solutionImageCaption": "원 O가 삼각형 ABC의 세 변과 점 D, E, F에서 접하는 내접원이고, AD의 길이는 3, BE의 길이는 6, CF의 길이는 4, OA의 길이는 제곱근 13으로 주어진 그림이다. 풀이 확인: 내접원의 반지름 r = 2 cm, 넓이 26.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -244,7 +265,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "원 O와 원 밖의 점 P가 있고 P에서 두 접점 A, B로 접선을 그었다. 중심 O에서 A, B, C로 반지름을 그었고, 점 B를 지나는 접선이 한쪽으로 더 뻗어 현 BC와 50도를 이룬다. 각 OAC는 35도로 표시되어 있다. 풀이 단계의 결론은 ∠APB = 30°이다.",
+    "solutionImageCaption": "원 O 밖의 점 P에서 원 O에 그은 두 접선의 접점이 A, B이고, 원 위의 점 C에 대하여 각 OAC가 35도, 점 B에서의 접선과 현 BC가 이루는 각이 50도인 그림이다. 풀이 확인: ∠APB = 30°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -341,7 +368,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "원 O 위에 길이가 4cm인 호와 6cm인 호가 표시되어 있다. 4cm인 호에 대한 원주각 20도, 6cm인 호에 대한 원주각 x와 중심각 y가 표시되어 있다. 풀이 단계의 결론은 x = 30°, y = 60°, x+y = 90°이다.",
+    "solutionImageCaption": "원 O에서 길이가 4cm인 호에 대한 원주각이 20도이고, 길이가 6cm인 다른 호에 대한 중심각을 y, 원주각을 x라 둔 그림이다. 풀이 확인: x = 30°, y = 60°, x+y = 90°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -390,7 +423,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "원 O 안에서 두 현 AB와 CD가 점 P에서 만난다. 각 APD가 75도로 표시되어 있고, 호 AD는 2π, 호 BC는 3π로 표시되어 있다. 풀이 단계의 결론은 원의 반지름 R = 6 cm이다.",
+    "solutionImageCaption": "원 O의 내부의 점 P에서 두 현 AB와 CD가 만나고, 각 APD가 75도이며 호 AD의 길이는 2π, 호 BC의 길이는 3π인 그림이다. 풀이 확인: 원의 반지름 R = 6 cm.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -438,7 +477,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "원 O의 원주 위에 A, B, C, D가 있다. 현 DC, CB, BA, AC와 반지름 OD, OC를 그었고, 각 ODC는 40도, 각 ABC는 110도로 표시되어 있다. 풀이 단계의 결론은 ∠ACD = 60°이다.",
+    "solutionImageCaption": "원 O의 원주 위에 네 점 A, B, C, D가 있고, 각 ODC가 40도, 각 ABC가 110도로 주어진 그림이다. 풀이 확인: ∠ACD = 60°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -487,7 +532,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "원 O에 지름 AD와 원 위의 점 B, C를 잡아 사각형 ABCD를 그렸다. 점 B를 지나는 접선 BT가 있고, 각 BCD는 120도로 표시되어 있으며 각 ABD에 직각 표시가 있다. 풀이 단계의 결론은 접선과 현이 이루는 각 ∠ABT = 30°이다.",
+    "solutionImageCaption": "원 O의 점 B에서의 접선 BT와 지름 AD, 원에 내접하는 사각형 ABCD가 있고 각 BCD가 120도인 그림이다. 풀이 확인: 접선과 현이 이루는 각 ∠ABT = 30°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -536,7 +587,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "원 O에 내접하는 삼각형 ABC와 중심 O가 있다. O에서 세 변 AB, BC, CA에 수선을 내렸고 세 수선의 길이가 같다는 표시와 함께 AB가 6√3cm로 표시되어 있다. 각 수선의 발에 직각 표시가 있다. 풀이 단계의 결론은 원 O의 반지름은 6 cm, 넓이 36π cm²이다.",
+    "solutionImageCaption": "원 O에 내접하는 삼각형 ABC에서 중심 O에서 세 현 AB, BC, CA에 내린 수선의 길이가 모두 같고 AB의 길이가 6√3cm인 그림이다. 풀이 확인: 원 O의 반지름은 6 cm, 넓이 36π cm².",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -584,7 +641,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q12-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "점 P가 원의 오른쪽에 있으며 접선 PA, PB는 각각 위아래의 접점 A, B에서 반지름 OA, OB와 수직이다. 실은 두 접선과 A에서 B까지 왼쪽을 지나는 큰 호를 따라 놓인다. 풀이 단계의 결론은 ∠AOB의 작은 중심각 120°와 큰 호 240°, 실의 길이 12√3+8π cm이다.",
+    "solutionImageCaption": "반지름 6 cm인 원에 원 밖의 점 P에서 그은 두 접선 PA, PB와 원을 감싸는 큰 호 AB를 표시한 단면 그림이다. 원 가장자리 Q에서 P까지의 최단 거리는 6 cm이다. 풀이 확인: ∠AOB의 작은 중심각 120°와 큰 호 240°, 실의 길이 12√3+8π cm.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q12-solution.plan.json",
+    "image": "assets/images/23_향림중_2학기_기말_중3_유사/q12-problem.svg",
+    "imageAlt": "점 P는 원의 오른쪽에 있다. 접선 PA, PB는 각각 접점 A, B에서 반지름 OA, OB와 수직이다. 원 가장자리 Q에서 P까지의 거리는 6 cm이며, 실은 두 접선과 A에서 B까지 왼쪽을 지나는 큰 호를 따라 놓인다.",
+    "imageCaption": "반지름 6 cm인 원에 원 밖의 점 P에서 그은 두 접선 PA, PB와 원을 감싸는 큰 호 AB를 표시한 단면 그림이다. 원 가장자리 Q에서 P까지의 최단 거리는 6 cm이다.",
+    "imageSize": "full"
   },
   {
     "id": 13,
@@ -919,7 +985,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "학생 10명의 중간고사 국어 성적과 영어 성적을 조사하여 나타낸 산점도이다. 풀이 확인: (x+y)/2 ≥ 85인 다섯 점 (80,90), (90,80), (90,90), (90,100), (100,100). 풀이 단계의 결론은 (x+y)/2 ≥ 85인 다섯 점 (80,90), (90,80), (90,90), (90,100), (100,100)이다.",
+    "solutionImageCaption": "학생 10명의 중간고사 국어 성적과 영어 성적을 조사하여 나타낸 산점도이다. 풀이 확인: (x+y)/2 ≥ 85인 다섯 점 (80,90), (90,80), (90,90), (90,100), (100,100).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1011,7 +1082,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "원 O 위의 세 점 A, B, C와 점 A에서의 접선 AT가 있다. 현 AB와 BC에 같은 길이 표시가 있고, 호 AB와 호 BC에는 3t, 호 AC에는 2t가 표시되어 있다. 풀이 단계의 결론은 호 AB:BC:CA = 3:3:2, ∠AOC = 90°, ∠CAT = 45°이다.",
+    "solutionImageCaption": "원 O의 점 A에서의 접선 AT와 원 위의 세 점 A, B, C에 대하여 AB와 BC의 길이가 같고, 호 AB와 호 AC의 길이의 비가 3:2인 그림이다. 풀이 확인: 호 AB:BC:CA = 3:3:2, ∠AOC = 90°, ∠CAT = 45°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1053,7 +1130,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "원 위에 다섯 개의 점이 차례로 놓여 오각형을 이루고, 원의 중심에서 두 점으로 그은 반지름 두 개가 중심각을 만든다. 오각형의 한 꼭짓점의 각은 118도, 두 반지름 사이의 중심각은 46도로 적혀 있다. 풀이 단계의 결론은 호 ADC = 236°, 호 CD = 46°, 호 AED = 190°, ∠E = 85°이다.",
+    "solutionImageCaption": "한 원에 내접하는 오각형과, 원의 중심에서 두 꼭짓점으로 그은 두 반지름이 그려져 있다. 오각형의 한 꼭짓점의 각 118도와 두 반지름이 만드는 중심각 46도가 표시되어 있다. 풀이 확인: 호 ADC = 236°, 호 CD = 46°, 호 AED = 190°, ∠E = 85°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

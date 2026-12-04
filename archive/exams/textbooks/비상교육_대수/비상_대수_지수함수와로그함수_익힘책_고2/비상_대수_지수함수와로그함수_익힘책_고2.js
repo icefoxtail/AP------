@@ -667,7 +667,12 @@ window.questionBank = [
     "content": "두 함수 $y=\\log_3 x$, $y=\\log_3 \\frac{x}{27}$의 그래프와 두 직선 $x=1$, $x=5$로 둘러싸인 도형의 넓이를 구하시오.",
     "choices": [],
     "answer": "$12$",
-    "solution": "[풀이 전략]\n$\\log_3\\frac{x}{27}=\\log_3x-3$이므로 두 곡선은 $y$축 방향으로 평행이동한 관계이다. 두 곡선 사이의 세로 길이가 일정하다.\n[단계별 풀이]\n$y=\\log_3\\frac{x}{27}=\\log_3x-3$이므로 두 곡선의 $y$좌표의 차는 항상 $3$이다.\n두 곡선과 $x=1$, $x=5$로 둘러싸인 도형은 가로 $5-1=4$, 세로 $3$인 직사각형과 넓이가 같다.\n넓이는 $4\\times3=12$이다.\n[결론]\n$12$"
+    "solution": "[풀이 전략]\n$\\log_3\\frac{x}{27}=\\log_3x-3$이므로 두 곡선은 $y$축 방향으로 평행이동한 관계이다. 두 곡선 사이의 세로 길이가 일정하다.\n[단계별 풀이]\n$y=\\log_3\\frac{x}{27}=\\log_3x-3$이므로 두 곡선의 $y$좌표의 차는 항상 $3$이다.\n두 곡선과 $x=1$, $x=5$로 둘러싸인 도형은 가로 $5-1=4$, 세로 $3$인 직사각형과 넓이가 같다.\n넓이는 $4\\times3=12$이다.\n[결론]\n$12$",
+    "solutionImage": "assets/images/비상_대수_지수함수와로그함수_익힘책_고2/q23-solution.svg",
+    "solutionImageAlt": "로그함수 y=log₃x와 그보다 3만큼 아래에 있는 y=log₃x−3 곡선, 세로 경계 x=1과 x=5를 표시한다. x=1에서 두 곡선 사이를 잇는 선분의 길이는 3이다.",
+    "solutionImageCaption": "log₃(x/27)=log₃x−3이므로 두 곡선의 세로 간격은 항상 3이다. x=1부터 5까지 가로 폭 4인 띠의 넓이는 4×3=12이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_대수_지수함수와로그함수_익힘책_고2/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -723,7 +728,12 @@ window.questionBank = [
     "content": "오른쪽 그림과 같이 두 점 $\\mathrm{A}(a, 0)$, $\\mathrm{B}(b, 0)$을 지나고 $x$축에 수직인 두 직선이 함수 $y=\\log x$의 그래프와 만나는 점을 각각 $\\mathrm{C}$, $\\mathrm{D}$라고 하자. 사각형 $\\mathrm{ACBD}$가 평행사변형일 때, 양수 $a, b$에 대하여 $ab$의 값을 구하시오.\n<img src=\"q25.png\" />",
     "choices": [],
     "answer": "$1$",
-    "solution": "[풀이 전략]\n사각형 $\\mathrm{ACBD}$가 평행사변형이면 두 대각선 $\\mathrm{AB}$, $\\mathrm{CD}$가 서로 다른 것을 이등분한다. 중점이 같다.\n[단계별 풀이]\n$\\mathrm{C}(a,\\log a)$, $\\mathrm{D}(b,\\log b)$이다.\n대각선 $\\mathrm{AB}$의 중점은 $\\left(\\frac{a+b}{2},0\\right)$, 대각선 $\\mathrm{CD}$의 중점은 $\\left(\\frac{a+b}{2},\\frac{\\log a+\\log b}{2}\\right)$이다.\n두 중점이 같으므로 $\\log a+\\log b=0$이다. $\\log ab=0$이므로 $ab=1$이다.\n[결론]\n$1$"
+    "solution": "[풀이 전략]\n사각형 $\\mathrm{ACBD}$가 평행사변형이면 두 대각선 $\\mathrm{AB}$, $\\mathrm{CD}$가 서로 다른 것을 이등분한다. 중점이 같다.\n[단계별 풀이]\n$\\mathrm{C}(a,\\log a)$, $\\mathrm{D}(b,\\log b)$이다.\n대각선 $\\mathrm{AB}$의 중점은 $\\left(\\frac{a+b}{2},0\\right)$, 대각선 $\\mathrm{CD}$의 중점은 $\\left(\\frac{a+b}{2},\\frac{\\log a+\\log b}{2}\\right)$이다.\n두 중점이 같으므로 $\\log a+\\log b=0$이다. $\\log ab=0$이므로 $ab=1$이다.\n[결론]\n$1$",
+    "solutionImage": "assets/images/비상_대수_지수함수와로그함수_익힘책_고2/q25-solution.svg",
+    "solutionImageAlt": "상용로그 곡선 위 C(1/√10,−1/2), D(√10,1/2)와 x축 위 A, B가 이룬 평행사변형 ACBD가 표시되어 있다. 대각선 AB와 CD는 이름 M의 공통 중점에서 만난다.",
+    "solutionImageCaption": "예: a=1/√10, b=√10인 조건 충족 평행사변형. 대각선 AB와 CD의 공통 중점 M에서 log a+log b=−1/2+1/2=0이므로 ab=1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_대수_지수함수와로그함수_익힘책_고2/q25-solution.plan.json"
   },
   {
     "id": 26,

@@ -96,7 +96,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-068",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "제2번 풀이. 직각삼각형에서 PB=√(13²−5²)=12.",
+    "solutionImageCaption": "직각삼각형에서 PB=√(13²−5²)=12.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -144,7 +149,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-076",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "원주각 x=74°/2=37°.",
+    "solutionImageCaption": "원주각 x=74°/2=37°.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -192,7 +201,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-077",
     "sourceQid": 4,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "제4번 풀이. 접선-현 각은 같은 호에 대한 원주각과 같다.",
+    "solutionImageCaption": "접선-현 각은 같은 호에 대한 원주각과 같다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -241,7 +255,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-085",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "5번 풀이에서 평균과 중앙값 또는 최빈값를 표시한 그림이다.",
+    "solutionImageCaption": "5번 해설: 계산에 필요한 자료 강조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -290,7 +309,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-072",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "제6번 풀이. 반현 3√3, 같은 현 6√3과 중심거리 3으로 넓이 9√3.",
+    "solutionImageCaption": "반현 3√3, 같은 현 6√3과 중심거리 3으로 넓이 9√3.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -337,7 +361,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-073",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "제7번 풀이. R=2r, 4r²=r²+27에서 작은 원의 반지름 r=3.",
+    "solutionImageCaption": "R=2r, 4r²=r²+27에서 작은 원의 반지름 r=3.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -385,7 +414,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-069-S2P-9483",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "제8번 풀이. 반둘레 18, 꼭짓점 B에서 접선 길이 BE=9.",
+    "solutionImageCaption": "반둘레 18, 꼭짓점 B에서 접선 길이 BE=9.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -433,7 +467,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "BP=BR이고 2BP=7+9+6=22, BP=11.",
+    "solutionImageCaption": "BP=BR이고 2BP=7+9+6=22, BP=11.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -482,7 +520,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-068",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "제10번 풀이. CD=10, OD=√10, OC=3√10이므로 둘레 10+4√10.",
+    "solutionImageCaption": "CD=10, OD=√10, OC=3√10이므로 둘레 10+4√10.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -530,7 +573,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-079-S2P-5150",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "제11번 풀이. 두 호에 대한 원주각을 더하면 x=116°.",
+    "solutionImageCaption": "두 호에 대한 원주각을 더하면 x=116°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -579,7 +627,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075-S2P-03BC",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "제12번 풀이. 중심각 120°, 반지름 6이므로 호의 길이 4π.",
+    "solutionImageCaption": "중심각 120°, 반지름 6이므로 호의 길이 4π.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -772,7 +825,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-069-S2P-9483",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "제16번 풀이. 반현 6, 현까지 거리 R−2로 두면 R=10 cm.",
+    "solutionImageCaption": "반현 6, 현까지 거리 R−2로 두면 R=10 cm.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -821,7 +879,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "제17번 풀이. 같은 삼각형 넓이 12r=6R이므로 r:R=1:2.",
+    "solutionImageCaption": "같은 삼각형 넓이 12r=6R이므로 r:R=1:2.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -869,7 +932,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-068",
     "sourceQid": 18,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "제18번 풀이. PC는 접선이 아니라 할선이므로 ④는 일반적으로 성립하지 않는다.",
+    "solutionImageCaption": "PC는 접선이 아니라 할선이므로 ④는 일반적으로 성립하지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -917,7 +985,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-080",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "제19번 풀이. 접선-현 정리와 내접사각형 성질로 DHB=54°.",
+    "solutionImageCaption": "접선-현 정리와 내접사각형 성질로 DHB=54°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -994,6 +1067,10 @@ window.questionBank = [
     "choices": [],
     "answer": "$\\dfrac{40}{3}$",
     "solution": "직사각형 $ABCD$에서 $\\overline{AB} = \\overline{CD} = 8$, $\\overline{BC} = \\overline{AD} = 10$이다. 원이 평행한 두 변 $AE, BC$에 접하므로 원의 지름은 두 변 사이의 거리인 $8$이고 반지름은 $4$이다. 접선의 성질에 의하여 $$\\overline{AP} = 4,\\quad \\overline{BR} = 4 \\implies \\overline{RC} = 10 - 4 = 6$$ 점 $E$에서 원에 그은 두 접선의 길이가 같으므로 $\\overline{EQ} = \\overline{PE} = x$이고, 점 $C$에서 원에 그은 두 접선의 길이가 같으므로 $\\overline{CQ} = \\overline{CR} = 6$이다. 따라서 선분 $\\overline{CE} = x + 6$이다. 한편 $\\overline{AE} = 4 + x$이므로 $\\overline{ED} = 10 - (4 + x) = 6 - x$이다. 직각삼각형 $CDE$에서 피타고라스 정리에 의하여 $$\\overline{CE}^2 = \\overline{CD}^2 + \\overline{ED}^2$$ $$(x + 6)^2 = 8^2 + (6 - x)^2$$ $$x^2 + 12x + 36 = 64 + 36 - 12x + x^2$$ $$24x = 64 \\implies x = \\dfrac{64}{24} = \\dfrac{8}{3}$$ 따라서 선분 $\\overline{ED} = 6 - \\dfrac{8}{3} = \\dfrac{10}{3}$이므로 $$\\triangle CDE = \\dfrac{1}{2} \\times \\overline{ED} \\times \\overline{CD} = \\dfrac{1}{2} \\times \\dfrac{10}{3} \\times 8 = \\dfrac{40}{3}$$",
+    "image": "assets/images/23_풍덕중_2학기_기말_중3_유사/q21-problem.svg",
+    "imageAlt": "직사각형 ABCD 안에서 AE, BC, CE에 접하는 원과 접선의 접점. AB=8, BC=10, PE=x.",
+    "imageCaption": "직사각형 ABCD 안에서 AE, BC, CE에 접하는 원과 접선의 접점. AB=8, BC=10, PE=x.",
+    "imageSize": "full",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -1008,7 +1085,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-071",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "제21번 풀이. 접선 길이 PE=8/3, ED=10/3이므로 삼각형 넓이 40/3.",
+    "solutionImageCaption": "접선 길이 PE=8/3, ED=10/3이므로 삼각형 넓이 40/3.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1049,7 +1131,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-077-S2P-E468",
     "sourceQid": 22,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "제22번 풀이. 이등변삼각형에서 QOA=2a, QOB=2b, AOB=2x.",
+    "solutionImageCaption": "이등변삼각형에서 QOA=2a, QOB=2b, AOB=2x.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1091,7 +1178,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-079-S2P-5150",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q23-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "제23번 풀이. 호 CD의 중심각 30°, 반지름 12, AB와 반지름이 같아 AQB=30°.",
+    "solutionImageCaption": "호 CD의 중심각 30°, 반지름 12, AB와 반지름이 같아 AQB=30°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q23-solution.plan.json",
+    "image": "assets/images/23_풍덕중_2학기_기말_중3_유사/q23-problem.svg",
+    "imageAlt": "현 AB=12, 부채꼴 COD의 넓이 12π, 원주각 CPD=15°를 표시하고 미지각 AQB=x만 기록한다.",
+    "imageCaption": "현 AB=12, 부채꼴 COD의 넓이 12π, 원주각 CPD=15°를 표시하고 미지각 AQB=x만 기록한다.",
+    "imageSize": "full"
   },
   {
     "id": 24,

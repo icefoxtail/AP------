@@ -183,21 +183,6 @@
         "id": "len0",
         "ownerSegment": "seg1",
         "text": "3"
-      },
-      {
-        "id": "len1",
-        "ownerSegment": "seg2",
-        "text": "1"
-      },
-      {
-        "id": "len2",
-        "ownerSegment": "seg3",
-        "text": "1/3"
-      },
-      {
-        "id": "len3",
-        "ownerSegment": "seg4",
-        "text": "1/9"
       }
     ]
   },
@@ -205,7 +190,7 @@
     "width": 640,
     "height": 460
   },
-  "caption": "(1,2)에서 오른쪽 3, 위 1, 왼쪽 1/3, 아래 1/9의 순서로 이동.",
+  "caption": "(1,2)에서 오른쪽으로 3만큼 이동한 뒤 위, 왼쪽, 아래로 차례로 이동하는 모습.",
   "accessibilityDescription": "시작점 (1,2)에서 네 번의 직각 방향 이동을 연결하며 선분이 각각 1/3로 줄어든다.",
   "sourceQuote": "[그림: $(1,2)$, $(4,2)$, $(4,3)$, $(11/3,3)$, $(11/3,26/9)$를 차례로 연결한다.]",
   "sourceConditions": [
@@ -216,13 +201,13 @@
     },
     {
       "id": "c2",
-      "condition": "각 이동은 이전 이동의 1/2 또는 1/3 비율 혹은 기울기 4/3 비율을 정확히 따른다",
+      "condition": "각 이동 거리는 직전 이동 거리의 1/3이다",
       "mappedTo": "displaySegments[0..3]"
     },
     {
       "id": "c3",
-      "condition": "각 단계 길이 라벨(일반 무한합은 비노출)",
-      "mappedTo": "planeMarks.expressionLabels[0..3]"
+      "condition": "문제에서 주어진 첫 이동 거리 3만 표기한다",
+      "mappedTo": "planeMarks.expressionLabels[0]"
     }
   ],
   "newVisualInformation": [

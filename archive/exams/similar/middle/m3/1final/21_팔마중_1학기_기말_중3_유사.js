@@ -532,7 +532,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "원점에서 위로 열린 두 포물선의 폭 비교. y=5x²가 더 좁고 y=x²/3은 넓다.",
+    "solutionImageCaption": "해설: 위로 열리는 y=5x²가 y=x²/3보다 가늘고 가파르다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -622,7 +627,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "부호가 반대인 두 포물선이 원점에서 만나며 두 곡선 모두 y축에 대칭이다.",
+    "solutionImageCaption": "해설: y=−4x²와 y=x²/3은 모두 원점을 지나고 y축을 대칭축으로 삼는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -754,7 +764,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "y=−(x−4)²−5의 포물선 꼭짓점 (4,−5)과 대칭축 x=4를 표시한다.",
+    "solutionImageCaption": "해설: y=−x²+8x−21의 꼭짓점은 (4,−5), 평행이동량의 합은 −1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -800,7 +815,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 꼭짓점 (−2,4)과 y축 교점 (0,−8)을 표시한다.",
+    "solutionImageCaption": "해설: y=−3(x+2)²+4의 꼭짓점은 (−2,4), y절편은 −8이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -892,7 +912,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_팔마중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q20-problem.plan.json",
+    "image": "assets/images/21_팔마중_1학기_기말_중3_유사/q20-problem.svg",
+    "imageAlt": "아래로 열린 y=−x²−2x+8의 곡선에서 x축 위 A,B와 y축 위 C를 연결한 삼각형. 교점의 수치 좌표나 넓이는 표시하지 않는다.",
+    "imageCaption": "문제 그림: 포물선과 두 x절편 A,B, y절편 C를 잇는 삼각형 ABC.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 꼭짓점 세 좌표와 원래 이차함수 곡선을 함께 표시해 넓이 24를 설명한다.",
+    "solutionImageCaption": "해설: A(−4,0), B(2,0), C(0,8)이므로 밑변 6·높이 8, 넓이 24이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -936,7 +965,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "꼭짓점 (2,−3), y절편 (0,5)의 아래로 볼록한 곡선은 제1·2·4사분면에만 닿는다.",
+    "solutionImageCaption": "해설: y=2(x−2)²−3은 x<0에서 y>5이므로 제3사분면을 지나지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1095,6 +1129,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "아래로 열린 이차함수 y=−x²+6x−5의 그래프에 꼭짓점 (3,4)과 수직 대칭축 x=3을 표시한다.",
+    "solutionImageCaption": "해설: y=−(x−3)²+4의 꼭짓점 (3,4)과 대칭축 x=3.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q25-solution.plan.json"
   }
 ];

@@ -1,0 +1,45 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-1",
+              "state": "CLOSED"
+            }
+          },
+          {
+            "lo": {
+              "value": "6",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "label": "절댓값 부등식의 해"
+      }
+    ]
+  },
+  "caption": "|2x−5|≥7의 해는 x≤−1 또는 x≥6이고, 두 경계값을 포함한다.",
+  "accessibilityDescription": "수직선에서 −1과 6에 닫힌 점이 있고 해집합은 x가 −1 이하인 부분과 6 이상인 부분의 합집합이다.",
+  "sourceConditions": [
+    {
+      "id": "abs",
+      "condition": "|2x−5|≥7은 2x−5≤−7 또는 2x−5≥7",
+      "mappedTo": [
+        "numberLine.rows[0].pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 경계 −1과 6을 포함하고 각각 왼쪽과 오른쪽으로 이어지는 두 부분의 합집합"
+  ],
+  "numberLineCaption": {
+    "text": "양쪽의 닫힌 해집합"
+  }
+}

@@ -284,7 +284,12 @@ window.questionBank = [
     "category": "삼차방정식",
     "originalCategory": "삼차방정식",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/22_제일고_1학기_중간_고1_기출/q7-solution.svg",
+    "solutionImageAlt": "a의 수직선 세 줄이다. a가 −1보다 작으면 서로 다른 실근 3개, a가 정확히 −1이면 실근 2개, a가 −1보다 크면 실근 1개임을 열린 경계점과 가운데 한 점으로 구별한다.",
+    "solutionImageCaption": "(x−a)(x²+a+1)=0에서 x=a는 항상 한 실근이다. a<−1에서는 나머지 실근 두 개가 더 생겨 3개, a=−1에서는 0이 더 생겨 2개, a>−1에서는 1개다. 따라서 f(−2)+f(−1)+f(0)+f(1)+f(2)=8이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_제일고_1학기_중간_고1_기출/q07-solution.plan.json"
   },
   {
     "id": 8,

@@ -423,23 +423,23 @@
         "id": "dAD",
         "from": "A",
         "to": "D",
-        "label": "3k",
+        "label": "15",
         "unit": "cm",
         "side": "ABOVE",
         "style": "ARROW",
         "offset": 2,
-        "factRole": "GIVEN"
+        "factRole": "CONCLUSION"
       },
       {
         "id": "dBC",
         "from": "B",
         "to": "C",
-        "label": "5k",
+        "label": "25",
         "unit": "cm",
         "side": "BELOW",
         "style": "ARROW",
         "offset": 2,
-        "factRole": "GIVEN"
+        "factRole": "CONCLUSION"
       }
     ],
     "pathLabels": [
@@ -464,29 +464,14 @@
         "unit": "cm"
       }
     ],
-    "expressionLabels": [
-      {
-        "id": "derived_sAD",
-        "ownerSegment": "sAD",
-        "text": "15",
-        "ownership": "NEAREST",
-        "factRole": "CONCLUSION"
-      },
-      {
-        "id": "derived_sBC",
-        "ownerSegment": "sBC",
-        "text": "25",
-        "ownership": "NEAREST",
-        "factRole": "CONCLUSION"
-      }
-    ]
+    "expressionLabels": []
   },
   "coordinateCanvas": {
     "width": 480,
     "height": 460
   },
-  "caption": "16_신흥중_2학기_기말_중3_유사 22번: 풀이에서 구한 핵심 관계",
-  "accessibilityDescription": "16_신흥중_2학기_기말_중3_유사 22번 해설: 점과 선분·원·각의 관계를 보여 주는 기하 도형",
+  "caption": "비 AD:BC=3:5와 AD+BC=40 cm에서 AD=15 cm, BC=25 cm이다.",
+  "accessibilityDescription": "원에 외접하는 사각형에서 AB=19 cm, CD=21 cm이고, 결론으로 AD=15 cm, BC=25 cm를 표시한다.",
   "newVisualInformation": [
     "해설이 구한 길이·각도 또는 보조선을 실제 그리기 필드에 추가"
   ],
@@ -543,13 +528,13 @@
     },
     {
       "id": "q22_solution_length0",
-      "condition": "선분 sAD 옆의 풀이로 도출한 표기 '15'",
-      "mappedTo": "planeMarks.expressionLabels[0]"
+      "condition": "결론 AD=15 cm",
+      "mappedTo": "planeMarks.dimensions[0]"
     },
     {
       "id": "q22_solution_length1",
-      "condition": "선분 sBC 옆의 풀이로 도출한 표기 '25'",
-      "mappedTo": "planeMarks.expressionLabels[1]"
+      "condition": "결론 BC=25 cm",
+      "mappedTo": "planeMarks.dimensions[1]"
     },
     {
       "id": "q22_solution_circle0",

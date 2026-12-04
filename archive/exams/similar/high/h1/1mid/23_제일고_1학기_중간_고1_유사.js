@@ -442,7 +442,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-053",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_제일고_1학기_중간_고1_유사/q10-solution.svg",
+    "solutionImageAlt": "점 A와 B를 잇는 대각선 AB, 수평·수직 보조선 AH·HB, 직각 H와 두 길이 6을 표시한다.",
+    "solutionImageCaption": "A(−2,4)와 B(4,−2)의 좌표 차는 가로 6, 세로 6이므로 AB=√(6²+6²)=6√2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_제일고_1학기_중간_고1_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -530,7 +535,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-055",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_제일고_1학기_중간_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "수직선 위 왼쪽부터 Q(−7), A(−2), P(2), B(8)가 놓이고 Q와 P 사이가 괄호로 표시된다.",
+    "solutionImageCaption": "A=−2, B=8을 2:3으로 내분하면 P=2, 1:3으로 외분하면 Q=−7이며 PQ=9이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_제일고_1학기_중간_고1_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -574,7 +584,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-061",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_제일고_1학기_중간_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "좌표평면의 두 직선 l과 m이 점 C(4,−2)에서 만나며, C를 지나는 세 번째 직선은 기울기 3인 주어진 기준 직선과 평행하다.",
+    "solutionImageCaption": "l, m의 교점 C(4,−2)를 구한 뒤 기울기 3인 직선 3x−y−14=0을 그린다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_제일고_1학기_중간_고1_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -707,7 +723,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-055",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_제일고_1학기_중간_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_제일고_1학기_중간_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/23_제일고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "원점 O, A(3,4), B(8,−6)의 삼각형에서 OP가 각 AOB를 이등분하고 P는 AB를 1 대 2로 나눈다.",
+    "solutionImageCaption": "OA=5, OB=10이므로 내각 이등분선 OP는 AP:PB=1:2로 나누며 P=(14/3,2/3)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_제일고_1학기_중간_고1_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -796,7 +817,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-064",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_제일고_1학기_중간_고1_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_제일고_1학기_중간_고1_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/23_제일고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "좌표평면에서 C(3,3)을 지나는 두 주어진 직선의 각을 서로 수직인 두 이등분선이 나눈다.",
+    "solutionImageCaption": "두 기준 직선의 거리 같음 조건에서 이등분선 x+y−6=0과 x−y=0이 나오고 두 선은 C(3,3)을 지난다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_제일고_1학기_중간_고1_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -900,6 +927,10 @@ window.questionBank = [
     "choices": [],
     "answer": "$24x-7y+12=0$",
     "solution": "직선 $l$의 기울기는 $\\frac{3}{4}$, 직선 $m$의 기울기는 $-\\frac{a}{3}$이다. 두 직선이 서로 수직이므로 $\\frac{3}{4}\\left(-\\frac{a}{3}\\right)=-1 \\implies a=4$ 따라서 $m:4x+3y-12=0$이다. 두 직선 $l, m$과 $x$축의 교점을 각각 $A, B$, 두 직선 $l, m$의 교점을 $C$라 하자. $y=0$을 대입하면 $A(-4, 0)$, $B(3, 0)$이고, $3x-4y=-12$, $4x+3y=12$를 연립하면 $C\\left(\\frac{12}{25}, \\frac{84}{25}\\right)$이다. 꼭짓점 $C$를 지나고 $\\triangle ABC$의 넓이를 이등분하는 직선은 변 $AB$의 중점 $M$을 지나므로 $M\\left(\\frac{-4+3}{2}, 0\\right)=M\\left(-\\frac{1}{2}, 0\\right)$ 두 점 $M\\left(-\\frac{1}{2}, 0\\right)$, $C\\left(\\frac{12}{25}, \\frac{84}{25}\\right)$를 지나는 직선의 기울기는 $\\frac{\\frac{84}{25}-0}{\\frac{12}{25}-\\left(-\\frac{1}{2}\\right)}=\\frac{\\frac{84}{25}}{\\frac{49}{50}}=\\frac{168}{49}=\\frac{24}{7}$ 따라서 구하는 직선의 방정식은 $y=\\frac{24}{7}\\left(x+\\frac{1}{2}\\right)$, 즉 $24x-7y+12=0$이다.",
+    "image": "assets/images/23_제일고_1학기_중간_고1_유사/q21-problem.svg",
+    "imageAlt": "좌표평면에서 수직인 두 직선과 x축이 닫힌 삼각형을 만들고 두 직선의 교점에 직각 표시가 있다.",
+    "imageCaption": "서로 수직인 두 직선 l, m과 x축이 이루는 삼각형의 예시 배치이며 넓이를 이등분하는 선은 아직 표시하지 않는다.",
+    "imageSize": "full",
     "score": 5,
     "points": 5,
     "difficultyBucket": 5,
@@ -910,7 +941,12 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H1-RPM-061",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_제일고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "두 직선과 x축의 삼각형에서 C(12/25,84/25)와 AB의 중점 M(−1/2,0)을 이은 직선이 넓이를 이등분한다. 식은 24x−7y+12=0.",
+    "solutionImageCaption": "두 직선과 x축의 삼각형에서 C(12/25,84/25)와 AB의 중점 M(−1/2,0)을 이은 직선이 넓이를 이등분한다. 식은 24x−7y+12=0.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 22,
@@ -948,6 +984,11 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H1-RPM-057",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_제일고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "A(6,6), D(1,5), E(5,1). AD=AE이므로 AH는 DE의 수직이등분선이며 AH=3AG=3√2이다.",
+    "solutionImageCaption": "A(6,6), D(1,5), E(5,1). AD=AE이므로 AH는 DE의 수직이등분선이며 AH=3AG=3√2이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   }
 ];

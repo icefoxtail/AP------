@@ -1,0 +1,49 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "사각형 ABCD의 주어진 변·각과 A에서 BC로 내린 수선 AH를 나타낸다.",
+  "accessibilityDescription": "사각형 ABCD에 AB=6√2, BC=16, CD=8, ∠ABC=45°, ∠ACD=30°가 표시되고, A에서 BC로 내린 점선 수선 AH와 직각 표식이 보인다.",
+  "newVisualInformation": ["사각형 ABCD와 주어진 변·각", "점선 수선 AH와 직각 표식", "AH=6, HC=10, AC=2√34의 표시"],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"POLAR_POINT","inputs":["C","A"],"args":{"length":{"kind":"integer","value":"8"},"angleDeg":{"kind":"integer","value":"30"},"turn":"CW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["A","B","C","D","H"],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {"id":"AB","refs":["A","B"]},
+    {"id":"BC","refs":["B","C"]},
+    {"id":"CD","refs":["C","D"]},
+    {"id":"DA","refs":["D","A"]},
+    {"id":"AC","refs":["A","C"]},
+    {"id":"AH","refs":["A","H"],"dashed":true},
+    {"id":"HC","refs":["H","C"]}
+  ],
+  "planeMarks": {
+    "angles": [
+      {"id":"b45","refs":["C","B","A"],"value":45,"label":"45","style":"ARC","factRole":"GIVEN"},
+      {"id":"c30","refs":["A","C","D"],"value":30,"label":"30","style":"ARC","factRole":"GIVEN"}
+    ],
+    "expressionLabels": [
+      {"id":"ab","ownerSegment":"AB","text":"6sqrt(2)"},
+      {"id":"cd","ownerSegment":"CD","text":"8"},
+      {"id":"derivedAH","ownerSegment":"AH","text":"6"},
+      {"id":"derivedHC","ownerSegment":"HC","text":"10"},
+      {"id":"derivedAC","ownerSegment":"AC","text":"2sqrt(34)"}
+    ],
+    "dimensions": [
+      {"id":"dBC","from":"B","to":"C","label":"16","side":"BELOW","style":"ARROW","offset":"AUTO","factRole":"GIVEN"}
+    ],
+    "arcs": []
+  },
+  "rightAngles": [{"id":"altitudeRight","refs":["A","H","B"],"factRole":"GIVEN"}],
+  "coordinateCanvas": {"width":520,"height":390},
+  "sourceConditions": [{"id":"source","condition":"AB=6√2, BC=16, CD=8, ∠ABC=45°, ∠ACD=30°인 사각형 ABCD","mappedTo":"PRESERVED_ARCHIVE_BANK"}]
+}

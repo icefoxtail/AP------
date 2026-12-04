@@ -1,0 +1,70 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "9/4",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "가능 거리",
+        "color": "BLUE"
+      },
+      {
+        "kind": "POINTS",
+        "label": "거리 비교",
+        "points": [
+          {
+            "id": "P0",
+            "value": "9/4",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P1",
+            "value": "5/2",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "거리 x는 음이 아니고 최대 9/4 km이다. 왕복 이동시간과 체류시간의 합이 1시간을 넘지 않는 경계다.",
+  "accessibilityDescription": "거리의 닫힌 최대 경계 9/4와 그보다 큰 보기 5/2를 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "거리 의미",
+      "mappedTo": "numberLine.rows[0].pieces[0].lo",
+      "sourceQuote": "집에서 도서관까지의 거리를 $x\\text{ km}$"
+    },
+    {
+      "id": "c2",
+      "condition": "최대 거리",
+      "mappedTo": "numberLine.rows[0].pieces[0].hi",
+      "sourceQuote": "x \\le \\dfrac{9}{4}"
+    },
+    {
+      "id": "c3",
+      "condition": "범위 밖 비교",
+      "mappedTo": "numberLine.rows[1].points[1]",
+      "sourceQuote": "$\\dfrac{5}{2}$"
+    }
+  ],
+  "newVisualInformation": [
+    "거리의 닫힌 최대 경계 9/4와 그보다 큰 보기 5/2를 비교한다."
+  ]
+}

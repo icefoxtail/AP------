@@ -1,0 +1,60 @@
+{
+  "capability":"composite-panels-v1",
+  "columns":2,
+  "caption":"AC=BC, AD=BE, 끼인각 ∠DAC=∠CBE로 두 삼각형은 SAS 합동이다. 따라서 ∠BCE=180°-71°=109°이다.",
+  "accessibilityDescription":"원본 원주각 관계를 이용해 △DAC와 △EBC를 분리해서 나란히 비교한다. 파란 변 AC와 BC가 서로 같고, 주황 변 AD와 BE가 서로 같으며 그 끼인각도 같다. 두 삼각형의 C에 대응하는 각은 모두 109도다.",
+  "sourceQuote":"$\\overline{AC}=\\overline{BC}$인 이등변삼각형",
+  "sourceConditions":[
+    {"id":"c1","condition":"AC=BC인 이등변삼각형 ABC","mappedTo":["p1","p2"]},
+    {"id":"c2","condition":"E는 BD 연장선 위이고 AD=BE","mappedTo":["p1","p2"]},
+    {"id":"c3","condition":"같은 호 CD의 원주각 ∠DAC=∠CBE, SAS 합동","mappedTo":["p1","p2"]},
+    {"id":"c4","condition":"원 내접사각형의 맞은편 각 ∠DCA=180°-71°=109°","mappedTo":["p1","p2"]}
+  ],
+  "newVisualInformation":["합동을 보이기 위해 △DAC와 △EBC를 같은 축척의 두 패널로 분리","대응하는 두 변은 같은 색, 끼인각은 같은 호, 결론각은 109°로 표시"],
+  "panels":[
+    {
+      "caption":{"text":"△DAC"},
+      "plan":{
+        "capability":"construction-spike-v1",
+        "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+          {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"D","op":"POLAR_POINT","inputs":["C","A"],"args":{"length":{"kind":"integer","value":"6"},"angleDeg":{"kind":"integer","value":"109"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+        ]},
+        "axisTickValues":{"x":[],"y":[]},"displayLines":[],"displayCircles":[],
+        "displaySegments":[{"id":"sAC","refs":["A","C"]},{"id":"sAD","refs":["A","D"]},{"id":"sDC","refs":["D","C"]}],
+        "displayPoints":["D","A","C"],
+        "planeMarks":{
+          "angles":[
+            {"id":"aA","refs":["D","A","C"],"value":29.681699279235,"arcs":2,"noLabel":true,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+            {"id":"aC","refs":["D","C","A"],"value":109,"label":"109","style":"ARC","factRole":"CONCLUSION"}
+          ],
+          "segmentColors":[{"segments":["sAC"],"color":"BLUE"},{"segments":["sAD"],"color":"WARM"}]
+        },
+        "coordinateCanvas":{"width":384,"height":330}
+      }
+    },
+    {
+      "caption":{"text":"△EBC (SAS 합동)"},
+      "plan":{
+        "capability":"construction-spike-v1",
+        "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+          {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"E","op":"POLAR_POINT","inputs":["C","B"],"args":{"length":{"kind":"integer","value":"6"},"angleDeg":{"kind":"integer","value":"109"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+        ]},
+        "axisTickValues":{"x":[],"y":[]},"displayLines":[],"displayCircles":[],
+        "displaySegments":[{"id":"sBC","refs":["B","C"]},{"id":"sBE","refs":["B","E"]},{"id":"sEC","refs":["E","C"]}],
+        "displayPoints":["E","B","C"],
+        "planeMarks":{
+          "angles":[
+            {"id":"aB","refs":["E","B","C"],"value":29.681699279235,"arcs":2,"noLabel":true,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+            {"id":"aC","refs":["E","C","B"],"value":109,"label":"109","style":"ARC","factRole":"CONCLUSION"}
+          ],
+          "segmentColors":[{"segments":["sBC"],"color":"BLUE"},{"segments":["sBE"],"color":"WARM"}]
+        },
+        "coordinateCanvas":{"width":384,"height":330}
+      }
+    }
+  ]
+}

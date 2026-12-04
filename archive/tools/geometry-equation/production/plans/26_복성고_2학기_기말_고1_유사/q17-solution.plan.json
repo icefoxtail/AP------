@@ -1,0 +1,54 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "universe": {
+      "name": "U",
+      "count": "7"
+    },
+    "sets": [
+      {
+        "id": "A",
+        "count": "3"
+      },
+      {
+        "id": "D",
+        "count": "6"
+      }
+    ],
+    "subset": [
+      "A",
+      "D"
+    ],
+    "countStyle": "n",
+    "elements": []
+  },
+  "caption": "U=Y, D=Y−{7}로 두면 A는 D의 원소 3개를 고른 부분집합이다.",
+  "accessibilityDescription": "U=Y, D=Y−{7}로 두면 A는 D의 원소 3개를 고른 부분집합이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "n(A)=3",
+      "mappedTo": [
+        "diagram.sets[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "D=Y−{7}, n(D)=6",
+      "mappedTo": [
+        "diagram.sets[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "A⊆D",
+      "mappedTo": [
+        "diagram.subset"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "합성함수의 정의 조건이 원소 6개 중 3개를 고르는 문제임을 보여 준다."
+  ]
+}

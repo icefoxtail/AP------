@@ -1,0 +1,128 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      10,
+      -12,
+      10
+    ],
+    "curves": [
+      {
+        "id": "given",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-2/3"
+        ],
+        "domain": [
+          "-6",
+          "9"
+        ],
+        "label": "y=-2x/3+4",
+        "color": "BLUE"
+      },
+      {
+        "id": "comparison",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "-2/3"
+        ],
+        "domain": [
+          "-6",
+          "9"
+        ],
+        "label": "y=-2x/3-5",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "6"
+      ],
+      "y": [
+        "4",
+        "-5"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "6",
+          "y": "4",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "H",
+          "dashed": true
+        },
+        {
+          "id": "fall",
+          "from": "H",
+          "to": "B",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "기울기 -2/3인 직선은 x가 6 증가할 때 y가 4 감소한다",
+  "accessibilityDescription": "주어진 직선 y=-2x/3+4와 평행한 y=-2x/3-5, 세 점 (0,4),(3,2),(6,0), 수평 6·수직 4의 점선 보조선이 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "given-line",
+      "condition": "그래프가 y=-2x/3+4이다.",
+      "sourceQuote": "다음 중 일차함수 $y = -\\frac{2}{3}x + 4$의 그",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "parallel-choice",
+      "condition": "선택지 ④의 직선 y=-2x/3-5는 같은 기울기다.",
+      "sourceQuote": "일차함수 $y = -\\frac{2}{3}x + 4$의 그래프",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "slope",
+      "condition": "기울기 -2/3이므로 x가 6 증가하면 y가 4 감소한다.",
+      "sourceQuote": "그래프에 대한 설명으로 옳지 않은 것은?",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 직선의 (0,4)→(6,0) 기울기를 수평 점선 Δx=6과 수직 점선 Δy=-4로 직접 표시하고, 평행한 선택지 ④의 직선을 별개로 그린다."
+  ]
+}

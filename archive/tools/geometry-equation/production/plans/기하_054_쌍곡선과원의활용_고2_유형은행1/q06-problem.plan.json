@@ -1,7 +1,7 @@
 {
   "capability":"ellipse-figure-v1",
   "conics":[{"id":"h","kind":"HYPERBOLA","center":["0","0"],"aSquared":"25","bSquared":"36","transverse":"X"},{"id":"c","kind":"CIRCLE","center":["5","4"],"rSquared":"16"}],
-  "points":[{"id":"F","kind":"FOCUS","curve":"h","side":1},{"id":"F'","kind":"FOCUS","curve":"h","side":-1},{"id":"O","kind":"ORIGIN"},{"id":"P","kind":"ON_CONIC","curve":"h","x":"13","sign":"POS"},{"id":"Q","kind":"CENTER","curve":"c"},{"id":"T","kind":"FOOT","from":"Q","onto":"ax","rightAngle":true,"label":false}],
+  "points":[{"id":"F","kind":"FOCUS","curve":"h","side":1},{"id":"F'","kind":"FOCUS","curve":"h","side":-1},{"id":"O","kind":"ORIGIN"},{"id":"P","kind":"ON_CONIC","curve":"h","x":"13","sign":"POS"},{"id":"Q","kind":"CENTER","curve":"c"},{"id":"T","kind":"FOOT","from":"Q","onto":"ax","rightAngle":true,"label":false},{"id":"U","kind":"FOOT","from":"Q","onto":"l1","label":false},{"id":"V","kind":"FOOT","from":"Q","onto":"l2","label":false}],
   "lines":[{"id":"ax","y":"0","hidden":true,"tangent":true,"curve":"c"},{"id":"l1","through":["P","F'"],"hidden":true,"tangent":true,"curve":"c"},{"id":"l2","through":["P","F"],"hidden":true,"tangent":true,"curve":"c"}],
   "segments":[{"id":"PF","from":"P","to":"F"},{"id":"PFp","from":"P","to":"F'"},{"id":"FFp","from":"F","to":"F'"},{"id":"OQ","from":"O","to":"Q"},{"id":"QT","from":"Q","to":"T","label":"4","dashed":true}],
   "polygons":[{"id":"tri","points":["P","F'","F"],"fill":"NONE"}],

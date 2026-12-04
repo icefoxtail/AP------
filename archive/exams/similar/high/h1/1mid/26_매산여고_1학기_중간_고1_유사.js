@@ -698,7 +698,12 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/1mid/26_매산여고_1학기_중간_고1_기출_c.js#q13",
     "problemPlanRef": "archive/exams/similar/high/h1/1mid/26_매산여고_1학기_중간_고1_유사_plans/q13-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1mid/26_매산여고_1학기_중간_고1_유사_plans/q13-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산여고_1학기_중간_고1_유사/q13-solution.plan.json",
+    "solutionImage": "assets/images/26_매산여고_1학기_중간_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선과 기울기 −3인 직선이 서로 다른 두 점에서 교차한다. 이 두 교점의 존재는 판별식 18−2k가 양수임을 보여 준다.",
+    "solutionImageCaption": "자연수 k의 최댓값 8에서 포물선 y=2x²+x+8과 직선 y=−3x+7이 두 점에서 만나는 그림.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 14,

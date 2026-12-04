@@ -1,0 +1,319 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "270"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "45"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-8"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "T",
+    "U"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "TU",
+      "refs": [
+        "T",
+        "U"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "cat",
+        "refs": [
+          "C",
+          "A",
+          "T"
+        ],
+        "value": 45,
+        "noLabel": false,
+        "color": "WARM",
+        "factRole": "CONCLUSION",
+        "label": "45"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "arcAB",
+        "circle": "circ",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "MINOR",
+        "color": "ROSE",
+        "label": "3t",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "arcBC",
+        "circle": "circ",
+        "center": "O",
+        "from": "B",
+        "to": "C",
+        "side": "MINOR",
+        "color": "ROSE",
+        "label": "3t",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "arcCA",
+        "circle": "circ",
+        "center": "O",
+        "from": "C",
+        "to": "A",
+        "side": "MINOR",
+        "color": "BLUE",
+        "label": "2t",
+        "labelKind": "MATH",
+        "labelPlacement": "LEADER"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eB",
+        "count": 2,
+        "segments": [
+          "AB",
+          "BC"
+        ]
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "O",
+        "A",
+        "T"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "hiddenPointNames": [
+    "U"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 560
+  },
+  "caption": "원 O의 점 A에서의 접선 AT와 원 위의 세 점 A, B, C에 대하여 AB와 BC의 길이가 같고, 호 AB와 호 AC의 길이의 비가 3:2인 그림이다. 풀이 확인: 호 AB:BC:CA = 3:3:2, ∠AOC = 90°, ∠CAT = 45°.",
+  "accessibilityDescription": "원 O 위의 세 점 A, B, C와 점 A에서의 접선 AT가 있다. 현 AB와 BC에 같은 길이 표시가 있고, 호 AB와 호 BC에는 3t, 호 AC에는 2t가 표시되어 있다. 풀이 단계의 결론은 호 AB:BC:CA = 3:3:2, ∠AOC = 90°, ∠CAT = 45°이다.",
+  "newVisualInformation": [
+    "원 위의 세 점 A, B, C와 점 A에서의 접선 AT",
+    "AB=BC 표시와 호의 길이 비 3t, 3t, 2t 표시",
+    "풀이에서 검산한 관계: 호 AB:BC:CA = 3:3:2, ∠AOC = 90°, ∠CAT = 45°"
+  ],
+  "sourceConditions": [
+    {
+      "id": "problem-source",
+      "condition": "[서술형 1] 직선 $\\overline{AT}$는 원 $O$의 점 $A$에서의 접선이다. 원 $O$ 위의 세 점 $A, B, C$에 대하여 $\\overline{AB} = \\overline{BC}$이고 호의 길이의 비가 $\\wideparen{AB} : \\wideparen{AC} = 3 : 2$일 때, $\\angle CAT$의 크기를 구하는 풀이 과정을 쓰고 답을 구하시오.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "solution-derivation",
+      "condition": "같은 원에서 길이가 같은 현에 대한 호의 길이는 서로 같으므로 $$\\overline{AB} = \\overline{BC} \\implies \\wideparen{AB} = \\wideparen{BC}$$ 문제에서 $\\wideparen{AB} : \\wideparen{AC} = 3 : 2$이므로 세 호의 길이의 비는 $$\\wideparen{AB} : \\wideparen{BC} : \\wideparen{AC} = 3 : 3 : 2$$ 원 전체의 둘레의 중심각의 크기의 합은 $360^\\circ$이므로 비례배분에 의하여 호 $\\wideparen{AC}$에 대한 중심각은 $$\\angle AOC = 360^\\circ \\times \\dfrac{2}{3 + 3 + 2} = 360^\\circ \\times \\dfrac{2}{8} = 90^\\circ$$ 접선과 현이 이루는 각의 성질에 의하여 접선 $\\overline{AT}$와 현 $\\overline{AC}$가 이루는 각의 크기는 호 $\\wideparen{AC}$에 대한 원주각의 크기와 같으므로 $$\\angle CAT = \\dfrac{1}{2}\\angle AOC = \\dfrac{1}{2} \\times 90^\\circ = 45^\\circ$$",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "sourceQuote": "같은 원에서 길이가 같은 현에 대한 호의 길이는 서로 같으므로"
+}

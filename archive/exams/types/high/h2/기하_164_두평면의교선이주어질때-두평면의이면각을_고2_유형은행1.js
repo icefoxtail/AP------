@@ -377,7 +377,12 @@ window.questionBank = [
       "CC_TRIG_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_164_두평면의교선이주어질때-두평면의이면각을_고2_유형은행1/q8-problem.svg",
+    "imageAlt": "교선 l=AB를 공유하는 두 평면 α·β, 정삼각형 ABC(AC=2√3), CH=√5와 정사영 AHB.",
+    "imageCaption": "교선 l=AB를 공유하는 두 평면 α·β, 정삼각형 ABC(AC=2√3), CH=√5와 정사영 AHB.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_164_두평면의교선이주어질때-두평면의이면각을_고2_유형은행1/q08-problem.plan.json"
   },
   {
     "id": 9,

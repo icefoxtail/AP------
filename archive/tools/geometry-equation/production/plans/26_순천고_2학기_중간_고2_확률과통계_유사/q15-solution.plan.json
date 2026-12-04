@@ -40,9 +40,28 @@
   "accessibilityDescription": "공정한 동전의 앞면과 뒷면에서 각각 2개 또는 3개 추출하는 수형도. 분기마다 두 색과 같은 색의 조건부확률을 표시한다.",
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "흰 공 4개, 검은 공 4개; 앞면이면 2개, 뒷면이면 3개를 뽑는다. 두 색이 함께 나올 확률을 계산한다.",
-      "mappedTo": "chart.root.children"
+      "id": "source",
+      "condition": "꺼낸 공에 흰 공과 검은 공이 모두 있을 확률은?",
+      "mappedTo": [
+        "chart.root.children.0.children.0",
+        "chart.root.children.1.children.0"
+      ]
+    },
+    {
+      "id": "coin",
+      "condition": "공정한 동전 앞면 2개 추출, 뒷면 3개 추출.",
+      "mappedTo": [
+        "chart.root.children.0.p",
+        "chart.root.children.1.p"
+      ]
+    },
+    {
+      "id": "branches",
+      "condition": "두 색 조건부확률 4/7, 6/7과 여사건 3/7, 1/7.",
+      "mappedTo": [
+        "chart.root.children.0.children",
+        "chart.root.children.1.children"
+      ]
     }
   ],
   "newVisualInformation": [

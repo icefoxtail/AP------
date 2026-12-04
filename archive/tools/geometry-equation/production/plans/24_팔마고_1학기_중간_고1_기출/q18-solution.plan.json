@@ -1,0 +1,134 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "k=1, 왼쪽 끝에서 최대"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "5",
+            "-4",
+            "1"
+          ],
+          "domain": [
+            -1,
+            3
+          ],
+          "viewport": [
+            -2,
+            6,
+            0,
+            11
+          ],
+          "sourceDomain": {
+            "kind": "INTERVAL",
+            "range": [
+              -1,
+              3
+            ]
+          },
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": -1,
+              "y": 10
+            },
+            {
+              "id": "V",
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "k=3, 오른쪽 끝에서 최대"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "5",
+            "-4",
+            "1"
+          ],
+          "domain": [
+            1,
+            5
+          ],
+          "viewport": [
+            -2,
+            6,
+            0,
+            11
+          ],
+          "sourceDomain": {
+            "kind": "INTERVAL",
+            "range": [
+              1,
+              5
+            ]
+          },
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": 2,
+              "y": 1
+            },
+            {
+              "id": "B",
+              "x": 5,
+              "y": 10
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    }
+  ],
+  "caption": "실제 두 해 k=1과 k=3에서 구간은 각각 [−1,3], [1,5]이다. 두 경우 모두 꼭짓점의 최솟값은 1이고 먼 끝점의 최댓값은 10이다. 두 값의 합은 11이다.",
+  "accessibilityDescription": "두 패널에 같은 포물선의 서로 다른 제한 구간을 보여 준다. 꼭짓점과 왼쪽 또는 오른쪽의 최대 끝점을 각각 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "solutions",
+      "condition": "따라서 모든 실수 해는 $k=1,3$",
+      "mappedTo": [
+        "panels[0].plan.graphPlan.domain",
+        "panels[1].plan.graphPlan.domain"
+      ]
+    },
+    {
+      "id": "f",
+      "condition": "y=x^2-4x+5=(x-2)^2+1.",
+      "mappedTo": [
+        "panels[0].plan.graphPlan.coefficients",
+        "panels[1].plan.graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "extrema",
+      "condition": "두 구간의 최솟값 1, 최댓값 10으로 합은 11.",
+      "mappedTo": [
+        "panels[0].plan.graphPlan.requiredPoints",
+        "panels[1].plan.graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 k=2 예시 대신 실제 정답이 되는 두 제한 구간에서 최댓값을 주는 끝점이 반대쪽에 위치함을 비교한다."
+  ]
+}

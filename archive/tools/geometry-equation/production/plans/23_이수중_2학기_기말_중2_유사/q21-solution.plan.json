@@ -1,0 +1,20 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [{"kind":"CONE","radius":5,"height":12}],
+  "dims": [{"radius":"bottom"},{"height":true}],
+  "solidCaption": {"text":"회전으로 만든 원뿔"},
+  "caption": "회전축 AC는 원뿔 높이 12cm, 직각변 BC는 밑면 반지름 5cm이다.",
+  "accessibilityDescription": "직각삼각형을 변 AC 둘레로 회전하여 만든 원뿔의 밑면 반지름 5센티미터와 높이 12센티미터를 표시한다.",
+  "sourceQuote": "이 직각삼각형을 변 $AC$를 회전축으로 하여",
+  "sourceConditions": [
+    {"id":"rotate_axis","condition":"변 AC를 회전축으로 한 번 회전","mappedTo":"solids[0].kind"},
+    {"id":"radius","condition":"BC=5cm이므로 원뿔 반지름은 5cm","mappedTo":"solids[0].radius"},
+    {"id":"height","condition":"AB=13cm, BC=5cm이므로 AC=12cm","mappedTo":"solids[0].height"},
+    {"id":"dimensions","condition":"원뿔 반지름과 높이 치수선","mappedTo":"dims"}
+  ],
+  "newVisualInformation": [
+    "완성된 원뿔의 높이축 12와 밑면 반지름 5를 나누어 표시하고 원래 변 AC·BC의 대응을 설명한다.",
+    "피타고라스로 얻은 높이 12와 주어진 반지름 5를 독립된 치수선에 놓아 원뿔 부피식의 두 값을 구별한다."
+  ]
+}

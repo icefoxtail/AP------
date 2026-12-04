@@ -88,7 +88,13 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_기말_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "일차함수 y=-3x+6이 y축 (0,6)과 x축 (2,0)을 지나며 왼쪽 위에서 오른쪽 아래로 내려가는 해설 그래프이다.",
+    "solutionImageCaption": "기울기가 음수인 직선은 두 양의 절편을 지나고 제3사분면을 지나지 않는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_신흥중_2학기_기말_중2_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -266,7 +272,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_기말_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "직선 y=2x+7과 y=x/2+4가 점 (-2,3)에서 만나는 좌표평면의 해설 그래프이다.",
+    "solutionImageCaption": "두 일차방정식의 교점은 연립방정식의 해인 점이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_신흥중_2학기_기말_중2_유사/q06-solution.plan.json"
   },
   {
     "id": 7,

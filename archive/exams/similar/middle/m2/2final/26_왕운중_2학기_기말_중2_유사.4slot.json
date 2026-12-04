@@ -1,0 +1,1308 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m2/2final/26_왕운중_2학기_기말_중2_유사.js",
+  "sourceGitBlobSha": "e39997b1a62cb9c04373f04546973825e576bd5b",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "judgedBy": {
+    "agent": "similar-import-draft",
+    "at": "2026-12-01"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "note": "단일 모델 초안(UNREVIEWED). 인용은 check-judgment 로 원문 포함을 확인했다."
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "solution",
+            "quote": "두 삼각형의 닮음에서"
+          },
+          {
+            "term": "각",
+            "src": "solution",
+            "quote": "주어진 각은 $\\angle B=45^\\circ$"
+          },
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "대응변의 비는 $\\overline{BC}:\\overline{EF}=12:8=3:2$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "모두 고른 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "AA 닮음이다",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "180^\\circ-60^\\circ-75^\\circ=45^\\circ",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각형 내각의 합 180도에서 나머지 각을 구해 AA·SAS 닮음조건에 대조함"
+          }
+        ],
+        "condition": [
+          {
+            "term": "닮음조건",
+            "src": "stem",
+            "quote": "어느 조건을 추가해야 $\\triangle ABC\\sim\\triangle DEF$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "1번 문항 지문과 그림에서 주어진 삼각형, 각, 비 대상을 추출했다.",
+        "goal": "1번 문항 발문이 묻는 판정 목표를 확인했다.",
+        "method": "1번 풀이 과정(닮음, 공식)을 근거로 방법 칸을 정했다.",
+        "condition": "1번 문항의 제약 닮음조건 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "닮음인 두 삼각형을 찾아"
+          },
+          {
+            "term": "닮음비",
+            "src": "solution",
+            "quote": "닮음비가 $3:2$이므로"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "넓이의 비를 바르게 구한 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "SSS 닮음",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "넓이의 비는 $3^2:2^2=9:4$",
+            "evidenceType": "IMPLIED",
+            "justification": "닮음비가 3:2이면 넓이의 비가 제곱비 9:4임을 적용함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "2번 문항 지문과 그림에서 주어진 삼각형, 닮음비 대상을 추출했다.",
+        "goal": "2번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "2번 풀이 과정(닮음, 공식)을 근거로 방법 칸을 정했다.",
+        "condition": "2번 문항(닮음비와 넓이비)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "같은 $\\triangle ABC$에서"
+          },
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "$\\angle BAC=\\angle BED$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$\\overline{CE}$의 길이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "$\\triangle ABC\\sim\\triangle EBD$(AA 닮음)",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "$14:6=\\overline{BC}:4$",
+            "evidenceType": "IMPLIED",
+            "justification": "대응변 길이 비례식으로 BC=28/3을 구한 뒤 CE를 뺌"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "3번 문항 지문과 그림에서 주어진 삼각형, 각 대상을 추출했다.",
+        "goal": "3번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "3번 풀이 과정(닮음, 비례식)을 근거로 방법 칸을 정했다.",
+        "condition": "3번 문항(AA 닮음)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "solution",
+            "quote": "$\\triangle DBE$와 $\\triangle CBA$"
+          },
+          {
+            "term": "끼인각",
+            "src": "solution",
+            "quote": "끼인각 $\\angle B$가 공통"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$x$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "$\\triangle DBE\\sim\\triangle CBA$(SAS 닮음)",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "5:x=1:2",
+            "evidenceType": "IMPLIED",
+            "justification": "1:2 닮음비례식을 세워 x=10을 구함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "4번 문항 지문과 그림에서 주어진 삼각형, 끼인각 대상을 추출했다.",
+        "goal": "4번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "4번 풀이 과정(닮음, 비례식)을 근거로 방법 칸을 정했다.",
+        "condition": "4번 문항(SAS 닮음)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "직각삼각형 $ABC$에서"
+          },
+          {
+            "term": "수선",
+            "src": "stem",
+            "quote": "$\\overline{AC}\\perp\\overline{BD}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "옳지 않은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "피타고라스 정리에 의해",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "직각삼각형의 닮음($\\triangle ADB\\sim\\triangle BDC$)",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "$\\angle B=90^\\circ$인 직각삼각형"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "5번 문항 지문과 그림에서 주어진 직각삼각형, 수선 대상을 추출했다.",
+        "goal": "5번 문항 발문이 묻는 판정 목표를 확인했다.",
+        "method": "5번 풀이 과정(피타고라스정리, 닮음)을 근거로 방법 칸을 정했다.",
+        "condition": "5번 문항의 제약 직각 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "solution",
+            "quote": "$\\triangle ADE\\sim\\triangle ABC$"
+          },
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "$\\overline{BC}\\parallel\\overline{DE}$일 때"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$x-y$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행선과선분의길이의비",
+            "src": "solution",
+            "quote": "$\\overline{AD}:\\overline{AB}=9:(9+3)=9:12=3:4$",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각형 평행선 선분 비례 성질을 적용해 x=12, y=8을 구함"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "$\\overline{BC}\\parallel\\overline{DE}$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "6번 문항 지문과 그림에서 주어진 삼각형, 평행 대상을 추출했다.",
+        "goal": "6번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "6번 풀이 과정(평행선과선분의길이의비)을 근거로 방법 칸을 정했다.",
+        "condition": "6번 문항의 제약 평행 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "$\\overline{AD}\\parallel\\overline{BC}$인 사다리꼴"
+          },
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "길이의 차는 옆변의 길이의 비"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$\\overline{GH}-\\overline{EF}$의 길이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행선과선분의길이의비",
+            "src": "solution",
+            "quote": "$(\\overline{GH}-\\overline{EF}):(\\overline{BC}-\\overline{AD})=\\overline{EG}:\\overline{AB}$",
+            "evidenceType": "IMPLIED",
+            "justification": "사다리꼴에서 옆변 평행 보조선을 그어 평행선 선분의 길이 비를 적용함"
+          },
+          {
+            "term": "보조선",
+            "src": "solution",
+            "quote": "$\\overline{AB}$에 평행한 보조선을 그으면",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "$\\overline{EF}\\parallel\\overline{GH}\\parallel\\overline{BC}$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "7번 문항 지문과 그림에서 주어진 사다리꼴, 차 대상을 추출했다.",
+        "goal": "7번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "7번 풀이 과정(평행선과선분의길이의비, 보조선)을 근거로 방법 칸을 정했다.",
+        "condition": "7번 문항의 제약 평행 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "무게중심",
+            "src": "solution",
+            "quote": "교점 $G$는 $\\triangle ABD$의 무게중심"
+          },
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "점 $D$는 $\\overline{BC}$의 중점"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "옳은 것을 모두 고르면?"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "$\\overline{GH}:\\overline{MN}=2:3$",
+            "evidenceType": "IMPLIED",
+            "justification": "무게중심 2:1 내분으로 △AGH~△AMN 닮음비 2:3을 적용함"
+          },
+          {
+            "term": "중점연결정리",
+            "src": "solution",
+            "quote": "$\\overline{MN}=\\overline{MD}+\\overline{DN}=\\dfrac{1}{2}\\overline{BD}+\\dfrac{1}{2}\\overline{DC}=\\dfrac{1}{2}\\overline{BC}$",
+            "evidenceType": "IMPLIED",
+            "justification": "중점 조건과 중선 분할로 GH=1/3 BC를 유도함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "8번 문항 지문과 그림에서 주어진 무게중심, 중점 대상을 추출했다.",
+        "goal": "8번 문항 발문이 묻는 판정 목표를 확인했다.",
+        "method": "8번 풀이 과정(닮음, 중점연결정리)을 근거로 방법 칸을 정했다.",
+        "condition": "8번 문항(삼각형의 무게중심)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "직각삼각형 $ABC$의 무게중심"
+          },
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "점 $G$는 $\\angle A=90^\\circ$인 직각삼각형 $ABC$의 무게중심"
+          },
+          {
+            "term": "내심",
+            "src": "stem",
+            "quote": "각각 $\\triangle ABE$, $\\triangle ACE$의 내심"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$\\overline{DE}\\times\\dfrac{1}{\\overline{EF}}$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "피타고라스 정리에 의해",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "각의이등분선정리",
+            "src": "solution",
+            "quote": "각의 이등분선 정리에 의해",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 직각삼각형"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "9번 문항 지문과 그림에서 주어진 직각삼각형, 무게중심, 내심 대상을 추출했다.",
+        "goal": "9번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "9번 풀이 과정(피타고라스정리, 각의이등분선정리)을 근거로 방법 칸을 정했다.",
+        "condition": "9번 문항의 제약 직각 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "직각삼각형 $ABC$에서"
+          },
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "점 $G$는 $\\triangle ABC$의 무게중심"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "$\\triangle AMG$의 넓이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "비례배분",
+            "src": "solution",
+            "quote": "$\\triangle ADG$의 넓이는",
+            "evidenceType": "IMPLIED",
+            "justification": "중선과 무게중심 2:1, 삼등분점 밑변 비 2:3으로 넓이를 비례 배분함"
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "$\\angle C=90^\\circ$인 직각삼각형"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "10번 문항 지문과 그림에서 주어진 직각삼각형, 무게중심 대상을 추출했다.",
+        "goal": "10번 문항 발문이 묻는 넓이 목표를 확인했다.",
+        "method": "10번 풀이 과정(비례배분)을 근거로 방법 칸을 정했다.",
+        "condition": "10번 문항의 제약 직각 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "$\\angle C=90^\\circ$인 직각삼각형"
+          },
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "한 변으로 하는 세 정사각형"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$x$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "피타고라스 정리에 의해 $\\overline{BC}^2+\\overline{CA}^2=\\overline{AB}^2$",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "$\\angle C=90^\\circ$인 직각삼각형"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "11번 문항 지문과 그림에서 주어진 직각삼각형, 정사각형 대상을 추출했다.",
+        "goal": "11번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "11번 풀이 과정(피타고라스정리)을 근거로 방법 칸을 정했다.",
+        "condition": "11번 문항의 제약 직각 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "직각삼각형 $ABC$에서"
+          },
+          {
+            "term": "제곱합",
+            "src": "solution",
+            "quote": "\\overline{BE}^2+\\overline{CD}^2="
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$x^2$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "피타고라스 정리에 의해",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "등식의성질",
+            "src": "solution",
+            "quote": "따라서 $x^2=180-144=36$",
+            "evidenceType": "IMPLIED",
+            "justification": "피타고라스 항을 재배열한 등식 12^2+x^2=180에서 x^2을 구함"
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "$\\angle A=90^\\circ$인 직각삼각형"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "12번 문항 지문과 그림에서 주어진 직각삼각형, 제곱합 대상을 추출했다.",
+        "goal": "12번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "12번 풀이 과정(피타고라스정리, 등식의성질)을 근거로 방법 칸을 정했다.",
+        "condition": "12번 문항의 제약 직각 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "두 정사각형 $ABCD$, $GCEF$"
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "넓이가 각각 $49\\,\\mathrm{cm}^2$, $16\\,\\mathrm{cm}^2$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "$\\triangle GPF$의 넓이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "$\\triangle BCP\\sim\\triangle BEF$(AA 닮음)",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "\\dfrac{1}{2}\\times\\dfrac{16}{11}\\times4",
+            "evidenceType": "IMPLIED",
+            "justification": "둔각삼각형 밑변 GP=16/11과 높이 GF=4로 넓이를 계산함"
+          }
+        ],
+        "condition": [
+          {
+            "term": "일직선",
+            "src": "stem",
+            "quote": "세 점 $B$, $C$, $E$가 한 직선 위에"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "13번 문항 지문과 그림에서 주어진 정사각형, 넓이 대상을 추출했다.",
+        "goal": "13번 문항 발문이 묻는 넓이 목표를 확인했다.",
+        "method": "13번 풀이 과정(닮음, 삼각형넓이공식)을 근거로 방법 칸을 정했다.",
+        "condition": "13번 문항의 제약 일직선 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "배수",
+            "src": "choices",
+            "quote": "$3$의 배수가 적힌 카드가 나온다"
+          },
+          {
+            "term": "약수",
+            "src": "choices",
+            "quote": "$16$의 약수가 적힌 카드가 나온다"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "경우의 수가 나머지와 다른 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "경우를 모두 나열해 센다",
+            "evidenceType": "IMPLIED",
+            "justification": "1부터 15까지 다섯 사건의 해당 자연수를 직접 열거하여 원소 수를 셈"
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "$1$부터 $15$까지의 자연수가"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "14번 문항 지문과 그림에서 주어진 배수, 약수 대상을 추출했다.",
+        "goal": "14번 문항 발문이 묻는 판정 목표를 확인했다.",
+        "method": "14번 풀이 과정(열거)을 근거로 방법 칸을 정했다.",
+        "condition": "14번 문항의 제약 범위 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "정육면체",
+            "src": "stem",
+            "quote": "큰 정육면체를 만들고"
+          },
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "색칠된 면이 $4$개인 경우의 확률"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "옳게 말한 사람을 〈보기〉에서 모두 고른 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "꼭짓점 위치의 $8$개: $3$면이 색칠됨",
+            "evidenceType": "IMPLIED",
+            "justification": "64개 블록을 3면·2면·1면·0면 색칠로 분류해 각 개수(8,24,24,8)와 확률을 구함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "15번 문항 지문과 그림에서 주어진 정육면체, 확률 대상을 추출했다.",
+        "goal": "15번 문항 발문이 묻는 판정 목표를 확인했다.",
+        "method": "15번 풀이 과정(경우분류)을 근거로 방법 칸을 정했다.",
+        "condition": "15번 문항(확률의 성질)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "나온 두 눈의 합이 적어도 $5$일 확률"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "옳은 것을 모두 고른 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "여사건",
+            "src": "solution",
+            "quote": "두 눈의 합이 $4$ 이하인 경우는",
+            "evidenceType": "IMPLIED",
+            "justification": "합이 5 이상(여사건 합<=4)과 두 눈 다름(여사건 같음)에 여사건 확률 1-p를 적용함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "16번 문항 지문과 그림에서 주어진 확률 대상을 추출했다.",
+        "goal": "16번 문항 발문이 묻는 판정 목표를 확인했다.",
+        "method": "16번 풀이 과정(여사건)을 근거로 방법 칸을 정했다.",
+        "condition": "16번 문항(확률의 성질)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "이웃하여 앉게 될 확률은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "이웃하여 앉게 될 확률은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "순열",
+            "src": "solution",
+            "quote": "총 $4$명을 일렬로 세우는 경우의 수는",
+            "evidenceType": "IMPLIED",
+            "justification": "이웃 두 명을 묶어 4명 일렬 순열과 묶음 내부 2! 순열을 구함"
+          },
+          {
+            "term": "곱의법칙",
+            "src": "solution",
+            "quote": "$24\\times2=48$가지이다",
+            "evidenceType": "IMPLIED",
+            "justification": "묶음 배열 24와 내부 배열 2를 곱함"
+          }
+        ],
+        "condition": [
+          {
+            "term": "이웃",
+            "src": "stem",
+            "quote": "수빈이와 태현이가 이웃하여 앉게"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "17번 문항 지문과 그림에서 주어진 확률 대상을 추출했다.",
+        "goal": "17번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "17번 풀이 과정(순열, 곱의법칙)을 근거로 방법 칸을 정했다.",
+        "condition": "17번 문항의 제약 이웃 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "합격할 확률이 각각 $0.4$, $0.6$"
+          },
+          {
+            "term": "독립사건",
+            "src": "stem",
+            "quote": "서로 영향을 주지 않을 때"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$A$동아리에만 합격할 확률은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "여사건",
+            "src": "solution",
+            "quote": "불합격할 확률은 $1-0.6=0.4$",
+            "evidenceType": "IMPLIED",
+            "justification": "B동아리 불합격 여사건 확률 0.4를 구함"
+          },
+          {
+            "term": "확률의곱셈정리",
+            "src": "solution",
+            "quote": "$0.4\\times0.4=0.16$",
+            "evidenceType": "IMPLIED",
+            "justification": "독립인 두 사건의 확률을 곱함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "18번 문항 지문과 그림에서 주어진 확률, 독립사건 대상을 추출했다.",
+        "goal": "18번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "18번 풀이 과정(여사건, 확률의곱셈정리)을 근거로 방법 칸을 정했다.",
+        "condition": "18번 문항(사건의 독립)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "일차함수",
+            "src": "stem",
+            "quote": "일차함수 $y=ax+b$의 그래프가"
+          },
+          {
+            "term": "직선",
+            "src": "solution",
+            "quote": "두 직선 $y=ax+b$와 $y=5x+4$의 교점이"
+          },
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "교점이 생기지 않을 확률은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "교점이 생기지 않을 확률은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "성질",
+            "src": "solution",
+            "quote": "기울기가 같고 $y$절편이 달라야 하므로",
+            "evidenceType": "IMPLIED",
+            "justification": "교점이 없을 조건(평행·불일치)으로 a=5, b!=4 순서쌍 5개를 셈"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "solution",
+            "quote": "두 직선이 서로 평행하고 일치하지 않아야"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "19번 문항 지문과 그림에서 주어진 일차함수, 직선, 교점 대상을 추출했다.",
+        "goal": "19번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "19번 풀이 과정(성질)을 근거로 방법 칸을 정했다.",
+        "condition": "19번 문항의 제약 평행 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정오각형",
+            "src": "stem",
+            "quote": "정오각형 $ABCDE$에서"
+          },
+          {
+            "term": "둘레",
+            "src": "solution",
+            "quote": "정오각형의 둘레는 $5$이므로"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "꼭짓점 $A$로 되돌아올 확률은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "배수",
+            "src": "solution",
+            "quote": "곱 $ab$가 $5$의 배수여야 한다",
+            "evidenceType": "IMPLIED",
+            "justification": "둘레 5로 나눈 나머지가 0(5의 배수)이 되는 순서쌍 11개를 셈"
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "모두 $6+5=11$가지이다",
+            "evidenceType": "IMPLIED",
+            "justification": "a=5와 b=5 경우를 중복 (5,5) 제외하고 합함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "20번 문항 지문과 그림에서 주어진 정오각형, 둘레 대상을 추출했다.",
+        "goal": "20번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "20번 풀이 과정(배수, 경우분류)을 근거로 방법 칸을 정했다.",
+        "condition": "20번 문항(정오각형)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "왼쪽 두 구간의 비는 $6:9=2:3$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$3x-y$의 값을 구하시오"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행선과선분의길이의비",
+            "src": "solution",
+            "quote": "세 평행선 $l\\parallel m\\parallel n$ 사이의 선분의 길이의 비는 일정하다",
+            "evidenceType": "IMPLIED",
+            "justification": "평행선 선분 비례로 8:x=2:3과 10:y=2:5를 각각 품"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "$l\\parallel m\\parallel n$일 때"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "21번 문항 지문과 그림에서 주어진 비 대상을 추출했다.",
+        "goal": "21번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "21번 풀이 과정(평행선과선분의길이의비)을 근거로 방법 칸을 정했다.",
+        "condition": "21번 문항의 제약 평행 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "닮음인 삼각형을 찾아서"
+          },
+          {
+            "term": "엇각",
+            "src": "solution",
+            "quote": "엇각의 크기가 같아"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$x$, $y$의 값을 구하시오"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "$\\triangle ABC\\sim\\triangle ADE$(AA 닮음)",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "닮음비는 $\\overline{BC}:\\overline{DE}=12:8=3:2$",
+            "evidenceType": "IMPLIED",
+            "justification": "닮음비 3:2 비례식으로 15:x=3:2 및 y:6=3:2를 품"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "$\\overline{BC}\\parallel\\overline{DE}$일 때"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "22번 문항 지문과 그림에서 주어진 삼각형, 엇각 대상을 추출했다.",
+        "goal": "22번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "22번 풀이 과정(닮음, 비례식)을 근거로 방법 칸을 정했다.",
+        "condition": "22번 문항의 제약 평행 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 23,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "정수",
+            "src": "solution",
+            "quote": "두 자리 정수 $10x+y$는"
+          },
+          {
+            "term": "배수",
+            "src": "stem",
+            "quote": "$8$의 배수일 확률을 구하시오"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "확률을 구하시오"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "가능한 순서쌍 $(x,y)$는",
+            "evidenceType": "IMPLIED",
+            "justification": "십의 자리 1~6별로 10x+y 중 8의 배수를 빠짐없이 분류해 5가지를 셈"
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "src": "solution",
+            "quote": "각 자릿수가 $1$ 이상 $6$ 이하인 수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "23번 문항 지문과 그림에서 주어진 정수, 배수 대상을 추출했다.",
+        "goal": "23번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "23번 풀이 과정(경우분류)을 근거로 방법 칸을 정했다.",
+        "condition": "23번 문항의 제약 범위 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 24,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "홀수",
+            "src": "stem",
+            "quote": "$a$가 홀수일 확률은 $\\dfrac{2}{5}$"
+          },
+          {
+            "term": "짝수",
+            "src": "stem",
+            "quote": "$b$가 짝수일 확률은 $\\dfrac{3}{4}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$a+b$가 짝수일 확률을 구하시오"
+          }
+        ],
+        "method": [
+          {
+            "term": "확률의곱셈정리",
+            "src": "solution",
+            "quote": "$\\dfrac{2}{5}\\times\\dfrac{1}{4}=\\dfrac{2}{20}$",
+            "evidenceType": "IMPLIED",
+            "justification": "두 상자 독립 추출 확률을 각각 곱해 (홀,홀)=2/20, (짝,짝)=9/20을 구함"
+          },
+          {
+            "term": "확률의덧셈정리",
+            "src": "solution",
+            "quote": "$\\dfrac{2}{20}+\\dfrac{9}{20}=\\dfrac{11}{20}$",
+            "evidenceType": "IMPLIED",
+            "justification": "동시에 일어나지 않는 두 경우의 확률을 더함"
+          }
+        ],
+        "condition": [
+          {
+            "term": "홀짝",
+            "src": "solution",
+            "quote": "모두 홀수이거나 모두 짝수여야"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "24번 문항 지문과 그림에서 주어진 홀수, 짝수 대상을 추출했다.",
+        "goal": "24번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "24번 풀이 과정(확률의곱셈정리, 확률의덧셈정리)을 근거로 방법 칸을 정했다.",
+        "condition": "24번 문항의 제약 홀짝 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ]
+}

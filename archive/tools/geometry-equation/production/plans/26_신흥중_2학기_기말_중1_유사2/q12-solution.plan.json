@@ -1,0 +1,59 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "작은 구 64개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "SPHERE",
+            "radius": 2
+          }
+        ],
+        "dims": [
+          {
+            "radius": "center"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "큰 구 한 개 지름 16 cm"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "SPHERE",
+            "radius": 8
+          }
+        ],
+        "dims": [
+          {
+            "radius": "center"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "작은 구들을 합친 큰 구의 반지름과 지름",
+  "accessibilityDescription": "작은 구들을 합친 큰 구의 반지름과 지름이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "반지름의 길이가 $2\\,\\mathrm{cm}$인 쇠구슬 $64$개를 모두 녹여 구 모양의 쇠공 하나를 만들었다. 재료의 손실이 없을 때, 새 쇠공의 지름의 길이는? [4점]",
+      "mappedTo": "panels",
+      "sourceQuote": "반지름의 길이가 $2\\,\\mathrm{cm}$인 쇠구슬 $64$개"
+    }
+  ],
+  "newVisualInformation": [
+    "64개의 작은 구가 한 큰 구가 되며 마지막에 지름을 구함을 나타낸다."
+  ],
+  "sourceQuote": "반지름의 길이가 $2\\,\\mathrm{cm}$인 쇠구슬 $64$개"
+}

@@ -1,0 +1,232 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "lineAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sCH",
+      "refs": [
+        "C",
+        "H"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sBH",
+      "refs": [
+        "B",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayCircles": [],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 120,
+        "label": "120",
+        "arcs": 1,
+        "style": "ARC",
+        "side": "INNER",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "6",
+        "unit": "cm",
+        "style": "CURVE"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "4",
+        "unit": "cm",
+        "style": "CURVE"
+      },
+      {
+        "id": "dCH",
+        "from": "C",
+        "to": "H",
+        "label": "2sqrt(3)",
+        "unit": "cm",
+        "style": "CURVE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 500
+  },
+  "caption": "해설: 밑변 AB의 연장선에 높이 CH=2√3을 내려 넓이 6√3을 확인.",
+  "accessibilityDescription": "둔각삼각형에서 B 왼쪽에 수선의 발 H를 두고, CH의 높이와 90도 표시를 추가했다.",
+  "newVisualInformation": [
+    "AB 연장선 위 수선의 발 H",
+    "높이 CH=2√3과 직각"
+  ],
+  "sourceQuote": "둔각삼각형의 높이와 삼각비를 이용한 넓이 공식을 검증한다.",
+  "sourceConditions": [
+    {
+      "id": "angle",
+      "condition": "B의 둔각 120도",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "ab",
+      "condition": "AB=6 cm",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "bc",
+      "condition": "BC=4 cm",
+      "mappedTo": "planeMarks.dimensions[1]"
+    },
+    {
+      "id": "height",
+      "condition": "CH는 AB와 수직",
+      "mappedTo": "rightAngles[0]"
+    },
+    {
+      "id": "heightLen",
+      "condition": "높이 2√3",
+      "mappedTo": "planeMarks.dimensions[2]"
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rCH",
+      "refs": [
+        "B",
+        "H",
+        "C"
+      ]
+    }
+  ]
+}

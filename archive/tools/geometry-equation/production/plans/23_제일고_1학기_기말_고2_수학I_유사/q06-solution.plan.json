@@ -119,19 +119,19 @@
         "id": "lAB",
         "ownerSegment": "sAB",
         "text": "1",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "lAC",
         "ownerSegment": "sAC",
         "text": "3",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "lBC",
         "ownerSegment": "sBC",
         "text": "2sqrt(3)",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -145,11 +145,12 @@
     {
       "id": "source",
       "condition": "삼각형 $ABC$에서 $\\sin A : \\sin B : \\sin C = 2\\sqrt{3} : 3 : 1$이 성립할 때, $\\cos A$의 값은?",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "mappedTo": ["mathPlan.nodes","displaySegments","planeMarks.expressionLabels"]
     }
   ],
   "newVisualInformation": [
     "사인법칙에서 나오는 변의 비 BC:CA:AB=2√3:3:1",
     "cos A=−1/3을 확인할 수 있는 둔각 A"
-  ]
+  ],
+  "sourceQuote": "= 2\\sqrt{3} : 3 : 1$이 성립할 때"
 }

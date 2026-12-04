@@ -708,7 +708,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_승평중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "두 점 (3,-2), (3,4)가 같은 x좌표 3을 갖고 수직선에 놓인다.",
+    "solutionImageCaption": "수직선 x=3은 하나의 x에 여러 y가 대응한다",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_승평중_1학기_기말_중2_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -946,7 +951,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_승평중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "A(6,0), B(0,4), P(4,4/3)에서 두 축으로 내린 높이와 두 삼각형을 구분한다.",
+    "solutionImageCaption": "점 A(6,0), B(0,4), P(4,4/3)로 두 삼각형의 넓이 비를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_승평중_1학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1032,7 +1042,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 22,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/24_승평중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "두 직선은 A(0,4)에서 만나며 x절편 B(-16,0), C(4,0)으로 만든 삼각형 넓이는 40이다.",
+    "solutionImageCaption": "y축 위의 교점 A와 밑변 BC: 높이 4, 밑변 20",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_승평중_1학기_기말_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1073,7 +1088,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_승평중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "수평선 y=4 위의 두 교점과 (-6,8)을 연결하고 밑변의 연장선에 내린 높이를 표시한다.",
+    "solutionImageCaption": "세 직선으로 만든 삼각형: 밑변 6, 높이 4",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_승평중_1학기_기말_중2_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

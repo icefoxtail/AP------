@@ -1,0 +1,24 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": { "cols": 4, "rows": 3 },
+    "points": { "A": [0, 0], "P": [2, 1], "B": [4, 3] },
+    "from": "A",
+    "to": "B",
+    "viaPoints": ["P"],
+    "counts": "segments"
+  },
+  "caption": "A에서 P까지 3가지, P에서 B까지 6가지인 최단 경로의 구간별 경우의 수",
+  "accessibilityDescription": "가로 네 칸, 세로 세 칸의 도로망에서 A, P, B를 표시한다. A에서 P까지는 오른쪽 두 칸과 위쪽 한 칸이며, P에서 B까지는 오른쪽 두 칸과 위쪽 두 칸이다.",
+  "sourceQuote": "지점 $A$에서 지점 $P$까지는 가로 2칸, 세로 1칸",
+  "sourceConditions": [
+    { "id": "route_ap", "condition": "A에서 P까지 가로 2칸, 세로 1칸", "mappedTo": "lattice.points.P" },
+    { "id": "route_pb", "condition": "P에서 B까지 가로 2칸, 세로 2칸", "mappedTo": "lattice.points.B" },
+    { "id": "route_via", "condition": "P를 반드시 통과", "mappedTo": "lattice.viaPoints[0]" },
+    { "id": "route_counts", "condition": "각 구간의 최단 경로 수 3과 6", "mappedTo": "lattice.counts" }
+  ],
+  "newVisualInformation": [
+    "반드시 지나는 P를 도로망에 표시하여 전체 최단 이동을 두 구간으로 나누어 보인다.",
+    "구간별 교차점 경로 수를 따로 표시하므로 3×6이라는 곱의 법칙의 의미를 확인할 수 있다."
+  ]
+}

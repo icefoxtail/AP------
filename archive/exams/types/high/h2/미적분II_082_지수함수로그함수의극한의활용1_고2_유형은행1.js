@@ -113,7 +113,12 @@ window.questionBank = [
     "templateKey": "TPL_LIMIT_EXP_LOG_STANDARD",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_082_지수함수로그함수의극한의활용1_고2_유형은행1/q3-problem.svg",
+    "imageAlt": "두 지수곡선 y=3^x와 y=5^x가 (0,1)에서 만나고 직선 x=t 위에 P, Q, R이 아래부터 놓인다. P는 x축 위에 있고 Q와 R은 각각 두 곡선 위에 있다.",
+    "imageCaption": "두 지수곡선 y=3^x, y=5^x와 직선 x=t 위의 점 P, Q, R",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/미적분II_082_지수함수로그함수의극한의활용1_고2_유형은행1/q03-problem.plan.json"
   },
   {
     "id": 4,

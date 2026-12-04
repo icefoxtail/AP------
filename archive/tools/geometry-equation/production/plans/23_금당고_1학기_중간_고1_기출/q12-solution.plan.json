@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-2, 4, -1, 11],
+    "curves": [
+      {
+        "id": "parabola",
+        "kind": "Y_OF_X",
+        "coefficients": ["0", "0", "1"],
+        "domain": ["-2", "4"],
+        "color": "BLUE",
+        "label": "y=x^2"
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": ["3", "2"],
+        "domain": ["-2", "4"],
+        "color": "WARM",
+        "label": "y=2x+3"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {"id": "A", "x": "3", "y": "9", "coordinates": true},
+        {"id": "B", "x": "-1", "y": "1", "coordinates": true},
+        {"id": "C", "x": "-1", "y": "0"},
+        {"id": "D", "x": "3", "y": "0"}
+      ],
+      "polygons": [
+        {"id": "ABCD", "points": ["A", "B", "C", "D"], "fill": "LIGHT"}
+      ],
+      "segments": [
+        {"id": "BC", "from": "B", "to": "C", "length": true},
+        {"id": "AD", "from": "A", "to": "D", "length": true},
+        {"id": "CD", "from": "C", "to": "D", "length": true}
+      ]
+    },
+    "axisTickValues": {"x": ["-1", "3"], "y": ["1", "9"]}
+  },
+  "pointNames": {"A": "A", "B": "B", "C": "C", "D": "D"},
+  "caption": "k=3일 때 A(3,9), B(-1,1), C(-1,0), D(3,0)이다. 평행한 두 세로변 AD=9, BC=1과 간격 CD=4를 이용하면 사다리꼴의 넓이는 (9+1)×4/2=20이다.",
+  "accessibilityDescription": "포물선 y=x²과 직선 y=2x+3의 교점 A와 B에서 x축으로 수선을 내린 사다리꼴 ABCD. 두 세로변 AD와 BC, 수평거리 CD가 표시된다.",
+  "sourceQuote": "사각형 $ABCD$의 넓이가 20일 때",
+  "sourceConditions": [
+    {
+      "id": "given-curves",
+      "condition": "원문 그림의 포물선 y=x²과 직선 y=2x+k에서 풀이로 k=3을 얻는다.",
+      "mappedTo": ["graphPlan.curves[0]", "graphPlan.curves[1]"]
+    },
+    {
+      "id": "intersections",
+      "condition": "x²=2x+3의 서로 다른 두 근은 x=-1,3, 교점 B(-1,1), A(3,9)이다.",
+      "mappedTo": ["graphPlan.overlays.points[0]", "graphPlan.overlays.points[1]"]
+    },
+    {
+      "id": "trapezoid-area",
+      "condition": "C(-1,0), D(3,0), AD=9, BC=1, CD=4, 넓이 20이다.",
+      "mappedTo": ["graphPlan.overlays.points[2]", "graphPlan.overlays.points[3]", "graphPlan.overlays.polygons[0]", "graphPlan.overlays.segments"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문제 PNG가 문자 k로 보여 준 배치에 풀이 결과 k=3을 대입해 두 교점의 정확한 좌표를 나타낸다.",
+    "두 세로변 9와 1 및 사이 거리 4가 만드는 사다리꼴 넓이 관계를 밝게 강조한다."
+  ]
+}

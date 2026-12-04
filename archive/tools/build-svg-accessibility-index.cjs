@@ -63,7 +63,7 @@ function validateAssetRef(value) {
 function validateRecord(record, repoRoot, seen, options = {}) {
   if (!record || typeof record !== 'object' || Array.isArray(record)) fail('INVALID_SVG_ACCESSIBILITY_RECORD');
   for (const key of REQUIRED_TEXT) {
-    if (typeof record[key] !== 'string' || !record[key].trim()) fail('INVALID_SVG_ACCESSIBILITY_FIELD', key);
+    if (typeof record[key] !== 'string' || (!record[key].trim() && !['titleKo', 'descriptionKo'].includes(key))) fail('INVALID_SVG_ACCESSIBILITY_FIELD', key);
   }
   if (typeof record.sourceExamRef !== 'string' || typeof record.sourceQid !== 'string') {
     fail('INVALID_SVG_ACCESSIBILITY_FIELD', 'sourceExamRef/sourceQid');
@@ -84,9 +84,6 @@ function validateRecord(record, repoRoot, seen, options = {}) {
   }
   if (!SHA256_RE.test(record.svgSha256)) fail('INVALID_SVG_ACCESSIBILITY_SHA256', record.assetRef);
   if (!HASH_RE.test(record.gitBlobSha)) fail('INVALID_SVG_ACCESSIBILITY_GIT_BLOB_SHA', record.assetRef);
-  if (!/[\uac00-\ud7a3]/.test(record.titleKo) || !/[\uac00-\ud7a3]/.test(record.descriptionKo)) {
-    fail('SVG_ACCESSIBILITY_KOREAN_REQUIRED', record.assetRef);
-  }
 
   const assetRef = validateAssetRef(record.assetRef);
   const roleKey = `${assetRef}\u0000${record.visualRole}`;
@@ -117,6 +114,14 @@ function validateRecord(record, repoRoot, seen, options = {}) {
   const actualGitBlobSha = gitBlobSha(bytes);
   if (record.svgSha256 !== `sha256:${actualSha256}` || record.gitBlobSha !== actualGitBlobSha) {
     fail('SVG_ACCESSIBILITY_HASH_MISMATCH', `${assetRef}:expected=${record.svgSha256}/${record.gitBlobSha}:actual=sha256:${actualSha256}/${actualGitBlobSha}`);
+  }
+
+  const missingKorean = [['title', record.titleKo], ['desc', record.descriptionKo]]
+    .filter(([, value]) => !/[가-힣]/.test(value)).map(([surface]) => surface);
+  if (missingKorean.length) {
+    const error = new Error(`SVG_ACCESSIBILITY_KOREAN_REQUIRED:${assetRef}`);
+    error.svgFindings = missingKorean.map(surface => ({ assetRef, code: 'SVG_ACCESSIBILITY_KOREAN_REQUIRED', surface }));
+    throw error;
   }
 
   return {
@@ -256,24 +261,54 @@ function createBaseAssetLookup(repoRoot, baseRef, run = execFileSync) {
   };
 }
 
-function productionRows(manifest, repoRoot, scopeOptions) {
+// Prefer the identity already bound in the source. Resolve legacy source numbers only when the
+// registered identity map has one unambiguous matching entry. Unmapped assets retain their path.
+function releaseUidLookup(repoRoot) {
+  let identities;
+  return use => {
+    if (use.sourceUid) return use.sourceUid;
+    if (!use.sourceExamRef?.startsWith('archive/exams/') || !use.sourceQid) return '';
+    if (!identities) {
+      identities = new Map();
+      const file = path.join(repoRoot, 'archive/data/question_identity_map.json');
+      if (fs.existsSync(file)) {
+        for (const row of JSON.parse(fs.readFileSync(file, 'utf8')).records) {
+          const key = row.sourceArchiveFile + '#' + row.sourceQuestionNo;
+          identities.set(key, identities.has(key) ? '' : row.questionUid);
+        }
+      }
+    }
+    return identities.get(use.sourceExamRef.slice('archive/exams/'.length) + '#' + use.sourceQid) || '';
+  };
+}
+
+function writeReleaseChecks(repoRoot, output, checks) {
+  const sha = execFileSync('git', ['-C', repoRoot, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  if (!HASH_RE.test(sha)) fail('INVALID_SVG_DEFECT_REPORT_SHA', sha);
+  const report = { schemaVersion: 1, sha, checks: [...checks.values()] };
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  const temporary = output + '.' + crypto.randomUUID() + '.tmp';
+  fs.writeFileSync(temporary, JSON.stringify(report));
+  // Both preparation passes can target one evidence directory. Publish a distinct complete file
+  // if this path already holds evidence. Concurrent invocations cannot overwrite each other.
+  try {
+    try { fs.linkSync(temporary, output); }
+    catch (error) {
+      if (error.code !== 'EEXIST') throw error;
+      fs.linkSync(temporary, output.replace(/(?:\.json)?$/, '.' + crypto.randomUUID() + '.json'));
+    }
+  } finally { fs.unlinkSync(temporary); }
+}
+
+function productionRows(manifest, repoRoot, scopeOptions, verifiedAssetScope) {
   // 문구 품질 미달(QUALITY_ONLY_CODES)은 막지 않고 여기에 모아 보고만 한다. 실제 결함은 assert가 계속 던진다.
   const advisory = [];
-  const live = collectSvgAccessibilitySourceIndex({ repoRoot });
-  const scope = collectChangedSourceScope({ ...scopeOptions, repoRoot, currentIndex: live });
+  const live = collectSvgAccessibilitySourceIndex({ repoRoot, uidSolutionImages:scopeOptions.uidSolutionImages });
+  const scope = verifiedAssetScope || collectChangedSourceScope({ ...scopeOptions, repoRoot, currentIndex: live });
   // --base에 없던 경로(새 파일)인가. 옛 엔진이 표기 없이 낸 그림이 있는 신규 경로 표지는 새 파일일 때만 엔진 산출물로 본다.
   const isNewPath = createBaseAssetLookup(repoRoot, scope.baseRef);
-  for (const assetRef of scope.changedSvgRefs) {
-    let bytes;
-    try {
-      bytes = fs.readFileSync(path.resolve(repoRoot, 'archive', assetRef));
-    } catch (error) {
-      // Deleted paths have no text to scan. Current source and manifest bindings are validated below.
-      if (error.code === 'ENOENT') continue;
-      throw error;
-    }
-    assertSvgStudentLanguage(bytes.toString('utf8'), { assetRef, advisory, newPath: () => isNewPath(assetRef) });
-  }
+  const liveUses = new Map(live.uses.map(entry => [entry.assetRef, entry.uses]));
+  const managedRefs = new Set(manifest.records.map(row => row.assetRef));
   const byKey = new Map();
   for (const row of manifest.records) byKey.set(manifestRecordKey(row), row);
   const usesByKey = new Map();
@@ -282,15 +317,33 @@ function productionRows(manifest, repoRoot, scopeOptions) {
     if (!usesByKey.has(key)) usesByKey.set(key, []);
     usesByKey.get(key).push(use);
   }
-  const scopeRefs = new Set([
+  const scopeRefs = new Set(verifiedAssetScope ? scope.changedSvgRefs : [
     ...manifest.records.map(row => row.assetRef),
     ...scope.changedSvgRefs,
     ...scope.newUses.map(use => use.assetRef)
   ]);
+  const checks = scopeOptions.defectReport ? new Map() : null;
+  const uidFor = checks && releaseUidLookup(repoRoot);
+  function recordChecks(assetRef, role, uses, findings, passedCodes) {
+    if (!checks) return;
+    for (const use of uses.length ? uses : [{}]) {
+      const uid = uidFor(use);
+      const reference = { asset: 'archive/' + assetRef, role, ...(uid ? { uid } : {}),
+        ...(use.sourceExamRef ? { sourceExamRef: use.sourceExamRef, sourceQid: use.sourceQid } : {}) };
+      for (const code of new Set([...passedCodes, ...findings.map(finding => finding.code)])) {
+        const errors = findings.filter(finding => finding.code === code);
+        const location = [...new Set(errors.map(finding => finding.surface).filter(Boolean))].join(', ')
+          || (code === 'SVG_ACCESSIBILITY_KOREAN_REQUIRED' ? 'title, desc' : 'svg');
+        const key = JSON.stringify([assetRef, role, uid || '', code]);
+        checks.set(key, { ...reference, code, location, status: errors.length ? 'fail' : 'pass' });
+      }
+    }
+  }
+  const languageChecks = ['SVG_ROOT_MISSING', 'SVG_INTERNAL_STUDENT_TEXT_FORBIDDEN', 'SVG_ACCESSIBILITY_DUPLICATE_ID'];
   const seen = new Set();
   const rows = [];
   for (const assetRef of [...scopeRefs].sort()) {
-    const uses = live.uses.find(entry => entry.assetRef === assetRef)?.uses || [];
+    const uses = liveUses.get(assetRef) || [];
     const roles = new Set(uses.map(use => use.visualRole));
     for (const managed of manifest.records.filter(row => row.assetRef === assetRef)) roles.add(managed.visualRole);
     for (const visualRole of [...roles].sort()) {
@@ -299,27 +352,45 @@ function productionRows(manifest, repoRoot, scopeOptions) {
       const roleUses = usesByKey.get(key) || [];
       const representative = roleUses.find(use => managed && use.sourceExamRef === managed.sourceExamRef && use.sourceQid === managed.sourceQid)
         || roleUses[0];
-      if (!representative) {
-        if (managed) {
-          const row = validateManagedOrRegenerate(managed, null, repoRoot, seen, { advisory, isNewPath });
-          if (row) rows.push(row);
+      let row;
+      try {
+        if (managed && (!representative || roleUses.some(use =>
+          use.sourceExamRef === managed.sourceExamRef && use.sourceQid === managed.sourceQid))) {
+          row = validateManagedOrRegenerate(managed, representative, repoRoot, seen, { advisory, isNewPath });
+        } else if (representative) {
+          const derived = recordFromCurrentSvg(representative, repoRoot, { advisory, isNewPath });
+          row = validateRecord(derived, repoRoot, seen, { semanticClearanceOrigin: derived.semanticClearanceOrigin, advisory, isNewPath });
         }
+      } catch (error) {
+        if (!checks || !error.svgFindings) throw error;
+        recordChecks(assetRef, visualRole, roleUses, error.svgFindings, []);
         continue;
       }
-      const managedSourceStillBound = managed && roleUses.some(use =>
-        use.sourceExamRef === managed.sourceExamRef && use.sourceQid === managed.sourceQid);
-      if (managed && managedSourceStillBound) {
-        rows.push(validateManagedOrRegenerate(managed, representative, repoRoot, seen, { advisory, isNewPath }));
-      } else {
-        const derived = recordFromCurrentSvg(representative, repoRoot, { advisory, isNewPath });
-        rows.push(validateRecord(derived, repoRoot, seen, { semanticClearanceOrigin: derived.semanticClearanceOrigin, advisory, isNewPath }));
+      if (row) {
+        rows.push(row);
+        // A substitute is not a successful recheck of the original title or description.
+        const passed = row.textSource === TEXT_SOURCE_SUBSTITUTE ? languageChecks : [...languageChecks, 'SVG_ACCESSIBILITY_KOREAN_REQUIRED'];
+        recordChecks(assetRef, visualRole, roleUses, [], passed);
       }
+    }
+  }
+  // Unbound changed assets still get the language check. Missing deleted paths have no current bytes.
+  for (const assetRef of scope.changedSvgRefs) {
+    if (liveUses.has(assetRef) || managedRefs.has(assetRef)) continue;
+    const file = path.resolve(repoRoot, 'archive', assetRef);
+    if (!fs.existsSync(file)) continue;
+    try {
+      assertSvgStudentLanguage(fs.readFileSync(file, 'utf8'), { assetRef, advisory, newPath: () => isNewPath(assetRef) });
+      recordChecks(assetRef, '', [], [], languageChecks);
+    } catch (error) {
+      if (!checks || !error.svgFindings) throw error;
+      recordChecks(assetRef, '', [], error.svgFindings, []);
     }
   }
   const scopedUses = live.uses.filter(entry => scopeRefs.has(entry.assetRef));
   const rosterBytes = Buffer.from(JSON.stringify({ sourceRoots: live.sourceRoots, scopedUses }));
   return {
-    rows,
+    rows, checks,
     advisory: [...new Map(advisory.map(row => [`${row.assetRef}\u0000${row.code}\u0000${row.surface}`, row])).values()],
     scope: {
       scopeMode: scope.scopeMode,
@@ -335,6 +406,30 @@ function productionRows(manifest, repoRoot, scopeOptions) {
       sourceIndexBytes: rosterBytes
     }
   };
+}
+
+// The R2 gate supplies only images whose canonical student URL served the registered digest.
+// Check those same local bytes with the registrar's source/role binding and row validation.
+// No student index is generated or modified in the Pages checkout.
+function reportPublishedSvgChecks({ repoRoot, files, defectReport }) {
+  const assetRefs = [];
+  for (const [file, expected] of files) {
+    if (!file.startsWith('archive/assets/') || !file.toLowerCase().endsWith('.svg')) continue;
+    const asset = validateAssetRef(file.slice('archive/'.length));
+    const bytes = fs.readFileSync(path.join(repoRoot, file));
+    if (crypto.createHash('sha256').update(bytes).digest('hex') !== expected.expectedSha256) {
+      fail('SVG_DEFECT_REPORT_REGISTERED_BYTES_CHANGED', file);
+    }
+    assetRefs.push(asset);
+  }
+  if (!assetRefs.length) return;
+  const state = JSON.parse(fs.readFileSync(path.join(repoRoot, '.archive-meta-register/auto/writer-state.json'), 'utf8'));
+  const baseRef = state.lanes?.studentIndexes?.parameters?.accessibilityBase;
+  if (!HASH_RE.test(baseRef || '')) fail('SVG_DEFECT_REPORT_ACCESSIBILITY_BASE_REQUIRED');
+  const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'archive/data/svg-accessibility-manifest.v1.json'), 'utf8'));
+  const scope = { scopeMode: 'R2_VERIFIED_ASSETS', baseRef, changedSvgRefs: assetRefs, changedPaths: [], newUses: [] };
+  const { checks } = productionRows(manifest, repoRoot, { defectReport }, scope);
+  writeReleaseChecks(repoRoot, defectReport, checks);
 }
 
 function roleKeysFromSourceIndex(sourceIndex) {
@@ -411,6 +506,9 @@ function compileManifest(options) {
     const production = productionRows(manifest, repoRoot, config);
     records = production.rows;
     qualityAdvisory = production.advisory;
+    if (production.checks) {
+      writeReleaseChecks(repoRoot, config.defectReport, production.checks);
+    }
     sourceIndexBytes = production.scope.sourceIndexBytes;
     const { sourceIndexBytes: _sourceIndexBytes, ...publicScope } = production.scope;
     buildScope = publicScope;
@@ -469,16 +567,32 @@ function reportQualityAdvisory(rows) {
 if (require.main === module) {
   try {
     const args = process.argv.slice(2);
-    const options = {};
+    const options = { defectReport: process.env.ARCHIVE_SVG_DEFECT_REPORT };
+    const mode = process.env.ARCHIVE_UID_IMAGE_MODE;
+    if (['shadow','incremental'].includes(mode) && process.env.ARCHIVE_UID_IMAGE_CACHE) {
+      options.uidSolutionImages = {
+        mode, cache:process.env.ARCHIVE_UID_IMAGE_CACHE,
+        report:row => console.log('UID_SOLUTION_IMAGE_ROSTER ' + JSON.stringify(row))
+      };
+    }
     let qualityReportPath = null;
+    let pagesChecksPath = null;
     for (let i = 0; i < args.length; i++) {
       if (args[i] === '--quality-report' && args[i + 1]) qualityReportPath = path.resolve(args[++i]);
+      else if (args[i] === '--pages-r2-checks' && args[i + 1]) pagesChecksPath = path.resolve(args[++i]);
       else if (args[i] === '--expected-source-index' && args[i + 1]) options.expectedSourceIndexPath = path.resolve(args[++i]);
       else if (args[i] === '--base' && args[i + 1]) options.baseRef = args[++i];
       else if (args[i] === '--check') options.check = true;
       else fail('INVALID_SVG_ACCESSIBILITY_COMPILER_ARGUMENT', args[i]);
     }
-    if (qualityReportPath) {
+    if (pagesChecksPath) {
+      const repoRoot = process.cwd();
+      const input = JSON.parse(fs.readFileSync(pagesChecksPath, 'utf8'));
+      const sha = execFileSync('git', ['-C', repoRoot, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+      if (input.schemaVersion !== 1 || input.sha !== sha || !Array.isArray(input.files) || !options.defectReport)
+        fail('INVALID_R2_VERIFIED_SVG_CHECK_INPUT');
+      reportPublishedSvgChecks({ repoRoot, files: input.files, defectReport: options.defectReport });
+    } else if (qualityReportPath) {
       // 목록만 쓴다: 색인은 쓰지 않고, 차단하지 않고, 성공으로 끝난다.
       const result = require('./svg-quality-report.cjs').writeQualityReport({ outPath: qualityReportPath });
       process.stdout.write(`SVG_QUALITY_REPORT scanned=${result.scanned} flagged=${result.flagged} counts=${JSON.stringify(result.countsByCode)} elapsedMs=${result.elapsedMs} output=${result.outPath}\n`);
@@ -493,4 +607,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { compileManifest, createBaseAssetLookup, validateAssetRef, gitBlobSha, roleKeysFromSourceIndex, assertManifestCoverage, SCHEMA_VERSION, productionRows };
+module.exports = { compileManifest, reportPublishedSvgChecks, createBaseAssetLookup, validateAssetRef, gitBlobSha, roleKeysFromSourceIndex, assertManifestCoverage, SCHEMA_VERSION, productionRows };

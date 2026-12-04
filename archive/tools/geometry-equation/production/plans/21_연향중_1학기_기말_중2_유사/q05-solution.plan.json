@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      7,
+      -8,
+      2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "-1/4"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-7",
+          "7"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "-1/4"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-7",
+          "7"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "-5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "평행한 두 직선",
+  "accessibilityDescription": "두 직선은 기울기 −1/4로 같고 y절편 −1과 −5가 달라 서로 평행하다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "평행하므로 기울기가 $-\\dfrac{1}{4}$이고 $y$절편"
+    },
+    {
+      "id": "c2",
+      "condition": "두 절편",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "두 점 $(-4, 0)$, $(0, -1)$을 지나는 직선의 "
+    }
+  ],
+  "newVisualInformation": [
+    "기울기는 -1/4로 같고 y절편은 -1과 -5이다."
+  ]
+}

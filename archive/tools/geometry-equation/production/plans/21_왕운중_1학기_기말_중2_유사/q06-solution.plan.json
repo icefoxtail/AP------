@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      8,
+      -1,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "7/2",
+          "-1/2"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-1",
+          "8"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "5/2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "3/2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "1/2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "자연수 x와 정수가 아닌 y",
+  "accessibilityDescription": "조건을 만족하는 세 순서쌍을 직선 위에 표시한다. 연속 직선 전체가 답은 아니다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "일차방정식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "7 - x \\implies y = \\dfrac{7 - x}{2"
+    },
+    {
+      "id": "c2",
+      "condition": "세 순서쌍",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "x = 2 \\implies y = \\dfrac{5}{2}$  "
+    }
+  ],
+  "newVisualInformation": [
+    "조건을 만족하는 세 순서쌍을 직선 위에 표시한다. 연속 직선 전체가 답은 아니다."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -3,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "1"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-5",
+          "5"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "1"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-5",
+          "5"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "기울기 1인 평행 직선",
+  "accessibilityDescription": "두 주어진 점을 지나는 직선과 (2,5)를 지나는 직선의 기울기는 모두 1이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "평행하므로 기울기가 $1$이고 점 $(2, 5)$를 지나는 직"
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 좌표",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "두 점 $(1, 5)$, $(-2, 2)$를 지나는 직선의 기"
+    }
+  ],
+  "newVisualInformation": [
+    "두 주어진 점을 지나는 직선과 (2,5)를 지나는 직선의 기울기는 모두 1이다."
+  ]
+}

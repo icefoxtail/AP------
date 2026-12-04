@@ -832,6 +832,10 @@ window.questionBank = [
     "choices": [],
     "answer": "$\\dfrac{256}{3}$",
     "solution": "$y=-x^2+10x=-(x-5)^2+25$의 대칭축이 $x=5$이고 $x$절편이 $0, 10$이므로, 점 $B$의 좌표를 $(t, 0)$ ($0<t<5$)라 하면 $C(10-t, 0)$이고 $A(t, -t^2+10t)$이다. 직사각형 $ABCD$의 둘레의 길이 $L$은 $$ L = 2{(10-2t)+(-t^2+10t)} = -2t^2+16t+20 = -2(t-4)^2+52 $$ 따라서 $t=4$일 때 둘레가 최대이고, 이때 변 $BC$는 $B(4, 0)$과 $C(6, 0)$을 잇는 선분이므로 $4\\le a\\le 6$이다. $a+b=8$에서 $b=8-a$를 대입하면 $$ 2a^2+4b^2 = 2a^2+4(8-a)^2 = 6a^2-64a+256 = 6\\left(a-\\frac{16}{3}\\right)^2+\\frac{256}{3} $$ 꼭짓점 $a=\\dfrac{16}{3}=5.\\overline{3}$이 범위 $4\\le a\\le 6$에 포함되므로 구하는 최솟값은 $\\dfrac{256}{3}$이다.",
+    "image": "assets/images/21_매산고_1학기_중간_고1_유사/q19-problem.svg",
+    "imageAlt": "아래로 열린 포물선 아래에 수직인 두 세로변과 수평인 두 가로변으로 이루어진 직사각형 ABCD가 있고 P는 x축 위의 BC 안에 있다.",
+    "imageCaption": "주어진 포물선 y=−x²+10x 위의 A,D를 윗변으로, x축 위의 B,C를 밑변으로 하는 직사각형과 그 밑변을 움직이는 점 P의 대표 배치이다. 좌표값은 표시하지 않는다.",
+    "imageSize": "full",
     "score": 10,
     "points": 10,
     "difficultyBucket": 4,
@@ -886,6 +890,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_매산고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "x=2,7에서 방향이 바뀌는 조각함수 g와 기울기 −1인 직선이 A, B, Q의 세 점에서 만난다. P는 (2,0)이다.",
+    "solutionImageCaption": "k=7인 경우 직선 y=−x+7은 g와 A(1,6), B(3,4), C=Q(7,0)에서 만나며 삼각형 ABP의 넓이는 5다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산고_1학기_중간_고1_유사/q20-solution-k07.plan.json"
   }
 ];

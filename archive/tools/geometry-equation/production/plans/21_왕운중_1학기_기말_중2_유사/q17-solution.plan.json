@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      8,
+      -2,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-2/3"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-2",
+          "8"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "2/3"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-2",
+          "8"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "6",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": false
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": false
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": false
+        },
+        {
+          "id": "M",
+          "x": "3",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": false
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T1",
+          "points": [
+            "O",
+            "A",
+            "M"
+          ],
+          "fill": "BLUE"
+        },
+        {
+          "id": "T2",
+          "points": [
+            "O",
+            "M",
+            "B"
+          ],
+          "fill": "WARM"
+        }
+      ]
+    }
+  },
+  "caption": "중점을 지나 넓이를 이등분하는 직선",
+  "accessibilityDescription": "빗변의 중점 M(3,2)을 원점과 연결하면 두 삼각형의 넓이가 각각 6이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 함수",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "y = mx$가 $\\triangle OAB$의 넓이를 이등분하"
+    },
+    {
+      "id": "c2",
+      "condition": "중점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "중점 $M$을 지나야 한다.  \n$M = \\left(\\dfra"
+    },
+    {
+      "id": "c3",
+      "condition": "넓이 이등분",
+      "mappedTo": "graphPlan.overlays.polygons",
+      "sourceQuote": "넓이를 이등분하려면 선분 $AB$의 중점 $M$을 지나야 한다"
+    }
+  ],
+  "newVisualInformation": [
+    "빗변의 중점 M(3,2)을 원점과 연결하면 두 삼각형의 넓이가 각각 6이다."
+  ]
+}

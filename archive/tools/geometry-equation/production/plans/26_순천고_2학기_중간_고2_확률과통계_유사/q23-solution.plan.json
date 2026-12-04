@@ -32,9 +32,27 @@
   "accessibilityDescription": "처음 상품을 고르는 확률 1/4과 빈 문을 고르는 확률 3/4을 나누고, 사회자가 빈 문 두 개를 공개한 뒤 바꿀 때 결과를 보이는 수형도.",
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "네 문 중 상품 하나; 처음 문을 선택한 뒤 사회자가 선택하지 않은 빈 문 두 개를 공개하며 마지막으로 닫힌 다른 문과 바꾼다.",
-      "mappedTo": "chart.root.children"
+      "id": "source",
+      "condition": "마지막으로 닫힌 다른 문으로 바꿀 수 있다.",
+      "mappedTo": [
+        "chart.root.children"
+      ]
+    },
+    {
+      "id": "initial",
+      "condition": "네 문 중 최초 상품 1/4, 빈 문 3/4.",
+      "mappedTo": [
+        "chart.root.children.0.p",
+        "chart.root.children.1.p"
+      ]
+    },
+    {
+      "id": "switch",
+      "condition": "상품 선택 뒤 교체 실패 1, 빈 문 선택 뒤 교체 성공 1.",
+      "mappedTo": [
+        "chart.root.children.0.children",
+        "chart.root.children.1.children"
+      ]
     }
   ],
   "newVisualInformation": [

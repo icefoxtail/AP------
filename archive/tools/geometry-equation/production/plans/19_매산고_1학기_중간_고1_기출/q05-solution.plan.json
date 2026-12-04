@@ -1,0 +1,41 @@
+{
+  "capability": "polynomial-spike-v1",
+  "sourceQuote": "이차함수 $y=x^2+x-a$의 그래프와 직선",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["3", "1", "1"],
+    "sourceDomain": { "kind": "ALL_REALS" },
+    "domain": [-3, 6],
+    "viewport": [-4, 7, -5, 20],
+    "requiredPoints": [
+      { "id": "T", "x": 2, "y": 9 }
+    ],
+    "axisTickValues": { "x": [], "y": [] },
+    "lines": [
+      { "id": "L", "slope": "5", "intercept": "-1", "through": ["T"], "tangentAt": "T" }
+    ]
+  },
+  "caption": "판별식이 0이 되는 경계 a=-3에서 포물선 y=x²+x+3과 직선 y=5x-1은 T(2,9)에서 접한다. 따라서 만나는 범위는 a≥-3이다.",
+  "accessibilityDescription": "a가 -3인 경계 사례에서 위로 열린 포물선과 기울기 5인 직선이 점 T(2,9)에서 한 번 접하는 모습이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "주어진 이차함수는 y=x²+x-a이며 D=4(a+3)≥0의 경계 a=-3에서 y=x²+x+3이다.",
+      "mappedTo": ["graphPlan.coefficients", "graphPlan.sourceDomain"]
+    },
+    {
+      "id": "s2",
+      "condition": "주어진 직선은 y=5x-1이다.",
+      "mappedTo": ["graphPlan.lines[0].slope", "graphPlan.lines[0].intercept"]
+    },
+    {
+      "id": "s3",
+      "condition": "경계 a=-3에서 (x-2)²=0이므로 T(2,9)에서 두 그래프가 접한다.",
+      "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.lines[0].tangentAt", "graphPlan.lines[0].through"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 연결 v2 SVG의 두 교점 예시·무교점 예시와 달리, 경계 a=-3에서 접점이 하나인 경우를 정확한 좌표로 추가한다.",
+    "포물선과 직선이 T(2,9)를 공유하고 그 점에서 기울기가 같음을 실제 선과 점으로 표시한다."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "-1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1/2",
+        "1",
+        "3/2"
+      ],
+      "y": [
+        "-1",
+        "1"
+      ]
+    }
+  },
+  "sourceQuote": "함수 $y=\\sin x$의 그래프를 $y$축에 대하여 대칭이동한 후, $",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "변환 결과 y=-cos x",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "한 주기의 극점과 영점",
+      "mappedTo": [
+        "graphPlan.keyPoints",
+        "graphPlan.axisTickValues",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "caption": "변환 결과인 y=-cos x의 한 주기와 영점 및 극값.",
+  "accessibilityDescription": "변환 결과인 y=-cos x의 한 주기와 영점 및 극값.",
+  "newVisualInformation": [
+    "함수 변환의 결과 그래프"
+  ]
+}

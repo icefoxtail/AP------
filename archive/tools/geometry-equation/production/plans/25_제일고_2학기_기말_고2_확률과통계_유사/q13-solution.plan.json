@@ -1,0 +1,65 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "m",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "95% 신뢰구간",
+        "pieces": [
+          {
+            "lo": {
+              "value": "62.16",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "77.84",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "99% 신뢰구간",
+        "pieces": [
+          {
+            "lo": {
+              "value": "59.68",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "80.32",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "WARM",
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "같은 표본의 95% 신뢰구간 [62.16,77.84]가 99% 신뢰구간 [59.68,80.32]에 포함된다. 둘째 구간 자연수는 60~80이다.",
+  "accessibilityDescription": "같은 표본의 95% 신뢰구간 [62.16,77.84]가 99% 신뢰구간 [59.68,80.32]에 포함된다. 둘째 구간 자연수는 60~80이다.",
+  "newVisualInformation": [
+    "같은 표본의 95% 신뢰구간 [62.16,77.84]가 99% 신뢰구간 [59.68,80.32]에 포함된다. 둘째 구간 자연수는 60~80이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q13c1",
+      "condition": "95% 구간의 중심 70, 반길이 7.84, 표준오차 4",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "q13c2",
+      "condition": "99% 구간 반길이 10.32, 양끝 59.68,80.32 및 포함 자연수 21개",
+      "mappedTo": [
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.1.integerPoints"
+      ]
+    }
+  ]
+}

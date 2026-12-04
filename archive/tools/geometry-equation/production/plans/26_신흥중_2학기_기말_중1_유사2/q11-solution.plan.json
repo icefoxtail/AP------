@@ -1,0 +1,75 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "POLYGON",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      "height": 10,
+      "apex": [
+        0,
+        0
+      ],
+      "names": "PEFA"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "P",
+        "refs": [
+          "E",
+          "F"
+        ]
+      },
+      {
+        "at": "P",
+        "refs": [
+          "A",
+          "E"
+        ]
+      }
+    ]
+  },
+  "dims": [
+    {
+      "edge": "PE"
+    },
+    {
+      "edge": "PF"
+    },
+    {
+      "edge": "PA"
+    }
+  ],
+  "caption": "세 점이 합쳐진 꼭짓점과 삼각뿔의 밑면 및 높이",
+  "accessibilityDescription": "세 점이 합쳐진 꼭짓점과 삼각뿔의 밑면 및 높이이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "정사각형 $ABCD$에서 변 $BC$, $CD$의 중점을 각각 $E$, $F$라 한다. $BE=5\\,\\mathrm{cm}$이다. 선분 $AE$, $EF$, $AF$를 접는 선으로 하여 세 점 $B,C,D$가 한 꼭짓점에서 만나도록 접어 삼각뿔을 만들었다. 이 삼각뿔의 부피는? [4점]",
+      "mappedTo": "solids",
+      "sourceQuote": "정사각형 $ABCD$에서 변 $BC$, $CD$의 중점을 각각 $"
+    }
+  ],
+  "newVisualInformation": [
+    "밑면의 두 직각변5와 높이10의 구별을 보여 준다."
+  ],
+  "sourceQuote": "정사각형 $ABCD$에서 변 $BC$, $CD$의 중점을 각각 $"
+}

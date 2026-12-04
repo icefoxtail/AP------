@@ -347,7 +347,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_신흥중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_신흥중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/16_신흥중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "중심 O에서 반지름 OA와 OD는 1이다. AB와 CD는 OD에 수직인 선분이고, 각 AOB는 42°이다.",
+    "solutionImageCaption": "OA=OD=1, AB≈0.67, CD≈0.90이므로 sin 42°+tan 42°≈1.57이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_신흥중_2학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -814,7 +819,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_신흥중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_신흥중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/16_신흥중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "원 O와 원 O′의 접선 AP 및 그 연장선 AQ를 표시한다. 해설에서 AQ=8√2를 얻는다.",
+    "solutionImageCaption": "AP=6√2이고 AQ=8√2이므로, 구하는 선분 AQ의 길이는 8√2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_신흥중_2학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -1109,7 +1119,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_신흥중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_신흥중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/16_신흥중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "원에 외접하는 사각형에서 AB=19 cm, CD=21 cm이고, 결론으로 AD=15 cm, BC=25 cm를 표시한다.",
+    "solutionImageCaption": "비 AD:BC=3:5와 AD+BC=40 cm에서 AD=15 cm, BC=25 cm이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_신흥중_2학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

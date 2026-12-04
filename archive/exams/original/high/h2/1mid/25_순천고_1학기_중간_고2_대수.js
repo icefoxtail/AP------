@@ -145,10 +145,10 @@ window.questionBank = [
   },
   {
     "id": 5,
-    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수/q5-solution.svg",
-    "solutionImageAlt": "지수함수 y=2^(x+2)−2의 그래프와 수평점근선 y=−2, y절편 (0,2)를 표시한 좌표평면으로, a=b=−2이므로 ab=4임을 보여 준다.",
-    "solutionImageCaption": "exp_shift_graph",
-    "solutionImageSize": "full",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수/q5-solution-v2.svg",
+    "solutionImageAlt": "밑이 2인 증가하는 지수곡선에 식과 점 (0,2)의 좌표를 붙이고, 아래쪽 수평점근선에 y=−2를 표시하여 두 조건을 구별한다.",
+    "solutionImageCaption": "점근선 y=−2와 점 (0,2)에서 a=b=−2이므로 ab=4이다.",
+    "solutionImageSize": "medium",
     "solutionImageStatus": "asset_verified",
     "content": "함수 $y=2^{x-a}+b$의 그래프가 다음 그림과 같을 때, $ab$의 값은? (단, a, b는 상수이고 점선은 그래프의 점근선이다.) (3.5점)<br><div class='flex justify-center my-4'><svg width='280' height='220' viewBox='-100 -160 320 230' xmlns='http://www.w3.org/2000/svg'><defs><marker id='arrowhead' markerWidth='10' markerHeight='7' refX='0' refY='3.5' orient='auto'><polygon points='0 0, 10 3.5, 0 7' fill='#000'/></marker></defs><line x1='-90' y1='0' x2='200' y2='0' stroke='#000' stroke-width='1.2' marker-end='url(#arrowhead)'/><line x1='0' y1='60' x2='0' y2='-140' stroke='#000' stroke-width='1.2' marker-end='url(#arrowhead)'/><line x1='-90' y1='50' x2='200' y2='50' stroke='#000' stroke-width='1' stroke-dasharray='4 3'/><path d='M -100 48 Q -20 48 0 -50 T 25 -155' fill='none' stroke='#000' stroke-width='1.8'/><text x='190' y='18' font-family='serif' font-style='italic' font-size='14'>x</text><text x='-20' y='-130' font-family='serif' font-style='italic' font-size='14'>y</text><text x='8' y='-45' font-family='serif' font-size='14'>2</text><text x='8' y='68' font-family='serif' font-size='14'>-2</text><text x='-18' y='18' font-family='serif' font-size='14'>O</text></svg></div>",
     "choices": [
@@ -306,10 +306,10 @@ window.questionBank = [
   },
   {
     "id": 9,
-    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수/q9-solution.svg",
-    "solutionImageAlt": "로그함수 y=log₃(x−1)과 그 역함수 y=3^x+1의 그래프를 함께 그리고, 수직점근선 x=1과 두 그래프가 직선 y=x에 대하여 대칭임을 나타낸다.",
-    "solutionImageCaption": "log_inverse",
-    "solutionImageSize": "full",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수/q9-solution-v2.svg",
+    "solutionImageAlt": "로그곡선 y=log₃(x−1)과 역함수 y=3ˣ+1을 같은 눈금의 좌표평면에 표시한다. 두 곡선의 점 (2,0)과 (0,2), 점선 y=x, 서로 대응하는 점근선 x=1과 y=1을 구별하여 보여 준다.",
+    "solutionImageCaption": "로그곡선은 x>1에서 증가하며, 그 역함수의 그래프와 직선 y=x에 대하여 대칭이다.",
+    "solutionImageSize": "medium",
     "solutionImageStatus": "asset_verified",
     "content": "함수 $y=\\log_3(x-1)$의 그래프의 특징에 대한 설명으로 옳은 것은? (3.8점)",
     "choices": [

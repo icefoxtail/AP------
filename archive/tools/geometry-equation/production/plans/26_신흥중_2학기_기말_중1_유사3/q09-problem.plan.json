@@ -1,0 +1,300 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "사다리꼴 밑면"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "F",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "ab",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "bc",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "cd",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "da",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "hf",
+            "refs": [
+              "F",
+              "D"
+            ],
+            "dashed": true
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 360
+        },
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "bottom",
+              "from": "A",
+              "to": "B",
+              "label": "10",
+              "unit": "cm",
+              "style": "CURVE"
+            },
+            {
+              "id": "top",
+              "from": "C",
+              "to": "D",
+              "label": "4",
+              "unit": "cm",
+              "style": "CURVE"
+            },
+            {
+              "id": "left",
+              "from": "A",
+              "to": "D",
+              "label": "5",
+              "unit": "cm",
+              "style": "CURVE"
+            },
+            {
+              "id": "right",
+              "from": "B",
+              "to": "C",
+              "label": "5",
+              "unit": "cm",
+              "style": "CURVE"
+            },
+            {
+              "id": "height",
+              "from": "F",
+              "to": "D",
+              "label": "4",
+              "unit": "cm",
+              "style": "CURVE"
+            }
+          ]
+        },
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F"
+        ],
+        "hiddenPointStyle": "NONE",
+        "caption": "사다리꼴 밑면의 네 변과 높이"
+      }
+    },
+    {
+      "caption": {
+        "text": "한쪽 밑면이 열린 통"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "POLYGON",
+              "points": [
+                [
+                  -5,
+                  0
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  -2,
+                  4
+                ]
+              ]
+            },
+            "height": 7,
+            "names": "........"
+          }
+        ],
+        "labels": [
+          {
+            "text": "열린 면",
+            "at": {
+              "edge": [
+                "#t1",
+                "#t2"
+              ]
+            }
+          }
+        ],
+        "highlights": [
+          {
+            "face": "bottom",
+            "fill": "LIGHT"
+          }
+        ],
+        "dims": [
+          {
+            "edge": [
+              "#b2",
+              "#t2"
+            ],
+            "side": "RIGHT",
+            "line": 1
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "사다리꼴 밑면과 통의 높이 및 열린 면",
+  "accessibilityDescription": "사다리꼴 밑면과 통의 높이 및 열린 면이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "밑면이 사다리꼴인 각기둥으로 한쪽 밑면이 열린 통을 만들었다. 사다리꼴의 윗변과 아랫변은 각각 $4\\,\\mathrm{cm}$, $10\\,\\mathrm{cm}$이고 높이는 $4\\,\\mathrm{cm}$이며, 나머지 두 변은 각각 $5\\,\\mathrm{cm}$이다. 각기둥의 높이가 $7\\,\\mathrm{cm}$일 때, 통을 만드는 재료의 넓이는? (두께는 무시한다.) [4점]",
+      "mappedTo": "panels",
+      "sourceQuote": "밑면이 사다리꼴인 각기둥으로 한쪽 밑면이 열린 통을 만들었다. 사"
+    }
+  ],
+  "newVisualInformation": [
+    "사다리꼴 밑면과 각기둥 높이7을 구별하고 한쪽 밑면의 개방을 표시한다."
+  ],
+  "sourceQuote": "밑면이 사다리꼴인 각기둥으로 한쪽 밑면이 열린 통을 만들었다. 사"
+}

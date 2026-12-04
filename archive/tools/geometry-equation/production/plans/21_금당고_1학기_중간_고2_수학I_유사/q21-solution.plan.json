@@ -1,0 +1,37 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "NORMALIZATION_ORIGIN", "inputs": [], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "U", "op": "NORMALIZATION_AXIS", "inputs": [], "args": {"length": {"kind": "integer", "value": "1"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "xaxis", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "0"}, "b": {"kind": "integer", "value": "1"}, "c": {"kind": "integer", "value": "0"}}, "outputType": "LINE", "factRole": "GIVEN"},
+      {"id": "P", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "-4", "denominator": "5"}, {"kind": "rational", "numerator": "3", "denominator": "5"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Q", "op": "PERPENDICULAR_FOOT", "inputs": ["P", "xaxis"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "unit", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": {"radius": {"kind": "integer", "value": "1"}}, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayCircles": ["unit"],
+  "displayPoints": ["O", "P", "Q"],
+  "displaySegments": [
+    {"id": "OP", "refs": ["O", "P"]},
+    {"id": "OQ", "refs": ["O", "Q"]},
+    {"id": "PQ", "refs": ["P", "Q"]}
+  ],
+  "coordinateLabels": ["P", "Q"],
+  "coordinateCanvas": {"width": 600, "height": 440},
+  "caption": "해설: 제2사분면의 단위원 위 점 P는 세로좌표가 3/5이고 가로좌표가 −4/5이다.",
+  "accessibilityDescription": "원점 O 중심의 단위원 제2사분면에 P(−4/5,3/5)가 있고, x축의 수선의 발 Q(−4/5,0)까지 내려가 직각삼각형 OPQ를 만든다.",
+  "sourceQuote": "$\\cos\\theta < 0$이므로",
+  "sourceConditions": [
+    {"id": "quadrant", "condition": "π/2<θ<π에서 sinθ>0, cosθ<0", "mappedTo": ["mathPlan.nodes[3]", "displayPoints"]},
+    {"id": "sin", "condition": "주어진 식과 삼각항등식에서 sinθ=3/5", "mappedTo": ["mathPlan.nodes[3].args.coordinates[1]", "displaySegments[2]"]},
+    {"id": "cos", "condition": "제2사분면에서 cosθ=−√(1−9/25)=−4/5", "mappedTo": ["mathPlan.nodes[3].args.coordinates[0]", "mathPlan.nodes[4]", "displaySegments[1]"]},
+    {"id": "circle", "condition": "sin²θ+cos²θ=1", "mappedTo": ["mathPlan.nodes[5]", "displayCircles", "displaySegments[0]"]}
+  ],
+  "newVisualInformation": [
+    "단위원에서 P와 Q의 정확한 분수좌표가 제2사분면의 부호 선택을 시각화한다.",
+    "수직선분 PQ와 수평선분 OQ를 실제로 그려 sinθ=3/5와 cosθ=−4/5가 반지름 1과 대응함을 보인다."
+  ]
+}

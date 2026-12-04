@@ -1154,7 +1154,12 @@ window.questionBank = [
     "solutionImage": "assets/images/19_강남여고_1학기_중간_고2_수학I_유사/q26-solution.svg",
     "solutionImageAlt": "해설 그림: 반원 호의 첫 분할점 P1은 A 가까이에 있고 B에서 P1까지 현이 길다는 점을 보여 주며 A에서 P1으로 이어진 선분도 표시한다.",
     "solutionImageCaption": "해설의 반원 분할점 P1이 A에서 시작하는 번호임을 확인하는 대표 현 도식",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_강남여고_1학기_중간_고2_수학I_유사/q26-problem.svg",
+    "imageAlt": "위쪽 반원에서 A에서 B로 순서대로 P1부터 P7까지 위치한 8등분점을 표시하고, BP1, BP4, BP7 현을 예로 연결한다.",
+    "imageCaption": "지름 AB=2인 반원의 호를 일정한 각도로 나눈 대표 예시(n=4)",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_강남여고_1학기_중간_고2_수학I_유사/q26-problem.plan.json"
   },
   {
     "id": 27,

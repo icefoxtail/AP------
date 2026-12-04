@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-1",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "④의 해는 −1을 포함하는 왼쪽 범위이다.",
+  "accessibilityDescription": "④의 해는 −1을 포함하는 왼쪽 범위이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "넷째 부등식의 해",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "④ 양변에 $6$을 곱하면 $6x + 5 \\le 4x + 3 \\imp"
+    }
+  ],
+  "newVisualInformation": [
+    "④의 해는 −1을 포함하는 왼쪽 범위이다."
+  ]
+}

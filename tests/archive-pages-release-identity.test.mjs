@@ -1,3 +1,4 @@
+import { publishedInputsMatch } from '../tools/ci/archive-pages-live-inputs.mjs';
 import { seedSourceQualityHoldFixture } from './helpers/source-quality-hold-fixture.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -13,6 +14,7 @@ import { META_FILE, SHARD_DIR, questionMetadataText, splitMetadataFile } from ".
 import { computeReleaseIdentity, compareReleaseIdentity, sealReleaseReceipt, validateReleaseIdentity,
   isArchiveValidatorPath, RELEASE_RECEIPT } from "../tools/ci/archive-pages-release-identity.mjs";
 import { decideDeployNeeded, latestSuccessfulDeploymentSha, probe, receiptUrl, readLiveReceipt } from "../tools/ci/archive-pages-deploy-needed.mjs";
+import { REGISTRATION_LEAF_INDEX } from "../tools/ci/archive-pages-registration-projection.mjs";
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "pages-identity-"));
@@ -318,6 +320,59 @@ test("sealing requires this snapshot's successful gate and the actual built pack
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(f.root, "_site", RELEASE_RECEIPT), "utf8")), sealed, "repeat seal writes identical bytes");
 });
 
+for (const mode of ["full", "promisor", "sparse"]) test(`leaf snapshots seal the verified derived public paths from an isolated ${mode} checkout only`, async t => {
+  const f = fixture(t);
+  f.git("config", "core.autocrlf", "false");
+  const catalog = "archive/data/archive2-catalog.json";
+  f.manifest.files.push(catalog);
+  f.put("tools/archive-pages-release-manifest.json", JSON.stringify(f.manifest));
+  f.put(catalog, '{"version":"registered-base"}\n');
+  f.put(REGISTRATION_LEAF_INDEX, '{"schemaVersion":"archive2-registration-leaves-v1","sources":[]}\n');
+  const effective = '{"version":"effective-leaf"}\n';
+  f.put("archive/tools/build-archive2-ready-catalog.mjs", [
+    'import fs from "node:fs";',
+    'if (process.env.ARCHIVE_REGISTRATION_ACTIVE_LEAVES !== ' + JSON.stringify(fs.realpathSync(f.root)) +
+      ' || process.env.ARCHIVE_REGISTRATION_SOURCE_SCOPE !== "") throw Error("wrong projection inputs");',
+    'fs.writeFileSync(' + JSON.stringify(catalog) + ', ' + JSON.stringify(effective) + ');',
+  ].join('\n'));
+  const registeredMainSHA = f.commit();
+  await assert.rejects(f.identity(), /require a verified Pages projection/);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pages-registration-leaves-"));
+  const proofPath = path.join(dir, "proof.json"), output = path.join(dir, "output.txt");
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const cli = fileURLToPath(new URL("../tools/ci/archive-pages-registration-projection.mjs", import.meta.url));
+  const env = { ...process.env, RUNNER_TEMP: dir, GITHUB_ENV: path.join(dir, "env.txt"), GITHUB_OUTPUT: output };
+  if (mode === "promisor") f.git("config", "remote.origin.promisor", "true");
+  if (mode === "sparse") f.git("sparse-checkout", "set", "--no-cone", "/*");
+  const log = execFileSync(process.execPath, [cli, "prepare-worktree", registeredMainSHA, proofPath], { cwd: f.root, env, encoding: "utf8" });
+  const checkout = log.trim().split("\n").map(line => JSON.parse(line)).find(row => row.status === "PAGES_REGISTRATION_CHECKOUT_READY");
+  assert.equal(checkout.checkoutMode, mode === "full" ? "git-worktree" : "registered-files");
+  const projectionRoot = fs.readFileSync(output, "utf8").trim().slice("root=".length);
+  const inputs = { sourceRoot: f.root, projectionRoot, proofPath, registeredMainSHA };
+  const proof = JSON.parse(fs.readFileSync(proofPath, "utf8"));
+  assert.deepEqual(proof.files.map(row => row.file), [catalog]);
+  const identity = await computeReleaseIdentity(inputs);
+  const identityFile = path.join(dir, "identity.json"), packageReport = path.join(dir, "package.json"),
+    gateEvidence = path.join(dir, "gate.txt");
+  fs.writeFileSync(identityFile, JSON.stringify(identity));
+  fs.writeFileSync(gateEvidence, 'source_sha=' + registeredMainSHA + '\nrelease_gate=RELEASE_GATE_PASS\n');
+  await buildPagesSite({ sourceRoot: projectionRoot, manifest: f.manifest, reportPath: packageReport });
+  await sealReleaseReceipt({ ...inputs, identityFile, packageReport, gateEvidence });
+  assert.equal(fs.readFileSync(path.join(projectionRoot, "_site", catalog), "utf8"), effective);
+  assert.equal(fs.readFileSync(path.join(f.root, catalog), "utf8"), '{"version":"registered-base"}\n');
+  assert.equal(f.git("status", "--porcelain"), "");
+
+  fs.writeFileSync(path.join(projectionRoot, catalog), '{"version":"poisoned"}\n');
+  await assert.rejects(computeReleaseIdentity(inputs), /proof no longer matches/);
+  await assert.rejects(sealReleaseReceipt({ ...inputs, identityFile, packageReport, gateEvidence }), /proof no longer matches/);
+  fs.writeFileSync(path.join(projectionRoot, catalog), effective);
+  fs.writeFileSync(path.join(projectionRoot, "archive/exams/a.js"), "// unauthorized source edit\n");
+  await assert.rejects(computeReleaseIdentity(inputs), /outside the ready-catalog outputs/);
+  execFileSync(process.execPath, [cli, "remove-worktree"], { cwd: f.root, env: { ...env, ARCHIVE_PAGES_PROJECTION_ROOT: projectionRoot } });
+  assert.equal(fs.existsSync(projectionRoot), false);
+  assert.equal(fs.existsSync(proofPath), true, "cleanup preserves the evidence uploaded by Pages");
+});
+
 test("live receipt URL is configurable, bounded and failure-aware", async () => {
   assert.equal(receiptUrl({ repo: "Owner/repo" }), "https://owner.github.io/repo/_archive-release.json");
   assert.equal(receiptUrl({ repo: "Owner/Owner.github.io" }), "https://owner.github.io/_archive-release.json");
@@ -555,4 +610,56 @@ test("catalog shards: when they cannot be built the package, its identity and th
   assert.equal(report.inventory.some(entry => entry.path.startsWith("archive/data/archive2-catalog-shards-v1/")), false);
   assert.equal(warnings.length, 2, "one warning from the identity probe, one from the build");
   assert.match(warnings[0], /^::warning title=Optional catalog shards skipped::/);
+});
+
+test("the Git preflight matches a real sealed-format receipt before package assembly", async t => {
+  const f = fixture(t);
+  f.git("add", "-f", "archive/data/meta-foundation/evidence");
+  f.commit();
+  const receipt = f.live(await f.identity());
+  const run = (live = receipt) => {
+    const registeredMainSHA = f.git("rev-parse", "HEAD");
+    f.git("update-ref", "refs/remotes/origin/main", registeredMainSHA);
+    return publishedInputsMatch({ sourceRoot: f.root, registeredMainSHA, env: { GITHUB_REPOSITORY: "o/r" }, readLive: async () => live });
+  };
+  assert.equal((await run()).unchanged, true);
+  f.put("docs/operations/notes.md", "registered documentation"); f.commit();
+  assert.equal((await run()).unchanged, true);
+  for (const file of [".archive-meta-register/auto/state.json", ".archive-meta-register/auto/writer-state.json"]) {
+    f.put(file, JSON.stringify({ cursor: "advanced" })); f.commit();
+    assert.equal((await run()).unchanged, true, file);
+  }
+  assert.equal(compareReleaseIdentity(await f.identity(), receipt).needed, false, "registered cursors do not change the student package");
+  assert.equal((await run({ ...receipt, externalDependencyDigest: "0".repeat(64) })).unchanged, false);
+  assert.equal((await run({ ...receipt, validatorDigest: "0".repeat(64) })).unchanged, false);
+  assert.equal((await run({ ...receipt, releaseGate: "FAILED" })).unchanged, false);
+  assert.equal((await run({ ...receipt, registeredMainSHA: "0".repeat(40) })).unchanged, false);
+  f.put("archive/exams/unregistered.js", "unregistered student file");
+  assert.equal((await run()).unchanged, false, "untracked package input");
+  fs.unlinkSync(path.join(f.root, "archive/exams/unregistered.js"));
+  f.put("archive/exams/a.js", "new student question");
+  assert.equal((await run()).unchanged, false, "dirty checkout");
+  f.commit();
+  assert.equal((await run()).unchanged, false, "changed student question");
+  assert.equal(compareReleaseIdentity(await f.identity(), receipt).needed, true);
+});
+
+test("Git preflight falls back on Worker, R2, runtime or package-manifest inputs, including shipped markdown", async t => {
+  const f = fixture(t);
+  f.git("add", "-f", "archive/data/meta-foundation/evidence");
+  f.commit();
+  f.manifest.trees.push({ path: "docs/operations/student" });
+  const shippedCursor = ".archive-meta-register/auto/writer-state.json";
+  f.manifest.files.push(shippedCursor);
+  f.put(shippedCursor, "{}");
+  f.put("docs/operations/student/help.md", "before");
+  f.put("tools/archive-pages-release-manifest.json", JSON.stringify(f.manifest)); f.commit();
+  const receipt = f.live(await f.identity());
+  for (const file of [shippedCursor, ".archive-meta-register/auto/config.json", ".archive-meta-register/auto/receipts/new.json", "archive/assets/images/a.png", "apmath/worker-backup/index.js", "archive/runtime.js", "docs/operations/student/help.md", "tools/ci/new-validator.mjs"]) {
+    f.git("reset", "--hard", receipt.registeredMainSHA);
+    f.put(file, "changed"); const registeredMainSHA = f.commit();
+    f.git("update-ref", "refs/remotes/origin/main", registeredMainSHA);
+    const result = await publishedInputsMatch({ sourceRoot: f.root, registeredMainSHA, env: { GITHUB_REPOSITORY: "o/r" }, readLive: async () => receipt });
+    assert.equal(result.unchanged, false, file);
+  }
 });

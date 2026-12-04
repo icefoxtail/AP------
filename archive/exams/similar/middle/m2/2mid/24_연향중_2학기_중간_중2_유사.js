@@ -144,7 +144,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중2_유사/q3-solution.svg",
+    "solutionImageAlt": "∠BAO는 18도이고 ∠OAC는 72도이다. O가 빗변의 중점이므로 OA와 OB가 같아 ∠ABO도 18도이고 중심각 BOA는 144도이다.",
+    "solutionImageCaption": "빗변 중점의 등거리와 중심각 BOA의 계산",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -192,7 +197,17 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/24_연향중_2학기_중간_중2_유사/q4-problem.svg",
+    "imageAlt": "삼각형 ABC에서 AB는 14센티미터, AC는 10센티미터이다. 내심 I를 지나는 직선 DE는 BC와 평행하고 D와 E는 두 변에 있다. 옳지 않은 설명을 판별할 때 쓰는 조건 그림이다.",
+    "imageCaption": "내심 I를 지나는 BC의 평행선 DE",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q04-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "내심 I를 지나는 DE는 BC와 평행하다. 이등변삼각형 두 개에서 DB=DI, EC=EI이므로 △ADE의 둘레는 AB+AC=24cm다.",
+    "solutionImageCaption": "△ADE의 둘레는 AB+AC=14+10=24cm다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -432,7 +447,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "E는 BC의 중점이고 F는 AE와 DC의 연장선 교점이다. 평행선과 △ABE≡△FCE에서 AB=CF=7cm, DC=AB이므로 DF=14cm다.",
+    "solutionImageCaption": "AB=DC=CF=7cm이므로 DF=DC+CF=14cm다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -672,7 +692,17 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "AB와 AC가 같아 B각과 C각이 72도로 같고 CD가 C각을 둘로 나눠 각 BCD가 36도이다. 닮음 대응각인 각 A도 36도이다.",
+    "solutionImageCaption": "닮음으로 구한 이등변삼각형의 꼭짓각 36도",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q14-solution.plan.json",
+    "image": "assets/images/24_연향중_2학기_중간_중2_유사/q14-problem.svg",
+    "imageAlt": "AB와 AC가 같고 C에서 AB까지 이은 CD가 C각을 두 부분으로 똑같이 나눈다. 삼각형 ABC와 CDB의 닮음 조건을 사용해 각 A를 구하는 문제이다.",
+    "imageCaption": "이등변삼각형 ABC와 C각의 이등분선 CD",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q14-problem.plan.json"
   },
   {
     "id": 15,
@@ -813,7 +843,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/24_연향중_2학기_중간_중2_유사/q17-problem.svg",
+    "imageAlt": "삼각형 ABC에서 A는 직각이고 H는 빗변 BC 위의 수선발이다. B, H, C가 이 순서이며 BH는 4센티미터, HC는 5센티미터이다. 구하는 AB 길이는 표시하지 않았다.",
+    "imageCaption": "직각삼각형 ABC의 빗변 BC에 내린 수선 AH와 주어진 길이 BH, HC",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q17-problem.plan.json"
   },
   {
     "id": 18,
@@ -909,7 +944,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "중점 P,Q,R로 PR∥BC가 되고 두 교점 M,N이 생긴다. △MQN을 색으로 표시하며 넓이 9cm²가 전체의 1/8임을 이용해 평행사변형 넓이 72cm²를 구한다.",
+    "solutionImageCaption": "△MQN=9cm²는 전체 평행사변형의 1/8이므로 넓이는 72cm²다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -957,7 +997,17 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "접어서 AD와 DE가 7로 같고 AF와 EF가 같다. CE는 10이며 닮음 관계 8대10은 7대EF에 대응한다. 그러므로 AF는 35/4센티미터이다.",
+    "solutionImageCaption": "접기로 같은 길이와 △BDE, △CEF의 닮음",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q20-solution.plan.json",
+    "image": "assets/images/24_연향중_2학기_중간_중2_유사/q20-problem.svg",
+    "imageAlt": "정삼각형 ABC의 D는 AB 위, F는 AC 위에 있고 DF를 접으면 꼭짓점 A가 BC 위 E로 옮겨진다. BD는 8센티미터, BE는 5센티미터, DE는 7센티미터이다. 구할 AF는 표시하지 않는다.",
+    "imageCaption": "정삼각형 종이를 접는 선 DF와 주어진 길이",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q20-problem.plan.json"
   },
   {
     "id": 21,
@@ -998,7 +1048,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/24_연향중_2학기_중간_중2_유사/q21-problem.svg",
+    "imageAlt": "ABC는 C에서 직각인 이등변삼각형이다. D는 AB 위에서 AD=AC를 만족하며 E는 BC 위에 있고 DE는 AB와 수직이다. 서술형의 두 번째 조건으로 EC=6센티미터만 제시한다.",
+    "imageCaption": "직각이등변삼각형의 빗변 위 D와 수선 DE",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q21-problem.plan.json"
   },
   {
     "id": 22,
@@ -1039,7 +1094,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/24_연향중_2학기_중간_중2_유사/q22-problem.svg",
+    "imageAlt": "한 변이 8센티미터인 정사각형 ABCD와 OEFG가 겹친다. O는 ABCD의 대각선 교점이고 OE와 BC가 P, OG와 CD가 Q에서 만나 겹침 영역 OPCQ를 이룬다. 이 영역의 넓이는 적지 않는다.",
+    "imageCaption": "겹치는 두 정사각형과 사각형 OPCQ",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q22-problem.plan.json"
   },
   {
     "id": 23,

@@ -1,0 +1,65 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "첫 성공",
+          "p": "2/5",
+          "children": [
+            {
+              "label": "둘째 성공",
+              "p": "2/5"
+            },
+            {
+              "label": "둘째 실패",
+              "p": "3/5"
+            }
+          ]
+        },
+        {
+          "label": "첫 실패",
+          "p": "3/5",
+          "children": [
+            {
+              "label": "둘째 성공",
+              "p": "2/5"
+            },
+            {
+              "label": "둘째 실패",
+              "p": "3/5"
+            }
+          ]
+        }
+      ]
+    },
+    "highlightPaths": [
+      [
+        "첫 성공",
+        "둘째 실패"
+      ],
+      [
+        "첫 실패",
+        "둘째 성공"
+      ]
+    ],
+    "showPathProbability": true,
+    "pathColumn": true
+  },
+  "figureRole": "solution",
+  "caption": "두 번 중 정확히 한 번 성공하는 두 경로의 관계",
+  "accessibilityDescription": "두 번 중 정확히 한 번 성공하는 두 경로의 관계",
+  "sourceQuote": "한 번 실패할 확률은 제곱이 $9/25$인 양수이므로 $3/5$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 번 중 정확히 한 번 성공하는 두 경로",
+      "sourceQuote": "한 번 실패할 확률은 제곱이 $9/25$인 양수이므로 $3/5$이다.",
+      "mappedTo": "chart"
+    }
+  ],
+  "newVisualInformation": [
+    "두 번 중 정확히 한 번 성공하는 두 경로의 관계"
+  ]
+}

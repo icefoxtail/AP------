@@ -1,0 +1,54 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"X","op":"TRANSLATE_POINT","inputs":["O"],"args":{"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"k","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"5"}},"outputType":"CIRCLE","factRole":"GIVEN"},
+      {"id":"A","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"rational","numerator":"135","denominator":"2"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"rational","numerator":"585","denominator":"2"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"Q","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"180"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[
+        {"kind":"expression","op":"div","args":[{"kind":"integer","value":"10"},{"kind":"expression","op":"sqrt","args":[{"kind":"expression","op":"sub","args":[{"kind":"integer","value":"2"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"2"}]}]}]}]},
+        {"kind":"integer","value":"0"}
+      ]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "axisTickValues":{"x":[],"y":[]},
+  "displayLines":[],
+  "displayCircles":["k"],
+  "displaySegments":[
+    {"id":"sPA","refs":["P","A"]},
+    {"id":"sPB","refs":["P","B"]},
+    {"id":"sQA","refs":["Q","A"]},
+    {"id":"sQB","refs":["Q","B"]},
+    {"id":"sOA","refs":["O","A"]},
+    {"id":"sOB","refs":["O","B"]}
+  ],
+  "displayPoints":["O","A","B","P","Q"],
+  "rightAngles":[{"id":"rA","refs":["O","A","P"]},{"id":"rB","refs":["O","B","P"]}],
+  "planeMarks":{
+    "angles":[
+      {"id":"aP","refs":["A","P","B"],"value":45,"label":"45","style":"ARC","factRole":"GIVEN"},
+      {"id":"aO","refs":["A","O","B"],"value":135,"label":"135","style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"aQ","refs":["A","Q","B"],"value":67.5,"label":"67.5","style":"ARC","factRole":"CONCLUSION"}
+    ],
+    "facts":[
+      {"kind":"ON_CIRCLE","circle":"k","points":["A","B","Q"]},
+      {"kind":"TANGENT_PERPENDICULAR","center":"O","contact":"A","tangent":"sPA"},
+      {"kind":"TANGENT_PERPENDICULAR","center":"O","contact":"B","tangent":"sPB"}
+    ]
+  },
+  "coordinateCanvas":{"width":560,"height":420},
+  "caption":"두 접점의 직각과 바깥각 45°로 중심각 135°를 얻고, 원주각을 절반인 67.5°로 구한다.",
+  "accessibilityDescription":"원 O에 바깥점 P에서 그은 두 접선 PA, PB가 A와 B에서 반지름과 수직이다. 접선 사이 각 45도, 중심각 AOB 135도, 원주각 AQB 67.5도의 대응을 보여 준다.",
+  "sourceQuote":"두 점 $A$, $B$는 원 $O$의 접점이고",
+  "sourceConditions":[
+    {"id":"c1","condition":"접점 A,B에서 OA⊥PA, OB⊥PB","mappedTo":["rA","rB","sPA","sPB"]},
+    {"id":"c2","condition":"∠APB=45°, ∠AOB=135°","mappedTo":["aP","aO"]},
+    {"id":"c3","condition":"∠AQB=∠AOB/2=67.5°","mappedTo":["aQ","sQA","sQB"]}
+  ],
+  "newVisualInformation":["두 접점의 직각과 중심각 135°의 보조 반지름","같은 호를 보는 원주각 67.5°"]
+}

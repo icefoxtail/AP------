@@ -517,6 +517,11 @@ window.questionBank = [
       "CC_PERPENDICULAR"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "image": "assets/images/기하_118_평면벡터의내적-각도제시형_고2_유형은행1/q11-problem.svg",
+    "imageAlt": "삼각형 밑변 AB의 내부 H에 꼭짓점 C에서 수선 CH를 내렸다. H에는 직각 표시가 있고 AH와 HB의 비 1:2를 H 아래에 표시한다.",
+    "imageCaption": "삼각형 ABC와 C에서 AB로 내린 수선 CH, AH:HB=1:2",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_118_평면벡터의내적-각도제시형_고2_유형은행1/q11-problem.plan.json"
   }
 ];

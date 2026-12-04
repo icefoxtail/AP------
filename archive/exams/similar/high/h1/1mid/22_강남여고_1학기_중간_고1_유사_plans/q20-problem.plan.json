@@ -1,11 +1,7 @@
 {
   "capability": "piecewise-polynomial-spike-v1",
   "graphPlan": {
-    "family": "piecewise_polynomial",
-    "domain": [
-      -1,
-      5
-    ],
+    "family": "piecewise-polynomial",
     "viewport": [
       -2,
       6,
@@ -14,20 +10,12 @@
     ],
     "pieces": [
       {
-        "domain": [
-          -1,
-          "1/2"
-        ],
         "coefficients": [
           "3",
           "3"
         ]
       },
       {
-        "domain": [
-          "1/2",
-          5
-        ],
         "coefficients": [
           "5",
           "-1"
@@ -39,21 +27,91 @@
         "id": "I",
         "x": "1/2",
         "y": "9/2",
-        "label": "(1/2, 9/2)"
-      },
-      {
-        "id": "X1",
-        "x": "-1",
-        "y": "0",
-        "label": "(-1, 0)"
-      },
-      {
-        "id": "X2",
-        "x": "5",
-        "y": "0",
-        "label": "(5, 0)"
+        "marker": "NONE"
       }
-    ]
+    ],
+    "breakpoints": [
+      {
+        "x": "1/2",
+        "y": "9/2"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-1",
+        "5"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "BL",
+          "axis": "x",
+          "value": "-1/3",
+          "unnamed": true
+        },
+        {
+          "id": "BR",
+          "axis": "x",
+          "value": "3",
+          "unnamed": true
+        },
+        {
+          "id": "TL",
+          "curveX": "-1/3",
+          "unnamed": true
+        },
+        {
+          "id": "TR",
+          "curveX": "3",
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "R",
+          "points": [
+            "BL",
+            "BR",
+            "TR",
+            "TL"
+          ],
+          "fill": "NONE",
+          "label": "직사각형",
+          "labelKind": "TEXT"
+        }
+      ]
+    }
   },
-  "caption": "두 직선 y=3x+3, y=5-x와 x축으로 둘러싸인 삼각형 영역"
+  "caption": "두 직선 y=3x+3, y=5-x와 x축으로 둘러싸인 영역 안에 놓인 직사각형의 한 예를 나타낸다.",
+  "accessibilityDescription": "밑변이 x축 위에 있고 윗변의 양 끝이 각각 두 직선 위에 놓인 직사각형을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "l1",
+      "condition": "주어진 직선 l1: 3x-y+3=0",
+      "mappedTo": "graphPlan.pieces[0]"
+    },
+    {
+      "id": "l2",
+      "condition": "주어진 직선 l2:x+y-5=0",
+      "mappedTo": "graphPlan.pieces[1]"
+    },
+    {
+      "id": "rectangle",
+      "condition": "x축 위에 한 변이 있고 위쪽 두 꼭짓점이 각각 두 직선 위에 놓이는 직사각형의 한 예",
+      "mappedTo": "graphPlan.overlays"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 직선들과 x축에 놓인 직사각형 한 예를 나타내며, 직선의 교점 좌표와 최댓값은 표시하지 않는다."
+  ]
 }

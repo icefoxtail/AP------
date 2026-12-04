@@ -1,0 +1,23 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [{"coefficients": ["7", "2", "0"]}],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-5, 3],
+    "viewport": [-5, 3, -3, 14],
+    "referenceLines": [{"id": "g", "slope": "1/2", "intercept": "4", "intersectionX": ["-2"]}],
+    "requiredPoints": [{"id": "P", "x": "-2", "y": "3"}],
+    "axisTickValues": {"x": [], "y": []}
+  },
+  "hiddenPointNames": ["P"],
+  "caption": "두 일차방정식의 교점은 연립방정식의 해인 점이다.",
+  "accessibilityDescription": "직선 y=2x+7과 y=x/2+4가 점 (-2,3)에서 만나는 좌표평면의 해설 그래프이다.",
+  "sourceQuote": "두 일차방정식 $2x - y = -7$과",
+  "sourceConditions": [
+    {"id": "first", "condition": "2x-y=-7", "mappedTo": "graphPlan.pieces[0].coefficients"},
+    {"id": "second", "condition": "-x+2y=8", "mappedTo": "graphPlan.referenceLines[0]"},
+    {"id": "intersection", "condition": "교점 (-2,3)", "mappedTo": "graphPlan.requiredPoints[0]"}
+  ],
+  "newVisualInformation": ["서로 다른 두 직선이 하나의 점에서 만나고 그 좌표가 두 식을 동시에 만족함을 확인한다."]
+}
