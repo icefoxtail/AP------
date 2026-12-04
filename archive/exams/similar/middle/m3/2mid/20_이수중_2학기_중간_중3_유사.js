@@ -551,6 +551,11 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "image": "assets/images/20_이수중_2학기_중간_중3_유사/q13-problem.svg",
+    "imageAlt": "A와 C를 잇는 비탈길의 길이는 300미터이다. 수평선 AB와 비탈길 AC가 이루는 각은 20도이며 C에서 B까지의 선분은 수평면에 수직이다.",
+    "imageCaption": "비탈길과 수평면의 각",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/20_이수중_2학기_중간_중3_유사/q13-problem.plan.json",
     "category": "삼각비의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",

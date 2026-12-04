@@ -724,6 +724,11 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "image": "assets/images/16_부산엄궁중_1학기_중간_중3_유사/q16-problem.svg",
+    "imageAlt": "정수 눈금이 있는 수직선에서 A는 −1과 0 사이, B는 1과 2 사이, C는 3과 4 사이, D는 4와 5 사이에 있다.",
+    "imageCaption": "수직선에 표시된 네 점",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/16_부산엄궁중_1학기_중간_중3_유사/q16-problem.plan.json",
     "category": "실수와 무리수의 대소 비교",
     "standardCourse": "중3",
     "curriculum": "2015",

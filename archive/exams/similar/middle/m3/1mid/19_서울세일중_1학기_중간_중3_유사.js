@@ -744,6 +744,11 @@ window.questionBank = [
   },
   {
     "id": 17,
+    "image": "assets/images/19_서울세일중_1학기_중간_중3_유사/q17-problem.svg",
+    "imageAlt": "P는 수직선의 1에 있다. 모눈에서 P를 출발해 오른쪽 한 칸, 위로 두 칸 간 곳까지 선분이 이어지고, 그 길이를 옮긴 양쪽 호가 A와 B를 지난다.",
+    "imageCaption": "수직선 위의 점과 작도",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/19_서울세일중_1학기_중간_중3_유사/q17-problem.plan.json",
     "category": "수직선 위의 실수 표현",
     "standardCourse": "중3",
     "curriculum": "2015",

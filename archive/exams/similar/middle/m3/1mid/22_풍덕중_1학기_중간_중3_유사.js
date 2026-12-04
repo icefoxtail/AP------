@@ -900,6 +900,11 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "image": "assets/images/22_풍덕중_1학기_중간_중3_유사/q20-problem.svg",
+    "imageAlt": "왼쪽 직사각형 ABCD는 가로가 54센티미터이고 세로가 x센티미터이다. 오른쪽 정사각형은 왼쪽 직사각형과 넓이가 같다.",
+    "imageCaption": "넓이가 같은 직사각형과 정사각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_1학기_중간_중3_유사/q20-problem.plan.json",
     "category": "제곱근과 실수",
     "standardCourse": "중3",
     "curriculum": "2015",

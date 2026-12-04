@@ -237,6 +237,11 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "image": "assets/images/17_서울가산중_1학기_중간_중3_유사/q06-problem.svg",
+    "imageAlt": "한 칸이 1인 모눈에서 A는 수직선의 3에 있고 B는 A에서 오른쪽 세 칸, 위로 두 칸에 있다. A를 중심으로 B에서 내린 호가 수직선 오른쪽의 Q를 지난다.",
+    "imageCaption": "수직선 위의 점과 작도",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/17_서울가산중_1학기_중간_중3_유사/q06-problem.plan.json",
     "category": "수직선 위의 실수 표현",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -424,6 +429,11 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "image": "assets/images/17_서울가산중_1학기_중간_중3_유사/q10-problem.svg",
+    "imageAlt": "직육면체의 밑면에서 서로 수직인 두 모서리의 길이는 각각 √12 cm와 √15 cm이고, 밑면과 수직인 모서리의 길이는 x cm로 표시되어 있다.",
+    "imageCaption": "직육면체의 세 모서리",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/17_서울가산중_1학기_중간_중3_유사/q10-problem.plan.json",
     "category": "근호를 포함한 식의 계산",
     "standardCourse": "중3",
     "curriculum": "2015",

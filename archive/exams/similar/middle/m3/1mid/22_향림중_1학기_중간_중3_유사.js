@@ -291,6 +291,11 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "image": "assets/images/22_향림중_1학기_중간_중3_유사/q07-problem.svg",
+    "imageAlt": "모눈 한 칸은 가로와 세로가 각각 1이다. A의 가로좌표는 1이고 왼쪽의 D와 오른쪽의 B에 선분이 닿는다. 두 선분의 길이를 옮긴 호는 각각 P와 Q에 닿는다.",
+    "imageCaption": "모눈 위 두 선분의 길이를 옮긴 수직선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/22_향림중_1학기_중간_중3_유사/q07-problem.plan.json",
     "category": "수직선 위의 실수 표현",
     "standardCourse": "중3",
     "curriculum": "2015",

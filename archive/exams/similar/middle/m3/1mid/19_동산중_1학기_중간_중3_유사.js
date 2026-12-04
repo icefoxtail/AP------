@@ -339,6 +339,11 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "image": "assets/images/19_동산중_1학기_중간_중3_유사/q08-problem.svg",
+    "imageAlt": "B와 C의 가로좌표는 각각 −2와 −1이다. 정사각형의 대각선 AC 길이를 C에서 왼쪽으로 옮긴 점이 P이고, 대각선 BD 길이를 B에서 오른쪽으로 옮긴 점이 Q이다.",
+    "imageCaption": "수직선 위의 정사각형과 두 대각선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_중간_중3_유사/q08-problem.plan.json",
     "category": "수직선 위의 실수 표현",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -862,6 +867,11 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "image": "assets/images/19_동산중_1학기_중간_중3_유사/q19-problem.svg",
+    "imageAlt": "정사각형 타일의 넓이는 x², 긴 직사각형 타일의 넓이는 x, 작은 정사각형 타일의 넓이는 1이다. 각 종류의 타일은 왼쪽부터 1개, 6개, 8개이다.",
+    "imageCaption": "종류별 타일의 모양과 개수",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_중간_중3_유사/q19-problem.plan.json",
     "category": "인수분해",
     "standardCourse": "중3",
     "curriculum": "2015",

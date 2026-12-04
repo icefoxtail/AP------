@@ -300,6 +300,11 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "image": "assets/images/23_동산중_2학기_중간_중3_유사/q07-problem.svg",
+    "imageAlt": "아래로 열린 포물선은 세로축과 가로축 위에서 만난다. 가로좌표 −1에서는 그래프가 가로축 위에 있고, 가로좌표 1/2에서는 가로축 아래에 있다. 수치는 두 가로좌표만 표시했다.",
+    "imageCaption": "주어진 부호 조건을 만족하는 포물선의 개형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q07-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "",
     "curriculum": "2015",

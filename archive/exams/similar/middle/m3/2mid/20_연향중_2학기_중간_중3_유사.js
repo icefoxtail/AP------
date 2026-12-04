@@ -194,6 +194,11 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/20_연향중_2학기_중간_중3_유사/q05-problem.svg",
+    "imageAlt": "A를 중심으로 한 사분원에서 AC와 AD는 길이 1인 반지름이다. C와 E는 A에서 뻗어 나간 같은 직선에 있으며 B와 D에 각각 직각이 있다. 각 BAC, ACB, AED에 x, y, z를 표시하였다.",
+    "imageCaption": "사분원에 놓인 두 직각삼각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_2학기_중간_중3_유사/q05-problem.plan.json",
     "category": "삼각비",
     "standardCourse": "중3",
     "curriculum": "2015",
