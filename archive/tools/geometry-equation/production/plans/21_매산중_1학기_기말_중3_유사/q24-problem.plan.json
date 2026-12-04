@@ -1,0 +1,183 @@
+{
+  "capability": "composite-panels-v1",
+  "figureRole": "problem",
+  "panels": [
+    {
+      "caption": {
+        "text": "첫째 포물선과 사다리꼴 ABOC"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -5,
+            1,
+            -3,
+            10
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "1",
+                "-8",
+                "-2"
+              ],
+              "domain": [
+                "-5",
+                "1"
+              ],
+              "hideLabel": true
+            }
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "coordinates": false,
+                "x": "-2",
+                "y": "9"
+              },
+              {
+                "id": "B",
+                "coordinates": false,
+                "axis": "x",
+                "value": "-2"
+              },
+              {
+                "id": "O",
+                "coordinates": false,
+                "axis": "y",
+                "value": "0"
+              },
+              {
+                "id": "C",
+                "coordinates": false,
+                "axis": "y",
+                "value": "1"
+              }
+            ],
+            "segments": [
+              {
+                "id": "sAB",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "id": "sBO",
+                "from": "B",
+                "to": "O"
+              },
+              {
+                "id": "sOC",
+                "from": "O",
+                "to": "C"
+              },
+              {
+                "id": "sCA",
+                "from": "C",
+                "to": "A"
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        },
+        "caption": "첫째 포물선과 사다리꼴 ABOC"
+      }
+    },
+    {
+      "caption": {
+        "text": "둘째 포물선과 정삼각형 ABC"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -2,
+            2,
+            -2,
+            2
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "3/2",
+                "0",
+                "-2"
+              ],
+              "domain": [
+                "-3/2",
+                "3/2"
+              ],
+              "hideLabel": true
+            }
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "coordinates": false,
+                "axis": "x",
+                "value": "-sqrt(3)/2"
+              },
+              {
+                "id": "B",
+                "coordinates": false,
+                "axis": "x",
+                "value": "sqrt(3)/2"
+              },
+              {
+                "id": "C",
+                "coordinates": false,
+                "axis": "y",
+                "value": "3/2"
+              }
+            ],
+            "segments": [
+              {
+                "id": "sAB",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "id": "sBC",
+                "from": "B",
+                "to": "C"
+              },
+              {
+                "id": "sCA",
+                "from": "C",
+                "to": "A"
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        },
+        "caption": "둘째 포물선과 정삼각형 ABC"
+      }
+    }
+  ],
+  "caption": "두 포물선에 놓인 도형",
+  "accessibilityDescription": "첫 그림에는 꼭짓점 A에서 가로축에 내린 수선의 발 B, 원점 O, 세로축과의 교점 C가 만든 사다리꼴이 있다. 둘째 그림에는 가로축과 만나는 A, B와 세로축과 만나는 C를 꼭짓점으로 하는 삼각형이 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "첫 그림에는 꼭짓점 A에서 가로축에 내린 수선의 발 B, 원점 O, 세로축과의 교점 C가 만든 사다리꼴이 있다. 둘째 그림에는 가로축과 만나는 A, B와 세로축과 만나는 C를 꼭짓점으로 하는 삼각형이 있다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}
