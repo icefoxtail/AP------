@@ -1,0 +1,62 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "4",
+      "-1"
+    ],
+    "domain": [
+      -1,
+      5
+    ],
+    "viewport": [
+      -1,
+      5,
+      -1,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        4
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": 0
+      }
+    ]
+  },
+  "caption": "두 끝점을 잇는 밑변과 그 사이의 포물선 호에서 삼각형 높이가 변하는 모습을 비교한다.",
+  "accessibilityDescription": "두 끝점을 잇는 밑변과 그 사이의 포물선 호에서 삼각형 높이가 변하는 모습을 비교한다.",
+  "sourceQuote": "포물선 $y=-x^2+4x$ 위에서 $A=(0,0)$, $",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선 $y=-x^2+4x$ 위에서 $A=(0,0)$, $B=(4,0)$를 고정한다. 호 $AB$ 위에서 움직이는 점 $P$에 대하여 삼각형 $ABP$의 최대 넓이를 풀이와 함께 구하시오.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "두 끝점을 잇는 밑변과 그 사이의 포물선 호에서 삼각형 높이가 변하는 모습을 비교한다."
+  ],
+  "figureRole": "solution"
+}

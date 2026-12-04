@@ -1,0 +1,76 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "coordinatePlacement": "PANEL",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": [
+          "-9",
+          "12",
+          "-2"
+        ],
+        "intersectionX": [
+          "3/2"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "O",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 3,
+        "y": 9
+      },
+      {
+        "id": "T",
+        "x": 1.5,
+        "y": 4.5
+      }
+    ],
+    "exactCoordinates": {
+      "T": [
+        "3/2",
+        "9/2"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다.",
+  "accessibilityDescription": "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다.",
+  "sourceQuote": "포물선 $y=2x^2$을 $x$축에 대칭이동하고 오른쪽으로",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선 $y=2x^2$을 $x$축에 대칭이동하고 오른쪽으로 $s$, 위로 $9$만큼 옮겼더니 원래 포물선과 한 점에서 만났다. 양수 $s$를 풀이와 함께 구하시오.",
+      "mappedTo": "coordinatePlacement"
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다."
+  ],
+  "figureRole": "solution"
+}
