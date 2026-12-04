@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "meta-judgment-ledger-v1",
+  "judge": "pass2",
+  "createdAt": "2026-12-04",
+  "sourceArchiveFile": "similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사3.js",
+  "gitSourceBlob": "e97f46e37d2997091c20ccc1b50ae31e6a02c53d",
+  "basisCommit": "8ddec7000466ee4e387aee6c4aec79170233695f",
+  "independentEvidenceSha256": "86afcfa0d46c1c79a6915d434690f5bd20fd704296165d9bd6a0eb67494c384b",
+  "items": [
+    {
+      "ordinal": 6,
+      "questionUid": "qid_v1_7fba2104d3cdcb9f191a2f69fd7a06b44bd7e8f78fe86370777c05c2f6235494",
+      "curriculum": "2022",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-07",
+      "subUnitKey": "M1-07-SOLID_FIGURE",
+      "rpmPrimaryRecordId": "M1-RPM-207",
+      "problemTypeKey": "PT_M1_POLYHEDRON_COMPONENT_COUNT",
+      "templateKey": "TPL_M1_POLYHEDRON_COMPONENT_COUNT_COUNT",
+      "difficultyBucket": 2,
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "primaryMethod": "각뿔과 각뿔대의 꼭짓점 차는 2n−(n+1)=5이다.",
+      "decisiveStep": "이로부터 옆면 6개를 정한다 두 입체의 구성요소를 세고 비교한다.",
+      "rpmPath": {
+        "majorUnit": "입체도형",
+        "midUnit": "다면체와 회전체",
+        "l3": "다면체",
+        "l4": "면·모서리·꼭짓점"
+      },
+      "differingSourceFields": [
+        "templateKey"
+      ],
+      "independentDecision": "CORRECT_BEFORE_APPROVAL",
+      "independentReason": "각뿔과 각뿔대의 꼭짓점 차는 2n−(n+1)=5이다. 이로부터 옆면 6개를 정한다. 두 입체의 구성요소를 세고 비교한다.",
+      "independentAnswer": "④"
+    },
+    {
+      "ordinal": 8,
+      "questionUid": "qid_v1_b2f5aaf70ed6a1c8c3548b9ee0ad6079858375b7c97673e999e43d5cba32d865",
+      "curriculum": "2022",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-07",
+      "subUnitKey": "M1-07-SOLID_FIGURE_MEASURE",
+      "rpmPrimaryRecordId": "M1-RPM-212-S2P-F278",
+      "problemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
+      "templateKey": null,
+      "difficultyBucket": 3,
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "primaryMethod": "원의 넓이 25π에서 d=10, 축단면 둘레 2(d+h)=36에서 h=8.",
+      "decisiveStep": "원기둥을 식별하는 문제도 겉넓이·부피 문제도 아니다.",
+      "rpmPath": {
+        "majorUnit": "입체도형",
+        "midUnit": "다면체와 회전체",
+        "l3": "회전체",
+        "l4": "회전체의 단면"
+      },
+      "differingSourceFields": [
+        "templateKey"
+      ],
+      "independentDecision": "HOLD_TEMPLATE",
+      "independentReason": "원의 넓이 25π에서 d=10, 축단면 둘레 2(d+h)=36에서 h=8. 원기둥을 식별하는 문제도 겉넓이·부피 문제도 아니다.",
+      "independentAnswer": "⑤",
+      "rejectedSourceTemplateKey": "TPL_M1_ROTATION_SOLID_IDENTIFY_FROM_SECTIONS_MEASURE",
+      "unresolvedTemplate": {
+        "requiredMeaningKo": "축단면과 수직 단면의 치수로 원기둥의 길이를 구하기",
+        "reason": "원의 넓이로 지름을 정하고 축단면 둘레에서 높이를 구한다. 기존 IDENTIFY_FROM_SECTIONS_MEASURE는 입체를 식별하여 겉넓이·부피를 구하며 AXIS_SECTION은 합동·대칭 판정이어서 목표가 모두 다르다.",
+        "currentTemplateApproved": false
+      }
+    },
+    {
+      "ordinal": 21,
+      "questionUid": "qid_v1_8166c85c686b8fff626451759e990cce02fa5daec2319885d7f8255b22d077c6",
+      "curriculum": "2022",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-08",
+      "subUnitKey": "M1-08-DATA_INTERPRETATION",
+      "rpmPrimaryRecordId": "M1-RPM-229",
+      "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+      "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION",
+      "difficultyBucket": 2,
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "primaryMethod": "두 상대도수가 같으므로 B의 비율도 9/30이고, B 총수는 6/(9/30)=20.",
+      "decisiveStep": "상대도수의 비를 결과로 내는 것이 아니라 이미 주어진 동등성을 이용해 전체 크기를 복원한다.",
+      "rpmPath": {
+        "majorUnit": "통계",
+        "midUnit": "도수분포표와 상대도수",
+        "l3": "상대도수",
+        "l4": "상대도수 계산"
+      },
+      "differingSourceFields": [
+        "templateKey",
+        "rpmPrimaryRecordId"
+      ],
+      "independentDecision": "CORRECT_BEFORE_APPROVAL",
+      "independentReason": "두 상대도수가 같으므로 B의 비율도 9/30이고, B 총수는 6/(9/30)=20. 상대도수의 비를 결과로 내는 것이 아니라 이미 주어진 동등성을 이용해 전체 크기를 복원한다.",
+      "independentAnswer": "②"
+    },
+    {
+      "ordinal": 24,
+      "questionUid": "qid_v1_b6b286106b929c8f02aeff836a2f1bc8fecb3ace24908a9874f1d9219003c8cd",
+      "curriculum": "2022",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-08",
+      "subUnitKey": "M1-08-DATA_INTERPRETATION",
+      "rpmPrimaryRecordId": "M1-RPM-229",
+      "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+      "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION",
+      "difficultyBucket": 4,
+      "crossConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "primaryMethod": "참가자 수와 총 인원의 증가를 각각 반영하여 0.3n+8=0.4(n+10), n=40, 참가 20.",
+      "decisiveStep": "변화 전 총수를 역산하므로 단일 계급 인원 곱셈 TPL은 부적합하다.",
+      "rpmPath": {
+        "majorUnit": "통계",
+        "midUnit": "도수분포표와 상대도수",
+        "l3": "상대도수",
+        "l4": "상대도수 계산"
+      },
+      "differingSourceFields": [
+        "templateKey",
+        "rpmPrimaryRecordId"
+      ],
+      "independentDecision": "CORRECT_BEFORE_APPROVAL",
+      "independentReason": "참가자 수와 총 인원의 증가를 각각 반영하여 0.3n+8=0.4(n+10), n=40, 참가 20. 변화 전 총수를 역산하므로 단일 계급 인원 곱셈 TPL은 부적합하다.",
+      "independentAnswer": "기존 40명·이번 참가 20명"
+    }
+  ]
+}
