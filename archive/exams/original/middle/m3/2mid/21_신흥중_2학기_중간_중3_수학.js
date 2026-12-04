@@ -373,7 +373,7 @@ window.questionBank = [
     "primaryMethod": "그림의 y좌표0.5736을 표의 sin35°와 대응해 각35°를 역조회하고 cos35°=0.8192를 읽어 BD=1−OB로 계산한다.",
     "decisiveStep": "그림의 y좌표0.5736을 표의 sin35°와 대응해 각35°를 역조회하고 cos35°=0.8192를 읽어 BD=1−OB로 계산한다.",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2", "solutionImage":"assets/images/21_신흥중_2학기_중간_중3_수학/q6-solution.svg","solutionImageAlt":"반지름 OA는 1이고 각 AOB는 35도이다. AB의 길이는 약 0.5736, OB의 길이는 약 0.8192이다. OD에서 OB를 뺀 BD의 길이는 약 0.1808이다.","solutionImageCaption":"반지름 OA는 1이고 각 AOB는 35도이다. AB의 길이는 약 0.5736, OB의 길이는 약 0.8192이다. OD에서 OB를 뺀 BD의 길이는 약 0.1808이다.","solutionImageSize":"full","solutionImageScale":90
   },
   {
     "id": 7,

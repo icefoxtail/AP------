@@ -885,7 +885,7 @@ window.questionBank = [
     "solutionImageAlt": "BC=4, 삼각형 넓이 8이므로 A=(2,7), B=(0,3), C=(4,3)이다.",
     "solutionImageCaption": "BC=4, 삼각형 넓이 8이므로 A=(2,7), B=(0,3), C=(4,3)이다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q18-solution.plan.json", "image":"assets/images/26_왕운중_1학기_기말_중2_유사/q18-problem.svg","imageAlt":"점 B는 수평선 y=3과 세로축이 만나는 곳이다. B에서 오른쪽으로 가면 내려가는 직선과 만나는 점 C가 있고, B를 지나는 올라가는 직선과 C를 지나는 내려가는 직선이 밑변 위쪽의 A에서 만난다. A에서 가로축으로 수직 보조선을 내렸다.","imageCaption":"밑변 BC는 수평선 위에 있고 그 위쪽에서 두 직선이 점 A에서 만난다.","imageSize":"full","imagePlanRef":"archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q18-problem.plan.json"
   },
   {
     "id": 19,

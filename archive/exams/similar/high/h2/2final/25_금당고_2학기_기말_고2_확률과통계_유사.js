@@ -709,7 +709,11 @@ window.questionBank = [
     "answer": "①",
     "solution": "두 상자의 판매 가격의 합이 $40000$원이 되려면 A상자와 B상자가 모두 $20000$원에 팔려야 한다.\n표본의 크기가 $4$이므로 표본평균의 표준편차는 모표준편차를 $\\sqrt4=2$로 나눈 값이다.\nA상자의 표본평균을 $\\overline X_A$라 하면\n$\\overline X_A\\sim \\mathrm{N}\\left(303,\\dfrac{12^2}{4}\\right)=\\mathrm{N}(303,6^2)$\n$P(\\overline X_A\\ge300)=P\\left(Z\\ge\\dfrac{300-303}{6}\\right)$\n$=P(Z\\ge-0.5)=0.5+0.19=0.69$\nB상자의 표본평균을 $\\overline X_B$라 하면\n$\\overline X_B\\sim \\mathrm{N}\\left(304,\\dfrac{8^2}{4}\\right)=\\mathrm{N}(304,4^2)$\n$P(\\overline X_B\\ge300)=P\\left(Z\\ge\\dfrac{300-304}{4}\\right)$\n$=P(Z\\ge-1)=0.5+0.34=0.84$\n서로 다른 상자에서 각각 독립적으로 표본을 추출하므로 두 상자가 모두 $20000$원에 팔릴 확률은 각 확률의 곱이다.\n$P=0.69\\times0.84=0.5796$\n따라서 정답은 ①이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q13-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q13-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q13-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q13-solution.svg",
+    "solutionImageAlt": "표준정규분포 곡선 아래에서 다음 확률 구간을 비교한다. 300 g의 기준을 표준화하면 A상자는 −0.5, B상자는 −1이다. 파란 부분이 A상자의 확률 0.69이고, 주황과 파랑을 합한 부분이 B상자의 확률 0.84이다.",
+    "solutionImageCaption": "300 g의 기준을 표준화하면 A상자는 −0.5, B상자는 −1이다. 파란 부분이 A상자의 확률 0.69이고, 주황과 파랑을 합한 부분이 B상자의 확률 0.84이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -817,7 +821,11 @@ window.questionBank = [
     "answer": "③",
     "solution": "두 정규분포의 표준편차가 같으므로 $\\sigma_1=\\sigma_2=\\sigma$라 놓는다.\n정규분포의 확률밀도함수는 평균에서 멀어질수록 값이 작아지고 평균에 대하여 대칭이므로, $f(30)=g(34)$이면 $30$이 $m_1$에서 떨어진 거리와 $34$가 $m_2$에서 떨어진 거리가 같다.\n(가)의 두 확률이 양수이려면 $m_1<30$, $34<m_2$이다.\n따라서 $30-m_1=m_2-34$이다.\n표준화하면 (가)의 두 확률은 서로 같은 값이므로 각각\n$\\dfrac{0.6826}{2}=0.3413$이다.\n$P(0\\le Z\\le1)=0.3413$이므로\n$\\dfrac{30-m_1}{\\sigma}=1,\\qquad\\dfrac{m_2-34}{\\sigma}=1$\n$m_1=30-\\sigma,\\qquad m_2=34+\\sigma$\n이제 (나)를 적용한다.\n$P(Y\\ge40)=1-P(X\\le30)=P(X\\ge30)$\n$P(X\\ge30)=P\\left(Z\\ge\\dfrac{30-m_1}{\\sigma}\\right)=P(Z\\ge1)$\n$P(Y\\ge40)=P\\left(Z\\ge\\dfrac{40-m_2}{\\sigma}\\right)$\n$P(Z\\ge a)$는 $a$가 커질수록 작아지므로 두 확률이 같으면 $a$의 값이 같다.\n$\\dfrac{40-m_2}{\\sigma}=1$\n$40-(34+\\sigma)=\\sigma\\;\\Rightarrow\\;6=2\\sigma\\;\\Rightarrow\\;\\sigma=3$\n$m_1=30-3=27,\\quad m_2=34+3=37$\n따라서 $X\\sim \\mathrm{N}(27,3^2)$이다.\n$P(21\\le X\\le28.5)=P\\left(\\dfrac{21-27}{3}\\le Z\\le\\dfrac{28.5-27}{3}\\right)$\n$=P(-2\\le Z\\le0.5)$\n$=P(0\\le Z\\le2)+P(0\\le Z\\le0.5)$\n$=0.4772+0.1915=0.6687$\n따라서 정답은 ③이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q15-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q15-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q15-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q15-solution.svg",
+    "solutionImageAlt": "표준정규분포 곡선 아래에서 다음 확률 구간을 비교한다. 평균 27인 분포에서 21부터 28.5까지는 표준화하면 −2부터 0.5까지이다. 초록 영역은 두 분포에서 모두 평균보다 표준편차 하나 이상 높은 값의 확률이다.",
+    "solutionImageCaption": "평균 27인 분포에서 21부터 28.5까지는 표준화하면 −2부터 0.5까지이다. 초록 영역은 두 분포에서 모두 평균보다 표준편차 하나 이상 높은 값의 확률이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -1016,7 +1024,11 @@ window.questionBank = [
     "answer": "116",
     "solution": "모집단이 $\\mathrm{N}(m,\\sigma^2)$을 따르므로 크기 $n$인 표본평균은\n$\\overline X\\sim \\mathrm{N}\\left(m,\\dfrac{\\sigma^2}{n}\\right)$을 따른다.\n(가) 평균 $m$을 구한다.\n$P(X\\ge10)+P(\\overline X\\ge10)=1$\n$X$와 $\\overline X$의 평균은 모두 $m$이다. $m<10$이면 두 확률이 모두 $\\dfrac12$보다 작고, $m>10$이면 모두 $\\dfrac12$보다 크므로 합이 $1$이 될 수 없다.\n따라서 $m=10$이다.\n(나) 표본의 크기 $n$을 구한다.\n$P(X\\ge13)=P\\left(Z\\ge\\dfrac{13-10}{\\sigma}\\right)=P\\left(Z\\ge\\dfrac3{\\sigma}\\right)$\n$P(\\overline X\\ge9.7)=P\\left(Z\\ge\\dfrac{9.7-10}{\\sigma/\\sqrt n}\\right)$\n$=P\\left(Z\\ge-\\dfrac{0.3\\sqrt n}{\\sigma}\\right)$\n표준정규분포의 대칭성에 의해 $P(Z\\ge-a)=1-P(Z\\ge a)$이므로 두 확률의 합이 $1$이려면\n$\\dfrac3{\\sigma}=\\dfrac{0.3\\sqrt n}{\\sigma}$\n$3=0.3\\sqrt n$\n$\\sqrt n=10\\;\\Rightarrow\\;n=100$\n(다) 모표준편차 $\\sigma$를 구한다.\n$P(-2.5\\le Z\\le2.5)=2\\times0.4938=0.9876$이므로 신뢰도 $98.76\\%$의 신뢰구간은\n$\\overline X-2.5\\dfrac{\\sigma}{\\sqrt n}\\le m\\le\\overline X+2.5\\dfrac{\\sigma}{\\sqrt n}$이다.\n주어진 신뢰구간의 반길이가 $1.5$이므로\n$2.5\\dfrac{\\sigma}{\\sqrt n}=1.5$\n$2.5\\dfrac{\\sigma}{10}=1.5\\;\\Rightarrow\\;\\sigma=6$\n따라서 구하는 값은 $m+\\sigma+n=10+6+100=116$이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q19-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q19-solution.svg",
+    "solutionImageAlt": "표준정규분포 곡선 아래에서 다음 확률 구간을 비교한다. 모집단의 13은 표준점수 0.5이고, 표본평균의 9.7은 표준점수 −0.5이다. 파란 오른쪽 꼬리와 주황 왼쪽 꼬리는 대칭이므로 두 넓이가 같다.",
+    "solutionImageCaption": "모집단의 13은 표준점수 0.5이고, 표본평균의 9.7은 표준점수 −0.5이다. 파란 오른쪽 꼬리와 주황 왼쪽 꼬리는 대칭이므로 두 넓이가 같다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

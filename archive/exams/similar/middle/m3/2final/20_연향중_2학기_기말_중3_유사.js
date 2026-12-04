@@ -4,6 +4,12 @@ window.examDisplayTitle = "20년 연향중 중3 2학기 기말 유사문제";
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/20_연향중_2학기_기말_중3_유사/q01-problem.svg",
+    "imageAlt": "첫 번째 원에서는 현 AB와 CD의 길이가 모두 8센티미터이다. 현 AB에 대한 원주각 APB는 34도이고 현 CD에 대한 원주각 CQD에는 미지수가 표시되어 있다. 두 번째 원에서 원주각 APB는 115도이고, 두 반지름 OA와 OB가 이루는 작은 중심각에 미지수가 표시되어 있다.",
+    "imageCaption": "두 그림에서 현의 길이와 원주각, 중심각 사이의 관계를 살펴본다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_2학기_기말_중3_유사/q01-problem.plan.json",
+    "imageScale": 94,
     "category": "원주각",
     "standardCourse": "중3",
     "curriculum": "2015",

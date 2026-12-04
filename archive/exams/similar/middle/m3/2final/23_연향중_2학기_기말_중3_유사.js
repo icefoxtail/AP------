@@ -873,7 +873,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 17,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q17-problem.plan.json", "solutionImage":"assets/images/23_연향중_2학기_기말_중3_유사/q17-solution.svg","solutionImageAlt":"가로축은 일주일의 운동 시간이고 세로축은 체지방률이다. 다섯 점 중 가장 왼쪽 위에 있는 학생 A의 좌표는 운동 두 시간, 체지방률 32퍼센트이다.","solutionImageCaption":"가로축은 주간 운동 시간, 세로축은 체지방률(%)이다. 왼쪽 위의 학생 A는 운동 시간이 2시간, 체지방률이 32%이다.","solutionImageSize":"full"
   },
   {
     "id": 18,
