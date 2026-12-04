@@ -28,11 +28,11 @@
     },
     {
       "packId": "PROBABILITY_STATISTICS",
-      "version": "1.0.11"
+      "version": "1.0.12"
     },
     {
       "packId": "MIDDLE_GEOMETRY",
-      "version": "1.0.18"
+      "version": "1.0.19"
     },
     {
       "packId": "MIDDLE1",
@@ -72,7 +72,7 @@
     }
   ],
   "problemTypeCount": 531,
-  "templateCount": 1529,
+  "templateCount": 1531,
   "problemTypes": [
     {
       "problemTypeKey": "PT_AREA_BISECTING_LINE",
@@ -32887,6 +32887,24 @@
       "internalSkeleton": "모비율과 표본 크기로 표본비율의 평균과 표준오차를 구한다. 비율 경계를 표준화하여 정규근사 구간 또는 꼬리 확률을 읽거나, 주어진 확률에서 경계를 역산한다."
     },
     {
+      "templateKey": "TPL_M2_BASIC_COUNTING_OVERLAP_EXCLUSION",
+      "parentProblemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+      "canonicalLabelKo": "겹치는 경우와 제외할 경우 처리",
+      "definition": "두 조건에 모두 해당하는 경우를 한 번만 세도록 조정하거나, 전체 경우에서 제외 조건을 만족하는 경우를 빼서 원하는 경우의 수를 구한다.",
+      "aliases": [],
+      "sourceUnits": [
+        "M2-08"
+      ],
+      "supportingItemCount": 3,
+      "supportingQuestionUids": [
+        "qid_v1_807f68b156a74c71e3e4a01d09fbbc51feb9af8170f9130e2789549992c9e52c",
+        "qid_v1_9bc31bcbe71a2dd362a99630030dceb247d87495b4c3db6eef17387c4faa3711",
+        "qid_v1_1f0fbf464b93baf235351bc673af469324a713bd5a20c6c201c9da19e814287e"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "PROBABILITY_STATISTICS"
+    },
+    {
       "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
       "parentProblemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
       "canonicalLabelKo": "원주각과 중심각",
@@ -35440,6 +35458,23 @@
       "sourceUnits": [
         "M2-06"
       ]
+    },
+    {
+      "templateKey": "TPL_M2_CENTROID_SINGLE_MEDIAN_RATIO",
+      "parentProblemTypeKey": "PT_M2_CENTROID",
+      "canonicalLabelKo": "무게중심의 중선 길이 분할",
+      "definition": "삼각형의 한 중선에서 꼭짓점과 무게중심 사이의 길이, 무게중심과 변의 중점 사이의 길이가 2:1임을 이용하여 선분의 길이를 구한다.",
+      "aliases": [],
+      "sourceUnits": [
+        "M2-06"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_b96320baf34d398923124b6fccf3b1171bff149f2f44bafe1fd8fa093d109c21",
+        "qid_v1_1499040733ab9307aa5880fe9f268e05821e0ad118ce6a85396bd54d1beedeed"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE_GEOMETRY"
     },
     {
       "templateKey": "TPL_ABSOLUTE_VALUE_SIGN_EXTREMES_CORE",
