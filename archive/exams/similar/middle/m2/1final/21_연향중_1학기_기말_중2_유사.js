@@ -1013,6 +1013,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "삼각형이 생기지 않는 두 경우",
+    "solutionImageCaption": "삼각형이 생기지 않는 두 경우",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   }
 ];

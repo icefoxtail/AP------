@@ -308,7 +308,11 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H2-M2-RPM-007",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_2학기_중간_고2_수학II_유사/q7-solution.svg",
+    "solutionImageAlt": "교점 개수 g(k)는 k=−3,−1,3에서 달라진다. −1에서는 두 반직선이 공통 꼭짓점에서 만나므로 g(−1)=1이다.",
+    "solutionImageCaption": "교점 개수 g(k)는 k=−3,−1,3에서 달라진다. −1에서는 두 반직선이 공통 꼭짓점에서 만나므로 g(−1)=1이다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 8,
@@ -388,6 +392,10 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "점 $P$의 $x$좌표를 $t$ ($t>0$)라 하면 $P(t,\\ 4t^2)$, $H(0,\\ 4t^2)$, $Q(0,\\ 2t^2)$이다.\n\n$$\\overline{PQ} = \\sqrt{t^2 + (4t^2 - 2t^2)^2} = \\sqrt{t^2 + 4t^4}, \\qquad \\overline{HQ} = 2t^2$$\n\n분자를 유리화하여 $t \\to \\infty$일 때의 극한을 구하면 다음과 같다.\n\n$$\\begin{aligned} \\lim_{t\\to\\infty}(\\overline{PQ}-\\overline{HQ}) &= \\lim_{t\\to\\infty}\\frac{(t^2+4t^4) - 4t^4}{\\sqrt{t^2+4t^4}+2t^2} \\ &= \\lim_{t\\to\\infty}\\frac{t^2}{t^2\\left(\\sqrt{\\dfrac{1}{t^2}+4}+2\\right)} = \\frac{1}{2+2} = \\frac{1}{4} \\end{aligned}$$\n\n따라서 정답은 ⑤이다.",
+    "image": "assets/images/25_매산고_2학기_중간_고2_수학II_유사/q9-problem.svg",
+    "imageAlt": "포물선 y=4x² 위 P에서 y축으로 내린 수선 PH, OH의 중점 Q와 선분 PQ를 나타내는 대표 배치.",
+    "imageCaption": "포물선 y=4x² 위 P에서 y축으로 내린 수선 PH, OH의 중점 Q와 선분 PQ를 나타내는 대표 배치.",
+    "imageSize": "full",
     "score": 4.6,
     "points": 4.6,
     "difficultyBucket": 3,
@@ -772,7 +780,11 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H2-M2-RPM-021",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_2학기_중간_고2_수학II_유사/q18-solution.svg",
+    "solutionImageAlt": "도함수 g(x)=f′(x)의 그래프이다. 허용 범위의 대표 a=1/2에서 할선 기울기 5/6과 도함수의 두 조각이 열린구간 (−1,1/2) 내부의 두 점에서 만난다. 전체 a 범위는 해설 부등식으로 결정한다.",
+    "solutionImageCaption": "도함수 g(x)=f′(x)의 그래프이다. 허용 범위의 대표 a=1/2에서 할선 기울기 5/6과 도함수의 두 조각이 열린구간 (−1,1/2) 내부의 두 점에서 만난다. 전체 a 범위는 해설 부등식으로 결정한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

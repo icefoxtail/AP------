@@ -1190,6 +1190,10 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 26,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_동산중_1학기_기말_중3_유사/q26-solution.svg",
+    "solutionImageAlt": "꼭짓점 (−1,2)에서 최대가 되고 점 (1,−6)을 지나는 포물선의 계수는 a=−2이다.",
+    "solutionImageCaption": "꼭짓점 (−1,2)에서 최대가 되고 점 (1,−6)을 지나는 포물선의 계수는 a=−2이다.",
+    "solutionImageSize": "full"
   }
 ];

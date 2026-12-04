@@ -676,7 +676,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "①에서는 AB와 DC만 평행해도 조건을 만족하고, ⑤에서는 AD와 BC만 평행해도 조건을 만족한다.",
+    "solutionImageCaption": "①에서는 AB와 DC만 평행해도 조건을 만족하고, ⑤에서는 AD와 BC만 평행해도 조건을 만족한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -985,7 +989,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "AC와 DE가 평행하므로 ACD와 ACE의 넓이가 같다. 전체 넓이 45를 밑변비 4:5로 나누면 ABC의 넓이는 20이다.",
+    "solutionImageCaption": "AC와 DE가 평행하므로 ACD와 ACE의 넓이가 같다. 전체 넓이 45를 밑변비 4:5로 나누면 ABC의 넓이는 20이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

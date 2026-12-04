@@ -1278,7 +1278,11 @@ window.questionBank = [
     "answer": "⑤",
     "solution": "역함수 $g$의 그래프는 $y=f(x)$의 그래프를 직선 $y=x$에 대하여 대칭이동한 것이다.\n$f'(x)=6x^2-12x+7=6(x-1)^2+1>0$이므로 $f$는 일대일함수이고 역함수가 존재한다.\n또 직선 $y=-x-2$, 즉 $x+y=-2$는 $y=x$에 대하여 대칭이동해도 그대로이다.\n따라서 세 곡선(직선)으로 둘러싸인 도형은 직선 $y=x$에 대하여 대칭이다.\n\n교점을 구한다.\n$f(x)-x=2x^3-6x^2+6x-2=2(x-1)^3$이므로\n$y=f(x)$와 $y=x$는 $(1,1)$에서만 만난다.\n따라서 $y=f(x)$와 $y=g(x)$의 교점은 $(1,1)$이다.\n$f(x)=-x-2$에서 $2x^3-6x^2+8x=2x(x^2-3x+4)=0$이고\n$x^2-3x+4$의 판별식은 $9-16<0$이므로 교점은 $(0,-2)$뿐이다.\n이를 $y=x$에 대하여 대칭이동하면 $y=g(x)$와 직선의 교점은 $(-2,0)$이다.\n직선 $y=-x-2$와 $y=x$의 교점은 $(-1,-1)$이다.\n\n$y=x$ 아래쪽 절반의 넓이를 $A$라 하면\n$0\\le x\\le1$에서는 $y=x$와 $y=f(x)$ 사이,\n$-1\\le x\\le0$에서는 $y=x$와 직선 $y=-x-2$ 사이이다.\n$A=\\displaystyle\\int_0^1\\{x-f(x)\\}\\,dx+\\int_{-1}^0\\{x-(-x-2)\\}\\,dx$\n$=\\displaystyle\\int_0^1\\{-2(x-1)^3\\}\\,dx+\\int_{-1}^0(2x+2)\\,dx$\n$=\\left[-\\dfrac{(x-1)^4}{2}\\right]_0^1+\\left[x^2+2x\\right]_{-1}^0$\n$=\\dfrac12+1=\\dfrac32$이다.\n\n전체 도형은 $y=x$에 대하여 대칭이므로 구하는 넓이는\n$2A=3$이다.\n\n따라서 정답은 ⑤이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_수학II_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_수학II_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_수학II_유사_plans/q19-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_수학II_유사/q19-solution.svg",
+    "solutionImageAlt": "직선 y=x 아래쪽 절반만 나타낸 그림이다. 두 부분의 넓이는 1과 1/2이고, 전체는 대칭이므로 그 두 배이다.",
+    "solutionImageCaption": "직선 y=x 아래쪽 절반만 나타낸 그림이다. 두 부분의 넓이는 1과 1/2이고, 전체는 대칭이므로 그 두 배이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

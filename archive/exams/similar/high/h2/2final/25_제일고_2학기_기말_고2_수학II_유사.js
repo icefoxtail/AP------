@@ -572,7 +572,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js#q10",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q10-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q10-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q10-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_수학II_유사/q10-solution.svg",
+    "solutionImageAlt": "잘라내는 정사각형 한 변 x에 대한 부피 V=x(12−2x)²는 0<x<6에서 x=2일 때 최대 128이다.",
+    "solutionImageCaption": "잘라내는 정사각형 한 변 x에 대한 부피 V=x(12−2x)²는 0<x<6에서 x=2일 때 최대 128이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
