@@ -889,6 +889,11 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "image": "assets/images/21_연향중_1학기_기말_중3_유사/q21-problem.svg",
+    "imageAlt": "곡선은 세로축의 눈금 9에서 가장 높고, 가로축의 눈금 −3과 3에서 각각 가로축을 통과한다.",
+    "imageCaption": "포물선의 가운데가 세로축 위에 있고 양쪽 가지가 가로축을 지난다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/exams/similar/middle/m3/1final/21_연향중_1학기_기말_중3_유사_plans/q21-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

@@ -1,29 +1,64 @@
 {
-  "figureType": "coordinate_parabola",
-  "axes": {
-    "xRange": [
-      -4,
-      4
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "9",
+          "0",
+          "-1"
+        ]
+      }
     ],
-    "yRange": [
-      -2,
-      11
-    ]
-  },
-  "parabola": {
-    "expr": "-x^2 + 9",
-    "vertex": [
-      0,
-      9
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "P1",
+        "x": "-3",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "P2",
+        "x": "3",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "P3",
+        "x": "0",
+        "y": "9",
+        "marker": "NONE"
+      }
     ],
-    "xIntercepts": [
-      -3,
-      3
-    ]
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "3"
+      ],
+      "y": [
+        "9"
+      ]
+    }
   },
-  "labels": [
-    "(0, 9)",
-    "(-3, 0)",
-    "(3, 0)"
+  "caption": "포물선의 가운데가 세로축 위에 있고 양쪽 가지가 가로축을 지난다.",
+  "accessibilityDescription": "곡선은 세로축의 눈금 9에서 가장 높고, 가로축의 눈금 −3과 3에서 각각 가로축을 통과한다.",
+  "sourceConditions": [
+    {
+      "id": "source-graph",
+      "condition": "원래 포물선의 축에 대한 위치와 표시된 가로축 및 세로축 눈금.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 가운데가 세로축 위에 있고 양쪽 가지가 가로축을 지난다."
   ]
 }

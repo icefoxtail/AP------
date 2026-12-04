@@ -824,6 +824,11 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "image": "assets/images/21_팔마중_1학기_기말_중3_유사/q19-problem.svg",
+    "imageAlt": "위로 열린 포물선의 가장 낮은 점은 세로축 오른쪽과 가로축 아래쪽에 있다. 왼쪽 가지는 가로축 위쪽에서 세로축을 지난다.",
+    "imageCaption": "포물선과 가로축, 세로축의 교점이 보인다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/exams/similar/middle/m3/1final/21_팔마중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -1054,6 +1059,11 @@ window.questionBank = [
   },
   {
     "id": 24,
+    "image": "assets/images/21_팔마중_1학기_기말_중3_유사/q24-problem.svg",
+    "imageAlt": "위로 열린 곡선은 가로축의 눈금 3에서 축에 닿고 세로축의 눈금 3을 지난다.",
+    "imageCaption": "포물선이 가로축에 닿고 세로축과 한 곳에서 만난다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/exams/similar/middle/m3/1final/21_팔마중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

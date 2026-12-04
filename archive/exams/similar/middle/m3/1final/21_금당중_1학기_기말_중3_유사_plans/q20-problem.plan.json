@@ -1,39 +1,75 @@
 {
-  "figureType": "coordinate_parabola",
-  "axes": {
-    "xRange": [
-      -4,
-      5
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "-1/2",
+          "1/2"
+        ]
+      }
     ],
-    "yRange": [
-      -4,
-      4
-    ]
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "P1",
+        "x": "-3",
+        "y": "3",
+        "marker": "NONE"
+      },
+      {
+        "id": "P2",
+        "x": "-2",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "P3",
+        "x": "1",
+        "y": "-3",
+        "marker": "NONE"
+      },
+      {
+        "id": "P4",
+        "x": "3",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "V",
+        "x": "1/2",
+        "y": "-25/8",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "-2",
+        "1"
+      ],
+      "y": []
+    }
   },
-  "parabola": {
-    "expr": "0.5*(x+2)*(x-3)",
-    "xIntercepts": [
-      -2,
-      3
-    ]
-  },
-  "markers": [
-    [
-      -2,
-      0
-    ],
-    [
-      -3,
-      3
-    ],
-    [
-      1,
-      -2
-    ]
+  "caption": "위로 열린 포물선과 가로축의 세 눈금이 표시되어 있다.",
+  "accessibilityDescription": "가로축의 눈금은 왼쪽부터 −3, −2, 1이다. 곡선은 첫 눈금의 위쪽에서 내려와 두 번째 눈금에서 가로축을 통과하고, 세로축과 세 번째 눈금에서는 가로축보다 낮다. 그 오른쪽에서 다시 가로축을 지난다.",
+  "sourceConditions": [
+    {
+      "id": "source-graph",
+      "condition": "원래 포물선의 축에 대한 위치와 표시된 가로축 및 세로축 눈금.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTickValues"
+      ]
+    }
   ],
-  "labels": [
-    "-3",
-    "-2",
-    "1"
+  "newVisualInformation": [
+    "위로 열린 포물선과 가로축의 세 눈금이 표시되어 있다."
   ]
 }
