@@ -1,10 +1,114 @@
 {
-  "capability":"piecewise-polynomial-spike-v1",
-  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["0","8","-1"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"V","x":"4","y":"16","marker":"NONE"}],"overlays":{"points":[{"id":"A","x":"2","y":"12","coordinates":false},{"id":"B","x":"2","y":"0","coordinates":false},{"id":"C","x":"6","y":"0","coordinates":false},{"id":"D","x":"6","y":"12","coordinates":false}],"segments":[{"id":"AB","from":"A","to":"B"},{"id":"BC","from":"B","to":"C"},{"id":"CD","from":"C","to":"D"},{"id":"DA","from":"D","to":"A"}]},"axisTickValues":{"x":[],"y":[]}},
-  "coordinateBand":{"hide":["V"]},
-  "caption":"문제 그림: 포물선 위 A,D와 x축 위 B,C를 가진 직사각형 ABCD.",
-  "accessibilityDescription":"아래로 열린 포물선의 왼쪽 점 A와 오른쪽 점 D가 직사각형의 윗변에 있으며 B,C는 x축 위에 있다. 좌표값을 쓰지 않는다.",
-  "sourceQuote":"직사각형 $\\mathrm{ABCD}$의 두 꼭짓점 $\\mathrm{A, D}$가 이차함수 $y = -x^2 + 8x$의 그래프 위에 있고",
-  "sourceConditions":[{"id":"curve","condition":"y=−x²+8x","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"rectangle","condition":"A,D 곡선 위, B,C x축 위, A 왼쪽","mappedTo":"graphPlan.overlays.points[3]"},{"id":"sides","condition":"직사각형 네 변","mappedTo":"graphPlan.overlays.segments[3]"}],
-  "newVisualInformation":["둘레 32를 만족하는 유일한 작도 좌표를 내부에서 사용하며 P 그림과 설명에는 구하는 A의 좌표를 쓰지 않는다."]
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "8",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "4",
+        "y": "16",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "12",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "6",
+          "y": "12",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "formula": "-x^2+8*x"
+  },
+  "coordinateBand": {
+    "hide": [
+      "V"
+    ]
+  },
+  "caption": "문제 그림: 포물선 위 A,D와 x축 위 B,C를 가진 직사각형 ABCD.",
+  "accessibilityDescription": "아래로 열린 포물선의 왼쪽 점 A와 오른쪽 점 D가 직사각형의 윗변에 있으며 B,C는 x축 위에 있다. 좌표값을 쓰지 않는다.",
+  "sourceQuote": "직사각형 $\\mathrm{ABCD}$의 두 꼭짓점 $\\mathrm{A, D}$가 이차함수 $y = -x^2 + 8x$의 그래프 위에 있고",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=−x²+8x",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients",
+        "graphPlan.formula"
+      ]
+    },
+    {
+      "id": "rectangle",
+      "condition": "A,D 곡선 위, B,C x축 위, A 왼쪽",
+      "mappedTo": "graphPlan.overlays.points[3]"
+    },
+    {
+      "id": "sides",
+      "condition": "직사각형 네 변",
+      "mappedTo": "graphPlan.overlays.segments[3]"
+    }
+  ],
+  "newVisualInformation": [
+    "둘레 32를 만족하는 유일한 작도 좌표를 내부에서 사용하며 P 그림과 설명에는 구하는 A의 좌표를 쓰지 않는다.",
+    "Repeat the given parabola formula beside the curve; keep all derived coordinates and the requested point value unlabelled."
+  ]
 }
