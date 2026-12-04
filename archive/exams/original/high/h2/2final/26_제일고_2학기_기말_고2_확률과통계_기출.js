@@ -15,14 +15,22 @@ window.questionBank = [
     "solution": "이산확률변수는 가질 수 있는 값을 하나씩 셀 수 있는 확률변수이다.\n연속확률변수는 어떤 구간의 모든 실수값을 가질 수 있는 확률변수이다.\n\n① 슛을 던진 횟수는 $1,2,3,\\cdots$이다.\n② 앞면이 나오는 개수는 $0,1,2$이다.\n③ 관중 수는 사람의 수를 센 값이다.\n⑤ 주사위를 던진 횟수는 $1,2,3,\\cdots$이다.\n따라서 ①, ②, ③, ⑤는 이산확률변수이다.\n\n④ 연필의 길이는 일정한 구간에서 연속적으로 변할 수 있다.\n따라서 연속확률변수인 ④가 정답이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
+    "templateKey": "TPL_RANDOM_VARIABLE_DISTRIBUTION_CLASSIFICATION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-051",
+    "difficultyBucket": 1,
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 2,
@@ -38,14 +46,21 @@ window.questionBank = [
     "solution": "① 모집단이 충분히 크면 한 대상을 뽑아도 남은 모집단의 구성이 거의 변하지 않으므로 옳다.\n② 모집단 전체를 조사하는 방법은 전수조사이므로 옳다.\n③ 전수조사는 모든 대상을 조사하는 방법이다.\n하지만 모집단이 매우 크거나 제품의 내구성처럼 조사 과정에서 제품을 파괴하는 경우에는 전수조사가 어려울 수 있다.\n따라서 모든 경우에 실시할 수 있다는 설명은 틀렸다.\n④ 임의추출에서는 각 대상이 같은 확률로 뽑히도록 하므로 옳다.\n⑤ 표본의 크기와 추출에 대한 설명이므로 옳다.\n따라서 정답은 ③이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-06",
+    "standardUnit": "통계적 추정",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_STATISTICAL_ESTIMATION",
+    "templateKey": "TPL_CENSUS_SAMPLE_SURVEY_JUDGMENT",
+    "difficultyBucket": 1,
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 3,
@@ -61,14 +76,22 @@ window.questionBank = [
     "solution": "확률분포표에서 각 확률의 합은 $1$이다.\n$\\dfrac{1}{10}+a+\\dfrac{3}{10}=1$\n$a+\\dfrac{4}{10}=1$\n$a=1-\\dfrac{4}{10}$\n$a=\\dfrac{6}{10}=\\dfrac35$\n\n따라서 정답은 ⑤이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
+    "templateKey": "TPL_DISCRETE_RANDOM_VARIABLE_DISTRIBUTION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-052",
+    "difficultyBucket": 1,
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 4,
@@ -84,14 +107,22 @@ window.questionBank = [
     "solution": "이산확률변수의 기댓값은 각 값에 그 확률을 곱하여 모두 더한 것이다.\n$E(X)=1\\times\\dfrac12+2\\times\\dfrac13+3\\times\\dfrac16$\n$=\\dfrac12+\\dfrac23+\\dfrac12$\n$=\\dfrac53$\n\n기댓값의 성질 $E(aX+b)=aE(X)+b$를 이용한다.\n$E\\left(\\dfrac32X+1\\right)=\\dfrac32E(X)+1$\n$=\\dfrac32\\times\\dfrac53+1$\n$=\\dfrac52+1=\\dfrac72$\n\n따라서 정답은 ②이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_EXPECTATION_VARIANCE",
+    "templateKey": "TPL_EXPECTATION_TRANSFORM",
+    "rpmPrimaryRecordId": "H2-PS-RPM-053",
+    "difficultyBucket": 2,
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 5,
@@ -107,14 +138,22 @@ window.questionBank = [
     "solution": "모평균을 $m$, 모표준편차를 $\\sigma$, 표본의 크기를 $n$이라 하자.\n표본평균의 평균은 $m$이다.\n표본평균의 표준편차는 $\\dfrac{\\sigma}{\\sqrt n}$이다.\n\n$m=174$, $\\sigma=6$, $n=9$이므로\n$E(\\overline X)=174$\n$\\sigma_{\\overline X}=\\dfrac6{\\sqrt9}=2$\n\n구하는 합은 $174+2=176$이다.\n따라서 정답은 ③이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-06",
+    "standardUnit": "통계적 추정",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_SAMPLE_MEAN_DISTRIBUTION",
+    "templateKey": "TPL_SAMPLE_MEAN_DISTRIBUTION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-059",
+    "difficultyBucket": 1,
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 6,
@@ -130,14 +169,24 @@ window.questionBank = [
     "solution": "$X\\sim B\\left(192,\\dfrac14\\right)$이므로\n$E(X)=192\\times\\dfrac14=48$\n$V(X)=192\\times\\dfrac14\\times\\dfrac34=36$\n$\\sigma_X=\\sqrt{36}=6$\n\n표본의 시행 횟수 $192$가 충분히 크므로 이항분포를 정규분포 $N(48,6^2)$으로 근사한다.\n$Z=\\dfrac{X-48}{6}$으로 표준화하면\n$\\dfrac{42-48}{6}=-1$\n$\\dfrac{51-48}{6}=0.5$\n\n따라서\n$P(42\\le X\\le51)\\approx P(-1\\le Z\\le0.5)$\n\n표준정규분포의 대칭성을 이용하면\n$P(-1\\le Z\\le0)=P(0\\le Z\\le1)$\n$P(-1\\le Z\\le0.5)=0.3413+0.1915$\n$=0.5328$\n\n따라서 정답은 ①이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+    "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-058",
+    "difficultyBucket": 2,
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_RANGE"
+    ],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 7,
@@ -153,14 +202,21 @@ window.questionBank = [
     "solution": "주어진 표준점수 공식에 각 과목의 원점수, 평균, 표준편차를 대입한다.\n\n국어의 표준점수:\n$100+20\\times\\dfrac{80-80}{20}=100$\n\n수학의 표준점수:\n$100+20\\times\\dfrac{85-77}{16}$\n$=100+20\\times\\dfrac12=110$\n\n영어의 표준점수:\n$100+20\\times\\dfrac{83-75}{8}$\n$=100+20=120$\n\n표준점수가 높은 순서는 $120>110>100$이다.\n따라서 영어, 수학, 국어 순인 ⑤가 정답이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-057",
+    "difficultyBucket": 2,
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 8,
@@ -176,14 +232,24 @@ window.questionBank = [
     "solution": "출근하는 데 걸리는 시간을 $X$라 하면 $X\\sim N(35,12^2)$이다.\n표본의 크기가 $36$이므로\n$E(\\overline X)=35$\n$\\sigma_{\\overline X}=\\dfrac{12}{\\sqrt{36}}=2$\n\n따라서 $\\overline X\\sim N(35,2^2)$이다.\n$Z=\\dfrac{\\overline X-35}{2}$로 표준화한다.\n$P(\\overline X\\ge40)=P\\left(Z\\ge\\dfrac{40-35}{2}\\right)$\n$=P(Z\\ge2.5)$\n\n표준정규분포에서 평균의 오른쪽 전체 넓이는 $0.5$이다.\n$P(Z\\ge2.5)=0.5-P(0\\le Z\\le2.5)$\n$=0.5-0.4938$\n$=0.0062$\n\n따라서 정답은 ①이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-06",
+    "standardUnit": "통계적 추정",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_SAMPLE_MEAN_DISTRIBUTION",
+    "templateKey": "TPL_SAMPLE_MEAN_DISTRIBUTION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-059",
+    "difficultyBucket": 2,
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_LOWER_BOUND"
+    ],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 9,
@@ -199,14 +265,23 @@ window.questionBank = [
     "solution": "긍정적으로 응답한 학생의 비율을 표본비율 $\\hat p$이라 하자.\n모비율은 $p=0.9$, 표본의 크기는 $n=100$이다.\n$E(\\hat p)=p=0.9$\n$V(\\hat p)=\\dfrac{p(1-p)}n=\\dfrac{0.9\\times0.1}{100}=0.0009$\n$\\sigma_{\\hat p}=\\sqrt{0.0009}=0.03$\n\n표본비율의 분포를 $N(0.9,0.03^2)$으로 근사한다.\n$Z=\\dfrac{\\hat p-0.9}{0.03}$으로 표준화하면\n$P(\\hat p\\le0.87)\\approx P\\left(Z\\le\\dfrac{0.87-0.9}{0.03}\\right)$\n$=P(Z\\le-1)$\n\n대칭성을 이용하면\n$P(Z\\le-1)=0.5-P(0\\le Z\\le1)$\n$=0.5-0.3413$\n$=0.1587$\n\n따라서 정답은 ②이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-06",
+    "standardUnit": "통계적 추정",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_STATISTICAL_ESTIMATION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-063",
+    "difficultyBucket": 2,
+    "crossConceptKeys": [],
+    "conditionKeys": [
+      "COND_UPPER_BOUND"
+    ],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 10,
@@ -222,14 +297,26 @@ window.questionBank = [
     "solution": "$X\\sim N(50,k^2)$이므로 $X$의 평균은 $50$, 표준편차는 $k$이다.\n$P(47\\le X\\le50)=P\\left(-\\dfrac3k\\le Z\\le0\\right)$\n$=P\\left(0\\le Z\\le\\dfrac3k\\right)$\n\n$Y\\sim N(64,4^2)$이므로 $Y$의 평균은 $64$, 표준편차는 $4$이다.\n$P(64\\le Y\\le k+63)=P\\left(0\\le Z\\le\\dfrac{k+63-64}{4}\\right)$\n$=P\\left(0\\le Z\\le\\dfrac{k-1}{4}\\right)$\n\n두 확률이 같고 $k>1$이므로 두 구간의 오른쪽 끝값이 같다.\n$\\dfrac3k=\\dfrac{k-1}{4}$\n$12=k(k-1)$\n$k^2-k-12=0$\n$(k-4)(k+3)=0$\n$k=4$ 또는 $k=-3$\n\n$k>1$이므로 $k=4$이다.\n따라서 정답은 ③이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+    "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-058",
+    "difficultyBucket": 3,
+    "crossConceptKeys": [
+      "CC_QUADRATIC_EQUATION"
+    ],
+    "conditionKeys": [
+      "COND_LOWER_BOUND"
+    ],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 11,
@@ -245,14 +332,26 @@ window.questionBank = [
     "solution": "확률밀도함수의 그래프와 $x$축 사이의 전체 넓이는 $1$이다.\n\n$0\\le x<2$에서는 $y=ax$이다.\n밑변의 길이가 $2$, 높이가 $2a$인 삼각형의 넓이는\n$\\dfrac12\\times2\\times2a=2a$이다.\n\n$2\\le x\\le3$에서는 $y=\\dfrac13$이다.\n가로가 $1$, 세로가 $\\dfrac13$인 직사각형의 넓이는\n$1\\times\\dfrac13=\\dfrac13$이다.\n\n따라서\n$2a+\\dfrac13=1$\n$2a=\\dfrac23$\n$a=\\dfrac13$\n\n$P(0\\le X\\le1)$은 밑변이 $1$, 높이가 $a$인 삼각형의 넓이이다.\n$b=\\dfrac12\\times1\\times a$\n$=\\dfrac16$\n\n$a+b=\\dfrac13+\\dfrac16=\\dfrac12$\n따라서 정답은 ③이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
+    "templateKey": "TPL_CONTINUOUS_RANDOM_VARIABLE_DENSITY",
+    "difficultyBucket": 3,
+    "crossConceptKeys": [
+      "CC_GEOMETRIC_AREA_VOLUME_FORMULA"
+    ],
+    "conditionKeys": [
+      "COND_POSITIVE",
+      "COND_PIECEWISE_DOMAIN_PARTITION"
+    ],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 12,
@@ -268,14 +367,26 @@ window.questionBank = [
     "solution": "분산의 성질 $V(aX+b)=a^2V(X)$를 이용한다.\n$V(7X-2)=49V(X)=84$\n$V(X)=\\dfrac{84}{49}=\\dfrac{12}{7}$\n\n$X\\sim B(14,p)$이므로\n$V(X)=14p(1-p)$\n$14p(1-p)=\\dfrac{12}{7}$\n$p(1-p)=\\dfrac6{49}$\n\n$49p^2-49p+6=0$\n$(7p-1)(7p-6)=0$\n$p=\\dfrac17$ 또는 $p=\\dfrac67$\n$0<p<\\dfrac12$이므로 $p=\\dfrac17$이다.\n\n이항분포의 확률질량함수에 대입하면\n$P(X=1)={}_{14}C_1\\times\\dfrac17\\times\\left(\\dfrac67\\right)^{13}$\n$P(X=0)=\\left(\\dfrac67\\right)^{14}$\n\n따라서\n$\\dfrac{P(X=1)}{P(X=0)}=\\dfrac{14\\times\\dfrac17}{\\dfrac67}$\n$=\\dfrac{14}{6}=\\dfrac73$\n\n따라서 정답은 ⑤이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
+    "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
+    "rpmPrimaryRecordId": "H2-PS-RPM-056",
+    "difficultyBucket": 3,
+    "crossConceptKeys": [
+      "CC_QUADRATIC_EQUATION"
+    ],
+    "conditionKeys": [
+      "COND_RANGE"
+    ],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 13,
@@ -291,14 +402,22 @@ window.questionBank = [
     "solution": "모비율 $p$에 대한 신뢰구간의 중심은 표본비율 $\\hat p$이다.\n$\\hat p=\\dfrac{0.8613+0.9387}{2}$\n$=\\dfrac{1.8}{2}=0.9$\n\n신뢰구간의 반길이는\n$\\dfrac{0.9387-0.8613}{2}=0.0387$이다.\n\n신뢰도 99%인 모비율의 신뢰구간은\n$\\hat p-2.58\\sqrt{\\dfrac{\\hat p(1-\\hat p)}n}\\le p\\le\\hat p+2.58\\sqrt{\\dfrac{\\hat p(1-\\hat p)}n}$이다.\n\n반길이를 대입하면\n$2.58\\sqrt{\\dfrac{0.9\\times0.1}{n}}=0.0387$\n$\\dfrac{2.58\\times0.3}{\\sqrt n}=0.0387$\n$\\dfrac{0.774}{\\sqrt n}=0.0387$\n$\\sqrt n=20$\n$n=400$\n\n찬성한 사람의 수는 표본의 크기에 표본비율을 곱한 값이다.\n$400\\times0.9=360$\n따라서 정답은 ④이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-06",
+    "standardUnit": "통계적 추정",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_STATISTICAL_ESTIMATION",
+    "templateKey": "TPL_STATISTICAL_ESTIMATION_PROP_CI",
+    "rpmPrimaryRecordId": "H2-PS-RPM-064",
+    "difficultyBucket": 3,
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 14,
@@ -314,14 +433,22 @@ window.questionBank = [
     "solution": "신뢰도 95%인 모평균의 신뢰구간의 길이는\n$2\\times1.96\\times\\dfrac{\\sigma}{\\sqrt n}$이다.\n\n주어진 신뢰구간의 길이는\n$211.88-200.12=11.76$이다.\n따라서\n$2\\times1.96\\times\\dfrac{\\sigma}{\\sqrt n}=11.76$\n$\\dfrac{\\sigma}{\\sqrt n}=\\dfrac{11.76}{3.92}=3$\n\n같은 표본에서 신뢰도를 99%로 바꾸면\n신뢰구간의 길이는 $2\\times2.58\\times\\dfrac{\\sigma}{\\sqrt n}$이다.\n$2\\times2.58\\times3=15.48$\n\n따라서 정답은 ④이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-06",
+    "standardUnit": "통계적 추정",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_STATISTICAL_ESTIMATION",
+    "templateKey": "TPL_CONFIDENCE_INTERVAL_SAMPLE_SIZE",
+    "rpmPrimaryRecordId": "H2-PS-RPM-062",
+    "difficultyBucket": 2,
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 15,
@@ -337,14 +464,22 @@ window.questionBank = [
     "solution": "확률변수 $X$의 평균이 $m$이므로 분산의 정의에 의해\n$V(X)=E((X-m)^2)$이다.\n\n$Y=|X-m|$이므로 양변을 제곱하면\n$Y^2=(X-m)^2$\n따라서 $V(X)=E(Y^2)$이다.\n\n주어진 $Y$의 확률분포표를 이용하면\n$E(Y^2)=1^2\\times\\dfrac14+2^2\\times\\dfrac12+3^2\\times\\dfrac14$\n$=\\dfrac14+2+\\dfrac94$\n$=\\dfrac{1+8+9}{4}=\\dfrac92$\n\n분산의 성질 $V(aX+b)=a^2V(X)$를 이용하면\n$V(2X-1)=4V(X)$\n$=4\\times\\dfrac92=18$\n\n따라서 정답은 ①이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_EXPECTATION_VARIANCE",
+    "templateKey": "TPL_VARIANCE_STANDARD_DEVIATION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-054",
+    "difficultyBucket": 3,
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "REINTERPRETATION"
   },
   {
     "id": 16,
@@ -360,14 +495,27 @@ window.questionBank = [
     "solution": "확률은 확률밀도함수의 그래프와 $x$축 사이의 넓이이다.\n\n조건 (가)에 의해 $0\\le x\\le a$인 삼각형의 넓이는 $\\dfrac34$이다.\n$\\dfrac12\\times a\\times2k=\\dfrac34$\n$ak=\\dfrac34$ ... ㉠\n\n전체 넓이가 $1$이므로 오른쪽 삼각형의 넓이는\n$1-\\dfrac34=\\dfrac14$이다.\n$\\dfrac12\\times(3-a)\\times k=\\dfrac14$\n$(3-a)k=\\dfrac12$ ... ㉡\n\n㉠, ㉡을 더하면\n$3k=\\dfrac34+\\dfrac12=\\dfrac54$\n$k=\\dfrac5{12}$\n$ak=\\dfrac34$에 대입하면\n$a=\\dfrac34\\times\\dfrac{12}{5}=\\dfrac95$\n\n조건 (나)에서 $P(X\\le m)=\\dfrac9{16}<\\dfrac34$이므로 $m<a$이다.\n$P(m\\le X\\le a)=\\dfrac34-\\dfrac9{16}=\\dfrac3{16}$\n\n오른쪽 삼각형에서\n$a=\\dfrac95<\\dfrac{12}{5}<3$이다.\n$a$에서 $\\dfrac{12}{5}$까지의 가로 길이는 $\\dfrac35$이다.\n$a$에서 $3$까지의 가로 길이는 $\\dfrac65$이다.\n\n두 삼각형은 닮음이고 닮음비는 $1:2$이다.\n넓이의 비는 $1:4$이므로\n$P\\left(a\\le X\\le\\dfrac{12}{5}\\right)=\\dfrac14\\times\\dfrac14=\\dfrac1{16}$\n\n따라서\n$P\\left(m\\le X\\le\\dfrac{12}{5}\\right)=\\dfrac3{16}+\\dfrac1{16}$\n$=\\dfrac14$\n\n$\\dfrac qp=\\dfrac14$이므로 $p=4$, $q=1$이다.\n$p+q=5$이므로 정답은 ②이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
+    "templateKey": "TPL_CONTINUOUS_RANDOM_VARIABLE_DENSITY",
+    "difficultyBucket": 4,
+    "crossConceptKeys": [
+      "CC_SIMULTANEOUS_LINEAR_EQUATIONS",
+      "CC_GEOMETRIC_AREA_VOLUME_FORMULA"
+    ],
+    "conditionKeys": [
+      "COND_POSITIVE",
+      "COND_NATURAL_NUMBER"
+    ],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 17,
@@ -383,14 +531,26 @@ window.questionBank = [
     "solution": "주어진 확률질량함수를 이항분포의 형태로 바꾸어 보자.\n$\\dfrac{3^x}{4^n}=\\dfrac{3^x}{4^x}\\times\\dfrac{1}{4^{n-x}}$\n$=\\left(\\dfrac34\\right)^x\\left(\\dfrac14\\right)^{n-x}$\n\n확률변수 $Y=\\dfrac{X+n}{2}$를 놓으면 $X=2Y-n$이다.\n따라서\n$P(Y=x)={}_nC_x\\left(\\dfrac34\\right)^x\\left(\\dfrac14\\right)^{n-x}$\n\n이는 이항분포이므로 $Y\\sim B\\left(n,\\dfrac34\\right)$이다.\n$E(Y)=\\dfrac{3n}{4}$\n$V(Y)=n\\times\\dfrac34\\times\\dfrac14=\\dfrac{3n}{16}$\n\n기댓값의 성질에 의해\n$E(X)=2E(Y)-n$\n$=2\\times\\dfrac{3n}{4}-n=\\dfrac n2$\n\n분산의 성질에 의해\n$V(X)=4V(Y)=\\dfrac{3n}{4}$\n\n$V(X)=E(X^2)-\\{E(X)\\}^2$이므로\n$E(X^2)=V(X)+\\{E(X)\\}^2$\n$=\\dfrac{3n}{4}+\\dfrac{n^2}{4}$\n\n조건 $E(X^2)=85$를 대입하면\n$\\dfrac{n^2+3n}{4}=85$\n$n^2+3n-340=0$\n$(n-17)(n+20)=0$\n\n$n$은 자연수이므로 $n=17$이다.\n따라서 정답은 ①이다.",
     "questionType": "객관식",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_BINOMIAL_DISTRIBUTION",
+    "templateKey": "TPL_BINOMIAL_PARAMETER_MOMENTS",
+    "rpmPrimaryRecordId": "H2-PS-RPM-056",
+    "difficultyBucket": 4,
+    "crossConceptKeys": [
+      "CC_QUADRATIC_EQUATION"
+    ],
+    "conditionKeys": [
+      "COND_NATURAL_NUMBER"
+    ],
+    "integrationPattern": "REINTERPRETATION"
   },
   {
     "id": 18,
@@ -400,14 +560,22 @@ window.questionBank = [
     "solution": "(1) 모집단 전체에서 어떤 특성을 갖는 사건의 비율은 모비율이다.\n따라서 (가)는 모비율이다.\n크기가 $n$인 표본에서 해당 특성을 갖는 개수를 $X$라 하면 시행 횟수는 $n$, 해당 특성을 갖는 확률은 $p$이다.\n따라서 (나)는 $B(n,p)$이다.\n\n(2) 모평균의 신뢰구간 길이는 $2c\\dfrac{\\sigma}{\\sqrt n}$이다.\n여기서 $c$는 신뢰도에 따라 정해지는 양수이다.\n표본의 크기 $n$이 일정하면 신뢰도가 높을수록 $c$가 커진다.\n그러므로 신뢰구간의 길이는 길어진다.\n신뢰도가 일정하면 $c$가 일정하다.\n$n$이 커질수록 분모 $\\sqrt n$이 커져 신뢰구간의 길이가 짧아진다.\n따라서 (다)는 길어진다, (라)는 크게이다.\n\n[모범 답안]\n(1) 모집단 전체에서 어떤 특성을 갖는 사건의 비율을 모비율이라 하고, 기호로 $p$와 같이 나타낸다.\n확률변수 $X$는 이항분포 $B(n,p)$를 따른다.\n\n(2) 표본의 크기 $n$이 일정할 때, 신뢰도가 높을수록 신뢰구간의 길이가 길어진다.\n신뢰도를 유지하면서 신뢰구간의 길이를 줄이기 위해서는 표본의 크기 $n$을 크게 해야 한다.",
     "questionType": "서술형",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-06",
+    "standardUnit": "통계적 추정",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_STATISTICAL_ESTIMATION",
+    "templateKey": "TPL_CONFIDENCE_INTERVAL_SAMPLE_SIZE",
+    "rpmPrimaryRecordId": "H2-PS-RPM-062",
+    "difficultyBucket": 2,
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 19,
@@ -417,14 +585,22 @@ window.questionBank = [
     "solution": "음료 한 세트의 용량의 합을 $S$라 하자.\n음료 한 병의 용량의 평균은 $200$, 분산은 $6^2=36$이다.\n임의추출한 $9$병의 용량의 합에 대하여\n\n$E(S)=9\\times200=1800$\n$V(S)=9\\times36=324$\n$\\sigma_S=\\sqrt{324}=18$\n\n따라서 $S\\sim N(1800,18^2)$이다.\n\n불량품은 용량의 합이 $1764$ 미만이거나 $1854$ 초과인 경우이다.\n구하는 확률은 $P(S<1764)+P(S>1854)$이다.\n\n$Z=\\dfrac{S-1800}{18}$로 표준화하면\n$\\dfrac{1764-1800}{18}=-2$\n$\\dfrac{1854-1800}{18}=3$\n\n$P(S<1764)=P(Z<-2)$\n$=0.5-P(0\\le Z\\le2)$\n$=0.5-0.4772=0.0228$\n\n$P(S>1854)=P(Z>3)$\n$=0.5-P(0\\le Z\\le3)$\n$=0.5-0.4987=0.0013$\n\n두 경우는 동시에 일어날 수 없으므로\n$P(S<1764)+P(S>1854)=0.0228+0.0013$\n$=0.0241$\n\n따라서 불량품으로 판정될 확률은 $0.0241$이다.",
     "questionType": "서술형",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+    "templateKey": "TPL_NORMAL_DISTRIBUTION_APPLICATION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-058",
+    "difficultyBucket": 3,
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 20,
@@ -434,14 +610,26 @@ window.questionBank = [
     "solution": "급식에 만족한다고 응답하지 않은 학생의 수를 $Y$라 하자.\n만족한다고 응답하지 않을 확률은 $1-0.8=0.2$이다.\n따라서 $Y\\sim B(n,0.2)$이다.\n\n$E(Y)=0.2n$\n$V(Y)=n\\times0.2\\times0.8=0.16n$\n$\\sigma_Y=0.4\\sqrt n$\n\n$n$이 충분히 크므로 이항분포를 정규분포로 근사한다.\n$Z=\\dfrac{Y-0.2n}{0.4\\sqrt n}$으로 표준화하면\n$P(Y\\ge12)\\approx P\\left(Z\\ge\\dfrac{12-0.2n}{0.4\\sqrt n}\\right)=0.9772$\n\n표준정규분포에서\n$P(Z\\ge-2)=0.5+P(0\\le Z\\le2)$\n$=0.5+0.4772=0.9772$\n\n따라서\n$\\dfrac{12-0.2n}{0.4\\sqrt n}=-2$\n$12-0.2n=-0.8\\sqrt n$\n$0.2n-0.8\\sqrt n-12=0$\n$n-4\\sqrt n-60=0$\n\n$t=\\sqrt n$이라 놓으면 $t>0$이고\n$t^2-4t-60=0$\n$(t-10)(t+6)=0$\n$t=10$이므로 $n=100$이다.\n\n급식에 만족한다고 응답한 학생의 수 $X$는\n$X\\sim B(100,0.8)$이다.\n$E(X)=100\\times0.8=80$\n$V(X)=100\\times0.8\\times0.2=16$\n$\\sigma_X=4$\n\n정규분포 $N(80,4^2)$으로 근사하여 표준화하면\n$P(84\\le X\\le90)\\approx P\\left(\\dfrac{84-80}{4}\\le Z\\le\\dfrac{90-80}{4}\\right)$\n$=P(1\\le Z\\le2.5)$\n$=P(0\\le Z\\le2.5)-P(0\\le Z\\le1)$\n$=0.4938-0.3413$\n$=0.1525$\n\n따라서 구하는 확률은 $0.1525$이다.",
     "questionType": "서술형",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_NORMAL_DISTRIBUTION",
+    "templateKey": "TPL_BINOMIAL_NORMAL_RELATION",
+    "rpmPrimaryRecordId": "H2-PS-RPM-058",
+    "difficultyBucket": 4,
+    "crossConceptKeys": [
+      "CC_QUADRATIC_EQUATION"
+    ],
+    "conditionKeys": [
+      "COND_NATURAL_NUMBER"
+    ],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 21,
@@ -451,13 +639,24 @@ window.questionBank = [
     "solution": "확률밀도함수 $y=k|x-2|$의 그래프는 꼭짓점이 $(2,0)$인 V자 모양이다.\n정의역은 $a-4\\le x\\le a$이고 전체 넓이는 $1$이다.\n\n$P(0\\le X\\le a)=\\dfrac12$이므로 $a<4$이다.\n만약 $a\\ge4$이면 정의역 전체가 $x\\ge0$에 있어 확률이 $1$이 되기 때문이다.\n\n따라서 $a-4<0<a$이고\n$P(a-4\\le X\\le0)=P(0\\le X\\le a)=\\dfrac12$이다.\n\n먼저 $0<a\\le2$인 경우를 생각하자.\n왼쪽 구간의 길이 $4-a$는 $2$ 이상이고 함수값은 모두 $2k$ 이상이다.\n따라서 왼쪽 넓이는 $4k$ 이상이다.\n반면 오른쪽 구간의 넓이는 $0$부터 $2$까지의 삼각형 넓이 $2k$ 이하이다.\n두 넓이가 같을 수 없으므로 $a>2$이다.\n\n즉, $2<a<4$이다.\n\n왼쪽 구간 $a-4\\le x\\le0$에서 양 끝의 함수값은\n$f(a-4)=k(6-a)$, $f(0)=2k$이다.\n왼쪽 사다리꼴의 넓이는\n$\\dfrac{(6-a)k+2k}{2}\\times(4-a)$\n$=\\dfrac k2(8-a)(4-a)$\n\n오른쪽 구간 $0\\le x\\le a$의 넓이는 두 삼각형 넓이의 합이다.\n$0\\le x\\le2$에서의 넓이는 $\\dfrac12\\times2\\times2k=2k$\n$2\\le x\\le a$에서의 넓이는 $\\dfrac12\\times(a-2)\\times k(a-2)=\\dfrac k2(a-2)^2$\n\n양쪽 넓이가 같으므로\n$\\dfrac k2(8-a)(4-a)=2k+\\dfrac k2(a-2)^2$\n\n$k>0$이므로 양변을 $\\dfrac k2$로 나누면\n$(8-a)(4-a)=4+(a-2)^2$\n$a^2-12a+32=a^2-4a+8$\n$8a=24$\n$a=3$\n\n오른쪽 넓이가 $\\dfrac12$이므로\n$2k+\\dfrac k2(3-2)^2=\\dfrac12$\n$\\dfrac52k=\\dfrac12$\n$k=\\dfrac15$\n\n따라서 $a=3$, $k=\\dfrac15$이다.",
     "questionType": "서술형",
     "standardCourse": "확률과 통계",
-    "standardUnitKey": "",
-    "standardUnit": "",
+    "standardUnitKey": "H22-PS-05",
+    "standardUnit": "확률분포",
     "subUnitKey": "",
     "subUnit": "",
-    "category": "",
+    "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "curriculum": "2022",
+    "problemTypeKey": "PT_RANDOM_VARIABLE_DISTRIBUTION",
+    "templateKey": "TPL_CONTINUOUS_RANDOM_VARIABLE_DENSITY",
+    "difficultyBucket": 5,
+    "crossConceptKeys": [
+      "CC_GEOMETRIC_AREA_VOLUME_FORMULA"
+    ],
+    "conditionKeys": [
+      "COND_POSITIVE"
+    ],
+    "integrationPattern": "CASE_BRANCH"
   }
 ];
