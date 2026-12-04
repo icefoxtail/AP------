@@ -1,0 +1,162 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "60",
+              "denominator": "13"
+            },
+            {
+              "kind": "rational",
+              "numerator": "25",
+              "denominator": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "rational",
+            "numerator": "-12",
+            "denominator": "5"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "13"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "conditionAudits": [
+      {
+        "id": "tan1",
+        "kind": "TANGENCY_AT_POINT",
+        "refs": [
+          "circle",
+          "T",
+          "L1"
+        ],
+        "sourceConditionId": "condition"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "P",
+    "T"
+  ],
+  "displayLines": [
+    "L1"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "C",
+        "T"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 474
+  },
+  "coordinateLabels": [
+    "C"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "원 $x^2+y^2=25$에 그은 한 접선이 $P(0,13)$과 점 $Q(a,0)$를 지난다. $a>0$일 때 $12a$는?",
+  "caption": "두 양의 절편을 잇는 접선과 중심에서 그 접선에 내린 수선을 나타낸 그림.",
+  "accessibilityDescription": "두 양의 절편을 잇는 접선과 중심에서 그 접선에 내린 수선을 나타낸 그림.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "원 $x^2+y^2=25$에 그은 한 접선이 $P(0,13)$과 점 $Q(a,0)$를 지난다. $a>0$일 때 $12a$는?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "두 양의 절편을 잇는 접선과 중심에서 그 접선에 내린 수선을 나타낸 그림."
+  ]
+}

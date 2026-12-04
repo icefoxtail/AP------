@@ -1,0 +1,83 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "elements": [
+      {
+        "text": "8",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "10",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "2",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "4",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "6",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "12",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "1",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "3",
+        "in": [
+          "B"
+        ]
+      }
+    ],
+    "shade": "A-B"
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$A$는 $12$ 이하의 양의 짝수의 집합이고 $B$는 $12$의 양의 약수의 집합이다. $A$에 속하면서 $B$에는 속하지 않는 원소의 합은?",
+  "caption": "짝수 집합과 약수 집합의 공통 원소를 제외하면 짝수 집합에만 8과 10이 남는다.",
+  "accessibilityDescription": "짝수 집합과 약수 집합의 공통 원소를 제외하면 짝수 집합에만 8과 10이 남는다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "$A$는 $12$ 이하의 양의 짝수의 집합이고 $B$는 $12$의 양의 약수의 집합이다. $A$에 속하면서 $B$에는 속하지 않는 원소의 합은?",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "짝수 집합과 약수 집합의 공통 원소를 제외하면 짝수 집합에만 8과 10이 남는다."
+  ]
+}
