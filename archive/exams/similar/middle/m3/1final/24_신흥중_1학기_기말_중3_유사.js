@@ -708,6 +708,11 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "image": "assets/images/24_신흥중_1학기_기말_중3_유사/q16-problem.svg",
+    "imageAlt": "오른쪽으로 내려가고 세로축의 양의 부분과 만나는 직선을 보여 주는 문제 그림.",
+    "imageCaption": "기울기가 음수이고 y절편이 양수인 일차함수의 개형이다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_1학기_기말_중3_유사/q16-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

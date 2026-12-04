@@ -389,6 +389,11 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "image": "assets/images/23_연향중_2학기_중간_중3_유사/q09-problem.svg",
+    "imageAlt": "삼각형의 변 AB는 8, 변 BC는 10이고 각 ABC는 60도이다. 점 D는 변 BC 위에 있으며 선분 AD와 BC는 점 D에서 직각을 이룬다.",
+    "imageCaption": "삼각형 ABC에서 꼭짓점 A와 밑변 BC 사이에 수선 AD를 그었다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_중간_중3_유사/q09-problem.plan.json",
     "category": "삼각비의 활용",
     "standardCourse": "",
     "curriculum": "2015",
@@ -439,6 +444,11 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "image": "assets/images/23_연향중_2학기_중간_중3_유사/q10-problem.svg",
+    "imageAlt": "원점 O의 왼쪽에 점 A가 놓이고 좌표는 (−4, 0)이다. 점 A를 지나는 직선은 오른쪽 위로 뻗어 세로축과 점 B에서 만나며, A에서 가로축과 이루는 각은 60도이다.",
+    "imageCaption": "직선은 가로축 위의 점 A를 지나며 가로축의 양의 방향과 60도의 각을 이룬다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_중간_중3_유사/q10-problem.plan.json",
     "category": "삼각비",
     "standardCourse": "",
     "curriculum": "2015",
