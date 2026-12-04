@@ -1022,7 +1022,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 22,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설: 접현각에 따른 두 각 65도와 DBA=50도.",
+    "solutionImageCaption": "해설: 접현각에 따른 두 각 65도와 DBA=50도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

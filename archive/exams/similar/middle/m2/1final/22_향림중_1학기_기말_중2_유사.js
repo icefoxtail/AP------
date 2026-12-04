@@ -521,7 +521,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "잘못 읽은 상수에 따른 교점 변화",
+    "solutionImageCaption": "잘못 읽은 상수에 따른 교점 변화",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -709,7 +713,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "아래로 5만큼 이동한 직선",
+    "solutionImageCaption": "아래로 5만큼 이동한 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -756,7 +764,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "두 축과 만나는 점",
+    "solutionImageCaption": "두 축과 만나는 점",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -804,7 +816,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "삼각형 ABO의 밑변과 높이",
+    "solutionImageCaption": "삼각형 ABO의 밑변과 높이",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
