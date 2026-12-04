@@ -175,26 +175,6 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "dAE",
-        "from": "A",
-        "to": "E",
-        "label": "6",
-        "unit": "cm",
-        "side": "LEFT",
-        "style": "CURVE",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "dAC",
-        "from": "A",
-        "to": "C",
-        "label": "10",
-        "unit": "cm",
-        "side": "RIGHT",
-        "style": "CURVE",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "dBC",
         "from": "B",
         "to": "C",
@@ -230,13 +210,27 @@
           "sAE"
         ]
       }
+    ],
+    "expressionLabels": [
+      {
+        "id": "tAE",
+        "ownerSegment": "sAE",
+        "text": "6",
+        "unit": "cm"
+      },
+      {
+        "id": "tAC",
+        "ownerSegment": "sAC",
+        "text": "10",
+        "unit": "cm"
+      }
     ]
   },
   "coordinateCanvas": {
-    "width": 640,
-    "height": 520
+    "width": 720,
+    "height": 600
   },
-  "caption": "평행선과 맞꼭지각으로 얻는 대응변",
+  "caption": "직선 BD와 CE가 만나는 점 A에서 맞꼭지각이 같다. 대응변 AC와 AE의 길이의 비는 10 대 6이다.",
   "accessibilityDescription": "교차하는 두 삼각형에서 평행한 두 밑변과 같은 직선 위의 대응변을 비교한다.",
   "sourceQuote": "$BC\\parallel DE$이므로 $\\angle ABC=\\angle ADE$이다.",
   "sourceConditions": [
@@ -255,7 +249,7 @@
     {
       "id": "c3",
       "condition": "풀이에서 얻은 밑변 길이",
-      "mappedTo": "planeMarks.dimensions[3]",
+      "mappedTo": "planeMarks.dimensions[1]",
       "sourceQuote": "$x=20$이므로 정답은 ①이다."
     }
   ],

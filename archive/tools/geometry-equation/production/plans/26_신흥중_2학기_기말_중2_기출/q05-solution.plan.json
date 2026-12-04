@@ -53,7 +53,7 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "O",
+        "id": "B",
         "op": "SOURCE_POINT",
         "inputs": [],
         "args": {
@@ -75,44 +75,11 @@
         "id": "base",
         "op": "LINE_THROUGH",
         "inputs": [
-          "O",
+          "B",
           "C"
         ],
         "args": {},
         "outputType": "LINE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "ac",
-        "op": "LINE_THROUGH",
-        "inputs": [
-          "A",
-          "C"
-        ],
-        "args": {},
-        "outputType": "LINE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "ab",
-        "op": "PERPENDICULAR_THROUGH",
-        "inputs": [
-          "A",
-          "ac"
-        ],
-        "args": {},
-        "outputType": "LINE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "B",
-        "op": "LINE_INTERSECTION",
-        "inputs": [
-          "ab",
-          "base"
-        ],
-        "args": {},
-        "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
@@ -180,8 +147,10 @@
         "label": "2",
         "unit": "cm",
         "side": "BELOW",
-        "style": "CURVE",
-        "factRole": "GIVEN"
+        "style": "BAR",
+        "factRole": "GIVEN",
+        "offset": "AUTO",
+        "extension": "NONE"
       },
       {
         "id": "dAC",
@@ -200,8 +169,10 @@
         "label": "8",
         "unit": "cm",
         "side": "BELOW",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
+        "style": "BAR",
+        "factRole": "CONCLUSION",
+        "offset": "AUTO",
+        "extension": "NONE"
       }
     ],
     "segmentColors": [
@@ -212,6 +183,11 @@
           "sDC"
         ]
       }
+    ],
+    "dimensionBoundary": [
+      "A",
+      "B",
+      "C"
     ]
   },
   "coordinateCanvas": {
@@ -261,5 +237,6 @@
   ],
   "newVisualInformation": [
     "작은 직각삼각형과 큰 직각삼각형의 공통각 및 대응변 관계를 표시한다."
-  ]
+  ],
+  "displayLines": []
 }

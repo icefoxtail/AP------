@@ -178,36 +178,14 @@
   "planeMarks": {
     "dimensions": [
       {
-        "id": "dAD",
-        "from": "A",
-        "to": "D",
-        "label": "27",
-        "unit": "cm",
-        "side": "LEFT",
-        "style": "CURVE",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "dGH",
         "from": "G",
         "to": "H",
         "label": "6",
         "unit": "cm",
         "side": "RIGHT",
-        "style": "CURVE",
+        "style": "INLINE",
         "factRole": "CONCLUSION"
-      }
-    ],
-    "expressionLabels": [
-      {
-        "id": "tAG",
-        "ownerSegment": "sAG",
-        "text": "18"
-      },
-      {
-        "id": "tHD",
-        "ownerSegment": "sHD",
-        "text": "3"
       }
     ],
     "equalLengths": [
@@ -230,10 +208,10 @@
     ]
   },
   "coordinateCanvas": {
-    "width": 640,
-    "height": 520
+    "width": 720,
+    "height": 600
   },
-  "caption": "한 중선 위에 놓인 두 무게중심",
+  "caption": "중선 AD의 길이는 27 cm이고, 두 무게중심 사이의 파란 선분은 6 cm이다.",
   "accessibilityDescription": "두 번의 2 대 1 분할로 전체 중선에서 두 무게중심 사이 길이를 찾는다.",
   "pointNames": {
     "H": "G'"
@@ -255,7 +233,7 @@
     {
       "id": "c3",
       "condition": "구한 길이",
-      "mappedTo": "planeMarks.dimensions[1]",
+      "mappedTo": "planeMarks.dimensions[0]",
       "sourceQuote": "$GG'=\\dfrac{2}{3}\\times9=6\\mathrm{cm}$"
     }
   ],

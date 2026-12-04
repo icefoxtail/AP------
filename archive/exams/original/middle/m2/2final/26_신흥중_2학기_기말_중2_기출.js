@@ -142,7 +142,12 @@ window.questionBank = [
       "CC_PARALLEL_LINE_ANGLES"
     ],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q4-solution.svg",
+    "solutionImageAlt": "직선 BD와 CE가 만나는 점 A에서 맞꼭지각이 같다. 대응변 AC와 AE의 길이의 비는 10 대 6이다.",
+    "solutionImageCaption": "직선 BD와 CE가 만나는 점 A에서 맞꼭지각이 같다. 대응변 AC와 AE의 길이의 비는 10 대 6이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 5,
@@ -177,7 +182,11 @@ window.questionBank = [
       "CC_RIGHT_TRIANGLE_SIMILARITY"
     ],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q5-solution.svg",
+    "solutionImageAlt": "직각삼각형과 빗변에 내린 수선",
+    "solutionImageCaption": "직각삼각형과 빗변에 내린 수선",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -211,7 +220,12 @@ window.questionBank = [
       "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q6-solution.svg",
+    "solutionImageAlt": "중선 AD의 길이는 27 cm이고, 두 무게중심 사이의 파란 선분은 6 cm이다.",
+    "solutionImageCaption": "중선 AD의 길이는 27 cm이고, 두 무게중심 사이의 파란 선분은 6 cm이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 7,
@@ -246,7 +260,11 @@ window.questionBank = [
       "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q7-solution.svg",
+    "solutionImageAlt": "무게중심으로 나뉜 두 넓이",
+    "solutionImageCaption": "무게중심으로 나뉜 두 넓이",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -281,7 +299,11 @@ window.questionBank = [
       "CC_TRIANGLE_SIMILARITY_AA"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q8-solution.svg",
+    "solutionImageAlt": "평행사변형 속 두 닮은 삼각형",
+    "solutionImageCaption": "평행사변형 속 두 닮은 삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -316,7 +338,11 @@ window.questionBank = [
       "CC_TRIANGLE_SIMILARITY_SAS"
     ],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q9-solution.svg",
+    "solutionImageAlt": "SAS 닮음의 두 변과 끼인각",
+    "solutionImageCaption": "SAS 닮음의 두 변과 끼인각",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -492,7 +518,11 @@ window.questionBank = [
       "CC_SIMILARITY_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q14-solution.svg",
+    "solutionImageAlt": "무게중심을 지나는 평행선과 닮음",
+    "solutionImageCaption": "무게중심을 지나는 평행선과 닮음",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -526,7 +556,11 @@ window.questionBank = [
       "CC_RIGHT_TRIANGLE_CONVERSE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q15-solution.svg",
+    "solutionImageAlt": "피타고라스 정리의 역으로 얻은 직각삼각형",
+    "solutionImageCaption": "피타고라스 정리의 역으로 얻은 직각삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -561,7 +595,11 @@ window.questionBank = [
       "CC_PARALLEL_LINES_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q16-solution.svg",
+    "solutionImageAlt": "사다리꼴의 두 대각선과 중점연결선",
+    "solutionImageCaption": "사다리꼴의 두 대각선과 중점연결선",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -600,7 +638,11 @@ window.questionBank = [
       "COND_NATURAL_NUMBER",
       "COND_ODD_SELECTED_SUM"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q17-solution.svg",
+    "solutionImageAlt": "두 상자의 홀수와 짝수 확률 수형도",
+    "solutionImageCaption": "두 상자의 홀수와 짝수 확률 수형도",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -672,7 +714,12 @@ window.questionBank = [
       "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q19-solution.svg",
+    "solutionImageAlt": "두 삼각형의 무게중심과 사각형 넓이",
+    "solutionImageCaption": "두 삼각형의 무게중심과 사각형 넓이",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 20,
@@ -708,7 +755,12 @@ window.questionBank = [
       "CC_TRIANGLE_SIMILARITY_SAS"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q20-solution.svg",
+    "solutionImageAlt": "파란 선분 GG′의 길이는 12 cm로, 주황색 선분 EF의 길이 18 cm의 3분의 2이다.",
+    "solutionImageCaption": "파란 선분 GG′의 길이는 12 cm로, 주황색 선분 EF의 길이 18 cm의 3분의 2이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 21,
@@ -770,7 +822,11 @@ window.questionBank = [
       "CC_PYTHAGOREAN_THEOREM"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q22-solution.svg",
+    "solutionImageAlt": "네 직각삼각형의 빗변 제곱합 비교",
+    "solutionImageCaption": "네 직각삼각형의 빗변 제곱합 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -800,6 +856,11 @@ window.questionBank = [
       "CC_PARALLEL_LINES_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_기출/q23-solution.svg",
+    "solutionImageAlt": "보조선 MK와 대각선 위의 두 중점",
+    "solutionImageCaption": "보조선 MK와 대각선 위의 두 중점",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   }
 ];
