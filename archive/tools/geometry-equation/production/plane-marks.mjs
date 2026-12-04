@@ -3,6 +3,8 @@
 // (the SymPy snapshot) and turns it into visual-engine objects. The independent check of the FINAL SVG is plane-marks-observer-worker.py,
 // which recomputes every fact from the Cindy peer's points and from the drawn primitives.
 // The marks also work on a coordinate construction plan (SOURCE_COORDINATES with axes): the same facts, drawn on the same source frame.
+import {selectDimensionOutline} from './dimension-figure-boundary.mjs';
+import {prepareDimensionBoundary,exteriorDimensionSide} from './dimension-boundary.mjs';
 import {regionSpec,regionPointRefs} from './plane-regions.mjs';
 import {isPaletteName} from './palette.mjs';
 import {vectorTipIds,vectorArrows,checkVectorFacts} from './plane-vectors.mjs';
@@ -65,10 +67,10 @@ export function segmentLabelSite(row,p,q){
   const others=(at==='START'?[0.06,0.15,0.3]:at==='END'?[0.94,0.85,0.7]:[0.3,0.7]).map(lerp);
   return {at:mid,others,band:at==='START'?[0,.25]:at==='END'?[.75,1]:null};
 }
-const KEYS={planeMarks:['angles','equalLengths','parallels','expressionLabels','arcs','traces','regions','facts','dimensions','pathLabels','textLabels','angleSums','commonSides','quadrants','callouts','vectors','vectorOps','equalAreas','equalAngles','segmentColors','lineColors','pointRings'],
+const KEYS={planeMarks:['dimensionBoundary','angles','equalLengths','parallels','expressionLabels','arcs','traces','regions','facts','dimensions','pathLabels','textLabels','angleSums','commonSides','quadrants','callouts','vectors','vectorOps','equalAreas','equalAngles','segmentColors','lineColors','pointRings'],
   equalAngles:['angles','color','fillColor'],segmentColors:['segments','color'],lineColors:['lines','color'],
   quadrants:['id','quadrant','label','fill','factRole'],textLabels:['id','at','text','labelKind','labelWeight','anchor','factRole'],angleSums:['id','angles','label','at','anchor','factRole'],commonSides:['id','segment','text','labelWeight','labelAt','factRole'],
-  dimensions:['id','from','to','label','labelKind','labelWeight','unit','side','style','offset','offsetPx','extension','crossArcs','value','factRole'],
+  dimensions:['id','from','to','label','labelKind','labelWeight','unit','side','style','offset','offsetPx','extension','crossArcs','value','factRole','boundaryLoop','labelPlacement'],
   pathLabels:['id','points','label','labelKind','labelWeight','unit','value','factRole','closed','anchor','side','leader'],
   angles:['id','refs','side','arcs','ring','style','value','label','labelKind','labelPlacement','equalGroup','emphasisGroup','factRole','noLabel','straight','over','arcScale','angleDimension','color','fillColor'],
   equalLengths:['id','count','segments','pathMark','markStyle','color'],parallels:['id','count','segments','lines','color'],
@@ -180,8 +182,8 @@ export const DIMENSION_FIRST_PX=24,DIMENSION_STEP_PX=44;   // the same px distan
 export const DIMENSION_CURVE_MIN_RATIO=0.12,DIMENSION_CURVE_MAX_RATIO=0.3;
 export const dimensionCurveSagitta=(dist,length)=>Math.min(Math.max(dist,DIMENSION_CURVE_MIN_RATIO*length),DIMENSION_CURVE_MAX_RATIO*length);
 const DIMENSION_CURVE_ROOM=0.6;   // AUTO side: a side with this many lengths of free room along the normal counts as fully roomy
-const dimensionSideAuto=row=>!!row&&typeof row==='object'&&(row.side==='AUTO'||(row.side===undefined&&row.style==='CURVE'));
-export const hasAutoDimensionSide=plan=>(Array.isArray(plan?.planeMarks?.dimensions)?plan.planeMarks.dimensions:[]).some(dimensionSideAuto);
+const dimensionSideAuto=row=>!!row&&typeof row==='object'&&(row.boundaryLoop!==undefined||row.side==='AUTO'||(row.side===undefined&&row.style==='CURVE'));
+export const hasAutoDimensionSide=plan=>Object.hasOwn(plan?.planeMarks??{},'dimensionBoundary')||(Array.isArray(plan?.planeMarks?.dimensions)?plan.planeMarks.dimensions:[]).some(dimensionSideAuto);
 const MODEL_SIDE_VECTORS=[['ABOVE',[0,1]],['BELOW',[0,-1]],['LEFT',[-1,0]],['RIGHT',[1,0]]];   // model y points up (the screen's ABOVE)
 const properCross=(p,q,r,s)=>{
   const o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
@@ -241,7 +243,29 @@ function autoDimensionSide(a,b,plan,points,model,row){
 /** The plan with every dimension whose side is AUTO (or a CURVE without a side) given its chosen screen side; the same plan object when there is none. */
 export function resolveDimensionSides(plan,points,model){
   if(!hasAutoDimensionSide(plan))return plan;
-  const dimensions=plan.planeMarks.dimensions.map(row=>{
+  const rows = plan.planeMarks.dimensions;
+  if (!Array.isArray(rows)) {
+    if (Object.hasOwn(plan.planeMarks,'dimensionBoundary')) bad('DIMENSION_BOUNDARY_DIMENSIONS_REQUIRED');
+    return plan;
+  }
+  const outline = selectDimensionOutline(plan,model,rows.some(row => dimensionSideAuto(row) && row?.boundaryLoop === undefined && row?.style !== 'INLINE'));
+  let shared;
+  if (outline) {
+    try { shared = prepareDimensionBoundary(outline.loop,points,plan.displaySegments,'figure'); }
+    catch (error) { if (outline.declared) throw error; }
+  }
+  const dimensions=rows.map(row=>{
+    if (shared && row && row.boundaryLoop === undefined && ['BAR','ARROW','BRACE','CURVE'].includes(row.style??'BAR') && (outline.declared || dimensionSideAuto(row))) {
+      const side=exteriorDimensionSide(shared, points[row.from]?.approximation, points[row.to]?.approximation, row.side, row.id);
+      if (side) return {...row,side,boundaryLoop:outline.loop};
+    }
+    if(row?.boundaryLoop!==undefined){
+      if(!['BAR','ARROW','BRACE','CURVE'].includes(row.style??'BAR'))bad('DIMENSION_BOUNDARY_STYLE_INVALID:'+row.id);
+      const boundary=prepareDimensionBoundary(row.boundaryLoop,points,plan.displaySegments,row.id);
+      const side=exteriorDimensionSide(boundary,points[row.from]?.approximation,points[row.to]?.approximation,row.side,row.id);
+      if(!side)bad('DIMENSION_BOUNDARY_NOT_ON_EDGE:'+row.id);
+      return side===row.side?row:{...row,side};
+    }
     if(!dimensionSideAuto(row)||!points[row.from]||!points[row.to]||row.from===row.to)return row;
     const a=points[row.from].approximation,b=points[row.to].approximation;
     if(!(Math.hypot(b[0]-a[0],b[1]-a[1])>1e-9))return row;
@@ -774,6 +798,9 @@ export function planeMarkSpec(plan,model,points,segmentIds){
     if(!DIMENSION_SIDES.includes(row.side))bad('DIMENSION_SIDE_INVALID:'+row.id);
     const style=row.style??'BAR';
     if(!DIMENSION_STYLES.includes(style))bad('DIMENSION_STYLE_INVALID:'+row.id);
+    if(row.labelPlacement!==undefined && (style!=='CURVE' || !['OUTSIDE','CENTER_GAP'].includes(row.labelPlacement))){
+      bad('DIMENSION_LABEL_PLACEMENT_INVALID:'+row.id);
+    }
     // offset: 1..3, or "AUTO" (the tier is derived from the other dimensions on the same line and side)
     const offset=row.offset==='AUTO'?(autoOffsets[row.id]??bad('DIMENSION_OFFSET_INVALID:'+row.id)):(row.offset??1);
     if(!Number.isInteger(offset)||offset<1||offset>3)bad('DIMENSION_OFFSET_INVALID:'+row.id);
@@ -796,7 +823,7 @@ export function planeMarkSpec(plan,model,points,segmentIds){
     }
     const frame=dimensionFrame(a,b,row.side,offset,row.offsetPx,style);
     if(!frame.ok)bad('DIMENSION_SIDE_AMBIGUOUS:'+row.id);
-    objects.push({id:row.id,kind:'DIMENSION_LINE',refs:[row.from,row.to],side:row.side,style,offset,...(row.offsetPx!==undefined?{offsetPx:row.offsetPx}:{}),...(row.extension==='NONE'?{extension:'NONE'}:{}),...(row.offset==='AUTO'?{autoOffset:true}:{}),labelText:parts.label,...(kind==='TEXT'?{labelKind:'TEXT'}:{}),...(unit?{unit}:{}),...weightOf(row,kind,'dimensions')});
+    objects.push({id:row.id,kind:'DIMENSION_LINE',refs:[row.from,row.to],side:row.side,style,offset,...(row.labelPlacement==='CENTER_GAP'?{labelPlacement:row.labelPlacement}:{}),...(row.offsetPx!==undefined?{offsetPx:row.offsetPx}:{}),...(row.extension==='NONE'?{extension:'NONE'}:{}),...(row.offset==='AUTO'?{autoOffset:true}:{}),labelText:parts.label,...(kind==='TEXT'?{labelKind:'TEXT'}:{}),...(unit?{unit}:{}),...weightOf(row,kind,'dimensions')});
     factRolesByLabel[row.id+'-label']=role(row);
   }
 

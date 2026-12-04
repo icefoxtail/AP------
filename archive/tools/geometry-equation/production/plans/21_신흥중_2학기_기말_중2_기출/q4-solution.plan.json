@@ -183,7 +183,11 @@
         "to": "C",
         "label": "14",
         "side": "BELOW",
-        "unit": "cm"
+        "unit": "cm",
+        "style": "CURVE",
+        "offset": "AUTO",
+        "value": 14,
+        "labelPlacement": "CENTER_GAP"
       },
       {
         "id": "dBH",
@@ -192,7 +196,11 @@
         "label": "8",
         "side": "BELOW",
         "unit": "cm",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "DERIVED_INTERMEDIATE",
+        "style": "CURVE",
+        "offset": "AUTO",
+        "value": 8,
+        "labelPlacement": "CENTER_GAP"
       },
       {
         "id": "dAH",
@@ -212,6 +220,12 @@
         "unit": "cm",
         "factRole": "DERIVED_INTERMEDIATE"
       }
+    ],
+    "dimensionBoundary": [
+      "A",
+      "B",
+      "C",
+      "D"
     ]
   },
   "rightAngles": [
@@ -241,7 +255,7 @@
     }
   ],
   "caption": "사다리꼴 왼쪽의 직각삼각형은 가로 8 cm, 세로 15 cm, 빗변 17 cm이다.",
-  "accessibilityDescription": "사다리꼴의 밑변은 14 cm와 6 cm, 왼쪽 빗변은 17 cm이며 오른쪽 두 꼭짓점은 직각이다.",
+  "accessibilityDescription": "아랫변 전체 14 cm는 B에서 C까지이다. 안쪽의 8 cm는 B에서 A의 수선의 발까지이다. 점선 수선은 그 발과 A를 잇고 높이는 15 cm이다.",
   "sourceConditions": [
     {
       "id": "sourceSolution",
@@ -253,13 +267,22 @@
         "displaySegments[3]",
         "displaySegments[4]"
       ]
+    },
+    {
+      "id": "distanceOwnership",
+      "condition": "아랫변 전체는 B에서 C까지 14 cm이고, B에서 A의 수선의 발까지는 두 밑변의 차 8 cm이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[2]",
+        "planeMarks.dimensions[3]"
+      ]
     }
   ],
   "newVisualInformation": [
-    "q4 해설에서 추가된 보조선·수선·합동·원·계산 결과를 구분하며 문제에 없던 면 채움을 기본값으로 만들지 않는다."
+    "부분 8 cm와 전체 14 cm의 양 끝을 서로 다른 층의 길이 표시가 알려 준다. 왼쪽 직각삼각형의 세로는 15 cm이고 빗변은 17 cm이다."
   ],
   "hiddenPointNames": [
     "H"
   ],
-  "hiddenPointStyle": "NONE"
+  "hiddenPointStyle": "NONE",
+  "sourceQuote": "윗변과 아랫변이 평행하고 $AD=6\\text{ cm}$, $BC=14\\text{ cm}$이다. 두 밑변의 차는 왼쪽 직각삼각형의 가로 길이가 된다.\n\n$BC-AD=14-6=8\\text{ cm}$"
 }

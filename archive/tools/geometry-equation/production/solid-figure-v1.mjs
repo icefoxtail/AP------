@@ -1266,6 +1266,27 @@ const MAX_SEGMENTS=10;
 // a label told its side may also stand past either end of its segment (above-left of a short top edge, say): fractions of the segment, 0 and 1 are its ends
 const SIDE_FRACTIONS=[0.5,0.4,0.6,0.3,0.7,0.2,0.8,0.1,0.9,0,1,-0.15,1.15,-0.3,1.3,-0.5,1.5,-0.75,1.75];
 const SEGMENT_SIDES=['LEFT','RIGHT','TOP','BOTTOM'],SIDE_DIRECTION={LEFT:[-1,0],RIGHT:[1,0],TOP:[0,1],BOTTOM:[0,-1]},SIDE_FACING_MIN=0.3;
+
+// A supporting edge has all other solid vertices strictly on its inward side.
+// Collinear vertices make the measured span ambiguous, so that view needs review.
+function checkExteriorEdge(solids, space, a, b, side) {
+  if (solids.length !== 1 || space || solids[0].category !== 'POLY') bad('SOLID_EXTERIOR_EDGE_UNRESOLVED');
+  const solid = solids[0];
+  const indices = [a,b].map(key => solid.vertices.findIndex((v,i) => vertexKeys(solid,i).includes(key)));
+  const [i,j] = indices;
+  const edge = solid.runs.find(run => (run.a === i && run.b === j) || (run.a === j && run.b === i));
+  if (!edge || edge.runs.some(run => run.hidden)) bad('SOLID_EXTERIOR_EDGE_UNRESOLVED');
+  const pts = solid.vertices.map(vertex => project(vertex.p));
+  const [ax,ay] = pts[i], [bx,by] = pts[j];
+  const length = Math.hypot(bx-ax,by-ay);
+  if (length < 1e-9) bad('SOLID_EXTERIOR_EDGE_UNRESOLVED');
+  const nx = -(by-ay)/length, ny = (bx-ax)/length;
+  const outward = Math.sign(nx*SIDE_DIRECTION[side][0] + ny*SIDE_DIRECTION[side][1]);
+  const extent = Math.max(length,...pts.map(([x,y]) => Math.hypot(x-ax,y-ay)));
+  if (!pts.every(([x,y],k) => k === i || k === j || outward*((x-ax)*nx+(y-ay)*ny) < -1e-7*extent)) {
+    bad('SOLID_EXTERIOR_EDGE_NOT_OUTSIDE');
+  }
+}
 // highlight tints: a fill colour and its opacity (LIGHT is the original blue shade of every highlight)
 const HIGHLIGHT_FILLS={LIGHT:['#7fa6e8',0.32],MEDIUM:['#7fa6e8',0.55],WARM:['#f2a65a',0.42],GREEN:['#6fcf97',0.42],ROSE:['#e98aa8',0.42],VIOLET:['#a78bdb',0.42]};
 const POLY_KINDS=['PRISM','PYRAMID','FRUSTUM','REGULAR_POLYHEDRON','BIPYRAMID',PRISM_UNION_KIND],ROUND_KINDS=['CYLINDER','CONE','CONE_FRUSTUM','SPHERE','HEMISPHERE'];
@@ -1736,7 +1757,7 @@ function solveSolids(plan){
   if(plan.dims!==undefined){
     if(!Array.isArray(plan.dims)||plan.dims.length>10)bad('SOLID_DIMS_INVALID');
     plan.dims.forEach((d0,k)=>{
-      onlyKeys(d0,['from','to','edge','radius','diameter','height','slant','level','solid','label','side','half','direct','foot','line'],'SOLID_DIMS_INVALID');
+      onlyKeys(d0,['from','to','edge','radius','diameter','height','slant','level','solid','label','side','half','direct','foot','line','outside'],'SOLID_DIMS_INVALID');
       // diameter:"bottom"|"top"|"level" is a radius dimension drawn across the whole circle (twice the radius): the width of an axial section's base or top
       if(d0.diameter!==undefined&&(d0.radius!==undefined||!['bottom','top','level'].includes(d0.diameter)||d0.half!==undefined))bad('SOLID_DIMS_INVALID');
       const d=d0.diameter!==undefined?{...d0,radius:d0.diameter}:d0,diameter=d0.diameter!==undefined;
@@ -1755,6 +1776,8 @@ function solveSolids(plan){
       // line:1|2|3 (with side LEFT|RIGHT) of an edge or segment length: a dimension line parallel to the segment, outside the solid on that side, with an extension line from each end; 1 is the nearest tier, each
       // further tier stands one step further out (the shorter dimensions inside, the longer outside), the label stands beyond the line
       if(d.line!==undefined&&(!(d.edge!==undefined||d.from!==undefined)||!Number.isInteger(d.line)||d.line<1||d.line>3||(d.side!=='LEFT'&&d.side!=='RIGHT')))bad('SOLID_DIM_LINE_INVALID');
+      // outside:true requires a verified silhouette edge on the selected side of the single solid.
+      if(d.outside!==undefined && (d.outside!==true || d.edge===undefined || d.line===undefined))bad('SOLID_EXTERIOR_EDGE_UNRESOLVED');
       if((d.from===undefined)!==(d.to===undefined))bad('SOLID_DIMS_INVALID');
       if([d.edge!==undefined,d.from!==undefined,d.radius!==undefined,d.height!==undefined,d.slant!==undefined,d.level!==undefined].filter(Boolean).length!==1)bad('SOLID_DIMS_INVALID');
       const code='d'+(k+1);
@@ -1771,7 +1794,8 @@ function solveSolids(plan){
           const pa=project(named.get(a).p),pb=project(named.get(b).p),dx=pb[0]-pa[0],dy=pb[1]-pa[1],l=Math.hypot(dx,dy),want=SIDE_DIRECTION[d.side];
           if(!(l>1e-9)||Math.abs((-dy*want[0]+dx*want[1])/l)<SIDE_FACING_MIN)bad('SOLID_DIM_SIDE_INVALID:'+code);
         }
-        dims.push({id:'dim-'+(k+1),type:'SEGMENT',from:a,to:b,...(d.side!==undefined?{side:d.side}:{}),...(d.line!==undefined?{line:d.line}:{}),...dimLabel(d.label,value,unitName,code,{words:true})});
+        if(d.outside)checkExteriorEdge(solids,space,a,b,d.side);
+        dims.push({id:'dim-'+(k+1),type:'SEGMENT',from:a,to:b,...(d.outside?{outside:true}:{}),...(d.side!==undefined?{side:d.side}:{}),...(d.line!==undefined?{line:d.line}:{}),...dimLabel(d.label,value,unitName,code,{words:true})});
       }else{
         const solid=solids.find(s=>s.id===(d.solid??(d.level!==undefined?section?.solid:d.radius!==undefined||d.slant!==undefined?solids.find(s2=>s2.category==='REV'||s2.category==='SPHERE')?.id:solids.find(s2=>s2.category==='REV'||s2.kind==='PYRAMID'||s2.kind==='FRUSTUM')?.id)));
         if(!solid)bad('SOLID_DIMS_INVALID');

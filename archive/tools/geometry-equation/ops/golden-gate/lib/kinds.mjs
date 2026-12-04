@@ -88,7 +88,7 @@ const SHARED_PRODUCTION = [
   'store.mjs', 'fingerprint.mjs', 'attempt-log.mjs', 'error-guidance.mjs', 'hidden-curve-label.mjs', 'duplicate-key-point.mjs', 'point-name-observer.mjs',
   'point-names.mjs', 'display-envelope.mjs', 'display-profile-audit.mjs', 'construction-archive-capture-v1.mjs', 'construction-candidate-svg-v1.mjs',
   'quadratic-inequality-chain-v1.mjs', // imported by every standalone kind as a frame helper
-  'plane-marks.mjs', 'plane-regions.mjs', 'plane-vectors.mjs', 'plane-callouts.mjs', 'plane_regions_observer.py', 'plane-marks-observer-worker.py', 'primitive-observer-worker.py',
+  'plane-marks.mjs', 'dimension-boundary.mjs', 'dimension-figure-boundary.mjs', 'dimension_exterior_observer.py', 'plane-regions.mjs', 'plane-vectors.mjs', 'plane-callouts.mjs', 'plane_regions_observer.py', 'plane-marks-observer-worker.py', 'primitive-observer-worker.py',
   'graph_observer.py', 'named_curve_intersections_observer.py', 'named_intersection_glyph_observer.py', 'graph-observer-worker.py', 'linked_exp_log_detail_observer.py', 'linear-text.mjs', 'polynomial-notation.mjs', 'cindy-observer.mjs',
   'layout-repair.mjs', 'layout-repair-audit.mjs', 'native-solution-overlay.mjs', 'fact-display-map-v1.mjs', 'repair-budget.mjs', 'source-policy.mjs',
   'blinded-review.mjs', 'resolve-request.mjs', 'encoding-adjudication.mjs', 'archive-inverse-observation-v1.mjs',
