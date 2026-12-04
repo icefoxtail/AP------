@@ -1,0 +1,1069 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h1/2mid/26_금당고_2학기_중간_고1_유사3.js",
+  "sourceGitBlobSha": "07f95c73e31b21518fa655aaf3b6e347d9db8706",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "GPT-6 Astra",
+    "at": "2026-12-05"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "stage": "candidate",
+    "basis": "최종 발문과 풀이의 인용 및 현행 4칸 용어 사전"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "$x^2+y^2-2x+4y+(k+1)^2-4=0$의 그래프가 한 점이 되는 두 정수 $k$의 곱은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "$x^2+y^2-2x+4y+(k+1)^2-4=0$의 그래프가 한 점이 되는 두 정수 $k$의 곱은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "[키포인트] 원의 방정식을 완전제곱식으로 정리하고 반지름의 제곱이 양수인지 판정한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "[키포인트] 원의 방정식을 완전제곱식으로 정리하고 반지름의 제곱이 양수인지 판정한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "방정식",
+            "src": "solution",
+            "quote": "[키포인트] 원의 방정식을 완전제곱식으로 정리하고 반지름의 제곱이 양수인지 판정한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "$x^2+y^2-2x+4y+(k+1)^2-4=0$의 그래프가 한 점이 되는 두 정수 $k$의 곱은?"
+          }
+        ]
+      },
+      "questionUid": "qid_v1_3e843e3b50dc8a907681fe5a311163e391bb0867e4baceb624b22ccf5eb86a13"
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "$A=\\{1,2,3,4\\}$의 부분집합 중 원소가 두 개이고 $4$가 들어 있는 것은 몇 개인가?"
+          },
+          {
+            "term": "부분집합",
+            "src": "stem",
+            "quote": "$A=\\{1,2,3,4\\}$의 부분집합 중 원소가 두 개이고 $4$가 들어 있는 것은 몇 개인가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "$A=\\{1,2,3,4\\}$의 부분집합 중 원소가 두 개이고 $4$가 들어 있는 것은 몇 개인가?"
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$A=\\{1,2,3,4\\}$의 부분집합 중 원소가 두 개이고 $4$가 들어 있는 것은 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "포함배제의원리",
+            "src": "solution",
+            "quote": "[키포인트] 유한집합에서 원소의 중복을 제거하고, 원소와 부분집합을 구별한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 포함배제의원리에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_a306ef8832d141d5e6977b8059db17dabe15cf468121a3b9f8c3549f03b33631"
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $(x-1)^2+y^2=25$의 점 $(4,4)$에서의 접선이 점 $(a,7)$을 지난다."
+          },
+          {
+            "term": "접선",
+            "src": "stem",
+            "quote": "원 $(x-1)^2+y^2=25$의 점 $(4,4)$에서의 접선이 점 $(a,7)$을 지난다."
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "원 $(x-1)^2+y^2=25$의 점 $(4,4)$에서의 접선이 점 $(a,7)$을 지난다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "원 $(x-1)^2+y^2=25$의 점 $(4,4)$에서의 접선이 점 $(a,7)$을 지난다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$a$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "접선의방정식",
+            "src": "solution",
+            "quote": "[키포인트] 원점 중심인 원의 접점 (p,q)에서 접선의 방정식은 px+qy=r²이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "[키포인트] 원점 중심인 원의 접점 (p,q)에서 접선의 방정식은 px+qy=r²이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "방정식",
+            "src": "solution",
+            "quote": "[키포인트] 원점 중심인 원의 접점 (p,q)에서 접선의 방정식은 px+qy=r²이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_6159c33d0918fb06b8c7c819841b9afde4d237fd8025ac2c50b355065d345e20"
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$a$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행이동",
+            "src": "solution",
+            "quote": "[키포인트] 평행이동의 가로·세로 이동량은 도착 좌표에서 출발 좌표를 빼서 구한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "포함배제의원리",
+            "src": "solution",
+            "quote": "두 번째 쌍에서 세로 이동량은 $6-4=2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 포함배제의원리에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_d8a873755160a3a44a5d0cfa3659b2b2c599586c3b54f8ba15437a36d605905d"
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $(x-2)^2+(y+3)^2=16$을 원점에 대하여 대칭이동한다."
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "새 원 위의 점 중 $y$좌표가 가장 큰 점의 $y$좌표는?"
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "새 원 위의 점 중 $y$좌표가 가장 큰 점의 $y$좌표는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "새 원 위의 점 중 $y$좌표가 가장 큰 점의 $y$좌표는?"
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "새 원 위의 점 중 $y$좌표가 가장 큰 점의 $y$좌표는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭이동",
+            "src": "solution",
+            "quote": "[키포인트] 대칭축에 따라 원의 중심 좌표를 바꾸고 반지름은 그대로 둔다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 대칭이동에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "[키포인트] 대칭축에 따라 원의 중심 좌표를 바꾸고 반지름은 그대로 둔다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "[키포인트] 대칭축에 따라 원의 중심 좌표를 바꾸고 반지름은 그대로 둔다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_f1306a664f7cb65fd98c74d968d02687e2f8a224d97f549f9487aa4c50596008"
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "삼각형의 세 꼭짓점은 $(2,5)$, $(5,-1)$, $(-1,2)$이다."
+          },
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "무게중심 $G$까지 원점에서 잰 거리의 제곱은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "무게중심 $G$까지 원점에서 잰 거리의 제곱은?"
+          },
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "무게중심 $G$까지 원점에서 잰 거리의 제곱은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "무게중심",
+            "src": "solution",
+            "quote": "[키포인트] 삼각형의 무게중심 좌표는 세 꼭짓점 좌표의 산술평균이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "[키포인트] 삼각형의 무게중심 좌표는 세 꼭짓점 좌표의 산술평균이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "[키포인트] 삼각형의 무게중심 좌표는 세 꼭짓점 좌표의 산술평균이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_2c100f490e470bc2126b4d93c85f09adec3fe8f59e9681bf68ea03d5a3d4ac20"
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "직선 $y=3x+2$에 수직이고 두 점 $(a,4),(2,2)$를 지나는 직선이 있다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "직선 $y=3x+2$에 수직이고 두 점 $(a,4),(2,2)$를 지나는 직선이 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$a$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "수선",
+            "src": "solution",
+            "quote": "[키포인트] 주어진 직선의 기울기와 수직인 기울기의 곱은 -1이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 수선에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "[키포인트] 주어진 직선의 기울기와 수직인 기울기의 곱은 -1이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "수선",
+            "src": "stem",
+            "quote": "직선 $y=3x+2$에 수직이고 두 점 $(a,4),(2,2)$를 지나는 직선이 있다."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_4ea49ae9b8d5ef2b4ec36433b08b9f883dde8e3547ebf1b8e357c7798ce95a2d"
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "$\\{a,2a-1,8\\}=\\{3,5,b\\}$일 때 $a+b$의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$\\{a,2a-1,8\\}=\\{3,5,b\\}$일 때 $a+b$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "원소",
+            "src": "solution",
+            "quote": "[키포인트] 같은 집합은 원소의 순서와 무관하게 서로의 원소를 빠짐없이 포함한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "포함관계",
+            "src": "solution",
+            "quote": "[키포인트] 같은 집합은 원소의 순서와 무관하게 서로의 원소를 빠짐없이 포함한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 포함관계에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_d7b2b7d87207e0fbe633c15b6e342d1ba3c679b6777aed733ef93f7cf905c690"
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "$A=(-2,1)$, $B=(10,7)$이고 두 점 $P,Q$가 선분 $AB$를 삼등분한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "선분 $PQ$의 길이의 제곱은?"
+          },
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "선분 $PQ$의 길이의 제곱은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "내분",
+            "src": "solution",
+            "quote": "[키포인트] 선분 위의 내분비를 이용하면 각 좌표의 증가량도 같은 비율로 나뉜다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_c649eee1f1849b0c1ba6a3ffc0a27fc5cfb5b6de4ddd20efb2ae3882a585bff1"
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "모든 실수 $t$에 대한 직선 $x+2y-8+t(2x-y-1)=0$의 공통점 $P$에서 직선 $3x+4y=c$까지의 거리는 $1$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "가능한 $c$의 큰 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "계수",
+            "src": "solution",
+            "quote": "[키포인트] 매개변수와 무관한 공통점은 상수 부분과 매개변수의 계수를 동시에 0으로 만든다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "$|18-c|/5=1$이므로 $c=13,23$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 절댓값에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "모든 실수 $t$에 대한 직선 $x+2y-8+t(2x-y-1)=0$의 공통점 $P$에서 직선 $3x+4y=c$까지의 거리는 $1$이다."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_a058bf070828f3deb1b1fb62174a5f50b257f9e649998af18b4c0c8b754e531f"
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "두 직선 $y=(k+1)x$와 $y=(3-k)x+2$가 평행할 때의 $k$를 $p$라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "첫째 직선이 $y=-x/4$와 수직일 때의 $k$를 $q$라 하면 $p+q$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "수선",
+            "src": "solution",
+            "quote": "[키포인트] 직선의 평행·수직 조건을 기울기 또는 두 직선의 계수로 각각 계산한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 수선에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "[키포인트] 직선의 평행·수직 조건을 기울기 또는 두 직선의 계수로 각각 계산한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "계수",
+            "src": "solution",
+            "quote": "[키포인트] 직선의 평행·수직 조건을 기울기 또는 두 직선의 계수로 각각 계산한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "수선",
+            "src": "stem",
+            "quote": "첫째 직선이 $y=-x/4$와 수직일 때의 $k$를 $q$라 하면 $p+q$는?"
+          }
+        ]
+      },
+      "questionUid": "qid_v1_d4660c9add7bd7192ea7644ad7166aa7d98c9aa2db748fdc92bb658bfa28dc68"
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "직선 $x=a$가 원 $x^2+y^2-6x+2y=6$의 넓이를 이등분한다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "직선 $x=a$가 원 $x^2+y^2-6x+2y=6$의 넓이를 이등분한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "가능한 두 $b$의 차의 절댓값은?"
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "가능한 두 $b$의 차의 절댓값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "[키포인트] 원의 넓이를 이등분하는 직선은 중심을 지나고, 다른 원의 현 길이는 중심까지의 거리와 반지름으로 결정된다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "포함배제의원리",
+            "src": "solution",
+            "quote": "두 번째 원에서 반현이 $4$이므로 중심과 직선까지의 거리 $|b-3|=\\sqrt{25-16}=3$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 포함배제의원리에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "[키포인트] 원의 넓이를 이등분하는 직선은 중심을 지나고, 다른 원의 현 길이는 중심까지의 거리와 반지름으로 결정된다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "[키포인트] 원의 넓이를 이등분하는 직선은 중심을 지나고, 다른 원의 현 길이는 중심까지의 거리와 반지름으로 결정된다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_e01843680fc9f7ec0fbd933ef7395cc2006f462820359cf2e405186c36093cad"
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $x^2+y^2=4$에 점 $(2,5)$에서 그은 접선 중 하나는 직선 $x=2$이다."
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "원 $x^2+y^2=4$에 점 $(2,5)$에서 그은 접선 중 하나는 직선 $x=2$이다."
+          },
+          {
+            "term": "접선",
+            "src": "stem",
+            "quote": "원 $x^2+y^2=4$에 점 $(2,5)$에서 그은 접선 중 하나는 직선 $x=2$이다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "원 $x^2+y^2=4$에 점 $(2,5)$에서 그은 접선 중 하나는 직선 $x=2$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "기울기",
+            "src": "stem",
+            "quote": "나머지 접선의 기울기를 $m$이라 할 때 $20m$의 값은?"
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "나머지 접선의 기울기를 $m$이라 할 때 $20m$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "접선",
+            "src": "solution",
+            "quote": "[키포인트] 한 외부점에서 그은 접선의 기울기는 중심과 직선 사이의 거리를 반지름과 같게 두어 찾는다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "점과직선사이의거리",
+            "src": "solution",
+            "quote": "[키포인트] 한 외부점에서 그은 접선의 기울기는 중심과 직선 사이의 거리를 반지름과 같게 두어 찾는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 점과직선사이의거리에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "[키포인트] 한 외부점에서 그은 접선의 기울기는 중심과 직선 사이의 거리를 반지름과 같게 두어 찾는다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "[키포인트] 한 외부점에서 그은 접선의 기울기는 중심과 직선 사이의 거리를 반지름과 같게 두어 찾는다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_af1781d14d07a52e149f848824dcceafcad85aec3c7a04fe3e4b015af5ca23cc"
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "점 $A=(0,3)$과 중심 $(8,3)$, 반지름 $5/2$인 원이 있다."
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 $A=(0,3)$과 중심 $(8,3)$, 반지름 $5/2$인 원이 있다."
+          },
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "$x$축 위의 $P$와 원 위의 $Q$에서 $AP+PQ$가 최소일 때 삼각형 $APQ$의 넓이는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "$x$축 위의 $P$와 원 위의 $Q$에서 $AP+PQ$가 최소일 때 삼각형 $APQ$의 넓이는?"
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "$x$축 위의 $P$와 원 위의 $Q$에서 $AP+PQ$가 최소일 때 삼각형 $APQ$의 넓이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭이동",
+            "src": "solution",
+            "quote": "[키포인트] 반사점을 이용해 꺾은 길이를 직선 거리로 바꾼 뒤 원에서 가장 가까운 점을 선택한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 대칭이동에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "최단거리",
+            "src": "solution",
+            "quote": "최단 경로는 $A'C$ 위에 있고 $P=(4,0)$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 최단거리에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "$AP=5$, $Q$에서 이 직선까지 거리는 $12/5$이므로 넓이는 $6$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "대칭점 $A'=(0,-3)$에서 중심 $C$까지의 거리는 $10$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_e8621c68f361d2317c905748fda82c46653c91542416b8a97370aec98e31696e"
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $x^2+y^2=25$와 직선 $3x+4y=10$의 교점을 $A,B$라 한다."
+          },
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "원 위의 $P$에 대하여 삼각형 $PAB$의 넓이가 최대일 때 $P$에서의 접선은 $3x+4y=c$이다."
+          },
+          {
+            "term": "접선",
+            "src": "stem",
+            "quote": "원 위의 $P$에 대하여 삼각형 $PAB$의 넓이가 최대일 때 $P$에서의 접선은 $3x+4y=c$이다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "원 $x^2+y^2=25$와 직선 $3x+4y=10$의 교점을 $A,B$라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$c$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "[키포인트] 밑변이 고정된 삼각형의 넓이가 최대일 때 나머지 꼭짓점은 원에서 밑변 직선까지 거리가 가장 먼 점이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "최댓값",
+            "src": "solution",
+            "quote": "[키포인트] 밑변이 고정된 삼각형의 넓이가 최대일 때 나머지 꼭짓점은 원에서 밑변 직선까지 거리가 가장 먼 점이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 최댓값에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "중심에서 밑변까지의 거리는 $2$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "가장 먼 원 위의 점은 중심에서 법선 $(3,4)$와 반대 방향으로 반지름만큼 간 $(-3,-4)$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_daa982ae7be25da2bccf5f68cf6247419b0e516d9547a118dcfaeaabf6f27663"
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "$1$부터 $32$까지의 홀수 중 일부로 이루어진 집합 $B$에서 공집합 및 한 원소 부분집합을 제외한 부분집합 수는 $11$이다."
+          },
+          {
+            "term": "부분집합",
+            "src": "stem",
+            "quote": "$1$부터 $32$까지의 홀수 중 일부로 이루어진 집합 $B$에서 공집합 및 한 원소 부분집합을 제외한 부분집합 수는 $11$이다."
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "$1$부터 $32$까지의 홀수 중 일부로 이루어진 집합 $B$에서 공집합 및 한 원소 부분집합을 제외한 부분집합 수는 $11$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "원소 합의 최댓값에서 최솟값을 뺀 값은?"
+          },
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "원소 합의 최댓값에서 최솟값을 뺀 값은?"
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "원소 합의 최댓값에서 최솟값을 뺀 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부분집합",
+            "src": "solution",
+            "quote": "[키포인트] 부분집합 수에서 원소 수를 찾은 뒤 합동류 제한과 최댓값·최솟값 조건을 함께 반영한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_0887323fdf5e4abc44099c4e5382ba1b462a17ba791dae2f49bc9bd26e80cb95"
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "사각형",
+            "src": "stem",
+            "quote": "사각형 $A(0,0)B(0,10)C(6,12)D(6,2)$에서 $P,Q$는 각각 변 $AB,DC$ 내부에 있다."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "선분 $PQ$가 최소일 때 $P$의 $y$좌표는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "선분 $PQ$가 최소일 때 $P$의 $y$좌표는?"
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "선분 $PQ$가 최소일 때 $P$의 $y$좌표는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행",
+            "src": "solution",
+            "quote": "[키포인트] 평행한 두 변 위의 분할점을 변수로 놓고 넓이 조건으로 두 변수의 합을 고정한 뒤 연결선의 길이를 최소화한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "최솟값",
+            "src": "solution",
+            "quote": "[키포인트] 평행한 두 변 위의 분할점을 변수로 놓고 넓이 조건으로 두 변수의 합을 고정한 뒤 연결선의 길이를 최소화한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 최솟값에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "[키포인트] 평행한 두 변 위의 분할점을 변수로 놓고 넓이 조건으로 두 변수의 합을 고정한 뒤 연결선의 길이를 최소화한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "$P=(0,u),Q=(6,2+v)$의 거리는 $u=2+v$일 때 최소이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_f16ed047cdcd66d6636a85d1208cbe2fe0442d527c1d25d592fd55c067b4a64c"
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $x^2+y^2-4x+2y=4$를 위로 $3$만큼 옮긴 뒤 $y$축에 대칭한 원의 중심을 $C$라 한다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "$x+y=1$에 수직이고 $C$에서 거리가 $\\sqrt2$인 두 직선 중 작은 $y$절편을 풀이와 함께 구하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "$x+y=1$에 수직이고 $C$에서 거리가 $\\sqrt2$인 두 직선 중 작은 $y$절편을 풀이와 함께 구하시오."
+          },
+          {
+            "term": "절편",
+            "src": "stem",
+            "quote": "$x+y=1$에 수직이고 $C$에서 거리가 $\\sqrt2$인 두 직선 중 작은 $y$절편을 풀이와 함께 구하시오."
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$x+y=1$에 수직이고 $C$에서 거리가 $\\sqrt2$인 두 직선 중 작은 $y$절편을 풀이와 함께 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "[키포인트] 원의 중심에 이동을 순서대로 적용하고 원하는 방향의 직선군에 거리 조건을 대입한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "[키포인트] 원의 중심에 이동을 순서대로 적용하고 원하는 방향의 직선군에 거리 조건을 대입한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "[키포인트] 원의 중심에 이동을 순서대로 적용하고 원하는 방향의 직선군에 거리 조건을 대입한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "거리 조건 $|b-4|/\\sqrt2=\\sqrt2$에서 $b=2,6$이므로 작은 절편은 $2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 절댓값에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "수선",
+            "src": "stem",
+            "quote": "$x+y=1$에 수직이고 $C$에서 거리가 $\\sqrt2$인 두 직선 중 작은 $y$절편을 풀이와 함께 구하시오."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_bc5e45f1eaa6d6ddaa9b669bea9e2c646cbb91d1851297be1fa40a039baa70c9"
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "집합 $\\{1,2,3,4,5,6,7\\}$의 부분집합 중 최댓값과 최솟값의 차가 $4$이고 원소의 수가 $3$인 모든 부분집합을 고른다."
+          },
+          {
+            "term": "부분집합",
+            "src": "stem",
+            "quote": "집합 $\\{1,2,3,4,5,6,7\\}$의 부분집합 중 최댓값과 최솟값의 차가 $4$이고 원소의 수가 $3$인 모든 부분집합을 고른다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "그 부분집합들의 원소 합을 모두 더한 값을 풀이와 함께 구하시오."
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "그 부분집합들의 원소 합을 모두 더한 값을 풀이와 함께 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "[키포인트] 최솟값과 최댓값을 정하면 가운데 원소의 포함은 자유로우므로 각 원소가 나타나는 횟수로 합을 계산한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "포함관계",
+            "src": "solution",
+            "quote": "[키포인트] 최솟값과 최댓값을 정하면 가운데 원소의 포함은 자유로우므로 각 원소가 나타나는 횟수로 합을 계산한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 포함관계에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_b20cb8107273b646218f6b3149b0d0720eda212ac1e519d0a71cbb8f6ea733ee"
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "중심 $(t,t+h(t))$, 반지름 $t$인 원과 직선 $y=k$의 교점 수를 $g(t)$라 한다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "중심 $(t,t+h(t))$, 반지름 $t$인 원과 직선 $y=k$의 교점 수를 $g(t)$라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "$a-3<t<a$의 모든 $t$가 양수이고 $g(t)=2$가 되는 모든 정수 $a$의 합을 풀이와 함께 구하시오."
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$a-3<t<a$의 모든 $t$가 양수이고 $g(t)=2$가 되는 모든 정수 $a$의 합을 풀이와 함께 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "점과직선사이의거리",
+            "src": "solution",
+            "quote": "[키포인트] 교점 두 개 조건을 중심과 직선 사이 거리가 반지름보다 작다는 부등식으로 바꾸고 구간별로 푼다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 점과직선사이의거리에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "구간",
+            "src": "solution",
+            "quote": "[키포인트] 교점 두 개 조건을 중심과 직선 사이 거리가 반지름보다 작다는 부등식으로 바꾸고 구간별로 푼다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "교점",
+            "src": "solution",
+            "quote": "[키포인트] 교점 두 개 조건을 중심과 직선 사이 거리가 반지름보다 작다는 부등식으로 바꾸고 구간별로 푼다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "[키포인트] 교점 두 개 조건을 중심과 직선 사이 거리가 반지름보다 작다는 부등식으로 바꾸고 구간별로 푼다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "$a-3<t<a$의 모든 $t$가 양수이고 $g(t)=2$가 되는 모든 정수 $a$의 합을 풀이와 함께 구하시오."
+          },
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "양수 $t$에 대해 $h(t)$는 $t\\le6$이면 $(t-2)(t-6)$, $t>6$이면 $(t-6)(t-10)$이다."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_918757ec112f85f5a78f06d61e435a3f8125509d02c9c6b3ffd2c678b30da2c4"
+    }
+  ]
+}
