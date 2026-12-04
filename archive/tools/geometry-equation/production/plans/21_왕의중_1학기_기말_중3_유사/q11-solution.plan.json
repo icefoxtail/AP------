@@ -1,1 +1,49 @@
-{"capability":"piecewise-polynomial-spike-v1","graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["0","0","-5/3"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"V","x":"0","y":"0","marker":"NONE"}],"axisTickValues":{"x":[],"y":[]}},"caption":"해설: 원점을 꼭짓점으로 하는 아래로 열린 포물선은 x>0에서 감소한다.","accessibilityDescription":"y=−5x²/3의 포물선. x=0을 기준으로 오른쪽에서 함수값이 내려간다.","sourceQuote":"감소하는 $x$의 값의 범위는?","sourceConditions":[{"id":"formula","condition":"y=−5x²/3","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"vertex","condition":"대칭축 x=0","mappedTo":"graphPlan.requiredPoints[0]"}],"newVisualInformation":["함수의 부호와 축을 실제 이차곡선으로 결속한다."]}
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "-5/3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "해설: 원점을 꼭짓점으로 하는 아래로 열린 포물선은 x>0에서 감소한다.",
+  "accessibilityDescription": "y=−5x²/3의 포물선. x=0을 기준으로 오른쪽에서 함수값이 내려간다.",
+  "sourceQuote": "감소하는 $x$의 값의 범위는?",
+  "sourceConditions": [
+    {
+      "id": "formula",
+      "condition": "y=−5x²/3",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "대칭축 x=0",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "함수의 부호와 축을 실제 이차곡선으로 결속한다."
+  ],
+  "coordinatePlacement": "PANEL"
+}

@@ -719,7 +719,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_순천고_1학기_기말_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "두 사인법칙으로 얻은 PA, PB와 끼인각 60도를 이용해 AB를 구하는 삼각형.",
+    "solutionImageCaption": "두 사인법칙으로 얻은 PA, PB와 끼인각 60도를 이용해 AB를 구하는 삼각형.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 17,
@@ -764,7 +769,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_순천고_1학기_기말_고2_수학I_유사/q17-solution.svg",
+    "solutionImageAlt": "직각삼각형으로 얻은 AD, CD 및 공통 길이 x, 목표 y를 표시하고 각 CDB=120도를 나타낸다.",
+    "solutionImageCaption": "직각삼각형으로 얻은 AD, CD 및 공통 길이 x, 목표 y를 표시하고 각 CDB=120도를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,

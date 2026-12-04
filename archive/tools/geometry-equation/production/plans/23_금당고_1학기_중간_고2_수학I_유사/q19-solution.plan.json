@@ -15,7 +15,8 @@
         ],
         "sourceDomain": {
           "kind": "NATURAL_LOG_AFFINE"
-        }
+        },
+        "referenceLabelPoint": "B"
       },
       {
         "id": "f",
@@ -28,7 +29,8 @@
         ],
         "sourceDomain": {
           "kind": "ALL_REALS"
-        }
+        },
+        "referenceLabelPoint": "A"
       }
     ],
     "identityLine": false,
@@ -53,17 +55,17 @@
         },
         {
           "id": "A",
-          "curve": "f",
-          "curveX": "0",
           "onCircle": "circ",
-          "coordinates": true
+          "coordinates": true,
+          "x": "0",
+          "y": "6"
         },
         {
           "id": "B",
-          "curve": "g",
-          "curveX": "-1",
           "onCircle": "circ",
-          "coordinates": true
+          "coordinates": true,
+          "x": "-1",
+          "y": "0"
         }
       ],
       "polygons": [
@@ -104,7 +106,8 @@
       "condition": "A(0,6), B(-1,0), O(0,0)이고 OA⊥OB",
       "mappedTo": [
         "graphPlan.overlays.points",
-        "graphPlan.overlays.polygons"
+        "graphPlan.overlays.polygons",
+        "pointNames"
       ]
     },
     {
@@ -120,5 +123,10 @@
     "지수곡선과 로그곡선 각각의 절편 A와 B를 같은 좌표평면에서 대조",
     "세 점 A·B·O가 원 위에 있고 직각을 끼는 AB가 지름인 관계",
     "원 넓이 37π/4와 피타고라스 식 AB²=37의 연결"
-  ]
+  ],
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "O": "O"
+  }
 }
