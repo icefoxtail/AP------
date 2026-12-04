@@ -1,0 +1,135 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "tAB",
+        "ownerSegment": "sAB",
+        "text": "4개",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "tBC",
+        "ownerSegment": "sBC",
+        "text": "2개",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "tCA",
+        "ownerSegment": "sCA",
+        "text": "3개",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "figureRole": "problem",
+  "caption": "세 마을 사이 도로의 수와 경유 관계의 배치",
+  "accessibilityDescription": "세 마을 사이 도로의 수와 경유 관계의 배치",
+  "sourceQuote": "A, B, C 세 마을 사이를 양방향 도로가 잇는다. A와 B 사이",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 마을 사이 도로의 수와 경유 관계",
+      "sourceQuote": "A, B, C 세 마을 사이를 양방향 도로가 잇는다. A와 B 사이",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "세 마을 사이 도로의 수와 경유 관계의 배치"
+  ]
+}
