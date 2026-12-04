@@ -1,0 +1,173 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "25",
+              "denominator": "13"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-60",
+              "denominator": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "rational",
+            "numerator": "5",
+            "denominator": "12"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "rational",
+            "numerator": "-65",
+            "denominator": "12"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "conditionAudits": [
+      {
+        "id": "tan1",
+        "kind": "TANGENCY_AT_POINT",
+        "refs": [
+          "circle",
+          "T",
+          "L1"
+        ],
+        "sourceConditionId": "condition"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "P",
+    "T"
+  ],
+  "displayLines": [
+    "L1"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "C",
+        "T"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 515
+  },
+  "coordinateLabels": [],
+  "figureRole": "solution",
+  "sourceQuote": "수직선 $x=13$은 접하지 않는다. 접선을 $y=m(x-13)",
+  "caption": "양의 기울기를 갖는 접선과 접점에서 수직인 반지름을 표시하였다.",
+  "accessibilityDescription": "양의 기울기를 갖는 접선과 접점에서 수직인 반지름을 표시하였다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "원 $x^2+y^2=25$의 외부점 $(13,0)$에서 그은 접선 중 기울기가 양수인 직선의 $y$절편을 $b$라 한다. $-12b$의 값은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "양의 기울기를 갖는 접선과 접점에서 수직인 반지름을 표시하였다."
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinatePlacement": "PANEL",
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사2/q08-solution.svg",
+  "reason": "양의 기울기를 갖는 접선과 접점에서 수직인 반지름을 표시하였다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사2_plans/engine_evidence/q08-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사2_plans/engine_evidence/q08-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사2/q08-solution.svg"
+  }
+}

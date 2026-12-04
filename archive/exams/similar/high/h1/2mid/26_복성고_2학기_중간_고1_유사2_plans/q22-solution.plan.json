@@ -135,6 +135,48 @@
         },
         "outputType": "LINE",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L4",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L5",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-3"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -145,7 +187,9 @@
   "displayLines": [
     "L1",
     "L2",
-    "L3"
+    "L3",
+    "L4",
+    "L5"
   ],
   "displayCircles": [
     "circle"
@@ -161,8 +205,8 @@
   ],
   "figureRole": "solution",
   "sourceQuote": "조건은 $A\\cap B$의 모든 점이 $C$에 속한다는 뜻이다.",
-  "caption": "세로선 x=2와 원의 두 교점이 각각 y=1과 y=−1 위에 놓이는 경우를 표시하였다.",
-  "accessibilityDescription": "세로선 x=2와 원의 두 교점이 각각 y=1과 y=−1 위에 놓이는 경우를 표시하였다.",
+  "caption": "세로선 x=−2와 x=2는 원을 y=±1에서 만나고, 오른쪽의 x=3에서는 교점이 없다.",
+  "accessibilityDescription": "세로선 x=−2와 x=2는 원을 y=±1에서 만나고, 오른쪽의 x=3에서는 교점이 없다.",
   "sourceConditions": [
     {
       "id": "condition",
@@ -171,9 +215,19 @@
     }
   ],
   "newVisualInformation": [
-    "세로선 x=2와 원의 두 교점이 각각 y=1과 y=−1 위에 놓이는 경우를 표시하였다."
+    "세로선 x=−2와 x=2는 원을 y=±1에서 만나고, 오른쪽의 x=3에서는 교점이 없다."
   ],
-  "status": "ENGINE_RENDERED",
+  "axisTickValues": {
+    "x": [
+      "-2",
+      "2",
+      "3"
+    ],
+    "y": [
+      "-1",
+      "1"
+    ]
+  },
   "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사2/q22-solution.svg",
   "reason": "세로선 x=2와 원의 두 교점이 각각 y=1과 y=−1 위에 놓이는 경우를 표시하였다.",
   "engineEvidence": {

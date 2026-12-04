@@ -83,6 +83,48 @@
         },
         "outputType": "POINT",
         "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -90,7 +132,9 @@
     "A",
     "B",
     "C",
-    "D"
+    "D",
+    "P",
+    "Q"
   ],
   "coordinateLabels": [],
   "displaySegments": [
@@ -121,12 +165,20 @@
         "D",
         "A"
       ]
+    },
+    {
+      "id": "partition",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "dashed": true
     }
   ],
   "displayLines": [],
   "displayCircles": [],
-  "caption": "점 P와 Q가 놓이는 두 평행한 변 AB와 DC의 위치를 확인한다.",
-  "accessibilityDescription": "점 P와 Q가 놓이는 두 평행한 변 AB와 DC의 위치를 확인한다.",
+  "caption": "P와 Q가 서로 마주 보는 변 위에 있고, 점선 PQ가 주어진 넓이비 3:1로 평행사변형을 나누는 한 예이다.",
+  "accessibilityDescription": "P와 Q가 서로 마주 보는 변 위에 있고, 점선 PQ가 주어진 넓이비 3:1로 평행사변형을 나누는 한 예이다.",
   "sourceQuote": "평행사변형 $A(0,0)B(8,0)C(10,4)D(2,4)$의 ",
   "sourceConditions": [
     {
@@ -136,12 +188,11 @@
     }
   ],
   "newVisualInformation": [
-    "점 P와 Q가 놓이는 두 평행한 변 AB와 DC의 위치를 확인한다."
+    "P와 Q가 서로 마주 보는 변 위에 있고, 점선 PQ가 주어진 넓이비 3:1로 평행사변형을 나누는 한 예이다."
   ],
   "figureRole": "problem",
-  "status": "ENGINE_RENDERED",
   "assetPath": "assets/images/26_금당고_2학기_중간_고1_유사2/q17-problem.svg",
-  "reason": "점 P와 Q가 놓이는 두 평행한 변 AB와 DC의 위치를 확인한다.",
+  "reason": "P와 Q가 서로 마주 보는 변 위에 있고, 점선 PQ가 주어진 넓이비 3:1로 평행사변형을 나누는 한 예이다.",
   "engineEvidence": {
     "resultPath": "archive/exams/similar/high/h1/2mid/26_금당고_2학기_중간_고1_유사2_plans/engine_evidence/q17-problem-result.json",
     "statePath": "archive/exams/similar/high/h1/2mid/26_금당고_2학기_중간_고1_유사2_plans/engine_evidence/q17-problem-state.json",

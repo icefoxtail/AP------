@@ -1,0 +1,194 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "chord",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-3"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "chord"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "pair",
+        "op": "INTERSECTION",
+        "inputs": [
+          "chord",
+          "circle"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "pair"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "C",
+            "H"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "B",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "pair"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "C",
+            "H"
+          ],
+          "sign": -1
+        }
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "H",
+    "A",
+    "B"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "C",
+        "H"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [
+    "chord"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "rightAngles": [
+    {
+      "id": "right1",
+      "refs": [
+        "C",
+        "H",
+        "A"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "caption": "가능한 두 중심 중 오른쪽 중심을 그렸다. 현의 중점까지의 거리와 반현을 두 직각변으로 삼아 반지름을 확인한다.",
+  "accessibilityDescription": "가능한 두 중심 중 오른쪽 중심을 그렸다. 현의 중점까지의 거리와 반현을 두 직각변으로 삼아 반지름을 확인한다.",
+  "sourceQuote": "원의 넓이를 이등분하는 직선은 중심을 지나고, 다른 원의 현 길",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "직선 $x=a$가 원 $x^2+y^2-6x+2y=6$의 넓이를 이등분한다. 이 직선이 원 $(x-b)^2+y^2=25$에 길이가 $8$인 현을 만든다. 가능한 두 $b$의 차의 절댓값은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "가능한 두 중심 중 오른쪽 중심을 그렸다. 현의 중점까지의 거리와 반현을 두 직각변으로 삼아 반지름을 확인한다."
+  ],
+  "figureRole": "solution",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고1_유사3/q12-solution.svg",
+  "reason": "가능한 두 중심 중 오른쪽 중심을 그렸다. 현의 중점까지의 거리와 반현을 두 직각변으로 삼아 반지름을 확인한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_금당고_2학기_중간_고1_유사3_plans/engine_evidence/q12-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_금당고_2학기_중간_고1_유사3_plans/engine_evidence/q12-solution-state.json",
+    "svgPath": "archive/assets/images/26_금당고_2학기_중간_고1_유사3/q12-solution.svg"
+  }
+}

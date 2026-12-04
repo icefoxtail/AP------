@@ -1,0 +1,113 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-4"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "19"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "P"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayLines": [
+    "L1"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "직선은 $(x+1)+k(y-4)=0$이므로 고정점 $P(-1,4",
+  "caption": "고정점 P를 지나는 직선 중 선분 AP와 수직인 직선에서 점 A와의 거리가 최대가 된다.",
+  "accessibilityDescription": "고정점 P를 지나는 직선 중 선분 AP와 수직인 직선에서 점 A와의 거리가 최대가 된다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "직선 $x+ky-4k+1=0$과 점 $A(2,0)$ 사이의 거리가 최대인 경우 이 직선이 점 $(s,0)$을 지난다. $3s$의 값은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "고정점 P를 지나는 직선 중 선분 AP와 수직인 직선에서 점 A와의 거리가 최대가 된다."
+  ],
+  "assetPath": "assets/images/26_팔마고_2학기_중간_고1_유사3/q15-solution.svg",
+  "reason": "고정점 P를 지나는 직선 중 선분 AP와 수직인 직선에서 점 A와의 거리가 최대가 된다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사3_plans/engine_evidence/q15-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사3_plans/engine_evidence/q15-solution-state.json",
+    "svgPath": "archive/assets/images/26_팔마고_2학기_중간_고1_유사3/q15-solution.svg"
+  }
+}
