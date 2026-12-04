@@ -1,0 +1,114 @@
+{
+  "capability": "exp-log-pair-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "exp-log-pair",
+    "curves": [
+      {
+        "id": "f",
+        "family": "logarithmic-affine",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "-1",
+          "0"
+        ],
+        "sourceDomain": {
+          "kind": "NATURAL_LOG_AFFINE"
+        }
+      },
+      {
+        "id": "g",
+        "family": "exponential-affine",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "1"
+        ],
+        "sourceDomain": {
+          "kind": "ALL_REALS"
+        }
+      }
+    ],
+    "identityLine": true,
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "v",
+          "x": "1",
+          "labelAt": "START"
+        },
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "1",
+          "labelAt": "END"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "함수 $y=\\log_3(x-1)$의 그래프의 특징",
+  "caption": "로그곡선은 x>1에서 증가하며, 그 역함수의 그래프와 직선 y=x에 대하여 대칭이다.",
+  "accessibilityDescription": "로그곡선 y=log₃(x−1)과 역함수 y=3ˣ+1을 같은 눈금의 좌표평면에 표시한다. 두 곡선의 점 (2,0)과 (0,2), 점선 y=x, 서로 대응하는 점근선 x=1과 y=1을 구별하여 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "logarithm-and-domain",
+      "condition": "발문의 함수는 y=log₃(x−1)이다. 진수 x−1>0이므로 정의역은 x>1이고 밑 3>1이므로 증가한다.",
+      "mappedTo": [
+        "graphPlan.curves[0].family",
+        "graphPlan.curves[0].base",
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.curves[0].sourceDomain"
+      ]
+    },
+    {
+      "id": "inverse-function",
+      "condition": "현재 해설에서 x와 y를 바꾸고 지수형태로 고치면 y=3^x+1이다. 이를 두 번째 실제 곡선으로 그린다.",
+      "mappedTo": [
+        "graphPlan.curves[1].family",
+        "graphPlan.curves[1].base",
+        "graphPlan.curves[1].coefficients",
+        "graphPlan.curves[1].sourceDomain"
+      ]
+    },
+    {
+      "id": "reflection-axis",
+      "condition": "보기 ⑤와 해설의 y=x 대칭 관계를 점선 y=x로 보인다. 이 capability의 공식 동일 눈금 좌표계로 대칭의 각도를 보존한다.",
+      "mappedTo": [
+        "graphPlan.family",
+        "graphPlan.identityLine"
+      ]
+    },
+    {
+      "id": "asymptote-pair",
+      "condition": "로그의 수직점근선 x=1과 역함수의 수평점근선 y=1은 y=x 대칭으로 대응한다. 엔진이 곡선의 점근선으로 판정하는 두 선에 식 라벨을 붙인다.",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0].x",
+        "graphPlan.overlays.lines[0].labelAt",
+        "graphPlan.overlays.lines[1].slope",
+        "graphPlan.overlays.lines[1].intercept",
+        "graphPlan.overlays.lines[1].labelAt"
+      ]
+    },
+    {
+      "id": "reference-point-pair",
+      "condition": "정확한 식으로부터 엔진이 로그의 진수 1인 점 (2,0)과 역함수의 지수 0인 점 (0,2)를 계산해 표시한다. 이 두 점은 좌표를 맞바꾼 대칭점이다.",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.curves[1].coefficients",
+        "graphPlan.identityLine"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원래 로그곡선과 역함수의 곡선 각각에 정확한 식 라벨을 연결한다.",
+    "x축·y축과 구별되는 점선 y=x 및 같은 길이의 가로·세로 한 눈금으로 역함수 대칭을 보여 준다.",
+    "점 (2,0)과 (0,2), 점근선 x=1과 y=1의 대응으로 좌표를 바꾼다는 뜻을 보여 준다."
+  ]
+}

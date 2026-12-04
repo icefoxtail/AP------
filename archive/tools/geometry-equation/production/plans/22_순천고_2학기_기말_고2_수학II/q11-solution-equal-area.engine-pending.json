@@ -1,0 +1,35 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "studentAssetStatus": "MANUAL_ACTIVE_ENGINE_PENDING",
+  "sourceFile": "archive/exams/original/high/h2/2final/22_순천고_2학기_기말_고2_수학II.js",
+  "questionUid": "qid_v1_7fe1794194a0fd564d51838ba5a4acad27a4ebdd2eb933d3b5f3583d7cb1ac94",
+  "ordinal": 11,
+  "axis": "S",
+  "asset": "archive/assets/images/22_순천고_2학기_기말_고2_수학II/q11-solution-equal-area.svg",
+  "manualExceptionId": "suncheon-h2-q11-cube-root-bisection-20261204",
+  "sourceQuote": {
+    "field": "content",
+    "text": "곡선 $y=x^2-2x$와 직선 $y=kx$로 둘러싸인 부분의 넓이가 $x$축에 의하여 이등분"
+  },
+  "neededCapability": "양의 대수적 실근 L³=16을 다항 그래프의 기울기 k=L−2, 교점 L, 음영 영역 끝점에서 공유하도록 지원해야 한다. 가치 표시에는 정확한 세제곱근을 보존한다.",
+  "spec": {
+    "L": "real positive cube root of 16",
+    "k": "L-2",
+    "curve": "y=x^2-2x",
+    "line": "y=(L-2)x",
+    "intersections": [
+      "(0,0)",
+      "(L,(L-2)L)"
+    ],
+    "xAxisRootsOfParabola": [
+      0,
+      2
+    ],
+    "lowerArea": "integral(2x−x²,0,2)=4/3",
+    "upperArea": "L³/6−4/3=4/3",
+    "drawing": "동일한 x·y 축척으로 이차 베지에 곡선을 정확히 표현하고 단일 L로 경계·직선·교점 좌표를 평가한다.",
+    "engineStyleReference": "archive/assets/images/22_순천고_2학기_기말_고2_수학II/q11-solution-v2.svg",
+    "typesetting": "production/typography.mjs MathJax frozen fragments"
+  },
+  "authoringNote": "기존 L=5/2 개형 plan은 별도 예시로 보존한다. 신규 학생 그림에서 두 영역은 실제로 같다."
+}

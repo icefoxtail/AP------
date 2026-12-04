@@ -135,37 +135,40 @@
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "f(x)=x^3-x+5; tangency with slope 2 occurs at x=±1, with contacts (-1,5),(1,5) and lines l1:y=2x+3, l2:y=2x+7.",
+      "condition": "f=x³-x+5의 기울기 2인 접점은 (-1,5),(1,5)이며 두 접선은 y=2x+3,y=2x+7이다. 접점은 requiredPoints의 극점이 아니라 overlays.points의 curveX=-1,1에 구현된다.",
       "mappedTo": [
-        "graphPlan.pieces",
-        "graphPlan.referenceCurves",
-        "graphPlan.requiredPoints"
+        "graphPlan.pieces[0].coefficients",
+        "graphPlan.referenceLines[0]",
+        "graphPlan.referenceLines[1]",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]"
       ]
     },
     {
       "id": "c2",
-      "condition": "The other intersections are (-2,-1) and (2,11); the two separate curve-line areas are A=B=27/4.",
+      "condition": "나머지 교점은 (-2,-1),(2,11)이다. 첫째 영역은 [-2,1]에서 f와 첫째 접선 사이이고 둘째 영역은 [-1,2]에서 둘째 접선과 f 사이이다.",
       "mappedTo": [
-        "graphPlan.referenceCurves",
-        "graphPlan.requiredPoints",
+        "graphPlan.referenceLines",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[3]",
         "graphPlan.regions"
       ]
     },
     {
       "id": "c3",
-      "condition": "The four points form a parallelogram of area S=12; 2A+2B-S=15.",
+      "condition": "네 교점을 X,T2,B,T1 순서로 이은 평행사변형 윤곽은 overlays.polygons[0]에 구현된다.",
       "mappedTo": [
+        "graphPlan.overlays.polygons[0]",
         "caption"
       ]
     }
   ],
   "newVisualInformation": [
-    "Show the exact source cubic with both rational tangent lines and the four exact contact/other-intersection coordinates.",
-    "Separate the two source area regions: A lies between f and l1 on [−2,1], and B lies between l2 and f on [−1,2]; each is exactly 27/4. The four parallelogram vertices and S=12 are preserved, while the polygon outline itself remains unplotted.",
-    "사용자 사유: 함수 그래프가 풀이 이해에 도움이 되는 문항은 실제 곡선 도식으로 보조한다.",
-    "네 교점을 잇는 윤곽으로 평행사변형 관계를 도식에서 보존한다."
+    "정확한 삼차곡선, 두 평행한 접선, 네 접점·나머지 교점의 좌표를 나타낸다.",
+    "f와 l1 사이 [-2,1] 영역, l2와 f 사이 [-1,2] 영역을 구분하고 네 교점을 잇는 평행사변형 윤곽을 표시한다."
   ],
-  "sourceQuote": "[접선 두 개] $f(x)=x^3-x+5$이므로 $f'(x)=3x^2-1$. 기울기가 2이면 $3x^2-1=2$, $x=\\pm1$. $f(1)=f(-1)=5$이다.\n$x=1$의 접선은 $l_1:y=2x+3$, $x=-1$의 접선은 $l_2:y=2x+7$이다(이름은 서로 바뀌어도 넓이 합은 같다).\n$f(x)-(2x+3)=(x-1)^2(x+2)$이므로 접선 $l_1$과의 교점은 $x=-2,1$. 둘러싸인 넓이 $A=\\int_{-2}^1(x-1)^2(x+2)dx=\\frac{27}{4}$.\n$f(x)-(2x+7)=(x+1)^2(x-2)$이므로 $l_2$와의 교점은 $x=-1,2$. 넓이 $B=\\int_{-1}^2(2-x)(x+1)^2dx=\\frac{27}{4}$.\n네 교점의 좌표는 $(-2,-1),(1,5),(-1,5),(2,11)$이다. 두 접선은 기울기가 같으므로 평행하다. 따라서 네 점을 이으면 평행사변형이 된다.\n[삼각형으로 넓이 구하기] $y=5$ 위의 두 점 $(-1,5),(1,5)$를 이은 선분의 길이는 $2$이다. 이 선분을 공통 밑변으로 하여 아래쪽 꼭짓점 $(-2,-1)$까지의 높이는 $5-(-1)=6$, 위쪽 꼭짓점 $(2,11)$까지의 높이는 $11-5=6$이다. 따라서 두 삼각형의 넓이 합은 $S=\\frac12\\cdot2\\cdot6+\\frac12\\cdot2\\cdot6=12$이다. 밑변과 높이만으로 넓이를 구했다.\n따라서 $2A+2B-S=2\\cdot\\frac{27}{4}+2\\cdot\\frac{27}{4}-12=27-12=\\boxed{15}$.\n[검산] $A,B$는 절댓값 넓이이고 $S$는 네 점을 꼭짓점으로 하는 사각형의 넓이로, 중복된 접점은 별도 꼭짓점으로 세지 않는다.",
+  "sourceQuote": "곡선 $y=f(x)$에 접하고 기울기가 2인 두 접선",
   "pointNames": {
     "X": "X",
     "T2": "T_2",
