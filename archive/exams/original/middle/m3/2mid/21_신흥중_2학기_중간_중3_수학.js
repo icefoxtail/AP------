@@ -320,6 +320,11 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_수학/q6-solution.svg",
+    "solutionImageAlt": "반지름 OA는 1이고 각 AOB는 35도이다. AB의 길이는 약 0.5736, OB의 길이는 약 0.8192이다. OD에서 OB를 뺀 BD의 길이는 약 0.1808이다.",
+    "solutionImageCaption": "반지름 OA는 1이고 각 AOB는 35도이다. AB의 길이는 약 0.5736, OB의 길이는 약 0.8192이다. OD에서 OB를 뺀 BD의 길이는 약 0.1808이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
     "score": 3,
     "level": "중",
     "category": "삼각비와 길이",

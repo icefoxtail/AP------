@@ -3,16 +3,27 @@
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
     "realization": {
-      "recipeId": "SOURCE_COORDINATE_AXES_v1",
-      "unit": "source-coordinate",
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
       "reflectionEquivalent": false
     },
     "nodes": [
       {
         "id": "O",
-        "op": "NORMALIZATION_ORIGIN",
+        "op": "SOURCE_POINT",
         "inputs": [],
-        "args": {},
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
         "outputType": "POINT",
         "factRole": "GIVEN"
       },
@@ -96,26 +107,6 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "C",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "1"
-            },
-            {
-              "kind": "rational",
-              "numerator": "35010377",
-              "denominator": "50000000"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "Y",
         "op": "SOURCE_POINT",
         "inputs": [],
@@ -134,19 +125,6 @@
         },
         "outputType": "POINT",
         "factRole": "GIVEN"
-      },
-      {
-        "id": "U",
-        "op": "NORMALIZATION_AXIS",
-        "inputs": [],
-        "args": {
-          "length": {
-            "kind": "integer",
-            "value": "1"
-          }
-        },
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "unit",
@@ -171,7 +149,6 @@
     "B",
     "D",
     "T",
-    "C",
     "Y"
   ],
   "displayLines": [],
@@ -206,33 +183,19 @@
       ]
     },
     {
-      "id": "s4",
-      "refs": [
-        "O",
-        "D"
-      ]
-    },
-    {
-      "id": "s5",
-      "refs": [
-        "A",
-        "C"
-      ]
-    },
-    {
-      "id": "s6",
-      "refs": [
-        "D",
-        "C"
-      ]
-    },
-    {
       "id": "s7",
       "refs": [
         "Y",
         "A"
       ],
       "dashed": true
+    },
+    {
+      "id": "axisY",
+      "refs": [
+        "O",
+        "T"
+      ]
     }
   ],
   "rightAngles": [
@@ -242,14 +205,6 @@
         "O",
         "B",
         "A"
-      ]
-    },
-    {
-      "id": "right1",
-      "refs": [
-        "O",
-        "D",
-        "C"
       ]
     }
   ],
@@ -261,29 +216,9 @@
   "planeMarks": {
     "expressionLabels": [
       {
-        "id": "length0",
-        "ownerSegment": "s0",
-        "text": "1"
-      },
-      {
-        "id": "length1",
-        "ownerSegment": "s1",
+        "id": "sinVal",
+        "ownerSegment": "s7",
         "text": "0.5736"
-      },
-      {
-        "id": "length2",
-        "ownerSegment": "s2",
-        "text": "0.8192"
-      },
-      {
-        "id": "length3",
-        "ownerSegment": "s3",
-        "text": "0.1808"
-      },
-      {
-        "id": "length4",
-        "ownerSegment": "s4",
-        "text": "1"
       }
     ],
     "angles": [
@@ -308,19 +243,37 @@
         "to": "D",
         "side": "MINOR"
       }
+    ],
+    "dimensions": [
+      {
+        "id": "dOB",
+        "from": "O",
+        "to": "B",
+        "label": "0.8192",
+        "side": "BELOW",
+        "style": "BAR"
+      },
+      {
+        "id": "dBD",
+        "from": "B",
+        "to": "D",
+        "label": "0.1808",
+        "side": "BELOW",
+        "style": "BAR"
+      }
     ]
   },
   "coordinateCanvas": {
-    "width": 620,
-    "height": 460
+    "width": 720,
+    "height": 430
   },
-  "caption": "cos35°=OB≈0.8192, sin35°=AB≈0.5736 및 BD=1−0.8192=0.1808; 원본 사분원과 수선",
-  "accessibilityDescription": "cos35°=OB≈0.8192, sin35°=AB≈0.5736 및 BD=1−0.8192=0.1808; 원본 사분원과 수선",
+  "caption": "반지름 OA는 1이고 각 AOB는 35도이다. AB의 길이는 약 0.5736, OB의 길이는 약 0.8192이다. OD에서 OB를 뺀 BD의 길이는 약 0.1808이다.",
+  "accessibilityDescription": "반지름 OA는 1이고 각 AOB는 35도이다. AB의 길이는 약 0.5736, OB의 길이는 약 0.8192이다. OD에서 OB를 뺀 BD의 길이는 약 0.1808이다.",
   "sourceQuote": "다음 그림과 같이 좌표평면 위의 원점 $\\mathrm{O}$를 중심으로 하고 반지름의 길이가 $1$인 사분원에서 $\\overline{\\mathrm{BD}}$의 길이를 삼각비의 표를 이용하여 구하면? 각도 사인(sin) 코사인(cos) 탄젠트(tan) $34^\\circ$ 0.5592 0.8290 0.6745 $35^\\circ$ 0.5736 0.8192 0.7002 $36^\\circ$ 0.5878 0.8090 0.7265",
   "sourceConditions": [
     {
       "id": "source-geometry",
-      "condition": "cos35°=OB≈0.8192, sin35°=AB≈0.5736 및 BD=1−0.8192=0.1808; 원본 사분원과 수선",
+      "condition": "반지름 OA는 1이고 각 AOB는 35도이다. AB의 길이는 약 0.5736, OB의 길이는 약 0.8192이다. OD에서 OB를 뺀 BD의 길이는 약 0.1808이다.",
       "mappedTo": [
         "mathPlan.nodes",
         "displaySegments"
@@ -328,6 +281,6 @@
     }
   ],
   "newVisualInformation": [
-    "cos35°=OB≈0.8192, sin35°=AB≈0.5736 및 BD=1−0.8192=0.1808; 원본 사분원과 수선"
+    "반지름 OA는 1이고 각 AOB는 35도이다. AB의 길이는 약 0.5736, OB의 길이는 약 0.8192이다. OD에서 OB를 뺀 BD의 길이는 약 0.1808이다."
   ]
 }
