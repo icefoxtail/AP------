@@ -1067,7 +1067,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_동산중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설: (0,25) 출발, (2,45) 최대, (5,0) 지면 도착.",
+    "solutionImageCaption": "해설: (0,25) 출발, (2,45) 최대, (5,0) 지면 도착.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 24,

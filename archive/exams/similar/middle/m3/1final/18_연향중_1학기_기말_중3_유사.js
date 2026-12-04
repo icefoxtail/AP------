@@ -1023,7 +1023,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "예: k=-6일 때 y=-(x-3)²-1의 꼭짓점이 x축 아래에 있어 x축과 만나지 않는다. 일반적으로 k<-5이다.",
+    "solutionImageCaption": "예: k=-6일 때 y=-(x-3)²-1의 꼭짓점이 x축 아래에 있어 x축과 만나지 않는다. 일반적으로 k<-5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

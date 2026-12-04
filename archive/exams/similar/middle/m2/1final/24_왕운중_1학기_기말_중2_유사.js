@@ -870,7 +870,11 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "동생 출발 기준 시간과 거리: 만남 8분, 동생 도착 12분",
+    "solutionImageCaption": "동생 출발 기준 시간과 거리: 만남 8분, 동생 도착 12분",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

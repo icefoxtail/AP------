@@ -352,7 +352,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "x가 하나여도 y가 여러 개 대응하는 반례이다.",
+    "solutionImageCaption": "x가 하나여도 y가 여러 개 대응하는 반례이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,

@@ -878,7 +878,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설: 대각선 OB로 나눈 두 삼각형 넓이 5와 45/2의 합은 55/2다.",
+    "solutionImageCaption": "해설: 대각선 OB로 나눈 두 삼각형 넓이 5와 45/2의 합은 55/2다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

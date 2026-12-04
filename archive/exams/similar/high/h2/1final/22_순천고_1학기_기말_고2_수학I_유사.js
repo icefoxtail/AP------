@@ -44,7 +44,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-037",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_순천고_1학기_기말_고2_수학I_유사/q1-solution.svg",
+    "solutionImageAlt": "변환 결과인 y=-cos x의 한 주기와 영점 및 극값.",
+    "solutionImageCaption": "변환 결과인 y=-cos x의 한 주기와 영점 및 극값.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 2,

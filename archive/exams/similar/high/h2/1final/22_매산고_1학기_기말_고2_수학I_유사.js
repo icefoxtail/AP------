@@ -620,7 +620,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-018",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_매산고_1학기_기말_고2_수학I_유사/q14-solution.svg",
+    "solutionImageAlt": "첫 단계에서 세로 선분을 3:1로 내분하고 수평 이동하면 다음 점의 높이는 1/4배가 된다.",
+    "solutionImageCaption": "첫 단계에서 세로 선분을 3:1로 내분하고 수평 이동하면 다음 점의 높이는 1/4배가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

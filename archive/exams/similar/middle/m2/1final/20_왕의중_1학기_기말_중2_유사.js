@@ -717,7 +717,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_왕의중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "입력 1은 대응값이 없고 입력 3은 두 값에 대응한다.",
+    "solutionImageCaption": "입력 1은 대응값이 없고 입력 3은 두 값에 대응한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
