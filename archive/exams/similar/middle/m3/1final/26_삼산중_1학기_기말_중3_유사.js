@@ -894,7 +894,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/26_삼산중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선 위에 A(-1, 3), B(1, 3)이 있고, 아래로 열린 포물선 위에 C(1, -4)가 있다. D(1, 0)은 선분 BC와 x축의 교점이며, 그림은 삼각형 ABO와 BD, CD의 길이 관계를 보여준다.",
+    "solutionImageCaption": "실선 위의 두 점은 A(−1, 3), B(1, 3)이고 점선 위의 점은 C(1, −4)이다. D(1, 0)을 기준으로 BD와 CD의 길이는 각각 3과 4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
