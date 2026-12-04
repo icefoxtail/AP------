@@ -276,6 +276,7 @@ jobs:
         timeout-minutes: 15
         continue-on-error: true
         env:
+          ARCHIVE_VERIFIED_R2_SVGS: ${{ runner.temp }}/archive-pages-release-evidence/verified-r2-svgs.json
           GITHUB_TOKEN: ${{ github.token }}
           RELEASE_EVIDENCE_DIR: ${{ runner.temp }}/archive-pages-release-evidence
         run: |
@@ -283,6 +284,14 @@ jobs:
             --timeout-minutes 14 --interval-seconds 30 \
             --evidence-file "$RELEASE_EVIDENCE_DIR/context.txt" --summary-file "$GITHUB_STEP_SUMMARY" \
             2>&1 | tee "$RELEASE_EVIDENCE_DIR/image-order.log"
+
+      - name: Record content checks for the verified public SVGs
+        if: steps.image_order.outcome == 'success' && steps.identity.outputs.needed != 'false'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          ARCHIVE_SVG_DEFECT_REPORT: ${{ runner.temp }}/archive-content-checks/pages.json
+        run: node archive/tools/build-svg-accessibility-index.cjs --pages-r2-checks "$RELEASE_EVIDENCE_DIR/verified-r2-svgs.json"
 
       - name: Guard the unchanged registered tree after all checks
         id: snapshot_guard
@@ -326,6 +335,16 @@ jobs:
             --identity-file "$RELEASE_EVIDENCE_DIR/release-identity.json" \
             --package-report "$RELEASE_EVIDENCE_DIR/pages-site-package.json" \
             --gate-evidence "$RELEASE_EVIDENCE_DIR/context.txt"
+
+      - name: Upload item and visual check results for issue reconciliation
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-content-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/archive-content-checks/*.json
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Upload release diagnostics, including failed and deferred runs
         if: always()

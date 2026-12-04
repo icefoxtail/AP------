@@ -24,6 +24,12 @@
 - 기존 reviewed/AutoMeta concurrency group에서 직렬 실행한다. 병행 PR이 main을 전진시키면 기존 helper로 최신 main에서 재생성·재검증 후 최대 2회(재생성 1회) 비강제 push하고, 또 지면 push 없이 끝내 다음 실행(push·시간별)에 넘긴다. 매 candidate의 정확한 parent..head에 기존 Git footprint 검사를 실행한다. 실행 증거와 단계별 실패를 남기며 시간별 catch-up이 마지막 영속 cursor부터 재시도한다.
 - 봇 push에 downstream push 이벤트를 기대하지 않는다. 실제 검증한 `registered_sha`를 `registered_main_sha` 입력으로 Pages에 한 번 전달한다. helper의 나중 `main_sha`와 혼동하지 않는다. 배포 성공은 별도 결과이며 등록 성공으로 추정하지 않는다.
 
+## 문항·그림 결함과 학생 게시
+
+등록 중 SVG 접근성 검사에서 특정 그림의 한국어 제목·설명 등 결함을 확인하면 검사한 커밋, 경로, 문항 UID(확인된 경우), 역할과 오류 코드를 실행 증거에 기록한다. 등록기는 그 그림의 잘못된 파생 접근성 행만 제외하고 검증된 행을 저장한다. 그림 파일과 시험지 JS는 배포에 포함하며 해설 화면은 기존 문항 설명을 사용한다. 필수 준비에서 저장한 입력·출력과 같은 판본은 이어지는 준비에서 기존 등록 증명을 사용한다.
+
+등록·Pages 진단은 같은 UID 또는 경로, 역할, 오류 코드의 이슈를 갱신한다. 같은 검사가 수정된 판본에서 통과하면 닫고, 다른 실행이 성공해도 미수리 결함은 열린 상태로 둔다. 이슈 API 오류는 진단 실행에 기록한다. 단일 writer는 저장한 SHA를 Pages로 넘기고, 게시 결과는 배포 작업과 공개 영수증에서 확인한다.
+
 ## PR 기술검사와 게시 경계
 
 - CI가 PR의 임시 projection과 등록 기술검사를 한 번 수행하고 metadata proof artifact를 남긴다. 같은 러너의 `run-tests`가 같은 PR/base/head/checkout·입력·검사기·CI 실행/attempt에 결속된 proof만 재사용해 중복 카탈로그 빌드를 건너뛴다. 변조·실패·판본 차이는 통과시키지 않는다. 필수 direct Chrome 검사(원본 시험지 접근)는 `Problem Bank Shared Meta`가 `archive/**` PR에서 수행한다(2026-11-07: Archive Registration Sync 제거, Chrome 검사는 Problem Bank Shared Meta, 등록 데이터 검사는 CI). META_V2·검색 보완 진단은 실제 임시 projection이 있는 CI에서 기존 advisory 정책으로 실행한다. PR branch commit/push와 main repair PR 생성은 하지 않는다. 고정 event base와 실제 checkout을 검사하며 이후 무관한 main 이동은 그 결과를 무효화하지 않는다. 실제 merge 충돌과 보호 규칙은 병합 시 별도로 확인한다.

@@ -601,3 +601,88 @@ test('--quality-report lists every flagged SVG with its exams and text, English/
   assert.equal(writeQualityReport({ repoRoot, outPath: jsonOut, uses }).flagged, 5);
   assert.equal(JSON.parse(fs.readFileSync(jsonOut, 'utf8')).rows.length, 5);
 });
+
+test('registration retains healthy rows, reports an unresolved solution once per check, and proves repair from current bytes', t => {
+  const { compileManifest } = loadCompiler();
+  const { repoRoot, baseRef, git, outputPath } = productionFixture(t);
+  const asset = 'assets/images/new.svg';
+  const file = path.join(repoRoot, 'archive', asset);
+  const original = fs.readFileSync(file, 'utf8');
+  const fallback = '두 직각삼각형의 변의 길이와 공통인 점의 위치를 나타낸 그림';
+  const uid = 'qid_v1_' + '1'.repeat(64);
+  const sourcePath = path.join(repoRoot, 'archive/exams/sample.js');
+  fs.writeFileSync(sourcePath, 'window.questions=' + JSON.stringify([
+    { qid: 'sample-q1', image: 'assets/images/sample.svg' },
+    { id: 24, solutionImage: asset, solutionImageAlt: fallback }
+  ]) + ';');
+  fs.writeFileSync(path.join(repoRoot, 'archive/data/question_identity_map.json'), JSON.stringify({
+    records: [{ sourceArchiveFile: 'sample.js', sourceQuestionNo: 24, questionUid: uid }]
+  }));
+  const defectReport = path.join(repoRoot, 'evidence/svg.json');
+  const compile = () => compileManifest({ repoRoot, baseRef, defectReport });
+  const currentRows = () => {
+    const context = { window: {} };
+    vm.runInNewContext(fs.readFileSync(outputPath, 'utf8'), context);
+    return Array.from(context.window.APSvgAccessibilityIndex.records);
+  };
+  const expected = () => fs.readdirSync(path.dirname(defectReport)).map(name =>
+    JSON.parse(fs.readFileSync(path.join(path.dirname(defectReport), name), 'utf8'))
+  ).filter(report => report.sha === git('rev-parse', 'HEAD')).flatMap(report => report.checks)
+    .filter(row => row.uid === uid && row.code === 'SVG_ACCESSIBILITY_KOREAN_REQUIRED');
+  fs.writeFileSync(file, original.replace('직선과 점', 'AD=7.3cm, BD=CE=4.7cm, AB=12cm'));
+  git('add', 'archive');
+  git('commit', '-qm', 'add exam with a non-Korean solution title');
+  assert.equal(compile().recordCount, 1);
+  assert.equal(currentRows().some(row => row.assetRef === asset), false);
+  assert.equal(fs.readFileSync(file, 'utf8').includes('AD=7.3cm'), true);
+  assert.equal(require('../archive/svg-accessibility.js').selectAccessibleAlt(asset, 'solution', {}, fallback, '해설 그림'), fallback);
+  assert.deepEqual(expected(), [{ asset: 'archive/' + asset, role: 'solution', uid,
+    sourceExamRef: 'archive/exams/sample.js', sourceQid: '24', code: 'SVG_ACCESSIBILITY_KOREAN_REQUIRED',
+    location: 'title', status: 'fail' }]);
+  fs.writeFileSync(path.join(repoRoot, 'archive/assets/images/next.svg'), original);
+  fs.writeFileSync(path.join(repoRoot, 'archive/exams/next.js'), "window.questions=[{id:1,image:'assets/images/next.svg'}];");
+  git('add', 'archive');
+  git('commit', '-qm', 'register the next exam while question 24 is outstanding');
+  assert.equal(compile().recordCount, 2);
+  assert.ok(currentRows().some(row => row.assetRef === 'assets/images/next.svg'));
+  assert.deepEqual(expected().map(check => check.status), ['fail']);
+  fs.writeFileSync(file, original);
+  git('add', 'archive');
+  git('commit', '-qm', 'repair title');
+  assert.equal(compile().recordCount, 3);
+  assert.equal(currentRows().find(row => row.assetRef === asset).titleKo, '직선과 점');
+  assert.deepEqual(expected().map(check => check.status), ['pass']);
+});
+
+test('registration still rejects invalid source authority and unsafe asset references when defect reporting is enabled', t => {
+  const { compileManifest } = loadCompiler();
+  const { repoRoot, baseRef } = productionFixture(t);
+  fs.writeFileSync(path.join(repoRoot, 'archive/exams/sample.js'), "window.questions=[{id:1,image:'assets/../bad.svg'}];");
+  assert.throws(() => compileManifest({ repoRoot, baseRef, defectReport: path.join(repoRoot, 'report.json') }),
+    /INVALID_SVG_ACCESSIBILITY_SOURCE_REF/);
+});
+
+test('Pages checks just the SVG digests served by R2, keeps the registered index, and rejects stale local bytes', t => {
+  const { reportPublishedSvgChecks } = loadCompiler();
+  const { repoRoot, baseRef, git, outputPath } = productionFixture(t);
+  const relative = 'archive/assets/images/new.svg';
+  const file = path.join(repoRoot, relative);
+  const svg = fs.readFileSync(file, 'utf8').replace('직선과 점', 'A=B');
+  fs.writeFileSync(file, svg);
+  const statePath = path.join(repoRoot, '.archive-meta-register/auto/writer-state.json');
+  fs.mkdirSync(path.dirname(statePath), { recursive: true });
+  fs.writeFileSync(statePath, JSON.stringify({ lanes: { studentIndexes: { parameters: { accessibilityBase: baseRef } } } }));
+  git('add', '.');
+  git('commit', '-qm', 'registered tree');
+  const originalIndex = fs.readFileSync(outputPath);
+  const defectReport = path.join(repoRoot, 'evidence/pages.json');
+  const files = [[relative, { expectedSha256: sha256(svg) }]];
+  reportPublishedSvgChecks({ repoRoot, files, defectReport });
+  const report = JSON.parse(fs.readFileSync(defectReport));
+  assert.equal(report.sha, git('rev-parse', 'HEAD'));
+  assert.deepEqual(report.checks.map(row => [row.asset, row.role, row.location, row.status]),
+    [[relative, 'problem', 'title', 'fail']]);
+  assert.deepEqual(fs.readFileSync(outputPath), originalIndex);
+  fs.appendFileSync(file, '<!-- changed checkout -->');
+  assert.throws(() => reportPublishedSvgChecks({ repoRoot, files, defectReport }), /REGISTERED_BYTES_CHANGED/);
+});
