@@ -4,6 +4,57 @@
  "caption": "svg.title",
  "accessibilityDescription": "svg.desc",
  "plans": {
+  "p0023-problem": {
+   "set": {
+    "planeMarks": {
+     "equalLengths": [
+      {
+       "id": "e0",
+       "count": 1,
+       "segments": [
+        "sEA",
+        "sAC"
+       ],
+       "color": "BLUE"
+      }
+     ],
+     "dimensions": [
+      {
+       "id": "d0",
+       "from": "B",
+       "to": "C",
+       "label": "15\\,cm",
+       "side": "BELOW",
+       "style": "ARROW",
+       "offset": 2
+      },
+      {
+       "id": "d1",
+       "from": "A",
+       "to": "C",
+       "label": "8\\,cm",
+       "side": "RIGHT",
+       "style": "ARROW",
+       "offset": 1
+      },
+      {
+       "id": "sourceAB17",
+       "from": "A",
+       "to": "B",
+       "label": "17",
+       "unit": "cm",
+       "side": "LEFT",
+       "style": "ARROW"
+      }
+     ]
+    },
+    "coordinateCanvas": {
+     "width": 720,
+     "height": 600
+    }
+   },
+   "remove": []
+  },
   "p0073-problem": {
    "set": {
     "rightAngles": [
@@ -104,6 +155,37 @@
     }
    },
    "remove": []
+  },
+  "p0181-problem": {
+   "set": {
+    "chart": {
+     "kind": "HISTOGRAM",
+     "xTitle": "전기사용량(kWh)",
+     "yTitle": "가구수",
+     "boundaries": [
+      "150",
+      "200",
+      "250",
+      "300",
+      "350",
+      "400"
+     ],
+     "series": [
+      {
+       "frequencies": [
+        8,
+        null,
+        12,
+        null,
+        8
+       ]
+      }
+     ],
+     "total": 60
+    }
+   },
+   "remove": [],
+   "captionSha256": "e765129f8679658e267fdce374e8fbeb817031fdb1a4ae2f2af8c0ba39408a4b"
   },
   "p0200-problem": {
    "set": {
@@ -613,6 +695,229 @@
    },
    "remove": []
   },
+  "p0991-problem": {
+   "set": {
+    "mathPlan": {
+     "schemaVersion": "construction-spike-v1",
+     "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+     },
+     "nodes": [
+      {
+       "id": "A",
+       "op": "SOURCE_POINT",
+       "inputs": [],
+       "args": {
+        "coordinates": [
+         {
+          "kind": "integer",
+          "value": "0"
+         },
+         {
+          "kind": "integer",
+          "value": "0"
+         }
+        ]
+       },
+       "outputType": "POINT",
+       "factRole": "GIVEN"
+      },
+      {
+       "id": "B",
+       "op": "SOURCE_POINT",
+       "inputs": [],
+       "args": {
+        "coordinates": [
+         {
+          "kind": "integer",
+          "value": "5"
+         },
+         {
+          "kind": "integer",
+          "value": "0"
+         }
+        ]
+       },
+       "outputType": "POINT",
+       "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+       "id": "K",
+       "op": "SOURCE_POINT",
+       "inputs": [],
+       "args": {
+        "coordinates": [
+         {
+          "kind": "rational",
+          "numerator": "5",
+          "denominator": "2"
+         },
+         {
+          "kind": "integer",
+          "value": "0"
+         }
+        ]
+       },
+       "outputType": "POINT",
+       "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+       "id": "C",
+       "op": "SOURCE_POINT",
+       "inputs": [],
+       "args": {
+        "coordinates": [
+         {
+          "kind": "rational",
+          "numerator": "21",
+          "denominator": "5"
+         },
+         {
+          "kind": "expression",
+          "op": "mul",
+          "args": [
+           {
+            "kind": "rational",
+            "numerator": "2",
+            "denominator": "5"
+           },
+           {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+             {
+              "kind": "integer",
+              "value": "21"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "outputType": "POINT",
+       "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+       "id": "k",
+       "op": "CIRCLE_CENTER_RADIUS",
+       "inputs": [
+        "K"
+       ],
+       "args": {
+        "radius": {
+         "kind": "rational",
+         "numerator": "5",
+         "denominator": "2"
+        }
+       },
+       "outputType": "CIRCLE",
+       "factRole": "DERIVED_INTERMEDIATE"
+      }
+     ]
+    },
+    "coordinateCanvas": {
+     "width": 720,
+     "height": 600
+    },
+    "planeMarks": {
+     "arcs": [
+      {
+       "id": "semi",
+       "circle": "k",
+       "center": "K",
+       "from": "B",
+       "to": "A",
+       "side": "CCW"
+      }
+     ],
+     "callouts": [
+      {
+       "id": "Chord",
+       "kind": "SEGMENT",
+       "path": [
+        "B",
+        "C"
+       ],
+       "at": "RIGHT",
+       "scale": 1,
+       "link": "ENDS",
+       "orientation": "VERTICAL",
+       "dimensions": [
+        {
+         "id": "d2",
+         "from": "B",
+         "to": "C",
+         "label": "2",
+         "side": "RIGHT",
+         "style": "BAR",
+         "offset": "AUTO"
+        }
+       ]
+      }
+     ],
+     "expressionLabels": [
+      {
+       "id": "ABlen",
+       "ownerSegment": "sAB",
+       "text": "AB=5"
+      }
+     ]
+    },
+    "displayCircles": []
+   },
+   "remove": []
+  },
+  "p0992-problem": {
+   "set": {
+    "coordinateCanvas": {
+     "width": 720,
+     "height": 600
+    },
+    "planeMarks": {
+     "vectors": [
+      {
+       "id": "vAG1",
+       "from": "A",
+       "to": "G1"
+      },
+      {
+       "id": "vAG2",
+       "from": "A",
+       "to": "G2"
+      }
+     ],
+     "callouts": [
+      {
+       "id": "Radius",
+       "kind": "SEGMENT",
+       "path": [
+        "O",
+        "A"
+       ],
+       "at": "RIGHT",
+       "scale": 1,
+       "link": "ENDS",
+       "orientation": "VERTICAL",
+       "dimensions": [
+        {
+         "id": "dR",
+         "from": "O",
+         "to": "A",
+         "label": "3",
+         "side": "RIGHT",
+         "style": "BAR",
+         "offset": "AUTO"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "remove": []
+  },
   "p1000-problem": {
    "set": {
     "dims": [
@@ -632,6 +937,75 @@
       "label": "5"
      }
     ]
+   },
+   "remove": []
+  },
+  "p1030-problem": {
+   "set": {
+    "planeMarks": {
+     "angles": [
+      {
+       "id": "a0",
+       "refs": [
+        "B",
+        "A",
+        "P"
+       ],
+       "value": 14.036243468,
+       "label": "θ",
+       "arcs": 1,
+       "style": "ARC",
+       "labelKind": "MATH"
+      },
+      {
+       "id": "a1",
+       "refs": [
+        "A",
+        "P",
+        "O"
+       ],
+       "value": 14.036243468,
+       "label": "x",
+       "arcs": 1,
+       "style": "ARC",
+       "labelKind": "MATH"
+      },
+      {
+       "id": "a2",
+       "refs": [
+        "O",
+        "P",
+        "C"
+       ],
+       "value": 28.072486936,
+       "label": "2x",
+       "arcs": 1,
+       "style": "ARC",
+       "labelKind": "MATH"
+      }
+     ],
+     "arcs": [
+      {
+       "id": "arc0",
+       "circle": "k",
+       "center": "O",
+       "from": "B",
+       "to": "A",
+       "side": "CCW"
+      }
+     ],
+     "expressionLabels": [
+      {
+       "id": "l0",
+       "ownerSegment": "s0",
+       "text": "AB=6"
+      }
+     ]
+    },
+    "coordinateCanvas": {
+     "width": 720,
+     "height": 600
+    }
    },
    "remove": []
   }
