@@ -1,7 +1,7 @@
 {
   "schemaVersion": "archive-meta-4slot-v0",
   "sourceArchiveFile": "similar/middle/m1/2final/26_왕의중_2학기_기말_중1_유사3.js",
-  "sourceGitBlobSha": "ad561da14de37e4098e99a2d5ac9359ad55c347e",
+  "sourceGitBlobSha": "2dc8516d3bfc58db45363150a210cc86e6b0166a",
   "dictionaryVersion": "term-dict-v1.6-2026-11-15",
   "judgedBy": {
     "agent": "왕의중 중1 출제·4슬롯 판정",
@@ -133,19 +133,25 @@
             "term": "정삼각형",
             "termId": 160,
             "src": "stem",
-            "quote": "서로 다른 크기의 정삼각형 $ABC$, $ADE$를 한 꼭짓점 $A$에서 겹쳤다."
+            "quote": "두 정삼각형 $ABC$, $ADE$가 꼭짓점 $A$를 공유한다."
           },
           {
             "term": "중점",
             "termId": 188,
             "src": "stem",
-            "quote": "선분 $BD$의 중점이 $M$이고 $BM=4$ cm일 때 선분 $CE$의 길이는 몇 cm인가?"
+            "quote": "선분 $BD$의 중점 $M$에 대하여 $BM=4$ cm이고 삼각형 $ACE$의 둘레는 24 cm이다."
           },
           {
-            "term": "각",
-            "termId": 174,
+            "term": "둘레",
+            "termId": 214,
             "src": "stem",
-            "quote": "서로 다른 크기의 정삼각형 $ABC$, $ADE$를 한 꼭짓점 $A$에서 겹쳤다."
+            "quote": "선분 $BD$의 중점 $M$에 대하여 $BM=4$ cm이고 삼각형 $ACE$의 둘레는 24 cm이다."
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "stem",
+            "quote": "두 정삼각형 $ABC$, $ADE$가 꼭짓점 $A$를 공유한다."
           }
         ],
         "goal": [
@@ -153,7 +159,7 @@
             "term": "길이",
             "termId": 215,
             "src": "stem",
-            "quote": "선분 $BD$의 중점이 $M$이고 $BM=4$ cm일 때 선분 $CE$의 길이는 몇 cm인가?"
+            "quote": "정삼각형 $ADE$의 둘레가 정삼각형 $ABC$의 둘레보다 12 cm 길 때, $DE$의 길이는 몇 cm인가?"
           }
         ],
         "method": [
@@ -161,24 +167,38 @@
             "term": "회전이동",
             "termId": 381,
             "src": "solution",
-            "quote": "한 번의 회전으로 두 끝점 $B,D$가 각각 $C,E$로 옮겨진다. 따라서 선분 $BD$와 $CE$가 포개져 길이가 같다.",
+            "quote": "점 $A$를 중심으로 $60^\\circ$ 돌리면 $B,D$는 각각 $C,E$에 포개진다. 따라서 $CE=BD=2BM=8$ cm이다.",
             "evidenceType": "IMPLIED",
-            "justification": "한 번의 회전으로 두 끝점 $B,D$가 각각 $C,E$로 옮겨진다. 따라서 선분 $BD$와 $CE$가 포개져 길이가 같다. 이 단계에서 쓰인 수학적 관계를 사전 용어 ‘회전이동’로 기록했다."
+            "justification": "점 $A$를 중심으로 $60^\\circ$ 돌리면 $B,D$는 각각 $C,E$에 포개진다. 따라서 $CE=BD=2BM=8$ cm이다. 이 단계에서 쓰인 수학적 관계를 사전 용어 ‘회전이동’로 기록했다."
           },
           {
             "term": "중점",
             "termId": 188,
             "src": "solution",
-            "quote": "$M$은 $BD$의 중점이므로 $BD=2BM=8$ cm이다.",
+            "quote": "점 $A$를 중심으로 $60^\\circ$ 돌리면 $B,D$는 각각 $C,E$에 포개진다. 따라서 $CE=BD=2BM=8$ cm이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "점 $A$를 중심으로 $60^\\circ$ 돌리면 $B,D$는 각각 $C,E$에 포개진다. 따라서 $CE=BD=2BM=8$ cm이다. 이 단계에서 쓰인 수학적 관계를 사전 용어 ‘중점’로 기록했다."
+          },
+          {
+            "term": "둘레",
+            "termId": 214,
+            "src": "solution",
+            "quote": "삼각형 $ACE$의 둘레에서 $CE$를 빼면 $AC+AE=24-8=16$ cm이다.",
             "evidenceType": "NAMED"
           },
           {
-            "term": "대응변",
-            "termId": 612,
+            "term": "합",
+            "termId": 286,
             "src": "solution",
-            "quote": "한 번의 회전으로 두 끝점 $B,D$가 각각 $C,E$로 옮겨진다. 따라서 선분 $BD$와 $CE$가 포개져 길이가 같다.",
-            "evidenceType": "IMPLIED",
-            "justification": "한 번의 회전으로 두 끝점 $B,D$가 각각 $C,E$로 옮겨진다. 따라서 선분 $BD$와 $CE$가 포개져 길이가 같다. 이 단계에서 쓰인 수학적 관계를 사전 용어 ‘대응변’로 기록했다."
+            "quote": "합과 차를 더하면 $2AE=20$이므로 $DE=AE=10$ cm이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "차",
+            "termId": 288,
+            "src": "solution",
+            "quote": "두 정삼각형의 둘레 차가 12 cm이므로 한 변의 차는 $AE-AC=12\\div3=4$ cm이다.",
+            "evidenceType": "NAMED"
           }
         ],
         "condition": [
@@ -186,7 +206,7 @@
             "term": "각",
             "termId": 174,
             "src": "stem",
-            "quote": "서로 다른 크기의 정삼각형 $ABC$, $ADE$를 한 꼭짓점 $A$에서 겹쳤다."
+            "quote": "두 정삼각형 $ABC$, $ADE$가 꼭짓점 $A$를 공유한다."
           }
         ]
       }
