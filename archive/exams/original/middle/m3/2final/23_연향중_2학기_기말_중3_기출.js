@@ -1050,6 +1050,10 @@ window.questionBank=[
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "전체 분포의 음의 상관 방향과 같은 가로·세로 좌표에서도 다른 값이 나타남을 서로 다른 사실로 설명한다.",
-    "decisiveStep": "전체 분포의 음의 상관 방향과 같은 가로·세로 좌표에서도 다른 값이 나타남을 서로 다른 사실로 설명한다."
+    "decisiveStep": "전체 분포의 음의 상관 방향과 같은 가로·세로 좌표에서도 다른 값이 나타남을 서로 다른 사실로 설명한다.",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_기출/q24-solution.svg",
+    "solutionImageAlt": "몸무게가 같아도 횟수가 다른 점이 있고, 횟수가 같아도 몸무게가 다른 점이 있다.",
+    "solutionImageCaption": "몸무게가 같아도 횟수가 다른 점이 있고, 횟수가 같아도 몸무게가 다른 점이 있다.",
+    "solutionImageSize": "full"
   }
 ];

@@ -146,7 +146,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "해설 그림: A 직각인 30°·60°·90° 삼각형에서 AC=2√3",
+    "solutionImageCaption": "해설 그림: A 직각인 30°·60°·90° 삼각형에서 AC=2√3",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,

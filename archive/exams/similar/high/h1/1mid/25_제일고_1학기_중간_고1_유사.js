@@ -377,7 +377,11 @@ window.questionBank = [
     "subUnitKey": "H15-SA-05-DISCRIMINANT",
     "subUnit": "판별식과 근의 조건",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_제일고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "첫 줄은 마이너스 오 이상인 범위이고 둘째 줄은 일 이하인 범위이다. 마지막 줄에서 공통 범위 안 정수 중 가장 오른쪽에 있는 값은 일이다.",
+    "solutionImageCaption": "첫 줄은 마이너스 오 이상인 범위이고 둘째 줄은 일 이하인 범위이다. 마지막 줄에서 공통 범위 안 정수 중 가장 오른쪽에 있는 값은 일이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

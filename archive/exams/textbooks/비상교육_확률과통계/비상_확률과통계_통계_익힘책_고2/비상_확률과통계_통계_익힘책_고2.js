@@ -444,7 +444,12 @@ window.questionBank = [
       "standardUnit": "확률분포",
       "majorUnit": "통계"
     },
-    "majorUnit": "통계"
+    "majorUnit": "통계",
+    "solutionImage": "assets/images/비상_확률과통계_통계_익힘책_고2/q12-solution.svg",
+    "solutionImageAlt": "첫 던짐에서 1, 2, 3으로 나뉘는 세 가지의 확률은 각각 1/3, 1/2, 1/6이다. 누적 합이 3 이상이 되는 순간 가지가 끝나며, 1회·2회·3회에 끝나는 확률은 각각 1/6, 13/18, 1/9이므로 평균 던짐 횟수는 35/18회이다.",
+    "solutionImageCaption": "첫 던짐에서 1, 2, 3으로 나뉘는 세 가지의 확률은 각각 1/3, 1/2, 1/6이다. 누적 합이 3 이상이 되는 순간 가지가 끝나며, 1회·2회·3회에 끝나는 확률은 각각 1/6, 13/18, 1/9이므로 평균 던짐 횟수는 35/18회이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 13,

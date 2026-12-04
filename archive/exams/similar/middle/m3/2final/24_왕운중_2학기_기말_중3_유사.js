@@ -987,7 +987,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 21,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "종이를 접어서 생기는 각 EAF를 따로 확대해 두 반직선 AE, AF 사이에 각 x를 표시했다. 접힌 도형에 표시된 길이는 BE가 15이고 EF가 17/4이다.",
+    "solutionImageCaption": "종이를 접어서 생기는 각 EAF를 따로 확대해 두 반직선 AE, AF 사이에 각 x를 표시했다. 접힌 도형에 표시된 길이는 BE가 15이고 EF가 17/4이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 22,

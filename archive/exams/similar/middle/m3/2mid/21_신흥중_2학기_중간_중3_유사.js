@@ -303,7 +303,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "사분원 위 점 A에서 가로축에 내린 수선의 발은 B이다. 가로 반지름을 이루는 두 부분 OB와 BD 아래에 각각 표를 이용해 구한 근삿값을 표시했다.",
+    "solutionImageCaption": "사분원 위 점 A에서 가로축에 내린 수선의 발은 B이다. 가로 반지름을 이루는 두 부분 OB와 BD 아래에 각각 표를 이용해 구한 근삿값을 표시했다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 7,
