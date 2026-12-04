@@ -112,7 +112,7 @@ function indexObjects(root, metrics) {
     if (fields.length !== 3 || !/^[0-9a-f]{40,64}$/i.test(fields[1])) continue;
     // Match the former per-path lookup: take the first stage when a path is
     // unmerged, since such files are not a durable tree candidate anyway.
-    if (!objects.has(repoPath)) objects.set(repoPath, { oid: fields[1] });
+    if (!objects.has(repoPath)) objects.set(repoPath, { oid: fields[1], gitlink: fields[0] === '160000' });
   }
   return objects;
 }
@@ -289,14 +289,17 @@ export function auditGitGrowth({ root, base = 'HEAD^', head = 'HEAD', metrics = 
   const worktreeOnly = new Set();
   for (const { repoPath, headObject, stagedObject, currentWorkOid } of candidates) {
     for (const object of [baseTree.get(repoPath), headObject, stagedObject]) {
-      if (object) recorded.add(object.oid);
+      if (object && !object.gitlink) recorded.add(object.oid);
     }
     if (!currentWorkOid) continue;
     if (baseObjects.has(currentWorkOid)) recorded.add(currentWorkOid);
     else worktreeOnly.add(currentWorkOid);
   }
   const knownSizes = objectSizes(root, recorded, metrics);
-  for (const oid of recorded) worktreeOnly.delete(oid);
+  for (const oid of recorded) {
+    if (!knownSizes.has(oid)) throw new Error(`GIT_GROWTH_BLOB_SIZE_UNAVAILABLE:${oid}`);
+    worktreeOnly.delete(oid);
+  }
   for (const [oid, size] of objectSizes(root, worktreeOnly, metrics, { localOnly: true })) knownSizes.set(oid, size);
 
   for (const { repoPath, headObject, currentWorkOid, uniqueCandidates } of candidates) {

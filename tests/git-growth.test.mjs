@@ -541,6 +541,10 @@ test('blobless audit charges a historical resurrection exactly as a full clone a
     const missing = () => new Set(git(partial, 'rev-list', '--objects', '--no-object-names', '--all', '--missing=print').split('\n'));
     assert.ok(unrelated.every(oid => missing().has('?' + oid)));
 
+    // A missing, required blob must not turn a failed fetch into a passing audit.
+    git(partial, 'remote', 'set-url', 'origin', path.join(partial, 'unavailable-origin'));
+    assert.throws(() => auditGitGrowth({ root: partial, base, head: 'HEAD' }), /GIT_GROWTH_BLOB_SIZE_UNAVAILABLE|Command failed/);
+    git(partial, 'remote', 'set-url', 'origin', repo.root);
     const expected = auditGitGrowth({ root: repo.root, base, head: 'HEAD' });
     const actual = auditGitGrowth({ root: partial, base, head: 'HEAD' });
     assert.deepEqual(actual, expected);
