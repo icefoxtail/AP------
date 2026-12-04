@@ -1,0 +1,417 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "middle16-reviewed-parent-b961e5d7244c729c206f",
+  "scope": "PARTIAL_UIDS",
+  "examUid": "26_팔마중_2학기_기말_중3_유사2",
+  "sourceArchiveFile": "similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사2.js",
+  "expectedQuestionCount": 24,
+  "expectedSourceBlobSha1": "3a826d5b6a9c7ba1ce2eb3aae16a6c386b50cb3e",
+  "approval": {
+    "type": "REVIEW2",
+    "metadataReviewed": true,
+    "reviewPassCount": 2,
+    "approvedBy": "1차 독립 재검수 · 발문과 풀이 및 운영 상위 단원 대조 / Independent metadata reader – reviewed-parent recovery (judge 2)",
+    "evidenceRefs": [
+      {
+        "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge1.json",
+        "sha256": "069d4496b035eb131d0ce0986dd56fac5b60b058cb45828749742fbdd3f0f899"
+      },
+      {
+        "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge2.json",
+        "sha256": "e11dc75c27b315c0a4222a66be66ac4f829b56d376390de1030ae597b5108646"
+      },
+      {
+        "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/final-judge1.json",
+        "sha256": "f85ce1a596461f6f0cb04d84cd04dbedf4e8e3a4464a86a97b8ff50c70b2f3f0"
+      },
+      {
+        "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/final-judge2.json",
+        "sha256": "9863a3270f956e6fcab2dcec6ad1a2c92f2bc70d60fe673d143de74011abd531"
+      },
+      {
+        "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/review-candidates.json",
+        "sha256": "11e2248bdff5ef28a1a8ba3904ff334d59dbfcb1f796e1fd328cdfd2b41ca7fe"
+      },
+      {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/middle16-reviewed-parent-29.parent-labels.json",
+        "sha256": "cdb7e21d846d045d8e7ddc6ba11741b329683061cd56df16cdaaf253a18f48eb"
+      }
+    ]
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_0e0dfd23a125324f3a49a9884f5fd79d0d40c82eea5b976329ee4fe009702c98",
+      "sourceOrdinal": 17,
+      "reason": "1차 독립 메타 검수자 · 최종 판본 재대조 — 일정한 속력에서 시간과 함께 커지는 변량을 고릅니다. 이동 거리=속력×시간이므로 오른쪽 위, 곧 양의 상관관계입니다. 풀이 유형 ‘상관관계의 종류 판정과 근거 설명’이 이 결정 단계를 포괄합니다. 같은 교육과정에서 해당 유형·템플릿을 함께 지정한 RPM 행의 상위 분류 ‘통계 / 상관관계’를 확인했습니다. / Independent metadata reader 2 (remote investigation and source re-solving) — 같은 양의 속력에서 누적 달린 거리는 시간에 비례해 증가한다. 시간과 누적 이동 거리는 함께 증가하므로 양의 상관 090-S2P-8569 및 상관 종류 판정이 맞다. / 1차 독립 재검수 · 발문과 풀이 및 운영 상위 단원 대조 — 시험지·풀이·그림 및 검토 필드 전체의 해시가 기존 두 독립 승인과 일치한다. 기존에 승인한 RPM 경로 통계 / 상관관계와 학기 M3-2를 그대로 적용한다. / Independent metadata reader – reviewed-parent recovery (judge 2) — 일정 속력에서 이동 거리는 시간에 비례한다. 오른쪽 위 방향을 설명할 변량을 고르는 상관관계 문제이다. 원문·그림·메타데이터 전체 해시가 두 기존 독립 심사의 승인 해시와 일치한다.",
+      "before": {
+        "curriculum": null,
+        "rpmPrimaryRecordId": null,
+        "difficultyConfidence": null,
+        "difficultyBoundaryFlag": null,
+        "primaryMethod": null,
+        "decisiveStep": null,
+        "courseKey": null,
+        "L1": null,
+        "L2": null,
+        "L3": null,
+        "L4": null
+      },
+      "after": {
+        "curriculum": "2015",
+        "rpmPrimaryRecordId": "M3-RPM-090-S2P-8569",
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B12",
+        "primaryMethod": "상관관계 · 관계",
+        "decisiveStep": "남은 거리와 시간은 오히려 줄고, 색깔 번호와 생일에는 이 상황에서 일정한 방향의 관계가 없습니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "상관관계의 종류 판정과 근거 설명"
+      },
+      "evidenceRefs": [
+        {
+          "path": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사2.meta-q01-q24.json",
+          "sha256": "31b2cc66fdb4e3d3c80cc7233fc86bcbe3f125a958dec50c76853a83e8e586e9"
+        },
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
+          "sha256": "d8ee242091b66c8fea50db26f07a2efa0a30f83d0aeda6785ef8d30c89aedcdb"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge1.json",
+          "sha256": "069d4496b035eb131d0ce0986dd56fac5b60b058cb45828749742fbdd3f0f899"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge2.json",
+          "sha256": "e11dc75c27b315c0a4222a66be66ac4f829b56d376390de1030ae597b5108646"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/final-judge1.json",
+          "sha256": "f85ce1a596461f6f0cb04d84cd04dbedf4e8e3a4464a86a97b8ff50c70b2f3f0"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/final-judge2.json",
+          "sha256": "9863a3270f956e6fcab2dcec6ad1a2c92f2bc70d60fe673d143de74011abd531"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/review-candidates.json",
+          "sha256": "11e2248bdff5ef28a1a8ba3904ff334d59dbfcb1f796e1fd328cdfd2b41ca7fe"
+        }
+      ],
+      "targetParentRef": {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "curriculum": "2015",
+        "scope": "M3-2",
+        "majorUnit": "통계",
+        "midUnit": "상관관계",
+        "crosswalkRef": {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
+          "sha256": "d8ee242091b66c8fea50db26f07a2efa0a30f83d0aeda6785ef8d30c89aedcdb",
+          "recordId": "M3-RPM-090-S2P-8569"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_27a1bcbe67654a81eb3b1e9f5f7352b36120ff4147dd999005d2ee5ecd5efd02",
+      "sourceOrdinal": 18,
+      "reason": "1차 독립 메타 검수자 · 최종 판본 재대조 — 연습량 순서에서 전체 감소 경향과 반대인 한 번의 변화를 찾습니다. 시간이 24초에서 25초로 늘어난 점 C만 예외입니다. 풀이 유형 ‘좌표 조건에 맞는 점 찾기와 개수 비교’이 이 결정 단계를 포괄합니다. 정식 등록기의 단원 기본값 ‘통계 / 통계 자료 해석’와 별도 RPM 경로를 각각 확인했습니다. 문제·해설 산점도의 전체 점을 SVG 축 눈금과 대조했습니다. / Independent metadata reader 2 (remote investigation and source re-solving) — 세로 좌표 30,24,25,20,18에서 바로 전 관측값보다 증가한 것은 B→C 하나이다. 추가된 점 선택·개수 TPL이 가로축에서 이웃한 두 점의 변화를 비교하는 이 문항의 실제 목표를 포함한다. 그림의 눈금에서 역산한 모든 점이 발문의 좌표쌍과 일치한다. / 1차 독립 재검수 · 발문과 풀이 및 운영 상위 단원 대조 — 산점도의 전체 음의 추세와 연속 좌표를 비교하면 둘째에서 셋째로 갈 때만 시간이 증가한다. 문항에서 사용한 개념, 원래 RPM M3-RPM-088의 상위 경로, 운영 분류표의 학기·단원·소단원 행이 모두 통계 / 상관관계와 일치한다. / Independent metadata reader – reviewed-parent recovery (judge 2) — 시간 좌표 30,24,25,20,18의 인접 차를 읽으면 상승하는 곳은 B에서 C뿐이다. 산점도 개별 점 해석과 M3-2 분류에 맞는다. 변경된 분류는 현행 범위 연결과 RPM 원행 M3-RPM-088의 대·중단원에 모두 일치한다.",
+      "before": {
+        "curriculum": null,
+        "rpmPrimaryRecordId": null,
+        "difficultyConfidence": null,
+        "difficultyBoundaryFlag": null,
+        "primaryMethod": null,
+        "decisiveStep": null,
+        "L1": null,
+        "L2": null,
+        "L3": null,
+        "L4": null,
+        "courseKey": null
+      },
+      "after": {
+        "curriculum": "2015",
+        "rpmPrimaryRecordId": "M3-RPM-088",
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "primaryMethod": "산점도 · 분류",
+        "decisiveStep": "A부터 시간만 읽으면 30, 24, 25, 20, 18입니다. 직전보다 늘어난 것은 24초에서 25초로 바뀐 C뿐입니다.",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "좌표 조건에 맞는 점 찾기와 개수 비교",
+        "courseKey": "M3-2"
+      },
+      "evidenceRefs": [
+        {
+          "path": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사2.meta-q01-q24.json",
+          "sha256": "31b2cc66fdb4e3d3c80cc7233fc86bcbe3f125a958dec50c76853a83e8e586e9"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge1.json",
+          "sha256": "069d4496b035eb131d0ce0986dd56fac5b60b058cb45828749742fbdd3f0f899"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge2.json",
+          "sha256": "e11dc75c27b315c0a4222a66be66ac4f829b56d376390de1030ae597b5108646"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/final-judge1.json",
+          "sha256": "f85ce1a596461f6f0cb04d84cd04dbedf4e8e3a4464a86a97b8ff50c70b2f3f0"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/final-judge2.json",
+          "sha256": "9863a3270f956e6fcab2dcec6ad1a2c92f2bc70d60fe673d143de74011abd531"
+        },
+        {
+          "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/middle16-reviewed-parent-29.parent-labels.json",
+          "sha256": "cdb7e21d846d045d8e7ddc6ba11741b329683061cd56df16cdaaf253a18f48eb"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/review-candidates.json",
+          "sha256": "11e2248bdff5ef28a1a8ba3904ff334d59dbfcb1f796e1fd328cdfd2b41ca7fe"
+        }
+      ],
+      "basicScopeParentRef": {
+        "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/middle16-reviewed-parent-29.parent-labels.json",
+        "sha256": "cdb7e21d846d045d8e7ddc6ba11741b329683061cd56df16cdaaf253a18f48eb"
+      }
+    },
+    {
+      "questionUid": "qid_v1_3191a0f2d3fa736802cd2be2d927df42d8d0d3a5865a36ae64731f31658482b5",
+      "sourceOrdinal": 19,
+      "reason": "1차 독립 메타 검수자 · 최종 판본 재대조 — 두 값이 같은 점들을 세고 전체를 분모로 백분율을 구합니다. (2,2),(3,3),(5,5) 세 점으로 3/10=30%입니다. 풀이 유형 ‘산점도에서 조건을 만족하는 점의 비율’이 이 결정 단계를 포괄합니다. 같은 교육과정에서 해당 유형·템플릿을 함께 지정한 RPM 행의 상위 분류 ‘통계 / 상관관계’를 확인했습니다. 문제·해설 산점도의 전체 점을 SVG 축 눈금과 대조했습니다. / Independent metadata reader 2 (remote investigation and source re-solving) — 양 좌표가 같은 (2,2),(3,3),(5,5)는 10점 중 3점이므로 30%. 최종 키·난이도와 결정 단계를 발문에 다시 대입했다. 그림의 눈금에서 역산한 모든 점이 발문의 좌표쌍과 일치한다. / 1차 독립 재검수 · 발문과 풀이 및 운영 상위 단원 대조 — 시험지·풀이·그림 및 검토 필드 전체의 해시가 기존 두 독립 승인과 일치한다. 기존에 승인한 RPM 경로 통계 / 상관관계와 학기 M3-2를 그대로 적용한다. / Independent metadata reader – reviewed-parent recovery (judge 2) — 두 점수가 같은 세 점을 자료 열 개와 비교하면 30%이다. 산점도의 조건 충족 점 비율 분류가 맞다. 원문·그림·메타데이터 전체 해시가 두 기존 독립 심사의 승인 해시와 일치한다.",
+      "before": {
+        "curriculum": null,
+        "rpmPrimaryRecordId": null,
+        "difficultyConfidence": null,
+        "difficultyBoundaryFlag": null,
+        "primaryMethod": null,
+        "decisiveStep": null,
+        "courseKey": null,
+        "L1": null,
+        "L2": null,
+        "L3": null,
+        "L4": null
+      },
+      "after": {
+        "curriculum": "2015",
+        "rpmPrimaryRecordId": "M3-RPM-088-S2P-FC25",
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B12",
+        "primaryMethod": "도수 · 비율",
+        "decisiveStep": "전체 10명 중 3명이므로 30%입니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "산점도에서 조건을 만족하는 점의 비율"
+      },
+      "evidenceRefs": [
+        {
+          "path": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사2.meta-q01-q24.json",
+          "sha256": "31b2cc66fdb4e3d3c80cc7233fc86bcbe3f125a958dec50c76853a83e8e586e9"
+        },
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
+          "sha256": "d8ee242091b66c8fea50db26f07a2efa0a30f83d0aeda6785ef8d30c89aedcdb"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge1.json",
+          "sha256": "069d4496b035eb131d0ce0986dd56fac5b60b058cb45828749742fbdd3f0f899"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge2.json",
+          "sha256": "e11dc75c27b315c0a4222a66be66ac4f829b56d376390de1030ae597b5108646"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/final-judge1.json",
+          "sha256": "f85ce1a596461f6f0cb04d84cd04dbedf4e8e3a4464a86a97b8ff50c70b2f3f0"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/final-judge2.json",
+          "sha256": "9863a3270f956e6fcab2dcec6ad1a2c92f2bc70d60fe673d143de74011abd531"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/review-candidates.json",
+          "sha256": "11e2248bdff5ef28a1a8ba3904ff334d59dbfcb1f796e1fd328cdfd2b41ca7fe"
+        }
+      ],
+      "targetParentRef": {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "curriculum": "2015",
+        "scope": "M3-2",
+        "majorUnit": "통계",
+        "midUnit": "상관관계",
+        "crosswalkRef": {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
+          "sha256": "d8ee242091b66c8fea50db26f07a2efa0a30f83d0aeda6785ef8d30c89aedcdb",
+          "recordId": "M3-RPM-088-S2P-FC25"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_45b5ce0fcf523e83c82c8cc8befb392b09cca99612046254e5170ff764a5e03e",
+      "sourceOrdinal": 20,
+      "reason": "1차 독립 메타 검수자 · 최종 판본 재대조 — 첫 기록 하한으로 분모를 제한한 뒤 둘째 기록이 큰 점을 셉니다. x≥3인 7점 중 y>x인 건 (3,4),(4,5)의 두 점입니다. 풀이 유형 ‘산점도에서 조건을 만족하는 점의 비율’이 이 결정 단계를 포괄합니다. 같은 교육과정에서 해당 유형·템플릿을 함께 지정한 RPM 행의 상위 분류 ‘통계 / 상관관계’를 확인했습니다. 문제·해설 산점도의 전체 점을 SVG 축 눈금과 대조했습니다. / Independent metadata reader 2 (remote investigation and source re-solving) — x≥3이 7명, 그중 y>x는 (3,4),(4,5)여서 2/7. 조건집단으로 분모를 제한한다. 전체 중 x≥3인 7명만 분모로 삼으므로 하한 조건 태그가 실제 선택을 설명한다. 그림의 눈금에서 역산한 모든 점이 발문의 좌표쌍과 일치한다. / 1차 독립 재검수 · 발문과 풀이 및 운영 상위 단원 대조 — 시험지·풀이·그림 및 검토 필드 전체의 해시가 기존 두 독립 승인과 일치한다. 기존에 승인한 RPM 경로 통계 / 상관관계와 학기 M3-2를 그대로 적용한다. / Independent metadata reader – reviewed-parent recovery (judge 2) — 첫 기록이 3 이상인 7명 가운데 조건을 만족하는 두 점을 확인했다. 분모를 제한한 2/7의 비율을 묻는다. 원문·그림·메타데이터 전체 해시가 두 기존 독립 심사의 승인 해시와 일치한다.",
+      "before": {
+        "curriculum": null,
+        "rpmPrimaryRecordId": null,
+        "difficultyConfidence": null,
+        "difficultyBoundaryFlag": null,
+        "primaryMethod": null,
+        "decisiveStep": null,
+        "courseKey": null,
+        "L1": null,
+        "L2": null,
+        "L3": null,
+        "L4": null
+      },
+      "after": {
+        "curriculum": "2015",
+        "rpmPrimaryRecordId": "M3-RPM-088-S2P-FC25",
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B23",
+        "primaryMethod": "도수 · 분류",
+        "decisiveStep": "따라서 조건에 맞는 7명을 분모로 하여 비율은 2/7입니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "산점도에서 조건을 만족하는 점의 비율"
+      },
+      "evidenceRefs": [
+        {
+          "path": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사2.meta-q01-q24.json",
+          "sha256": "31b2cc66fdb4e3d3c80cc7233fc86bcbe3f125a958dec50c76853a83e8e586e9"
+        },
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
+          "sha256": "d8ee242091b66c8fea50db26f07a2efa0a30f83d0aeda6785ef8d30c89aedcdb"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge1.json",
+          "sha256": "069d4496b035eb131d0ce0986dd56fac5b60b058cb45828749742fbdd3f0f899"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge2.json",
+          "sha256": "e11dc75c27b315c0a4222a66be66ac4f829b56d376390de1030ae597b5108646"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/final-judge1.json",
+          "sha256": "f85ce1a596461f6f0cb04d84cd04dbedf4e8e3a4464a86a97b8ff50c70b2f3f0"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/final-judge2.json",
+          "sha256": "9863a3270f956e6fcab2dcec6ad1a2c92f2bc70d60fe673d143de74011abd531"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/review-candidates.json",
+          "sha256": "11e2248bdff5ef28a1a8ba3904ff334d59dbfcb1f796e1fd328cdfd2b41ca7fe"
+        }
+      ],
+      "targetParentRef": {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "curriculum": "2015",
+        "scope": "M3-2",
+        "majorUnit": "통계",
+        "midUnit": "상관관계",
+        "crosswalkRef": {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
+          "sha256": "d8ee242091b66c8fea50db26f07a2efa0a30f83d0aeda6785ef8d30c89aedcdb",
+          "recordId": "M3-RPM-088-S2P-FC25"
+        }
+      }
+    },
+    {
+      "questionUid": "qid_v1_233939621ad979176164dd0d99892862ac7879a8bf512877a78e0363d4e6e113",
+      "sourceOrdinal": 24,
+      "reason": "1차 독립 메타 검수자 · 최종 판본 재대조 — y좌표의 최빈값을 구하고 이 값의 점들 가운데 조건을 만족하는 비율을 구합니다. y=4인 네 점에 해당하는 x가 1,3,4,5이므로 답은 3/4입니다. 풀이 유형 ‘산점도에서 조건을 만족하는 점의 비율’이 이 결정 단계를 포괄합니다. 같은 교육과정에서 해당 유형·템플릿을 함께 지정한 RPM 행의 상위 분류 ‘통계 / 상관관계’를 확인했습니다. 문제·해설 산점도의 전체 점을 SVG 축 눈금과 대조했습니다. / Independent metadata reader 2 (remote investigation and source re-solving) — 둘째 자료 최빈값은 4. 그 네 명의 첫 자료 1,3,4,5 중 3 이상 3명이므로 3/4. 최빈값 판정이 다음 소문항의 대상을 결정한다. x≥3인 관측값 선택에 하한 조건 태그, 최빈값 선행 판정에 CC_MODE를 인정한다. 그림의 눈금에서 역산한 모든 점이 발문의 좌표쌍과 일치한다. / 1차 독립 재검수 · 발문과 풀이 및 운영 상위 단원 대조 — 시험지·풀이·그림 및 검토 필드 전체의 해시가 기존 두 독립 승인과 일치한다. 기존에 승인한 RPM 경로 통계 / 상관관계와 학기 M3-2를 그대로 적용한다. / Independent metadata reader – reviewed-parent recovery (judge 2) — 최빈인 둘째 기록 4를 가진 네 사람의 첫 기록은 1,3,4,5이다. 부분집단의 비율 3/4까지 직접 확인했다. 원문·그림·메타데이터 전체 해시가 두 기존 독립 심사의 승인 해시와 일치한다.",
+      "before": {
+        "curriculum": null,
+        "rpmPrimaryRecordId": null,
+        "difficultyConfidence": null,
+        "difficultyBoundaryFlag": null,
+        "primaryMethod": null,
+        "decisiveStep": null,
+        "courseKey": null,
+        "L1": null,
+        "L2": null,
+        "L3": null,
+        "L4": null
+      },
+      "after": {
+        "curriculum": "2015",
+        "rpmPrimaryRecordId": "M3-RPM-088-S2P-FC25",
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B34",
+        "primaryMethod": "도수 · 분류",
+        "decisiveStep": "둘째 기록이 4인 네 사람의 첫 기록은 1, 3, 4, 5입니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "산점도에서 조건을 만족하는 점의 비율"
+      },
+      "evidenceRefs": [
+        {
+          "path": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사2.meta-q01-q24.json",
+          "sha256": "31b2cc66fdb4e3d3c80cc7233fc86bcbe3f125a958dec50c76853a83e8e586e9"
+        },
+        {
+          "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+          "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+        },
+        {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
+          "sha256": "d8ee242091b66c8fea50db26f07a2efa0a30f83d0aeda6785ef8d30c89aedcdb"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge1.json",
+          "sha256": "069d4496b035eb131d0ce0986dd56fac5b60b058cb45828749742fbdd3f0f899"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-review2/final-judge2.json",
+          "sha256": "e11dc75c27b315c0a4222a66be66ac4f829b56d376390de1030ae597b5108646"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/final-judge1.json",
+          "sha256": "f85ce1a596461f6f0cb04d84cd04dbedf4e8e3a4464a86a97b8ff50c70b2f3f0"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/final-judge2.json",
+          "sha256": "9863a3270f956e6fcab2dcec6ad1a2c92f2bc70d60fe673d143de74011abd531"
+        },
+        {
+          "path": ".archive-meta-register/evidence/2026-middle-2final-similar16-reviewed-parent/review-candidates.json",
+          "sha256": "11e2248bdff5ef28a1a8ba3904ff334d59dbfcb1f796e1fd328cdfd2b41ca7fe"
+        }
+      ],
+      "targetParentRef": {
+        "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+        "curriculum": "2015",
+        "scope": "M3-2",
+        "majorUnit": "통계",
+        "midUnit": "상관관계",
+        "crosswalkRef": {
+          "path": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle3.json",
+          "sha256": "d8ee242091b66c8fea50db26f07a2efa0a30f83d0aeda6785ef8d30c89aedcdb",
+          "recordId": "M3-RPM-088-S2P-FC25"
+        }
+      }
+    }
+  ],
+  "registryChanges": []
+}
