@@ -17,12 +17,12 @@
 
 | 상태 | P | S |
 | --- | ---: | ---: |
-| main 슬롯·자산과 PR 근거 확인 | 331 | 2,030 |
+| main 슬롯·자산과 PR 근거 확인 | 331 | 2,031 |
 | 기존 연결 자산 확인 | 180 | 375 |
 | 이전 렌더 실패 기재 | 143 | 351 |
-| 공식 렌더 파일 확인·미연결 | 0 | 45 |
+| 공식 렌더 파일 확인·미연결 | 0 | 43 |
 | 대조 가능한 렌더 결과 미확인 | 900 | 66 |
-| 검수 자료 있음·미병합 | 8 | 28 |
+| 검수 자료 있음·미병합 | 8 | 29 |
 | 엔진 미지원 | 1 | 0 |
 | 근거 부족 | 29 | 206 |
 
@@ -57,4 +57,8 @@
 - #4380의 기존 Python 검사 실패 `test_tick_label_requires_exact_axis_and_value_binding`는 main과 동일한 테스트·엔진 파일로 재현됐다. 오류는 잘못된 tick geometry fixture의 `TypeError: 'int' object is not iterable`이다. 기존 수리 PR #3756이 있으므로 별도 중복 수리는 하지 않는다.
 - #4247은 기존 타 역할 보존을 위해 실제 최신 main 슬롯에 24장만 덧붙이는 방식으로 수리 중이다. #4248은 여기서 이미 확인한 두 장을 제외한 두 해설 슬롯만 남았다.
 
-#4380의 Node SVG shard 실패 `Cindy refuses unsafe integer/rational and a manufactured double delta-zero PASS`도 수정 없는 main 엔진·테스트에서 단독 재현됐다. PR 본문과 CI에 표시된 오류를 본 작업 회귀와 구분한다. 도함수 활용 q13-S의 기존 alias SVG는 이차함수와 불연속 함수 그림으로, 현행 삼차함수 문항과 불일치한다. 올바른 기존 cubic plan으로 검수 중이며 잘못된 자산은 재사용 대상에서 제외했다.
+#4380의 Node SVG shard 실패 `Cindy refuses unsafe integer/rational and a manufactured double delta-zero PASS`도 수정 없는 main 엔진·테스트에서 단독 재현됐다. PR 본문과 CI에 표시된 오류를 본 작업 회귀와 구분한다. 도함수 활용 q13-S는 정확한 디렉터리와 해시로 다시 대조했다. 이차함수·불연속 그림은 연속 단원의 같은 파일명이었고 도함수 활용 쪽 정식 자산은 현재 삼차함수 풀이와 일치한다. 공식 plan 재검수와 canonical 슬롯 연결은 별도로 추적한다.
+
+- #4380은 merge `074da83c458574c410dcadf52c2666505268ae58`. 원격 main `b29bb585802e9f2dc3250ad3bf9cc0d4e3733586`에서 실제 JS ID 2, 연결 자산 SHA-256, scale 94를 readback했다. 등록 실행 `47354990282`는 queued이며 해당 신규 SVG 인덱스 항목은 대조 시점에 미등록이었다.
+- #4382는 기존 #3866·#3860과 공식 공장 SVG의 바이트가 일치하는 복성고 q23-S와 제일고 q12-S만 연결한다. 공식 게시 범위 도구 통과, PC/390px 해설 화면 및 언어·PNG 대조 완료. 등록기 대기열이 비면 병합한다.
+- #4380의 원기둥 rim Node 검사도 main과 같은 파일에서 `SOLID_EDGE_VISIBILITY_MISMATCH:s1-base-back-vis-2`로 재현됐다. 이 PR에서 엔진 코드는 변경하지 않았다.
