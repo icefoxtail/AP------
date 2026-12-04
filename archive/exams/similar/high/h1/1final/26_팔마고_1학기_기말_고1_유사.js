@@ -876,11 +876,15 @@ window.questionBank = [
     "sourceQid": 15,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q15-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q15-solution.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q15-solution-end.plan.json",
     "image": "assets/images/26_팔마고_1학기_기말_고1_유사/q15-problem.svg",
     "imageAlt": "8개 좌석점과 같은 줄에서 이웃하는 간선 여섯 개, 서로 다른 두 줄을 구별해 그린다.",
     "imageCaption": "2줄×4좌석에서는 각 줄에서 바로 이웃한 자리끼리만 인접하며 마주 보는 줄 사이에는 인접 관계가 없다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "A,B가 끝쪽에 앉은 실제 배치를 점 이름과 빨간 인접선으로, C,D가 쓸 수 있는 4개의 남은 이웃쌍을 굵은 간선으로 표시한다.",
+    "solutionImageCaption": "A,B가 같은 줄의 끝쪽 두 자리를 차지하면 C,D가 함께 앉을 수 있는 다른 인접 좌석쌍이 4개다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,

@@ -269,6 +269,11 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "image": "assets/images/25_연향중_2학기_기말_중3_유사/q06-problem.svg",
+    "imageAlt": "원 위의 점 A, B, C, D를 이은 사각형에서 두 호 AB와 BC의 길이가 같다. 점 C에서 접선 TT′과 현 CD가 이루는 각에 x가 표시되어 있고, 두 각 BCA와 ACD에는 각각 35도와 60도가 표시되어 있다.",
+    "imageCaption": "원에 내접한 사각형 ABCD와 점 C에서의 접선이다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q06-problem.plan.json",
     "category": "원주각",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -421,6 +426,11 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "image": "assets/images/25_연향중_2학기_기말_중3_유사/q09-problem.svg",
+    "imageAlt": "삼각형 ABO의 점 A에서 각 BAO는 70도이고, 삼각형 BCO의 점 C에서 각 BCO는 30도이다. 사각형의 점 D에서는 두 변 DA와 DC가 이루는 각을 표시했다.",
+    "imageCaption": "원 O에 내접한 사각형 ABCD에서 중심과 점 A, B, C를 이었다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q09-problem.plan.json",
     "category": "원주각",
     "standardCourse": "중3",
     "curriculum": "2015",

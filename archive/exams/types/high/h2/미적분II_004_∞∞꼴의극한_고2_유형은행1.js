@@ -230,6 +230,10 @@ window.questionBank = [
       "CC_PIECEWISE_FUNCTION"
     ],
     "conditionKeys": [],
-    "integrationPattern": "CASE_BRANCH"
+    "integrationPattern": "CASE_BRANCH",
+    "solutionImage": "assets/images/미적분II_004_∞∞꼴의극한_고2_유형은행1/q6-solution.svg",
+    "solutionImageAlt": "해설에서 구한 가능한 높이 f(a)=-4를 수평선으로 표시한다. 그래프와 만나는 점의 가로좌표는 a=1 하나이다.",
+    "solutionImageCaption": "해설에서 구한 가능한 높이 f(a)=-4를 수평선으로 표시한다. 그래프와 만나는 점의 가로좌표는 a=1 하나이다.",
+    "solutionImageSize": "full"
   }
 ];

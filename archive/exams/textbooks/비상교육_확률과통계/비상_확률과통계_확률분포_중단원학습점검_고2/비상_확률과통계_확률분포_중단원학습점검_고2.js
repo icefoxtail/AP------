@@ -482,7 +482,12 @@ window.questionBank = [
       "standardUnit": "확률분포",
       "majorUnit": "통계"
     },
-    "majorUnit": "통계"
+    "majorUnit": "통계",
+    "solutionImage": "assets/images/비상_확률과통계_확률분포_중단원학습점검_고2/q13-solution.svg",
+    "solutionImageAlt": "각기 다른 정규분포의 해당 구간을 표준화하면 모두 Z∈[-1,2] 또는 대칭 구간이 되어 k=56이다.",
+    "solutionImageCaption": "각기 다른 정규분포의 해당 구간을 표준화하면 모두 Z∈[-1,2] 또는 대칭 구간이 되어 k=56이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 14,
@@ -673,6 +678,11 @@ window.questionBank = [
       "standardUnit": "확률분포",
       "majorUnit": "통계"
     },
-    "majorUnit": "통계"
+    "majorUnit": "통계",
+    "solutionImage": "assets/images/비상_확률과통계_확률분포_중단원학습점검_고2/q18-solution.svg",
+    "solutionImageAlt": "한 상자 정품 확률 0.9를 먼저 구하고, 900상자 정품 개수 N(810,9²)의 828 이하 넓이 0.9772를 구한다.",
+    "solutionImageCaption": "한 상자 정품 확률 0.9를 먼저 구하고, 900상자 정품 개수 N(810,9²)의 828 이하 넓이 0.9772를 구한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   }
 ];

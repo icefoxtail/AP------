@@ -773,7 +773,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "좌표평면에서 점 (0,100)과 (125,0)을 잇는 선분이 오른쪽 아래로 내려가며 양 끝점이 표시되어 있다.",
+    "solutionImageCaption": "100%에서 5분당 4% 감소하면 125분 후 0%이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,

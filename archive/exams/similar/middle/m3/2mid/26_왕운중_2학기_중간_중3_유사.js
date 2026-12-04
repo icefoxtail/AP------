@@ -198,7 +198,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q04-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "A가 직각인 삼각형 ABC에서 변 AB 전체의 길이는 8, AC는 15, 빗변 BC는 17이다. D는 AB 위에 있고 E는 BC 위에 있으며 DE는 BC에 수직이다. ∠BDE는 α이다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 AB=8, AC=15, BC=17이고 DE⊥BC이므로 ∠BDE=∠ACB이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,

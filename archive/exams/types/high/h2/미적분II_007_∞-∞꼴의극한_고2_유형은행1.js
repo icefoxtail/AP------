@@ -219,7 +219,11 @@ window.questionBank = [
     "templateKey": "TPL_CALCULUS_SEQ_LIMIT_ALGEBRAIC",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/미적분II_007_∞-∞꼴의극한_고2_유형은행1/q6-solution.svg",
+    "solutionImageAlt": "n>3일 때 (3,1)과 (n,5) 사이 거리 d_n은 밑변 n−3, 높이 4인 직각삼각형의 빗변이다. 도형 비율은 n=7의 대표 배치이며 n은 고정값이 아니다.",
+    "solutionImageCaption": "n>3일 때 (3,1)과 (n,5) 사이 거리 d_n은 밑변 n−3, 높이 4인 직각삼각형의 빗변이다. 도형 비율은 n=7의 대표 배치이며 n은 고정값이 아니다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
