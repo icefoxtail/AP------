@@ -785,7 +785,12 @@ window.questionBank = [
     "image": "assets/images/21_연향중_2학기_기말_중2_유사/q17-problem.svg",
     "imageAlt": "가로 5칸, 세로 3칸의 바둑판 모양 도로망. A에서 P까지 가로 3칸·세로 1칸, P에서 B까지 가로 2칸·세로 2칸이다.",
     "imageCaption": "가로 5칸, 세로 3칸의 바둑판 모양 도로망. A에서 P까지 가로 3칸·세로 1칸, P에서 B까지 가로 2칸·세로 2칸이다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "P는 두 독립 구간의 경계다. A→P는 4가지이고, P에서 다시 1부터 세는 P→B는 6가지다. 따라서 전체는 4×6=24가지다.",
+    "solutionImageCaption": "A에서 P까지는 4가지로 센 뒤, P에서 다시 1부터 세면 P에서 B까지 6가지다. 두 구간을 곱해 전체 24가지다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
