@@ -1,0 +1,446 @@
+{
+ "meta": {
+  "dir": "s2-q18-problem",
+  "ordinal": 18,
+  "sourcePath": "archive/exams/similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사2.js",
+  "figureRole": "problem"
+ },
+ "identity": {
+  "questionUid": "26_삼산중_2학기_기말_중3_유사2|18",
+  "surface": "SOLUTION_VISUAL",
+  "visualRole": "decisive-relation",
+  "visualAssetKey": "sha256:c867191ccc24b3c81879915903406826a23b9244894bfc04778c4f6b84ca06da",
+  "assetId": "va-67603b16bca8463799b7d8f8b455e80de04ce3a8f842cc6176ad2118620e0b22"
+ },
+ "plan": {
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+   "schemaVersion": "construction-spike-v1",
+   "realization": {
+    "recipeId": "PLANE_FIGURE_v1",
+    "unit": "source-length",
+    "reflectionEquivalent": false
+   },
+   "nodes": [
+    {
+     "id": "B",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "0"
+       },
+       {
+        "kind": "integer",
+        "value": "0"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "D",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "10"
+       },
+       {
+        "kind": "integer",
+        "value": "0"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "C",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "integer",
+        "value": "5"
+       },
+       {
+        "kind": "integer",
+        "value": "-5"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    },
+    {
+     "id": "A",
+     "op": "SOURCE_POINT",
+     "inputs": [],
+     "args": {
+      "coordinates": [
+       {
+        "kind": "rational",
+        "numerator": "18",
+        "denominator": "5"
+       },
+       {
+        "kind": "rational",
+        "numerator": "24",
+        "denominator": "5"
+       }
+      ]
+     },
+     "outputType": "POINT",
+     "factRole": "GIVEN"
+    }
+   ]
+  },
+  "displayPoints": [
+   "B",
+   "D",
+   "C",
+   "A"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+   {
+    "id": "sAB",
+    "refs": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "sAD",
+    "refs": [
+     "A",
+     "D"
+    ]
+   },
+   {
+    "id": "sDC",
+    "refs": [
+     "D",
+     "C"
+    ]
+   },
+   {
+    "id": "sCB",
+    "refs": [
+     "C",
+     "B"
+    ]
+   },
+   {
+    "id": "sBD",
+    "refs": [
+     "B",
+     "D"
+    ]
+   }
+  ],
+  "coordinateCanvas": {
+   "width": 550,
+   "height": 440
+  },
+  "planeMarks": {
+   "equalLengths": [
+    {
+     "id": "equal",
+     "count": 1,
+     "segments": [
+      "sDC",
+      "sCB"
+     ]
+    }
+   ]
+  },
+  "caption": "대각선 BD를 공유하는 직각삼각형과 이등변삼각형",
+  "accessibilityDescription": "대각선 BD를 공유하는 직각삼각형과 이등변삼각형",
+  "sourceQuote": "볼록사각형 ABCD에서 ∠BAD=90°, AB=6, A",
+  "sourceConditions": [
+   {
+    "id": "c1",
+    "condition": "볼록사각형 ABCD에서 ∠BAD=90°, AB=6, AD=8이고 A와 C는 직선 BD의 서로 다른 쪽에 있다. BC=CD=5√2일 때 사각형의 넓이는? [5점]",
+    "sourceQuote": "볼록사각형 ABCD에서 ∠BAD=90°, AB=6, A",
+    "mappedTo": [
+     "mathPlan.nodes"
+    ]
+   }
+  ],
+  "newVisualInformation": [
+   "대각선 BD를 공유하는 직각삼각형과 이등변삼각형"
+  ]
+ },
+ "model": {
+  "engine": "SymPy",
+  "version": "1.14.0",
+  "points": {
+   "A": {
+    "exact": [
+     {
+      "kind": "rational",
+      "numerator": "18",
+      "denominator": "5"
+     },
+     {
+      "kind": "rational",
+      "numerator": "24",
+      "denominator": "5"
+     }
+    ],
+    "approximation": [
+     3.6,
+     4.8
+    ],
+    "precisionDigits": 17
+   },
+   "B": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "0"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     0,
+     0
+    ],
+    "precisionDigits": 17
+   },
+   "C": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "5"
+     },
+     {
+      "kind": "integer",
+      "value": "-5"
+     }
+    ],
+    "approximation": [
+     5,
+     -5
+    ],
+    "precisionDigits": 17
+   },
+   "D": {
+    "exact": [
+     {
+      "kind": "integer",
+      "value": "10"
+     },
+     {
+      "kind": "integer",
+      "value": "0"
+     }
+    ],
+    "approximation": [
+     10,
+     0
+    ],
+    "precisionDigits": 17
+   }
+  },
+  "scalars": {},
+  "lines": {},
+  "circles": {},
+  "pointSets": {},
+  "conditionAudits": [],
+  "transcript": [
+   {
+    "nodeId": "A",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "B",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "C",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   },
+   {
+    "nodeId": "D",
+    "op": "SOURCE_POINT",
+    "dependencies": []
+   }
+  ],
+  "order": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "coordinateMode": "CONSTRUCTED_REALIZATION"
+ },
+ "composed": {
+  "schemaVersion": "construction-candidate-svg-v1",
+  "status": "COMPOSED",
+  "detail": null,
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 550 440\" width=\"550\" height=\"440\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-labelledby=\"visual-title visual-desc\" data-engine-version=\"geometry-visual-v1\" data-geometry-style-version=\"AP_GEOMETRY_PRINT_V1_0_DRAFT\" data-geometry-preset=\"GEOMETRY_STANDARD\" data-graph-style-version=\"AP_GRAPH_PRINT_V1_1_DRAFT\" data-geometry-mode=\"COORDINATE_GEOMETRY_HYBRID\" data-axis-scale-mode=\"EQUAL_UNIT\" data-geometry-fact-hash=\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\" data-visual-provenance=\"independent-facts-python\" style=\"max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round\" data-publication-profile=\"fragment-publication-spike-v1\" data-safe-margin=\"12\"><title id=\"visual-title\">대각선 BD를 공유하는 직각삼각형과 이등변삼각형</title><desc id=\"visual-desc\">대각선 BD를 공유하는 직각삼각형과 이등변삼각형</desc><rect width=\"550\" height=\"440\" fill=\"#fff\"/><g data-layer=\"30\"><line id=\"sAB\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"227.145454545\" y1=\"52.509090909\" x2=\"104.090909091\" y2=\"216.581818182\"/></g><g data-layer=\"30\"><line id=\"sAD\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"227.145454545\" y1=\"52.509090909\" x2=\"445.909090909\" y2=\"216.581818182\"/></g><g data-layer=\"30\"><line id=\"sDC\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"445.909090909\" y1=\"216.581818182\" x2=\"275\" y2=\"387.490909091\"/></g><g data-layer=\"30\"><line id=\"sCB\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"275\" y1=\"387.490909091\" x2=\"104.090909091\" y2=\"216.581818182\"/></g><g data-layer=\"30\"><line id=\"sBD\" data-role=\"line\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" x1=\"104.090909091\" y1=\"216.581818182\" x2=\"445.909090909\" y2=\"216.581818182\"/></g><g data-layer=\"55\"><line id=\"equal-sDC-1\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" data-mark=\"equal\" data-mark-id=\"equal\" data-mark-index=\"1\" data-mark-count=\"1\" data-mark-segment=\"sDC\" x1=\"364.343632751\" y1=\"305.925450933\" x2=\"356.565458158\" y2=\"298.14727634\"/></g><g data-layer=\"55\"><line id=\"equal-sCB-1\" data-role=\"indicator\" stroke=\"#111\" stroke-width=\"1.6\" fill=\"none\" data-mark=\"equal\" data-mark-id=\"equal\" data-mark-index=\"1\" data-mark-count=\"1\" data-mark-segment=\"sCB\" x1=\"185.656367249\" y1=\"305.925450933\" x2=\"193.434541842\" y2=\"298.14727634\"/></g><g data-layer=\"70\"><circle id=\"B\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"104.090909091\" cy=\"216.581818182\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"D\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"445.909090909\" cy=\"216.581818182\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"C\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"275\" cy=\"387.490909091\" r=\"3.2\"/></g><g data-layer=\"70\"><circle id=\"A\" data-role=\"point\" stroke=\"#111\" stroke-width=\"0.8\" fill=\"#111\" cx=\"227.145454545\" cy=\"52.509090909\" r=\"3.2\"/></g><g data-layer=\"90\"><g id=\"A-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"24.5\" data-owner=\"A\" data-fragment-sha=\"sha256:223856e18711511fa6dce78eb4cdd7c7c5466df63547b2bbca78c48a7a7419e4\" transform=\"translate(217.957954545 22.967090909)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18.375\" height=\"17.542\" viewBox=\"0 0 18.375 17.542\" data-outline-width=\"18.375\" data-outline-height=\"17.542\" id=\"lb-0085a8183eec8d472c6851fc81e5eafb987a6023de7f13528cca63f51492eb6a\" data-owner=\"A\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 17.542) scale(0.0245)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D434\" d=\"M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"B-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"24.5\" data-owner=\"B\" data-fragment-sha=\"sha256:0b51d428ba22c52e58bea27bbfe7509224dce32b6491d212b01bc632a7592ef0\" transform=\"translate(73.495409091 228.581818182)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18.5955\" height=\"16.7335\" viewBox=\"0 0 18.5955 16.7335\" data-outline-width=\"18.5955\" data-outline-height=\"16.7335\" id=\"lb-4ff5355652a44c26f43db17c7a2b303ee21c64b6e8786597a00d73f5e4945872\" data-owner=\"B\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 16.7335) scale(0.0245)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D435\" d=\"M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"C-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"24.5\" data-owner=\"C\" data-fragment-sha=\"sha256:65125efc86a1103dd0c56c39f7b100f60abcf3a6c0469dcbc5a7865914d6fb96\" transform=\"translate(287 399.490909091)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18.62\" height=\"17.8115\" viewBox=\"0 0 18.62 17.8115\" data-outline-width=\"18.62\" data-outline-height=\"17.8115\" id=\"lb-35bafd2942bd8241616b6d5b71076af38dad025eb383215af451b99949010c27\" data-owner=\"C\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 17.2725) scale(0.0245)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D436\" d=\"M50 252Q50 367 117 473T286 641T490 704Q580 704 633 653Q642 643 648 636T656 626L657 623Q660 623 684 649Q691 655 699 663T715 679T725 690L740 705H746Q760 705 760 698Q760 694 728 561Q692 422 692 421Q690 416 687 415T669 413H653Q647 419 647 422Q647 423 648 429T650 449T651 481Q651 552 619 605T510 659Q484 659 454 652T382 628T299 572T226 479Q194 422 175 346T156 222Q156 108 232 58Q280 24 350 24Q441 24 512 92T606 240Q610 253 612 255T628 257Q648 257 648 248Q648 243 647 239Q618 132 523 55T319 -22Q206 -22 128 53T50 252Z\"></path></g></g></g></g></svg></g></g><g data-layer=\"90\"><g id=\"D-name\" data-label-kind=\"POINT_NAME\" data-priority=\"1\" data-font-px=\"24.5\" data-owner=\"D\" data-fragment-sha=\"sha256:a3a9b6797d4914a531d991eebb02beb3710a8a08172eccc8126b13c94683d857\" transform=\"translate(457.909090909 187.848318182)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20.286\" height=\"16.7335\" viewBox=\"0 0 20.286 16.7335\" data-outline-width=\"20.286\" data-outline-height=\"16.7335\" id=\"lb-2428d574daef0d2782fc3826a0ebf36a68d9ab3274c35cf4814b0f0a8881fdc2\" data-owner=\"D\" data-fact-role=\"GIVEN\"><g data-outline-units-per-em=\"1000\" transform=\"translate(0 16.7335) scale(0.0245)\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"30\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><path data-c=\"1D437\" d=\"M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z\"></path></g></g></g></g></svg></g></g></svg>\n",
+  "lineage": {
+   "planSha256": "sha256:179b1e8185713260a02ba8b08038dcc209b67b94c9682c806e691939bf6ed2f7",
+   "modelSha256": "sha256:8a885c40da34d7dfff0115bd154537b1120cb40dff94cbfe65d70597603bf5aa",
+   "typographyPolicySha256": "sha256:11fb6a3993eab560319849c599d192b9a4b467777f80ef23304cbdcd786a6317",
+   "specSha256": "sha256:8cde53ad30d97a456689b26992d25c7ef1c90e8748d4b72b237978b95abf103c",
+   "fragmentSha256s": {
+    "B-name": "sha256:0b51d428ba22c52e58bea27bbfe7509224dce32b6491d212b01bc632a7592ef0",
+    "D-name": "sha256:a3a9b6797d4914a531d991eebb02beb3710a8a08172eccc8126b13c94683d857",
+    "C-name": "sha256:65125efc86a1103dd0c56c39f7b100f60abcf3a6c0469dcbc5a7865914d6fb96",
+    "A-name": "sha256:223856e18711511fa6dce78eb4cdd7c7c5466df63547b2bbca78c48a7a7419e4"
+   },
+   "measurementsSha256": "sha256:d48b60c30b70325fc6d00ff0ee93f5826a937db79f027d3ae037720d8b1bde84",
+   "svgSha256": "sha256:e4fc2ce86960db1108e2f172d0d09c94f1bf91bfa06c7cf1113b3b34978c1751",
+   "witnessSha256": "sha256:a88bcc1d3ed29cf244eabc45be0725433b6ea6be39e911ea1c4e326cdfd78658",
+   "staticAuditSha256": "sha256:82799ea372139fec4a15f43f55950456414c531c3fae77f4d8b1ee7af25c7ae1",
+   "renderedLayoutSha256": "sha256:7972983e1b11dc93d8b58368124b2e71015acf6a241967dc15a7b838c59dd2a5"
+  },
+  "staticAudit": {
+   "status": "PASS",
+   "errors": [],
+   "planeMarks": {
+    "status": "PASS",
+    "errors": [],
+    "observations": [
+     {
+      "id": "equal",
+      "type": "EQUAL",
+      "lengths": [
+       7.071067811861714,
+       7.071067811861714
+      ]
+     }
+    ]
+   }
+  },
+  "renderedLayout": {
+   "status": "PASS",
+   "display": {
+    "width": 252.90625,
+    "height": 202.32500000000002
+   },
+   "errors": []
+  },
+  "layoutRepairs": [],
+  "typographyPolicyProvenance": "CALLER_SUPPLIED_UNVERIFIED",
+  "sizeSelection": "NOT_RUN",
+  "actualArchive": "NOT_RUN",
+  "independentVisualReview": "NOT_RUN",
+  "productionAuthorized": false,
+  "qualification": "NOT_RUN",
+  "problemMono": true
+ },
+ "capture": {
+  "schemaVersion": "construction-archive-capture-v1",
+  "status": "ARCHIVE_BOUND",
+  "detail": null,
+  "lineage": {
+   "l1SvgSha256": "sha256:e4fc2ce86960db1108e2f172d0d09c94f1bf91bfa06c7cf1113b3b34978c1751",
+   "policySha256": "sha256:11fb6a3993eab560319849c599d192b9a4b467777f80ef23304cbdcd786a6317",
+   "candidateBankSha256": "sha256:48b15dfd05e79716b38fc90ff8e3a963b9a45a2ce05cdae864e402c2b6183266",
+   "assetPath": ".tmp/archive/pilot-capture-a3f2a600/26_삼산중_2학기_기말_중3_유사2/assets/images/26_삼산중_2학기_기말_중3_유사2/q18-solution.svg",
+   "assetResponseSha256": "sha256:e4fc2ce86960db1108e2f172d0d09c94f1bf91bfa06c7cf1113b3b34978c1751",
+   "archiveRowSha256": "sha256:7988a2050785976041909eeb75dbf726bea796b27111544f9290898b3ab80656",
+   "screenshotSha256s": {
+    "image": "sha256:9b0ba712d800cefff2680fe94a38c8ebde26b02ac0663119c125b6d73d5c5c2d",
+    "context": "sha256:b245b951c855e7becd428ab95321bf953d483611775dc217744fe5000a051733",
+    "page": "sha256:31c74e897a54415cd8b8f1d19a1e307c3fc8b0f83eef4ab933658e8dc5befcc5"
+   },
+   "matrixSha256": "sha256:f9ffb573703ab4b231c4386aa3f761ecf13cdf0bc4f399137de1c06eea45a2e2",
+   "engineSha256": "sha256:6462b1caff91f350e15272810e43c67efbeca7679cc0793bfe58c7577f0cc46a"
+  },
+  "paths": {
+   "runRoot": ".tmp/archive/pilot-capture-a3f2a600",
+   "asset": ".tmp/archive/pilot-capture-a3f2a600/26_삼산중_2학기_기말_중3_유사2/assets/images/26_삼산중_2학기_기말_중3_유사2/q18-solution.svg",
+   "candidateBank": ".tmp/archive/pilot-capture-a3f2a600/26_삼산중_2학기_기말_중3_유사2/candidates/26_삼산중_2학기_기말_중3_유사2.js",
+   "matrix": ".tmp/archive/pilot-capture-a3f2a600/26_삼산중_2학기_기말_중3_유사2/visual-engine/production/archive-capture/archive-render-matrix.json",
+   "archiveRow": ".tmp/archive/pilot-capture-a3f2a600/26_삼산중_2학기_기말_중3_유사2/visual-engine/production/archive-capture/archive-render/attempt-01/va-67603b16bca8463799b7d8f8b455e80de04ce3a8f842cc6176ad2118620e0b22-sol-desktop.json",
+   "screenshots": {
+    "image": ".tmp/archive/pilot-capture-a3f2a600/26_삼산중_2학기_기말_중3_유사2/visual-engine/production/archive-capture/archive-render/attempt-01/va-67603b16bca8463799b7d8f8b455e80de04ce3a8f842cc6176ad2118620e0b22-sol-desktop-va-67603b16bca8463799b7d8f8b455e80de04ce3a8f842cc6176ad2118620e0b22.png",
+    "context": ".tmp/archive/pilot-capture-a3f2a600/26_삼산중_2학기_기말_중3_유사2/visual-engine/production/archive-capture/archive-render/attempt-01/va-67603b16bca8463799b7d8f8b455e80de04ce3a8f842cc6176ad2118620e0b22-sol-desktop-va-67603b16bca8463799b7d8f8b455e80de04ce3a8f842cc6176ad2118620e0b22-context.png",
+    "page": ".tmp/archive/pilot-capture-a3f2a600/26_삼산중_2학기_기말_중3_유사2/visual-engine/production/archive-capture/archive-render/attempt-01/va-67603b16bca8463799b7d8f8b455e80de04ce3a8f842cc6176ad2118620e0b22-sol-desktop.png"
+   }
+  },
+  "protectedParity": {
+   "status": "PASS",
+   "sourceRef": {
+    "path": "archive/exams/similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사2.js",
+    "bytes": 39352,
+    "sha256": "sha256:66345199f8a1937931135a81469f16f776e29b241b7937199f9295de1ae50b83"
+   },
+   "originalQuestionSha256": "sha256:166bc531e1bf56480ba7421489506dbb2f31655c6615a1ac107115855e54ac8c",
+   "questionCount": 24,
+   "protectedFields": [
+    "content",
+    "choices",
+    "answer",
+    "solution",
+    "image"
+   ],
+   "changedFields": [
+    "solutionImage",
+    "solutionImageSize",
+    "solutionImageAlt"
+   ],
+   "targetOrdinal": 18
+  },
+  "sizeClass": "full",
+  "observedDisplayScale": 0.45982954545454546,
+  "expectedDisplayScale": 0.45982954545454546,
+  "displayScaleDeltaCssPx": 0,
+  "layout": {
+   "source": "ARCHIVE_ROW_ISOLATED_REPLAY",
+   "status": "PASS",
+   "errors": []
+  },
+  "checks": {
+   "network": "PASS",
+   "assetResponse": "PASS",
+   "bankResponse": "PASS",
+   "naturalSize": "PASS",
+   "displayScale": "PASS",
+   "layout": "PASS"
+  },
+  "phone": {
+   "status": "PASS",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "imageRect": {
+    "x": 42.28125,
+    "y": 4715.3125,
+    "width": 305.421875,
+    "height": 244.34375
+   },
+   "displayScale": 0.5553125,
+   "outsideScreenPx": 0,
+   "reasons": [],
+   "errors": []
+  },
+  "fixtureClassification": "PILOT_AUTHOR_PLAN_CANDIDATE",
+  "evidenceIntegrity": "NO_CALLER_HOOK",
+  "uidAuthority": "STRUCTURAL_ONLY",
+  "independentInverseObservation": "NOT_RUN",
+  "qualification": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "productionAuthorized": false
+ }
+}
