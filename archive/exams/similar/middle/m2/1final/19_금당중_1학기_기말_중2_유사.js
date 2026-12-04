@@ -82,7 +82,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "두 직선의 교점에서 x=4, y=7을 동시에 읽는다.",
+    "solutionImageCaption": "두 직선의 교점에서 x=4, y=7을 동시에 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -170,7 +174,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "두 주어진 식이 (5,−2)에서 만나고 a=−4일 때 세 번째 직선도 이 점을 지난다.",
+    "solutionImageCaption": "두 주어진 식이 (5,−2)에서 만나고 a=−4일 때 세 번째 직선도 이 점을 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -258,7 +266,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "분모를 없앤 두 식의 공통해는 (−4,−9)이며 두 좌표의 곱은 36이다.",
+    "solutionImageCaption": "분모를 없앤 두 식의 공통해는 (−4,−9)이며 두 좌표의 곱은 36이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -345,7 +357,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "a=−4일 때 두 직선의 기울기는 같고 절편은 달라 교점이 없다.",
+    "solutionImageCaption": "a=−4일 때 두 직선의 기울기는 같고 절편은 달라 교점이 없다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -391,7 +407,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 9,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "절댓값이 3인 수는 3과 −3 두 개이므로 같은 입력에 두 출력이 생긴다.",
+    "solutionImageCaption": "절댓값이 3인 수는 3과 −3 두 개이므로 같은 입력에 두 출력이 생긴다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -438,7 +458,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 10,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "넓이가 30으로 일정한 직사각형에서는 가로와 세로의 관계가 반비례이므로 일차함수의 직선과 다르다.",
+    "solutionImageCaption": "넓이가 30으로 일정한 직사각형에서는 가로와 세로의 관계가 반비례이므로 일차함수의 직선과 다르다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -478,7 +502,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "두 직선은 기울기가 같고 y절편이 0에서 −5로 변한다.",
+    "solutionImageCaption": "두 직선은 기울기가 같고 y절편이 0에서 −5로 변한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -518,7 +546,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "x=2와 x=5에서 함수값 2와 11을 읽고 더한다.",
+    "solutionImageCaption": "x=2와 x=5에서 함수값 2와 11을 읽고 더한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -565,7 +597,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "x가 3 증가하면 y가 6 감소하고, 두 직선은 y절편 (0,6)에서 만난다.",
+    "solutionImageCaption": "x가 3 증가하면 y가 6 감소하고, 두 직선은 y절편 (0,6)에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -607,7 +643,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "x절편에서 y절편까지 가로 4, 세로 3만큼 이동하므로 기울기는 3/4이다.",
+    "solutionImageCaption": "x절편에서 y절편까지 가로 4, 세로 3만큼 이동하므로 기울기는 3/4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -690,7 +730,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "평행한 두 직선의 기울기는 2이고 새 직선은 (3,5)와 (0,−1)을 지난다.",
+    "solutionImageCaption": "평행한 두 직선의 기울기는 2이고 새 직선은 (3,5)와 (0,−1)을 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -731,7 +775,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "가로축은 수심(m), 세로축은 압력(기압)이다. 수심 845m에서 85.5기압이며 두 축은 단위가 달라 세로 눈금을 확대한다.",
+    "solutionImageCaption": "가로축은 수심(m), 세로축은 압력(기압)이다. 수심 845m에서 85.5기압이며 두 축은 단위가 달라 세로 눈금을 확대한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -771,7 +819,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "x축에 평행한 직선에서는 x가 변해도 y좌표가 7로 일정하다.",
+    "solutionImageCaption": "x축에 평행한 직선에서는 x가 변해도 y좌표가 7로 일정하다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -813,7 +865,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "두 점의 세로 변화량 4와 가로 변화량 8에서 기울기 1/2을 읽는다.",
+    "solutionImageCaption": "두 점의 세로 변화량 4와 가로 변화량 8에서 기울기 1/2을 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -854,7 +910,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "첫째 직선과 a=2일 때의 셋째 직선은 일치하고 둘째 직선과 (3,2)에서 만난다.",
+    "solutionImageCaption": "첫째 직선과 a=2일 때의 셋째 직선은 일치하고 둘째 직선과 (3,2)에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -896,7 +956,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "두 물체의 위치가 같아지는 지점은 (8,16)이며 8분 후에 만난다.",
+    "solutionImageCaption": "두 물체의 위치가 같아지는 지점은 (8,16)이며 8분 후에 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -943,7 +1007,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 22,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "a=−1,b=−2,c=2의 대표 예에서 ③만 제2사분면을 지나며, 일반적인 부호 조건도 동일한 기울기·절편 부호를 준다.",
+    "solutionImageCaption": "a=−1,b=−2,c=2의 대표 예에서 ③만 제2사분면을 지나며, 일반적인 부호 조건도 동일한 기울기·절편 부호를 준다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -984,7 +1052,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-038",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "두 시간 조건의 공통해는 (50,30)이며 가로축과 세로축은 각각 두 활동의 시간(분)이다.",
+    "solutionImageCaption": "두 시간 조건의 공통해는 (50,30)이며 가로축과 세로축은 각각 두 활동의 시간(분)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1025,7 +1097,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "기울기 2인 두 직선은 서로 평행하고, 기울기 −1인 직선은 각각 다른 점에서 만난다.",
+    "solutionImageCaption": "기울기 2인 두 직선은 서로 평행하고, 기울기 −1인 직선은 각각 다른 점에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 25,

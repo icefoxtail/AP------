@@ -885,7 +885,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_팔마중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "a=2일 때 두 식이 일치한다. 그림의 세 점뿐 아니라 직선 위의 모든 점이 공통해이다.",
+    "solutionImageCaption": "a=2일 때 두 식이 일치한다. 그림의 세 점뿐 아니라 직선 위의 모든 점이 공통해이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -929,7 +933,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_팔마중_1학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "밑을 통일한 첫 식과 x=2y의 공통점은 (2,1)이다. 이 점을 둘째 지수식에 대입해 3a=−3을 얻는다.",
+    "solutionImageCaption": "밑을 통일한 첫 식과 x=2y의 공통점은 (2,1)이다. 이 점을 둘째 지수식에 대입해 3a=−3을 얻는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1043,6 +1051,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_팔마중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "가로축은 분속 200 m 구간의 거리, 세로축은 분속 100 m 구간의 거리이며 단위는 m이다. 두 조건의 교점에서 x=3000 m를 읽는다.",
+    "solutionImageCaption": "가로축은 분속 200 m 구간의 거리, 세로축은 분속 100 m 구간의 거리이며 단위는 m이다. 두 조건의 교점에서 x=3000 m를 읽는다.",
+    "solutionImageSize": "full"
   }
 ];
