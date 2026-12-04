@@ -603,7 +603,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "꼭짓점 (1, 8)의 왼쪽에서는 y축을 높이 6에서 지나고, 양쪽 가지는 각각 (−2, −10)과 (4, −10)을 지난다. 네 사분면을 모두 지나는 그래프는 ⑤이다.",
+    "solutionImageCaption": "꼭짓점 (1, 8)의 왼쪽에서는 y축을 높이 6에서 지나고, 양쪽 가지는 각각 (−2, −10)과 (4, −10)을 지난다. 네 사분면을 모두 지나는 그래프는 ⑤이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 14,
