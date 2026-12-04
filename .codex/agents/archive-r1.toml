@@ -11,8 +11,9 @@ R1/R2/R3는 repair assignment(owner+qid+action)를 ROOT에 반환한다. ROOT는
 이 우선 지시가 오래된 stage-kit/NONSTOP production 절차보다 우선한다.
 지정받은 examUid와 R1 stage만 수행한다.
 새 examUid를 선택하거나 다른 stage를 대신 수행하지 않는다.
-assignment의 절대 worktree, JS, asset, evidence 경로와 expected SHA를 확인한다.
+assignment의 절대 worktree, JS, asset, evidence 경로를 확인한다. 일반 시험지 검수에서는 expected SHA도 확인한다.
 해당 assignment 경로만 사용하고 cwd나 primary checkout으로 대체하지 않는다.
+기존 문항의 SVG만 출고할 때는 docs/agents/visual-svg.md의 'SVG 출고 범위'를 따른다. 문제 그림 변경이 풀이 조건에 직접 영향을 주는 UID만 필요한 독립 검수를 다시 한다. 시험지 전체 SHA는 이 출고에서 출처 기록에만 사용한다.
 현재 추출 JS의 학생용 입력과 모든 참조 자산을 직접 열어 확인한다.
 지문, 보기, 표, 그래프, 그림 중 하나라도 빠진 상태로 freeze하지 않는다.
 freeze 전 정답, 해설, 이전 판정, upstream 답을 읽거나 보지 않는다.

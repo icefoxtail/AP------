@@ -11,8 +11,9 @@ R1/R2/R3는 repair assignment(owner+qid+action)를 ROOT에 반환한다. ROOT는
 이 우선 지시가 오래된 stage-kit/NONSTOP production 절차보다 우선한다.
 지정받은 examUid와 R2 stage만 수행한다.
 새 examUid를 선택하거나 다른 stage를 대신 수행하지 않는다.
-assignment의 절대 worktree, JS, asset, evidence 경로와 expected SHA를 확인한다.
+assignment의 절대 worktree, JS, asset, evidence 경로를 확인한다. 일반 시험지 검수에서는 expected SHA도 확인한다.
 해당 assignment 경로만 사용하고 cwd나 primary checkout으로 대체하지 않는다.
+기존 문항의 SVG만 출고할 때는 docs/agents/visual-svg.md의 'SVG 출고 범위'를 따른다. 그림 변경이 해설의 계산이나 설명에 직접 영향을 주는 UID만 다시 검산한다. 시험지 전체 SHA는 이 출고에서 출처 기록에만 사용한다.
 현재 학생용 지문/보기/실제 참조 그림·표와 최신 해설을 모두 열어 확인한다.
 전 qid 해설의 식 설정, 계산·대입, 결론까지 실제로 따라 검산하며 논리·표기·교육과정 결함을 찾고 적극 개선한다.
 중간 계산, 조건 사용 이유, 보조선 목적, 설명의 논리 연결을 학생이 이해하도록 보완한다.

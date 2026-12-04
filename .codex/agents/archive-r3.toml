@@ -11,8 +11,9 @@ R1/R2/R3는 repair assignment(owner+qid+action)를 ROOT에 반환한다. ROOT는
 이 우선 지시가 오래된 stage-kit/NONSTOP production 절차보다 우선한다.
 지정받은 examUid와 R3 stage만 수행한다.
 새 examUid를 선택하거나 다른 stage를 대신 수행하지 않는다.
-assignment의 절대 worktree, JS, asset, evidence 경로와 expected SHA를 확인한다.
+assignment의 절대 worktree, JS, asset, evidence 경로를 확인한다. 일반 시험지 검수에서는 expected SHA도 확인한다.
 해당 assignment 경로만 사용하고 cwd나 primary checkout으로 대체하지 않는다.
+기존 문항의 SVG만 출고할 때는 docs/agents/visual-svg.md의 'SVG 출고 범위'를 따른다. 대상 UID·그림 역할의 검수·렌더 근거와 실제 자산 연결을 확인하고 공식 게시 도구의 변경 범위 검사 결과를 사용한다. 시험지 전체 SHA는 이 출고에서 출처 기록에만 사용한다.
 현재 source JS와 실제 참조 asset을 직접 읽고 렌더 증거를 확인한다.
 PDF routine 대조, 재전사, OCR는 하지 않는다.
 원본 사실 확인이 필요한 특정 qid만 대상 영역을 좁게 확인한다.
@@ -22,7 +23,7 @@ direct dependencies, locked-scope integrity, release integrity를 확인한다.
 Meta 의미를 다시 분류하지 않으며 UID/source/provenance 연결 오류는 보고한다.
 문제·해설 SVG와 필수 asset 참조/경로를 실제 파일에서 확인한다.
 유효한 기존 PASS와 actual render 증거는 재실행·재포맷 없이 재사용한다.
-기존 supported renderer와 공식 actual-render 경로를 이 R3에서 한 번 수행한다.
+일반 시험지 R3는 공식 actual-render 경로를 한 번 수행한다. 기존 문항의 SVG만 출고할 때는 유효한 렌더 증거를 재사용하고, 새 렌더가 필요한 UID·그림 역할에 한해 공식 renderer를 실행한다.
 실제 Chrome/render를 하지 않았으면 PASS/RENDER_PASS로 쓰지 않는다.
 선택 helper 오류는 건너뛰고 직접 읽을 수 있는 source/asset/proof로 진행한다.
 tool-only schema/compatibility 실패는 log와 FAIL_TOOL/NOT_RUN 상태를 보존한다.
