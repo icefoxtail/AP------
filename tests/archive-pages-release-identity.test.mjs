@@ -621,6 +621,11 @@ test("the Git preflight matches a real sealed-format receipt before package asse
   assert.equal((await run()).unchanged, true);
   f.put("docs/operations/notes.md", "registered documentation"); f.commit();
   assert.equal((await run()).unchanged, true);
+  for (const file of [".archive-meta-register/auto/state.json", ".archive-meta-register/auto/writer-state.json"]) {
+    f.put(file, JSON.stringify({ cursor: "advanced" })); f.commit();
+    assert.equal((await run()).unchanged, true, file);
+  }
+  assert.equal(compareReleaseIdentity(await f.identity(), receipt).needed, false, "registered cursors do not change the student package");
   assert.equal((await run({ ...receipt, externalDependencyDigest: "0".repeat(64) })).unchanged, false);
   assert.equal((await run({ ...receipt, validatorDigest: "0".repeat(64) })).unchanged, false);
   assert.equal((await run({ ...receipt, releaseGate: "FAILED" })).unchanged, false);
@@ -640,10 +645,13 @@ test("Git preflight falls back on Worker, R2, runtime or package-manifest inputs
   f.git("add", "-f", "archive/data/meta-foundation/evidence");
   f.commit();
   f.manifest.trees.push({ path: "docs/operations/student" });
+  const shippedCursor = ".archive-meta-register/auto/writer-state.json";
+  f.manifest.files.push(shippedCursor);
+  f.put(shippedCursor, "{}");
   f.put("docs/operations/student/help.md", "before");
   f.put("tools/archive-pages-release-manifest.json", JSON.stringify(f.manifest)); f.commit();
   const receipt = f.live(await f.identity());
-  for (const file of ["archive/assets/images/a.png", "apmath/worker-backup/index.js", "archive/runtime.js", "docs/operations/student/help.md", "tools/ci/new-validator.mjs"]) {
+  for (const file of [shippedCursor, ".archive-meta-register/auto/config.json", ".archive-meta-register/auto/receipts/new.json", "archive/assets/images/a.png", "apmath/worker-backup/index.js", "archive/runtime.js", "docs/operations/student/help.md", "tools/ci/new-validator.mjs"]) {
     f.git("reset", "--hard", receipt.registeredMainSHA);
     f.put(file, "changed"); const registeredMainSHA = f.commit();
     f.git("update-ref", "refs/remotes/origin/main", registeredMainSHA);

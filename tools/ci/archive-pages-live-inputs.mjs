@@ -117,8 +117,15 @@ export function isArchiveValidatorPath(file) {
 }
 
 
-function documentationOutsidePackage(changes, readFile) {
-  if (!changes.every(file => /^(?:docs\/(?:(?:agents|architecture|operations|reports)\/.+|[^/]+)|AGENTS|README)\.md$/.test(file))) return false;
+// Registration checks these two cursors before calling the package proof.
+const registrationStateFiles = new Set([
+  '.archive-meta-register/auto/state.json',
+  '.archive-meta-register/auto/writer-state.json',
+]);
+
+function changesOutsidePackage(changes, readFile) {
+  const documentation = /^(?:docs\/(?:(?:agents|architecture|operations|reports)\/.+|[^/]+)|AGENTS|README)\.md$/;
+  if (!changes.every(file => registrationStateFiles.has(file) || documentation.test(file))) return false;
   const manifest = JSON.parse(readFile('tools/archive-pages-release-manifest.json'));
   if (manifest.schemaVersion !== 'ARCHIVE_PAGES_SITE_MANIFEST_V1') return false;
   const explicit = new Set([...(manifest.files || []), ...(manifest.runtimeClosure?.extraFiles || [])]);
@@ -158,7 +165,7 @@ export async function publishedInputsMatch({ registeredMainSHA, sourceRoot = pro
     const readFile = file => git(['show', registeredMainSHA + ':' + file], sourceRoot);
     const changes = git(['diff', '--name-only', '--no-renames', '-z', live.registeredMainSHA, registeredMainSHA, '--'], sourceRoot)
       .split('\0').filter(Boolean);
-    if (changes.length && !documentationOutsidePackage(changes, readFile))
+    if (changes.length && !changesOutsidePackage(changes, readFile))
       return full('registered package, projection, validation or other possible inputs differ');
     const entries = gitTreeEntries({ sourceRoot, head: registeredMainSHA });
     if (externalDependencyDigest(entries, readFile('tools/ci/apms-worker-bundle-paths.txt')) !== live.externalDependencyDigest)
