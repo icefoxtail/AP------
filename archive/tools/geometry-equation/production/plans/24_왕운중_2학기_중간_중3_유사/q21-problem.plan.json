@@ -1,0 +1,78 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      3,
+      -4,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "-4",
+          "-2"
+        ],
+        "domain": [
+          "-3",
+          "1"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-1",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "2",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "atP",
+          "point": "P",
+          "text": "P(-1,4)",
+          "direction": "NW"
+        },
+        {
+          "id": "atY",
+          "point": "Y",
+          "text": "(0,2)",
+          "direction": "NE"
+        }
+      ]
+    }
+  },
+  "caption": "이차함수의 그래프",
+  "accessibilityDescription": "포물선의 꼭짓점 P(−1, 4)와 세로축 위의 점 (0, 2)가 표시되어 있다.",
+  "sourceQuote": "이차함수",
+  "sourceConditions": [
+    {
+      "id": "given-graph",
+      "condition": "포물선의 꼭짓점 P(−1, 4)와 세로축 위의 점 (0, 2)가 표시되어 있다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

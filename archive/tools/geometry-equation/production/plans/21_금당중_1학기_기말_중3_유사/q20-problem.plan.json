@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -5,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-3",
+          "-1/2",
+          "1/2"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "1"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-2",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "left",
+          "point": "L",
+          "text": "(-2,0)",
+          "direction": "NW"
+        }
+      ]
+    }
+  },
+  "caption": "이차함수의 그래프",
+  "accessibilityDescription": "가로축의 −2에서 만나는 포물선이다. 가로축의 −3과 1에서 각각 곡선이 축 위쪽과 아래쪽에 있다.",
+  "sourceQuote": "이차함수",
+  "sourceConditions": [
+    {
+      "id": "shape",
+      "condition": "가로축의 −2에서 만나는 포물선이다. 가로축의 −3과 1에서 각각 곡선이 축 위쪽과 아래쪽에 있다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

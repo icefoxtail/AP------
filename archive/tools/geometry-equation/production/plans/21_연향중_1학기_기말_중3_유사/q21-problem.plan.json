@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -4,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-3",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "V",
+          "x": "0",
+          "y": "9",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "atL",
+          "point": "L",
+          "text": "(-3,0)",
+          "direction": "SW"
+        },
+        {
+          "id": "atR",
+          "point": "R",
+          "text": "(3,0)",
+          "direction": "SE"
+        },
+        {
+          "id": "atV",
+          "point": "V",
+          "text": "(0,9)",
+          "direction": "NE"
+        }
+      ]
+    }
+  },
+  "caption": "이차함수의 그래프",
+  "accessibilityDescription": "좌표평면에서 포물선이 (−3, 0), (0, 9), (3, 0)을 지난다.",
+  "sourceQuote": "이차함수",
+  "sourceConditions": [
+    {
+      "id": "given-graph",
+      "condition": "좌표평면에서 포물선이 (−3, 0), (0, 9), (3, 0)을 지난다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

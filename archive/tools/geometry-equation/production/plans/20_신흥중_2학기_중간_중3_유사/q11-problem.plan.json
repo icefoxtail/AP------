@@ -1,0 +1,47 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      3,
+      -5,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-2",
+          "-1/2"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "이차함수의 그래프",
+  "accessibilityDescription": "포물선이 아래로 열려 있으며 꼭짓점은 세로축 왼쪽, 가로축 위의 제2사분면에 있다.",
+  "sourceQuote": "이차함수",
+  "sourceConditions": [
+    {
+      "id": "shape",
+      "condition": "포물선이 아래로 열려 있으며 꼭짓점은 세로축 왼쪽, 가로축 위의 제2사분면에 있다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}

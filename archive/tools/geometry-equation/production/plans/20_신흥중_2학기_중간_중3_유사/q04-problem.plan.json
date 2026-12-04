@@ -1,0 +1,47 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -4,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-2",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "이차함수의 그래프",
+  "accessibilityDescription": "위로 열린 포물선이 세로축과 가로축 아래쪽에서 만나고 그 교점 양옆의 두 부분이 서로 대칭이다.",
+  "sourceQuote": "이차함수",
+  "sourceConditions": [
+    {
+      "id": "shape",
+      "condition": "위로 열린 포물선이 세로축과 가로축 아래쪽에서 만나고 그 교점 양옆의 두 부분이 서로 대칭이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.viewport"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}
