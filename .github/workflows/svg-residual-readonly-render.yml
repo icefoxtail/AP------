@@ -1,0 +1,52 @@
+name: SVG residual solution renders
+on:
+  push:
+    branches: [codex/svg-residual-readonly-render-20261205]
+    paths: ['.github/workflows/svg-residual-readonly-render.yml', 'docs/operations/svg-residual-20261204/render-farm/**']
+permissions:
+  contents: read
+concurrency:
+  group: svg-residual-readonly-render-20261205
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: 157.0.8103.78
+      - run: node archive/tools/geometry-equation/production/setup-spikes.mjs
+      - name: Render pinned source and plan pairs
+        env:
+          GEOMETRY_BROWSER_EXECUTABLE: ${{ steps.chrome.outputs.chrome-path }}
+          GEOMETRY_NODE_MODULES: ${{ github.workspace }}/.tmp/apmath-visual-engine/dependencies/node_modules
+          GEOMETRY_KOREAN_FONT: ${{ github.workspace }}/.tmp/apmath-visual-engine/dependencies/NotoSansKR.ttf
+          NODE_PATH: ${{ github.workspace }}/.tmp/apmath-visual-engine/dependencies/node_modules
+          PYTHONPATH: ${{ github.workspace }}/.tmp/apmath-visual-engine/dependencies/python
+          GEOMETRY_WORKER_TIMEOUT_MS: '240000'
+          GEOMETRY_CAPTURE_TIMEOUT_MS: '120000'
+        run: python docs/operations/svg-residual-20261204/render-farm/run.py ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: residual-solutions-${{ matrix.shard }}
+          path: ${{ runner.temp }}/svg-evidence
+          if-no-files-found: error
+          retention-days: 14
