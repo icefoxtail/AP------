@@ -966,6 +966,10 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q22-solution-v2.svg",
+    "solutionImageAlt": "정오각형에서 A에서 반시계 방향 한 칸인 B에 도달하려면 두 눈의 합이 5로 나눈 나머지 1인 6 또는 11이어야 하며, 각각 5가지와 2가지의 합 7가지이므로 확률은 7/36이다.",
+    "solutionImageCaption": "정오각형에서 A에서 반시계 방향 한 칸인 B에 도달하려면 두 눈의 합이 5로 나눈 나머지 1인 6 또는 11이어야 하며, 각각 5가지와 2가지의 합 7가지이므로 확률은 7/36이다.",
+    "solutionImageSize": "full",
     "imageAlt": "정오각형의 위 꼭짓점 A에 P가 있다. 화살표는 A에서 왼쪽 위 B로 향한다. 나머지 꼭짓점은 시계 반대 방향으로 C, D, E 순서다.",
     "level": "중",
     "category": "경우의 수와 확률",

@@ -347,3 +347,15 @@ test('a last-resort leader (data-leader-crossing) may cross at most two thin str
     assert.deepEqual(analyzeRenderedLayout(await captureAtDisplaySize(page,plain,{width:620,height:500})).errors.filter(v=>v.startsWith('LEADER_CROSSING')),['LEADER_CROSSING:lead:seg-0'],'an unflagged leader still crosses nothing');
   }finally{await browser.close();}
 });
+
+test('hatch tiles stay in pattern coordinates while drawn lines are checked in the publication viewport',async()=>{
+  const browser=await launchBrowser();
+  try{
+    const page=await browser.newPage();
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="7" height="7"><line id="tile-stroke" x1="0" y1="0" x2="0" y2="7" stroke="black" stroke-width="2"/></pattern></defs><rect x="10" y="10" width="80" height="80" fill="url(#hatch)"/><line id="edge" x1="0" y1="60" x2="70" y2="60" stroke="black" stroke-width="3"/></svg>';
+    const capture=await captureAtDisplaySize(page,svg,{width:100,height:100});
+    assert.deepEqual(capture.geometry.map(item=>item.id),['edge']);
+    const clipping=analyzeRenderedLayout(capture,{textFreeFigure:true}).errors.filter(code=>code.startsWith('GEOMETRY_VIEWPORT_CLIPPING:'));
+    assert.deepEqual(clipping,['GEOMETRY_VIEWPORT_CLIPPING:edge']);
+  }finally{await browser.close();}
+});

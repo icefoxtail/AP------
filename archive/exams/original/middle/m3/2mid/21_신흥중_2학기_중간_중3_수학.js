@@ -554,7 +554,11 @@ window.questionBank = [
     "primaryMethod": "건물 양쪽에서 공통높이h를 써 BH=h,CH=h/√3를 만들고 두거리가300이라는 식으로 결정한다.",
     "decisiveStep": "건물 양쪽에서 공통높이h를 써 BH=h,CH=h/√3를 만들고 두거리가300이라는 식으로 결정한다.",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_수학/q9-solution.svg",
+    "solutionImageAlt": "건물 꼭대기 A에서 지면에 내린 수선의 발 H가 B와 C 사이에 있다. B에서 본 각은 45도, C에서 본 각은 60도이며 두 관측점 사이의 거리는 300 m이다.",
+    "solutionImageCaption": "B와 C 사이의 거리 300 m는 BH와 HC의 합이다. 높이를 h라 하면 BH=h, HC=h/√3이므로 h+h/√3=300이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,

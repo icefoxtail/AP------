@@ -693,6 +693,11 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "image": "assets/images/19_신흥중_2학기_중간_중3_유사/q16-problem.svg",
+    "imageAlt": "삼각형의 두 변 AB와 AC의 길이는 각각 5센티미터이고 밑변 BC의 길이는 2루트5센티미터이다. 점 P에서 두 변 AB와 AC에 내린 수선의 발은 각각 D와 E이다.",
+    "imageCaption": "이등변삼각형 ABC의 밑변 위 점 P에서 양쪽 변에 수선을 내렸다.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_2학기_중간_중3_유사/q16-problem.plan.json",
     "category": "근호를 포함한 식의 계산",
     "standardCourse": "중3",
     "curriculum": "2015",
