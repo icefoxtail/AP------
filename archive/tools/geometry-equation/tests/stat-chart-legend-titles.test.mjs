@@ -101,5 +101,14 @@ test('the observer passes widened frames and broken titles, and catches each one
     const edgeSvg=await compose(edgeHistogram,5,{...policy,baseFontPx:32});
     await pass(edgeHistogram,edgeSvg);
     assert.ok(boxOf(edgeSvg,'y-title')[1]>=12-0.01,'one-line y title stays inside the safe top margin: '+boxOf(edgeSvg,'y-title'));
+
+    // A polygon closed at the zero boundary keeps its first y tick label clear of the closing segment.
+    const closedAtZero={kind:'FREQUENCY_POLYGON',yKind:'RELATIVE',boundaries:['0','10','20','30','40','50'],
+      series:[{name:'A(120명)',relativeFrequencies:['0.15','0.30','0.30','0.20','0.05']},{name:'B(160명)',relativeFrequencies:['0.05','0.25','0.25','0.30','0.15']}],
+      xTitle:'통학 시간(분)',yTitle:'상대도수',grid:true};
+    const closedAtZeroSvg=await compose(closedAtZero,6);
+    await pass(closedAtZero,closedAtZeroSvg);
+    const tickBox=boxOf(closedAtZeroSvg,'y-tick-0.05-label'),axisX=Number(/id="y-axis"[^>]*x1="([\d.]+)"/.exec(closedAtZeroSvg)[1]);
+    assert.ok(tickBox[0]+tickBox[2]<axisX-12,'closed polygon tick label clears the y-axis by 12px');
   }finally{await browser.close();}
 });
