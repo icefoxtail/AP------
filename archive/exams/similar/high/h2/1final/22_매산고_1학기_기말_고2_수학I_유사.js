@@ -484,7 +484,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_매산고_1학기_기말_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "최솟값이 성립하는 P의 위치: AP=6, PC=2. BP와 두 부분 선분을 비교한다.",
+    "solutionImageCaption": "최솟값이 성립하는 P의 위치: AP=6, PC=2. BP와 두 부분 선분을 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,

@@ -638,7 +638,12 @@ window.questionBank = [
     "answer": "②",
     "solution": "과자 $1$봉지의 무게를 $X$라 하면 $X\\sim \\mathrm{N}(60,6^2)$이다.\n$9$봉지의 무게의 합이 $504$ g 이하인 것은 $9$봉지의 표본평균 $\\overline X$가 $\\dfrac{504}{9}=56$ g 이하인 것과 같다.\n표본평균의 평균과 표준편차는\n$E(\\overline X)=60,\\qquad \\sigma(\\overline X)=\\dfrac{6}{\\sqrt9}=2$\n이므로 $\\overline X\\sim \\mathrm{N}(60,2^2)$이다.\n한 상자가 불량품일 확률은\n$P(\\overline X\\le56)=P\\left(Z\\le\\dfrac{56-60}{2}\\right)$\n$=P(Z\\le-2)=0.5-P(0\\le Z\\le2)$\n$=0.5-0.48=0.02$\n$2500$상자 중 불량품의 상자 수를 $Y$라 하면 $Y\\sim \\mathrm{B}(2500,0.02)$이다.\n$E(Y)=2500\\times0.02=50$\n$V(Y)=2500\\times0.02\\times0.98=49$\n$\\sigma(Y)=7$\n시행 횟수가 충분히 크므로 $Y$는 근사적으로 정규분포 $\\mathrm{N}(50,7^2)$을 따른다.\n$P(Y\\le x)\\approx P\\left(Z\\le\\dfrac{x-50}{7}\\right)=0.02$\n$P(Z\\le-2)=0.02$이므로\n$\\dfrac{x-50}{7}=-2$\n$x=50-14=36$\n이 값은 이항분포를 정규분포로 근사하면서 연속성 보정을 하지 않은 계산 결과이다.\n따라서 정답은 ②이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q12-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q12-solution.svg",
+    "solutionImageAlt": "1차 표본평균 N(60,2²)의 X̄≤56과 2차 불량개수 근사 N(50,7²)의 Y≤36을 별도 패널로 묘사",
+    "solutionImageCaption": "1차 표본평균 N(60,2²)의 X̄≤56과 2차 불량개수 근사 N(50,7²)의 Y≤36을 별도 패널로 묘사",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 13,

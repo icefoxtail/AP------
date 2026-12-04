@@ -528,7 +528,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 3.8,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q12-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q12-solution.svg",
+    "solutionImageAlt": "표본평균 N(250,2²)에서 253 이하의 누적 영역을 그린다. 평균까지의 0.5와 250~253의 0.4332를 구분한다.",
+    "solutionImageCaption": "표본평균 N(250,2²)에서 253 이하의 누적 영역을 그린다. 평균까지의 0.5와 250~253의 0.4332를 구분한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,

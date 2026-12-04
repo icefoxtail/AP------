@@ -49,7 +49,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 1,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_신흥중_1학기_기말_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "5를 포함하지 않는 오른쪽 반직선",
+    "solutionImageCaption": "5를 포함하지 않는 오른쪽 반직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,

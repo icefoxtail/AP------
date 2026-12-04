@@ -391,7 +391,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261101"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q07-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q07-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q07-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_확률과통계_유사/q7-solution.svg",
+    "solutionImageAlt": "표본평균 N(45,2²)의 평균 45에서 48까지, 표준화하면 0~1.5인 확률 영역이다.",
+    "solutionImageCaption": "표본평균 N(45,2²)의 평균 45에서 48까지, 표준화하면 0~1.5인 확률 영역이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -629,7 +633,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261101"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q11-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_확률과통계_유사/q11-solution.svg",
+    "solutionImageAlt": "상자 총무게 W~N(960,16²)에서 984 이하 누적 영역을 평균 960으로 나누어 표시한다.",
+    "solutionImageCaption": "상자 총무게 W~N(960,16²)에서 984 이하 누적 영역을 평균 960으로 나누어 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -859,7 +867,12 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261101"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q15-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q15-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q15-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_확률과통계_유사/q15-solution.svg",
+    "solutionImageAlt": "귤 무게의 100 이상 특등급 꼬리와 특등급 개수의 정규근사 43~50, 50~64 두 영역을 분리한다.",
+    "solutionImageCaption": "귤 무게의 100 이상 특등급 꼬리와 특등급 개수의 정규근사 43~50, 50~64 두 영역을 분리한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 16,
@@ -917,7 +930,12 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261101"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q16-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q16-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_확률과통계_유사/q16-solution.svg",
+    "solutionImageAlt": "첫 패널은 모집단 길이의 평균에서 a=m+9까지를 표준화한 0~1.5, 둘째는 표본평균 m+5 이상을 표준화한 z≥2.5이다.",
+    "solutionImageCaption": "첫 패널은 모집단 길이의 평균에서 a=m+9까지를 표준화한 0~1.5, 둘째는 표본평균 m+5 이상을 표준화한 z≥2.5이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 17,
@@ -974,7 +992,12 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261101"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q17-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q17-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q17-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_확률과통계_유사/q17-solution.svg",
+    "solutionImageAlt": "문제에서 제공한 근사 표에 따라 95%의 임계값 ±2와 반 길이 신뢰구간에 해당하는 ±1을 두 패널로 비교한다.",
+    "solutionImageCaption": "문제에서 제공한 근사 표에 따라 95%의 임계값 ±2와 반 길이 신뢰구간에 해당하는 ±1을 두 패널로 비교한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 18,
@@ -1152,7 +1175,12 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261101"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q20-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_확률과통계_유사/q20-solution.svg",
+    "solutionImageAlt": "제시된 표에 따른 68% 중심 구간 ±1과 99% 중심 구간 ±2.5를 비교한다. 실제 신뢰구간의 폭은 서로 다른 표본오차를 곱해 구한다.",
+    "solutionImageCaption": "제시된 표에 따른 68% 중심 구간 ±1과 99% 중심 구간 ±2.5를 비교한다. 실제 신뢰구간의 폭은 서로 다른 표본오차를 곱해 구한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 21,

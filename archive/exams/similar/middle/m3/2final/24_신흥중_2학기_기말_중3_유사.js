@@ -1079,7 +1079,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-083-S2P-3541",
     "sourceQid": 23,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "신흥중 중3 2학기 기말 23번 해설: 봉사 시간의 극단값 40시간이 중앙값에 미치는 영향",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 23번 해설: 봉사 시간의 극단값 40시간이 중앙값에 미치는 영향",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

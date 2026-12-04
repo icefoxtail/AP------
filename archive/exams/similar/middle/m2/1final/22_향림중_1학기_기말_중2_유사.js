@@ -968,7 +968,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "큰 수를 뽑아야 하는 횟수",
+    "solutionImageCaption": "큰 수를 뽑아야 하는 횟수",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

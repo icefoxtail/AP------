@@ -280,7 +280,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "2/3을 포함하지 않는 오른쪽 해집합에서 보기 1과 2를 읽는다.",
+    "solutionImageCaption": "2/3을 포함하지 않는 오른쪽 해집합에서 보기 1과 2를 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -567,7 +571,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "평행한 AD와 BC 사이의 동측내각 124°와 56°의 합은 180°이다.",
+    "solutionImageCaption": "평행한 AD와 BC 사이의 동측내각 124°와 56°의 합은 180°이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -616,7 +624,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "대변의 길이는 같고 대각선은 이등분되므로 삼각형 OCD의 세 변은 7, 5, 6 cm이다.",
+    "solutionImageCaption": "대변의 길이는 같고 대각선은 이등분되므로 삼각형 OCD의 세 변은 7, 5, 6 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -712,7 +724,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "둘레 54 cm에서 이웃한 두 변의 합은 27 cm이며 4:5로 나누면 12 cm와 15 cm이다.",
+    "solutionImageCaption": "둘레 54 cm에서 이웃한 두 변의 합은 27 cm이며 4:5로 나누면 12 cm와 15 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -759,7 +775,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "두 삼각형의 밑변 길이는 같고 두 높이의 합은 평행사변형의 높이이므로 넓이 합은 32이다.",
+    "solutionImageCaption": "두 삼각형의 밑변 길이는 같고 두 높이의 합은 평행사변형의 높이이므로 넓이 합은 32이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -807,7 +827,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "직사각형에서는 대각선의 길이가 같을 수 있으나 서로 수직일 필요는 없으며 마름모는 대각선이 수직이고 이웃한 변의 길이가 같다.",
+    "solutionImageCaption": "직사각형에서는 대각선의 길이가 같을 수 있으나 서로 수직일 필요는 없으며 마름모는 대각선이 수직이고 이웃한 변의 길이가 같다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 18,
@@ -855,7 +880,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "OBC와 OAB가 이등변삼각형이므로 각 BOC는 110°, 각 OAB는 55°이다.",
+    "solutionImageCaption": "OBC와 OAB가 이등변삼각형이므로 각 BOC는 110°, 각 OAB는 55°이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -903,7 +932,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "두 대각선 AC와 BD는 각각 10 cm이고 서로 수직이므로 넓이는 두 대각선의 곱의 절반이다.",
+    "solutionImageCaption": "두 대각선 AC와 BD는 각각 10 cm이고 서로 수직이므로 넓이는 두 대각선의 곱의 절반이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -999,7 +1032,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "등변사다리꼴은 평행한 한 쌍의 대변만 있어도 동측내각의 합이 180°이고 대각선은 서로 이등분하지 않지만, 직사각형은 대각선이 같고 마름모는 대각선이 수직이다.",
+    "solutionImageCaption": "등변사다리꼴은 평행한 한 쌍의 대변만 있어도 동측내각의 합이 180°이고 대각선은 서로 이등분하지 않지만, 직사각형은 대각선이 같고 마름모는 대각선이 수직이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 22,
@@ -1165,6 +1203,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_1학기_기말_중2_유사/q25-solution.svg",
+    "solutionImageAlt": "같은 밑변 SR과 높이를 가진 PSR, QSR에서 공통 OSR을 빼면 남는 POS와 QOR의 넓이가 같다.",
+    "solutionImageCaption": "같은 밑변 SR과 높이를 가진 PSR, QSR에서 공통 OSR을 빼면 남는 POS와 QOR의 넓이가 같다.",
+    "solutionImageSize": "full"
   }
 ];

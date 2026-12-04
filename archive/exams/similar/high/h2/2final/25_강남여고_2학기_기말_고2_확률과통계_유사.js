@@ -1116,7 +1116,12 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q19-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q19-solution.svg",
+    "solutionImageAlt": "한 상자의 두 꼬리에서 불량 확률 0.20을 구하고, 불량 상자 수의 정규근사에서 54 이상인 오른쪽 꼬리를 읽는다.",
+    "solutionImageCaption": "한 상자의 두 꼬리에서 불량 확률 0.20을 구하고, 불량 상자 수의 정규근사에서 54 이상인 오른쪽 꼬리를 읽는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 20,

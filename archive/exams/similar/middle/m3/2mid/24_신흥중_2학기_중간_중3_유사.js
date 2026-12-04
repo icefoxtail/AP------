@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC의 세 변 5, 12, 13에서 삼각비를 읽는다.",
+    "solutionImageCaption": "직각삼각형 ABC의 세 변 5, 12, 13에서 삼각비를 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -92,7 +96,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "직각삼각형의 빗변에 수선을 내리고 두 각을 x와 y로 표시한 그림이다.",
+    "solutionImageCaption": "직각삼각형의 빗변에 수선을 내리고 두 각을 x와 y로 표시한 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -271,7 +279,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "사분원에서 50°의 탄젠트와 40°의 코사인을 각각 읽는다. 원문의 소수는 근삿값이다.",
+    "solutionImageCaption": "사분원에서 50°의 탄젠트와 40°의 코사인을 각각 읽는다. 원문의 소수는 근삿값이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
