@@ -9417,8 +9417,43 @@
           "decisiveEvidence": "7개 합 56으로 평균 8, 편차 6-8=-2를 구한다"
         }
       ]
+    },
+    {
+      "templateKey": "TPL_M3_SCATTER_PLOT_COORDINATE_SUMMARIES_AND_POINT_COUNTS",
+      "parentProblemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+      "canonicalLabelKo": "산점도 두 변량의 대푯값과 좌표 조건 비교",
+      "definition": "각 좌표열의 대푯값을 따로 구해 비교한 뒤, 대응되는 두 좌표가 주어진 관계를 만족하는 점을 원래 짝에서 센다. 두 자료 전체의 통계와 짝지어진 점의 개수를 함께 이용해 진술을 판정한다.",
+      "internalSkeleton": "두 좌표열 분리 → 변량별 통계 비교 → 원래 짝의 조건별 점수 집계 → 진술 판정",
+      "aliases": [],
+      "sourceUnits": [
+        "M3-07"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_479c3c84858e1c2d2ba8956961c9414d887b4907248e3032ef6bd54189d83024"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3"
+    },
+    {
+      "templateKey": "TPL_M3_SCATTER_PLOT_POINT_SELECTION_AND_COUNT",
+      "parentProblemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+      "canonicalLabelKo": "좌표 조건에 맞는 점 찾기와 개수 비교",
+      "definition": "각 점의 두 좌표 사이 관계나 가로축 순서에 따른 이웃 점의 변화를 확인한다. 조건을 만족하는 개별 점을 찾거나, 조건별로 점을 분류하여 수 또는 그 차를 구한다.",
+      "internalSkeleton": "좌표쌍 또는 이웃한 관측값 비교 → 조건에 따른 점 선택·분류 → 점이나 개수 결정",
+      "aliases": [],
+      "sourceUnits": [
+        "M3-07"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_545ae37b9ac0676b2fab3a6a2b2a57da7d9d510ae448f5d8f7feb5ecf29340ed",
+        "qid_v1_27a1bcbe67654a81eb3b1e9f5f7352b36120ff4147dd999005d2ee5ecd5efd02"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3"
     }
   ],
   "problemTypeCount": 56,
-  "templateCount": 203
+  "templateCount": 205
 }
