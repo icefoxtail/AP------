@@ -241,7 +241,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 5,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "깨진 원의 호 AB, 현 AB의 중점 D, 현에 수직인 CD, AD=BD=6 cm, CD=2 cm의 원문 도형.",
+    "solutionImageCaption": "깨진 원의 호 AB, 현 AB의 중점 D, 현에 수직인 CD, AD=BD=6 cm, CD=2 cm의 원문 도형.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,

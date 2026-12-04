@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 1,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_기말_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "신흥중 중3 2학기 기말 01번 해설: 같은 호 AB를 바라보는 중심각 130°와 원주각 APB",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 01번 해설: 같은 호 AB를 바라보는 중심각 130°와 원주각 APB",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -137,7 +141,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-076",
     "sourceQid": 3,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "신흥중 중3 2학기 기말 03번 해설: 원주각 AQC70°·중심각 BOC100°에 대하는 호 AB",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 03번 해설: 원주각 AQC70°·중심각 BOC100°에 대하는 호 AB",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -231,7 +239,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-078",
     "sourceQid": 5,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "신흥중 중3 2학기 기말 05번 해설: 지름 AB·호 BC의 중점 D·원주각 DAB22°",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 05번 해설: 지름 AB·호 BC의 중점 D·원주각 DAB22°",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -277,7 +289,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-079",
     "sourceQid": 6,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "신흥중 중3 2학기 기말 06번 해설: 원주각 35°의 호14cm와 원주각 50°의 호 길이 비",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 06번 해설: 원주각 35°의 호14cm와 원주각 50°의 호 길이 비",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -325,7 +341,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-080",
     "sourceQid": 7,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "신흥중 중3 2학기 기말 07번 해설: 접선 AT·원주각 CDB40°가 정하는 내접사각형의 대각",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 07번 해설: 접선 AT·원주각 CDB40°가 정하는 내접사각형의 대각",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -374,7 +394,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075-S2P-B4CD",
     "sourceQid": 8,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "신흥중 중3 2학기 기말 08번 해설: 지름 AB14cm와 C의 접선이 AB 연장과 만나는 D",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 08번 해설: 지름 AB14cm와 C의 접선이 AB 연장과 만나는 D",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -423,7 +447,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-078-S2P-68F6",
     "sourceQid": 9,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "신흥중 중3 2학기 기말 09번 해설: 현 AC10cm·BC6cm·높이 CD3cm로 찾는 외접원의 반지름",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 09번 해설: 현 AC10cm·BC6cm·높이 CD3cm로 찾는 외접원의 반지름",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -1008,7 +1036,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-077-S2P-E468",
     "sourceQid": 22,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "신흥중 중3 2학기 기말 22번 해설: 외부 점 A에서 그은 두 접선 AB·AC와 원주각 BDC55°",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 22번 해설: 외부 점 A에서 그은 두 접선 AB·AC와 원주각 BDC55°",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

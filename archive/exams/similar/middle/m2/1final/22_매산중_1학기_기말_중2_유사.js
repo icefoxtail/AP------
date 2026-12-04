@@ -326,7 +326,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "두 방정식이 같은 직선이 되는 경우",
+    "solutionImageCaption": "두 방정식이 같은 직선이 되는 경우",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -373,7 +377,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-038",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "자전거와 도보의 이동 거리",
+    "solutionImageCaption": "자전거와 도보의 이동 거리",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -515,7 +523,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "가로 변화량 3, 세로 변화량 1",
+    "solutionImageCaption": "가로 변화량 3, 세로 변화량 1",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -562,7 +574,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "위로 3만큼 평행이동",
+    "solutionImageCaption": "위로 3만큼 평행이동",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -610,7 +626,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "네 직선의 기울기 부호 비교",
+    "solutionImageCaption": "네 직선의 기울기 부호 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -658,7 +678,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "양의 기울기와 양의 y절편",
+    "solutionImageCaption": "양의 기울기와 양의 y절편",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -849,7 +873,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 18,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "교점의 두 좌표와 확정된 직선",
+    "solutionImageCaption": "교점의 두 좌표와 확정된 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -895,7 +923,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "기울기가 같고 절편이 다른 직선",
+    "solutionImageCaption": "기울기가 같고 절편이 다른 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -942,7 +974,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "두 물통의 물 감소와 공통 잔량",
+    "solutionImageCaption": "두 물통의 물 감소와 공통 잔량",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -986,7 +1022,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "자연수 좌표의 여섯 교점 후보",
+    "solutionImageCaption": "자연수 좌표의 여섯 교점 후보",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1072,7 +1112,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 23,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "선분 AB와 만나는 두 경계 직선",
+    "solutionImageCaption": "선분 AB와 만나는 두 경계 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
