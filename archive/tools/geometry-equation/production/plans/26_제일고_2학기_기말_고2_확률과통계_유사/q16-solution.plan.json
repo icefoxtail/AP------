@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "1/3",
+          "-1/6"
+        ],
+        "domain": {
+          "from": "0",
+          "to": "2",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      },
+      {
+        "id": "R",
+        "kind": "LINE",
+        "coefficients": [
+          "-2/3",
+          "1/3"
+        ],
+        "domain": {
+          "from": "2",
+          "to": "4",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -0.5,
+      4.5,
+      -0.22,
+      0.86
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 4
+    },
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "y": [
+        "1/3",
+        "2/3"
+      ]
+    },
+    "regions": [
+      {
+        "id": "area1",
+        "under": "L",
+        "from": "0",
+        "to": "1",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "area2",
+        "under": "L",
+        "from": "1",
+        "to": "2",
+        "fill": "BLUE"
+      },
+      {
+        "id": "area3",
+        "under": "R",
+        "from": "2",
+        "to": "3",
+        "fill": "WARM"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "꼭짓점 $x=a$ 왼쪽 삼각형의 넓이는 $\\dfrac{ak}{2}=\\dfrac13$이다.",
+      "condition": "오른쪽 누적확률이 1/2이 되는 경계는 m=3이다. [1,2]의 넓이 1/12와 [2,3]의 넓이 1/6을 합치면 1/4이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "caption": "오른쪽 누적확률이 1/2이 되는 경계는 m=3이다. [1,2]의 넓이 1/12와 [2,3]의 넓이 1/6을 합치면 1/4이다.",
+  "accessibilityDescription": "오른쪽 누적확률이 1/2이 되는 경계는 m=3이다. [1,2]의 넓이 1/12와 [2,3]의 넓이 1/6을 합치면 1/4이다.",
+  "newVisualInformation": [
+    "오른쪽 누적확률이 1/2이 되는 경계는 m=3이다. [1,2]의 넓이 1/12와 [2,3]의 넓이 1/6을 합치면 1/4이다."
+  ],
+  "sourceQuote": "꼭짓점 $x=a$ 왼쪽 삼각형의 넓이는 $\\dfrac{ak}{2}=\\dfrac13$이다."
+}

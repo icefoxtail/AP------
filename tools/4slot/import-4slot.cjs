@@ -8,7 +8,7 @@
 // --only로 이미 있는 파일을 다시 가져오면 덮어쓰되 reviewedBy.sampled/at는 --sampled/--at를 주지 않는 한 그대로 둔다. 같은 입력이면 같은 결과가 나온다.
 const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
-const { validateData, buildLookup, loadDict, norm, REPO_ROOT, DEFAULT_DICT } = require('./validate-4slot.cjs');
+const { validateData, buildLookup, loadDict, norm, REPO_ROOT, CURRENT_DICT } = require('./validate-4slot.cjs');
 
 const WORK_DIR = 'archive-work/4slot-annotate-v1';
 const OUT_PREFIX = WORK_DIR + '/out/';
@@ -123,7 +123,7 @@ function main() {
   const today = new Date().toISOString().slice(0, 10);
   const refCommit = git(['rev-parse', o.fromRef]).trim();
   const branch = o.fromRef.replace(/^(refs\/remotes\/)?origin\//, '').replace(/^refs\/heads\//, '');
-  const dict = loadDict(REPO_ROOT, DEFAULT_DICT);
+  const dict = loadDict(REPO_ROOT, CURRENT_DICT);
   const lut = buildLookup(dict);
   for (const t of dict.terms) lut.set('#' + t.id, t);
   const rejected = readRejected(o.fromRef);

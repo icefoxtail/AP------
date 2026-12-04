@@ -1,0 +1,60 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "신뢰구간(%)",
+        "pieces": [
+          {
+            "lo": {
+              "value": "86.13",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "93.87",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE",
+        "hideSetLabel": true
+      },
+      {
+        "kind": "POINTS",
+        "label": "표본비율(%)",
+        "band": false,
+        "points": [
+          {
+            "id": "M",
+            "value": "90",
+            "hideName": true
+          }
+        ]
+      }
+    ],
+    "axisVariable": false
+  },
+  "caption": "비율을 백분율로 나타내면 신뢰구간은 86.13%~93.87%, 중심은 90%, 반길이는 3.87%p이다.",
+  "accessibilityDescription": "비율을 백분율로 나타내면 신뢰구간은 86.13%~93.87%, 중심은 90%, 반길이는 3.87%p이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "신뢰구간 0.8613~0.9387을 백분율로 환산",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ],
+      "sourceQuote": "모비율 $p$에 대한 신뢰구간의 중심은 표본비율 $\\hat"
+    },
+    {
+      "id": "c2",
+      "condition": "표본비율 0.9의 백분율 90",
+      "mappedTo": [
+        "numberLine.rows.1.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "신뢰구간의 중심과 양 끝을 같은 척도에서 비교한다."
+  ]
+}

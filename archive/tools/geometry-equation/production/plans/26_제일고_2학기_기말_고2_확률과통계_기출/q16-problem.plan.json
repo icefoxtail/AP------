@@ -1,0 +1,258 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "9",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ],
+      "dashed": true
+    }
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "hiddenPointStyle": "NONE",
+  "axisTickValues": {
+    "x": [
+      3
+    ],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 480
+  },
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "tA",
+        "at": "A",
+        "text": "2k",
+        "labelKind": "MATH",
+        "anchor": "W",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tB",
+        "at": "B",
+        "text": "a",
+        "labelKind": "MATH",
+        "anchor": "S",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tD",
+        "at": "D",
+        "text": "k",
+        "labelKind": "MATH",
+        "anchor": "W",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tF",
+        "at": "C",
+        "text": "y=f(x)",
+        "labelKind": "MATH",
+        "anchor": "NE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "sourceQuote": "양수 $a$, $k$에 대하여 연속확률변수 $X$가 갖는 ",
+  "caption": "확률밀도함수의 두 선분과 x축의 a, 3, y축의 k, 2k 및 점선 안내를 나타낸 개형이다.",
+  "accessibilityDescription": "확률밀도함수의 두 선분과 x축의 a, 3, y축의 k, 2k 및 점선 안내를 나타낸 개형이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "전사 기록상 꼭짓점은 (0,2k), (a,0), (3,k)이다. 가로 위치와 두 삼각형 넓이는 조건 (가)의 3:1 비율에 맞추고, 세로축은 k를 한 단위로 표시한다. 학생에게는 a, k, 2k로만 표시한다.",
+      "mappedTo": [
+        "mathPlan.nodes.2",
+        "mathPlan.nodes.3",
+        "mathPlan.nodes.4",
+        "displaySegments.0",
+        "displaySegments.1",
+        "planeMarks.textLabels.0",
+        "planeMarks.textLabels.1",
+        "planeMarks.textLabels.2"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "높이 k 수평 점선, x=3 수직 점선, 함수명과 축 눈금",
+      "mappedTo": [
+        "displaySegments.2",
+        "displaySegments.3",
+        "axisTickValues.x",
+        "planeMarks.textLabels.3"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "필수 문자 그래프 복원. 풀이값, 확률 음영, m 위치는 표시하지 않는다."
+  ]
+}
