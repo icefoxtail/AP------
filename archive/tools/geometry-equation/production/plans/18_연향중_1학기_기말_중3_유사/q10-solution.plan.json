@@ -1,28 +1,118 @@
 {
-  "capability": "piecewise-polynomial-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "piecewise-polynomial",
-    "pieces": [{"coefficients": ["0", "50", "-5"]}],
-    "breakpoints": [],
-    "sourceDomain": {"kind": "ALL_REALS"},
-    "domain": [3, 7],
-    "viewport": [3, 7, 100, 130],
-    "axisScale": {"x": 1, "y": "1/10"},
-    "requiredPoints": [{"id": "V", "x": 5, "y": 125}],
-    "axisTickValues": {"x": [4, 6], "y": [120]},
-    "axisTitles": {"x": "시간(초)", "y": "높이(m)"},
-    "referenceLines": [{"id": "H", "y": "120", "intersectionX": ["4", "6"]}],
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      11,
+      -15,
+      140
+    ],
+    "curves": [
+      {
+        "id": "flight",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "50",
+          "-5"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "label": "h=50x-5x^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "target",
+        "kind": "LINE",
+        "coefficients": [
+          "120",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "11"
+        ],
+        "label": "h=120",
+        "style": "DASHED",
+        "color": "WARM"
+      }
+    ],
+    "axisTitles": {
+      "x": "x(초)",
+      "y": "h(m)"
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "1/18"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
     "overlays": {
-      "points": [{"id": "P", "x": "4", "y": "120", "coordinates": true}, {"id": "Q", "x": "6", "y": "120", "coordinates": true}]
+      "points": [
+        {
+          "id": "P",
+          "x": "4",
+          "y": "120",
+          "coordinates": true,
+          "labelDirection": "W"
+        },
+        {
+          "id": "Q",
+          "x": "6",
+          "y": "120",
+          "coordinates": true,
+          "labelDirection": "E"
+        },
+        {
+          "id": "V",
+          "x": "5",
+          "y": "125",
+          "coordinates": true,
+          "labelDirection": "N"
+        },
+        {
+          "id": "S",
+          "x": "0",
+          "y": "0",
+          "coordinates": true,
+          "labelDirection": "SW"
+        },
+        {
+          "id": "E",
+          "x": "10",
+          "y": "0",
+          "coordinates": true,
+          "labelDirection": "SE"
+        }
+      ]
     }
   },
-  "caption": "높이 120m에 처음 도달한 시각은 4초, 다시 지나는 시각은 6초이다.",
-  "accessibilityDescription": "시간에 따른 높이 포물선이 수평선 120m와 P(4,120), Q(6,120)에서 만나며 꼭짓점은 V(5,125)이다.",
+  "caption": "지면에서 출발한 물체가 높이 120 m를 지나는 시각은 4초와 6초이다. 먼저 만나는 점의 가로좌표는 4이므로 정답은 4초이다.",
+  "accessibilityDescription": "높이 그래프는 지면에서 출발해 꼭짓점 (5, 125)을 지난 뒤 10초에 다시 지면에 닿는다. 높이 120 m인 수평선과 포물선의 두 교점은 (4, 120)과 (6, 120)이다. 가로좌표가 작은 첫 교점이 올라가는 도중의 시각을 나타낸다.",
   "sourceQuote": "처음으로 지면으로부터의 높이가 $120,\\text{m}$인 지점을 지나는 것은",
   "sourceConditions": [
-    {"id": "height", "condition": "h(t)=50t-5t²", "mappedTo": ["graphPlan.pieces[0].coefficients"]},
-    {"id": "target", "condition": "120m 수평선과 교점 t=4,6", "mappedTo": ["graphPlan.referenceLines[0]", "graphPlan.overlays.points[0]", "graphPlan.overlays.points[1]"]},
-    {"id": "peak", "condition": "t=5에서 125m", "mappedTo": ["graphPlan.requiredPoints[0]"]}
+    {
+      "id": "flight",
+      "condition": "높이 h는 50x−5x²이고 지상에 있는 시각은 0초와 10초이다.",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "height",
+      "condition": "높이 120m인 수평선을 4초와 6초에 가로지른다.",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "두 교점 및 최고점 (5,125)와 지면에서의 두 점을 나타낸다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
   ],
-  "newVisualInformation": ["처음 도달과 두 번째 통과의 시간 순서를 포물선과 기준선으로 구분한다."]
+  "newVisualInformation": [
+    "처음 도달과 두 번째 통과의 시간 순서를 포물선과 기준선으로 구분한다."
+  ]
 }

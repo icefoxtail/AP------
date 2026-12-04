@@ -1,9 +1,85 @@
 {
-  "capability":"number-line-figure-v1",
-  "numberLine":{"rows":[{"kind":"SET","label":"첫째 근","pieces":[{"lo":{"value":"-1","state":"OPEN"},"hi":{"value":"1","state":"OPEN"}}],"color":"BLUE"},{"kind":"SET","label":"둘째 근","pieces":[{"lo":{"value":"-4","state":"OPEN"},"hi":{"value":"2","state":"OPEN"}}],"color":"WARM"},{"kind":"RESULT","label":"공통 범위"}]},
-  "numberLineCaption":{"text":"두 근에 대한 부등식의 공통 a 범위"},
-  "caption":"-3<-3a<3 및 -3<a+1<3의 공통 범위는 -1<a<1이다.",
-  "accessibilityDescription":"첫 번째 구간 -1<a<1과 두 번째 구간 -4<a<2의 교집합을 수직선에 표시한다.",
-  "sourceConditions":[{"id":"sourceQuote","condition":"두 근이 ㉠의 두 근 사이에 있을 때","mappedTo":["numberLine.rows[0]","numberLine.rows[1]"]},{"id":"first","condition":"-3<-3a<3은 -1<a<1","mappedTo":["numberLine.rows[0].pieces[0]"]},{"id":"second","condition":"-3<a+1<3은 -4<a<2","mappedTo":["numberLine.rows[1].pieces[0]"]},{"id":"intersect","condition":"두 열린 구간의 공통 부분","mappedTo":["numberLine.rows[2]"]}],
-  "newVisualInformation":["각 근이 만족할 a의 범위를 겹쳐 최종 해집합을 보인다."]
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "첫째 근",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "둘째 근",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위"
+      }
+    ],
+    "variable": "a"
+  },
+  "numberLineCaption": {
+    "text": "두 근에 대한 부등식의 공통 a 범위"
+  },
+  "caption": "두 근이 각각 주는 a의 범위는 −1<a<1과 −4<a<2이다. 두 열린 구간의 공통 부분은 −1<a<1이다.",
+  "accessibilityDescription": "세 수직선의 변수는 모두 a이다. 첫째 근의 조건이 주는 열린 구간 (−1, 1)이 둘째 근의 조건이 주는 열린 구간 (−4, 2)에 들어 있다.",
+  "sourceConditions": [
+    {
+      "id": "sourceQuote",
+      "condition": "두 근이 ㉠의 두 근 사이에 있을 때",
+      "mappedTo": [
+        "numberLine.rows[0]",
+        "numberLine.rows[1]"
+      ]
+    },
+    {
+      "id": "first",
+      "condition": "-3<-3a<3은 -1<a<1",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[0]"
+      ]
+    },
+    {
+      "id": "second",
+      "condition": "-3<a+1<3은 -4<a<2",
+      "mappedTo": [
+        "numberLine.rows[1].pieces[0]"
+      ]
+    },
+    {
+      "id": "intersect",
+      "condition": "두 열린 구간의 공통 부분",
+      "mappedTo": [
+        "numberLine.rows[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "각 근이 만족할 a의 범위를 겹쳐 최종 해집합을 보인다."
+  ]
 }
