@@ -620,7 +620,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 13,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "원 밖의 점 A에서 점 D와 E에 이르는 두 접선의 길이는 각각 8 cm이다. 변 BC는 F에서 원에 접하고, 반지름 OD의 길이는 6 cm, AO의 길이는 10 cm이다.",
+    "solutionImageCaption": "직각삼각형 AOD에서 접선 AD의 길이는 8 cm이다. 한 점에서 원에 그은 두 접선의 길이가 같으므로 삼각형 ABC의 둘레는 AD와 AE의 길이의 합인 16 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,

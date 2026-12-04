@@ -1067,7 +1067,11 @@ window.examData = {
     "integrationPattern": "SEQUENTIAL",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B23",
-    "legacyLevelCompatibility": "UNKNOWN"
+    "legacyLevelCompatibility": "UNKNOWN",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q14-solution.svg",
+    "solutionImageAlt": "삼각형 ABC와 DEF를 같은 방향으로 그렸다. 삼각형 ABC에서 꼭지각 A는 120도이고 두 변 AB와 AC는 각각 4이다. 닮은 삼각형 DEF의 변 DE는 6이고 E와 F의 각은 각각 30도이다.",
+    "solutionImageCaption": "대응변 AB와 DE의 길이는 4와 6이므로 닮음비는 2 대 3이다. 삼각형 ABC에서 두 밑각이 30°로 같아 AC의 길이는 4이고, 대응각 F의 크기는 30°이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

@@ -1403,6 +1403,10 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q24-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q24-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q24-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q24-solution.svg",
+    "solutionImageAlt": "표준정규분포 곡선 아래에서 다음 확률 구간을 비교한다. 파랑은 첫 분포의 54부터 56까지를 표준화한 구간이고, 주황은 둘째 분포의 38부터 54까지를 표준화한 구간이다. 두 확률은 각각 0.0919, 0.4772이다.",
+    "solutionImageCaption": "파랑은 첫 분포의 54부터 56까지를 표준화한 구간이고, 주황은 둘째 분포의 38부터 54까지를 표준화한 구간이다. 두 확률은 각각 0.0919, 0.4772이다.",
+    "solutionImageSize": "full"
   }
 ];

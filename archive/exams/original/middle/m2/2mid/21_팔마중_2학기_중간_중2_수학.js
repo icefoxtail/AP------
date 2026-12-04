@@ -1022,7 +1022,12 @@ window.examData = {
       "l4": "ASA 합동"
     },
     "primaryMethod": "평행사변형 중점 연장선의 ASA",
-    "decisiveStep": "DM=CM과 평행선 엇각·맞꼭지각으로 AMD와 PMC를 ASA로 대응시켜 AD=PC를 얻는다."
+    "decisiveStep": "DM=CM과 평행선 엇각·맞꼭지각으로 AMD와 PMC를 ASA로 대응시켜 AD=PC를 얻는다.",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중2_수학/q23-solution.svg",
+    "solutionImageAlt": "평행사변형의 위쪽 변 AD에 길이 5 cm가 표시되어 있다. 아래쪽에서 점 C를 기준으로 나란히 놓인 BC와 CP의 치수선은 각각 5 cm를 가리키며 두 선분을 합한 BP의 길이는 10 cm이다.",
+    "solutionImageCaption": "삼각형 AMD와 PMC는 중점에서 만나는 맞꼭지각, 평행선의 엇각, DM=CM으로 합동이다. 따라서 CP=AD=5 cm이고, 평행사변형에서 BC도 5 cm이므로 BP=10 cm이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 24,
