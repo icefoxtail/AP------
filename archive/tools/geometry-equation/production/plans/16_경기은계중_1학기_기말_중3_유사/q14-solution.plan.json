@@ -3,8 +3,8 @@
   "graphPlan": {
     "family": "multi-curve",
     "viewport": [
-      0,
-      3,
+      -0.4,
+      3.3,
       -1,
       19
     ],
@@ -19,9 +19,9 @@
         ],
         "domain": [
           "0",
-          "3"
+          "1+sqrt(85)/5"
         ],
-        "label": "h=-5t^2+10t+12"
+        "label": "h=-5(t-1)^2+17"
       }
     ],
     "axisTickValues": {
@@ -43,12 +43,20 @@
           "coordinates": true
         }
       ]
+    },
+    "axisTitles": {
+      "x": "t(초)",
+      "y": "h(m)"
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "1/5"
     }
   },
   "figureRole": "solution",
-  "caption": "다이빙 높이 함수의 최고점은 (1,17).",
-  "accessibilityDescription": "시간 t=0에서 12m, 1초 후 17m에 도달하는 아래로 열린 높이 그래프.",
-  "sourceQuote": "높이가 $12,\\text{m}$인 다이빙대 위에서 도약하여 다이빙한 ",
+  "caption": "출발할 때 높이는 12 m이고, 포물선의 꼭짓점 (1, 17)에서 도약 1초 후의 최고 높이 17 m를 읽을 수 있다.",
+  "accessibilityDescription": "가로축 t는 도약 후 시간(초), 세로축 h는 수면 위 높이(m)이다. 곡선은 (0, 12)에서 출발해 (1, 17)에서 가장 높아진 후 수면까지 내려간다.",
+  "sourceQuote": "높이가 $12,\\text{m}$인 다이빙대 위에서 도약하여 다이빙한 선수의 $t$초 후의 높이 $h,\\text{m}$는 $h = -5t^2 + 10t + 12$라고 한다. 선수가 가장 높이 올라갔을 때, 수면으로부터의 높이는?",
   "sourceConditions": [
     {
       "id": "curve1",

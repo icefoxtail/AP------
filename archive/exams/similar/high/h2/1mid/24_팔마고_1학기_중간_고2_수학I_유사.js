@@ -88,7 +88,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_팔마고_1학기_중간_고2_수학I_유사/q2-solution.svg",
+    "solutionImageAlt": "함수 y=log₃(x−2)−1은 x=2를 점근선으로 가지며 (5,0)을 지나는 증가 로그곡선이다.",
+    "solutionImageCaption": "함수 y=log₃(x−2)−1은 x=2를 점근선으로 가지며 (5,0)을 지나는 증가 로그곡선이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -858,7 +862,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_팔마고_1학기_중간_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "2<x<8에서 y=log₃((x−2)(8−x))는 x=5를 축으로 대칭이며 M(5,2)에서 최대가 된다.",
+    "solutionImageCaption": "2<x<8에서 y=log₃((x−2)(8−x))는 x=5를 축으로 대칭이며 M(5,2)에서 최대가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -896,7 +904,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_팔마고_1학기_중간_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "초기 자기 자본을 1로 둔 상대 비교에서 C(n)=(6/5)^n은 늘고 D(n)=5(9/10)^n은 감소한다. 정수 시점 n=6에서 처음 역전된다.",
+    "solutionImageCaption": "초기 자기 자본을 1로 둔 상대 비교에서 C(n)=(6/5)^n은 늘고 D(n)=5(9/10)^n은 감소한다. 정수 시점 n=6에서 처음 역전된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

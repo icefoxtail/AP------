@@ -18,22 +18,22 @@
       },
       {
         "id": "Y",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "1"
-            }
-          ]
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "1"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "circ",
@@ -43,14 +43,8 @@
         ],
         "args": {
           "radius": {
-            "kind": "expression",
-            "op": "sqrt",
-            "args": [
-              {
-                "kind": "integer",
-                "value": "5"
-              }
-            ]
+            "kind": "integer",
+            "value": "1"
           }
         },
         "outputType": "CIRCLE",
@@ -63,7 +57,7 @@
         "args": {
           "a": {
             "kind": "integer",
-            "value": "1"
+            "value": "3"
           },
           "b": {
             "kind": "integer",
@@ -116,6 +110,19 @@
         "args": {},
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -125,16 +132,17 @@
     "x": [],
     "y": []
   },
-  "caption": "제1사분면의 P와 원점 대칭인 Q의 두 동경을 나타낸다. 좌표와 삼각함수의 값은 표시하지 않는다.",
-  "accessibilityDescription": "제1사분면의 P와 원점 대칭인 Q의 두 동경을 나타낸다. 좌표와 삼각함수의 값은 표시하지 않는다.",
+  "caption": "P가 제1사분면에 있고 Q가 O에 대한 대칭임을 나타낸 개략도다. 점의 방향과 좌표는 비례를 나타내지 않으며 수치 표식은 두지 않는다.",
+  "accessibilityDescription": "P가 제1사분면에 있고 Q가 O에 대한 대칭임을 나타낸 개략도다. 점의 방향과 좌표는 비례를 나타내지 않으며 수치 표식은 두지 않는다.",
   "sourceQuote": "제$1$사분면 위의 점 $\\mathrm{P}$에 대",
   "sourceConditions": [
     {
       "id": "quadrant",
-      "condition": "P는 제1사분면 위",
+      "condition": "P는 제1사분면에 있다. 정확한 방향·좌표는 문제 그림에 넣지 않는다.",
       "mappedTo": [
         "mathPlan.nodes[5].branch",
-        "displaySegments[0]"
+        "displaySegments[0]",
+        "caption"
       ]
     },
     {
@@ -147,7 +155,7 @@
     }
   ],
   "newVisualInformation": [
-    "원점에 대해 반대 방향인 두 동경"
+    "P와 Q가 원점에 대한 대칭인 두 동경임을 수치 없이 개략적으로 보인다."
   ],
   "displayPoints": [
     "O",

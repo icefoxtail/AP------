@@ -181,7 +181,7 @@
           ],
           "angles": [
             {
-              "id": "A",
+              "id": "aA",
               "refs": [
                 "B",
                 "A",
@@ -194,7 +194,7 @@
               "factRole": "GIVEN"
             },
             {
-              "id": "O",
+              "id": "aO",
               "refs": [
                 "B",
                 "O",
@@ -230,22 +230,22 @@
           "nodes": [
             {
               "id": "O",
-              "op": "SOURCE_POINT",
-              "inputs": [],
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "A"
+              ],
               "args": {
-                "coordinates": [
-                  {
-                    "kind": "integer",
-                    "value": "0"
-                  },
-                  {
-                    "kind": "integer",
-                    "value": "0"
-                  }
-                ]
+                "dx": {
+                  "kind": "integer",
+                  "value": "0"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "-10"
+                }
               },
               "outputType": "POINT",
-              "factRole": "GIVEN"
+              "factRole": "DERIVED_INTERMEDIATE"
             },
             {
               "id": "A",
@@ -435,7 +435,7 @@
         "planeMarks": {
           "angles": [
             {
-              "id": "A",
+              "id": "aA",
               "refs": [
                 "B",
                 "A",
@@ -508,7 +508,7 @@
               "equalGroup": 2
             },
             {
-              "id": "I",
+              "id": "aI",
               "refs": [
                 "B",
                 "I",

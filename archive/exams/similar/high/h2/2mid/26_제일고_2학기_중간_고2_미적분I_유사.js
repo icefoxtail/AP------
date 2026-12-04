@@ -557,7 +557,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-065",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q12-solution.svg",
+    "solutionImageAlt": "x=0에서 y=|x|의 좌우 기울기가 달라 접선 기울기가 하나로 정해지지 않는다.",
+    "solutionImageCaption": "x=0에서 연속이지만 뾰족하여 미분 불가능한 절댓값 그래프.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 13,

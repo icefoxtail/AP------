@@ -5,8 +5,12 @@ export const SOURCE_EXAM_ID_REGISTRY_VERSION = 'SOURCE_EXAM_ID_REGISTRY_v1';
 export const UID_MIGRATION_EVIDENCE_VERSION = 'UID_MIGRATION_EVIDENCE_v1';
 
 // A source question is named by its 1-based integer id, or, for banks whose ids are strings ("q01", "s01"), by that id exactly as the bank writes it.
-// A bank question id: a letter then up to 31 of [A-Za-z0-9_-] ("q01", "s01"), or the textbook bank's content-hash id "qid_v1_" + 64 lowercase hex (71 characters). Nothing else is widened.
-export const SOURCE_QUESTION_ID_PATTERN = /^(?:[A-Za-z][A-Za-z0-9_-]{0,31}|qid_v1_[0-9a-f]{64})$/;
+// 백발백중 Common Math 2 banks address a variant by its printed page/question or inference group.
+const bakbalPosition = /(?:HA-)?P[0-9]{1,3}-(?:F[0-9]{2}-)?Q[0-9]{2}|B[0-9]{2}-INF-G[0-9]{2}/;
+const bakbalVariant = /[ST][1-9](?:-(?:ALT(?:[1-9]|AXIS)|B[0-9]{1,2}))?-R[1-9]/;
+export const SOURCE_QUESTION_ID_PATTERN = new RegExp(
+  `^(?:[A-Za-z][A-Za-z0-9_-]{0,31}|qid_v1_[0-9a-f]{64}|BV-BAKBAL-H-COM2-(?:${bakbalPosition.source})-${bakbalVariant.source})$`
+);
 function requirePositiveOrdinal(value) {
   if (typeof value === 'string' && SOURCE_QUESTION_ID_PATTERN.test(value)) return value;
   if (!Number.isSafeInteger(value) || value < 1) throw new Error('QUESTION_ORDINAL_INVALID');

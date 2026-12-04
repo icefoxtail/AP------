@@ -1177,6 +1177,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 원 밖의 점 A에서 그은 두 접선이 원에 각각 D, E에서 닿는다. 접점 F를 지나는 접선은 AD와 AE를 각각 B, C에서 만나고 F는 B와 C 사이에 있다.",
+    "solutionImageCaption": "A에서 그은 접선의 길이는 AD = AE = 14 cm이다. 같은 점에서 그은 접선끼리 길이가 같으므로 삼각형 ABC의 둘레는 AD와 AE의 합인 28 cm이다.",
+    "solutionImageSize": "full"
   }
 ];

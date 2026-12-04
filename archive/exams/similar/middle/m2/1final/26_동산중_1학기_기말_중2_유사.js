@@ -294,7 +294,11 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_동산중_1학기_기말_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "해설 그림: 직선은 y축과 (0, 6)에서, x축과 (2, 0)에서 만나며 오른쪽으로 갈수록 내려간다.",
+    "solutionImageCaption": "y=-3x+6은 y절편 6, x절편 2이며 기울기 -3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -342,7 +346,11 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_동산중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "해설 그림: 예시 직선에서 원점과 점 (3, -2)를 잇고, 가로로 3만큼, 세로로 아래로 2만큼 이동하는 모습을 점선으로 표시했다.",
+    "solutionImageCaption": "기울기가 같은 직선의 예로 y절편을 0으로 잡으면, x가 3 증가할 때 y는 2 감소한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,

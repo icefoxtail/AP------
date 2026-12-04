@@ -620,6 +620,19 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 13,
     "variationType": "NUMERIC"
+  ,
+    "image": "assets/images/23_향림중_2학기_중간_중2_유사/q13-problem.svg",
+    "imageAlt": "이등변삼각형 ABC의 BC 중점 M에서 AB, AC에 내린 수선의 발 D와 E를 보이고 EC는 5cm로 표시한다.",
+    "imageCaption": "이등변삼각형의 중점과 두 수선",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_중간_중2_유사/q13-problem.plan.json"
+  ,
+    "solutionImage": "assets/images/23_향림중_2학기_중간_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "M은 BC의 중점이므로 BM=CM이고 AB=AC이므로 ∠B=∠C이다. △BDM과 △CEM은 직각이고 BD=CE=5cm이므로 RHA 합동이다. AD=AE=10cm여서 합은 20cm이다.",
+    "solutionImageCaption": "합동에 쓰는 두 직각삼각형 BDM과 CEM을 따로 나타내고 원래 도형에서 M의 중점을 확인한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_중간_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -668,6 +681,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 14,
     "variationType": "NUMERIC"
+  ,
+    "solutionImage": "assets/images/23_향림중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "삼각형 내부의 외심 O에서 세 꼭짓점까지 거리가 같고 OAC는 32도, OBC는 35도, OAB는 23도이다.",
+    "solutionImageCaption": "외심과 세 이등변삼각형의 밑각",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_중간_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,

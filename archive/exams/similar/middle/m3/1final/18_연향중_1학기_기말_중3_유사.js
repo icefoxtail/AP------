@@ -464,7 +464,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "지면에서 출발한 물체가 높이 120 m를 지나는 시각은 4초와 6초이다. 먼저 만나는 점의 가로좌표는 4이므로 정답은 4초이다.",
+    "solutionImageCaption": "지면에서 출발한 물체가 높이 120 m를 지나는 시각은 4초와 6초이다. 먼저 만나는 점의 가로좌표는 4이므로 정답은 4초이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -603,7 +607,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "꼭짓점 (1, 8)의 왼쪽에서는 y축을 높이 6에서 지나고, 양쪽 가지는 각각 (−2, −10)과 (4, −10)을 지난다. 네 사분면을 모두 지나는 그래프는 ⑤이다.",
+    "solutionImageCaption": "꼭짓점 (1, 8)의 왼쪽에서는 y축을 높이 6에서 지나고, 양쪽 가지는 각각 (−2, −10)과 (4, −10)을 지난다. 네 사분면을 모두 지나는 그래프는 ⑤이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 14,

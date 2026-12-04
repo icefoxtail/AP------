@@ -884,7 +884,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "두 중선의 무게중심을 연결해 MN=18과 GG′=12의 닮음 관계를 나타낸다. M,N은 BD,DC의 중점이고 G,G′는 각 삼각형의 무게중심이다. BC=36, MN=18, GG′=12 및 평행 관계를 표시한다.",
+    "solutionImageCaption": "두 중선의 무게중심을 연결하여 닮음 관계를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -926,7 +931,12 @@ window.questionBank = [
     "image": "assets/images/21_연향중_2학기_기말_중2_유사/q20-problem.svg",
     "imageAlt": "∠A=90°인 직각삼각형 ABC에서 AB=15, AC=20, BC=25이고, A에서 BC에 내린 수선의 발이 H이다.",
     "imageCaption": "∠A=90°인 직각삼각형 ABC에서 AB=15, AC=20, BC=25이고, A에서 BC에 내린 수선의 발이 H이다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "직각삼각형의 넓이를 두 밑변과 높이로 비교하여 AH=12를 나타낸다. 두 직각변 15,20과 빗변 25를 표시한다. 빗변에 내린 수선 AH=12를 표시한다.",
+    "solutionImageCaption": "직각삼각형의 넓이를 서로 다른 밑변과 높이로 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

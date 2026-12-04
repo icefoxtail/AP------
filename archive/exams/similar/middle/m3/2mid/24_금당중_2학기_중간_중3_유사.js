@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "1번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "1번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -91,7 +95,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "2번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "2번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -181,7 +189,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "중심 O에서 오른쪽으로 반지름을 그은 사분원, 호 위의 한 점에서 수평선에 내린 수선, 길이 1과 0.68, 그리고 각 x의 표시가 보인다.",
+    "solutionImageCaption": "표에서 cos 47°=0.68이고 sin 47°=cos 43°이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -225,7 +237,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "5번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "5번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -271,7 +287,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "6번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "6번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -317,7 +337,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "모서리 12인 정사면체에서 M은 BC의 중점, H는 밑면 BCD의 무게중심이다.",
+    "solutionImageCaption": "모서리 12인 정사면체에서 M은 BC의 중점, H는 밑면 BCD의 무게중심이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -363,7 +387,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 밑변 BC 옆에 길이 10이 적혀 있고, 꼭짓점 B에는 75도의 각 표시, C에는 60도의 각 표시가 있다. 변 AB 옆에는 길이를 나타내는 x가 붙어 있다.",
+    "solutionImageCaption": "삼각형 ABC에서 밑변 BC의 길이와 꼭짓점 B, C의 각이 주어진 그림이다. 변 AB의 길이는 문자로 두었다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -409,7 +437,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_금당중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/24_금당중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "9번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "9번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,

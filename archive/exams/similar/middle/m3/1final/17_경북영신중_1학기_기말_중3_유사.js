@@ -1082,7 +1082,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-029",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "두 근이 각각 주는 a의 범위는 −1<a<1과 −4<a<2이다. 두 열린 구간의 공통 부분은 −1<a<1이다.",
+    "solutionImageCaption": "두 근이 각각 주는 a의 범위는 −1<a<1과 −4<a<2이다. 두 열린 구간의 공통 부분은 −1<a<1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

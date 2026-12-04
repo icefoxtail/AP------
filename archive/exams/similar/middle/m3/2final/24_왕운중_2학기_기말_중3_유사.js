@@ -376,7 +376,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 8,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "해설: AM=CN인 두 직각삼각형의 RHS 합동.",
+    "solutionImageCaption": "해설: AM=CN인 두 직각삼각형의 RHS 합동.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -424,7 +428,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 9,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "해설: 중심-현 수선 OM=x−4.",
+    "solutionImageCaption": "해설: 중심-현 수선 OM=x−4.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -473,7 +481,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 10,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설: 내접원으로부터 CD=8, AD=6.",
+    "solutionImageCaption": "해설: 내접원으로부터 CD=8, AD=6.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -519,7 +531,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 11,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설: 중심각 b와 원주각 a가 각각 80도.",
+    "solutionImageCaption": "해설: 중심각 b와 원주각 a가 각각 80도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -571,7 +587,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 12,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설: 중심각 POB=100도인 이등변삼각형 OPB의 밑각 40도.",
+    "solutionImageCaption": "해설: 중심각 POB=100도인 이등변삼각형 OPB의 밑각 40도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -668,7 +688,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설: 원주각 D=110도.",
+    "solutionImageCaption": "해설: 원주각 D=110도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -764,7 +788,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 16,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설: 밑각 OAC=38도와 접현각 CAT=52도.",
+    "solutionImageCaption": "해설: 밑각 OAC=38도와 접현각 CAT=52도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,

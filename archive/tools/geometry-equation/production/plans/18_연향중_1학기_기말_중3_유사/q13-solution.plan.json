@@ -2,20 +2,91 @@
   "capability": "polynomial-spike-v1",
   "graphPlan": {
     "family": "polynomial",
-    "coefficients": ["6", "4", "-2"],
-    "sourceDomain": {"kind": "ALL_REALS"},
-    "domain": [-3, 5],
-    "viewport": [-3, 5, -13, 10],
-    "requiredPoints": [{"id": "V", "x": 1, "y": 8}, {"id": "C", "x": 0, "y": 6}, {"id": "L", "x": -1, "y": 0}, {"id": "R", "x": 3, "y": 0}],
-    "axisTickValues": {"x": [-1, 1, 3], "y": [6, 8]}
+    "coefficients": [
+      "6",
+      "4",
+      "-2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3,
+      5
+    ],
+    "viewport": [
+      -3,
+      5,
+      -13,
+      10
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 1,
+        "y": 8
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "id": "L",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "R",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "id": "M",
+        "x": -2,
+        "y": -10
+      },
+      {
+        "id": "N",
+        "x": 4,
+        "y": -10
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
   },
-  "caption": "⑤의 포물선은 꼭짓점 (1,8)과 y절편 (0,6)을 가지며 양쪽 가지가 x축 아래로도 뻗어 네 사분면을 지난다.",
-  "accessibilityDescription": "아래로 열린 포물선은 y축의 위쪽을 지나고 양쪽 가지가 x축 아래까지 내려가므로 네 사분면에 곡선이 있다.",
+  "caption": "꼭짓점 (1, 8)의 왼쪽에서는 y축을 높이 6에서 지나고, 양쪽 가지는 각각 (−2, −10)과 (4, −10)을 지난다. 네 사분면을 모두 지나는 그래프는 ⑤이다.",
+  "accessibilityDescription": "포물선은 x축 위에서 제2사분면과 제1사분면을 지나고, 두 x절편 −1과 3의 바깥에서는 y가 음수여서 제3사분면과 제4사분면으로 이어진다.",
   "sourceQuote": "모든 사분면을 지나는 것은?",
   "sourceConditions": [
-    {"id": "candidate", "condition": "⑤ y=-2(x-1)²+8", "mappedTo": ["graphPlan.coefficients"]},
-    {"id": "vertex", "condition": "꼭짓점 (1,8), y절편 6", "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.requiredPoints[1]"]},
-    {"id": "roots", "condition": "x절편 -1,3", "mappedTo": ["graphPlan.requiredPoints[2]", "graphPlan.requiredPoints[3]", "graphPlan.axisTickValues.x"]}
+    {
+      "id": "candidate",
+      "condition": "⑤ y=-2(x-1)²+8",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 (1,8), y절편 6",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.requiredPoints[1]"
+      ]
+    },
+    {
+      "id": "roots",
+      "condition": "x절편 -1,3",
+      "mappedTo": [
+        "graphPlan.requiredPoints[2]",
+        "graphPlan.requiredPoints[3]",
+        "graphPlan.axisTickValues.x"
+      ]
+    }
   ],
-  "newVisualInformation": ["한 곡선이 네 사분면에 실제로 들어가는 이유를 형태로 확인한다."]
+  "newVisualInformation": [
+    "한 곡선이 네 사분면에 실제로 들어가는 이유를 형태로 확인한다."
+  ]
 }

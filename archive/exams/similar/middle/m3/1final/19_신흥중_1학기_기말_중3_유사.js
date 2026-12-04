@@ -801,7 +801,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_신흥중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_신흥중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "꼭짓점 (−3, 4)와 y절편 (0, 1)에서 이차항의 계수는 −1/3이다. x=1일 때의 함숫값이 a+b+c이므로 정답은 −4/3이다.",
+    "solutionImageCaption": "꼭짓점 (−3, 4)와 y절편 (0, 1)에서 이차항의 계수는 −1/3이다. x=1일 때의 함숫값이 a+b+c이므로 정답은 −4/3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,

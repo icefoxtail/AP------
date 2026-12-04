@@ -1,17 +1,75 @@
 {
-  "capability": "polynomial-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "polynomial", "coefficients": ["12", "10", "-5"],
-    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [0, 3], "viewport": [-0.5, 3.5, -4, 20],
-    "requiredPoints": [{"id": "V", "x": 1, "y": 17}, {"id": "H", "x": 0, "y": 12}],
-    "axisTickValues": {"x": [1], "y": [12, 17]}
+    "family": "multi-curve",
+    "viewport": [
+      -0.4,
+      3.3,
+      -1,
+      19
+    ],
+    "curves": [
+      {
+        "id": "h",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "10",
+          "-5"
+        ],
+        "domain": [
+          "0",
+          "1+sqrt(85)/5"
+        ],
+        "label": "h=-5(t-1)^2+17"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "I",
+          "x": "0",
+          "y": "12",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "1",
+          "y": "17",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "t(초)",
+      "y": "h(m)"
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "1/5"
+    }
   },
-  "caption": "해설: 1초 후 최고점 17m와 출발 높이 12m의 비교.",
-  "accessibilityDescription": "시간에 따른 높이 h=-5t²+10t+12의 포물선이 t=1에서 높이 17에 도달한 뒤 감소한다.",
-  "sourceQuote": "h = -5t^2 + 10t + 12",
+  "figureRole": "solution",
+  "caption": "출발할 때 높이는 12 m이고, 포물선의 꼭짓점 (1, 17)에서 도약 1초 후의 최고 높이 17 m를 읽을 수 있다.",
+  "accessibilityDescription": "가로축 t는 도약 후 시간(초), 세로축 h는 수면 위 높이(m)이다. 곡선은 (0, 12)에서 출발해 (1, 17)에서 가장 높아진 후 수면까지 내려간다.",
+  "sourceQuote": "$12\\text{ m}$ 높이의 다이빙대 위에서 도약하여 다이빙한 선수의 $t$초 후의 높이 $h\\text{ m}$는 $h = -5t^2 + 10t + 12$라고 한다. 선수가 가장 높이 올라갔을 때, 수면으로부터의 높이는?",
   "sourceConditions": [
-    {"id": "height", "condition": "h=-5t²+10t+12", "mappedTo": ["graphPlan.coefficients"]},
-    {"id": "maximum", "condition": "완전제곱 -5(t-1)²+17", "mappedTo": ["graphPlan.requiredPoints[0]"]}
+    {
+      "id": "curve1",
+      "condition": "h=-5t²+10t+12",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "시간 t=0에서 12m, 1초 후 17m에 도달하는 아래로 열린 높이 그래프.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
   ],
-  "newVisualInformation": ["다이빙 높이의 출발점·최고점과 하강 구간"]
+  "newVisualInformation": [
+    "출발 높이 12m와 최고 높이 17m 및 시각 1초"
+  ]
 }

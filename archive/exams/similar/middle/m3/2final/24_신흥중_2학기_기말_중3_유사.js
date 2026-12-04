@@ -818,7 +818,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 17,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_신흥중_2학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 점들이 왼쪽 아래에서 오른쪽 위로 이어지는 띠 모양으로 분포한다. 가로축의 값이 커질수록 세로축의 값도 대체로 커진다.",
+    "solutionImageCaption": "양의 상관관계를 나타내는 산점도의 예",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,

@@ -227,7 +227,11 @@ window.questionBank = [
     "content": "$x>0$인 모든 실수 $x$에 대하여 부등식\n$$x^3+\\frac{1}{x^3}-24\\left(x+\\frac{1}{x}\\right) \\ge n$$\n을 만족시키는 정수 $n$의 최댓값을 구하시오.",
     "choices": [],
     "answer": "$-54$",
-    "solution": "$x+\\frac{1}{x}=t$로 놓으면 $x>0$이므로 산술평균과 기하평균의 관계에 의하여 $t\\ge 2$이다. (등호는 $x=1$)\n$x^3+\\frac{1}{x^3}=\\left(x+\\frac{1}{x}\\right)^3-3\\left(x+\\frac{1}{x}\\right)=t^3-3t$이므로\n$$x^3+\\frac{1}{x^3}-24\\left(x+\\frac{1}{x}\\right)=t^3-3t-24t=t^3-27t$$\n$h(t)=t^3-27t$ ($t\\ge 2$)라 하면 $h'(t)=3t^2-27=3(t-3)(t+3)$이다.\n$t\\ge 2$에서 $h(t)$는 $2\\le t<3$에서 감소하고 $t>3$에서 증가하므로 $t=3$에서 최솟값 $h(3)=27-81=-54$를 갖는다.\n모든 $x>0$에 대하여 (좌변)$\\ge n$이려면 $n\\le -54$이므로 정수 $n$의 최댓값은 $-54$이다."
+    "solution": "$x+\\frac{1}{x}=t$로 놓으면 $x>0$이므로 산술평균과 기하평균의 관계에 의하여 $t\\ge 2$이다. (등호는 $x=1$)\n$x^3+\\frac{1}{x^3}=\\left(x+\\frac{1}{x}\\right)^3-3\\left(x+\\frac{1}{x}\\right)=t^3-3t$이므로\n$$x^3+\\frac{1}{x^3}-24\\left(x+\\frac{1}{x}\\right)=t^3-3t-24t=t^3-27t$$\n$h(t)=t^3-27t$ ($t\\ge 2$)라 하면 $h'(t)=3t^2-27=3(t-3)(t+3)$이다.\n$t\\ge 2$에서 $h(t)$는 $2\\le t<3$에서 감소하고 $t>3$에서 증가하므로 $t=3$에서 최솟값 $h(3)=27-81=-54$를 갖는다.\n모든 $x>0$에 대하여 (좌변)$\\ge n$이려면 $n\\le -54$이므로 정수 $n$의 최댓값은 $-54$이다.",
+    "solutionImage": "assets/images/비상_미적분1_미분_대단원학습평가_고2/q8-solution-domain.svg",
+    "solutionImageAlt": "해설 그림: t가 2 이상인 부분의 삼차곡선에서 가장 낮은 점 M의 좌표는 3, -54이다.",
+    "solutionImageCaption": "t가 2 이상인 범위에서 t³−27t는 t가 3일 때 가장 작고, 그 값은 −54이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
