@@ -133,7 +133,13 @@ window.questionBank = [
       "sourceQid": 3,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "image": "assets/images/26_왕의중_2학기_기말_중1_유사/q3-problem.svg",
+    "imageAlt": "삼각형 ABC의 바깥에 정삼각형 ABD와 ACE를 붙이고 DC와 BE를 이었다.",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사/q3-solution.svg",
+    "solutionImageAlt": "합동인 삼각형의 대응변 DC와 BE를 세 줄 눈금으로 짝지었다.",
+    "solutionImageCaption": "합동인 삼각형의 대응변 DC와 BE를 세 줄 눈금으로 짝지었다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -157,7 +163,7 @@ window.questionBank = [
       "CC_TRIANGLE_INEQUALITY"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT",
+    "integrationPattern": "NONE",
     "content": "한 원을 중심각이 서로 다른 네 부채꼴로 나누었다. 그중 호의 길이가 각각 3 cm, 9 cm인 두 부채꼴을 비교한 설명 중 항상 옳은 것은? (3점)",
     "choices": [
       "긴 호의 현은 짧은 호의 현의 3배이다.",
@@ -267,7 +273,11 @@ window.questionBank = [
       "sourceQid": 6,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사/q6-solution.svg",
+    "solutionImageAlt": "사분원 안에서 두 반원이 겹친 부분과 어느 반원에도 속하지 않는 부분에 같은 색을 칠했다.",
+    "solutionImageCaption": "사분원 안에서 두 반원이 겹친 부분과 어느 반원에도 속하지 않는 부분에 같은 색을 칠했다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -285,7 +295,7 @@ window.questionBank = [
     "subUnit": "입체도형",
     "rpmPrimaryRecordId": "M1-RPM-209",
     "problemTypeKey": "PT_M1_POLYHEDRON_EDGE_FACE_RELATIONS",
-    "templateKey": "TPL_M1_POLYHEDRON_EDGE_FACE_RELATIONS_FACE_PROPERTY_AUDIT",
+    "templateKey": "TPL_M1_POLYHEDRON_EDGE_FACE_RELATIONS_INCIDENCE",
     "difficultyBucket": 1,
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -311,7 +321,11 @@ window.questionBank = [
       "sourceQid": 7,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사/q7-solution.svg",
+    "solutionImageAlt": "정팔면체의 윗꼭짓점에서 정삼각형 네 면이 만난다.",
+    "solutionImageCaption": "정팔면체의 윗꼭짓점에서 정삼각형 네 면이 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -329,7 +343,7 @@ window.questionBank = [
     "subUnit": "입체도형",
     "rpmPrimaryRecordId": "M1-RPM-212",
     "problemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
-    "templateKey": "TPL_M1_ROTATION_SOLID_PROPERTIES_CLAIM_AUDIT",
+    "templateKey": "TPL_M1_ROTATION_SOLID_IDENTIFY_FROM_SECTIONS_MEASURE",
     "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -355,7 +369,12 @@ window.questionBank = [
       "sourceQid": 8,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사/q8-solution.svg",
+    "solutionImageAlt": "같은 원뿔을 축에 수직으로 잘랐을 때 단면인 원의 반지름이 높이에 따라 달라진다.",
+    "solutionImageCaption": "같은 원뿔을 축에 수직으로 잘랐을 때 단면인 원의 반지름이 높이에 따라 달라진다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 9,
@@ -489,7 +508,12 @@ window.questionBank = [
       "sourceQid": 11,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사/q11-solution.svg",
+    "solutionImageAlt": "처음 통과 나중 통에서 서로 다른 밑면과 물 높이를 비교한다.",
+    "solutionImageCaption": "처음 통과 나중 통에서 서로 다른 밑면과 물 높이를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 12,
@@ -563,7 +587,7 @@ window.questionBank = [
       "$25$",
       "$50$",
       "$75$",
-      "$100$",
+      "$125$",
       "$150$"
     ],
     "answer": "⑤",
@@ -579,7 +603,12 @@ window.questionBank = [
       "sourceQid": 13,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사/q13-solution.svg",
+    "solutionImageAlt": "같은 밑면과 높이의 원기둥과 원뿔을 나란히 놓았다.",
+    "solutionImageCaption": "같은 밑면과 높이의 원기둥과 원뿔을 나란히 놓았다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 14,
@@ -623,7 +652,14 @@ window.questionBank = [
       "sourceQid": 14,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "image": "assets/images/26_왕의중_2학기_기말_중1_유사/q14-problem.svg",
+    "imageAlt": "왼쪽 변 AD를 축으로 삼아 대각선 아래의 삼각형 ABC를 회전한다.",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사/q14-solution.svg",
+    "solutionImageAlt": "정사각형의 회전으로 생긴 원기둥에서 같은 반지름과 높이의 원뿔을 뺀다.",
+    "solutionImageCaption": "정사각형의 회전으로 생긴 원기둥에서 같은 반지름과 높이의 원뿔을 뺀다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 15,
@@ -824,7 +860,7 @@ window.questionBank = [
       "CC_MODE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT",
+    "integrationPattern": "NONE",
     "content": "그림은 열두 학생이 읽은 책의 쪽수를 줄기와 잎으로 나타낸 것이다. 쪽수가 큰 순서로 네 번째 학생과 다섯 번째 학생의 차는 몇 쪽인가? (4점)",
     "choices": [
       "$1$",
@@ -846,7 +882,13 @@ window.questionBank = [
       "sourceQid": 19,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "image": "assets/images/26_왕의중_2학기_기말_중1_유사/q19-problem.svg",
+    "imageAlt": "학생 열두 명의 독서량을 십의 자리인 줄기와 일의 자리인 잎으로 나누었다.",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사/q19-solution.svg",
+    "solutionImageAlt": "큰 쪽에서 네 번째와 다섯 번째인 28과 25에 고리를 표시했다.",
+    "solutionImageCaption": "큰 쪽에서 네 번째와 다섯 번째인 28과 25에 고리를 표시했다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -890,7 +932,13 @@ window.questionBank = [
       "sourceQid": 20,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "image": "assets/images/26_왕의중_2학기_기말_중1_유사/q20-problem.svg",
+    "imageAlt": "각 학생의 횟수에서 십의 자리를 줄기, 일의 자리를 잎으로 표시했다.",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사/q20-solution.svg",
+    "solutionImageAlt": "15 이상 20 미만인 잎 세 개와 20 이상 25 미만인 잎 두 개를 괄호로 묶었다.",
+    "solutionImageCaption": "15 이상 20 미만인 잎 세 개와 20 이상 25 미만인 잎 두 개를 괄호로 묶었다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -930,7 +978,11 @@ window.questionBank = [
       "sourceQid": 21,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사/q21-solution.svg",
+    "solutionImageAlt": "두 등변과 밑변의 두 절반을 눈금으로 구분하고 공통변 AM을 그었다.",
+    "solutionImageCaption": "두 등변과 밑변의 두 절반을 눈금으로 구분하고 공통변 AM을 그었다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1006,7 +1058,12 @@ window.questionBank = [
       "sourceQid": 23,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사/q23-solution.svg",
+    "solutionImageAlt": "정육면체와 뚫어 낸 원기둥을 분리해 두 원판과 원기둥 옆면을 구별한다.",
+    "solutionImageCaption": "정육면체와 뚫어 낸 원기둥을 분리해 두 원판과 원기둥 옆면을 구별한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 24,

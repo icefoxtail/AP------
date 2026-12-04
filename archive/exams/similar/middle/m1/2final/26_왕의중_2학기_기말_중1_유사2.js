@@ -112,20 +112,20 @@ window.questionBank = [
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "content": "예각삼각형 $ABC$의 바깥쪽에 정삼각형 $ABD$, $ACE$를 만들었다. $BE=11$ cm이고 삼각형 $DAC$의 둘레는 24 cm이다. 원래 삼각형에서 두 변 $AB$와 $AC$의 길이의 합은 몇 cm인가? (5점)",
+    "content": "예각삼각형 $ABC$의 바깥쪽에 정삼각형 $ABD$, $ACE$를 만들었다. 선분 $DC$가 $\\angle ADB$의 내부를 지나고 $\\angle BDC=25^\\circ$이다. $\\angle ABE$의 크기는? (5점)",
     "choices": [
-      "$6$",
-      "$11$",
-      "$12$",
-      "$13$",
-      "$24$"
+      "$25^\\circ$",
+      "$30^\\circ$",
+      "$32^\\circ$",
+      "$35^\\circ$",
+      "$60^\\circ$"
     ],
     "answer": "④",
-    "solution": "정삼각형에서 $AD=AB$, $AC=AE$이고 두 각 $\\angle DAC$, $\\angle BAE$는 각각 $\\angle BAC+60^\\circ$이다.\nSAS 합동으로 $DC=BE=11$ cm이다.\n삼각형 $DAC$의 둘레에서 $DC$를 빼면 $AB+AC=24-11=13$ cm이다.",
+    "solution": "정삼각형에서 $AD=AB$, $AC=AE$이고 $\\angle DAC=\\angle BAE$이므로 $\\triangle DAC\\equiv\\triangle BAE$이다.\n따라서 $\\angle ABE=\\angle ADC$이다.\n정삼각형의 $60^\\circ$에서 $25^\\circ$를 빼면 $35^\\circ$이다.",
     "points": 5,
     "sourceQid": 3,
-    "primaryMethod": "정삼각형에서 $AD=AB$, $AC=AE$이고 두 각 $\\angle DAC$, $\\angle BAE$는 각각 $\\angle BAC+60^\\circ$이다.",
-    "decisiveStep": "삼각형 $DAC$의 둘레에서 $DC$를 빼면 $AB+AC=24-11=13$ cm이다.",
+    "primaryMethod": "정삼각형에서 $AD=AB$, $AC=AE$이고 $\\angle DAC=\\angle BAE$이므로 $\\triangle DAC\\equiv\\triangle BAE$이다.",
+    "decisiveStep": "정삼각형의 $60^\\circ$에서 $25^\\circ$를 빼면 $35^\\circ$이다.",
     "provenance": {
       "kind": "SIMILAR_FROM_ORIGINAL",
       "sourceExam": "26_왕의중_2학기_기말_중1_기출",
@@ -133,7 +133,13 @@ window.questionBank = [
       "sourceQid": 3,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "image": "assets/images/26_왕의중_2학기_기말_중1_유사2/q3-problem.svg",
+    "imageAlt": "변 AB와 AC 바깥의 두 정삼각형에서 선분 DC가 D의 각을 나누고 BDC가 25도이다.",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사2/q3-solution.svg",
+    "solutionImageAlt": "정삼각형의 60도에서 남은 각 ADC와 다른 삼각형의 대응각 ABE는 모두 35도이다.",
+    "solutionImageCaption": "정삼각형의 60도에서 남은 각 ADC와 다른 삼각형의 대응각 ABE는 모두 35도이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -151,20 +157,20 @@ window.questionBank = [
     "subUnit": "다각형과 원",
     "rpmPrimaryRecordId": "M1-RPM-201",
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
-    "templateKey": "TPL_CIRCLE_ANGLE_DEFINITION_CLAIM_AUDIT",
+    "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
     "difficultyBucket": 2,
     "crossConceptKeys": [
       "CC_TRIANGLE_INEQUALITY"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT",
+    "integrationPattern": "NONE",
     "content": "한 원에서 두 부채꼴의 중심각의 비가 $2:5$이고 두 호의 길이 차가 9 cm이다. 짧은 호의 길이는 몇 cm인가? (3점)",
     "choices": [
       "$3$",
       "$6$",
       "$9$",
-      "$15$",
-      "$21$"
+      "$12$",
+      "$15$"
     ],
     "answer": "②",
     "solution": "같은 원에서는 호의 길이의 비가 중심각의 비와 같다.\n두 호를 $2x$, $5x$ cm라 하면 차이 $3x=9$이므로 $x=3$이다. 짧은 호는 6 cm이다.",
@@ -249,10 +255,10 @@ window.questionBank = [
     "content": "한 변의 길이가 12 cm인 정사각형 종이에서 네 꼭짓점을 중심으로 반지름 6 cm인 사분원을 하나씩 그렸다. 네 사분원이 덮지 않는 부분의 넓이는 몇 cm²인가? (5점)",
     "choices": [
       "$36-9\\pi$",
-      "$144-72\\pi$",
-      "$144-18\\pi$",
+      "$72-18\\pi$",
+      "$108-27\\pi$",
       "$144-36\\pi$",
-      "$36\\pi$"
+      "$144-9\\pi$"
     ],
     "answer": "④",
     "solution": "이웃한 사분원은 한 점에서 만나고 내부가 겹치지 않는다.\n사분원 네 개를 모으면 반지름 6 cm인 원 하나와 넓이가 같다.\n정사각형의 넓이에서 빼면 $144-36\\pi$ cm²이다.",
@@ -267,7 +273,13 @@ window.questionBank = [
       "sourceQid": 6,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "image": "assets/images/26_왕의중_2학기_기말_중1_유사2/q6-problem.svg",
+    "imageAlt": "정사각형의 네 꼭짓점에서 사분원을 그리면 이웃하는 두 호가 각 변의 중점에서 만난다.",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사2/q6-solution.svg",
+    "solutionImageAlt": "각 변의 중점에서 만나는 사분원의 반지름은 모두 6 cm이다. 같은 눈금으로 표시된 반지름을 따라 네 사분원을 합치면 반지름 6 cm인 원 한 개의 넓이이다.",
+    "solutionImageCaption": "각 변의 중점에서 만나는 사분원의 반지름은 모두 6 cm이다. 같은 눈금으로 표시된 반지름을 따라 네 사분원을 합치면 반지름 6 cm인 원 한 개의 넓이이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -285,7 +297,7 @@ window.questionBank = [
     "subUnit": "입체도형",
     "rpmPrimaryRecordId": "M1-RPM-209",
     "problemTypeKey": "PT_M1_POLYHEDRON_EDGE_FACE_RELATIONS",
-    "templateKey": "TPL_M1_POLYHEDRON_EDGE_FACE_RELATIONS_FACE_PROPERTY_AUDIT",
+    "templateKey": "TPL_M1_POLYHEDRON_EDGE_FACE_RELATIONS_EDGE_FACE_INCIDENCE",
     "difficultyBucket": 1,
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -311,7 +323,11 @@ window.questionBank = [
       "sourceQid": 7,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사2/q7-solution.svg",
+    "solutionImageAlt": "정십이면체에서 하나의 모서리를 두 오각형 면이 공유한다.",
+    "solutionImageCaption": "정십이면체에서 하나의 모서리를 두 오각형 면이 공유한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -329,7 +345,7 @@ window.questionBank = [
     "subUnit": "입체도형",
     "rpmPrimaryRecordId": "M1-RPM-212",
     "problemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
-    "templateKey": "TPL_M1_ROTATION_SOLID_PROPERTIES_CLAIM_AUDIT",
+    "templateKey": "TPL_M1_ROTATION_SOLID_AXIS_SECTION",
     "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -355,7 +371,11 @@ window.questionBank = [
       "sourceQid": 8,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사2/q8-solution.svg",
+    "solutionImageAlt": "원뿔의 회전축을 포함하는 단면에서 모선 두 개가 이등변삼각형의 양쪽 변이다.",
+    "solutionImageCaption": "원뿔의 회전축을 포함하는 단면에서 모선 두 개가 이등변삼각형의 양쪽 변이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -489,7 +509,12 @@ window.questionBank = [
       "sourceQid": 11,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사2/q11-solution.svg",
+    "solutionImageAlt": "밑면은 다르지만 물을 옮긴 뒤 두 직육면체 모양 물기둥의 높이는 4 cm로 같다.",
+    "solutionImageCaption": "밑면은 다르지만 물을 옮긴 뒤 두 직육면체 모양 물기둥의 높이는 4 cm로 같다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 12,
@@ -579,7 +604,11 @@ window.questionBank = [
       "sourceQid": 13,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사2/q13-solution.svg",
+    "solutionImageAlt": "부채꼴의 반지름 10은 모선이고 밑면의 반지름 6과 수직 높이 8을 구별한다.",
+    "solutionImageCaption": "부채꼴의 반지름 10은 모선이고 밑면의 반지름 6과 수직 높이 8을 구별한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -623,7 +652,14 @@ window.questionBank = [
       "sourceQid": 14,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "image": "assets/images/26_왕의중_2학기_기말_중1_유사2/q14-problem.svg",
+    "imageAlt": "직사각형 ABCD 왼쪽의 직선 OP가 축이며, 축과 두 세로 변의 거리는 각각 2와 6이다.",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사2/q14-solution.svg",
+    "solutionImageAlt": "높이가 같은 두 원기둥의 밑면 반지름은 각각 6 cm와 2 cm이다.",
+    "solutionImageCaption": "높이가 같은 두 원기둥의 밑면 반지름은 각각 6 cm와 2 cm이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 15,
@@ -824,7 +860,7 @@ window.questionBank = [
       "CC_MODE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT",
+    "integrationPattern": "NONE",
     "content": "그림은 동아리 학생의 달리기 시간을 초 단위로 기록한 줄기와 잎 그림이다. 20초 이상인 기록 중 가장 작은 값은 몇 초인가? (4점)",
     "choices": [
       "$20$",
@@ -846,7 +882,13 @@ window.questionBank = [
       "sourceQid": 19,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "image": "assets/images/26_왕의중_2학기_기말_중1_유사2/q19-problem.svg",
+    "imageAlt": "달리기 시간을 십의 자리인 줄기와 일의 자리인 잎으로 나타냈다.",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사2/q19-solution.svg",
+    "solutionImageAlt": "20초 이상인 첫 기록은 줄기 2에서 가장 왼쪽에 있는 잎 1, 즉 21초이다.",
+    "solutionImageCaption": "20초 이상인 첫 기록은 줄기 2에서 가장 왼쪽에 있는 잎 1, 즉 21초이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -890,7 +932,13 @@ window.questionBank = [
       "sourceQid": 20,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "image": "assets/images/26_왕의중_2학기_기말_중1_유사2/q20-problem.svg",
+    "imageAlt": "줄기 1부터 4까지 네 줄에 점수의 일의 자리를 오름차순으로 배열했다.",
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사2/q20-solution.svg",
+    "solutionImageAlt": "줄기 2의 다섯 잎이 20점 이상 30점 미만인 한 계급을 이룬다.",
+    "solutionImageCaption": "줄기 2의 다섯 잎이 20점 이상 30점 미만인 한 계급을 이룬다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -930,7 +978,11 @@ window.questionBank = [
       "sourceQid": 21,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사2/q21-solution.svg",
+    "solutionImageAlt": "교점 O에서 중점 조건으로 같은 선분을 같은 눈금으로 짝지으면 맞꼭지각을 끼인각으로 쓸 수 있다.",
+    "solutionImageCaption": "교점 O에서 중점 조건으로 같은 선분을 같은 눈금으로 짝지으면 맞꼭지각을 끼인각으로 쓸 수 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1006,7 +1058,12 @@ window.questionBank = [
       "sourceQid": 23,
       "sourceFileBlobSha1AtCreation": "ceec78f2a1aa5cc7d369cc73d36210478709ee50",
       "variationType": "EXAM_FOLLOWUP"
-    }
+    },
+    "solutionImage": "assets/images/26_왕의중_2학기_기말_중1_유사2/q23-solution.svg",
+    "solutionImageAlt": "구멍의 바닥 원이 남는다. 사라진 윗면의 원과 바닥 원의 넓이가 같다.",
+    "solutionImageCaption": "구멍의 바닥 원이 남는다. 사라진 윗면의 원과 바닥 원의 넓이가 같다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 24,

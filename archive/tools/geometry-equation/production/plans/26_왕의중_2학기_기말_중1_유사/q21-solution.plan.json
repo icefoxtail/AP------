@@ -20,7 +20,7 @@
             },
             {
               "kind": "integer",
-              "value": "5"
+              "value": "0"
             }
           ]
         },
@@ -35,7 +35,7 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "-4"
+              "value": "5"
             },
             {
               "kind": "integer",
@@ -48,22 +48,24 @@
       },
       {
         "id": "C",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "4"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "76"
+          },
+          "turn": "CCW"
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "M",

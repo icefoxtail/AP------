@@ -1,0 +1,59 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원래 상자"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 10,
+              "depth": 8
+            },
+            "height": 6
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "파낸 홈"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 2,
+            "height": 3
+          }
+        ],
+        "dims": []
+      }
+    }
+  ],
+  "caption": "구멍의 바닥 원이 남는다. 사라진 윗면의 원과 바닥 원의 넓이가 같다.",
+  "accessibilityDescription": "구멍의 바닥 원이 남는다. 사라진 윗면의 원과 바닥 원의 넓이가 같다.",
+  "sourceQuote": "직육면체의 겉넓이는 $2(80+60+48)=376$ c",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "직육면체의 겉넓이는 $2(80+60+48)=376$ c",
+      "condition": "구멍의 바닥 원이 남는다. 사라진 윗면의 원과 바닥 원의 넓이가 같다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "구멍의 바닥 원이 남는다. 사라진 윗면의 원과 바닥 원의 넓이가 같다."
+  ]
+}
