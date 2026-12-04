@@ -114,6 +114,9 @@ jobs:
           node-version: 22
       - name: Assemble question metadata (git holds its shards)
         run: if [ -d archive/data/question-metadata/v1 ]; then node archive/tools/meta-foundation/question-metadata-format.mjs assemble; fi
+      # The runtime guard builds this checkout's canonical manifest before the snapshot tests read it.
+      - name: Verify the required Archive2 runtime guard
+        run: node tools/check-archive2-runtime.cjs
       - name: Verify snapshot binding, image placement, and readiness contracts
         run: >-
           node --test
@@ -127,8 +130,6 @@ jobs:
           tests/archive2-textbook-manifest.test.js
           tests/archive2-pdf-readiness.test.cjs
           tests/archive-font-invalidation.test.cjs
-      - name: Verify the required Archive2 runtime guard
-        run: node tools/check-archive2-runtime.cjs
       - uses: browser-actions/setup-chrome@v1
         id: chrome
         with:
