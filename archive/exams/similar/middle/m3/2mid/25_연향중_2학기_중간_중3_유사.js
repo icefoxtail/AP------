@@ -1038,6 +1038,11 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "image": "assets/images/25_연향중_2학기_중간_중3_유사/q22-problem.svg",
+    "imageAlt": "점 A의 좌표는 (4, 5), B의 좌표는 (−2, 1), C의 좌표는 (2, −2)이다. 세 점을 선분 AB, BC, CA로 이어 삼각형을 이루며 문제에서 살펴보는 각의 꼭짓점은 B이다.",
+    "imageCaption": "좌표평면 위 세 꼭짓점을 연결한 삼각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q22-problem.plan.json",
     "category": "삼각비의 활용",
     "standardCourse": "",
     "curriculum": "2015",
