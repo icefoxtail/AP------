@@ -27,6 +27,8 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "rpmPrimaryRecordId": "M2-RPM-225",
     "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+    "primaryMethod": "서로 배타적인 경우를 나누어 합산",
+    "decisiveStep": "영화 한 편만 고르므로 두 경우는 동시에 일어나지 않는다. 합의 법칙에 의하여 $5+3=8$가지이다.",
     "templateKey": "TPL_M2_BASIC_COUNTING_ADD_CASES",
     "difficultyBucket": 1,
     "crossConceptKeys": [
@@ -61,6 +63,8 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "rpmPrimaryRecordId": "M2-RPM-232",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "primaryMethod": "확률의 뜻·기본 계산",
+    "decisiveStep": "$3$의 배수는 $3,6,9$의 세 가지이다. 구하는 확률은 $\\dfrac{3}{9}=\\dfrac{1}{3}$이다.",
     "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
     "difficultyBucket": 1,
     "crossConceptKeys": [
@@ -100,6 +104,8 @@ window.questionBank = [
     "standardUnitOrder": 7,
     "rpmPrimaryRecordId": "M2-RPM-219",
     "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+    "primaryMethod": "피타고라스 정리로 변 길이",
+    "decisiveStep": "피타고라스 정리에 의하여 $x^2+10^2=26^2$",
     "templateKey": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
     "difficultyBucket": 1,
     "crossConceptKeys": [
@@ -135,6 +141,8 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "rpmPrimaryRecordId": "M2-RPM-207",
     "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+    "primaryMethod": "삼각형 닮음의 활용",
+    "decisiveStep": "따라서 $\\triangle ABC\\sim\\triangle ADE$ (AA 닮음)이다. 대응변의 길이의 비가 같으므로 $BC:DE=AC:AE$이다.",
     "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
     "difficultyBucket": 2,
     "crossConceptKeys": [
@@ -176,6 +184,8 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "rpmPrimaryRecordId": "M2-RPM-207",
     "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+    "primaryMethod": "삼각형 닮음의 활용",
+    "decisiveStep": "따라서 $\\triangle ACD\\sim\\triangle BCA$ (AA 닮음)이다. 대응변의 길이의 비가 같으므로 $DC:AC=AC:BC$이다.",
     "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
     "difficultyBucket": 2,
     "crossConceptKeys": [
@@ -215,6 +225,9 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "rpmPrimaryRecordId": "M2-RPM-216",
     "problemTypeKey": "PT_M2_CENTROID",
+    "primaryMethod": "연속 무게중심의 중선 길이 분할",
+    "decisiveStep": "$D$는 $BC$의 중점이므로 $GD$는 $\\triangle GBC$의 중선이다. $G'$은 $\\triangle GBC$의 무게중심이므로 $GG':G'D=2:1$이다. $GG'=\\dfrac{2}{3}\\times9=6\\mathrm{cm}$",
+    "templateKey": "TPL_M2_CENTROID_NESTED_MEDIAN_LENGTH",
     "difficultyBucket": 2,
     "crossConceptKeys": [
       "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
@@ -254,6 +267,8 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "rpmPrimaryRecordId": "M2-RPM-217",
     "problemTypeKey": "PT_M2_CENTROID",
+    "primaryMethod": "무게중심에 의한 삼각형 넓이 분할",
+    "decisiveStep": "무게중심의 성질에 의하여 $CG:GE=2:1$이다. $\\triangle AEG$와 $\\triangle AEC$는 밑변을 각각 $EG,EC$로 잡으면 높이가 같다. 따라서 $\\triangle AEG=\\dfrac{1}{3}\\times24=8\\mathrm{cm}^2$이다.",
     "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
     "difficultyBucket": 2,
     "crossConceptKeys": [
@@ -293,6 +308,8 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "rpmPrimaryRecordId": "M2-RPM-207",
     "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+    "primaryMethod": "삼각형 닮음의 활용",
+    "decisiveStep": "따라서 $\\triangle ABE\\sim\\triangle CBD$ (AA 닮음)이다. 대응변의 길이의 비가 같으므로 $AB:CB=AE:CD$이다. $9:CB=6:9$",
     "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
     "difficultyBucket": 3,
     "crossConceptKeys": [
@@ -332,6 +349,8 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "rpmPrimaryRecordId": "M2-RPM-205",
     "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+    "primaryMethod": "삼각형의 닮음 조건",
+    "decisiveStep": "따라서 $AB:DE=BC:EF$이다. 두 쌍의 대응변의 길이의 비가 같고 그 끼인각의 크기가 같다. 그러므로 $\\triangle ABC\\sim\\triangle DEF$ (SAS 닮음)이다.",
     "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA",
     "difficultyBucket": 2,
     "crossConceptKeys": [
@@ -371,6 +390,8 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "rpmPrimaryRecordId": "M2-RPM-225",
     "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+    "primaryMethod": "합과 곱의 법칙 결합",
+    "decisiveStep": "바깥쪽에는 안쪽과 다른 색을 칠해야 한다. 따라서 바깥쪽에 칠할 색은 남은 $5$가지이다. 곱의 법칙에 의하여 $6\\times5=30$가지이다.",
     "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
     "difficultyBucket": 1,
     "crossConceptKeys": [],
@@ -405,6 +426,8 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "rpmPrimaryRecordId": "M2-RPM-231",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "primaryMethod": "확률 정의",
+    "decisiveStep": "⑤ 두 주사위의 눈의 합은 가장 커도 $6+6=12$이다. 따라서 눈의 합은 항상 $13$ 미만이다.",
     "templateKey": "TPL_PROBABILITY_PROPERTIES_APPLICATION_DEFINITION",
     "difficultyBucket": 1,
     "crossConceptKeys": [
@@ -439,6 +462,8 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "rpmPrimaryRecordId": "M2-RPM-233",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "primaryMethod": "사건의 관계·덧셈정리·여사건",
+    "decisiveStep": "눈의 수의 차가 $4$보다 작은 경우의 반대는 차가 $4$ 이상인 경우이다.",
     "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
     "difficultyBucket": 2,
     "crossConceptKeys": [
@@ -476,6 +501,8 @@ window.questionBank = [
     "standardUnitOrder": 7,
     "rpmPrimaryRecordId": "M2-RPM-223",
     "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+    "primaryMethod": "피타고라스 넓이 관계의 활용",
+    "decisiveStep": "따라서 세 반원의 넓이의 합은 $\\dfrac{\\pi}{8}(AB^2+BC^2+AC^2)$이다. $\\angle B=90^\\circ$이므로 피타고라스 정리에 의하여 $AB^2+BC^2=AC^2=8^2=64$",
     "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
     "difficultyBucket": 2,
     "crossConceptKeys": [
@@ -511,6 +538,8 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "rpmPrimaryRecordId": "M2-RPM-217",
     "problemTypeKey": "PT_M2_CENTROID",
+    "primaryMethod": "무게중심에 의한 삼각형 넓이 분할",
+    "decisiveStep": "$EG\\parallel BD$이므로 $\\triangle AEG\\sim\\triangle ABD$ (AA 닮음)이다. 두 삼각형의 닮음비는 $2:3$이고 넓이의 비는 $4:9$이다.",
     "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
     "difficultyBucket": 3,
     "crossConceptKeys": [
@@ -550,6 +579,8 @@ window.questionBank = [
     "standardUnitOrder": 7,
     "rpmPrimaryRecordId": "M2-RPM-221",
     "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+    "primaryMethod": "피타고라스 정리의 역으로 직각 판정",
+    "decisiveStep": "따라서 $16^2+30^2=34^2$이다. 피타고라스 정리의 역에 의하여 주어진 삼각형은 직각삼각형이다.",
     "templateKey": "TPL_M2_PYTHAGOREAN_CONVERSE",
     "difficultyBucket": 2,
     "crossConceptKeys": [
@@ -589,6 +620,8 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "rpmPrimaryRecordId": "M2-RPM-212",
     "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+    "primaryMethod": "일반 도형의 평행선과 선분의 비",
+    "decisiveStep": "따라서 $MQ=\\dfrac{1}{2}BC=16\\mathrm{cm}$이다. $PQ=MQ-MP=16-10=6\\mathrm{cm}$",
     "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
     "difficultyBucket": 3,
     "crossConceptKeys": [
@@ -627,6 +660,8 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "rpmPrimaryRecordId": "M2-RPM-235",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "primaryMethod": "사건의 관계·덧셈정리·여사건",
+    "decisiveStep": "$a+b$가 홀수이려면 두 수 중 하나는 홀수이고 다른 하나는 짝수이어야 한다.",
     "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
     "difficultyBucket": 3,
     "crossConceptKeys": [
@@ -670,6 +705,8 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "rpmPrimaryRecordId": "M2-RPM-227",
     "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+    "primaryMethod": "합과 곱의 법칙 결합",
+    "decisiveStep": "십의 자리가 $2$이면 $24,25$의 $2$가지이다. 십의 자리가 $3$이면 나머지 네 숫자를 일의 자리에 쓸 수 있으므로 $4$가지이다. 십의 자리가 $4$인 경우와 $5$인 경우도 각각 $4$가지이다. 따라서 $2+4+4+4=14$개이다.",
     "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
     "difficultyBucket": 2,
     "crossConceptKeys": [
@@ -708,6 +745,8 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "rpmPrimaryRecordId": "M2-RPM-218",
     "problemTypeKey": "PT_M2_CENTROID",
+    "primaryMethod": "무게중심에 의한 삼각형 넓이 분할",
+    "decisiveStep": "또한 $DG=\\dfrac{2}{3}DE$이고 $\\triangle AGD$와 $\\triangle ADE$는 밑변을 각각 $DG,DE$로 잡으면 높이가 같다. $\\triangle AGD=\\dfrac{2}{3}\\times\\dfrac{1}{2}\\triangle ABD=\\dfrac{1}{3}\\triangle ABD$",
     "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
     "difficultyBucket": 3,
     "crossConceptKeys": [
@@ -748,6 +787,8 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "rpmPrimaryRecordId": "M2-RPM-216",
     "problemTypeKey": "PT_M2_CENTROID",
+    "primaryMethod": "무게중심과 중점연결선의 평행 관계",
+    "decisiveStep": "무게중심의 성질에 의하여 $AG:AE=AG':AF=2:3$이다. $\\angle GAG'=\\angle EAF$이므로 $\\triangle AGG'\\sim\\triangle AEF$ (SAS 닮음)이다. $GG'=\\dfrac{2}{3}EF=\\dfrac{2}{3}\\times18=12\\mathrm{cm}$",
     "templateKey": "TPL_M2_CENTROID_MIDPOINT_PARALLEL_PROOF",
     "difficultyBucket": 3,
     "crossConceptKeys": [
@@ -783,6 +824,8 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "rpmPrimaryRecordId": "M2-RPM-235",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "primaryMethod": "확률의 뜻·기본 계산",
+    "decisiveStep": "합이 $9$인 경우는 $(1,8),(2,7),(3,6),(4,5)$의 $4$가지이다. 합이 $11$인 경우는 $(2,9),(3,8),(4,7)$의 $3$가지이다. 두 경우는 동시에 일어나지 않으므로 $4+3=7$가지이다.",
     "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
     "difficultyBucket": 2,
     "crossConceptKeys": [
@@ -816,6 +859,8 @@ window.questionBank = [
     "standardUnitOrder": 7,
     "rpmPrimaryRecordId": "M2-RPM-223",
     "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+    "primaryMethod": "제곱식 소거",
+    "decisiveStep": "$BE^2+CD^2=(AB^2+AC^2)+(AD^2+AE^2)$이다. $\\triangle ABC$에서 $AB^2+AC^2=BC^2=13^2$이다. $\\triangle ADE$에서 $AD^2+AE^2=DE^2=4^2$이다.",
     "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_ELIMINATION",
     "difficultyBucket": 3,
     "crossConceptKeys": [
@@ -849,6 +894,8 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "rpmPrimaryRecordId": "M2-RPM-214",
     "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+    "primaryMethod": "일반 도형의 평행선과 선분의 비",
+    "decisiveStep": "$MK=FC=\\dfrac{10}{3}\\mathrm{cm}$이므로 두 삼각형의 닮음비는 $1:1$이다. 따라서 $KG=GF$이므로 $G$는 $KF$의 중점이다. 그러므로 $DG=\\dfrac{3}{4}DF$이다. $\\triangle DGC$와 $\\triangle DFC$는 밑변을 각각 $DG,DF$로 잡으면 높이가 같다.",
     "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
     "difficultyBucket": 4,
     "crossConceptKeys": [
