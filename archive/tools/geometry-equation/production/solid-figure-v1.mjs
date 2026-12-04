@@ -2474,11 +2474,75 @@ function outsideTiers(model){
   return tiers;
 }
 const heightDimX=(solid,X)=>r6(Math.max(SAFE+2,Math.min(...solid.vertices.map(v=>X(project(v.p)[0])))-26));
+function roundStackMembers(solid,solids){
+  const byId=new Map(solids.map(member=>[member.id,member]));let root=solid;
+  while(root.on){const host=byId.get(root.on);if(!host)break;root=host;}
+  const chain=[root];let current=root;
+  while(true){const guest=solids.find(member=>member.on===current.id);if(!guest)break;chain.push(guest);current=guest;}
+  return chain;
+}
+function roundRayHits(member,P){
+  const lift=member.lift??0,pz=P[2]-lift;
+  if(member.kind==='SPHERE'||member.kind==='HEMISPHERE'){
+    const center=[member.hx??0,member.hy??0,member.cz??0],d=[P[0]-center[0],P[1]-center[1],pz-center[2]],b=dot(d,VIEW),c=dot(d,d)-member.r0**2,disc=b*b-c;
+    if(disc<=0)return false;
+    let lo=Math.max(-b-Math.sqrt(disc),1e-6),hi=-b+Math.sqrt(disc);
+    if(member.kind==='HEMISPHERE'){
+      if(member.orientation==='APEX_DOWN')hi=Math.min(hi,(member.height-pz)/VIEW[2]);
+      else lo=Math.max(lo,-pz/VIEW[2]);
+    }
+    return hi-lo>1e-6;
+  }
+  if(!['CYLINDER','CONE','CONE_FRUSTUM'].includes(member.kind))return false;
+  const h=member.height;if(!(h>0))return false;
+  const slope=(member.r1-member.r0)/h;
+  const A=VIEW[0]**2+VIEW[1]**2-(slope*VIEW[2])**2;
+  const B=2*(P[0]*VIEW[0]+P[1]*VIEW[1])-2*slope*VIEW[2]*(member.r0+slope*pz);
+  const C=P[0]**2+P[1]**2-(member.r0+slope*pz)**2;
+  let roots=[];
+  if(Math.abs(A)<1e-12){if(Math.abs(B)>1e-12)roots=[-C/B];}
+  else{const disc=B*B-4*A*C;if(disc<0)return false;const root=Math.sqrt(disc);roots=[(-B-root)/(2*A),(-B+root)/(2*A)];}
+  return roots.some(t=>{if(t<=1e-6)return false;const z=pz+t*VIEW[2];return z>=-1e-9&&z<=h+1e-9&&member.r0+slope*z>=-1e-9;});
+}
+function roundArcHidden(solid,circle,u,solids){
+  const rad=circle==='top'?solid.r1:solid.r0,z=(circle==='top'?solid.height:0)+(solid.lift??0),t=u+YAW;
+  const P=[rad*Math.cos(t),rad*Math.sin(t),z];
+  return roundStackMembers(solid,solids).some(member=>roundRayHits(member,P));
+}
+function roundArcVisibilityRuns(solid,circle,u0,u1,solids){
+  const span=u1-u0;if(!(span>1e-7))return null;
+  const n=Math.max(32,Math.ceil(Math.abs(span)*64/Math.PI));
+  const at=t=>roundArcHidden(solid,circle,u0+span*t,solids);
+  const samples=Array.from({length:n+1},(_,i)=>i===0?at(1e-9):i===n?at(1-1e-9):at(i/n));
+  const cuts=[];
+  for(let i=0;i<n;i++)if(samples[i]!==samples[i+1]){
+    let lo=i/n,hi=(i+1)/n,left=samples[i];
+    for(let k=0;k<36;k++){const mid=(lo+hi)/2;if(at(mid)===left)lo=mid;else hi=mid;}
+    const cut=(lo+hi)/2;if(cut>1e-6&&cut<1-1e-6)cuts.push(cut);
+  }
+  const bounds=[0,...cuts,1],runs=[];
+  for(let i=0;i<bounds.length-1;i++){
+    const a=bounds[i],b=bounds[i+1];if((b-a)*Math.abs(span)<1e-6)continue;
+    runs.push({u0:u0+span*a,u1:u0+span*b,hidden:at((a+b)/2)});
+  }
+  return runs.length?runs:null;
+}
 function spec3d(plan,model,ctx){
   const {S,X,Y,pt,prims,labels,line}=ctx;
   ctx.tiers=outsideTiers(model);
   const named=pointTable(model.solids,model.space);
-  const arcPrim=(id,role,e,u0,u1,vis,attrs={})=>prims.push({t:'arc',id,role,cx:X(e.cx),cy:Y(e.cy),rx:r6(S*e.a),ry:r6(S*e.b),u0:r6(u0),u1:r6(u1),vis,...attrs});
+  const arcPrimRaw=(id,role,e,u0,u1,vis,attrs={})=>prims.push({t:'arc',id,role,cx:X(e.cx),cy:Y(e.cy),rx:r6(S*e.a),ry:r6(S*e.b),u0:r6(u0),u1:r6(u1),vis,...attrs});
+  const arcPrim=(id,role,e,u0,u1,vis,attrs={})=>{
+    const owner=model.solids.find(member=>member.id===attrs.solid);
+    if(role==='ellipse-arc'&&owner&&['CYLINDER','CONE','CONE_FRUSTUM'].includes(owner.kind)&&['bottom','top'].includes(attrs.circle)){
+      const runs=roundArcVisibilityRuns(owner,attrs.circle,u0,u1,model.solids);
+      if(runs?.length){
+        if(runs.length===1){arcPrimRaw(id,role,e,runs[0].u0,runs[0].u1,runs[0].hidden?'hidden':'solid',attrs);return;}
+        runs.forEach((run,index)=>arcPrimRaw(`${id}-vis-${index+1}`,role,e,run.u0,run.u1,run.hidden?'hidden':'solid',attrs));return;
+      }
+    }
+    arcPrimRaw(id,role,e,u0,u1,vis,attrs);
+  };
   const outline=[];// polylines for label obstacles are derived from prims later
   const fillFirst=[];
   for(const h of model.highlights){

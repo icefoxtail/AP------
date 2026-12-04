@@ -50,6 +50,22 @@ test('the frustum of a cone and the cone have tangent silhouettes: model builds 
     assert.equal(size.width,480);assert.ok(size.height>150&&size.height<420);
   }
 });
+test('round rim arcs split where a tapered side or attached solid changes visibility',async()=>{
+  const plans=[
+    figure({unit:'cm',solids:[{id:'s1',kind:'CONE_FRUSTUM',radius:14,topRadius:10,height:7}],section:{kind:'AXIAL'},dims:[{radius:'top',label:'r'},{radius:'bottom',label:'r+4'},{height:true}]}),
+    figure({unit:'cm',solids:[{kind:'CONE_FRUSTUM',radius:8,topRadius:4,height:3}],dims:[{radius:'bottom'},{radius:'top',label:'r'},{height:true,side:'RIGHT'},{slant:true}]}),
+    figure({unit:'cm',solids:[{id:'s1',kind:'CONE',radius:3,height:3,orientation:'APEX_DOWN'},{id:'s2',kind:'CYLINDER',radius:3,height:6,on:'s1'},{id:'s3',kind:'CONE',radius:3,height:4,on:'s2'}],dims:[{solid:'s1',height:true},{solid:'s2',height:true},{solid:'s3',height:true},{solid:'s2',radius:'bottom'}]}),
+    figure({unit:'cm',solids:[{id:'s1',kind:'CONE_FRUSTUM',radius:6,topRadius:3,height:4},{id:'s2',kind:'CYLINDER',radius:3,height:6,on:'s1'},{id:'s3',kind:'CONE_FRUSTUM',radius:6,topRadius:3,height:4,orientation:'APEX_DOWN',on:'s2'}],solidCaption:{text:'원뿔대 두 개와 원기둥'},dims:[{solid:'s1',radius:'bottom'},{solid:'s1',radius:'top'},{solid:'s2',height:true}]})
+  ];
+  for(const [i,plan] of plans.entries()){
+    const composed=await panel(plan);
+    assert.equal(composed.status,'COMPOSED',`case ${i+1}: ${JSON.stringify(composed.detail)}`);
+    assert.equal(composed.staticAudit.status,'PASS',`case ${i+1}: ${JSON.stringify(composed.staticAudit.errors)}`);
+  }
+  const frustum=await panel(plans[0]);
+  const visibility=[...frustum.svg.matchAll(/<path id="s1-base-back-vis-\d+"[^>]*data-vis="(hidden|solid)"/g)].map(match=>match[1]);
+  assert.deepEqual(visibility,['hidden','solid','hidden']);
+});
 test('lengths are written exactly and numeric labels are read back',()=>{
   assert.equal(lengthTex(5),'5');assert.equal(lengthTex(7.5),'7.5');assert.equal(lengthTex(5*Math.SQRT2),'5\\sqrt{2}');assert.equal(lengthTex(Math.sqrt(3)),'\\sqrt{3}');
   assert.equal(lengthTex(10/3),'\\frac{10}{3}');assert.equal(lengthTex(8*Math.PI),'8\\pi');assert.equal(lengthTex(Math.PI),'\\pi');
