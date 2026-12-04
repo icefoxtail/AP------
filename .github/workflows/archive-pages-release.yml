@@ -120,7 +120,7 @@ jobs:
       - name: Prepare package input from the registered catalog or source leaves
         id: package_shards
         if: steps.registered.outputs.publishable == 'true' && steps.published_inputs.outputs.unchanged != 'true'
-        timeout-minutes: 10
+        timeout-minutes: 15
         run: |
           set -euo pipefail
           if [[ ! -f archive/data/archive2-registration-leaves/index.json ]]; then

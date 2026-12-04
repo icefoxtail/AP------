@@ -320,7 +320,7 @@ test("sealing requires this snapshot's successful gate and the actual built pack
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(f.root, "_site", RELEASE_RECEIPT), "utf8")), sealed, "repeat seal writes identical bytes");
 });
 
-test("leaf snapshots seal the verified derived public paths from an isolated checkout only", async t => {
+for (const mode of ["full", "promisor", "sparse"]) test(`leaf snapshots seal the verified derived public paths from an isolated ${mode} checkout only`, async t => {
   const f = fixture(t);
   f.git("config", "core.autocrlf", "false");
   const catalog = "archive/data/archive2-catalog.json";
@@ -342,7 +342,11 @@ test("leaf snapshots seal the verified derived public paths from an isolated che
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const cli = fileURLToPath(new URL("../tools/ci/archive-pages-registration-projection.mjs", import.meta.url));
   const env = { ...process.env, RUNNER_TEMP: dir, GITHUB_ENV: path.join(dir, "env.txt"), GITHUB_OUTPUT: output };
-  execFileSync(process.execPath, [cli, "prepare-worktree", registeredMainSHA, proofPath], { cwd: f.root, env });
+  if (mode === "promisor") f.git("config", "remote.origin.promisor", "true");
+  if (mode === "sparse") f.git("sparse-checkout", "set", "--no-cone", "/*");
+  const log = execFileSync(process.execPath, [cli, "prepare-worktree", registeredMainSHA, proofPath], { cwd: f.root, env, encoding: "utf8" });
+  const checkout = log.trim().split("\n").map(line => JSON.parse(line)).find(row => row.status === "PAGES_REGISTRATION_CHECKOUT_READY");
+  assert.equal(checkout.checkoutMode, mode === "full" ? "git-worktree" : "registered-files");
   const projectionRoot = fs.readFileSync(output, "utf8").trim().slice("root=".length);
   const inputs = { sourceRoot: f.root, projectionRoot, proofPath, registeredMainSHA };
   const proof = JSON.parse(fs.readFileSync(proofPath, "utf8"));

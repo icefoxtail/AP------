@@ -139,7 +139,17 @@ function removeWorkflowWorktree(sourceRoot, runnerTemp, projectionRoot) {
   fs.rmdirSync(temporary);
 }
 
-function copyRegisteredWorktree(sourceRoot, projectionRoot, registeredMainSHA) {
+function materializeRegisteredWorktree(sourceRoot, projectionRoot, registeredMainSHA) {
+  const configKeys = NUL(git(sourceRoot, 'config', '--name-only', '--null', '--list'));
+  const partial = configKeys.some(key => /^(?:extensions\.partialclone|remote\..+\.(?:promisor|partialclonefilter))$/i.test(key));
+  const sparse = git(sourceRoot, 'config', '--type=bool', '--default=false', '--get', 'core.sparseCheckout').trim() === 'true';
+  if (!partial && !sparse) {
+    // A full local object store can populate the files and their index together.
+    git(sourceRoot, '-c', 'checkout.workers=4', 'worktree', 'add', '--detach', projectionRoot, registeredMainSHA);
+    return 'git-worktree';
+  }
+
+  // Partial clones may have the registered files without the corresponding blobs.
   git(sourceRoot, 'worktree', 'add', '--detach', '--no-checkout', projectionRoot, registeredMainSHA);
   git(projectionRoot, 'read-tree', registeredMainSHA);
   for (const relative of NUL(git(sourceRoot, 'ls-files', '--full-name', '-z'))) {
@@ -154,6 +164,7 @@ function copyRegisteredWorktree(sourceRoot, projectionRoot, registeredMainSHA) {
   // Check the copied tree against the registered Git objects before the
   // compatibility generator may modify its own isolated output files.
   git(projectionRoot, 'update-index', '--refresh');
+  return 'registered-files';
 }
 
 function prepareWorkflowWorktree({ sourceRoot, runnerTemp, registeredMainSHA, evidenceProofPath, env }) {
@@ -164,16 +175,16 @@ function prepareWorkflowWorktree({ sourceRoot, runnerTemp, registeredMainSHA, ev
   const proofPath = evidenceProofPath || path.join(temporary, PRIVATE_PROOF);
   try {
     const started = performance.now();
-    copyRegisteredWorktree(sourceRoot, projectionRoot, registeredMainSHA);
+    const checkoutMode = materializeRegisteredWorktree(sourceRoot, projectionRoot, registeredMainSHA);
     const checkedOut = performance.now();
     console.log(JSON.stringify({
-      status: 'PAGES_REGISTRATION_CHECKOUT_READY', registeredMainSHA, checkoutMs: Math.round(checkedOut - started),
+      status: 'PAGES_REGISTRATION_CHECKOUT_READY', registeredMainSHA, checkoutMode, checkoutMs: Math.round(checkedOut - started),
     }));
     const proof = preparePagesRegistrationProjection({ sourceRoot, projectionRoot, proofPath, registeredMainSHA });
     fs.appendFileSync(env.GITHUB_ENV, 'ARCHIVE_PAGES_PROJECTION_ROOT=' + projectionRoot + '\nARCHIVE_PAGES_PROJECTION_PROOF=' + proofPath + '\n');
     fs.appendFileSync(env.GITHUB_OUTPUT, 'root=' + projectionRoot + '\n');
     console.log(JSON.stringify({
-      status: 'PAGES_REGISTRATION_PROJECTION_READY', registeredMainSHA, files: proof.files.length,
+      status: 'PAGES_REGISTRATION_PROJECTION_READY', registeredMainSHA, checkoutMode, files: proof.files.length,
       checkoutMs: Math.round(checkedOut - started), projectionMs: Math.round(performance.now() - checkedOut),
     }));
   } catch (error) {
