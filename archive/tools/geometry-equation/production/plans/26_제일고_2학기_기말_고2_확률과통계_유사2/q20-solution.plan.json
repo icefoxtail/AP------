@@ -1,0 +1,90 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "불합격품 수"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "Y",
+              "mean": "48",
+              "sd": "6",
+              "label": "Y"
+            }
+          ],
+          "ticks": [
+            "39",
+            "48"
+          ],
+          "zAxis": true,
+          "shades": [
+            {
+              "from": null,
+              "to": "39",
+              "color": "BLUE"
+            }
+          ],
+          "span": "5/2"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "평균과 합격 수의 차"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "D",
+              "label": "D",
+              "mean": "0",
+              "sd": "6"
+            }
+          ],
+          "ticks": [
+            {
+              "x": "0",
+              "hideZ": true
+            },
+            "3",
+            "12"
+          ],
+          "zAxis": true,
+          "shades": [
+            {
+              "from": "3",
+              "to": "12",
+              "color": "WARM"
+            }
+          ],
+          "span": "5/2",
+          "xLabel": "d"
+        }
+      }
+    }
+  ],
+  "caption": "불합격품 39개 이하는 Y의 왼쪽 꼬리이다. 평균과 합격 수의 차 D=144−X를 쓰면 132≤X≤141은 3≤D≤12와 같고 표준화하면 0.5≤z≤2이다.",
+  "accessibilityDescription": "불합격품 39개 이하는 Y의 왼쪽 꼬리이다. 평균과 합격 수의 차 D=144−X를 쓰면 132≤X≤141은 3≤D≤12와 같고 표준화하면 0.5≤z≤2이다.",
+  "sourceQuote": "불합격 수 $Y$는 이항분포 $B(n,1/4)$를 따른다",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "불합격품 39개 이하는 Y의 왼쪽 꼬리이다. 평균과 합격 수의 차 D=144−X를 쓰면 132≤X≤141은 3≤D≤12와 같고 표준화하면 0.5≤z≤2이다.",
+      "mappedTo": [
+        "panels.0.plan.chart.shades",
+        "panels.1.plan.chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "불합격품 39개 이하는 Y의 왼쪽 꼬리이다. 평균과 합격 수의 차 D=144−X를 쓰면 132≤X≤141은 3≤D≤12와 같고 표준화하면 0.5≤z≤2이다."
+  ]
+}

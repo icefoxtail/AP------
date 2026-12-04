@@ -1,0 +1,54 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "신뢰구간(%)",
+        "pieces": [
+          {
+            "lo": {
+              "value": "20.1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "29.9",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE",
+        "hideSetLabel": true
+      },
+      {
+        "kind": "POINTS",
+        "label": "사용자(%)",
+        "band": false,
+        "points": [
+          {
+            "id": "M",
+            "value": "25",
+            "hideName": true
+          }
+        ]
+      }
+    ],
+    "axisVariable": false
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "양 끝을 소수로 나타내면 $0.201,0.299$이다.",
+      "condition": "백분율 눈금에서 신뢰구간의 두 끝은 20.1과 29.9, 중심은 25이다. 사용자의 표본비율은 0.25이고 반길이는 4.9%p이다.",
+      "mappedTo": [
+        "numberLine.rows.0",
+        "numberLine.rows.1"
+      ]
+    }
+  ],
+  "caption": "백분율 눈금에서 신뢰구간의 두 끝은 20.1과 29.9, 중심은 25이다. 사용자의 표본비율은 0.25이고 반길이는 4.9%p이다.",
+  "accessibilityDescription": "백분율 눈금에서 신뢰구간의 두 끝은 20.1과 29.9, 중심은 25이다. 사용자의 표본비율은 0.25이고 반길이는 4.9%p이다.",
+  "newVisualInformation": [
+    "백분율 눈금에서 신뢰구간의 두 끝은 20.1과 29.9, 중심은 25이다. 사용자의 표본비율은 0.25이고 반길이는 4.9%p이다."
+  ]
+}

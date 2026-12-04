@@ -1,0 +1,44 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "X",
+        "mean": "72",
+        "sd": "6",
+        "label": "X"
+      }
+    ],
+    "ticks": [
+      "72",
+      "75",
+      "84"
+    ],
+    "zAxis": true,
+    "shades": [
+      {
+        "from": "75",
+        "to": "84",
+        "color": "BLUE"
+      }
+    ]
+  },
+  "caption": "앞면 수의 정규근사에서 75와 84는 평균 오른쪽의 표준화 값 0.5와 2이다. 음영은 그 사이의 확률이다.",
+  "accessibilityDescription": "앞면 수의 정규근사에서 75와 84는 평균 오른쪽의 표준화 값 0.5와 2이다. 음영은 그 사이의 확률이다.",
+  "sourceQuote": "$X$는 이항분포 $B(144,1/2)$을 따른다",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "앞면 수의 정규근사에서 75와 84는 평균 오른쪽의 표준화 값 0.5와 2이다. 음영은 그 사이의 확률이다.",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "앞면 수의 정규근사에서 75와 84는 평균 오른쪽의 표준화 값 0.5와 2이다. 음영은 그 사이의 확률이다."
+  ]
+}

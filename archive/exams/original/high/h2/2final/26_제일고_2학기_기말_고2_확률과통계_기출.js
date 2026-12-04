@@ -17,8 +17,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-RANDOM_VARIABLE",
+    "subUnit": "확률변수와 확률분포",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -30,7 +30,10 @@ window.questionBank = [
     "difficultyBucket": 1,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "standardUnitOrder": 5,
+    "decisiveStep": "④ 연필의 길이는 일정한 구간에서 연속적으로 변할 수 있다.",
+    "primaryMethod": "셀 수 있는 값과 연속 측정값 구분"
   },
   {
     "id": 2,
@@ -48,8 +51,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-06",
     "standardUnit": "통계적 추정",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-06-POPULATION_SAMPLE",
+    "subUnit": "모집단과 표본",
     "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
@@ -60,7 +63,11 @@ window.questionBank = [
     "difficultyBucket": 1,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "rpmPrimaryRecordId": "H2-PS-RPM-068",
+    "standardUnitOrder": 6,
+    "decisiveStep": "조사 가능성과 표본추출 정의의 참거짓 판정",
+    "primaryMethod": "조사 가능성과 표본추출 정의의 참거짓 판정"
   },
   {
     "id": 3,
@@ -78,8 +85,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-RANDOM_VARIABLE",
+    "subUnit": "확률변수와 확률분포",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -91,7 +98,10 @@ window.questionBank = [
     "difficultyBucket": 1,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "standardUnitOrder": 5,
+    "decisiveStep": "전체 확률 합이 1 — 전체 확률 합이 1",
+    "primaryMethod": "전체 확률 합이 1"
   },
   {
     "id": 4,
@@ -109,8 +119,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-EXPECTATION_VARIANCE",
+    "subUnit": "기댓값과 분산",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -122,7 +132,10 @@ window.questionBank = [
     "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "standardUnitOrder": 5,
+    "decisiveStep": "기댓값의 성질 $E(aX+b)=aE(X)+b$를 이용한다.",
+    "primaryMethod": "가중평균으로 기댓값을 구한 뒤 일차변환"
   },
   {
     "id": 5,
@@ -140,8 +153,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-06",
     "standardUnit": "통계적 추정",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-06-POPULATION_SAMPLE",
+    "subUnit": "모집단과 표본",
     "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
@@ -157,7 +170,10 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q5-solution.svg",
     "solutionImageAlt": "모집단과 9명 표본평균의 중심은 174로 같고 표준편차는 각각 6과 2이다.",
     "solutionImageCaption": "모집단과 9명 표본평균의 중심은 174로 같고 표준편차는 각각 6과 2이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "standardUnitOrder": 6,
+    "decisiveStep": "표본평균의 표준편차는 $\\dfrac{\\sigma}{\\sqrt n}$이다.",
+    "primaryMethod": "표본평균의 평균과 표준편차 공식 직접 적용"
   },
   {
     "id": 6,
@@ -175,8 +191,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-NORMAL_DISTRIBUTION",
+    "subUnit": "정규분포",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -194,7 +210,10 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q6-solution.svg",
     "solutionImageAlt": "정규근사에서 42부터 48까지와 48부터 51까지의 넓이를 합한다.",
     "solutionImageCaption": "정규근사에서 42부터 48까지와 48부터 51까지의 넓이를 합한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "standardUnitOrder": 5,
+    "decisiveStep": "이항분포 평균·분산으로 정규근사 후 표준화 — 표준정규분포의 대칭성을 이용하면",
+    "primaryMethod": "이항분포 평균·분산으로 정규근사 후 표준화"
   },
   {
     "id": 7,
@@ -212,8 +231,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-NORMAL_DISTRIBUTION",
+    "subUnit": "정규분포",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -224,7 +243,11 @@ window.questionBank = [
     "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "templateKey": "TPL_STANDARD_SCORE_COMPARISON",
+    "standardUnitOrder": 5,
+    "decisiveStep": "표준점수가 높은 순서는 $120>110>100$이다.",
+    "primaryMethod": "표준점수로 환산하여 순서 비교"
   },
   {
     "id": 8,
@@ -242,8 +265,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-06",
     "standardUnit": "통계적 추정",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-06-POPULATION_SAMPLE",
+    "subUnit": "모집단과 표본",
     "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
@@ -261,7 +284,10 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q8-solution.svg",
     "solutionImageAlt": "표본평균의 정규분포에서 40 이상은 z=2.5 이상의 오른쪽 꼬리이다.",
     "solutionImageCaption": "표본평균의 정규분포에서 40 이상은 z=2.5 이상의 오른쪽 꼬리이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "standardUnitOrder": 6,
+    "decisiveStep": "표준정규분포에서 평균의 오른쪽 전체 넓이는 $0.5$이다.",
+    "primaryMethod": "표본평균 표준편차와 오른쪽 꼬리 확률"
   },
   {
     "id": 9,
@@ -279,8 +305,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-06",
     "standardUnit": "통계적 추정",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-06-PROPORTION_ESTIMATION",
+    "subUnit": "모비율 추정",
     "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
@@ -297,7 +323,11 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q9-solution.svg",
     "solutionImageAlt": "표본비율의 정규근사에서 0.87 이하는 z=-1 이하의 왼쪽 꼬리이다.",
     "solutionImageCaption": "표본비율의 정규근사에서 0.87 이하는 z=-1 이하의 왼쪽 꼬리이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "templateKey": "TPL_SAMPLE_PROPORTION_DISTRIBUTION",
+    "standardUnitOrder": 6,
+    "decisiveStep": "표본비율 표준오차로 정규근사 — 대칭성을 이용하면",
+    "primaryMethod": "표본비율 표준오차로 정규근사"
   },
   {
     "id": 10,
@@ -315,8 +345,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-NORMAL_DISTRIBUTION",
+    "subUnit": "정규분포",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -336,7 +366,10 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q10-solution.svg",
     "solutionImageAlt": "두 확률은 표준화 후 평균 양쪽의 같은 넓이이다. k=4이면 두 경계는 -0.75와 0.75이다.",
     "solutionImageCaption": "두 확률은 표준화 후 평균 양쪽의 같은 넓이이다. k=4이면 두 경계는 -0.75와 0.75이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "standardUnitOrder": 5,
+    "decisiveStep": "두 확률의 표준화와 대칭성으로 이차방정식 구성",
+    "primaryMethod": "두 확률의 표준화와 대칭성으로 이차방정식 구성"
   },
   {
     "id": 11,
@@ -354,8 +387,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-RANDOM_VARIABLE",
+    "subUnit": "확률변수와 확률분포",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -375,7 +408,11 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q11-solution.svg",
     "solutionImageAlt": "a=1/3일 때 0~2는 삼각형, 2~3은 직사각형이고 0~1의 넓이가 b=1/6이다.",
     "solutionImageCaption": "a=1/3일 때 0~2는 삼각형, 2~3은 직사각형이고 0~1의 넓이가 b=1/6이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "H2-PS-RPM-069",
+    "standardUnitOrder": 5,
+    "decisiveStep": "확률밀도함수의 그래프와 $x$축 사이의 전체 넓이는 $1$이다.",
+    "primaryMethod": "전체 넓이 1로 밀도 계수와 부분 넓이 계산"
   },
   {
     "id": 12,
@@ -393,8 +430,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-BINOMIAL_DISTRIBUTION",
+    "subUnit": "이항분포",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -410,7 +447,10 @@ window.questionBank = [
     "conditionKeys": [
       "COND_RANGE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "standardUnitOrder": 5,
+    "decisiveStep": "분산의 성질 $V(aX+b)=a^2V(X)$를 이용한다.",
+    "primaryMethod": "분산 변환에서 모수를 복원하고 확률질량의 비 계산"
   },
   {
     "id": 13,
@@ -428,8 +468,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-06",
     "standardUnit": "통계적 추정",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-06-PROPORTION_ESTIMATION",
+    "subUnit": "모비율 추정",
     "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
@@ -445,7 +485,10 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q13-solution.svg",
     "solutionImageAlt": "비율을 백분율로 나타내면 신뢰구간은 86.13%~93.87%, 중심은 90%, 반길이는 3.87%p이다.",
     "solutionImageCaption": "비율을 백분율로 나타내면 신뢰구간은 86.13%~93.87%, 중심은 90%, 반길이는 3.87%p이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "standardUnitOrder": 6,
+    "decisiveStep": "신뢰구간 중심·반길이에서 표본비율과 표본크기 복원 — 반길이를 대입하면",
+    "primaryMethod": "신뢰구간 중심·반길이에서 표본비율과 표본크기 복원"
   },
   {
     "id": 14,
@@ -463,8 +506,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-06",
     "standardUnit": "통계적 추정",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-06-MEAN_ESTIMATION",
+    "subUnit": "모평균 추정",
     "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
@@ -472,7 +515,7 @@ window.questionBank = [
     "curriculum": "2022",
     "problemTypeKey": "PT_STATISTICAL_ESTIMATION",
     "templateKey": "TPL_CONFIDENCE_INTERVAL_SAMPLE_SIZE",
-    "rpmPrimaryRecordId": "H2-PS-RPM-062",
+    "rpmPrimaryRecordId": "H2-PS-RPM-061",
     "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -480,7 +523,10 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q14-solution.svg",
     "solutionImageAlt": "같은 표본의 중심 206에서 95% 구간 길이는 11.76, 99% 구간 길이는 15.48이다.",
     "solutionImageCaption": "같은 표본의 중심 206에서 95% 구간 길이는 11.76, 99% 구간 길이는 15.48이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "standardUnitOrder": 6,
+    "decisiveStep": "신뢰구간 길이와 신뢰계수 비례관계 — 신뢰구간 길이와 신뢰계수 비례관계",
+    "primaryMethod": "신뢰구간 길이와 신뢰계수 비례관계"
   },
   {
     "id": 15,
@@ -498,8 +544,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-EXPECTATION_VARIANCE",
+    "subUnit": "기댓값과 분산",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -511,7 +557,10 @@ window.questionBank = [
     "difficultyBucket": 3,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "REINTERPRETATION"
+    "integrationPattern": "REINTERPRETATION",
+    "standardUnitOrder": 5,
+    "decisiveStep": "절댓값 제곱으로 분산을 제곱기댓값으로 재해석",
+    "primaryMethod": "절댓값 제곱으로 분산을 제곱기댓값으로 재해석"
   },
   {
     "id": 16,
@@ -531,8 +580,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-RANDOM_VARIABLE",
+    "subUnit": "확률변수와 확률분포",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -553,7 +602,11 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q16-solution.svg",
     "solutionImageAlt": "a=9/5, k=5/12, m=9/10이다. m~a의 넓이 3/16과 a~12/5의 넓이 1/16을 합한다.",
     "solutionImageCaption": "a=9/5, k=5/12, m=9/10이다. m~a의 넓이 3/16과 a~12/5의 넓이 1/16을 합한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "H2-PS-RPM-069",
+    "standardUnitOrder": 5,
+    "decisiveStep": "두 삼각형은 닮음이고 닮음비는 $1:2$이다.",
+    "primaryMethod": "좌우 넓이 조건에서 계수 복원 후 닮음의 넓이비 활용"
   },
   {
     "id": 17,
@@ -571,8 +624,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-BINOMIAL_DISTRIBUTION",
+    "subUnit": "이항분포",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -588,7 +641,10 @@ window.questionBank = [
     "conditionKeys": [
       "COND_NATURAL_NUMBER"
     ],
-    "integrationPattern": "REINTERPRETATION"
+    "integrationPattern": "REINTERPRETATION",
+    "standardUnitOrder": 5,
+    "decisiveStep": "확률질량함수에서 이항분포 구조를 읽고 제곱기댓값과 분산 연결 — 분산의 성질에 의해",
+    "primaryMethod": "확률질량함수에서 이항분포 구조를 읽고 제곱기댓값과 분산 연결"
   },
   {
     "id": 18,
@@ -600,8 +656,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-06",
     "standardUnit": "통계적 추정",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-06-MEAN_ESTIMATION",
+    "subUnit": "모평균 추정",
     "category": "통계적 추정",
     "layoutTag": "grid",
     "wide": false,
@@ -613,7 +669,10 @@ window.questionBank = [
     "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "standardUnitOrder": 6,
+    "decisiveStep": "표본의 크기 $n$이 일정하면 신뢰도가 높을수록 $c$가 커진다.",
+    "primaryMethod": "모비율 정의와 이항분포, 신뢰도와 구간 길이의 성질"
   },
   {
     "id": 19,
@@ -625,8 +684,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-NORMAL_DISTRIBUTION",
+    "subUnit": "정규분포",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -642,7 +701,10 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q19-solution.svg",
     "solutionImageAlt": "합계 용량 불량 기준은 1764 미만 또는 1854 초과이다. 표준화하면 -2 미만과 3 초과이며 넓이는 각각 0.0228, 0.0013이다.",
     "solutionImageCaption": "합계 용량 불량 기준은 1764 미만 또는 1854 초과이다. 표준화하면 -2 미만과 3 초과이며 넓이는 각각 0.0228, 0.0013이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "standardUnitOrder": 5,
+    "decisiveStep": "음료 한 세트의 용량의 합을 $S$라 하자.",
+    "primaryMethod": "정규변수의 합을 표준화하여 양쪽 꼬리 확률 합산"
   },
   {
     "id": 20,
@@ -654,8 +716,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-NORMAL_DISTRIBUTION",
+    "subUnit": "정규분포",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -676,7 +738,10 @@ window.questionBank = [
     "solutionImageAlt": "첫 패널은 n=100을 구한 뒤 불만족 학생 수 12 이상을, 둘째 패널은 만족 학생 수 84~90을 나타낸 정규근사이다.",
     "solutionImageCaption": "첫 패널은 n=100을 구한 뒤 불만족 학생 수 12 이상을, 둘째 패널은 만족 학생 수 84~90을 나타낸 정규근사이다.",
     "solutionImageSize": "full",
-    "solutionImageScale": 90
+    "solutionImageScale": 90,
+    "standardUnitOrder": 5,
+    "decisiveStep": "$Z=\\dfrac{Y-0.2n}{0.4\\sqrt n}$으로 표준화하면",
+    "primaryMethod": "불만족 인원 확률로 표본크기를 역추론한 뒤 만족 인원 확률 계산"
   },
   {
     "id": 21,
@@ -688,8 +753,8 @@ window.questionBank = [
     "standardCourse": "확률과 통계",
     "standardUnitKey": "H22-PS-05",
     "standardUnit": "확률분포",
-    "subUnitKey": "",
-    "subUnit": "",
+    "subUnitKey": "H22-PS-05-RANDOM_VARIABLE",
+    "subUnit": "확률변수와 확률분포",
     "category": "확률분포",
     "layoutTag": "grid",
     "wide": false,
@@ -708,6 +773,10 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_2학기_기말_고2_확률과통계_기출/q21-solution.svg",
     "solutionImageAlt": "a=3, k=1/5일 때 왼쪽 사다리꼴 넓이 1/2와 오른쪽 두 삼각형 넓이 2/5, 1/10의 합이 같다.",
     "solutionImageCaption": "a=3, k=1/5일 때 왼쪽 사다리꼴 넓이 1/2와 오른쪽 두 삼각형 넓이 2/5, 1/10의 합이 같다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "H2-PS-RPM-069",
+    "standardUnitOrder": 5,
+    "decisiveStep": "왼쪽 구간의 길이 $4-a$는 $2$ 이상이고 함수값은 모두 $2k$ 이상이다.",
+    "primaryMethod": "정의역 경우 분류 후 V자 그래프의 좌우 넓이로 매개변수 결정"
   }
 ];

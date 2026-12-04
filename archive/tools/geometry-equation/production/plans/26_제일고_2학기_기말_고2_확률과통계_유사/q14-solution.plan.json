@@ -1,0 +1,60 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "99% · n",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2.58",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "2.58",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE",
+        "hideSetLabel": true
+      },
+      {
+        "kind": "SET",
+        "label": "95% · 4n",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-0.98",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "0.98",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "WARM",
+        "hideSetLabel": true
+      }
+    ],
+    "axisVariable": false
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "처음 신뢰구간의 반길이는 $\\dfrac{42.58-37.42}2=2.58$이다.",
+      "condition": "각 구간의 표본평균에서 떨어진 거리를 같은 척도에 표시했다. 표본 크기 n인 99% 구간의 길이는 5.16이고 4n인 95% 구간의 길이는 1.96이다.",
+      "mappedTo": [
+        "numberLine.rows.0",
+        "numberLine.rows.1"
+      ]
+    }
+  ],
+  "caption": "각 구간의 표본평균에서 떨어진 거리를 같은 척도에 표시했다. 표본 크기 n인 99% 구간의 길이는 5.16이고 4n인 95% 구간의 길이는 1.96이다.",
+  "accessibilityDescription": "각 구간의 표본평균에서 떨어진 거리를 같은 척도에 표시했다. 표본 크기 n인 99% 구간의 길이는 5.16이고 4n인 95% 구간의 길이는 1.96이다.",
+  "newVisualInformation": [
+    "각 구간의 표본평균에서 떨어진 거리를 같은 척도에 표시했다. 표본 크기 n인 99% 구간의 길이는 5.16이고 4n인 95% 구간의 길이는 1.96이다."
+  ]
+}

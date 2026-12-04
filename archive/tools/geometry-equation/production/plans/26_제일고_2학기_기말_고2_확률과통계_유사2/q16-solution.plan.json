@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "1/5",
+          "-1/10"
+        ],
+        "domain": {
+          "from": "0",
+          "to": "2",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      },
+      {
+        "id": "R",
+        "kind": "LINE",
+        "coefficients": [
+          "-1/5",
+          "1/10"
+        ],
+        "domain": {
+          "from": "2",
+          "to": "6",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      }
+    ],
+    "regions": [
+      {
+        "id": "S1",
+        "under": "L",
+        "from": "1",
+        "to": "2",
+        "fill": "BLUE"
+      },
+      {
+        "id": "S2",
+        "under": "R",
+        "from": "2",
+        "to": "4",
+        "fill": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "4",
+        "6"
+      ],
+      "y": [
+        "1/5",
+        "2/5"
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 8
+    },
+    "viewport": [
+      -0.7,
+      6.8,
+      -0.17,
+      0.55
+    ]
+  },
+  "caption": "1부터 2까지의 왼쪽 삼각형과 2부터 4까지의 오른쪽 삼각형을 합하면 구간 확률 1/4이다.",
+  "accessibilityDescription": "1부터 2까지의 왼쪽 삼각형과 2부터 4까지의 오른쪽 삼각형을 합하면 구간 확률 1/4이다.",
+  "sourceQuote": "왼쪽 삼각형과 오른쪽 삼각형의 넓이의 비는 $1:4$이다",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "1부터 2까지의 왼쪽 삼각형과 2부터 4까지의 오른쪽 삼각형을 합하면 구간 확률 1/4이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.regions",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "1부터 2까지의 왼쪽 삼각형과 2부터 4까지의 오른쪽 삼각형을 합하면 구간 확률 1/4이다."
+  ]
+}
