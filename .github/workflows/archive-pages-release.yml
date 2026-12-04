@@ -304,6 +304,7 @@ jobs:
             2>&1 | tee "$RELEASE_EVIDENCE_DIR/image-order.log"
 
       - name: Record content checks for the verified public SVGs
+        id: public_svg_checks
         if: steps.image_order.outcome == 'success' && steps.identity.outputs.needed != 'false'
         continue-on-error: true
         timeout-minutes: 5
@@ -320,6 +321,18 @@ jobs:
           [[ "$(git rev-parse HEAD)" == "$REGISTERED_MAIN_SHA" ]]
           git diff --exit-code HEAD --
           printf 'verified_release_main_sha=%s\n' "$REGISTERED_MAIN_SHA" >> "$RELEASE_EVIDENCE_DIR/context.txt"
+
+      - name: Upload item and visual check results for issue reconciliation
+        id: content_check_artifact
+        timeout-minutes: 3
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-content-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/archive-content-checks/*.json
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Pages release gate
         id: release_gate
@@ -339,7 +352,7 @@ jobs:
           node tools/ci/archive-pages-release-gate.mjs \
             --required registered,package_shards,identity,pages_build,staged_site_chrome,worker_order,image_order,snapshot_guard \
             --skip-ok "$skip_ok" \
-            --advisory selection_tests,mock_qa,archive2_runtime,chrome_generated_bank,chrome_geumdang,chrome_qid9_student \
+            --advisory published_inputs,public_svg_checks,content_check_artifact,selection_tests,mock_qa,archive2_runtime,chrome_generated_bank,chrome_geumdang,chrome_qid9_student \
             --evidence-file "$RELEASE_EVIDENCE_DIR/context.txt" \
             --summary-file "$GITHUB_STEP_SUMMARY"
 
@@ -353,16 +366,6 @@ jobs:
             --identity-file "$RELEASE_EVIDENCE_DIR/release-identity.json" \
             --package-report "$RELEASE_EVIDENCE_DIR/pages-site-package.json" \
             --gate-evidence "$RELEASE_EVIDENCE_DIR/context.txt"
-
-      - name: Upload item and visual check results for issue reconciliation
-        if: always()
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: archive-content-checks-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/archive-content-checks/*.json
-          if-no-files-found: ignore
-          retention-days: 14
 
       - name: Upload release diagnostics, including failed and deferred runs
         if: always()
