@@ -28,7 +28,14 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "같은 호를 보는 중심각은 원주각의 두 배입니다.\n따라서 2x=x+34에서 x=34입니다. 구하는 중심각은 2×34°=68°입니다.\n따라서 정답은 ⑤입니다.",
-    "sourceQid": 1
+    "sourceQid": 1,
+    "primaryMethod": "원주각 · 일차방정식",
+    "decisiveStep": "따라서 2x=x+34에서 x=34입니다. 구하는 중심각은 2×34°=68°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 2,
@@ -58,7 +65,14 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "∠ADC가 보는 호 AC의 중심각은 160°입니다. 그중 호 BC의 길이는 전체 호 AC의 5/8입니다.\n같은 원에서 중심각과 호의 길이는 비례하므로 160°×5/8=100°입니다.\n따라서 정답은 ①입니다.",
-    "sourceQid": 2
+    "sourceQid": 2,
+    "primaryMethod": "비례 · 비",
+    "decisiveStep": "같은 원에서 중심각과 호의 길이는 비례하므로 160°×5/8=100°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 3,
@@ -88,7 +102,14 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "첫째 사각형에서 ∠ADC=180°−∠ABC이고, 둘째 사각형에서 ∠CDF=180°−∠CEF입니다.\n따라서 ∠ABC와 ∠CEF의 합은 360°−164°=196°입니다.\n두 각의 차는 18°이므로 작은 각은 (196°−18°)÷2=89°입니다.\n따라서 정답은 ①입니다.",
-    "sourceQid": 3
+    "sourceQid": 3,
+    "primaryMethod": "원에내접하는사각형 · 차",
+    "decisiveStep": "두 각의 차는 18°이므로 작은 각은 (196°−18°)÷2=89°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 4,
@@ -118,7 +139,14 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "∠BAE와 ∠CDE가 보는 두 호는 원 한 바퀴에 이웃한 호 BC를 더한 것입니다.\n따라서 이웃한 호 BC의 중심각은 2×(105°+102°)−360°=54°입니다.\nP에서는 나머지 큰 호를 보므로 ∠BPC=(360°−54°)÷2=153°입니다.\n따라서 정답은 ③입니다.",
-    "sourceQid": 4
+    "sourceQid": 4,
+    "primaryMethod": "원주각 · 분할",
+    "decisiveStep": "P에서는 나머지 큰 호를 보므로 ∠BPC=(360°−54°)÷2=153°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 5,
@@ -148,7 +176,14 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "접점에서 반지름과 접선은 수직입니다. 사각형 OAPB의 네 내각의 합을 쓰면 ∠APB+∠AOB=180°입니다.\n∠AOB는 180°의 3/5인 108°입니다. 큰 호 위의 C에서 작은 호를 보므로 원주각은 54°입니다.\n따라서 정답은 ②입니다.",
-    "sourceQid": 5
+    "sourceQid": 5,
+    "primaryMethod": "중심각 · 비",
+    "decisiveStep": "∠AOB는 180°의 3/5인 108°입니다. 큰 호 위의 C에서 작은 호를 보므로 원주각은 54°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 6,
@@ -178,7 +213,14 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "∠ADC가 보는 호 ABC는 164°이고 호 AB와 BC는 각각 82°입니다.\n∠BCD가 보는 호 BAD는 206°이므로 호 AD는 206°−82°=124°입니다.\n남은 호 CD는 360°−82°−82°−124°=72°이고, ∠CAD는 그 절반인 36°입니다.\n따라서 정답은 ⑤입니다.",
-    "sourceQid": 6
+    "sourceQid": 6,
+    "primaryMethod": "원주각 · 분할",
+    "decisiveStep": "남은 호 CD는 360°−82°−82°−124°=72°이고, ∠CAD는 그 절반인 36°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 7,
@@ -208,7 +250,14 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "접으면 BC=BO이고 DC=DO입니다. OC, OB, OD는 반지름이므로 BOC, DOC는 각각 정삼각형입니다.\n호 BCD의 중심각은 60°+60°=120°로 원 한 바퀴의 1/3입니다.\n원의 둘레는 24π cm이어서 반지름은 12 cm입니다.\n따라서 정답은 ②입니다.",
-    "sourceQid": 7
+    "sourceQid": 7,
+    "primaryMethod": "정삼각형 · 비례",
+    "decisiveStep": "원의 둘레는 24π cm이어서 반지름은 12 cm입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 8,
@@ -238,7 +287,14 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "두 호 AC, BD의 중심각을 각각 3t°, 2t°라고 둡니다. 길이의 비는 같은 원에서 중심각의 비와 같습니다.\n두 할선의 각은 차의 절반이므로 (3t−2t)÷2=18에서 t=36입니다.\n따라서 남은 두 호의 중심각 합은 360°−5×36°=180°입니다.\n따라서 정답은 ⑤입니다.",
-    "sourceQid": 8
+    "sourceQid": 8,
+    "primaryMethod": "원밖두할선이이루는각 · 일차방정식",
+    "decisiveStep": "따라서 남은 두 호의 중심각 합은 360°−5×36°=180°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 9,
@@ -268,7 +324,14 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "통학 수단은 크기 순서나 수치의 합이 정해지지 않은 범주입니다.\n각 범주가 나온 횟수를 세어 가장 많이 나온 범주를 고르면 됩니다. 이 대푯값이 최빈값입니다.\n따라서 정답은 ③입니다.",
-    "sourceQid": 9
+    "sourceQid": 9,
+    "primaryMethod": "최빈값 · 도수",
+    "decisiveStep": "각 범주가 나온 횟수를 세어 가장 많이 나온 범주를 고르면 됩니다. 이 대푯값이 최빈값입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 10,
@@ -298,7 +361,14 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "4는 이미 두 번 나오므로 a는 6 또는 8이어야 다른 값도 두 번 나옵니다.\n어느 쪽이든 가운데 두 값은 4와 6입니다. 중앙값은 (4+6)÷2=5입니다.\n따라서 정답은 ①입니다.",
-    "sourceQid": 10
+    "sourceQid": 10,
+    "primaryMethod": "최빈값 · 도수",
+    "decisiveStep": "어느 쪽이든 가운데 두 값은 4와 6입니다. 중앙값은 (4+6)÷2=5입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 11,
@@ -328,7 +398,14 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "처음에는 12개이므로 6번째와 7번째 값인 3점, 4점의 평균 3.5점이 중앙값입니다.\n4점 두 개를 빼면 10개가 됩니다. 5번째와 6번째는 모두 3점이므로 새 중앙값은 3점입니다.\n차는 3.5−3=0.5점입니다.\n따라서 정답은 ②입니다.",
-    "sourceQid": 11
+    "sourceQid": 11,
+    "primaryMethod": "중앙값 · 도수",
+    "decisiveStep": "차는 3.5−3=0.5점입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 12,
@@ -358,7 +435,14 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "첫 자료의 중앙값은 a가 5 이하이면 5, 5와 8 사이이면 a, 8 이상이면 8입니다.\n둘째 자료에서는 같은 방식으로 6 이하이면 6, 6과 7 사이이면 a, 7 이상이면 7입니다.\n두 중앙값이 일치하는 자연수는 6과 7입니다.\n따라서 정답은 ⑤입니다.",
-    "sourceQid": 12
+    "sourceQid": 12,
+    "primaryMethod": "중앙값 · 범위",
+    "decisiveStep": "두 중앙값이 일치하는 자연수는 6과 7입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 13,
@@ -388,7 +472,14 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "편차의 합은 0이므로 −4−1+2+a+5=0에서 a=−2입니다.\n24는 평균보다 2 작으므로 평균은 26입니다. 가장 큰 편차 5를 더하면 31입니다.\n따라서 정답은 ⑤입니다.",
-    "sourceQid": 13
+    "sourceQid": 13,
+    "primaryMethod": "편차 · 일차방정식",
+    "decisiveStep": "24는 평균보다 2 작으므로 평균은 26입니다. 가장 큰 편차 5를 더하면 31입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 14,
@@ -418,7 +509,14 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "평균이 같으므로 모둠을 합쳐도 편차의 기준이 달라지지 않습니다.\n첫째의 편차 제곱의 합은 18, 둘째는 24입니다.\n여섯 기록의 분산은 (18+24)÷6=7입니다.\n따라서 정답은 ④입니다.",
-    "sourceQid": 14
+    "sourceQid": 14,
+    "primaryMethod": "분산 · 제곱합",
+    "decisiveStep": "여섯 기록의 분산은 (18+24)÷6=7입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 15,
@@ -448,7 +546,14 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "평균과 같은 값만 추가했으므로 새 평균도 8입니다.\n처음 편차 제곱의 합은 6×2²=24이고 추가한 두 편차는 0입니다.\n새 분산은 24÷8=3이고 표준편차는 √3입니다.\n따라서 정답은 ③입니다.",
-    "sourceQid": 15
+    "sourceQid": 15,
+    "primaryMethod": "분산 · 불변량",
+    "decisiveStep": "새 분산은 24÷8=3이고 표준편차는 √3입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 16,
@@ -478,7 +583,14 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "자료의 제곱의 합은 1²+5²+58=84입니다.\n편차 제곱의 합을 전개하면 변량 제곱의 합에서 4×평균²을 뺀 값입니다.\n따라서 분산은 84÷4−4²=5입니다.\n따라서 정답은 ⑤입니다.",
-    "sourceQid": 16
+    "sourceQid": 16,
+    "primaryMethod": "편차 · 제곱합",
+    "decisiveStep": "따라서 분산은 84÷4−4²=5입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 17,
@@ -508,7 +620,14 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "가로축과 세로축을 서로 바꾸어도 한 양이 커질 때 다른 양이 작아지는 관계는 그대로입니다.\n배수 시간이 늘면 남은 물의 양이 줄어듭니다. 나머지 예는 두 양이 함께 늘어납니다.\n따라서 정답은 ④입니다.",
-    "sourceQid": 17
+    "sourceQid": 17,
+    "primaryMethod": "상관관계 · 관계",
+    "decisiveStep": "배수 시간이 늘면 남은 물의 양이 줄어듭니다. 나머지 예는 두 양이 함께 늘어납니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 18,
@@ -538,7 +657,14 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "먼저 x가 B의 2보다 큰 점 C, D, E를 고릅니다.\n이 세 점의 실수는 각각 3, 6, 4회입니다. E의 4회보다 적은 사람은 C뿐입니다.\n따라서 정답은 ②입니다.",
-    "sourceQid": 18
+    "sourceQid": 18,
+    "primaryMethod": "산점도 · 분류",
+    "decisiveStep": "이 세 점의 실수는 각각 3, 6, 4회입니다. E의 4회보다 적은 사람은 C뿐입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 19,
@@ -568,7 +694,14 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "각 점에서 두 번째 수를 두 배 하여 첫째 수보다 작거나 같은지 확인합니다.\n해당하는 점은 (2,1), (4,2), (5,2)로 3개입니다.\n전체의 3/8이므로 37.5%입니다.\n따라서 정답은 ②입니다.",
-    "sourceQid": 19
+    "sourceQid": 19,
+    "primaryMethod": "도수 · 비율",
+    "decisiveStep": "전체의 3/8이므로 37.5%입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 20,
@@ -598,7 +731,14 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "성공 횟수가 2인 점은 (3,2), (4,2), (5,2)로 모두 세 개입니다.\n이 중 연습 횟수가 4 이상인 점은 뒤의 두 개이므로 비율은 2/3입니다.\n따라서 정답은 ④입니다.",
-    "sourceQid": 20
+    "sourceQid": 20,
+    "primaryMethod": "도수 · 분류",
+    "decisiveStep": "이 중 연습 횟수가 4 이상인 점은 뒤의 두 개이므로 비율은 2/3입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 21,
@@ -622,7 +762,14 @@ window.questionBank = [
     "choices": [],
     "answer": "72°, 144°",
     "solution": "접선과 현의 예각은 작은 호 AB를 보는 원주각 ∠ACB와 같아 54°입니다.\n같은 호에 대한 현의 길이가 같으므로 AB=BC이고 ∠BAC도 54°입니다.\n따라서 ∠ABC=180°−108°=72°입니다. 이 각이 보는 호 AC의 중심각은 144°입니다.",
-    "sourceQid": 21
+    "sourceQid": 21,
+    "primaryMethod": "접선과현이이루는각 · 이등변삼각형",
+    "decisiveStep": "같은 호에 대한 현의 길이가 같으므로 AB=BC이고 ∠BAC도 54°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 22,
@@ -646,7 +793,14 @@ window.questionBank = [
     "choices": [],
     "answer": "(1) 16, (2) 둘 다 −2",
     "solution": "원래 합은 65이고 평균은 13입니다. 모든 값에 3을 더하면 새 평균도 3 커져 16입니다.\n원래 11의 편차는 11−13=−2입니다. 새 값 14의 편차도 14−16=−2입니다.",
-    "sourceQid": 22
+    "sourceQid": 22,
+    "primaryMethod": "평균 · 불변량",
+    "decisiveStep": "원래 11의 편차는 11−13=−2입니다. 새 값 14의 편차도 14−16=−2입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 23,
@@ -670,7 +824,14 @@ window.questionBank = [
     "choices": [],
     "answer": "(1) 16, (2) 평균 6, 분산 16/5",
     "solution": "처음 편차 제곱의 합은 4×4=16입니다.\n모든 값에 1을 더하면 평균도 1 증가한 6이 되어 편차들은 변하지 않습니다.\n새 평균과 같은 6을 추가해도 평균은 6이며 추가된 편차는 0입니다. 따라서 새 분산은 16÷5=16/5입니다.",
-    "sourceQid": 23
+    "sourceQid": 23,
+    "primaryMethod": "편차 · 불변량",
+    "decisiveStep": "모든 값에 1을 더하면 평균도 1 증가한 6이 되어 편차들은 변하지 않습니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 24,
@@ -694,6 +855,13 @@ window.questionBank = [
     "choices": [],
     "answer": "(1) 4, 4명, (2) 1/2",
     "solution": "둘째 기록 4는 (2,4), (4,4), (5,4), (6,4)에서 나옵니다. 다른 값은 이보다 덜 나오므로 최빈값은 4, 도수는 4입니다.\ny>x인 점은 (2,4), (3,5)입니다. 이 중 y=4인 점은 한 개이므로 비율은 1/2입니다.",
-    "sourceQid": 24
+    "sourceQid": 24,
+    "primaryMethod": "도수 · 분류",
+    "decisiveStep": "y>x인 점은 (2,4), (3,5)입니다. 이 중 y=4인 점은 한 개이므로 비율은 1/2입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   }
 ];

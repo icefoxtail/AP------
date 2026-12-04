@@ -28,7 +28,14 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "P에서 그은 원주각은 큰 호를 보고 Q에서 그은 원주각은 작은 호를 봅니다. 두 각의 합은 180°입니다.\n∠APB=180°−42°=138°이므로 두 각의 차는 138°−42°=96°입니다.\n따라서 정답은 ②입니다.",
-    "sourceQid": 1
+    "sourceQid": 1,
+    "primaryMethod": "원주각 · 차",
+    "decisiveStep": "∠APB=180°−42°=138°이므로 두 각의 차는 138°−42°=96°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 2,
@@ -58,7 +65,14 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "∠ADC는 두 원주각 ∠ADB와 ∠BDC의 합입니다.\n같은 원에서 원주각의 크기는 바라보는 호의 길이에 비례하므로 두 각은 65°를 2 대 3으로 나눈 26°와 39°입니다.\n큰 각에서 작은 각을 빼면 13°입니다.\n따라서 정답은 ⑤입니다.",
-    "sourceQid": 2
+    "sourceQid": 2,
+    "primaryMethod": "비례 · 비",
+    "decisiveStep": "큰 각에서 작은 각을 빼면 13°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 3,
@@ -88,7 +102,14 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "첫째 원에서 ∠BAD와 ∠BCD는 마주 보는 각이므로 ∠BCD=180°−77°=103°입니다.\n둘째 원에서 ∠BEF와 ∠BCF도 마주 보므로 ∠BCF=180°−94°=86°입니다.\n두 각의 차는 103°−86°=17°입니다.\n따라서 정답은 ②입니다.",
-    "sourceQid": 3
+    "sourceQid": 3,
+    "primaryMethod": "원에내접하는사각형 · 차",
+    "decisiveStep": "두 각의 차는 103°−86°=17°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 4,
@@ -118,7 +139,14 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "∠BAE가 보는 호는 BCDE이고, ∠CDE가 보는 호는 CBAE입니다. 두 호를 합하면 원 한 바퀴에 호 BC가 한 번 더 들어갑니다.\n따라서 두 원주각의 합은 (360°+72°)÷2=216°입니다.\n큰 각은 (216°+16°)÷2=116°입니다.\n따라서 정답은 ④입니다.",
-    "sourceQid": 4
+    "sourceQid": 4,
+    "primaryMethod": "원주각 · 합",
+    "decisiveStep": "큰 각은 (216°+16°)÷2=116°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 5,
@@ -148,7 +176,14 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "반지름 OA는 접선 PA와 수직이므로 ∠OAB=90°−38°=52°입니다.\nOA=OB이므로 작은 중심각 ∠AOB는 180°−104°=76°입니다.\nC는 작은 호 위에 있으므로 큰 호의 절반인 (360°−76°)÷2=142°를 봅니다.\n따라서 정답은 ⑤입니다.",
-    "sourceQid": 5
+    "sourceQid": 5,
+    "primaryMethod": "중심각 · 이등변삼각형",
+    "decisiveStep": "C는 작은 호 위에 있으므로 큰 호의 절반인 (360°−76°)÷2=142°를 봅니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 6,
@@ -178,7 +213,14 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "같은 호를 보는 ∠BAC와 ∠CAD는 같으므로 각각 74°÷2=37°입니다.\n∠ABC가 보는 호 ADC의 크기는 186°입니다. 호 CD가 74°이므로 호 AD는 112°입니다.\n∠ACD는 56°이어서 두 각의 차는 56°−37°=19°입니다.\n따라서 정답은 ⑤입니다.",
-    "sourceQid": 6
+    "sourceQid": 6,
+    "primaryMethod": "원주각 · 분할",
+    "decisiveStep": "∠ACD는 56°이어서 두 각의 차는 56°−37°=19°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 7,
@@ -208,7 +250,14 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "접어서 겹치는 점까지의 거리는 같으므로 BC=BO=6이고 DC=DO=6입니다.\n두 삼각형 BOC, DOC는 각각 정삼각형입니다. 접은 선은 OC의 수직이등분선이므로 현 BD를 반으로 나누는 점에서 중심까지의 거리는 3입니다.\n피타고라스 정리에 따라 현의 반은 √(36−9)=3√3입니다. 따라서 둘레는 12+6√3입니다.\n따라서 정답은 ④입니다.",
-    "sourceQid": 7
+    "sourceQid": 7,
+    "primaryMethod": "피타고라스정리 · 수직이등분선",
+    "decisiveStep": "피타고라스 정리에 따라 현의 반은 √(36−9)=3√3입니다. 따라서 둘레는 12+6√3입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 8,
@@ -238,7 +287,14 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "두 할선이 이루는 각은 먼 호와 가까운 호의 중심각 차의 절반입니다. 두 중심각의 차는 48°입니다.\n원의 둘레를 L이라 하면 (48/360)L=4π이므로 L=30π입니다.\n2πr=30π에서 r=15입니다.\n따라서 정답은 ①입니다.",
-    "sourceQid": 8
+    "sourceQid": 8,
+    "primaryMethod": "원밖두할선이이루는각 · 비례",
+    "decisiveStep": "2πr=30π에서 r=15입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 9,
@@ -268,7 +324,14 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "자료 합이 10 늘고 개수는 5이므로 평균은 2 증가합니다.\n정렬했을 때 세 번째 값도 4, 가장 자주 나오는 값도 4로 그대로입니다.\n따라서 정답은 ②입니다.",
-    "sourceQid": 9
+    "sourceQid": 9,
+    "primaryMethod": "중앙값 · 변화량",
+    "decisiveStep": "정렬했을 때 세 번째 값도 4, 가장 자주 나오는 값도 4로 그대로입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 10,
@@ -298,7 +361,14 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "7이 유일한 최빈값이려면 네 값 중 7이 한 번 더 있어야 하므로 a=7입니다.\n추가 후 정렬하면 2, 3, 5, 7, 7, 9입니다. 가운데 두 값의 평균 (5+7)÷2=6이 새 중앙값입니다.\n따라서 정답은 ④입니다.",
-    "sourceQid": 10
+    "sourceQid": 10,
+    "primaryMethod": "최빈값 · 도수",
+    "decisiveStep": "추가 후 정렬하면 2, 3, 5, 7, 7, 9입니다. 가운데 두 값의 평균 (5+7)÷2=6이 새 중앙값입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 11,
@@ -328,7 +398,14 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "16명 가운데 8번째와 9번째의 점수를 확인합니다.\n2점 이하가 5명이고 3점 이하가 8명이므로 8번째는 3점입니다. 4점 이하는 10명이므로 9번째는 4점입니다.\n중앙값은 (3+4)÷2=3.5점입니다.\n따라서 정답은 ③입니다.",
-    "sourceQid": 11
+    "sourceQid": 11,
+    "primaryMethod": "도수",
+    "decisiveStep": "중앙값은 (3+4)÷2=3.5점입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 12,
@@ -358,7 +435,14 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "여덟 값의 4번째와 5번째가 5와 7이려면 a가 5 이하이면 됩니다.\na가 6이면 가운데는 6, 7이고 a가 7 이상이면 가운데 두 값은 모두 7 이상입니다.\n따라서 가능한 자연수는 1부터 5까지 모두 5개입니다.\n따라서 정답은 ③입니다.",
-    "sourceQid": 12
+    "sourceQid": 12,
+    "primaryMethod": "중앙값 · 범위",
+    "decisiveStep": "따라서 가능한 자연수는 1부터 5까지 모두 5개입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 13,
@@ -388,7 +472,14 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "편차의 합이 0이므로 −5+a+1+2=0에서 a=2입니다.\n둘째와 넷째의 편차가 모두 2이므로 두 대기 시간 모두 평균보다 2분 깁니다.\n각각 15분이므로 평균은 15−2=13분입니다.\n따라서 정답은 ①입니다.",
-    "sourceQid": 13
+    "sourceQid": 13,
+    "primaryMethod": "편차 · 일차방정식",
+    "decisiveStep": "각각 15분이므로 평균은 15−2=13분입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 14,
@@ -418,7 +509,14 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "편차의 합은 0이므로 a+b=5입니다. 합이 5이고 차가 1인 두 양수는 2와 3입니다.\n편차의 제곱의 합은 9+4+0+4+9=26입니다. 다섯 변량으로 나누면 분산은 26/5입니다.\n따라서 정답은 ②입니다.",
-    "sourceQid": 14
+    "sourceQid": 14,
+    "primaryMethod": "분산 · 제곱합",
+    "decisiveStep": "편차의 제곱의 합은 9+4+0+4+9=26입니다. 다섯 변량으로 나누면 분산은 26/5입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 15,
@@ -448,7 +546,14 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "편차에 제곱을 하면 어느 쪽으로 떨어졌는지는 영향을 주지 않습니다.\n편차 제곱의 합은 4×4+2×16=48입니다.\n분산은 48÷8=6이고, 표준편차는 분산의 양의 제곱근 √6입니다.\n따라서 정답은 ①입니다.",
-    "sourceQid": 15
+    "sourceQid": 15,
+    "primaryMethod": "분산 · 제곱합",
+    "decisiveStep": "분산은 48÷8=6이고, 표준편차는 분산의 양의 제곱근 √6입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 16,
@@ -478,7 +583,14 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "전체 합이 24이므로 a+b=12입니다. 두 값의 평균은 6이므로 두 편차는 부호가 반대이고 절댓값이 같습니다.\n편차 제곱의 합 40에서 4와 8의 몫 8을 빼면 두 편차 제곱의 합은 32입니다.\n각 편차의 절댓값은 4이므로 두 변량의 차는 8입니다.\n따라서 정답은 ①입니다.",
-    "sourceQid": 16
+    "sourceQid": 16,
+    "primaryMethod": "편차 · 제곱합",
+    "decisiveStep": "각 편차의 절댓값은 4이므로 두 변량의 차는 8입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 17,
@@ -508,7 +620,14 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "시간과 속력의 곱이 달린 거리이므로 시간이 늘면 이동 거리도 늘어납니다.\n남은 거리와 시간은 오히려 줄고, 색깔 번호와 생일에는 이 상황에서 일정한 방향의 관계가 없습니다.\n따라서 정답은 ④입니다.",
-    "sourceQid": 17
+    "sourceQid": 17,
+    "primaryMethod": "상관관계 · 관계",
+    "decisiveStep": "남은 거리와 시간은 오히려 줄고, 색깔 번호와 생일에는 이 상황에서 일정한 방향의 관계가 없습니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 18,
@@ -538,7 +657,14 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "전체적으로 연습 횟수가 늘수록 풀이 시간이 짧아지는 음의 경향이 보입니다.\nA부터 시간만 읽으면 30, 24, 25, 20, 18입니다. 직전보다 늘어난 것은 24초에서 25초로 바뀐 C뿐입니다.\n따라서 정답은 ⑤입니다.",
-    "sourceQid": 18
+    "sourceQid": 18,
+    "primaryMethod": "산점도 · 분류",
+    "decisiveStep": "A부터 시간만 읽으면 30, 24, 25, 20, 18입니다. 직전보다 늘어난 것은 24초에서 25초로 바뀐 C뿐입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 19,
@@ -568,7 +694,14 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "두 기록이 같은 점은 x=y인 점입니다.\n주어진 점 중 (2,2), (3,3), (5,5) 세 개가 해당합니다.\n전체 10명 중 3명이므로 30%입니다.\n따라서 정답은 ②입니다.",
-    "sourceQid": 19
+    "sourceQid": 19,
+    "primaryMethod": "도수 · 비율",
+    "decisiveStep": "전체 10명 중 3명이므로 30%입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 20,
@@ -598,7 +731,14 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "먼저 x가 3 이상인 점만 고르면 x가 3인 세 점, 4인 두 점, 5인 두 점으로 모두 7개입니다.\n이 안에서 y>x인 점은 (3,4)와 (4,5)입니다.\n따라서 조건에 맞는 7명을 분모로 하여 비율은 2/7입니다.\n따라서 정답은 ④입니다.",
-    "sourceQid": 20
+    "sourceQid": 20,
+    "primaryMethod": "도수 · 분류",
+    "decisiveStep": "따라서 조건에 맞는 7명을 분모로 하여 비율은 2/7입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 21,
@@ -622,7 +762,14 @@ window.questionBank = [
     "choices": [],
     "answer": "144°",
     "solution": "같은 길이의 호에 대한 현은 같으므로 AB=BC이고 삼각형의 두 밑각 ∠BAC와 ∠ACB는 같습니다.\n두 밑각은 각각 (180°−108°)÷2=36°입니다.\n접선과 현 AB가 이루는 예각은 ∠ACB와 같은 36°이므로 둔각은 180°−36°=144°입니다.",
-    "sourceQid": 21
+    "sourceQid": 21,
+    "primaryMethod": "접선과현이이루는각 · 이등변삼각형",
+    "decisiveStep": "두 밑각은 각각 (180°−108°)÷2=36°입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 22,
@@ -646,7 +793,14 @@ window.questionBank = [
     "choices": [],
     "answer": "(1) 17, (2) 2에서 1로 감소",
     "solution": "기록의 합은 85이므로 처음 평균은 85÷5=17입니다.\n수정 후 합은 90이므로 평균이 18로 증가합니다.\n기록 19는 그대로여서 편차는 19−17=2에서 19−18=1로 감소합니다.",
-    "sourceQid": 22
+    "sourceQid": 22,
+    "primaryMethod": "평균 · 변화량",
+    "decisiveStep": "수정 후 합은 90이므로 평균이 18로 증가합니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 23,
@@ -670,7 +824,14 @@ window.questionBank = [
     "choices": [],
     "answer": "(1) 48, 54, (2) 평균 8, 분산 9",
     "solution": "처음 합은 6×8=48, 편차 제곱의 합은 6×9=54입니다.\n빠진 두 값의 합은 16이므로 남은 합은 32, 평균은 32÷4=8입니다.\n평균이 유지되어 편차의 기준도 같습니다. 5와 11의 편차 제곱은 각각 9이므로 남은 분산은 (54−18)÷4=9입니다.",
-    "sourceQid": 23
+    "sourceQid": 23,
+    "primaryMethod": "편차 · 불변량",
+    "decisiveStep": "빠진 두 값의 합은 16이므로 남은 합은 32, 평균은 32÷4=8입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   },
   {
     "id": 24,
@@ -694,6 +855,13 @@ window.questionBank = [
     "choices": [],
     "answer": "(1) 4, (2) 3/4",
     "solution": "둘째 기록 4는 네 번 나오고 다른 값은 한 번씩이므로 최빈값은 4입니다.\n둘째 기록이 4인 네 사람의 첫 기록은 1, 3, 4, 5입니다.\n이 중 3 이상은 세 명이므로 구하는 비율은 3/4입니다.",
-    "sourceQid": 24
+    "sourceQid": 24,
+    "primaryMethod": "도수 · 분류",
+    "decisiveStep": "둘째 기록이 4인 네 사람의 첫 기록은 1, 3, 4, 5입니다.",
+    "difficultyConfidence": "medium",
+    "difficultyBoundaryFlag": "NONE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE"
   }
 ];
