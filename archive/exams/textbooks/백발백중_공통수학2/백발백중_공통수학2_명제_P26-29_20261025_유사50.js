@@ -399,7 +399,11 @@ window.questionBank = [
     "inferredFields": [
       "sourcePdfExactImageMatch"
     ],
-    "targetChoiceSlot": 1
+    "targetChoiceSlot": 1,
+    "solutionImage": "assets/images/백발백중_공통수학2_명제_P26-29_20261025_유사50/BV-BAKBAL-H-COM2-HA-P26-Q03-T1-R1-solution.svg",
+    "solutionImageAlt": "세 줄 수직선. 첫 줄은 a-2부터 a+3까지 이동 구간, 둘째 줄은 -3부터 4까지 고정 구간, 셋째 줄은 그 교집합이다.",
+    "solutionImageCaption": "해설 예시 a=0: 이동 구간 [-2,3]와 고정 구간 [-3,4]의 교집합은 [-2,3]이다. 실제로 어떤 x가 존재하는 모든 정수 a의 범위는 -6≤a≤6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P26-Q03-S1-R1",
@@ -455,7 +459,11 @@ window.questionBank = [
     "inferredFields": [
       "sourcePdfExactImageMatch"
     ],
-    "targetChoiceSlot": 4
+    "targetChoiceSlot": 4,
+    "solutionImage": "assets/images/백발백중_공통수학2_명제_P26-29_20261025_유사50/BV-BAKBAL-H-COM2-HA-P26-Q03-S1-R1-solution.svg",
+    "solutionImageAlt": "세 줄 수직선. 첫 줄은 a-2부터 a+1까지 이동 구간, 둘째 줄은 0부터 7까지 고정 구간, 셋째 줄은 그 교집합이다.",
+    "solutionImageCaption": "해설 예시 a=3: 이동 구간 [1,4]와 고정 구간 [0,7]의 교집합은 [1,4]이다. 실제로 어떤 x가 존재하는 모든 정수 a의 범위는 -1≤a≤9이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P26-Q03-S2-R1",
@@ -511,7 +519,11 @@ window.questionBank = [
     "inferredFields": [
       "sourcePdfExactImageMatch"
     ],
-    "targetChoiceSlot": 2
+    "targetChoiceSlot": 2,
+    "solutionImage": "assets/images/백발백중_공통수학2_명제_P26-29_20261025_유사50/BV-BAKBAL-H-COM2-HA-P26-Q03-S2-R1-solution.svg",
+    "solutionImageAlt": "세 줄 수직선. 첫 줄은 a-1부터 a+3까지 이동 구간, 둘째 줄은 2부터 6까지 고정 구간, 셋째 줄은 그 교집합이다.",
+    "solutionImageCaption": "해설 예시 a=4: 이동 구간 [3,7]와 고정 구간 [2,6]의 교집합은 [3,6]이다. 실제로 어떤 x가 존재하는 모든 정수 a의 범위는 -1≤a≤7이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": "BV-BAKBAL-H-COM2-HA-P26-Q04-T1-R1",
