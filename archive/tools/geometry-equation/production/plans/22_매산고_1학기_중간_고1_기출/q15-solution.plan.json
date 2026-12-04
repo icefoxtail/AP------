@@ -1,0 +1,96 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-12",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": [
+          "-28",
+          "6",
+          "-1"
+        ],
+        "intersectionX": [
+          "2",
+          "7"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "2",
+        "y": "-20"
+      },
+      {
+        "id": "B",
+        "x": "7",
+        "y": "-35"
+      },
+      {
+        "id": "V",
+        "x": "6",
+        "y": "-36"
+      },
+      {
+        "id": "G",
+        "x": "3",
+        "y": "-19"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "풀이의 한 예로 a=3, b=28을 택하면 두 포물선은 x=2와 x=7에서 만나며 두 근의 차는 5이다.",
+  "accessibilityDescription": "풀이에서 택한 예 a=3, b=28의 두 포물선 그래프이다. 교점의 x좌표는 2와 7이고, 두 근의 차는 5이다. 꼭짓점은 각각 (6, -36), (3, -19)이다.",
+  "sourceQuote": "두 근의 차가 $5$이다.",
+  "sourceConditions": [
+    {
+      "id": "given_functions_sample",
+      "condition": "원문의 f=x²−4ax, g=−x²+2ax−b에 조건을 만족하는 a=3, b=28을 대입한 예이다.",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients",
+        "graphPlan.referenceCurves[0].coefficients",
+        "caption"
+      ]
+    },
+    {
+      "id": "given_intersection_gap",
+      "condition": "두 포물선의 교점 x좌표는 2와 7이어서 β−α=5이다.",
+      "mappedTo": [
+        "graphPlan.referenceCurves[0].intersectionX",
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.requiredPoints[1]"
+      ]
+    },
+    {
+      "id": "solution_vertices",
+      "condition": "f의 꼭짓점은 (6,−36)이고 g의 꼭짓점은 (3,−19)이다.",
+      "mappedTo": [
+        "graphPlan.requiredPoints[2]",
+        "graphPlan.requiredPoints[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 해설 그림이 없던 매산고 15번의 두 포물선과 교점 α=2, β=7을 하나의 좌표평면에 구별해 나타낸다.",
+    "두 근의 간격 5와 각 함수의 꼭짓점 위치를 눈으로 비교하도록 교점·꼭짓점을 그린다."
+  ]
+}

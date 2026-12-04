@@ -935,7 +935,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "두 그래프의 수평 평행이동 8과 직사각형 넓이 16,48을 해설한다.",
+    "solutionImageCaption": "(1) 넓이16, (2) 넓이4(4+p), 세 배 조건에서 p=8.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1018,11 +1023,11 @@ window.questionBank = [
     "sourceQid": 22,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q22-solution-reviewed.plan.json",
     "solutionImage": "assets/images/26_왕운중_1학기_기말_중3_유사/q22-solution.svg",
     "solutionImageAlt": "A(-2,25), B(0,21), OB=21이고 A에서 y축까지 거리2이므로 △ABO=21.",
     "solutionImageCaption": "A(-2,25), B(0,21), OB=21이고 A에서 y축까지 거리2이므로 △ABO=21.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

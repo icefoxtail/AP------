@@ -1,0 +1,23 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "faces": 6,
+    "cell": "PAIR",
+    "colVar": "a",
+    "rowVar": "b",
+    "highlightGroups": [
+      { "cells": [[1, 2], [1, 4], [1, 6], [2, 4], [3, 6]], "tone": 1 }
+    ]
+  },
+  "caption": "x=-b/(2a)가 정수가 되는 다섯 순서쌍을 주사위 36칸 표에서 강조한다.",
+  "accessibilityDescription": "첫째 주사위 a, 둘째 주사위 b의 36가지 순서쌍 중 b가 2a의 배수인 다섯 칸이 강조된 표이다.",
+  "sourceConditions": [
+    { "id": "dice", "condition": "주사위를 두 번 던져 a, b를 얻는다", "mappedTo": ["chart.faces", "chart.colVar", "chart.rowVar"] },
+    { "id": "equation", "condition": "2ax+b=0의 해 x가 정수여야 한다", "mappedTo": "chart.highlightGroups[0].cells" }
+  ],
+  "newVisualInformation": [
+    "b가 2a의 배수인 순서쌍만 선택해 a=1의 3칸, a=2와 3의 각 1칸을 확인한다.",
+    "a가 4 이상일 때 가능한 b가 없음을 빈 열로 보인다."
+  ]
+}

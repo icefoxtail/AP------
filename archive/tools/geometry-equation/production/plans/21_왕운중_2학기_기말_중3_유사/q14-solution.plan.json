@@ -1,0 +1,36 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"circ","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"10"}},"outputType":"CIRCLE","factRole":"GIVEN"},
+      {"id":"B","op":"POLAR_POINT","inputs":["O","A"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"120"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"P","op":"POLAR_POINT","inputs":["O","A"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"80"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["O","A","B","P"],
+  "displayLines": [],
+  "displayCircles": ["circ"],
+  "displaySegments": [
+    {"id":"sOA","refs":["O","A"]},
+    {"id":"sOB","refs":["O","B"]},
+    {"id":"sOP","refs":["O","P"],"dashed":true},
+    {"id":"sPA","refs":["P","A"]},
+    {"id":"sPB","refs":["P","B"]}
+  ],
+  "planeMarks": {"angles":[
+    {"id":"aPOB","refs":["P","O","B"],"value":40,"label":"40","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"aPAB","refs":["P","A","B"],"value":20,"label":"20","factRole":"CONCLUSION"}
+  ]},
+  "caption": "해설 그림: 작은 호 AB는 120도이고 PB 호는 40도이므로 원주각 PAB는 20도이다.",
+  "accessibilityDescription": "원호를 2 대 1로 나누는 점 P에서 중심 O로 보조반지름을 긋고 중심각 POB 40도와 원주각 PAB 20도를 비교한다.",
+  "sourceConditions": [
+    {"id":"minor","condition":"큰 중심각이 $240^\\circ$이므로 작은 호 $\\overparen{AB}$의 중심각의 크기는","mappedTo":["mathPlan.nodes","displaySegments"]},
+    {"id":"half","condition":"원주각 $\\angle PAB$는 호 $\\overparen{PB}$를 바라보는 원주각이므로","mappedTo":["planeMarks.angles"]}
+  ],
+  "newVisualInformation": ["호 PB의 중심각 40도와 이를 바라보는 원주각 PAB 20도를 따로 표시하여 1/2 관계를 보인다."],
+  "sourceQuote": "원주각 $\\angle PAB$는 호 $\\overparen{PB}$를"
+}

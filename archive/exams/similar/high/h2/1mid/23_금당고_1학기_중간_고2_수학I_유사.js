@@ -316,7 +316,12 @@ window.questionBank = [
     "solutionImage": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q07-solution.svg",
     "solutionImageAlt": "해설 그림: 서로 y=x에 대칭인 지수·로그 곡선 위에서 (1,0), (1,2), (4,2), (4,16)을 수직·수평 선분으로 연결한다.",
     "solutionImageCaption": "로그의 x절편 a=1에서 지수함수로 c=2, 로그함수로 b=4, 다시 지수함수로 d=16을 얻는 세 단계 이동이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q7-problem.svg",
+    "imageAlt": "두 함수의 곡선 위에 주어진 문자 좌표의 네 점과 세 수직·수평 연결을 표시한다. a,b,c,d의 값과 곱은 표시하지 않는다.",
+    "imageCaption": "두 함수의 곡선 위에 주어진 문자 좌표의 네 점과 세 수직·수평 연결을 표시한다. a,b,c,d의 값과 곱은 표시하지 않는다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_금당고_1학기_중간_고2_수학I_유사/q07-problem.plan.json"
   },
   {
     "id": 8,
@@ -536,7 +541,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q12-solution.svg",
+    "solutionImageAlt": "지수부의 이차함수는 닫힌 구간 1부터 5까지 그려지며 x=2에서 높이 -3으로 가장 낮고 x=5에서 높이 6으로 가장 높다. 양 끝점은 포함한다.",
+    "solutionImageCaption": "지수부 f(x)=x²−4x+1의 구간 [1,5] 그래프와 최솟값·최댓값을 정하는 점",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_금당고_1학기_중간_고2_수학I_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -713,7 +723,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "예시 a=36/25, k=2에서 두 지수곡선의 증가·감소와 높이 1을 경계로 한 네 값의 순서를 보인다. 일반 a>1, k>1에서의 엄밀한 비교는 해설의 단조성 논증으로 완결한다.",
+    "solutionImageCaption": "예시 a=36/25, k=2에서 두 지수곡선의 증가·감소와 높이 1을 경계로 한 네 값의 순서를 보인다. 일반 a>1, k>1에서의 엄밀한 비교는 해설의 단조성 논증으로 완결한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_금당고_1학기_중간_고2_수학I_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -839,7 +854,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-023",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "지수곡선과 로그곡선의 절편 A(0,6), B(-1,0), 원점 O가 이루는 직각삼각형의 외접원에서 AB는 지름이다.",
+    "solutionImageCaption": "지수곡선과 로그곡선의 절편 A(0,6), B(-1,0), 원점 O가 이루는 직각삼각형의 외접원에서 AB는 지름이다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 20,

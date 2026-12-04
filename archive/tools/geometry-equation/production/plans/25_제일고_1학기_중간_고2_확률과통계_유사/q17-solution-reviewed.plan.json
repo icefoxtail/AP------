@@ -1,0 +1,54 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "subset": [
+      "A",
+      "B"
+    ],
+    "elements": [
+      {
+        "text": "1",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "2",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "3",
+        "in": []
+      }
+    ]
+  },
+  "caption": "A={1}, B={1,2}는 A가 B의 진부분집합인 한 사례이다. 모든 경우의 수와 확률은 풀이에서 센다.",
+  "accessibilityDescription": "전체집합의 원소 1, 2, 3 중 1만 A에, 1과 2는 B에 포함되는 예시로, A원이 B원 안에 놓여 진부분집합 관계를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "X",
+      "condition": "집합 X={1,2,3}의 부분집합을 다룬다",
+      "mappedTo": "diagram.elements"
+    },
+    {
+      "id": "proper",
+      "condition": "A⊂B인 경우의 포함 관계",
+      "mappedTo": "diagram.subset"
+    }
+  ],
+  "newVisualInformation": [
+    "계산한 12개 순서쌍의 전부가 아니라 A={1}, B={1,2} 한 사례의 엄격한 포함관계를 그려 부분집합 방향을 구별한다."
+  ]
+}

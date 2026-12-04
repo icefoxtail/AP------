@@ -1,14 +1,23 @@
 name: Archive Registration Assistant
-# Automatic diagnosis and issue reconciliation; never runs a second writer or bypasses release gates.
+# Independent diagnostics for content checks and registration execution failures.
 on:
   workflow_run:
-    workflows: [Archive Main Auto Metadata]
+    workflows: [Archive Main Auto Metadata, Archive Pages Release]
     types: [completed]
   workflow_dispatch:
     inputs:
       run_id:
-        description: 'Optional completed main registration run ID (empty = latest)'
+        description: 'Main registration or Pages run ID (empty = latest completed registration)'
         required: false
+        type: string
+      pages_attempt:
+        description: 'Attempt that uploaded the Pages report'
+        type: string
+      pages_artifact_id:
+        description: 'Immutable Pages check artifact ID'
+        type: string
+      pages_registered_sha:
+        description: 'Registered SHA checked in the Pages report'
         type: string
 permissions:
   contents: read
@@ -16,23 +25,27 @@ permissions:
   issues: write
 concurrency:
   group: archive-registration-assistant-main
-  cancel-in-progress: false
+  queue: max
 jobs:
   diagnose:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository) }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          sparse-checkout: tools/ci
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Diagnose the newest completed registration run
+      - name: Reconcile checks from the completed run
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           REQUESTED_RUN_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.run_id || github.event.workflow_run.id }}
+          PAGES_CHECK_ATTEMPT: ${{ inputs.pages_attempt }}
+          PAGES_CHECK_ARTIFACT_ID: ${{ inputs.pages_artifact_id }}
+          PAGES_CHECK_REGISTERED_SHA: ${{ inputs.pages_registered_sha }}
         run: node tools/ci/archive-registration-assistant.mjs "$REQUESTED_RUN_ID"

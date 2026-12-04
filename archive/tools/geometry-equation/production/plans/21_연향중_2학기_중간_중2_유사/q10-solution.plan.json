@@ -1,0 +1,21 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"3"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"I","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"3"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","D","E","I"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAD","refs":["A","D"]},{"id":"sDB","refs":["D","B"]},{"id":"sBE","refs":["B","E"]},{"id":"sEC","refs":["E","C"]},{"id":"sCA","refs":["C","A"]},{"id":"sDI","refs":["D","I"]},{"id":"sIE","refs":["I","E"]}],
+  "rightAngles":[{"id":"rB","refs":["D","B","E"]},{"id":"rD","refs":["B","D","I"]},{"id":"rE","refs":["B","E","I"]},{"id":"rI","refs":["D","I","E"]}],
+  "planeMarks":{"equalLengths":[{"id":"squareSides","count":1,"segments":["sDB","sBE","sDI","sIE"]}]},
+  "coordinateCanvas":{"width":650,"height":480},
+  "caption":"직각삼각형의 내심 I에서 양쪽 변에 내린 반지름 ID, IE는 모두 3이므로 DBEI가 한 변 3의 정사각형이다.",
+  "accessibilityDescription":"9-12-15 직각삼각형 ABC의 직각 꼭짓점 B 근처에서 D, E는 각각 AB, BC의 접점이고 I는 내심이다. D, B, E, I가 만드는 네 변의 길이가 같고 네 각이 직각이다.",
+  "sourceQuote":"내접원의 반지름의 길이를",
+  "sourceConditions":[{"id":"rightB","condition":"ABC는 B가 직각인 삼각형","mappedTo":"rightAngles[0]"},{"id":"radii","condition":"ID=IE=3","mappedTo":"planeMarks.equalLengths[0]"},{"id":"square","condition":"DBEI의 네 각은 직각","mappedTo":"rightAngles[3]"}],
+  "newVisualInformation":["내접원의 반지름 3이 수직인 접점 D,E로 이어져 사각형을 만든다는 관계를 보인다.","DBEI 네 변의 같은 길이와 네 직각을 독립 표식으로 표시해 넓이가 9가 되는 이유를 제시한다."]
+}

@@ -20,6 +20,7 @@
 
 - 실행 정본: `docs/rules/02_PIPELINES/JS_Archive_2.0_Codex_Fast_Lane_CURRENT_v1.md`. Codex 원본 시험지의 기본 종료는 CREATE → R1 → R2 → R3 → 프로덕션 JS·필수 에셋 main 반영·원격 일치 확인이다. 등록·배포는 별도 요청 범위이며 병합 선행조건으로 자동 추가하지 않는다. ALIVE Generated 출시 계약과 명시적으로 지정한 다른 종료 조건은 유지한다.
 - 기존 PASS/freeze/렌더는 재사용하고 첫 미완료 단계부터 이어간다. generic validator는 단계 정상 마감의 보조 기술검사로 한 번 수행하며 실제 범위·결과 또는 `NOT_RUN`을 남긴다. R1 전 qid 독립 풀이·해설/교육과정 deep 검수, R2 전 qid 학생 관점 해설 검산·개선 검토, R3 changed/open/direct-dependency 및 최종 구조·표시 마감으로 구분한다. 실제 실패·수정 qid와 필수 직접 의존성만 다시 확인하며 ROOT 재검과 무관한 rebuild는 금지한다.
+- **기존 문항의 SVG만 출고할 때:** [SVG 출고 범위](visual-svg.md#svg-출고-범위)를 따른다. R1은 문제 그림 변경이 학생의 풀이 조건에 직접 영향을 주는 UID만 필요한 독립 검수를 다시 한다. R2는 그림 변경이 해설의 계산이나 설명에 영향을 주는 UID만 다시 검산한다. R3는 출고 대상 UID·그림 역할의 검수·렌더 근거와 실제 자산 연결을 확인하고 공식 게시 도구의 변경 범위 검사 결과를 사용한다.
 - 시험지 run 중 공유 도구/validator/renderer/compiler/등록기/registry/CI 수정, 새 helper 작성, MASTER 자동 도구 복구를 절대 금지한다. preflight/bind/seal/verify/intake/dispatcher/등록 candidate는 생산 필수 호출에서 제거한다. 편의 도구가 막히면 JS·에셋·기존 증거를 직접 읽어 진행한다. 도구 호환 결함은 실제 품질 항목을 직접 확인한 MANUAL_STAGE_COMPLETE로 인계하되 generic FAIL_TOOL/NOT_RUN을 그대로 보존한다. 실제 품질·입력 결손은 완료로 우회하지 않는다. 도구 수정은 사용자에게 별도 맡긴 작업에서만 수행한다.
 - 기존 CREATE 진행분이 있는 JS 2개 약 2시간을 운영 목표로 삼고 보고는 최소화한다. 아래 과거 NONSTOP/OWN_AND_FIX/기술 continuation 규정으로 이 범위를 확대하지 않는다. ROOT는 routing·publication, 하위 stage는 Luna High를 유지한다.
 

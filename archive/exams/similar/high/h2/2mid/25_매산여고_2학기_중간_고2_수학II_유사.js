@@ -564,6 +564,10 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "$s = \\dfrac{\\sqrt{3}x}{x-1}$을 $x$에 대하여 풀면 $x = \\dfrac{s}{s-\\sqrt{3}}$이므로 $x_A = \\dfrac{t}{t-\\sqrt{3}}$, $x_B = \\dfrac{3}{3-\\sqrt{3}}$이다.\n\n$\\overline{AH} = t-3$이고, $\\overline{BH} = x_B - x_A = \\dfrac{3(t-\\sqrt{3})-t(3-\\sqrt{3})}{(3-\\sqrt{3})(t-\\sqrt{3})} = \\dfrac{\\sqrt{3}(t-3)}{(3-\\sqrt{3})(t-\\sqrt{3})}$이므로\n\n$$\\lim_{t\\to 3+}\\frac{\\overline{AH}}{\\overline{BH}} = \\lim_{t\\to 3+}\\frac{(3-\\sqrt{3})(t-\\sqrt{3})}{\\sqrt{3}} = \\frac{(3-\\sqrt{3})^2}{\\sqrt{3}} = \\frac{12-6\\sqrt{3}}{\\sqrt{3}} = 4\\sqrt{3} - 6$$\n\n따라서 $a=-6,\\ b=4$이므로 $a+b = -2$이다. 정답은 ①이다.",
+    "image": "assets/images/25_매산여고_2학기_중간_고2_수학II_유사/q13-problem.svg",
+    "imageAlt": "x가 1보다 큰 곳의 감소하는 유리곡선과 높이가 각각 4, 3인 수평선이 만나는 A, B를 표시한다. A에서 y=3으로 수직으로 내린 발이 H이고, 이 그림은 t=4의 예시이다.",
+    "imageCaption": "문제 조건의 대표 배치(t=4): 곡선 y=√3x/(x−1), 두 수평선 y=4·y=3, 수선 AH와 선분 BH를 보인다.",
+    "imageSize": "full",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
@@ -663,7 +667,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-007",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산여고_2학기_중간_고2_수학II_유사/q15-solution.svg",
+    "solutionImageAlt": "수직 점근선 x=-2와 수평 점근선 y=4를 가지는 유리함수의 두 가지가 그려져 있다. 곡선은 높이 4를 지나지 않는다.",
+    "solutionImageCaption": "해설: y=(4x+1)/(x+2)=4−7/(x+2)의 치역에서 4가 빠지므로 y=t와의 교점 개수가 t=4에서만 달라진다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_중간_고2_수학II_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -707,7 +716,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-007",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산여고_2학기_중간_고2_수학II_유사/q16-solution.svg",
+    "solutionImageAlt": "교점 개수 g(m)는 m<3 또는 m>5에서 1, 3≤m≤5에서 0이다. m=7에서는 교점이 꼭짓점으로 이동하지만 개수는 바뀌지 않는다.",
+    "solutionImageCaption": "교점 개수 g(m)는 m<3 또는 m>5에서 1, 3≤m≤5에서 0이다. m=7에서는 교점이 꼭짓점으로 이동하지만 개수는 바뀌지 않는다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 17,
@@ -839,7 +852,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-015",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산여고_2학기_중간_고2_수학II_유사/q19-solution.svg",
+    "solutionImageAlt": "도함수 f′(x)=3x²−12x−15는 x=2를 대칭축으로 하므로 근 −1과 5가 대칭이고, 꼭짓점은 (2,−27)이다.",
+    "solutionImageCaption": "도함수 f′(x)=3x²−12x−15는 x=2를 대칭축으로 하므로 근 −1과 5가 대칭이고, 꼭짓점은 (2,−27)이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 20,
@@ -883,7 +901,11 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H2-M2-RPM-013",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산여고_2학기_중간_고2_수학II_유사/q20-solution.svg",
+    "solutionImageAlt": "정답의 경우 a=−8/3, k=1/3에서 (0,f(0)), (k,f(k)), (k+1,f(k+1)), (k+2,f(k+2))는 기울기 2의 한 직선 위에 있다. 다른 k의 경우 배제는 해설을 따른다.",
+    "solutionImageCaption": "정답의 경우 a=−8/3, k=1/3에서 (0,f(0)), (k,f(k)), (k+1,f(k+1)), (k+2,f(k+2))는 기울기 2의 한 직선 위에 있다. 다른 k의 경우 배제는 해설을 따른다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -997,6 +1019,10 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-007",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산여고_2학기_중간_고2_수학II_유사/q23-solution.svg",
+    "solutionImageAlt": "감소함수 f와 역함수 g=f⁻¹를 y=x 대칭으로 그린다. 공통점 (−1,2),(1,1),(2,−1)에서 가운데는 고정점이며 바깥 두 점은 서로 대칭이다.",
+    "solutionImageCaption": "감소함수 f와 역함수 g=f⁻¹를 y=x 대칭으로 그린다. 공통점 (−1,2),(1,1),(2,−1)에서 가운데는 고정점이며 바깥 두 점은 서로 대칭이다.",
+    "solutionImageSize": "full"
   }
 ];

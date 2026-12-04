@@ -1,0 +1,197 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "70"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "diam",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "rad",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "chord",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "capR",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "segment": {
+              "center": "O",
+              "from": "A",
+              "to": "C"
+            }
+          }
+        ]
+      },
+      {
+        "id": "tri",
+        "fill": "WARM",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "A",
+              "C"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 480
+  },
+  "caption": "활꼴과 부채꼴의 구분",
+  "accessibilityDescription": "회색 활꼴은 호와 현 사이이고, 주황 삼각형까지 합친 부분은 두 반지름과 호로 둘러싸인 부채꼴이다.",
+  "sourceConditions": [
+    {
+      "id": "diameter",
+      "condition": "A,B는 지름 양끝",
+      "mappedTo": "displaySegments[0]",
+      "sourceQuote": "AB는 지름이고 C는 직선 AB 위에 있지 않다."
+    },
+    {
+      "id": "circle",
+      "condition": "세 점은 같은 원 위",
+      "mappedTo": "displayCircles[0]",
+      "sourceQuote": "원 O 위의 서로 다른 세 점 A, B, C"
+    },
+    {
+      "id": "distinction",
+      "condition": "활꼴과 부채꼴의 차",
+      "mappedTo": "planeMarks.regions",
+      "sourceQuote": "호와 두 반지름으로 둘러싸인 부분은 부채꼴이다."
+    }
+  ],
+  "newVisualInformation": [
+    "활꼴에 중심 삼각형을 합하면 부채꼴이 되는 관계를 나타낸다."
+  ],
+  "displayCircles": [
+    "k"
+  ]
+}

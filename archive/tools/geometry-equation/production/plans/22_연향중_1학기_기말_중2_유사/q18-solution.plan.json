@@ -1,0 +1,112 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      11,
+      -5,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "5/2"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=5x/2-2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "3/4"
+        ],
+        "domain": [
+          "0",
+          "11"
+        ],
+        "label": "y=3x/4-2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "8",
+          "coordinates": true,
+          "unnamed": false
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": false
+        },
+        {
+          "id": "P",
+          "x": "0",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "length": false,
+          "dashed": false
+        }
+      ]
+    }
+  },
+  "caption": "선분 AB와 만나는 두 경계 직선",
+  "accessibilityDescription": "좌표평면에서 공통 y절편 −2를 갖는 두 경계 직선이 선분 AB에 닿고, 기울기는 5/2와 3/4이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 선분",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments[0]"
+      ],
+      "sourceQuote": "두 점 $\\text{A}(4, 8)$, $\\text{B}(8,"
+    },
+    {
+      "id": "c2",
+      "condition": "A 경계",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[2]"
+      ],
+      "sourceQuote": "A}(4, 8)$을 지날 때: $8 = 4a-2 \\implie"
+    },
+    {
+      "id": "c3",
+      "condition": "B 경계",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "B}(8, 4)$를 지날 때: $4 = 8a-2 \\implie"
+    }
+  ],
+  "newVisualInformation": [
+    "두 경계 직선을 표시한다."
+  ]
+}

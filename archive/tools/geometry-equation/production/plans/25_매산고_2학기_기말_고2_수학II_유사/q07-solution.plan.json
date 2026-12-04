@@ -67,6 +67,10 @@
         -1,
         1
       ]
+    },
+    "axisTitles": {
+      "x": "u",
+      "y": "v"
     }
   },
   "caption": "u=x/3, v=f(3u)/54로 정확히 정규화하면 v=(u³−3u)/2이다. |v|=1의 네 교점 중 u=±1은 접점이고 u=±2는 횡단 교점이다.",
@@ -75,20 +79,28 @@
     {
       "id": "odd",
       "condition": "f(−x)+f(x)=0, leading cubic coefficient 1",
-      "mappedTo": "u=x/3, v=f(3u)/54; graphPlan.pieces[0].coefficients=[0,−3/2,0,1/2]"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.axisTitles"
+      ]
     },
     {
       "id": "absolute",
       "condition": "|f(x)|=54 has 4 distinct real roots",
-      "mappedTo": "|v|=1; graphPlan.referenceLines[upper,lower], each two distinct u intersections"
+      "mappedTo": [
+        "graphPlan.referenceLines"
+      ]
     },
     {
       "id": "tangent",
       "condition": "f(−3)=54 and f(3)=−54, f′(±3)=0",
-      "mappedTo": "graphPlan.requiredPoints[H=(-1,1),L=(1,-1)] under exact axis transformation"
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
     }
   ],
   "newVisualInformation": [
     "원문 수치 x=±3,±6 및 y=±54를 u=±1,±2 및 v=±1로 정확히 무차원화한 그래프다. 축 치환을 캡션에 밝히므로 원래 수치인 척 하지 않는다."
-  ]
+  ],
+  "sourceQuote": "최고차항의 계수가 $1$인 삼차함수 $f(x)$가 모든 실수 $x$에"
 }

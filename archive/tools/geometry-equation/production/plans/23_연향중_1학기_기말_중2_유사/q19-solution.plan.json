@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      47,
+      -8,
+      120
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "14",
+          "2"
+        ],
+        "domain": [
+          "7",
+          "47"
+        ],
+        "label": "y=2x+14",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-21",
+          "3"
+        ],
+        "domain": [
+          "7",
+          "47"
+        ],
+        "label": "y=3x-21",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "y": [
+        "20",
+        "40",
+        "60",
+        "100"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "35",
+          "y": "84",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "p",
+          "from": "A",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 2,
+      "y": 1
+    }
+  },
+  "caption": "학생 수와 반티 전체 가격(천원)",
+  "accessibilityDescription": "x는 학생 수, y는 천원 단위의 전체 가격이다. 두 모금 조건의 교점은 (35,84)로 전체 84000원이다.",
+  "sourceConditions": [
+    {
+      "id": "money",
+      "condition": "부족·남은 금액을 천원 단위로 환산",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ],
+      "sourceQuote": "$\\begin{cases}y = 2000x + 14000 \\\\"
+    },
+    {
+      "id": "point",
+      "condition": "35명과 84000원",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.guides[0]"
+      ],
+      "sourceQuote": "전체 가격은 $y = 2000(35) + 14000 = 840"
+    }
+  ],
+  "newVisualInformation": [
+    "두 모금식의 교점이 같은 전체 가격임을 시각화한다."
+  ]
+}

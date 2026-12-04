@@ -301,30 +301,6 @@
   "planeMarks": {
     "expressionLabels": [
       {
-        "id": "l1",
-        "ownerSegment": "sOA",
-        "text": "x+4",
-        "unit": "cm"
-      },
-      {
-        "id": "l2",
-        "ownerSegment": "sAB",
-        "text": "32/x+2",
-        "unit": "cm"
-      },
-      {
-        "id": "l3",
-        "ownerSegment": "sDE",
-        "text": "x",
-        "unit": "cm"
-      },
-      {
-        "id": "l4",
-        "ownerSegment": "sEF",
-        "text": "32/x",
-        "unit": "cm"
-      },
-      {
         "id": "l5",
         "ownerSegment": "sLD",
         "text": "2",
@@ -350,28 +326,29 @@
       }
     ]
   },
-  "caption": "가로 2cm, 세로 1cm의 여백을 둔 사진 인쇄 영역과 종이를 구분한다.",
-  "accessibilityDescription": "가로 2cm, 세로 1cm의 여백을 둔 사진 인쇄 영역과 종이를 구분한다.",
+  "coordinateCanvas": {"width": 720, "height": 560},
+  "caption": "넓이가 32cm²인 인쇄 영역과 좌우 2cm, 위아래 1cm의 여백을 가진 종이",
+  "accessibilityDescription": "종이 안의 직사각형 인쇄 영역 넓이는 32cm²이며 왼쪽과 오른쪽 여백은 각각 2cm, 위와 아래 여백은 각각 1cm이다.",
   "sourceConditions": [
     {
       "id": "c1",
       "condition": "좌우 여백 각 2cm",
-      "mappedTo": "mathPlan.nodes[0..11];displaySegments[8..9];planeMarks.expressionLabels[4..5]"
+      "mappedTo": "displaySegments[8..9];planeMarks.expressionLabels[0..1]"
     },
     {
       "id": "c2",
       "condition": "위아래 여백 각 1cm",
-      "mappedTo": "mathPlan.nodes[0..11];displaySegments[10..11];planeMarks.expressionLabels[6..7]"
+      "mappedTo": "displaySegments[10..11];planeMarks.expressionLabels[2..3]"
     },
     {
       "id": "c3",
       "condition": "인쇄 면적 32cm², 가로 x, 세로 32/x",
-      "mappedTo": "displaySegments[4..7];planeMarks.expressionLabels[2..3]"
+      "mappedTo": "displaySegments[4..7]"
     },
     {
       "id": "c4",
       "condition": "종이 바깥 가로 x+4, 세로 32/x+2",
-      "mappedTo": "displaySegments[0..3];planeMarks.expressionLabels[0..1]"
+      "mappedTo": "displaySegments[0..3]"
     }
   ],
   "newVisualInformation": [

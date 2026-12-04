@@ -1,0 +1,30 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"POLAR_POINT","inputs":["O","B"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"30"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"POLAR_POINT","inputs":["O","B"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"60"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"k","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"10"}},"outputType":"CIRCLE","factRole":"GIVEN"}
+  ]},
+  "displayPoints":["A","B","C","D","O"],
+  "displaySegments":[{"id":"sAO","refs":["A","O"]},{"id":"sOB","refs":["O","B"]},{"id":"sOD","refs":["O","D"]},{"id":"sOC","refs":["O","C"],"dashed":true},{"id":"sAC","refs":["A","C"]}],
+  "planeMarks":{
+    "arcs":[{"id":"upper","circle":"k","center":"O","from":"B","to":"A","side":"CCW","highlight":false},{"id":"bd","circle":"k","center":"O","from":"B","to":"D","side":"CCW","label":"6","unit":"cm"},{"id":"ac","circle":"k","center":"O","from":"A","to":"C","side":"CW","label":"24","unit":"cm"}],
+    "angles":[{"id":"bod","refs":["B","O","D"],"value":30,"label":"30","arcs":1,"style":"ARC","factRole":"GIVEN"},{"id":"aoc","refs":["A","O","C"],"value":120,"label":"120","arcs":1,"style":"ARC","factRole":"CONCLUSION"},{"id":"cao","refs":["C","A","O"],"value":30,"label":"30","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}],
+    "parallels":[{"id":"p1","count":1,"segments":["sAC","sOD"]}],
+    "equalLengths":[{"id":"e1","count":1,"segments":["sAO","sOC"]}]
+  },
+  "coordinateCanvas":{"width":600,"height":455},
+  "caption":"AC∥OD이고 중심각 BOD가 30°일 때 각 CAO도 30°, 중심각 AOC는 120°다. 호 BD와 AC의 길이는 중심각의 비 1:4이며 반지름은 개형용이다.",
+  "accessibilityDescription":"반원 지름 AB의 중심 O에서 D로 그은 반지름과 현 AC가 평행하다. 각 BOD는 30도, 각 AOC는 120도이며 호 BD 길이 6센티미터와 호 AC 길이 24센티미터가 표시된다.",
+  "sourceQuote":"다음 그림의 반원 $O$에서",
+  "sourceConditions":[
+    {"id":"parallel","condition":"AC가 OD와 평행","mappedTo":["sAC","sOD","p1"]},
+    {"id":"central-given","condition":"각 BOD=30도, 호 BD=6cm","mappedTo":["bod","bd"]},
+    {"id":"isosceles","condition":"AO=CO로 각 CAO=각 ACO=30도","mappedTo":["e1","cao"]},
+    {"id":"arc-ratio","condition":"각 AOC=120도, 호 AC=6×120/30=24cm","mappedTo":["aoc","ac"]}
+  ],
+  "newVisualInformation":["평행선·이등변삼각형에서 얻은 30°와 120°를 같은 반원에 표시해 호 길이 비를 확인한다."]
+}

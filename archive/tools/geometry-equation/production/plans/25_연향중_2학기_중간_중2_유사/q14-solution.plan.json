@@ -1,0 +1,287 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "516917789",
+              "denominator": "100000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2119677057",
+              "denominator": "200000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "5532534953",
+              "denominator": "500000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2119677057",
+              "denominator": "200000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "5895892017",
+              "denominator": "1000000000"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "4240240481",
+              "denominator": "500000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2649596321",
+              "denominator": "500000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rE",
+      "refs": [
+        "A",
+        "E",
+        "D"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aC",
+        "refs": [
+          "B",
+          "C",
+          "D"
+        ],
+        "value": 116,
+        "label": "116",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aD",
+        "refs": [
+          "A",
+          "D",
+          "C"
+        ],
+        "value": 64,
+        "label": "64",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelPlacement": "LEADER"
+      },
+      {
+        "id": "aADE",
+        "refs": [
+          "A",
+          "D",
+          "E"
+        ],
+        "value": 32,
+        "label": "32",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aDAE",
+        "refs": [
+          "D",
+          "A",
+          "E"
+        ],
+        "value": 58,
+        "label": "58",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "parallels": [
+      {
+        "id": "pABDC",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sCD"
+        ]
+      },
+      {
+        "id": "pADBC",
+        "count": 2,
+        "segments": [
+          "sDA",
+          "sBC"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 480
+  },
+  "caption": "평행사변형의 이웃각 64°, D의 반각 32°와 직각 E로 A각은 58°이다.",
+  "accessibilityDescription": "C=116도에서 D=64도를 얻고 DE 이등분선으로 ADE=32도를 얻는다. A-E-D의 직각에서 DAE=58도가 된다.",
+  "sourceConditions": [
+    {
+      "id": "par",
+      "condition": "AB와 DC, AD와 BC는 각각 평행이다.",
+      "sourceQuote": "평행사변형에서 이웃한 두 각의 합은 $180^\\",
+      "mappedTo": "planeMarks.parallels[0]"
+    },
+    {
+      "id": "half",
+      "condition": "D각을 이등분해 ADE는 32도이다.",
+      "sourceQuote": "\\overline{DE}$가 $\\angle AD",
+      "mappedTo": "planeMarks.angles[2]"
+    },
+    {
+      "id": "answer",
+      "condition": "AE와 DE는 직각이고 DAE는 58도이다.",
+      "sourceQuote": "\\overline{AE} \\perp \\overl",
+      "mappedTo": [
+        "rightAngles[0]",
+        "planeMarks.angles[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이웃각 116°·64°와 이등분 32°의 호를 구분한다.",
+    "수선 E의 직각과 마지막 58°를 표시한다."
+  ]
+}

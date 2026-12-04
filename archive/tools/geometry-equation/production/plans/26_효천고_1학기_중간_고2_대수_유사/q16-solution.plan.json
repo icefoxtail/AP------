@@ -2,14 +2,27 @@
   "capability": "multi-curve-figure-v1",
   "graphPlan": {
     "family": "multi-curve",
-    "viewport": [-3, 5, 0, 20],
+    "viewport": [
+      -3,
+      5,
+      0,
+      20
+    ],
     "curves": [
       {
         "id": "left",
         "kind": "EXPONENTIAL",
         "base": "2",
-        "coefficients": ["-1", "1", "16"],
-        "domain": { "from": "-3", "to": "3", "toState": "CLOSED" },
+        "coefficients": [
+          "-1",
+          "1",
+          "16"
+        ],
+        "domain": {
+          "from": "-3",
+          "to": "3",
+          "toState": "CLOSED"
+        },
         "label": "L",
         "color": "BLUE"
       },
@@ -17,16 +30,30 @@
         "id": "right",
         "kind": "EXPONENTIAL",
         "base": "2",
-        "coefficients": ["1", "1", "0"],
-        "domain": { "from": "3", "to": "4", "fromState": "OPEN" },
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": {
+          "from": "3",
+          "to": "4",
+          "fromState": "OPEN"
+        },
         "label": "R",
         "color": "WARM"
       },
       {
         "id": "eight",
         "kind": "LINE",
-        "coefficients": ["8", "0"],
-        "domain": ["-3", "5"],
+        "coefficients": [
+          "8",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
         "label": "y=8",
         "style": "DASHED",
         "color": "GREEN"
@@ -34,26 +61,71 @@
       {
         "id": "sixteen",
         "kind": "LINE",
-        "coefficients": ["16", "0"],
-        "domain": ["-3", "5"],
+        "coefficients": [
+          "16",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
         "label": "y=16",
         "style": "DASHED",
         "color": "VIOLET"
       }
     ],
-    "axisTickValues": { "x": ["3", "4"], "y": ["8", "16"] },
+    "axisTickValues": {
+      "x": [
+        "3",
+        "4"
+      ],
+      "y": []
+    },
     "overlays": {
-      "points": [ { "id": "J", "x": "3", "y": "8" } ]
+      "points": [
+        {
+          "id": "J",
+          "x": "3",
+          "y": "8"
+        }
+      ]
     }
   },
   "caption": "조각함수 f의 경계 (3,8)과 높이 8,16의 수평선을 비교한다. y=8에서는 교점 1개, 8<y<16에서는 2개, y≥16에서는 1개다.",
   "accessibilityDescription": "왼쪽 감소 지수곡선과 오른쪽 증가 지수곡선이 높이 8에서 이어지고, 높이 8과 16의 점선으로 교점 수 변화를 나타낸다.",
   "sourceQuote": "따라서 실근의 개수는\n$y<8$이면 $0$개",
   "sourceConditions": [
-    { "id": "left", "condition": "x≤3에서 f(x)=-2^x+16, 치역 [8,16)", "mappedTo": ["graphPlan.curves[0]"] },
-    { "id": "right", "condition": "x>3에서 f(x)=2^x, 치역 (8,∞)", "mappedTo": ["graphPlan.curves[1]"] },
-    { "id": "thresholds", "condition": "교점 수가 바뀌는 수평 높이는 8과 16", "mappedTo": ["graphPlan.curves[2]", "graphPlan.curves[3]"] },
-    { "id": "junction", "condition": "x=3에서 왼쪽 가지의 값은 8", "mappedTo": ["graphPlan.overlays.points"] }
+    {
+      "id": "left",
+      "condition": "x≤3에서 f(x)=-2^x+16, 치역 [8,16)",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "right",
+      "condition": "x>3에서 f(x)=2^x, 치역 (8,∞)",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "thresholds",
+      "condition": "교점 수가 바뀌는 수평 높이는 8과 16",
+      "mappedTo": [
+        "graphPlan.curves[2]",
+        "graphPlan.curves[3]"
+      ]
+    },
+    {
+      "id": "junction",
+      "condition": "x=3에서 왼쪽 가지의 값은 8",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
   ],
-  "newVisualInformation": ["수평선의 높이에 따라 한 교점 또는 두 교점이 생기는 구간을 구분한다."]
+  "newVisualInformation": [
+    "수평선의 높이에 따라 한 교점 또는 두 교점이 생기는 구간을 구분한다."
+  ]
 }

@@ -1,0 +1,20 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"9"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"36","denominator":"5"},{"kind":"rational","numerator":"12","denominator":"5"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","D","H"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBD","refs":["B","D"]},{"id":"sDC","refs":["D","C"]},{"id":"sAC","refs":["A","C"]},{"id":"sAD","refs":["A","D"]},{"id":"sDH","refs":["D","H"]}],
+  "rightAngles":[{"id":"rB","refs":["A","B","D"]},{"id":"rH","refs":["A","H","D"]}],
+  "planeMarks":{"equalLengths":[{"id":"eq4","count":1,"segments":["sBD","sDH"]}],"expressionLabels":[{"id":"labAB","ownerSegment":"sAB","text":"12","factRole":"GIVEN"},{"id":"labAC","ownerSegment":"sAC","text":"15","factRole":"GIVEN"},{"id":"labBD","ownerSegment":"sBD","text":"4","factRole":"GIVEN"},{"id":"labDH","ownerSegment":"sDH","text":"4","factRole":"DERIVED_INTERMEDIATE"}],"regions":[{"id":"rABD","fill":"LIGHT","label":"24","unit":"cm^2","factRole":"DERIVED_INTERMEDIATE","shapes":[{"polygon":["A","B","D"]}]},{"id":"rADC","fill":"MEDIUM","label":"30","unit":"cm^2","factRole":"DERIVED_INTERMEDIATE","shapes":[{"polygon":["A","D","C"]}]}]},
+  "coordinateCanvas":{"width":680,"height":540},
+  "caption":"각 A의 이등분선 위 D에서 AC에 내린 수선 DH를 더하면 BD=DH=4이다. △ABD=24, △ADC=30이므로 전체 넓이는 54cm²이다.",
+  "accessibilityDescription":"직각삼각형 ABC 안에서 각이등분선 AD와 보조 수선 DH를 그리고, 길이 BD와 DH를 4로 표시한다. 두 부분 삼각형의 넓이는 24와 30이다.",
+  "sourceQuote":"$\\overline{DH} = \\overline{BD} = 4",
+  "sourceConditions":[{"id":"c1","condition":"∠B=90°","mappedTo":"rightAngles[0]"},{"id":"c2","condition":"DH⊥AC","mappedTo":"rightAngles[1]"},{"id":"c3","condition":"BD=DH=4","mappedTo":"planeMarks.equalLengths[0]"},{"id":"c4","condition":"AB=12, AC=15","mappedTo":"planeMarks.expressionLabels"},{"id":"c5","condition":"△ABD=24","mappedTo":"planeMarks.regions[0]"},{"id":"c6","condition":"△ADC=30","mappedTo":"planeMarks.regions[1]"}],
+  "newVisualInformation":["해설의 핵심 보조점 H와 AC에 내린 수선 DH를 실제로 추가한다.","합동으로 얻는 높이 DH=4를 표시하고 △ABD와 △ADC의 넓이 24,30을 나누어 보여 준다."]
+}

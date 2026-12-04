@@ -28,6 +28,9 @@
     pick: null, // { classId, students:Set, exams:Set, mode, showMore, title, titleEdited, previewId, previewOpen, busy, error }
   };
   const Core = () => window.ClinicIssueCore;
+  const assessmentSources = (sessions = []) => window.AssessmentPackCore?.loadAssignedSourceRows(
+    sessions.map(Core().getSessionArchiveFile), window, new URL("./", location.href).href
+  ) || [];
 
   const remember = (key, value) => { try { if (value) localStorage.setItem(key, value); } catch { /* 저장이 막힌 환경 */ } };
   const recall = (key) => { try { return localStorage.getItem(key) || ""; } catch { return ""; } };
@@ -150,11 +153,12 @@
       `<button type="button" class="cl-chip" data-cl="class" data-id="${esc(cls.id)}" aria-pressed="${cls.id === S.classId}">${esc(cls.name)}</button>`).join("")}</div>`;
   }
 
-  function rowActions(row, withDelete = true) {
-    if (!row.packetKey) return '<span class="muted cl-note">문제지 열기는 서버 갱신 뒤에 됩니다.</span>';
+  function rowActions(row, withDelete = true, withOutput = true) {
+    if (!row.packetKey) return withOutput ? '<span class="muted cl-note">문제지 열기는 서버 갱신 뒤에 됩니다.</span>' : "";
     const link = (mode, label, cls = "") =>
       `<a class="button-like small ${cls}" href="${esc(Model.packetUrl(row.packetKey, mode))}" target="_blank" rel="noopener" data-cl-open="${mode}">${label}</a>`;
-    return `${link("exam", "문제")}${link("ans", "정답")}${link("sol", "해설", "primary")}${withDelete
+    const outputs = withOutput ? `${link("exam", "문제")}${link("ans", "정답")}${link("sol", "해설", "primary")}` : "";
+    return `${outputs}${withDelete
       ? `<button type="button" class="small danger" data-cl="delete" data-key="${esc(row.packetKey)}" ${S.busyKey === row.packetKey ? "disabled" : ""} aria-label="${esc(row.title)} 삭제">삭제</button>` : ""}`;
   }
 
@@ -193,14 +197,20 @@
     if (!sets.length) return `<div class="cl-empty">${view.oldCount ? "최근 1달 안에 낸 클리닉이 없습니다." : "이 반에 낸 클리닉이 없습니다."}</div>`;
     return `<div class="cl-list">${sets.map((set) => {
       const open = S.expanded.has(set.setId);
+      const commonPrint = Model.commonPrintUrl(set);
+      const commonLink = (mode, label, cls = "") =>
+        `<a class="button-like small ${cls}" href="${esc(Model.commonPrintUrl(set, mode))}" target="_blank" rel="noopener">${label}</a>`;
+      const commonAction = commonPrint
+        ? `<div class="cl-common-print">${commonLink("exam", "이름 없이 공통 인쇄", "primary")}${commonLink("ans", "공통 정답")}${commonLink("sol", "공통 해설")}</div>`
+        : "";
       const body = open ? `<ul class="cl-set-students">${set.students.map((row) => `<li class="cl-set-student">
           <span class="cl-set-name">${esc(row.studentName)}</span>${statusMarkup(row)}
-          <span class="cl-actions">${rowActions(row)}</span></li>`).join("")}</ul>` : "";
+          <span class="cl-actions">${rowActions(row, true, !commonPrint)}</span></li>`).join("")}</ul>` : "";
       return `<div class="cl-row cl-set" data-cl-set="${esc(set.setId)}">
         <button type="button" class="cl-set-head" data-cl="expand" data-set="${esc(set.setId)}" aria-expanded="${open}">
           <span class="cl-line">${esc(set.title)}</span>
           <span class="cl-meta"><span class="cl-pill">${esc(Model.scopeLabel(set.mode))}</span><span class="cl-pill">출제 ${esc(set.date || "날짜 없음")}</span><span class="cl-pill">대상 ${set.targetCount}명</span><span class="cl-pill ${set.submittedCount === set.targetCount ? "status-done" : "status-pending"}">제출 ${set.submittedCount}명</span></span>
-        </button>${body}</div>`;
+        </button>${commonAction}${body}</div>`;
     }).join("")}</div>`;
   }
 
@@ -261,6 +271,7 @@
     try {
       const res = await request(`/exam-sessions/by-class?class=${encodeURIComponent(classId)}`);
       entry.db = Model.buildIssueDb({ classId, classes: S.classes, byClass: res });
+      entry.db.clinic_assessment_sources = await assessmentSources(entry.db.exam_sessions);
       entry.state = "ready";
     } catch (error) {
       entry.state = "error";
@@ -286,7 +297,10 @@
       try {
         const res = await request(Model.gradeRoute(classId, cls.grade, range), "GET", { timeoutMs: 60000 });
         if (S.gradeData.get(classId) !== entry) return;
-        S.gradeData.set(classId, { ...Model.buildGradeData(res, range), more: Boolean(more), kind: "" });
+        const gradeData = Model.buildGradeData(res, range);
+        const sources = await assessmentSources(gradeData.sessions);
+        if (S.gradeData.get(classId) !== entry) return;
+        S.gradeData.set(classId, { ...gradeData, assessmentSources: sources, more: Boolean(more), kind: "" });
       } catch (error) {
         if (S.gradeData.get(classId) !== entry) return;
         Object.assign(entry, { status: "error", kind: error?.badResponse ? "failed" : Model.errorKind(error) });
@@ -307,7 +321,8 @@
   function issueCtx(entry) {
     if (pick().mode !== "grade") return { db: entry.db, now: () => new Date() };
     const g = gradeEntry() || { status: "loading" };
-    return { db: Model.withGradeClasses(entry.db, g, S.classId), gradeData: new Map([[S.classId, g]]), now: () => new Date() };
+    return { db: Model.withGradeClasses(entry.db, g, S.classId), gradeData: new Map([[S.classId, g]]),
+      assessmentSources: g?.assessmentSources, now: () => new Date() };
   }
 
   let recommendationCatalogPromise = null;

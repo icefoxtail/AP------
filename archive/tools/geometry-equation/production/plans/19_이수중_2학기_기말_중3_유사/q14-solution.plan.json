@@ -1,0 +1,245 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "264"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "sBA",
+      "refs": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "central",
+        "refs": [
+          "C",
+          "O",
+          "A"
+        ],
+        "value": 96,
+        "label": "96",
+        "factRole": "CONCLUSION",
+        "style": "ARC"
+      },
+      {
+        "id": "inscribed",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 48,
+        "label": "48",
+        "factRole": "CONCLUSION",
+        "style": "ARC"
+      }
+    ],
+    "expressionLabels": [],
+    "equalLengths": []
+  },
+  "rightAngles": [],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 440
+  },
+  "caption": "19_이수중_2학기_기말_중3_유사 14번 풀이 관계의 원과 선분 도식",
+  "accessibilityDescription": "14번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+  "sourceQuote": "오른쪽 그림과 같이 원 위의 세 점 $A, B,",
+  "newVisualInformation": [
+    "원의 직각·삼각형 또는 호의 관계를 풀이의 실제 각도·길이 라벨로 구분"
+  ],
+  "sourceConditions": [
+    {
+      "id": "q14_solution_1",
+      "condition": "displayCircles circ",
+      "mappedTo": "displayCircles[0]"
+    },
+    {
+      "id": "q14_solution_2",
+      "condition": "displaySegments sBA",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "q14_solution_3",
+      "condition": "displaySegments sBC",
+      "mappedTo": "displaySegments[1]"
+    },
+    {
+      "id": "q14_solution_4",
+      "condition": "displaySegments sOA",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "q14_solution_5",
+      "condition": "displaySegments sOC",
+      "mappedTo": "displaySegments[3]"
+    },
+    {
+      "id": "q14_solution_6",
+      "condition": "angles central",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "q14_solution_7",
+      "condition": "angles inscribed",
+      "mappedTo": "planeMarks.angles[1]"
+    }
+  ]
+}

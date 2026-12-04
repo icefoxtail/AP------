@@ -187,7 +187,17 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "두 직선과 y축의 교점 세 개를 나타낸다. y축 위 밑변 길이는 12, y축까지의 가로 높이는 3이므로 넓이는 18이다.",
+    "solutionImageCaption": "교점 (0,8), (0,-4), (-3,5)로 만든 삼각형의 넓이 18",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q04-solution.plan.json",
+    "image": "assets/images/25_왕운중_2학기_중간_중2_유사/q4-problem.svg",
+    "imageAlt": "두 직선 x-y+8=0, 3x+y+4=0과 y축이 삼각형 모양의 영역을 둘러싼다. 교점의 좌표와 넓이 값은 표시하지 않는다.",
+    "imageCaption": "두 직선과 y축으로 둘러싸인 삼각형",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q04-problem.plan.json"
   },
   {
     "id": 5,
@@ -281,7 +291,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "두 직선의 기울기가 모두 6/5이다. 한 직선의 y절편 -2/5에서 다른 직선의 y절편 2까지 세로 차이는 12/5이며 위쪽으로 이동하면 일치한다.",
+    "solutionImageCaption": "기울기 6/5인 평행한 두 직선과 위쪽으로 12/5 이동",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -328,7 +343,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "A,D,B가 한 직선 위에 있고 D는 A와 B 사이이다. B와 C의 주어진 각은 각각 30도, A의 DAC는 60도이다. 삼각형 BDC의 두 변 DB, DC가 11로 같아 외각 ADC도 60도이고, 삼각형 ADC의 세 각이 60도이므로 AC=11이다.",
+    "solutionImageCaption": "BD=DC=11과 외각 ADC=60°에서 삼각형 ADC는 정삼각형이고 AC=11이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -375,7 +395,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "직각이등변삼각형 ABC에서 A가 직각이고 AB=AC이다. A를 지나는 직선 l에 B와 C에서 내린 수선의 발이 D와 E다. BD=9, CE=7이며 RHA 합동으로 AD=7, AE=9가 되어 DE는 16이다.",
+    "solutionImageCaption": "RHA 합동으로 AD=CE=7, AE=BD=9이므로 DE=16이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -421,7 +446,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "첫 패널은 빗변과 한 변의 같음을 보이고 둘째는 B-C-E 일직선, AB=AE, B각과 E각이 같은 것을 표시한다.",
+    "solutionImageCaption": "포개진 이등변삼각형의 밑각이 같으므로 두 직각삼각형은 RHA 합동이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -468,7 +499,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "OA=OB=OC이므로 B와 C에서 28도 각쌍, A와 C에서 47도 각쌍, A와 B에서 15도 각쌍을 각각 표시한다.",
+    "solutionImageCaption": "외심에서 세 반지름이 같아 각의 쌍을 맞추면 x=15°이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -563,7 +599,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC의 6,8,10변과 내심 I에서 AB로 내린 수선 IH=2, 영역 AIB의 넓이 10을 표시한다.",
+    "solutionImageCaption": "내접반지름 r=2cm가 AB의 높이이므로 △IAB 넓이는 10cm²이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -754,7 +795,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "두 패널에 △ABC와 △CDA를 따로 그리고 대응하는 변을 파랑·주황·초록으로 표시한다. 평행선에서 생긴 엇각과 공통 AC로 ASA 합동을 비교한다.",
+    "solutionImageCaption": "파란 AB·CD, 주황 BC·DA, 초록 공통 대각선 AC가 대응한다. 평행선의 엇각과 AC로 △ABC≅△CDA(ASA)이고 AB=CD, BC=DA, ∠B=∠D이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -801,7 +848,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "넓이40 평행사변형 ABCD의 대각선 교점 O가 만드는 AOB의 넓이10, EF 선의 한쪽 사각형 FCDE 넓이20을 영역으로 표시한다.",
+    "solutionImageCaption": "대각선은 넓이 40을 넷으로 나누고 FCDE는 절반인 20이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -849,7 +901,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "평행사변형의 A각 이등분선이 F를 지나 E로 연장된다. BF=10, FC=8, DE=18로 x+y=26이 성립한다.",
+    "solutionImageCaption": "BF=AB=10, DE=BC=18이므로 FC=x=8이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -992,7 +1049,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "첫 패널은 마름모의 대각선 직교와 54°, 36°를 보이고 둘째 패널은 정사각형의 두 대각선과 14의 반인 7을 보인다.",
+    "solutionImageCaption": "마름모에서 x=36, 정사각형에서 y=7이므로 x+y=43이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1040,7 +1103,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "대각선 AC에 수선발 P,Q가 A-P-Q-C 순으로 놓여 있고 ∠PBQ=32°, ∠BQP=58°, ∠BQC=122°이며 AD∥BC이므로 구한 합은58°이다.",
+    "solutionImageCaption": "A–P–Q–C 순서에서 BQC=122°, 따라서 DAP+QBC=58°이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1082,7 +1150,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "직선 l은 (2,3)을 지나고 기울기 1/2, 직선 m은 (0,-2)를 지나고 기울기 3이다. 두 직선은 (8/5,14/5)에서 만난다.",
+    "solutionImageCaption": "직선 l: y=x/2+2, m: y=3x-2와 교점 (8/5,14/5)",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1123,7 +1196,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "두 직각삼각형 BDM과 CEM은 D와 E에서 직각을 이루며 BM=CM, MD=ME이다. BD=CE=4.7cm이므로 AB=AD+DB=7.3+4.7=12cm이다.",
+    "solutionImageCaption": "AD=7.3cm, BD=CE=4.7cm, AB=12cm",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q24-solution.plan.json"
   },
   {
     "id": 25,
@@ -1165,6 +1243,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 25,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q25-solution.svg",
+    "solutionImageAlt": "AD와 BC가 평행하고 길이가 같다. 대각선 AC를 그어 두 삼각형을 SAS 합동으로 증명하고 남은 AB와 DC의 평행을 다른 화살표로 나타낸다.",
+    "solutionImageCaption": "대각선 AC의 SAS 합동으로 AB∥DC까지 얻어 평행사변형임을 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q25-solution.plan.json"
   }
 ];

@@ -221,6 +221,25 @@
             const normalized = asOptionalString(value[field], field, 'INVALID_CANONICAL_QUESTION_FIELD');
             if (normalized !== undefined) question[field] = normalized;
         }
+        for (const field of ['solutionImages', 'solutionImagesAlt', 'solutionImagesCaption', 'solutionImagesSize', 'solutionImagesSizeOverride']) {
+            if (value[field] === undefined) continue;
+            if (!Array.isArray(value[field]) || value[field].some(item => typeof item !== 'string' || !item.trim())) {
+                fail('INVALID_CANONICAL_QUESTION_FIELD', `${field} must be an array of non-empty strings`);
+            }
+            question[field] = Object.freeze(value[field].map(item => item.trim()));
+        }
+        if (value.solutionImageScale !== undefined) {
+            if (typeof value.solutionImageScale !== 'number' || !Number.isFinite(value.solutionImageScale)) {
+                fail('INVALID_CANONICAL_QUESTION_FIELD', 'solutionImageScale must be a finite number');
+            }
+            question.solutionImageScale = value.solutionImageScale;
+        }
+        if (value.solutionImagesScale !== undefined) {
+            if (!Array.isArray(value.solutionImagesScale) || value.solutionImagesScale.some(item => typeof item !== 'number' || !Number.isFinite(item))) {
+                fail('INVALID_CANONICAL_QUESTION_FIELD', 'solutionImagesScale must be an array of finite numbers');
+            }
+            question.solutionImagesScale = Object.freeze(value.solutionImagesScale.slice());
+        }
         if (value.choiceColumns !== undefined && value.choiceColumns !== null) {
             question.choiceColumns = asPositiveInteger(value.choiceColumns, 'choiceColumns');
         }

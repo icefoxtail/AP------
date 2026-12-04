@@ -721,7 +721,7 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "layoutTag": "grid",
     "wide": false,
-    "solutionImage": "assets/images/19_복성고_2학기_중간_고1_기출/q16-solution.svg",
+    "solutionImage": "assets/images/19_복성고_2학기_중간_고1_기출/q16-solution-v2.svg",
     "solutionImageAlt": "세 명제의 역과 참·거짓 및 반례를 나란히 정리한 표",
     "solutionImageCaption": "ㄴ의 역만 참이며 ㄱ과 ㄷ에는 각각 반례가 있다.",
     "solutionImageSize": "full"
@@ -766,7 +766,12 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/19_복성고_2학기_중간_고1_기출/q17-solution.svg",
+    "solutionImageAlt": "1은 A와 C에 속하지만 B에는 속하지 않고, 2는 B에만 속하는 집합 원소 소속 표이다. 조건 ㄷ의 두 포함관계가 성립하면서도 A와 B가 다름을 보여 준다.",
+    "solutionImageCaption": "ㄷ의 반례: A={1}, B={2}, C={1}이면 A∪C={1}⊂B∪C={1,2}, B∩C=∅⊂A∩C={1}이지만 A와 B는 같지 않다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_복성고_2학기_중간_고1_기출/q17-solution.plan.json"
   },
   {
     "id": 18,

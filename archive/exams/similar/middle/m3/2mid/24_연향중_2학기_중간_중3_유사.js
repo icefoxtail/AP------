@@ -46,7 +46,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "1번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "1번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -135,7 +140,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q03-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "반지름 1의 첫째 사분원에서 38°에 놓이는 점의 원문 반올림 좌표 (0.79,0.62)",
+    "solutionImageCaption": "반지름 1의 첫째 사분원에서 38°에 놓이는 점의 원문 반올림 좌표 (0.79,0.62)",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q03-solution.plan.json",
+    "image": "assets/images/24_연향중_2학기_중간_중3_유사/q3-problem.svg",
+    "imageAlt": "반지름 1의 첫째 사분원에서 38°에 놓이는 점의 원문 반올림 좌표 (0.79,0.62)",
+    "imageCaption": "반지름 1의 첫째 사분원에서 38°에 놓이는 점의 원문 반올림 좌표 (0.79,0.62)",
+    "imageSize": "full"
   },
   {
     "id": 4,
@@ -181,7 +195,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "세 점 A, B, C를 잇는 삼각형이 있고, 두 변 AB와 BC의 길이 8 cm, 7 cm와 꼭짓점 B의 각 120도가 보인다.",
+    "solutionImageCaption": "한 변 8, 다른 변 7, 끼인각 120°에서 삼각형의 넓이를 계산한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -225,7 +244,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "5번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "5번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -271,7 +295,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "6번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "6번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -361,7 +390,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "8번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "8번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -407,7 +441,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "지면 위의 두 점 B, C 사이 거리 18 m와, B에서 올려다본 각 45도, C에서 올려다본 각 60도, 나무의 꼭대기 A가 보인다.",
+    "solutionImageCaption": "두 지점 B, C에서 나무의 꼭대기 A를 올려다본 각이 각각 45도와 60도이고, 선분 BC의 길이가 18 m인 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -453,7 +492,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "10번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "10번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -543,7 +587,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "12번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "12번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -588,7 +637,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "A(0,0), B(-3,2), C(2,3)이고 AB와 AC가 수직인 좌표 삼각형",
+    "solutionImageCaption": "A(0,0), B(-3,2), C(2,3)이고 AB와 AC가 수직인 좌표 삼각형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -634,7 +688,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "원의 중심 O에서 한 점 A까지 반지름이 그려져 있고, 원 위의 두 점 A, B를 잇는 현 AB가 있다. 반지름에는 9cm, 현에는 12cm가 적혀 있다.",
+    "solutionImageCaption": "반지름의 길이가 9cm인 원 O와 길이가 12cm인 현 AB를 나타낸 그림이다. 원의 중심 O와 현의 양 끝점 A, B가 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -680,7 +739,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "15번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "15번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -725,7 +789,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q16-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "16번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "16번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q16-solution.plan.json",
+    "image": "assets/images/24_연향중_2학기_중간_중3_유사/q16-problem.svg",
+    "imageAlt": "원 O의 둘레에 접점 A와 B가 있고, 외부 점 P에서 그은 접선 PA와 PB가 각 접점에 닿는다. 중심에서 A와 B까지의 반지름이 그려져 OA에는 6cm가, P의 각에는 50°가 표시되어 있으며 큰 부채꼴 OAB가 색칠되어 있다.",
+    "imageCaption": "원 O의 접점 A, B에서 외부 점 P로 그은 접선 PA, PB와 반지름 OA, OB를 표시했다. ∠APB=50°, OA=6cm이며 큰 부채꼴 OAB를 색칠했다.",
+    "imageSize": "full"
   },
   {
     "id": 17,
@@ -771,7 +844,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "원호 모양의 아치에서 현 AB가 점선으로 그려져 있고, 그 중점 M에서 아치 위의 점 C까지 수선 CM이 그려져 있다. 현 AB에는 16m, 수선 CM에는 4m가 적혀 있다.",
+    "solutionImageCaption": "현의 반길이 8m와 원호 높이 4m로 원의 반지름 10m를 구한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -817,7 +895,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "원의 외부 점 P에서 원에 접선 PT를 그어 접점 T를 만들었고, P, A, O가 한 직선 위에 있다. 각 TPO는 30도이고 선분 PA에는 8cm가 적혀 있으며 접점 T에서 반지름 OT가 그려져 있다.",
+    "solutionImageCaption": "원 O의 외부 점 P에서 그은 접선 PT와 접점 T를 나타낸 그림이다. 세 점 P, A, O가 한 직선 위에 있고 각 TPO가 30도이며 선분 PA의 길이가 주어져 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -863,7 +946,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "삼각형 ABC 안에 내접원의 중심 O가 있고, 원이 세 변 AB, BC, CA에 각각 D, E, F에서 접한다. 변 AB에는 7cm, BC에는 10cm, CA에는 9cm가 적혀 있다.",
+    "solutionImageCaption": "삼각형 ABC의 내접원 O와 세 접점 D, E, F를 나타낸 그림이다. 세 변 AB, BC, CA의 길이가 각각 주어져 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -909,7 +997,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "꼭짓점 A가 직각인 삼각형 ABC 안에 중심 O인 원이 세 변에 접한다. 접점 D는 변 AB 위, F는 변 AC 위, E는 변 BC 위에 있고, 선분 BE와 EC의 길이가 각각 8 cm, 12 cm로 표시되어 있다.",
+    "solutionImageCaption": "직각삼각형 ABC의 내접원이 세 변에 접하는 점을 D, E, F로 나타낸 그림이다. 변 BC 위에서 접점 E가 나누는 두 선분의 길이가 각각 8 cm, 12 cm로 주어져 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -948,7 +1041,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "한 모서리가 6인 정육면체에서 공간대각선 BH와 수선 DN을 표시했다.",
+    "solutionImageCaption": "한 모서리가 6인 정육면체에서 공간대각선 BH와 수선 DN을 표시했다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1028,6 +1125,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "중심 O를 공유하는 크기가 다른 두 원이 있고, 현 AB가 두 원을 가로지른다. O에서 AB에 내린 수선의 발이 M이고, 점 D는 작은 원 위에서 M과 B 사이에 있다. OA, OM, DB의 길이가 각각 10 cm, 6 cm, 3 cm로 표시되어 있다.",
+    "solutionImageCaption": "중심 O가 같은 두 원과, 중심에서 선분 AB에 내린 수선의 발 M, 작은 원 위의 점 D를 나타낸 그림이다. OA=10 cm, OM=6 cm, DB=3 cm로 주어져 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q23-solution.plan.json"
   }
 ];

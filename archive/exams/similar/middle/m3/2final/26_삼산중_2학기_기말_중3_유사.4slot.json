@@ -1,0 +1,2313 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사.js",
+  "sourceGitBlobSha": "f5ca3475567316644900f61f8d296291a29474f2",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "judgedBy": {
+    "agent": "GPT-similar1-draft",
+    "at": "2026-12-02"
+  },
+  "candidates": [
+    {
+      "term": "서로다른점",
+      "en": "distinct points",
+      "kind": "조건",
+      "parent": "점",
+      "note": "동일 좌표 또는 점의 중복을 금지하는 조건",
+      "synonyms": [],
+      "usedIn": [
+        {
+          "sourceOrdinal": 8,
+          "slot": "condition"
+        },
+        {
+          "sourceOrdinal": 18,
+          "slot": "condition"
+        },
+        {
+          "sourceOrdinal": 24,
+          "slot": "condition"
+        }
+      ]
+    },
+    {
+      "term": "점수",
+      "en": "score",
+      "kind": "대상",
+      "parent": "자료",
+      "note": "평균과 편차에서 복원할 개별 관측값",
+      "synonyms": [],
+      "usedIn": [
+        {
+          "sourceOrdinal": 12,
+          "slot": "goal"
+        }
+      ]
+    },
+    {
+      "term": "오각형",
+      "en": "pentagon",
+      "kind": "대상",
+      "parent": "다각형",
+      "note": "다섯 꼭짓점을 가진 다각형",
+      "synonyms": [],
+      "usedIn": [
+        {
+          "sourceOrdinal": 17,
+          "slot": "given"
+        }
+      ]
+    },
+    {
+      "term": "같은쪽",
+      "en": "same side of a line",
+      "kind": "조건",
+      "parent": "직선",
+      "note": "두 점이 직선의 같은 열린 반평면에 놓이는 조건",
+      "synonyms": [],
+      "usedIn": [
+        {
+          "sourceOrdinal": 18,
+          "slot": "condition"
+        }
+      ]
+    },
+    {
+      "term": "변의개수",
+      "en": "number of sides",
+      "kind": "대상",
+      "parent": "개수",
+      "note": "정다각형의 변 수",
+      "synonyms": [],
+      "usedIn": [
+        {
+          "sourceOrdinal": 21,
+          "slot": "goal"
+        }
+      ]
+    }
+  ],
+  "selfCheck": {
+    "note": "현행 사전과 공식 validateData 원격 소스 V8 실행. 로컬 FS 및 exam reader 호스트 어댑터; 실제 native CLI, 별도 독립 승인, compact import NOT_RUN. 사전 신규 후보는 ID 부여하지 않음."
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $O$에서 두 점 $A,B$를 잇는 작은 호에 대한 중심각은 $136^\\circ$이다. 큰 호 $AB$ 위의 점 $C$에 대하여 $\\angle ACB$의 크기는? [3점]"
+          },
+          {
+            "term": "중심각",
+            "src": "stem",
+            "quote": "원 $O$에서 두 점 $A,B$를 잇는 작은 호에 대한 중심각은 $136^\\circ$이다. 큰 호 $AB$ 위의 점 $C$에 대하여 $\\angle ACB$의 크기는? [3점]"
+          },
+          {
+            "term": "호",
+            "src": "stem",
+            "quote": "원 $O$에서 두 점 $A,B$를 잇는 작은 호에 대한 중심각은 $136^\\circ$이다. 큰 호 $AB$ 위의 점 $C$에 대하여 $\\angle ACB$의 크기는? [3점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "원주각",
+            "src": "stem",
+            "quote": "원 $O$에서 두 점 $A,B$를 잇는 작은 호에 대한 중심각은 $136^\\circ$이다. 큰 호 $AB$ 위의 점 $C$에 대하여 $\\angle ACB$의 크기는? [3점]"
+          },
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "원 $O$에서 두 점 $A,B$를 잇는 작은 호에 대한 중심각은 $136^\\circ$이다. 큰 호 $AB$ 위의 점 $C$에 대하여 $\\angle ACB$의 크기는? [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "원주각",
+            "src": "solution",
+            "quote": "점 $C$는 큰 호 위에 있으므로 원주각 $\\angle ACB$도 작은 호 $AB$를 봅니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중심각",
+            "src": "solution",
+            "quote": "중심각 $\\angle AOB=136^\\circ$가 보는 호는 작은 호 $AB$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "점 $C$는 큰 호 위에 있으므로 원주각 $\\angle ACB$도 작은 호 $AB$를 봅니다."
+        },
+        {
+          "source": "solution",
+          "quote": "중심각 $\\angle AOB=136^\\circ$가 보는 호는 작은 호 $AB$입니다."
+        }
+      ],
+      "scenarioNote": "중심각의 절반",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 위의 네 점 $A,B,C,D$가 이 순서로 놓여 있다. $\\angle ACB=22^\\circ$, $\\angle ABD=104^\\circ$일 때, 점 $D$에서의 접선과 현 $DB$가 이루는 예각의 크기는? [3점]"
+          },
+          {
+            "term": "현",
+            "src": "stem",
+            "quote": "원 위의 네 점 $A,B,C,D$가 이 순서로 놓여 있다. $\\angle ACB=22^\\circ$, $\\angle ABD=104^\\circ$일 때, 점 $D$에서의 접선과 현 $DB$가 이루는 예각의 크기는? [3점]"
+          },
+          {
+            "term": "접선",
+            "src": "stem",
+            "quote": "원 위의 네 점 $A,B,C,D$가 이 순서로 놓여 있다. $\\angle ACB=22^\\circ$, $\\angle ABD=104^\\circ$일 때, 점 $D$에서의 접선과 현 $DB$가 이루는 예각의 크기는? [3점]"
+          },
+          {
+            "term": "원주각",
+            "src": "stem",
+            "quote": "원 위의 네 점 $A,B,C,D$가 이 순서로 놓여 있다. $\\angle ACB=22^\\circ$, $\\angle ABD=104^\\circ$일 때, 점 $D$에서의 접선과 현 $DB$가 이루는 예각의 크기는? [3점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "접선과현이이루는각",
+            "src": "stem",
+            "quote": "원 위의 네 점 $A,B,C,D$가 이 순서로 놓여 있다. $\\angle ACB=22^\\circ$, $\\angle ABD=104^\\circ$일 때, 점 $D$에서의 접선과 현 $DB$가 이루는 예각의 크기는? [3점]"
+          },
+          {
+            "term": "예각",
+            "src": "stem",
+            "quote": "원 위의 네 점 $A,B,C,D$가 이 순서로 놓여 있다. $\\angle ACB=22^\\circ$, $\\angle ABD=104^\\circ$일 때, 점 $D$에서의 접선과 현 $DB$가 이루는 예각의 크기는? [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "원주각",
+            "src": "solution",
+            "quote": "접선과 현이 이루는 예각은 그 현을 보는 원주각과 같으므로 구하는 각은 $54^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각형",
+            "src": "solution",
+            "quote": "삼각형 $ABD$의 세 내각의 합은 $180^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "내각",
+            "src": "solution",
+            "quote": "삼각형 $ABD$의 세 내각의 합은 $180^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "접선과현이이루는각",
+            "src": "solution",
+            "quote": "점 $C,D$는 같은 호 $AB$를 바라봅니다.\n따라서 $\\angle ADB=\\angle ACB=22^\\circ$입니다.\n삼각형 $ABD$의 세 내각의 합은 $180^\\circ$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 2 해설의 결정 단계에서 접선과현이이루는각 개념을 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "접선과 현이 이루는 예각은 그 현을 보는 원주각과 같으므로 구하는 각은 $54^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "삼각형 $ABD$의 세 내각의 합은 $180^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "삼각형 $ABD$의 세 내각의 합은 $180^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "점 $C,D$는 같은 호 $AB$를 바라봅니다.\n따라서 $\\angle ADB=\\angle ACB=22^\\circ$입니다.\n삼각형 $ABD$의 세 내각의 합은 $180^\\circ$입니다."
+        }
+      ],
+      "scenarioNote": "삼각형 내각과 접선각",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "여섯 학생의 독서 기록은 $6,7,8,8,9,10$권이었다. 마지막 학생의 기록을 잘못 적어 실제로는 $52$권임을 확인하였다. 수정 전후의 평균과 중앙값에 대한 설명으로 옳은 것은? [3점]"
+          },
+          {
+            "term": "이상치",
+            "src": "stem",
+            "quote": "여섯 학생의 독서 기록은 $6,7,8,8,9,10$권이었다. 마지막 학생의 기록을 잘못 적어 실제로는 $52$권임을 확인하였다. 수정 전후의 평균과 중앙값에 대한 설명으로 옳은 것은? [3점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "여섯 학생의 독서 기록은 $6,7,8,8,9,10$권이었다. 마지막 학생의 기록을 잘못 적어 실제로는 $52$권임을 확인하였다. 수정 전후의 평균과 중앙값에 대한 설명으로 옳은 것은? [3점]"
+          },
+          {
+            "term": "중앙값",
+            "src": "stem",
+            "quote": "여섯 학생의 독서 기록은 $6,7,8,8,9,10$권이었다. 마지막 학생의 기록을 잘못 적어 실제로는 $52$권임을 확인하였다. 수정 전후의 평균과 중앙값에 대한 설명으로 옳은 것은? [3점]"
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "여섯 학생의 독서 기록은 $6,7,8,8,9,10$권이었다. 마지막 학생의 기록을 잘못 적어 실제로는 $52$권임을 확인하였다. 수정 전후의 평균과 중앙값에 대한 설명으로 옳은 것은? [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "수정 전후 자료의 합의 차는 $52-10=42$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "자료가 여섯 개이므로 평균은 $42\\div6=7$만큼 증가합니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중앙값",
+            "src": "solution",
+            "quote": "따라서 중앙값은 두 경우 모두 $8$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "수정 전후 자료의 합의 차는 $52-10=42$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "자료가 여섯 개이므로 평균은 $42\\div6=7$만큼 증가합니다."
+        },
+        {
+          "source": "solution",
+          "quote": "따라서 중앙값은 두 경우 모두 $8$입니다."
+        }
+      ],
+      "scenarioNote": "중앙값 8 불변",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "네 학생의 기록 $4,6,10,x$의 평균이 $8$이다. 이 자료의 표준편차는? [3점]"
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "네 학생의 기록 $4,6,10,x$의 평균이 $8$이다. 이 자료의 표준편차는? [3점]"
+          },
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "네 학생의 기록 $4,6,10,x$의 평균이 $8$이다. 이 자료의 표준편차는? [3점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "표준편차",
+            "src": "stem",
+            "quote": "네 학생의 기록 $4,6,10,x$의 평균이 $8$이다. 이 자료의 표준편차는? [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "자료의 합은 $4\\times8=32$입니다.\n$4+6+10+x=32$이므로 $x=12$입니다.\n편차는 차례로 $-4,-2,2,4$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 4 해설의 결정 단계에서 평균 개념을 사용한다."
+          },
+          {
+            "term": "편차",
+            "src": "solution",
+            "quote": "편차는 차례로 $-4,-2,2,4$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분산",
+            "src": "solution",
+            "quote": "분산은 $40\\div4=10$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "제곱근",
+            "src": "solution",
+            "quote": "표준편차는 분산의 양의 제곱근이므로 $\\sqrt{10}$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "자료의 합은 $4\\times8=32$입니다.\n$4+6+10+x=32$이므로 $x=12$입니다.\n편차는 차례로 $-4,-2,2,4$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "편차는 차례로 $-4,-2,2,4$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "분산은 $40\\div4=10$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "표준편차는 분산의 양의 제곱근이므로 $\\sqrt{10}$입니다."
+        }
+      ],
+      "scenarioNote": "분산, 표준편차 √10",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이등변삼각형",
+            "src": "stem",
+            "quote": "원에 내접하는 이등변삼각형 $ABC$에서 $AB=AC$, $\\angle BAC=44^\\circ$이다. 점 $A$에서의 접선과 현 $AB$가 이루는 예각의 크기는? [4점]"
+          },
+          {
+            "term": "접선",
+            "src": "stem",
+            "quote": "원에 내접하는 이등변삼각형 $ABC$에서 $AB=AC$, $\\angle BAC=44^\\circ$이다. 점 $A$에서의 접선과 현 $AB$가 이루는 예각의 크기는? [4점]"
+          },
+          {
+            "term": "현",
+            "src": "stem",
+            "quote": "원에 내접하는 이등변삼각형 $ABC$에서 $AB=AC$, $\\angle BAC=44^\\circ$이다. 점 $A$에서의 접선과 현 $AB$가 이루는 예각의 크기는? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "접선과현이이루는각",
+            "src": "stem",
+            "quote": "원에 내접하는 이등변삼각형 $ABC$에서 $AB=AC$, $\\angle BAC=44^\\circ$이다. 점 $A$에서의 접선과 현 $AB$가 이루는 예각의 크기는? [4점]"
+          },
+          {
+            "term": "예각",
+            "src": "stem",
+            "quote": "원에 내접하는 이등변삼각형 $ABC$에서 $AB=AC$, $\\angle BAC=44^\\circ$이다. 점 $A$에서의 접선과 현 $AB$가 이루는 예각의 크기는? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "이등변삼각형",
+            "src": "solution",
+            "quote": "$AB=AC$이므로 두 밑각 $\\angle ABC$와 $\\angle ACB$는 같습니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 5 해설의 결정 단계에서 이등변삼각형 개념을 사용한다."
+          },
+          {
+            "term": "내각",
+            "src": "solution",
+            "quote": "$AB=AC$이므로 두 밑각 $\\angle ABC$와 $\\angle ACB$는 같습니다.\n두 밑각의 합은 $180^\\circ-44^\\circ=136^\\circ$입니다.\n$\\angle ACB=136^\\circ\\div2=68^\\circ$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 5 해설의 결정 단계에서 내각 개념을 사용한다."
+          },
+          {
+            "term": "원주각",
+            "src": "solution",
+            "quote": "접선과 현 $AB$가 이루는 예각은 현 $AB$를 바라보는 원주각과 같습니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "접선과현이이루는각",
+            "src": "solution",
+            "quote": "$AB=AC$이므로 두 밑각 $\\angle ABC$와 $\\angle ACB$는 같습니다.\n두 밑각의 합은 $180^\\circ-44^\\circ=136^\\circ$입니다.\n$\\angle ACB=136^\\circ\\div2=68^\\circ$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 5 해설의 결정 단계에서 접선과현이이루는각 개념을 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "내접",
+            "src": "stem",
+            "quote": "원에 내접하는 이등변삼각형 $ABC$에서 $AB=AC$, $\\angle BAC=44^\\circ$이다. 점 $A$에서의 접선과 현 $AB$가 이루는 예각의 크기는? [4점]"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "$AB=AC$이므로 두 밑각 $\\angle ABC$와 $\\angle ACB$는 같습니다."
+        },
+        {
+          "source": "solution",
+          "quote": "$AB=AC$이므로 두 밑각 $\\angle ABC$와 $\\angle ACB$는 같습니다.\n두 밑각의 합은 $180^\\circ-44^\\circ=136^\\circ$입니다.\n$\\angle ACB=136^\\circ\\div2=68^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "접선과 현 $AB$가 이루는 예각은 현 $AB$를 바라보는 원주각과 같습니다."
+        },
+        {
+          "source": "solution",
+          "quote": "$AB=AC$이므로 두 밑각 $\\angle ABC$와 $\\angle ACB$는 같습니다.\n두 밑각의 합은 $180^\\circ-44^\\circ=136^\\circ$입니다.\n$\\angle ACB=136^\\circ\\div2=68^\\circ$입니다."
+        }
+      ],
+      "scenarioNote": "두 밑각",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "반지름이 $2$인 원에 정삼각형 $ABC$가 내접한다. 원의 내부에서 정삼각형의 내부와 작은 호 $BC$ 및 현 $BC$로 둘러싸인 활꼴을 제외한 나머지 부분의 넓이는? [4점]"
+          },
+          {
+            "term": "정삼각형",
+            "src": "stem",
+            "quote": "반지름이 $2$인 원에 정삼각형 $ABC$가 내접한다. 원의 내부에서 정삼각형의 내부와 작은 호 $BC$ 및 현 $BC$로 둘러싸인 활꼴을 제외한 나머지 부분의 넓이는? [4점]"
+          },
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "반지름이 $2$인 원에 정삼각형 $ABC$가 내접한다. 원의 내부에서 정삼각형의 내부와 작은 호 $BC$ 및 현 $BC$로 둘러싸인 활꼴을 제외한 나머지 부분의 넓이는? [4점]"
+          },
+          {
+            "term": "현",
+            "src": "stem",
+            "quote": "반지름이 $2$인 원에 정삼각형 $ABC$가 내접한다. 원의 내부에서 정삼각형의 내부와 작은 호 $BC$ 및 현 $BC$로 둘러싸인 활꼴을 제외한 나머지 부분의 넓이는? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "반지름이 $2$인 원에 정삼각형 $ABC$가 내접한다. 원의 내부에서 정삼각형의 내부와 작은 호 $BC$ 및 현 $BC$로 둘러싸인 활꼴을 제외한 나머지 부분의 넓이는? [4점]"
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "반지름이 $2$인 원에 정삼각형 $ABC$가 내접한다. 원의 내부에서 정삼각형의 내부와 작은 호 $BC$ 및 현 $BC$로 둘러싸인 활꼴을 제외한 나머지 부분의 넓이는? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "부채꼴",
+            "src": "solution",
+            "quote": "한 부채꼴의 넓이는 $\\pi\\cdot2^2\\cdot\\dfrac{120}{360}=\\dfrac43\\pi$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "삼각비",
+            "src": "solution",
+            "quote": "정삼각형의 한 내각은 $60^\\circ$입니다.\n같은 호를 보는 중심각은 원주각의 두 배이므로 세 작은 중심각은 각각 $120^\\circ$입니다.\n원 내부에서 정삼각형 밖의 활꼴 세 개는 서로 합동입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 6 해설의 결정 단계에서 삼각비 개념을 사용한다."
+          },
+          {
+            "term": "직각삼각형",
+            "src": "solution",
+            "quote": "정삼각형의 한 내각은 $60^\\circ$입니다.\n같은 호를 보는 중심각은 원주각의 두 배이므로 세 작은 중심각은 각각 $120^\\circ$입니다.\n원 내부에서 정삼각형 밖의 활꼴 세 개는 서로 합동입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 6 해설의 결정 단계에서 직각삼각형 개념을 사용한다."
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "한 부채꼴의 넓이는 $\\pi\\cdot2^2\\cdot\\dfrac{120}{360}=\\dfrac43\\pi$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "내접",
+            "src": "stem",
+            "quote": "반지름이 $2$인 원에 정삼각형 $ABC$가 내접한다. 원의 내부에서 정삼각형의 내부와 작은 호 $BC$ 및 현 $BC$로 둘러싸인 활꼴을 제외한 나머지 부분의 넓이는? [4점]"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "한 부채꼴의 넓이는 $\\pi\\cdot2^2\\cdot\\dfrac{120}{360}=\\dfrac43\\pi$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "정삼각형의 한 내각은 $60^\\circ$입니다.\n같은 호를 보는 중심각은 원주각의 두 배이므로 세 작은 중심각은 각각 $120^\\circ$입니다.\n원 내부에서 정삼각형 밖의 활꼴 세 개는 서로 합동입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "정삼각형의 한 내각은 $60^\\circ$입니다.\n같은 호를 보는 중심각은 원주각의 두 배이므로 세 작은 중심각은 각각 $120^\\circ$입니다.\n원 내부에서 정삼각형 밖의 활꼴 세 개는 서로 합동입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "한 부채꼴의 넓이는 $\\pi\\cdot2^2\\cdot\\dfrac{120}{360}=\\dfrac43\\pi$입니다."
+        }
+      ],
+      "scenarioNote": "두 활꼴 = 2(4π/3-√3)",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $P$에서 원주각 $30^\\circ$가 바라보는 작은 호의 길이가 $3$이다. 원 $Q$에서 중심각 $80^\\circ$가 바라보는 작은 호의 길이는 $12$이다. 원 $Q$의 반지름은 원 $P$의 반지름의 몇 배인가? [4점]"
+          },
+          {
+            "term": "원주각",
+            "src": "stem",
+            "quote": "원 $P$에서 원주각 $30^\\circ$가 바라보는 작은 호의 길이가 $3$이다. 원 $Q$에서 중심각 $80^\\circ$가 바라보는 작은 호의 길이는 $12$이다. 원 $Q$의 반지름은 원 $P$의 반지름의 몇 배인가? [4점]"
+          },
+          {
+            "term": "중심각",
+            "src": "stem",
+            "quote": "원 $P$에서 원주각 $30^\\circ$가 바라보는 작은 호의 길이가 $3$이다. 원 $Q$에서 중심각 $80^\\circ$가 바라보는 작은 호의 길이는 $12$이다. 원 $Q$의 반지름은 원 $P$의 반지름의 몇 배인가? [4점]"
+          },
+          {
+            "term": "호",
+            "src": "stem",
+            "quote": "원 $P$에서 원주각 $30^\\circ$가 바라보는 작은 호의 길이가 $3$이다. 원 $Q$에서 중심각 $80^\\circ$가 바라보는 작은 호의 길이는 $12$이다. 원 $Q$의 반지름은 원 $P$의 반지름의 몇 배인가? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "원 $P$에서 원주각 $30^\\circ$가 바라보는 작은 호의 길이가 $3$이다. 원 $Q$에서 중심각 $80^\\circ$가 바라보는 작은 호의 길이는 $12$이다. 원 $Q$의 반지름은 원 $P$의 반지름의 몇 배인가? [4점]"
+          },
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "원 $P$에서 원주각 $30^\\circ$가 바라보는 작은 호의 길이가 $3$이다. 원 $Q$에서 중심각 $80^\\circ$가 바라보는 작은 호의 길이는 $12$이다. 원 $Q$의 반지름은 원 $P$의 반지름의 몇 배인가? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "원주각",
+            "src": "solution",
+            "quote": "원 $P$의 작은 호에 대응하는 중심각은 $2\\times30^\\circ=60^\\circ$입니다.\n호의 길이는 반지름과 중심각에 각각 비례합니다.\n두 반지름의 비를 $P:Q=1:k$라고 하면",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 7 해설의 결정 단계에서 원주각 개념을 사용한다."
+          },
+          {
+            "term": "중심각",
+            "src": "solution",
+            "quote": "원 $P$의 작은 호에 대응하는 중심각은 $2\\times30^\\circ=60^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "원 $P$의 작은 호에 대응하는 중심각은 $2\\times30^\\circ=60^\\circ$입니다.\n호의 길이는 반지름과 중심각에 각각 비례합니다.\n두 반지름의 비를 $P:Q=1:k$라고 하면",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 7 해설의 결정 단계에서 비례식 개념을 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "원 $P$의 작은 호에 대응하는 중심각은 $2\\times30^\\circ=60^\\circ$입니다.\n호의 길이는 반지름과 중심각에 각각 비례합니다.\n두 반지름의 비를 $P:Q=1:k$라고 하면"
+        },
+        {
+          "source": "solution",
+          "quote": "원 $P$의 작은 호에 대응하는 중심각은 $2\\times30^\\circ=60^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "원 $P$의 작은 호에 대응하는 중심각은 $2\\times30^\\circ=60^\\circ$입니다.\n호의 길이는 반지름과 중심각에 각각 비례합니다.\n두 반지름의 비를 $P:Q=1:k$라고 하면"
+        }
+      ],
+      "scenarioNote": "호 길이/중심각 비",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $O$ 위의 서로 다른 점 $A,B,C$에 대하여 $OA\\parallel BC$이고, 반직선 $OB$는 작은 중심각 $\\angle AOC$의 내부에 있다. $\\angle OAB=55^\\circ$일 때, $\\angle AOC$의 크기는? [4점]"
+          },
+          {
+            "term": "중심각",
+            "src": "stem",
+            "quote": "원 $O$ 위의 서로 다른 점 $A,B,C$에 대하여 $OA\\parallel BC$이고, 반직선 $OB$는 작은 중심각 $\\angle AOC$의 내부에 있다. $\\angle OAB=55^\\circ$일 때, $\\angle AOC$의 크기는? [4점]"
+          },
+          {
+            "term": "반직선",
+            "src": "stem",
+            "quote": "원 $O$ 위의 서로 다른 점 $A,B,C$에 대하여 $OA\\parallel BC$이고, 반직선 $OB$는 작은 중심각 $\\angle AOC$의 내부에 있다. $\\angle OAB=55^\\circ$일 때, $\\angle AOC$의 크기는? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "중심각",
+            "src": "stem",
+            "quote": "원 $O$ 위의 서로 다른 점 $A,B,C$에 대하여 $OA\\parallel BC$이고, 반직선 $OB$는 작은 중심각 $\\angle AOC$의 내부에 있다. $\\angle OAB=55^\\circ$일 때, $\\angle AOC$의 크기는? [4점]"
+          },
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "원 $O$ 위의 서로 다른 점 $A,B,C$에 대하여 $OA\\parallel BC$이고, 반직선 $OB$는 작은 중심각 $\\angle AOC$의 내부에 있다. $\\angle OAB=55^\\circ$일 때, $\\angle AOC$의 크기는? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "이등변삼각형",
+            "src": "solution",
+            "quote": "$OA=OB$이므로 삼각형 $AOB$는 이등변삼각형입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "내각",
+            "src": "solution",
+            "quote": "$OA=OB$이므로 삼각형 $AOB$는 이등변삼각형입니다.\n$\\angle OBA=\\angle OAB=55^\\circ$입니다.\n따라서 $\\angle AOB=180^\\circ-110^\\circ=70^\\circ$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 8 해설의 결정 단계에서 내각 개념을 사용한다."
+          },
+          {
+            "term": "평행",
+            "src": "solution",
+            "quote": "$OA=OB$이므로 삼각형 $AOB$는 이등변삼각형입니다.\n$\\angle OBA=\\angle OAB=55^\\circ$입니다.\n따라서 $\\angle AOB=180^\\circ-110^\\circ=70^\\circ$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 8 해설의 결정 단계에서 평행 개념을 사용한다."
+          },
+          {
+            "term": "엇각",
+            "src": "solution",
+            "quote": "$OA=OB$이므로 삼각형 $AOB$는 이등변삼각형입니다.\n$\\angle OBA=\\angle OAB=55^\\circ$입니다.\n따라서 $\\angle AOB=180^\\circ-110^\\circ=70^\\circ$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 8 해설의 결정 단계에서 엇각 개념을 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "원 $O$ 위의 서로 다른 점 $A,B,C$에 대하여 $OA\\parallel BC$이고, 반직선 $OB$는 작은 중심각 $\\angle AOC$의 내부에 있다. $\\angle OAB=55^\\circ$일 때, $\\angle AOC$의 크기는? [4점]"
+          },
+          {
+            "term": "서로다른점",
+            "src": "stem",
+            "quote": "원 $O$ 위의 서로 다른 점 $A,B,C$에 대하여 $OA\\parallel BC$이고, 반직선 $OB$는 작은 중심각 $\\angle AOC$의 내부에 있다. $\\angle OAB=55^\\circ$일 때, $\\angle AOC$의 크기는? [4점]"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "$OA=OB$이므로 삼각형 $AOB$는 이등변삼각형입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "$OA=OB$이므로 삼각형 $AOB$는 이등변삼각형입니다.\n$\\angle OBA=\\angle OAB=55^\\circ$입니다.\n따라서 $\\angle AOB=180^\\circ-110^\\circ=70^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "$OA=OB$이므로 삼각형 $AOB$는 이등변삼각형입니다.\n$\\angle OBA=\\angle OAB=55^\\circ$입니다.\n따라서 $\\angle AOB=180^\\circ-110^\\circ=70^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "$OA=OB$이므로 삼각형 $AOB$는 이등변삼각형입니다.\n$\\angle OBA=\\angle OAB=55^\\circ$입니다.\n따라서 $\\angle AOB=180^\\circ-110^\\circ=70^\\circ$입니다."
+        }
+      ],
+      "scenarioNote": "평행 현의 대칭 중심각",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "일곱 학생의 퀴즈 기록이 $4,6,6,8,10,10,12$점이다. 한 학생의 기록을 추가했더니 여덟 학생의 평균이 $8$점이 되었다. 추가한 기록과 전체 자료의 최빈값을 바르게 짝지은 것은? [4점]"
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "일곱 학생의 퀴즈 기록이 $4,6,6,8,10,10,12$점이다. 한 학생의 기록을 추가했더니 여덟 학생의 평균이 $8$점이 되었다. 추가한 기록과 전체 자료의 최빈값을 바르게 짝지은 것은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "일곱 학생의 퀴즈 기록이 $4,6,6,8,10,10,12$점이다. 한 학생의 기록을 추가했더니 여덟 학생의 평균이 $8$점이 되었다. 추가한 기록과 전체 자료의 최빈값을 바르게 짝지은 것은? [4점]"
+          },
+          {
+            "term": "최빈값",
+            "src": "stem",
+            "quote": "일곱 학생의 퀴즈 기록이 $4,6,6,8,10,10,12$점이다. 한 학생의 기록을 추가했더니 여덟 학생의 평균이 $8$점이 되었다. 추가한 기록과 전체 자료의 최빈값을 바르게 짝지은 것은? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "처음 일곱 기록의 합은 $4+6+6+8+10+10+12=56$입니다.\n여덟 기록의 합은 $8\\times8=64$입니다.\n추가한 기록은 $64-56=8$점입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 9 해설의 결정 단계에서 평균 개념을 사용한다."
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "처음 일곱 기록의 합은 $4+6+6+8+10+10+12=56$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "최빈값",
+            "src": "solution",
+            "quote": "나머지 값은 한 번씩 나오므로 최빈값은 $6,8,10$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "처음 일곱 기록의 합은 $4+6+6+8+10+10+12=56$입니다.\n여덟 기록의 합은 $8\\times8=64$입니다.\n추가한 기록은 $64-56=8$점입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "처음 일곱 기록의 합은 $4+6+6+8+10+10+12=56$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "나머지 값은 한 번씩 나오므로 최빈값은 $6,8,10$입니다."
+        }
+      ],
+      "scenarioNote": "최빈값 6,8,10",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "줄기와잎",
+            "src": "stem",
+            "quote": "다음은 학생 16명의 기록을 줄기와 잎으로 정리한 것이다. 최빈값에서 중앙값을 뺀 값은? "
+          },
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "다음은 학생 16명의 기록을 줄기와 잎으로 정리한 것이다. 최빈값에서 중앙값을 뺀 값은? "
+          }
+        ],
+        "goal": [
+          {
+            "term": "최빈값",
+            "src": "stem",
+            "quote": "다음은 학생 16명의 기록을 줄기와 잎으로 정리한 것이다. 최빈값에서 중앙값을 뺀 값은? "
+          },
+          {
+            "term": "중앙값",
+            "src": "stem",
+            "quote": "다음은 학생 16명의 기록을 줄기와 잎으로 정리한 것이다. 최빈값에서 중앙값을 뺀 값은? "
+          },
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "다음은 학생 16명의 기록을 줄기와 잎으로 정리한 것이다. 최빈값에서 중앙값을 뺀 값은? "
+          }
+        ],
+        "method": [
+          {
+            "term": "중앙값",
+            "src": "solution",
+            "quote": "자료가 $16$개이므로 중앙값은 $8$번째와 $9$번째 값의 평균입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "최빈값",
+            "src": "solution",
+            "quote": "$31$이 세 번으로 가장 자주 나오므로 최빈값은 $31$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "자료가 $16$개이므로 중앙값은 $8$번째와 $9$번째 값의 평균입니다.\n줄기가 $1$인 자료는 네 개입니다.\n줄기가 $2$인 자료를 이어 세면 $8$번째는 $24$, $9$번째는 $26$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 10 해설의 결정 단계에서 도수 개념을 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "자료가 $16$개이므로 중앙값은 $8$번째와 $9$번째 값의 평균입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "$31$이 세 번으로 가장 자주 나오므로 최빈값은 $31$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "자료가 $16$개이므로 중앙값은 $8$번째와 $9$번째 값의 평균입니다.\n줄기가 $1$인 자료는 네 개입니다.\n줄기가 $2$인 자료를 이어 세면 $8$번째는 $24$, $9$번째는 $26$입니다."
+        }
+      ],
+      "scenarioNote": "최빈값−중앙값",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "두 반의 학생 다섯 명씩의 주간 운동 시간(단위: 시간)을 조사하였다. 다음 설명 중 옳지 않은 것은?"
+          },
+          {
+            "term": "대푯값",
+            "src": "stem",
+            "quote": "두 반의 학생 다섯 명씩의 주간 운동 시간(단위: 시간)을 조사하였다. 다음 설명 중 옳지 않은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "두 반의 학생 다섯 명씩의 주간 운동 시간(단위: 시간)을 조사하였다. 다음 설명 중 옳지 않은 것은?"
+          },
+          {
+            "term": "중앙값",
+            "src": "stem",
+            "quote": "두 반의 학생 다섯 명씩의 주간 운동 시간(단위: 시간)을 조사하였다. 다음 설명 중 옳지 않은 것은?"
+          },
+          {
+            "term": "최빈값",
+            "src": "stem",
+            "quote": "두 반의 학생 다섯 명씩의 주간 운동 시간(단위: 시간)을 조사하였다. 다음 설명 중 옳지 않은 것은?"
+          },
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "두 반의 학생 다섯 명씩의 주간 운동 시간(단위: 시간)을 조사하였다. 다음 설명 중 옳지 않은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "두 반의 평균은 모두 $25\\div5=5$시간입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중앙값",
+            "src": "solution",
+            "quote": "A반의 합은 $2+4+5+5+9=25$입니다.\nB반의 합도 $1+1+6+8+9=25$입니다.\n두 반의 평균은 모두 $25\\div5=5$시간입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 11 해설의 결정 단계에서 중앙값 개념을 사용한다."
+          },
+          {
+            "term": "최빈값",
+            "src": "solution",
+            "quote": "따라서 B반의 최빈값이 $6$시간이라는 설명만 옳지 않습니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "두 반의 평균은 모두 $25\\div5=5$시간입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "A반의 합은 $2+4+5+5+9=25$입니다.\nB반의 합도 $1+1+6+8+9=25$입니다.\n두 반의 평균은 모두 $25\\div5=5$시간입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "따라서 B반의 최빈값이 $6$시간이라는 설명만 옳지 않습니다."
+        }
+      ],
+      "scenarioNote": "A 5/5/5 B 5/6/1",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "편차",
+            "src": "stem",
+            "quote": "여섯 학생의 평가 점수 편차가 다음과 같다. 학생 A의 실제 점수가 $68$점일 때, 학생 D의 실제 점수는?"
+          },
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "여섯 학생의 평가 점수 편차가 다음과 같다. 학생 A의 실제 점수가 $68$점일 때, 학생 D의 실제 점수는?"
+          },
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "여섯 학생의 평가 점수 편차가 다음과 같다. 학생 A의 실제 점수가 $68$점일 때, 학생 D의 실제 점수는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "여섯 학생의 평가 점수 편차가 다음과 같다. 학생 A의 실제 점수가 $68$점일 때, 학생 D의 실제 점수는?"
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "여섯 학생의 평가 점수 편차가 다음과 같다. 학생 A의 실제 점수가 $68$점일 때, 학생 D의 실제 점수는?"
+          },
+          {
+            "term": "점수",
+            "src": "stem",
+            "quote": "여섯 학생의 평가 점수 편차가 다음과 같다. 학생 A의 실제 점수가 $68$점일 때, 학생 D의 실제 점수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "편차는 실제 점수에서 평균을 뺀 값입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "편차",
+            "src": "solution",
+            "quote": "편차는 실제 점수에서 평균을 뺀 값입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "모든 편차의 합은 $0$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "편차는 실제 점수에서 평균을 뺀 값입니다.\nA의 편차가 $-4$이므로 평균은 $68-(-4)=72$점입니다.\n모든 편차의 합은 $0$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 12 해설의 결정 단계에서 일차방정식 개념을 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "편차는 실제 점수에서 평균을 뺀 값입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "편차는 실제 점수에서 평균을 뺀 값입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "모든 편차의 합은 $0$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "편차는 실제 점수에서 평균을 뺀 값입니다.\nA의 편차가 $-4$이므로 평균은 $68-(-4)=72$점입니다.\n모든 편차의 합은 $0$입니다."
+        }
+      ],
+      "scenarioNote": "평균과 편차합",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "$8$보다 큰 자연수 $a$에 대하여 자료 $a-3,a,8,a+2,a+1$의 분산이 $\\dfrac{34}{5}$이다. 이 자료의 평균은? [4점]"
+          },
+          {
+            "term": "분산",
+            "src": "stem",
+            "quote": "$8$보다 큰 자연수 $a$에 대하여 자료 $a-3,a,8,a+2,a+1$의 분산이 $\\dfrac{34}{5}$이다. 이 자료의 평균은? [4점]"
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "$8$보다 큰 자연수 $a$에 대하여 자료 $a-3,a,8,a+2,a+1$의 분산이 $\\dfrac{34}{5}$이다. 이 자료의 평균은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "$8$보다 큰 자연수 $a$에 대하여 자료 $a-3,a,8,a+2,a+1$의 분산이 $\\dfrac{34}{5}$이다. 이 자료의 평균은? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "자료의 평균을 $m$이라고 하면 $m=\\dfrac{4a+8}{5}$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "편차",
+            "src": "solution",
+            "quote": "이 네 수에 대한 편차의 제곱합은",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "제곱합",
+            "src": "solution",
+            "quote": "이 네 수에 대한 편차의 제곱합은",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "이차방정식",
+            "src": "solution",
+            "quote": "자료의 평균을 $m$이라고 하면 $m=\\dfrac{4a+8}{5}$입니다.\n네 값 $a-3,a,a+2,a+1$은 $a$에서 각각 $-3,0,2,1$만큼 떨어져 있습니다.\n$-3+0+2+1=0$이므로 전개할 때 교차항의 합은 0입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 13 해설의 결정 단계에서 이차방정식 개념을 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "$8$보다 큰 자연수 $a$에 대하여 자료 $a-3,a,8,a+2,a+1$의 분산이 $\\dfrac{34}{5}$이다. 이 자료의 평균은? [4점]"
+          },
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "$8$보다 큰 자연수 $a$에 대하여 자료 $a-3,a,8,a+2,a+1$의 분산이 $\\dfrac{34}{5}$이다. 이 자료의 평균은? [4점]"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "자료의 평균을 $m$이라고 하면 $m=\\dfrac{4a+8}{5}$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "이 네 수에 대한 편차의 제곱합은"
+        },
+        {
+          "source": "solution",
+          "quote": "이 네 수에 대한 편차의 제곱합은"
+        },
+        {
+          "source": "solution",
+          "quote": "자료의 평균을 $m$이라고 하면 $m=\\dfrac{4a+8}{5}$입니다.\n네 값 $a-3,a,a+2,a+1$은 $a$에서 각각 $-3,0,2,1$만큼 떨어져 있습니다.\n$-3+0+2+1=0$이므로 전개할 때 교차항의 합은 0입니다."
+        }
+      ],
+      "scenarioNote": "자연수 해 13",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "세 영역의 다섯 학생 점수를 아래와 같이 조사했다. 세 영역의 평균은 모두 $6$점이다. 산포도가 가장 작은 영역과 그 영역의 분산을 바르게 짝지은 것은?"
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "세 영역의 다섯 학생 점수를 아래와 같이 조사했다. 세 영역의 평균은 모두 $6$점이다. 산포도가 가장 작은 영역과 그 영역의 분산을 바르게 짝지은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "분산",
+            "src": "stem",
+            "quote": "세 영역의 다섯 학생 점수를 아래와 같이 조사했다. 세 영역의 평균은 모두 $6$점이다. 산포도가 가장 작은 영역과 그 영역의 분산을 바르게 짝지은 것은?"
+          },
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "세 영역의 다섯 학생 점수를 아래와 같이 조사했다. 세 영역의 평균은 모두 $6$점이다. 산포도가 가장 작은 영역과 그 영역의 분산을 바르게 짝지은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "편차",
+            "src": "solution",
+            "quote": "세 평균이 같으므로 각각 $6$에서의 편차를 비교합니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "제곱합",
+            "src": "solution",
+            "quote": "A의 편차 제곱합은 $16+4+0+4+16=40$이고 분산은 $40\\div5=8$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분산",
+            "src": "solution",
+            "quote": "A의 편차 제곱합은 $16+4+0+4+16=40$이고 분산은 $40\\div5=8$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "세 평균이 같으므로 각각 $6$에서의 편차를 비교합니다."
+        },
+        {
+          "source": "solution",
+          "quote": "A의 편차 제곱합은 $16+4+0+4+16=40$이고 분산은 $40\\div5=8$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "A의 편차 제곱합은 $16+4+0+4+16=40$이고 분산은 $40\\div5=8$입니다."
+        }
+      ],
+      "scenarioNote": "세 분산 8,2,7.2",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "산점도",
+            "src": "stem",
+            "quote": "산점도와 상관관계에 대한 설명으로 옳은 것만 고른 것은?"
+          },
+          {
+            "term": "상관관계",
+            "src": "stem",
+            "quote": "산점도와 상관관계에 대한 설명으로 옳은 것만 고른 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상관관계",
+            "src": "stem",
+            "quote": "산점도와 상관관계에 대한 설명으로 옳은 것만 고른 것은?"
+          },
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "산점도와 상관관계에 대한 설명으로 옳은 것만 고른 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "순서쌍",
+            "src": "solution",
+            "quote": "ㄱ. 두 변량의 순서쌍을 점으로 표시하므로 옳습니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "상관관계",
+            "src": "solution",
+            "quote": "ㄴ. 양의 상관관계는 증가하는 경향이지 모든 점이 증가한다는 뜻은 아닙니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "직선",
+            "src": "solution",
+            "quote": "ㅁ. 점이 기울어진 직선에 가까이 모이면 상관관계가 강하므로 옳습니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "ㄱ. 두 변량의 순서쌍을 점으로 표시하므로 옳습니다."
+        },
+        {
+          "source": "solution",
+          "quote": "ㄴ. 양의 상관관계는 증가하는 경향이지 모든 점이 증가한다는 뜻은 아닙니다."
+        },
+        {
+          "source": "solution",
+          "quote": "ㅁ. 점이 기울어진 직선에 가까이 모이면 상관관계가 강하므로 옳습니다."
+        }
+      ],
+      "scenarioNote": "정의 및 증가경향 반례",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "순서쌍",
+            "src": "stem",
+            "quote": "두 종류의 자료를 조사하여 얻은 순서쌍이다. A, B의 상관관계와 각각 비슷한 사례를 바르게 짝지은 것은?"
+          },
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "두 종류의 자료를 조사하여 얻은 순서쌍이다. A, B의 상관관계와 각각 비슷한 사례를 바르게 짝지은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상관관계",
+            "src": "stem",
+            "quote": "두 종류의 자료를 조사하여 얻은 순서쌍이다. A, B의 상관관계와 각각 비슷한 사례를 바르게 짝지은 것은?"
+          },
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "두 종류의 자료를 조사하여 얻은 순서쌍이다. A, B의 상관관계와 각각 비슷한 사례를 바르게 짝지은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "상관관계",
+            "src": "solution",
+            "quote": "따라서 A는 음의 상관관계입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "순서쌍",
+            "src": "solution",
+            "quote": "A는 첫 번째 수가 증가할수록 두 번째 수가 대체로 감소합니다.\n따라서 A는 음의 상관관계입니다.\nB는 첫 번째 수가 증가할수록 두 번째 수가 대체로 증가합니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 16 해설의 결정 단계에서 순서쌍 개념을 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "따라서 A는 음의 상관관계입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "A는 첫 번째 수가 증가할수록 두 번째 수가 대체로 감소합니다.\n따라서 A는 음의 상관관계입니다.\nB는 첫 번째 수가 증가할수록 두 번째 수가 대체로 증가합니다."
+        }
+      ],
+      "scenarioNote": "A 음·B 양",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $O$에 내접하는 오각형 $ABCDE$의 꼭짓점이 이 순서로 놓여 있다. $\\angle ABC=90^\\circ$, $AB=\\sqrt3$, $BC=CD=1$, $AE=DE$일 때, $\\angle CDE$의 크기는? [5점]"
+          },
+          {
+            "term": "다각형",
+            "src": "stem",
+            "quote": "원 $O$에 내접하는 오각형 $ABCDE$의 꼭짓점이 이 순서로 놓여 있다. $\\angle ABC=90^\\circ$, $AB=\\sqrt3$, $BC=CD=1$, $AE=DE$일 때, $\\angle CDE$의 크기는? [5점]"
+          },
+          {
+            "term": "현",
+            "src": "stem",
+            "quote": "원 $O$에 내접하는 오각형 $ABCDE$의 꼭짓점이 이 순서로 놓여 있다. $\\angle ABC=90^\\circ$, $AB=\\sqrt3$, $BC=CD=1$, $AE=DE$일 때, $\\angle CDE$의 크기는? [5점]"
+          },
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "원 $O$에 내접하는 오각형 $ABCDE$의 꼭짓점이 이 순서로 놓여 있다. $\\angle ABC=90^\\circ$, $AB=\\sqrt3$, $BC=CD=1$, $AE=DE$일 때, $\\angle CDE$의 크기는? [5점]"
+          },
+          {
+            "term": "오각형",
+            "src": "stem",
+            "quote": "원 $O$에 내접하는 오각형 $ABCDE$의 꼭짓점이 이 순서로 놓여 있다. $\\angle ABC=90^\\circ$, $AB=\\sqrt3$, $BC=CD=1$, $AE=DE$일 때, $\\angle CDE$의 크기는? [5점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "원주각",
+            "src": "stem",
+            "quote": "원 $O$에 내접하는 오각형 $ABCDE$의 꼭짓점이 이 순서로 놓여 있다. $\\angle ABC=90^\\circ$, $AB=\\sqrt3$, $BC=CD=1$, $AE=DE$일 때, $\\angle CDE$의 크기는? [5점]"
+          },
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "원 $O$에 내접하는 오각형 $ABCDE$의 꼭짓점이 이 순서로 놓여 있다. $\\angle ABC=90^\\circ$, $AB=\\sqrt3$, $BC=CD=1$, $AE=DE$일 때, $\\angle CDE$의 크기는? [5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "피타고라스 정리에 의해 $AC^2=3+1=4$이므로 반지름은 $1$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "지름",
+            "src": "solution",
+            "quote": "$\\angle ABC=90^\\circ$이므로 $AC$는 원의 지름입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "이등변삼각형",
+            "src": "solution",
+            "quote": "$\\angle ABC=90^\\circ$이므로 $AC$는 원의 지름입니다.\n피타고라스 정리에 의해 $AC^2=3+1=4$이므로 반지름은 $1$입니다.\n$AB=\\sqrt3$인 현의 반은 $\\dfrac{\\sqrt3}{2}$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 17 해설의 결정 단계에서 이등변삼각형 개념을 사용한다."
+          },
+          {
+            "term": "중심각",
+            "src": "solution",
+            "quote": "반지름과 현의 중점으로 만든 직각삼각형에서 반 중심각이 $60^\\circ$이므로 작은 중심각은 $120^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "원주각",
+            "src": "solution",
+            "quote": "$\\angle ABC=90^\\circ$이므로 $AC$는 원의 지름입니다.\n피타고라스 정리에 의해 $AC^2=3+1=4$이므로 반지름은 $1$입니다.\n$AB=\\sqrt3$인 현의 반은 $\\dfrac{\\sqrt3}{2}$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 17 해설의 결정 단계에서 원주각 개념을 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "내접",
+            "src": "stem",
+            "quote": "원 $O$에 내접하는 오각형 $ABCDE$의 꼭짓점이 이 순서로 놓여 있다. $\\angle ABC=90^\\circ$, $AB=\\sqrt3$, $BC=CD=1$, $AE=DE$일 때, $\\angle CDE$의 크기는? [5점]"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "피타고라스 정리에 의해 $AC^2=3+1=4$이므로 반지름은 $1$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "$\\angle ABC=90^\\circ$이므로 $AC$는 원의 지름입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "$\\angle ABC=90^\\circ$이므로 $AC$는 원의 지름입니다.\n피타고라스 정리에 의해 $AC^2=3+1=4$이므로 반지름은 $1$입니다.\n$AB=\\sqrt3$인 현의 반은 $\\dfrac{\\sqrt3}{2}$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "반지름과 현의 중점으로 만든 직각삼각형에서 반 중심각이 $60^\\circ$이므로 작은 중심각은 $120^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "$\\angle ABC=90^\\circ$이므로 $AC$는 원의 지름입니다.\n피타고라스 정리에 의해 $AC^2=3+1=4$이므로 반지름은 $1$입니다.\n$AB=\\sqrt3$인 현의 반은 $\\dfrac{\\sqrt3}{2}$입니다."
+        }
+      ],
+      "scenarioNote": "CE의 D를 포함하지 않는 호",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "서로 다른 점 $A,C$는 직선 $BD$의 같은 쪽에 있다. $\\angle BAD=90^\\circ$, $AB=6$, $AD=8$, $BC=CD=5\\sqrt2$일 때, 선분 $AC$의 길이는? [5점]"
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "서로 다른 점 $A,C$는 직선 $BD$의 같은 쪽에 있다. $\\angle BAD=90^\\circ$, $AB=6$, $AD=8$, $BC=CD=5\\sqrt2$일 때, 선분 $AC$의 길이는? [5점]"
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "서로 다른 점 $A,C$는 직선 $BD$의 같은 쪽에 있다. $\\angle BAD=90^\\circ$, $AB=6$, $AD=8$, $BC=CD=5\\sqrt2$일 때, 선분 $AC$의 길이는? [5점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "서로 다른 점 $A,C$는 직선 $BD$의 같은 쪽에 있다. $\\angle BAD=90^\\circ$, $AB=6$, $AD=8$, $BC=CD=5\\sqrt2$일 때, 선분 $AC$의 길이는? [5점]"
+          },
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "서로 다른 점 $A,C$는 직선 $BD$의 같은 쪽에 있다. $\\angle BAD=90^\\circ$, $AB=6$, $AD=8$, $BC=CD=5\\sqrt2$일 때, 선분 $AC$의 길이는? [5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "피타고라스 정리의 역에 의해 $\\angle BCD=90^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "직각삼각형의 닮음에서 $BH=\\dfrac{AB^2}{BD}=\\dfrac{18}{5}$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중점",
+            "src": "solution",
+            "quote": "$BD$의 중점을 $M$, $A$에서 $BD$에 내린 수선의 발을 $H$라 합니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "수선",
+            "src": "solution",
+            "quote": "$BD$의 중점을 $M$, $A$에서 $BD$에 내린 수선의 발을 $H$라 합니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "같은쪽",
+            "src": "stem",
+            "quote": "서로 다른 점 $A,C$는 직선 $BD$의 같은 쪽에 있다. $\\angle BAD=90^\\circ$, $AB=6$, $AD=8$, $BC=CD=5\\sqrt2$일 때, 선분 $AC$의 길이는? [5점]"
+          },
+          {
+            "term": "서로다른점",
+            "src": "stem",
+            "quote": "서로 다른 점 $A,C$는 직선 $BD$의 같은 쪽에 있다. $\\angle BAD=90^\\circ$, $AB=6$, $AD=8$, $BC=CD=5\\sqrt2$일 때, 선분 $AC$의 길이는? [5점]"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "피타고라스 정리의 역에 의해 $\\angle BCD=90^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "직각삼각형의 닮음에서 $BH=\\dfrac{AB^2}{BD}=\\dfrac{18}{5}$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "$BD$의 중점을 $M$, $A$에서 $BD$에 내린 수선의 발을 $H$라 합니다."
+        },
+        {
+          "source": "solution",
+          "quote": "$BD$의 중점을 $M$, $A$에서 $BD$에 내린 수선의 발을 $H$라 합니다."
+        }
+      ],
+      "scenarioNote": "직교좌표 B(6,0),D(0,8),C(-1,1)",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "A, B 두 모둠의 기록이 다음과 같다. 두 모둠의 전체 학생은 12명이고 평균은 10, 분산은 7.5이다. A모둠에 기록이 6, 14인 학생을 각각 한 명씩, B모둠에 기록이 10인 학생 한 명을 더하였다. 추가 후 분산이 더 작은 모둠과 분산을 바르게 짝지은 것은?"
+          },
+          {
+            "term": "분산",
+            "src": "stem",
+            "quote": "A, B 두 모둠의 기록이 다음과 같다. 두 모둠의 전체 학생은 12명이고 평균은 10, 분산은 7.5이다. A모둠에 기록이 6, 14인 학생을 각각 한 명씩, B모둠에 기록이 10인 학생 한 명을 더하였다. 추가 후 분산이 더 작은 모둠과 분산을 바르게 짝지은 것은?"
+          },
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "A, B 두 모둠의 기록이 다음과 같다. 두 모둠의 전체 학생은 12명이고 평균은 10, 분산은 7.5이다. A모둠에 기록이 6, 14인 학생을 각각 한 명씩, B모둠에 기록이 10인 학생 한 명을 더하였다. 추가 후 분산이 더 작은 모둠과 분산을 바르게 짝지은 것은?"
+          },
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "A, B 두 모둠의 기록이 다음과 같다. 두 모둠의 전체 학생은 12명이고 평균은 10, 분산은 7.5이다. A모둠에 기록이 6, 14인 학생을 각각 한 명씩, B모둠에 기록이 10인 학생 한 명을 더하였다. 추가 후 분산이 더 작은 모둠과 분산을 바르게 짝지은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "분산",
+            "src": "stem",
+            "quote": "A, B 두 모둠의 기록이 다음과 같다. 두 모둠의 전체 학생은 12명이고 평균은 10, 분산은 7.5이다. A모둠에 기록이 6, 14인 학생을 각각 한 명씩, B모둠에 기록이 10인 학생 한 명을 더하였다. 추가 후 분산이 더 작은 모둠과 분산을 바르게 짝지은 것은?"
+          },
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "A, B 두 모둠의 기록이 다음과 같다. 두 모둠의 전체 학생은 12명이고 평균은 10, 분산은 7.5이다. A모둠에 기록이 6, 14인 학생을 각각 한 명씩, B모둠에 기록이 10인 학생 한 명을 더하였다. 추가 후 분산이 더 작은 모둠과 분산을 바르게 짝지은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "연립일차방정식",
+            "src": "solution",
+            "quote": "전체 학생은 12명이므로 $x+y=12$입니다.\n전체 편차 제곱합은 $12\\times7.5=90$입니다.\n두 모둠 평균은 10으로 같으므로 $4x+10y=90$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 19 해설의 결정 단계에서 연립일차방정식 개념을 사용한다."
+          },
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "두 모둠 평균은 10으로 같으므로 $4x+10y=90$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "편차",
+            "src": "solution",
+            "quote": "전체 편차 제곱합은 $12\\times7.5=90$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "제곱합",
+            "src": "solution",
+            "quote": "전체 편차 제곱합은 $12\\times7.5=90$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분산",
+            "src": "solution",
+            "quote": "A의 새 분산은 $\\dfrac{52}{7}$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "전체 학생은 12명이므로 $x+y=12$입니다.\n전체 편차 제곱합은 $12\\times7.5=90$입니다.\n두 모둠 평균은 10으로 같으므로 $4x+10y=90$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "두 모둠 평균은 10으로 같으므로 $4x+10y=90$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "전체 편차 제곱합은 $12\\times7.5=90$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "전체 편차 제곱합은 $12\\times7.5=90$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "A의 새 분산은 $\\dfrac{52}{7}$입니다."
+        }
+      ],
+      "scenarioNote": "A:7.428571428571429 B:8.75",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "순서쌍",
+            "src": "stem",
+            "quote": "학생 10명의 두 차례 실기 점수를 순서쌍 $(x,y)$로 기록하였다. 다음 설명 중 옳은 것만 고른 것은?"
+          },
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "학생 10명의 두 차례 실기 점수를 순서쌍 $(x,y)$로 기록하였다. 다음 설명 중 옳은 것만 고른 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "중앙값",
+            "src": "stem",
+            "quote": "ㄴ. 첫 번째 점수의 중앙값이 두 번째보다 크다."
+          },
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "ㄷ. 두 번째 점수가 첫 번째보다 높은 학생의 비율은 $\\dfrac3{10}$이다."
+          },
+          {
+            "term": "상관관계",
+            "src": "stem",
+            "quote": "ㄱ. 두 차례 점수에는 양의 상관관계가 있다."
+          },
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "학생 10명의 두 차례 실기 점수를 순서쌍 $(x,y)$로 기록하였다. 다음 설명 중 옳은 것만 고른 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "중앙값",
+            "src": "solution",
+            "quote": "ㄴ. 첫 점수의 가운데 두 값은 5, 6이고 두 번째 점수의 가운데 두 값도 5, 6입니다. 중앙값은 둘 다 5.5입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "상관관계",
+            "src": "solution",
+            "quote": "ㄱ. 첫 점수가 커질수록 두 번째 점수도 대체로 커지므로 양의 상관관계입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "ㄱ. 첫 점수가 커질수록 두 번째 점수도 대체로 커지므로 양의 상관관계입니다.\nㄴ. 첫 점수의 가운데 두 값은 5, 6이고 두 번째 점수의 가운데 두 값도 5, 6입니다. 중앙값은 둘 다 5.5입니다.\nㄷ. $y>x$인 점은 $(2,3),(3,4),(5,6)$의 세 개이므로 비율은 $\\dfrac3{10}$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 20 해설의 결정 단계에서 절댓값 개념을 사용한다."
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "ㄱ. 첫 점수가 커질수록 두 번째 점수도 대체로 커지므로 양의 상관관계입니다.\nㄴ. 첫 점수의 가운데 두 값은 5, 6이고 두 번째 점수의 가운데 두 값도 5, 6입니다. 중앙값은 둘 다 5.5입니다.\nㄷ. $y>x$인 점은 $(2,3),(3,4),(5,6)$의 세 개이므로 비율은 $\\dfrac3{10}$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 20 해설의 결정 단계에서 개수 개념을 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "ㄴ. 첫 점수의 가운데 두 값은 5, 6이고 두 번째 점수의 가운데 두 값도 5, 6입니다. 중앙값은 둘 다 5.5입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "ㄱ. 첫 점수가 커질수록 두 번째 점수도 대체로 커지므로 양의 상관관계입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "ㄱ. 첫 점수가 커질수록 두 번째 점수도 대체로 커지므로 양의 상관관계입니다.\nㄴ. 첫 점수의 가운데 두 값은 5, 6이고 두 번째 점수의 가운데 두 값도 5, 6입니다. 중앙값은 둘 다 5.5입니다.\nㄷ. $y>x$인 점은 $(2,3),(3,4),(5,6)$의 세 개이므로 비율은 $\\dfrac3{10}$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "ㄱ. 첫 점수가 커질수록 두 번째 점수도 대체로 커지므로 양의 상관관계입니다.\nㄴ. 첫 점수의 가운데 두 값은 5, 6이고 두 번째 점수의 가운데 두 값도 5, 6입니다. 중앙값은 둘 다 5.5입니다.\nㄷ. $y>x$인 점은 $(2,3),(3,4),(5,6)$의 세 개이므로 비율은 $\\dfrac3{10}$입니다."
+        }
+      ],
+      "scenarioNote": "중앙값 5.5/5.5, y>x 3, 차≤1 9, 양쪽≥8 3",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "정다각형",
+            "src": "stem",
+            "quote": "[서술형1] 원에 정다각형이 내접한다. 연속한 네 꼭짓점 $A,B,C,D$를 순서대로 잡고, 호 $ABCD$의 바깥쪽 원 위에 다른 꼭짓점 $E$를 잡았다. $\\angle AED=54^\\circ$일 때, 정다각형의 변의 개수를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          },
+          {
+            "term": "원주각",
+            "src": "stem",
+            "quote": "[서술형1] 원에 정다각형이 내접한다. 연속한 네 꼭짓점 $A,B,C,D$를 순서대로 잡고, 호 $ABCD$의 바깥쪽 원 위에 다른 꼭짓점 $E$를 잡았다. $\\angle AED=54^\\circ$일 때, 정다각형의 변의 개수를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          },
+          {
+            "term": "호",
+            "src": "stem",
+            "quote": "[서술형1] 원에 정다각형이 내접한다. 연속한 네 꼭짓점 $A,B,C,D$를 순서대로 잡고, 호 $ABCD$의 바깥쪽 원 위에 다른 꼭짓점 $E$를 잡았다. $\\angle AED=54^\\circ$일 때, 정다각형의 변의 개수를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "정다각형",
+            "src": "stem",
+            "quote": "[서술형1] 원에 정다각형이 내접한다. 연속한 네 꼭짓점 $A,B,C,D$를 순서대로 잡고, 호 $ABCD$의 바깥쪽 원 위에 다른 꼭짓점 $E$를 잡았다. $\\angle AED=54^\\circ$일 때, 정다각형의 변의 개수를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "[서술형1] 원에 정다각형이 내접한다. 연속한 네 꼭짓점 $A,B,C,D$를 순서대로 잡고, 호 $ABCD$의 바깥쪽 원 위에 다른 꼭짓점 $E$를 잡았다. $\\angle AED=54^\\circ$일 때, 정다각형의 변의 개수를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          },
+          {
+            "term": "변의개수",
+            "src": "stem",
+            "quote": "[서술형1] 원에 정다각형이 내접한다. 연속한 네 꼭짓점 $A,B,C,D$를 순서대로 잡고, 호 $ABCD$의 바깥쪽 원 위에 다른 꼭짓점 $E$를 잡았다. $\\angle AED=54^\\circ$일 때, 정다각형의 변의 개수를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          }
+        ],
+        "method": [
+          {
+            "term": "원주각",
+            "src": "solution",
+            "quote": "원주각 $\\angle AED$에 대응하는 호 $ABCD$의 중심각은 $2\\times54^\\circ=108^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중심각",
+            "src": "solution",
+            "quote": "원주각 $\\angle AED$에 대응하는 호 $ABCD$의 중심각은 $2\\times54^\\circ=108^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "호",
+            "src": "solution",
+            "quote": "호 $ABCD$는 같은 길이의 작은 호 세 개로 이루어집니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례",
+            "src": "solution",
+            "quote": "호 $ABCD$는 같은 길이의 작은 호 세 개로 이루어집니다.\n원주각 $\\angle AED$에 대응하는 호 $ABCD$의 중심각은 $2\\times54^\\circ=108^\\circ$입니다.\n한 변에 대응하는 중심각은 $108^\\circ\\div3=36^\\circ$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 21 해설의 결정 단계에서 비례 개념을 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "내접",
+            "src": "stem",
+            "quote": "[서술형1] 원에 정다각형이 내접한다. 연속한 네 꼭짓점 $A,B,C,D$를 순서대로 잡고, 호 $ABCD$의 바깥쪽 원 위에 다른 꼭짓점 $E$를 잡았다. $\\angle AED=54^\\circ$일 때, 정다각형의 변의 개수를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "원주각 $\\angle AED$에 대응하는 호 $ABCD$의 중심각은 $2\\times54^\\circ=108^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "원주각 $\\angle AED$에 대응하는 호 $ABCD$의 중심각은 $2\\times54^\\circ=108^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "호 $ABCD$는 같은 길이의 작은 호 세 개로 이루어집니다."
+        },
+        {
+          "source": "solution",
+          "quote": "호 $ABCD$는 같은 길이의 작은 호 세 개로 이루어집니다.\n원주각 $\\angle AED$에 대응하는 호 $ABCD$의 중심각은 $2\\times54^\\circ=108^\\circ$입니다.\n한 변에 대응하는 중심각은 $108^\\circ\\div3=36^\\circ$입니다."
+        }
+      ],
+      "scenarioNote": "중심각 총합",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "[서술형2] 원 $O$에서 $AB$는 지름이고, 한 반원 위에 $A,D,C,B$가 이 순서로 놓여 있다. 점 $D$에서의 접선과 현 $DA$가 이루는 예각은 $20^\\circ$이고 호 $DC$의 길이는 호 $AD$의 길이의 두 배이다. $\\angle BAC$의 크기를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          },
+          {
+            "term": "반원",
+            "src": "stem",
+            "quote": "[서술형2] 원 $O$에서 $AB$는 지름이고, 한 반원 위에 $A,D,C,B$가 이 순서로 놓여 있다. 점 $D$에서의 접선과 현 $DA$가 이루는 예각은 $20^\\circ$이고 호 $DC$의 길이는 호 $AD$의 길이의 두 배이다. $\\angle BAC$의 크기를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          },
+          {
+            "term": "접선",
+            "src": "stem",
+            "quote": "[서술형2] 원 $O$에서 $AB$는 지름이고, 한 반원 위에 $A,D,C,B$가 이 순서로 놓여 있다. 점 $D$에서의 접선과 현 $DA$가 이루는 예각은 $20^\\circ$이고 호 $DC$의 길이는 호 $AD$의 길이의 두 배이다. $\\angle BAC$의 크기를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          },
+          {
+            "term": "호",
+            "src": "stem",
+            "quote": "[서술형2] 원 $O$에서 $AB$는 지름이고, 한 반원 위에 $A,D,C,B$가 이 순서로 놓여 있다. 점 $D$에서의 접선과 현 $DA$가 이루는 예각은 $20^\\circ$이고 호 $DC$의 길이는 호 $AD$의 길이의 두 배이다. $\\angle BAC$의 크기를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "원주각",
+            "src": "stem",
+            "quote": "[서술형2] 원 $O$에서 $AB$는 지름이고, 한 반원 위에 $A,D,C,B$가 이 순서로 놓여 있다. 점 $D$에서의 접선과 현 $DA$가 이루는 예각은 $20^\\circ$이고 호 $DC$의 길이는 호 $AD$의 길이의 두 배이다. $\\angle BAC$의 크기를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          },
+          {
+            "term": "각",
+            "src": "stem",
+            "quote": "[서술형2] 원 $O$에서 $AB$는 지름이고, 한 반원 위에 $A,D,C,B$가 이 순서로 놓여 있다. 점 $D$에서의 접선과 현 $DA$가 이루는 예각은 $20^\\circ$이고 호 $DC$의 길이는 호 $AD$의 길이의 두 배이다. $\\angle BAC$의 크기를 구하는 과정을 서술하시오. [5점, 부분점수 있음]"
+          }
+        ],
+        "method": [
+          {
+            "term": "접선과현이이루는각",
+            "src": "solution",
+            "quote": "접선과 현 $DA$가 이루는 예각이 $20^\\circ$이므로 작은 호 $AD$에 대응하는 중심각은 $40^\\circ$입니다.\n호의 길이는 같은 원에서 중심각에 비례합니다.\n따라서 호 $DC$에 대응하는 중심각은 $2\\times40^\\circ=80^\\circ$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 22 해설의 결정 단계에서 접선과현이이루는각 개념을 사용한다."
+          },
+          {
+            "term": "중심각",
+            "src": "solution",
+            "quote": "접선과 현 $DA$가 이루는 예각이 $20^\\circ$이므로 작은 호 $AD$에 대응하는 중심각은 $40^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례",
+            "src": "solution",
+            "quote": "호의 길이는 같은 원에서 중심각에 비례합니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "원주각",
+            "src": "solution",
+            "quote": "$\\angle BAC$는 호 $BC$를 바라보는 원주각이므로 $60^\\circ\\div2=30^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "접선과 현 $DA$가 이루는 예각이 $20^\\circ$이므로 작은 호 $AD$에 대응하는 중심각은 $40^\\circ$입니다.\n호의 길이는 같은 원에서 중심각에 비례합니다.\n따라서 호 $DC$에 대응하는 중심각은 $2\\times40^\\circ=80^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "접선과 현 $DA$가 이루는 예각이 $20^\\circ$이므로 작은 호 $AD$에 대응하는 중심각은 $40^\\circ$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "호의 길이는 같은 원에서 중심각에 비례합니다."
+        },
+        {
+          "source": "solution",
+          "quote": "$\\angle BAC$는 호 $BC$를 바라보는 원주각이므로 $60^\\circ\\div2=30^\\circ$입니다."
+        }
+      ],
+      "scenarioNote": "반원 남은 호",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 23,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "src": "stem",
+            "quote": "[서술형3] 자료 $9,11,12,x,y$의 평균은 $12$이고 분산은 $10$이다. $xy$의 값을 분산의 뜻을 이용하여 구하는 과정을 서술하시오. [4점, 부분점수 있음]"
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "[서술형3] 자료 $9,11,12,x,y$의 평균은 $12$이고 분산은 $10$이다. $xy$의 값을 분산의 뜻을 이용하여 구하는 과정을 서술하시오. [4점, 부분점수 있음]"
+          },
+          {
+            "term": "분산",
+            "src": "stem",
+            "quote": "[서술형3] 자료 $9,11,12,x,y$의 평균은 $12$이고 분산은 $10$이다. $xy$의 값을 분산의 뜻을 이용하여 구하는 과정을 서술하시오. [4점, 부분점수 있음]"
+          },
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "[서술형3] 자료 $9,11,12,x,y$의 평균은 $12$이고 분산은 $10$이다. $xy$의 값을 분산의 뜻을 이용하여 구하는 과정을 서술하시오. [4점, 부분점수 있음]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "[서술형3] 자료 $9,11,12,x,y$의 평균은 $12$이고 분산은 $10$이다. $xy$의 값을 분산의 뜻을 이용하여 구하는 과정을 서술하시오. [4점, 부분점수 있음]"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "다섯 자료의 합은 $5\\times12=60$입니다.\n$9+11+12+x+y=60$이므로 $x+y=28$입니다.\n분산의 뜻에 따라",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 23 해설의 결정 단계에서 평균 개념을 사용한다."
+          },
+          {
+            "term": "편차",
+            "src": "solution",
+            "quote": "다섯 자료의 합은 $5\\times12=60$입니다.\n$9+11+12+x+y=60$이므로 $x+y=28$입니다.\n분산의 뜻에 따라",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 23 해설의 결정 단계에서 편차 개념을 사용한다."
+          },
+          {
+            "term": "제곱합",
+            "src": "solution",
+            "quote": "다섯 자료의 합은 $5\\times12=60$입니다.\n$9+11+12+x+y=60$이므로 $x+y=28$입니다.\n분산의 뜻에 따라",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 23 해설의 결정 단계에서 제곱합 개념을 사용한다."
+          },
+          {
+            "term": "곱셈공식",
+            "src": "solution",
+            "quote": "다섯 자료의 합은 $5\\times12=60$입니다.\n$9+11+12+x+y=60$이므로 $x+y=28$입니다.\n분산의 뜻에 따라",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 23 해설의 결정 단계에서 곱셈공식 개념을 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "다섯 자료의 합은 $5\\times12=60$입니다.\n$9+11+12+x+y=60$이므로 $x+y=28$입니다.\n분산의 뜻에 따라"
+        },
+        {
+          "source": "solution",
+          "quote": "다섯 자료의 합은 $5\\times12=60$입니다.\n$9+11+12+x+y=60$이므로 $x+y=28$입니다.\n분산의 뜻에 따라"
+        },
+        {
+          "source": "solution",
+          "quote": "다섯 자료의 합은 $5\\times12=60$입니다.\n$9+11+12+x+y=60$이므로 $x+y=28$입니다.\n분산의 뜻에 따라"
+        },
+        {
+          "source": "solution",
+          "quote": "다섯 자료의 합은 $5\\times12=60$입니다.\n$9+11+12+x+y=60$이므로 $x+y=28$입니다.\n분산의 뜻에 따라"
+        }
+      ],
+      "scenarioNote": "제곱합을 평균과 분산으로 계산",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    },
+    {
+      "sourceOrdinal": 24,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "순서쌍",
+            "src": "stem",
+            "quote": "[서술형4] 열 학생의 두 과목 점수를 순서쌍 $(x,y)$로 기록했다. 확인된 일곱 점은 아래와 같으며, 나머지 세 점은 $x$가 70, 80, 90 중 하나이고 $y$가 80, 90 중 하나인 격자점이다. 같은 점은 중복되지 않는다."
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "- 전체 $x$의 평균은 66점이고, 유일한 최빈값은 70점이다."
+          },
+          {
+            "term": "최빈값",
+            "src": "stem",
+            "quote": "- 전체 $x$의 평균은 66점이고, 유일한 최빈값은 70점이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서쌍",
+            "src": "stem",
+            "quote": "[서술형4] 열 학생의 두 과목 점수를 순서쌍 $(x,y)$로 기록했다. 확인된 일곱 점은 아래와 같으며, 나머지 세 점은 $x$가 70, 80, 90 중 하나이고 $y$가 80, 90 중 하나인 격자점이다. 같은 점은 중복되지 않는다."
+          },
+          {
+            "term": "비율",
+            "src": "stem",
+            "quote": "(3) 두 점수가 같은 학생의 비율을 구하시오. (1점) [6점, 부분점수 있음]"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "(1) 전체 $x$의 합은 $66\\times10=660$입니다.\n확인된 일곱 $x$값의 합은 $40+50+60+60+70+70+80=430$입니다.\n따라서 세 점의 $x$값의 합은 $230$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 24 해설의 결정 단계에서 평균 개념을 사용한다."
+          },
+          {
+            "term": "최빈값",
+            "src": "solution",
+            "quote": "이때 $70$이 총 네 번으로 유일한 최빈값입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "(1) 전체 $x$의 합은 $66\\times10=660$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "개수",
+            "src": "solution",
+            "quote": "(1) 전체 $x$의 합은 $66\\times10=660$입니다.\n확인된 일곱 $x$값의 합은 $40+50+60+60+70+70+80=430$입니다.\n따라서 세 점의 $x$값의 합은 $230$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "문항 24 해설의 결정 단계에서 개수 개념을 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "[서술형4] 열 학생의 두 과목 점수를 순서쌍 $(x,y)$로 기록했다. 확인된 일곱 점은 아래와 같으며, 나머지 세 점은 $x$가 70, 80, 90 중 하나이고 $y$가 80, 90 중 하나인 격자점이다. 같은 점은 중복되지 않는다."
+          },
+          {
+            "term": "서로다른점",
+            "src": "stem",
+            "quote": "[서술형4] 열 학생의 두 과목 점수를 순서쌍 $(x,y)$로 기록했다. 확인된 일곱 점은 아래와 같으며, 나머지 세 점은 $x$가 70, 80, 90 중 하나이고 $y$가 80, 90 중 하나인 격자점이다. 같은 점은 중복되지 않는다."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "source": "solution",
+          "quote": "(1) 전체 $x$의 합은 $66\\times10=660$입니다.\n확인된 일곱 $x$값의 합은 $40+50+60+60+70+70+80=430$입니다.\n따라서 세 점의 $x$값의 합은 $230$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "이때 $70$이 총 네 번으로 유일한 최빈값입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "(1) 전체 $x$의 합은 $66\\times10=660$입니다."
+        },
+        {
+          "source": "solution",
+          "quote": "(1) 전체 $x$의 합은 $66\\times10=660$입니다.\n확인된 일곱 $x$값의 합은 $40+50+60+60+70+70+80=430$입니다.\n따라서 세 점의 $x$값의 합은 $230$입니다."
+        }
+      ],
+      "scenarioNote": "후보 조합 전수 탐색",
+      "reasons": {
+        "given": "발문의 수학적 대상과 자료",
+        "goal": "발문이 요구하는 대상 및 판정",
+        "method": "해설의 핵심 정리 및 결정적 계산 구조",
+        "condition": "발문에서 실제로 주어진 제한"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "note": "후속 작업에서 용어·형식·결정 단계 재결속; 외부 독립 승인 미실행"
+      }
+    }
+  ]
+}

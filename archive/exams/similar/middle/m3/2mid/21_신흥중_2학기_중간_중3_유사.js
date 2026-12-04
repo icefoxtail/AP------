@@ -149,11 +149,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_중간_중3_유사/q03-problem.plan.json",
     "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q03-solution.svg",
     "solutionImageAlt": "해설 그림: 해설: 직선 y=2x+6과 양의 x축의 예각 및 해설의 기울기 1:2",
     "solutionImageCaption": "해설 도식: 직선 y=2x+6과 양의 x축의 예각 및 해설의 기울기 1:2",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_신흥중_2학기_중간_중3_유사/q3-problem.svg",
+    "imageAlt": "직선 y=2x+6과 x축의 양의 방향이 이루는 예각 a",
+    "imageCaption": "직선 y=2x+6과 x축의 양의 방향이 이루는 예각 a",
+    "imageSize": "full"
   },
   {
     "id": 4,
@@ -199,7 +203,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "해설: 실제 3차원 정육면체 모델의 AG 공간 대각선과 GE 밑면 대각선",
+    "solutionImageCaption": "해설 도식: 실제 3차원 정육면체 모델의 AG 공간 대각선과 GE 밑면 대각선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_중간_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -1063,7 +1072,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_중간_중3_유사/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설: 관측점에서 탑까지 수평거리 100m와 35도 앙각",
+    "solutionImageCaption": "해설 도식: 관측점에서 탑까지 수평거리 100m와 35도 앙각",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_중간_중3_유사/q21-solution.plan.json",
+    "image": "assets/images/21_신흥중_2학기_중간_중3_유사/q21-problem.svg",
+    "imageAlt": "탑에서 수평으로 100m 떨어진 관측점에서 본 35도 앙각",
+    "imageCaption": "탑에서 수평으로 100m 떨어진 관측점에서 본 35도 앙각",
+    "imageSize": "full"
   },
   {
     "id": 22,
@@ -1107,7 +1125,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q22-solution.svg",
     "solutionImageAlt": "해설 그림: 해설: 정사각형의 중점 M,N과 각 MBN=x 및 삼각형 BMN",
     "solutionImageCaption": "해설 도식: 정사각형의 중점 M,N과 각 MBN=x 및 삼각형 BMN",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_신흥중_2학기_중간_중3_유사/q22-problem.svg",
+    "imageAlt": "정사각형 ABCD에서 AD와 CD의 중점 M,N, 각 MBN=x",
+    "imageCaption": "정사각형 ABCD에서 AD와 CD의 중점 M,N, 각 MBN=x",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_중간_중3_유사/q22-problem.plan.json"
   },
   {
     "id": 23,

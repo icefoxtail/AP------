@@ -207,7 +207,12 @@ window.questionBank = [
     "sourceQid": 5,
     "variationType": "EXAM_FOLLOWUP",
     "followupKind": "CONFIRMATION",
-    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_제일고_1학기_중간_고2_대수.js#q5"
+    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_제일고_1학기_중간_고2_대수.js#q5",
+    "solutionImage": "assets/images/26_제일고_1학기_중간_고2_대수_유사2/q5-solution.svg",
+    "solutionImageAlt": "수직선 위 1과 7, 8은 열린 경계이며, 1과 7 사이의 정수 2부터 6까지가 조건을 만족한다.",
+    "solutionImageCaption": "진수 조건과 밑 조건의 공통 범위는 1<x<8에서 x=7을 제외한다. 정수 후보는 2, 3, 4, 5, 6이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_1학기_중간_고2_대수_유사2/q05-solution.plan.json"
   },
   {
     "id": 6,

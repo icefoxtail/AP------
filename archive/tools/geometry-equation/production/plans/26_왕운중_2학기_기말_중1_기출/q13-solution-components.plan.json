@@ -1,0 +1,78 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "bottom",
+      "kind": "HEMISPHERE",
+      "radius": 3,
+      "orientation": "APEX_DOWN"
+    },
+    {
+      "id": "middle",
+      "kind": "CYLINDER",
+      "radius": 3,
+      "height": 6
+    },
+    {
+      "id": "top",
+      "kind": "CONE",
+      "radius": 3,
+      "height": 3
+    }
+  ],
+  "dims": [
+    {
+      "solid": "bottom",
+      "radius": "center",
+      "label": "3"
+    },
+    {
+      "solid": "middle",
+      "height": true,
+      "label": "6"
+    },
+    {
+      "solid": "top",
+      "height": true,
+      "label": "3"
+    }
+  ],
+  "solidCaption": {
+    "text": "아래부터 반구·원기둥·원뿔"
+  },
+  "caption": "회전체를 아래부터 반구·원기둥·원뿔로 나누어 보였다. 반지름은 모두 3cm이며 각 부피 18π, 54π, 9π를 더하면 81πcm³이다.",
+  "sourceQuote": "다음 평면도형을 직선 $l$을 회전축으로 하여",
+  "sourceConditions": [
+    {
+      "id": "common-radius",
+      "condition": "원뿔 원기둥 반구의 공통 반지름 3cm",
+      "mappedTo": [
+        "solids[0].radius",
+        "solids[1].radius",
+        "solids[2].radius"
+      ]
+    },
+    {
+      "id": "heights",
+      "condition": "아래에서 반구 높이 3, 원기둥 높이 6, 원뿔 높이 3",
+      "mappedTo": [
+        "solids[1].height",
+        "solids[2].height",
+        "dims"
+      ]
+    },
+    {
+      "id": "stack",
+      "condition": "원뿔-원기둥-반구 연결 순서",
+      "mappedTo": [
+        "solids",
+        "solidCaption"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "회전체의 아래·가운데·위 성분을 분해한 그림으로 비교한다."
+  ],
+  "accessibilityDescription": "왼쪽부터 실제 회전체의 아랫부분 반구, 가운데 원기둥, 윗부분 원뿔을 나란히 그렸다. 공통 반지름은 3센티미터이고 원기둥의 높이는 6센티미터, 원뿔의 높이는 3센티미터이다."
+}

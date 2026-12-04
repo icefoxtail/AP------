@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -3,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-2"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "y=-2x+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "3/2",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "O",
+            "A",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "밑변 3/2, 높이 3인 직각삼각형의 넓이는 9/4이다.",
+  "accessibilityDescription": "좌표축과 직선 사이의 삼각형을 정확한 두 절편으로 강조.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "결정된 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = -2x + 3$이다.   $y$절편은 $3$이고, $x$"
+    },
+    {
+      "id": "c2",
+      "condition": "x절편",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "x = \\dfrac{3}{2}$이다.   그래프와 $x$축, $y"
+    },
+    {
+      "id": "c3",
+      "condition": "y절편",
+      "mappedTo": "graphPlan.overlays.points[2]",
+      "sourceQuote": "$y$절편은 $3$이고, $x$절편은 $0 = -2x + 3 \\i"
+    },
+    {
+      "id": "c4",
+      "condition": "넓이 경계",
+      "mappedTo": "graphPlan.overlays.polygons[0]",
+      "sourceQuote": "직각삼각형의 넓이는  \n\n\n$$\n\\begin{aligned}  \n"
+    }
+  ],
+  "newVisualInformation": [
+    "좌표축과 직선 사이의 삼각형을 정확한 두 절편으로 강조."
+  ]
+}

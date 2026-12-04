@@ -44,7 +44,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "1번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+    "solutionImageCaption": "19_이수중_2학기_기말_중3_유사 1번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -90,7 +95,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "2번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+    "solutionImageCaption": "19_이수중_2학기_기말_중3_유사 2번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -280,7 +290,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "A는 바닥에 닿은 나무 꼭대기, B는 나무 밑동, C는 나무가 부러진 지점이다. AB=15 m이고 ∠BAC=30°이다. BC=5√3 m, AC=10√3 m이다.",
+    "solutionImageCaption": "바닥에 닿은 꼭대기 A와 밑동 B, 부러진 지점 C",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -328,7 +343,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "7번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+    "solutionImageCaption": "19_이수중_2학기_기말_중3_유사 7번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -471,7 +491,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q10-problem.plan.json",
+    "image": "assets/images/19_이수중_2학기_기말_중3_유사/q10-problem.svg",
+    "imageAlt": "반지름이 13 cm인 원 O에서 현 AB에 내린 수선의 발은 M이고 OM=5 cm이다.",
+    "imageCaption": "중심 O인 원에서 현 AB에 내린 수선의 발은 M이다.",
+    "imageSize": "full"
   },
   {
     "id": 11,
@@ -567,7 +591,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "12번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+    "solutionImageCaption": "19_이수중_2학기_기말_중3_유사 12번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -661,7 +690,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "19_이수중_2학기_기말_중3_유사 14번 풀이 관계의 원과 선분 도식",
+    "solutionImageCaption": "19_이수중_2학기_기말_중3_유사 14번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -706,7 +739,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q15-problem.plan.json",
+    "image": "assets/images/19_이수중_2학기_기말_중3_유사/q15-problem.svg",
+    "imageAlt": "첫째 원에서 접선 AT와 현 AP가 이루는 각은 55°이고 중심각 AOP가 x이다. 둘째 원에서 각 OBA는 20°이고 접선 AT와 현 AB가 이루는 예각이 y이다.",
+    "imageCaption": "문제 그림: 접선과 현이 이루는 두 원의 상황 및 주어진 각을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 16,
@@ -752,7 +789,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "16번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+    "solutionImageCaption": "19_이수중_2학기_기말_중3_유사 16번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -800,7 +842,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "17번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+    "solutionImageCaption": "19_이수중_2학기_기말_중3_유사 17번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -846,7 +893,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "18번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+    "solutionImageCaption": "19_이수중_2학기_기말_중3_유사 18번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -886,7 +938,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "19번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+    "solutionImageCaption": "19_이수중_2학기_기말_중3_유사 19번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1012,6 +1069,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "22번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+    "solutionImageCaption": "19_이수중_2학기_기말_중3_유사 22번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q22-solution.plan.json"
   }
 ];

@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "5",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "5를 포함하지 않는 오른쪽 반직선",
+  "accessibilityDescription": "음수로 나누면 부등호가 바뀌어 x>5가 된다. 5는 열린 끝점이고 오른쪽으로 계속된다.",
+  "sourceConditions": [
+    {
+      "id": "solution",
+      "condition": "열린 끝점 5와 오른쪽 반직선",
+      "mappedTo": "numberLine.rows[0].pieces[0]",
+      "sourceQuote": "양변을 음수 $-0.5$로 나누면 부등호의 방향이 바뀌므로  \n$"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 정답 그림과 동일 관계를 해설용으로 분리한다."
+  ]
+}

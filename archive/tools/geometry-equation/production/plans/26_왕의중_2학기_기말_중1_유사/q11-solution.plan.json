@@ -1,0 +1,63 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "처음 물"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 6,
+              "depth": 8
+            },
+            "height": 5
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "남은 물"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 4,
+              "depth": 5
+            },
+            "height": 10
+          }
+        ],
+        "dims": []
+      }
+    }
+  ],
+  "caption": "처음 통과 나중 통에서 서로 다른 밑면과 물 높이를 비교한다.",
+  "accessibilityDescription": "처음 통과 나중 통에서 서로 다른 밑면과 물 높이를 비교한다.",
+  "sourceQuote": "옮긴 물은 $6\\times8\\times5=240$ cm",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "옮긴 물은 $6\\times8\\times5=240$ cm",
+      "condition": "처음 통과 나중 통에서 서로 다른 밑면과 물 높이를 비교한다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "처음 통과 나중 통에서 서로 다른 밑면과 물 높이를 비교한다."
+  ]
+}

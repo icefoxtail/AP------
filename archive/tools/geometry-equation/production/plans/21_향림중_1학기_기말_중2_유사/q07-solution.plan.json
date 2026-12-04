@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "4/3",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "4/3을 포함하는 오른쪽 해집합.",
+  "accessibilityDescription": "4/3을 포함하는 오른쪽 해집합.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부등호 역전 후의 해",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "양변을 음수 $-3$으로 나누면 $x \\ge \\dfrac{4}{3}$"
+    }
+  ],
+  "newVisualInformation": [
+    "4/3을 포함하는 오른쪽 해집합."
+  ]
+}

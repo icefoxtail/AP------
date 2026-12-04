@@ -1,0 +1,236 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "30"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "P",
+    "Q",
+    "B"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "sOQ",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQB",
+      "refs": [
+        "Q",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 450
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "semicircle",
+        "circle": "c",
+        "center": "O",
+        "from": "B",
+        "to": "A",
+        "side": "CCW",
+        "highlight": false
+      },
+      {
+        "id": "ratio0",
+        "circle": "c",
+        "center": "O",
+        "from": "A",
+        "to": "P",
+        "side": "MINOR",
+        "highlight": true,
+        "label": "2t"
+      },
+      {
+        "id": "ratio1",
+        "circle": "c",
+        "center": "O",
+        "from": "P",
+        "to": "Q",
+        "side": "MINOR",
+        "highlight": true,
+        "label": "3t"
+      },
+      {
+        "id": "ratio2",
+        "circle": "c",
+        "center": "O",
+        "from": "Q",
+        "to": "B",
+        "side": "MINOR",
+        "highlight": true,
+        "label": "t"
+      }
+    ]
+  },
+  "caption": "호와 현 및 중심각의 위치 관계",
+  "accessibilityDescription": "호와 현 및 중심각의 위치 관계이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "지름이 $AB$인 반원의 중심은 $O$이고, 반원 위에 $A$, $P$, $Q$, $B$가 이 순서로 놓여 있다. 호 $AP$의 길이는 호 $QB$의 길이의 $2$배이고, 호 $PQ$의 길이는 호 $AP$와 호 $QB$의 길이의 합과 같다. $\\angle PQO+\\angle OQB$의 크기는? (5점)",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "지름이 $AB$인 반원의 중심은 $O$이고, 반원 위에 $A$, "
+    }
+  ],
+  "newVisualInformation": [
+    "점Q에서 서로 다른 두 이등변삼각형의 밑각이 더해짐을 구별한다."
+  ],
+  "sourceQuote": "지름이 $AB$인 반원의 중심은 $O$이고, 반원 위에 $A$, "
+}

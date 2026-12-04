@@ -42,7 +42,12 @@ window.questionBank = [
       "CC_PERIMETER"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_026_타원의정의의활용-타원위의점에서두초점까_고2_유형은행1/q1-problem.svg",
+    "imageAlt": "왼쪽 타원의 나머지 초점 F1과 오른쪽 타원의 나머지 초점 F2 사이에 공통초점 F가 한 직선 위에 있다. 타원 둘은 위쪽 A와 아래쪽 B에서 만나며 사각형 AF1BF2의 네 변과 A 및 B에서 F로 잇는 두 선분이 보인다.",
+    "imageCaption": "왼쪽 장축 길이 16·오른쪽 장축 길이 22인 두 타원이 공통초점 F를 갖고 A·B에서 만나는 사각형 AF₁BF₂",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_026_타원의정의의활용-타원위의점에서두초점까_고2_유형은행1/q01-problem.plan.json"
   },
   {
     "id": 2,
@@ -126,6 +131,11 @@ window.questionBank = [
       "CC_PERIMETER"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_026_타원의정의의활용-타원위의점에서두초점까_고2_유형은행1/q3-problem.svg",
+    "imageAlt": "왼쪽의 긴 타원은 초점 F1과 F, 오른쪽의 작은 타원은 초점 F와 F2를 갖는다. 두 타원이 만나는 위쪽 P와 아래쪽 Q를 공통현으로 연결하고, P와 Q를 각각 F1, F2 및 공통초점 F에 연결해 양쪽 삼각형을 나타낸다.",
+    "imageCaption": "공통초점 F를 지닌 장축 14·8의 두 타원과 교점 P·Q, 공통현 PQ를 밑변으로 하는 두 삼각형 PQF₁·PQF₂",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_026_타원의정의의활용-타원위의점에서두초점까_고2_유형은행1/q03-problem.plan.json"
   }
 ];

@@ -1,6 +1,6 @@
 {
   "capability": "piecewise-polynomial-spike-v1",
-  "sourceQuote": "$x=0$ 또는 $x=4$이다.",
+  "sourceQuote": "곡선 $y=-x^2+5x$와 직선 $y=x$로 둘러싸인 도형의 넓이는",
   "caption": "포물선 y=−x²+5x와 직선 y=x는 x=0, 4에서 만나고 그 사이에서 포물선이 위쪽이다. 사이의 넓이를 칠했다.",
   "graphPlan": {
     "family": "piecewise-polynomial",
@@ -15,15 +15,7 @@
     ],
     "breakpoints": [],
     "sourceDomain": {
-      "kind": "INTERVAL",
-      "range": [
-        "-1",
-        "6"
-      ],
-      "states": [
-        "CLOSED",
-        "CLOSED"
-      ]
+      "kind": "ALL_REALS"
     },
     "formula": "-x^2+5x",
     "functionName": "f",
@@ -75,13 +67,27 @@
     "axisTickValues": {
       "x": [],
       "y": []
-    }
+    },
+    "domain": [
+      -1,
+      6
+    ],
+    "viewport": [
+      -1.5,
+      6.5,
+      -4,
+      8
+    ]
   },
   "sourceConditions": [
     {
       "id": "c1",
       "condition": "곡선 $y=-x^2+5x$와 직선 $y=x$로 둘러싸인 도형의 넓이는? [3.5점]",
-      "mappedTo": "graphPlan"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.referenceLines.0",
+        "graphPlan.regions.0"
+      ]
     }
   ],
   "newVisualInformation": [

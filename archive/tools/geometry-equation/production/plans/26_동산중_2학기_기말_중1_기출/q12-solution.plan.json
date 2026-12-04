@@ -1,0 +1,60 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "net": {
+    "kind": "CONE",
+    "radius": 5,
+    "slant": 15,
+    "dims": [
+      {
+        "part": "slant"
+      },
+      {
+        "part": "radius"
+      },
+      {
+        "part": "arc"
+      },
+      {
+        "part": "angle"
+      }
+    ]
+  },
+  "solidCaption": {
+    "text": "원뿔 옆면의 부채꼴 전개도"
+  },
+  "caption": "밑면 반지름 5cm, 겉넓이 100πcm²이므로 모선 15cm이며, 전개도 부채꼴 중심각은 120°다.",
+  "accessibilityDescription": "원뿔을 편 부채꼴의 반지름은 모선 15센티미터이며 밑면 반지름은 5센티미터다. 부채꼴의 호 길이는 밑면 둘레와 같다.",
+  "sourceQuote": "밑면의 반지름의 길이가 $5\\,\\mathrm{cm}$이고 겉넓이가 $100\\pi\\,\\mathrm{cm}^2$인 원뿔",
+  "sourceConditions": [
+    {
+      "id": "r",
+      "condition": "밑면 원 반지름 5cm",
+      "mappedTo": [
+        "net.radius",
+        "net.dims[1]"
+      ]
+    },
+    {
+      "id": "l",
+      "condition": "전체 겉넓이 100π → 모선 15cm",
+      "mappedTo": [
+        "net.slant",
+        "net.dims[0]"
+      ]
+    },
+    {
+      "id": "arc",
+      "condition": "호 길이 2π×5=10πcm",
+      "mappedTo": "net.dims[2]"
+    },
+    {
+      "id": "angle",
+      "condition": "360×5/15=120도",
+      "mappedTo": "net.dims[3]"
+    }
+  ],
+  "newVisualInformation": [
+    "실제 한 바퀴는 부채꼴 120°만큼 돌기 때문에 360÷120=3번이라는 대응을 드러낸다."
+  ]
+}

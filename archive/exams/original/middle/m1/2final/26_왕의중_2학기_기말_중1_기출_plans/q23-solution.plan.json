@@ -1,0 +1,330 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "구멍을 뚫기 전 기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "POLYGON",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  19,
+                  0
+                ],
+                [
+                  14,
+                  12
+                ],
+                [
+                  9,
+                  12
+                ]
+              ]
+            },
+            "height": 7,
+            "names": "........"
+          }
+        ],
+        "dims": [
+          {
+            "edge": [
+              "#b0",
+              "#t0"
+            ],
+            "side": "LEFT",
+            "line": 1,
+            "outside": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "원기둥 모양 구멍"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 3,
+            "height": 7
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "사다리꼴 밑면"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "19"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "14"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "H",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        },
+        "displayLines": [],
+        "displayCircles": [],
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "H"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sDH",
+            "refs": [
+              "D",
+              "H"
+            ],
+            "dashed": true
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "dAB",
+              "from": "A",
+              "to": "B",
+              "label": "19",
+              "unit": "cm",
+              "side": "BELOW",
+              "style": "INLINE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "dBC",
+              "from": "B",
+              "to": "C",
+              "label": "13",
+              "unit": "cm",
+              "side": "RIGHT",
+              "style": "INLINE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "dDC",
+              "from": "D",
+              "to": "C",
+              "label": "5",
+              "unit": "cm",
+              "side": "ABOVE",
+              "style": "INLINE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "dAD",
+              "from": "A",
+              "to": "D",
+              "label": "15",
+              "unit": "cm",
+              "side": "LEFT",
+              "style": "INLINE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "dHD",
+              "from": "H",
+              "to": "D",
+              "label": "12",
+              "unit": "cm",
+              "side": "RIGHT",
+              "style": "INLINE",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 390,
+          "height": 345
+        },
+        "caption": "사다리꼴 밑면의 변과 높이",
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "H"
+        ],
+        "hiddenPointStyle": "NONE"
+      }
+    }
+  ],
+  "caption": "사다리꼴 기둥과 구멍의 넓이 분해",
+  "sourceQuote": "구멍 안쪽에는 원기둥의 옆면이 새로 생긴다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "사다리꼴 윗변5 아랫변19 높이12 옆변15·13, 기둥 높이7",
+      "mappedTo": "panels[0].plan.solids"
+    },
+    {
+      "id": "c2",
+      "condition": "구멍 반지름3 높이7",
+      "mappedTo": "panels[1].plan.solids"
+    },
+    {
+      "id": "c3",
+      "condition": "밑면의 네 변과 높이",
+      "mappedTo": "panels[2].plan.planeMarks.dimensions"
+    }
+  ],
+  "newVisualInformation": [
+    "빼는 원 두 개와 더하는 안쪽 옆넓이의 계산 대상 분리"
+  ]
+}

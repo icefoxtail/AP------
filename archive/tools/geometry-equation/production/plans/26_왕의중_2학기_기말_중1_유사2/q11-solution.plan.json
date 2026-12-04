@@ -1,0 +1,63 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "밑면 18"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 6,
+              "depth": 3
+            },
+            "height": 4
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "밑면 12"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 4,
+              "depth": 3
+            },
+            "height": 4
+          }
+        ],
+        "dims": []
+      }
+    }
+  ],
+  "caption": "밑면은 다르지만 물을 옮긴 뒤 두 직육면체 모양 물기둥의 높이는 4 cm로 같다.",
+  "accessibilityDescription": "밑면은 다르지만 물을 옮긴 뒤 두 직육면체 모양 물기둥의 높이는 4 cm로 같다.",
+  "sourceQuote": "처음 물의 부피를 모두 더하면 $18\\times2+12",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "처음 물의 부피를 모두 더하면 $18\\times2+12",
+      "condition": "밑면은 다르지만 물을 옮긴 뒤 두 직육면체 모양 물기둥의 높이는 4 cm로 같다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "밑면은 다르지만 물을 옮긴 뒤 두 직육면체 모양 물기둥의 높이는 4 cm로 같다."
+  ]
+}

@@ -29,7 +29,7 @@
     fillHomeFromCatalog, generate, hideErrorToast, invalidate, invalidateRecentRequests,
     isAssessmentRecipeMode, isCurrentAuthorityError, isCurrentPdfRetryAuthority, isQuickAssessmentView,
     loadRecent, lockedIndex, navViewActive, newDraft, openAssignmentOutput, openFinderOutput,
-    openOriginalAssign, openOriginalAssignMany, multiPickedExams, toggleMultiPick, clearMultiPick, openQuickAssessment, openRecentAssignmentStatus, openSavedPaperAssign,
+    openOriginalAssign, openOriginalAssignMany, multiPickedExams, toggleMultiPick, clearMultiPick, openQuickAssessment, openRecentAssignmentIssue, openRecentAssignmentStatus, openSavedPaperAssign,
     openSavedPaperRevision, openSimilarList, originalIssueBusy, originalPrint, ownHistoryContext,
     pdfRetryAuthority, preparingMarkup, print, quickLoadGroups, quickProduct, quickState, recentTarget,
     reconcileFinderFilters, reconcileFinderSchool, reconcileUnifiedFilters, refreshComposeSaveContinuity,
@@ -53,7 +53,7 @@
       fillHomeFromCatalog, generate, hideErrorToast, invalidate, invalidateRecentRequests,
       isAssessmentRecipeMode, isCurrentAuthorityError, isCurrentPdfRetryAuthority, isQuickAssessmentView,
       loadRecent, lockedIndex, navViewActive, newDraft, openAssignmentOutput, openFinderOutput,
-      openOriginalAssign, openOriginalAssignMany, multiPickedExams, toggleMultiPick, clearMultiPick, openQuickAssessment, openRecentAssignmentStatus, openSavedPaperAssign,
+      openOriginalAssign, openOriginalAssignMany, multiPickedExams, toggleMultiPick, clearMultiPick, openQuickAssessment, openRecentAssignmentIssue, openRecentAssignmentStatus, openSavedPaperAssign,
       openSavedPaperRevision, openSimilarList, originalIssueBusy, originalPrint, ownHistoryContext,
       pdfRetryAuthority, preparingMarkup, print, quickLoadGroups, quickProduct, quickState, recentTarget,
       reconcileFinderFilters, reconcileFinderSchool, reconcileUnifiedFilters, refreshComposeSaveContinuity,
@@ -415,7 +415,7 @@
   const CATALOG_FREE_ACTIONS = new Set([
     "boot-retry", "home-product", "home-school", "home-all-schools", "home-search", "delete-draft", "delete-draft-confirm", "close-dialog",
     "recent-toggle-cancelled", "assignment-cancel", "assignment-cancel-confirm",
-    "assignment-status", "assignment-output-direct", "assignment-output", "assignment-pdf", "library-reload",
+    "assignment-status", "assignment-issue", "assignment-output-direct", "assignment-output", "assignment-pdf", "library-reload",
     "recent-retry", "recent-open-saved", "saved-output", "saved-paper-issue", "saved-paper-view",
     // The rows of the home exam list: opening an original reads the exam list only (never the catalog).
     "source-output-direct", "similar-list",
@@ -565,6 +565,10 @@
       }
       if (a === "assignment-derive" || /^derive-/.test(a || "")) {
         await deriveAction(a, b);
+        return;
+      }
+      if (a === "assignment-issue") {
+        openRecentAssignmentIssue(b.dataset.assignment, b);
         return;
       }
       if (a === "assignment-status") {

@@ -1058,7 +1058,11 @@ window.questionBank = [
     "sourceQid": 18,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_광양제철고_1학기_기말_고1_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/26_광양제철고_1학기_기말_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "두 절댓값의 부호는 x=-2/3, 2에서 바뀐다. 세 구간의 부등식을 풀어 합치면 x>1/6이고 1/6은 열린 끝점이다.",
+    "solutionImageCaption": "두 절댓값의 부호는 x=-2/3, 2에서 바뀐다. 세 구간의 부등식을 풀어 합치면 x>1/6이고 1/6은 열린 끝점이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

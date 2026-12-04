@@ -1,0 +1,32 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [0, 26, 0, 85],
+    "curves": [
+      {"id": "level", "kind": "LINE", "coefficients": ["6", "3"], "domain": ["0", "24"], "color": "BLUE", "label": "y=3x+6"}
+    ],
+    "axisTitles": {"x": "시간(분)", "y": "높이(cm)"},
+    "axisTickValues": {"x": ["4", "12", "24"], "y": ["18", "42", "78"]},
+    "overlays": {
+      "points": [
+        {"id": "P", "x": "4", "y": "18", "unnamed": true, "coordinates": true, "labelDirection": "SE"},
+        {"id": "Q", "x": "12", "y": "42", "unnamed": true, "coordinates": true, "labelDirection": "SE"},
+        {"id": "R", "x": "24", "y": "78", "unnamed": true, "coordinates": true, "labelDirection": "NW"}
+      ]
+    }
+  },
+  "caption": "4분에 18cm, 12분에 42cm이므로 높이는 분당 3cm 증가한다. 처음 높이는 6cm이고 높이 78cm에는 24분이 걸린다.",
+  "accessibilityDescription": "시간에 따른 수조 물높이 직선 y=3x+6이 (4,18), (12,42)를 지나고 (24,78)에서 목표 높이에 도달한다.",
+  "sourceQuote": "지 $4$분 후 물의 높이가 바닥으로부터 $18\\text{ cm}$",
+  "sourceConditions": [
+    {"id": "reading-one", "condition": "4분 후 18cm", "mappedTo": "graphPlan.overlays.points[0]"},
+    {"id": "reading-two", "condition": "12분 후 42cm", "mappedTo": "graphPlan.overlays.points[1]"},
+    {"id": "rate", "condition": "높이가 시간에 대해 일정하게 증가해 y=3x+6", "mappedTo": "graphPlan.curves[0]"},
+    {"id": "target", "condition": "높이 78cm에서 x=24", "mappedTo": "graphPlan.overlays.points[2]"}
+  ],
+  "newVisualInformation": [
+    "두 측정점의 높이 차이 24cm와 시간 차이 8분을 그래프의 기울기 3으로 연결한다.",
+    "처음 높이 6cm와 목표점 (24,78)을 같은 직선 위에 보여 준다."
+  ]
+}

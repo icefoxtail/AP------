@@ -110,13 +110,13 @@
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "AD∥BC, AD:BC=3:4를 실제 두 변 길이 비 3:4로 구현하고 그림에도 비를 쓴다.",
+      "condition": "AD∥BC, AD:BC=3:4를 실제 두 변 길이 비율과 캡션으로 보존한다. 도형 안의 긴 비 텍스트는 라벨 공간 확보를 위해 생략한다.",
       "mappedTo": [
         "A",
         "B",
         "C",
         "D",
-        "ratio"
+        "caption"
       ]
     },
     {
@@ -130,7 +130,7 @@
     }
   ],
   "newVisualInformation": [
-    "평행한 두 밑변·3:4 비 라벨·세 유향벡터"
+    "평행한 두 밑변의 실제 3:4 비율과 세 유향벡터"
   ],
   "planeMarks": {
     "vectors": [
@@ -157,16 +157,6 @@
         "label": "vec(DC)",
         "side": "RIGHT",
         "labelAt": 0.5
-      }
-    ],
-    "textLabels": [
-      {
-        "id": "ratio",
-        "at": "D",
-        "text": "AD:BC=3:4",
-        "anchor": "NE",
-        "labelKind": "TEXT",
-        "factRole": "GIVEN"
       }
     ]
   }

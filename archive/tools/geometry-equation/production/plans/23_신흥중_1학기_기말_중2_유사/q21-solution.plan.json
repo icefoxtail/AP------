@@ -1,0 +1,112 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -10,
+      160,
+      -500,
+      20000
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4000",
+          "80"
+        ],
+        "domain": [
+          "0",
+          "160"
+        ],
+        "label": "y=4000+80x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "120"
+        ],
+        "domain": [
+          "0",
+          "160"
+        ],
+        "label": "y=120x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "100",
+          "y": "12000",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "0",
+          "y": "4000",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "limit",
+          "x": "100",
+          "style": "DASHED"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 100,
+      "y": 1
+    },
+    "axisTitles": {
+      "x": "사진 수(장)",
+      "y": "비용(원)"
+    }
+  },
+  "caption": "회원·비회원 비용이 같은 경계 100장",
+  "accessibilityDescription": "두 비용식이 (100,12000)에서 만나며 그 오른쪽에서 회원 비용이 낮다. 사진 수는 자연수이므로 101장 이상이다.",
+  "sourceConditions": [
+    {
+      "id": "cost",
+      "condition": "두 비용식",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "4000$원의 가입비를 내면 사진 한 장에 $80$원에 현상할 수"
+    },
+    {
+      "id": "limit",
+      "condition": "같은 비용의 교점",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.lines[0]"
+      ],
+      "sourceQuote": "4000 < 40x \\implies x > 100$  \n(3) 사"
+    }
+  ],
+  "newVisualInformation": [
+    "부등식의 경계와 두 비용의 대소관계를 실제 그래프로 보여 준다."
+  ]
+}

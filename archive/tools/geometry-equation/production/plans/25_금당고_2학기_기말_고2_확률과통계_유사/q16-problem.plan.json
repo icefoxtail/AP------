@@ -19,9 +19,12 @@
   },
   "sourceConditions": [
     {
-      "id": "q16-c1",
-      "condition": "점 P는 원점 O에서 출발하고 도착점은 Q(4)이다.",
-      "mappedTo": "numberLine"
+      "id": "q16c1",
+      "condition": "원점 O(0), 도착점 Q(4)의 위치만 표시한다.",
+      "mappedTo": [
+        "numberLine.rows.0.points.0",
+        "numberLine.rows.0.points.1"
+      ]
     }
   ],
   "newVisualInformation": [
@@ -31,5 +34,6 @@
   "numberLineCaption": {
     "text": "출발점 O와 도착점 Q"
   },
-  "accessibilityDescription": "수직선 위의 원점 O와 도착점 Q(4)의 위치"
+  "accessibilityDescription": "수직선 위의 원점 O와 도착점 Q(4)의 위치",
+  "sourceQuote": "원점 $\\mathrm{O}$에서 출발한 점"
 }

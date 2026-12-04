@@ -1,0 +1,55 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 5,
+            "height": 9
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 5,
+            "height": 9
+          }
+        ],
+        "dims": []
+      }
+    }
+  ],
+  "caption": "같은 밑면과 높이의 원기둥과 원뿔을 나란히 놓았다.",
+  "accessibilityDescription": "같은 밑면과 높이의 원기둥과 원뿔을 나란히 놓았다.",
+  "sourceQuote": "호의 길이는 밑면의 둘레이므로 반지름은 $10\\pi\\d",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "호의 길이는 밑면의 둘레이므로 반지름은 $10\\pi\\d",
+      "condition": "같은 밑면과 높이의 원기둥과 원뿔을 나란히 놓았다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 밑면과 높이의 원기둥과 원뿔을 나란히 놓았다."
+  ]
+}

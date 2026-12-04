@@ -93,7 +93,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 2,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "원 O에서 길이가 24 cm인 현 AB의 중점 M과 중심에서 내린 수선 OM, 구할 길이 AM을 나타낸다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원 O에서 길이가 24 cm인 현 AB의 중점 M과 중심에서 내린 수선 OM, 구할 길이 AM을 나타낸다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -141,7 +145,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 3,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "깨진 원 모양 접시의 일부분을 나타낸 그림으로, 현 AB의 중점 M에서 원호의 꼭대기 C까지의 거리와 현 AB의 길이가 주어져 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "깨진 원 모양 접시의 일부분을 나타낸 그림으로, 현 AB의 중점 M에서 원호의 꼭대기 C까지의 거리와 현 AB의 길이가 주어져 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -189,7 +197,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 4,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "원 O의 두 현 AB, CD에 중심 O에서 내린 수선의 발을 각각 M, N이라 하고, 선분 OM과 ON의 길이가 같음을 표시한 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원 O의 두 현 AB, CD에 중심 O에서 내린 수선의 발을 각각 M, N이라 하고, 선분 OM과 ON의 길이가 같음을 표시한 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -235,7 +247,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 5,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "원 O에 길이가 18 cm로 같은 두 현 AB, CD를 그리고, 중심 O에서 두 현에 내린 수선의 길이를 각각 8 cm와 x cm로 나타낸 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원 O에 길이가 18 cm로 같은 두 현 AB, CD를 그리고, 중심 O에서 두 현에 내린 수선의 길이를 각각 8 cm와 x cm로 나타낸 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -283,7 +299,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 6,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "원 O에 내접하는 삼각형 ABC에서 중심 O에서 두 현 AB, AC에 내린 수선의 길이가 같고, 각 B의 크기와 각 A의 크기를 나타낸 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원 O에 내접하는 삼각형 ABC에서 중심 O에서 두 현 AB, AC에 내린 수선의 길이가 같고, 각 B의 크기와 각 A의 크기를 나타낸 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -331,7 +351,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 7,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "원 O 밖의 점 P에서 원 O에 그은 두 접선의 접점을 A, B라 하고, 두 접선의 길이를 문자와 수로 나타낸 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원 O 밖의 점 P에서 원 O에 그은 두 접선의 접점을 A, B라 하고, 두 접선의 길이를 문자와 수로 나타낸 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -380,7 +404,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 8,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "행성과 지평선의 접점 T, 인공위성 P의 위치를 나타낸 그림이다. 행성의 반지름은 5000 km, 접선 PT의 길이는 12000 km이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "행성과 지평선의 접점 T, 인공위성 P의 위치를 나타낸 그림이다. 행성의 반지름은 5000 km, 접선 PT의 길이는 12000 km이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -429,7 +457,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 9,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 내접원 O가 세 변 AB, BC, CA와 만나는 점을 각각 D, E, F라 하고, 변 AC 위의 점 P와 변 BC 위의 점 R를 잇는 선분 PR이 원 O에 접하는 그림이다. 세 변의 길이는 7 cm, 10 cm, 9 cm이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "삼각형 ABC의 내접원 O가 세 변 AB, BC, CA와 만나는 점을 각각 D, E, F라 하고, 변 AC 위의 점 P와 변 BC 위의 점 R를 잇는 선분 PR이 원 O에 접하는 그림이다. 세 변의 길이는 7 cm, 10 cm, 9 cm이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -478,7 +510,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 10,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "직각으로 만나는 두 벽면의 구석에 반지름이 8cm인 원이 두 벽면에 동시에 접해 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "직각으로 만나는 두 벽면의 구석에 반지름이 8cm인 원이 두 벽면에 동시에 접해 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -526,7 +562,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 11,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "원 O가 사각형 ABCD의 네 변에 각각 접하고 있다. 변 AD의 길이는 8 cm, 변 BC의 길이는 14 cm이고 두 변 AB와 CD의 길이의 차는 2 cm이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원 O가 사각형 ABCD의 네 변에 각각 접하고 있다. 변 AD의 길이는 8 cm, 변 BC의 길이는 14 cm이고 두 변 AB와 CD의 길이의 차는 2 cm이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -575,7 +615,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 12,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "원 O 밖의 점 A에서 원에 두 접선 AB, AC를 그었고, 선분 AO가 원과 만나는 점이 D이다. AB는 15cm, AD는 5cm이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원 O 밖의 점 A에서 원에 두 접선 AB, AC를 그었고, 선분 AO가 원과 만나는 점이 D이다. AB는 15cm, AD는 5cm이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -621,7 +665,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 13,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "원 O에서 한 호에 대한 원주각의 크기가 48도로 주어지고, 같은 호에 대한 중심각을 x로 표시하였다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원 O에서 한 호에 대한 원주각의 크기가 48도로 주어지고, 같은 호에 대한 중심각을 x로 표시하였다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -667,7 +715,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "원형 레일 위의 두 점 A, B를 서로 다른 두 점 P, Q에서 바라본다. 점 Q에서의 각 AQB는 45도이고, 점 P에서의 각 APB를 x로 표시하였다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원형 레일 위의 두 점 A, B를 서로 다른 두 점 P, Q에서 바라본다. 점 Q에서의 각 AQB는 45도이고, 점 P에서의 각 APB를 x로 표시하였다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -715,7 +767,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 15,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원형 레일의 지름이 24 m이고, 레일 위의 두 점 A, B를 다른 한 점에서 바라본 각이 45도이다. 호 AB가 굵게 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원형 레일의 지름이 24 m이고, 레일 위의 두 점 A, B를 다른 한 점에서 바라본 각이 45도이다. 호 AB가 굵게 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -749,6 +805,10 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "원주각과 현의 교각 공식을 이용하여 각도를 계산한다.\n\n1단계: $\\angle BAC = 50^\\circ$는 호 $\\wideparen{BC}$에 대한 원주각이므로 호 $\\wideparen{BC}$의 중심각의 크기는 다음과 같다. $$\\wideparen{BC} = 2 \\times 50^\\circ = 100^\\circ$$\n\n2단계: 두 현 $\\overline{AC}$와 $\\overline{BD}$가 원 내부의 점 $P$에서 만날 때 생기는 각 $\\angle APD$의 크기는 마주 보는 두 호의 중심각의 크기의 합의 절반이다. $$\\begin{aligned} \\angle APD &= \\dfrac{\\wideparen{AD} + \\wideparen{BC}}{2} \\ 110^\\circ &= \\dfrac{\\wideparen{AD} + 100^\\circ}{2} \\ 220^\\circ &= \\wideparen{AD} + 100^\\circ \\ \\wideparen{AD} &= 120^\\circ \\end{aligned}$$\n\n3단계: 구하고자 하는 각 $\\angle x = \\angle ACD$는 호 $\\wideparen{AD}$에 대한 원주각이므로 그 크기는 호의 중심각의 절반이다. $$\\begin{aligned} \\angle x &= \\dfrac{\\wideparen{AD}}{2} \\ &= \\dfrac{120^\\circ}{2} \\ &= 60^\\circ \\end{aligned}$$ 따라서 정답은 ③이다.",
+    "image": "assets/images/24_풍덕중_2학기_기말_중3_유사/q16-problem.svg",
+    "imageAlt": "원에 그은 두 현 AC와 BD가 P에서 만나고 각 BAC는 50도, 각 APD는 110도, 각 ACD는 x이다.",
+    "imageCaption": "원에 그은 두 현 AC와 BD가 P에서 만나고 각 BAC는 50도, 각 APD는 110도, 각 ACD는 x이다.",
+    "imageSize": "full",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -760,7 +820,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 16,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "원에 그은 두 현 AC와 BD가 P에서 만나고 각 BAC는 50도, 각 APD는 110도, 각 ACD는 x이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원에 그은 두 현 AC와 BD가 P에서 만나고 각 BAC는 50도, 각 APD는 110도, 각 ACD는 x이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -808,7 +872,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 17,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "점 P에서 원 O에 그은 두 접선의 접점이 A, B이고 각 APB는 50도이다. 점 P를 포함하지 않는 큰 호 AB에 대한 원주각을 x로 표시하였다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "점 P에서 원 O에 그은 두 접선의 접점이 A, B이고 각 APB는 50도이다. 점 P를 포함하지 않는 큰 호 AB에 대한 원주각을 x로 표시하였다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -857,7 +925,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 18,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "선분 BC가 원 O의 지름이고, 점 A에서의 접선 AT가 그어져 있다. 각 B는 35도이고 접선과 현 AB가 이루는 각 TAB를 x로 표시하였다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "선분 BC가 원 O의 지름이고, 점 A에서의 접선 AT가 그어져 있다. 각 B는 35도이고 접선과 현 AB가 이루는 각 TAB를 x로 표시하였다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -906,7 +978,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 19,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "선분 BC가 원 O의 지름이고 직선 TA는 점 A에서의 접선이다. 접선 TA와 BC의 연장선이 점 D에서 만나고, 각 TAB는 65도이며 각 ADB를 x로 표시하였다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "선분 BC가 원 O의 지름이고 직선 TA는 점 A에서의 접선이다. 접선 TA와 BC의 연장선이 점 D에서 만나고, 각 TAB는 65도이며 각 ADB를 x로 표시하였다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -948,7 +1024,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 20,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "깨진 청동 거울에 남은 원호 위의 세 점 A, B, C와 두 현 AB, BC가 보이는 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "깨진 청동 거울에 남은 원호 위의 세 점 A, B, C와 두 현 AB, BC가 보이는 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -989,7 +1069,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 21,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "원을 24등분한 점들을 다섯 칸 간격으로 이어 만든 대칭적인 별다각형과 같은 길이의 스물네 현을 보인다.",
+    "solutionImageCaption": "원을 24등분한 점들을 다섯 칸 간격으로 이어 만든 대칭적인 별다각형과 같은 길이의 스물네 현을 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1031,7 +1115,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 22,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "원 O에서 선분 AB가 지름이고, 원 위의 점 G에 대하여 각 BGD가 30도로 표시되어 있다. 호 AC와 호 BD에는 각각 t와 3t가 적혀 있고, 호 CD에 대한 원주각이 x로 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원 O에서 선분 AB가 지름이고, 원 위의 점 G에 대하여 각 BGD가 30도로 표시되어 있다. 호 AC와 호 BD에는 각각 t와 3t가 적혀 있고, 호 CD에 대한 원주각이 x로 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1073,6 +1161,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 23,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "원 O에 사각형 ABCD가 내접해 있고, 꼭짓점 B의 내각이 110도로 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원 O에 사각형 ABCD가 내접해 있고, 꼭짓점 B의 내각이 110도로 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   }
 ];

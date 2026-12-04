@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      5,
+      -7,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "4/3"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "label": "y=4x/3-4",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "-4",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "sAC",
+          "from": "A",
+          "to": "C",
+          "length": true,
+          "dashed": true
+        },
+        {
+          "id": "sCB",
+          "from": "C",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "절편으로 기울기 구하기",
+  "accessibilityDescription": "두 절편을 잇는 직선과 가로 3, 세로 4의 증가량을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "절편과 기울기",
+      "mappedTo": "graphPlan.overlays.segments",
+      "sourceQuote": "$x$절편이 $3$, $y$절편이 $-4$이므로 기울기는 $\\dfrac{"
+    },
+    {
+      "id": "c2",
+      "condition": "직선식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "따라서 $y = \\dfrac{4}{3}x - 4$"
+    }
+  ],
+  "newVisualInformation": [
+    "두 절편을 잇는 직선과 가로 3, 세로 4의 증가량을 나타낸다."
+  ]
+}

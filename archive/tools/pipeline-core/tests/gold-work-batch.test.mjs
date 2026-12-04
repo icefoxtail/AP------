@@ -4,7 +4,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { fileRef, objectSha } from '../canonical.mjs';
 import { RUN_VERSION_V2, profiles, runInputSha } from '../closure.mjs';
 import { computeV2AxisInputShas } from '../v2-audit.mjs';
@@ -12,9 +11,6 @@ import { requiredAxesForQuestion } from '../projection.mjs';
 import { aggregateWorkBatchAudit, initWorkBatch, freezeWorkBatch, reserveWorkBatchReview, reconcileWorkBatchReview, readWorkBatch, workBatchMetrics } from '../work-batch.mjs';
 import { prepareProviderReview } from '../provider-bridge.mjs';
 
-const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-const mainSha = execFileSync('git', ['rev-parse', 'refs/heads/main'], { cwd: repository, encoding: 'utf8' }).trim();
-const authority = { startSha: mainSha, calibrationSha: 'sha256:calibration', rulePackSha: 'sha256:rule-pack' };
 const phases = ['U1', 'U2', 'U3'];
 
 const sortedTargets = rows => [...rows].sort((left, right) => JSON.stringify(left).localeCompare(JSON.stringify(right)));
@@ -36,8 +32,16 @@ function reviewRequest(purpose) {
 function benchmarkFixture(t, { jobKind = 'GOLD', pipeline = 'tag-enrichment', runIds } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'apmath-gold-work-batch-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  execFileSync('git', ['clone', '--shared', '--no-checkout', '--branch', 'main', repository, '.'], { cwd: root, stdio: 'ignore' });
-  execFileSync('git', ['update-ref', 'refs/remotes/origin/main', mainSha], { cwd: root, stdio: 'ignore' });
+  // Exercise real Git authority without depending on branches in the caller's checkout.
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+  git('init', '--quiet', '--initial-branch=main');
+  git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgsign=false',
+    'commit', '--quiet', '--allow-empty', '--message=Gold work batch fixture');
+  const mainSha = git('rev-parse', 'HEAD^{commit}');
+  git('remote', 'add', 'origin', root);
+  git('update-ref', 'refs/remotes/origin/main', mainSha);
+  git('checkout', '--quiet', '--detach', mainSha);
+  const authority = { startSha: mainSha, calibrationSha: 'sha256:calibration', rulePackSha: 'sha256:rule-pack' };
 
   const write = (relative, value) => {
     const file = path.join(root, relative);

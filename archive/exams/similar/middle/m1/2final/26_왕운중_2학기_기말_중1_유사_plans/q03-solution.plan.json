@@ -1,0 +1,229 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "부채꼴이 한 바퀴 굴러갈 때 직선 l에 닿는 반지름 6cm, 호 3pi/2 cm, 반지름 6cm의 구간",
+  "accessibilityDescription": "한 바퀴 굴러갈 때 직선 l 위에서 두 반지름 6cm와 호의 길이 3pi/2 cm만큼 이동함을 나타낸 해설 그림이다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "17"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "21"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "L1",
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "L2"
+  ],
+  "hiddenPointNames": [
+    "L1",
+    "L2"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sL1P0",
+      "refs": [
+        "L1",
+        "P0"
+      ]
+    },
+    {
+      "id": "sP0P1",
+      "refs": [
+        "P0",
+        "P1"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sP1P2",
+      "refs": [
+        "P1",
+        "P2"
+      ],
+      "emphasis": "ACCENT"
+    },
+    {
+      "id": "sP2P3",
+      "refs": [
+        "P2",
+        "P3"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sP3L2",
+      "refs": [
+        "P3",
+        "L2"
+      ],
+      "arrow": "END"
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 320
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "d1",
+        "from": "P0",
+        "to": "P1",
+        "label": "6",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "ABOVE"
+      },
+      {
+        "id": "d2",
+        "from": "P1",
+        "to": "P2",
+        "label": "3pi/2",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "ABOVE"
+      },
+      {
+        "id": "d3",
+        "from": "P2",
+        "to": "P3",
+        "label": "6",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "ABOVE"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "lblL",
+        "at": [
+          20,
+          -1
+        ],
+        "text": "l",
+        "labelKind": "MATH"
+      }
+    ]
+  }
+}

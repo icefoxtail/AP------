@@ -363,7 +363,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "가로축은 시간 t(초), 세로축은 높이 h(m)이다. 포물선 h(t)=32t-4t²의 최고점은 (4,64)이다.",
+    "solutionImageCaption": "높이 h(t)=32t-4t²의 꼭짓점은 t=4초, h=64m이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -502,7 +508,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "같은 방향으로 열리고 같은 폭을 가지는 두 포물선이 서로 다른 꼭짓점에 그려져 있다.",
+    "solutionImageCaption": "두 포물선의 폭과 열리는 방향은 같지만 꼭짓점 (0,-2), (2,0)은 다르다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -601,7 +612,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "예시 x=1에서 위쪽 곡선의 A는 (1,6), 아래쪽 곡선의 B는 (1,1)이며, 두 점의 수직 거리는 5이다.",
+    "solutionImageCaption": "한 예로 x=1에서 A(1,6), B(1,1)을 잡으면 두 포물선의 수직 간격은 5이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -740,7 +756,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 포물선이 x축과 A(-1,0), B(7,0)에서 만나며 꼭짓점은 V(3,-16)이다.",
+    "solutionImageCaption": "축 x=3에서 두 x절편 -1, 7의 거리가 8이므로 k=-7이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -786,7 +807,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "위로 볼록한 포물선의 최고점 V는 (2,6)에 있으며 그 오른쪽에서 감소한다.",
+    "solutionImageCaption": "감소 구간 x>2인 포물선의 축은 x=2이고 꼭짓점은 (2,6)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -834,7 +860,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "포물선의 꼭짓점 A(2,0)와 같은 높이의 점 B(-1,9), C(5,9)가 삼각형을 이룬다.",
+    "solutionImageCaption": "꼭짓점 A(2,0)에서 B(-1,9), C(5,9)까지의 높이는 9이고 BC=6이므로 삼각형 ABC의 넓이는 27이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -1003,7 +1035,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "같은 폭으로 위로 열린 두 포물선 y=3x²와 y=3(x-2)²-5의 꼭짓점은 각각 (0,0), (2,-5)이다.",
+    "solutionImageCaption": "y=3x²를 오른쪽으로 2, 아래로 5만큼 옮기면 y=3(x-2)²-5가 된다. 두 그래프의 꼭짓점은 (0,0), (2,-5)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1086,7 +1123,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "처음 지면에 닿은 곳을 u=0으로 잡은 반등 포물선은 u=10에서 높이 60cm, u=20에서 최고 높이 80cm, u=40에서 다시 지면에 닿는다.",
+    "solutionImageCaption": "첫 번째 튀어 오른 지점에서의 수평거리 u=x-40을 쓰면 y=-u(u-40)/5, 최고점 (20,80)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q24-solution.plan.json"
   },
   {
     "id": 25,

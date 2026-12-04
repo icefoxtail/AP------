@@ -1025,7 +1025,12 @@ window.questionBank = [
     "subUnitConfidence": "current_canonical",
     "subUnitClassificationDepth": "complete_rule",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/20_효천고_1학기_기말_고1_기출/q14-solution.svg",
+    "solutionImageAlt": "첫째 수직선은 3에서 열린 원을 놓고 왼쪽으로, 둘째 수직선은 a+1에서 닫힌 원을 놓고 오른쪽으로 칠한다. a=-1의 경우 두 해집합의 공통 범위에 정수점 0, 1, 2 세 개가 있다.",
+    "solutionImageCaption": "첫째 부등식은 x<3, 둘째 부등식은 x≥a+1이다. a=-1인 경우 공통 구간의 정수점 0, 1, 2를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_효천고_1학기_기말_고1_기출/q14-solution.plan.json"
   },
   {
     "id": 15,

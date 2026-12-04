@@ -372,7 +372,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "원점에서 함께 시작하는 y=2x²과 y=3x²을 비교하면 y=2x² 쪽의 폭이 넓다.",
+    "solutionImageCaption": "원점에서 함께 시작하는 y=2x²과 y=3x²을 비교하면 y=2x² 쪽의 폭이 넓다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -423,7 +427,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "t=2, 가로 4, 높이 12, 직사각형 둘레 32",
+    "solutionImageCaption": "t=2, 가로 4, 높이 12, 직사각형 둘레 32",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -472,7 +480,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "세로 거리 |-2x²-(-2x²-7)|=7",
+    "solutionImageCaption": "세로 거리 |-2x²-(-2x²-7)|=7",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85
   },
   {
     "id": 11,
@@ -567,7 +580,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "축 x=3으로 대칭인 두 점 (0,7),(6,7); k=7",
+    "solutionImageCaption": "축 x=3으로 대칭인 두 점 (0,7),(6,7); k=7",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -615,7 +632,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "축 x=-1과 두 주어진 점에서 얻은 y=2(x+1)²+1은 (2,19)를 지난다.",
+    "solutionImageCaption": "축 x=-1과 두 주어진 점에서 얻은 y=2(x+1)²+1은 (2,19)를 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -663,7 +684,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "a<0, p<0의 대표 예에서 y=ax²+p는 위로 볼록하며 꼭짓점이 y축 음의 부분에 있다.",
+    "solutionImageCaption": "a<0, p<0의 대표 예에서 y=ax²+p는 위로 볼록하며 꼭짓점이 y축 음의 부분에 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -710,7 +735,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "이차함수 y=(x-4)²-2의 꼭짓점 (4,-2)을 표시한 해설 그림.",
+    "solutionImageCaption": "y=(x-4)²-2로 완전제곱하면 꼭짓점은 (4,-2)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -757,7 +787,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "주어진 점 (2,5)가 곧 y=-2(x-2)²+5의 꼭짓점이므로 대칭축은 x=2이다.",
+    "solutionImageCaption": "주어진 점 (2,5)가 곧 y=-2(x-2)²+5의 꼭짓점이므로 대칭축은 x=2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -804,7 +838,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "이동 전 원점과 이동 후 꼭짓점 (3,-7)을 점선으로 연결한 포물선 해설 그림.",
+    "solutionImageCaption": "원점의 꼭짓점이 오른쪽 3, 아래로 7만큼 이동하여 (3,-7)이 된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -849,7 +888,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "y=-(x-3)²+5의 꼭짓점은 (3,5), y절편은 -4, 축은 x=3이다.",
+    "solutionImageCaption": "y=-(x-3)²+5의 꼭짓점은 (3,5), y절편은 -4, 축은 x=3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -898,7 +941,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "밑변 OB=4, 높이 4, A=(2,-4), a+b+c=-3",
+    "solutionImageCaption": "밑변 OB=4, 높이 4, A=(2,-4), a+b+c=-3",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -945,7 +992,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 두 x절편 (2,0), (6,0)과 점 (5,-3)을 표시한 해설 그림.",
+    "solutionImageCaption": "두 x절편 2,6으로 정한 y=(x-2)(x-6)은 점 (5,-3)을 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1074,6 +1126,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "a=1일 때 이차함수의 두 x절편이 -1과 5이고 꼭짓점이 (2,-9)인 예시 해설 그림.",
+    "solutionImageCaption": "a=1인 예에서 x절편 -1과 5는 축 x=2에서 각각 거리 3이고 꼭짓점은 (2,-9)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중3_유사/q23-solution.plan.json"
   }
 ];

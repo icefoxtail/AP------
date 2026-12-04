@@ -24,7 +24,23 @@
   "accessibilityDescription": "삼차함수 y=x세제곱-3x제곱+5x+1에 접하는 두 평행직선 y=5x+1과 y=5x-3을 그린다. (0,1)의 A와 (2,7)의 B가 각 접점이고 P(3,12)는 낮은 직선 위이다.",
   "newVisualInformation": ["x=0과 x=2의 실제 접점", "기울기 5의 두 평행 접선", "음의 y절편 조건으로 선택되는 직선", "직선 위에 놓인 점 P(3,12)"],
   "sourceConditions": [
-    {"id": "c1", "condition": "곡선 y=x^3-3x^2+5x+1에 기울기 5의 직선이 접한다.", "mappedTo": ["graphPlan.coefficients", "graphPlan.overlays.lines"]},
-    {"id": "c2", "condition": "두 후보 접선 가운데 y절편이 음수인 접선은 (3,k)를 지난다.", "mappedTo": ["graphPlan.overlays.points", "graphPlan.overlays.lines[1]"]}
+    {
+      "id": "c1",
+      "condition": "곡선 y=x^3-3x^2+5x+1에 기울기 5의 직선이 접한다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays.lines"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 후보 접선 가운데 y절편이 음수인 접선은 (3,k)를 지난다.",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.lines.1"
+      ]
+    }
   ]
+,
+  "sourceQuote": "기울기가 $5$이고 $y$절편이 음수인 직선"
 }

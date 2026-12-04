@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -3,
+      24
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "21",
+          "-4"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=21-4x",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "1",
+          "y": "17",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P2",
+          "x": "2",
+          "y": "13",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P3",
+          "x": "3",
+          "y": "9",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P4",
+          "x": "4",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P5",
+          "x": "5",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "자연수 좌표만 고르면 직선 위의 다섯 점이 남는다.",
+  "accessibilityDescription": "좌표평면에서 직선 위에 놓인 순서쌍 중 x와 y가 양의 정수인 다섯 점을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = 21 - 4x$"
+    },
+    {
+      "id": "c2",
+      "condition": "자연수 경계",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "x \\le 5"
+    },
+    {
+      "id": "c3",
+      "condition": "다섯 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$(1, 17), (2, 13), (3, 9), (4, 5), (5, 1)$"
+    }
+  ],
+  "newVisualInformation": [
+    "양의 정수 x, y를 만족하는 다섯 순서쌍."
+  ]
+}

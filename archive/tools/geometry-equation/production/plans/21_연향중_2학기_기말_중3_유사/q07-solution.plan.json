@@ -1,0 +1,485 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "지면 위 △BCD"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "W",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "B",
+                "D"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "60"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "V",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "D",
+                "B"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "45"
+                },
+                "turn": "CW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "bLine",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "B",
+                "W"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "dLine",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "D",
+                "V"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "LINE_INTERSECTION",
+              "inputs": [
+                "bLine",
+                "dLine"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "lineBD",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "B",
+                "D"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "PERPENDICULAR_FOOT",
+              "inputs": [
+                "C",
+                "lineBD"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sBD",
+            "refs": [
+              "B",
+              "D"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sCE",
+            "refs": [
+              "C",
+              "E"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aB",
+              "refs": [
+                "C",
+                "B",
+                "D"
+              ],
+              "value": 60,
+              "label": "60",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aD",
+              "refs": [
+                "B",
+                "D",
+                "C"
+              ],
+              "value": 45,
+              "label": "45",
+              "factRole": "GIVEN",
+              "labelPlacement": "LEADER"
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "lCD",
+              "ownerSegment": "sCD",
+              "text": "120sqrt(3)",
+              "unit": "m",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "lBC",
+              "ownerSegment": "sBC",
+              "text": "120sqrt(2)",
+              "unit": "m",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "CEheight",
+              "ownerSegment": "sCE",
+              "text": "60sqrt(6)",
+              "unit": "m",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ],
+          "dimensions": []
+        },
+        "rightAngles": [
+          {
+            "id": "rightE",
+            "refs": [
+              "C",
+              "E",
+              "D"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "탑의 수직 단면 ABC"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Z",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "B",
+                "C"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "30"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "V",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "C"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "0"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "10"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "bRay",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "B",
+                "Z"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cVertical",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "C",
+                "V"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "A",
+              "op": "LINE_INTERSECTION",
+              "inputs": [
+                "bRay",
+                "cVertical"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aB",
+              "refs": [
+                "A",
+                "B",
+                "C"
+              ],
+              "value": 30,
+              "label": "30",
+              "factRole": "GIVEN"
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "lBC",
+              "ownerSegment": "sBC",
+              "text": "120sqrt(2)",
+              "unit": "m",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "lCA",
+              "ownerSegment": "sCA",
+              "text": "40sqrt(6)",
+              "unit": "m",
+              "factRole": "CONCLUSION"
+            }
+          ]
+        },
+        "rightAngles": [
+          {
+            "id": "rightC",
+            "refs": [
+              "A",
+              "C",
+              "B"
+            ],
+            "factRole": "GIVEN"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "해설 그림: 지면 수선 CE로 BC를 구한 뒤 직각삼각형 ABC에서 높이 AC를 구한다.",
+  "accessibilityDescription": "지면 삼각형 BCD에 각 B 60도와 각 D 45도, 탑의 단면 ABC에 각 B 30도와 직각 C를 나눠 보여 준다.",
+  "sourceQuote": "지면 위의 삼각형 $BCD$에서 점 $C$에서 선분 $BD",
+  "sourceConditions": [
+    {
+      "id": "problem",
+      "condition": "그림과 같이 탑의 높이 $\\overline{AC}$를 구하기 위하여 지면의 두 지점 $B, D$에서 측량하였다. $\\angle CBD = 60^\\circ, \\angle BDC = 45^\\circ, \\overline{CD} = 120\\sqrt{3}\\text{ m}$이고, 지점 $B$에서 탑의 꼭대기 $A$를 올려다본 각의 크기가 $\\angle ABC = 30^\\circ$, $\\angle ACB = 90^\\circ$일 때, 탑의 높이 $\\overline{AC}$는?",
+      "mappedTo": [
+        "panels[0].plan.mathPlan.nodes",
+        "panels[1].plan.mathPlan.nodes",
+        "panels[0].plan.planeMarks"
+      ]
+    },
+    {
+      "id": "solution",
+      "condition": "지면 위의 삼각형 $BCD$에서 점 $C$에서 선분 $BD$에 내린 수선의 발을 $E$라 하자. 직각삼각형 $CDE$에서 $\\angle BDC = 45^\\circ$이므로 직각이등변삼각형이다. 따라서 수선 $\\overline{CE}$의 길이는 $$\\overline{CE} = \\overline{CD} \\times \\sin 45^\\circ = 120\\sqrt{3} \\times \\dfrac{\\sqrt{2}}{2} = 60\\sqrt{6}\\text{ m}$$ 직각삼각형 $BCE$에서 $\\angle CBD = 60^\\circ$이므로 $$\\sin 60^\\circ = \\dfrac{\\overline{CE}}{\\overline{BC}} = \\dfrac{\\sqrt{3}}{2}$$ $$\\overline{BC} = \\dfrac{\\overline{CE}}{\\sin 60^\\circ} = \\dfrac{60\\sqrt{6}}{\\sqrt{3}/2} = \\dfrac{120\\sqrt{6}}{\\sqrt{3}} = 120\\sqrt{2}\\text{ m}$$ 이제 수직으로 서 있는 탑을 포함하는 직각삼각형 $ABC$에서 $\\angle ACB = 90^\\circ$, $\\angle ABC = 30^\\circ$이므로 $$\\tan 30^\\circ = \\dfrac{\\overline{AC}}{\\overline{BC}}$$ $$\\overline{AC} = \\overline{BC} \\times \\tan 30^\\circ = 120\\sqrt{2} \\times \\dfrac{1}{\\sqrt{3}} = \\dfrac{120\\sqrt{2}}{\\sqrt{3}} = \\dfrac{120\\sqrt{6}}{3} = 40\\sqrt{6}\\text{ m}$$ 따라서 정답은 ⑤이다.",
+      "mappedTo": [
+        "panels[0].plan.displaySegments",
+        "panels[1].plan.displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수선 CE가 만든 직각삼각형에서 CE=60√6m와 BC=120√2m를 계산한다.",
+    "탑의 단면에서 AC=BC tan30°=40√6m를 표시한다."
+  ]
+}

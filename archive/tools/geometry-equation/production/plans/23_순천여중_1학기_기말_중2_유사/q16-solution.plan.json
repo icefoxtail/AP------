@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      9,
+      -7,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-2/3"
+        ],
+        "domain": [
+          "-4",
+          "9"
+        ],
+        "label": "y=-2x/3",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-2/3"
+        ],
+        "domain": [
+          "-4",
+          "9"
+        ],
+        "label": "y=-2x/3+4",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "shift",
+          "from": "A",
+          "to": "B",
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "위로 4 이동한 평행선과 x절편 6",
+  "accessibilityDescription": "원래 직선의 y절편 0에서 4만큼 위로 이동하면 (6,0)을 지난다.",
+  "sourceConditions": [
+    {
+      "id": "shift",
+      "condition": "원래 직선과 이동 직선",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.segments[0]"
+      ],
+      "sourceQuote": "방향으로 $4$만큼 평행이동한 그래프의 $x$절편을 구하시오."
+    },
+    {
+      "id": "intercept",
+      "condition": "이동 후 x절편6",
+      "mappedTo": "graphPlan.overlays.points[2]",
+      "sourceQuote": "x$절편은 $y=0$일 때의 $x$의 값이므로  \n$0 = -\\d"
+    }
+  ],
+  "newVisualInformation": [
+    "평행이동 거리와 새 x절편을 동시에 보여 준다."
+  ]
+}

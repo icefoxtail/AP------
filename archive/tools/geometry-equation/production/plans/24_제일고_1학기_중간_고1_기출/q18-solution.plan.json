@@ -1,0 +1,66 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "nodes": [
+      {
+        "id": "A", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "B", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "9" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "C", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "6" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "P", "op": "CENTROID", "inputs": ["A", "B", "C"], "args": {},
+        "outputType": "POINT", "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "P"],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    { "id": "AB", "refs": ["A", "B"] },
+    { "id": "BC", "refs": ["B", "C"] },
+    { "id": "CA", "refs": ["C", "A"] },
+    { "id": "PA", "refs": ["P", "A"] },
+    { "id": "PB", "refs": ["P", "B"] },
+    { "id": "PC", "refs": ["P", "C"] }
+  ],
+  "rightAngles": [{ "id": "angleA", "refs": ["B", "A", "C"] }],
+  "coordinateLabels": ["A", "B", "C", "P"],
+  "coordinatePlacement": "PANEL",
+  "coordinateCanvas": { "width": 640, "height": 480 },
+  "caption": "직각삼각형 ABC에서 세 꼭짓점까지의 거리 제곱합이 최소인 점은 P(3,2)이며, 그때 최솟값은 78이다.",
+  "accessibilityDescription": "A(0,0), B(9,0), C(0,6)인 직각삼각형의 내부에 P(3,2)를 표시하고 P와 세 꼭짓점을 연결한 그림이다.",
+  "sourceQuote": "$x=3$, $y=2$일 때 최솟값은 $78$이다.",
+  "sourceConditions": [
+    {
+      "id": "coordinates",
+      "condition": "해설이 A=(0,0), B=(9,0), C=(0,6)으로 좌표를 설정한다",
+      "mappedTo": ["mathPlan.nodes[0].args.coordinates", "mathPlan.nodes[1].args.coordinates", "mathPlan.nodes[2].args.coordinates"]
+    },
+    {
+      "id": "minimum-point",
+      "condition": "3(x−3)²+3(y−2)²+78의 최소는 P=(3,2)에서 달성하고 이 점은 세 꼭짓점의 무게중심과 같다",
+      "mappedTo": ["mathPlan.nodes[3]", "coordinateLabels[3]"]
+    },
+    {
+      "id": "three-distances",
+      "condition": "AP²+BP²+CP²을 최소화하는 관계를 세 연결선으로 표시",
+      "mappedTo": ["displaySegments[3]", "displaySegments[4]", "displaySegments[5]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 q18-S SVG의 임의의 점 P(4,2) 대신 최소값을 실제로 달성하는 P(3,2)를 표시한다.",
+    "P가 직각삼각형 내부에 있음을 세 꼭짓점 및 최적점의 좌표와 연결선으로 확인시킨다."
+  ]
+}

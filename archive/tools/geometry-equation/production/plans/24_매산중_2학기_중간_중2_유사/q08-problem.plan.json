@@ -1,0 +1,296 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "72"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-65"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "65"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "260",
+              "denominator": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "959",
+              "denominator": "144"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "I",
+    "O"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAI",
+      "refs": [
+        "A",
+        "I"
+      ]
+    },
+    {
+      "id": "sBI",
+      "refs": [
+        "B",
+        "I"
+      ]
+    },
+    {
+      "id": "sCI",
+      "refs": [
+        "C",
+        "I"
+      ]
+    },
+    {
+      "id": "sAO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sCO",
+      "refs": [
+        "C",
+        "O"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 520
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "iso",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sAC"
+        ]
+      },
+      {
+        "id": "radii",
+        "count": 2,
+        "segments": [
+          "sAO",
+          "sBO",
+          "sCO"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aA",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 84,
+        "label": "84",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aABI",
+        "refs": [
+          "A",
+          "B",
+          "I"
+        ],
+        "value": 24,
+        "arcs": 1,
+        "equalGroup": 1,
+        "noLabel": true,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aIBC",
+        "refs": [
+          "I",
+          "B",
+          "C"
+        ],
+        "value": 24,
+        "arcs": 1,
+        "equalGroup": 1,
+        "noLabel": true,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "AB=AC인 이등변삼각형에서 ∠A=84°이고 I는 내심, O는 외심으로서 B에서 두 중심을 잇는 선분이 그려져 있다.",
+  "accessibilityDescription": "두 변 AB, AC가 같은 이등변삼각형 ABC가 그려져 있고 꼭짓각 A는 84도다. 내심 I와 외심 O가 각각 대칭축 위에 있으며 B에서 두 점으로 선분이 이어진다. 구하는 ∠IBO의 크기는 표시하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "iso",
+      "condition": "AB=AC인 이등변삼각형이다.",
+      "sourceQuote": "$\\overline{AB}=\\overline{AC}$",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]",
+        "displaySegments[0]",
+        "displaySegments[1]"
+      ]
+    },
+    {
+      "id": "center",
+      "condition": "I는 내심이고 O는 외심이다.",
+      "sourceQuote": "점 $I$는 내심이고, 점 $O$는 외심이다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "displaySegments[4]",
+        "displaySegments[7]",
+        "planeMarks.equalLengths[1]"
+      ]
+    },
+    {
+      "id": "angleA",
+      "condition": "꼭짓각 A는 84°다.",
+      "sourceQuote": "$\\angle A=84^\\circ$",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "bisector",
+      "condition": "BI는 ∠ABC를 이등분한다.",
+      "sourceQuote": "점 $I$는 내심이고, 점 $O$는 외심이다.",
+      "mappedTo": [
+        "planeMarks.angles[1]",
+        "planeMarks.angles[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "내심 I로 향하는 BI와 외심 O로 향하는 BO를 서로 다른 실제 선분으로 표시하되 ∠IBO의 정답 수치는 노출하지 않는다.",
+    "AB=AC의 같은 길이와 BI의 각 이등분 관계, 외심에서 세 꼭짓점까지 같은 길이를 실물 표식으로 나타낸다."
+  ]
+}

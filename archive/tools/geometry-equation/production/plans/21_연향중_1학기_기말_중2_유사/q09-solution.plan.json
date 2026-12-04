@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -4,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "10/3",
+          "-4/3"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-2",
+          "4"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-2"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-2",
+          "4"
+        ]
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "5"
+        ],
+        "color": "GREEN",
+        "domain": [
+          "-2",
+          "4"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": false
+        }
+      ]
+    }
+  },
+  "caption": "세 직선의 공통 교점",
+  "accessibilityDescription": "상수가 알려진 두 직선과 k=10인 직선은 (1,2)에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "상수가 알려진 두 식을 연립한다.  \n$\\begin{cases"
+    },
+    {
+      "id": "c2",
+      "condition": "공통해",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "해 $(1, 2)$를 $kx - 2y = 6$에 대입하면  \n"
+    }
+  ],
+  "newVisualInformation": [
+    "상수가 알려진 두 직선과 k=10인 직선은 (1,2)에서 만난다."
+  ]
+}

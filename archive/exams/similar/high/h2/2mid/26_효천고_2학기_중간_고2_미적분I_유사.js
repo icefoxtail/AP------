@@ -88,7 +88,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사/q2-solution.svg",
+    "solutionImageAlt": "x=-2의 왼쪽에서 기울기 1인 직선이 아래에서 올라와 J(-2,-7)에 닿고, 오른쪽으로 기울기 2인 직선이 같은 점에서 이어진다. 왼쪽 극한과 오른쪽 극한의 높이가 같다.",
+    "solutionImageCaption": "좌극한과 우극한을 같게 하는 a=-5일 때 두 직선 y=x-5와 y=2x-3은 경계점 J(-2,-7)에서 이어진다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_2학기_중간_고2_미적분I_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -308,7 +313,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사/q7-solution.svg",
+    "solutionImageAlt": "세로 점근선 x=1/2, 가로 점근선 y=3이 있는 유리함수 그래프에 y=4인 파란 수평선이 그어지고 우측 가지의 P(3,4)에서 한 번 만난다.",
+    "solutionImageCaption": "t=4의 한 수평선 예시는 유리곡선과 P(3,4)에서 한 번 만난다. 수평 점근선 y=3에서는 만나지 않아 교점 개수가 0으로 달라진다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_2학기_중간_고2_미적분I_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -396,7 +406,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사/q9-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 포물선의 닫힌 구간 [-1,4] 양끝과 꼭짓점을 표시한다. 왼쪽 끝 (-1,-5)가 가장 낮고 꼭짓점 (2,4)가 가장 높다.",
+    "solutionImageCaption": "[-1,4]에서 f(x)=-(x-2)^2+4는 꼭짓점 (2,4)에서 최댓값 4, 왼쪽 끝 (-1,-5)에서 최솟값 -5를 갖는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_2학기_중간_고2_미적분I_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -486,7 +501,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_효천고_2학기_중간_고2_미적분I_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_효천고_2학기_중간_고2_미적분I_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사/q11-solution.svg",
+    "solutionImageAlt": "P 직각 표식이 있는 삼각형 APQ에 P와 Q의 정확한 예시 좌표, P의 x축 방향 점선 보조선, 비교 대상 AP와 AQ의 두 색 선분이 추가됐다.",
+    "solutionImageCaption": "대표 t=1에서 P=(1,4/3), Q=(0,13/3)이다. 직선 AP의 기울기 1/3과 PQ의 기울기 -3이 수직이므로 일반 t에 대한 거리 제곱을 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_2학기_중간_고2_미적분I_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -530,7 +550,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사/q12-solution.svg",
+    "solutionImageAlt": "포물선 위 P에서 직선 y=-x-8로 내려간 파란 선분 PQ와 발 Q의 직각 표식이 있다. 포물선의 꼭짓점 V와 거리 최솟값이 생기는 점 P는 다르다.",
+    "solutionImageCaption": "포물선 y=x^2+5x+4의 P(-3,-2)에서 직선 y=-x-8에 내린 수선의 발 Q(-9/2,-7/2)가 최단거리를 이룬다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_2학기_중간_고2_미적분I_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -752,7 +778,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_효천고_2학기_중간_고2_미적분I_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_효천고_2학기_중간_고2_미적분I_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사/q17-solution.svg",
+    "solutionImageAlt": "같은 x 눈금을 쓰는 두 그래프. 위에는 문제의 네 조각이, 아래에는 각각 y=x, y=-x, y=x-1, y=3-x의 정의역별 역함수 조각이 열린·닫힌 끝점과 함께 나타난다.",
+    "solutionImageCaption": "위 패널은 주어진 f, 아래 패널은 x와 y를 뒤집은 역함수 f^{-1}의 네 조각. x=1^+에서 역함수는 2로 접근한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_2학기_중간_고2_미적분I_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -904,7 +936,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사/q21-solution.svg",
+    "solutionImageAlt": "양 바깥쪽은 높이 -1/4의 수평선, 가운데 -2와 2 사이는 아래로 내려가는 대칭 곡선이다. x=-2와 x=2에서 이어지는 점과 그 위치의 점선 가이드가 있다.",
+    "solutionImageCaption": "연속 조건에서 a=0,b=−1/4이다. 경계점 A(−2,−1/4), B(2,−1/4)와 가운데 점 M(0,−1/2)를 잇는 대칭 개형을 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_2학기_중간_고2_미적분I_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

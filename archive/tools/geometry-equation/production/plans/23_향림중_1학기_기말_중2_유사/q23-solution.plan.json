@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      63,
+      -8,
+      195
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "60",
+          "3/2"
+        ],
+        "domain": [
+          "0",
+          "63"
+        ],
+        "label": "y=60+3x/2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "63"
+        ],
+        "label": "y=3x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "10",
+        "20",
+        "30",
+        "50",
+        "60"
+      ],
+      "y": [
+        "30",
+        "60",
+        "90",
+        "150",
+        "180"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "40",
+          "y": "120",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "g1",
+          "from": "A",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 3,
+      "y": 1
+    }
+  },
+  "caption": "사용 개월 수와 비용(만원)",
+  "accessibilityDescription": "x는 사용 개월 수, y는 만원 단위 비용이다. 두 비용은 40개월에 120만원으로 같고, 이후에는 구매 직선이 대여 직선보다 낮다.",
+  "sourceConditions": [
+    {
+      "id": "cost",
+      "condition": "구입·대여 비용을 만원 단위로 표시",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ],
+      "sourceQuote": "구입 비용은 $600000+15000x$원, 대여 비용은 $3"
+    },
+    {
+      "id": "boundary",
+      "condition": "비용이 같은 40개월 및 경계",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.guides[0]"
+      ],
+      "sourceQuote": "$600000 < 15000x \\implies x > 40$ "
+    }
+  ],
+  "newVisualInformation": [
+    "두 비용의 교점과 이후 구입 비용이 더 작은 관계를 나타낸다."
+  ]
+}

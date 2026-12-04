@@ -506,11 +506,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/18_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_2학기_중간_중3_유사/q11-problem.plan.json",
     "solutionImage": "assets/images/18_연향중_2학기_중간_중3_유사/q11-solution.svg",
     "solutionImageAlt": "해설 그림: 18년 연향중 11번 해설 그림. 높이 16인 사다리꼴에서 두 넓이 30의 삼각형을 뺀 BCE",
     "solutionImageCaption": "높이 16인 사다리꼴에서 두 넓이 30의 삼각형을 뺀 BCE",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/18_연향중_2학기_중간_중3_유사/q11-problem.svg",
+    "imageAlt": "18년 연향중 11번 문제 그림. A-C-D가 일직선이고 두 합동 직각삼각형 ACB와 DEC",
+    "imageCaption": "A-C-D가 일직선이고 두 합동 직각삼각형 ACB와 DEC",
+    "imageSize": "full"
   },
   {
     "id": 12,
@@ -1075,10 +1079,14 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/18_연향중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_2학기_중간_중3_유사/q23-problem.plan.json",
     "solutionImage": "assets/images/18_연향중_2학기_중간_중3_유사/q23-solution.svg",
     "solutionImageAlt": "해설 그림: 18년 연향중 23번 해설 그림. 직각삼각형 BFH의 두 넓이 식으로 수선 FM 계산",
     "solutionImageCaption": "직각삼각형 BFH의 두 넓이 식으로 수선 FM 계산",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/18_연향중_2학기_중간_중3_유사/q23-problem.svg",
+    "imageAlt": "18년 연향중 23번 문제 그림. 한 변 6인 정육면체의 공간대각선 BH와 F에서 내린 수선 FM",
+    "imageCaption": "한 변 6인 정육면체의 공간대각선 BH와 F에서 내린 수선 FM",
+    "imageSize": "full"
   }
 ];

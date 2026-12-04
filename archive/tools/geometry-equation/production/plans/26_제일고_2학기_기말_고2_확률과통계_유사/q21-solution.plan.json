@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "32/65",
+          "-16/65"
+        ],
+        "domain": {
+          "from": "1/4",
+          "to": "2",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      },
+      {
+        "id": "R",
+        "kind": "LINE",
+        "coefficients": [
+          "-32/65",
+          "16/65"
+        ],
+        "domain": {
+          "from": "2",
+          "to": "17/4",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -0.55,
+      4.8,
+      -0.2,
+      0.77
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 5
+    },
+    "axisTickValues": {
+      "x": [
+        "1/4",
+        "2",
+        "3",
+        "17/4"
+      ],
+      "y": [
+        "16/65"
+      ]
+    },
+    "regions": [
+      {
+        "id": "area1",
+        "under": "L",
+        "from": "1/4",
+        "to": "2",
+        "fill": "BLUE"
+      },
+      {
+        "id": "area2",
+        "under": "R",
+        "from": "2",
+        "to": "3",
+        "fill": "BLUE"
+      },
+      {
+        "id": "area3",
+        "under": "R",
+        "from": "3",
+        "to": "17/4",
+        "fill": "WARM"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "한 점에서의 확률은 $0$이므로 $3$의 양쪽 넓이는 각각 $\\dfrac12$이다.",
+      "condition": "3의 왼쪽에는 꼭짓점 2에서 나눈 두 삼각형이 있고 오른쪽에는 사다리꼴이 있다. 지지구간은 [1/4,17/4]이고 두 색 영역의 넓이는 각각 1/2이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "caption": "3의 왼쪽에는 꼭짓점 2에서 나눈 두 삼각형이 있고 오른쪽에는 사다리꼴이 있다. 지지구간은 [1/4,17/4]이고 두 색 영역의 넓이는 각각 1/2이다.",
+  "accessibilityDescription": "3의 왼쪽에는 꼭짓점 2에서 나눈 두 삼각형이 있고 오른쪽에는 사다리꼴이 있다. 지지구간은 [1/4,17/4]이고 두 색 영역의 넓이는 각각 1/2이다.",
+  "newVisualInformation": [
+    "3의 왼쪽에는 꼭짓점 2에서 나눈 두 삼각형이 있고 오른쪽에는 사다리꼴이 있다. 지지구간은 [1/4,17/4]이고 두 색 영역의 넓이는 각각 1/2이다."
+  ],
+  "sourceQuote": "한 점에서의 확률은 $0$이므로 $3$의 양쪽 넓이는 각각 $\\dfrac12$이다."
+}

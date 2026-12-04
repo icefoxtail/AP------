@@ -370,7 +370,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "y=3x² 위의 A(-1/3, 1/3)와 보기 ⑤의 B(-1/3, 1)을 좌표와 눈금으로 비교한다.",
+    "solutionImageCaption": "8번의 y=3x² 그래프에서 A(-1/3, 1/3)와 보기 ⑤의 B(-1/3, 1)을 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q08-solution-reviewed.plan.json"
   },
   {
     "id": 9,
@@ -417,7 +422,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "y=x²/2를 x축 대칭한 아래로 열린 그래프에서 y=−18인 점과 x축 대칭 방향을 확인한다.",
+    "solutionImageCaption": "y=x²/2를 x축 대칭한 그래프 y=−x²/2와 점 (6,−18)",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q09-solution-reviewed.plan.json"
   },
   {
     "id": 10,
@@ -462,7 +472,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "y=4x²−2의 위로 열린 포물선의 꼭짓점 (0,−2)를 확인한다.",
+    "solutionImageCaption": "y=4x²−2의 꼭짓점 (0,−2)",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q10-solution-reviewed.plan.json"
   },
   {
     "id": 11,
@@ -508,7 +523,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "y=2(x+3)²의 위로 열린 포물선에서 꼭짓점 (−3,0)과 점 (0,18)을 확인한다.",
+    "solutionImageCaption": "y=2(x+3)²의 꼭짓점과 점 (0,18)",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q11-solution-reviewed.plan.json"
   },
   {
     "id": 12,
@@ -553,7 +573,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "y=(x−4)²−2의 위로 열린 포물선과 꼭짓점 (4,−2)를 확인한다.",
+    "solutionImageCaption": "y=(x−4)²−2의 꼭짓점",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q12-solution-reviewed.plan.json"
   },
   {
     "id": 13,
@@ -598,7 +623,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점 좌표 (−2,−4)와 그 점에서 최솟값을 이루는 개형을 확인한다.",
+    "solutionImageCaption": "위로 열린 포물선과 꼭짓점 좌표 (−2,−4)를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q13-solution-reviewed.plan.json"
   },
   {
     "id": 14,
@@ -644,7 +674,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선에서 꼭짓점과 y축·x축 교점의 좌표 표식을 확인한다.",
+    "solutionImageCaption": "위로 열린 포물선과 꼭짓점, y축·x축 교점의 좌표를 표시한 해설 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q14-solution-reviewed.plan.json"
   },
   {
     "id": 15,
@@ -784,7 +819,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "포물선의 꼭짓점 (−6,−7)과 직선 y=x−1이 같은 점을 지난다. 꼭짓점은 좌표 글자 없이 점으로 표시한다.",
+    "solutionImageCaption": "포물선의 꼭짓점 (−6,−7)이 직선 y=x−1 위에 놓인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -829,7 +869,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "18번의 포물선 위 꼭짓점 및 지정된 점을 확인한다.",
+    "solutionImageCaption": "18번의 포물선과 주어진 점의 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -874,7 +919,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 x축 위 꼭짓점 좌표 (2,0)와 그 점에서 최고값을 이루는 개형을 확인한다.",
+    "solutionImageCaption": "아래로 열린 포물선과 x축 위의 꼭짓점 좌표 (2,0)를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q19-solution-reviewed.plan.json"
   },
   {
     "id": 20,
@@ -1005,7 +1055,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "축 x=−3에 대칭인 위로 열린 포물선이 좌표 (−3,3)을 꼭짓점으로 하고 좌표 (−2,5), (0,21)을 지난다.",
+    "solutionImageCaption": "축 x=−3을 갖는 위로 열린 포물선과 좌표 (−3,3), (−2,5), (0,21)을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q22-solution-reviewed.plan.json"
   },
   {
     "id": 23,

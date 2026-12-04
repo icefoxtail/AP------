@@ -408,7 +408,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "두 포물선은 원점 꼭짓점을 공유하며 x축의 위아래로 대칭이다.",
+    "solutionImageCaption": "x축으로 대칭인 이차함수 둘을 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_1학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -457,7 +462,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/20_연향중_1학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/20_연향중_1학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "아래로 열린 세 포물선의 폭을 비교한다. 가운데 포물선은 a=-1인 예시이다.",
+    "solutionImageCaption": "a=-1인 대표 사례에서 세 포물선의 폭이 −4, a, −1/3 순이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_1학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -501,7 +511,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 꼭짓점 V는 (−4,2)이다.",
+    "solutionImageCaption": "완전제곱식의 꼭짓점 V(−4,2)와 축 x=−4를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -550,7 +565,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/20_연향중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/20_연향중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "실제 계수는 미지수로 두고 같은 개형의 대표 포물선에서 꼭짓점과 y절편의 부호를 확인한다.",
+    "solutionImageCaption": "원본에 주어진 왼쪽 근 −1과 축 x=1을 만족하는 대표 포물선으로 부호를 설명한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -596,7 +616,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "y=-3x²과 왼쪽 1 위쪽 5 이동한 포물선을 겹쳐 놓았다.",
+    "solutionImageCaption": "왼쪽 1, 위쪽 5의 평행이동 뒤 꼭짓점 (−1,5)을 보여 준다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -640,7 +665,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "위아래로 서로 다르게 열린 두 포물선의 꼭짓점이 일치한다.",
+    "solutionImageCaption": "두 함수가 같은 꼭짓점 (−3,−2)을 갖는 조건을 대조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -686,7 +716,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "꼭짓점 (−3,−12)과 x절편 (−5,0), (−1,0)이 대칭이다.",
+    "solutionImageCaption": "꼭짓점과 양쪽 x절편의 좌우 대칭을 표현한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -732,7 +767,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "원점 O와 y절편 B에 대해 x절편 A 또는 C를 잡아 두 가지 삼각형을 비교한다.",
+    "solutionImageCaption": "두 x절편 중 A의 선택에 따라 삼각형의 밑변이 1 또는 5가 된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -778,7 +818,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "원점 꼭짓점의 아래로 열린 포물선이 반사와 이동을 거쳐 위로 열린 꼭짓점 (−2,−5)의 포물선이 된다.",
+    "solutionImageCaption": "x축 대칭 후 왼쪽 2 아래 5 이동한 꼭짓점을 명시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -905,6 +950,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/20_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/20_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "두 포물선의 왼쪽 가지 사이 음영을 세 개의 정확한 곡선 영역으로 표시한다. 두 꼭짓점은 P(2,−3), Q(5,−3)이고, 같은 높이에서 가지 사이의 가로 거리는 3으로 일정하다.",
+    "solutionImageCaption": "두 포물선의 왼쪽 가지 사이 가로 간격은 3, 음영 높이는 3이므로 구하는 넓이는 9이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_1학기_기말_중3_유사/q20-solution.plan.json"
   }
 ];

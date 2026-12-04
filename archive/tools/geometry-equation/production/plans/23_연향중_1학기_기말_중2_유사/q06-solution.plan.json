@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -7,
+      22
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "18",
+          "-4"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=18-4x",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "4",
+        "5"
+      ],
+      "y": [
+        "-4",
+        "10",
+        "14",
+        "18"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "18",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "g",
+          "from": "B",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 4,
+      "y": 1
+    }
+  },
+  "caption": "높이(km)와 기온(℃)",
+  "accessibilityDescription": "높이 x는 km, 기온 y는 섭씨도이다. 지면에서 18도, 높이 3km에서 6도이다. 0~6km 구간만 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "rate",
+      "condition": "100m마다 0.4도 감소를 km당 4도로 환산",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]"
+      ],
+      "sourceQuote": "높이가 $100\\text{ m}$ 높아질 때마다 기온이 $0."
+    },
+    {
+      "id": "target",
+      "condition": "기온 6도인 지점",
+      "mappedTo": [
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.guides[0]"
+      ],
+      "sourceQuote": "$y = 6$을 대입하면 $6 = 18 - 0.004x \\im"
+    }
+  ],
+  "newVisualInformation": [
+    "높이 단위를 km로 통일하고 기온 6도와 높이 3km의 대응을 표시한다."
+  ]
+}

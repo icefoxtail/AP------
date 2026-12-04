@@ -45,16 +45,21 @@
   "numberLineCaption": {
     "text": "O에서 출발하여 Q(4) 도착"
   },
-  "caption": "원본 O(0)·Q(4)를 보전하고 1회 시행 때 +2(확률 2/3)와 −1(확률 1/3)의 방향·길이 화살표를 보충",
-  "accessibilityDescription": "원본 O(0)·Q(4)를 보전하고 1회 시행 때 +2(확률 2/3)와 −1(확률 1/3)의 방향·길이 화살표를 보충",
+  "caption": "수직선의 원점 O와 도착점 Q(4), 한 시행의 오른쪽 2와 왼쪽 1을 방향 화살표로 나타낸다.",
+  "accessibilityDescription": "수직선의 원점 O와 도착점 Q(4), 한 시행의 오른쪽 2와 왼쪽 1을 방향 화살표로 나타낸다.",
   "sourceConditions": [
     {
-      "id": "source-q16-solution",
-      "condition": "원본 O(0)·Q(4)를 보전하고 1회 시행 때 +2(확률 2/3)와 −1(확률 1/3)의 방향·길이 화살표를 보충",
-      "mappedTo": "numberLine"
+      "id": "q16c1",
+      "condition": "출발 O(0)와 도착 Q(4), 한 시행은 오른쪽 2 또는 왼쪽 1",
+      "mappedTo": [
+        "numberLine.rows.0.points",
+        "numberLine.rows.0.spans.0",
+        "numberLine.rows.0.spans.1"
+      ]
     }
   ],
   "newVisualInformation": [
-    "원본 O(0)·Q(4)를 보전하고 1회 시행 때 +2(확률 2/3)와 −1(확률 1/3)의 방향·길이 화살표를 보충"
-  ]
+    "한 번의 이동 방향과 길이를 보여 주며 시행별 확률은 해설 수식에서 계산한다."
+  ],
+  "sourceQuote": "양의 방향으로 $2$만큼"
 }

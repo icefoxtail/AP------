@@ -4,7 +4,7 @@
   "hierarchy": "standardUnitKey -> subUnitKey -> problemTypeKey -> templateKey",
   "semanticRegistrySharedAcrossCurricula": true,
   "problemTypeCount": 36,
-  "templateCount": 73,
+  "templateCount": 77,
   "problemTypes": [
     {
       "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
@@ -4323,6 +4323,91 @@
           }
         }
       ]
+    },
+    {
+      "templateKey": "TPL_M2_CENTROID_MIDPOINT_PARALLEL_PROOF",
+      "parentProblemTypeKey": "PT_M2_CENTROID",
+      "canonicalLabelKo": "무게중심과 중점연결선의 평행 관계",
+      "definition": "삼각형의 중점연결선 평행 관계와 무게중심의 중선 2:1 분할을 함께 사용하여 도형 관계를 판정한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE_GEOMETRY",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_da4fd9aa609b78415596e9345851711dcff6bef30cc9a2bc3f3e87e56433abc0"
+      ],
+      "sourceUnits": [
+        "M2-06"
+      ],
+      "evidenceProvenance": [
+        {
+          "source": "SOURCE_METADATA_CORRECTION_20261201",
+          "questionUid": "qid_v1_da4fd9aa609b78415596e9345851711dcff6bef30cc9a2bc3f3e87e56433abc0",
+          "sourceOrdinal": 8,
+          "sourceArchiveFile": "original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "classificationRationale": "중점연결선과 삼각형 무게중심의 위치·비례 관계를 함께 검토한다",
+          "decisiveEvidence": "두 부분삼각형의 무게중심·중점연결·평행을 병행 검증"
+        }
+      ]
+    },
+    {
+      "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+      "parentProblemTypeKey": "PT_M2_CENTROID",
+      "canonicalLabelKo": "무게중심에 의한 삼각형 넓이 분할",
+      "definition": "무게중심을 지나는 중선의 높이비와 밑변의 등분 관계로 부분삼각형의 넓이를 구한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE_GEOMETRY",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_f573ec11297cfeef598bb501283c6b10bac46e5dec68fbfad33c4c4fb6ed1f57"
+      ],
+      "sourceUnits": [
+        "M2-06"
+      ],
+      "evidenceProvenance": [
+        {
+          "source": "SOURCE_METADATA_CORRECTION_20261201",
+          "questionUid": "qid_v1_f573ec11297cfeef598bb501283c6b10bac46e5dec68fbfad33c4c4fb6ed1f57",
+          "sourceOrdinal": 10,
+          "sourceArchiveFile": "original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "classificationRationale": "무게중심의 높이비와 등분된 밑변으로 부분삼각형 넓이를 구한다",
+          "decisiveEvidence": "무게중심 높이 1/3과 삼등분 밑변을 곱하여 부분 넓이 계산"
+        }
+      ]
+    },
+    {
+      "templateKey": "TPL_M2_CENTROID_NESTED_MEDIAN_LENGTH",
+      "parentProblemTypeKey": "PT_M2_CENTROID",
+      "canonicalLabelKo": "연속 무게중심의 중선 길이 분할",
+      "definition": "두 삼각형의 무게중심이 같은 중선 위에 놓일 때 각 중선의 2:1 분할을 순서대로 적용하여 두 무게중심 사이 길이를 구한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE_GEOMETRY",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_8cc69fdcd42c4dd812276a533fcaed68d1083ee3ec494f03aa52dc387ccd2390"
+      ],
+      "sourceUnits": [
+        "M2-06"
+      ]
+    },
+    {
+      "templateKey": "TPL_M2_CENTROID_SINGLE_MEDIAN_RATIO",
+      "parentProblemTypeKey": "PT_M2_CENTROID",
+      "canonicalLabelKo": "무게중심의 중선 길이 분할",
+      "definition": "삼각형의 한 중선에서 꼭짓점과 무게중심 사이의 길이, 무게중심과 변의 중점 사이의 길이가 2:1임을 이용하여 선분의 길이를 구한다.",
+      "aliases": [],
+      "sourceUnits": [
+        "M2-06"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_b96320baf34d398923124b6fccf3b1171bff149f2f44bafe1fd8fa093d109c21",
+        "qid_v1_1499040733ab9307aa5880fe9f268e05821e0ad118ce6a85396bd54d1beedeed"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE_GEOMETRY"
     }
   ],
   "droppedTemplates": [],

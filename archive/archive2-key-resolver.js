@@ -34,6 +34,14 @@
     "H2-M1": "high2-math1-algebra.json", "H2-M2": "high2-math2-calculus1.json",
     "H2-PS": "high2-probability-statistics.json", M1: "middle1.json", M2: "middle2.json", M3: "middle3.json",
   });
+  // Some registered templates name an L3/unit rather than an RPM record. These are the
+  // crosswalks' own standardUnitKey prefixes, not inferred conversions between curricula.
+  const CROSSWALK_PREFIX_BY_UNIT = Object.freeze({
+    "H15-SA": "H1", "H15-SB": "H1", "H22-C": "H1", "H22-C2": "H1",
+    "H15-M1": "H2-M1", "H22-A": "H2-M1", "H15-M2": "H2-M2", "H22-M1": "H2-M2",
+    "H15-CALC": "H2-CALC", "H22-M2": "H2-CALC", "H15-GV": "H2-GEO", "H22-GE": "H2-GEO",
+    "H15-PS": "H2-PS", "H22-PS": "H2-PS",
+  });
   const BADGE = Object.freeze({ canonical: "정식", extension: "확장" });
   const KIND_LABEL = Object.freeze({
     pt: "문항 유형", tpl: "풀이 유형", cross: "연결 개념", cond: "조건", l3: "개념(L3)", l4: "세부 유형(L4)",
@@ -173,7 +181,7 @@
         recordToL3.set(id, key);
         recordInfo.set(id, {
           id, l3, l4: text(path.l4), curriculum: text(record.curriculum), problemTypeKey: text(record.problemTypeKey),
-          templateKey: text(record.templateKey), mappingStatus: text(record.mappingStatus),
+          templateKey: text(record.templateKey), mappingStatus: text(record.mappingStatus), standardUnitKey: text(record.standardUnitKey),
         });
       }
     }
@@ -209,6 +217,10 @@
       const scoped = curriculum ? matches.filter((node) => node.curriculum === curriculum) : matches;
       return scoped;
     };
+    const registeredParentPtKeys = (parents, units, curriculum) => [...new Set(parents
+      .flatMap((parent) => parent.recordIds || []).map((id) => recordInfo.get(id))
+      .filter((record) => record && (!curriculum || record.curriculum === curriculum) && (!units.size || units.has(record.standardUnitKey)))
+      .map((record) => record.problemTypeKey).filter(Boolean))];
 
     // Parents are resolved in a second pass: an L4 may name an extension L3 defined later.
     const resolveParent = (node, depth = 0) => {
@@ -240,6 +252,10 @@
             const units = new Set(array(refs.unitKeys).map((unit) => unit.split("-").slice(0, 3).join("-")));
             const byUnit = matches.filter((item) => units.has(item.standardUnitKey));
             if (byUnit.length === 1) { anchor = byUnit[0]; status = "LABEL_UNIT"; break; }
+            // Legacy and PT-bound rows can share the exact curriculum/unit/L3 with
+            // different course paths. Keep the tree ambiguous; reports may validate
+            // their own recorded PT against these explicit registered candidates.
+            if (byUnit.length > 1) node.candidateParentPtKeys = registeredParentPtKeys(byUnit, units, node.curriculum);
             status = "LABEL_AMBIGUOUS";
             node.ambiguousAnchors = matches.map((item) => item.key);
           } else if (status === "NONE") status = "LABEL_UNRESOLVED";
@@ -283,13 +299,15 @@
       if (!node) return null;
       const parent = node.parentKey ? nodes.get(node.parentKey) : null;
       const anchor = node.anchorKey ? nodes.get(node.anchorKey) : null;
+      const units = new Set(array(node.parentRefs?.unitKeys).map((unit) => unit.split("-").slice(0, 3).join("-")));
       return {
         key: node.key, kind: node.kind, origin: node.origin, badge: node.badge, label: node.label,
         definition: node.definition, status: node.status, tier: node.tier, defined: node.defined !== false,
         curriculum: node.curriculum,
         parent: parent ? { key: parent.key, kind: parent.kind, origin: parent.origin, label: parent.label } : null,
-        anchor: anchor ? { key: anchor.key, label: anchor.label, curriculum: anchor.curriculum, recordIds: anchor.recordIds } : null,
+        anchor: anchor ? { key: anchor.key, label: anchor.label, curriculum: anchor.curriculum, recordIds: anchor.recordIds, ptKeys: registeredParentPtKeys([anchor], units, node.curriculum) } : null,
         parentStatus: node.parentStatus, canonicalPtKey: node.canonicalPtKey || undefined, canonicalTplKey: node.canonicalTplKey || undefined,
+        candidateParentPtKeys: node.candidateParentPtKeys ? [...node.candidateParentPtKeys] : undefined,
         uidCount: node.uidCount,
       };
     };
@@ -547,6 +565,26 @@
           const match = /^(.*)-RPM-\d+$/.exec(id);
           if (match) prefixes.add(match[1]);
         }
+      // A template may be attached to an L3 directly or through an extension parent.
+      // Load only crosswalks explicitly named by those templates' unit references.
+      const definitions = new Map(array(extensions.definitions).map((row) => [row.key, row]));
+      const visited = new Set();
+      const collectTemplateUnits = (definition) => {
+        if (!definition || visited.has(definition.key)) return;
+        visited.add(definition.key);
+        const refs = definition.parentRefs || {};
+        if (array(refs.l3Labels).length) {
+          for (const unitKey of array(refs.unitKeys)) {
+            const unit = text(unitKey);
+            const middle = /^(M[123])(?:-|$)/.exec(unit);
+            const high = /^(H(?:15|22)-[A-Z0-9]+)(?:-|$)/.exec(unit);
+            const prefix = middle?.[1] || CROSSWALK_PREFIX_BY_UNIT[high?.[1]];
+            if (prefix) prefixes.add(prefix);
+          }
+        }
+        for (const key of array(refs.extParents)) collectTemplateUnits(definitions.get(key));
+      };
+      for (const definition of definitions.values()) if (definition.kind === "tpl") collectTemplateUnits(definition);
       const crosswalkFiles = [...prefixes].map((prefix) => CROSSWALK_FILE_BY_PREFIX[prefix]).filter(Boolean);
       const [taxonomy, concepts, conditions, ...crosswalks] = await Promise.all([
         optional(CANONICAL_URLS.taxonomy), optional(CANONICAL_URLS.concepts), optional(CANONICAL_URLS.conditions),

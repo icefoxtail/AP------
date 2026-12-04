@@ -1,0 +1,348 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1247",
+              "denominator": "1345"
+            },
+            {
+              "kind": "rational",
+              "numerator": "504",
+              "denominator": "1345"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "2494",
+              "denominator": "1345"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "5500530717",
+              "denominator": "2433138625"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2223149544",
+              "denominator": "2433138625"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "6489353084",
+              "denominator": "2433138625"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEA",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "fourEqual",
+        "count": 1,
+        "segments": [
+          "sBD",
+          "sDE",
+          "sEA",
+          "sAC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aABC",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 22,
+        "label": "22",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aBED",
+        "refs": [
+          "B",
+          "E",
+          "D"
+        ],
+        "value": 22,
+        "label": "22",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aEDA",
+        "refs": [
+          "E",
+          "D",
+          "A"
+        ],
+        "value": 44,
+        "label": "44",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aDAE",
+        "refs": [
+          "D",
+          "A",
+          "E"
+        ],
+        "value": 44,
+        "label": "44",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aAEC",
+        "refs": [
+          "A",
+          "E",
+          "C"
+        ],
+        "value": 66,
+        "label": "66",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aECA",
+        "refs": [
+          "E",
+          "C",
+          "A"
+        ],
+        "value": 66,
+        "label": "66",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aEAC",
+        "refs": [
+          "E",
+          "A",
+          "C"
+        ],
+        "value": 48,
+        "label": "48",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "caption": "같은 길이 BD=DE=EA=AC로 얻은 각 22°, 44°, 66°를 이어 ∠EAC=48°를 계산한다.",
+  "accessibilityDescription": "B의 각은 22도이고 BD, DE, EA, AC가 같다. BED는 22도, EDA와 DAE는 각각 44도, AEC와 ECA는 각각 66도여서 A에서 E와 C 사이의 각은 48도이다.",
+  "sourceConditions": [
+    {
+      "id": "equalFour",
+      "condition": "BD=DE=EA=AC",
+      "sourceQuote": "$\\overline{BD}=\\overline{DE}",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "angleB",
+      "condition": "∠B=22°",
+      "sourceQuote": "$\\angle B=22^\\circ$",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "angleBED",
+      "condition": "BD=DE에서 ∠BED=22°",
+      "sourceQuote": "$\\angle BED=\\angle B=22^\\circ$",
+      "mappedTo": "planeMarks.angles[1]"
+    },
+    {
+      "id": "angleEDA",
+      "condition": "삼각형 BDE의 외각 ∠EDA=44°",
+      "sourceQuote": "$\\angle EDA=22^\\circ+22^\\circ=44^\\circ$",
+      "mappedTo": "planeMarks.angles[2]"
+    },
+    {
+      "id": "angleDAE",
+      "condition": "DE=EA에서 ∠DAE=44°",
+      "sourceQuote": "$\\angle DAE=\\angle EDA=44^\\circ$",
+      "mappedTo": "planeMarks.angles[3]"
+    },
+    {
+      "id": "angleAEC",
+      "condition": "삼각형 BAE의 외각 ∠AEC=66°",
+      "sourceQuote": "$\\angle AEC=\\angle B+\\angle BAE",
+      "mappedTo": "planeMarks.angles[4]"
+    },
+    {
+      "id": "angleECA",
+      "condition": "EA=AC에서 ∠ECA=66°",
+      "sourceQuote": "$\\angle ECA=\\angle AEC=66^\\circ$",
+      "mappedTo": "planeMarks.angles[5]"
+    },
+    {
+      "id": "answer",
+      "condition": "∠EAC=48°",
+      "sourceQuote": "\\angle EAC=180^\\circ-66^\\circ",
+      "mappedTo": "planeMarks.angles[6]"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 길이의 연속 사슬 BD=DE=EA=AC를 눈금으로 유지하면서 외각 44°와 66°가 생기는 대응각을 실제 도형에 나타낸다.",
+    "해설축에만 ∠EAC=48° 각 호와 라벨을 표시한다."
+  ]
+}

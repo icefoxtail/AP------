@@ -1,0 +1,42 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "3/2",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "거리 x의 범위는 0 이상 1.5km 이하이다.",
+  "accessibilityDescription": "거리 x의 범위는 0 이상 1.5km 이하이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "음이 아닌 거리",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "기차역에서 서점까지의 최대 거리\n\n(2) 기차역에서 서점까지의 거리를"
+    },
+    {
+      "id": "c2",
+      "condition": "거리 상한 3/2",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$6x \\le 9 \\implies x \\le \\dfrac{3}{2} "
+    }
+  ],
+  "newVisualInformation": [
+    "거리 x의 범위는 0 이상 1.5km 이하이다."
+  ]
+}

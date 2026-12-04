@@ -1,5 +1,5 @@
 import { sha256hex } from '../helpers/admin-db.js';
-import { canAccessClass, canAccessStudent, getAllowedClassIds, isAdminUser, isStaffUser } from '../helpers/foundation-db.js';
+import { canAccessClass, canAccessStudent, canAccessStudentsBatch, getAllowedClassIds, isAdminUser, isStaffUser } from '../helpers/foundation-db.js';
 import { jsonResponse } from '../helpers/response.js';
 import { loadSelfStudyForAssignment, loadSelfStudyStudentCountsForClass } from '../helpers/student-self-study.js';
 import { extractArchiveQuestionsFromText, resolveArchiveQuestionNo } from '../helpers/archive-question-bank.js';
@@ -1085,62 +1085,70 @@ async function loadExistingExamSession(env, sessionColumns, sessionId) {
   }
 }
 
-async function findExistingExamSessionByIdentity(env, input = {}) {
+function prepareExamSessionIdentityLookup(env, columns, input) {
   const studentId = normalizeOptionalText(input.student_id);
   const examTitle = normalizeOptionalText(input.exam_title);
   const examDate = normalizeOptionalText(input.exam_date);
   const archiveFile = normalizeAssignmentArchiveFile(input.archive_file || '');
-  const questionCount = Math.max(0, Math.min(100, parseInt(input.question_count, 10) || 0));
   if (!studentId || !examDate) return null;
 
-  try {
-    const columns = await getTableColumnSet(env, 'exam_sessions');
-    const classId = normalizeOptionalText(input.class_id);
-    const assignmentId = normalizeOptionalText(input.assignment_id);
-    const archiveCandidates = getAssignmentArchiveCandidates(input.archive_file || archiveFile);
-    const where = ['student_id = ?', 'exam_date = ?'];
-    const values = [studentId, examDate];
-    if (examTitle) {
-      where.push("LOWER(TRIM(COALESCE(exam_title, ''))) = LOWER(TRIM(?))");
-      values.push(examTitle);
-    }
-    if (archiveCandidates.length) {
-      where.push(`archive_file IN (${archiveCandidates.map(() => '?').join(',')})`);
-      values.push(...archiveCandidates);
-    } else {
-      where.push("TRIM(COALESCE(archive_file, '')) = ''");
-    }
-    if (classId) {
-      where.push('(class_id = ? OR class_id IS NULL)');
-      values.push(classId);
-    }
-    if (assignmentId && columns.has('assignment_id')) {
-      where.push('assignment_id = ?');
-      values.push(assignmentId);
-    }
-
-    const result = await env.DB.prepare(`
-      SELECT *
-      FROM exam_sessions
-      WHERE ${where.join(' AND ')}
-      ORDER BY updated_at DESC, created_at DESC
-      LIMIT 50
-    `).bind(...values).all();
-    const rows = result.results || [];
-    if (!rows.length) return null;
-
-    const sameQuestionCount = questionCount
-      ? rows.filter(row => Number(row.question_count || 0) === questionCount)
-      : [];
-    if (sameQuestionCount.length === 1) return sameQuestionCount[0];
-    if (sameQuestionCount.length > 1) return { ambiguous: true };
-    if (rows.length === 1) return rows[0];
-    return { ambiguous: true };
-  } catch (e) {
-    console.warn('[exam-session-identity] existing session lookup failed:', e);
+  const classId = normalizeOptionalText(input.class_id);
+  const assignmentId = normalizeOptionalText(input.assignment_id);
+  const archiveCandidates = getAssignmentArchiveCandidates(input.archive_file || archiveFile);
+  const where = ['student_id = ?', 'exam_date = ?'];
+  const values = [studentId, examDate];
+  if (examTitle) {
+    where.push("LOWER(TRIM(COALESCE(exam_title, ''))) = LOWER(TRIM(?))");
+    values.push(examTitle);
+  }
+  if (archiveCandidates.length) {
+    where.push(`archive_file IN (${archiveCandidates.map(() => '?').join(',')})`);
+    values.push(...archiveCandidates);
+  } else {
+    where.push("TRIM(COALESCE(archive_file, '')) = ''");
+  }
+  if (classId) {
+    where.push('(class_id = ? OR class_id IS NULL)');
+    values.push(classId);
+  }
+  if (assignmentId && columns.has('assignment_id')) {
+    where.push('assignment_id = ?');
+    values.push(assignmentId);
   }
 
-  return null;
+  return env.DB.prepare(`
+    SELECT *
+    FROM exam_sessions
+    WHERE ${where.join(' AND ')}
+    ORDER BY updated_at DESC, created_at DESC
+    LIMIT 50
+  `).bind(...values);
+}
+
+function selectExamSessionByIdentity(rows, count) {
+  const questionCount = Math.max(0, Math.min(100, parseInt(count, 10) || 0));
+  if (!rows.length) return null;
+
+  const sameQuestionCount = questionCount
+    ? rows.filter(row => Number(row.question_count || 0) === questionCount)
+    : [];
+  if (sameQuestionCount.length === 1) return sameQuestionCount[0];
+  if (sameQuestionCount.length > 1) return { ambiguous: true };
+  if (rows.length === 1) return rows[0];
+  return { ambiguous: true };
+}
+
+async function findExistingExamSessionByIdentity(env, input = {}) {
+  try {
+    const columns = await getTableColumnSet(env, 'exam_sessions');
+    const statement = prepareExamSessionIdentityLookup(env, columns, input);
+    if (!statement) return null;
+    const result = await statement.all();
+    return selectExamSessionByIdentity(result.results || [], input.question_count);
+  } catch (e) {
+    console.warn('[exam-session-identity] existing session lookup failed:', e);
+    return null;
+  }
 }
 
 function sameAssignmentArchiveFile(left, right) {
@@ -1177,6 +1185,10 @@ async function loadTeacherOmrSessionSelection(env, input, sessionId) {
   const id = normalizeOptionalText(sessionId);
   if (!id) return { session: null };
   const session = await env.DB.prepare('SELECT * FROM exam_sessions WHERE id = ? LIMIT 1').bind(id).first();
+  return validateTeacherOmrSessionSelection(env, input, session);
+}
+
+async function validateTeacherOmrSessionSelection(env, input, session, bulkContext) {
   if (!session?.id) return { error: 'OMR_SESSION_NOT_FOUND', status: 404 };
   if (String(session.student_id || '') !== String(input.student_id || ''))
     return { error: 'OMR_SESSION_NOT_FOUND', status: 404 };
@@ -1190,20 +1202,31 @@ async function loadTeacherOmrSessionSelection(env, input, sessionId) {
   if (requestedAssignmentId && requestedAssignmentId !== storedAssignmentId)
     return { error: 'OMR_ASSIGNMENT_CONTEXT_MISMATCH', status: 409 };
 
+  let assignment = null;
   if (storedAssignmentId) {
-    const validation = await validateTeacherOmrAssignment(env, input, storedAssignmentId, session);
+    const validation = await validateTeacherOmrAssignment(env, input, storedAssignmentId, session, bulkContext);
     if (validation.error) return validation;
+    assignment = validation.assignment;
   }
 
-  return { session, assignmentId: storedAssignmentId };
+  return { session, assignment };
 }
 
-async function validateTeacherOmrAssignment(env, input, assignmentId, existingSession = null) {
+async function validateTeacherOmrAssignment(env, input, assignmentId, existingSession = null, bulkContext) {
   const id = normalizeOptionalText(assignmentId);
   if (!id) return { assignment: null };
-  const assignment = await loadClassExamAssignmentById(env, id);
+  const assignment = await (bulkContext ? bulkContext.loadAssignment(id) : loadClassExamAssignmentById(env, id));
   if (!examContextMatchesAssignment(input, assignment, existingSession))
     return { error: 'OMR_ASSIGNMENT_CONTEXT_MISMATCH', status: 409 };
+  if (bulkContext) {
+    const eligible = await bulkContext.loadEligibility(assignment);
+    if (eligible.excluded.has(input.student_id))
+      return { error: 'assignment excluded for student', status: 403 };
+    const emptyLegacySnapshot = eligible.hasSnapshot && existingSession?.id && !eligible.recipients.size;
+    if (!eligible.recipients.has(input.student_id) && !emptyLegacySnapshot)
+      return { error: 'OMR_ASSIGNMENT_CONTEXT_MISMATCH', status: 409 };
+    return { assignment };
+  }
   if (await isStudentExcludedFromAssignment(env, id, input.student_id))
     return { error: 'assignment excluded for student', status: 403 };
   const hasRecipientSnapshot = await hasClassExamAssignmentRecipients(env);
@@ -1229,6 +1252,51 @@ async function validateTeacherOmrAssignment(env, input, assignmentId, existingSe
     if (!emptyLegacySnapshot) return { error: 'OMR_ASSIGNMENT_CONTEXT_MISMATCH', status: 409 };
   }
   return { assignment };
+}
+
+function createBulkOmrAssignmentContext(env) {
+  const assignments = new Map();
+  const eligibility = new Map();
+  const exclusions = new Map();
+  const inferred = new Map();
+
+  function loadExclusions(id) {
+    if (!exclusions.has(id)) {
+      exclusions.set(id, (async () => {
+        if (!(await hasClassExamAssignmentExclusions(env))) return new Set();
+        const { results } = await env.DB.prepare(
+          'SELECT student_id FROM class_exam_assignment_exclusions WHERE assignment_id = ?'
+        ).bind(id).all();
+        return new Set(results.map(row => String(row.student_id)));
+      })());
+    }
+    return exclusions.get(id);
+  }
+
+  return {
+    loadExclusions,
+    loadAssignment(id) {
+      if (!assignments.has(id)) assignments.set(id, loadClassExamAssignmentById(env, id));
+      return assignments.get(id);
+    },
+    loadEligibility(assignment) {
+      if (!eligibility.has(assignment.id)) {
+        eligibility.set(assignment.id, (async () => {
+          const hasSnapshot = await hasClassExamAssignmentRecipients(env);
+          const statement = hasSnapshot
+            ? env.DB.prepare('SELECT student_id FROM class_exam_assignment_recipients WHERE assignment_id = ?').bind(assignment.id)
+            : env.DB.prepare('SELECT student_id FROM class_students WHERE class_id = ?').bind(assignment.class_id);
+          const [{ results }, excluded] = await Promise.all([statement.all(), loadExclusions(assignment.id)]);
+          return { hasSnapshot, excluded, recipients: new Set(results.map(row => String(row.student_id))) };
+        })());
+      }
+      return eligibility.get(assignment.id);
+    },
+    inferAssignment(classId, exam) {
+      if (!inferred.has(classId)) inferred.set(classId, resolveExamAssignmentMeta(env, { ...exam, class_id: classId }));
+      return inferred.get(classId);
+    }
+  };
 }
 
 const ASSIGNMENT_OPERATION_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -2960,82 +3028,86 @@ export async function handleExams(request, env, teacher, path, url) {
         return jsonResponse({ success: false, error: 'rows required' }, 400);
       }
 
+      const exam = {
+        exam_title: examTitle,
+        exam_date: examDate,
+        question_count: questionCount,
+        archive_file: d.archive_file || archiveFile
+      };
+      const inputs = rows.flatMap((row, index) => {
+        const studentId = normalizeOptionalText(row?.student_id);
+        if (!studentId) return [];
+        return [{
+          row, index,
+          requestedSessionId: normalizeOptionalText(row.session_id),
+          selectionInput: {
+            ...exam,
+            student_id: studentId,
+            class_id: normalizeOptionalText(row.class_id),
+            assignment_id: row.assignment_id || d.assignment_id
+          }
+        }];
+      });
+      if (!inputs.length) {
+        return jsonResponse({ success: false, error: 'valid rows required' }, 400);
+      }
+
+      const studentIds = [...new Set(inputs.map(({ selectionInput }) => selectionInput.student_id))];
+      const allowedClassIds = await getAllowedClassIds(env, currentTeacher);
+      const canWriteClass = classId => !classId || allowedClassIds === null || allowedClassIds.includes(classId);
+      for (let offset = 0; offset < studentIds.length; offset += 99) {
+        const chunk = studentIds.slice(offset, offset + 99);
+        const allowed = await canAccessStudentsBatch(currentTeacher, chunk, env);
+        const denied = chunk.find(id => !allowed.has(id));
+        if (denied) return jsonResponse({ error: 'Forbidden', student_id: denied }, 403);
+      }
+      for (const { selectionInput } of inputs) {
+        if (!canWriteClass(selectionInput.class_id)) {
+          return jsonResponse({ error: 'Forbidden', class_id: selectionInput.class_id }, 403);
+        }
+      }
+
+      // Read existing and inferred sessions in one D1 call before validating the rows.
+      const candidates = await env.DB.batch(inputs.map(({ requestedSessionId, selectionInput }) => requestedSessionId
+        ? env.DB.prepare('SELECT * FROM exam_sessions WHERE id = ? LIMIT 1').bind(requestedSessionId)
+        : prepareExamSessionIdentityLookup(env, sessionColumns, selectionInput)));
+      const bulkContext = createBulkOmrAssignmentContext(env);
       const sessionRows = [];
-      for (let i = 0; i < rows.length; i++) {
-        const row = rows[i] || {};
-        const studentId = String(row.student_id || '').trim();
-        if (!studentId) continue;
-
-        if (!(await canAccessStudent(currentTeacher, studentId, env))) {
-          return jsonResponse({ error: 'Forbidden', student_id: studentId }, 403);
-        }
-
-        let classId = String(row.class_id || '').trim() || null;
-        if (classId && !(await canAccessClass(currentTeacher, classId, env))) {
-          return jsonResponse({ error: 'Forbidden', class_id: classId }, 403);
-        }
-
+      for (const [position, { row, index, requestedSessionId, selectionInput }] of inputs.entries()) {
+        const studentId = selectionInput.student_id;
         const wrongIds = normalizeWrongIds(row.wrong_ids, questionCount);
-        const selectionInput = {
-          student_id: studentId,
-          class_id: classId,
-          exam_title: examTitle,
-          exam_date: examDate,
-          question_count: questionCount,
-          archive_file: d.archive_file || archiveFile,
-          assignment_id: row.assignment_id || d.assignment_id
-        };
-        const requestedSessionId = normalizeOptionalText(row.session_id);
+        const found = candidates[position].results || [];
+        const existing = requestedSessionId ? found[0] : selectExamSessionByIdentity(found, questionCount);
+        if (existing?.ambiguous) return jsonResponse({ success: false, error: 'OMR_SESSION_ID_REQUIRED' }, 409);
+
         let selectedSession = null;
         let selectedAssignment = null;
-        if (requestedSessionId) {
-          const selection = await loadTeacherOmrSessionSelection(env, selectionInput, requestedSessionId);
+        if (existing || requestedSessionId) {
+          const selection = await validateTeacherOmrSessionSelection(env, selectionInput, existing, bulkContext);
           if (selection.error) return jsonResponse({ success: false, error: selection.error }, selection.status);
           selectedSession = selection.session;
-        } else {
-          const existing = await findExistingExamSessionByIdentity(env, selectionInput);
-          if (existing?.ambiguous) return jsonResponse({ success: false, error: 'OMR_SESSION_ID_REQUIRED' }, 409);
-          if (existing?.id) {
-            const selection = await loadTeacherOmrSessionSelection(env, selectionInput, existing.id);
-            if (selection.error) return jsonResponse({ success: false, error: selection.error }, selection.status);
-            selectedSession = selection.session;
-          }
-        }
-
-        if (selectedSession?.class_id) classId = String(selectedSession.class_id);
-        if (classId && !(await canAccessClass(currentTeacher, classId, env))) {
-          return jsonResponse({ error: 'Forbidden', class_id: classId }, 403);
-        }
-        const requestedAssignmentId = normalizeOptionalText(row.assignment_id || d.assignment_id);
-        if (selectedSession?.assignment_id) {
-          selectedAssignment = await loadClassExamAssignmentById(env, selectedSession.assignment_id);
-        } else if (!selectedSession && requestedAssignmentId) {
-          const validation = await validateTeacherOmrAssignment(env, selectionInput, requestedAssignmentId);
+          selectedAssignment = selection.assignment;
+        } else if (normalizeOptionalText(selectionInput.assignment_id)) {
+          const validation = await validateTeacherOmrAssignment(env, selectionInput, selectionInput.assignment_id, null, bulkContext);
           if (validation.error) return jsonResponse({ success: false, error: validation.error }, validation.status);
           selectedAssignment = validation.assignment;
         }
 
-        const sessionId = selectedSession?.id || `ex_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 8)}`;
+        const classId = selectedSession?.class_id ? String(selectedSession.class_id) : selectionInput.class_id;
+        if (!canWriteClass(classId)) {
+          return jsonResponse({ error: 'Forbidden', class_id: classId }, 403);
+        }
+
+        const sessionId = selectedSession?.id || `ex_${Date.now()}_${index}_${Math.random().toString(36).slice(2, 8)}`;
         const score = Math.round(((questionCount - wrongIds.length) / questionCount) * 100);
-        const existingSession = selectedSession?.id ? await loadExistingExamSession(env, sessionColumns, selectedSession.id) : null;
-        const assignmentMeta = selectedSession
-          ? (selectedSession.assignment_id
-            ? await resolveExamAssignmentMeta(env, {
-              assignment_id: selectedSession.assignment_id,
-              pack_id: row.pack_id || d.pack_id || selectedSession.pack_id
-            })
-            : { assignment_id: null, pack_id: normalizeOptionalText(row.pack_id || d.pack_id || selectedSession.pack_id) })
-          : selectedAssignment
-            ? { assignment_id: selectedAssignment.id, pack_id: normalizeOptionalText(row.pack_id || d.pack_id || selectedAssignment.pack_id) }
-            : await resolveExamAssignmentMeta(env, {
-              assignment_id: row.assignment_id || d.assignment_id,
-              pack_id: row.pack_id || d.pack_id,
-              class_id: classId,
-              exam_title: examTitle,
-              exam_date: examDate,
-              archive_file: archiveFile
-            });
-        if (assignmentMeta.assignment_id && await isStudentExcludedFromAssignment(env, assignmentMeta.assignment_id, studentId)) {
+        const inferredMeta = !selectedSession && !selectedAssignment
+          ? await bulkContext.inferAssignment(classId, { ...exam, archive_file: archiveFile }) : null;
+        const assignmentMeta = {
+          assignment_id: normalizeOptionalText(selectedAssignment?.id || inferredMeta?.assignment_id),
+          pack_id: normalizeOptionalText(row.pack_id || d.pack_id || selectedSession?.pack_id) ||
+            normalizeOptionalText(selectedAssignment?.pack_id || inferredMeta?.pack_id)
+        };
+        if (inferredMeta?.assignment_id && (await bulkContext.loadExclusions(inferredMeta.assignment_id)).has(studentId)) {
           return jsonResponse({ success: false, error: 'assignment excluded for student' }, 403);
         }
         const resultHash = row.result_hash || d.result_hash || buildResultHash({
@@ -3060,12 +3132,8 @@ export async function handleExams(request, env, teacher, path, url) {
           packId: assignmentMeta.pack_id,
           allowBlueprintSnapshot: !selectedSession?.id && !assignmentMeta.assignment_id,
           resultHash,
-          analysisStatus: resolveNextAnalysisStatus(existingSession, resultHash)
+          analysisStatus: resolveNextAnalysisStatus(selectedSession, resultHash)
         });
-      }
-
-      if (!sessionRows.length) {
-        return jsonResponse({ success: false, error: 'valid rows required' }, 400);
       }
 
       const stmts = [];
@@ -3083,8 +3151,11 @@ export async function handleExams(request, env, teacher, path, url) {
         }
       }
 
-      await env.DB.batch(stmts);
-      const blueprintSnapshotCache = new Map();
+      const resultOptions = {
+        batchStatements: stmts,
+        blueprintSnapshotCache: new Map(),
+        assignmentSnapshotCache: new Map()
+      };
       for (const row of sessionRows) {
         await saveAssessmentResultItems(env, {
           session_id: row.sessionId,
@@ -3100,8 +3171,9 @@ export async function handleExams(request, env, teacher, path, url) {
           score: row.score,
           wrong_ids: row.wrongIds,
           result_hash: row.resultHash
-        }, { blueprintSnapshotCache });
+        }, resultOptions);
       }
+      await env.DB.batch(stmts);
       return jsonResponse({ success: true, saved: sessionRows.length });
     }
 

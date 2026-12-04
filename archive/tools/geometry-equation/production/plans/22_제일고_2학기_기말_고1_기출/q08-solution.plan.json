@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      4,
+      -1,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "7",
+          "3"
+        ],
+        "denominator": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "domainStates": [
+          "CLOSED",
+          "CLOSED"
+        ],
+        "color": "BLUE",
+        "label": "y=(3*x+7)/(x+1)",
+        "hideLabels": [
+          "asymptotes"
+        ]
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "style": "DASHED",
+        "color": "WARM",
+        "label": "y=4"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "7",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "4",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "Bx",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "caption": "k=7일 때 제한 정의역 0≤x≤3에서 오른쪽 끝점 B의 함수값이 최솟값 4이다.",
+  "accessibilityDescription": "정의역 0부터 3까지인 감소 유리함수의 양 끝점을 표시한다. 오른쪽 끝점이 수평선 y=4 위에 놓인다.",
+  "sourceQuote": "최솟값은 $x=3$에서 갖는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "k=7일 때 y=(3x+7)/(x+1), 0≤x≤3.",
+      "mappedTo": [
+        "graphPlan.curves[0].numerator",
+        "graphPlan.curves[0].denominator",
+        "graphPlan.curves[0].domain",
+        "graphPlan.curves[0].domainStates"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "감소 함수의 두 끝점 (0,7),(3,4) 중 오른쪽이 최솟값이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.curves[1].coefficients",
+        "graphPlan.overlays.guides[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 k=9 대표 비교와 달리 실제 조건을 만족하는 k=7의 제한 정의역과 최솟값 4가 같은 점에서 성립하는 모습을 표시한다."
+  ]
+}

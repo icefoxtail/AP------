@@ -51,7 +51,8 @@
           }
         ]
       }
-    ]
+    ],
+    "variable": "a"
   },
   "numberLineCaption": {
     "text": "a=1 제외, 가능한 정수 4개"
@@ -62,7 +63,15 @@
     {
       "id": "source-q13-solution",
       "condition": "도함수 판별식 >0의 두 무리근 경계 −1±√6, 정수 −3·−2·−1·0 포함과 a=1 삼차함수 제외 표시",
-      "mappedTo": "numberLine"
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.points"
+      ]
+    },
+    {
+      "id": "source-quote",
+      "condition": "삼차함수 $f(x)=(a-1)x^3-(a+1)x^2+(a+3)x-2$",
+      "mappedTo": "numberLine.rows"
     }
   ],
   "newVisualInformation": [

@@ -1,0 +1,134 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "l",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "frameLow",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "frameHigh",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "frameLow",
+    "frameHigh"
+  ],
+  "displayLines": [
+    "l"
+  ],
+  "displayCircles": [],
+  "displaySegments": [],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 460
+  },
+  "coordinateLabels": [
+    "O"
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "caption": "두 점과 직선 및 세로축의 위치 관계",
+  "accessibilityDescription": "두 점과 직선 및 세로축의 위치 관계이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "한 개의 주사위를 두 번 던져 나온 눈을 차례로 $a$, $b$라 하자. 두 직선 $y=ax+b$, $y=3x+4$가 한 점에서 만나고, 그 교점의 $x$좌표가 음수일 확률은? [5점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "한 개의 주사위를 두 번 던져 나온 눈을 차례로 $a$, $b$라"
+    }
+  ],
+  "newVisualInformation": [
+    "기준직선과y축왼쪽이라는교점위치의뜻을확인하는데도움이된다."
+  ],
+  "sourceQuote": "한 개의 주사위를 두 번 던져 나온 눈을 차례로 $a$, $b$라",
+  "hiddenPointNames": [
+    "frameLow",
+    "frameHigh"
+  ],
+  "unmarkedPointNames": [
+    "frameLow",
+    "frameHigh"
+  ]
+}

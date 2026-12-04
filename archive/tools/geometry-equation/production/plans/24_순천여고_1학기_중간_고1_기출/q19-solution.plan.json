@@ -1,0 +1,55 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "sourceQuote": "꼭짓점의 위치 $a$가 구간 $[2,3]$과 어디에 있는지 나누어 본다.",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "nameVariable": "a",
+    "functionName": "h",
+    "axisTitles": {"x": "a", "y": "h"},
+    "pieces": [
+      {"coefficients": ["10", "-3", "1"]},
+      {"coefficients": ["6", "1"]},
+      {"coefficients": ["15", "-5", "1"]}
+    ],
+    "breakpoints": [{"x": "2", "y": "8"}, {"x": "3", "y": "9"}],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [0, 4],
+    "viewport": [0, 4, 7, 16],
+    "requiredPoints": [
+      {"id": "V", "x": 1.5, "y": 7.75},
+      {"id": "B", "x": 2, "y": 8},
+      {"id": "C", "x": 3, "y": 9}
+    ],
+    "exactCoordinates": {"V": ["3/2", "31/4"], "B": ["2", "8"], "C": ["3", "9"]},
+    "axisTickValues": {"x": ["2", "3"], "y": []}
+  },
+  "pointNames": {"V": "V", "B": "B", "C": "C"},
+  "caption": "최댓값이 6인 조건에서 a<2이면 a+b=a²−3a+10, 2≤a≤3이면 a+6, a>3이면 a²−5a+15이다. 세 식은 B(2,8), C(3,9)에서 이어지고 V(3/2,31/4)가 전체 최소다.",
+  "accessibilityDescription": "가로축 a와 세로축 a+b의 조각함수 그래프다. 왼쪽 위로 열린 포물선의 최저점 V는 (3/2,31/4), 첫 경계 B는 (2,8), 둘째 경계 C는 (3,9)이며 오른쪽 조각은 증가한다.",
+  "sourceConditions": [
+    {
+      "id": "left-maximum-at-two",
+      "condition": "a<2이면 b=6+(2−a)²이고 a+b=a²−3a+10",
+      "mappedTo": ["graphPlan.pieces[0]", "graphPlan.breakpoints[0]"]
+    },
+    {
+      "id": "middle-maximum-at-vertex",
+      "condition": "2≤a≤3이면 b=6이고 a+b=a+6",
+      "mappedTo": ["graphPlan.pieces[1]", "graphPlan.breakpoints[0]", "graphPlan.breakpoints[1]"]
+    },
+    {
+      "id": "right-maximum-at-three",
+      "condition": "a>3이면 b=6+(a−3)²이고 a+b=a²−5a+15",
+      "mappedTo": ["graphPlan.pieces[2]", "graphPlan.breakpoints[1]"]
+    },
+    {
+      "id": "overall-minimum",
+      "condition": "a=3/2에서 a+b=31/4, 경계값 8과 9보다 작다",
+      "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.requiredPoints[1]", "graphPlan.requiredPoints[2]", "graphPlan.exactCoordinates.V"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 a=1 대표 포물선과 달리, a의 세 범위에서 달라지는 a+b 전체 함수를 연속된 세 조각으로 표시한다.",
+    "최솟점 V(3/2,31/4)와 경우분류 경계 B(2,8), C(3,9)를 함께 보여 전역 최소 판단을 돕는다."
+  ]
+}

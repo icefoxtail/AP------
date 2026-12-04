@@ -954,7 +954,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "ABE의 넓이는 21, ABC의 넓이는 9이므로 ACE의 넓이는 12이며, AC와 DE가 평행하여 ACD의 넓이도 같다.",
+    "solutionImageCaption": "넓이 차와 평행선에 따른 같은 높이",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_중간_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1121,6 +1126,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_2학기_중간_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD의 두 각 이등분선이 BC를 가로질러 B와 C 사이에 E와 F를 만들며, BF와 CE는 7, EF는 3이다.",
+    "solutionImageCaption": "평행사변형 각 이등분선과 BC의 길이",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_중간_중2_유사/q24-solution.plan.json"
   }
 ];

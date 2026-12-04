@@ -1,0 +1,44 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      { "coefficients": ["36", "3/10"] }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": ["0", "100"],
+      "states": ["CLOSED", "CLOSED"]
+    },
+    "domain": [0, 100],
+    "viewport": [-10, 115, 30, 73],
+    "axisTickValues": {
+      "x": ["20", "40", "100"],
+      "y": ["36", "48", "66"]
+    },
+    "axisTitles": { "x": "x(회)", "y": "y(화씨)" },
+    "overlays": {
+      "points": [
+        { "id": "M0", "x": "0", "y": "36", "unnamed": true },
+        { "id": "M1", "x": "10", "y": "39", "unnamed": true },
+        { "id": "M2", "x": "20", "y": "42", "unnamed": true },
+        { "id": "M3", "x": "30", "y": "45", "unnamed": true },
+        { "id": "M4", "x": "40", "y": "48", "unnamed": true },
+        { "id": "T", "x": "100", "y": "66" }
+      ]
+    }
+  },
+  "caption": "측정점 5개에서 10회당 3화씨도 상승하므로 y=(3/10)x+36이다. 화씨온도 66일 때 x=100회인 점 T를 보인다.",
+  "accessibilityDescription": "가로축은 울음소리 횟수, 세로축은 화씨온도이다. (0,36)에서 (40,48)까지의 측정점 다섯 개와 관계식을 연장한 (100,66)의 점이 한 직선 위에 있다.",
+  "sourceQuote": "1분 동안의 귀뚜라미 울음소리(회)",
+  "sourceConditions": [
+    { "id": "c1", "condition": "측정값 x=0,10,20,30,40", "mappedTo": "graphPlan.overlays.points" },
+    { "id": "c2", "condition": "온도 y=36,39,42,45,48", "mappedTo": "graphPlan.overlays.points" },
+    { "id": "c3", "condition": "x의 증가량 10에 대해 y의 증가량 3", "mappedTo": "graphPlan.pieces[0].coefficients" }
+  ],
+  "newVisualInformation": [
+    "다섯 측정점을 지나는 직선을 한 좌표계에 연결하여 일정한 변화율을 드러낸다.",
+    "관측 범위 밖의 추론점 T(100,66)을 구분해 같은 직선 위에 표시한다."
+  ]
+}

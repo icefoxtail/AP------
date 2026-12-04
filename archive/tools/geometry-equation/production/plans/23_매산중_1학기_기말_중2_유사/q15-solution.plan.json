@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      4,
+      -6,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "-1"
+        ],
+        "domain": [
+          "-5",
+          "4"
+        ],
+        "label": "f",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-2",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "음의 기울기와 음의 y절편인 대표 직선",
+  "accessibilityDescription": "예시 a=-1,b=2일 때 y=-x-2이다. 제2,3,4사분면을 지나는 개형이며 수치는 예시이다.",
+  "sourceConditions": [
+    {
+      "id": "sign",
+      "condition": "a<0,b>0이므로 y=ax-b의 두 부호",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "기울기 $a<0$, $y$절편 $-b<0$이므로 그래프는 제2사분"
+    }
+  ],
+  "newVisualInformation": [
+    "두 부호가 결정하는 사분면 개형을 보여 준다."
+  ]
+}

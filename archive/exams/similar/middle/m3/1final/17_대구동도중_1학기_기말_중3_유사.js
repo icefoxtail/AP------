@@ -648,7 +648,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "꼭짓점 (-2,-3)과 y절편 (0,1)을 가진 위로 열린 포물선.",
+    "solutionImageCaption": "꼭짓점 x=−2 오른쪽에서 x가 증가하면 y도 증가한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -694,7 +699,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "같은 폭으로 아래로 열린 두 포물선 y=-3(x+1)²+8, y=-3(x-3)²+5의 꼭짓점은 (-1,8), (3,5)이다.",
+    "solutionImageCaption": "y=-3(x+1)²+8을 (4,-3)만큼 평행이동하면 y=-3(x-3)²+5가 되고, 꼭짓점 (-1,8)은 (3,5)로 옮겨진다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -790,7 +800,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구동도중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q17-problem.plan.json",
+    "image": "assets/images/17_대구동도중_1학기_기말_중3_유사/q17-problem.svg",
+    "imageAlt": "아래로 열린 포물선의 꼭짓점 A, 양쪽 x절편 B,D, 같은 수평선 위의 C,E와 선분 CE.",
+    "imageCaption": "A는 꼭짓점, B와 D는 x절편, C와 E는 같은 높이의 두 점이다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "꼭짓점 A(1,1), C(0,-1), E(2,-1)와 삼각형 ACE, 두 x절편 B,D.",
+    "solutionImageCaption": "CE=2, 꼭짓점에서 CE까지의 높이=2이므로 삼각형 ACE의 넓이는 2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -834,7 +853,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "폭이 다른 두 위로 열린 포물선 y=2x²-8x+3, y=x²-4x-1이 같은 꼭짓점 V(2,-5)를 지난다.",
+    "solutionImageCaption": "두 포물선 y=2x²-8x+3과 y=x²-4x-1은 이차항 계수는 다르지만 꼭짓점 (2,-5)를 공유한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -883,7 +907,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점 V(-2,-8)이 직선 y=3x-2 위에 놓여 있다.",
+    "solutionImageCaption": "꼭짓점 (p,−2p²)이 직선 y=3x−2에 놓이는 조건에서 p=−2를 선택한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -981,7 +1010,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "a=-1/2을 대표로 한 아래로 열린 포물선, 꼭짓점 (3,9)과 양의 y절편, 제2사분면.",
+    "solutionImageCaption": "예: a=−1/2이면 y절편이 9/2>0이고 포물선이 모든 사분면을 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1125,6 +1159,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구동도중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q24-problem.plan.json",
+    "image": "assets/images/17_대구동도중_1학기_기말_중3_유사/q24-problem.svg",
+    "imageAlt": "직사각형 ABCD에서 AB=6cm, AD=12cm, BE=2cm이고 P,Q가 각 변 위에서 움직이는 대표 예시.",
+    "imageCaption": "t=2초의 예시 배치: P는 A에서 B 방향, Q는 E에서 C 방향으로 움직인다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD와 t=5/2초의 P,Q, 최대 넓이를 갖는 직각삼각형 PBQ.",
+    "solutionImageCaption": "최대 넓이를 주는 t=5/2초에 PB=7/2, BQ=7이어서 삼각형 넓이는 49/4이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q24-solution.plan.json"
   }
 ];

@@ -1010,17 +1010,36 @@ window.questionBank = [
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
     "image": "",
-    "solutionImage": "",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "NOT_ASSESSED",
         "reason": "4단계에서 문제용 그림 판정"
       },
       "solutionVisual": {
-        "requirement": "NOT_ASSESSED",
-        "reason": "4단계에서 해설용 그림 판정"
+        "requirement": "BENEFICIAL",
+        "reason": "원래 유리함수와 절댓값 그래프를 비교하면 두 양의 근의 위치와 |f(x)|=11의 교점을 재현하기 쉽다."
       }
     },
-    "tags": []
+    "tags": [],
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q23-solution.svg",
+    "solutionImageAlt": "유리함수 f의 두 가지와 수직 점근선 x=2, 수평 점근선 y=3, 그리고 y=-11과 y=11의 교점 (1,-11), (15/4,11)을 나타낸다.",
+    "solutionImageCaption": "먼저 원래 유리함수에서 두 양의 근이 서로 다른 가지에 있음을 확인한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionImages": [
+      "assets/images/25_매산여고_2학기_기말_고1_기출/q23-absolute-solution.svg"
+    ],
+    "solutionImagesAlt": [
+      "유리함수 f의 음수 부분을 x축에 대하여 접은 절댓값 그래프와 수평선 y=11의 두 양의 교점 (1,11), (15/4,11)을 나타낸다."
+    ],
+    "solutionImagesCaption": [
+      "절댓값을 취하면 음수 가지가 접혀 |f(x)|=11의 두 양의 해를 한 높이에서 비교할 수 있다."
+    ],
+    "solutionImagesSize": [
+      "full"
+    ],
+    "solutionImagesScale": [
+      94
+    ]
   }
 ];

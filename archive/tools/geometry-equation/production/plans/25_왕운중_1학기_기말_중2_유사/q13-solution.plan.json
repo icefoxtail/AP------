@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      5,
+      -8,
+      8
+    ],
+    "curves": [
+      {
+        "id": "first",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=2x",
+        "color": "BLUE"
+      },
+      {
+        "id": "second",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=2x-5",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "shift",
+          "from": "A",
+          "to": "B",
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "같은 기울기 2와 y축 방향 -5 이동",
+  "accessibilityDescription": "원래 직선과 이동한 직선의 y절편이 각각 0과 -5이고 기울기가 같다는 사실을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "원래 직선 y=2x",
+      "sourceQuote": "일차함수 $y = 2x$의 그래프를 $y$축의 방향으로 $-5$만",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]"
+      ]
+    },
+    {
+      "id": "move",
+      "condition": "y축 방향 -5 이동",
+      "sourceQuote": "방향으로 $-5$만큼 평행이동한 직선을 그래프로 하는 일차함수의 ",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 P의 중립 직선에 해설용 정확한 식과 절편 차이를 추가한다."
+  ]
+}

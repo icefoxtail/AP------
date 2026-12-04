@@ -1,17 +1,68 @@
 {
-  "capability": "polynomial-spike-v1",
+  "capability": "piecewise-polynomial-spike-v1",
   "graphPlan": {
-    "family": "polynomial", "coefficients": ["9", "-6", "1"],
-    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-1, 7], "viewport": [-1, 7, -2, 18],
-    "requiredPoints": [{"id": "V", "x": 3, "y": 0}, {"id": "C", "x": 0, "y": 9}],
-    "axisTickValues": {"x": [3], "y": [9]}
+    "family": "piecewise-polynomial",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      7
+    ],
+    "viewport": [
+      -1,
+      7,
+      -2,
+      18
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": 9
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "9",
+          "-6",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "functionName": "f"
   },
-  "caption": "문제: 꼭짓점 (3,0)과 y절편 9가 주어진 포물선. k값은 표시하지 않는다.",
-  "accessibilityDescription": "꼭짓점이 (3,0)인 위로 열린 포물선은 y축과 (0,9)에서 만난다. 묻는 수평선 y=12와 교점 k는 나타내지 않는다.",
+  "caption": "꼭짓점 (3,0)과 y절편 (0,9)이 주어진 포물선이다. y=12와의 교점은 표시하지 않는다.",
+  "accessibilityDescription": "위로 열린 포물선의 꼭짓점은 (3,0), y절편은 (0,9)이다. y=12와 만나는 점의 위치와 좌표는 표시하지 않는다.",
   "sourceQuote": "이차함수의 그래프가 점 $(k, 12)$를 지난다고 할 때",
   "sourceConditions": [
-    {"id": "vertex", "condition": "레거시 q21 문제 그림의 꼭짓점 (3,0)", "mappedTo": ["graphPlan.requiredPoints[0]"]},
-    {"id": "intercept", "condition": "레거시 q21 문제 그림의 y절편 (0,9)", "mappedTo": ["graphPlan.requiredPoints[1]"]}
+    {
+      "id": "vertex",
+      "condition": "레거시 q21 문제 그림의 꼭짓점 (3,0)",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]"
+      ]
+    },
+    {
+      "id": "intercept",
+      "condition": "레거시 q21 문제 그림의 y절편 (0,9)",
+      "mappedTo": [
+        "graphPlan.requiredPoints[1]"
+      ]
+    }
   ],
-  "newVisualInformation": ["그림에서 축 x=3과 y절편 9를 읽어 함수식을 세우는 주어진 조건"]
+  "newVisualInformation": [
+    "그림에서 축 x=3과 y절편 9를 읽어 함수식을 세우는 주어진 조건"
+  ]
 }

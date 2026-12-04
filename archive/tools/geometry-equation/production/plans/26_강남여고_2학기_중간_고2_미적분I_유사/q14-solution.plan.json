@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      2.5,
+      -3,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3+3*x+1",
+        "domain": [
+          "-1/2",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-1/2",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=g(x)"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "6"
+        ],
+        "domain": [
+          "-1/2",
+          "2"
+        ],
+        "style": "DASHED",
+        "label": "y=6*x-1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        "5"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "결정된 두 곡선 f=x³+3x+1, g=3x²+2는 (1,5)에서 만나고 공통 접선 y=6x−1을 갖는다. 이 점 근처의 비교 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "f(1)=g(1)=5에서 c=3, a+b=4; f′(1)=g′(1)=6에서 a=3,b=1.",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1",
+        "graphPlan.overlays.points.0"
+      ]
+    },
+    {
+      "id": "tangent",
+      "condition": "공통 기울기 6, 접선 y=6x−1.",
+      "mappedTo": [
+        "graphPlan.curves.2",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 두 곡선이 한 점에서 같은 직선에 접하는 관계."
+  ],
+  "sourceQuote": "점 $(1,5)$에서 만나고 이 점에서 공통인",
+  "accessibilityDescription": "결정된 두 곡선 f=x³+3x+1, g=3x²+2는 (1,5)에서 만나고 공통 접선 y=6x−1을 갖는다. 이 점 근처의 비교 그림이다."
+}

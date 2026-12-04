@@ -581,7 +581,12 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "두 주사위 눈의 합이 4의 배수인 칸을 36칸 표에서 강조한다. 합 4는 세 칸, 합 8은 다섯 칸, 합 12는 한 칸이다.",
+    "solutionImageCaption": "두 주사위 합이 4, 8, 12인 순서쌍 9개",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_기말_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -847,7 +852,11 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "M2-RPM-113",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "직선 2x−y=3을 만족하는 주사위 순서쌍 세 개",
+    "solutionImageCaption": "직선 2x−y=3을 만족하는 주사위 순서쌍 세 개",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

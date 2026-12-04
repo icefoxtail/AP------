@@ -398,7 +398,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "각 A=36°, 각 D=72°와 같은 길이 AD,BD,BC의 표식을 보인다. 두 삼각형의 닮음으로 AB 길이를 구한다.",
+    "solutionImageCaption": "해설: AD=BD=BC=4cm이고, 닮음으로 AB=2+2√5cm를 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -490,7 +495,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "큰 반원의 반지름 6, 작은 반원들의 반지름 4와 2, 색칠한 부분의 넓이 8π를 비교한다.",
+    "solutionImageCaption": "해설: BC=4, AC=8일 때 큰 반원 18π에서 8π와 2π를 빼면 8π.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -716,7 +726,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "이차함수의 y절편은 음수이고 꼭짓점은 제1사분면에 있어, 제2사분면은 지나지 않는다.",
+    "solutionImageCaption": "해설: 꼭짓점 (3,2)인 포물선은 제1·3·4사분면을 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -762,7 +777,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "포물선 y=2x²−4x+5는 x=1을 대칭축으로 하며 가장 낮은 y값은 3이다.",
+    "solutionImageCaption": "해설: 꼭짓점 (1,3), 축 x=1, y절편 (0,5)를 보여 준다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -808,7 +828,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "계수 1, 꼭짓점 (3,−4), 주어진 점 (6,5)가 하나의 포물선 위에 있다.",
+    "solutionImageCaption": "해설: 축 x=3, 점 (6,5)를 지나는 y=(x−3)²−4의 포물선.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -853,7 +878,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설: 대각선 OB로 나눈 두 삼각형 넓이 5와 45/2의 합은 55/2다.",
+    "solutionImageCaption": "해설: 대각선 OB로 나눈 두 삼각형 넓이 5와 45/2의 합은 55/2다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -887,6 +916,10 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "$y = -x^2 + 8x = -(x - 4)^2 + 16$의 대칭축은 $x = 4$이다. 점 $\\mathrm{A}$의 $x$좌표를 $t$ ($0 < t < 4$)라 하면 $\\mathrm{A}(t, -t^2+8t)$, 대칭성에 의해 $\\mathrm{D}(8-t, -t^2+8t)$이다. 직사각형의 가로는 $(8-t) - t = 8 - 2t$, 세로는 $-t^2 + 8t$이고 둘레가 $32$이므로 $$\\begin{aligned} 2{(8 - 2t) + (-t^2 + 8t)} &= 32 \\ -t^2 + 6t + 8 &= 16 \\ t^2 - 6t + 8 &= 0 \\ (t - 2)(t - 4) &= 0 \\end{aligned}$$ $0 < t < 4$이므로 $t = 2$이고, $y = -(2)^2 + 8(2) = 12$이므로 점 $\\mathrm{A}$의 좌표는 $(2, 12)$이다.",
+    "image": "assets/images/21_풍덕중_1학기_기말_중3_유사/q20-problem.svg",
+    "imageAlt": "아래로 열린 포물선의 왼쪽 점 A와 오른쪽 점 D가 직사각형의 윗변에 있으며 B,C는 x축 위에 있다. 좌표값을 쓰지 않는다.",
+    "imageCaption": "문제 그림: 포물선 위 A,D와 x축 위 B,C를 가진 직사각형 ABCD.",
+    "imageSize": "full",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,
@@ -902,7 +935,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "구한 A와 D 좌표, x축 위의 B와 C가 만든 직사각형의 가로는 4이고 세로는 12다.",
+    "solutionImageCaption": "해설: A(2,12), D(6,12), 가로4·세로12이므로 둘레 32.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -948,7 +986,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "최솟값 −12와 y절편 −4를 가진 위로 열린 포물선이 네 사분면 모두와 교차한다.",
+    "solutionImageCaption": "해설: k=4인 y=x²/2+4x−4는 제1~4사분면을 모두 지나간다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -990,7 +1033,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "직사각형 안에서 3초 위치 P3,Q3와 5초 위치 P5,Q5를 각각 이은 두 빗변을 표시한다.",
+    "solutionImageCaption": "해설: t=3초와 t=5초의 두 삼각형 PBQ가 각각 45cm²를 만든다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1070,6 +1118,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "포물선에서 원점과 A(8,0), P(4,−8)을 잇는 삼각형을 강조하고 높이 8을 표시한다.",
+    "solutionImageCaption": "해설: a=−4, P(4,−8), 삼각형 OPA의 넓이 32.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q24-solution.plan.json"
   }
 ];

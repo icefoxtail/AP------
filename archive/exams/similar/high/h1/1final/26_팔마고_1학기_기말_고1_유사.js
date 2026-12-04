@@ -454,7 +454,11 @@ window.questionBank = [
     "sourceQid": 8,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q08-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q08-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q08-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q8-solution.svg",
+    "solutionImageAlt": "두 조각으로 분리된 첫 부등식과 닫힌 둘째 구간의 교집합 −2<x≤4 및 정수점을 표시한다.",
+    "solutionImageCaption": "x<−6 또는 x>−2와 −5≤x≤4의 공통부분은 −2<x≤4이므로 정수합은 9다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -511,7 +515,11 @@ window.questionBank = [
     "sourceQid": 9,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q9-solution.svg",
+    "solutionImageAlt": "열린 끝점 7과 닫힌 끝점 10 사이에서 장미 송이 수 8,9,10을 표시한다.",
+    "solutionImageCaption": "장미를 x송이 사면 x>7이고 x≤10이므로 가능한 정수 8,9,10 중 최대는 10이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -682,7 +690,11 @@ window.questionBank = [
     "sourceQid": 12,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q12-solution-a8.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "a=8일 때 고정된 닫힌 구간과 두 근 사이의 닫힌 구간, 공통 정수점 두 개를 그린다.",
+    "solutionImageCaption": "대표 정수 a=8에서 1≤x≤9와 (x−a)(x−4a−2)≤0의 공통 정수는 8,9 두 개다. 가능한 a는 0과 8이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -741,7 +753,11 @@ window.questionBank = [
     "sourceQid": 13,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q13-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q13-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q13-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "삼각형 넓이 함수 S(a)의 증가하는 포물선 조각과 양끝 (1,21),(3,81)을 표시한다.",
+    "solutionImageCaption": "AB=6, C의 높이 a²+6a에서 삼각형 넓이는 S(a)=3a²+18a다. a∈[1,3]에서는 증가하여 21≤S≤81이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -799,7 +815,11 @@ window.questionBank = [
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q14-solution-k5.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "k=5에서 고정 닫힌 구간과 열린 이동 구간의 교집합, 공통 정수점을 실제 수직선에 표시한다.",
+    "solutionImageCaption": "대표 정수 k=5에서 −3≤x≤2와 k−4<x<k+4의 공통 정수 합은 2이다. k=2,5만 |p|=2를 만족한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -855,8 +875,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-189",
     "sourceQid": 15,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q15-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q15-solution.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q15-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q15-solution.plan.json",
+    "image": "assets/images/26_팔마고_1학기_기말_고1_유사/q15-problem.svg",
+    "imageAlt": "8개 좌석점과 같은 줄에서 이웃하는 간선 여섯 개, 서로 다른 두 줄을 구별해 그린다.",
+    "imageCaption": "2줄×4좌석에서는 각 줄에서 바로 이웃한 자리끼리만 인접하며 마주 보는 줄 사이에는 인접 관계가 없다.",
+    "imageSize": "full"
   },
   {
     "id": 16,
@@ -970,7 +994,11 @@ window.questionBank = [
     "sourceQid": 17,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q17-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q17-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q17-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "두 부등식의 닫힌 구간과 열린 구간을 같은 수직선에 겹쳐 실제 정수 교점 2 하나를 표시한다.",
+    "solutionImageCaption": "m=−2,n=1인 대표 경우 첫째 부등식은 −3≤x≤2, 둘째는 1<x<3이므로 공통 정수 x는 2 하나뿐이다. 전체 경우의 수는 별도로 조사한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -1029,7 +1057,11 @@ window.questionBank = [
     "sourceQid": 18,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "세 경우가 이어지는 연속 그래프, 전환점 (0,2),(2,4), 최댓값점 (5/2,17/4)을 실제 곡선으로 표시한다.",
+    "solutionImageCaption": "제한 구간 0≤x≤2에서 함수의 최솟값을 2로 두면 p+q는 p≤0, 0≤p≤2, p≥2에서 각각 다른 이차·일차식이다. p=5/2에서 전체 최댓값 17/4를 갖는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -1129,7 +1161,11 @@ window.questionBank = [
     "sourceQid": 20,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "포물선과 직선의 한 점 접촉 관계를 실제 두 곡선과 좌표 있는 접점 T로 그린다.",
+    "solutionImageCaption": "f(−1)<0 조건을 만족하는 a=7의 포물선 y=x²+7x+2와 직선 y=3x−2는 T(−2,−8)에서 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1181,7 +1217,11 @@ window.questionBank = [
     "sourceQid": 21,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q21-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q21-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q21-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "실제 총이익 이차곡선과 500만원 기준 수평선, 두 교점 (150,500),(300,500)을 표시한다.",
+    "solutionImageCaption": "총이익 f(x)=−0.02x²+9x−400과 기준 500만원이 x=150,300에서 만나므로 150≤x≤300이 충족 범위다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1235,7 +1275,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-171",
     "sourceQid": 22,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q22-solution.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q22-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q22-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "두 겹친 삼각형의 주요 변과 실제 교점·수직 높이 EP, AH=x·HJ=6−2x·AI=√3x의 길이 라벨 및 직각표시를 그린다.",
+    "solutionImageCaption": "t=BF=CG=3인 허용 대표 배치에서 AH=DJ=x, HJ=6−2x, AI=√3x, EP=h=√3(3−x)이다. 두 삼각형 넓이의 합 S(x)는 0<x≤1에서 x=1일 때 최소다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "image": "assets/images/26_팔마고_1학기_기말_고1_유사/q22-problem.svg",
+    "imageAlt": "정사각형과 정삼각형의 실제 선분, 네 교점 이름, BF·CG의 같은 길이 표식, 60° 각 호와 직각 표시를 그린다.",
+    "imageCaption": "정사각형 ABCD와 BC의 양쪽 연장선에 BF=CG인 F,G, 밑변 FG 위쪽의 정삼각형 EFG, 교점 H,I,J,K의 배치를 보여 준다.",
+    "imageSize": "full"
   }
 ];

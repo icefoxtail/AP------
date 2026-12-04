@@ -1,0 +1,475 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "분리된 직각삼각형"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "16"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "F",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "sDE",
+            "refs": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "id": "sEF",
+            "refs": [
+              "E",
+              "F"
+            ]
+          },
+          {
+            "id": "sFD",
+            "refs": [
+              "F",
+              "D"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rC",
+            "refs": [
+              "A",
+              "C",
+              "B"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "rF",
+            "refs": [
+              "D",
+              "F",
+              "E"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ],
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "hyp",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sDE"
+              ]
+            },
+            {
+              "id": "leg",
+              "count": 2,
+              "segments": [
+                "sCA",
+                "sFD"
+              ]
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        },
+        "caption": "빗변 AB=DE와 한 변 AC=DF인 두 직각삼각형.",
+        "accessibilityDescription": "두 직각삼각형 ABC와 DEF는 각각 C,F에서 직각이고 빗변 AB와 DE, 변 AC와 DF가 같다."
+      }
+    },
+    {
+      "caption": {
+        "text": "뒤집어 포갠 그림"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "E"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCE",
+            "refs": [
+              "C",
+              "E"
+            ]
+          },
+          {
+            "id": "sEA",
+            "refs": [
+              "E",
+              "A"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rC",
+            "refs": [
+              "A",
+              "C",
+              "B"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "rE",
+            "refs": [
+              "A",
+              "C",
+              "E"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ],
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "iso",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sEA"
+              ]
+            }
+          ],
+          "angles": [
+            {
+              "id": "aB",
+              "refs": [
+                "A",
+                "B",
+                "C"
+              ],
+              "value": 51.34,
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "noLabel": true,
+              "equalGroup": 1
+            },
+            {
+              "id": "aE",
+              "refs": [
+                "A",
+                "E",
+                "C"
+              ],
+              "value": 51.34,
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "noLabel": true,
+              "equalGroup": 1
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        },
+        "caption": "AB=AE인 삼각형 ABE에서 밑각 B와 E가 같다.",
+        "accessibilityDescription": "B-C-E 일직선의 합성 그림에서 AB=AE이므로 ∠B=∠E를 확인하고 원래 두 직각삼각형이 RHA 합동임을 보여 준다."
+      }
+    }
+  ],
+  "caption": "포개진 이등변삼각형의 밑각이 같으므로 두 직각삼각형은 RHA 합동이다.",
+  "accessibilityDescription": "첫 패널은 빗변과 한 변의 같음을 보이고 둘째는 B-C-E 일직선, AB=AE, B각과 E각이 같은 것을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "right",
+      "condition": "두 직각삼각형은 C,F가 직각이다.",
+      "sourceQuote": "\\angle C = \\angle F = 90^\\ci",
+      "mappedTo": "panels[0].plan.rightAngles[0]"
+    },
+    {
+      "id": "hyp",
+      "condition": "빗변이 같은 두 삼각형이다.",
+      "sourceQuote": "\\overline{AB} = \\overline{DE}$ (빗",
+      "mappedTo": "panels[0].plan.planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "acute",
+      "condition": "이등변 삼각형 ABE의 두 밑각은 같다.",
+      "sourceQuote": "\\angle B = \\angle E$ (한 예각",
+      "mappedTo": [
+        "panels[1].plan.planeMarks.equalLengths[0]",
+        "panels[1].plan.planeMarks.angles[0]",
+        "panels[1].plan.planeMarks.angles[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포갠 삼각형 ABE의 두 같은 변과 같은 두 밑각을 표시한다.",
+    "직각·빗변·한 예각에 의한 RHA 합동의 대응을 시각화한다."
+  ],
+  "columns": 1
+}

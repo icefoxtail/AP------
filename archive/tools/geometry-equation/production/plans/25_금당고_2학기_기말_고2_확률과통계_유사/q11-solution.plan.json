@@ -31,14 +31,27 @@
   },
   "sourceConditions": [
     {
-      "id": "probq11",
-      "condition": "응시자 상위 7%의 오른쪽 꼬리 X≥72, N(60,8²), z≥1.5",
-      "mappedTo": "chart.curves,chart.ticks,chart.shades"
+      "id": "q11c1",
+      "condition": "N(60,8²)의 상위 70/1000=0.07",
+      "mappedTo": [
+        "chart.curves.0",
+        "chart.shades.0",
+        "chart.areaLabels.0"
+      ]
+    },
+    {
+      "id": "q11c2",
+      "condition": "z=1.5, 합격 경계 72",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.zAxis"
+      ]
     }
   ],
   "newVisualInformation": [
     "응시자 상위 7%의 오른쪽 꼬리 X≥72, N(60,8²), z≥1.5"
   ],
   "caption": "응시자 상위 7%의 오른쪽 꼬리 X≥72, N(60,8²), z≥1.5",
-  "accessibilityDescription": "응시자 상위 7%의 오른쪽 꼬리 X≥72, N(60,8²), z≥1.5"
+  "accessibilityDescription": "평균 60인 정규곡선에서 72 이상의 오른쪽 꼬리 영역을 나타내고, 경계가 평균에서 1.5 표준편차 떨어져 있음을 표시한다.",
+  "sourceQuote": "점수가 높은 순서대로 $70$명을 합격"
 }

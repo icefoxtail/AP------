@@ -45,7 +45,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_순천여고_1학기_중간_고2_확률과통계_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_확률과통계_유사/q01-problem.plan.json",
+    "image": "assets/images/25_순천여고_1학기_중간_고2_확률과통계_유사/q1-problem.svg",
+    "imageAlt": "중심에서 정오각형의 꼭짓점 다섯 곳으로 선분이 이어져 동일한 크기의 삼각형 다섯 영역이 형성되어 있다.",
+    "imageCaption": "정오각형의 중심과 다섯 꼭짓점을 잇는 선으로 합동인 삼각형 영역 다섯 개를 구분한 문제 그림이다.",
+    "imageSize": "full"
   },
   {
     "id": 2,
@@ -90,7 +94,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_순천여고_1학기_중간_고2_확률과통계_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_확률과통계_유사/q02-problem.plan.json",
+    "image": "assets/images/25_순천여고_1학기_중간_고2_확률과통계_유사/q2-problem.svg",
+    "imageAlt": "탁자 외곽은 정사각형 선으로, 좌석은 각 변에 두 개씩 놓인 여덟 점으로 나타내며 꼭짓점에는 좌석 점을 표시하지 않는다.",
+    "imageCaption": "정사각형 탁자 외곽과 각 변 안쪽의 두 좌석을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 3,
@@ -961,7 +969,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_순천여고_1학기_중간_고2_확률과통계_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_확률과통계_유사/q22-problem.plan.json",
+    "image": "assets/images/25_순천여고_1학기_중간_고2_확률과통계_유사/q22-problem.svg",
+    "imageAlt": "원 둘레에 같은 간격의 좌석 점 여덟 개가 있으며 원의 중심을 사이에 둔 맞은편 좌석이 네 쌍이다.",
+    "imageCaption": "원탁 둘레에 서로 마주보는 네 좌석쌍을 포함하여 여덟 좌석을 등간격으로 배치했다. 동아리별 자리는 표시하지 않았다.",
+    "imageSize": "full"
   },
   {
     "id": 23,
@@ -1000,7 +1012,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_순천여고_1학기_중간_고2_확률과통계_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_확률과통계_유사/q23-problem.plan.json",
+    "image": "assets/images/25_순천여고_1학기_중간_고2_확률과통계_유사/q23-problem.svg",
+    "imageAlt": "정사각형 밑면 한 개와 꼭짓점에서 내려오는 서로 합동인 삼각형 옆면 네 개를 갖는 사각뿔이다. 가려진 모서리는 점선이다.",
+    "imageCaption": "밑면이 정사각형이고 네 옆면이 서로 합동인 각뿔의 구조만 표시한 대표 모형이다. 수치 치수나 색 배치는 문제에서 정하지 않았다.",
+    "imageSize": "full"
   },
   {
     "id": 24,

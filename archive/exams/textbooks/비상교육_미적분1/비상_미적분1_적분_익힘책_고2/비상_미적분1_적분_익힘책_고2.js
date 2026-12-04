@@ -395,7 +395,13 @@ window.questionBank = [
     "content": "두 곡선 $y=-x^2+7x$, $y=x^2-3x+8$로 둘러싸인 도형의 넓이를 구하시오.",
     "choices": [],
     "answer": "$9$",
-    "solution": "[풀이 전략]\n두 포물선의 교점의 $x$좌표를 구한 후 두 곡선으로 둘러싸인 도형의 넓이 공식 $S = \\frac{|a_1 - a_2|}{6}(\\beta-\\alpha)^3$을 적용합니다.\n\n[단계별 풀이]\n1단계: 두 곡선의 교점의 $x$좌표를 구합니다.\n$$-x^2+7x = x^2-3x+8 \\iff 2x^2-10x+8 = 0 \\iff 2(x-1)(x-4) = 0$$\n따라서 교점의 $x$좌표는 $x=1, x=4$입니다.\n\n2단계: 닫힌구간 $[1, 4]$에서 위로 볼록한 포물선이 아래로 볼록한 포물선보다 위쪽에 위치합니다.\n둘러싸인 도형의 넓이 $S$는:\n$$S = \\int_1^4 \\{(-x^2+7x) - (x^2-3x+8)\\} dx = \\int_1^4 (-2x^2+10x-8) dx$$\n\n3단계: 공식을 적용하여 계산합니다.\n$$S = \\frac{2}{6}(4 - 1)^3 = \\frac{1}{3} \\times 27 = 9$$\n\n[오답 및 경계 점검]\n직접 적분 계산: $[- \\frac{2}{3}x^3 + 5x^2 - 8x]_1^4 = (- \\frac{128}{3} + 80 - 32) - (- \\frac{2}{3} + 5 - 8) = \\frac{16}{3} - (- \\frac{11}{3}) = \\frac{27}{3} = 9$로 완벽히 일치함을 확인합니다.\n\n[결론]\n$9$"
+    "solution": "[풀이 전략]\n두 포물선의 교점의 $x$좌표를 구한 후 두 곡선으로 둘러싸인 도형의 넓이 공식 $S = \\frac{|a_1 - a_2|}{6}(\\beta-\\alpha)^3$을 적용합니다.\n\n[단계별 풀이]\n1단계: 두 곡선의 교점의 $x$좌표를 구합니다.\n$$-x^2+7x = x^2-3x+8 \\iff 2x^2-10x+8 = 0 \\iff 2(x-1)(x-4) = 0$$\n따라서 교점의 $x$좌표는 $x=1, x=4$입니다.\n\n2단계: 닫힌구간 $[1, 4]$에서 위로 볼록한 포물선이 아래로 볼록한 포물선보다 위쪽에 위치합니다.\n둘러싸인 도형의 넓이 $S$는:\n$$S = \\int_1^4 \\{(-x^2+7x) - (x^2-3x+8)\\} dx = \\int_1^4 (-2x^2+10x-8) dx$$\n\n3단계: 공식을 적용하여 계산합니다.\n$$S = \\frac{2}{6}(4 - 1)^3 = \\frac{1}{3} \\times 27 = 9$$\n\n[오답 및 경계 점검]\n직접 적분 계산: $[- \\frac{2}{3}x^3 + 5x^2 - 8x]_1^4 = (- \\frac{128}{3} + 80 - 32) - (- \\frac{2}{3} + 5 - 8) = \\frac{16}{3} - (- \\frac{11}{3}) = \\frac{27}{3} = 9$로 완벽히 일치함을 확인합니다.\n\n[결론]\n$9$",
+    "solutionImage": "assets/images/비상_미적분1_적분_익힘책_고2/q14-solution.svg",
+    "solutionImageAlt": "x=1과 x=4에서 만나는 두 포물선 사이를 영역 S로 나타낸다.",
+    "solutionImageCaption": "두 포물선 y=-x²+7x, y=x²-3x+8의 교점 x=1,4 사이에서 첫 곡선이 위에 있는 영역을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_미적분1_적분_익힘책_고2/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -423,7 +429,12 @@ window.questionBank = [
     "content": "곡선 $y=2x(1-x)^2$과 $x$축으로 둘러싸인 도형의 넓이를 구하시오.",
     "choices": [],
     "answer": "$\\dfrac{1}{6}$",
-    "solution": "[풀이 전략]\n곡선 $y=2x(1-x)^2$과 $x$축의 교점은 $x=0$과 $x=1$ (중근)입니다. 닫힌구간 $[0, 1]$에서 $y \\ge 0$이므로 정적분을 계산하여 둘러싸인 도형의 넓이를 구합니다.\n\n[단계별 풀이]\n1단계: 피적분함수를 전개합니다.\n$$y = 2x(1-x)^2 = 2x(x^2-2x+1) = 2x^3 - 4x^2 + 2x$$\n\n2단계: $0 \\le x \\le 1$에서 $y \\ge 0$이므로 넓이 $S$는:\n$$S = \\int_0^1 (2x^3 - 4x^2 + 2x) dx$$\n\n3단계: 정적분을 계산합니다.\n$$S = \\left[\\frac{1}{2}x^4 - \\frac{4}{3}x^3 + x^2\\right]_0^1 = \\frac{1}{2} - \\frac{4}{3} + 1 = \\frac{3}{2} - \\frac{4}{3} = \\frac{1}{6}$$\n(공식 검산: 삼차곡선과 축 사이 접선 넓이 공식 $S = \\frac{|a|}{12}(1-0)^4 = \\frac{2}{12} = \\frac{1}{6}$)\n\n[오답 및 경계 점검]\n전개 시 $2x(x^2-2x+1) = 2x^3 - 4x^2 + 2x$의 계수들을 정확히 확인합니다.\n\n[결론]\n$\\dfrac{1}{6}$"
+    "solution": "[풀이 전략]\n곡선 $y=2x(1-x)^2$과 $x$축의 교점은 $x=0$과 $x=1$ (중근)입니다. 닫힌구간 $[0, 1]$에서 $y \\ge 0$이므로 정적분을 계산하여 둘러싸인 도형의 넓이를 구합니다.\n\n[단계별 풀이]\n1단계: 피적분함수를 전개합니다.\n$$y = 2x(1-x)^2 = 2x(x^2-2x+1) = 2x^3 - 4x^2 + 2x$$\n\n2단계: $0 \\le x \\le 1$에서 $y \\ge 0$이므로 넓이 $S$는:\n$$S = \\int_0^1 (2x^3 - 4x^2 + 2x) dx$$\n\n3단계: 정적분을 계산합니다.\n$$S = \\left[\\frac{1}{2}x^4 - \\frac{4}{3}x^3 + x^2\\right]_0^1 = \\frac{1}{2} - \\frac{4}{3} + 1 = \\frac{3}{2} - \\frac{4}{3} = \\frac{1}{6}$$\n(공식 검산: 삼차곡선과 축 사이 접선 넓이 공식 $S = \\frac{|a|}{12}(1-0)^4 = \\frac{2}{12} = \\frac{1}{6}$)\n\n[오답 및 경계 점검]\n전개 시 $2x(x^2-2x+1) = 2x^3 - 4x^2 + 2x$의 계수들을 정확히 확인합니다.\n\n[결론]\n$\\dfrac{1}{6}$",
+    "solutionImage": "assets/images/비상_미적분1_적분_익힘책_고2/q15-solution.svg",
+    "solutionImageAlt": "x=0과 x=1 사이에서 x축 위에 볼록하게 솟았다가 x=1에서 접하는 삼차곡선과 그 아래 넓이 S.",
+    "solutionImageCaption": "y=2x(1-x)²는 x=0에서 x축을 지나고 x=1에서 접한다. 0≤x≤1의 양의 넓이를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_미적분1_적분_익힘책_고2/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -539,7 +550,12 @@ window.questionBank = [
     "content": "곡선 $y=x(x-a)(x-b)$와 $x$축으로 둘러싸인 두 부분의 넓이가 서로 같을 때, $\\dfrac{b}{a}$의 값을 구하시오. (단, $0 < a < b$)",
     "choices": [],
     "answer": "$2$",
-    "solution": "[풀이 전략]\n삼차곡선 $y=x(x-a)(x-b)$ ($0<a<b$)와 $x$축으로 둘러싸인 두 부분의 넓이가 서로 같다는 것은 $x=0$부터 $x=b$까지의 정적분 값이 $0$임을 의미합니다. 이를 통해 $a$와 $b$ 사이의 관계식을 도출합니다.\n\n[단계별 풀이]\n1단계: 두 부분의 넓이가 같으므로 정적분의 상쇄 조건에 의해:\n$$\\int_0^b x(x-a)(x-b) dx = 0$$\n\n2단계: 피적분함수를 전개하여 정적분을 계산합니다.\n$$x(x-a)(x-b) = x^3 - (a+b)x^2 + abx$$\n$$\\int_0^b \\{x^3 - (a+b)x^2 + abx\\} dx = \\left[\\frac{1}{4}x^4 - \\frac{a+b}{3}x^3 + \\frac{ab}{2}x^2\\right]_0^b$$\n$$= \\frac{b^4}{4} - \\frac{(a+b)b^3}{3} + \\frac{ab^3}{2} = b^3 \\left(\\frac{b}{4} - \\frac{a+b}{3} + \\frac{a}{2}\\right)$$\n괄호 안의 식을 통분하면:\n$$\\frac{3b - 4(a+b) + 6a}{12} = \\frac{2a - b}{12}$$\n\n3단계: $b>0$이므로:\n$$\\frac{b^3}{12}(2a - b) = 0 \\implies 2a - b = 0 \\implies b = 2a$$\n따라서 $\\dfrac{b}{a} = 2$입니다.\n\n[오답 및 경계 점검]\n삼차함수의 점대칭성에 의해 $x$축과 만나는 세 점 $0, a, b$가 등차수열을 이룰 때 두 넓이가 같아지므로 $a = \\frac{0+b}{2} \\implies b = 2a$임을 기하학적으로도 즉시 확인할 수 있습니다.\n\n[결론]\n$2$"
+    "solution": "[풀이 전략]\n삼차곡선 $y=x(x-a)(x-b)$ ($0<a<b$)와 $x$축으로 둘러싸인 두 부분의 넓이가 서로 같다는 것은 $x=0$부터 $x=b$까지의 정적분 값이 $0$임을 의미합니다. 이를 통해 $a$와 $b$ 사이의 관계식을 도출합니다.\n\n[단계별 풀이]\n1단계: 두 부분의 넓이가 같으므로 정적분의 상쇄 조건에 의해:\n$$\\int_0^b x(x-a)(x-b) dx = 0$$\n\n2단계: 피적분함수를 전개하여 정적분을 계산합니다.\n$$x(x-a)(x-b) = x^3 - (a+b)x^2 + abx$$\n$$\\int_0^b \\{x^3 - (a+b)x^2 + abx\\} dx = \\left[\\frac{1}{4}x^4 - \\frac{a+b}{3}x^3 + \\frac{ab}{2}x^2\\right]_0^b$$\n$$= \\frac{b^4}{4} - \\frac{(a+b)b^3}{3} + \\frac{ab^3}{2} = b^3 \\left(\\frac{b}{4} - \\frac{a+b}{3} + \\frac{a}{2}\\right)$$\n괄호 안의 식을 통분하면:\n$$\\frac{3b - 4(a+b) + 6a}{12} = \\frac{2a - b}{12}$$\n\n3단계: $b>0$이므로:\n$$\\frac{b^3}{12}(2a - b) = 0 \\implies 2a - b = 0 \\implies b = 2a$$\n따라서 $\\dfrac{b}{a} = 2$입니다.\n\n[오답 및 경계 점검]\n삼차함수의 점대칭성에 의해 $x$축과 만나는 세 점 $0, a, b$가 등차수열을 이룰 때 두 넓이가 같아지므로 $a = \\frac{0+b}{2} \\implies b = 2a$임을 기하학적으로도 즉시 확인할 수 있습니다.\n\n[결론]\n$2$",
+    "solutionImage": "assets/images/비상_미적분1_적분_익힘책_고2/q19-solution.svg",
+    "solutionImageAlt": "x=0,1,2에서 x축을 가로지르는 삼차함수와 좌우 부호가 다른 두 면적 영역 S1과 S2. a=1 대표 모형.",
+    "solutionImageCaption": "풀이의 비 b/a=2를 a=1,b=2로 정규화한 대표 삼차곡선 x(x-1)(x-2). 0~1의 위 영역과 1~2의 아래 영역이 같다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_미적분1_적분_익힘책_고2/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -595,7 +611,12 @@ window.questionBank = [
     "content": "수&#8203;직선 위를 움직이는 점 $\\mathrm{P}$의 시각 $t$에서 속도가 $v(t)=t(t-1)$일 때, 시각 $t=0$에서 $t=2$까지 점 $\\mathrm{P}$가 움직인 거리를 구하시오.",
     "choices": [],
     "answer": "$1$",
-    "solution": "[풀이 전략]\n시각 $t=0$에서 $t=2$까지 움직인 거리는 속도의 절댓값을 정적분한 $s = \\int_0^2 |v(t)| dt$입니다. $v(t)=t(t-1)$의 부호가 바뀌는 $t=1$을 기준으로 구간을 나누어 계산합니다.\n\n[단계별 풀이]\n1단계: $v(t) = t(t-1)$의 부호를 조사합니다.\n- $0 \\le t \\le 1$에서 $v(t) \\le 0$\n- $1 \\le t \\le 2$에서 $v(t) \\ge 0$\n\n2단계: 움직인 거리 $s$를 구간별로 분할합니다.\n$$s = \\int_0^1 -t(t-1) dt + \\int_1^2 t(t-1) dt$$\n\n3단계: 각 정적분을 계산합니다.\n$$\\int_0^1 (-t^2+t) dt = \\frac{1}{6}(1-0)^3 = \\frac{1}{6}$$\n$$\\int_1^2 (t^2-t) dt = \\left[\\frac{1}{3}t^3 - \\frac{1}{2}t^2\\right]_1^2 = \\left(\\frac{8}{3}-2\\right) - \\left(\\frac{1}{3}-\\frac{1}{2}\\right) = \\frac{2}{3} - \\left(-\\frac{1}{6}\\right) = \\frac{5}{6}$$\n\n4단계: 두 값을 더하면:\n$$s = \\frac{1}{6} + \\frac{5}{6} = 1$$\n\n[오답 및 경계 점검]\n단순 정적분 $\\int_0^2 (t^2-t) dt = [\\frac{1}{3}t^3-\\frac{1}{2}t^2]_0^2 = \\frac{8}{3}-2 = \\frac{2}{3}$는 위치의 변화량이며, 움직인 거리는 방향 전환에 따른 절댓값 적분인 $1$임을 명확히 구별해야 합니다.\n\n[결론]\n$1$"
+    "solution": "[풀이 전략]\n시각 $t=0$에서 $t=2$까지 움직인 거리는 속도의 절댓값을 정적분한 $s = \\int_0^2 |v(t)| dt$입니다. $v(t)=t(t-1)$의 부호가 바뀌는 $t=1$을 기준으로 구간을 나누어 계산합니다.\n\n[단계별 풀이]\n1단계: $v(t) = t(t-1)$의 부호를 조사합니다.\n- $0 \\le t \\le 1$에서 $v(t) \\le 0$\n- $1 \\le t \\le 2$에서 $v(t) \\ge 0$\n\n2단계: 움직인 거리 $s$를 구간별로 분할합니다.\n$$s = \\int_0^1 -t(t-1) dt + \\int_1^2 t(t-1) dt$$\n\n3단계: 각 정적분을 계산합니다.\n$$\\int_0^1 (-t^2+t) dt = \\frac{1}{6}(1-0)^3 = \\frac{1}{6}$$\n$$\\int_1^2 (t^2-t) dt = \\left[\\frac{1}{3}t^3 - \\frac{1}{2}t^2\\right]_1^2 = \\left(\\frac{8}{3}-2\\right) - \\left(\\frac{1}{3}-\\frac{1}{2}\\right) = \\frac{2}{3} - \\left(-\\frac{1}{6}\\right) = \\frac{5}{6}$$\n\n4단계: 두 값을 더하면:\n$$s = \\frac{1}{6} + \\frac{5}{6} = 1$$\n\n[오답 및 경계 점검]\n단순 정적분 $\\int_0^2 (t^2-t) dt = [\\frac{1}{3}t^3-\\frac{1}{2}t^2]_0^2 = \\frac{8}{3}-2 = \\frac{2}{3}$는 위치의 변화량이며, 움직인 거리는 방향 전환에 따른 절댓값 적분인 $1$임을 명확히 구별해야 합니다.\n\n[결론]\n$1$",
+    "solutionImage": "assets/images/비상_미적분1_적분_익힘책_고2/q21-solution.svg",
+    "solutionImageAlt": "t=0,1에서 0이 되고 t=1/2에서 -1/4인 속도 포물선; t=1 전후의 음·양 영역을 따로 칠했다.",
+    "solutionImageCaption": "속도 v(t)=t(t-1)는 0<t<1에서 음수이고 1<t≤2에서 양수다. v(1/2)=-1/4, v(2)=2이며 총 이동거리는 두 영역의 넓이를 더한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_미적분1_적분_익힘책_고2/q21-solution.plan.json"
   },
   {
     "id": 22,

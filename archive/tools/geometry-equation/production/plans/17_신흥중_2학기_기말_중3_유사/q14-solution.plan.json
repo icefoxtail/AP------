@@ -1,0 +1,54 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "12" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "C", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "18" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "D", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "18" }, { "kind": "integer", "value": "12" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "F", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "9" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "E", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "rational", "numerator": "36", "denominator": "5" }, { "kind": "rational", "numerator": "12", "denominator": "5" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "O", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "3" }, { "kind": "integer", "value": "3" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "K", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "12" }, { "kind": "integer", "value": "6" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "H", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "12" }, { "kind": "integer", "value": "12" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "I", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "18" }, { "kind": "integer", "value": "6" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "G", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "12" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "small", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": { "radius": { "kind": "integer", "value": "3" } }, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "large", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["K"], "args": { "radius": { "kind": "integer", "value": "6" } }, "outputType": "CIRCLE", "factRole": "GIVEN" }
+    ]
+  },
+  "displaySegments": [
+    { "id": "sAB", "refs": ["A", "B"] }, { "id": "sBF", "refs": ["B", "F"] },
+    { "id": "sFG", "refs": ["F", "G"] }, { "id": "sGC", "refs": ["G", "C"] },
+    { "id": "sCI", "refs": ["C", "I"] }, { "id": "sID", "refs": ["I", "D"] },
+    { "id": "sDH", "refs": ["D", "H"] }, { "id": "sHA", "refs": ["H", "A"] },
+    { "id": "sAE", "refs": ["A", "E"] }, { "id": "sEF", "refs": ["E", "F"] }
+  ],
+  "displayPoints": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "O", "K"],
+  "pointNames": { "K": "O′" },
+  "displayLines": [],
+  "displayCircles": ["small", "large"],
+  "planeMarks": {
+    "expressionLabels": [
+      { "id": "lAB", "ownerSegment": "sAB", "text": "12", "unit": "cm", "factRole": "GIVEN" },
+      { "id": "lBF", "ownerSegment": "sBF", "text": "9", "unit": "cm", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "lAE", "ownerSegment": "sAE", "text": "12", "unit": "cm", "factRole": "DERIVED_INTERMEDIATE" }
+    ],
+    "dimensions": [{ "id": "dAF", "from": "A", "to": "F", "label": "15", "unit": "cm", "side": "ABOVE", "style": "BAR", "offset": "AUTO", "factRole": "DERIVED_INTERMEDIATE" }],
+    "segmentColors": [{ "segments": ["sAE", "sEF"], "color": "BLUE" }, { "segments": ["sAB", "sBF"], "color": "WARM" }]
+  },
+  "rightAngles": [{ "id": "rB", "refs": ["A", "B", "F"] }],
+  "coordinateCanvas": { "width": 680, "height": 440 },
+  "sourceQuote": "큰 원 $O'$의 지름은 세로 길이",
+  "sourceConditions": [
+    { "id": "rect", "condition": "가로의 길이가 $18\\text{ cm}$, 세로의 길이가 $12\\text{ cm}$", "mappedTo": ["mathPlan.nodes[0].args.coordinates", "mathPlan.nodes[2].args.coordinates"] },
+    { "id": "circle", "condition": "큰 원 $O'$의 지름은 세로 길이 $12\\text{ cm}$", "mappedTo": ["mathPlan.nodes[12].args.radius", "displayCircles[1]"] },
+    { "id": "bf", "condition": "\\overline{BF} = 9\\text{ cm}", "mappedTo": ["mathPlan.nodes[4].args.coordinates", "planeMarks.expressionLabels[1].text"] },
+    { "id": "small", "condition": "r = \\dfrac{\\overline{AB} + \\overline{BF} - \\overline{AF}}{2}", "mappedTo": ["mathPlan.nodes[11].args.radius", "displayCircles[0]"] }
+  ],
+  "newVisualInformation": ["접선 길이를 비교할 H,G,E를 추가하고 BF=9, AF=15 및 작은 내접원 반지름 3의 결정적 관계를 표시한다."],
+  "caption": "큰 원의 접선 길이로 BF와 AF를 구하고, 직각삼각형 ABF의 내접원 반지름을 확인한다.",
+  "accessibilityDescription": "직사각형 ABCD 안의 큰 원은 세 변에 접하며, 작은 원은 삼각형 ABF에 내접한다. AB는 12, BF는 9, AF는 15이고 작은 원의 반지름은 3이다."
+}

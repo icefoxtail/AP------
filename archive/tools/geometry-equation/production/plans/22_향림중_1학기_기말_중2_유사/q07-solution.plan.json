@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-6",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "해가 시작되는 경계",
+  "accessibilityDescription": "수직선에서 −6을 열린 끝점으로 두고 그 오른쪽을 해로 표시한다. 이는 a−4=−6인 경계와 맞는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "경계 일치",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "해가 $x > -6$이므로  \n$a - 4 = -6 \\impl"
+    }
+  ],
+  "newVisualInformation": [
+    "부등식의 해를 경계와 방향으로 표시한다."
+  ]
+}

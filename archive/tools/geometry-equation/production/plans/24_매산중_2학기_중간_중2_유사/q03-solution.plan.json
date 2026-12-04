@@ -1,0 +1,342 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "112",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "14"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-112",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "-14"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-112",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "112",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "M",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sBM",
+      "refs": [
+        "B",
+        "M"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sDM",
+      "refs": [
+        "D",
+        "M"
+      ]
+    },
+    {
+      "id": "sMC",
+      "refs": [
+        "M",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eHalf",
+        "count": 1,
+        "segments": [
+          "sAM",
+          "sBM"
+        ]
+      },
+      {
+        "id": "eFeet",
+        "count": 2,
+        "segments": [
+          "sAD",
+          "sBC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aDAM",
+        "refs": [
+          "D",
+          "A",
+          "M"
+        ],
+        "value": 58,
+        "label": "58",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aAMD",
+        "refs": [
+          "A",
+          "M",
+          "D"
+        ],
+        "value": 32,
+        "label": "32",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aBMC",
+        "refs": [
+          "B",
+          "M",
+          "C"
+        ],
+        "value": 32,
+        "label": "32",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "14",
+        "unit": "cm",
+        "style": "BAR",
+        "side": "LEFT",
+        "value": "14",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dAD",
+        "from": "A",
+        "to": "D",
+        "label": "14",
+        "unit": "cm",
+        "style": "BAR",
+        "side": "RIGHT",
+        "value": "14",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "labelL",
+        "ownerSegment": "sMC",
+        "text": "l"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "caption": "중점 M을 지나는 직선에 내린 두 수선과 맞꼭지각으로 AD=BC=14cm, ∠BMC=32°가 성립한다.",
+  "accessibilityDescription": "A와 B를 이은 선분의 중점 M을 직선 l이 지나고, A에서 D 및 B에서 C로 내린 수선은 직선 l에 수직이다. 두 작은 삼각형의 빗변과 대응각이 같고 수선의 길이가 각각 14cm다.",
+  "sourceConditions": [
+    {
+      "id": "l",
+      "condition": "중점 M을 지나는 직선 l과 두 수선의 발 C,D",
+      "sourceQuote": "중점 $M$을 지나는 직선 $l$에 내린",
+      "mappedTo": [
+        "displaySegments[2]",
+        "displaySegments[3]",
+        "displaySegments[4]",
+        "displaySegments[5]",
+        "rightAngles[0]",
+        "rightAngles[1]"
+      ]
+    },
+    {
+      "id": "half",
+      "condition": "M은 AB의 중점으로 AM=BM",
+      "sourceQuote": "$\\overline{AM}=\\overline{BM}$",
+      "mappedTo": [
+        "mathPlan.nodes[2]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "givenLength",
+      "condition": "BC=14cm",
+      "sourceQuote": "$\\overline{BC}=14\\text{ cm}$",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "givenAngle",
+      "condition": "∠DAM=58°",
+      "sourceQuote": "$\\angle DAM=58^\\circ$",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "feetEqual",
+      "condition": "RHA 합동이므로 AD=BC=14cm",
+      "sourceQuote": "$\\overline{AD}=\\overline{BC}=14",
+      "mappedTo": [
+        "planeMarks.equalLengths[1]",
+        "planeMarks.dimensions[1]"
+      ]
+    },
+    {
+      "id": "vertical",
+      "condition": "맞꼭지각 AMD와 BMC는 같다",
+      "sourceQuote": "$\\angle AMD=\\angle BMC$ (맞꼭지각)",
+      "mappedTo": [
+        "planeMarks.angles[1]",
+        "planeMarks.angles[2]"
+      ]
+    },
+    {
+      "id": "angle32",
+      "condition": "나머지 예각은 32°",
+      "sourceQuote": "$\\angle BMC=32^\\circ$",
+      "mappedTo": "planeMarks.angles[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "서로 맞꼭지각인 ∠AMD와 ∠BMC, 두 직각, AM=BM을 실제 각 호·직각·같은 길이 표식으로 드러낸다.",
+    "RHA 합동의 대응 수선 AD=BC=14cm와 ∠BMC=32°를 해설용 치수·각 라벨로 표시한다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rD",
+      "refs": [
+        "A",
+        "D",
+        "M"
+      ]
+    },
+    {
+      "id": "rC",
+      "refs": [
+        "B",
+        "C",
+        "M"
+      ]
+    }
+  ]
+}

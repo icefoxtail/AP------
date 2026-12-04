@@ -1,0 +1,70 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "ratePi": "1/6",
+    "coefficients": [
+      "1",
+      "0"
+    ],
+    "phasePi": "-1/6",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "1",
+        "12"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "-sqrt(2)/2",
+        "intersectionCount": 2,
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "11/2",
+        "7",
+        "17/2"
+      ],
+      "y": [
+        "-1",
+        "1"
+      ]
+    },
+    "axisTitles": {
+      "x": "t"
+    },
+    "displaySize": "full"
+  },
+  "caption": "u=T(t)/16−√2/2=cos(π(t−1)/6)에서 u≤−√2/2인 달은 6, 7, 8월이다.",
+  "accessibilityDescription": "u=T(t)/16−√2/2로 정규화한 코사인 함수와 기준선 u=−√2/2를 나타낸다. 가로축 t는 월을 뜻하며, 1월부터 12월까지의 범위에서 해를 읽는다.",
+  "sourceConditions": [
+    {
+      "id": "q12",
+      "condition": "T(t)≤0은 u=cos(π(t−1)/6)≤−√2/2와 동치이며 월 범위는 1..12이다.",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.ratePi",
+        "graphPlan.coefficients",
+        "graphPlan.phasePi",
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines[0]",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정규화한 코사인과 정확한 근호 기준선",
+    "교점 5.5와 8.5 사이의 정수 월 범위"
+  ],
+  "sourceQuote": "어느 지역의 $t$월의 월평균 기온 $T(t)^\\circ\\mathrm"
+}

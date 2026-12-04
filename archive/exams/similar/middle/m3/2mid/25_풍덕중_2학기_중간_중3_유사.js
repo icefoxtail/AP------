@@ -92,7 +92,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "2번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 빗변 AB의 길이 8, 각 B의 크기 30도, 변 AC와 BC의 길이를 나타내는 문자 x와 y가 표시되어 있다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -316,7 +321,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "7번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "두 직각삼각형 ABC와 BCD가 변 BC를 공유하고, 변 CD의 길이 9, 각 A의 크기 45도, 각 D의 크기 30도가 표시되어 있다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -406,7 +416,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "9번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 변 AB의 길이 3, 변 BC의 길이 4, 변 BC 위의 점 D에서 변 AC에 내린 수선의 발 E, 각 CDE를 나타내는 x가 표시되어 있다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -496,7 +511,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q11-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "11번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "양의 x축과 60°를 이루고 y절편 -3인 직선 — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q11-solution.plan.json",
+    "image": "assets/images/25_풍덕중_2학기_중간_중3_유사/q11-problem.svg",
+    "imageAlt": "좌표평면에 x축과 y축, 양의 x축에서 반시계 방향으로 60°인 직선이 있다. 직선은 y축과 (0,−3)에서 만나 y절편이 −3임을 보이며, 구하는 직선의 방정식은 적지 않는다.",
+    "imageCaption": "양의 x축과 60°를 이루고 y절편 -3인 직선",
+    "imageSize": "full"
   },
   {
     "id": 12,
@@ -586,7 +610,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "13번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "산꼭대기 A와 터널의 양 끝 B, C로 이루어진 삼각형에서 AB의 길이와 두 밑각의 크기가 주어진 그림이다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -632,7 +661,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "14번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "원 O에서 중심에서 두 현에 수선을 내린 그림이다. 아래쪽 현의 길이는 16이고 중심에서 이 현까지의 거리는 6이며, 위쪽 현의 한쪽 절반은 6, 중심에서 위쪽 현까지의 거리는 x로 표시되어 있다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -722,7 +756,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "16번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "원 모양 접시가 깨져 남은 조각으로, 현 AB의 중점 D를 지나 AB에 수직인 선분 CD가 있다. AD와 DB는 각각 8cm, CD는 4cm로 주어져 있다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -768,7 +807,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "중심 O에서 현 AB와 AC까지의 수선 길이가 같고, 이등변삼각형의 꼭짓각이 56도이므로 밑각 B를 62도로 표시했다.",
+    "solutionImageCaption": "원 O에 내접한 삼각형 ABC에서 중심 O에서 두 현 AB, AC까지의 거리가 같다. 각 A는 56도이고 풀이로 구한 각 B는 62도이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -814,7 +858,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "18번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "삼각형 ABC에 원 O가 내접하고 세 변의 접점이 P, Q, R인 그림이다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -860,7 +910,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "19번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "지름이 AB인 반원 O에 세 접선 AD, BC, CD가 접하고, AB가 8, BC가 6, AD가 x로 표시된 그림이다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -906,7 +962,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "20번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "원 O 밖의 점 P에서 원에 그은 두 접선 PA, PB와 반지름 OA, OB를 그린 그림이다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -984,7 +1045,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "22번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "지면 위의 점 E에서 5 m 떨어진 곳에 눈높이 1.4 m인 사람이 서서 나무 위의 점 C를 올려다본 각이 56도인 상황을 나타낸 그림이다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1023,7 +1089,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "23번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "AB 수직 BC, BC5, CD6, 각 CAB30°·ACD60°인 사각형 — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1063,7 +1134,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "24번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "원 O의 외부 점 P에서 원에 그은 두 접선의 접점이 A, B이고, 선분 PO의 길이는 12 cm, 각 APO는 30도로 표시되어 있다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q24-solution.plan.json"
   },
   {
     "id": 25,
@@ -1103,6 +1179,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "25번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "원 O 밖의 점 P에서 그은 두 접선 PA, PB와 또 다른 접선 CD가 있고, 접점 A, B, E가 표시된 그림이다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q25-solution.plan.json"
   }
 ];

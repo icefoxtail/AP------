@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      6,
+      -5,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "13/8",
+          "11/8"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=11x/8+13/8",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-1/2",
+          "7/2"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=7x/2-1/2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "확정된 두 직선의 공통 교점",
+  "accessibilityDescription": "a=-11,b=-4를 대입한 두 직선이 공통으로 (1,3)을 지난다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "주어진 공통 교점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "교점 $(1, 3)$을 두 일차방정식에 각각 대입하면  \n$a"
+    },
+    {
+      "id": "a",
+      "condition": "확정된 a,b로 첫째·둘째 직선의 식을 결정",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ],
+      "sourceQuote": "$b = -4$를 $a - 6b = 13$에 대입하면 $a +"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 교점 그림에 확정된 두 직선 식을 추가하여 대입 결과를 검산한다."
+  ]
+}

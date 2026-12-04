@@ -1,0 +1,47 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CYLINDER",
+      "radius": 6,
+      "height": 8
+    },
+    {
+      "id": "s2",
+      "kind": "CONE_FRUSTUM",
+      "radius": 6,
+      "topRadius": 3,
+      "height": 6,
+      "on": "s1"
+    }
+  ],
+  "solidCaption": {
+    "text": "전체 높이 14 cm"
+  },
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "bottom"
+    },
+    {
+      "solid": "s2",
+      "radius": "top"
+    }
+  ],
+  "caption": "원기둥 위에 원뿔대를 붙인 모형",
+  "accessibilityDescription": "원기둥 위에 원뿔대를 붙인 모형이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "원기둥 위에 원뿔대를 붙인 모형의 전체 높이는 $14\\,\\mathrm{cm}$이다. 원뿔대는 반지름 $6\\,\\mathrm{cm}$, 높이 $12\\,\\mathrm{cm}$인 큰 원뿔에서 반지름 $3\\,\\mathrm{cm}$, 높이 $6\\,\\mathrm{cm}$인 작은 원뿔을 밑면과 평행하게 잘라 낸 것이다. 원기둥의 반지름은 $6\\,\\mathrm{cm}$이고, 두 입체는 밑면끼리 맞닿아 있다. 이 모형의 부피는? [4점]",
+      "mappedTo": "solids",
+      "sourceQuote": "원기둥 위에 원뿔대를 붙인 모형의 전체 높이는 $14\\,\\math"
+    }
+  ],
+  "newVisualInformation": [
+    "전체 높이와 잘린 두 원뿔의 높이가 가리키는 구간을 구별한다."
+  ],
+  "sourceQuote": "원기둥 위에 원뿔대를 붙인 모형의 전체 높이는 $14\\,\\math"
+}

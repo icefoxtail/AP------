@@ -760,7 +760,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_장흥중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "포물선의 x절편 A, B와 꼭짓점 C를 이름으로 표시하고 세 점을 이은 삼각형을 연하게 칠한다.",
+    "solutionImageCaption": "A(1,0), B(5,0), C(3,−4)의 삼각형은 밑변과 높이가 각각 4이므로 넓이는 8이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_장흥중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -955,7 +960,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_장흥중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_장흥중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/16_장흥중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "같은 x좌표에서 포물선 위의 P와 직선 위의 Q를 잇는 수직 선분 PQ를 나타낸다. x=1에서 P(1,4), Q(1,1)이고 PQ=3이다.",
+    "solutionImageCaption": "x=1에서 P(1,4), Q(1,1)이므로 세로 거리 PQ의 최솟값은 3이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_장흥중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1116,6 +1127,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_장흥중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 포물선의 꼭짓점 V는 (2,−5), 대칭축은 세로 점선 x=2, y절편은 C(0,3)이다.",
+    "solutionImageCaption": "y=2(x−2)²−5의 대칭축 x=2, 꼭짓점 (2,−5), y절편 3을 같은 그래프에 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_장흥중_1학기_기말_중3_유사/q24-solution.plan.json"
   }
 ];

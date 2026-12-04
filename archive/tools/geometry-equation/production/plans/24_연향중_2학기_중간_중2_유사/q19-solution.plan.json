@@ -1,0 +1,384 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "MIDPOINT",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lPR",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "P",
+          "R"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAQ",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "Q"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lDQ",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "D",
+          "Q"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lPR",
+          "lAQ"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lPR",
+          "lDQ"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P",
+    "Q",
+    "R",
+    "M",
+    "N"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sBQ",
+      "refs": [
+        "B",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQC",
+      "refs": [
+        "Q",
+        "C"
+      ]
+    },
+    {
+      "id": "sCR",
+      "refs": [
+        "C",
+        "R"
+      ]
+    },
+    {
+      "id": "sRD",
+      "refs": [
+        "R",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sPR",
+      "refs": [
+        "P",
+        "R"
+      ]
+    },
+    {
+      "id": "sAQ",
+      "refs": [
+        "A",
+        "Q"
+      ]
+    },
+    {
+      "id": "sDQ",
+      "refs": [
+        "D",
+        "Q"
+      ]
+    },
+    {
+      "id": "sMN",
+      "refs": [
+        "M",
+        "N"
+      ]
+    },
+    {
+      "id": "sMQ",
+      "refs": [
+        "M",
+        "Q"
+      ]
+    },
+    {
+      "id": "sNQ",
+      "refs": [
+        "N",
+        "Q"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "pPRBC",
+        "count": 1,
+        "segments": [
+          "sPR",
+          "sBQ"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "rMQN",
+        "fill": "LIGHT",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "M",
+              "Q",
+              "N"
+            ]
+          }
+        ]
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eAP",
+        "count": 1,
+        "segments": [
+          "sAP",
+          "sPB"
+        ]
+      },
+      {
+        "id": "eBQ",
+        "count": 2,
+        "segments": [
+          "sBQ",
+          "sQC"
+        ]
+      },
+      {
+        "id": "eCR",
+        "count": 3,
+        "segments": [
+          "sCR",
+          "sRD"
+        ]
+      }
+    ],
+    "textLabels": []
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "△MQN=9cm²는 전체 평행사변형의 1/8이므로 넓이는 72cm²다.",
+  "accessibilityDescription": "중점 P,Q,R로 PR∥BC가 되고 두 교점 M,N이 생긴다. △MQN을 색으로 표시하며 넓이 9cm²가 전체의 1/8임을 이용해 평행사변형 넓이 72cm²를 구한다.",
+  "sourceQuote": "평행사변형 $ABCD$에서 세 변 $AB$, $BC$, $",
+  "sourceConditions": [
+    {
+      "id": "midpoints",
+      "condition": "P,Q,R은 각각 AB, BC, CD의 중점이다.",
+      "sourceQuote": "평행사변형 $ABCD$에서 세 변 $AB$, $BC$, $",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]",
+        "planeMarks.equalLengths[0]",
+        "planeMarks.equalLengths[1]",
+        "planeMarks.equalLengths[2]"
+      ]
+    },
+    {
+      "id": "triangle9",
+      "condition": "△MQN의 넓이가 9cm²이다.",
+      "sourceQuote": "$\\triangle MQN$의 넓이가 $9\\text{ cm",
+      "mappedTo": [
+        "mathPlan.nodes[10]",
+        "mathPlan.nodes[11]",
+        "planeMarks.regions[0]"
+      ]
+    },
+    {
+      "id": "area72",
+      "condition": "PR∥BC, MN=BC/2이고 높이도 절반이어서 △MQN=전체의 1/8이다.",
+      "sourceQuote": "$\\triangle MQN=\\dfrac{1}{2}\\time",
+      "mappedTo": [
+        "planeMarks.parallels[0]",
+        "planeMarks.regions[0]",
+        "caption"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 중점, 교점 M·N 및 PR∥BC를 표시한다.",
+    "면적 9와 전체 면적 72를 구분해 보여 준다."
+  ]
+}

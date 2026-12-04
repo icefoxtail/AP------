@@ -40,7 +40,7 @@ function makeApp({ patchResult } = {}) {
     };
     const pendingGets = [];
     const ctx = {
-        console: { log() {}, warn() {}, error() {} }, Date, Set, Map, String, Number, Math, JSON, Promise, encodeURIComponent, parseInt, Array, Object, Boolean,
+        console: { log() {}, warn() {}, error() {} }, Date, Set, Map, String, Number, Math, JSON, Promise, encodeURIComponent, parseInt, Array, Object, Boolean, URLSearchParams,
         window: {},
         fetch: async () => ({ ok: false, status: 404 }),
         CONFIG: { API_BASE: 'https://example.test/api' },

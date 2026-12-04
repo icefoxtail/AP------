@@ -1,0 +1,211 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "F",
+    "T"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "ab",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "bc",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "ca",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "axis",
+      "refs": [
+        "F",
+        "T"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 430
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "base",
+        "from": "A",
+        "to": "B",
+        "label": "12",
+        "unit": "cm",
+        "style": "CURVE"
+      },
+      {
+        "id": "height",
+        "from": "F",
+        "to": "C",
+        "label": "8",
+        "unit": "cm",
+        "style": "CURVE"
+      },
+      {
+        "id": "side",
+        "from": "B",
+        "to": "C",
+        "label": "10",
+        "unit": "cm",
+        "style": "CURVE"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "axisword",
+        "at": "T",
+        "text": "회전축",
+        "labelKind": "TEXT",
+        "anchor": "N"
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "F",
+    "T"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "회전축을 포함하는 이등변삼각형 단면",
+  "accessibilityDescription": "회전축을 포함하는 이등변삼각형 단면이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "어떤 회전체를 회전축을 포함하는 평면으로 자르면 밑변의 길이가 $12\\,\\mathrm{cm}$, 높이가 $8\\,\\mathrm{cm}$, 길이가 같은 두 변이 각각 $10\\,\\mathrm{cm}$인 이등변삼각형이 된다. 회전축은 이 삼각형의 높이를 포함하고, 밑면은 원이다. 이 회전체의 겉넓이를 구하는 과정을 서술하시오. [5점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "어떤 회전체를 회전축을 포함하는 평면으로 자르면 밑변의 길이가 $"
+    }
+  ],
+  "newVisualInformation": [
+    "단면만 보여 주고 원뿔이라는 답은 먼저 제시하지 않는다."
+  ],
+  "sourceQuote": "어떤 회전체를 회전축을 포함하는 평면으로 자르면 밑변의 길이가 $"
+}

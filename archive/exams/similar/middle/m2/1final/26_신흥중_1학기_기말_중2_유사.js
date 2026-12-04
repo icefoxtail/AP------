@@ -186,7 +186,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 4,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/26_신흥중_1학기_기말_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "x좌표가 3인 모든 점을 지나는 수직선이 그려져 있고 x축의 3 눈금 위에 주어진 점이 있다.",
+    "solutionImageCaption": "점 (3, 0)을 지나는 y축과 평행한 직선 x=3",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_1학기_기말_중2_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -370,7 +375,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "두 직선 y=3x-2와 y=3x+5/2가 다른 y절편과 같은 기울기를 가져 만나지 않는다.",
+    "solutionImageCaption": "a=9일 때 기울기 3이 같은 두 직선은 서로 평행하고 만나지 않는다",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_1학기_기말_중2_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -564,7 +574,17 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/26_신흥중_1학기_기말_중2_유사/q12-problem.svg",
+    "imageAlt": "문제에 제시된 y=x/2-3, y=4x+3 두 직선만 그렸다. 구하는 직선과 기울기 또는 도출한 절편 좌표는 표시하지 않았다.",
+    "imageCaption": "주어진 두 일차함수와 좌표축",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_1학기_기말_중2_유사/q12-problem.plan.json",
+    "solutionImage": "assets/images/26_신흥중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "첫째 함수의 x절편 (6,0), 둘째 함수의 y절편 (0,3), 두 점을 잇는 y=-x/2+3이 보인다.",
+    "solutionImageCaption": "두 절편 (6,0)과 (0,3)을 이은 직선의 기울기는 -1/2이다",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_1학기_기말_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -611,7 +631,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "기울기 2/3인 두 평행선 y=2x/3-2와 y=2x/3+4, 이동 뒤 직선 위 점 (-3,2)가 그려져 있다.",
+    "solutionImageCaption": "주어진 직선의 y절편이 6만큼 증가해 y=2x/3+4가 되고 (-3,2)를 지난다",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_1학기_기말_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -844,7 +869,17 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "세 직선이 삼각형을 만들고 수직 밑변의 양 끝이 (2,11),(2,1), 반대 꼭짓점이 (6,3)이다. 가로 점선 높이 4가 표시된다.",
+    "solutionImageCaption": "세 교점 (6,3),(2,11),(2,1)의 삼각형은 밑변 10, 높이 4, 넓이 20",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_1학기_기말_중2_유사/q18-solution.plan.json",
+    "image": "assets/images/26_신흥중_1학기_기말_중2_유사/q18-problem.svg",
+    "imageAlt": "직선 y=-2x+15, y=x/2, x=2만 좌표평면에 그려져 있으며 교점 좌표·높이·밑변·넓이는 쓰여 있지 않다.",
+    "imageCaption": "세 주어진 직선이 둘러싸는 영역",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_1학기_기말_중2_유사/q18-problem.plan.json"
   },
   {
     "id": 19,
@@ -893,7 +928,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "점 A(2,18)과 B(4,10)를 잇는 선분, A를 지나는 y=8x+2와 B를 지나는 y=2x+2가 보인다.",
+    "solutionImageCaption": "선분 AB의 A(2,18), B(4,10)를 각각 지나는 기울기 8과 2의 경계 직선을 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_1학기_기말_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1020,7 +1060,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "주어진 (15,420), (25,400)을 지나는 감소 직선과 수평선 y=150이 만나는 점 (150,150)을 보인다.",
+    "solutionImageCaption": "15일 420mL와 25일 400mL에서 하루 2mL 감소, 150mL에 150일",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_1학기_기말_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1064,6 +1109,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "기울기가 -8/5인 직선과 x=5, y=-9가 세 점 P(5,15), A(20,-9), B(5,-9)에서 만나 직각삼각형을 이룬다.",
+    "solutionImageCaption": "P(5,15), A(20,-9), B(5,-9)의 삼각형은 AB=15, PB=24, 넓이 180",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_1학기_기말_중2_유사/q23-solution.plan.json"
   }
 ];

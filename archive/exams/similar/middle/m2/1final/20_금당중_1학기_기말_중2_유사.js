@@ -441,7 +441,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "①~④는 4보다 작은 쪽, ⑤는 4보다 큰 쪽이다.",
+    "solutionImageCaption": "①~④는 4보다 작은 쪽, ⑤는 4보다 큰 쪽이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -485,7 +489,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "x≥3을 양수 4로 곱하고 7을 빼면 −7+4x≥5이다.",
+    "solutionImageCaption": "x≥3을 양수 4로 곱하고 7을 빼면 −7+4x≥5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -529,7 +537,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "5를 제외하고 오른쪽으로 뻗는 반직선이다.",
+    "solutionImageCaption": "5를 제외하고 오른쪽으로 뻗는 반직선이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -573,7 +585,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "6을 포함하며 자연수 해는 1부터 6까지이다.",
+    "solutionImageCaption": "6을 포함하며 자연수 해는 1부터 6까지이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -662,7 +678,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "y는 자연수이므로 1부터 14까지 가능하고 각각에 대응하는 x가 하나씩 정해진다.",
+    "solutionImageCaption": "y는 자연수이므로 1부터 14까지 가능하고 각각에 대응하는 x가 하나씩 정해진다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -706,7 +726,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "a=−3에서 두 직선은 (3,2)에서 만난다.",
+    "solutionImageCaption": "a=−3에서 두 직선은 (3,2)에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -750,7 +774,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "①의 해 (2,0)과 ②의 해 (3,1)는 다르다. ③~⑤도 ②와 같은 해이다.",
+    "solutionImageCaption": "①의 해 (2,0)과 ②의 해 (3,1)는 다르다. ③~⑤도 ②와 같은 해이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -838,7 +866,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "x−y=4와 둘째 식으로 교점 (13,9)를 얻고 a=2.1인 첫째 식도 이 점을 지난다.",
+    "solutionImageCaption": "x−y=4와 둘째 식으로 교점 (13,9)를 얻고 a=2.1인 첫째 식도 이 점을 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -996,7 +1028,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "왕복 시간은 50분 이하이므로 거리 x는 0 이상 1500m 이하이다.",
+    "solutionImageCaption": "왕복 시간은 50분 이하이므로 거리 x는 0 이상 1500m 이하이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1034,6 +1070,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_금당중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "비례 조건과 첫째 식의 교점은 (−20,5)이다. a=−17/20인 둘째 식도 이 점을 지난다.",
+    "solutionImageCaption": "비례 조건과 첫째 식의 교점은 (−20,5)이다. a=−17/20인 둘째 식도 이 점을 지난다.",
+    "solutionImageSize": "full"
   }
 ];

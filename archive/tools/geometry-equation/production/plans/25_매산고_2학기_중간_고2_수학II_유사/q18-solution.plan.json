@@ -1,0 +1,102 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "2",
+          "2"
+        ]
+      },
+      {
+        "coefficients": [
+          "2",
+          "-6"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "0",
+        "y": "2"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-1",
+        "1/2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "functionName": "g",
+    "referenceLines": [
+      {
+        "id": "s",
+        "y": "5/6",
+        "intersectionX": [
+          "-7/12",
+          "7/36"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0,
+        "y": 2
+      },
+      {
+        "id": "A",
+        "x": "-7/12",
+        "y": "5/6"
+      },
+      {
+        "id": "B",
+        "x": "7/36",
+        "y": "5/6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1/2"
+      ],
+      "y": [
+        "5/6",
+        "2"
+      ]
+    }
+  },
+  "caption": "도함수 g(x)=f′(x)의 그래프이다. 허용 범위의 대표 a=1/2에서 할선 기울기 5/6과 도함수의 두 조각이 열린구간 (−1,1/2) 내부의 두 점에서 만난다. 전체 a 범위는 해설 부등식으로 결정한다.",
+  "sourceConditions": [
+    {
+      "id": "derivative",
+      "condition": "f′(x)=2x+2 (x≤0), 2−6x (x>0), f′(0)=2.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.requiredPoints.0"
+      ]
+    },
+    {
+      "id": "sample",
+      "condition": "대표 a=1/2에서 S=5/6, c=−7/12 또는 7/36, 모두 −1<c<1/2.",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines",
+        "graphPlan.requiredPoints.1",
+        "graphPlan.requiredPoints.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "도함수의 왼쪽 상승·오른쪽 하강과 한 수평선의 두 내부 교차를 대표 사례로 나타낸다."
+  ],
+  "sourceQuote": "열린구간 $(-1,\\ a)$에 속하는 상수 ",
+  "accessibilityDescription": "도함수 g(x)=f′(x)의 그래프이다. 허용 범위의 대표 a=1/2에서 할선 기울기 5/6과 도함수의 두 조각이 열린구간 (−1,1/2) 내부의 두 점에서 만난다. 전체 a 범위는 해설 부등식으로 결정한다."
+}

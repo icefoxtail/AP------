@@ -48,7 +48,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "큰 원의 전체 현 AB에 길이 16cm가 표시되고, 작은 원의 접점 M과 중심 O를 잇는 반지름 OM이 AB와 직각을 이룬다. 두 원 사이 영역이 색칠되어 있다.",
+    "solutionImageCaption": "두 동심원에서 작은 원의 접선과 큰 원의 전체 현 AB, 접점 M과 중심 O를 잇는 수선을 나타내는 해설 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q01-solution-reviewed.plan.json"
   },
   {
     "id": 2,
@@ -96,7 +101,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "원 O 안의 삼각형 ABC에서 현 AB·AC, 각 BAC의 44° 표식, 각 현에 내린 수선 OM·ON과 같은 길이 표식을 확인한다.",
+    "solutionImageCaption": "원 O에서 현 AB와 AC에 내린 두 수선의 길이가 같음을 이용해 두 현과 삼각형 ABC의 관계를 보여 주는 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q02-solution-reviewed.plan.json"
   },
   {
     "id": 3,
@@ -144,7 +154,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "25_연향중_2학기_기말_중3_유사 3번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "25_연향중_2학기_기말_중3_유사 3번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -192,7 +207,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "원 밖의 점 P에서 원에 그은 두 접선 PA·PB, 접점 A·B, 반지름 OA·OB, ∠APB의 60° 표식과 두 직각 표식을 확인한다.",
+    "solutionImageCaption": "원 O의 두 접선 PA·PB와 중심에서 접점으로 향하는 반지름 OA·OB, 접선이 이루는 각과 두 직각을 보여 주는 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q04-solution-reviewed.plan.json"
   },
   {
     "id": 5,
@@ -240,7 +260,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "삼각형 ABC 안의 원과 접점 D·E·F, 선분 AF·FB·BC·CA를 보인다. AB와 AC의 주어진 길이 표식, AF와 BC의 길이 표식이 선분 곁에 배치되어 있다.",
+    "solutionImageCaption": "삼각형 ABC와 그 안의 원, 접점 D·E·F를 함께 보인다. AB=10 cm, AC=8 cm이고 AF와 FB, BC와 CA를 잇는 선분 및 길이 표식을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q05-solution-reviewed.plan.json"
   },
   {
     "id": 6,
@@ -287,7 +312,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "원 O와 원주 위 사각형 ABCD, 대각선 AC, C에서 이어지는 접선 직선 TT′와 현 CD, 호 AB·BC 및 35°·60° 각 표식을 확인한다.",
+    "solutionImageCaption": "원 O 위의 점 A·B·C·D와 선분 AB·BC·CD·DA·AC를 보인다. C에서 이어지는 접선 직선 TT′와 현 CD, 호 AB·BC, ∠BCA=35°와 ∠ACD=60° 및 다른 각 표식을 함께 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q06-solution-reviewed.plan.json"
   },
   {
     "id": 7,
@@ -382,7 +412,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "원 O와 반지름 OA·OC, 원주 위의 점 Q에서 B와 C로 이어지는 두 선분을 보인다. 호 AB와 BC, 중심각 A·O·C의 100° 표식과 B·Q·C의 각도 표식을 확인한다.",
+    "solutionImageCaption": "원 O의 반지름 OA·OC와 원 위의 점 Q에서 B·C로 이어지는 선분 QB·QC를 보인다. 호 AB·BC, 중심각 ∠AOC=100°와 ∠BQC의 각도 표식을 함께 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q08-solution-reviewed.plan.json"
   },
   {
     "id": 9,
@@ -524,7 +559,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q11-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "원 O, 원 밖의 점 P, 선분 PA·PB와 현 AC·BC를 보인다. P를 꼭짓점으로 한 주어진 각도 표식과 원 위 호 BA의 표식이 표시되어 있다.",
+    "solutionImageCaption": "원 O와 원 밖의 점 P에서 A·B로 이어지는 두 선분 PA·PB, 현 AC·BC를 보인다. ∠APB=40°와 호 BA의 140 표식을 함께 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q11-solution-reviewed.plan.json",
+    "image": "assets/images/25_연향중_2학기_기말_중3_유사/q11-problem.svg",
+    "imageAlt": "PA와 PB는 원 O의 접선이고 ∠APB=40°이다. 점 C는 작은 호 AB 위에 있으며 현 AC와 BC를 잇는다.",
+    "imageCaption": "원 밖의 점 P에서 원 O에 그은 두 접선 PA, PB와 작은 호 AB 위의 C를 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 12,
@@ -571,7 +615,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "8명의 몸무게를 작은 값부터 정렬해 점으로 나타낸다. 가운데 두 값 사이에 중앙값을 나타내는 세로선이 있다.",
+    "solutionImageCaption": "8명의 몸무게를 점으로 나타내어 가운데 두 값 52와 54 사이에 중앙값 53kg을 표시한 해설 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q12-solution-reviewed.plan.json"
   },
   {
     "id": 13,
@@ -618,7 +667,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "도서 권수 3, 3, 4, 4, 4, 5, 6, 8, 9, 9, 11을 각각 점으로 나타낸다. 평균선은 6권에 있고 4권 위의 점은 세 개다.",
+    "solutionImageCaption": "11명의 독서 권수를 점으로 나타내어 평균 6권과 중앙값 5권·최빈값 4권의 차이를 살피는 해설 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q13-solution-reviewed.plan.json"
   },
   {
     "id": 14,
@@ -761,7 +815,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "0, 1, 2, 3, 4, 4, 4, 6회의 기록을 값별로 점을 쌓아 그린다. 중앙값 3.5는 3과 4 사이에 있고 4의 점은 세 개다.",
+    "solutionImageCaption": "8명의 턱걸이 기록을 점으로 나타내고 중앙값 3.5회와 최빈값 4회의 차이를 보여 주는 해설 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q16-solution-reviewed.plan.json"
   },
   {
     "id": 17,
@@ -989,7 +1048,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q21-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "25_연향중_2학기_기말_중3_유사 21번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "25_연향중_2학기_기말_중3_유사 21번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q21-solution.plan.json",
+    "image": "assets/images/25_연향중_2학기_기말_중3_유사/q21-problem.svg",
+    "imageAlt": "원 O의 현 AB에서 M은 중점이고 CM은 AB에 수직이다. C, M, O는 한 직선에 놓이며 AM=BM=12 cm, CA=6√5 cm이다.",
+    "imageCaption": "원 O의 현 AB와 중점 M, 직선 C–M–O 및 수직선 CM을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 22,
@@ -1031,7 +1099,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "원 O 위의 점 A·B·C·D와 원 밖의 점 P를 보인다. P에서 A와 C로 이어지는 두 선분, 중심선 OA, 호 AB·CD·AC의 표식과 P를 꼭짓점으로 한 각도 표식이 표시되어 있다.",
+    "solutionImageCaption": "원 O와 원 밖의 점 P, 선분 AP·CP·OA를 보인다. 호 AB=8π cm, 호 CD=4π cm, 호 AC=8π cm, OA=12 cm 및 ∠APC=30° 표식을 함께 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q22-solution-reviewed.plan.json"
   },
   {
     "id": 23,

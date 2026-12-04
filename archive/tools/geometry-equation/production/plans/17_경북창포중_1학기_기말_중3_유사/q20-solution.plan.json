@@ -20,9 +20,9 @@
         ],
         "domain": [
           "0",
-          "3"
+          "1+1/49*sqrt(3381)"
         ],
-        "label": "y=-4.9t^2+9.8t+2"
+        "label": "y=-4.9x^2+9.8x+2"
       }
     ],
     "axisTickValues": {
@@ -38,17 +38,22 @@
           "coordinates": true
         }
       ]
+    },
+    "axisTitles": {
+      "x": "x(s)",
+      "y": "y(m)"
     }
   },
-  "caption": "해설: x=1초에서 최고 높이 6.9m.",
-  "accessibilityDescription": "x=1초에서 최고 높이 6.9m.",
+  "caption": "공의 높이 y(m)는 x초 뒤에 y=-4.9x²+9.8x+2로 나타난다. x=1초에 최고 높이 6.9m에 도달한다.",
+  "accessibilityDescription": "가로축은 시간 x(초), 세로축은 높이 y(m)이다. 포물선의 꼭짓점 V(1,6.9)는 공의 최고점이다.",
   "sourceQuote": "$2,\\text{m}$",
   "sourceConditions": [
     {
       "id": "curve0",
-      "condition": "y=-4.9t^2+9.8t+2의 그래프 관계",
+      "condition": "시간 x(초), 높이 y(m), y=-4.9x²+9.8x+2",
       "mappedTo": [
-        "graphPlan.curves[0]"
+        "graphPlan.curves[0]",
+        "graphPlan.axisTitles"
       ]
     },
     {
@@ -56,6 +61,13 @@
       "condition": "해설에서 계산한 점과 좌표의 관계",
       "mappedTo": [
         "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "flight-landing",
+      "condition": "높이는 처음 2m이고 지면에 닿는 양의 근에서 운동 구간을 끝냄",
+      "mappedTo": [
+        "graphPlan.curves[0].domain"
       ]
     }
   ],

@@ -1,0 +1,39 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "6",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": {
+          "range": [
+            "1",
+            "6"
+          ]
+        }
+      }
+    ]
+  },
+  "caption": "6 미만의 자연수 중 가장 큰 수는 5이다.",
+  "accessibilityDescription": "수직선에서 6은 열린 경계로 제외되고, 그보다 작은 자연수 중 가장 큰 수는 5이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해의 경계 6",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$2x < 12 \\implies x < 6$  \n$6$ 미만의 자연수"
+    }
+  ],
+  "newVisualInformation": [
+    "6 미만의 자연수 중 가장 큰 수는 5이다."
+  ]
+}

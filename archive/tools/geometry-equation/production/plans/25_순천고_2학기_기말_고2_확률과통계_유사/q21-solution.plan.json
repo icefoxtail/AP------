@@ -60,8 +60,15 @@
             }
           ],
           "axisTickValues": {
-            "x": [],
-            "y": []
+            "x": [
+              "-2",
+              "2",
+              "6"
+            ],
+            "y": [
+              "1/8",
+              "13/72"
+            ]
           }
         }
       }
@@ -143,28 +150,47 @@
             }
           ],
           "axisTickValues": {
-            "x": [],
-            "y": []
+            "x": [
+              "-3",
+              "-1",
+              "2",
+              "3"
+            ],
+            "y": [
+              "1/8"
+            ]
           }
         }
       }
     }
   ],
-  "caption": "확률밀도함수 g는 x=2 대칭, f는 y축 대칭이며 f 아래 −1≤x≤2의 두 부분이 구하는 확률이다.",
-  "accessibilityDescription": "위쪽은 x=2에 대칭인 g 그래프, 아래쪽은 y축 대칭 f 그래프에서 음의 일부터 이까지 넓이를 두 부분으로 칠한 그림",
+  "caption": "g는 x=2에 대칭인 두 사다리꼴, f는 y축 대칭이며 −1~0 및 0~2의 영역을 분리한다.",
+  "accessibilityDescription": "g는 x=2에 대칭인 두 사다리꼴, f는 y축 대칭이며 −1~0 및 0~2의 영역을 분리한다.",
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "g(x)=ax+b (−2≤x≤2), g(2+t)=g(2−t), b=1/8",
-      "mappedTo": "panels[0].plan.graphPlan"
+      "id": "q21c1",
+      "condition": "g(x)=x/36+1/8 또는 17/72−x/36, 대칭축 2, 전체 넓이 1",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.pieces",
+        "panels.0.plan.graphPlan.breakpoints",
+        "panels.0.plan.graphPlan.requiredPoints",
+        "panels.0.plan.graphPlan.axisTickValues"
+      ]
     },
     {
-      "id": "c2",
-      "condition": "f(x)=a|x|+b (−3≤x≤3), a=1/36, P(−1≤X≤2) 영역",
-      "mappedTo": "panels[1].plan.graphPlan"
+      "id": "q21c2",
+      "condition": "f(x)=|x|/36+1/8, 대칭축 0, [−1,0] 넓이 5/36, [0,2] 넓이 11/36",
+      "mappedTo": [
+        "panels.1.plan.graphPlan.pieces",
+        "panels.1.plan.graphPlan.breakpoints",
+        "panels.1.plan.graphPlan.requiredPoints",
+        "panels.1.plan.graphPlan.regions",
+        "panels.1.plan.graphPlan.axisTickValues"
+      ]
     }
   ],
   "newVisualInformation": [
-    "두 밀도함수의 서로 다른 대칭축과 실제 확률 계산에 쓰는 두 사다리꼴의 경계를 시각화"
-  ]
+    "g는 x=2에 대칭인 두 사다리꼴, f는 y축 대칭이며 −1~0 및 0~2의 영역을 분리한다."
+  ],
+  "sourceQuote": "$g(2+x)=g(2-x)$를 만족시킨다."
 }

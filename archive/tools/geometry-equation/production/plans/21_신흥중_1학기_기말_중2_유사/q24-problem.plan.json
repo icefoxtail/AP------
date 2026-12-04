@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      4,
+      -4,
+      2
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "-12",
+          "4"
+        ],
+        "domain": [
+          "2",
+          "7/2"
+        ],
+        "label": "y=4x-12",
+        "color": "BLUE"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "y=-x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "12/5",
+          "y": "-12/5",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "R",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "회전시키는 영역",
+  "accessibilityDescription": "두 직선과 x축으로 둘러싸인 영역만 나타낸다. 교점 수치와 회전체의 부피는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 일차함수",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "일차함수 $y = 4x - 12$의 그래프와 $y = -x$의 그래프,"
+    },
+    {
+      "id": "c2",
+      "condition": "둘러싸인 영역",
+      "mappedTo": "graphPlan.overlays.polygons",
+      "sourceQuote": "일차함수 $y = 4x - 12$의 그래프와 $y = -x$의 그래프,"
+    }
+  ],
+  "newVisualInformation": [
+    "두 직선과 x축으로 둘러싸인 영역만 나타낸다. 교점 수치와 회전체의 부피는 표시하지 않는다."
+  ]
+}

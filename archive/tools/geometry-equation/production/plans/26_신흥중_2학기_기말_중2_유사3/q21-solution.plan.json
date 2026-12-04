@@ -1,0 +1,74 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "colFaces": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "rowFaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cell": "EXPR",
+    "cellExpr": "a+b",
+    "highlightGroups": [
+      {
+        "cells": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "tone": 2
+      }
+    ],
+    "colVar": "첫째 원판",
+    "rowVar": "둘째 원판"
+  },
+  "figureRole": "solution",
+  "caption": "두 원판에서 합이 5 또는 8인 순서쌍의 관계",
+  "accessibilityDescription": "두 원판에서 합이 5 또는 8인 순서쌍의 관계",
+  "sourceQuote": "전체 순서쌍은 $4\\times 6=24$개이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 원판에서 합이 5 또는 8인 순서쌍",
+      "sourceQuote": "전체 순서쌍은 $4\\times 6=24$개이다.",
+      "mappedTo": "chart"
+    }
+  ],
+  "newVisualInformation": [
+    "두 원판에서 합이 5 또는 8인 순서쌍의 관계"
+  ]
+}

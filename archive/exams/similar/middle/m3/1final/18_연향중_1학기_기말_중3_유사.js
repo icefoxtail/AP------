@@ -695,7 +695,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/18_연향중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/18_연향중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선 y=-3x²-2와 상승하는 직선 y=6x+5 사이에 P와 Q를 잇는 세로 점선이 있다.",
+    "solutionImageCaption": "t=-1에서 P(-1,-5), Q(-1,-1)이므로 두 그래프의 수직 거리는 최소 4이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -930,7 +936,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/18_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/18_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "두 포물선 위에 A(1/4,1/16), C(3/4,9/16), D(1/4,9/16)를 두고 B(3/4,1/16)와 함께 정사각형을 이룬다.",
+    "solutionImageCaption": "정사각형의 가로와 세로가 같으므로 v-u=v²-u², v+u=1이고 D∈y=9x²에서 v=3u이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1012,7 +1023,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "예: k=-6일 때 y=-(x-3)²-1의 꼭짓점이 x축 아래에 있어 x축과 만나지 않는다. 일반적으로 k<-5이다.",
+    "solutionImageCaption": "예: k=-6일 때 y=-(x-3)²-1의 꼭짓점이 x축 아래에 있어 x축과 만나지 않는다. 일반적으로 k<-5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1050,6 +1065,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "가로축은 a, 세로축은 m이다. m(a)=-(a+6)²/4+9의 꼭짓점 V(-6,9)가 최댓값 9를 나타낸다.",
+    "solutionImageCaption": "m(a)=-(a+6)²/4+9의 최댓값은 a=-6에서 9이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중3_유사/q23-solution.plan.json"
   }
 ];

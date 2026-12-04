@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      11,
+      -1,
+      17
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "color": "BLUE",
+        "label": "y=10-x"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "16",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "WARM",
+        "label": "y=16-2x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "6",
+          "y": "4",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "거리 조건과 시간 조건을 동시에 만족하는 점은 (6,4)이다.",
+  "accessibilityDescription": "음이 아닌 거리 범위의 두 조건 직선과 교점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "총 거리",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "x + y = 10$   걸어간 시간과 뛰어간 시간의 합이 $2$"
+    },
+    {
+      "id": "c2",
+      "condition": "총 시간",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "2x + y &= 16 \\quad \\cdots \\text{㉠}  "
+    },
+    {
+      "id": "c3",
+      "condition": "공통 해",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "x=6, \\; y=4$\n\n(3) 걸어간 거리는 $6\\text{km"
+    }
+  ],
+  "newVisualInformation": [
+    "음이 아닌 거리 범위의 두 조건 직선과 교점."
+  ]
+}

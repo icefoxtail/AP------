@@ -1,0 +1,59 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원래 입체"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 8,
+              "depth": 8
+            },
+            "height": 8
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "뚫어 낸 부분"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 2,
+            "height": 8
+          }
+        ],
+        "dims": []
+      }
+    }
+  ],
+  "caption": "정육면체와 뚫어 낸 원기둥을 분리해 두 원판과 원기둥 옆면을 구별한다.",
+  "accessibilityDescription": "정육면체와 뚫어 낸 원기둥을 분리해 두 원판과 원기둥 옆면을 구별한다.",
+  "sourceQuote": "위아래에서 원 두 개가 사라지므로 $2\\times4\\p",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "위아래에서 원 두 개가 사라지므로 $2\\times4\\p",
+      "condition": "정육면체와 뚫어 낸 원기둥을 분리해 두 원판과 원기둥 옆면을 구별한다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정육면체와 뚫어 낸 원기둥을 분리해 두 원판과 원기둥 옆면을 구별한다."
+  ]
+}

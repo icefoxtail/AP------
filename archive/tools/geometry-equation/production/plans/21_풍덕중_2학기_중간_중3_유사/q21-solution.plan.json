@@ -1,6 +1,6 @@
 {
   "capability": "construction-spike-v1",
-  "caption": "해설 관계: 중심이 O로 같은 두 원에서 큰 원의 현 AB가 작은 원에 접하고, 현 AB의 길이가 12 cm인 것을 보여 준다. 두 원 사이의 부분이 색칠되어 있다.",
+  "caption": "해설 관계: 중심이 O인 두 원에서 큰 원의 현 AB가 작은 원에 접한다. 현 AB=12 cm이고 M에서 반지름과 현이 수직이다. 두 원 사이의 부분이 색칠되어 있다.",
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
     "realization": {
@@ -162,14 +162,7 @@
     }
   ],
   "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "lAB",
-        "ownerSegment": "sAB",
-        "text": "12",
-        "unit": "cm"
-      }
-    ],
+    "expressionLabels": [],
     "regions": [
       {
         "id": "ring",
@@ -210,17 +203,15 @@
         ]
       }
     ],
-    "angles": [
+    "dimensions": [
       {
-        "id": "right_0",
-        "refs": [
-          "O",
-          "M",
-          "A"
-        ],
-        "value": 90,
-        "label": "90",
-        "factRole": "GIVEN"
+        "id": "AB12",
+        "from": "A",
+        "to": "B",
+        "label": "12",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "AUTO"
       }
     ]
   },
@@ -228,7 +219,7 @@
     "width": 420,
     "height": 420
   },
-  "accessibilityDescription": "해설에 사용되는 해설 관계: 중심이 O로 같은 두 원에서 큰 원의 현 AB가 작은 원에 접하고, 현 AB의 길이가 12 cm인 것을 보여 준다. 두 원 사이의 부분이 색칠되어 있다.",
+  "accessibilityDescription": "중심 O가 같은 큰 원과 작은 원을 그렸다. 큰 원의 현 AB는 작은 원에 M에서 접하고, OM은 AB에 수직이다. 현 AB의 길이는 12 cm이며 두 원 사이를 색칠했다.",
   "newVisualInformation": [
     "그려진 선분 sAB, sOM, sOA",
     "원 circ, inner",

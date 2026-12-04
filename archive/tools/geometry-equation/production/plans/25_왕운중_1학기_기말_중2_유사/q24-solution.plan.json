@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      28,
+      -3,
+      26
+    ],
+    "curves": [
+      {
+        "id": "candle",
+        "kind": "LINE",
+        "coefficients": [
+          "23",
+          "-3/4"
+        ],
+        "domain": [
+          "0",
+          "24"
+        ],
+        "label": "y=-3x/4+23",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "20",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "17",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "24",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "23",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "target",
+          "x": "24",
+          "style": "DASHED",
+          "label": "x=24"
+        }
+      ]
+    }
+  },
+  "caption": "양초 길이의 일정한 감소와 24분 후 길이",
+  "accessibilityDescription": "두 관측점 (4,20), (8,17)을 지나는 직선은 처음 길이 23cm이며 24분 후 (24,5)에 이른다.",
+  "sourceConditions": [
+    {
+      "id": "observed",
+      "condition": "4분과 8분의 관측값",
+      "sourceQuote": "불을 붙인 지 $4$분, $8$분이 지났을 때, 남은 양초의 길이",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "관계식 y=-3x/4+23",
+      "sourceQuote": "따라서 관계식은 $y = -\\frac{3}{4}x + 23$  \n",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[3]"
+      ]
+    },
+    {
+      "id": "target",
+      "condition": "24분 후 길이 5",
+      "sourceQuote": "24$분이 지났을 때, 남은 양초의 길이를 구하는 과정을 서술하여",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 관측값으로 구한 감소 직선과 목표 시간의 교점을 표시한다."
+  ]
+}

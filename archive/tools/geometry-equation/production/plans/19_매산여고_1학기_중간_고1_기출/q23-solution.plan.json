@@ -1,0 +1,46 @@
+{
+  "capability": "polynomial-spike-v1",
+  "sourceQuote": "이차함수 $y=-\\frac12x^2+2x$의 그래프와 접하는 직선",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["0", "2", "-1/2"],
+    "sourceDomain": { "kind": "ALL_REALS" },
+    "domain": [-5, 5],
+    "viewport": [-6, 6, -26, 18],
+    "requiredPoints": [
+      { "id": "T", "x": 4, "y": 0 },
+      { "id": "U", "x": -4, "y": -16 }
+    ],
+    "linePoints": [
+      { "id": "P", "x": 0, "y": 8 }
+    ],
+    "axisTickValues": { "x": [], "y": [] },
+    "lines": [
+      { "id": "L", "slope": "-2", "intercept": "8", "through": ["T", "P"], "tangentAt": "T" },
+      { "id": "M", "slope": "6", "intercept": "8", "through": ["U", "P"], "tangentAt": "U" }
+    ]
+  },
+  "caption": "P(0,8)을 지나는 두 접선 y=-2x+8, y=6x+8은 같은 포물선의 서로 다른 점 T(4,0), U(-4,-16)에서 접한다.",
+  "accessibilityDescription": "아래로 열린 포물선에 점 P(0,8)을 지나는 두 직선이 각각 T(4,0)와 U(-4,-16)에서 접한다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "주어진 포물선은 y=-(1/2)x²+2x이다.",
+      "mappedTo": ["graphPlan.coefficients", "graphPlan.sourceDomain"]
+    },
+    {
+      "id": "s2",
+      "condition": "두 접선은 모두 주어진 점 P(0,8)을 지난다.",
+      "mappedTo": ["graphPlan.linePoints[0]", "graphPlan.lines[0].through", "graphPlan.lines[1].through"]
+    },
+    {
+      "id": "s3",
+      "condition": "판별식 (2-t)²=16에서 t=-2,6이며 접점은 각각 T(4,0), U(-4,-16)이다.",
+      "mappedTo": ["graphPlan.lines[0].slope", "graphPlan.lines[1].slope", "graphPlan.requiredPoints[0]", "graphPlan.requiredPoints[1]", "graphPlan.lines[0].tangentAt", "graphPlan.lines[1].tangentAt"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 연결 q23-solution-v2.svg는 포물선과 P만 표시한다. 새 공식 계획은 서로 다른 두 접선을 한 좌표평면에 모두 표현한다.",
+    "각 접선의 기울기·절편과 실제 접점 T(4,0), U(-4,-16)를 각각 대응시켜 한 점 P를 공유함을 보인다."
+  ]
+}

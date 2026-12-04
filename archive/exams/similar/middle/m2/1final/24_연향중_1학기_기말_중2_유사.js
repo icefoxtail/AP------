@@ -541,7 +541,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "첫 직선과 구하는 직선의 기울기는 2로 같고, 구하는 직선은 둘째 직선과 x축 위 (6,0)에서 만난다.",
+    "solutionImageCaption": "평행 조건과 x축 위의 교점 (6,0)",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -738,7 +743,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "P는 B에서 8cm 이동했고 PC는 4cm이다. 사다리꼴 APCD의 평행변 AD와 PC 및 높이 AB를 보인다.",
+    "solutionImageCaption": "사다리꼴 APCD의 윗변 12, 아랫변 4, 높이 8",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -886,7 +896,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "두 x절편과 교점 (2,2)을 연결한 삼각형 및 교점에서 x축으로 내린 높이를 표시한다.",
+    "solutionImageCaption": "삼각형의 밑변 6과 높이 2",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -936,7 +951,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "첫 직선 y=x+4와 두 번째 직선 y=2x+5가 (-1,3)에서 만난다.",
+    "solutionImageCaption": "교점 (-1,3)과 확정된 두 직선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1071,7 +1091,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "오후 2시부터 흐른 시간(시)과 누적 방류량(톤)을 표시한다. 600톤에서 시간당 160톤씩 늘며, 5시간 뒤 1400톤이 된다.",
+    "solutionImageCaption": "오후 2시 이후 지난 시간과 누적 방류량",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1115,6 +1140,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "가로축 x는 물이 빠지기 시작한 뒤의 시간(분), 세로축 y는 남은 물의 양(L)이다. A는 48L에서 시작해 6분에 비고, B는 30L에서 시작해 15분에 빈다. 두 그래프는 3분 뒤 24L에서 만난다.",
+    "solutionImageCaption": "x분 후 물통 A와 B의 양이 같은 교점 (3,24)",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q23-solution.plan.json"
   }
 ];

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -14,10 +15,12 @@ import { loadActiveMetaRegistry } from '../../meta-foundation/active-registry.mj
 import { META_RESOLUTION_SCHEMA, makeDifficultyEvidence, makeMetaValidatorReceipt, resolveMetaRoute, sealR2EMetaReceipt, validateMetaFinalization, validateR2EReceipt, validateResolverEvidence } from '../../meta-foundation/rpm-active-resolver.mjs';
 
 const currentRepoRoot = path.resolve(fileURLToPath(new URL('../../../..', import.meta.url)));
+const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-r2e-test-'));
+const fixturePython = process.env.APMATH_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+test.after(() => fs.rmSync(fixtureRoot, { recursive: true, force: true }));
 
 function fixture() {
-  const base = path.resolve(fileURLToPath(new URL('../../../..', import.meta.url)), 'tmp/r2e-tests-20260927'); fs.mkdirSync(base, { recursive: true });
-  const root = fs.mkdtempSync(path.join(base, 'fixture-')), repo = path.join(root, 'repo'), remote = path.join(root, 'remote.git'); fs.mkdirSync(repo);
+  const root = fs.mkdtempSync(path.join(fixtureRoot, 'fixture-')), repo = path.join(root, 'repo'), remote = path.join(root, 'remote.git'); fs.mkdirSync(repo);
   execFileSync('git', ['init', '--bare', remote], { stdio: 'pipe' }); git(repo, ['init', '-b', 'main']); git(repo, ['config', 'user.name', 'R2E Test']); git(repo, ['config', 'user.email', 'test@example.invalid']); git(repo, ['config', 'core.autocrlf', 'false']); git(repo, ['remote', 'add', 'origin', remote]);
   const write = (rel, value) => { const target = path.join(repo, rel); atomicWrite(target, typeof value === 'string' ? value : JSON.stringify(value)); return { path: rel, sha256: sha(fs.readFileSync(target)) }; };
   const commit = (paths, message) => { git(repo, ['add', '--', ...paths]); git(repo, ['commit', '-m', message]); return git(repo, ['rev-parse', 'HEAD']).trim(); };
@@ -205,17 +208,17 @@ test('remote physical checkpoint takes resume precedence; final input is skipped
   f.write(rel, { examUid: 'test', inputCommit: f.ready, finalStatus: 'R2E_MAIN_FINAL' }); f.commit([rel], 'final receipt'); git(f.repo, ['push', 'origin', 'work/r2e-state']); assert.equal(inventory(f.repo, { metaAuthorityRoot: currentRepoRoot }).status, 'NO_WORK');
 });
 test('same-repository worktrees share OS lock; competing owner is rejected; release fences old owner', async t => {
-  const f = fixture(), first = await acquireLease(f.repo, { runId: 'first' }); t.after(() => first.release()); assert.equal(first.status, 'ACQUIRED');
+  const f = fixture(), first = await acquireLease(f.repo, { runId: 'first', python: fixturePython }); t.after(() => first.release()); assert.equal(first.status, 'ACQUIRED');
   const worktree = path.join(f.root, 'other'); git(f.repo, ['worktree', 'add', '--detach', worktree, f.main]);
-  assert.equal((await acquireLease(worktree, { runId: 'second' })).status, 'RUN_ALREADY_ACTIVE');
+  assert.equal((await acquireLease(worktree, { runId: 'second', python: fixturePython })).status, 'RUN_ALREADY_ACTIVE');
   await first.release(); assert.throws(first.assert, /LEASE_LOST/);
-  const next = await acquireLease(worktree, { runId: 'second' }); t.after(() => next.release()); assert.ok(next.fencingToken > first.fencingToken);
+  const next = await acquireLease(worktree, { runId: 'second', python: fixturePython }); t.after(() => next.release()); assert.ok(next.fencingToken > first.fencingToken);
 });
 test('guard helper crash releases kernel lock; prior JavaScript owner can no longer mutate', async t => {
-  const f = fixture(), first = await acquireLease(f.repo, { runId: 'crash' });
+  const f = fixture(), first = await acquireLease(f.repo, { runId: 'crash', python: fixturePython });
   const owner = JSON.parse(fs.readFileSync(path.join(f.repo, '.git/r2e/lease.json'), 'utf8')); process.kill(owner.guardPid);
   await new Promise(resolve => setTimeout(resolve, 100)); assert.throws(first.assert, /LEASE_LOST/);
-  const next = await acquireLease(f.repo, { runId: 'recovered' }); t.after(() => next.release()); assert.equal(next.status, 'ACQUIRED');
+  const next = await acquireLease(f.repo, { runId: 'recovered', python: fixturePython }); t.after(() => next.release()); assert.equal(next.status, 'ACQUIRED');
 });
 test('final gate needs current bytes, complete evidence, HOLD Zero and integrity reuse for normal PASS', () => {
   const f = fixture(), evidence = f.write('archive/data/r2e/m2/evidence/check.json', { scope: 'synthetic test', status: 'PASS' });

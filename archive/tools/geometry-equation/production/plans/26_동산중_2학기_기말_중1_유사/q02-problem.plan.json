@@ -1,0 +1,162 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "70"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "diam",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "rad",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "chord",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {},
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 480
+  },
+  "caption": "원 O와 지름 AB",
+  "accessibilityDescription": "원 위 세 점과 지름, 현 AC 및 반지름 OC를 표시한 대표 배치이다. 반지름과 각의 수치는 임의이며 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "diameter",
+      "condition": "A,B는 지름 양끝",
+      "mappedTo": "displaySegments[0]",
+      "sourceQuote": "AB는 지름이고 C는 직선 AB 위에 있지 않다."
+    },
+    {
+      "id": "circle",
+      "condition": "세 점은 같은 원 위",
+      "mappedTo": "displayCircles[0]",
+      "sourceQuote": "원 O 위의 서로 다른 세 점 A, B, C"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 원과 지름, 현, 반지름의 배치를 보여 준다."
+  ],
+  "displayCircles": [
+    "k"
+  ]
+}

@@ -672,7 +672,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD에서 AD의 중점 E를 지나는 BE를 G까지 연장한다. 점 D는 GC의 중점, C에서 BE에 내린 수선의 발은 F이며, DF의 길이 6을 강조한다.",
+    "solutionImageCaption": "BE의 연장선과 CD의 연장선이 만나는 G를 추가하면 DG=DC이고, 직각삼각형 GCF의 빗변 GC 중점 D에서 DF=6cm이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_2학기_중간_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -864,7 +870,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "서로 떨어진 두 닮은 직각삼각형 ABC와 DEF를 나란히 비교한다. AB, BC, CA는 15, 12, 9이고 대응하는 DE, EF, FD는 각각 5, 4, 3이다.",
+    "solutionImageCaption": "안쪽 삼각형 DEF를 떼어 원래 삼각형 ABC와 비교하면 대응변이 1:3이어서 DEF의 세 변은 5, 4, 3이고 둘레는 12이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_2학기_중간_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,

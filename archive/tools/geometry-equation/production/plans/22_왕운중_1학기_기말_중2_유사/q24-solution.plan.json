@@ -1,0 +1,76 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      15,
+      -4,
+      82
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "81",
+          "-6"
+        ],
+        "domain": [
+          "0",
+          "14"
+        ],
+        "label": "y=-6x+81",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "81",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "12",
+          "y": "9",
+          "coordinates": true,
+          "unnamed": false
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 4,
+      "y": 1
+    }
+  },
+  "caption": "정사각형 넓이를 절편으로 하는 직선",
+  "accessibilityDescription": "기존 문제 그림에서 정사각형의 한 변은 9, 넓이는 81, D는 (12,9)이다. 이 넓이를 y절편으로 하고 D를 지나는 직선을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "D와 넓이",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "넓이는 $9^{2} = 81$이고, 점 $D$의 좌표는 $(1"
+    },
+    {
+      "id": "c2",
+      "condition": "최종 일차함수",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "y = -6x+81$이다."
+    }
+  ],
+  "newVisualInformation": [
+    "기존 정사각형 그림과 별도로 최종 직선의 두 결정점을 연결한다."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CYLINDER",
+      "radius": 12,
+      "height": 25,
+      "bore": {
+        "radius": 4
+      }
+    }
+  ],
+  "dims": [
+    {
+      "radius": "top",
+      "label": "12"
+    },
+    {
+      "radius": "bore",
+      "label": "4"
+    },
+    {
+      "height": true,
+      "side": "RIGHT",
+      "label": "25"
+    }
+  ],
+  "caption": "바깥 반지름 12cm, 가운데 빈 원기둥 반지름 4cm, 높이 25cm인 큐드럼",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "hollow cylinder R=12cm, bore r=4cm, height=25cm"
+    }
+  ],
+  "newVisualInformation": [
+    "속이 빈 원기둥의 두 반지름과 높이 치수"
+  ]
+}

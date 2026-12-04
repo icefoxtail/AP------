@@ -1,0 +1,241 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "16"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "16"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-4"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CP",
+      "refs": [
+        "C",
+        "P"
+      ]
+    },
+    {
+      "id": "PD",
+      "refs": [
+        "P",
+        "D"
+      ]
+    },
+    {
+      "id": "DA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "PA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "labAB",
+        "ownerSegment": "AB",
+        "text": "10",
+        "unit": "cm"
+      },
+      {
+        "id": "labBC",
+        "ownerSegment": "BC",
+        "text": "16",
+        "unit": "cm"
+      },
+      {
+        "id": "labCP",
+        "ownerSegment": "CP",
+        "text": "4",
+        "unit": "cm"
+      }
+    ],
+    "regions": [
+      {
+        "id": "area",
+        "fill": "LIGHT",
+        "label": "112",
+        "unit": "cm^2",
+        "labelName": "ABCP",
+        "factRole": "CONCLUSION",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "C",
+              "P"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 520
+  },
+  "caption": "출발 2초 후 사다리꼴 ABCP",
+  "accessibilityDescription": "직사각형의 AB는 10cm, BC는 16cm이고 C에서 D 방향으로 4cm 이동한 P와 A를 이어 사다리꼴을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직사각형 대표 좌표",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]",
+        "displaySegments",
+        "planeMarks.expressionLabels[0]",
+        "planeMarks.expressionLabels[1]"
+      ],
+      "sourceQuote": "AB=10\\text{ cm}$, $AD=16\\text{ cm}"
+    },
+    {
+      "id": "c2",
+      "condition": "2초에서 CP=4",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "planeMarks.expressionLabels[2]"
+      ],
+      "sourceQuote": "CP} = 2x\\text{ cm}$이다.  \n사각형 $ABCP"
+    },
+    {
+      "id": "c3",
+      "condition": "사다리꼴 넓이 112",
+      "mappedTo": "planeMarks.regions[0]",
+      "sourceQuote": "16x+80 = 112 \\implies 16x = 32 \\im"
+    }
+  ],
+  "newVisualInformation": [
+    "2초일 때 윗변 4, 아랫변 10, 높이 16인 사다리꼴 영역을 표시한다."
+  ]
+}

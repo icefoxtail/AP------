@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -2,
+      2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-5/12",
+          "2/3"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-2",
+          "2"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-1/4",
+          "2/3"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-2",
+          "2"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {},
+    "axisScale": {
+      "x": 1,
+      "y": 3
+    }
+  },
+  "caption": "a=−12이면 기울기는 2/3으로 같고 y절편은 −5/12, −1/4로 달라 평행하다. 가까운 두 직선의 구분을 위해 세로 눈금을 확대했다.",
+  "accessibilityDescription": "기울기가 같은 서로 다른 두 직선. 절편 차는 1/6.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해가 없는 계수비 조건",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "해가 없으려면 $\\dfrac{8}{8} = \\dfrac{-12"
+    },
+    {
+      "id": "c2",
+      "condition": "a=−12일 때 평행",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "a = -12$  \n따라서 정답은 ①이다."
+    }
+  ],
+  "newVisualInformation": [
+    "기울기가 같은 서로 다른 두 직선. 절편 차는 1/6."
+  ]
+}

@@ -43,45 +43,55 @@ function makeEngine(repo) {
 }
 async function loadMods(E) {
   if (E.mods) return E.mods;
-  const [contracts, phase2, plane, comp, chain, nlf, sol, scf, sdg, ell, cfv, lpf, hidden, pair, vec, typo] = await Promise.all([
+  const [contracts, phase2, plane, comp, chain, nlf, sol, scf, sdg, ell, cfv, lpf, clk, hidden, pair, vec, typo] = await Promise.all([
     'contracts.mjs', 'phase2.mjs', 'plane-marks.mjs', 'composite-candidate-svg-v1.mjs', 'quadratic-inequality-chain-v1.mjs', 'number-line-v1.mjs', 'solid-figure-v1.mjs',
-    'stat-chart-v1.mjs', 'set-diagram-v1.mjs', 'ellipse-figure-v1.mjs', 'container-fill-v1.mjs', 'lattice-path-v1.mjs', 'hidden-curve-label.mjs', 'discontinuous-pair-v1.mjs',
+    'stat-chart-v1.mjs', 'set-diagram-v1.mjs', 'ellipse-figure-v1.mjs', 'container-fill-v1.mjs', 'lattice-path-v1.mjs', 'clock-figure-v1.mjs', 'hidden-curve-label.mjs', 'discontinuous-pair-v1.mjs',
     'plane-vectors.mjs', 'typography.mjs'].map(E.imp));
   let hints = null, guide = null; try { hints = await import(pathToFileURL(path.join(E.prod, '../ops/tools/hints.mjs')).href); } catch { /* 힌트는 없어도 된다 */ }
   try { guide = await import(pathToFileURL(path.join(E.prod, 'error-guidance.mjs')).href); } catch { /* 없어도 된다 */ }
-  return (E.mods = { contracts, phase2, plane, comp, chain, nlf, sol, scf, sdg, ell, cfv, lpf, hidden, pair, vec, typo, hints, guide });
+  return (E.mods = { contracts, phase2, plane, comp, chain, nlf, sol, scf, sdg, ell, cfv, lpf, clk, hidden, pair, vec, typo, hints, guide });
 }
 
 // ---------------------------------------------------------------- python 호스트(요청마다 python 을 새로 띄우지 않는다)
 class Host {
-  constructor(E) { this.E = E; this.proc = null; this.buf = ''; this.pending = new Map(); this.seq = 0; }
+  constructor(E) { this.E = E; this.proc = null; this.pending = new Map(); this.seq = 0; }
   start() {
     if (this.proc) return;
     const env = { ...process.env, PYTHONPATH: this.E.depPy + (process.env.PYTHONPATH ? path.delimiter + process.env.PYTHONPATH : ''), PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' };
-    this.proc = cp.spawn(process.env.GEOMETRY_PYTHON || 'python', ['-X', 'utf8', path.join(HERE, 'plan-lint-host.py'), this.E.prod], { stdio: ['pipe', 'pipe', 'pipe'], env, windowsHide: true });
-    this.proc.stdout.setEncoding('utf8');
-    this.proc.stdout.on('data', d => {
-      this.buf += d; let i;
-      while ((i = this.buf.indexOf('\n')) >= 0) {
-        const line = this.buf.slice(0, i); this.buf = this.buf.slice(i + 1);
+    const proc = cp.spawn(process.env.GEOMETRY_PYTHON || 'python', ['-X', 'utf8', path.join(HERE, 'plan-lint-host.py'), this.E.prod], { stdio: ['pipe', 'pipe', 'pipe'], env, windowsHide: true });
+    this.proc = proc;
+    let buf = '';
+    proc.stdout.setEncoding('utf8');
+    proc.stdout.on('data', d => {
+      buf += d; let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i); buf = buf.slice(i + 1);
         if (!line.startsWith('@@LINT@@')) continue;
         let r; try { r = JSON.parse(line.slice(8)); } catch { continue; }
-        const p = this.pending.get(r.id); if (p) { this.pending.delete(r.id); clearTimeout(p.timer); p.resolve(r); }
+        const p = this.pending.get(r.id); if (p && p.proc === proc) { this.pending.delete(r.id); clearTimeout(p.timer); p.resolve(r); }
       }
     });
-    this.proc.stderr.on('data', () => {});
-    this.proc.on('exit', () => { this.proc = null; for (const [, p] of this.pending) { clearTimeout(p.timer); p.resolve({ status: 'CRASH', result: { code: 'HOST_EXIT' } }); } this.pending.clear(); });
+    proc.stderr.on('data', () => {});
+    proc.on('exit', () => {
+      if (this.proc === proc) this.proc = null;
+      for (const [id, p] of this.pending) if (p.proc === proc) { this.pending.delete(id); clearTimeout(p.timer); p.resolve({ status: 'CRASH', result: { code: 'HOST_EXIT' } }); }
+    });
   }
   call(payload, timeoutMs = TIMEOUT_MS) {
     this.start();
-    const id = ++this.seq;
+    const proc = this.proc, id = ++this.seq;
     return new Promise(resolve => {
-      const timer = setTimeout(() => { this.pending.delete(id); resolve({ status: 'TIMEOUT', result: { code: 'WORKER_TIMEOUT' } }); if (this.proc) this.proc.kill(); }, timeoutMs);
-      this.pending.set(id, { resolve, timer });
-      this.proc.stdin.write(JSON.stringify({ id, ...payload }) + '\n');
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        if (this.proc === proc) this.proc = null;
+        try { proc.kill(); } catch { /* 이미 끝났다 */ }
+        resolve({ status: 'TIMEOUT', result: { code: 'WORKER_TIMEOUT' } });
+      }, timeoutMs);
+      this.pending.set(id, { resolve, timer, proc });
+      proc.stdin.write(JSON.stringify({ id, ...payload }) + '\n');
     });
   }
-  close() { if (this.proc) { try { this.proc.stdin.end(); this.proc.kill(); } catch { /* 이미 끝났다 */ } } }
+  close() { const proc = this.proc; this.proc = null; if (proc) { try { proc.stdin.end(); proc.kill(); } catch { /* 이미 끝났다 */ } } }
 }
 
 // ---------------------------------------------------------------- 오류 → 코드
@@ -123,6 +133,21 @@ async function lintPlan(plan, ctx) {
     if (cap === M.scf.FIGURE_CAPABILITY) { stage = 'stat-chart'; M.scf.checkStatChartPlan(authored); return deepStandalone(M, authored, identity, 'scf', ctx); }
     if (cap === M.cfv.FIGURE_CAPABILITY) { stage = 'container-fill'; M.cfv.checkContainerFillPlan(authored); return { status: 'OK' }; }
     if (cap === M.lpf.FIGURE_CAPABILITY) { stage = 'lattice-path'; M.lpf.checkLatticePathPlan(authored); return deepStandalone(M, authored, identity, 'lpf', ctx); }
+    if (cap === M.clk.FIGURE_CAPABILITY) {
+      stage = 'clock-figure';
+      // Role/paint fields are consumed by render-plan before the standalone checker.
+      const { figureRole, keepProblemColor, ...visual } = authored;
+      if (figureRole !== undefined && !['problem', 'solution'].includes(figureRole)) throw new Refusal('INVALID_FIGURE_ROLE', stage);
+      if (keepProblemColor !== undefined && typeof keepProblemColor !== 'boolean') throw new Refusal('INVALID_KEEP_PROBLEM_COLOR', stage);
+      M.clk.checkClockPlan(visual);
+      if (ctx.deep) {
+        // A minimum-size static probe, not an Archive profile or a browser/render verdict.
+        stage = 'clock-static';
+        const candidate = await M.clk.buildClockStaticCandidate(visual, identity, 20);
+        if (candidate.status !== 'STATIC_VERIFIED') fail('CLOCK_STATIC_AUDIT_FAILED', stage);
+      }
+      return { status: 'OK', note: ctx.deep ? 'STATIC_VERIFIED; ARCHIVE_RENDER_NOT_RUN' : 'CLOCK_MODEL_ONLY; ARCHIVE_RENDER_NOT_RUN' };
+    }
     if (cap === M.ell.FIGURE_CAPABILITY) {
       stage = 'ellipse';
       const model = await M.ell.solveEllipseFigure(authored);

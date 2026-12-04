@@ -241,16 +241,39 @@
     "width": 640,
     "height": 550
   },
-  "hiddenPointNames": ["O", "X"],
+  "hiddenPointNames": [
+    "O",
+    "X"
+  ],
   "hiddenPointStyle": "NONE",
   "caption": "정육각형의 AD는 외접원의 지름이다. 따라서 원주각 ABD는 90도이며, 지름을 포함한 삼각형이 직각삼각형이다.",
   "accessibilityDescription": "정육각형의 여섯 점과 외접원. 지름 AD가 굵게 표시되고 삼각형 ABD에서 B의 직각이 표시되어 있다.",
   "sourceQuote": "원에 내접한 삼각형은 한 변이 지름일 때 직각삼각형이다.",
   "sourceConditions": [
     {
-      "id": "q20",
-      "condition": "지름 AD를 변으로 가지는 원주각 ABD는 직각이며, 직경을 한 변으로 하는 내접 삼각형을 세는 풀이와 결속된다.",
-      "mappedTo": "mathPlan.nodes,displaySegments,rightAngles"
+      "id": "circle",
+      "condition": "원 위의 A~F는 60도 간격으로 시계 방향에 배열된다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "displayPoints"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "AD는 지름이고 ABD의 B에서 직각이다.",
+      "mappedTo": [
+        "displaySegments",
+        "rightAngles.0"
+      ]
+    },
+    {
+      "id": "example",
+      "condition": "직각인 예시 ABD를 표시한다. 모든 직각 삼각형을 그린 것은 아니다.",
+      "mappedTo": [
+        "displaySegments",
+        "rightAngles.0"
+      ]
     }
   ],
   "newVisualInformation": [

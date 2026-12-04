@@ -1,0 +1,349 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-3",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-6",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A5",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A6",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "36",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A7",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "34",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "rational",
+              "numerator": "7",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "11",
+              "denominator": "2"
+            },
+            {
+              "kind": "rational",
+              "numerator": "26",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "X0",
+    "X1"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "e1",
+      "refs": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "id": "e2",
+      "refs": [
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "id": "e3",
+      "refs": [
+        "A3",
+        "A4"
+      ]
+    },
+    {
+      "id": "e4",
+      "refs": [
+        "A4",
+        "A5"
+      ]
+    },
+    {
+      "id": "e5",
+      "refs": [
+        "A5",
+        "A6"
+      ]
+    },
+    {
+      "id": "e6",
+      "refs": [
+        "A6",
+        "A7"
+      ]
+    },
+    {
+      "id": "before",
+      "refs": [
+        "X0",
+        "A1"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "after",
+      "refs": [
+        "A7",
+        "X1"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d0",
+      "refs": [
+        "A1",
+        "A3"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "d1",
+      "refs": [
+        "A1",
+        "A4"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "d2",
+      "refs": [
+        "A1",
+        "A6"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "d3",
+      "refs": [
+        "A3",
+        "A6"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "d4",
+      "refs": [
+        "A4",
+        "A6"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 460
+  },
+  "hiddenPointNames": [
+    "X0",
+    "X1"
+  ],
+  "hiddenPointStyle": "NONE",
+  "pointNames": {
+    "A1": "A_1",
+    "A2": "A_2",
+    "A3": "A_3",
+    "A4": "A_4",
+    "A5": "A_5",
+    "A6": "A_6",
+    "A7": "A_7"
+  },
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "omitted",
+        "at": [
+          2.5,
+          3.8
+        ],
+        "text": "나머지 꼭짓점은 생략",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "caption": "일부 연속한 꼭짓점과 지정한 네 점의 배치 예",
+  "accessibilityDescription": "일부 연속한 꼭짓점과 지정한 네 점의 배치 예이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "정 $n$각형의 꼭짓점을 둘레를 따라 $A_1,A_2,\\ldots,A_n$이라 하자. $A_1,A_3,A_4,A_6$ 중 적어도 한 점을 끝점으로 하는 대각선은 모두 $55$개이다. $n$의 값은? (단, $n\\ge8$이다.) (4점)",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "정 $n$각형의 꼭짓점을 둘레를 따라 $A_1,A_2,\\ldots"
+    }
+  ],
+  "newVisualInformation": [
+    "여섯 쌍 중 변 한 개를 제외한 다섯 중복 대각선을 확인한다."
+  ],
+  "sourceQuote": "정 $n$각형의 꼭짓점을 둘레를 따라 $A_1,A_2,\\ldots"
+}

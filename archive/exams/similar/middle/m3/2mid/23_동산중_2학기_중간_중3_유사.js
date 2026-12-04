@@ -90,7 +90,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "원문 2번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 2번 해설 과정: 원문 2번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -134,7 +139,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "원문 3번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 3번 해설 과정: 원문 3번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -180,7 +190,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "원문 4번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 4번 해설 과정: 원문 4번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -225,7 +240,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "원문 5번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 5번 해설 과정: 원문 5번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -271,7 +291,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "원문 6번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 6번 해설 과정: 원문 6번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -362,7 +387,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "원문 8번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 8번 해설 과정: 원문 8번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -408,7 +438,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "원문 9번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 9번 해설 과정: 원문 9번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -454,7 +489,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "원문 10번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 10번 해설 과정: 원문 10번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -544,7 +584,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "원문 12번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 12번 해설 과정: 원문 12번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -589,7 +634,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q13-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "원문 13번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 13번 해설 과정: 원문 13번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q13-solution.plan.json",
+    "image": "assets/images/23_동산중_2학기_중간_중3_유사/q13-problem.svg",
+    "imageAlt": "A를 중심으로 하는 사분원의 반지름 AP는 3이다. ∠CAB=x(0°<x<90°)이고, 점 D에서 선분 DP가 AP에 수직으로 놓인다. 그림은 각의 위치를 나타낸다.",
+    "imageCaption": "중심이 A인 사분원에서 반지름 AP의 길이는 3이고, ∠CAB=x이다. 점 D에서 DP는 AP에 수직인 도식이다.",
+    "imageSize": "full"
   },
   {
     "id": 14,
@@ -679,7 +733,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원문 15번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 15번 해설 과정: 원문 15번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -725,7 +784,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "원문 16번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 16번 해설 과정: 원문 16번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -771,7 +835,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "원문 17번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 17번 해설 과정: 원문 17번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -817,7 +886,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "원문 18번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 18번 해설 과정: 원문 18번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -863,7 +937,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "원문 19번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 19번 해설 과정: 원문 19번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -909,7 +988,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "원문 20번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 20번 해설 과정: 원문 20번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -955,7 +1039,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "건물 밑부분에서 꼭대기까지 수직선이 그려져 있다. 관찰자의 눈에서 건물까지의 수평 거리는 15 m이고, 지면에서 눈까지의 높이는 1.6 m이다. 관찰자의 시선은 수평선과 50°를 이루며, 눈높이에서 건물 꼭대기까지의 수직 거리는 15tan(50°)로 표시되어 있다.",
+    "solutionImageCaption": "눈높이에서 건물 꼭대기까지의 수직 거리는 15tan(50°)이다. 시선과 수평선이 이루는 각은 50°이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1001,7 +1090,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "원문 22번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 22번 해설 과정: 원문 22번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1039,7 +1133,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "원문 23번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 23번 해설 과정: 원문 23번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1079,7 +1178,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "원문 24번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 24번 해설 과정: 원문 24번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q24-solution.plan.json"
   },
   {
     "id": 25,
@@ -1119,6 +1223,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_동산중_2학기_중간_중3_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/23_동산중_2학기_중간_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "원문 25번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "동산중 25번 해설 과정: 원문 25번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_동산중_2학기_중간_중3_유사/q25-solution.plan.json"
   }
 ];

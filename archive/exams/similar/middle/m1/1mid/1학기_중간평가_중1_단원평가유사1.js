@@ -139,7 +139,12 @@ window.questionBank = [
     "subUnitKey": "M1-02-INTEGER_RATIONAL_NUMBER",
     "subUnit": "정수와 유리수의 뜻",
     "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate"
+    "subUnitClassificationDepth": "complete_candidate",
+    "solutionImage": "assets/images/1학기_중간평가_중1_단원평가유사1/q5-solution.svg",
+    "solutionImageAlt": "수직선의 왼쪽에 -7, 오른쪽에 -2가 표시되어 음수의 대소관계를 비교할 수 있다.",
+    "solutionImageCaption": "수직선에서 -7은 -2보다 왼쪽에 있으므로 -7<-2이다. 따라서 -2<-7은 성립하지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/1학기_중간평가_중1_단원평가유사1/q05-solution.plan.json"
   },
   {
     "id": 6,

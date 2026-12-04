@@ -1,0 +1,38 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "n",
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "하루 7대",
+        "color": "BLUE",
+        "pieces": [{ "lo": { "value": "203", "state": "OPEN" }, "hi": { "value": "210", "state": "CLOSED" } }]
+      },
+      {
+        "kind": "SET",
+        "label": "하루 9대",
+        "color": "GREEN",
+        "pieces": [{ "lo": { "value": "198", "state": "OPEN" }, "hi": { "value": "207", "state": "CLOSED" } }]
+      },
+      {
+        "kind": "RESULT",
+        "label": "계약 수량",
+        "integerPoints": { "range": ["203", "207"] }
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "자동차 계약 수량의 범위" },
+  "caption": "계약 수량 N은 203<N≤210 및 198<N≤207을 만족하므로 자연수 N은 204, 205, 206, 207이다. 따라서 하루 10대 생산하면 21일 걸린다.",
+  "accessibilityDescription": "하루 7대일 때 계약 수량은 203 초과 210 이하, 하루 9대일 때는 198 초과 207 이하이다. 세 번째 수직선에는 두 범위의 공통부분인 정수 204에서 207까지가 강조되어 있다.",
+  "sourceConditions": [
+    { "id": "s1", "condition": "7×29<N≤7×30, 즉 203<N≤210", "mappedTo": ["numberLine.rows[0].pieces[0]"] },
+    { "id": "s2", "condition": "9×22<N≤9×23, 즉 198<N≤207", "mappedTo": ["numberLine.rows[1].pieces[0]"] },
+    { "id": "s3", "condition": "자연수 N의 범위는 204≤N≤207", "mappedTo": ["numberLine.rows[2].integerPoints"] }
+  ],
+  "newVisualInformation": [
+    "두 생산 속도로 얻은 개수 구간을 같은 눈금에서 겹쳐 보인다.",
+    "계약 수량의 가능한 자연수 네 개를 강조하고 하루 10대일 때의 일수 계산과 연결한다."
+  ]
+}

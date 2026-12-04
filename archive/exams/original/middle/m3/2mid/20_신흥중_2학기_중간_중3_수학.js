@@ -1351,7 +1351,7 @@ window.questionBank = [
   "solutionImageCaption": "각 B가 직각인 ABC에서 AB=1, AC=3, D는 BC의 중점이며 BAD=x.",
   "solutionImageAlt": "각 B가 직각인 ABC에서 AB=1, AC=3, D는 BC의 중점이며 BAD=x.",
   "solutionImageSize": "full",
-  "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_수학/q18-solution.svg",
+  "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_수학/q18-solution-v2.svg",
   "score": 4,
   "category": "삼각비와 중선·직각삼각형",
   "standardCourse": "중3 수학",

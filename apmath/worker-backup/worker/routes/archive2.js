@@ -32,6 +32,7 @@ import {
   hasAssignmentLifecycleEvents,
 } from "../helpers/archive2-assignment-lifecycle.js";
 import output from "../../../../archive/archive2-output.js";
+import { issueFromHistory } from "../helpers/archive2-history-issue.js";
 
 async function readPayload(request) {
   if (!request.body) fail("JSON body required");
@@ -117,6 +118,21 @@ export async function handleArchive2(
     if (!classRow) fail("class not found", 404);
     const targetIds = uniqueIds(input.student_ids);
     if (!targetIds.length) fail("출제 대상 학생을 선택하세요.");
+    if (input.source_assignment_id !== undefined) {
+      if (action !== "original" || savedPaperMode || assignmentOperation)
+        fail("원래 출제 번호와 다른 출제 방식을 함께 사용할 수 없습니다.");
+      const saved = await issueFromHistory(env, teacher, input, targetIds, classRow);
+      let assignment;
+      try {
+        assignment = await ensureAssignmentPdf(env, saved);
+      } catch {
+        // Even an early PDF failure must return the committed delivery for PDF-only retry.
+        assignment = { ...saved, pdf_status: "failed", pdf_error: "PDF 준비가 완료되지 않았습니다." };
+      }
+      const ready = assignment.pdf_status === "ready";
+      return jsonResponse({ success: ready, saved: true, assignment,
+        error: ready ? undefined : assignment.pdf_error || "PDF 준비가 완료되지 않았습니다." }, ready ? 200 : 502);
+    }
     const roster =
       (
         await env.DB.prepare(

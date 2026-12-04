@@ -190,7 +190,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-001",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/20_신흥중_1학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/20_신흥중_1학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/20_신흥중_1학기_기말_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "수직선에서 Q, 중심 1, P가 왼쪽부터 차례로 놓인다. Q에서 중심까지와 중심에서 P까지의 길이가 각각 s라는 괄호로 표시되어 있어 P 빼기 Q는 두 길이의 합이다. 이 문제에서 s는 루트 10이다.",
+    "solutionImageCaption": "반지름 s=√10인 두 구간의 합으로 P−Q=2s=2√10을 설명한 수직선.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_신흥중_1학기_기말_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,

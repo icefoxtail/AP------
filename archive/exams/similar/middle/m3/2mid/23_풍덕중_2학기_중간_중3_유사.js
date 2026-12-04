@@ -46,7 +46,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "원문 1번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 1번 해설 과정: 원문 1번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -92,7 +97,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "원문 2번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 2번 해설 과정: 원문 2번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -136,7 +146,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "원문 3번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 3번 해설 과정: 원문 3번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -182,7 +197,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "원문 4번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 4번 해설 과정: 원문 4번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -272,7 +292,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "원문 6번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 6번 해설 과정: 원문 6번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -318,7 +343,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "원문 7번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 7번 해설 과정: 원문 7번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -408,7 +438,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "원문 9번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 9번 해설 과정: 원문 9번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -454,7 +489,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "원문 10번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 10번 해설 과정: 원문 10번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -500,7 +540,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "원문 11번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 11번 해설 과정: 원문 11번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -546,7 +591,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "원문 12번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 12번 해설 과정: 원문 12번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -592,7 +642,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "원문 13번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 13번 해설 과정: 원문 13번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -683,7 +738,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원문 15번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 15번 해설 과정: 원문 15번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -729,7 +789,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "원문 16번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 16번 해설 과정: 원문 16번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -775,7 +840,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "원문 17번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 17번 해설 과정: 원문 17번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -821,7 +891,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "원문 18번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 18번 해설 과정: 원문 18번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -867,7 +942,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "원문 19번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 19번 해설 과정: 원문 19번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -913,7 +993,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "원문 20번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 20번 해설 과정: 원문 20번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -991,7 +1076,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "원문 22번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 22번 해설 과정: 원문 22번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1031,7 +1121,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "원문 23번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 23번 해설 과정: 원문 23번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1071,6 +1166,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_풍덕중_2학기_중간_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "원문 24번 해설에 필요한 풀이 관계",
+    "solutionImageCaption": "풍덕중 24번 해설 과정: 원문 24번 해설에 필요한 풀이 관계.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_중간_중3_유사/q24-solution.plan.json"
   }
 ];

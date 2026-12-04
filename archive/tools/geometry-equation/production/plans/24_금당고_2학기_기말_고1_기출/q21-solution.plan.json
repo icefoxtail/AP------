@@ -1,0 +1,110 @@
+{
+  "capability": "rational-spike-v1",
+  "graphPlan": {
+    "family": "rational",
+    "numerator": [
+      "-2",
+      "0"
+    ],
+    "denominator": [
+      "0",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -5,
+      5
+    ],
+    "viewport": [
+      -5,
+      5,
+      -5,
+      5
+    ],
+    "displayWindow": [
+      -5,
+      5,
+      -5,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-2",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "curveX": "-1",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "curveX": "2",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "l",
+          "slope": "1",
+          "intercept": "3"
+        },
+        {
+          "id": "m",
+          "slope": "-1",
+          "intercept": "1"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$AC=2\\sqrt5$이므로",
+  "caption": "k=3일 때 A(-2,1), B(-1,2), C(2,-1)이다. AB와 BC는 수직이고 A와 C는 원점에 대하여 대칭이므로 AC=2√5이다.",
+  "accessibilityDescription": "반비례 그래프 위 세 점과 서로 수직인 두 직선을 그리고 A와 C를 점선으로 잇는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "곡선 y=-2/x와 실제 k=3인 직선",
+      "mappedTo": [
+        "graphPlan.numerator",
+        "graphPlan.denominator",
+        "graphPlan.overlays.lines.0"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "A,B는 제2사분면 교점",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "BC의 기울기 -1, C는 A의 원점 대칭",
+      "mappedTo": [
+        "graphPlan.overlays.lines.1",
+        "graphPlan.overlays.points.2",
+        "graphPlan.overlays.segments.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 k=9/2 예시가 아닌 실제 길이 조건을 만족하는 k=3의 좌표와 수직 관계를 보여 준다."
+  ]
+}

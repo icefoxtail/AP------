@@ -1,0 +1,85 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "실패한 신호 수"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "X",
+              "mean": "45",
+              "sd": "6",
+              "label": "Y"
+            }
+          ],
+          "ticks": [
+            "45",
+            "54"
+          ],
+          "zAxis": true,
+          "shades": [
+            {
+              "from": null,
+              "to": "54",
+              "color": "BLUE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "정상 수신된 신호 수"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "X",
+              "mean": "180",
+              "sd": "6",
+              "label": "X"
+            }
+          ],
+          "ticks": [
+            "171",
+            "180",
+            "186"
+          ],
+          "zAxis": true,
+          "shades": [
+            {
+              "from": "171",
+              "to": "186",
+              "color": "WARM"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "실패한 신호 수를 $Y$라 하면 $Y\\sim B(n,0.2)$이다.",
+      "condition": "실패 수는 평균 45에서 54 이하를 칠한 왼쪽 누적영역이다. 성공 수는 평균 180의 양쪽 경계 171과 186 사이 넓이 0.7745를 칠했다.",
+      "mappedTo": [
+        "panels.0.plan.chart",
+        "panels.1.plan.chart"
+      ]
+    }
+  ],
+  "caption": "실패 수는 평균 45에서 54 이하를 칠한 왼쪽 누적영역이다. 성공 수는 평균 180의 양쪽 경계 171과 186 사이 넓이 0.7745를 칠했다.",
+  "accessibilityDescription": "실패 수는 평균 45에서 54 이하를 칠한 왼쪽 누적영역이다. 성공 수는 평균 180의 양쪽 경계 171과 186 사이 넓이 0.7745를 칠했다.",
+  "newVisualInformation": [
+    "실패 수는 평균 45에서 54 이하를 칠한 왼쪽 누적영역이다. 성공 수는 평균 180의 양쪽 경계 171과 186 사이 넓이 0.7745를 칠했다."
+  ],
+  "sourceQuote": "실패한 신호 수를 $Y$라 하면 $Y\\sim B(n,0.2)$이다."
+}

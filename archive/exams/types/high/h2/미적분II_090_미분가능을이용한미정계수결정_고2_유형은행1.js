@@ -391,7 +391,12 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_090_미분가능을이용한미정계수결정_고2_유형은행1/q10-problem.svg",
+    "imageAlt": "두 지수곡선 y=3^x와 y=7^x가 (0,1)에서 만나고 직선 x=a 위에 P, Q, R이 아래부터 놓인다. P는 x축 위에 있고 Q와 R은 각각 두 곡선 위에 있다.",
+    "imageCaption": "두 지수곡선 y=3^x, y=7^x와 직선 x=a 위의 점 P, Q, R",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/미적분II_090_미분가능을이용한미정계수결정_고2_유형은행1/q10-problem.plan.json"
   },
   {
     "id": 11,

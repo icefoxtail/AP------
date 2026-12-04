@@ -688,7 +688,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q15-solution.followup.svg",
     "solutionImageAlt": "해설 그림: y=2와 만나는 네 교점의 x눈금을 읽고, 삼각형 BOC의 밑변 BC와 선분 AD를 비교한다.",
     "solutionImageCaption": "A,B,C,D의 x좌표는 2/3, 10/3, 26/3, 34/3이다. BC=16/3, AD=32/3, BOC 넓이=16/3.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q15-problem.svg",
+    "imageAlt": "사인곡선과 높이 2의 직선이 네 번 만나며, BOC 삼각형과 A에서 D까지의 선분이 그려져 있다. 구하는 교점 좌표와 길이는 적지 않았다.",
+    "imageCaption": "0≤x<12에서 사인 곡선과 y=2의 교점을 왼쪽부터 A,B,C,D라 한다. BOC와 AD만 표시하고 교점의 x값은 쓰지 않았다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_기말_고2_대수_유사/q15-problem.plan.json"
   },
   {
     "id": 16,
@@ -820,7 +825,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 18,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "image": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q18-problem.svg",
+    "imageAlt": "AB 길이 8, BC 전체 길이 15, 각 B 60도인 삼각형에서 AC 위 임의의 P와 두 수선의 발 Q,R 및 선분 QR을 보인다.",
+    "imageCaption": "선분 AC 위의 점 P에서 AB와 BC에 내린 수선의 발은 각각 Q와 R이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_기말_고2_대수_유사/q18-problem.plan.json"
   },
   {
     "id": 19,
@@ -984,7 +994,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-101",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q22-solution.svg",
+    "solutionImageAlt": "0부터 3π까지 사인곡선과 y=1/2, y=-1 직선을 함께 보여 주며 두 구간과 고립해 한 점을 구분한다.",
+    "solutionImageCaption": "해는 [π/6,5π/6] ∪ {3π/2} ∪ [13π/6,17π/6]이다. y=1/2와 y=−1의 교점을 그래프에서 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_기말_고2_대수_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

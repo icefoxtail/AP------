@@ -1,0 +1,34 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"T","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-8"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"outer","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"10"}},"outputType":"CIRCLE","factRole":"GIVEN"},
+      {"id":"inner","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"6"}},"outputType":"CIRCLE","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["O","T","A","B"],
+  "displayLines": [],
+  "displayCircles": ["outer","inner"],
+  "displaySegments": [
+    {"id":"sOT","refs":["O","T"]},
+    {"id":"sOA","refs":["O","A"]},
+    {"id":"sAT","refs":["A","T"]},
+    {"id":"sTB","refs":["T","B"]}
+  ],
+  "rightAngles": [{"id":"rT","refs":["O","T","A"]}],
+  "planeMarks": {"expressionLabels":[{"id":"eOT","ownerSegment":"sOT","text":"6"},{"id":"eOA","ownerSegment":"sOA","text":"10"},{"id":"eAT","ownerSegment":"sAT","text":"8"},{"id":"eTB","ownerSegment":"sTB","text":"8"}]},
+  "caption": "해설 그림: 직각삼각형 OTA에서 AT=8을 얻고, T가 현 AB의 중점이므로 AB=16이다.",
+  "accessibilityDescription": "원 중심 O에서 현 AB에 내린 수선의 발 T가 현의 중점이며, 직각삼각형 OTA에서 빗변 10과 수선 6으로 AT 8을 계산하는 구조다.",
+  "sourceConditions": [
+    {"id":"right","condition":"작은 원에 접하는 접선 $AB$는 접점에서 반지름 $OT$와 수직이다.","mappedTo":["rightAngles","displaySegments"]},
+    {"id":"halves","condition":"원의 중심에서 현에 내린 수선은 그 현을 이등분하므로 점 $T$는 선분 $AB$의 중점이다.","mappedTo":["displaySegments","planeMarks.expressionLabels"]}
+  ],
+  "newVisualInformation": ["직각삼각형 OTA의 빗변 10·높이 6·반쪽 현 8을 함께 읽고, 양쪽 반쪽 현이 같은 길이임을 보인다."],
+  "sourceQuote": "원의 중심에서 현에 내린 수선은 그 현을 이등분하므로"
+}

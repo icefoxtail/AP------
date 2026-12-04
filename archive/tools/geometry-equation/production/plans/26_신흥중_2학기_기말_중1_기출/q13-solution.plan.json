@@ -1,0 +1,51 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "STEM_LEAF",
+    "values": [
+      10,
+      11,
+      12,
+      13,
+      21,
+      24,
+      26,
+      26,
+      28,
+      28,
+      32,
+      33,
+      36,
+      38,
+      39,
+      40,
+      43,
+      45,
+      53,
+      57
+    ],
+    "unitText": "건",
+    "title": "이모티콘 사용 건수",
+    "marks": [
+      {
+        "median": true
+      }
+    ]
+  },
+  "caption": "가운데 두 잎 28과 32를 강조한 줄기와 잎 그림",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "전체 20개 자료",
+      "mappedTo": "chart.values"
+    },
+    {
+      "id": "c2",
+      "condition": "중앙값은 열 번째와 열한 번째의 평균",
+      "mappedTo": "chart.marks"
+    }
+  ],
+  "newVisualInformation": [
+    "중앙값을 28로 잘못 읽는 오류 방지"
+  ]
+}

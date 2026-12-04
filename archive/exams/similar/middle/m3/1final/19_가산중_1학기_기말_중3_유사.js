@@ -501,7 +501,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_가산중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "위로 열리는 포물선의 최솟점 V(2,-8)과 좌표축을 보여 준다.",
+    "solutionImageCaption": "해설: 두 근 2, 8로 정한 이차함수의 꼭짓점은 (2,-8)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_가산중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -589,7 +594,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_가산중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "원점을 공유하는 위아래 두 포물선이 x축에 대해 반사 대칭이다.",
+    "solutionImageCaption": "해설: y=3x²과 y=-3x²은 x축에 대하여 서로 대칭이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_가산중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -635,7 +645,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_가산중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "같은 꼭짓점에서 아래로 열리지만 폭이 다른 두 포물선을 비교한다.",
+    "solutionImageCaption": "해설: 절댓값이 큰 계수 -6의 포물선이 더 좁다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_가산중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -725,7 +740,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_가산중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "x절편 A와 B 및 꼭짓점 C가 표시된 포물선이다.",
+    "solutionImageCaption": "해설: A(-1,0), B(3,0), C(1,-12)가 만드는 삼각형의 넓이는 24이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_가산중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -771,7 +791,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_가산중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "꼭짓점 V(-2,1)과 y축의 점 Y(0,9)가 표시된 위로 열린 포물선이다.",
+    "solutionImageCaption": "해설: 꼭짓점 (-2,1), y절편 (0,9)로부터 b=8을 확인한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_가산중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -817,7 +842,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_가산중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "꼭짓점 (-3,4)과 원점을 지나는 아래로 열린 경계 포물선이다.",
+    "solutionImageCaption": "해설: 경계 a=-4/9일 때 y절편은 0, 제1사분면의 점은 없다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_가산중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -904,6 +934,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_가산중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_가산중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/19_가산중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "두 왼쪽 포물선 가지와 위아래 수평선, 같은 높이의 점을 이은 선분을 표시한다.",
+    "solutionImageCaption": "해설: 왼쪽 가지의 수평 이동 폭 4와 높이 구간 -3~5를 이용하여 넓이 32를 구한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_가산중_1학기_기말_중3_유사/q20-solution.plan.json"
   }
 ];

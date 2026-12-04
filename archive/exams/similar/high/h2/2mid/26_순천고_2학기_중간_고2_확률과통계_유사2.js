@@ -639,9 +639,9 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "동전의 두 면은 각각 확률 $\\dfrac12$이다. 앞면일 때 흰 공 2개·검은 공 1개가 나올 확률은 $\\dfrac{\\binom32\\binom51}{\\binom83}=\\dfrac{15}{56}$이다. 뒷면일 때 흰 공 2개·검은 공 2개가 나올 확률은 $\\dfrac{\\binom32\\binom52}{\\binom84}=\\dfrac{30}{70}=\\dfrac37$이다. 분기별 조건부확률을 가중평균하면 $\\dfrac12\\cdot\\dfrac{15}{56}+\\dfrac12\\cdot\\dfrac37=\\dfrac{15+24}{112}=\\dfrac{39}{112}$이다. 정답은 ④이다.",
-    "solutionImageAlt": "해설 그림: 동전 앞면(1/2)이면 3개, 뒷면(1/2)이면 4개를 꺼내는 수형도. 앞면에서 모두 같은 색일 확률 11/56, 뒷면에서 1/14이고 굵은 두 경로가 모두 같은 색인 경우이며 경로 확률 11/112, 1/28이 적혀 있다.",
-    "solutionImageCaption": "굵은 두 경로의 확률 11/112와 1/28을 더하면 구하는 확률 15/112(①)이다.",
-    "solutionImageSize": "medium",
+    "solutionImageAlt": "흰 공 3개, 검은 공 5개에서 동전 앞면 3개 추출과 뒷면 4개 추출을 구분하고, 두 분기의 흰 공 2개 확률을 보여 주는 수형도.",
+    "solutionImageCaption": "앞면의 조건부확률은 15/56, 뒷면의 조건부확률은 3/7이다. 각 경우에 1/2씩 곱하면 정확히 흰 공 2개일 확률은 39/112이다.",
+    "solutionImageSize": "full",
     "curriculum": "2022",
     "courseKey": "확률과통계",
     "conceptClusterKey": "H22-PS-03-PROBABILITY_BASIC",
@@ -656,7 +656,9 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-043",
     "sourceQid": 15,
     "variationType": "CONFIRMATION",
-    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2mid/26_순천고_2학기_중간_고2_확률과통계.js#q15"
+    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2mid/26_순천고_2학기_중간_고2_확률과통계.js#q15",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사2/q15-solution.plan.json",
+    "solutionImage": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사2/q15-solution.svg"
   },
   {
     "id": 16,

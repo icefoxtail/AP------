@@ -1,0 +1,370 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lineL",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "L"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "B",
+          "lineL"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "lineL"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "L",
+    "R"
+  ],
+  "hiddenPointNames": [
+    "L",
+    "R"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sLD",
+      "refs": [
+        "L",
+        "D"
+      ],
+      "arrow": "START"
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sER",
+      "refs": [
+        "E",
+        "R"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ],
+      "dashed": true
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rD",
+      "refs": [
+        "B",
+        "D",
+        "A"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rE",
+      "refs": [
+        "A",
+        "E",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqABAC",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sAC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBD",
+        "from": "B",
+        "to": "D",
+        "label": "12",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "LEFT",
+        "value": 12,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dCE",
+        "from": "C",
+        "to": "E",
+        "label": "5",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "RIGHT",
+        "value": 5,
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "nameL",
+        "at": "R",
+        "text": "l",
+        "anchor": "SE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 480
+  },
+  "caption": "직각이등변삼각형 ABC와 꼭짓점 A를 지나는 직선 l, 두 수선의 발 D와 E를 나타낸다.",
+  "accessibilityDescription": "삼각형 ABC의 직각은 A이며 AB와 AC에 같은 길이 표시가 있다. BC와 만나지 않는 직선 l 위의 D와 E로 수선을 내려 각각 BD 12 cm, CE 5 cm를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "rightTriangle",
+      "condition": "A가 직각이다.",
+      "sourceQuote": "$\\angle A=90^\\circ$",
+      "mappedTo": "rightAngles[0]"
+    },
+    {
+      "id": "equalSides",
+      "condition": "AB와 AC가 같은 길이이다.",
+      "sourceQuote": "$\\overline{AB}=\\overline{AC}$",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]",
+        "displaySegments[0]",
+        "displaySegments[1]"
+      ]
+    },
+    {
+      "id": "lineThroughA",
+      "condition": "A를 지나는 직선 l이며 BC와 만나지 않는다.",
+      "sourceQuote": "직선 $l$은 변 $BC$와 만나지 않음",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "displaySegments[3]",
+        "displaySegments[4]",
+        "displaySegments[5]",
+        "displaySegments[6]",
+        "planeMarks.textLabels[0]"
+      ]
+    },
+    {
+      "id": "feet",
+      "condition": "B,C에서 l에 내린 수선의 발 D,E를 작도한다.",
+      "sourceQuote": "직선 $l$에 내린 수선의 발을 각각",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]",
+        "displaySegments[7]",
+        "displaySegments[8]",
+        "rightAngles[1]",
+        "rightAngles[2]"
+      ]
+    },
+    {
+      "id": "lengthBD",
+      "condition": "BD=12 cm를 표시한다.",
+      "sourceQuote": "$\\overline{BD}=12\\text{ cm}$",
+      "mappedTo": [
+        "planeMarks.dimensions[0]"
+      ]
+    },
+    {
+      "id": "lengthCE",
+      "condition": "CE=5 cm를 표시한다.",
+      "sourceQuote": "$\\overline{CE}=5\\text{ cm}$",
+      "mappedTo": [
+        "planeMarks.dimensions[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직선 l 위에 A와 두 수선의 발 D,E가 놓이는 관계, 삼각형의 직각과 두 수선의 직각을 별도 표식으로 나타낸다.",
+    "AB와 AC의 같은 길이 표식 및 원문에서 주어진 BD와 CE의 길이만 나타내어 풀이에 필요한 배치를 제공한다."
+  ]
+}

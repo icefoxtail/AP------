@@ -3,6 +3,7 @@ window.examDisplayTitle = "24년 강남여고 고1 2학기 기말 유사문제";
 
 window.questionBank = [
   {
+    "questionUid": "qid_v1_a6dc34784b1fe69b47d02d2505aeb606e5e591e9b7e9b3fdb5c0933895b5d28e",
     "id": 1,
     "level": "하",
     "category": "유리식의 뜻",
@@ -54,6 +55,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q01-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_3b7b581c387d5689d389939a3abcc99fa5dad3e27e45a659c532f75bdbaa3a74",
     "id": 2,
     "level": "하",
     "category": "무리함수의 정의역과 치역",
@@ -110,6 +112,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q02-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_68006ef09cc0a3e3b6fd4a7c70deb370598aa4f9c89fa54415a39bac723048b7",
     "id": 3,
     "level": "하",
     "category": "순열",
@@ -161,6 +164,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q03-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_c9228da4d157023a0c26f630ed4e3b2b6e716fd543db7f1cfbab610ecaaf3be0",
     "id": 4,
     "level": "하",
     "category": "조합",
@@ -212,6 +216,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q04-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_e7ffe585a9403a6a3bc16934fc53fca637ca3dd87af254982c6d79e1c36c183e",
     "id": 5,
     "level": "하",
     "category": "유리함수의 점근선",
@@ -268,6 +273,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q05-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_9222e139272844b0b679d702e413c833ad123c2a51f17b4000c3e9cab57cf05b",
     "id": 6,
     "level": "하",
     "category": "무리함수의 평행이동",
@@ -324,6 +330,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q06-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_4e5268529f6a92934b8c40ad2bc4c56579a9e314b0b50555864aa0953a73d049",
     "id": 7,
     "level": "중",
     "category": "경우의 수",
@@ -379,6 +386,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q07-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_abf5267a3b4c8b80dd0b06ddbb7430ba63320d30cd121c439e9e75733c49face",
     "id": 8,
     "level": "중",
     "category": "함수의 개수",
@@ -435,6 +443,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q08-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_32c627be6c0be6b7cc57563b05d242ba11c8676e1bded3008d41d054ec732528",
     "id": 9,
     "level": "중",
     "category": "유리함수의 식 결정",
@@ -493,6 +502,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q09-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_b1303b196e9b0106cecde1648dde0abfb636687f93e7269649dea0c561a7f41d",
     "id": 10,
     "level": "중",
     "category": "무리식의 계산",
@@ -548,6 +558,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q10-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_b6156e039aa816d98f56b849392b6fec2d2730a0e603fd2bf0cd3aac69ed79bf",
     "id": 11,
     "level": "중",
     "category": "경우의 수",
@@ -604,6 +615,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q11-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_689849add730aa19ca7aecd5adaceb89b07b316b0282cbde4da2e90e808f4814",
     "id": 12,
     "level": "중",
     "category": "순열",
@@ -655,6 +667,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q12-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_60bf8a860b88f5f9a295e9b8aaf158da415aa51652af72d38aef667a5ba3d5a7",
     "id": 13,
     "level": "중",
     "category": "합성함수의 반복",
@@ -710,6 +723,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q13-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_d9a0bad61d3e2658286094102597f6a8c32ad6047bce34e5210c5351ae205834",
     "id": 14,
     "level": "중",
     "category": "무리함수의 최댓값과 최솟값",
@@ -765,6 +779,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q14-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_4e61d5dea64ae09d83ef016bafe48790a234ca6174196d1a72d4cfb4d8574175",
     "id": 15,
     "level": "중",
     "category": "순열",
@@ -818,6 +833,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q15-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_5dfeff16f575e0376f20861b1dad599dc846fbf0e090ffa2f3bb00f5b4fc0615",
     "id": 16,
     "level": "중",
     "category": "무리함수와 넓이",
@@ -869,10 +885,19 @@ window.questionBank = [
     "sourceQid": 16,
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_강남여고_2학기_기말_고1_기출.js#q16",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q16-solution.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_2학기_기말_고1_유사/q16-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_2학기_기말_고1_유사/q16-solution.plan.json",
+    "image": "assets/images/24_강남여고_2학기_기말_고1_유사/q16-problem.svg",
+    "imageAlt": "오른쪽 위로 증가하는 두 무리함수의 곡선이 수평선 y=4 및 x축과 함께 가운데 휘어진 띠 모양 영역의 경계가 된다. 넓이 값은 표시하지 않는다.",
+    "imageCaption": "문제에 주어진 두 무리함수의 오른쪽으로 늘어나는 개형과 x축·수평선 y=4의 위치 관계를 그렸다. 둘러싸인 부분의 넓이나 풀이로 구한 x좌표는 표시하지 않았다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/24_강남여고_2학기_기말_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "두 무리함수 곡선과 높이 4의 수평선 사이에 길이가 서로 같은 가로 점선 세 개가 있다. 가운데 가로 선분의 길이는 3으로 표시되며 넓이를 직사각형과 비교하게 돕는다.",
+    "solutionImageCaption": "같은 높이 y=1,2,3에서 두 곡선 사이의 가로 선분을 그리면 길이가 모두 3으로 같다. 이 가로 조각들을 높이 0부터 4까지 쌓으면 넓이는 3×4=12이다.",
+    "solutionImageSize": "full"
   },
   {
+    "questionUid": "qid_v1_d7529e85af7bd94f8413d7b45f309baad50bba422b26665e13a1cc6070c7b5e8",
     "id": 17,
     "level": "중",
     "category": "역함수와 합성함수",
@@ -926,6 +951,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q17-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_67c49ce24bf1d2556338904c0386506b56a71821ed1d71c5d3f0f4a2bbe75f1d",
     "id": 18,
     "level": "중",
     "category": "조합",
@@ -979,6 +1005,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q18-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_33ec86dbc12845dc39b58cce9eb060191c35859df5433d3c4791af4ddf739dd0",
     "id": 19,
     "level": "상",
     "category": "색칠하는 경우의 수",
@@ -1032,6 +1059,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q19-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_aebced6a125fee25f3ea7ca0475e15eef96b3f5feafd7ae816b09f95b5b67ad9",
     "id": 20,
     "level": "중",
     "category": "경우의 수",
@@ -1085,6 +1113,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q20-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_e81e8012c402ae8b87100113ec0858c4f6ace6929424cfd87bb1b2c9f21f8590",
     "id": 21,
     "level": "중",
     "category": "유리함수와 점근선",
@@ -1141,6 +1170,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q21-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_7fc7ed45bbb0e00e5067180162de9416629a99f7b34c6aa82ccc93f130b4d2ad",
     "id": 22,
     "level": "중",
     "category": "나머지와 경우의 수",
@@ -1192,6 +1222,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q22-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_1f9a7fcb50b59b73d0f6ca784b1c1b4a544bc977a05fd00a1e7438537204c964",
     "id": 23,
     "level": "중",
     "category": "조합",
@@ -1239,6 +1270,7 @@ window.questionBank = [
     "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q23-solution.plan.json"
   },
   {
+    "questionUid": "qid_v1_4ddf1e235cecef1c4afc8cdba860db9df078c9605ffaf199cb2dcee4d2e04e9d",
     "id": 24,
     "level": "상",
     "category": "무리함수와 유리함수",

@@ -1,4 +1,5 @@
 {
+  "sourceQuote": "값이 자연수가 되도록 하는 실수 $x$의 개수가",
   "capability": "piecewise-polynomial-spike-v1",
   "graphPlan": {
     "family": "piecewise-polynomial", "pieces": [{"coefficients": ["26", "2", "-1"]}], "breakpoints": [],
@@ -14,6 +15,6 @@
   },
   "caption": "최댓값 27인 아래로 열린 포물선과 y=3, 9, 27의 교점 개수를 각각 확인하는 최댓값 달성 사례이다.",
   "accessibilityDescription": "최고점이 27인 포물선에 y=3과 9는 두 번, y=27은 꼭짓점에서 한 번 닿는다.",
-  "sourceConditions": [{"id": "source", "condition": "log_3(-x²+ax+b)가 자연수인 실수 x는 정확히 5개", "mappedTo": "FIVE_INTERSECTION_LEVELS_AT_MAXIMUM"}],
+  "sourceConditions": [{"id": "source", "condition": "log_3(-x²+ax+b)가 자연수인 실수 x는 정확히 5개", "mappedTo": ["graphPlan.pieces[0].coefficients", "graphPlan.requiredPoints", "graphPlan.overlays.lines"]}],
   "newVisualInformation": ["세 지수 높이 3, 9, 27에서 총 다섯 교점"]
 }

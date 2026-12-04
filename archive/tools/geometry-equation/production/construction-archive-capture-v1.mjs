@@ -6,6 +6,7 @@ import {objectSha,bytesSha,canonicalJson,fileRef,readBoundFile} from '../../pipe
 import {compositePanelBytes} from './composite-candidate-svg-v1.mjs';
 import {acceptArchiveViolations,scoredAcceptanceEnabled} from './score-candidate.mjs';
 import {parseQuestionUidV2,SOURCE_QUESTION_ID_PATTERN} from '../../pipeline-core/question-uid.mjs';
+import {captureExamOutputKey} from './capture-exam-output-key.mjs';
 import {loadBank,bankAliasSuffix} from '../build-visual-render-matrix.mjs';
 import {recordArchiveEvidence,measureArchiveDisplayEnvelope,measureArchiveDisplayEnvelopeBatch,normalizeArchiveImageUrlPath,archiveAssetSha256,isArchiveExamSourcePath} from '../record-visual-browser-evidence.mjs';
 import {currentBatchSession} from './exam-batch.mjs';
@@ -18,7 +19,6 @@ export const ARCHIVE_CAPTURE_VERSION='construction-archive-capture-v1';
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
 const HASH=/^sha256:[0-9a-f]{64}$/;
 const RUN_ID=/^[A-Za-z0-9_-]{1,80}$/;
-const EXAM_UID=/^[\p{L}\p{N}_.-]{1,180}$/u;
 export const DISPLAY_SCALE_TOLERANCE_CSS_PX=1;// compareActualDisplayEnvelope's default toleranceCssPx
 const FLOAT_SLACK=1e-9;// exactly 1 px must not be refused for float noise (a 1 px difference of 174/384 computes to 1.000000000000007)
 const PUBLICATION_VIEWPORT=Object.freeze({width:1440,height:1000});// the matrix row below, as in phase2.mjs 739
@@ -67,8 +67,17 @@ const rel=file=>path.relative(root,file).replaceAll('\\','/');
 const bare=sha=>sha.slice(7);
 const clone=value=>JSON.parse(JSON.stringify(value));
 const same=(a,b)=>canonicalJson(a)===canonicalJson(b);
-// The SHA of the one response in `list`, as the Archive recorded it; null if there is not exactly one or it is not a bare 64-hex digest.
-const responseSha=list=>{if(list.length!==1)return null;try{return 'sha256:'+archiveAssetSha256(list[0].sha256);}catch{return null;}};
+// Archive can fetch a URL more than once while laying out a question. Bind the digest only if every response succeeded with those bytes.
+export function recordedResponseSha(responses) {
+  if (!responses.length) return null;
+  const first = responses[0]?.sha256;
+  if (!responses.every(response => response?.status === 200 && response.sha256 === first)) return null;
+  try {
+    return 'sha256:' + archiveAssetSha256(first);
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Does the SHA of what the Archive received equal the bank this module wrote? Chrome hands a script's body to the page recorder as decoded text, so a file that starts with a
@@ -112,7 +121,6 @@ function checkInput({identity,sourcePath,ordinal,requestedSizeClass,runId,onProg
   try{sourceRef=fileRef(root,sourcePath);raw=readBoundFile(root,sourceRef).toString('utf8');}catch(error){invalid('SOURCE_NOT_A_FILE',{code:errorText(error)});}
   // Structural binding only: the UID is not checked against the source-exam registry (uidAuthority STRUCTURAL_ONLY).
   const examUid=path.posix.basename(sourcePath,'.js'),parsed=parseQuestionUidV2(identity.questionUid);
-  if(!EXAM_UID.test(examUid))invalid('EXAM_UID_NOT_PATH_SAFE');
   if(parsed.sourceExamId!==examUid.normalize('NFC')||parsed.sourceQuestionOrdinal!==ordinal)throw new Stop('IDENTITY_SOURCE_MISMATCH',{questionUid:identity.questionUid,sourceExamId:examUid,ordinal});
   let bank;
   try{bank=loadBank(raw);}catch(error){invalid('SOURCE_BANK_UNREADABLE',{code:errorText(error)});}
@@ -120,8 +128,9 @@ function checkInput({identity,sourcePath,ordinal,requestedSizeClass,runId,onProg
   if(identity.surface!=='SOLUTION_VISUAL')invalid('SURFACE_NOT_SOLUTION_VISUAL');
   const runRoot=path.join(root,'.tmp/archive',runId);
   if(fs.existsSync(runRoot))throw new Stop('ARCHIVE_RUN_EXISTS',{runId});
-  const examRoot=path.join(runRoot,examUid);
-  return {examUid,sourceRef,raw,bank,runRoot,examRoot,productionDir:path.join(examRoot,'visual-engine/production')};
+  const outputExamUid=captureExamOutputKey(sourcePath);
+  const examRoot=path.join(runRoot,outputExamUid);
+  return {examUid,outputExamUid,sourceRef,raw,bank,runRoot,examRoot,productionDir:path.join(examRoot,'visual-engine/production')};
 }
 // New directory or nothing: an existing run is never reused or overwritten.
 function createRun(runRoot,runId){
@@ -189,7 +198,7 @@ export async function measureArchiveTypographyPolicy({identity,sourcePath,ordina
     // A candidate that errors is skipped; if every candidate fails the default policy is kept.
     if((policy?.displayTextBelow11px)||(!policy&&refusal?.message==='UNSUPPORTED_DISPLAY_ENVELOPE:REQUESTED_PROFILE_FONT_SCALE')){
       const observation=measured.observation;
-      const chosen=await selectSolutionImageScale({defaultPolicy:policy,scales:solutionImageScaleCandidatesWithMaximum({intrinsicSvg,observation}),derivePolicy:async scale=>derive(await measureAt(scale),scale),isDomainCode});
+      const chosen=await selectSolutionImageScale({defaultPolicy:policy,scales:solutionImageScaleCandidatesWithMaximum({intrinsicSvg,observation}),derivePolicy:async scale=>derive(await measureAt(scale),scale),isDomainCode,restoreEvidence:measureAt});
       if(chosen.refusal)refusal=chosen.refusal;
       policy=chosen.policy;if(chosen.scale!==undefined)state.solutionImageScale=chosen.scale;
     }
@@ -232,7 +241,7 @@ export function solutionImageScaleCandidatesWithMaximum({intrinsicSvg,observatio
  * A candidate whose derivation fails with a domain code is skipped. A candidate that still shows labels under the floor is taken only if it displays larger than the default.
  * Returns {policy,scale,refusal}: scale is undefined when the default is kept; policy is null only when there is no default and every candidate failed.
  */
-export async function selectSolutionImageScale({defaultPolicy,scales,derivePolicy,isDomainCode:domain=()=>true}){
+export async function selectSolutionImageScale({defaultPolicy,scales,derivePolicy,isDomainCode:domain=()=>true,restoreEvidence}){
   let largest=null,refusal=null;
   for(const scale of scales){
     let candidate;
@@ -241,8 +250,11 @@ export async function selectSolutionImageScale({defaultPolicy,scales,derivePolic
     largest={policy:candidate,scale};
     if(!candidate.displayTextBelow11px)break;
   }
-  if(largest&&(!largest.policy.displayTextBelow11px||!defaultPolicy||largest.policy.displayScale>defaultPolicy.displayScale+1e-9))return {policy:largest.policy,scale:largest.scale,refusal};
-  return {policy:defaultPolicy??null,scale:undefined,refusal};
+  const chosen=largest&&(!largest.policy.displayTextBelow11px||!defaultPolicy||largest.policy.displayScale>defaultPolicy.displayScale+1e-9)
+    ?{policy:largest.policy,scale:largest.scale,refusal}:{policy:defaultPolicy??null,scale:undefined,refusal};
+  // A later rejected measurement may have replaced the evidence: restore the selected cached row.
+  if(chosen.policy&&restoreEvidence)await restoreEvidence(chosen.scale);
+  return chosen;
 }
 /** The valid per-figure A4 scale (30-100, % of the column) a bank question already carries, else undefined. */
 export const carriedSolutionImageScale=question=>Number.isFinite(question?.[SCALE_FIELD])&&question[SCALE_FIELD]>=30&&question[SCALE_FIELD]<=100?question[SCALE_FIELD]:undefined;
@@ -401,7 +413,7 @@ async function captureCore({composed,identity,sourcePath,ordinal,requestedSizeCl
 
     createRun(input.runRoot,runId);
     // asset: the L1 bytes, written once, read back
-    const assetName=typeof ordinal==='string'?`${ordinal}-solution.svg`:`q${String(ordinal).padStart(2,'0')}-solution.svg`,archiveAssetRef=`assets/images/${input.examUid}/${assetName}`;// phase2.mjs 690-691
+    const assetName=typeof ordinal==='string'?`${ordinal}-solution.svg`:`q${String(ordinal).padStart(2,'0')}-solution.svg`,archiveAssetRef=`assets/images/${input.outputExamUid}/${assetName}`;// phase2.mjs 690-691
     const assetFile=path.join(input.examRoot,archiveAssetRef);
     writeNew(assetFile,Buffer.from(composed.svg,'utf8'));lineage.assetPath=rel(assetFile);
     const written=bytesSha(fs.readFileSync(assetFile));
@@ -434,7 +446,7 @@ async function captureCore({composed,identity,sourcePath,ordinal,requestedSizeCl
       lineage.candidateBankSha256=bytesSha(candidateBytes);lineage.matrixSha256=bytesSha(answered.matrixBytes);
       state.paths={runRoot:rel(input.runRoot),asset:lineage.assetPath,candidateBank:rel(candidateFile),matrix:rel(matrixFile),archiveRow:null,screenshots:null};
     }else{
-      candidateFile=path.join(input.examRoot,'candidates',input.examUid+'.js');candidateBytes=Buffer.from(candidate,'utf8');
+      candidateFile=path.join(input.examRoot,'candidates',input.outputExamUid+'.js');candidateBytes=Buffer.from(candidate,'utf8');
       writeNew(candidateFile,candidateBytes);lineage.candidateBankSha256=bytesSha(candidateBytes);
       // matrix: phase2.mjs 738-740, except that the asset carries no sizeClass, so the row reports the class of the rendered wrapper instead of echoing the request
       const info={id:assetId,sourcePath,sourceSha256:bare(input.sourceRef.sha256),candidatePath:rel(candidateFile),candidateSha256:bare(lineage.candidateBankSha256),questionCount:input.bank.length,assets:[{id:assetId,path:lineage.assetPath,archivePath:archiveAssetRef,sha256:bare(svgSha256),questionId:ordinal}]};
@@ -458,7 +470,7 @@ async function captureCore({composed,identity,sourcePath,ordinal,requestedSizeCl
     // the asset and the exam JS (the candidate bank) the Archive really received, as recorded by the page's own response listener
     const received=urlPath=>(row.responses||[]).filter(response=>normalizeArchiveImageUrlPath(response.url)===urlPath);
     const responses=received('/archive/'+archiveAssetRef),bankResponses=received('/'+sourcePath);
-    lineage.assetResponseSha256=responseSha(responses);
+    lineage.assetResponseSha256=recordedResponseSha(responses);
     const desktopRows=archive.rows.filter(item=>item.id===prefix),phoneRows=archive.rows.filter(item=>item.id===phonePrefix);
     if(desktopRows.some(item=>item.status!=='PASS'))throw new Stop('ARCHIVE_CAPTURE_FAIL',{rows:desktopRows,errors:desktopRows.flatMap(item=>item.errors??[])});
 
@@ -486,8 +498,8 @@ async function captureCore({composed,identity,sourcePath,ordinal,requestedSizeCl
     const pass=value=>value?'PASS':'FAIL';
     state.checks={
       network:pass(row.network?.policy==='LOCAL_ONLY'&&Array.isArray(row.network.externalRequests)&&row.network.externalRequests.length===0),
-      assetResponse:pass(responses.length===1&&responses[0].status===200&&lineage.assetResponseSha256===svgSha256),
-      bankResponse:pass(bankResponses.length===1&&bankResponses[0].status===200&&bankResponseMatches(responseSha(bankResponses),candidateBytes)),
+      assetResponse:pass(lineage.assetResponseSha256===svgSha256),
+      bankResponse:pass(bankResponseMatches(recordedResponseSha(bankResponses),candidateBytes)),
       naturalSize:pass(target?.loaded===true&&target.naturalWidth===intrinsic.width&&target.naturalHeight===intrinsic.height),
       displayScale:pass(finite&&difference.withinTolerance),
       layout:pass(layout.status==='PASS'||layout.scoredAccepted===true)
@@ -547,10 +559,10 @@ async function batchCapture(payloads){
   try{
     const first=payloads[0];
     if(payloads.length<2||payloads.some(item=>item.sourcePath!==first.sourcePath||item.input.sourceRef.sha256!==first.input.sourceRef.sha256||item.engineSha256!==first.engineSha256))return refuse();
-    const {examUid,raw,bank}=first.input,sourcePath=first.sourcePath;
+    const {outputExamUid,raw,bank}=first.input,sourcePath=first.sourcePath;
     const batchId='bc-'+crypto.randomUUID().slice(0,8);
     batchRoot=path.join(root,'.tmp/archive',batchId);
-    const examRoot=path.join(batchRoot,examUid),archiveRun=path.join(examRoot,'visual-engine/production/archive-capture');
+    const examRoot=path.join(batchRoot,outputExamUid),archiveRun=path.join(examRoot,'visual-engine/production/archive-capture');
     fs.mkdirSync(batchRoot,{recursive:true});
     const candidate=raw+bankAliasSuffix(raw)+payloads.map(item=>'\n;Object.assign(window.questionBank.find(q=>q.id==='+JSON.stringify(item.ordinal)+'),'+JSON.stringify(item.patch)+');\n').join('');
     // the same protected-field parity as for one figure, over the bank with every figure of the round written
@@ -565,7 +577,7 @@ async function batchCapture(payloads){
       }
       if(!same(before,after))return refuse();
     }
-    const candidateFile=path.join(examRoot,'candidates',examUid+'.js'),candidateBytes=Buffer.from(candidate,'utf8');
+    const candidateFile=path.join(examRoot,'candidates',outputExamUid+'.js'),candidateBytes=Buffer.from(candidate,'utf8');
     writeNew(candidateFile,candidateBytes);
     const info={id:batchId,sourcePath,sourceSha256:bare(first.input.sourceRef.sha256),candidatePath:rel(candidateFile),candidateSha256:bare(bytesSha(candidateBytes)),questionCount:bank.length,assets:payloads.map(item=>({id:item.assetId,path:item.assetPath,archivePath:item.archiveAssetRef,sha256:bare(item.svgSha256),questionId:item.ordinal}))};
     const urlPath='/archive/engine.html?mode=sol&qpp=4&data='+encodeURIComponent(sourcePath.replace(/^archive\//,''));
@@ -580,7 +592,7 @@ async function batchCapture(payloads){
         const desktop=figureRowView(desktopRow,item,payloads,item.assetId+'-sol-desktop'),phone=figureRowView(phoneRow,item,payloads,item.assetId+'-sol-phone');
         if(desktop.status!=='PASS'||phone.status!=='PASS'||!desktop.state.targets.length||!phone.state.targets.length)return {ok:false};
         const ownFolder=path.join(item.archiveRun,'archive-render/attempt-01');fs.mkdirSync(ownFolder,{recursive:true});
-        const ownCandidate=path.join(item.input.examRoot,'candidates',item.input.examUid+'.js');
+        const ownCandidate=path.join(item.input.examRoot,'candidates',item.input.outputExamUid+'.js');
         writeNew(ownCandidate,candidateBytes);writeNew(path.join(item.archiveRun,'archive-render-matrix.json'),matrixBytes);
         fs.writeFileSync(path.join(ownFolder,desktop.id+'.json'),JSON.stringify(desktop,null,2)+'\n');
         fs.writeFileSync(path.join(ownFolder,phone.id+'.json'),JSON.stringify(phone,null,2)+'\n');

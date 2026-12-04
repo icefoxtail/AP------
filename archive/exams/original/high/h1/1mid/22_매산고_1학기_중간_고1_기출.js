@@ -645,7 +645,13 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "③",
-    "solution": "$f(x)=x^2-4ax$, $g(x)=-x^2+2ax-b$이므로 $f(x)=g(x)$는 $2x^2-6ax+b=0$이다. 두 근의 합은 $3a$, 곱은 $\\frac{b}{2}$이므로 $(\\beta-\\alpha)^2=(3a)^2-4(\\frac{b}{2})=9a^2-2b=25$, 따라서 $b=(9a^2-25)/2$. ㄱ은 $5a^2<b$를 대입하면 $a^2<-25$가 되어 거짓이다. ㄴ의 좌변은 $g(\\alpha)-g(\\beta)=5a$, 우변은 $g(a)-f(2a)=5a^2-b=(a^2+25)/2$이다. 부등식은 $(a-5)^2\\ge0$과 같아 참이다. ㄷ의 조건은 $5a=5a^2-b$이며 위의 $b$를 대입하면 $(a-5)^2=0$, 즉 $a=5$, $b=100$이므로 참이다. ㄴ, ㄷ이 옳아 정답은 ③이다."
+    "solution": "$f(x)=x^2-4ax$, $g(x)=-x^2+2ax-b$이므로 $f(x)=g(x)$는 $2x^2-6ax+b=0$이다. 두 근의 합은 $3a$, 곱은 $\\frac{b}{2}$이므로 $(\\beta-\\alpha)^2=(3a)^2-4(\\frac{b}{2})=9a^2-2b=25$, 따라서 $b=(9a^2-25)/2$. ㄱ은 $5a^2<b$를 대입하면 $a^2<-25$가 되어 거짓이다. ㄴ의 좌변은 $g(\\alpha)-g(\\beta)=5a$, 우변은 $g(a)-f(2a)=5a^2-b=(a^2+25)/2$이다. 부등식은 $(a-5)^2\\ge0$과 같아 참이다. ㄷ의 조건은 $5a=5a^2-b$이며 위의 $b$를 대입하면 $(a-5)^2=0$, 즉 $a=5$, $b=100$이므로 참이다. ㄴ, ㄷ이 옳아 정답은 ③이다.",
+    "solutionImage": "assets/images/22_매산고_1학기_중간_고1_기출/q15-solution.svg",
+    "solutionImageAlt": "풀이에서 택한 예 a=3, b=28의 두 포물선 그래프이다. 교점의 x좌표는 2와 7이고, 두 근의 차는 5이다. 꼭짓점은 각각 (6, -36), (3, -19)이다.",
+    "solutionImageCaption": "풀이의 한 예로 a=3, b=28을 택하면 두 포물선은 x=2와 x=7에서 만나며 두 근의 차는 5이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_매산고_1학기_중간_고1_기출/q15-solution.plan.json"
   },
   {
     "id": 16,

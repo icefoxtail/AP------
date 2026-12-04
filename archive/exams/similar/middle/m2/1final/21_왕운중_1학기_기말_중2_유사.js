@@ -49,7 +49,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "부등식의 해와 최소 자연수",
+    "solutionImageCaption": "부등식의 해와 최소 자연수",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -146,7 +150,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q3-solution.svg",
+    "solutionImageAlt": "제2사분면의 삼각형",
+    "solutionImageCaption": "제2사분면의 삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -196,7 +204,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "월정액이 유리한 횟수",
+    "solutionImageCaption": "월정액이 유리한 횟수",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -295,7 +307,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "자연수 x와 정수가 아닌 y",
+    "solutionImageCaption": "자연수 x와 정수가 아닌 y",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -344,7 +360,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "자연수인 세 순서쌍",
+    "solutionImageCaption": "자연수인 세 순서쌍",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -391,7 +411,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "일치하는 두 직선",
+    "solutionImageCaption": "일치하는 두 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -583,7 +607,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "아래로 2만큼 평행이동",
+    "solutionImageCaption": "아래로 2만큼 평행이동",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -677,7 +705,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "공통 x절편과 기울기",
+    "solutionImageCaption": "공통 x절편과 기울기",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -723,7 +755,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "한 직선 위의 세 점",
+    "solutionImageCaption": "한 직선 위의 세 점",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -772,7 +808,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "선분과 만나는 경계 직선",
+    "solutionImageCaption": "선분과 만나는 경계 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -820,7 +860,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "중점을 지나 넓이를 이등분하는 직선",
+    "solutionImageCaption": "중점을 지나 넓이를 이등분하는 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -916,7 +960,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "기울기 1인 평행 직선",
+    "solutionImageCaption": "기울기 1인 평행 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -964,7 +1012,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "두 직선의 교점",
+    "solutionImageCaption": "두 직선의 교점",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1089,7 +1141,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "삼각형이 생기지 않는 세 경우",
+    "solutionImageCaption": "삼각형이 생기지 않는 세 경우",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 24,
@@ -1131,6 +1188,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "엄격한 부등식의 해",
+    "solutionImageCaption": "엄격한 부등식의 해",
+    "solutionImageSize": "full"
   }
 ];

@@ -944,7 +944,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-039",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_순천고_1학기_중간_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "정사각형 ABCD에서 CD의 위쪽 연장선 위에 E가 있고 변 AB의 h 표시, DE의 4h/3 표시와 삼각형 EDA의 변들이 있다. 좌표는 실제 로그 해가 아닌 비례 도식이다.",
+    "solutionImageCaption": "정사각형 ABCD의 변을 h로 정규화한 넓이 비율 도식이다. 그림의 길이 3과 4는 실제 함수점 좌표가 아닌 h:DE=3:4의 비율이다. E는 CD의 연장선에 있고 S₂=h², S₁=h·DE/2이므로 2S₂=3S₁에서 DE=4h/3을 얻는다. 원래 지수곡선과 실제 교점 좌표는 이 도식에 포함하지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천고_1학기_중간_고2_수학I_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

@@ -1,0 +1,243 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "59",
+              "denominator": "6"
+            },
+            {
+              "kind": "rational",
+              "numerator": "17",
+              "denominator": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sBP",
+      "refs": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "id": "sCP",
+      "refs": [
+        "C",
+        "P"
+      ]
+    },
+    {
+      "id": "sDP",
+      "refs": [
+        "D",
+        "P"
+      ]
+    }
+  ],
+  "rightAngles": [],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "areaADP",
+        "at": [
+          5.3,
+          3
+        ],
+        "text": "21",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "areaBCP",
+        "at": [
+          13.3,
+          3
+        ],
+        "text": "15",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "areaCDP",
+        "at": [
+          11.8,
+          4.9
+        ],
+        "text": "19",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 560
+  },
+  "caption": "평행사변형 ABCD의 내부점 P를 각 꼭짓점과 이은 도형이다.",
+  "accessibilityDescription": "ADP, BCP, CDP 내부에 주어진 넓이 21, 15, 19를 각각 표시한다. 단위는 제곱센티미터이다.",
+  "sourceConditions": [
+    {
+      "id": "shape",
+      "condition": "평행사변형 ABCD 내부점 P.",
+      "sourceQuote": "평행사변형 $ABCD$의 내부의 한 점 $P$에 대하여 $",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]"
+      ]
+    },
+    {
+      "id": "areas",
+      "condition": "주어진 세 삼각형의 넓이를 표시한다.",
+      "sourceQuote": "\\triangle ADP=21\\text{ cm}^2$, $",
+      "mappedTo": [
+        "planeMarks.textLabels[0]",
+        "planeMarks.textLabels[1]",
+        "planeMarks.textLabels[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "내부점에서 네 꼭짓점으로 이어지는 분할을 나타낸다.",
+    "주어진 세 넓이만 해당 영역 안에 적는다."
+  ]
+}

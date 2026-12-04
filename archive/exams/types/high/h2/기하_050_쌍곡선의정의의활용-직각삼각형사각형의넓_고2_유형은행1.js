@@ -43,7 +43,12 @@ window.questionBank = [
       "CC_TRIANGLE_AREA"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "image": "assets/images/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q1-problem.svg",
+    "imageAlt": "가로 쌍곡선 x²/36−y²/28=1의 초점 F′, F와 제1사분면의 점 P가 삼각형을 이룬다. P에서의 각 FPF′는 90도다.",
+    "imageCaption": "쌍곡선 위의 P에서 두 초점으로 그은 선분이 직각을 이루는 삼각형",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q01-problem.plan.json"
   },
   {
     "id": 2,
@@ -87,7 +92,12 @@ window.questionBank = [
       "CC_INSCRIBED_ANGLE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "image": "assets/images/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q2-problem.svg",
+    "imageAlt": "쌍곡선 x²/11−y²/25=1의 초점 F′, F, 원점 O와 제1사분면 P가 있다. 원점에서 P와 F를 잇는 두 선분의 길이는 같으며 P,F,F′를 잇는 삼각형이 그려져 있다.",
+    "imageCaption": "원점 O에서 P와 초점 F까지 거리가 같은 쌍곡선의 초점 삼각형",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q02-problem.plan.json"
   },
   {
     "id": 3,
@@ -131,7 +141,12 @@ window.questionBank = [
       "CC_PYTHAGOREAN"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "image": "assets/images/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q3-problem.svg",
+    "imageAlt": "쌍곡선 x²/5−y²/4=1의 양쪽 초점 F′, F 및 제2사분면 P, 제4사분면 Q가 있다. P→F′→Q→F 순서로 네 변이 연결되어 직사각형을 이룬다.",
+    "imageCaption": "쌍곡선의 왼쪽 위 P·오른쪽 아래 Q와 두 초점이 이루는 직사각형 PF′QF",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q03-problem.plan.json"
   },
   {
     "id": 4,
@@ -174,7 +189,12 @@ window.questionBank = [
       "CC_TRIANGLE_AREA_TRIG"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "image": "assets/images/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q4-problem.svg",
+    "imageAlt": "쌍곡선 x²/9−y²/16=1의 두 초점 F, F′와 제1사분면 P를 이은 삼각형이다. P에서의 각 FPF′는 60도이다.",
+    "imageCaption": "제1사분면의 P에서 두 초점으로 향하는 선분의 끼인각이 60도인 삼각형",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q04-problem.plan.json"
   },
   {
     "id": 5,
@@ -218,7 +238,12 @@ window.questionBank = [
       "CC_PARALLELOGRAM_PROPERTIES"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "image": "assets/images/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q5-problem.svg",
+    "imageAlt": "쌍곡선 x²/13−y²/12=1의 두 초점 F′, F와 제1사분면 P(a,b), 제3사분면의 반대점 Q(-a,-b)가 있다. 네 점 F′,Q,F,P를 연결한 평행사변형의 주어진 넓이는 120이다.",
+    "imageCaption": "넓이가 120인 평행사변형 F′QFP와 원점 대칭인 두 쌍곡선 위의 점 P,Q",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q05-problem.plan.json"
   },
   {
     "id": 6,
@@ -262,7 +287,12 @@ window.questionBank = [
       "CC_PARALLELOGRAM_PROPERTIES"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "image": "assets/images/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q6-problem.svg",
+    "imageAlt": "쌍곡선 x²/16−y²/9=1의 초점 F′, F가 있다. 제2사분면 위 점 P(a,b)와 제4사분면 위 대칭점 Q(-a,-b)를 포함하여 사각형 PF′QF를 이룬다. 주어진 넓이는 30이다.",
+    "imageCaption": "넓이가 30인 평행사변형 PF′QF, 제2사분면 P와 원점 대칭점 Q",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q06-problem.plan.json"
   },
   {
     "id": 7,
@@ -306,7 +336,12 @@ window.questionBank = [
       "CC_TRIANGLE_AREA"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q7-problem.svg",
+    "imageAlt": "쌍곡선 x²/9−y²/27=1 위 제1사분면 P와 초점 F, F′를 잇는 삼각형이다. 선분 PF에는 t, PF′에는 2t가 표시되어 주어진 두 배 관계를 나타낸다.",
+    "imageCaption": "초점까지 거리 비가 PF′:PF=2:1인 쌍곡선의 초점 삼각형",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q07-problem.plan.json"
   },
   {
     "id": 8,

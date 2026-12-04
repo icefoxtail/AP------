@@ -1,0 +1,104 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-45",
+          "-4",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "45",
+          "4",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "-45",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-5",
+        "y": "0"
+      },
+      {
+        "x": "9",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -8,
+      12
+    ],
+    "viewport": [
+      -8,
+      12,
+      -5,
+      57
+    ],
+    "functionName": "h",
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -5,
+        "y": 0
+      },
+      {
+        "id": "M",
+        "x": 2,
+        "y": 49
+      },
+      {
+        "id": "B",
+        "x": 9,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-5",
+        "2",
+        "9"
+      ],
+      "y": [
+        "49"
+      ]
+    }
+  },
+  "caption": "k=5일 때 h(x)=|f(x)|는 −5와 9에서 뾰족한 영점, x=2에서 매끄러운 극대점을 갖는다. 좌우미분계수의 곱이 0 이하인 점은 세 점뿐이다.",
+  "sourceConditions": [
+    {
+      "id": "abs",
+      "condition": "k=5에서 f=x²−4x−45이고 두 근 −5,9 사이에서 부호 반전.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    },
+    {
+      "id": "stationary",
+      "condition": "뾰족점 −5,9 및 도함수 0인 x=2, 높이49.",
+      "mappedTo": [
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "영점에서의 좌우 기울기 부호 반전과 가운데 극점에서의 기울기 0을 절댓값 그래프의 모양으로 구별한다."
+  ],
+  "sourceQuote": "함수 $f(x)=(x-9)(x+k)$에 대하여 집합 $",
+  "accessibilityDescription": "k=5일 때 h(x)=|f(x)|는 −5와 9에서 뾰족한 영점, x=2에서 매끄러운 극대점을 갖는다. 좌우미분계수의 곱이 0 이하인 점은 세 점뿐이다."
+}

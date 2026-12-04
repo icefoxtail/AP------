@@ -1,0 +1,49 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "21.4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "정가 미만인 대여 일수",
+  "accessibilityDescription": "수직선에서 대여 일수는 1일 이상 21.4일 미만이며, 정수 일수의 최댓값 21일을 표시한다. 5일 이내에는 기본료만 낸다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대여 기본 기간과 연체 조건",
+      "mappedTo": "numberLine.rows[0].pieces[0].lo",
+      "sourceQuote": "대여 기간은 $5$일이고 $5$일이 지난 후에는 연체료를 하루"
+    },
+    {
+      "id": "c2",
+      "condition": "정가 미만의 열린 경계",
+      "mappedTo": "numberLine.rows[0].pieces[0].hi",
+      "sourceQuote": "x < 21.4$  \n$x$는 자연수이므로 최대 $21$일 동"
+    },
+    {
+      "id": "c3",
+      "condition": "최대 정수",
+      "mappedTo": "numberLine.rows[0].integerPoints",
+      "sourceQuote": "최대 $21$일 동안 대여할 수 있다."
+    }
+  ],
+  "newVisualInformation": [
+    "실수 경계 21.4와 최대 정수 21의 차이를 표시한다."
+  ]
+}

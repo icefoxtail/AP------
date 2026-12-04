@@ -1,0 +1,82 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "두 교점",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "8",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "8",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "12",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "최대 구간",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "10",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "12",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "길이 2인 열린구간의 최댓값"
+  },
+  "caption": "두 교점 조건의 범위는 (3,8)과 (8,12)이다. 8은 제외한다. 가능한 가장 오른쪽 길이 2의 열린구간은 (10,12)이므로 a=12이다.",
+  "accessibilityDescription": "첫 줄의 열린 구간 두 개는 8에서 끊기며 3과 12도 제외된다. 둘째 줄은 오른쪽 끝이 12인 열린 구간 10부터 12까지이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$g(t)=2$인 구간은",
+      "mappedTo": "numberLine.rows[0]"
+    },
+    {
+      "id": "left",
+      "condition": "0<t<8의 교점 두 개 조건 3<t<8",
+      "mappedTo": "numberLine.rows[0].pieces[0]"
+    },
+    {
+      "id": "right",
+      "condition": "t≥8의 교점 두 개 조건 8<t<12",
+      "mappedTo": "numberLine.rows[0].pieces[1]"
+    },
+    {
+      "id": "window",
+      "condition": "길이 2인 열린구간 (10,12)",
+      "mappedTo": "numberLine.rows[1].pieces[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 기호 경계 R을 실제 수치 12로 확정하고 열린 구간의 왼쪽 끝 10과 분리점 8을 같은 눈금으로 나타낸다."
+  ]
+}

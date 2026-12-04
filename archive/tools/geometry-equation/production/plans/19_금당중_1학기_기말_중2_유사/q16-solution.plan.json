@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -9,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "label": "y=2x-3",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "label": "y=2x-1",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "평행한 두 직선의 기울기는 2이고 새 직선은 (3,5)와 (0,−1)을 지난다.",
+  "accessibilityDescription": "같은 기울기와 서로 다른 절편, 주어진 통과점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = 2x - 3$"
+    },
+    {
+      "id": "c2",
+      "condition": "새 직선",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "y = 2x - 1"
+    },
+    {
+      "id": "c3",
+      "condition": "통과점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$(3, 5)$"
+    },
+    {
+      "id": "c4",
+      "condition": "절편",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "b = -1"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 기울기와 서로 다른 절편, 주어진 통과점."
+  ]
+}

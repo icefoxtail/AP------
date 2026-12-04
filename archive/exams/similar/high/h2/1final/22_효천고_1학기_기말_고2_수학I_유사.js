@@ -794,7 +794,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-042",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_효천고_1학기_기말_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "사인 곡선의 첫 주기에서 위쪽 수평선 y=1/2과 두 번, 아래쪽 수평선 y=−1/2과 두 번 만난다. 실제 문제의 a는 미정이고 대표값만 사용한다.",
+    "solutionImageCaption": "해설축: t=4kx의 한 주기에서 0<a<1의 대표값 a=1/2로 y=sin t와 y=±a의 교점 순서를 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_효천고_1학기_기말_고2_수학I_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -930,7 +935,12 @@ window.questionBank = [
     "solutionImage": "assets/images/22_효천고_1학기_기말_고2_수학I_유사/q21-solution.svg",
     "solutionImageAlt": "해설 그림: 반지름 3인 두 원에서 AB=2와 O1D=4루트2를 확인하고, 계산된 CO2=14/3을 표시한다. C O2 D가 순서대로 한 직선 위이므로 길이를 합하여 CD를 얻는다.",
     "solutionImageCaption": "해설축: AB와 O₁D의 코사인법칙으로 구한 반지름 3과 이어지는 CO₂=14/3을 표시하여 CD 길이 계산을 설명한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_효천고_1학기_기말_고2_수학I_유사/q21-problem.svg",
+    "imageAlt": "중심 O1, O2의 반지름이 같은 두 원을 겹쳐 놓고 A, B, C, D를 조건의 직선 순서에 맞게 표시했다. AB=2, O1D=4루트2이고 세 중심각을 θ1, θ2, θ3로 표기했다.",
+    "imageCaption": "두 원은 반지름이 중심 사이 거리와 같고 A-O₁-O₂, C-O₂-D가 일직선이며 θ₃=θ₁+θ₂이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_효천고_1학기_기말_고2_수학I_유사/q21-problem.plan.json"
   },
   {
     "id": 22,
@@ -1072,6 +1082,10 @@ window.questionBank = [
     "choices": [],
     "answer": "$\\dfrac{5\\sqrt{3}}{38}$",
     "solution": "(1) $\\triangle\\mathrm{ABD}$에서 코사인법칙에 의해  \n$$\\overline{\\mathrm{BD}}^2 = 3^2 + 5^2 - 2 \\cdot 3 \\cdot 5\\cos 60^\\circ = 9 + 25 - 15 = 19$$  \n내접사각형이므로 $\\angle\\mathrm{BCD}=180^\\circ-60^\\circ=120^\\circ$이고, $\\overline{\\mathrm{CD}}=t$ ($t>0$)라 하면 $\\triangle\\mathrm{BCD}$에서  \n$$19 = 3^2 + t^2 - 2 \\cdot 3 \\cdot t\\cos 120^\\circ = 9 + t^2 + 3t \\implies t^2 + 3t - 10 = 0 \\implies (t+5)(t-2)=0 \\implies \\overline{\\mathrm{CD}}=2$$  \n(2) 내접사각형 성질로 $\\angle\\mathrm{EAB}=\\angle\\mathrm{ECD}=60^\\circ$, $\\angle\\mathrm{EBA}=\\angle\\mathrm{EDC}$이므로 $\\triangle\\mathrm{EAB} \\sim \\triangle\\mathrm{ECD}$이다.  \n닮음비가 $\\overline{\\mathrm{AB}}:\\overline{\\mathrm{CD}}=3:2$이므로 $\\overline{\\mathrm{ED}}=s, \\overline{\\mathrm{EC}}=u$라 하면  \n$$s + 5 = \\frac{3}{2}u, \\quad u + 3 = \\frac{3}{2}s \\implies 2s + 10 = 3 \\cdot \\frac{3s-6}{2} \\implies 4s + 20 = 9s - 18 \\implies \\overline{\\mathrm{ED}} = \\frac{38}{5}$$  \n(3) $\\triangle\\mathrm{ECD}$에 사인법칙을 적용하면  \n$$\\frac{\\overline{\\mathrm{CD}}}{\\sin\\theta} = \\frac{\\overline{\\mathrm{ED}}}{\\sin 60^\\circ} \\implies \\sin\\theta = \\frac{2 \\cdot \\frac{\\sqrt{3}}{2}}{\\frac{38}{5}} = \\frac{5\\sqrt{3}}{38}$$",
+    "image": "assets/images/22_효천고_1학기_기말_고2_수학I_유사/q25-problem.svg",
+    "imageAlt": "하나의 원 위에 A B C D가 순서대로 놓인 사각형과, AD 및 BC를 각각 연장한 교점 E를 보인다. AB와 BC는 3, AD는 5, A의 각은 π/3이며 E의 각은 θ이다.",
+    "imageCaption": "원에 내접한 ABCD에서 AB=BC=3, AD=5, ∠BAD=π/3이고 D는 AE, C는 BE 위에 있다.",
+    "imageSize": "full",
     "score": 6,
     "points": 6,
     "difficultyBucket": 3,

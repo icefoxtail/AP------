@@ -660,7 +660,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 A의 직각과 높이 AD의 직각을 보인다. 빗변 BC 위의 D를 기준으로 BD는 4, DC는 16, 높이 AD는 8이다.",
+    "solutionImageCaption": "직각삼각형의 빗변에 내린 높이는 8이고 빗변은 4와 16으로 나뉘므로 넓이는 (4+16)×8/2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_풍덕중_2학기_중간_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -896,7 +901,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_2학기_중간_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "ABC의 중선 AD 위에서 A, G, G′, D가 이 순서로 놓이고, D는 BC의 중점이다. AG는 18, GD는 9, G′D는 3이다.",
+    "solutionImageCaption": "큰 삼각형의 무게중심 G가 AD를 2:1로 나누고, 작은 삼각형 BCG의 무게중심 G′가 GD를 2:1로 나눈다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_풍덕중_2학기_중간_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -942,7 +952,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 D는 BC의 중점, G는 AD 위의 무게중심이며 E는 GC의 중점이다. 삼각형 GDC와 그 절반인 EDC의 경계를 함께 보여 준다.",
+    "solutionImageCaption": "무게중심 G와 BC의 중점 D를 이으면 삼각형 GDC는 전체 넓이의 1/6이고, GC의 중점 E에서 다시 절반으로 나뉜다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_풍덕중_2학기_중간_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1107,6 +1122,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_풍덕중_2학기_중간_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 E와 F는 양쪽 변의 중점, EF는 BC에 평행, P는 AD의 중점이다. 중선 위에는 A, P, G, D가 이 순서로 놓인다.",
+    "solutionImageCaption": "양쪽 변의 중점 E, F를 이은 평행선이 중선 AD와 만나는 P는 중점이고, 무게중심 G가 AD를 2:1로 나눈다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_풍덕중_2학기_중간_중2_유사/q24-solution.plan.json"
   }
 ];

@@ -1,0 +1,349 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "직사각형의 왼쪽 변이 축"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "a",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "b",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "c",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "axis",
+            "refs": [
+              "D",
+              "A"
+            ],
+            "dashed": true
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        },
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "hiddenPointStyle": "NONE",
+        "caption": "직사각형의 왼쪽 변을 회전축으로 삼는다.",
+        "planeMarks": {
+          "textLabels": [
+            {
+              "id": "axisname",
+              "at": [
+                -1,
+                2.5
+              ],
+              "text": "회전축",
+              "labelKind": "TEXT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "회전하여 생기는 원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 3,
+            "height": 5,
+            "axis": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "반원의 지름이 축"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "k",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "axis",
+            "refs": [
+              "A",
+              "B"
+            ],
+            "dashed": true
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        },
+        "planeMarks": {
+          "arcs": [
+            {
+              "id": "a",
+              "circle": "k",
+              "center": "O",
+              "from": "A",
+              "to": "B",
+              "side": "CCW",
+              "highlight": false
+            }
+          ],
+          "textLabels": [
+            {
+              "id": "axisname",
+              "at": [
+                -1,
+                0
+              ],
+              "text": "회전축",
+              "labelKind": "TEXT"
+            }
+          ]
+        },
+        "hiddenPointNames": [
+          "O",
+          "A",
+          "B"
+        ],
+        "hiddenPointStyle": "NONE",
+        "caption": "반원의 지름을 회전축으로 삼는다."
+      }
+    },
+    {
+      "caption": {
+        "text": "회전하여 생기는 구"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "SPHERE",
+            "radius": 3
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "회전시키는 평면도형과 만들어지는 회전체",
+  "accessibilityDescription": "회전시키는 평면도형과 만들어지는 회전체이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 회전 및 단면에 대한 설명 중 옳지 않은 것을 모두 고르면? (정답 2개) [4점]",
+      "mappedTo": "panels",
+      "sourceQuote": "다음 회전 및 단면에 대한 설명 중 옳지 않은 것을 모두 고르면?"
+    }
+  ],
+  "newVisualInformation": [
+    "직사각형과 반원이 만드는 회전체를 비교해 두 오개념을 교정한다."
+  ],
+  "sourceQuote": "다음 회전 및 단면에 대한 설명 중 옳지 않은 것을 모두 고르면?"
+}

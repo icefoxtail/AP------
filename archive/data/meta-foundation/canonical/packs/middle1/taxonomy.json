@@ -4,7 +4,7 @@
   "hierarchy": "standardUnitKey -> subUnitKey -> problemTypeKey -> templateKey",
   "semanticRegistrySharedAcrossCurricula": true,
   "problemTypeCount": 124,
-  "templateCount": 341,
+  "templateCount": 344,
   "problemTypes": [
     {
       "problemTypeKey": "PT_ABSOLUTE_VALUE_SIGN_EXTREMES",
@@ -14254,6 +14254,58 @@
       "supportingItemCount": 0,
       "supportingQuestionUids": [],
       "sourceUnits": []
+    },
+    {
+      "templateKey": "TPL_M1_CYLINDER_DIMENSION_FROM_ORTHOGONAL_SECTIONS",
+      "parentProblemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
+      "canonicalLabelKo": "두 단면의 치수로 원기둥의 길이 구하기",
+      "definition": "축을 포함한 직사각형과 축에 수직인 원이 공유하는 지름을 이용한다. 한 단면의 넓이나 둘레로 반지름 또는 지름을 구한 뒤 다른 단면의 조건으로 높이 등 미지의 길이를 정한다.",
+      "internalSkeleton": "원 또는 직사각형의 단면 치수 → 지름으로 연결 → 다른 단면의 미지 길이 계산",
+      "aliases": [],
+      "sourceUnits": [
+        "M1-07"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_b2f5aaf70ed6a1c8c3548b9ee0ad6079858375b7c97673e999e43d5cba32d865"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RELATIVE_FREQUENCY_POPULATION_CHANGE_EQUATION",
+      "parentProblemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+      "canonicalLabelKo": "상대도수 변화로 원래 집단의 크기 구하기",
+      "definition": "인원 변화 전후의 전체 도수와 해당 범주의 도수를 같은 미지수로 나타낸다. 추가되거나 빠진 인원과 비율을 반영한 방정식을 풀어 처음 또는 바뀐 집단의 크기를 구한다.",
+      "internalSkeleton": "원래 집단의 크기를 미지수로 설정 → 전후 범주 도수와 전체 도수 표현 → 상대도수 방정식으로 역산",
+      "aliases": [],
+      "sourceUnits": [
+        "M1-08"
+      ],
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_b6b286106b929c8f02aeff836a2f1bc8fecb3ace24908a9874f1d9219003c8cd"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
+    },
+    {
+      "templateKey": "TPL_M1_RELATIVE_FREQUENCY_POOLED_GROUPS",
+      "parentProblemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+      "canonicalLabelKo": "두 집단을 합친 상대도수 구하기",
+      "definition": "집단별로 해당 범주에 속한 인원을 확인하거나 각 집단의 크기와 상대도수로 환산한다. 해당 인원의 합을 집단 전체 인원의 합으로 나누어 합친 집단의 상대도수를 구한다.",
+      "internalSkeleton": "집단별 해당 도수 확인 또는 환산 → 범주 도수와 총도수 각각 합산 → 합친 집단의 상대도수 계산",
+      "aliases": [],
+      "sourceUnits": [
+        "M1-08"
+      ],
+      "supportingItemCount": 2,
+      "supportingQuestionUids": [
+        "qid_v1_e4500c15863df6c230f46d7f25051a1ff5ab38d732cfbe28136111fe8709ce59",
+        "qid_v1_8e0e2eb778fb1b34fd0382f50bbe55ba27a7a97b67f74e510e6581f3c65996e2"
+      ],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE1"
     }
   ],
   "ownerPack": "MIDDLE1"

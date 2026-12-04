@@ -1,0 +1,442 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M3",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "M1",
+          "M2"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "7"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "21"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Xr",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "R1"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lmid",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "L2",
+          "M2"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lv",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "R1",
+          "Xr"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circleR",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "R1"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "12"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "hitsR",
+        "op": "INTERSECTION",
+        "inputs": [
+          "lmid",
+          "circleR"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R2",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "hitsR"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "R1",
+            "Xr"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "R3",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "R1",
+          "R2"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "7"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "L1",
+    "L2",
+    "L3",
+    "M1",
+    "M2",
+    "M3",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "displaySegments": [
+    {
+      "id": "sL1L2",
+      "refs": [
+        "L1",
+        "L2"
+      ]
+    },
+    {
+      "id": "sL2L3",
+      "refs": [
+        "L2",
+        "L3"
+      ]
+    },
+    {
+      "id": "sM1M2",
+      "refs": [
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "id": "sM2M3",
+      "refs": [
+        "M2",
+        "M3"
+      ]
+    },
+    {
+      "id": "sR1R2",
+      "refs": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "sR2R3",
+      "refs": [
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "id": "sL1R1",
+      "refs": [
+        "L1",
+        "R1"
+      ]
+    },
+    {
+      "id": "sL2R2",
+      "refs": [
+        "L2",
+        "R2"
+      ]
+    },
+    {
+      "id": "sL3R3",
+      "refs": [
+        "L3",
+        "R3"
+      ]
+    }
+  ],
+  "caption": "세 평행선 사이에서 각 사선의 위아래 길이비가 4대3",
+  "accessibilityDescription": "문항 21의 선분과 점의 위치 관계를 보여 준다.",
+  "sourceQuote": "따라서 평행선 사이에서 사선이 나뉘는 길이의 비는 어느 사선에서나 같다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "l∥m∥n, 왼쪽 사선의 분할길이 8:6",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.parallels"
+      ]
+    },
+    {
+      "id": "s2",
+      "condition": "다른 사선은 위쪽 10과 12, 아래쪽 x와 전체 y를 사용",
+      "mappedTo": [
+        "t10",
+        "tx",
+        "t12",
+        "dy"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 평행선과 사선 세 개에서 위·아래 구간 대응"
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "p",
+        "count": 1,
+        "segments": [
+          "sL1R1",
+          "sL2R2",
+          "sL3R3"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "t8",
+        "ownerSegment": "sL1L2",
+        "text": "8"
+      },
+      {
+        "id": "t6",
+        "ownerSegment": "sL2L3",
+        "text": "6"
+      },
+      {
+        "id": "t10",
+        "ownerSegment": "sM1M2",
+        "text": "10"
+      },
+      {
+        "id": "tx",
+        "ownerSegment": "sM2M3",
+        "text": "x"
+      },
+      {
+        "id": "t12",
+        "ownerSegment": "sR1R2",
+        "text": "12"
+      },
+      {
+        "id": "tl",
+        "ownerSegment": "sL1R1",
+        "text": "l",
+        "labelAt": "START"
+      },
+      {
+        "id": "tm",
+        "ownerSegment": "sL2R2",
+        "text": "m",
+        "labelAt": "START"
+      },
+      {
+        "id": "tn",
+        "ownerSegment": "sL3R3",
+        "text": "n",
+        "labelAt": "START"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dy",
+        "from": "R1",
+        "to": "R3",
+        "label": "y",
+        "side": "RIGHT",
+        "style": "BRACE"
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "L1",
+    "L2",
+    "L3",
+    "M1",
+    "M2",
+    "M3",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 500
+  }
+}

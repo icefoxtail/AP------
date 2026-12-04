@@ -258,7 +258,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 3.6,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q06-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q06-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q06-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q6-solution.svg",
+    "solutionImageAlt": "99% 신뢰구간의 왼쪽 끝 7.35, 중심 8.64, 오른쪽 끝 9.93은 양쪽 오차한계 1.29만큼 떨어져 있다.",
+    "solutionImageCaption": "99% 신뢰구간의 왼쪽 끝 7.35, 중심 8.64, 오른쪽 끝 9.93은 양쪽 오차한계 1.29만큼 떨어져 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -300,7 +304,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 3.6,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q07-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q07-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_2학기_기말_고2_확률과통계_유사/q07-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q7-solution.svg",
+    "solutionImageAlt": "표본평균 N(73,2²)의 왼쪽 꼬리 X≤70은 z≤−1.5, 확률 0.0668이다.",
+    "solutionImageCaption": "표본평균 N(73,2²)의 왼쪽 꼬리 X≤70은 z≤−1.5, 확률 0.0668이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -342,7 +350,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 3.6,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q08-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q08-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_2학기_기말_고2_확률과통계_유사/q08-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q8-solution.svg",
+    "solutionImageAlt": "표본평균 N(50,1²)에서 48.5 이상 52 이하의 두 면적을 구별한다.",
+    "solutionImageCaption": "표본평균 N(50,1²)에서 48.5 이상 52 이하의 두 면적을 구별한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -430,7 +442,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 3.8,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q10-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q10-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_2학기_기말_고2_확률과통계_유사/q10-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q10-solution.svg",
+    "solutionImageAlt": "불량품 수 W≈N(50,7²)에서 57 이상인 오른쪽 꼬리의 근사 확률",
+    "solutionImageCaption": "불량품 수 W≈N(50,7²)에서 57 이상인 오른쪽 꼬리의 근사 확률",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -516,7 +532,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 3.8,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q12-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q12-solution.svg",
+    "solutionImageAlt": "표본평균 N(250,2²)에서 253 이하의 누적 영역을 그린다. 평균까지의 0.5와 250~253의 0.4332를 구분한다.",
+    "solutionImageCaption": "표본평균 N(250,2²)에서 253 이하의 누적 영역을 그린다. 평균까지의 0.5와 250~253의 0.4332를 구분한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -602,7 +622,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 4.0,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q14-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q14-solution.svg",
+    "solutionImageAlt": "공통 평균 18을 기준으로 모집단 경계 30은 오른쪽 12, 표본평균 경계 14는 왼쪽 4이다. 이는 표준편차 비 3을 구하는 실제 거리 관계이다.",
+    "solutionImageCaption": "공통 평균 18을 기준으로 모집단 경계 30은 오른쪽 12, 표본평균 경계 14는 왼쪽 4이다. 이는 표준편차 비 3을 구하는 실제 거리 관계이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -778,7 +802,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 4.1,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q18-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q18-solution.svg",
+    "solutionImageAlt": "상자 총무게 S~N(1250,30²)의 1205~1250g, 1250~1280g 두 면적을 분리한다.",
+    "solutionImageCaption": "상자 총무게 S~N(1250,30²)의 1205~1250g, 1250~1280g 두 면적을 분리한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -820,7 +848,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 4.2,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_2학기_기말_고2_확률과통계_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q19-solution.svg",
+    "solutionImageAlt": "표본평균 Y~N(80,4²)의 x=74 왼쪽 꼬리와 x=88까지의 누적 면적",
+    "solutionImageCaption": "표본평균 Y~N(80,4²)의 x=74 왼쪽 꼬리와 x=88까지의 누적 면적",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -906,7 +938,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 4.4,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q21-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q21-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_2학기_기말_고2_확률과통계_유사/q21-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q21-solution.svg",
+    "solutionImageAlt": "위쪽은 x=2에 대칭인 g 그래프, 아래쪽은 y축 대칭 f 그래프에서 음의 일부터 이까지 넓이를 두 부분으로 칠한 그림",
+    "solutionImageCaption": "확률밀도함수 g는 x=2 대칭, f는 y축 대칭이며 f 아래 −1≤x≤2의 두 부분이 구하는 확률이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -943,7 +979,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 6.0,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q22-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_2학기_기말_고2_확률과통계_유사/q22-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q22-solution.svg",
+    "solutionImageAlt": "지역 B 표본평균 N(250,2²)에서 253 이하의 누적 확률 0.9332",
+    "solutionImageCaption": "지역 B 표본평균 N(250,2²)에서 253 이하의 누적 확률 0.9332",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -983,7 +1023,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 7.0,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q23-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q23-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_2학기_기말_고2_확률과통계_유사/q23-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q23-solution.svg",
+    "solutionImageAlt": "교집합 공집합 횟수 T≈N(252,10.5²)에서 273 이상 오른쪽 꼬리",
+    "solutionImageCaption": "교집합 공집합 횟수 T≈N(252,10.5²)에서 273 이상 오른쪽 꼬리",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

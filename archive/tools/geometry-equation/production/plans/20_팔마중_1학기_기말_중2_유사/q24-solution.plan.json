@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -500,
+      9500,
+      -500,
+      6500
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "6000",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "6000"
+        ],
+        "label": "y=6000-x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "4500",
+          "-1/2"
+        ],
+        "domain": [
+          "0",
+          "9000"
+        ],
+        "label": "y=(9000-x)/2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3000",
+          "y": "3000",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "가로축은 분속 200 m 구간의 거리, 세로축은 분속 100 m 구간의 거리이며 단위는 m이다. 두 조건의 교점에서 x=3000 m를 읽는다.",
+  "accessibilityDescription": "총 거리 조건과 총 시간 조건의 음이 아닌 범위 및 교점 (3000,3000).",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "총 거리",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "x + y = 6000"
+    },
+    {
+      "id": "c2",
+      "condition": "총 시간",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "x + 2y = 9000"
+    },
+    {
+      "id": "c3",
+      "condition": "공통해",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$y = 3000$, ㉠에 대입하면 $x = 3000$"
+    }
+  ],
+  "newVisualInformation": [
+    "총 거리 조건과 총 시간 조건의 음이 아닌 범위 및 교점 (3000,3000)."
+  ]
+}

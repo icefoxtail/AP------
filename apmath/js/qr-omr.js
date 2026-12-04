@@ -761,186 +761,104 @@ function getOmrVisibleStudents() {
     const grade = String(ui.grade || '').trim();
     const classId = String(ui.classId || '').trim();
 
-    if (!grade) return [];
+    if (!grade || !classId) return [];
 
     const activeStudents = (state.db.students || []).filter(s => String(s.status || '재원') === '재원');
-    const allowedClasses = getOmrFilteredClasses();
-    const allowedClassIds = new Set(allowedClasses.map(c => String(c.id)));
-
-    let allowedStudentIds = new Set((state.db.class_students || [])
-        .filter(m => allowedClassIds.has(String(m.class_id)))
-        .map(m => String(m.student_id)));
-
-    if (classId) {
-        allowedStudentIds = new Set((state.db.class_students || [])
-            .filter(m => String(m.class_id) === classId)
-            .map(m => String(m.student_id)));
-    }
-
-    const students = activeStudents.filter(s => {
-        const sid = String(s.id);
-        if (!allowedStudentIds.has(sid)) return false;
-        return `${s.grade || ''} ${getOmrClassName(getOmrClassIdForStudent(sid))}`.includes(grade);
+    const classStudentIds = new Set(getQrClassStudentIds(classId));
+    const results = ui.assignmentResults;
+    const excluded = new Set((results?.exclusions || [])
+        .filter(row => String(row.assignment_id) === ui.assignmentId).map(row => String(row.student_id)));
+    const recipients = results?.coverage?.recipient_coverage_complete && results.students?.length
+        ? new Set([...results.students.map(row => String(row.id)), ...results.sessions.map(row => String(row.student_id))])
+        : null;
+    const students = activeStudents.filter(student => {
+        const id = String(student.id);
+        return classStudentIds.has(id) && !excluded.has(id) && (!recipients || recipients.has(id));
     });
-
     return sortOmrStudents(students);
 }
 
 function getOmrExistingSession(studentId) {
-    const ui = state.ui.omrInput || {};
-    const examTitle = String(ui.examTitle || '').trim();
-    const examDate = String(ui.examDate || '').trim();
-    const archiveFile = normalizeQrArchiveFile(ui.archiveFile || '');
-    if ((!examTitle && !archiveFile) || !examDate) return null;
-
-    const classId = String(ui.classId || '');
-    // Keep the loaded history's original count as its identity even when a teacher corrects a legacy row's count.
-    const sourceQuestionCount = Math.max(0, parseInt(ui.selectedHistoryQuestionCount || ui.questionCount, 10) || 0);
-    const matches = (state.db.exam_sessions || [])
-        .filter(e =>
-            String(e.student_id) === String(studentId) &&
-            String(e.exam_date || '') === examDate &&
-            String(e.exam_title || '').trim().replace(/\s+/g, ' ') === examTitle.replace(/\s+/g, ' ') &&
-            normalizeQrArchiveFile(e.archive_file || '') === archiveFile &&
-            (!classId || !e.class_id || String(e.class_id) === classId) &&
-            (!sourceQuestionCount || (parseInt(e.question_count, 10) || 0) === sourceQuestionCount)
-        )
-        .sort((a, b) => String(b.updated_at || b.created_at || '').localeCompare(String(a.updated_at || a.created_at || '')));
+    const ui = ensureOmrInputState();
+    const matches = (ui.assignmentResults?.sessions || []).filter(row => String(row.student_id) === String(studentId));
     return matches.length === 1 ? matches[0] : null;
 }
 
 function getOmrExistingWrongSet(studentId) {
-    const sess = getOmrExistingSession(studentId);
-    if (!sess) return new Set();
-    return new Set((state.db.wrong_answers || [])
-        .filter(w => String(w.session_id) === String(sess.id))
-        .map(w => String(w.question_id)));
-}
-
-
-function makeOmrHistoryKey(item = {}) {
-    return [
-        item.examDate || '',
-        item.examTitle || '',
-        String(item.questionCount || ''),
-        item.archiveFile || ''
-    ].map(v => encodeURIComponent(String(v))).join('|');
+    const session = getOmrExistingSession(studentId);
+    if (!session) return new Set();
+    const results = ensureOmrInputState().assignmentResults;
+    return new Set(results.wrong_answers.filter(row => String(row.session_id) === String(session.id))
+        .map(row => String(row.question_id)));
 }
 
 function getOmrHistoricalExamList() {
-    // 학년/학급 필터와 무관하게 모든 활성 학급의 학생 기준으로 시험 이력 조회
-    // (학년 선택 전에도 시험 목록이 보여야 기존 시험 불러오기가 동작함)
-    const allClasses = getOmrVisibleClasses();
-    const allClassIds = new Set(allClasses.map(c => String(c.id)));
-    const allStudentIds = new Set((state.db.class_students || [])
-        .filter(m => allClassIds.has(String(m.class_id)))
-        .map(m => String(m.student_id)));
-
-    if (!allStudentIds.size) return [];
-
-    const studentIds = allStudentIds;
-    const map = new Map();
-
-    (state.db.exam_sessions || []).forEach(es => {
-        const sid = String(es.student_id || '');
-        const examTitle = String(es.exam_title || '').trim();
-        const examDate = String(es.exam_date || '').trim();
-        if (!studentIds.has(sid) || !examTitle || !examDate) return;
-
-        const questionCount = Math.max(1, Math.min(80, parseInt(es.question_count, 10) || 25));
-        const archiveFile = normalizeQrArchiveFile(es.archive_file || '');
-        let item = { examTitle, originalExamTitle: examTitle, examDate, questionCount, archiveFile };
-        const key = makeOmrHistoryKey(item);
-        item = { ...item, displayTitle: getOmrExamDisplayTitle(item) };
-
-        if (!map.has(key)) {
-            map.set(key, { ...item, count: 0, updatedAt: '' });
-        }
-
-        const row = map.get(key);
-        row.count += 1;
-        const updatedAt = String(es.updated_at || es.created_at || '');
-        if (updatedAt > row.updatedAt) row.updatedAt = updatedAt;
-    });
-
-    const rows = Array.from(map.values());
-    const archivedBaseKeys = new Set(rows
-        .filter(item => item.archiveFile)
-        .map(item => [item.examDate || '', item.originalExamTitle || item.examTitle || '', String(item.questionCount || '')].join('|')));
-    const visibleRows = rows.filter(item =>
-        item.archiveFile ||
-        !archivedBaseKeys.has([item.examDate || '', item.originalExamTitle || item.examTitle || '', String(item.questionCount || '')].join('|'))
-    );
-
-    return visibleRows.sort((a, b) =>
-        String(b.examDate || '').localeCompare(String(a.examDate || '')) ||
-        String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')) ||
-        String(a.examTitle || '').localeCompare(String(b.examTitle || ''), 'ko', { numeric: true })
-    );
-}
-
-function getOmrSelectedHistoryKey() {
-    const ui = state.ui.omrInput || {};
-    if (!ui.examTitle || !ui.examDate) return '';
-    const archiveFile = normalizeQrArchiveFile(ui.archiveFile || '');
-    if (archiveFile) {
-        const matched = getOmrHistoricalExamList().find(item =>
-            String(item.originalExamTitle || item.examTitle || '').trim().replace(/\s+/g, ' ') === String(ui.examTitle || '').trim().replace(/\s+/g, ' ') &&
-            normalizeQrArchiveFile(item.archiveFile || '') === archiveFile &&
-            String(item.examDate || '') === String(ui.examDate || '') &&
-            String(item.questionCount || '') === String(ui.questionCount || 25)
-        );
-        if (matched) return makeOmrHistoryKey(matched);
-    }
-    return makeOmrHistoryKey({
-        examTitle: ui.examTitle,
-        examDate: ui.examDate,
-        questionCount: ui.questionCount || 25,
-        archiveFile: ui.archiveFile || ''
-    });
+    const ui = ensureOmrInputState();
+    return (ui.classAssignments || []).filter(row =>
+        ui.classId && String(row.class_id) === ui.classId && row.id && !row.cancelled_at &&
+        !row.replacement_assignment_id && row.exam_title && row.exam_date && Number(row.question_count) > 0);
 }
 
 function buildOmrHistoryOptions() {
+    const ui = ensureOmrInputState();
     const list = getOmrHistoricalExamList();
-    const selectedKey = getOmrSelectedHistoryKey();
-
-    if (!list.length) {
-        return '<option value="">기존 시험 없음</option>';
-    }
-
-    return '<option value="">기존 시험 불러오기</option>' + list.map(item => {
-        const key = makeOmrHistoryKey(item);
-        const actualTitle = item.originalExamTitle || item.examTitle || '';
-        const displayTitle = item.displayTitle && item.displayTitle !== actualTitle
-            ? ` (${item.displayTitle})`
-            : '';
-        const label = `${item.examDate} · ${actualTitle}${displayTitle} · ${item.questionCount}문항${item.count ? ` · ${item.count}명` : ''}`;
-        return `<option value="${omrEscape(key)}"${selectedKey === key ? ' selected' : ''}>${omrEscape(label)}</option>`;
+    const placeholder = !ui.classId ? '반을 먼저 선택하세요' : ui.loadingList ? '출제 시험을 불러오는 중'
+        : ui.listError ? '출제 시험을 불러오지 못했습니다' : list.length ? '출제 시험 선택' : '이 반에 출제된 시험이 없습니다';
+    return '<option value="">' + placeholder + '</option>' + list.map(item => {
+        const source = getOmrExamDisplayTitle(item);
+        const title = source && source !== item.exam_title ? item.exam_title + ' (' + source + ')' : item.exam_title;
+        const label = `${item.exam_date} · ${title} · ${item.question_count}문항`;
+        return `<option value="${omrEscape(item.id)}"${ui.assignmentId === String(item.id) ? ' selected' : ''}>${omrEscape(label)}</option>`;
     }).join('');
 }
 
-function handleOmrHistoryChange() {
-    const selectedKey = document.getElementById('omr-history')?.value || '';
-    if (!selectedKey) return;
+function clearOmrBulkExam(ui) {
+    Object.assign(ui, {
+        assignmentId: '', assignmentResults: null, examTitle: '', examDate: '', archiveFile: '',
+        questionCount: 0, selectedStudentIds: null, answers: {}, loadingExam: false, examError: false
+    });
+}
 
-    const item = getOmrHistoricalExamList().find(x => makeOmrHistoryKey(x) === selectedKey);
-    if (!item) {
-        toast('불러올 시험을 찾을 수 없습니다.', 'warn');
+async function handleOmrHistoryChange(assignmentId = document.getElementById('omr-history')?.value || '') {
+    const ui = ensureOmrInputState();
+    if (ui.saving) return;
+    const selected = getOmrHistoricalExamList().find(row => String(row.id) === assignmentId);
+    const request = ++ui.request;
+    clearOmrBulkExam(ui);
+    ui.loadingList = false;
+    if (!selected) {
+        renderOmrInput();
         return;
     }
-
-    const ui = ensureOmrInputState();
-    ui.examTitle = item.originalExamTitle || item.examTitle || '';
-    ui.examDate = item.examDate || new Date().toLocaleDateString('sv-SE');
-    ui.questionCount = item.questionCount || 25;
-    ui.archiveFile = normalizeQrArchiveFile(item.archiveFile || '');
-    ui.selectedHistoryQuestionCount = Math.max(0, parseInt(item.questionCount, 10) || 0);
-    ui.selectedStudentIds = null;
-    ui.questionCountSource = '';
-    ui.answers = {};
-    ui.examSelected = true;
-
+    const classId = ui.classId;
+    ui.assignmentId = assignmentId;
+    ui.loadingExam = true;
     renderOmrInput();
+    try {
+        const query = new URLSearchParams({ class: classId, assignment: assignmentId });
+        const reply = await api.get('exam-sessions/by-class?' + query);
+        if (ui.request !== request) return;
+        const actual = reply?.assignments?.find(row =>
+            String(row.id) === assignmentId && String(row.class_id) === classId && !row.cancelled_at);
+        if (reply?.success !== true || !actual || reply.coverage?.scope !== 'assignment' ||
+            String(reply.coverage.assignment_id) !== assignmentId || !Array.isArray(reply.sessions) ||
+            !Array.isArray(reply.wrong_answers)) throw new Error('출제 회차 확인 실패');
+        Object.assign(ui, {
+            examTitle: actual.exam_title || selected.exam_title,
+            examDate: actual.exam_date || selected.exam_date,
+            questionCount: Number(actual.question_count || selected.question_count),
+            archiveFile: normalizeQrArchiveFile(actual.archive_file),
+            assignmentResults: { ...reply, sessions: reply.sessions.filter(row =>
+                String(row.class_id) === classId && String(row.assignment_id) === assignmentId) }
+        });
+    } catch {
+        if (ui.request === request) ui.examError = true;
+    } finally {
+        if (ui.request === request) {
+            ui.loadingExam = false;
+            renderOmrInput();
+        }
+    }
 }
 
 function ensureOmrInputState() {
@@ -948,23 +866,18 @@ function ensureOmrInputState() {
     if (!state.ui.omrInput) {
         state.ui.omrInput = {
             examTitle: '',
-            examDate: new Date().toLocaleDateString('sv-SE'),
-            questionCount: 25,
+            examDate: '',
+            questionCount: 0,
+            request: 0,
             grade: '',
             classId: '',
             archiveFile: '',
-            questionCountSource: '',
-            answers: {},
-            examSelected: false
+            answers: {}
         };
     }
     if (!state.ui.omrInput.answers) state.ui.omrInput.answers = {};
+    state.ui.omrInput.request ||= 0;
     return state.ui.omrInput;
-}
-
-function resetOmrAnswerDraft() {
-    const ui = ensureOmrInputState();
-    ui.answers = {};
 }
 
 function getOmrWrongSet(studentId) {
@@ -1026,77 +939,46 @@ function installOmrInputStyle() {
     document.head.appendChild(style);
 }
 
-function updateOmrInputFromControls({ resetAnswers = true, resetExamSelection = false } = {}) {
+async function loadOmrClassAssignments() {
     const ui = ensureOmrInputState();
-    const prevKey = `${ui.examTitle}|${ui.examDate}|${ui.questionCount}|${ui.grade}|${ui.classId}`;
-    const prevExamKey = `${ui.examTitle}|${ui.examDate}|${ui.questionCount}|${ui.archiveFile || ''}`;
-    const prevSessionContext = `${ui.examTitle}|${ui.examDate}|${ui.archiveFile || ''}|${ui.classId || ''}`;
-    const prevRosterFilter = `${ui.grade || ''}|${ui.classId || ''}`;
-
-    ui.examTitle = document.getElementById('omr-exam-title')?.value.trim() || '';
-    ui.examDate = document.getElementById('omr-exam-date')?.value || ui.examDate || new Date().toLocaleDateString('sv-SE');
-    ui.questionCount = Math.max(1, Math.min(80, parseInt(document.getElementById('omr-question-count')?.value, 10) || 25));
-    ui.grade = document.getElementById('omr-grade')?.value || '';
-    ui.classId = document.getElementById('omr-class')?.value || '';
-    ui.archiveFile = resolveOmrArchiveFile({
-        presetArchiveFile: document.getElementById('omr-archive-file')?.value || ui.archiveFile || '',
-        classId: ui.classId,
-        examTitle: ui.examTitle,
-        examDate: ui.examDate,
-        questionCount: ui.questionCount
-    });
-
-    const nextKey = `${ui.examTitle}|${ui.examDate}|${ui.questionCount}|${ui.grade}|${ui.classId}`;
-    const nextExamKey = `${ui.examTitle}|${ui.examDate}|${ui.questionCount}|${ui.archiveFile || ''}`;
-    const nextSessionContext = `${ui.examTitle}|${ui.examDate}|${ui.archiveFile || ''}|${ui.classId || ''}`;
-    const nextRosterFilter = `${ui.grade || ''}|${ui.classId || ''}`;
-
-    if (resetAnswers && prevKey !== nextKey) ui.answers = {};
-    // A count edit keeps the selected session; changing its title/date/source/class clears that selection.
-    if (prevSessionContext !== nextSessionContext) {
-        ui.selectedHistoryQuestionCount = 0;
-        ui.selectedStudentIds = null;
+    const request = ++ui.request;
+    const classId = ui.classId;
+    clearOmrBulkExam(ui);
+    ui.classAssignments = [];
+    ui.listError = false;
+    ui.loadingExam = false;
+    ui.loadingList = Boolean(classId);
+    renderOmrInput();
+    if (!classId) return;
+    try {
+        const query = new URLSearchParams({ class: classId });
+        const result = await api.get('class-exam-assignments/recent-summary?' + query);
+        if (ui.request !== request) return;
+        if (result?.success !== true || !Array.isArray(result.assignments)) throw new Error('출제 목록 확인 실패');
+        ui.classAssignments = result.assignments;
+    } catch {
+        if (ui.request === request) ui.listError = true;
+    } finally {
+        if (ui.request === request) {
+            ui.loadingList = false;
+            renderOmrInput();
+        }
     }
-    if (prevRosterFilter !== nextRosterFilter) ui.selectedStudentIds = null;
-    if (resetExamSelection && prevExamKey !== nextExamKey) {
-        ui.examSelected = false;
-        ui.answers = {};
-    }
-
-    if (ui.examTitle) localStorage.setItem('AP_LAST_EXAM_NAME', ui.examTitle);
 }
 
 function handleOmrGradeChange() {
     const ui = ensureOmrInputState();
-    updateOmrInputFromControls({ resetAnswers: true, resetExamSelection: false });
+    if (ui.saving) return;
+    ui.grade = document.getElementById('omr-grade')?.value || '';
     ui.classId = '';
-    ui.answers = {};
-    renderOmrInput();
+    return loadOmrClassAssignments();
 }
 
 function handleOmrClassChange() {
-    updateOmrInputFromControls({ resetAnswers: true, resetExamSelection: false });
-    renderOmrInput();
-}
-
-function handleOmrMetaChange() {
-    updateOmrInputFromControls({ resetAnswers: true, resetExamSelection: true });
-    renderOmrInput();
-}
-
-async function syncOmrArchiveQuestionCount(ui) {
-    if (!ui) return;
-    const resolved = await resolveOmrQuestionCount({
-        archiveFile: ui.archiveFile || '',
-        presetQ: ui.questionCount || 0,
-        classId: ui.classId || '',
-        examTitle: ui.examTitle || '',
-        examDate: ui.examDate || ''
-    });
-    const selectedHistoryCount = Math.max(0, parseInt(ui.selectedHistoryQuestionCount, 10) || 0);
-    const preservedHistoryCount = selectedHistoryCount ? (parseInt(ui.questionCount, 10) || selectedHistoryCount) : 0;
-    ui.questionCount = Math.max(1, Math.min(80, Number(preservedHistoryCount || resolved.count) || 20));
-    ui.questionCountSource = selectedHistoryCount ? 'history' : resolved.source;
+    const ui = ensureOmrInputState();
+    if (ui.saving) return;
+    ui.classId = document.getElementById('omr-class')?.value || '';
+    return loadOmrClassAssignments();
 }
 
 function buildOmrGradeOptions(selectedGrade) {
@@ -1110,7 +992,7 @@ function buildOmrClassOptions(selectedClassId) {
     if (!grade) return `<option value="">먼저 학년 선택</option>`;
 
     const classes = getOmrFilteredClasses();
-    return `<option value="">${omrEscape(grade)} 전체</option>` + classes.map(c => `<option value="${omrEscape(c.id)}"${String(selectedClassId || '') === String(c.id) ? ' selected' : ''}>${omrEscape(c.name)}</option>`).join('');
+    return `<option value="">반 선택</option>` + classes.map(c => `<option value="${omrEscape(c.id)}"${String(selectedClassId || '') === String(c.id) ? ' selected' : ''}>${omrEscape(c.name)}</option>`).join('');
 }
 
 function isOmrExamReady() {
@@ -1118,19 +1000,13 @@ function isOmrExamReady() {
     const title = String(ui.examTitle || '').trim();
     const date = String(ui.examDate || '').trim();
     const qCount = Number(ui.questionCount || 0);
-    return !!(ui.examSelected && title && date && Number.isFinite(qCount) && qCount > 0);
+    return Boolean(ui.assignmentId && ui.assignmentResults && title && date && Number.isInteger(qCount) && qCount > 0 && qCount <= 80);
 }
 
 function activateCurrentOmrExam() {
-    updateOmrInputFromControls({ resetAnswers: true, resetExamSelection: false });
     const ui = ensureOmrInputState();
-    if (!String(ui.examTitle || '').trim() || !String(ui.examDate || '').trim()) {
-        toast('시험명과 시험일을 먼저 입력하세요.', 'warn');
-        return;
-    }
-    ui.examSelected = true;
-    ui.answers = {};
-    renderOmrInput();
+    if (ui.saving) return;
+    return ui.assignmentId ? handleOmrHistoryChange(ui.assignmentId) : loadOmrClassAssignments();
 }
 
 function renderOmrInputTable(students, questionCount) {
@@ -1172,7 +1048,7 @@ function renderOmrInputTable(students, questionCount) {
                 <tr><th class="omr-name-head">학생명</th>${head}</tr>
             </thead>
             <tbody>
-                ${rows || `<tr><td class="omr-name-cell" style="height:72px;">대상 없음</td><td colspan="${questionCount}" style="font-size:13px;font-weight:500;color:var(--secondary);min-width:260px;">학년을 선택하면 학생 목록이 표시됩니다.</td></tr>`}
+                ${rows || `<tr><td class="omr-name-cell" style="height:72px;">대상 없음</td><td colspan="${questionCount}" style="font-size:13px;font-weight:500;color:var(--secondary);min-width:260px;">반을 선택하면 학생 목록이 표시됩니다.</td></tr>`}
             </tbody>
         </table>
     `;
@@ -1183,29 +1059,19 @@ function openOmrInput() {
         toast('OMR 입력은 선생님 계정에서 사용합니다.', 'warn');
         return;
     }
-    ensureOmrInputState();
-    renderOmrInput();
+    return loadOmrClassAssignments();
 }
 
-async function renderOmrInput() {
+function renderOmrInput() {
     installOmrInputStyle();
     if (typeof enterTimetableWideMode === 'function') enterTimetableWideMode();
 
     const root = document.getElementById('app-root');
     if (!root) return;
-
     const ui = ensureOmrInputState();
-    const today = new Date().toLocaleDateString('sv-SE');
-    if (!ui.examDate) ui.examDate = today;
-    if (!ui.questionCount) ui.questionCount = 25;
-    ui.archiveFile = resolveOmrArchiveFile({
-        presetArchiveFile: ui.archiveFile || '',
-        classId: ui.classId || '',
-        examTitle: ui.examTitle || '',
-        examDate: ui.examDate || '',
-        questionCount: ui.questionCount || 0
-    });
-    await syncOmrArchiveQuestionCount(ui);
+    const locked = ui.saving ? ' disabled' : '';
+    const status = ui.loadingExam ? '출제 시험의 입력 기록을 불러오는 중' : ui.examError ? '입력 기록을 불러오지 못했습니다'
+        : isOmrExamReady() && ui.archiveFile ? '원문 연결됨' : '';
 
     const students = getOmrVisibleStudents();
     const selectedStudents = getOmrSelectedStudents();
@@ -1226,18 +1092,17 @@ async function renderOmrInput() {
             </div>
 
             <div id="omr-controls">
-                <input id="omr-exam-title" class="omr-ctrl omr-text" value="${omrEscape(ui.examTitle)}" placeholder="시험명" onchange="handleOmrMetaChange()">
-                <input id="omr-exam-date" type="date" class="omr-ctrl" value="${omrEscape(ui.examDate)}" onchange="handleOmrMetaChange()">
-                <input id="omr-question-count" type="number" min="1" max="80" class="omr-ctrl" value="${Number(ui.questionCount) || 25}" onchange="handleOmrMetaChange()">
-                <select id="omr-grade" class="omr-ctrl" onchange="handleOmrGradeChange()">${buildOmrGradeOptions(ui.grade)}</select>
-                <select id="omr-class" class="omr-ctrl" onchange="handleOmrClassChange()">${buildOmrClassOptions(ui.classId)}</select>
+                <input id="omr-exam-title" class="omr-ctrl omr-text" value="${omrEscape(ui.examTitle)}" placeholder="시험명" readonly>
+                <input id="omr-exam-date" type="date" class="omr-ctrl" value="${omrEscape(ui.examDate)}" readonly>
+                <input id="omr-question-count" type="number" min="1" max="80" class="omr-ctrl" value="${ui.questionCount || ''}" readonly>
+                <select id="omr-grade" class="omr-ctrl" onchange="handleOmrGradeChange()"${locked}>${buildOmrGradeOptions(ui.grade)}</select>
+                <select id="omr-class" class="omr-ctrl" onchange="handleOmrClassChange()"${locked}>${buildOmrClassOptions(ui.classId)}</select>
             </div>
 
             <div id="omr-sub-controls">
-                <select id="omr-history" class="omr-ctrl" style="min-width:220px;" onchange="handleOmrHistoryChange()">${buildOmrHistoryOptions()}</select>
-                <input id="omr-archive-file" type="hidden" value="${omrEscape(ui.archiveFile || '')}">
-                <div class="omr-ctrl" style="display:flex;align-items:center;color:${getOmrArchiveStatusColor(ui.archiveFile)};">${omrEscape(getOmrQuestionCountStatusText(ui.archiveFile, ui.questionCountSource, ui.questionCount))}</div>
-                <button class="btn apms-button apms-button--quiet" style="height:36px; min-height:36px; padding:0 12px; font-size:12px; font-weight:500; border-radius:9px;" onclick="activateCurrentOmrExam()">현재 시험 다시 불러오기</button>
+                <select id="omr-history" aria-label="이 반에 출제된 시험" class="omr-ctrl" style="min-width:220px;" onchange="handleOmrHistoryChange()"${locked}>${buildOmrHistoryOptions()}</select>
+                <span role="status">${omrEscape(status)}</span>
+                ${ui.assignmentId || ui.listError ? `<button class="btn apms-button apms-button--quiet" onclick="activateCurrentOmrExam()"${locked}>${ui.listError ? '출제 시험 다시 불러오기' : '현재 시험 다시 불러오기'}</button>` : ''}
             </div>
 
             <div id="omr-guide">
@@ -1245,14 +1110,14 @@ async function renderOmrInput() {
                 <span class="omr-guide-item"><span style="color:var(--error); font-weight:600;">X</span> 틀림</span>
                 <span class="omr-guide-item">틀린 문제만 눌러 X로 바꾼 뒤 저장</span>
                 <span class="omr-guide-item">체크된 학생만 저장 · 기본 전체 선택</span>
-                <span class="omr-guide-item">기존 시험 선택 시 저장된 X 상태 복원</span>
+                <span class="omr-guide-item">출제 시험 선택 시 저장된 X 상태 복원</span>
             </div>
 
             <div id="omr-tbl-wrap">${renderOmrInputTable(students, Number(ui.questionCount) || 25)}</div>
 
             <div class="omr-footer">
                 <div class="omr-footer-info">${omrEscape(footerInfoText)}</div>
-                <button class="btn btn-primary omr-save-btn" onclick="saveOmrInputBulk(this)">선택 저장</button>
+                <button class="btn btn-primary omr-save-btn" onclick="saveOmrInputBulk()"${examReady && !ui.saving ? '' : ' disabled'}>${ui.saving ? '저장 중' : '선택 저장'}</button>
             </div>
         </div>
     `;
@@ -1268,6 +1133,7 @@ function getOmrSelectedStudents() {
 
 function toggleOmrStudentRecipient(studentId, checked) {
     const ui = ensureOmrInputState();
+    if (ui.saving) return;
     const selectedIds = Array.isArray(ui.selectedStudentIds)
         ? new Set(ui.selectedStudentIds.map(String))
         : new Set(getOmrVisibleStudents().map(student => String(student.id)));
@@ -1282,8 +1148,9 @@ function toggleOmrStudentRecipient(studentId, checked) {
 }
 
 function toggleOmrCell(studentId, questionNo) {
+    if (ensureOmrInputState().saving) return;
     if (!isOmrExamReady()) {
-        toast('시험명을 먼저 선택하거나 입력하세요.', 'warn');
+        toast('이 반에 출제된 시험을 선택하세요.', 'warn');
         return;
     }
 
@@ -1303,13 +1170,13 @@ function toggleOmrCell(studentId, questionNo) {
     if (info) info.textContent = `선택 ${students.length}명 / 전체 ${getOmrVisibleStudents().length}명 · X ${wrongTotal}개`;
 }
 
-async function saveOmrInputBulk(button) {
-    updateOmrInputFromControls({ resetAnswers: false });
+async function saveOmrInputBulk() {
     const ui = ensureOmrInputState();
     const students = getOmrSelectedStudents();
 
-    if (!ui.examTitle || !ui.examDate) {
-        toast('시험명과 시험일을 입력하세요.', 'warn');
+    if (ui.saving) return;
+    if (!isOmrExamReady()) {
+        toast('이 반에 출제된 시험을 선택하세요.', 'warn');
         return;
     }
     if (!students.length) {
@@ -1317,19 +1184,12 @@ async function saveOmrInputBulk(button) {
         return;
     }
 
-    const resolvedQ = await resolveOmrQuestionCount({
-        archiveFile: ui.archiveFile || '',
-        presetQ: ui.questionCount || 0,
-        classId: ui.classId || '',
-        examTitle: ui.examTitle || '',
-        examDate: ui.examDate || ''
-    });
-    const selectedHistoryCount = Math.max(0, parseInt(ui.selectedHistoryQuestionCount, 10) || 0);
-    const qCount = Math.max(1, Math.min(80, Number(selectedHistoryCount
-        ? (parseInt(ui.questionCount, 10) || selectedHistoryCount)
-        : resolvedQ.count) || 20));
-    ui.questionCount = qCount;
-    ui.questionCountSource = resolvedQ.source;
+    const qCount = ui.questionCount;
+    const existing = ui.assignmentResults.sessions;
+    if (students.some(student => existing.filter(row => String(row.student_id) === String(student.id)).length > 1)) {
+        toast('응시 기록이 여러 개인 학생은 원내평가에서 회차를 확인한 뒤 개별 수정해 주세요.', 'warn');
+        return;
+    }
     const rows = students.map(s => {
         const wrongSet = getOmrWrongSet(s.id);
         const wrongIds = Object.keys(wrongSet)
@@ -1341,15 +1201,16 @@ async function saveOmrInputBulk(button) {
         const existingSession = getOmrExistingSession(s.id);
         const row = {
             student_id: String(s.id),
-            class_id: String(existingSession?.class_id || ui.classId || getOmrClassIdForStudent(s.id) || ''),
+            class_id: ui.classId,
+            assignment_id: ui.assignmentId,
             wrong_ids: wrongIds
         };
         if (existingSession?.id) row.session_id = String(existingSession.id);
-        if (existingSession?.assignment_id) row.assignment_id = String(existingSession.assignment_id);
         return row;
     });
 
-    if (typeof setButtonBusy === 'function') setButtonBusy(button, true, '저장 중');
+    ui.saving = true;
+    renderOmrInput();
 
     try {
         const payload = {
@@ -1364,9 +1225,14 @@ async function saveOmrInputBulk(button) {
 
         if (r?.success) {
             toast(`OMR 입력이 저장되었습니다. (${r.saved || rows.length}명)`, 'success');
-            if (typeof refreshDataOnly === 'function') await refreshDataOnly();
-            resetOmrAnswerDraft();
-            renderOmrInput();
+            ui.saving = false;
+            await handleOmrHistoryChange(ui.assignmentId);
+            if (typeof wsExamMirrorSessionToAppState === 'function' && ui.assignmentId === rows[0].assignment_id && ui.assignmentResults) {
+                for (const row of rows) {
+                    const session = getOmrExistingSession(row.student_id);
+                    if (session) wsExamMirrorSessionToAppState(session, row.wrong_ids);
+                }
+            }
             return;
         }
 
@@ -1375,11 +1241,17 @@ async function saveOmrInputBulk(button) {
         console.error('[saveOmrInputBulk] failed:', e);
         toast('OMR 저장 중 오류가 발생했습니다.', 'error');
     } finally {
-        if (typeof setButtonBusy === 'function') setButtonBusy(button, false);
+        if (ui.saving) {
+            ui.saving = false;
+            renderOmrInput();
+        }
     }
 }
 
 function goOmrInputHome() {
+    const ui = ensureOmrInputState();
+    if (ui.saving) return;
+    ui.request++;
     if (typeof leaveTimetableWideMode === 'function') leaveTimetableWideMode();
     // 원내평가·OMR 작업 화면의 "표로 한 번에 입력"으로 들어왔다면 그 반의 작업 화면으로 돌아간다.
     const returnClassId = String(state?.ui?.omrReturnClassId || '');
@@ -1399,7 +1271,6 @@ window.toggleOmrStudentRecipient = toggleOmrStudentRecipient;
 window.saveOmrInputBulk = saveOmrInputBulk;
 window.handleOmrGradeChange = handleOmrGradeChange;
 window.handleOmrClassChange = handleOmrClassChange;
-window.handleOmrMetaChange = handleOmrMetaChange;
 window.handleOmrHistoryChange = handleOmrHistoryChange;
 window.activateCurrentOmrExam = activateCurrentOmrExam;
 window.goOmrInputHome = goOmrInputHome;

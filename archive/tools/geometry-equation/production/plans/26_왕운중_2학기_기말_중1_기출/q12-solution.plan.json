@@ -1,0 +1,15 @@
+{
+  "capability":"solid-figure-v1",
+  "unit":"cm",
+  "solids":[{"id":"remnant","kind":"SPHERE","radius":6,"cut":{"kind":"SEVEN_EIGHTHS","facing":"CUT"},"names":{"center":"O"}}],
+  "dims":[{"solid":"remnant","radius":"center","label":"6"}],
+  "solidCaption":{"text":"구의 8분의 7"},
+  "caption":"반지름 6cm인 구에서 8분의 1을 잘라낸 도형이다. 곡면 7/8과 사분원 절단면 3개의 겉넓이를 구분한다.",
+  "sourceQuote":"구의 일부를 잘라낸 입체도형의 부피가 $252\\pi\\,\\mathrm{cm}^3$일 때",
+  "sourceConditions":[
+    {"id":"cut","condition":"구를 8등분해 한 부분을 잘라내고 7/8이 남았다","mappedTo":"solids[0].cut"},
+    {"id":"radius","condition":"(7/8)(4/3)πr³=252π에서 r=6cm","mappedTo":["solids[0].radius","dims[0]"]},
+    {"id":"surface","condition":"곡면 126π, 사분원 3개의 합 27π로 겉넓이 153π","mappedTo":"solids[0].cut.facing"}
+  ],
+  "newVisualInformation":["원구 일부 제거 후 드러나는 서로 수직인 사분원 절단면 3개와 남은 구면을 구별한다."]
+}

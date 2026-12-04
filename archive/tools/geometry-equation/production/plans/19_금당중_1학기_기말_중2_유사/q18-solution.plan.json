@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      5,
+      -2,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "7",
+          "0"
+        ],
+        "domain": [
+          "-6",
+          "4"
+        ],
+        "label": "y=7",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-3",
+          "y": "7",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "0",
+          "y": "7",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "x축에 평행한 직선에서는 x가 변해도 y좌표가 7로 일정하다.",
+  "accessibilityDescription": "수평 직선과 주어진 점 및 y절편.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수평선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = 7$"
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$(-3, 7)$"
+    },
+    {
+      "id": "c3",
+      "condition": "같은 y좌표",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "모든 점은 $y$좌표가 같으므로"
+    }
+  ],
+  "newVisualInformation": [
+    "수평 직선과 주어진 점 및 y절편."
+  ]
+}

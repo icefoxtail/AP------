@@ -84,6 +84,15 @@
           "fill": "LIGHT",
           "label": "S"
         }
+      ],
+      "rightAngles": [
+        {
+          "at": "H",
+          "from": [
+            "A",
+            "P"
+          ]
+        }
       ]
     },
     "axisTickValues": {
@@ -97,25 +106,40 @@
     {
       "id": "curve",
       "condition": "y=f(x)=2x³−10x²+4",
-      "mappedTo": "graphPlan.pieces[0].coefficients"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients"
+      ]
     },
     {
       "id": "tangent",
       "condition": "A(0,4) 접선은 l:y=4, 다른 교점 B(5,4)",
-      "mappedTo": "graphPlan.referenceLines[l];graphPlan.overlays.points[A,B]"
+      "mappedTo": [
+        "graphPlan.referenceLines.0",
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1"
+      ]
     },
     {
       "id": "foot",
-      "condition": "P=(x,f(x)), H=(x,4)",
-      "mappedTo": "graphPlan.overlays.points[P,H]"
+      "condition": "H=(x,4)는 P=(x,f(x))에서 y=4에 내린 수선의 발이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points.2",
+        "graphPlan.overlays.points.3",
+        "graphPlan.overlays.rightAngles.0"
+      ]
     },
     {
       "id": "area",
       "condition": "S(x)=5x³−x⁴, 최댓값에서 x=15/4",
-      "mappedTo": "graphPlan.overlays.polygons[APH] and P.curveX=15/4"
+      "mappedTo": [
+        "graphPlan.overlays.polygons.0",
+        "graphPlan.overlays.points.2.curveX"
+      ]
     }
   ],
   "newVisualInformation": [
-    "점 P와 수선의 발 H 및 삼각형 APH만 명시하며 곡선과 접선 사이 전체 영역을 채우지 않는다."
-  ]
+    "점 P와 수선의 발 H 및 삼각형 APH만 명시하며 곡선과 접선 사이 전체 영역을 채우지 않는다.",
+    "H의 직각 표식으로 AH⊥PH를 나타낸다."
+  ],
+  "sourceQuote": "함수 $f(x)=2x^3-10x^2+4$에 대하여 이 곡선 $y=f("
 }

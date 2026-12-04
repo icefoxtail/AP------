@@ -191,7 +191,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC 안에서 각이등분선 AD와 보조 수선 DH를 그리고, 길이 BD와 DH를 4로 표시한다. 두 부분 삼각형의 넓이는 24와 30이다.",
+    "solutionImageCaption": "각 A의 이등분선 위 D에서 AC에 내린 수선 DH를 더하면 BD=DH=4이다. △ABD=24, △ADC=30이므로 전체 넓이는 54cm²이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_중간_중2_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -576,7 +581,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD에서 대각선 교점 O를 지나는 직선 P-O-Q로 나뉜 세 삼각형 ODP, OCQ, OBQ의 넓이를 각각 12,20,12로 표시한다.",
+    "solutionImageCaption": "대각선 교점 O는 BD의 중점이므로 △ODP≡△OBQ, 두 넓이가 12로 같다. △OBC=12+20=32, 전체 평행사변형은 그 네 배인 128cm²이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_중간_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -1047,7 +1057,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 22,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD와 CD의 양쪽 연장점 E,F를 표시한다. AE와 BF가 O에서 수직으로 만나고 A와 B의 각을 각각 같은 두 호로 분리한다.",
+    "solutionImageCaption": "AD=DE=2a와 BC=CF=2a를 이용하면 AE는 ∠A의 이등분선, BF는 ∠B의 이등분선이다. 이웃각의 반각 합이 90°이므로 ∠AOB=90°이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_중간_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1075,6 +1091,10 @@ window.questionBank = [
     "choices": [],
     "answer": "(1) $2 : 3$ / (2) $21$ / (3) 면 $B'F'G'C'$, 면 $A'E'H'D'$ (단, 면 $AEHD$는 합동이므로 닮음비 $1:1$인 닮음에도 포함 가능)",
     "solution": "(1) 대응하는 모서리 $\\overline{AB} : \\overline{A'B'} = 4 : 6 = 2 : 3$이므로 닮음비는 $2 : 3$이다.  \n(2) $6 : x = 2 : 3 \\implies x = 9$, $8 : y = 2 : 3 \\implies y = 12$이므로 $x + y = 9 + 12 = 21$이다.  \n(3) 면 $BFGC$와 대응하는 면은 면 $B'F'G'C'$이며, 맞은편 합동인 면 $A'E'H'D'$도 닮은 도형이다.",
+    "image": "assets/images/19_이수중_2학기_중간_중2_유사/q23-problem.svg",
+    "imageAlt": "직육면체 ABCD-EFGH와 프라임 기호가 붙은 직육면체 A′B′C′D′-E′F′G′H′를 나란히 나타낸다. 첫 직육면체의 면 BFGC를 강조하고 둘째의 두 모서리를 x,y로 표시한다.",
+    "imageCaption": "두 직육면체의 대응 모서리를 표시했다. 첫 입체의 AB=4, BC=6, BF=8과 둘째 입체의 A′B′=6만 알려져 있고 x, y는 미지수이다.",
+    "imageSize": "full",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

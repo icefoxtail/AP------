@@ -1,0 +1,272 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "22"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "D",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "11"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "D",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aDBC",
+        "refs": [
+          "D",
+          "B",
+          "C"
+        ],
+        "value": 30,
+        "label": "30",
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aBCD",
+        "refs": [
+          "B",
+          "C",
+          "D"
+        ],
+        "value": 30,
+        "label": "30",
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aDAC",
+        "refs": [
+          "D",
+          "A",
+          "C"
+        ],
+        "value": 60,
+        "label": "60",
+        "arcs": 2,
+        "equalGroup": 2,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aADC",
+        "refs": [
+          "A",
+          "D",
+          "C"
+        ],
+        "value": 60,
+        "label": "60",
+        "arcs": 2,
+        "equalGroup": 2,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aACD",
+        "refs": [
+          "A",
+          "C",
+          "D"
+        ],
+        "value": 60,
+        "label": "60",
+        "arcs": 2,
+        "equalGroup": 2,
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eAll",
+        "count": 1,
+        "segments": [
+          "sDB",
+          "sDC",
+          "sAC"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 420
+  },
+  "caption": "BD=DC=11과 외각 ADC=60°에서 삼각형 ADC는 정삼각형이고 AC=11이다.",
+  "accessibilityDescription": "A,D,B가 한 직선 위에 있고 D는 A와 B 사이이다. B와 C의 주어진 각은 각각 30도, A의 DAC는 60도이다. 삼각형 BDC의 두 변 DB, DC가 11로 같아 외각 ADC도 60도이고, 삼각형 ADC의 세 각이 60도이므로 AC=11이다.",
+  "sourceConditions": [
+    {
+      "id": "givenAngles",
+      "condition": "∠DBC와 ∠BCD가 각각 30도이다.",
+      "sourceQuote": "$\\angle DBC = \\angle BCD = 30^\\circ$",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ]
+    },
+    {
+      "id": "equalBDDC",
+      "condition": "DB=DC=11cm이다.",
+      "sourceQuote": "$\\overline{DC} = \\overline{DB} = 11",
+      "mappedTo": [
+        "displaySegments[1]",
+        "displaySegments[2]"
+      ]
+    },
+    {
+      "id": "outer60",
+      "condition": "외각 ADC는 60도이다.",
+      "sourceQuote": "$\\angle ADC = 30^\\circ + 30^\\circ",
+      "mappedTo": "planeMarks.angles[3]"
+    },
+    {
+      "id": "given60",
+      "condition": "각 DAC는 60도이다.",
+      "sourceQuote": "$\\angle DAC = 60^\\circ$",
+      "mappedTo": "planeMarks.angles[2]"
+    },
+    {
+      "id": "equilateral",
+      "condition": "△ADC가 정삼각형이므로 AC=DC=11이다.",
+      "sourceQuote": "$\\angle ACD = 60^\\circ$, 즉 정삼각형이다.",
+      "mappedTo": [
+        "planeMarks.angles[4]",
+        "planeMarks.equalLengths[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "D의 외각이 30°+30°=60°로 되는 이유와 A,D,C의 세 각이 모두 60°인 관계를 호로 구분한다.",
+    "정삼각형 ADC와 BDC의 같은 길이 DB=DC=AC=11을 같은 눈금으로 보인다."
+  ]
+}

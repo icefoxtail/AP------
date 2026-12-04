@@ -1,7 +1,107 @@
 {
- "capability":"stat-chart-figure-v1",
- "caption":"표본평균 분포의 평균 60보다 0.5 작은 경계 왼쪽의 확률을 읽는다.",
- "chart":{"kind":"NORMAL_CURVE","curves":[{"id":"M","mean":"60","sd":"1","label":"표본평균"}],"ticks":["58.5","59.5","60","61"],"zAxis":true,"shades":[{"curve":"M","from":null,"to":"59.5","color":"BLUE"}]},
- "sourceConditions":[{"id":"sample","condition":"모표준편차 4, n=16이므로 표본평균의 표준편차는 1이고 평균은 60이다.","mappedTo":"chart.curves"},{"id":"tail","condition":"구하는 것은 X̄≤59.5의 왼쪽 영역이다.","mappedTo":"chart.shades"}],
- "newVisualInformation":["표본평균 중심 60, 경계 59.5와 왼쪽 음영"],"accessibilityDescription":"평균 60, 표준편차 1인 표본평균의 정규분포에서 59.5 이하 왼쪽 영역을 칠했다."
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "달걀 한 개의 무게"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "X",
+              "mean": "60",
+              "sd": "4",
+              "label": "X"
+            }
+          ],
+          "ticks": [
+            "60",
+            "66"
+          ],
+          "zAxis": true,
+          "shades": [
+            {
+              "from": null,
+              "to": "66",
+              "color": "BLUE"
+            }
+          ],
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.5+0.4332"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "16개의 표본평균"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "M",
+              "mean": "60",
+              "sd": "1",
+              "label": "표본평균"
+            }
+          ],
+          "ticks": [
+            "59.5",
+            {"x":"60","hideZ":true}
+          ],
+          "zAxis": true,
+          "shades": [
+            {
+              "from": null,
+              "to": "59.5",
+              "color": "WARM"
+            }
+          ],
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.5-0.1915"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "P(X\\le66)+P(Z\\le-1.5)=1$</div>",
+  "caption": "모집단 N(60,4²)의 66 이하 누적 영역과 표본평균 N(60,1²)의 59.5 이하 꼬리를 다른 패널로 표현한다.",
+  "accessibilityDescription": "모집단 N(60,4²)의 66 이하 누적 영역과 표본평균 N(60,1²)의 59.5 이하 꼬리를 다른 패널로 표현한다.",
+  "newVisualInformation": [
+    "모집단 N(60,4²)의 66 이하 누적 영역과 표본평균 N(60,1²)의 59.5 이하 꼬리를 다른 패널로 표현한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q19c1",
+      "condition": "평균 60, 66 이하 .9332에서 모표준편차 4",
+      "mappedTo": [
+        "panels.0.plan.chart.curves",
+        "panels.0.plan.chart.ticks",
+        "panels.0.plan.chart.shades",
+        "panels.0.plan.chart.areaLabels"
+      ]
+    },
+    {
+      "id": "q19c2",
+      "condition": "표본평균 표준오차 1, 59.5의 z=−0.5, 왼쪽 꼬리 .3085",
+      "mappedTo": [
+        "panels.1.plan.chart.curves",
+        "panels.1.plan.chart.ticks",
+        "panels.1.plan.chart.shades",
+        "panels.1.plan.chart.areaLabels"
+      ]
+    }
+  ]
 }

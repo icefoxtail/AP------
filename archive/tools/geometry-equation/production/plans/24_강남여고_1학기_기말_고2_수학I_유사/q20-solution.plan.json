@@ -1,11 +1,50 @@
 {
   "capability": "stat-chart-figure-v1",
-  "chart": { "kind": "TREE", "root": { "label": "1", "children": [
-    { "label": "3", "children": [{ "label": "7" }, { "label": "13" }] },
-    { "label": "5", "children": [{ "label": "11" }, { "label": "21" }] }
-  ] } },
-  "caption": "p(0)에서 도달한 p(1)을 시작으로 2k+1, 4k+1을 적용한 초기 생성 나무",
-  "accessibilityDescription": "1에서 3과 5로, 3에서 7과 13으로, 5에서 11과 21로 이어지는 생성 규칙의 일부를 가지 나무로 보여 준다.",
-  "sourceConditions": [{ "id": "q20", "condition": "p(0)은 참이고 p(k)가 참이면 p(2k+1), p(4k+1)도 참이다.", "mappedTo": "PRESERVED_ARCHIVE_BANK" }],
-  "newVisualInformation": ["수학적 귀납 생성 규칙의 초기 가지 구조", "뿌리 1은 0에서 생성하며 이후 2k+1 및 4k+1로 확장"]
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "1",
+      "children": [
+        {
+          "label": "3",
+          "children": [
+            {
+              "label": "7"
+            },
+            {
+              "label": "13"
+            }
+          ]
+        },
+        {
+          "label": "5",
+          "children": [
+            {
+              "label": "11"
+            },
+            {
+              "label": "21"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "p(0)에서 두 규칙 모두 p(1)을 생성하므로 중복을 제거한 뒤 1을 뿌리로 초기 생성 나무를 그린다.",
+  "accessibilityDescription": "0에서 두 규칙으로 같은 1이 생성된다. 중복 제거 후 1에서 3과 5, 3에서 7과 13, 5에서 11과 21로 이어지는 일부 생성 관계를 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "q20",
+      "condition": "(가) $p(0)$이 참이다.  \n(나) $p(k)$가 참이면 $p(2k + 1)$과 $p(4k + 1)$도 참이다.",
+      "mappedTo": [
+        "chart.root",
+        "chart.root.children[0]",
+        "chart.root.children[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 생성 규칙에서 중복되는 1 이후의 초기 가지 구조",
+    "전체 닫힘집합이 아닌 대표 생성 나무"
+  ]
 }

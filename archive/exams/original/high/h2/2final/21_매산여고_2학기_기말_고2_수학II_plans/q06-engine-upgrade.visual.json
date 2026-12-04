@@ -113,20 +113,32 @@
           "family": "piecewise-discontinuous"
         },
         "caption": "속도와 시간 그래프",
-        "sourceQuote": "시각 t초에서 속도 v(t)의 그래프",
+        "sourceQuote": "시각 $t$초에서 속도 $v(t)$의 그래프가 다음과 같을 때",
         "sourceConditions": [
           {
             "id": "S1",
-            "condition": "(0,0),(1,4),(2,0),(3,−4),(4,−4),(5,0),(6,4),(8,4),(9,0)을 잇는 속도 그래프",
+            "condition": "현행 문제 그림의 꺾은선은 (0,0),(1,4),(3,-4),(4,-4),(6,4),(8,4),(9,0)을 순서대로 잇는다. 각 조각의 정의 구간은 [0,1),[1,3),[3,4),[4,6),[6,8),[8,9]이고 인접 조각의 끝값은 같아 전체 그래프는 연속이다.",
             "mappedTo": [
-              "graphPlan.pieces",
-              "graphPlan.breakpoints",
-              "graphPlan.sourceDomain"
+              "graphPlan.pieces"
+            ]
+          },
+          {
+            "id": "S2",
+            "condition": "원문은 9초 동안의 속도 v(t)를 t에 대하여 제시한다. 전체 시간 구간 [0,9]는 여섯 조각의 domain으로 구현하며, 눈금과 축 제목을 보존한다. 보기의 참·거짓이나 정답은 문제 그림에 추가하지 않는다.",
+            "mappedTo": [
+              "graphPlan.pieces[0].domain",
+              "graphPlan.pieces[1].domain",
+              "graphPlan.pieces[2].domain",
+              "graphPlan.pieces[3].domain",
+              "graphPlan.pieces[4].domain",
+              "graphPlan.pieces[5].domain",
+              "graphPlan.axisTickValues",
+              "graphPlan.axisTitles"
             ]
           }
         ],
         "newVisualInformation": [
-          "주어진 속도 그래프의 축과 꺾은 선을 읽기 쉽게 다시 그린다."
+          "주어진 속도 그래프의 축·눈금과 연속인 꺾은선을 그대로 보존한다. 운동 방향·이동거리·정답에 관한 새로운 풀이 정보는 문제 그림에 표시하지 않는다."
         ],
         "assetPath": "archive/assets/images/21_매산여고_2학기_기말_고2_수학II/q06.svg",
         "accessibilityDescription": "속도와 시간 그래프 그림."

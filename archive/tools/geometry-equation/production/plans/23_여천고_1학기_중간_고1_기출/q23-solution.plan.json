@@ -1,0 +1,48 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["0", "36", "-4"],
+    "sourceDomain": { "kind": "INTERVAL", "range": [1, 8] },
+    "domain": [1, 8],
+    "viewport": [0, 9, 0, 90],
+    "applicationAxes": true,
+    "axisVariable": "m",
+    "requiredPoints": [
+      { "id": "A", "x": 4, "y": 80 },
+      { "id": "V", "x": 4.5, "y": 81 },
+      { "id": "B", "x": 5, "y": 80 }
+    ],
+    "axisTickValues": { "x": [2, 4, 6, 8], "y": [20, 40, 60, 80] }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "막대 개수 m은 1부터 8까지 정수다. 넓이 S=−4m²+36m의 실수 확장 그래프에서 꼭짓점 m=9/2의 81은 만들 수 없고, m=4 또는 5일 때 80cm²가 최대다.",
+  "accessibilityDescription": "가로축 m은 한 변에 놓는 막대 개수, 세로축은 넓이이다. 연속 포물선의 꼭짓점은 (9/2,81)이지만 실제 가능한 정수 m에서 가장 높은 점은 (4,80)과 (5,80)이다.",
+  "sourceQuote": "길이가 2cm인 막대 18개를 빈틈없이 연결하여",
+  "sourceConditions": [
+    {
+      "id": "integer_rod_count",
+      "condition": "각 변에 사용하는 막대 개수 m,n은 양의 정수이고 m+n=9이므로 m=1,…,8이다.",
+      "mappedTo": ["graphPlan.sourceDomain.range", "graphPlan.axisVariable"]
+    },
+    {
+      "id": "area_polynomial",
+      "condition": "가로 2m, 세로 2(9−m) cm이므로 S=4m(9−m)=−4m²+36m이다.",
+      "mappedTo": ["graphPlan.coefficients", "graphPlan.applicationAxes"]
+    },
+    {
+      "id": "real_vertex",
+      "condition": "실수로 확장한 이차식은 m=9/2에서 81을 갖지만 이 값은 막대 개수가 아니므로 불가능하다.",
+      "mappedTo": ["graphPlan.requiredPoints[1]"]
+    },
+    {
+      "id": "discrete_optimum",
+      "condition": "인접한 정수 m=4와 m=5에서 각각 S=80이고 이보다 큰 실현 가능한 값은 없다.",
+      "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.requiredPoints[2]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 연결 해설 그림이 없는 q23에서 연속 포물선 꼭짓점 81과 실제 막대 개수 제약의 차이를 드러낸다.",
+    "정수 m=4와 m=5의 대칭인 두 후보에서 넓이 80이 같음을 별도 점으로 보이며 81을 정답으로 오독하지 않게 한다."
+  ]
+}

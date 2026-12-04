@@ -1,0 +1,74 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "40",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "구입이 저렴",
+        "color": "BLUE"
+      },
+      {
+        "kind": "POINTS",
+        "label": "개월 수",
+        "points": [
+          {
+            "id": "P0",
+            "value": "39",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P1",
+            "value": "40",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P2",
+            "value": "41",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "40개월에는 구입과 대여 비용이 같고, 41개월부터 구입이 더 저렴하다. 열린 경계 40과 최초의 정수 41을 구별한다.",
+  "accessibilityDescription": "구입이 저렴해지는 열린 하한 40과 39·40·41개월의 비교.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "엄격한 하한",
+      "mappedTo": "numberLine.rows[0].pieces[0].lo",
+      "sourceQuote": "x &> 40"
+    },
+    {
+      "id": "c2",
+      "condition": "비용 같음의 경계",
+      "mappedTo": "numberLine.rows[1].points[1]",
+      "sourceQuote": "480000 &< 12000x"
+    },
+    {
+      "id": "c3",
+      "condition": "최초의 정수",
+      "mappedTo": "numberLine.rows[1].points[2]",
+      "sourceQuote": "최소 $41$개월 이상"
+    }
+  ],
+  "newVisualInformation": [
+    "구입이 저렴해지는 열린 하한 40과 39·40·41개월의 비교."
+  ]
+}

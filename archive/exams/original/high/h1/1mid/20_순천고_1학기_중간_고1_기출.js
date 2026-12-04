@@ -752,7 +752,12 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "level": "중",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_기출/q17-solution.svg",
+    "solutionImageAlt": "열린 끝점 -2와 4 사이의 구간이 강조되며, 그 안의 다섯 정수 -1, 0, 1, 2, 3이 표시된 수직선이다.",
+    "solutionImageCaption": "|x+1|+|x-3|<6의 해는 -2<x<4이고, 해당 정수는 -1, 0, 1, 2, 3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_순천고_1학기_중간_고1_기출/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -837,7 +842,12 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "level": "중",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_기출/q19-solution.svg",
+    "solutionImageAlt": "첫 줄은 -2보다 큰 수, 둘째 줄은 -4부터 -1까지의 닫힌 구간, 마지막 줄은 -2에서 열린 점이고 -1에서 닫힌 점인 공통 범위를 보여 준다.",
+    "solutionImageCaption": "x>-2와 -4≤x≤-1의 교집합은 -2<x≤-1이다. 열린 왼쪽 끝과 닫힌 오른쪽 끝을 구별한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_순천고_1학기_중간_고1_기출/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -880,7 +890,12 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "level": "중",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_기출/q20-solution.svg",
+    "solutionImageAlt": "하루 7대일 때 계약 수량은 203 초과 210 이하, 하루 9대일 때는 198 초과 207 이하이다. 세 번째 수직선에는 두 범위의 공통부분인 정수 204에서 207까지가 강조되어 있다.",
+    "solutionImageCaption": "계약 수량 N은 203<N≤210 및 198<N≤207을 만족하므로 자연수 N은 204, 205, 206, 207이다. 따라서 하루 10대 생산하면 21일 걸린다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_순천고_1학기_중간_고1_기출/q20-solution.plan.json"
   },
   {
     "id": 21,

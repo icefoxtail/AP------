@@ -176,7 +176,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_순천여고_1학기_중간_고1_유사/q4-solution.svg",
+    "solutionImageAlt": "위로 열린 이차함수와 기울기 1인 직선이 한 점 T에서 접하는 그림이다.",
+    "solutionImageCaption": "a=7일 때 포물선 y=2x²−3x+7은 직선 y=x+5와 T(1,6)에서 접한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천여고_1학기_중간_고1_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -528,7 +534,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_순천여고_1학기_중간_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "닫힌 구간 마이너스 1부터 3까지 포물선 y=(x−2)²가 x=2에서 x축에 닿는다.",
+    "solutionImageCaption": "정수 a의 최대 허용값 3을 대입하면 f(x)=(x−2)²이며 −1≤x≤3에서 최소가 0이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천여고_1학기_중간_고1_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -748,7 +759,12 @@ window.questionBank = [
     "integrationPattern": "CASE_SPLIT",
     "rpmPrimaryRecordId": "H1-RPM-045",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_순천여고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "x=마이너스 4와 x=2에서 이어진 세 직선 구간이며 가장 낮은 점 V는 (2,6)이다.",
+    "solutionImageCaption": "f(x)=2|x−2|+|x+4|는 x=−4,2에서 꺾이며 전체 최솟값은 f(2)=6이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천여고_1학기_중간_고1_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -794,7 +810,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-047",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_순천여고_1학기_중간_고1_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_순천여고_1학기_중간_고1_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/23_순천여고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "수직선 세 줄의 공통 부분이 열린 구간 5/3부터 10/3까지임을 나타낸다.",
+    "solutionImageCaption": "직사각형 넓이가 두 직각삼각형보다 각각 클 조건은 5/3<a<5와 0<a<10/3으로, 공통 범위는 5/3<a<10/3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천여고_1학기_중간_고1_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -882,7 +903,12 @@ window.questionBank = [
     "integrationPattern": "CASE_SPLIT",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_순천여고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "수직선에 1/3, 1, 3이 왼쪽부터 순서대로 표시되어 있고 1은 경우 분리 경계이다.",
+    "solutionImageCaption": "g(t)=0의 두 해 1/3과 3은 각각 t≤1, t>1인 경우에 속한다. 경계 t=1을 수직선에 함께 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천여고_1학기_중간_고1_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -960,7 +986,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-047",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_순천여고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_순천여고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/23_순천여고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설에서 구한 f(x)−g(x)=1−x²의 그래프는 −1≤x≤1에서 x축 위에 있어 조건의 해집합과 일치한다.",
+    "solutionImageCaption": "해설에서 구한 f(x)−g(x)=1−x²의 그래프는 −1≤x≤1에서 x축 위에 있어 조건의 해집합과 일치한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -999,6 +1029,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_순천여고_1학기_중간_고1_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_순천여고_1학기_중간_고1_유사/q23-problem.plan.json",
+    "solutionImage": "assets/images/23_순천여고_1학기_중간_고1_유사/q23-solution.svg",
+    "solutionImageAlt": "열린 구간 0<t<4에서 아래로 열린 둘레 함수 그래프의 꼭짓점 V는 (1,34)이다.",
+    "solutionImageCaption": "둘레 L(t)=−2(t−1)²+34는 0<t<4에서 t=1일 때 최대 34를 갖는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천여고_1학기_중간_고1_유사/q23-solution.plan.json",
+    "image": "assets/images/23_순천여고_1학기_중간_고1_유사/q23-problem.svg",
+    "imageAlt": "x축과 포물선 y=x²−16 사이에 직사각형 ABCD가 놓이고 A와 D는 x축, B와 C는 포물선에 있다.",
+    "imageCaption": "이차함수 y=x²−16의 그래프와 x축 사이에 내접 직사각형 ABCD가 놓여 있다.",
+    "imageSize": "full"
   }
 ];

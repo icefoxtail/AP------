@@ -1,0 +1,63 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "첫째식은 실근 없음"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "6",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "둘째식은 두 실근"
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true,
+        "label": "가능한 정수"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 판별식의 부호와 정수 조건"
+  },
+  "caption": "서로 다른 실근이 두 개인 정수 k는 2,3,4,5",
+  "accessibilityDescription": "판별식의 부호경계와 정수매개변수 선택범위를 함께 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$f(x)=x^2-2x+5$",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    },
+    {
+      "id": "derived",
+      "condition": "서로 다른 실근이 두 개인 정수 k는 2,3,4,5",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "판별식의 부호경계와 정수매개변수 선택범위를 함께 표시한다."
+  ]
+}

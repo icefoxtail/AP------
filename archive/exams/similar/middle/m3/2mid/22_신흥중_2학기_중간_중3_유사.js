@@ -186,7 +186,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_신흥중_2학기_중간_중3_유사/q04-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "꼭짓점 (-2,-5)과 y절편 -2를 가진 포물선의 그래프.",
+    "solutionImageCaption": "해설 그래프: f(x)=3/4(x+2)^2-5. 꼭짓점 (-2,-5)와 y절편 -2를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_신흥중_2학기_중간_중3_유사/q04-solution.plan.json",
+    "image": "assets/images/22_신흥중_2학기_중간_중3_유사/q4-problem.svg",
+    "imageAlt": "꼭짓점 (-2,-5)과 y절편 -2를 가진 포물선의 그래프.",
+    "imageCaption": "꼭짓점 (-2,-5)과 y절편 -2를 가진 포물선의 그래프.",
+    "imageSize": "full"
   },
   {
     "id": 5,
@@ -283,11 +292,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 6,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_신흥중_2학기_중간_중3_유사/q06-problem.plan.json",
     "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q06-solution.svg",
     "solutionImageAlt": "해설 그림: 위로 볼록하고 꼭짓점의 x좌표가 양수이며 y절편이 양수인 포물선.",
     "solutionImageCaption": "위로 볼록하고 꼭짓점의 x좌표가 양수이며 y절편이 양수인 포물선.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_신흥중_2학기_중간_중3_유사/q6-problem.svg",
+    "imageAlt": "위로 볼록하고 꼭짓점의 x좌표가 양수이며 y절편이 양수인 포물선.",
+    "imageCaption": "위로 볼록하고 꼭짓점의 x좌표가 양수이며 y절편이 양수인 포물선.",
+    "imageSize": "full"
   },
   {
     "id": 7,
@@ -772,7 +785,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "꼭짓점 (5,2), y절편 27인 포물선과 축 x=5를 보여 주는 해설 그래프.",
+    "solutionImageCaption": "꼭짓점 (5,2), y절편 27인 포물선과 축 x=5를 보여 주는 해설 그래프.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_신흥중_2학기_중간_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,

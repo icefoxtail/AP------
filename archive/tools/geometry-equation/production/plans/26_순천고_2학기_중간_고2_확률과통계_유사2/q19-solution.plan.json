@@ -20,13 +20,34 @@
   },
   "caption": "E는 세 카드의 합이 3의 배수, F는 곱이 3의 배수라는 사건이다. 정확히 하나만 참인 영역은 E와 F의 대칭차다. 전체 504개에서 합집합 396, 교집합 168을 계산하면 대칭차 228개이므로 19/42이다.",
   "newVisualInformation": [
-    "E와 F가 겹친 부분은 제외하고 좌우의 대칭차 영역만 색칠"
+    "E와 F가 겹친 부분은 제외하고 좌우의 대칭차 영역만 색칠",
+    "대칭차 크기 228은 캡션의 계산 근거이며 별도의 영역 숫자 렌더를 주장하지 않는다."
   ],
   "sourceConditions": [
     {
       "id": "source",
-      "condition": "$1$부터 $9$까지의 수가 하나씩 적힌 카드 $9$장에서 서로 다른 카드 $3$장을 순서대로 뽑아 수를 $a,b,c$라 하자. $a+b+c$가 $3$의 배수인 조건과 $abc$가 $3$의 배수인 조건 중 정확히 하나만 성립할 확률은? [4.7점]",
-      "mappedTo": "diagram.sets,diagram.shade"
+      "condition": "조건 중 정확히 하나만 성립할 확률은?",
+      "mappedTo": [
+        "diagram.shade"
+      ]
+    },
+    {
+      "id": "sample",
+      "condition": "전체 순서 있는 추출 504, 합의 배수 사건 180, 곱의 배수 사건 384.",
+      "mappedTo": [
+        "diagram.universe.count",
+        "diagram.sets.0.count",
+        "diagram.sets.1.count"
+      ]
+    },
+    {
+      "id": "region",
+      "condition": "대칭차 228, 두 사건 중 정확히 하나 성립 영역만 음영.",
+      "mappedTo": [
+        "diagram.shade",
+        "diagram.sets",
+        "diagram.universe"
+      ]
     }
   ],
   "accessibilityDescription": "두 사건의 벤다이어그램. 전체 504개 중 합이 3의 배수인 사건 E와 곱이 3의 배수인 사건 F의 겹치지 않는 두 부분만 음영 표시한다."

@@ -133,7 +133,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_한영고_1학기_중간_고1_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_한영고_1학기_중간_고1_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/23_한영고_1학기_중간_고1_유사/q3-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선 y=2x²−8x+5와 최솟점 V(2,−3)을 좌표축에 표시한다.",
+    "solutionImageCaption": "y=2(x−2)²−3에서 꼭짓점 V(2,−3)이 최솟값 −3을 결정하고, a−b=2−(−3)=5이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_한영고_1학기_중간_고1_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -486,7 +491,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-045",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_한영고_1학기_중간_고1_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_한영고_1학기_중간_고1_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/23_한영고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "수직선에서 2와 8은 열린 원, 그 사이의 정수 3에서 7까지는 정수점으로 나타낸다.",
+    "solutionImageCaption": "|x−5|<3은 2<x<8이므로 열린 양 끝점 사이 정수 3, 4, 5, 6, 7의 합은 25이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_한영고_1학기_중간_고1_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -663,7 +673,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_한영고_1학기_중간_고1_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_한영고_1학기_중간_고1_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/23_한영고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "닫힌 정의역 0부터 1까지만 그린 아래로 오목한 포물선 조각과 양 끝점 (0,0), (1,7)을 표시한다.",
+    "solutionImageCaption": "a=4이면 f(x)=−x²+8x이며, 닫힌 구간 0≤x≤1에서는 증가하므로 오른쪽 끝점 B(1,7)에서 최대 7이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_한영고_1학기_중간_고1_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -740,7 +756,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-028",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_한영고_1학기_중간_고1_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_한영고_1학기_중간_고1_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/23_한영고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "포물선 y=x²+4x+5가 최솟점 V(−2,1)에서도 x축 위에 있고 x축과 만나지 않음을 보여 준다.",
+    "solutionImageCaption": "k의 최소 정수 5를 대입하면 y=(x+2)²+1이고, 꼭짓점 (−2,1)이 x축 위에 있어 실근이 없다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_한영고_1학기_중간_고1_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -855,7 +876,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_한영고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_한영고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/23_한영고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "두 포물선 f와 g를 한 좌표축에 겹쳐 그리며, f의 꼭짓점 (−3,−4), 위로 4만큼 이동한 g의 접점 (−3,0)을 표시한다.",
+    "solutionImageCaption": "f(x)=x²+6x+5는 x=−5,−1에서 x축과 만나고, 4만큼 올린 g(x)=f(x)+4=(x+3)²은 T(−3,0)에서 x축에 접한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_한영고_1학기_중간_고1_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -894,6 +920,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-045",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_한영고_1학기_중간_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_한영고_1학기_중간_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/23_한영고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "수직선 세 줄에서 x>6, x≤9, 교집합 6<x≤9를 차례로 표시하고 6은 열린 끝점, 9는 닫힌 끝점으로 표시한다.",
+    "solutionImageCaption": "−3a=6, (a+2b)/2=9이므로 두 조건 x>6과 x≤9의 공통 범위는 6<x≤9이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_한영고_1학기_중간_고1_유사/q21-solution.plan.json"
   }
 ];

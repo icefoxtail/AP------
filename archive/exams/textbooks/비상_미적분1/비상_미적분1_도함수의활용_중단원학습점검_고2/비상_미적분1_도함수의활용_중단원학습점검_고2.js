@@ -143,7 +143,13 @@ window.questionBank = [
     "content": "함수 $f(x)=x^3+x+1$에 대하여 닫힌구간 $[-1, a]$에서 평균값 정리를 만족시키는 실수 $c$의 값이 $1$일 때, 실수 $a$의 값을 구하시오. (단, $a>1$)",
     "choices": [],
     "answer": "$2$",
-    "solution": "[풀이 전략]\n평균값 정리에서 $f'(c)=\\frac{f(a)-f(-1)}{a-(-1)}$이다.\n[단계별 풀이]\n$f'(x)=3x^2+1$이므로 $f'(1)=4$이다.\n$f(-1)=-1-1+1=-1$이고 $f(a)=a^3+a+1$이므로 $\\frac{f(a)-f(-1)}{a+1}=\\frac{a^3+a+2}{a+1}=a^2-a+2$이다. ($a^3+a+2=(a+1)(a^2-a+2)$)\n$a^2-a+2=4$이므로 $a^2-a-2=0$, $(a-2)(a+1)=0$이다.\n$a>1$이므로 $a=2$이다.\n[결론]\n$2$"
+    "solution": "[풀이 전략]\n평균값 정리에서 $f'(c)=\\frac{f(a)-f(-1)}{a-(-1)}$이다.\n[단계별 풀이]\n$f'(x)=3x^2+1$이므로 $f'(1)=4$이다.\n$f(-1)=-1-1+1=-1$이고 $f(a)=a^3+a+1$이므로 $\\frac{f(a)-f(-1)}{a+1}=\\frac{a^3+a+2}{a+1}=a^2-a+2$이다. ($a^3+a+2=(a+1)(a^2-a+2)$)\n$a^2-a+2=4$이므로 $a^2-a-2=0$, $(a-2)(a+1)=0$이다.\n$a>1$이므로 $a=2$이다.\n[결론]\n$2$",
+    "solutionImage": "assets/images/비상_미적분1_도함수의활용_중단원학습점검_고2/q5-solution.svg",
+    "solutionImageAlt": "삼차곡선의 구간 양 끝을 연결한 할선과 구간 내부 C(1,3)의 접선이 평행하여 평균값 정리를 보여 준다.",
+    "solutionImageCaption": "a=2일 때 양끝 A(-1,-1), B(2,11)의 할선과 c=1에서의 접선은 모두 기울기 4로 평행하다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_미적분1_도함수의활용_중단원학습점검_고2/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -203,7 +209,12 @@ window.questionBank = [
     "image": "assets/images/비상_미적분1_도함수의활용_중단원학습점검_고2/q7-problem.svg",
     "imageAlt": "최고차항 계수가 −1인 삼차함수의 도함수 그래프. x=0과 2를 지나는 아래로 열린 포물선이다.",
     "imageCaption": "최고차항 계수가 −1인 삼차함수의 도함수 그래프. x=0과 2를 지나는 아래로 열린 포물선이다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/비상_미적분1_도함수의활용_중단원학습점검_고2/q7-solution.svg",
+    "solutionImageAlt": "삼차함수의 x=0인 극소점 높이 3과 x=2인 극대점 높이 7을 함께 표시한 그래프.",
+    "solutionImageCaption": "도함수의 영점 x=0에서 극솟값 f(0)=3, x=2에서 극댓값 f(2)=7을 갖는 원함수 y=-x³+3x²+3.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_미적분1_도함수의활용_중단원학습점검_고2/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -371,7 +382,12 @@ window.questionBank = [
     "content": "함수 $f(x)=2x^3-3x^2-12x+4$에 대하여 방정식 $|f(x)|-k=0$이 서로 다른 $5$개의 실근을 갖도록 하는 실수 $k$의 값을 구하시오.",
     "choices": [],
     "answer": "$11$",
-    "solution": "[풀이 전략]\n$y=|f(x)|$의 그래프와 직선 $y=k$의 교점의 개수가 $5$개가 되는 $k$를 찾는다.\n[단계별 풀이]\n$f'(x)=6x^2-6x-12=6(x-2)(x+1)$이다. $x=-1$에서 극대, $x=2$에서 극소이다.\n극댓값 $f(-1)=-2-3+12+4=11$, 극솟값 $f(2)=16-12-24+4=-16$이다.\n$|f(x)|=k$는 $f(x)=k$ 또는 $f(x)=-k$ ($k>0$)이다.\n$f(x)=k$의 실근의 개수: $0<k<11$이면 $3$개, $k=11$이면 $2$개, $k>11$이면 $1$개이다.\n$f(x)=-k$의 실근의 개수: $0<k<16$이면 $3$개 ($-16<-k<0$), $k=16$이면 $2$개, $k>16$이면 $1$개이다.\n합이 $5$개인 경우는 $k=11$일 때 $2+3=5$이다. ($0<k<11$이면 $6$개, $11<k<16$이면 $1+3=4$개)\n[결론]\n$11$"
+    "solution": "[풀이 전략]\n$y=|f(x)|$의 그래프와 직선 $y=k$의 교점의 개수가 $5$개가 되는 $k$를 찾는다.\n[단계별 풀이]\n$f'(x)=6x^2-6x-12=6(x-2)(x+1)$이다. $x=-1$에서 극대, $x=2$에서 극소이다.\n극댓값 $f(-1)=-2-3+12+4=11$, 극솟값 $f(2)=16-12-24+4=-16$이다.\n$|f(x)|=k$는 $f(x)=k$ 또는 $f(x)=-k$ ($k>0$)이다.\n$f(x)=k$의 실근의 개수: $0<k<11$이면 $3$개, $k=11$이면 $2$개, $k>11$이면 $1$개이다.\n$f(x)=-k$의 실근의 개수: $0<k<16$이면 $3$개 ($-16<-k<0$), $k=16$이면 $2$개, $k>16$이면 $1$개이다.\n합이 $5$개인 경우는 $k=11$일 때 $2+3=5$이다. ($0<k<11$이면 $6$개, $11<k<16$이면 $1+3=4$개)\n[결론]\n$11$",
+    "solutionImage": "assets/images/비상_미적분1_도함수의활용_중단원학습점검_고2/q13-solution.svg",
+    "solutionImageAlt": "삼차곡선의 극댓값 11과 극솟값 -16, 수평선 y=11과 y=-11을 함께 표시한다.",
+    "solutionImageCaption": "f(x)=2x³-3x²-12x+4에서 f(x)=11은 두 근, f(x)=-11은 세 근이므로 |f(x)|=11의 서로 다른 근은 다섯 개이다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_미적분1_도함수의활용_중단원학습점검_고2/q13-solution.plan.json"
   },
   {
     "id": 14,

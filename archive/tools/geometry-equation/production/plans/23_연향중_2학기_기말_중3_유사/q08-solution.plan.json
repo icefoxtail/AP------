@@ -1,0 +1,229 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "M",
+    "H",
+    "O"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sMH",
+      "refs": [
+        "M",
+        "H"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arcAB",
+        "circle": "circ",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CW"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lAB",
+        "ownerSegment": "sAB",
+        "text": "16",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lMH",
+        "ownerSegment": "sMH",
+        "text": "4",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      }
+    ],
+    "segmentColors": [
+      {
+        "segments": [
+          "sAB"
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rM",
+      "refs": [
+        "A",
+        "M",
+        "H"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 440
+  },
+  "hiddenPointNames": [
+    "O",
+    "H"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "(r-4)²+8²=r²이므로 r=10 cm.",
+  "accessibilityDescription": "원호의 현 AB 길이는 16cm이고 중점 M에서 호까지의 수선 길이는 4cm이다. 중심 O, OA와 OM이 직각삼각형 OMA를 이룬다.",
+  "newVisualInformation": [
+    "현 AB의 길이 16센티미터",
+    "중점 M에서 호까지의 수선 길이 4센티미터",
+    "풀이의 결정적인 도형 정보 (segmentColors)를 강조한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "given-figure",
+      "condition": "다음 그림은 깨진 원 모양의 기와를 복원하기 위해 측정한 것이다. 원 위의 두 점 $A, B$를 잇는 현의 길이가 $16\\rm,cm$이고 현 $\\overline{AB}$의 중점 $M$에서 호까지의 수선의 길이가 $4\\rm,cm$일 때, 원래 기와의 반지름의 길이는?",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "solved-relation",
+      "condition": "원래 기와의 원의 반지름의 길이를 $r\\rm,cm$라 하자. 현 $\\overline{AB}$의 중점을 $M$이라 하면 $\\overline{AM} = 8\\rm,cm$이다. 원의 중심 $O$에서 현 $\\overline{AB}$까지의 거리는 $r - 4$이다. 직각삼각형 $OMA$에서 피타고라스 정리에 의하여 $$r^2 = 8^2 + (r - 4)^2$$ $$r^2 = 64 + r^2 - 8r + 16$$ $$8r = 80 \\implies r = 10\\rm,cm$$",
+      "mappedTo": [
+        "planeMarks.segmentColors",
+        "caption"
+      ]
+    }
+  ],
+  "sourceQuote": "원래 기와의 원의 반지름의 길이를 $r\\rm,cm$라 하자"
+}

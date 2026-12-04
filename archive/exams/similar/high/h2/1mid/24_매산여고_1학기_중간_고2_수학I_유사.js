@@ -176,7 +176,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_수학I_유사/q4-solution.svg",
+    "solutionImageAlt": "오른쪽으로 갈수록 내려가는 로그곡선과 점 (-2,2), 점선으로 표시한 x=-3을 함께 보여 준다.",
+    "solutionImageCaption": "밑이 1/2인 감소 로그곡선은 (-2,2)를 지나며, 세로 점근선은 x=-3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_수학I_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -220,7 +225,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_수학I_유사/q5-solution.svg",
+    "solutionImageAlt": "원점 O를 지나는 감소 지수곡선과 아래쪽 수평 점근선을 보여 주어 세 번째 사분면에 들어가지 않음을 확인한다.",
+    "solutionImageCaption": "k=-4일 때 감소 지수곡선은 원점을 통과하고, x가 음수인 구간에서는 x축 위쪽에 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_수학I_유사/q05-solution-reviewed.plan.json"
   },
   {
     "id": 6,
@@ -397,7 +407,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_수학I_유사/q9-solution.svg",
+    "solutionImageAlt": "감소하는 코사인 곡선에 두 수평 기준선과 π/3의 빈 원, 3π/4의 찬 원을 표시한다.",
+    "solutionImageCaption": "0≤x<π에서 코사인 그래프는 감소한다. π/3은 열린 경계, 3π/4는 닫힌 경계로 표시했다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_수학I_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -793,7 +808,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "위 패널에서 n=4 직선은 첫째와 둘째 로그 조각에 각각 한 번 만나며, 아래 패널에서 n=40 직선은 둘째와 셋째 로그 조각에 각각 한 번 만난다.",
+    "solutionImageCaption": "로그의 소수부분은 [1,10), [10,100), [100,1000)의 세 조각이다. n=4 및 n=40의 대표 직선은 각각 이웃한 두 조각과 교차한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_수학I_유사/q18-solution-reviewed.plan.json"
   },
   {
     "id": 19,
@@ -837,7 +857,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "왼쪽 증가 로그곡선과 오른쪽 감소 지수곡선의 접합점 (5,4), 기준선 y=1의 두 교점을 보여 준다.",
+    "solutionImageCaption": "x=5에서 두 조각이 높이 4로 이어지고, 높이 1은 x=3/2와 x=9에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_수학I_유사/q19-solution-reviewed.plan.json"
   },
   {
     "id": 20,
@@ -925,7 +950,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "x가 3부터 7까지인 코사인곡선에 두 극점 x=4와 6을 표시한다.",
+    "solutionImageCaption": "3≤x≤7에서 코사인곡선은 x=4에서 최솟값 1, x=6에서 최댓값 7을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_수학I_유사/q21-solution-reviewed.plan.json"
   },
   {
     "id": 22,

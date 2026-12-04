@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      8,
+      -2,
+      14
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "color": "BLUE",
+        "label": "y=x+4"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "5/3"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "color": "WARM",
+        "label": "y=5x/3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "3",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "6",
+          "y": "10",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "결정된 직선과 y=5x/3의 공통점에서 p=6이다.",
+  "accessibilityDescription": "첫 직선 위의 주어진 점과 두 번째 관계의 교점 (6,10).",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "결정된 방정식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$-2x + 2y = 8$이고, $\\left(p, \\dfrac{5"
+    },
+    {
+      "id": "c2",
+      "condition": "두 번째 점 관계",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "\\dfrac{5}{3}p\\right)$를 대입하면  \n\n\n$$\n\\"
+    },
+    {
+      "id": "c3",
+      "condition": "첫 점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$(-1, 3)$을 $ax+2y=8$에 대입하면  \n\n\n$$\n\\b"
+    },
+    {
+      "id": "c4",
+      "condition": "공통점의 x좌표",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "p = 8 \\times \\dfrac{3}{4} = 6  \n\\end"
+    }
+  ],
+  "newVisualInformation": [
+    "첫 직선 위의 주어진 점과 두 번째 관계의 교점 (6,10)."
+  ]
+}

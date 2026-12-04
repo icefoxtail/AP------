@@ -1,0 +1,271 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lAC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAC",
+          "lBD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "D",
+    "B",
+    "C",
+    "O"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    }
+  ],
+  "coordinateLabels": [],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "p1",
+        "count": 1,
+        "segments": [
+          "sDA",
+          "sBC"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "r1",
+        "fill": "BLUE",
+        "label": "12",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "O"
+            ]
+          }
+        ],
+        "factRole": "CONCLUSION",
+        "labelName": "△ABO",
+        "unit": "cm^2"
+      },
+      {
+        "id": "r2",
+        "fill": "WARM",
+        "label": "6",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "D",
+              "O"
+            ]
+          }
+        ],
+        "factRole": "CONCLUSION",
+        "labelName": "△ADO",
+        "unit": "cm^2"
+      }
+    ]
+  },
+  "caption": "대표 사다리꼴에서 AD:BC=OD:OB=1:2이다. △ABD의 넓이 18cm²는 △ABO 12cm²와 △ADO 6cm²로 나뉜다.",
+  "accessibilityDescription": "대표 사다리꼴에서 AD:BC=OD:OB=1:2이다. △ABD의 넓이 18cm²는 △ABO 12cm²와 △ADO 6cm²로 나뉜다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대표 사다리꼴과 대각선 교점",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "$\\overline{AD} \\parallel \\overline{BC}"
+    },
+    {
+      "id": "c2",
+      "condition": "평행한 밑변",
+      "mappedTo": "planeMarks.parallels",
+      "sourceQuote": "$\\triangle AOD \\sim \\triangle COB$, 즉 "
+    },
+    {
+      "id": "c3",
+      "condition": "두 삼각형 넓이 비 2:1",
+      "mappedTo": "planeMarks.regions",
+      "sourceQuote": "$\\triangle ABO : \\triangle ADO = \\over"
+    },
+    {
+      "id": "c4",
+      "condition": "넓이 12cm²",
+      "mappedTo": "planeMarks.regions[0]",
+      "sourceQuote": "$\\triangle ABO = 18 \\times \\dfrac{2}{2"
+    }
+  ],
+  "newVisualInformation": [
+    "대표 사다리꼴에서 AD:BC=OD:OB=1:2이다. △ABD의 넓이 18cm²는 △ABO 12cm²와 △ADO 6cm²로 나뉜다."
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  }
+}

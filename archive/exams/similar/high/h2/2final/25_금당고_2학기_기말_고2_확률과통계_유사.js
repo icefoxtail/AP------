@@ -367,8 +367,16 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "확률밀도함수의 그래프와 $x$축으로 둘러싸인 부분의 넓이는 $1$이다.\n이 부분은 사다리꼴 $\\mathrm{OABC}$이고, 윗변 $\\overline{\\mathrm{AB}}=1$, 아랫변 $\\overline{\\mathrm{OC}}=5$, 높이는 $a$이다.\n$\\dfrac12\\times(1+5)\\times a=1$\n$3a=1\\;\\Rightarrow\\;a=\\dfrac13$\n선분 $\\mathrm{OA}$는 $(0,0)$과 $\\left(2,\\dfrac13\\right)$을 지나므로 $f(x)=\\dfrac16x$이고, $f(1)=\\dfrac16$이다.\n$P(1\\le X\\le3)$은 전체 넓이 $1$에서 양 끝의 두 삼각형의 넓이를 뺀 값이다.\n$0\\le X\\le1$인 삼각형의 넓이: $\\dfrac12\\times1\\times\\dfrac16=\\dfrac1{12}$\n$3\\le X\\le5$인 삼각형의 넓이: 밑변 $2$, 높이 $f(3)=\\dfrac13$이므로 $\\dfrac12\\times2\\times\\dfrac13=\\dfrac13$\n연속확률변수에서 한 점의 확률은 $0$이므로\n$P(1\\le X\\le3)=1-\\dfrac1{12}-\\dfrac13$\n$=\\dfrac{12-1-4}{12}=\\dfrac7{12}$\n따라서 정답은 ⑤이다.",
+    "image": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q7-problem.svg",
+    "imageAlt": "발문에 주어진 네 점을 순서대로 이은 확률밀도함수 그래프. 공통 높이는 a로 표시한다.",
+    "imageCaption": "발문에 주어진 네 점을 순서대로 이은 확률밀도함수 그래프. 공통 높이는 a로 표시한다.",
+    "imageSize": "full",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q07-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q07-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q07-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q7-solution.svg",
+    "solutionImageAlt": "A·B 높이 a=1/3, x=1에서 f=1/6, 사다리꼴 전체 면적 1과 [1,3]의 정답 면적 7/12",
+    "solutionImageCaption": "A·B 높이 a=1/3, x=1에서 f=1/6, 사다리꼴 전체 면적 1과 [1,3]의 정답 면적 7/12",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -420,7 +428,11 @@ window.questionBank = [
     "answer": "①",
     "solution": "정규분포 $\\mathrm{N}(52,5^2)$의 확률밀도함수의 그래프는 직선 $x=52$에 대하여 대칭이고, 평균에서 멀어질수록 그래프의 높이가 낮아진다.\n구간 $[a-2,\\,a+6]$의 길이는 $(a+6)-(a-2)=8$로 $a$와 관계없이 일정하다.\n길이가 같은 구간 중에서는 평균을 가운데로 하여 양쪽으로 대칭인 구간의 확률이 가장 크다.\n구간을 한쪽으로 옮기면 평균에서 먼 쪽에 새로 더해지는 부분이 평균에 가까운 쪽에서 빠지는 부분보다 높이가 낮아 확률이 줄어들기 때문이다.\n따라서 구간의 가운데 값이 평균 $52$와 같아야 한다.\n$\\dfrac{(a-2)+(a+6)}2=52$\n$a+2=52\\;\\Rightarrow\\;a=50$\n이때 구간은 $[48,\\,56]$으로 평균 $52$를 중심으로 양쪽 $4$씩 대칭이다.\n따라서 정답은 ①이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q08-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q08-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_기말_고2_확률과통계_유사/q08-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q8-solution.svg",
+    "solutionImageAlt": "N(52,5²), 길이 8을 고정한 최적 구간 [48,56]의 평균 52 기준 좌우 대칭 음영",
+    "solutionImageCaption": "N(52,5²), 길이 8을 고정한 최적 구간 [48,56]의 평균 52 기준 좌우 대칭 음영",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -475,7 +487,11 @@ window.questionBank = [
     "answer": "④",
     "solution": "$P(-1.96\\le Z\\le1.96)=2\\times0.475=0.95$이므로 신뢰도 $95\\%$일 때의 $z$ 값은 $1.96$이다.\n모표준편차 $\\sigma=1.5$를 알고 있으므로 신뢰구간은 표본평균을 중심으로 양쪽에 $1.96\\dfrac{\\sigma}{\\sqrt n}$만큼 벌어진다.\n따라서 신뢰구간의 전체 길이는\n$l=2\\times1.96\\times\\dfrac{1.5}{\\sqrt n}$\n$=\\dfrac{5.88}{\\sqrt n}$\n주어진 길이 조건을 적용하면\n$\\dfrac{5.88}{\\sqrt n}\\le0.49$\n$\\sqrt n\\ge\\dfrac{5.88}{0.49}=12$\n$n\\ge144$\n$n$은 자연수이므로 최솟값은 $144$이다.\n따라서 정답은 ④이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_기말_고2_확률과통계_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q9-solution.svg",
+    "solutionImageAlt": "95% 신뢰구간의 표준정규 임계 −1.96·1.96과 중심 영역 0.95",
+    "solutionImageCaption": "95% 신뢰구간의 표준정규 임계 −1.96·1.96과 중심 영역 0.95",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -577,7 +593,11 @@ window.questionBank = [
     "answer": "④",
     "solution": "지원자 $1000$명 중 $70$명만 합격하므로 합격자는 상위 $7\\%$이다.\n합격 최저 점수를 $a$점이라 하고 점수를 $X$라 하면\n$P(X\\ge a)=\\dfrac{70}{1000}=0.07$\n표준정규분포표에서\n$P(Z\\ge1.5)=0.5-P(0\\le Z\\le1.5)=0.5-0.43=0.07$\n점수 $X$는 $\\mathrm{N}(60,8^2)$을 따르므로 표준화하면\n$P\\left(Z\\ge\\dfrac{a-60}{8}\\right)=0.07$\n$\\dfrac{a-60}{8}=1.5$\n$a-60=12\\;\\Rightarrow\\;a=72$\n따라서 정답은 ④이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q11-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q11-solution.svg",
+    "solutionImageAlt": "응시자 상위 7%의 오른쪽 꼬리 X≥72, N(60,8²), z≥1.5",
+    "solutionImageCaption": "응시자 상위 7%의 오른쪽 꼬리 X≥72, N(60,8²), z≥1.5",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -630,7 +650,12 @@ window.questionBank = [
     "answer": "②",
     "solution": "과자 $1$봉지의 무게를 $X$라 하면 $X\\sim \\mathrm{N}(60,6^2)$이다.\n$9$봉지의 무게의 합이 $504$ g 이하인 것은 $9$봉지의 표본평균 $\\overline X$가 $\\dfrac{504}{9}=56$ g 이하인 것과 같다.\n표본평균의 평균과 표준편차는\n$E(\\overline X)=60,\\qquad \\sigma(\\overline X)=\\dfrac{6}{\\sqrt9}=2$\n이므로 $\\overline X\\sim \\mathrm{N}(60,2^2)$이다.\n한 상자가 불량품일 확률은\n$P(\\overline X\\le56)=P\\left(Z\\le\\dfrac{56-60}{2}\\right)$\n$=P(Z\\le-2)=0.5-P(0\\le Z\\le2)$\n$=0.5-0.48=0.02$\n$2500$상자 중 불량품의 상자 수를 $Y$라 하면 $Y\\sim \\mathrm{B}(2500,0.02)$이다.\n$E(Y)=2500\\times0.02=50$\n$V(Y)=2500\\times0.02\\times0.98=49$\n$\\sigma(Y)=7$\n시행 횟수가 충분히 크므로 $Y$는 근사적으로 정규분포 $\\mathrm{N}(50,7^2)$을 따른다.\n$P(Y\\le x)\\approx P\\left(Z\\le\\dfrac{x-50}{7}\\right)=0.02$\n$P(Z\\le-2)=0.02$이므로\n$\\dfrac{x-50}{7}=-2$\n$x=50-14=36$\n이 값은 이항분포를 정규분포로 근사하면서 연속성 보정을 하지 않은 계산 결과이다.\n따라서 정답은 ②이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q12-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q12-solution.svg",
+    "solutionImageAlt": "1차 표본평균 N(60,2²)의 X̄≤56과 2차 불량개수 근사 N(50,7²)의 Y≤36을 별도 패널로 묘사",
+    "solutionImageCaption": "1차 표본평균 N(60,2²)의 X̄≤56과 2차 불량개수 근사 N(50,7²)의 Y≤36을 별도 패널로 묘사",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 13,
@@ -840,7 +865,11 @@ window.questionBank = [
     "solution": "주사위의 눈 중 $6$의 약수는 $1,2,3,6$으로 $4$개이므로 $6$의 약수가 나올 확률은\n$p=\\dfrac46=\\dfrac23$이다.\n$6$의 약수가 아닌 눈($4,5$)이 나올 확률은 $1-\\dfrac23=\\dfrac13$이다.\n$6$의 약수가 나온 횟수를 $k$라 하면 오른쪽으로 $2k$, 왼쪽으로 $5-k$만큼 이동한다.\n출발점 $0$에서 도착점 $4$로 이동하므로\n$2k-(5-k)=4$\n$3k-5=4\\;\\Rightarrow\\;k=3$\n즉 $6$의 약수가 $3$회, $6$의 약수가 아닌 눈이 $2$회 나와야 한다.\n서로 독립인 $5$번의 시행에서 $6$의 약수가 나오는 횟수는 $\\mathrm{B}\\left(5,\\dfrac23\\right)$을 따른다.\n$P(k=3)={}_5\\mathrm{C}_3\\left(\\dfrac23\\right)^3\\left(\\dfrac13\\right)^2$\n$=10\\times\\dfrac8{27}\\times\\dfrac19=\\dfrac{80}{243}$\n따라서 구하는 값은 $\\dfrac{80}{243}$이다.",
     "image": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q16.svg",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_기말_고2_확률과통계_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q16-solution.svg",
+    "solutionImageAlt": "원본 O(0)·Q(4)를 보전하고 1회 시행 때 +2(확률 2/3)와 −1(확률 1/3)의 방향·길이 화살표를 보충",
+    "solutionImageCaption": "원본 O(0)·Q(4)를 보전하고 1회 시행 때 +2(확률 2/3)와 −1(확률 1/3)의 방향·길이 화살표를 보충",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,

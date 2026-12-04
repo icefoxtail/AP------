@@ -250,7 +250,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-11-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/24_금당고_1학기_중간_고2_유사/q9-solution.svg",
+    "solutionImageAlt": "0을 포함하고 2π는 제외한 코사인곡선과 높이 -1/2의 기준선, 곡선 위 원점 쪽 교점 하나를 보여 준다.",
+    "solutionImageCaption": "cos x=1에서 x=0이고 cos x=-1/2에서 x=2π/3, 4π/3이다. 오른쪽 끝 2π는 제외된다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_1학기_중간_고2_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -496,7 +501,12 @@ window.questionBank = [
     "subUnitKey": "H22-A-03-LOGARITHMIC_FUNCTION",
     "subUnit": "logarithmic function",
     "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate"
+    "subUnitClassificationDepth": "complete_candidate",
+    "solutionImage": "assets/images/24_금당고_1학기_중간_고2_유사/q18-solution.svg",
+    "solutionImageAlt": "파란 원래 로그곡선, 녹색 아래 이동곡선, 주황색 x축 대칭 최종 곡선을 한 좌표평면에서 비교한다.",
+    "solutionImageCaption": "원곡선 log₂x를 3만큼 아래로 옮긴 뒤 x축에 대칭시키면 log₁/₂x+3이 된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_1학기_중간_고2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -524,7 +534,12 @@ window.questionBank = [
     "subUnitKey": "H22-A-04-TRIGONOMETRIC_GRAPH",
     "subUnit": "삼각함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate"
+    "subUnitClassificationDepth": "complete_candidate",
+    "solutionImage": "assets/images/24_금당고_1학기_중간_고2_유사/q19-solution.svg",
+    "solutionImageAlt": "절댓값 사인곡선은 높이 0부터 3까지 오르내린다. y=2 직선은 네 번, 경계 높이 y=1과 y=3에서는 각각 일곱 번과 두 번 만난다.",
+    "solutionImageCaption": "y=|2sin(2x)+1|과 기준선 y=1,2,3을 비교한다. 1<t<3에서 수평선은 네 곳에서 만나며 정답은 1+3=4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_1학기_중간_고2_유사/q19-solution-reviewed.plan.json"
   },
   {
     "id": 20,
@@ -568,6 +583,11 @@ window.questionBank = [
     "subUnitKey": "H22-A-02-EXPONENTIAL_FUNCTION",
     "subUnit": "exponential function",
     "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate"
+    "subUnitClassificationDepth": "complete_candidate",
+    "solutionImage": "assets/images/24_금당고_1학기_중간_고2_유사/q21-solution.svg",
+    "solutionImageAlt": "파란 지수곡선, 주황 로그곡선, 녹색 직선 위의 A와 B, 점 C와 중점 M을 표시해 면적과 대칭 관계를 확인할 수 있다.",
+    "solutionImageCaption": "밑이 3인 지수·로그곡선의 대칭 관계, 기울기 -1인 공통 직선과 삼각형 ABC 및 중점 M을 그렸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_1학기_중간_고2_유사/q21-solution.plan.json"
   }
 ];

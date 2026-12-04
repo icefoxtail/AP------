@@ -1,0 +1,30 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [1, 11, -1, 5],
+    "curves": [
+      {"id": "left", "kind": "LOGARITHMIC", "base": "2", "coefficients": ["1", "4", "-4", "0"], "domain": ["5/4", "5"], "color": "BLUE", "label": "f"},
+      {"id": "right", "kind": "EXPONENTIAL", "base": "2", "shiftX": "9", "coefficients": ["1", "-1/2", "0"], "domain": ["5", "10"], "color": "WARM", "label": "g"}
+    ],
+    "axisTickValues": {"x": ["5", "9"], "y": ["1", "4"]},
+    "overlays": {
+      "lines": [{"id": "h", "slope": "0", "intercept": "1", "style": "DASHED"}],
+      "points": [
+        {"id": "M", "x": "5", "y": "4", "coordinates": true},
+        {"id": "A", "x": "3/2", "y": "1", "coordinates": true},
+        {"id": "B", "x": "9", "y": "1", "coordinates": true}
+      ]
+    }
+  },
+  "sourceQuote": "최댓값이 $4$가 되도록 하는 모든 자연수",
+  "caption": "x=5에서 두 조각이 높이 4로 이어지고, 높이 1은 x=3/2와 x=9에서 만난다.",
+  "accessibilityDescription": "왼쪽 증가 로그곡선과 오른쪽 감소 지수곡선의 접합점 (5,4), 기준선 y=1의 두 교점을 보여 준다.",
+  "sourceConditions": [
+    {"id": "first", "condition": "1<x<5일 때 f(x)=log₂(4x-4)이다.", "mappedTo": "graphPlan.curves[0].coefficients"},
+    {"id": "second", "condition": "x≥5일 때 f(x)=(√2)^(9-x)이다.", "mappedTo": "graphPlan.curves[1].coefficients"},
+    {"id": "peak", "condition": "x=5일 때 연결된 최댓값은 4이다.", "mappedTo": "graphPlan.overlays.points[0].y"},
+    {"id": "level", "condition": "최솟값이 1인 구간의 한쪽 끝은 높이 1이다.", "mappedTo": "graphPlan.overlays.lines[0].intercept"}
+  ],
+  "newVisualInformation": ["증가 로그와 감소 지수의 연결 및 최고점", "수평선 y=1과의 두 교점"]
+}

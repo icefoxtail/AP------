@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -12,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=4x-3"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=4x+5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-3",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "5",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "기울기가 같고 절편이 달라 두 직선은 평행하다.",
+  "accessibilityDescription": "두 직선은 기울기가 4로 같고 y절편은 서로 달라, 좌표평면에서 평행하다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "기준 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y=4x-3$은 기울기가 $4$, $y$절편이 $-3$이므로 기"
+    },
+    {
+      "id": "c2",
+      "condition": "비교 직선",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "① $y=4x+5$이다.   $\\therefore$ ①"
+    },
+    {
+      "id": "c3",
+      "condition": "서로 다른 절편",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "기울기는 같고 $y$절편은 달라야 한다.   $y=4x-3$은 기"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 기울기 4와 서로 다른 두 y절편."
+  ]
+}

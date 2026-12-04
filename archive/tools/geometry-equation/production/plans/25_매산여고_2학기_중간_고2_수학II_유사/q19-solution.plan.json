@@ -1,0 +1,79 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-15",
+      "-12",
+      "3"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2,
+      6
+    ],
+    "viewport": [
+      -2.3,
+      6.3,
+      -29,
+      24
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "s",
+          "x": "2",
+          "style": "DASHED",
+          "label": "x=2"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-1",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "curveX": "5",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "curveX": "2",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "2",
+        "5"
+      ],
+      "y": [
+        "-27"
+      ]
+    }
+  },
+  "caption": "도함수 f′(x)=3x²−12x−15는 x=2를 대칭축으로 하므로 근 −1과 5가 대칭이고, 꼭짓점은 (2,−27)이다.",
+  "sourceConditions": [
+    {
+      "id": "axis",
+      "condition": "f′(2+x)=f′(2−x), 최고차항 계수 3, f′(−1)=0이므로 도함수의 계수와 대칭근 결정.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "도함수의 대칭축과 두 대칭근, 꼭짓점의 위치."
+  ],
+  "sourceQuote": "$f'(2+x)=f'(2-x)$를 만족시키고, $f",
+  "accessibilityDescription": "도함수 f′(x)=3x²−12x−15는 x=2를 대칭축으로 하므로 근 −1과 5가 대칭이고, 꼭짓점은 (2,−27)이다."
+}

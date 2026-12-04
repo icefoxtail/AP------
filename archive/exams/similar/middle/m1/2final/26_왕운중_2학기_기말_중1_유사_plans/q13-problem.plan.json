@@ -1,0 +1,303 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "회전축 l 오른쪽에 반지름 6cm인 사분원, 가로 6cm 세로 5cm 직사각형, 높이 4cm 직각삼각형이 이어진 평면도형",
+  "accessibilityDescription": "회전축 l의 오른쪽에 반지름 6cm인 사분원, 높이 5cm인 직사각형, 높이 4cm인 직각삼각형이 위아래로 이어진 그림이다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "TopAx",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "17"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "BotC",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "BotAx",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cQtr",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C0"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "TopAx",
+    "C0",
+    "C1",
+    "P1",
+    "P2",
+    "BotC",
+    "BotAx"
+  ],
+  "hiddenPointNames": [
+    "TopAx",
+    "C0",
+    "C1",
+    "P1",
+    "P2",
+    "BotC",
+    "BotAx"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sBotAxBotC",
+      "refs": [
+        "BotAx",
+        "BotC"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sBotCC1",
+      "refs": [
+        "BotC",
+        "C1"
+      ]
+    },
+    {
+      "id": "sC1TopAx",
+      "refs": [
+        "C1",
+        "TopAx"
+      ],
+      "dashed": true,
+      "arrow": "END"
+    },
+    {
+      "id": "sC0P1",
+      "refs": [
+        "C0",
+        "P1"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sP1P2",
+      "refs": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "id": "sP2BotC",
+      "refs": [
+        "P2",
+        "BotC"
+      ]
+    },
+    {
+      "id": "sC0BotC",
+      "refs": [
+        "C0",
+        "BotC"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "ra0",
+      "refs": [
+        "C1",
+        "C0",
+        "P1"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 460,
+    "height": 480
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "qtr",
+        "circle": "cQtr",
+        "center": "C0",
+        "from": "P1",
+        "to": "C1",
+        "side": "MINOR"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dR",
+        "from": "C0",
+        "to": "C1",
+        "label": "6",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "LEFT"
+      },
+      {
+        "id": "dH1",
+        "from": "P1",
+        "to": "P2",
+        "label": "5",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "RIGHT"
+      },
+      {
+        "id": "dH2",
+        "from": "BotC",
+        "to": "P2",
+        "label": "4",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "RIGHT"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "lblL",
+        "at": [
+          -1,
+          16
+        ],
+        "text": "l",
+        "labelKind": "MATH"
+      }
+    ]
+  }
+}

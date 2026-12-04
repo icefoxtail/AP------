@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      4,
+      -8,
+      14
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "12",
+          "3"
+        ],
+        "domain": [
+          "-7",
+          "1"
+        ],
+        "label": "y=3x+12",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "-2"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "label": "y=-2x-4",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-4",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "첫 직선의 x절편과 둘째 직선의 y절편은 모두 -4",
+  "accessibilityDescription": "두 직선의 절편을 각각 (-4,0)과 (0,-4)로 표시하여 같은 수 -4임을 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "첫 직선과 x절편",
+      "sourceQuote": "일차함수 $y = 3x + 12$의 그래프의 $x$절편이 일차함수",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]"
+      ]
+    },
+    {
+      "id": "second",
+      "condition": "k=-2일 때 둘째 직선의 y절편",
+      "sourceQuote": "두 값이 같으므로 $2k = -4 \\implies k = -2$",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 좌표축에서 같은 음수 절편을 실제 두 점으로 구별한다."
+  ]
+}

@@ -5,15 +5,16 @@
     {"id":"p","kind":"PARABOLA","vertex":["0","0"],"p":"-3","axis":"X"}
   ],
   "points":[
-    {"id":"F'","kind":"FOCUS","curve":"e","side":-1,"coordinates":true},
-    {"id":"B","kind":"POINT","x":"3","y":"0","coordinates":true},
+    {"id":"F'","kind":"FOCUS","curve":"e","side":-1},
+    {"id":"B","kind":"POINT","x":"3","y":"0"},
     {"id":"A","kind":"CONIC_CONIC","curves":["e","p"],"which":2},
     {"id":"C","kind":"FOOT","from":"A","onto":"d","rightAngle":true}
   ],
   "lines":[{"id":"d","role":"DIRECTRIX","curve":"p","dashed":true,"label":"x=3"}],
   "segments":[{"id":"sAB","from":"A","to":"B"},{"id":"sAC","from":"A","to":"C"}],
+  "pointNameLeader":["B"],
   "caption":"타원 x²/49+y²/40과 포물선 y²=−12x, 공통점 A에서 준선 발 C와 x축 교점 B",
-  "accessibilityDescription":"타원과 원점에서 왼쪽으로 열린 포물선이 제2사분면 A에서 만난다. 포물선 초점 F′(−3,0), 준선 x=3 위에는 x축과의 교점 B(3,0)와 수선 발 C가 있으며 A에서 두 선분을 이었다. B는 타원의 오른쪽 초점 F와 같은 자리다.",
+  "accessibilityDescription":"타원과 원점에서 왼쪽으로 열린 포물선이 제2사분면의 A에서 만난다. 직선 x=3 위에는 x축과의 교점 B와 A에서 내린 수선의 발 C가 있다. 선분 AB와 AC가 그려져 있다.",
   "sourceConditions":[
     {"id":"c1","condition":"타원 초점 ±3, 포물선 y²=−12x의 초점은 F′=(-3,0)이며 준선은 x=3이다. 원문 B=(3,0)는 오른쪽 타원 초점 F와 같은 점이므로 B만 도형에 표기한다.","mappedTo":["e","p","F'","B","d"]},
     {"id":"c2","condition":"위쪽 공통점 A=(-14/5,2√210/5)은 두 방정식을 만족하고 CONIC_CONIC which2에 해당한다.","mappedTo":["A"]},

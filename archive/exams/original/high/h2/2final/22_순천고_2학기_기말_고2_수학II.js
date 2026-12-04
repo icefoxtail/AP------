@@ -512,9 +512,9 @@ window.questionBank = [
     "originalCategory": "도형 활용",
     "layoutTag": "grid",
     "wide": false,
-    "solutionImage": "assets/images/22_순천고_2학기_기말_고2_수학II/q11-solution-v2.svg",
-    "solutionImageAlt": "해설 그림: 포물선 y=x²−2x와 직선 y=kx가 둘러싼 영역을 x축 위쪽(주황)과 아래쪽(파랑)으로 나눈 예시 개형 그래프. 아래쪽 영역에 4/3이 적혀 있다.",
-    "solutionImageCaption": "예: L=5/2로 그린 개형이다. x축 아래 넓이 4/3이 전체 넓이 L³/6의 절반이므로 L³=16이고, 정답은 16이다.",
+    "solutionImage": "assets/images/22_순천고_2학기_기말_고2_수학II/q11-solution-equal-area.svg",
+    "solutionImageAlt": "포물선 y=x²−2x와 직선 y=kx 사이에서 x축 위쪽 주황 영역과 아래쪽 파랑 영역의 넓이가 각각 4/3이다. 두 그래프는 원점과 x=L에서 만난다.",
+    "solutionImageCaption": "x축 아래 넓이와 위 넓이는 각각 4/3이다. 전체 넓이 L³/6이 8/3이므로 L³=16이다.",
     "solutionImageSize": "full"
   },
   {

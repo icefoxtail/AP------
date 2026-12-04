@@ -95,7 +95,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "다섯 직선의 x절편 비교",
+    "solutionImageCaption": "다섯 직선의 x절편 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -237,7 +241,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "교점이 없는 두 평행선",
+    "solutionImageCaption": "교점이 없는 두 평행선",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -284,7 +292,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "위로 5만큼 평행이동",
+    "solutionImageCaption": "위로 5만큼 평행이동",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -333,7 +345,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "음수로 나눈 뒤의 해집합",
+    "solutionImageCaption": "음수로 나눈 뒤의 해집합",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -428,7 +444,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "가장 완만한 직선과 다음 후보",
+    "solutionImageCaption": "가장 완만한 직선과 다음 후보",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -475,7 +495,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "세 점이 놓이는 하나의 직선",
+    "solutionImageCaption": "세 점이 놓이는 하나의 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -524,7 +548,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "제2사분면을 지나지 않는 기울기의 두 경계",
+    "solutionImageCaption": "제2사분면을 지나지 않는 기울기의 두 경계",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -622,7 +650,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "세 평행선과 두 절편",
+    "solutionImageCaption": "세 평행선과 두 절편",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -912,7 +944,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "이동 가능한 거리의 상한",
+    "solutionImageCaption": "이동 가능한 거리의 상한",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -960,7 +996,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-038",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "원래 직사각형과 두 추가 영역",
+    "solutionImageCaption": "원래 직사각형과 두 추가 영역",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1001,7 +1041,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "평행이동으로 일치하는 두 직선",
+    "solutionImageCaption": "평행이동으로 일치하는 두 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1088,7 +1132,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-038",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "삼각형과 사각형 개수의 공통해",
+    "solutionImageCaption": "삼각형과 사각형 개수의 공통해",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1133,6 +1181,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 24,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "정사각형 넓이를 절편으로 하는 직선",
+    "solutionImageCaption": "정사각형 넓이를 절편으로 하는 직선",
+    "solutionImageSize": "full"
   }
 ];

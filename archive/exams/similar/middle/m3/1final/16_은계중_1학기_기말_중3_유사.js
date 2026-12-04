@@ -456,7 +456,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q10-problem.plan.json",
+    "image": "assets/images/16_은계중_1학기_기말_중3_유사/q10-problem.svg",
+    "imageAlt": "원점에서 위로 열린 y=2x²와 아래로 열린 y=-x²/2를 함께 그렸다. x축 위, 첫 번째 포물선 아래의 영역에 빗금 의미의 옅은 색을 표시했다.",
+    "imageCaption": "문제: 두 포물선과 x축 사이의 위쪽 빗금 영역. 후보 함수는 그리지 않는다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/16_은계중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "두 기준 포물선과 후보 f(x)=3x²/4를 그리고, x축 위쪽에서 y=2x² 아래에 놓이는 허용 영역을 옅게 표시한다.",
+    "solutionImageCaption": "후보 f(x)=3/4x²는 0<3/4<2를 만족해 y=2x²보다 완만하고 x축 위에 놓인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -550,7 +559,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/16_은계중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "꼭짓점 (-3,-13/2)에서 y절편 (0,-2)까지 포물선이 상승하며, 그 두 값으로 a=1/2를 계산한다.",
+    "solutionImageCaption": "해설: y=(x+3)²/2-13/2의 꼭짓점과 y절편 -2를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -600,7 +614,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/16_은계중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "a<0, b<0인 한 예로 a=−2, b=−1을 사용해 y=x²−2를 그렸다. 이는 부호 조건을 설명하는 대표 그래프이다.",
+    "solutionImageCaption": "대표 예시 a=−2, b=−1에서는 y=x²−2이다. 이 그래프는 아래로 볼록하고 꼭짓점은 (0,−2)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -746,7 +765,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/16_은계중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "포물선은 A(-4,0), B(2,0)를 지나며 x=-1의 대칭축을 가진다. 최솟값은 -9이다.",
+    "solutionImageCaption": "해설: x절편 -4와 2의 간격 6, 꼭짓점 (-1,-9).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -798,7 +822,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/16_은계중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "A와 B는 y=x² 위에서 y축 대칭이다. B에서 수직으로 아래에 C가 있고 두 선분 길이는 4/3 대 2/3이다.",
+    "solutionImageCaption": "해설: AB=4/3, BC=2/3으로 2:1, A=(-2/3,4/9).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -962,6 +991,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q21-problem.plan.json",
+    "image": "assets/images/16_은계중_1학기_기말_중3_유사/q21-problem.svg",
+    "imageAlt": "위로 열린 포물선의 꼭짓점은 (3,0), y절편은 (0,9)이다. y=12와 만나는 점의 위치와 좌표는 표시하지 않는다.",
+    "imageCaption": "꼭짓점 (3,0)과 y절편 (0,9)이 주어진 포물선이다. y=12와의 교점은 표시하지 않는다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/16_은계중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "포물선 y=(x-3)²과 수평선 y=12는 축 x=3을 기준으로 두 번 만나며 그 x좌표 차는 4√3이다.",
+    "solutionImageCaption": "해설: 수평선 y=12와 대칭축 x=3의 양쪽 교점은 3±2√3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q21-solution.plan.json"
   }
 ];

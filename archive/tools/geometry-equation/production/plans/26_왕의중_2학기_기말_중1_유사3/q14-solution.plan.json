@@ -1,0 +1,55 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 6,
+            "height": 9
+          }
+        ],
+        "dims": []
+      }
+    },
+    {
+      "caption": {
+        "text": "파낸 원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 6,
+            "height": 6
+          }
+        ],
+        "dims": []
+      }
+    }
+  ],
+  "caption": "입구인 원이 같고 높이가 다른 원기둥 전체와 원뿔 모양 홈의 부피를 비교한다.",
+  "accessibilityDescription": "입구인 원이 같고 높이가 다른 원기둥 전체와 원뿔 모양 홈의 부피를 비교한다.",
+  "sourceQuote": "원기둥 전체는 $36\\pi\\times9=324\\pi$",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "원기둥 전체는 $36\\pi\\times9=324\\pi$",
+      "condition": "입구인 원이 같고 높이가 다른 원기둥 전체와 원뿔 모양 홈의 부피를 비교한다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "입구인 원이 같고 높이가 다른 원기둥 전체와 원뿔 모양 홈의 부피를 비교한다."
+  ]
+}

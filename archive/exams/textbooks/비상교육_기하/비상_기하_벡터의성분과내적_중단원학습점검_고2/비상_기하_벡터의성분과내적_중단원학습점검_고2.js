@@ -28,7 +28,13 @@ window.questionBank = [
     "content": "두 점 $\\mathrm{A}, \\mathrm{B}$의 위치벡터를 각각 $\\vec{a}, \\vec{b}$라고 할 때, 다음 점의 위치벡터를 $\\vec{a}, \\vec{b}$로 나타내시오.\n\n⑴ 선분 $\\mathrm{AB}$를 $3:2$로 내분하는 점 $\\mathrm{P}$\n⑵ 선분 $\\mathrm{BA}$를 $4:1$로 내분하는 점 $\\mathrm{Q}$",
     "choices": [],
     "answer": "⑴ $\\frac{2}{5}\\vec{a}+\\frac{3}{5}\\vec{b}$\n⑵ $\\frac{4}{5}\\vec{a}+\\frac{1}{5}\\vec{b}$",
-    "solution": "[풀이 전략]\n두 점 $\\mathrm{A}(\\vec{a}), \\mathrm{B}(\\vec{b})$를 잇는 선분의 내분점 공식\n$$\\frac{m\\vec{b}+n\\vec{a}}{m+n}$$\n을 적용한다. 선분의 시점과 종점의 순서에 맞추어 내분비를 정확히 배치한다.\n\n[단계별 풀이]\n1단계 [⑴ 선분 $\\mathrm{AB}$를 $3:2$로 내분하는 점 $\\mathrm{P}$]:\n점 $\\mathrm{A}$에서 점 $\\mathrm{B}$ 방향으로 $3:2$ 내분이므로,\n$$\\vec{p} = \\frac{3\\vec{b}+2\\vec{a}}{3+2} = \\frac{2\\vec{a}+3\\vec{b}}{5} = \\frac{2}{5}\\vec{a}+\\frac{3}{5}\\vec{b}$$\n이다.\n\n2단계 [⑵ 선분 $\\mathrm{BA}$를 $4:1$로 내분하는 점 $\\mathrm{Q}$]:\n선분 $\\mathrm{BA}$는 점 $\\mathrm{B}$가 시점, 점 $\\mathrm{A}$가 종점이다. 따라서 $4:1$ 내분 공식을 적용하면 점 $\\mathrm{B}$의 위치벡터 $\\vec{b}$에 $1$을, 점 $\\mathrm{A}$의 위치벡터 $\\vec{a}$에 $4$를 곱한다:\n$$\\vec{q} = \\frac{4\\vec{a}+1\\vec{b}}{4+1} = \\frac{4\\vec{a}+\\vec{b}}{5} = \\frac{4}{5}\\vec{a}+\\frac{1}{5}\\vec{b}$$\n이다.\n\n[오답 및 경계 점검]\n⑵에서 선분의 시작점이 $\\mathrm{B}$이므로 $\\vec{a}$와 $\\vec{b}$의 내분비 곱셈 순서가 바뀌지 않도록 주의한다.\n\n[결론]\n⑴ $\\frac{2}{5}\\vec{a}+\\frac{3}{5}\\vec{b}$\n⑵ $\\frac{4}{5}\\vec{a}+\\frac{1}{5}\\vec{b}$"
+    "solution": "[풀이 전략]\n두 점 $\\mathrm{A}(\\vec{a}), \\mathrm{B}(\\vec{b})$를 잇는 선분의 내분점 공식\n$$\\frac{m\\vec{b}+n\\vec{a}}{m+n}$$\n을 적용한다. 선분의 시점과 종점의 순서에 맞추어 내분비를 정확히 배치한다.\n\n[단계별 풀이]\n1단계 [⑴ 선분 $\\mathrm{AB}$를 $3:2$로 내분하는 점 $\\mathrm{P}$]:\n점 $\\mathrm{A}$에서 점 $\\mathrm{B}$ 방향으로 $3:2$ 내분이므로,\n$$\\vec{p} = \\frac{3\\vec{b}+2\\vec{a}}{3+2} = \\frac{2\\vec{a}+3\\vec{b}}{5} = \\frac{2}{5}\\vec{a}+\\frac{3}{5}\\vec{b}$$\n이다.\n\n2단계 [⑵ 선분 $\\mathrm{BA}$를 $4:1$로 내분하는 점 $\\mathrm{Q}$]:\n선분 $\\mathrm{BA}$는 점 $\\mathrm{B}$가 시점, 점 $\\mathrm{A}$가 종점이다. 따라서 $4:1$ 내분 공식을 적용하면 점 $\\mathrm{B}$의 위치벡터 $\\vec{b}$에 $1$을, 점 $\\mathrm{A}$의 위치벡터 $\\vec{a}$에 $4$를 곱한다:\n$$\\vec{q} = \\frac{4\\vec{a}+1\\vec{b}}{4+1} = \\frac{4\\vec{a}+\\vec{b}}{5} = \\frac{4}{5}\\vec{a}+\\frac{1}{5}\\vec{b}$$\n이다.\n\n[오답 및 경계 점검]\n⑵에서 선분의 시작점이 $\\mathrm{B}$이므로 $\\vec{a}$와 $\\vec{b}$의 내분비 곱셈 순서가 바뀌지 않도록 주의한다.\n\n[결론]\n⑴ $\\frac{2}{5}\\vec{a}+\\frac{3}{5}\\vec{b}$\n⑵ $\\frac{4}{5}\\vec{a}+\\frac{1}{5}\\vec{b}$",
+    "solutionImage": "assets/images/비상_기하_벡터의성분과내적_중단원학습점검_고2/q1-solution.svg",
+    "solutionImageAlt": "O에서 A와 B로 향하는 위치벡터 a,b가 있고, 선분 AB 위의 점 순서는 A, Q, P, B이다. P는 AP:PB=3:2, Q는 BQ:QA=4:1을 만족한다.",
+    "solutionImageCaption": "선분 AB의 P 내분비 3:2와 선분 BA의 Q 내분비 4:1, 위치벡터 a,b",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_기하_벡터의성분과내적_중단원학습점검_고2/q01-solution.plan.json"
   },
   {
     "id": 2,

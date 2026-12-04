@@ -1,0 +1,223 @@
+{
+  "capability": "composite-panels-v1",
+  "linearStack": true,
+  "panels": [
+    {
+      "caption": {
+        "text": "첫 직선과 평행"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "6",
+                "-1"
+              ]
+            }
+          ],
+          "breakpoints": [],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "formula": "-x+6",
+          "requiredPoints": [],
+          "viewport": [
+            -1,
+            7,
+            -4,
+            8
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "lines": [
+              {
+                "id": "g",
+                "slope": "2",
+                "intercept": "-3",
+                "label": "y=2x-3",
+                "color": "BLUE"
+              },
+              {
+                "id": "h",
+                "slope": "-1",
+                "intercept": "0",
+                "label": "y=-x",
+                "color": "WARM"
+              }
+            ],
+            "points": [
+              {
+                "id": "P",
+                "x": "3",
+                "y": "3",
+                "coordinates": true,
+                "unnamed": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "둘째 직선과 평행"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "6",
+                "-1"
+              ]
+            }
+          ],
+          "breakpoints": [],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "formula": "-x+6",
+          "requiredPoints": [],
+          "viewport": [
+            -1,
+            7,
+            -4,
+            8
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "lines": [
+              {
+                "id": "g",
+                "slope": "2",
+                "intercept": "-3",
+                "label": "y=2x-3",
+                "color": "BLUE"
+              },
+              {
+                "id": "h",
+                "slope": "2",
+                "intercept": "0",
+                "label": "y=2x",
+                "color": "WARM"
+              }
+            ],
+            "points": [
+              {
+                "id": "P",
+                "x": "3",
+                "y": "3",
+                "coordinates": true,
+                "unnamed": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "세 직선의 공통 교점"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "6",
+                "-1"
+              ]
+            }
+          ],
+          "breakpoints": [],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "formula": "-x+6",
+          "requiredPoints": [],
+          "viewport": [
+            -1,
+            7,
+            -4,
+            8
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "lines": [
+              {
+                "id": "g",
+                "slope": "2",
+                "intercept": "-3",
+                "label": "y=2x-3",
+                "color": "BLUE"
+              },
+              {
+                "id": "h",
+                "slope": "1",
+                "intercept": "0",
+                "label": "y=x",
+                "color": "WARM"
+              }
+            ],
+            "points": [
+              {
+                "id": "P",
+                "x": "3",
+                "y": "3",
+                "coordinates": true,
+                "unnamed": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "caption": "삼각형이 생기지 않는 세 경우",
+  "accessibilityDescription": "a=-1, a=2인 두 평행 경우와 a=1인 공통 교점 경우를 따로 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 직선과 평행",
+      "mappedTo": "panels[0].plan.graphPlan.overlays.lines",
+      "sourceQuote": "a = -1$  \n(2) $y = ax$가 $y = 2x - "
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 직선과 평행",
+      "mappedTo": "panels[1].plan.graphPlan.overlays.lines",
+      "sourceQuote": "a = 2$  \n(3) 세 직선이 한 점에서 만날 때:  \n$"
+    },
+    {
+      "id": "c3",
+      "condition": "공통 교점",
+      "mappedTo": "panels[2].plan.graphPlan.overlays.points",
+      "sourceQuote": "교점 $(3, 3)$을 $y = ax$에 대입하면 $3 = 3"
+    },
+    {
+      "id": "c4",
+      "condition": "a=1",
+      "mappedTo": "panels[2].plan.graphPlan.overlays.lines",
+      "sourceQuote": "a = 1$  \n따라서 모든 $a$의 값의 곱은 $(-1) \\"
+    }
+  ],
+  "newVisualInformation": [
+    "a=-1, a=2인 두 평행 경우와 a=1인 공통 교점 경우를 따로 비교한다."
+  ]
+}

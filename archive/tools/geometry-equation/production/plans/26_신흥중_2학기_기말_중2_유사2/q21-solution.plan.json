@@ -1,0 +1,68 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "colFaces": [
+      1,
+      2,
+      3
+    ],
+    "rowFaces": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "cell": "EXPR",
+    "cellExpr": "a-b",
+    "highlightGroups": [
+      {
+        "cells": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "tone": 2
+      }
+    ],
+    "colVar": "첫째 원판",
+    "rowVar": "둘째 원판"
+  },
+  "figureRole": "solution",
+  "caption": "두 장치에서 나오는 결과와 조건을 만족하는 칸의 관계",
+  "accessibilityDescription": "두 장치에서 나오는 결과와 조건을 만족하는 칸의 관계",
+  "sourceQuote": "전체 결과는 $3\\times 5=15$가지이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 장치에서 나오는 결과와 조건을 만족하는 칸",
+      "sourceQuote": "전체 결과는 $3\\times 5=15$가지이다.",
+      "mappedTo": "chart"
+    }
+  ],
+  "newVisualInformation": [
+    "두 장치에서 나오는 결과와 조건을 만족하는 칸의 관계"
+  ]
+}

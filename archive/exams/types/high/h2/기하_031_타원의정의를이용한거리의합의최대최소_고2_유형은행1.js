@@ -133,7 +133,12 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_031_타원의정의를이용한거리의합의최대최소_고2_유형은행1/q3-problem.svg",
+    "imageAlt": "가로축을 장축으로 하는 타원에서 두 초점 F와 F′이 x축에 있다. 양의 y축에 A가 있고 제1사분면의 타원 위 P에서 A와 F까지 두 선분 AP, FP를 그렸다.",
+    "imageCaption": "타원 x²/36+y²/20 위의 P, 두 초점 F·F′와 양의 y축 점 A",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_031_타원의정의를이용한거리의합의최대최소_고2_유형은행1/q03-problem.plan.json"
   },
   {
     "id": 4,

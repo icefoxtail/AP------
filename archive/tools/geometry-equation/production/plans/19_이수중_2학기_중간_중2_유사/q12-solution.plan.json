@@ -1,0 +1,21 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"5"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"Q","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"GIVEN"}
+  ]},
+  "displayPoints":["A","B","C","D","O","P","Q"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBQ","refs":["B","Q"]},{"id":"sQC","refs":["Q","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDP","refs":["D","P"]},{"id":"sPA","refs":["P","A"]},{"id":"sAO","refs":["A","O"]},{"id":"sOC","refs":["O","C"]},{"id":"sBO","refs":["B","O"]},{"id":"sOD","refs":["O","D"]},{"id":"sPO","refs":["P","O"]},{"id":"sOQ","refs":["O","Q"]}],
+  "planeMarks":{"regions":[{"id":"rODP","fill":"LIGHT","label":"12","unit":"cm^2","factRole":"GIVEN","shapes":[{"polygon":["O","D","P"]}]},{"id":"rOCQ","fill":"MEDIUM","label":"20","unit":"cm^2","factRole":"GIVEN","shapes":[{"polygon":["O","C","Q"]}]},{"id":"rOBQ","fill":"LIGHT","label":"12","unit":"cm^2","factRole":"DERIVED_INTERMEDIATE","shapes":[{"polygon":["O","B","Q"]}]}]},
+  "coordinateCanvas":{"width":700,"height":520},
+  "caption":"대각선 교점 O는 BD의 중점이므로 △ODP≡△OBQ, 두 넓이가 12로 같다. △OBC=12+20=32, 전체 평행사변형은 그 네 배인 128cm²이다.",
+  "accessibilityDescription":"평행사변형 ABCD에서 대각선 교점 O를 지나는 직선 P-O-Q로 나뉜 세 삼각형 ODP, OCQ, OBQ의 넓이를 각각 12,20,12로 표시한다.",
+  "sourceQuote":"$\\triangle ODP = 12\\text{ cm}^2$",
+  "sourceConditions":[{"id":"c1","condition":"△ODP=12","mappedTo":"planeMarks.regions[0]"},{"id":"c2","condition":"△OCQ=20","mappedTo":"planeMarks.regions[1]"},{"id":"c3","condition":"△OBQ=12 (합동)","mappedTo":"planeMarks.regions[2]"},{"id":"c4","condition":"P,O,Q가 같은 직선 위","mappedTo":"displaySegments[10]"}],
+  "newVisualInformation":["맞꼭지각과 대각선 이등분으로 합동인 △ODP와 △OBQ가 양쪽으로 대응함을 보여 준다.","기존 12,20 영역과 새 12 영역을 나눠 표기하여 △OBC가 32라는 합을 시각화한다."]
+}

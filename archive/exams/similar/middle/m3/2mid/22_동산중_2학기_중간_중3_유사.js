@@ -384,11 +384,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_동산중_2학기_중간_중3_유사/q08-problem.plan.json",
     "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q08-solution.svg",
     "solutionImageAlt": "해설 그림: 동산중 8번 해설: 대칭축 x=1을 중심으로 x절편 -1과 3을 대칭으로 확인한다.",
     "solutionImageCaption": "동산중 8번 해설: 대칭축 x=1을 중심으로 x절편 -1과 3을 대칭으로 확인한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_동산중_2학기_중간_중3_유사/q8-problem.svg",
+    "imageAlt": "축 x=1, 한 x절편 -1, 위로 볼록한 개형을 나타낸다. 꼭짓점의 높이는 표시하지 않는다.",
+    "imageCaption": "축 x=1과 한 x절편 -1이 주어진 이차함수의 개형.",
+    "imageSize": "full"
   },
   {
     "id": 9,
@@ -1131,11 +1135,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_동산중_2학기_중간_중3_유사/q23-problem.plan.json",
     "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q23-solution.svg",
     "solutionImageAlt": "해설 그림: 동산중 23번 해설: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC",
     "solutionImageCaption": "동산중 23번 해설: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_동산중_2학기_중간_중3_유사/q23-problem.svg",
+    "imageAlt": "동산중 23번 문제: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC",
+    "imageCaption": "동산중 23번 문제: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC",
+    "imageSize": "full"
   },
   {
     "id": 24,

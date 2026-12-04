@@ -1,0 +1,71 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "1",
+          "-26/5",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "1/5",
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": "13/5",
+        "y": "-144/25"
+      }
+    ],
+    "sampleNote": "k=26/5",
+    "formula": "x^2-(26/5)*x+1",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "큰 근이 $5$ 이하일 조건은",
+  "caption": "k=26/5일 때 두 근은 1/5과 5이고, 음수인 열린구간은 (0,5)에 포함되므로 큰 근이 5인 경계도 허용된다.",
+  "accessibilityDescription": "위로 열린 포물선이 x축의 1/5과 5에서 만나며 꼭짓점은 (13/5,-144/25)이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "k=26/5의 경계 이차식",
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.sampleNote"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 근의 곱 1, 큰 근 5",
+      "mappedTo": [
+        "graphPlan.requiredPoints.0",
+        "graphPlan.requiredPoints.1"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "꼭짓점의 위치",
+      "mappedTo": "graphPlan.requiredPoints.2"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 내부 예시 대신 큰 근이 5에 도달하는 허용 경계를 표시한다."
+  ]
+}

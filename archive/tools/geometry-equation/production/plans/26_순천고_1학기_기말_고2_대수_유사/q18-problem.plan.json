@@ -69,12 +69,22 @@
       },
       {
         "id": "P",
-        "op": "MIDPOINT",
+        "op": "DIVISION_POINT",
         "inputs": [
           "A",
           "C"
         ],
-        "args": {},
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
       },
@@ -160,7 +170,8 @@
         "P",
         "Q"
       ],
-      "dashed": true
+      "dashed": true,
+      "emphasis": "ACCENT"
     },
     {
       "id": "sPR",
@@ -168,7 +179,8 @@
         "P",
         "R"
       ],
-      "dashed": true
+      "dashed": true,
+      "emphasis": "BOLD"
     },
     {
       "id": "sQR",
@@ -191,10 +203,11 @@
     {
       "id": "raR",
       "refs": [
-        "B",
+        "C",
         "R",
         "P"
-      ]
+      ],
+      "markerSize": 22
     }
   ],
   "planeMarks": {
@@ -218,11 +231,50 @@
         "id": "labAB",
         "ownerSegment": "sAB",
         "text": "8"
-      },
+      }
+    ],
+    "textLabels": [
       {
-        "id": "labBC",
-        "ownerSegment": "sBC",
-        "text": "15"
+        "id": "qFoot",
+        "at": "Q",
+        "text": "Q",
+        "labelKind": "MATH"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dimBC",
+        "from": "B",
+        "to": "C",
+        "label": "15",
+        "side": "LEFT",
+        "style": "BRACE",
+        "value": 15,
+        "factRole": "GIVEN"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "zoom",
+        "kind": "DETAIL",
+        "focus": [
+          "A",
+          "Q"
+        ],
+        "segments": [
+          "sAB",
+          "sAC",
+          "sPQ"
+        ],
+        "rightAngle": "raQ",
+        "window": [
+          6.6,
+          8.6,
+          -0.7,
+          2.6
+        ],
+        "scale": 4,
+        "gap": 1.5
       }
     ]
   },
@@ -231,11 +283,25 @@
     "y": []
   },
   "coordinateCanvas": {
-    "width": 600,
-    "height": 500
+    "width": 720,
+    "height": 600
   },
-  "caption": "P가 AC 위에 있는 한 가지 예시(중점으로 배치)에서 PQ⊥AB, PR⊥BC를 그리고 QR을 강조했다. 최솟값 위치는 표시하지 않는다.",
-  "accessibilityDescription": "AB 길이 8, BC 길이 15, 각 B 60도인 삼각형에 AC 위의 P와 두 수선의 발 Q,R 및 선분 QR을 보인다.",
+  "hiddenPointNames": [
+    "Q"
+  ],
+  "labelHints": {
+    "A-name": {
+      "prefer": "right"
+    },
+    "qFoot": {
+      "prefer": "below-left"
+    },
+    "R-name": {
+      "prefer": "right"
+    }
+  },
+  "caption": "선분 AC 위의 점 P에서 AB와 BC에 내린 수선의 발은 각각 Q와 R이다.",
+  "accessibilityDescription": "AB 길이 8, BC 전체 길이 15, 각 B 60도인 삼각형에서 AC 위 임의의 P와 두 수선의 발 Q,R 및 선분 QR을 보인다.",
   "sourceConditions": [
     {
       "id": "sc1",
@@ -244,13 +310,13 @@
         "sAB",
         "sBC",
         "labAB",
-        "labBC",
+        "dimBC",
         "angB"
       ]
     },
     {
       "id": "sc2",
-      "condition": "P는 AC 위 임의의 점; 이 도식은 중점인 대표 사례이며 최솟값 위치 아님",
+      "condition": "P는 AC 위 임의의 점; 이 도식은 AP:PC=4:1 대표 사례이며 최솟값 위치 아님",
       "mappedTo": [
         "P",
         "sAC"
@@ -269,8 +335,10 @@
     }
   ],
   "newVisualInformation": [
-    "P에서 두 변 방향으로 내린 서로 다른 수선과 직각 두 개",
-    "길이를 최소화하는 대상으로서의 QR 선분"
+    "AB=8, BC=15, ∠ABC=60°인 삼각형과 AC 위 대표점 P",
+    "P에서 AB·BC에 내린 두 수선 PQ·PR과 두 직각 표시",
+    "Q와 R 및 전체 선분 QR의 관계",
+    "A와 Q 근방의 AB·AC·PQ 및 Q에서의 직각을 같은 비율로 확대해 보여 준다."
   ],
   "sourceQuote": "$\\overline{AB} = 8$, $\\overline{BC} = 15$, $\\angle ABC = \\frac{\\pi}{3}$인 삼각형 $ABC$가 있다. 선분 $AC$ 위의 점 $P$에서 두 직선 $AB, BC$에 내린 수선의 발을 각각 $Q, R$이라 할 때, 선분 $QR$의 길이의 최솟값은?"
 }

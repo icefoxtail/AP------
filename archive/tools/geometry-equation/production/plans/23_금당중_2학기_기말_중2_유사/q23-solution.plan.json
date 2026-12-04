@@ -1,0 +1,25 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [0, 10, 0, 12],
+    "curves": [
+      { "id": "A", "kind": "LINE", "coefficients": ["5", "1/2"], "domain": ["0", "10"], "color": "BLUE", "label": "y=x/2+5" },
+      { "id": "B", "kind": "LINE", "coefficients": ["1", "1"], "domain": ["0", "10"], "color": "WARM", "label": "y=x+1" }
+    ],
+    "axisTickValues": { "x": ["2", "4", "8"], "y": ["1", "3", "5", "7", "9"] },
+    "overlays": { "points": [{ "id": "M", "x": "8", "y": "9" }] }
+  },
+  "caption": "두 물체 A와 B의 위치 직선이 8분 후 위치 9에서 만나는 해설 그래프",
+  "accessibilityDescription": "시간 x에 따른 물체 A의 위치 y=x/2+5와 물체 B의 위치 y=x+1을 같은 좌표평면에 그려 교점 (8,9)를 나타낸다.",
+  "sourceQuote": "물체 $A$는 처음 위치가 $5$이고 $4$분 후의 위치가 $7$",
+  "sourceConditions": [
+    { "id": "motion_a", "condition": "A는 처음 위치 5, 4분 후 위치 7", "mappedTo": "graphPlan.curves[0].coefficients" },
+    { "id": "motion_b", "condition": "B는 처음 위치 1, 2분 후 위치 3", "mappedTo": "graphPlan.curves[1].coefficients" },
+    { "id": "motion_meet", "condition": "두 위치가 같아지는 때는 8분 후, 위치 9", "mappedTo": "graphPlan.overlays.points[0]" }
+  ],
+  "newVisualInformation": [
+    "두 물체의 시작점과 이동 속도를 직선의 절편·기울기로 비교한다.",
+    "시간 8에서 두 위치가 일치하는 교점을 같은 좌표평면 위에 표시한다."
+  ]
+}

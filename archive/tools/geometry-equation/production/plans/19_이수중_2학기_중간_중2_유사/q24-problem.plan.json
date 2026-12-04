@@ -1,0 +1,19 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"9"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-3"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-2"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"}
+  ]},
+  "displayPoints":["A","B","C","D","E"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBE","refs":["B","E"]},{"id":"sED","refs":["E","D"]},{"id":"sDC","refs":["D","C"]},{"id":"sCB","refs":["C","B"]},{"id":"sAE","refs":["A","E"]}],
+  "planeMarks":{"parallels":[{"id":"p1","count":1,"segments":["sAB","sDC"]},{"id":"p2","count":2,"segments":["sAE","sCB"]}],"expressionLabels":[{"id":"labAB","ownerSegment":"sAB","text":"8","factRole":"GIVEN"},{"id":"labDC","ownerSegment":"sDC","text":"12","factRole":"GIVEN"},{"id":"labAE","ownerSegment":"sAE","text":"10","factRole":"GIVEN"}]},
+  "coordinateCanvas":{"width":700,"height":520},
+  "caption":"AB와 CD, AE와 BC가 각각 평행하고 E가 BD 위에 있는 두 삼각형 ABE와 CDB의 배치이다. AB=8, CD=12, AE=10만 표시한다.",
+  "accessibilityDescription":"삼각형 ABE와 CDB는 한 직선 B-E-D를 공유하고, AB와 CD가 평행, AE와 BC가 평행이다. 주어진 선분 AB 8, CD 12, AE 10을 보인다.",
+  "sourceQuote":"$\\overline{AE} = 10\\text{ cm}$이다.",
+  "sourceConditions":[{"id":"c1","condition":"AB∥CD","mappedTo":"planeMarks.parallels[0]"},{"id":"c2","condition":"AE∥BC","mappedTo":"planeMarks.parallels[1]"},{"id":"c3","condition":"AB=8","mappedTo":"planeMarks.expressionLabels[0]"},{"id":"c4","condition":"CD=12","mappedTo":"planeMarks.expressionLabels[1]"},{"id":"c5","condition":"AE=10","mappedTo":"planeMarks.expressionLabels[2]"},{"id":"c6","condition":"E는 BD 위","mappedTo":"displaySegments[1]"}],
+  "newVisualInformation":["그림 없는 닮음 서답형에 E가 BD 위에 있는 두 삼각형의 실제 위치와 두 평행 쌍을 제공한다.","주어진 세 길이만 표기해 닮음 대응을 찾게 하고 구하는 BC=15는 숨긴다."]
+}

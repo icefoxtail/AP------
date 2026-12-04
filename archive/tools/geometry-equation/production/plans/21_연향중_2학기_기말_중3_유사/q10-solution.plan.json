@@ -1,0 +1,338 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "해설 그림: 교각의 보각 ∠AQB=100°, 삼각형 ABQ의 각 ∠ABQ=50°를 통해 ∠P=20°임을 보인다.",
+  "accessibilityDescription": "교각의 보각 ∠AQB=100°, 삼각형 ABQ의 각 ∠ABQ=50°를 통해 ∠P=20°임을 보인다.",
+  "newVisualInformation": [
+    "교각의 보각 ∠AQB=100°, 삼각형 ABQ의 각 ∠ABQ=50°를 통해 ∠P=20°임을 보인다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "problem",
+      "condition": "그림과 같이 원 $O$에서 두 현 $AB, CD$의 연장선의 교점을 $P$라 하고, 두 현 $AD, BC$의 교점을 $Q$라 하자. $\\angle BAD = 30^\\circ, \\angle AQC = 80^\\circ$일 때, $\\angle P$의 크기는?",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "solution",
+      "condition": "점 $Q$에서 맞은편 각 $\\angle AQB$는 평각의 성질에 의하여 $$\\angle AQB = 180^\\circ - \\angle AQC = 180^\\circ - 80^\\circ = 100^\\circ$$ 삼각형 $ABQ$의 내각의 합은 $180^\\circ$이므로 $$\\angle ABQ = 180^\\circ - \\angle BAD - \\angle AQB = 180^\\circ - 30^\\circ - 100^\\circ = 50^\\circ$$ 따라서 $\\angle ABC = 50^\\circ$이다. 한편 같은 호 $\\wideparen{BD}$에 대한 원주각의 크기는 같으므로 $$\\angle BCD = \\angle BAD = 30^\\circ$$ 삼각형 $PBC$에서 외각 $\\angle ABC$는 이웃하지 않는 두 내각의 합과 같으므로 $$\\angle ABC = \\angle P + \\angle BCD$$ $$50^\\circ = \\angle P + 30^\\circ$$ $$\\angle P = 50^\\circ - 30^\\circ = 20^\\circ$$ 따라서 정답은 ②이다.",
+      "mappedTo": [
+        "planeMarks",
+        "displaySegments"
+      ]
+    }
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "20"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "320"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "230"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "130"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ab",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dc",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "ab",
+          "dc"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ad",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bc",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "ad",
+          "bc"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayLines": [],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 480
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "P",
+    "Q"
+  ],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "sPC",
+      "refs": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aA",
+        "refs": [
+          "B",
+          "A",
+          "D"
+        ],
+        "value": 30,
+        "label": "30",
+        "color": "BLUE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aQ",
+        "refs": [
+          "A",
+          "Q",
+          "C"
+        ],
+        "value": 80,
+        "label": "80",
+        "color": "GREEN",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ABQ50",
+        "refs": [
+          "A",
+          "B",
+          "Q"
+        ],
+        "value": 50,
+        "label": "50",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "BPC20",
+        "refs": [
+          "B",
+          "P",
+          "C"
+        ],
+        "value": 20,
+        "label": "20",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "sourceQuote": "점 $Q$에서 맞은편 각 $\\angle AQB$는 평각의 "
+}

@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      105,
+      -5,
+      90
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "80",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "80"
+        ],
+        "label": "y=80-x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "245/4",
+          "-5/8"
+        ],
+        "domain": [
+          "0",
+          "98"
+        ],
+        "label": "y=(490-5x)/8",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "50",
+          "y": "30",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 시간 조건의 공통해는 (50,30)이며 가로축과 세로축은 각각 두 활동의 시간(분)이다.",
+  "accessibilityDescription": "총 시간 및 주어진 관계를 동시에 만족하는 교점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "시간 합",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "x + y = 80"
+    },
+    {
+      "id": "c2",
+      "condition": "두 번째 식",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "5x + 8y = 490"
+    },
+    {
+      "id": "c3",
+      "condition": "교점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "x = 80 - 30 = 50"
+    }
+  ],
+  "newVisualInformation": [
+    "총 시간 및 주어진 관계를 동시에 만족하는 교점."
+  ]
+}

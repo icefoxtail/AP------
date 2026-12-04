@@ -1,0 +1,32 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"POLAR_POINT","inputs":["O","A"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"18"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"E","op":"POLAR_POINT","inputs":["O","A"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"36"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"F","op":"POLAR_POINT","inputs":["O","A"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"54"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"C","op":"POLAR_POINT","inputs":["O","A"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"72"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"POLAR_POINT","inputs":["O","A"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"90"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints":["O","A","B","C","D","E","F"],
+  "hiddenPointNames":["O","E","F"],
+  "hiddenPointStyle":"NONE",
+  "displaySegments":[
+    {"id":"sAB","refs":["A","B"]},{"id":"sBE","refs":["B","E"]},{"id":"sEF","refs":["E","F"]},{"id":"sFC","refs":["F","C"]},{"id":"sCD","refs":["C","D"]},
+    {"id":"sAC","refs":["A","C"],"emphasis":"ACCENT"},{"id":"sAD","refs":["A","D"],"emphasis":"ACCENT"},{"id":"sBC","refs":["B","C"],"emphasis":"ACCENT"},{"id":"sBD","refs":["B","D"],"emphasis":"ACCENT"}
+  ],
+  "coordinateCanvas":{"width":610,"height":440},
+  "caption":"정이십각형의 실제 연속 꼭짓점 여섯 개 중 A-B와 C-D만 변이다. 네 점 사이에서 중복 집계된 대각선은 AC, AD, BC, BD의 4개다.",
+  "sourceQuote":"이 정이십각형의 네 꼭짓점 $A,B,C,D$ 중 1개 이상을 양 끝점으로 하는 대각선의 개수는?",
+  "sourceConditions":[
+    {"id":"regular-vertices","condition":"정이십각형 둘레의 이웃 꼭짓점 사이 중심각 18°; A,B,무명,무명,C,D 순서","mappedTo":["A","B","E","F","C","D","sAB","sBE","sEF","sFC","sCD"]},
+    {"id":"four-duplicates","condition":"A,B,C,D 사이 선분 6개 중 AB,CD는 변이고 AC,AD,BC,BD만 대각선","mappedTo":["sAC","sAD","sBC","sBD"]},
+    {"id":"count","condition":"정이십각형 각 꼭짓점 대각선 17개: 17×4−4=64","mappedTo":["sAC","sAD","sBC","sBD"]}
+  ],
+  "newVisualInformation":["네 꼭짓점 사이의 네 중복 대각선을 강조하고 변 AB,CD를 별도로 구별한다."]
+}

@@ -134,7 +134,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_2학기_기말_중2_유사/q3-solution.svg",
+    "solutionImageAlt": "삼각형 ABF 안에 D, E, C가 표시되어 있고 DC와 AF는 평행하다. 아래쪽 삼각형 DBE의 넓이 12와, 같은 높이를 이용해 얻은 사각형 ADEC의 넓이 16을 서로 다른 색으로 강조한다.",
+    "solutionImageCaption": "DC∥AF에서 △ADC와 △FDC의 넓이가 같으므로 □ADEC=△DEF이다. BE:EF=3:4이고 △DBE=12이므로 △DEF=16이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_2학기_기말_중2_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -450,7 +455,13 @@ window.questionBank = [
     "integrationPattern": "CONGRUENCE_PLUS_SIMILARITY",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_2학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "첫 패널에는 마름모와 풀이의 보조선이 있다. 둘째 패널에는 같은 방향으로 놓인 △ABF와 △CBF가 있으며, 대응하는 AB와 CB는 15cm, BF는 10cm이고 B의 각은 같다.",
+    "solutionImageCaption": "마름모의 대각선으로 △ABF와 △CBF를 나란히 비교한다. AB=CB=15cm, BF는 공통으로 10cm이고 ∠ABF=∠CBF이므로 두 삼각형은 SAS로 합동이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_2학기_기말_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -809,7 +820,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-091",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_2학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "사다리꼴의 두 대각선 교점 P와 BC 위의 Q를 잇는 선분 PQ가 두 밑변과 평행하다. 위 밑변 10, 아래 밑변 15, 구한 선분 PQ 6을 표시한다.",
+    "solutionImageCaption": "평행한 AB·DC에서 BP:PD=10:15=2:3, 다시 PQ∥DC에서 PQ:15=BP:BD=2:5이므로 PQ=6이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_2학기_기말_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,

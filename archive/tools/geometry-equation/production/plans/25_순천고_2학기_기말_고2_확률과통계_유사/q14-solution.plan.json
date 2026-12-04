@@ -1,0 +1,62 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "m",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "A",
+            "value": "14"
+          },
+          {
+            "id": "M",
+            "value": "18"
+          },
+          {
+            "id": "B",
+            "value": "30"
+          }
+        ],
+        "spans": [
+          {
+            "from": "A",
+            "to": "M",
+            "label": "4",
+            "style": "ARROW",
+            "side": "ABOVE"
+          },
+          {
+            "from": "M",
+            "to": "B",
+            "label": "12",
+            "style": "ARROW",
+            "side": "ABOVE"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "공통 평균 18을 기준으로 모집단 경계 30은 오른쪽 12, 표본평균 경계 14는 왼쪽 4이다. 이는 표준편차 비 3을 구하는 실제 거리 관계이다.",
+  "accessibilityDescription": "공통 평균 18을 기준으로 모집단 경계 30은 오른쪽 12, 표본평균 경계 14는 왼쪽 4이다. 이는 표준편차 비 3을 구하는 실제 거리 관계이다.",
+  "newVisualInformation": [
+    "공통 평균 18을 기준으로 모집단 경계 30은 오른쪽 12, 표본평균 경계 14는 왼쪽 4이다. 이는 표준편차 비 3을 구하는 실제 거리 관계이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q14c1",
+      "condition": "조건 (가)에서 공통 평균 18, 조건 (나)의 임계값 14,30",
+      "mappedTo": [
+        "numberLine.rows.0.points"
+      ]
+    },
+    {
+      "id": "q14c2",
+      "condition": "표준화한 거리가 반대이므로 원래 거리 4,12의 비는 1:3이고 √n=3",
+      "mappedTo": [
+        "numberLine.rows.0.spans"
+      ]
+    }
+  ]
+}

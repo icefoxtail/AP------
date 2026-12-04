@@ -505,7 +505,12 @@ window.questionBank = [
     "sourceQid": 9,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_기말_고1_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/26_매산고_1학기_기말_고1_유사/q9-solution.svg",
+    "solutionImageAlt": "주어진 닫힌 정의역과 실제 포물선의 양 끝값 및 꼭짓점을 표시해 최대 끝점을 비교한다.",
+    "solutionImageCaption": "g(−3)=16, g(2)=11이므로 구간 끝에서 최댓값은 16이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 10,
@@ -800,7 +805,11 @@ window.questionBank = [
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_기말_고1_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/26_매산고_1학기_기말_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "절댓값 식이 만드는 평평한 구간과 양쪽 이차 곡선, 대표 직선의 교점을 실제 계수로 나타낸다.",
+    "solutionImageCaption": "왼쪽은 max(x²−x−6,0), 직선은 해설의 허용 사례 a=7/2일 때 y=a(x+2)이다. 교차 x=−2,13/2 사이 정수 −2,…,6이 9개다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -1018,7 +1027,11 @@ window.questionBank = [
     "sourceQid": 18,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_기말_고1_유사/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_기말_고1_유사/q18-solution-lower.plan.json",
+    "solutionImage": "assets/images/26_매산고_1학기_기말_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "여덟 좌석을 실제 2행 4열 격자로 그리고 각 칸에 짝/홀을 교대 표시한다.",
+    "solutionImageCaption": "첫 칸 아랫행이 짝인 대칭 배치 예. 두 패턴 각각 짝수 4!·홀수 4!로 배치된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -1067,7 +1080,11 @@ window.questionBank = [
     "sourceQid": 19,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_기말_고1_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/26_매산고_1학기_기말_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "부등식의 끝점 포함 여부와 공통 범위·정수점을 실제 수직선에 나타낸다.",
+    "solutionImageCaption": "아래로 열린 포물선 f(t)의 영점이 −2,4이므로 양수인 구간은 −2<t<4다. t=(x−a)/2를 대입해 양 끝을 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

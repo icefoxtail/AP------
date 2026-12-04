@@ -93,7 +93,12 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_063_포물선의접선의성질_고2_유형은행1/q2-problem.svg",
+    "imageAlt": "오른쪽으로 열린 포물선과 x=-2인 준선이 있다. 위쪽 가지의 P에서 준선으로 내린 수선의 발 H, 접선의 x축 교점 Q, 초점 F를 순서대로 연결하여 기울어진 마름모 FPHQ를 그렸다. H에는 수선의 직각 표시가 있다.",
+    "imageCaption": "포물선 y²=8x의 준선 l:x=-2와 접선으로 만든 마름모 FPHQ (대표 a=3/2)",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_063_포물선의접선의성질_고2_유형은행1/q02-problem.plan.json"
   },
   {
     "id": 3,

@@ -1,0 +1,93 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "28",
+          "-6"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "8"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      0,
+      8
+    ],
+    "formula": "-6x+28",
+    "requiredPoints": [],
+    "viewport": [
+      -1,
+      9,
+      -24,
+      32
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": "1/4"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "curveX": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "curveX": "8",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "고도 0~8 km에서 기온은 y=−6x+28이다. 4°C인 고도는 4 km이고, 8 km에서 −20°C이다. 서로 다른 물리 단위의 축을 보기 좋게 조정했다.",
+  "accessibilityDescription": "0~8 km에 한정한 감소 직선 및 (0,28),(4,4),(8,−20).",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "고도 범위",
+      "mappedTo": "graphPlan.sourceDomain",
+      "sourceQuote": "0 \\le x \\le 8$)  \n(1) $x$와 $y$ 사이의"
+    },
+    {
+      "id": "c2",
+      "condition": "관계식",
+      "mappedTo": "graphPlan.pieces",
+      "sourceQuote": "관계식은 $y = -6x + 28$\n\n(2) $y = 4$를 "
+    },
+    {
+      "id": "c3",
+      "condition": "기온 4도인 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "x = 4$  \n$0 \\le 4 \\le 8$이므로 기온이 $4"
+    }
+  ],
+  "newVisualInformation": [
+    "0~8 km에 한정한 감소 직선 및 (0,28),(4,4),(8,−20)."
+  ]
+}

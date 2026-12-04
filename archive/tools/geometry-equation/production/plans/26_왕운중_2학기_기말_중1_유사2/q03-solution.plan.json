@@ -1,0 +1,192 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C0",
+          "P0"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C0"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C0",
+    "P0",
+    "P1"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "r1",
+      "refs": [
+        "C0",
+        "P0"
+      ]
+    },
+    {
+      "id": "r2",
+      "refs": [
+        "C0",
+        "P1"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 400
+  },
+  "hiddenPointNames": [
+    "C0",
+    "P0",
+    "P1"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arc",
+        "circle": "circ",
+        "center": "C0",
+        "from": "P0",
+        "to": "P1",
+        "side": "MINOR",
+        "highlight": false,
+        "label": "4pi",
+        "unit": "cm"
+      }
+    ],
+    "angles": [
+      {
+        "id": "angle",
+        "refs": [
+          "P0",
+          "C0",
+          "P1"
+        ],
+        "value": 120,
+        "label": "120",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "radius",
+        "from": "C0",
+        "to": "P0",
+        "label": "6",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ],
+    "regions": [
+      {
+        "id": "area",
+        "fill": "LIGHT",
+        "label": "12pi",
+        "unit": "cm^2",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "sector": {
+              "center": "C0",
+              "from": "P0",
+              "to": "P1",
+              "side": "MINOR"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "한 바퀴의 둘레를 이루는 두 반지름과 한 호",
+  "accessibilityDescription": "한 바퀴의 둘레를 이루는 두 반지름과 한 호이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "중심각의 크기가 $120^\\circ$인 부채꼴 모양의 판을 직선 위에서 미끄러지지 않게 $2$바퀴 굴렸더니 $(24+8\\pi)\\,\\mathrm{cm}$ 이동하였다. 처음과 같은 자세로 돌아오는 것을 한 바퀴라 할 때, 이 부채꼴의 넓이는? (4점)",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "중심각의 크기가 $120^\\circ$인 부채꼴 모양의 판을 직선 "
+    }
+  ],
+  "newVisualInformation": [
+    "이동 거리를 두 직선 부분과 호 부분으로 나누는 핵심 관계를 보여 준다."
+  ],
+  "sourceQuote": "중심각의 크기가 $120^\\circ$인 부채꼴 모양의 판을 직선 "
+}

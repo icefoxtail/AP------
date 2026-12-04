@@ -1,0 +1,55 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-7/5",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "within": 1,
+        "points": [
+          {
+            "id": "P0",
+            "value": "-2",
+            "hideName": true
+          },
+          {
+            "id": "P1",
+            "value": "-1",
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "엄격한 부등식의 해",
+  "accessibilityDescription": "경계 -7/5는 제외하고 그보다 작은 값들이 해이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해집합",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "-5x > 7 \\implies x < -\\dfrac{7}{5}"
+    },
+    {
+      "id": "c2",
+      "condition": "경계 좌우의 예",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "부등식 $ax + b > 0$에 $a = -5, b = -7$"
+    }
+  ],
+  "newVisualInformation": [
+    "경계 -7/5는 제외하고 그보다 작은 값들이 해이다."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      17,
+      -1,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1/4"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-1",
+          "17"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "12",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "자연수인 세 순서쌍",
+  "accessibilityDescription": "x+4y=16 위에서 주어진 두 점과 나머지 점 (12,1)을 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "일차방정식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "x + 4(1) = 16 \\implies x = 12$  \n따"
+    },
+    {
+      "id": "c2",
+      "condition": "나머지 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "m = 12, n = 1$이므로  \n$m - n = 12 - "
+    }
+  ],
+  "newVisualInformation": [
+    "x+4y=16 위에서 주어진 두 점과 나머지 점 (12,1)을 확인한다."
+  ]
+}

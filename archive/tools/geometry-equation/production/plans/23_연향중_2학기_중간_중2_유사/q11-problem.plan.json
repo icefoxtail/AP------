@@ -1,0 +1,424 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "28",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-4",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "4",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "28",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "F"
+        ],
+        "args": {
+          "dx": {
+            "kind": "rational",
+            "numerator": "4",
+            "denominator": "5"
+          },
+          "dy": {
+            "kind": "rational",
+            "numerator": "28",
+            "denominator": "5"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lEF",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "E",
+          "F"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lEH",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "E",
+          "H"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "I",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lEF",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "J",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lEH",
+          "lCD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBI",
+      "refs": [
+        "B",
+        "I"
+      ]
+    },
+    {
+      "id": "sIC",
+      "refs": [
+        "I",
+        "C"
+      ]
+    },
+    {
+      "id": "sCJ",
+      "refs": [
+        "C",
+        "J"
+      ]
+    },
+    {
+      "id": "sJD",
+      "refs": [
+        "J",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sEI",
+      "refs": [
+        "E",
+        "I"
+      ]
+    },
+    {
+      "id": "sIF",
+      "refs": [
+        "I",
+        "F"
+      ]
+    },
+    {
+      "id": "sFG",
+      "refs": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "id": "sGH",
+      "refs": [
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "sHJ",
+      "refs": [
+        "H",
+        "J"
+      ]
+    },
+    {
+      "id": "sJE",
+      "refs": [
+        "J",
+        "E"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ],
+      "dashed": true
+    }
+  ],
+  "rightAngles": [],
+  "planeMarks": {
+    "dimensions": [],
+    "callouts": [
+      {
+        "id": "kAC",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "E",
+          "C"
+        ],
+        "at": "BELOW",
+        "dimensions": [
+          {
+            "id": "dAC",
+            "from": "A",
+            "to": "C",
+            "label": "8",
+            "unit": "cm",
+            "value": 8,
+            "style": "CURVE",
+            "side": "BELOW",
+            "factRole": "GIVEN",
+            "offset": "AUTO"
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "caption": "정사각형 ABCD의 대각선 교점 E에 합동인 정사각형 EFGH를 겹쳐 놓은 도형이다.",
+  "accessibilityDescription": "E에서 시작하는 두 변이 각각 BC와 CD를 만나 I와 J가 된다. 주어진 대각선 AC의 길이 8 cm를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "center",
+      "condition": "정사각형 ABCD의 대각선 교점 E.",
+      "sourceQuote": "두 대각선의 교점 $E$에 정사각형 $ABCD$와 합동인 ",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "displaySegments[12]",
+        "displaySegments[13]"
+      ]
+    },
+    {
+      "id": "square",
+      "condition": "두 정사각형은 합동이다.",
+      "sourceQuote": "합동인 정사각형 $EFGH$의 꼭짓점 $E$가 겹쳐 놓여 ",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]",
+        "displaySegments[8]",
+        "displaySegments[9]"
+      ]
+    },
+    {
+      "id": "intersection",
+      "condition": "EF와 BC, EH와 CD의 교점 I,J.",
+      "sourceQuote": "변 $EF$가 변 $BC$와 만나는 점을 $I$, 변 $E",
+      "mappedTo": [
+        "mathPlan.nodes[12]",
+        "mathPlan.nodes[13]"
+      ]
+    },
+    {
+      "id": "length",
+      "condition": "AC의 길이는 8 cm.",
+      "sourceQuote": "\\overline{AC}=8\\text{ cm}$일 때, 사",
+      "mappedTo": "planeMarks.callouts[0].dimensions[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "합동인 두 정사각형의 겹침 및 교점 I,J를 표시한다.",
+    "두 대각선과 주어진 AC 길이만 표시한다."
+  ]
+}

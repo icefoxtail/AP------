@@ -386,6 +386,10 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "원뿔의 모선의 길이를 $l$이라 하면 옆면 전개도인 부채꼴의 반지름이 $l$이고, 호의 길이는 원뿔 밑면의 둘레 $2\\pi \\times 3 = 6\\pi$와 같다.  \n따라서 $l \\cdot \\frac{\\pi}{4} = 6\\pi \\implies l = 24$이다.",
+    "image": "assets/images/19_금당고_1학기_중간_고2_수학I_유사/q9-problem.svg",
+    "imageAlt": "원뿔 밑면의 반지름 3과 전개된 부채꼴의 중심각 π/4만 읽도록 표시한 그림이다.",
+    "imageCaption": "밑면 반지름이 3인 원뿔과 중심각이 π/4인 옆면 전개도를 연결한 조건 도식. 전개도 반지름은 구할 미지수로 둔다.",
+    "imageSize": "full",
     "score": 4.2,
     "points": 4.2,
     "difficultyBucket": 3,
@@ -489,7 +493,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-041",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "지수함수 위 Q의 높이 4에서 수평으로 이동해 로그곡선 위 P의 x좌표 1/16을 읽는다.",
+    "solutionImageCaption": "Q(-2,4)에서 b=4를 구하고 로그곡선 위의 P(1/16,4)를 확인하는 해설 그래프.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_금당고_1학기_중간_고2_수학I_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -537,7 +546,12 @@ window.questionBank = [
     "solutionImage": "assets/images/19_금당고_1학기_중간_고2_수학I_유사/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 제2사분면의 직각삼각형에서 수평변 길이 5, 수직변 12, 빗변 13과 직각 표식을 보인다.",
     "solutionImageCaption": "P(-5,12)에서 x축에 수선을 내리면 5-12-13 직각삼각형이 되어 사인·코사인·탄젠트의 부호와 크기를 읽을 수 있다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_금당고_1학기_중간_고2_수학I_유사/q12-problem.svg",
+    "imageAlt": "좌표축에서 원점과 제2사분면의 P(-5,12)를 잇는 선분이 그려져 있다.",
+    "imageCaption": "원점 O에서 제2사분면의 주어진 점 P(-5,12)로 향하는 동경 OP.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_금당고_1학기_중간_고2_수학I_유사/q12-problem.plan.json"
   },
   {
     "id": 13,

@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      8,
+      -5,
+      21
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "3"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-4",
+          "8"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "17",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "5",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "C",
+          "dashed": true,
+          "length": true
+        },
+        {
+          "id": "rise",
+          "from": "C",
+          "to": "B",
+          "dashed": true,
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "x 증가량 4에 대한 y 증가량 12이므로 기울기는 3이다.",
+  "accessibilityDescription": "기울기 삼각형의 가로 길이 4, 세로 길이 12.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "증가량",
+      "mappedTo": "graphPlan.overlays.segments",
+      "sourceQuote": "$x$의 값이 $4$만큼 증가할 때, $y$의 값은 $12$만"
+    },
+    {
+      "id": "c2",
+      "condition": "기울기와 절편",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "일차함수 $y = ax + 5$의 그래프에서 $x$의 값이 $"
+    }
+  ],
+  "newVisualInformation": [
+    "기울기 삼각형의 가로 길이 4, 세로 길이 12."
+  ]
+}

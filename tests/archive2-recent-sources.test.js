@@ -25,9 +25,11 @@ test("each 출제 내역 row names where it came from: 보관함 문제지, 학�
     raw("a-saved", { saved_paper_id: "paper-77", archive_file: "MIXED:archive2-saved-paper-77-batch", source_type: "mixed" }),
     raw("a-school", { archive_file: "exams/original/high/h2/2mid/26_매산고.js" }),
     raw("a-unit", { archive_file: "MIXED:unit-past-abc123", source_type: "mixed" }),
+    raw("a-history", { archive_file: "MIXED:archive2-history-abc", source_type: "mixed" }),
     raw("a-none", { archive_file: "" }),
   ]);
   const html = h.workspace.recentAssignmentMarkup();
+  assert.match(card(html, "a-history"), /<span class="history-source">출제 내역에서 추가 출제<\/span>/);
   const saved = card(html, "a-saved");
   assert.match(saved, /<button type="button" class="history-source is-link" data-action="recent-open-saved" data-paper-id="paper-77"[^>]*>보관함 문제지<\/button>/);
   assert.match(card(html, "a-school"), /<span class="history-source">학교 기출<\/span>/);
@@ -56,6 +58,22 @@ test("rows keep every existing action and show 반 · 제출 n/m on a grade-colo
     assert.match(r1, new RegExp(`data-action="assignment-output-direct" data-assignment="r1" data-mode="${mode}" class="small">${label}`));
   assert.match(r1, /data-action="assignment-status" data-assignment="r1"[^>]*>학생별 확인/);
   assert.match(card(html, "r2"), /제출 0\/0/);
+});
+
+test("같은 시험지 출제 opens the selected historical assignment before the catalog is ready", async () => {
+  const h = workspaceHarness();
+  loadRows(h, [raw("first", { exam_title: "같은 제목" }), raw("second", { exam_title: "같은 제목" })]);
+  h.workspace.setView("recent");
+  h.workspace.state.catalog = null;
+  let opened;
+  h.ctx.Archive2Assign = { isOpen: () => false, open: (options) => { opened = options; } };
+  assert.match(card(h.workspace.recentAssignmentMarkup(), "second"), /data-action="assignment-issue" data-assignment="second"[^>]*>같은 시험지 출제/);
+  const button = { dataset: { action: "assignment-issue", assignment: "second" } };
+  await h.event("click", { closest: (selector) => selector === "button" ? button : null }, { preventDefault() {}, stopPropagation() {} });
+  assert.equal(opened.opener, button);
+  assert.equal(opened.items[0].kind, "history");
+  assert.equal(opened.items[0].id, "second");
+  assert.equal(opened.history.byPaper.get("second")[0].classId, "c1");
 });
 
 test("server titles, class names and ids stay escaped in 출제 내역 rows", () => {

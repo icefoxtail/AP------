@@ -1,0 +1,104 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "자르기 전의 삼각기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "POLYGON",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  3
+                ]
+              ]
+            },
+            "height": 6,
+            "names": "ABCDEF"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "꼭짓점을 잘라 낸 뒤"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "POLYGON",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  3
+                ]
+              ]
+            },
+            "height": 6,
+            "names": "ABCDEF",
+            "cuts": [
+              {
+                "through": [
+                  [
+                    "DE",
+                    "1/4",
+                    "."
+                  ],
+                  [
+                    "DF",
+                    "1/3",
+                    "."
+                  ],
+                  [
+                    "DA",
+                    "1/6",
+                    "."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "삼각기둥의 절단 전후를 비교한 그림",
+  "accessibilityDescription": "삼각기둥의 절단 전후를 비교한 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "밑면이 삼각형 $ABC$와 $DEF$인 삼각기둥에서 꼭짓점 $D$를 세 모서리 $DA$, $DE$, $DF$와 만나는 평면으로 조금 잘라 냈다. 원래의 면은 모두 일부씩 남아 있다. 남은 입체도형의 면의 개수는? [3점]",
+      "mappedTo": "panels",
+      "sourceQuote": "밑면이 삼각형 $ABC$와 $DEF$인 삼각기둥에서 꼭짓점 $D$"
+    }
+  ],
+  "newVisualInformation": [
+    "새 면과 기존 면을 다른 표시로 연결하면 중복 계산을 막는다."
+  ],
+  "sourceQuote": "밑면이 삼각형 $ABC$와 $DEF$인 삼각기둥에서 꼭짓점 $D$"
+}

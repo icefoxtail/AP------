@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -5,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "13",
+          "-2"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "y=-2x+13"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-2"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "y=-2x+8"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "13",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "8",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "3",
+          "y": "2",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "아래로 5 이동한 직선이 (3,2)를 지난다.",
+  "accessibilityDescription": "두 평행선의 y절편 차 5와 이동 후 직선의 통과점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이동 전 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "a &= 13  \n\\end{aligned}\n$$\n\n  \n$\\the"
+    },
+    {
+      "id": "c2",
+      "condition": "이동 후 직선",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "y &= -2x + a - 5  \n\\end{aligned}\n$$\n"
+    },
+    {
+      "id": "c3",
+      "condition": "주어진 통과점",
+      "mappedTo": "graphPlan.overlays.points[2]",
+      "sourceQuote": "점 $(3, 2)$를 지나므로 $x=3, y=2$를 대입하면  \n"
+    }
+  ],
+  "newVisualInformation": [
+    "두 평행선의 y절편 차 5와 이동 후 직선의 통과점."
+  ]
+}

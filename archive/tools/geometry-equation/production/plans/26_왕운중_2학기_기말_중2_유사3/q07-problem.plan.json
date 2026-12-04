@@ -1,0 +1,336 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "30"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "22"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sGH",
+      "refs": [
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sEG",
+      "refs": [
+        "E",
+        "G"
+      ]
+    },
+    {
+      "id": "sGB",
+      "refs": [
+        "G",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 540
+  },
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "p1",
+        "count": 1,
+        "segments": [
+          "sDA",
+          "sEF",
+          "sGH",
+          "sBC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d1",
+        "from": "A",
+        "to": "D",
+        "label": "12",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d2",
+        "from": "B",
+        "to": "C",
+        "label": "30",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "sideView",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "E",
+          "G",
+          "B"
+        ],
+        "at": "LEFT",
+        "scale": 2.5,
+        "orientation": "VERTICAL",
+        "dimensions": [
+          {
+            "id": "d3",
+            "from": "A",
+            "to": "E",
+            "label": "2",
+            "style": "CURVE",
+            "unit": "cm",
+            "side": "LEFT"
+          },
+          {
+            "id": "d4",
+            "from": "E",
+            "to": "G",
+            "label": "3",
+            "style": "CURVE",
+            "unit": "cm",
+            "side": "LEFT"
+          },
+          {
+            "id": "d5",
+            "from": "G",
+            "to": "B",
+            "label": "4",
+            "style": "CURVE",
+            "unit": "cm",
+            "side": "LEFT"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "7번의 점과 선분 관계",
+  "accessibilityDescription": "7번의 점과 선분 관계이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$AD\\parallel BC$인 사다리꼴 $ABCD$에서 $E$, $G$는 변 $AB$ 위에 이 순서로 있고, $F$, $H$는 변 $DC$ 위에 있다. $EF\\parallel GH\\parallel BC$이며 $AD=12\\mathrm{cm}$, $BC=30\\mathrm{cm}$, $AE=2\\mathrm{cm}$, $EG=3\\mathrm{cm}$, $GB=4\\mathrm{cm}$일 때, $2EF-GH$의 값은? [4점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "$AD\\parallel BC$인 사다리꼴 $ABCD$에서 $E$,"
+    }
+  ],
+  "newVisualInformation": [
+    "두 단면의 위아래 순서와 세 옆변 구간을 보여 주어 누적길이 AG를 읽도록 한다."
+  ],
+  "sourceQuote": "$AD\\parallel BC$인 사다리꼴 $ABCD$에서 $E$,"
+}

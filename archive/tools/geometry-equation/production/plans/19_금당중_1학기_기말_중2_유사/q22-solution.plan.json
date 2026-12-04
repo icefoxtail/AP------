@@ -1,0 +1,129 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -6,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=x-2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "-1/2"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=1-x/2",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=-1",
+        "color": "GREEN"
+      },
+      {
+        "id": "j",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "label": "y=2x",
+        "color": "VIOLET"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [],
+      "lines": [
+        {
+          "id": "k",
+          "x": "2",
+          "label": "x=2"
+        }
+      ],
+      "quadrants": [
+        {
+          "id": "q2",
+          "quadrant": 2,
+          "label": "제2사분면",
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "a=−1,b=−2,c=2의 대표 예에서 ③만 제2사분면을 지나며, 일반적인 부호 조건도 동일한 기울기·절편 부호를 준다.",
+  "accessibilityDescription": "각 보기의 대표 직선과 제2사분면의 위치; 특정 수치가 원래 조건의 유일한 값은 아니다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "①",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = x + b$"
+    },
+    {
+      "id": "c2",
+      "condition": "②",
+      "mappedTo": "graphPlan.overlays.lines[0]",
+      "sourceQuote": "$x = -\\dfrac{c}{a} > 0$"
+    },
+    {
+      "id": "c3",
+      "condition": "③",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "$y = -\\dfrac{a}{b}x - \\dfrac{c}{b}$"
+    },
+    {
+      "id": "c4",
+      "condition": "④",
+      "mappedTo": "graphPlan.curves[2]",
+      "sourceQuote": "$y = \\dfrac{c}{b} < 0$"
+    },
+    {
+      "id": "c5",
+      "condition": "⑤",
+      "mappedTo": "graphPlan.curves[3]",
+      "sourceQuote": "$y = cx$"
+    }
+  ],
+  "newVisualInformation": [
+    "각 보기의 대표 직선과 제2사분면의 위치; 특정 수치가 원래 조건의 유일한 값은 아니다."
+  ]
+}

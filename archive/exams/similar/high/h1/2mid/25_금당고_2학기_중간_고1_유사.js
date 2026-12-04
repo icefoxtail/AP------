@@ -272,7 +272,12 @@ window.questionBank = [
     "solutionImageAlt": "직선 RS와 수직이등분선",
     "solutionImageCaption": "두 직선의 교점 P(−5,−9)가 PA=PB를 만족함을 확인한다.",
     "solutionImageSize": "large",
-    "imageStatus": "none"
+    "imageStatus": "none",
+    "image": "assets/images/25_금당고_2학기_중간_고1_유사/q7-problem.svg",
+    "imageAlt": "문제에 주어진 두 점 A,B, 직선 조건 및 PA=PB인 점 P를 그렸다. P의 좌표는 표시하지 않는다.",
+    "imageCaption": "두 고정점 A,B에서 같은 거리에 있으면서 지정된 직선 위에 있는 점 P",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사/q07-problem.plan.json"
   },
     {
     "id": 8,
@@ -353,7 +358,12 @@ window.questionBank = [
     "solutionImageAlt": "각의 이등분선과 무게중심",
     "solutionImageCaption": "C=(0,3), G=(2,8/3) 및 삼각형 GBC의 무게중심 위치를 확인한다.",
     "solutionImageSize": "large",
-    "imageStatus": "none"
+    "imageStatus": "none",
+    "image": "assets/images/25_금당고_2학기_중간_고1_유사/q9-problem.svg",
+    "imageAlt": "A에서 OB로 향하는 각 이등분선 AC를 같은 각 표시 두 개로, OAB의 무게중심 G를 별도 점으로 나타낸다. 수치 해는 쓰지 않는다.",
+    "imageCaption": "주어진 삼각형 OAB의 A각 이등분선과 무게중심 G",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사/q09-problem.plan.json"
   },
     {
     "id": 10,
@@ -392,7 +402,12 @@ window.questionBank = [
     "solutionImageAlt": "정사각형 ABCD",
     "solutionImageCaption": "C=(2,8), D=(8,6)과 직선 CD의 y절편 26/3을 확인한다.",
     "solutionImageSize": "large",
-    "imageStatus": "none"
+    "imageStatus": "none",
+    "image": "assets/images/25_금당고_2학기_중간_고1_유사/q10-problem.svg",
+    "imageAlt": "주어진 두 꼭짓점 A,B와 제1사분면의 C,D로 이루어진 정사각형의 네 변과 네 직각을 표시한다. C,D 좌표 및 절편값은 적지 않는다.",
+    "imageCaption": "주어진 A,B와 제1사분면 C,D가 만드는 정사각형",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사/q10-problem.plan.json"
   },
   {
     "id": 11,
@@ -651,7 +666,12 @@ window.questionBank = [
     "solutionImageAlt": "접점현 AB와 사각형",
     "solutionImageCaption": "C, P, 접점 A, B 및 접점현 AB의 길이 관계를 확인한다.",
     "solutionImageSize": "large",
-    "imageStatus": "none"
+    "imageStatus": "none",
+    "image": "assets/images/25_금당고_2학기_중간_고1_유사/q16-problem.svg",
+    "imageAlt": "사각형 PACB에서 접점 A,B와 반지름·접선의 직각 관계를 나타낸다. 중심 C의 좌표는 표시하지 않는다.",
+    "imageCaption": "원의 중심 C와 외부점 P에서 그은 두 접선 PA,PB",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사/q16-problem.plan.json"
   },
     {
     "id": 17,
@@ -806,7 +826,12 @@ window.questionBank = [
     "solutionImageAlt": "두 원의 공통접선",
     "solutionImageCaption": "원점 대칭인 두 원의 외공통접선과 두 내공통접선의 양의 기울기를 확인한다.",
     "solutionImageSize": "large",
-    "imageStatus": "none"
+    "imageStatus": "none",
+    "image": "assets/images/25_금당고_2학기_중간_고1_유사/q20-problem.svg",
+    "imageAlt": "서로 원점 대칭인 같은 반지름의 두 원을 나타내며 공통접선의 기울기를 새로 쓰거나 그리지 않는다.",
+    "imageCaption": "원점에 대해 대칭인 반지름 1의 두 원",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사/q20-problem.plan.json"
   },
     {
     "id": 21,

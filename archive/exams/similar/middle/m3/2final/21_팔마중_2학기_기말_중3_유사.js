@@ -311,7 +311,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-079",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "A, B, C, D, E가 한 원 위에 있고 X는 AB를 B 너머로 연장한 직선 위에 있다. ∠ABE=32°, ∠ADC=74°, ∠ADE=32°, ∠CBX=74°이다.",
+    "solutionImageCaption": "해설 그림: 원에 내접한 오각형 ABCDE와 AB의 연장선 위 점 X, 주어진 각과 두 원주각을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_2학기_기말_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,

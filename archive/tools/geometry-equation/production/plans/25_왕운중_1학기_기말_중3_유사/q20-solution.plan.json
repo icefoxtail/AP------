@@ -19,54 +19,12 @@
       {
         "id": "vertex",
         "x": "2",
-        "y": "-9"
+        "y": "-9",
+        "marker": "NONE"
       }
     ],
     "overlays": {
-      "points": [
-        {
-          "id": "V",
-          "x": "2",
-          "y": "-9",
-          "coordinates": false,
-          "unnamed": true
-        },
-        {
-          "id": "A",
-          "x": "-1",
-          "y": "0",
-          "unnamed": false,
-          "coordinates": true
-        },
-        {
-          "id": "B",
-          "x": "5",
-          "y": "0",
-          "unnamed": false,
-          "coordinates": true
-        },
-        {
-          "id": "C",
-          "x": "2",
-          "y": "-9",
-          "unnamed": false,
-          "coordinates": true
-        },
-        {
-          "id": "D",
-          "x": "0",
-          "y": "-5",
-          "unnamed": false,
-          "coordinates": true
-        },
-        {
-          "id": "E",
-          "x": "0",
-          "y": "5",
-          "unnamed": false,
-          "coordinates": true
-        }
-      ],
+      "points": [{"id":"A","x":"-1","y":"0","unnamed":false,"coordinates":true},{"id":"B","x":"5","y":"0","unnamed":false,"coordinates":true},{"id":"C","x":"2","y":"-9","unnamed":false,"coordinates":false},{"id":"D","x":"0","y":"-5","unnamed":false,"coordinates":true},{"id":"E","x":"0","y":"5","unnamed":false,"coordinates":true}],
       "segments": [
         {
           "id": "AB",
@@ -100,8 +58,8 @@
       "y": []
     }
   },
-  "caption": "AB=6, C 높이 9, E 높이 5의 넓이 비",
-  "accessibilityDescription": "20번의 포물선 위 꼭짓점 및 지정된 점을 확인한다.",
+  "caption": "C=(2,−9), D=(0,−5), E=(0,5)와 두 삼각형의 높이 비교",
+  "accessibilityDescription": "포물선의 x절편 A(−1,0), B(5,0), 꼭짓점 C(2,−9), y절편 D(0,−5), 반대쪽 점 E(0,5)를 표시해 공통 밑변 AB에 대한 높이를 비교한다.",
   "newVisualInformation": [
     "함수 계수로 그린 포물선",
     "필수 꼭짓점과 지정된 실제 점"
@@ -120,27 +78,27 @@
     {
       "id": "point1",
       "condition": "기하 점 A=-1,0",
-      "mappedTo": "graphPlan.overlays.points[1]"
+      "mappedTo": "graphPlan.overlays.points[0]"
     },
     {
       "id": "point2",
       "condition": "기하 점 B=5,0",
-      "mappedTo": "graphPlan.overlays.points[2]"
+      "mappedTo": "graphPlan.overlays.points[1]"
     },
     {
       "id": "point3",
       "condition": "기하 점 C=2,-9",
-      "mappedTo": "graphPlan.overlays.points[3]"
+      "mappedTo": "graphPlan.overlays.points[2]"
     },
     {
       "id": "point4",
       "condition": "기하 점 D=0,-5",
-      "mappedTo": "graphPlan.overlays.points[4]"
+      "mappedTo": "graphPlan.overlays.points[3]"
     },
     {
       "id": "point5",
       "condition": "기하 점 E=0,5",
-      "mappedTo": "graphPlan.overlays.points[5]"
+      "mappedTo": "graphPlan.overlays.points[4]"
     },
     {
       "id": "seg1",

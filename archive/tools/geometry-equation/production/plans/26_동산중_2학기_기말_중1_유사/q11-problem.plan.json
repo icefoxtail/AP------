@@ -1,0 +1,61 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "HEMISPHERE",
+      "radius": 4,
+      "orientation": "APEX_DOWN",
+      "id": "s1"
+    },
+    {
+      "kind": "CYLINDER",
+      "radius": 4,
+      "height": 6,
+      "on": "s1",
+      "id": "s2"
+    },
+    {
+      "kind": "HEMISPHERE",
+      "radius": 4,
+      "on": "s2",
+      "id": "s3"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s2",
+      "height": true
+    },
+    {
+      "solid": "s2",
+      "radius": "bottom"
+    }
+  ],
+  "caption": "반구 두 개를 붙인 원기둥",
+  "accessibilityDescription": "원기둥의 두 밑면에 반지름이 같은 반구가 붙어 있다.",
+  "sourceConditions": [
+    {
+      "id": "cylinder",
+      "condition": "원기둥의 반지름과 높이",
+      "mappedTo": [
+        "solids[1].radius",
+        "solids[1].height"
+      ],
+      "sourceQuote": "반지름이 4cm, 높이가 6cm인 원기둥"
+    },
+    {
+      "id": "join",
+      "condition": "위아래 반구의 동일 반지름 및 접합",
+      "mappedTo": [
+        "solids[0]",
+        "solids[1].on",
+        "solids[2]"
+      ],
+      "sourceQuote": "반지름 4cm인 반구를 원 모양의 평평한 면끼리 붙였다."
+    }
+  ],
+  "newVisualInformation": [
+    "원기둥과 두 반구가 만나는 두 접합 원의 위치를 보여 준다."
+  ]
+}

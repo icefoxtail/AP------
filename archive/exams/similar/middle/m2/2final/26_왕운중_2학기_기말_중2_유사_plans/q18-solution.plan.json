@@ -1,0 +1,58 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "showPathProbability": true,
+    "highlightPaths": [
+      {
+        "path": [
+          "A합격",
+          "B불합격"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "root": {
+      "children": [
+        {
+          "label": "A합격",
+          "p": "2/5",
+          "children": [
+            {
+              "label": "B합격",
+              "p": "3/5"
+            },
+            {
+              "label": "B불합격",
+              "p": "2/5"
+            }
+          ]
+        },
+        {
+          "label": "A불합격",
+          "p": "3/5",
+          "children": [
+            {
+              "label": "B합격",
+              "p": "3/5"
+            },
+            {
+              "label": "B불합격",
+              "p": "2/5"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "A동아리에 합격(2/5)하고 B동아리에 불합격(2/5)하는 경로를 파란색으로 강조한 수형도",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "P(A pass)=2/5, P(B pass)=3/5"
+    }
+  ],
+  "newVisualInformation": [
+    "A만 합격 경로 확률 2/5 × 2/5 = 4/25 = 0.16"
+  ]
+}

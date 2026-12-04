@@ -1,0 +1,162 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "l",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "hits",
+        "op": "INTERSECTION",
+        "inputs": [
+          "l",
+          "circ"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "hits"
+        ],
+        "args": {},
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "Y"
+          ],
+          "sign": 1
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "caption": "반지름 4로 정규화한 원에서 제3사분면의 교점은 가로 좌표 −√7, 세로 좌표 −3이다. 코사인은 가로 좌표를 반지름 4로 나눈 값이다.",
+  "accessibilityDescription": "반지름 4로 정규화한 원에서 제3사분면의 교점은 가로 좌표 −√7, 세로 좌표 −3이다. 코사인은 가로 좌표를 반지름 4로 나눈 값이다.",
+  "sourceQuote": "각 $\\theta$가 제$3$사분면의 각이고 $\\s",
+  "sourceConditions": [
+    {
+      "id": "quadrant",
+      "condition": "제3사분면에서 왼쪽 교점을 선택",
+      "mappedTo": [
+        "mathPlan.nodes[5].branch",
+        "displaySegments[0]"
+      ]
+    },
+    {
+      "id": "sin",
+      "condition": "반지름 4로 정규화할 때 y=-3",
+      "mappedTo": [
+        "mathPlan.nodes[2].args.radius",
+        "mathPlan.nodes[3].args",
+        "coordinateLabels[0]"
+      ]
+    },
+    {
+      "id": "circle",
+      "condition": "교점은 원 위에 있음",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "displayCircles[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "제3사분면의 음의 가로 좌표와 반지름의 관계"
+  ],
+  "displayPoints": [
+    "O",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "OP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    }
+  ],
+  "coordinateLabels": [
+    "P"
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "△ACD"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "7353417099",
+                    "denominator": "1000000000"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "C",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rC",
+            "refs": [
+              "A",
+              "C",
+              "D"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aCAD",
+              "refs": [
+                "C",
+                "A",
+                "D"
+              ],
+              "value": 34.214,
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "color": "GREEN",
+              "noLabel": true
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "dCD",
+              "from": "C",
+              "to": "D",
+              "label": "5",
+              "unit": "cm",
+              "style": "CURVE"
+            }
+          ],
+          "segmentColors": [
+            {
+              "segments": [
+                "sDA"
+              ],
+              "color": "BLUE"
+            },
+            {
+              "segments": [
+                "sCD"
+              ],
+              "color": "WARM"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "△AHD"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "7353417099",
+                    "denominator": "1000000000"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "lineAB",
+              "op": "SOURCE_LINE",
+              "inputs": [],
+              "args": {
+                "a": {
+                  "kind": "rational",
+                  "numerator": "7353417099",
+                  "denominator": "1000000000"
+                },
+                "b": {
+                  "kind": "rational",
+                  "numerator": "1859911979",
+                  "denominator": "100000000"
+                },
+                "c": {
+                  "kind": "rational",
+                  "numerator": "-13676708549013528921",
+                  "denominator": "100000000000000000"
+                }
+              },
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "H",
+              "op": "PERPENDICULAR_FOOT",
+              "inputs": [
+                "D",
+                "lineAB"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "H",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAH",
+            "refs": [
+              "A",
+              "H"
+            ]
+          },
+          {
+            "id": "sHD",
+            "refs": [
+              "H",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rH",
+            "refs": [
+              "A",
+              "H",
+              "D"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aDAH",
+              "refs": [
+                "D",
+                "A",
+                "H"
+              ],
+              "value": 34.214,
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "color": "GREEN",
+              "noLabel": true
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "dDH",
+              "from": "D",
+              "to": "H",
+              "label": "5",
+              "unit": "cm",
+              "style": "CURVE"
+            }
+          ],
+          "segmentColors": [
+            {
+              "segments": [
+                "sDA"
+              ],
+              "color": "BLUE"
+            },
+            {
+              "segments": [
+                "sHD"
+              ],
+              "color": "WARM"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        }
+      }
+    }
+  ],
+  "caption": "△ACD와 △AHD는 공통 빗변 AD, CD=DH=5cm, 같은 예각으로 RHA 합동이다. AB=20cm, DH=5cm이므로 △ABD의 넓이는 50cm²이다.",
+  "accessibilityDescription": "두 패널에 직각삼각형 ACD와 AHD를 따로 그리고 공통 AD, 같은 예각, 대응하는 5cm 변을 비교한다. AB=20cm와 높이 DH=5cm에서 △ABD 넓이는 50cm²이다.",
+  "sourceConditions": [
+    {
+      "id": "foot",
+      "condition": "D에서 AB에 내린 수선의 발은 H이다.",
+      "sourceQuote": "점 $D$에서 변 $AB$에 내린 수선의 발을 ",
+      "mappedTo": [
+        "panels[1].plan.mathPlan.nodes[3]",
+        "panels[1].plan.rightAngles[0]"
+      ]
+    },
+    {
+      "id": "sameheight",
+      "condition": "RHA 합동으로 DH=CD=5이다.",
+      "sourceQuote": "\\overline{DH} = \\overline{CD} = 5",
+      "mappedTo": [
+        "panels[0].plan.planeMarks.dimensions[0]",
+        "panels[1].plan.planeMarks.dimensions[0]",
+        "caption"
+      ]
+    },
+    {
+      "id": "area",
+      "condition": "AB=20, DH=5이므로 삼각형 ABD 넓이는 50이다.",
+      "sourceQuote": "\\triangle ABD$는 밑변이 $\\over",
+      "mappedTo": "caption"
+    }
+  ],
+  "newVisualInformation": [
+    "두 직각삼각형 ACD와 AHD를 분리해 RHA 대응을 비교한다.",
+    "AB=20cm와 DH=5cm로 △ABD의 넓이 50cm²를 확인한다."
+  ]
+}

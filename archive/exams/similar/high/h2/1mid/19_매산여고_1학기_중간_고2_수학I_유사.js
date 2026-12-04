@@ -810,7 +810,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-006",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_매산여고_1학기_중간_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "밑이 1보다 크면 증가, 0과 1 사이면 감소하며 모두 (0,1)을 지나고 x축에 한없이 가까워진다.",
+    "solutionImageCaption": "밑이 1보다 크면 증가, 0과 1 사이면 감소하며 모두 (0,1)을 지나고 x축에 한없이 가까워진다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_매산여고_1학기_중간_고2_수학I_유사/q18-solution.plan.json"
   },
   {
     "id": 19,

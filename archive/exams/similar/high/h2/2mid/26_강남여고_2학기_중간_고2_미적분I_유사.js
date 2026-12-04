@@ -271,7 +271,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-060",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_강남여고_2학기_중간_고2_미적분I_유사/q6-solution.svg",
+    "solutionImageAlt": "P(x)=x³+x²+2x−7은 연속이고 P(1)=−3, P(2)=9이다. 두 점 사이에서 x축과 만나므로 (1,2)에 근이 있다.",
+    "solutionImageCaption": "P(x)=x³+x²+2x−7은 연속이고 P(1)=−3, P(2)=9이다. 두 점 사이에서 x축과 만나므로 (1,2)에 근이 있다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 7,
@@ -646,7 +650,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_강남여고_2학기_중간_고2_미적분I_유사/q14-solution.svg",
+    "solutionImageAlt": "결정된 두 곡선 f=x³+3x+1, g=3x²+2는 (1,5)에서 만나고 공통 접선 y=6x−1을 갖는다. 이 점 근처의 비교 그림이다.",
+    "solutionImageCaption": "결정된 두 곡선 f=x³+3x+1, g=3x²+2는 (1,5)에서 만나고 공통 접선 y=6x−1을 갖는다. 이 점 근처의 비교 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

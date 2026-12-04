@@ -215,9 +215,10 @@
         "to": "B",
         "label": "6",
         "unit": "cm",
-        "style": "CURVE",
+        "style": "BAR",
         "side": "LEFT",
-        "value": "6"
+        "value": "6",
+        "offset": "AUTO"
       },
       {
         "id": "dAD",
@@ -230,14 +231,63 @@
         "value": "12"
       },
       {
-        "id": "dBE",
+        "id": "dBQ",
         "from": "B",
-        "to": "E",
-        "label": "2",
+        "to": "Q",
+        "label": "7",
         "unit": "cm",
-        "style": "CURVE",
+        "style": "BAR",
         "side": "BELOW",
-        "value": "2"
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kAB",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "P",
+          "B"
+        ],
+        "at": "LEFT",
+        "dimensions": [
+          {
+            "id": "dPB",
+            "from": "P",
+            "to": "B",
+            "label": "7/2",
+            "unit": "cm",
+            "style": "CURVE",
+            "side": "BELOW",
+            "offset": "AUTO",
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ]
+      },
+      {
+        "id": "kBE",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "E",
+          "Q"
+        ],
+        "at": "BELOW",
+        "dimensions": [
+          {
+            "id": "dBE",
+            "from": "B",
+            "to": "E",
+            "label": "2",
+            "unit": "cm",
+            "style": "CURVE",
+            "side": "BELOW",
+            "value": "2",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
@@ -253,8 +303,8 @@
     }
   ],
   "coordinateCanvas": {
-    "width": 620,
-    "height": 450
+    "width": 720,
+    "height": 600
   },
   "figureRole": "solution",
   "caption": "최대 넓이를 주는 t=5/2초에 PB=7/2, BQ=7이어서 삼각형 넓이는 49/4이다.",
@@ -269,7 +319,10 @@
     {
       "id": "lengths",
       "condition": "AB=6, AD=12, BE=2 주어진 길이",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": [
+        "planeMarks.dimensions",
+        "planeMarks.callouts[1].dimensions[0]"
+      ]
     },
     {
       "id": "paths",
@@ -279,7 +332,12 @@
     {
       "id": "sample",
       "condition": "최적 시각 t=5/2초에서 P(0,7/2),Q(7,0)",
-      "mappedTo": "mathPlan.nodes[5]"
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]",
+        "planeMarks.callouts[0].dimensions[0]",
+        "planeMarks.dimensions[3]"
+      ]
     },
     {
       "id": "rightAngle",

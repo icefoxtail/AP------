@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      5,
+      -13,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=-3x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "6",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "-9",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "GB",
+          "from": "B",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "caption": "같은 직선에서 x=3을 읽으면 y=−9이다.",
+  "accessibilityDescription": "두 점의 확정 좌표와 x=3, y=−9로 내려가는 보조선.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "결정된 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = -3x$이고, 이 직선이 점 $(3, p)$를 지나므로 "
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "점 $(-2, 6)$을 지나므로 $x=-2, y=6$을 대입하면 "
+    },
+    {
+      "id": "c3",
+      "condition": "결과 점",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "p &= -3 \\times 3 = -9  \n\\end{aligned"
+    },
+    {
+      "id": "c4",
+      "condition": "좌표 읽기",
+      "mappedTo": "graphPlan.overlays.guides[0]",
+      "sourceQuote": "점 $(3, p)$를 지나므로  \n\n\n$$\n\\begin{align"
+    }
+  ],
+  "newVisualInformation": [
+    "두 점의 확정 좌표와 x=3, y=−9로 내려가는 보조선."
+  ]
+}

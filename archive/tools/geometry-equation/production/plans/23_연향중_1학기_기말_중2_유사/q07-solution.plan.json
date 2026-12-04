@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      5,
+      -8,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "-3/2"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "label": "y=-3x/2-3",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "13/2",
+          "-3/2"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "label": "y=-3x/2+13/2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "기울기가 같은 두 직선",
+  "accessibilityDescription": "두 주어진 점을 지나는 직선과 (1,5)를 지나는 직선의 기울기는 모두 -3/2이고 절편은 다르다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "주어진 두 점과 기준 직선",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "두 점 $(-2, 0)$, $(0, -3)$을 지나는 직선의 "
+    },
+    {
+      "id": "parallel",
+      "condition": "평행 조건 및 확정된 둘째 직선",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[2]"
+      ],
+      "sourceQuote": "평행하므로 기울기가 같아야 하여 $-\\dfrac{3}{a} ="
+    },
+    {
+      "id": "constant",
+      "condition": "점 (1,5)로 둘째 직선 결정",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "$3x+2y+b=0$이 점 $(1, 5)$를 지나므로  \n$3"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문제의 평행 개형에 해설에서 확정된 두 식을 표시한다."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "E", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "10" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "F", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "20" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "30" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "G", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "30" }, { "kind": "integer", "value": "10" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "C", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "30" }, { "kind": "integer", "value": "20" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "H", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "20" }, { "kind": "integer", "value": "20" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "I", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "10" }, { "kind": "integer", "value": "20" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "D", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "20" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "J", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "10" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "displayPoints": ["A", "E", "F", "B", "G", "C", "H", "I", "D", "J"],
+  "hiddenPointNames": ["A", "E", "F", "B", "G", "C", "H", "I", "D", "J"],
+  "displaySegments": [
+    { "id": "sAE", "refs": ["A", "E"] },
+    { "id": "sEF", "refs": ["E", "F"] },
+    { "id": "sFB", "refs": ["F", "B"] },
+    { "id": "sBG", "refs": ["B", "G"] },
+    { "id": "sGC", "refs": ["G", "C"] },
+    { "id": "sCH", "refs": ["C", "H"] },
+    { "id": "sHI", "refs": ["H", "I"] },
+    { "id": "sID", "refs": ["I", "D"] },
+    { "id": "sDJ", "refs": ["D", "J"] },
+    { "id": "sJA", "refs": ["J", "A"] }
+  ],
+  "planeMarks": {
+    "equalLengths": [{ "id": "tenSticks", "count": 1, "segments": ["sAE", "sEF", "sFB", "sBG", "sGC", "sCH", "sHI", "sID", "sDJ", "sJA"] }],
+    "dimensions": [
+      { "id": "width", "from": "A", "to": "B", "label": "30", "unit": "cm", "side": "BELOW", "style": "CURVE", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "height", "from": "B", "to": "C", "label": "20", "unit": "cm", "side": "RIGHT", "style": "CURVE", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "coordinateCanvas": { "width": 680, "height": 500 },
+  "sourceQuote": "길이가 $10$ cm인 막대 $10$개를 빈틈없이 연결",
+  "caption": "길이 10 cm인 막대 열 개를 가로에 세 개씩, 세로에 두 개씩 이어 붙이면 30×20 cm의 직사각형이 된다. 넓이는 600 cm²이다.",
+  "accessibilityDescription": "둘레를 길이 10 cm인 선분 10개로 나눈 직사각형이다. 가로는 세 막대 길이인 30 cm, 세로는 두 막대 길이인 20 cm이며 양쪽 평행한 변도 같은 개수로 나뉜다.",
+  "sourceConditions": [
+    { "id": "stick-length", "condition": "각 막대는 길이 10 cm로 동일하다. 좌표상 각 둘레 선분의 길이를 독립 계산하면 모두 10이다.", "mappedTo": "planeMarks.equalLengths[0].segments" },
+    { "id": "ten-sticks", "condition": "둘레는 3+2+3+2=10개의 막대 조각을 갖는다.", "mappedTo": "displaySegments" },
+    { "id": "width", "condition": "가로 3개이므로 실제 폭은 10×3=30 cm이다.", "mappedTo": "planeMarks.dimensions[0].label" },
+    { "id": "height", "condition": "세로 2개이므로 실제 높이는 10×2=20 cm이다.", "mappedTo": "planeMarks.dimensions[1].label" },
+    { "id": "area", "condition": "정수쌍 (m,n)=(2,3)일 때 mn=6이고 다른 경우 (1,4)의 곱 4보다 커서 넓이 600 cm²가 최대이다.", "mappedTo": "planeMarks.dimensions" }
+  ],
+  "newVisualInformation": [
+    "막대 열 개가 사각형의 각 변에 3·2·3·2개로 실제 나뉘는 배치와 길이가 같은 선분 표식을 보여 준다.",
+    "정수 제약에 맞는 가로 30 cm·세로 20 cm 직사각형이 최대 넓이를 만든다는 해설의 핵심 배치를 보여 준다."
+  ]
+}

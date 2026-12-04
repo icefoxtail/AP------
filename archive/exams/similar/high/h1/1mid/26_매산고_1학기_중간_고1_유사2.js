@@ -545,7 +545,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_매산고_1학기_중간_고1_유사2/q11-solution.svg",
+    "solutionImageAlt": "한 직선 y=2x+2에 서로 다른 두 포물선이 각각 접한다. k=0인 포물선의 접점은 (2,6), k=8인 포물선의 접점은 (-2,-2)이다.",
+    "solutionImageCaption": "해설: k=0에서 (2,6), k=8에서 (-2,-2)를 접점으로 갖는 두 포물선과 같은 직선 y=2x+2를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_중간_고1_유사2/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -885,7 +890,12 @@ window.questionBank = [
     "solutionImageAlt": "두 포물선 f(x)=x²+2와 g(x)=−x²+3x+4의 꼭짓점 높이 및 두 교차 높이를 비교한다.",
     "solutionImageCaption": "두 포물선 f(x)=x²+2와 g(x)=−x²+3x+4의 꼭짓점 높이 및 두 교차 높이를 비교한다.",
     "solutionImageSize": "full",
-    "solutionImageScale": 90
+    "solutionImageScale": 90,
+    "image": "assets/images/26_매산고_1학기_중간_고1_유사2/q18-problem.svg",
+    "imageAlt": "아래로 열린 포물선과 위로 열린 포물선을 한 좌표축에 그리고, 예시 수평선 y=4를 점선으로 표시하였다. 실제로 세 교점을 만드는 높이는 표시하지 않는다.",
+    "imageCaption": "예시: 문제에 주어진 두 포물선과 수평선 y=t를 그린다. 점선 y=4는 수평선 위치를 이해하기 위한 임의의 예시이며 구해야 하는 t의 값은 표시하지 않는다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_중간_고1_유사2/q18-problem.plan.json"
   },
   {
     "id": 19,

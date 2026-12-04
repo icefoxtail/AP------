@@ -6,15 +6,16 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { chromium } = require(process.env.AP_PLAYWRIGHT_MODULE || "playwright");
 const Archive2Output = require("../archive/archive2-output.js");
-const { readWorkspace } = require("./helpers/archive2-workspace-source.cjs");
+const { readWorkspacePart, workspaceFunction } = require("./helpers/archive2-workspace-source.cjs");
 
 const root = path.resolve(__dirname, "..");
-const archive2Workspace = readWorkspace();
-const unitPastFixtureFile = "original/high/h1/1final/unit-past-preview-regression.js";
+const unitPastFixtureFile = "original/high/h1/1final/25_검수고_1학기_기말_고1_기출.js";
 const unitPastFixtureData = Array.from({ length: 12 }, (_, index) => ({
   id: index + 1,
   sourceOrdinal: index + 1,
   grade: "고1",
+  year: 2025,
+  school: "검수고",
   subject: "공통수학1",
   course: "공통수학1",
   standardUnitKey: "H22-C-01",
@@ -28,13 +29,18 @@ const unitPastFixtureData = Array.from({ length: 12 }, (_, index) => ({
 const unitPastFixtureHtml = `<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="./"><title>Unit Past preview regression</title></head>
 <body class="unit-page"><div id="unit-kicker"></div><h1 id="unit-title"></h1><div id="unit-summary"></div><div id="unit-status" role="status" aria-live="polite"></div><select id="unit-qpp"><option value="4" selected>4문항</option></select><main id="unit-content"></main>
-<script src="archive2-core.js"></script><script src="unit-past-exams-core.js"></script><script src="archive2-session.js"></script><script src="unit-past-exams.js"></script>
+<script src="archive2-canonical.js"></script><script src="rpm-middle-toc.js"></script><script src="archive2-core.js"></script><script src="unit-past-exams-core.js"></script><script src="archive2-session.js"></script><script src="archive2-output-contract.js"></script><script src="archive2-output.js"></script><script src="exam-source-reader.js"></script><script src="unit-past-exams.js"></script>
 <script>window.ARCHIVE_META_FOUNDATION_RUNTIME={status:'ACTIVE',ownedScopes:[],taxonomyRows:[]};window.questionIndex=${JSON.stringify(unitPastFixtureData.map((question) => ({ ...question, sourceFile: unitPastFixtureFile, sourceQuestionNo: question.id })))};window.UnitPastExams.init();</script></body></html>`;
 const archive2ExamData = "exams/original/high/h2/1mid/26_매산고_1학기_중간_고2_기하.js";
-const archive2ExamSource = path.join(root, "archive", archive2ExamData);
-const archive2ExamWindow = { questionBank: null, examTitle: "" };
-vm.runInNewContext(fs.readFileSync(archive2ExamSource, "utf8"), { window: archive2ExamWindow }, { timeout: 10000 });
-const archive2Questions = JSON.parse(JSON.stringify(archive2ExamWindow.questionBank));
+function readExamQuestions(data) {
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(path.join(root, "archive", data), "utf8"), { window }, { timeout: 10000 });
+  const bank = window.questionBank || window.examData;
+  const questions = Array.isArray(bank) ? bank : bank?.questions || bank?.problems;
+  assert.ok(Array.isArray(questions) && questions.length > 0, data);
+  return questions;
+}
+const archive2Questions = readExamQuestions(archive2ExamData);
 const archive2QuestionCount = archive2Questions.length;
 const mixedKey = "archive2-mobile-regression";
 const answer = (index) => index + 1;
@@ -46,6 +52,11 @@ let baseUrl;
 test.before(async () => {
   server = http.createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
+    if (pathname === "/archive/__output-seed.html") {
+      response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      response.end('<!doctype html><script src="archive2-output-contract.js"></script><script src="archive2-output.js"></script>');
+      return;
+    }
     if (pathname === "/archive/__unit-past-preview-regression.html") {
       response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       response.end(unitPastFixtureHtml);
@@ -84,7 +95,8 @@ test.before(async () => {
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   baseUrl = `http://127.0.0.1:${server.address().port}`;
-  browser = await chromium.launch({ channel: "chrome", headless: true });
+  const chrome = process.env.CHROME_BIN;
+  browser = await chromium.launch(chrome ? { executablePath: chrome } : { channel: "chrome" });
 });
 
 test.after(async () => {
@@ -92,7 +104,7 @@ test.after(async () => {
   if (server?.listening) await new Promise((resolve) => server.close(resolve));
 });
 
-function engineUrl({ engine, mode, qpp = 4, archive2 = true, executor, fitScreen = true, data = archive2ExamData }) {
+function engineUrl({ engine, mode, qpp = 4, executor, fitScreen = true, data = archive2ExamData }) {
   const url = new URL(`/archive/${engine}`, baseUrl);
   if (engine === "mixed_engine.html") url.searchParams.set("key", mixedKey);
   else url.searchParams.set("data", data);
@@ -100,34 +112,62 @@ function engineUrl({ engine, mode, qpp = 4, archive2 = true, executor, fitScreen
   url.searchParams.set("qpp", String(qpp));
   url.searchParams.set("prewarm", "0");
   if (fitScreen) url.searchParams.set("fit", "screen");
-  if (archive2) url.searchParams.set("archive2Context", "archive2");
   if (executor) url.searchParams.set("executor", executor);
+  return url;
+}
+
+async function publishEngineUrl(page, options) {
+  const { engine, mode, qpp = 4, data = archive2ExamData } = options;
+  const questions = data === archive2ExamData ? archive2Questions : readExamQuestions(data);
+  const sourceFile = data.replace(/^exams\//, "");
+  await page.goto(`${baseUrl}/archive/__output-seed.html`, { waitUntil: "domcontentloaded" });
+  const href = await page.evaluate(async ({ engine, mode, qpp, sourceFile, questions }) => {
+    const output = window.Archive2Output;
+    const questionUids = questions.map(q => q.questionUid || q.source_question_uid || null);
+    const title = "Archive2 responsive regression fixture";
+    const envelope = await output.publishOutputEnvelope({
+      sourceKind: engine === "engine.html" ? "archive2-original" : "archive2-compose",
+      sourceId: sourceFile, mode, questions, questionCount: questions.length, questionUids,
+      meta: { title, qpp, sourceArchiveFile: sourceFile, includeQr: false, printHeaderOptions: { title } },
+    });
+    return output.outputEnvelopeUrl(engine, location.href, envelope).href;
+  }, { engine, mode, qpp, sourceFile, questions });
+  const url = new URL(href);
+  for (const [key, value] of engineUrl(options).searchParams) {
+    if (key !== "data" && key !== "key") url.searchParams.set(key, value);
+  }
   return url;
 }
 
 async function openEngine(options) {
   const viewport = options.viewport || { width: 390, height: 844 };
   const page = await browser.newPage({ viewport });
-  if (options.engine === "mixed_engine.html") {
-    await page.addInitScript(({ key, questions }) => {
-      localStorage.setItem(`mixedQuestions_${key}`, JSON.stringify(questions));
-      localStorage.setItem(`mixedMeta_${key}`, JSON.stringify({
-        title: "Archive2 mobile regression fixture",
-        qpp: 4,
-        sourceType: "mixed",
-        printHeaderOptions: { title: "Archive2 mobile regression fixture" },
-      }));
-    }, { key: mixedKey, questions: archive2Questions });
+  try {
+    if (options.archive2 === false && options.engine === "mixed_engine.html") {
+      await page.addInitScript(({ key, questions }) => {
+        localStorage.setItem(`mixedQuestions_${key}`, JSON.stringify(questions));
+        localStorage.setItem(`mixedMeta_${key}`, JSON.stringify({
+          title: "Archive2 mobile regression fixture",
+          qpp: 4,
+          sourceType: "mixed",
+          printHeaderOptions: { title: "Archive2 mobile regression fixture" },
+        }));
+      }, { key: mixedKey, questions: archive2Questions });
+    }
+    const url = options.archive2 === false ? engineUrl(options) : await publishEngineUrl(page, options);
+    await page.goto(url.href, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() =>
+      document.documentElement.dataset.apRenderReady === "true" ||
+      Boolean(document.documentElement.dataset.apRenderError || window.__AP_OUTPUT_RENDER_ERROR__),
+    null, { timeout: 120000 });
+    const error = await page.evaluate(() => document.documentElement.dataset.apRenderError || window.__AP_OUTPUT_RENDER_ERROR__ || null);
+    assert.equal(error, null, `engine render failed: ${error}`);
+    await page.evaluate(async () => window.archiveScreenRuntime?.whenIdle());
+    return page;
+  } catch (error) {
+    await page.close();
+    throw error;
   }
-  await page.goto(engineUrl(options).href, { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() =>
-    document.documentElement.dataset.apRenderReady === "true" ||
-    Boolean(document.documentElement.dataset.apRenderError),
-  null, { timeout: 120000 });
-  const error = await page.evaluate(() => document.documentElement.dataset.apRenderError || null);
-  assert.equal(error, null, `engine render failed: ${error}`);
-  await page.evaluate(async () => window.archiveScreenRuntime?.whenIdle());
-  return page;
 }
 
 async function openArchiveIndex(search = "") {
@@ -175,21 +215,36 @@ async function visibleAnswerLayout(page) {
   });
 }
 
-test("Archive2 output URLs carry an explicit context marker through every engine entry point", () => {
+test("Archive2 envelope URLs carry a context marker and the Finder original route remains directly loadable", async () => {
   for (const file of ["engine.html", "mixed_engine.html"]) {
     const url = Archive2Output.engineUrl(file, "https://example.test/archive/workspace.html");
     assert.equal(url.pathname, `/archive/${file}`);
     assert.equal(url.searchParams.get("archive2Context"), "archive2");
   }
-  assert.equal((archive2Workspace.match(/\bO\.engineUrl\(/g) || []).length, 1, "workspace centralizes engine URL generation");
-  assert.doesNotMatch(archive2Workspace, /new URL\(\s*["'](?:mixed_)?engine\.html["']/);
+  const finder = workspaceFunction(readWorkspacePart("preview"), "async function openFinderOutput(");
+  assert.ok(finder, "read the real workspace Finder entry point");
+  const opened = [];
+  const openFinderOutput = vm.runInNewContext(`(${finder})`, {
+    URL, location: { href: "https://example.test/archive/workspace.html" },
+    O: Archive2Output, originalSettingsForExam: () => ({ qpp: 4 }),
+    window: { open: href => opened.push(new URL(href)) },
+  });
+  const file = archive2ExamData.replace(/^exams\//, "");
+  for (const mode of ["exam", "sol", "ans"]) await openFinderOutput({ file, subject: "기하" }, mode);
+  assert.deepEqual(opened.map(url => url.searchParams.get("mode")), ["exam", "sol", "ans"]);
+  for (const url of opened) {
+    assert.equal(url.pathname, "/archive/engine.html");
+    assert.equal(url.searchParams.get("data"), archive2ExamData);
+    assert.equal(url.searchParams.has("archive2Context"), false);
+    assert.equal(url.searchParams.has("outputRequestId"), false);
+  }
 });
 
 test("390px Unit Past embedded preview carries Archive2 context and uses one-column reflow", { timeout: 300000 }, async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const session = encodeURIComponent(Buffer.from(JSON.stringify({ role: "teacher", login_id: "browser-qa", name: "브라우저 검수" }), "utf8").toString("base64"));
   try {
-    await page.goto(`${baseUrl}/archive/__unit-past-preview-regression.html?grade=h1#apmsess=${session}`, { waitUntil: "domcontentloaded" });
+    await page.goto(`${baseUrl}/archive/__unit-past-preview-regression.html?grade=h1&shards=0#apmsess=${session}`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() =>
       document.querySelector("#unit-content .ug-cell:not(.is-zero)") || document.querySelector("#unit-content .unit-error") ||
       document.querySelector("#unit-status.is-error"),
@@ -209,11 +264,13 @@ test("390px Unit Past embedded preview carries Archive2 context and uses one-col
     await page.locator("#unit-content .ug-cell:not(.is-zero)").first().click();
     await page.locator(".ug-bar .ug-primary").click();
     await page.getByRole("button", { name: /미리 보고 고치기/ }).first().click();
-    await page.waitForSelector("#unit-preview-iframe", { timeout: 30000 });
+    await page.waitForSelector("#unit-preview-iframe, #unit-preview-frame .unit-error", { timeout: 30000 });
+    assert.equal(await page.locator("#unit-preview-frame .unit-error").count(), 0,
+      await page.locator("#unit-preview-frame").innerText());
     await page.waitForFunction(() => {
       const frame = document.getElementById("unit-preview-iframe");
       const doc = frame?.contentDocument;
-      return doc?.documentElement?.dataset.apRenderError ||
+      return doc?.documentElement?.dataset.apRenderError || frame?.contentWindow?.__AP_OUTPUT_RENDER_ERROR__ ||
         (doc?.documentElement?.dataset.apRenderReady === "true" &&
           doc.body?.classList.contains("screen-fit-mode") &&
           Boolean(doc.querySelector("#print-area .grid-container")));
@@ -227,7 +284,7 @@ test("390px Unit Past embedded preview carries Archive2 context and uses one-col
         urlMarker: frame ? new URL(frame.src).searchParams.get("archive2Context") : null,
         documentMarker: doc?.documentElement?.dataset.archive2Context || null,
         renderReady: doc?.documentElement?.dataset.apRenderReady || null,
-        renderError: doc?.documentElement?.dataset.apRenderError || null,
+        renderError: doc?.documentElement?.dataset.apRenderError || frame?.contentWindow?.__AP_OUTPUT_RENDER_ERROR__ || null,
         preview: frame ? new URL(frame.src).searchParams.get("preview") : null,
         parentViewport: innerWidth,
         frameViewport: frame?.contentWindow?.innerWidth || null,
@@ -237,6 +294,7 @@ test("390px Unit Past embedded preview carries Archive2 context and uses one-col
       };
     });
     assert.equal(preview.urlMarker, "archive2", JSON.stringify(preview));
+    assert.equal(preview.renderError, null, JSON.stringify(preview));
     assert.equal(preview.documentMarker, "archive2", JSON.stringify(preview));
     assert.equal(preview.preview, "1", JSON.stringify(preview));
     assert.equal(preview.parentViewport, 390, JSON.stringify(preview));
@@ -348,9 +406,9 @@ test("Archive1 engine URLs retain the two-column answer layout without Archive2 
 
 test("Archive2 and legacy qpp4 solution views use mobile width without changing answers or mixed-engine", { timeout: 300000 }, async () => {
   assert.ok(archive2QuestionCount >= 20);
-  const svgPath = path.join(root, "archive/assets/images/26_매산고_1학기_중간_고2_기하/q3-solution.svg");
-  const svg = fs.readFileSync(svgPath, "utf8");
-  assert.match(svg, /viewBox="0 0 620 420"/);
+  const sourceFigure = archive2Questions.find(question => question.id === 3)?.solutionImage;
+  assert.match(sourceFigure, /\.svg(?:\?|$)/i, "problem 3 has a current SVG solution figure");
+  const figureFile = path.posix.basename(sourceFigure.split("?")[0]);
 
   const examPage = await openEngine({ engine: "engine.html", mode: "exam", archive2: true });
   try {
@@ -368,27 +426,29 @@ test("Archive2 and legacy qpp4 solution views use mobile width without changing 
 
   const solutionPage = await openEngine({ engine: "engine.html", mode: "sol", archive2: true });
   try {
-    await solutionPage.waitForFunction(() => {
+    await solutionPage.waitForFunction((file) => {
       const image = [...document.querySelectorAll(".sol-image-wrap img")]
-        .find((item) => item.getAttribute("src")?.includes("q3-solution.svg"));
+        .find((item) => new URL(item.src).pathname.endsWith(`/${file}`));
       return Boolean(image?.complete && image.naturalWidth > 0);
-    }, null, { timeout: 30000 });
-    const visual = await solutionPage.evaluate(() => {
+    }, figureFile, { timeout: 30000 });
+    const visual = await solutionPage.evaluate((file) => {
       const image = [...document.querySelectorAll(".sol-image-wrap img")]
-        .find((item) => item.getAttribute("src")?.includes("q3-solution.svg"));
+        .find((item) => new URL(item.src).pathname.endsWith(`/${file}`));
       const rect = image.getBoundingClientRect();
       const wrapper = image.closest(".sol-image-wrap").getBoundingClientRect();
       return {
         marker: document.documentElement.dataset.archive2Context || null,
         imageWidth: rect.width,
+        imageHeight: rect.height,
         wrapperWidth: wrapper.width,
         maxWidth: getComputedStyle(image).maxWidth,
         maxHeight: getComputedStyle(image).maxHeight,
       };
-    });
-    assert.ok(visual.imageWidth >= visual.wrapperWidth - 1, JSON.stringify(visual));
-    assert.ok(visual.imageWidth <= visual.wrapperWidth + 1, JSON.stringify(visual));
-    assert.equal(visual.maxHeight, "none");
+    }, figureFile);
+    assert.ok(Math.abs(visual.imageWidth - visual.wrapperWidth * 0.92) <= 1, JSON.stringify(visual));
+    assert.ok(visual.imageHeight > 0 && visual.imageHeight <= 341, JSON.stringify(visual));
+    assert.equal(visual.maxWidth, "92%");
+    assert.equal(visual.maxHeight, "340px");
     assert.equal(visual.marker, "archive2");
   } finally {
     await solutionPage.close();
@@ -396,9 +456,9 @@ test("Archive2 and legacy qpp4 solution views use mobile width without changing 
 
   const legacySolution = await openEngine({ engine: "engine.html", mode: "sol", archive2: false });
   try {
-    const visual = await legacySolution.evaluate(() => {
+    const visual = await legacySolution.evaluate((file) => {
       const image = [...document.querySelectorAll(".sol-image-wrap img")]
-        .find((item) => item.getAttribute("src")?.includes("q3-solution.svg"));
+        .find((item) => new URL(item.src).pathname.endsWith(`/${file}`));
       const grid = image?.closest(".grid-container");
       const wrapper = image?.closest(".sol-image-wrap");
       return {
@@ -406,17 +466,19 @@ test("Archive2 and legacy qpp4 solution views use mobile width without changing 
         qppDisplay: Boolean(document.querySelector("#qpp-display")),
         columns: grid ? getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length : 0,
         imageWidth: image?.getBoundingClientRect().width || 0,
+        imageHeight: image?.getBoundingClientRect().height || 0,
         wrapperWidth: wrapper?.getBoundingClientRect().width || 0,
         maxWidth: getComputedStyle(image).maxWidth,
         maxHeight: getComputedStyle(image).maxHeight,
       };
-    });
+    }, figureFile);
     assert.equal(visual.marker, null);
     assert.equal(visual.qppDisplay, true);
     assert.equal(visual.columns, 1);
-    assert.ok(visual.imageWidth >= visual.wrapperWidth - 1, JSON.stringify(visual));
-    assert.equal(visual.maxWidth, "100%");
-    assert.equal(visual.maxHeight, "none");
+    assert.ok(Math.abs(visual.imageWidth - visual.wrapperWidth * 0.92) <= 1, JSON.stringify(visual));
+    assert.ok(visual.imageHeight > 0 && visual.imageHeight <= 341, JSON.stringify(visual));
+    assert.equal(visual.maxWidth, "92%");
+    assert.equal(visual.maxHeight, "340px");
   } finally {
     await legacySolution.close();
   }
@@ -453,15 +515,9 @@ test("Archive2 desktop and A4 qpp 4/6/8 retain their two-column and existing pag
 
   const a4Data = "exams/original/high/h1/1final/26_금당고_1학기_기말_고1_기출.js";
   for (const [qpp, expectedPages] of [[4, 5], [6, 4], [8, 3]]) {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    const page = await openEngine({ engine: "engine.html", mode: "exam", qpp, fitScreen: false, data: a4Data,
+      viewport: { width: 1440, height: 1000 } });
     try {
-      await page.goto(engineUrl({ engine: "engine.html", mode: "exam", qpp, archive2: true, fitScreen: false, data: a4Data }).href, { waitUntil: "domcontentloaded" });
-      await page.waitForFunction(() =>
-        document.documentElement.dataset.apRenderReady === "true" ||
-        Boolean(document.documentElement.dataset.apRenderError),
-      null, { timeout: 120000 });
-      const error = await page.evaluate(() => document.documentElement.dataset.apRenderError || null);
-      assert.equal(error, null, `A4 qpp ${qpp} render failed: ${error}`);
       const result = await page.evaluate(() => ({
         printMedia: matchMedia("print").matches,
         marker: document.documentElement.dataset.archive2Context || null,

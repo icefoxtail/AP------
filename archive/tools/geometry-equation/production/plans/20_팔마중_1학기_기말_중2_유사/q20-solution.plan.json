@@ -1,0 +1,76 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      8,
+      -2,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-1/2"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "label": "y=3-x/2",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "3",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "2",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "a=2일 때 두 식이 일치한다. 그림의 세 점뿐 아니라 직선 위의 모든 점이 공통해이다.",
+  "accessibilityDescription": "두 식이 같은 직선으로 겹치는 경우와 여러 공통해의 예.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "둘째 식 정리",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "x + 2y &= 6"
+    },
+    {
+      "id": "c2",
+      "condition": "같은 직선 위의 공통해 예",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "해가 무수히 많으려면 두 식이 일치해야 하므로 $a = 2$"
+    }
+  ],
+  "newVisualInformation": [
+    "두 식이 같은 직선으로 겹치는 경우와 여러 공통해의 예."
+  ]
+}

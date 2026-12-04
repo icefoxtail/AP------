@@ -66,22 +66,56 @@
         "id": "C",
         "x": 5,
         "y": "2/5"
+      },
+      {
+        "id": "T",
+        "x": 1,
+        "y": "1/5"
       }
     ],
     "axisTickValues": {
-      "x": [],
-      "y": []
+      "x": [
+        "1",
+        "2",
+        "5"
+      ],
+      "y": [
+        "1/5",
+        "2/5"
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 8
     }
   },
   "coordinatePlacement": "PANEL",
   "caption": "확률밀도함수의 그래프에서 x=1 이상인 부분의 넓이가 P(X≥1)이다.",
   "sourceConditions": [
     {
-      "id": "q12-c1",
-      "condition": "a=2/5, 밀도함수는 (0,2/5)→(2,0)→(5,2/5)을 잇고 P(X≥1)은 [1,2]와 [2,5]의 두 삼각 영역 넓이의 합 7/10이다.",
-      "mappedTo": ["graphPlan.pieces", "graphPlan.breakpoints", "graphPlan.requiredPoints", "graphPlan.regions"]
+      "id": "q12c1",
+      "condition": "a=2/5, 두 조각의 계수와 경계 x=2",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "q12c2",
+      "condition": "[1,2]의 넓이 1/10과 [2,5]의 넓이 3/5",
+      "mappedTo": [
+        "graphPlan.regions.0",
+        "graphPlan.regions.1",
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisScale"
+      ]
     }
   ],
-  "newVisualInformation": ["x=2에서 높이가 0인 경계를 기준으로 [1,2]와 [2,5]의 밀도 영역을 분리해 P(X≥1)을 나타낸다"],
-  "accessibilityDescription": "V자 밀도함수의 오른쪽 확률 영역을 x=2에서 만나는 두 삼각형 [1,2]와 [2,5]로 나눠 칠한다."
+  "newVisualInformation": [
+    "x=2에서 높이가 0인 경계를 기준으로 [1,2]와 [2,5]의 밀도 영역을 분리해 P(X≥1)을 나타낸다"
+  ],
+  "accessibilityDescription": "V자 밀도함수의 오른쪽 확률 영역을 x=2에서 만나는 두 삼각형 [1,2]와 [2,5]로 나눠 칠한다.",
+  "sourceQuote": "$0\\le x\\le5$에서 정의된 연속확률변수"
 }

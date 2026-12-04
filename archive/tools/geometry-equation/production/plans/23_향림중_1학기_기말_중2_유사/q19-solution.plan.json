@@ -1,0 +1,141 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      10,
+      -7,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "10"
+        ],
+        "label": "y=x-4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "10"
+        ],
+        "label": "y=-x+8",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "8",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "0",
+          "y": "2",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "A",
+          "to": "B",
+          "length": true,
+          "dashed": false
+        },
+        {
+          "id": "height",
+          "from": "H",
+          "to": "C",
+          "length": true,
+          "dashed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "수직 밑변 12, 수평 높이 6",
+  "accessibilityDescription": "두 직선과 y축이 만드는 삼각형의 꼭짓점은 (0,-4),(0,8),(6,2)이고 밑변 길이 12, 높이 6이다.",
+  "sourceConditions": [
+    {
+      "id": "intersect",
+      "condition": "두 직선과 교점",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[2]"
+      ],
+      "sourceQuote": "두 직선의 교점을 구하면 $x-4 = -x+8 \\implies"
+    },
+    {
+      "id": "base",
+      "condition": "두 y절편과 밑변 12",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments[0]"
+      ],
+      "sourceQuote": "두 직선의 $y$절편은 각각 $-4$와 $8$이므로 $y$축 "
+    },
+    {
+      "id": "height",
+      "condition": "수평 높이 6 및 영역",
+      "mappedTo": [
+        "graphPlan.overlays.segments[1]",
+        "graphPlan.overlays.polygons[0]"
+      ],
+      "sourceQuote": "교점 $(6, 2)$에서 $y$축까지의 거리인 높이는 $6$이"
+    }
+  ],
+  "newVisualInformation": [
+    "수직 밑변을 사용해야 하는 삼각형의 수평 높이를 그린다."
+  ]
+}

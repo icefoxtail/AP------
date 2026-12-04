@@ -207,7 +207,8 @@ window.questionBank = [
   {
     "id": 4,
     "solutionImageCaption": "두 밑변의 차는 14−6=8 cm이다. 높이는 √(17²−8²)=15 cm이므로 둘레는 17+6+15+14=52 cm이고 정답은 ④이다.",
-    "solutionImageAlt": "사다리꼴의 윗변 AD는 6 cm, 아랫변 BC는 14 cm, 기울어진 변 AB는 17 cm이다. A에서 H로 수선을 내려 왼쪽 ABH만 칠했다. BH는 8 cm, 높이는 15 cm이다.",
+    "solutionImageSize": "full",
+    "solutionImageAlt": "사다리꼴 ABCD의 윗변 AD는 6 cm, 빗변 AB는 17 cm이다. 아랫변의 두 점선 곡선 중 안쪽은 B에서 A의 수선의 발까지 8 cm, 바깥쪽은 B에서 C까지 전체 14 cm를 나타낸다. 점선 높이와 오른쪽 변 DC는 각각 15 cm이다.",
     "imageSize": "full",
     "imageAlt": "사다리꼴의 밑변은 14 cm와 6 cm, 왼쪽 빗변은 17 cm이며 오른쪽 두 꼭짓점은 직각이다.",
     "questionType": "객관식",
@@ -227,7 +228,7 @@ window.questionBank = [
     "image": "assets/images/21_신흥중_2학기_기말_중2_기출/q4-problem-visual-v2.svg",
     "answer": "④",
     "solution": "윗변과 아랫변이 평행하고 $AD=6\\text{ cm}$, $BC=14\\text{ cm}$이다. 두 밑변의 차는 왼쪽 직각삼각형의 가로 길이가 된다.\n\n$BC-AD=14-6=8\\text{ cm}$\n\n왼쪽 직각삼각형의 빗변은 $AB=17\\text{ cm}$이다. 높이를 $h$라 하면\n$h^2+8^2=17^2$\n$h^2=289-64=225$\n$h=15\\text{ cm}$\n\n따라서 사다리꼴의 둘레는\n$17+6+15+14=52\\text{ cm}$이다. 정답은 ④이다.",
-    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_기출/q04-solution.svg",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_기출/q4-solution-v2.svg",
     "level": "중",
     "category": "피타고라스 정리",
     "originalCategory": "피타고라스 정리",

@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -1,
+      17
+    ],
+    "curves": [
+      {
+        "id": "lower",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=x",
+        "color": "BLUE"
+      },
+      {
+        "id": "upper",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=3x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "5"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "wall",
+          "x": "5",
+          "label": "x=5"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "triangle",
+        "between": [
+          "lower",
+          "upper"
+        ],
+        "from": "0",
+        "to": "5",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "두 일차함수와 x=5로 둘러싸인 삼각형",
+  "accessibilityDescription": "두 직선 y=x, y=3x와 수직선 x=5 사이의 삼각형 영역이 연하게 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "lower",
+      "condition": "일차함수 y=x가 경계이다.",
+      "sourceQuote": "두 일차함수 $y=x$, $y=3x$의 그래프와 직선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "upper",
+      "condition": "일차함수 y=3x가 경계이다.",
+      "sourceQuote": "두 일차함수 $y=x$, $y=3x$의 그래프와 직선",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "wall",
+      "condition": "직선 x=5가 세 번째 경계이다.",
+      "sourceQuote": "그래프와 직선 $x=5$로 둘러싸인 도형의 넓이는?",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "region",
+      "condition": "세 직선으로 둘러싸인 삼각형 영역을 표시한다.",
+      "sourceQuote": "그래프와 직선 $x=5$로 둘러싸인 도형의 넓이는?",
+      "mappedTo": "graphPlan.regions[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "문제에 주어진 두 직선과 x=5 수직선 및 이들이 감싸는 삼각형 영역만 표시한다. 좌표와 넓이의 정답은 쓰지 않는다."
+  ]
+}

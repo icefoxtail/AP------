@@ -180,19 +180,19 @@
         "id": "lBD",
         "ownerSegment": "sBD",
         "text": "6",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "lDC",
         "ownerSegment": "sDC",
         "text": "2",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "lAD",
         "ownerSegment": "sAD",
         "text": "3sqrt(3)",
-        "factRole": "GIVEN"
+        "factRole": "CONCLUSION"
       }
     ]
   },
@@ -206,7 +206,11 @@
     {
       "id": "source",
       "condition": "[서답형 3] $\\overline{AB} = 9$, $\\overline{BC} = 8$, $\\overline{CA} = 5$인 삼각형 $ABC$에서 변 $BC$를 $3 : 1$로 내분하는 점을 $D$라 할 때, $\\overline{AD}$의 길이를 구하시오.",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.expressionLabels"
+      ]
     }
   ],
   "newVisualInformation": [
@@ -214,5 +218,6 @@
     "BD와 DC의 비 3:1을 3u와 u로 각 선분에 표기",
     "점 D와 선분 AD",
     "해설에서 DC=2, BD=6, AD=3√3을 표시"
-  ]
+  ],
+  "sourceQuote": "[서답형 3] $\\overline{AB} = 9$, $\\overlin"
 }

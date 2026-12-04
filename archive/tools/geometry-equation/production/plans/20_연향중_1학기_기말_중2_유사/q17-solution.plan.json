@@ -1,0 +1,69 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -7,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "3"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "y=3x-2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-2",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "4",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "두 계산값을 좌표평면의 점으로 찍어 직선을 결정한다.",
+  "accessibilityDescription": "두 점 (0,−2), (2,4)를 한 직선 위에 표시.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "함수식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y=3x-2$에 $x=0$과 $x=2$를 각각 대입하면  \n\n\n"
+    },
+    {
+      "id": "c2",
+      "condition": "두 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$(0, -2)$, $(2, 4)$이고, 네 빈칸에 들어갈 수는 "
+    }
+  ],
+  "newVisualInformation": [
+    "두 점 (0,−2), (2,4)를 한 직선 위에 표시."
+  ]
+}

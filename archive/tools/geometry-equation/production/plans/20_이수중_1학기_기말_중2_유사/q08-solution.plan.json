@@ -1,0 +1,79 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 4,
+        "depth": 3
+      },
+      "height": 4,
+      "names": "........"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#b0",
+        "#b1"
+      ],
+      "label": "4ab"
+    },
+    {
+      "edge": [
+        "#b1",
+        "#b2"
+      ],
+      "label": "3ab"
+    },
+    {
+      "edge": [
+        "#b0",
+        "#t0"
+      ],
+      "label": "6b"
+    }
+  ],
+  "highlights": [
+    {
+      "face": "bottom",
+      "fill": "LIGHT"
+    }
+  ],
+  "solidCaption": {
+    "math": "S=12a^2b^2",
+    "text": "밑면의 넓이"
+  },
+  "caption": "밑면 넓이 12a²b²에 높이 6b를 곱하면 주어진 부피 72a²b³이다. 문자 길이의 개념도이며 높이 비율은 고정하지 않는다.",
+  "accessibilityDescription": "밑면을 강조하고 두 밑면 변과 계산된 높이를 구별한 직육면체 개념도.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "가로",
+      "mappedTo": "dims[0]",
+      "sourceQuote": "$4ab$"
+    },
+    {
+      "id": "c2",
+      "condition": "세로",
+      "mappedTo": "dims[1]",
+      "sourceQuote": "$3ab$"
+    },
+    {
+      "id": "c3",
+      "condition": "밑면 넓이",
+      "mappedTo": "highlights[0]",
+      "sourceQuote": "밑면의 넓이는 $4ab \\times 3ab = 12a^2b^2$"
+    },
+    {
+      "id": "c4",
+      "condition": "계산된 높이",
+      "mappedTo": "dims[2]",
+      "sourceQuote": "h &= \\dfrac{72a^2b^3}{12a^2b^2} = 6b"
+    }
+  ],
+  "newVisualInformation": [
+    "밑면을 강조하고 두 밑면 변과 계산된 높이를 구별한 직육면체 개념도."
+  ]
+}

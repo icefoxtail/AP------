@@ -89,7 +89,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/20_신흥중_2학기_중간_중3_유사/q02-problem.plan.json",
+    "image": "assets/images/20_신흥중_2학기_중간_중3_유사/q2-problem.svg",
+    "imageAlt": "문제 그림: y=x²와 y=−x²/3 사이 x≠0의 위아래 경계를 두 영역으로 나눠 색칠함",
+    "imageCaption": "문제 조건: y=x²와 y=−x²/3 사이 x≠0의 위아래 경계를 두 영역으로 나눠 색칠함",
+    "imageSize": "full"
   },
   {
     "id": 3,
@@ -133,7 +137,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "해설 그림: y=−x²의 꼭짓점·축 x=0·x축 대칭 및 증가 감소를 한 그림에서 확인",
+    "solutionImageCaption": "해설 관계: y=−x²의 꼭짓점·축 x=0·x축 대칭 및 증가 감소를 한 그림에서 확인",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_신흥중_2학기_중간_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -1082,7 +1091,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "두 곡선 f(x)=3x²−6x, g(x)=−3x²+12x−5를 그렸다. f의 최솟점 M(1,−3)과 g의 최댓점 N(2,7)을 표시하고 A−B=−10을 확인한다.",
+    "solutionImageCaption": "f(x)의 최솟값 A=−3은 점 M(1,−3)에서, g(x)의 최댓값 B=7은 점 N(2,7)에서 나타나므로 A−B=−10이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_신흥중_2학기_중간_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

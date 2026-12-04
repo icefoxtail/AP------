@@ -88,7 +88,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-002",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_제일고_1학기_기말_고2_수학I_유사/q2-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 BC=6이고 A각은 60도, B각은 45도이다. 사인법칙으로 구한 AC 길이를 표시한다.",
+    "solutionImageCaption": "삼각형 ABC의 두 각 45°, 60°와 대변 길이를 비교하는 사인법칙 해설 도형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_제일고_1학기_기말_고2_수학I_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -264,7 +269,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-006",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_제일고_1학기_기말_고2_수학I_유사/q6-solution.svg",
+    "solutionImageAlt": "길이가 BC=2√3, CA=3, AB=1인 삼각형 ABC에서 각 A가 둔각임을 나타낸다.",
+    "solutionImageCaption": "사인비를 변 길이 2√3:3:1로 옮긴 삼각형의 코사인법칙",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_제일고_1학기_기말_고2_수학I_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -352,7 +362,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_제일고_1학기_기말_고2_수학I_유사/q8-solution.svg",
+    "solutionImageAlt": "원뿔 옆면 전개도에서 A를 중심으로 두 길이 12의 반지름 AB와 AE가 직각을 이룬다. 반지름 AE 위 C와 B를 잇는 직선이 최단경로이며, 계산 결과 AC는 5, BC는 13이다.",
+    "solutionImageCaption": "원뿔 전개도의 반지름 12인 90° 부채꼴과 직선 최단경로 BC",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_제일고_1학기_기말_고2_수학I_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -441,7 +456,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_제일고_1학기_기말_고2_수학I_유사/q10-solution.svg",
+    "solutionImageAlt": "원에 내접한 삼각형 BCD에서 현 BC=2√7, BD=2√14, CD=√14이고 BDC의 사인과 코사인으로 넓이를 계산한다.",
+    "solutionImageCaption": "원의 현 BC와 BD:CD=2:1에서 삼각형 BCD의 넓이를 구하는 해설 도형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_제일고_1학기_기말_고2_수학I_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -875,7 +895,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_제일고_1학기_기말_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "사인곡선의 음수 부분을 접어 올린 절댓값 그래프로, 간격 π/3마다 같은 모양이 반복되고 세로값의 범위는 −2에서 2이다.",
+    "solutionImageCaption": "y=4|sin(3x)|−2의 반주기 반복과 최댓값·최솟값",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_제일고_1학기_기말_고2_수학I_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

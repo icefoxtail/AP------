@@ -460,7 +460,11 @@ window.questionBank = [
     "sourceQid": 9,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_기말_고2_수학II_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q9-solution.svg",
+    "solutionImageAlt": "삼차함수가 왼쪽 극댓점 (−1,12)에서 내려오고 오른쪽 극솟점 (2,−15)에서 다시 올라간다.",
+    "solutionImageCaption": "f(x)=2x³−3x²−12x+5는 x=−1에서 극대 12, x=2에서 극소 −15를 갖는다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 10,
@@ -660,7 +664,11 @@ window.questionBank = [
     "sourceQid": 13,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q13-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q13-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q13-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q13-solution.svg",
+    "solutionImageAlt": "속도 그래프의 0≤t≤3에서 x축 아래 넓이는 27이며 위치 변화량은 −27이다.",
+    "solutionImageCaption": "속도 그래프의 0≤t≤3에서 x축 아래 넓이는 27이며 위치 변화량은 −27이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -710,7 +718,11 @@ window.questionBank = [
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_기말_고2_수학II_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q14-solution.svg",
+    "solutionImageAlt": "시간 t의 수직선 위 0부터4까지 속도가 음수이고 4에서 영, 4부터7까지 양수이다. 각 구간을 따로 표시한다.",
+    "solutionImageCaption": "속도 v(t)=2t−8은 0≤t<4에서 음수, 4<t≤7에서 양수이므로 이동거리를 두 구간의 절댓값 적분으로 나눈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -813,7 +825,11 @@ window.questionBank = [
     "sourceQid": 16,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_기말_고2_수학II_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q16-solution.svg",
+    "solutionImageAlt": "파란 삼차곡선의 극댓점은 영에서 높이 27, 극솟점은 x가 4에서 높이 마이너스 5이다. 두 기준선 높이 5와 마이너스 5가 각각 세 점과 두 점에서 만난다.",
+    "solutionImageCaption": "f(x)=x³−6x²+27은 (0,27)에서 극대, (4,−5)에서 극소이다. y=5는 세 번, y=−5는 두 번 만나므로 |f(x)|=5의 서로 다른 근은 다섯 개이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -920,7 +936,11 @@ window.questionBank = [
     "sourceQid": 18,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_기말_고2_수학II_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q18-solution.svg",
+    "solutionImageAlt": "삼차함수 곡선 위 A부터 B까지 이동하는 점 P의 수선의 발 H가 y=4 위에 있다. A,P,H가 만든 직각삼각형의 내부만 연하게 칠했다.",
+    "solutionImageCaption": "A(0,4)의 접선 l:y=4와 곡선은 B(5,4)에서 다시 만나며, 넓이 최대일 때 P의 x=15/4, H=(15/4,4)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -1023,7 +1043,11 @@ window.questionBank = [
     "sourceQid": 20,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_기말_고2_수학II_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q20-solution.svg",
+    "solutionImageAlt": "시간 0,1,2를 표시한 수직선 위에 m=3일 때 음속도 구간과 m=6일 때 t=1 전후 음속도·양속도 구간을 나눠 그렸다.",
+    "solutionImageCaption": "Q의 v₂(t)=mt−6에서 m=3이면 0≤t<2에서 음수, m=6이면 t=1을 경계로 음수에서 양수로 바뀐다. P의 이동거리는 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1124,7 +1148,11 @@ window.questionBank = [
     "sourceQid": 22,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q22-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_기말_고2_수학II_유사/q22-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q22-solution.svg",
+    "solutionImageAlt": "왼쪽에는 음의 x 구간의 하강 직선, 오른쪽에는 영에서 출발해 높이 8을 거쳐 x가 3에서 영으로 돌아오는 삼차곡선이 있다. 높이 4의 수평선은 합해 네 번 만난다.",
+    "solutionImageCaption": "원래 방정식을 x<0에서는 y=−4x, x≥0에서는 y=2x(x−3)²와 y=k의 교점으로 본다. 예시 k=4에서 음수 해 한 개와 음이 아닌 해 세 개가 생긴다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

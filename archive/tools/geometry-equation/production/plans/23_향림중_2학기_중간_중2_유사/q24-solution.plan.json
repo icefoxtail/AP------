@@ -1,0 +1,344 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "33",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "44",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "dx": {
+            "kind": "rational",
+            "numerator": "33",
+            "denominator": "5"
+          },
+          "dy": {
+            "kind": "rational",
+            "numerator": "44",
+            "denominator": "5"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bisA",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "B",
+          "A",
+          "D"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bisD",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "A",
+          "D",
+          "C"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBC",
+          "bisA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBC",
+          "bisD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAF",
+      "refs": [
+        "A",
+        "F"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "rightAngles": [],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "adbc",
+        "count": 1,
+        "segments": [
+          "sDA",
+          "sBC"
+        ]
+      },
+      {
+        "id": "abdc",
+        "count": 2,
+        "segments": [
+          "sAB",
+          "sCD"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "ab7",
+        "from": "A",
+        "to": "B",
+        "label": "7",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ad11",
+        "from": "A",
+        "to": "D",
+        "label": "11",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kBC",
+        "kind": "SEGMENT",
+        "path": [
+          "B",
+          "E",
+          "F",
+          "C"
+        ],
+        "at": "RIGHT",
+        "dimensions": [
+          {
+            "id": "bf7",
+            "from": "B",
+            "to": "F",
+            "label": "7",
+            "style": "BAR",
+            "factRole": "CONCLUSION",
+            "side": "ABOVE",
+            "offset": "AUTO"
+          },
+          {
+            "id": "ce7",
+            "from": "C",
+            "to": "E",
+            "label": "7",
+            "style": "BAR",
+            "factRole": "CONCLUSION",
+            "side": "BELOW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "ef3",
+            "from": "E",
+            "to": "F",
+            "label": "3",
+            "style": "BAR",
+            "factRole": "CONCLUSION",
+            "side": "ABOVE",
+            "offset": "AUTO"
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "caption": "평행사변형 각 이등분선과 BC의 길이",
+  "accessibilityDescription": "평행사변형 ABCD의 두 각 이등분선이 BC를 가로질러 B와 C 사이에 E와 F를 만들며, BF와 CE는 7, EF는 3이다.",
+  "sourceConditions": [
+    {
+      "id": "parallelogram",
+      "condition": "ABCD는 평행사변형이다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "planeMarks.parallels[0]",
+        "planeMarks.parallels[1]"
+      ],
+      "sourceQuote": "형 4] 평행사변형 $ABCD$에서 $\\overline{AB}"
+    },
+    {
+      "id": "bisectors",
+      "condition": "A와 D의 이등분선이 BC에서 F와 E를 만난다.",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]",
+        "mathPlan.nodes[8]"
+      ],
+      "sourceQuote": " D$의 이등분선이 변 $BC$와 만나는 점을 각각 $F$, "
+    },
+    {
+      "id": "givenLengths",
+      "condition": "AB=7, AD=11이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]"
+      ],
+      "sourceQuote": "line{AB}=7\\text{ cm}$, $\\overline{"
+    },
+    {
+      "id": "result",
+      "condition": "BF=7, CE=7에서 EF=3을 얻는다.",
+      "mappedTo": [
+        "planeMarks.callouts[0].dimensions[0]",
+        "planeMarks.callouts[0].dimensions[1]",
+        "planeMarks.callouts[0].dimensions[2]"
+      ],
+      "sourceQuote": "line{BF}=\\overline{AB}=7\\text{ cm}"
+    }
+  ],
+  "newVisualInformation": [
+    "A와 D의 이등분선이 BC 위에 B, E, F, C 순서의 두 점을 만드는 관계를 도형으로 보인다.",
+    "엇각과 이등분선이 주는 BF=7, CE=7 및 그 차 EF=3을 길이 표시로 나타낸다."
+  ]
+}

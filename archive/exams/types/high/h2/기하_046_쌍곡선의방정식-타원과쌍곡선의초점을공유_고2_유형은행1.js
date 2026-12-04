@@ -129,6 +129,11 @@ window.questionBank = [
       "CC_TRIGONOMETRIC_TANGENT"
     ],
     "conditionKeys": [],
-    "integrationPattern": "REINTERPRETATION"
+    "integrationPattern": "REINTERPRETATION",
+    "image": "assets/images/기하_046_쌍곡선의방정식-타원과쌍곡선의초점을공유_고2_유형은행1/q3-problem.svg",
+    "imageAlt": "원점 O에서 가로로 긴 타원과 좌우로 열린 쌍곡선이 한 좌표평면에 겹쳐 있다. 두 곡선은 x축의 F, F′를 초점으로 공유하며, 점근선 중 하나는 양의 x축과 60°를 이룬다.",
+    "imageCaption": "타원 x²/21+y²/5=1과 두 초점을 공유하는 쌍곡선 및 점근선, 한 점근선과 양의 x축이 이루는 60°",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_046_쌍곡선의방정식-타원과쌍곡선의초점을공유_고2_유형은행1/q03-problem.plan.json"
   }
 ];

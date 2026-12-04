@@ -1,0 +1,198 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "n=4: 첫째·둘째 구간"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            0,
+            21,
+            -1,
+            3
+          ],
+          "curves": [
+            {
+              "id": "first",
+              "kind": "LOGARITHMIC",
+              "base": "10",
+              "coefficients": [
+                "1",
+                "1",
+                "0",
+                "0"
+              ],
+              "domain": [
+                "1",
+                "10"
+              ],
+              "color": "BLUE",
+              "label": "f1"
+            },
+            {
+              "id": "second",
+              "kind": "LOGARITHMIC",
+              "base": "10",
+              "coefficients": [
+                "1",
+                "1",
+                "0",
+                "-1"
+              ],
+              "domain": [
+                "10",
+                "20"
+              ],
+              "color": "BLUE",
+              "label": "f2"
+            },
+            {
+              "id": "line",
+              "kind": "LINE",
+              "coefficients": [
+                "3",
+                "-1/4"
+              ],
+              "domain": [
+                "1",
+                "20"
+              ],
+              "color": "WARM",
+              "weight": "BOLD",
+              "label": "g"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              "1",
+              "10",
+              "20"
+            ],
+            "y": [
+              "1",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "n=40: 둘째·셋째 구간"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            70,
+            150,
+            -1,
+            2
+          ],
+          "axisScale": {
+            "x": 1,
+            "y": 10
+          },
+          "curves": [
+            {
+              "id": "second",
+              "kind": "LOGARITHMIC",
+              "base": "10",
+              "coefficients": [
+                "1",
+                "1",
+                "0",
+                "-1"
+              ],
+              "domain": [
+                "70",
+                "100"
+              ],
+              "color": "BLUE",
+              "label": "f2"
+            },
+            {
+              "id": "third",
+              "kind": "LOGARITHMIC",
+              "base": "10",
+              "coefficients": [
+                "1",
+                "1",
+                "0",
+                "-2"
+              ],
+              "domain": [
+                "100",
+                "150"
+              ],
+              "color": "BLUE",
+              "label": "f3"
+            },
+            {
+              "id": "line",
+              "kind": "LINE",
+              "coefficients": [
+                "3",
+                "-1/40"
+              ],
+              "domain": [
+                "70",
+                "150"
+              ],
+              "color": "WARM",
+              "weight": "BOLD",
+              "label": "g"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              "70",
+              "100",
+              "150"
+            ],
+            "y": []
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "세 구간에서 각각 $\\log x$",
+  "caption": "로그의 소수부분은 [1,10), [10,100), [100,1000)의 세 조각이다. n=4 및 n=40의 대표 직선은 각각 이웃한 두 조각과 교차한다.",
+  "accessibilityDescription": "위 패널에서 n=4 직선은 첫째와 둘째 로그 조각에 각각 한 번 만나며, 아래 패널에서 n=40 직선은 둘째와 셋째 로그 조각에 각각 한 번 만난다.",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "1≤x<10에서 f(x)=log10(x)이다.",
+      "mappedTo": "panels[0].plan.graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "second",
+      "condition": "10≤x<100에서 f(x)=log10(x)-1이다.",
+      "mappedTo": "panels[0].plan.graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "n4",
+      "condition": "첫 경우의 대표값 n=4에서 y=3-x/4이다.",
+      "mappedTo": "panels[0].plan.graphPlan.curves[2].coefficients"
+    },
+    {
+      "id": "third",
+      "condition": "100≤x<1000에서 f(x)=log10(x)-2이다.",
+      "mappedTo": "panels[1].plan.graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "n40",
+      "condition": "둘째 경우의 대표값 n=40에서 y=3-x/40이다.",
+      "mappedTo": "panels[1].plan.graphPlan.curves[2].coefficients"
+    }
+  ],
+  "newVisualInformation": [
+    "n=4에서 첫째와 둘째 로그 조각에 나타나는 두 교점을 두 실제 함수 개형으로 비교",
+    "n=40에서 둘째와 셋째 로그 조각에 나타나는 두 교점을 별도 확대 좌표계로 비교"
+  ]
+}

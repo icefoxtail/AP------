@@ -1,0 +1,218 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "150"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "30"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "big",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "small",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "X",
+    "A",
+    "B",
+    "T"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "big",
+    "small"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sOT",
+      "refs": [
+        "O",
+        "T"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "X",
+    "T"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "ab",
+        "from": "A",
+        "to": "B",
+        "label": "6sqrt(3)",
+        "side": "AUTO",
+        "style": "CURVE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "r",
+        "ownerSegment": "sOT",
+        "text": "3"
+      }
+    ]
+  },
+  "caption": "R=2r, 4r²=r²+27에서 작은 원의 반지름 r=3.",
+  "accessibilityDescription": "제7번 풀이. R=2r, 4r²=r²+27에서 작은 원의 반지름 r=3.",
+  "newVisualInformation": [
+    "풀이의 결정적인 도형 정보 (expressionLabels[0].text)를 강조한다."
+  ],
+  "sourceQuote": "큰 원의 반지름의 길이를 $R$이라 하자. 원둘레가 중심 ",
+  "sourceConditions": [
+    {
+      "id": "given-figure",
+      "condition": "원 $O$의 원둘레의 일부가 원의 중심 $O$에 닿도록 접어서 생긴 현을 $\\overline{AB}$라 하자. 현 $\\overline{AB}$에 접하고 중심이 $O$인 동심원(작은 원)에 대하여 현의 길이 $\\overline{AB} = 6\\sqrt{3}$일 때, 작은 원의 반지름 $r$의 길이는?",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "solved-relation",
+      "condition": "큰 원의 반지름의 길이를 $R$이라 하자. 원둘레가 중심 $O$에 닿도록 접었으므로 현 $\\overline{AB}$는 반지름의 수직이등분선이다. 따라서 원의 중심 $O$에서 현 $\\overline{AB}$까지의 거리는 작은 원의 반지름 $r$과 같으며 $r = \\dfrac{R}{2}$, 즉 $R = 2r$이다. 현 $\\overline{AB} = 6\\sqrt{3}$이므로 반현의 길이는 $3\\sqrt{3}$이다. 직각삼각형에서 피타고라스 정리에 의하여 $$R^2 = r^2 + (3\\sqrt{3})^2$$ $$(2r)^2 = r^2 + 27$$ $$4r^2 = r^2 + 27 \\implies 3r^2 = 27 \\implies r^2 = 9 \\implies r = 3$$",
+      "mappedTo": [
+        "planeMarks.expressionLabels[0].text",
+        "caption"
+      ]
+    }
+  ]
+}

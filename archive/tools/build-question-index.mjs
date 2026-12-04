@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import examSourceReader from '../exam-source-reader.js';
+import { questionIndexSourceFields, serializeQuestionIndex } from './question-index-source-fields.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const archiveDir = path.resolve(process.env.GEOMETRY_ARCHIVE_ROOT || path.resolve(scriptDir, '..'));
@@ -303,48 +304,6 @@ function runArchiveScript(file, code) {
     return context;
 }
 
-function stripHtml(value) {
-    return String(value || '')
-        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-        .replace(/<[^>]+>/g, ' ')
-        .replace(/&nbsp;/gi, ' ')
-        .replace(/&lt;/gi, '<')
-        .replace(/&gt;/gi, '>')
-        .replace(/&amp;/gi, '&')
-        .replace(/&quot;/gi, '"')
-        .replace(/&#39;/g, "'")
-        .replace(/\s+/g, ' ')
-        .trim();
-}
-
-function normalizeTags(value) {
-    if (Array.isArray(value)) return value.map(v => String(v || '').trim()).filter(Boolean);
-    if (typeof value === 'string') {
-        return value.split(/[,\s]+/).map(v => v.trim()).filter(Boolean);
-    }
-    return [];
-}
-
-/*
- * 시각요소 판정(강화): mixer.html 의 hasVisualAsset 과 동일 기준.
- * 구형 문항은 별도 image 필드 없이 content 내부 <img>/<svg>/<table> 로 시각요소를 담는다.
- */
-function visualFlags(q) {
-    const content = String(q && q.content || '');
-    const explicitImage = Boolean(q && q.image);
-    const contentImg = /<img\b/i.test(content);
-    const contentSvg = /<svg\b/i.test(content);
-    const contentTable = /<table\b/i.test(content);
-    return {
-        explicitImage,
-        contentImg,
-        contentSvg,
-        contentTable,
-        hasVisual: explicitImage || contentImg || contentSvg || contentTable
-    };
-}
-
 function addExample(bucket, sourceFile, q, slot) {
     if (bucket.length >= 5) return;
     const id = q && typeof q === 'object' && q.id !== undefined && q.id !== null && q.id !== '' ? q.id : `slot${slot}`;
@@ -424,30 +383,15 @@ for (const file of examFiles) {
             // `number` instead of `id` (notably window.examData payloads).
             // Use it for identity so same-file questions do not collapse to
             // the shared empty qKey.
-            const rawId = q.id ?? q.number ?? '';
-            const id = rawId;
-            const idKey = String(rawId);
+            const fields = questionIndexSourceFields(q, meta.primaryStandardCourse);
+            const idKey = String(fields.id);
             if (!idSlots.has(idKey)) idSlots.set(idKey, []);
             idSlots.get(idKey).push(slot);
-
-            const contentRaw = String(q.content || '');
-            const contentText = stripHtml(q.content);
-            const choices = Array.isArray(q.choices) ? q.choices : [];
-            const choicesText = stripHtml(choices.map(choice => String(choice || '')).join(' '));
-            const standardUnit = String(q.standardUnit || '').trim();
-            const standardUnitKey = String(q.standardUnitKey || '').trim();
-            const rawStandardCourse = String(q.standardCourse || '').trim();
-            const course = String(q.standardCourse || meta.primaryStandardCourse || '').trim();
-            const level = String(q.level || '').trim();
-            const questionType = String(q.questionType || '').trim();
-            const tags = normalizeTags(q.tags);
-            const vis = visualFlags(q);
-            const hasSolutionImage = Boolean(q.solutionImage);
 
             report.sourceQuestionCount += 1;
             rawRecords.push({
                 _seq: seqCounter++,
-                qKey: `${sourceFile}_${id}`,
+                qKey: `${sourceFile}_${fields.id}`,
                 sourceFile,
                 // Canonical Identity v1 uses original 1-based array position.
                 // Keep legacy qKey unchanged for compatibility.
@@ -460,27 +404,8 @@ for (const file of examFiles) {
                 semester: String(meta.semester || '').trim(),
                 examType: String(meta.examType || '').trim(),
                 sourceExamKey: sourceFile,
-                id,
-                standardUnit,
-                standardUnitKey,
-                subUnitKey: String(q.subUnitKey || '').trim(),
-                subUnit: String(q.subUnit || '').trim(),
-                subUnitConfidence: String(q.subUnitConfidence || '').trim(),
-                subUnitClassificationDepth: String(q.subUnitClassificationDepth || '').trim(),
-                course,
-                level,
-                questionType,
-                tags,
-                hasImage: vis.hasVisual,
-                hasSolutionImage,
-                contentText,
-                choicesText,
-                // 내부 감사용(인덱스 출력에는 포함하지 않음)
-                _rawStandardCourse: rawStandardCourse,
-                _hasChoicesArray: Array.isArray(q.choices),
-                _tagsMissing: (q.tags === undefined || q.tags === null || q.tags === ''),
-                _keyClass: classifyKey(standardUnitKey),
-                _vis: vis
+                ...fields,
+                _keyClass: classifyKey(fields.standardUnitKey)
             });
         }
 
@@ -635,28 +560,7 @@ const skippedTotal = duplicateGroups.reduce((acc, g) => acc + g.skipped.length, 
 // is a no-op when it runs after a reviewed apply commit.
 // Store consecutive rows from the same exam once with their common fields.
 // Expand synchronously to the unchanged public array before any consumer runs.
-const serializedGroups = [];
-const indexKeys = Object.keys(index[0] || {});
-for (let start = 0; start < index.length;) {
-    let end = start + 1;
-    while (end < index.length && index[end].sourceFile === index[start].sourceFile) end += 1;
-    const rows = index.slice(start, end);
-    const keys = indexKeys;
-    if (!rows.every(row => JSON.stringify(Object.keys(row)) === JSON.stringify(keys))) {
-        throw new Error('QUESTION_INDEX_ROW_SCHEMA_DRIFT');
-    }
-    const common = {};
-    const varying = [];
-    for (const key of keys) {
-        if (rows.every(row => JSON.stringify(row[key]) === JSON.stringify(rows[0][key]))) common[key] = rows[0][key];
-        else varying.push(key);
-    }
-    serializedGroups.push([common, varying, rows.map(row => varying.map(key =>
-        key === 'qKey' && row.qKey === `${row.sourceFile}_${row.id}` ? null : row[key]
-    ))]);
-    start = end;
-}
-const indexJs = `// Generated by archive/tools/build-question-index.mjs\nwindow.questionIndex=(()=>{const keys=${JSON.stringify(indexKeys)};return ${JSON.stringify(serializedGroups)}.flatMap(([common,varying,rows])=>rows.map(values=>{const row={...common};varying.forEach((key,i)=>{row[key]=values[i]});if(row.qKey===null)row.qKey=row.sourceFile+'_'+row.id;return Object.fromEntries(keys.map(key=>[key,Array.isArray(row[key])?row[key].slice():row[key]]));}));})();\n`;
+const indexJs = serializeQuestionIndex(index);
 report.indexBytes = Buffer.byteLength(indexJs, 'utf8');
 
 // Fail closed before writing any generated index when source loading,

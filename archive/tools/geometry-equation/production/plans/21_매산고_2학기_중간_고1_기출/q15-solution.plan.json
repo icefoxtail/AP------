@@ -1,0 +1,46 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      { "id": "X", "elements": ["2", "3", "4", "5"] },
+      { "id": "Y", "elements": ["3", "4", "5", "6"] }
+    ],
+    "arrows": [
+      { "from": { "column": 0, "element": 0 }, "to": { "column": 1, "element": 3 } },
+      { "from": { "column": 0, "element": 1 }, "to": { "column": 1, "element": 1 } },
+      { "from": { "column": 0, "element": 2 }, "to": { "column": 1, "element": 0 } },
+      { "from": { "column": 0, "element": 3 }, "to": { "column": 1, "element": 2 } }
+    ],
+    "arrowGroups": [{ "name": "f", "from": "X", "to": "Y" }],
+    "highlight": { "arrows": [1, 2, 3] }
+  },
+  "caption": "g(3)=f(3)+1=5이고 f(4)<5에서 f(3)=4, f(4)=3, f(5)=5의 대응이 결정된다.",
+  "accessibilityDescription": "일대일대응 f는 2를 6으로, 3을 4로, 4를 3으로, 5를 5로 보낸다. 3, 4, 5의 세 화살표가 강조되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "domains-and-bijection",
+      "condition": "X={2,3,4,5}, Y={3,4,5,6}이고 f:X→Y는 일대일대응이며 g(3),g(4),g(5)는 Z={4,5,6}에 속한다.",
+      "mappedTo": ["diagram.columns[0].elements", "diagram.columns[1].elements", "diagram.arrows"]
+    },
+    {
+      "id": "f-two",
+      "condition": "x=3,4,5에서 g(x)=f(x)+1이므로 이들의 f값은 3,4,5이고, 남는 값 f(2)=6이다.",
+      "mappedTo": ["diagram.arrows[0]"]
+    },
+    {
+      "id": "strict-order",
+      "condition": "f(4)<g(3)<f(2)=6, g(3)=f(3)+1에서 f(3)=4와 f(4)=3이 결정된다.",
+      "mappedTo": ["diagram.arrows[1]", "diagram.arrows[2]", "diagram.highlight.arrows"]
+    },
+    {
+      "id": "last-value",
+      "condition": "일대일대응에서 Y의 아직 쓰이지 않은 5가 f(5)이므로 f(5)=5이다.",
+      "mappedTo": ["diagram.arrows[3]"]
+    }
+  ],
+  "newVisualInformation": [
+    "정의역 네 원소의 상이 서로 겹치지 않고 공역의 네 원소를 각각 차지함을 화살표로 나타낸다.",
+    "부등식과 g(3)=f(3)+1에서 정해지는 3→4, 4→3과 남은 5→5의 화살표를 강조한다."
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "260"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "350"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aOAB",
+        "refs": [
+          "O",
+          "A",
+          "B"
+        ],
+        "value": 50,
+        "label": "50",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "AOB80",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "value": 80,
+        "label": "80",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "arcCD",
+        "circle": "circ",
+        "center": "O",
+        "from": "C",
+        "to": "D",
+        "side": "MINOR",
+        "label": "4",
+        "unit": "cm",
+        "color": "BLUE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "arcAB",
+        "circle": "circ",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "MINOR",
+        "label": "32",
+        "unit": "cm",
+        "color": "WARM",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "arcBC",
+        "circle": "circ",
+        "center": "O",
+        "from": "B",
+        "to": "C",
+        "side": "MINOR"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kCOD",
+        "kind": "ANGLE",
+        "vertex": "O",
+        "rays": [
+          "C",
+          "D"
+        ],
+        "at": "RIGHT",
+        "angles": [
+          {
+            "id": "COD10",
+            "refs": [
+              "C",
+              "O",
+              "D"
+            ],
+            "value": 10,
+            "label": "10",
+            "labelPlacement": "LEADER",
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ]
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "aBOC",
+      "refs": [
+        "B",
+        "O",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 540
+  },
+  "caption": "해설 그림: 중심각 ∠AOB=80°, ∠COD=10°를 표시해 호 AB:CD=8:1, 호 AB=32cm를 설명한다.",
+  "accessibilityDescription": "중심각 ∠AOB=80°, ∠COD=10°를 표시해 호 AB:CD=8:1, 호 AB=32cm를 설명한다.",
+  "newVisualInformation": [
+    "중심각 ∠AOB=80°, ∠COD=10°를 표시해 호 AB:CD=8:1, 호 AB=32cm를 설명한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "problem",
+      "condition": "[서술형 2] 그림과 같이 선분 $AD$가 지름인 반원 $O$의 호 위에 두 점 $B, C$가 있다. $\\angle OAB = 50^\\circ, \\angle BOC = 90^\\circ$이고 호 $\\overparen{CD}$의 길이가 $4\\text{ cm}$일 때, 호 $\\overparen{AB}$의 길이를 구하는 풀이 과정과 답을 서술하시오.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "solution",
+      "condition": "1) 선분 $OA$와 $OB$는 반원 $O$의 반지름이므로 $\\overline{OA} = \\overline{OB}$이다. 따라서 $\\triangle OAB$는 이등변삼각형이므로 두 밑각의 크기가 같다. $$\\angle OBA = \\angle OAB = 50^\\circ$$ 삼각형의 세 내각의 합은 $180^\\circ$이므로 중심각 $\\angle AOB$의 크기는 $$\\angle AOB = 180^\\circ - (\\angle OAB + \\angle OBA) = 180^\\circ - (50^\\circ + 50^\\circ) = 80^\\circ$$  \n     \n2) 선분 $AD$가 반원 $O$의 지름이므로 중심 $O$에서의 평각 $\\angle AOD = 180^\\circ$이다. 따라서 호 $\\overparen{CD}$에 대한 중심각 $\\angle COD$의 크기는 $$\\angle COD = 180^\\circ - \\angle AOB - \\angle BOC = 180^\\circ - 80^\\circ - 90^\\circ = 10^\\circ$$  \n     \n3) 한 원에서 호의 길이는 그 호에 대한 중심각의 크기에 정비례하므로 $$\\overparen{AB} : \\overparen{CD} = \\angle AOB : \\angle COD$$ $$\\overparen{AB} : 4 = 80^\\circ : 10^\\circ = 8 : 1$$ $$\\overparen{AB} = 8 \\times 4 = 32\\text{ cm}$$\n\n답: $32\\text{ cm}$",
+      "mappedTo": [
+        "planeMarks",
+        "displaySegments"
+      ]
+    }
+  ],
+  "sourceQuote": "1) 선분 $OA$와 $OB$는 반원 $O$의 반지름이므로"
+}

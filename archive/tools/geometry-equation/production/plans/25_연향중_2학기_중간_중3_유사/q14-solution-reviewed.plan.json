@@ -1,0 +1,40 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"M","op":"TRANSLATE_POINT","inputs":["O"],"args":{"dx":{"kind":"integer","value":"0"},"dy":{"kind":"integer","value":"-3"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"A","op":"TRANSLATE_POINT","inputs":["M"],"args":{"dx":{"kind":"expression","op":"neg","args":[{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"55"}]}]},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"B","op":"TRANSLATE_POINT","inputs":["M"],"args":{"dx":{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"55"}]},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"circ","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"8"}},"outputType":"CIRCLE","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["O","M","A","B"],
+  "displayLines": [],
+  "displayCircles": ["circ"],
+  "displaySegments": [
+    {"id":"OA","refs":["O","A"]},
+    {"id":"OM","refs":["O","M"]},
+    {"id":"AM","refs":["A","M"]},
+    {"id":"MB","refs":["M","B"]},
+    {"id":"AB","refs":["A","B"]}
+  ],
+  "rightAngles": [{"id":"rM","refs":["O","M","A"]}],
+  "planeMarks": {
+    "expressionLabels": [
+      {"id":"lOA","ownerSegment":"OA","text":"8","unit":"cm","factRole":"GIVEN"},
+      {"id":"lOM","ownerSegment":"OM","text":"3","unit":"cm","factRole":"GIVEN"}
+    ],
+    "dimensions": [
+      {"id":"dAM","from":"A","to":"M","label":"sqrt(55)","side":"ABOVE","style":"ARROW","offset":"AUTO","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"dAB","from":"A","to":"B","label":"2sqrt(55)","side":"BELOW","style":"ARROW","offset":"AUTO","factRole":"CONCLUSION"}
+    ]
+  },
+  "coordinateCanvas": {"width":640,"height":560},
+  "caption": "원 O에서 현 AB에 내린 수선 OM과 OA=8cm, OM=3cm를 나타낸다.",
+  "accessibilityDescription": "원 O의 현 AB에 중심 O에서 내린 수선 OM이 있고, OA=8cm와 OM=3cm가 표시되며 M에서 직각을 이룬다.",
+  "newVisualInformation": ["반지름 8인 원 O와 현 AB", "현 AB에 내린 수선 OM과 직각 표식", "OA=8cm, OM=3cm의 표시"],
+  "sourceConditions": [{"id":"source","condition":"원 O에서 AB⊥OM, OA=8cm, OM=3cm","mappedTo":"PRESERVED_ARCHIVE_BANK"}]
+}

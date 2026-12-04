@@ -1,0 +1,91 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "7/2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "9/2",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "상한의 범위",
+        "color": "BLUE"
+      },
+      {
+        "kind": "POINTS",
+        "label": "기약분수 후보",
+        "points": [
+          {
+            "id": "P0",
+            "value": "1/2",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P1",
+            "value": "3/2",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P2",
+            "value": "5/2",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P3",
+            "value": "7/2",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P4",
+            "value": "9/2",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "t=(a−5)/2라 두면 네 번째 기약분수 7/2는 포함하고 다섯 번째 9/2는 제외해야 한다. 따라서 7/2≤t<9/2, 즉 12≤a<14이다.",
+  "accessibilityDescription": "분모가 2인 양의 기약분수 다섯 후보와 네 개만 포함시키는 상한 t의 범위.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "상한 정의",
+      "mappedTo": "numberLine.variable",
+      "sourceQuote": "x \\le \\dfrac{a - 5}{2}"
+    },
+    {
+      "id": "c2",
+      "condition": "상한의 닫힘·열림",
+      "mappedTo": "numberLine.rows[0].pieces[0]",
+      "sourceQuote": "\\dfrac{7}{2} &\\le \\dfrac{a - 5}{2} < \\dfrac{9}{2}"
+    },
+    {
+      "id": "c3",
+      "condition": "기약분수 후보",
+      "mappedTo": "numberLine.rows[1].points",
+      "sourceQuote": "$\\dfrac{1}{2}, \\dfrac{3}{2}, \\dfrac{5}{2}, \\dfrac{7}{2}, \\dfrac{9}{2}, \\dots$"
+    }
+  ],
+  "newVisualInformation": [
+    "분모가 2인 양의 기약분수 다섯 후보와 네 개만 포함시키는 상한 t의 범위."
+  ]
+}

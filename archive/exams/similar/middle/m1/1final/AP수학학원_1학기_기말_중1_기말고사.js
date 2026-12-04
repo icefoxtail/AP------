@@ -661,7 +661,12 @@ window.questionBank = [
     "subUnitKey": "M1-03-LINEAR_EQUATION_WORD",
     "subUnit": "일차방정식의 활용",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/AP수학학원_1학기_기말_중1_기말고사/q23-solution.svg",
+    "solutionImageAlt": "시간 수직선에서 출발 시각 0분, 버스 10분, 자전거 50분과 두 도착 시각 사이 40분의 차이가 표시되어 있다.",
+    "solutionImageCaption": "거리 x=20/3km이면 버스로 10분, 자전거로 50분 걸려 차이는 40분이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/AP수학학원_1학기_기말_중1_기말고사/q23-solution.plan.json"
   },
   {
     "id": 24,

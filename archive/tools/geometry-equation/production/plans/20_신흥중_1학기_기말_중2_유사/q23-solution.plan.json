@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      4,
+      -9,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "2"
+        ],
+        "domain": [
+          "-5",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "y=2x+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "1",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P2",
+          "x": "-4",
+          "y": "-5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "직선에서 x=1인 점의 y는 5이고 y=−5인 점의 x는 −4이다.",
+  "accessibilityDescription": "같은 직선 위 두 점 (1,5)와 (−4,−5).",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "공통 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$-2x+y=3$에 대입하면  \n\n\n$$\n\\begin{aligne"
+    },
+    {
+      "id": "c2",
+      "condition": "첫째 순서쌍",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "a = 5  \n\\end{aligned}\n$$\n\n  \n$(b, -5"
+    },
+    {
+      "id": "c3",
+      "condition": "둘째 순서쌍",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "b = -4  \n\\end{aligned}\n$$\n\n  \n\n\n$$\n\\"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 직선 위 두 점 (1,5)와 (−4,−5)."
+  ]
+}

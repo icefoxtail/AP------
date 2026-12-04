@@ -1,0 +1,54 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "실근 3개",
+        "pieces": [
+          { "lo": null, "hi": { "value": "-1", "state": "OPEN" } }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "실근 2개",
+        "band": false,
+        "points": [
+          { "id": "B", "value": "-1", "hideName": true, "showValue": true }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "실근 1개",
+        "pieces": [
+          { "lo": { "value": "-1", "state": "OPEN" }, "hi": null }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "매개변수에 따른 실근 개수" },
+  "caption": "(x−a)(x²+a+1)=0에서 x=a는 항상 한 실근이다. a<−1에서는 나머지 실근 두 개가 더 생겨 3개, a=−1에서는 0이 더 생겨 2개, a>−1에서는 1개다. 따라서 f(−2)+f(−1)+f(0)+f(1)+f(2)=8이다.",
+  "accessibilityDescription": "a의 수직선 세 줄이다. a가 −1보다 작으면 서로 다른 실근 3개, a가 정확히 −1이면 실근 2개, a가 −1보다 크면 실근 1개임을 열린 경계점과 가운데 한 점으로 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "(x−a)(x²+a+1)=0이며 a<−1에서는 x=a 이외에 서로 다른 두 실근이 존재한다. a²+a+1>0이므로 서로 겹치지 않는다.",
+      "mappedTo": ["numberLine.rows[0].label", "numberLine.rows[0].pieces[0].hi"]
+    },
+    {
+      "id": "c2",
+      "condition": "a=−1에서는 x=−1과 x=0이 서로 다른 실근이고 0은 중근이므로 두 개로 센다.",
+      "mappedTo": ["numberLine.rows[1].label", "numberLine.rows[1].points[0].value"]
+    },
+    {
+      "id": "c3",
+      "condition": "a>−1에서는 x²+a+1>0이므로 x=a만 실근이다.",
+      "mappedTo": ["numberLine.rows[2].label", "numberLine.rows[2].pieces[0].lo"]
+    }
+  ],
+  "newVisualInformation": [
+    "한 경계 a=−1을 중심으로 실근 수 3·2·1이 좌측 열린 구간·경계의 한 점·우측 열린 구간에 각각 대응됨을 수직으로 비교한다.",
+    "중간의 채운 점과 양쪽의 열린 끝점으로 a=−1에서 실근 수가 2개임을 분리한다."
+  ]
+}

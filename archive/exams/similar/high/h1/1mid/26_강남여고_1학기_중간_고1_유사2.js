@@ -319,7 +319,13 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-24",
       "createdAtSource": "변환 마크다운 헤더의 generatedAt"
-    }
+    },
+    "solutionImage": "assets/images/26_강남여고_1학기_중간_고1_유사2/q7-solution.svg",
+    "solutionImageAlt": "y=x² 포물선과 y=4x+3 직선이 x좌표 2-√7, 2+√7인 두 교점 P, Q에서 만난다.",
+    "solutionImageCaption": "y=x²과 y=4x+3의 두 교점 P, Q는 x좌표 2±√7을 가지고, 직선의 x절편은 -3/4이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_중간_고1_유사2/q07-solution.plan.json"
   },
   {
     "id": 8,

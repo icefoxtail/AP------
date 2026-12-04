@@ -1,7 +1,7 @@
 {
   "capability":"composite-panels-v1",
   "panels":[
-    {"caption":{"text":"① 끝이 [앞] → aₙ₊₁"},"plan":{
+    {"caption":{"text":"마지막 동전이 앞면"},"plan":{
       "capability":"construction-spike-v1",
       "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
         {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
@@ -14,9 +14,9 @@
       "displayPoints":["A","B","C","D","H"],"hiddenPointNames":["A","B","C","D","H"],"hiddenPointStyle":"NONE",
       "displayLines":[],"displayCircles":["coinH"],
       "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDA","refs":["D","A"]}],
-      "planeMarks":{"textLabels":[{"id":"prefix","at":[1,1],"text":"앞의 n+1개","labelKind":"TEXT"},{"id":"head","at":[4,1],"text":"앞","labelKind":"TEXT"}]}
+      "planeMarks":{"textLabels":[{"id":"prefix","at":[1,1],"text":"n+1개","labelKind":"TEXT"},{"id":"head","at":[4,1],"text":"앞","labelKind":"TEXT"}]}
     }},
-    {"caption":{"text":"② 끝이 [뒤] → aₙ"},"plan":{
+    {"caption":{"text":"마지막 동전이 뒷면"},"plan":{
       "capability":"construction-spike-v1",
       "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
         {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
@@ -31,7 +31,7 @@
       "displayPoints":["A","B","C","D","H","T"],"hiddenPointNames":["A","B","C","D","H","T"],"hiddenPointStyle":"NONE",
       "displayLines":[],"displayCircles":["coinH","coinT"],
       "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDA","refs":["D","A"]}],
-      "planeMarks":{"textLabels":[{"id":"prefix","at":[1,1],"text":"앞의 n개","labelKind":"TEXT"},{"id":"head","at":[4,1],"text":"앞","labelKind":"TEXT"},{"id":"tail","at":[6,1],"text":"뒤","labelKind":"TEXT"}]}
+      "planeMarks":{"textLabels":[{"id":"prefix","at":[1,1],"text":"n개","labelKind":"TEXT"},{"id":"head","at":[4,1],"text":"앞","labelKind":"TEXT"},{"id":"tail","at":[6,1],"text":"뒤","labelKind":"TEXT"}]}
     }}
   ],
   "caption":"길이 n+2의 올바른 동전열을 마지막 면으로 분류한다. 마지막이 앞면이면 앞의 n+1개는 임의의 올바른 배열이고, 마지막이 뒷면이면 직전은 반드시 앞면이다. 따라서 a_(n+2)=a_(n+1)+a_n.",

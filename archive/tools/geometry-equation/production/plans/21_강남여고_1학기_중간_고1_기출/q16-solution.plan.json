@@ -1,0 +1,40 @@
+{
+  "capability": "polynomial-spike-v1",
+  "sourceQuote": "벽면을 빗변으로 하는 직각삼각형 모양의 꽃밭을 만들려고 한다.",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["0", "20", "-1/2"],
+    "sourceDomain": { "kind": "INTERVAL", "range": [0, 40] },
+    "domain": [0, 40],
+    "viewport": [0, 40, 0, 220],
+    "applicationAxes": true,
+    "axisVariable": "a",
+    "axisTitles": { "x": "a(m)", "y": "S(m2)" },
+    "axisTickValues": { "x": [10, 20, 30, 40], "y": [50, 100, 150, 200] },
+    "requiredPoints": [{ "id": "V", "x": 20, "y": 200 }]
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "철망 두 변의 합이 40m일 때 넓이 S는 a=20m에서 최대 200m²이다.",
+  "accessibilityDescription": "철망 한 변의 길이 a와 직각삼각형 넓이 S의 관계를 나타낸 아래로 열린 포물선. 길이 a가 0에서 40까지일 때 꼭짓점 V(20, 200)에서 최대이다.",
+  "sourceConditions": [
+    {
+      "id": "fence",
+      "condition": "철망의 길이는 40m이고 두 직각변의 길이 a, b는 a+b=40이다.",
+      "mappedTo": "graphPlan.sourceDomain.range"
+    },
+    {
+      "id": "area",
+      "condition": "넓이 S=ab/2=a(40-a)/2=20a-a²/2이다.",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "equality",
+      "condition": "a=b=20일 때 넓이가 200m²로 최대가 된다.",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "넓이는 a=20에서 포물선의 꼭짓점으로 최대가 됨을 좌표 V(20,200)으로 보인다.",
+    "a=0과 a=40의 경계에서 넓이가 0이 되고 a=20까지 증가한 뒤 감소함을 보인다."
+  ]
+}
