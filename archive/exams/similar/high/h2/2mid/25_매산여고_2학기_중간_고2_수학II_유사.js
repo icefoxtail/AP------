@@ -1019,6 +1019,10 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-007",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산여고_2학기_중간_고2_수학II_유사/q23-solution.svg",
+    "solutionImageAlt": "감소함수 f와 역함수 g=f⁻¹를 y=x 대칭으로 그린다. 공통점 (−1,2),(1,1),(2,−1)에서 가운데는 고정점이며 바깥 두 점은 서로 대칭이다.",
+    "solutionImageCaption": "감소함수 f와 역함수 g=f⁻¹를 y=x 대칭으로 그린다. 공통점 (−1,2),(1,1),(2,−1)에서 가운데는 고정점이며 바깥 두 점은 서로 대칭이다.",
+    "solutionImageSize": "full"
   }
 ];

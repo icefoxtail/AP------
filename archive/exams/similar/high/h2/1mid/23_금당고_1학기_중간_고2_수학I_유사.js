@@ -854,7 +854,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-023",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "지수곡선과 로그곡선의 절편 A(0,6), B(-1,0), 원점 O가 이루는 직각삼각형의 외접원에서 AB는 지름이다.",
+    "solutionImageCaption": "지수곡선과 로그곡선의 절편 A(0,6), B(-1,0), 원점 O가 이루는 직각삼각형의 외접원에서 AB는 지름이다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 20,
