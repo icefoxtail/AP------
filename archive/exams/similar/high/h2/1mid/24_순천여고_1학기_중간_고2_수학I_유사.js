@@ -673,7 +673,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-021",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고2_수학I_유사/q15-solution.svg",
+    "solutionImageAlt": "y=log₂x와 y=log₄(x+2)의 교점은 (2,1)이며, x가 2보다 작은 쪽과 큰 쪽에서 두 곡선의 높이 관계가 바뀌어 보기 ㄱ·ㄴ·ㄷ을 확인한다.",
+    "solutionImageCaption": "y=log₂x와 y=log₄(x+2)의 교점은 (2,1)이며, x가 2보다 작은 쪽과 큰 쪽에서 두 곡선의 높이 관계가 바뀌어 보기 ㄱ·ㄴ·ㄷ을 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -887,7 +891,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-017",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "지수부등식의 해 x≤2와 진수 조건을 포함한 로그부등식의 해 0<x≤1의 교집합은 0<x≤1이다. x=0은 제외, x=1은 포함한다.",
+    "solutionImageCaption": "지수부등식의 해 x≤2와 진수 조건을 포함한 로그부등식의 해 0<x≤1의 교집합은 0<x≤1이다. x=0은 제외, x=1은 포함한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

@@ -48,7 +48,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 1,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "해설: 현 반길이 3과 중심-현 거리 2√10.",
+    "solutionImageCaption": "해설: 현 반길이 3과 중심-현 거리 2√10.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -97,7 +101,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 2,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "해설: 접선 PB의 길이 2√14.",
+    "solutionImageCaption": "해설: 접선 PB의 길이 2√14.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -193,7 +201,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 4,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "해설: 외각 PCD가 65도.",
+    "solutionImageCaption": "해설: 외각 PCD가 65도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
