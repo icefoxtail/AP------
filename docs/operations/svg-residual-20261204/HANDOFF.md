@@ -88,3 +88,5 @@
 삼산중 q19-S의 y=-4x² 라벨은 실제로 위쪽 곡선의 식처럼 읽힌다. 기존 엔진의 일반 piecewise reference curve에 `nameLabel`을 적용한 후보는 `PIECEWISE_POLY_REFERENCE_CURVES_INVALID`로 거절됐다. 이 그림은 검수 보류이며 나머지 동산중 q6/q7, 삼산중 q23과 분리한다.
 
 EXEMPT 또는 정상 자산 판정은 해당 역할의 확정 증거가 있을 때만 적용한다. 966개 렌더 미확인 행과 494개 과거 실패 행에는 아직 신규 전수 렌더를 실행하지 않았다. 현재 자산과 열린 자료 PR 중복을 제거한 뒤 실행한다. 표시·원문·언어·엔진 원인별 현황은 장부 각 행의 `reason` 및 `evidence`에 있다. UID 미확정 기록은 별도 TSV에 남겼다.
+
+왕운중 q14/q18/q23-S의 한국어 설명 수정 플랜은 `codex/wangun-q14-q18-q23-language-20261204@0a0f1e055c065571a8373b35a01794b4339add34`에 있다. 공식 plan-lint 3/3 통과 및 공식 렌더 3/3 ARCHIVE_BOUND. SVG 언어·실물·학생 화면과 최종 JS 연결은 후속 상태를 확인한다.
