@@ -199,7 +199,11 @@ window.questionBank = [
       "$5$",
       "$6$"
     ],
-    "solution": "[키포인트] 정삼각형 8개를 면으로 하는 정다면체는 정팔면체이다.\n정팔면체는 밑면끼리 붙인 두 사각뿔로 볼 수 있다.\n위 꼭짓점에서 네 옆면이 만나며 모든 꼭짓점의 모양이 같으므로 답은 4이다.\n따라서 정답은 ③이다."
+    "solution": "[키포인트] 정삼각형 8개를 면으로 하는 정다면체는 정팔면체이다.\n정팔면체는 밑면끼리 붙인 두 사각뿔로 볼 수 있다.\n위 꼭짓점에서 네 옆면이 만나며 모든 꼭짓점의 모양이 같으므로 답은 4이다.\n따라서 정답은 ③이다.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사2/q5-solution.svg",
+    "solutionImageAlt": "정팔면체의 꼭짓점",
+    "solutionImageCaption": "정팔면체의 꼭짓점",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -439,7 +443,11 @@ window.questionBank = [
       "$24$",
       "$27$"
     ],
-    "solution": "[키포인트] 붙어 있을 때 가려진 공통면을 찾는다.\n떼어 내면 원기둥의 윗면과 반구의 평평한 밑면이 각각 드러난다.\n두 원의 넓이 합은 2×3²π=18π cm²이다.\n따라서 정답은 ②이다."
+    "solution": "[키포인트] 붙어 있을 때 가려진 공통면을 찾는다.\n떼어 내면 원기둥의 윗면과 반구의 평평한 밑면이 각각 드러난다.\n두 원의 넓이 합은 2×3²π=18π cm²이다.\n따라서 정답은 ②이다.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사2/q11-solution.svg",
+    "solutionImageAlt": "원기둥과 반구의 접합면",
+    "solutionImageCaption": "원기둥과 반구의 접합면",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -479,7 +487,11 @@ window.questionBank = [
       "$33$",
       "$37$"
     ],
-    "solution": "[키포인트] 부채꼴의 호는 접은 뒤 밑면 원의 둘레가 된다.\n호의 길이는 24π×150/360=10π cm이다.\n2πr=10π이므로 r=5이고 밑넓이는 25π cm²이다.\n따라서 정답은 ②이다."
+    "solution": "[키포인트] 부채꼴의 호는 접은 뒤 밑면 원의 둘레가 된다.\n호의 길이는 24π×150/360=10π cm이다.\n2πr=10π이므로 r=5이고 밑넓이는 25π cm²이다.\n따라서 정답은 ②이다.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사2/q12-solution.svg",
+    "solutionImageAlt": "원뿔과 부채꼴의 대응",
+    "solutionImageCaption": "원뿔과 부채꼴의 대응",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -639,7 +651,11 @@ window.questionBank = [
       "$30$",
       "$31$"
     ],
-    "solution": "[키포인트] 한 잎은 학생 한 명의 기록이므로 중복된 4 중 하나만 지운다.\n남은 기록은 21, 24, 28, 30, 32, 35점이다.\n3번째와 4번째의 평균은 (28+30)/2=29점이다.\n따라서 정답은 ③이다."
+    "solution": "[키포인트] 한 잎은 학생 한 명의 기록이므로 중복된 4 중 하나만 지운다.\n남은 기록은 21, 24, 28, 30, 32, 35점이다.\n3번째와 4번째의 평균은 (28+30)/2=29점이다.\n따라서 정답은 ③이다.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사2/q16-solution.svg",
+    "solutionImageAlt": "기록 하나를 지운 줄기와 잎",
+    "solutionImageCaption": "기록 하나를 지운 줄기와 잎",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -708,7 +724,7 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "UNKNOWN",
-    "content": "두 반의 학생 50명을 모두 조사했더니 10분 이상 걷는 학생이 40%였다. A반에서는 8명, B반에서는 10분 이상 20분 미만이 7명이다. B반에서 20분 이상 걷는 학생은 몇 명인가? [4점]",
+    "content": "두 반의 학생 50명을 모두 조사했더니 10분 이상 걷는 학생이 40%였다. A반에서 10분 이상 걷는 학생은 8명이고, B반에서는 10분 이상 20분 미만이 7명이다. B반에서 20분 이상 걷는 학생은 몇 명인가? [4점]",
     "primaryMethod": "전체 50명 중 10분 이상은 50×0.40=20명이다.",
     "decisiveStep": "이 중 10분 이상 20분 미만 7명을 빼면 5명이다.",
     "answer": "①",
@@ -759,7 +775,15 @@ window.questionBank = [
       "$25$",
       "$30$"
     ],
-    "solution": "[키포인트] 각 막대까지의 누적도수를 차례로 센다.\n첫 두 계급의 누적도수는 3명, 10명이고 세 번째까지 15명이다.\n6번째는 10분 이상 20분 미만, 14번째는 20분 이상 30분 미만이므로 계급값의 차는 25−15=10분이다.\n따라서 정답은 ①이다."
+    "solution": "[키포인트] 각 막대까지의 누적도수를 차례로 센다.\n첫 두 계급의 누적도수는 3명, 10명이고 세 번째까지 15명이다.\n6번째는 10분 이상 20분 미만, 14번째는 20분 이상 30분 미만이므로 계급값의 차는 25−15=10분이다.\n따라서 정답은 ①이다.",
+    "image": "assets/images/26_동산중_2학기_기말_중1_유사2/q19-problem.svg",
+    "imageAlt": "0분부터 60분까지 10분씩 나눈 계급의 도수는 차례로 3, 7, 5, 4, 2, 1명이다.",
+    "imageCaption": "독서 시간의 분포",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사2/q19-solution.svg",
+    "solutionImageAlt": "독서 시간의 분포",
+    "solutionImageCaption": "독서 시간의 분포",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -799,7 +823,15 @@ window.questionBank = [
       "$12$",
       "$14$"
     ],
-    "solution": "[키포인트] 꺾은선에서 가장 높은 점의 가로좌표는 계급값 25 m이다.\n좌우로 한 계급씩 이동하면 계급값 15 m와 35 m가 된다.\n두 점의 세로좌표인 5와 7을 더하면 12이다.\n따라서 정답은 ④이다."
+    "solution": "[키포인트] 꺾은선에서 가장 높은 점의 가로좌표는 계급값 25 m이다.\n좌우로 한 계급씩 이동하면 계급값 15 m와 35 m가 된다.\n두 점의 세로좌표인 5와 7을 더하면 12이다.\n따라서 정답은 ④이다.",
+    "image": "assets/images/26_동산중_2학기_기말_중1_유사2/q20-problem.svg",
+    "imageAlt": "0미터부터 50미터까지 10미터씩 나눈 다섯 계급의 도수는 2, 5, 9, 7, 3이다.",
+    "imageCaption": "주행 거리의 분포",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사2/q20-solution.svg",
+    "solutionImageAlt": "주행 거리의 분포",
+    "solutionImageCaption": "주행 거리의 분포",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -907,7 +939,11 @@ window.questionBank = [
     "decisiveStep": "남은 입체의 부피는 324π−12π=312π cm³이다.",
     "answer": "옆넓이 $120\\pi$ cm², 부피 $312\\pi$ cm³",
     "choices": [],
-    "solution": "[키포인트] 작은 원뿔의 반지름은 지름의 절반인 3 cm이다.\n작은 원뿔의 옆넓이는 π×3×5=15π이다. 잘라 낸 뒤 종이로 감쌀 옆면은 135π−15π=120π cm²이다.\n작은 원뿔의 부피는 9π×4/3=12π cm³이다.\n남은 입체의 부피는 324π−12π=312π cm³이다."
+    "solution": "[키포인트] 작은 원뿔의 반지름은 지름의 절반인 3 cm이다.\n작은 원뿔의 옆넓이는 π×3×5=15π이다. 잘라 낸 뒤 종이로 감쌀 옆면은 135π−15π=120π cm²이다.\n작은 원뿔의 부피는 9π×4/3=12π cm³이다.\n남은 입체의 부피는 324π−12π=312π cm³이다.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사2/q23-solution.svg",
+    "solutionImageAlt": "자른 뒤 남은 원뿔대와 작은 원뿔",
+    "solutionImageCaption": "자른 뒤 남은 원뿔대와 작은 원뿔",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",

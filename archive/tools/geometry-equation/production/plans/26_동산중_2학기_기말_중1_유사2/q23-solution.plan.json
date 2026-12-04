@@ -1,0 +1,45 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CONE_FRUSTUM",
+      "radius": 9,
+      "topRadius": 3,
+      "height": 8
+    },
+    {
+      "id": "s2",
+      "kind": "CONE",
+      "radius": 3,
+      "height": 4
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s2",
+      "height": true
+    },
+    {
+      "solid": "s2",
+      "radius": "bottom"
+    }
+  ],
+  "caption": "자른 뒤 남은 원뿔대와 작은 원뿔",
+  "accessibilityDescription": "원뿔을 밑면과 평행하게 나누면 원뿔대와 작은 원뿔로 분리된다.",
+  "sourceQuote": "옆면의 넓이가 135π cm², 부피가 324π cm³인 원뿔을 밑면에 평행한 평면으로 잘랐다. 떨어져 나온 작은 원뿔의 밑면 지름은 6 cm, 높이는 4 cm, 모선은 5 cm이다. 남은 원뿔대에 옆면만 감싸는 종이의 넓이와 남은 입체의 부피를 구하시오.",
+  "sourceConditions": [
+    {
+      "id": "model",
+      "condition": "원뿔을 밑면과 평행하게 나누면 원뿔대와 작은 원뿔로 분리된다.",
+      "sourceQuote": "옆면의 넓이가 135π cm², 부피가 324π cm³인 원뿔을 밑면에 평행한 평면으로 잘랐다. 떨어져 나온 작은 원뿔의 밑면 지름은 6 cm, 높이는 4 cm, 모선은 5 cm이다. 남은 원뿔대에 옆면만 감싸는 종이의 넓이와 남은 입체의 부피를 구하시오.",
+      "mappedTo": [
+        "solids"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원뿔을 밑면과 평행하게 나누면 원뿔대와 작은 원뿔로 분리된다."
+  ]
+}

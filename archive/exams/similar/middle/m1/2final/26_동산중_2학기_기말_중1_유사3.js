@@ -199,7 +199,11 @@ window.questionBank = [
       "$7$",
       "$8$"
     ],
-    "solution": "[키포인트] 정육면체의 면은 정사각형이고 정팔면체의 면은 정삼각형이다.\n정사각형의 한 내각은 90°, 정삼각형의 한 내각은 60°이다.\n종이가 정삼각형이므로 고른 입체는 여덟 면인 정팔면체이다.\n따라서 정답은 ⑤이다."
+    "solution": "[키포인트] 정육면체의 면은 정사각형이고 정팔면체의 면은 정삼각형이다.\n정사각형의 한 내각은 90°, 정삼각형의 한 내각은 60°이다.\n종이가 정삼각형이므로 고른 입체는 여덟 면인 정팔면체이다.\n따라서 정답은 ⑤이다.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사3/q5-solution.svg",
+    "solutionImageAlt": "삼각형 면으로 이루어진 정팔면체",
+    "solutionImageCaption": "삼각형 면으로 이루어진 정팔면체",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -479,7 +483,11 @@ window.questionBank = [
       "$7$",
       "$8$"
     ],
-    "solution": "[키포인트] 남은 부채꼴의 중심각은 360−120=240°이다.\n이 부채꼴의 호 길이는 18π×240/360=12π cm이다.\n호가 원뿔 밑면 둘레가 되므로 2πr=12π, r=6 cm이다.\n따라서 정답은 ③이다."
+    "solution": "[키포인트] 남은 부채꼴의 중심각은 360−120=240°이다.\n이 부채꼴의 호 길이는 18π×240/360=12π cm이다.\n호가 원뿔 밑면 둘레가 되므로 2πr=12π, r=6 cm이다.\n따라서 정답은 ③이다.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사3/q12-solution.svg",
+    "solutionImageAlt": "남은 부채꼴과 원뿔 밑면",
+    "solutionImageCaption": "남은 부채꼴과 원뿔 밑면",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -639,7 +647,11 @@ window.questionBank = [
       "$5$",
       "$4$"
     ],
-    "solution": "[키포인트] 가장 작은 값은 줄기 1과 잎 7이 나타내는 17이다.\n범위가 17이므로 가장 큰 값은 17+17=34이다.\n34의 줄기는 3이고 잎은 4이다.\n따라서 정답은 ⑤이다."
+    "solution": "[키포인트] 가장 작은 값은 줄기 1과 잎 7이 나타내는 17이다.\n범위가 17이므로 가장 큰 값은 17+17=34이다.\n34의 줄기는 3이고 잎은 4이다.\n따라서 정답은 ⑤이다.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사3/q16-solution.svg",
+    "solutionImageAlt": "최댓값과 줄기·잎",
+    "solutionImageCaption": "최댓값과 줄기·잎",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -759,7 +771,15 @@ window.questionBank = [
       "$50$",
       "$55$"
     ],
-    "solution": "[키포인트] 막대의 높이 3, 4, 5, 6, 2를 더하면 모두 20명이다.\n상위 25%는 5명이다. 오른쪽 끝의 40점 이상 계급에 2명이 있다.\n그다음 30점 이상 40점 미만의 6명 중에서 다섯 번째 순위가 나온다. 계급값은 35점이다.\n따라서 정답은 ①이다."
+    "solution": "[키포인트] 막대의 높이 3, 4, 5, 6, 2를 더하면 모두 20명이다.\n상위 25%는 5명이다. 오른쪽 끝의 40점 이상 계급에 2명이 있다.\n그다음 30점 이상 40점 미만의 6명 중에서 다섯 번째 순위가 나온다. 계급값은 35점이다.\n따라서 정답은 ①이다.",
+    "image": "assets/images/26_동산중_2학기_기말_중1_유사3/q19-problem.svg",
+    "imageAlt": "0점부터 50점까지 10점씩 나눈 다섯 계급의 도수는 3, 4, 5, 6, 2명이다.",
+    "imageCaption": "한 반의 기록 분포",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사3/q19-solution.svg",
+    "solutionImageAlt": "한 반의 기록 분포",
+    "solutionImageCaption": "한 반의 기록 분포",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -799,7 +819,15 @@ window.questionBank = [
       "$11$",
       "$12$"
     ],
-    "solution": "[키포인트] 원래 두 계급의 도수는 각각 8과 7이다.\n두 개를 옮기면 앞 계급은 8−2=6, 뒤 계급은 7+2=9가 된다.\n다른 계급의 도수 3, 4, 2는 9보다 작으므로 최댓값은 9이다.\n따라서 정답은 ②이다."
+    "solution": "[키포인트] 원래 두 계급의 도수는 각각 8과 7이다.\n두 개를 옮기면 앞 계급은 8−2=6, 뒤 계급은 7+2=9가 된다.\n다른 계급의 도수 3, 4, 2는 9보다 작으므로 최댓값은 9이다.\n따라서 정답은 ②이다.",
+    "image": "assets/images/26_동산중_2학기_기말_중1_유사3/q20-problem.svg",
+    "imageAlt": "0센티미터부터 50센티미터까지 계급의 크기는 10센티미터이고 도수는 3, 8, 7, 4, 2개이다.",
+    "imageCaption": "기록의 도수분포",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사3/q20-solution.svg",
+    "solutionImageAlt": "기록의 도수분포",
+    "solutionImageCaption": "기록의 도수분포",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
@@ -907,7 +935,11 @@ window.questionBank = [
     "decisiveStep": "두 밑넓이 36π와 9π를 더해 겉넓이는 90π cm²이다.",
     "answer": "중심각 $216^\\circ$, 겉넓이 $90\\pi$ cm²",
     "choices": [],
-    "solution": "[키포인트] 큰 호의 길이가 아래쪽 원의 둘레인 12π와 같아야 한다.\n반지름 10 cm인 원의 둘레는 20π이므로 중심각은 360×12/20=216°이다.\n옆넓이는 (100π−25π)×216/360=45π cm²이다.\n두 밑넓이 36π와 9π를 더해 겉넓이는 90π cm²이다."
+    "solution": "[키포인트] 큰 호의 길이가 아래쪽 원의 둘레인 12π와 같아야 한다.\n반지름 10 cm인 원의 둘레는 20π이므로 중심각은 360×12/20=216°이다.\n옆넓이는 (100π−25π)×216/360=45π cm²이다.\n두 밑넓이 36π와 9π를 더해 겉넓이는 90π cm²이다.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사3/q23-solution.svg",
+    "solutionImageAlt": "원뿔대의 두 밑면",
+    "solutionImageCaption": "원뿔대의 두 밑면",
+    "solutionImageSize": "full"
   },
   {
     "standardCourse": "중1 수학",
