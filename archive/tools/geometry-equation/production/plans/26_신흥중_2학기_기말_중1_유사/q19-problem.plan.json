@@ -1,0 +1,73 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "큰 원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 6,
+            "height": 8
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          },
+          {
+            "slant": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "잘라 낸 작은 원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 3,
+            "height": 4
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          },
+          {
+            "slant": true
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "잘라 내기 전 큰 원뿔과 잘라 낸 작은 원뿔",
+  "accessibilityDescription": "잘라 내기 전 큰 원뿔과 잘라 낸 작은 원뿔이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "반지름 $6\\,\\mathrm{cm}$, 높이 $8\\,\\mathrm{cm}$, 모선 $10\\,\\mathrm{cm}$인 원뿔에서 꼭짓점 쪽의 작은 원뿔을 밑면과 평행하게 잘라 냈다. 작은 원뿔의 반지름, 높이, 모선은 각각 $3\\,\\mathrm{cm}$, $4\\,\\mathrm{cm}$, $5\\,\\mathrm{cm}$이다. 남은 원뿔대의 겉넓이를 $a\\,\\mathrm{cm}^2$, 부피를 $b\\,\\mathrm{cm}^3$라 할 때, $a-b$의 값은? [5점]",
+      "mappedTo": "panels",
+      "sourceQuote": "반지름 $6\\,\\mathrm{cm}$, 높이 $8\\,\\mathrm"
+    }
+  ],
+  "newVisualInformation": [
+    "전체 원뿔과 잘린 원뿔의 높이·모선이 구별되도록 나타낸다."
+  ],
+  "sourceQuote": "반지름 $6\\,\\mathrm{cm}$, 높이 $8\\,\\mathrm"
+}

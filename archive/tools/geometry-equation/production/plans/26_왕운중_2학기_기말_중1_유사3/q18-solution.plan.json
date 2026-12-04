@@ -1,0 +1,65 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "100",
+      "110",
+      "120",
+      "130",
+      "140",
+      "150",
+      "160"
+    ],
+    "xTitle": "기록(cm)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          4,
+          10,
+          9,
+          20,
+          5,
+          2
+        ]
+      }
+    ],
+    "showValues": true,
+    "highlightClasses": [
+      1,
+      3
+    ],
+    "total": 50,
+    "restoredClasses": [
+      1,
+      3
+    ],
+    "showRestoredValues": true,
+    "classSums": [
+      {
+        "classes": [
+          1,
+          3
+        ],
+        "label": "30",
+        "unit": "명"
+      }
+    ]
+  },
+  "caption": "계급 경계와 도수의 분포",
+  "accessibilityDescription": "계급 경계와 도수의 분포이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음은 학생 $50$명의 제자리멀리뛰기 기록을 나타낸 히스토그램인데 두 막대가 지워졌다. $110\\,\\mathrm{cm}$ 이상 $120\\,\\mathrm{cm}$ 미만인 학생 수는 $130\\,\\mathrm{cm}$ 이상 $140\\,\\mathrm{cm}$ 미만인 학생 수의 절반이다. $130\\,\\mathrm{cm}$ 이상 $140\\,\\mathrm{cm}$ 미만인 학생 수는? (4점)",
+      "mappedTo": "chart",
+      "sourceQuote": "다음은 학생 $50$명의 제자리멀리뛰기 기록을 나타낸 히스토그램인"
+    }
+  ],
+  "newVisualInformation": [
+    "빈 두 막대의 총합30명과 비1:2가 복원된10명·20명으로 연결됨을 보인다."
+  ]
+}

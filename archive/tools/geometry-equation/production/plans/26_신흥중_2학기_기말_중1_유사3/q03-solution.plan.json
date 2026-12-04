@@ -1,0 +1,42 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      4,
+      12,
+      8,
+      4,
+      16,
+      6,
+      10,
+      14,
+      4
+    ],
+    "xTitle": "자료의 값",
+    "marks": {
+      "medianLine": {
+        "value": "8"
+      },
+      "highlight": [
+        {
+          "value": 4,
+          "color": "BLUE"
+        }
+      ]
+    }
+  },
+  "caption": "자료의 중앙 위치와 반복되는 값",
+  "accessibilityDescription": "자료의 중앙 위치와 반복되는 값이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 아홉 자료의 중앙값을 $m$, 최빈값을 $n$이라 할 때, 두 값을 바르게 짝 지은 것은?\n\n$4,\\ 12,\\ 8,\\ 4,\\ 16,\\ 6,\\ 10,\\ 14,\\ 4$ [3점]",
+      "mappedTo": "chart",
+      "sourceQuote": "다음 아홉 자료의 중앙값을 $m$, 최빈값을 $n$이라 할 때, "
+    }
+  ],
+  "newVisualInformation": [
+    "가장 자주 나온4와 가운데 자리8이 다름을 보여 준다."
+  ]
+}

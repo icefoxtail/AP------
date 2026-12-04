@@ -1,0 +1,59 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CONE",
+      "radius": 3,
+      "height": 3,
+      "orientation": "APEX_DOWN"
+    },
+    {
+      "id": "s2",
+      "kind": "CYLINDER",
+      "radius": 3,
+      "height": 6,
+      "on": "s1"
+    },
+    {
+      "id": "s3",
+      "kind": "CONE",
+      "radius": 3,
+      "height": 4,
+      "on": "s2"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "height": true
+    },
+    {
+      "solid": "s2",
+      "height": true
+    },
+    {
+      "solid": "s3",
+      "height": true
+    },
+    {
+      "solid": "s2",
+      "radius": "bottom"
+    }
+  ],
+  "caption": "두 원뿔 사이에 원기둥을 붙인 회전체",
+  "accessibilityDescription": "두 원뿔 사이에 원기둥을 붙인 회전체이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 평면도형은 직사각형의 위아래에 직각삼각형을 하나씩 붙인 것이다. 회전축 $l$ 위의 두 끝점 사이의 거리는 $13\\,\\mathrm{cm}$이고, 위쪽 삼각형의 높이는 $4\\,\\mathrm{cm}$, 아래쪽 삼각형의 높이는 $3\\,\\mathrm{cm}$이다. 직사각형의 가로의 길이는 $3\\,\\mathrm{cm}$이다. 이 도형을 $l$을 회전축으로 하여 한 바퀴 회전시킨 입체도형의 부피는? (4점)",
+      "mappedTo": "solids",
+      "sourceQuote": "다음 평면도형은 직사각형의 위아래에 직각삼각형을 하나씩 붙인 것이"
+    }
+  ],
+  "newVisualInformation": [
+    "합성 회전체를 두 원뿔과 원기둥으로 분해한다."
+  ],
+  "sourceQuote": "다음 평면도형은 직사각형의 위아래에 직각삼각형을 하나씩 붙인 것이"
+}

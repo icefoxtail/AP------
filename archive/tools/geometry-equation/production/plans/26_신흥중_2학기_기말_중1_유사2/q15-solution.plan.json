@@ -1,0 +1,44 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "0.0",
+      "10.0",
+      "20.0",
+      "30.0",
+      "40.0",
+      "50.0"
+    ],
+    "xTitle": "조사값",
+    "yTitle": "학생 수(명)",
+    "grid": true,
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          3,
+          10,
+          9,
+          6,
+          2
+        ]
+      }
+    ],
+    "total": 30,
+    "showValues": true
+  },
+  "caption": "계급값과 각 계급의 도수를 나타낸 도수분포다각형",
+  "accessibilityDescription": "계급값과 각 계급의 도수를 나타낸 도수분포다각형이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "도수분포다각형의 다섯 계급값은 차례로 $5,15,25,35,45$이고 각 계급의 크기는 $10$이다. 그 위 꼭짓점의 높이는 차례로 $3,A,9,6,2$명이다. $20$ 이상 $30$ 미만 계급의 학생이 전체의 $30\\%$일 때, $A$의 값은? [4점]",
+      "mappedTo": "chart",
+      "sourceQuote": "도수분포다각형의 다섯 계급값은 차례로 $5,15,25,35,45$"
+    }
+  ],
+  "newVisualInformation": [
+    "도수30에서 알려진 높이 합20을 뺀10을 표시한다."
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "axis",
+      "refs": [
+        "F",
+        "G"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 440
+  },
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "top",
+        "from": "D",
+        "to": "C",
+        "label": "6",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "base",
+        "from": "A",
+        "to": "B",
+        "label": "14",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "height",
+        "from": "F",
+        "to": "G",
+        "label": "h",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ],
+    "regions": [
+      {
+        "id": "section",
+        "fill": "LIGHT",
+        "label": "100",
+        "unit": "cm^2",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "회전축을 지나는 사다리꼴 단면",
+  "accessibilityDescription": "회전축을 지나는 사다리꼴 단면이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "직각사다리꼴을 두 평행한 변에 수직인 옆변을 회전축으로 하여 한 바퀴 회전시켰다. 두 평행한 변의 길이는 각각 $3\\,\\mathrm{cm}$, $7\\,\\mathrm{cm}$이다. 만들어진 회전체를 회전축을 포함하는 평면으로 자른 단면의 넓이가 $100\\,\\mathrm{cm}^2$일 때, 회전축으로 삼은 옆변의 길이는? (4점)",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "직각사다리꼴을 두 평행한 변에 수직인 옆변을 회전축으로 하여 한 "
+    }
+  ],
+  "newVisualInformation": [
+    "반지름3,7이 단면에서 지름6,14로 나타나는 관계를 보여 준다."
+  ],
+  "sourceQuote": "직각사다리꼴을 두 평행한 변에 수직인 옆변을 회전축으로 하여 한 "
+}

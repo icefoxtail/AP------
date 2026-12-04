@@ -1,0 +1,150 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "c"
+  ],
+  "displaySegments": [
+    {
+      "id": "axis",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 440
+  },
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "axisword",
+        "at": [
+          -1,
+          0
+        ],
+        "text": "회전축",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "circumference",
+        "at": [
+          0,
+          7.5
+        ],
+        "text": "둘레 12π cm",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "O",
+    "A",
+    "B"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "회전축을 지나는 원 단면의 둘레",
+  "accessibilityDescription": "회전축을 지나는 원 단면의 둘레이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "어떤 회전체를 회전축을 포함하는 어느 평면으로 잘라도 단면은 둘레의 길이가 $12\\pi\\,\\mathrm{cm}$인 원이다. 이 회전체의 겉넓이를 구하는 과정을 서술하시오. [5점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "어떤 회전체를 회전축을 포함하는 어느 평면으로 잘라도 단면은 둘레"
+    }
+  ],
+  "newVisualInformation": [
+    "원형 축 단면의 둘레12π와 회전축인 지름만 제시한다."
+  ],
+  "sourceQuote": "어떤 회전체를 회전축을 포함하는 어느 평면으로 잘라도 단면은 둘레"
+}

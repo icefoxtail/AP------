@@ -1,0 +1,241 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "20"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 480
+  },
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "p1",
+        "count": 1,
+        "segments": [
+          "sDE",
+          "sBC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d1",
+        "from": "A",
+        "to": "B",
+        "label": "15",
+        "style": "BAR",
+        "unit": "cm",
+        "side": "BELOW",
+        "offset": "AUTO"
+      },
+      {
+        "id": "d2",
+        "from": "D",
+        "to": "B",
+        "label": "9",
+        "style": "BAR",
+        "unit": "cm",
+        "side": "BELOW",
+        "offset": "AUTO"
+      },
+      {
+        "id": "d3",
+        "from": "E",
+        "to": "C",
+        "label": "12",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d4",
+        "from": "B",
+        "to": "C",
+        "label": "25",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d5",
+        "from": "A",
+        "to": "D",
+        "label": "6",
+        "style": "BAR",
+        "unit": "cm",
+        "side": "BELOW",
+        "offset": "AUTO"
+      },
+      {
+        "id": "d6",
+        "from": "A",
+        "to": "E",
+        "label": "8",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d7",
+        "from": "D",
+        "to": "E",
+        "label": "10",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ]
+  },
+  "caption": "6번의 점과 선분 관계",
+  "accessibilityDescription": "6번의 점과 선분 관계이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "삼각형 $ABC$의 두 변 $AB$, $AC$ 위에 점 $D$, $E$가 있고 $DE\\parallel BC$이다. $AB=15\\mathrm{cm}$, $DB=9\\mathrm{cm}$, $EC=12\\mathrm{cm}$, $BC=25\\mathrm{cm}$일 때, $\\triangle ADE$의 둘레는? [4점]",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "삼각형 $ABC$의 두 변 $AB$, $AC$ 위에 점 $D$, "
+    }
+  ],
+  "newVisualInformation": [
+    "AE:EC=2:3과 작은 삼각형의 세 변6,8,10을 표시하면 전체비와 부분비의 차이가 보인다."
+  ],
+  "sourceQuote": "삼각형 $ABC$의 두 변 $AB$, $AC$ 위에 점 $D$, "
+}

@@ -1,0 +1,75 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "같은 원뿔대 두 개 (윗반지름 3cm)"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "id": "s1",
+            "kind": "CONE_FRUSTUM",
+            "radius": 6,
+            "topRadius": 3,
+            "height": 4
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "radius": "top",
+            "label": "r"
+          },
+          {
+            "height": true,
+            "side": "RIGHT"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "가운데 원기둥 한 개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "id": "s2",
+            "kind": "CYLINDER",
+            "radius": 3,
+            "height": 6
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "같은 원뿔대 두 개와 원기둥의 부피 분해",
+  "accessibilityDescription": "같은 원뿔대 두 개와 원기둥의 부피 분해이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "밑면 반지름이 $6\\,\\mathrm{cm}$이고 높이가 $8\\,\\mathrm{cm}$인 원뿔에서, 밑면 반지름이 $3\\,\\mathrm{cm}$이고 높이가 $4\\,\\mathrm{cm}$인 작은 원뿔을 잘라 냈다. 이렇게 만든 원뿔대 두 개의 작은 원형 면을 반지름 $3\\,\\mathrm{cm}$, 높이 $6\\,\\mathrm{cm}$인 원기둥의 양쪽 밑면에 각각 붙였다. 입체도형의 내부가 겹치지 않을 때, 완성된 입체도형의 부피는? [4점]",
+      "mappedTo": "panels",
+      "sourceQuote": "밑면 반지름이 $6\\,\\mathrm{cm}$이고 높이가 $8\\,\\"
+    }
+  ],
+  "newVisualInformation": [
+    "원뿔대 부피를 두 번 더하는 구조를 표시한다."
+  ],
+  "sourceQuote": "밑면 반지름이 $6\\,\\mathrm{cm}$이고 높이가 $8\\,\\"
+}

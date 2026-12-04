@@ -1,0 +1,45 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "10",
+      "15",
+      "20",
+      "25",
+      "30",
+      "35",
+      "40"
+    ],
+    "xTitle": "운동 시간(분)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          3,
+          5,
+          null,
+          9,
+          7,
+          4
+        ]
+      }
+    ],
+    "showValues": true
+  },
+  "caption": "계급 경계와 도수의 분포",
+  "accessibilityDescription": "계급 경계와 도수의 분포이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음은 어느 동아리 학생들의 하루 운동 시간을 나타낸 히스토그램이다. $20$분 이상 $25$분 미만인 계급의 막대가 지워졌다. 운동 시간이 $10$분 이상 $20$분 미만인 학생이 전체의 $20\\%$일 때, 지워진 계급의 학생 수는? (4점)",
+      "mappedTo": "chart",
+      "sourceQuote": "다음은 어느 동아리 학생들의 하루 운동 시간을 나타낸 히스토그램이"
+    }
+  ],
+  "newVisualInformation": [
+    "지워지지 않은 다섯 도수와 계급 경계를 학생이 그래프에서 읽어야 한다."
+  ]
+}

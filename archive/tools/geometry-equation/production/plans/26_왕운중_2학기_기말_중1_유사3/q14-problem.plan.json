@@ -1,0 +1,319 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "뚜껑 없는 상자"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "FRUSTUM",
+            "base": {
+              "kind": "RECT",
+              "width": 8,
+              "depth": 8
+            },
+            "height": 8.485281374238571,
+            "topScale": 0.25,
+            "names": "........"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "잘린 작은 면 윗변 2cm"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "V",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-1"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "F",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "G",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "V",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "ab",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "ad",
+            "refs": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "id": "be",
+            "refs": [
+              "B",
+              "E"
+            ]
+          },
+          {
+            "id": "de",
+            "refs": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "id": "dv",
+            "refs": [
+              "D",
+              "V"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "ev",
+            "refs": [
+              "E",
+              "V"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "fv",
+            "refs": [
+              "F",
+              "V"
+            ],
+            "dashed": true
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 720,
+          "height": 600
+        },
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "V",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "hiddenPointStyle": "NONE",
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "base",
+              "from": "A",
+              "to": "B",
+              "label": "8",
+              "style": "CURVE",
+              "unit": "cm"
+            },
+            {
+              "id": "big",
+              "from": "F",
+              "to": "V",
+              "label": "12",
+              "style": "INLINE",
+              "side": "LEFT",
+              "unit": "cm"
+            },
+            {
+              "id": "small",
+              "from": "G",
+              "to": "V",
+              "label": "3",
+              "style": "INLINE",
+              "side": "RIGHT",
+              "unit": "cm"
+            }
+          ],
+          "regions": [
+            {
+              "id": "kept",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "polygon": [
+                    "A",
+                    "B",
+                    "E",
+                    "D"
+                  ]
+                }
+              ]
+            }
+          ],
+          "expressionLabels": []
+        },
+        "caption": "큰 옆면에서 꼭대기의 작은 삼각형을 뺀 부분"
+      }
+    }
+  ],
+  "caption": "상자의 윤곽과 잘라 내기 전후의 옆면",
+  "accessibilityDescription": "상자의 윤곽과 잘라 내기 전후의 옆면이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "밑면이 정사각형이고 옆면이 모두 합동인 사각뿔의 꼭짓점 부분을 밑면과 평행하게 잘라 내어 뚜껑 없는 상자를 만들었다. 원래 사각뿔의 밑면의 한 변은 $8\\,\\mathrm{cm}$이고, 옆면인 삼각형의 높이는 $12\\,\\mathrm{cm}$이다. 잘라 낸 작은 사각뿔의 밑면의 한 변은 $2\\,\\mathrm{cm}$이고, 옆면인 삼각형의 높이는 $3\\,\\mathrm{cm}$이다. 상자의 바닥과 네 옆면을 합한 넓이는? (4점)",
+      "mappedTo": "panels",
+      "sourceQuote": "밑면이 정사각형이고 옆면이 모두 합동인 사각뿔의 꼭짓점 부분을 밑"
+    }
+  ],
+  "newVisualInformation": [
+    "큰 삼각형에서 작은 삼각형을 뺀 부분이 실제 상자의 옆면임을 보인다."
+  ],
+  "sourceQuote": "밑면이 정사각형이고 옆면이 모두 합동인 사각뿔의 꼭짓점 부분을 밑"
+}

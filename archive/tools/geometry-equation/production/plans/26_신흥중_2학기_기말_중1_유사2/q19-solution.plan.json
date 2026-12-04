@@ -1,0 +1,81 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "큰 밑면이 막힌 원뿔대"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE_FRUSTUM",
+            "radius": 9,
+            "topRadius": 3,
+            "height": 8,
+            "baseFill": {
+              "face": "BOTTOM",
+              "fill": "LIGHT",
+              "label": "막힌 밑면"
+            }
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "radius": "top"
+          },
+          {
+            "height": true
+          },
+          {
+            "slant": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "재료에서 작은 원 제외"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "net": {
+          "kind": "CONE_FRUSTUM",
+          "radius": 9,
+          "topRadius": 3,
+          "slant": 10,
+          "excluded": [
+            "small"
+          ],
+          "faceLabels": [
+            {
+              "face": "side"
+            },
+            {
+              "face": "large"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "그릇의 부피와 재료에 포함되는 두 부분",
+  "accessibilityDescription": "그릇의 부피와 재료에 포함되는 두 부분이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "밑면 반지름 $9\\,\\mathrm{cm}$, 높이 $12\\,\\mathrm{cm}$, 모선 $15\\,\\mathrm{cm}$인 원뿔에서 반지름 $3\\,\\mathrm{cm}$, 높이 $4\\,\\mathrm{cm}$, 모선 $5\\,\\mathrm{cm}$인 작은 원뿔을 잘라 원뿔대를 만들었다. 반지름이 $3\\,\\mathrm{cm}$인 면을 열린 윗면으로, 반지름이 $9\\,\\mathrm{cm}$인 면을 막힌 밑면으로 하여 그릇을 만들었다. 벽의 두께는 무시한다. 그릇을 만드는 재료의 넓이를 $a\\,\\mathrm{cm}^2$, 담을 수 있는 부피를 $b\\,\\mathrm{cm}^3$라 할 때, $b-a$의 값은? [5점]",
+      "mappedTo": "panels",
+      "sourceQuote": "밑면 반지름 $9\\,\\mathrm{cm}$, 높이 $12\\,\\ma"
+    }
+  ],
+  "newVisualInformation": [
+    "반지름3 cm인 작은 윗면만 열리고 반지름9 cm인 큰 밑면은 막힌 조건을 명확히 나타낸다."
+  ],
+  "sourceQuote": "밑면 반지름 $9\\,\\mathrm{cm}$, 높이 $12\\,\\ma"
+}

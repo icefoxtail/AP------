@@ -1,0 +1,92 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "더하는 원기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 4,
+            "height": 8
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "큰 원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 4,
+            "height": 12
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true,
+            "side": "RIGHT"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "빼는 작은 원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 2,
+            "height": 6
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "모형의 부피를 합과 차로 분리한 세 입체",
+  "accessibilityDescription": "모형의 부피를 합과 차로 분리한 세 입체이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "원기둥 위에 원뿔대를 붙인 모형의 부피는 $184\\pi\\,\\mathrm{cm}^3$이다. 원뿔대는 반지름 $4\\,\\mathrm{cm}$, 높이 $12\\,\\mathrm{cm}$인 원뿔에서 반지름 $2\\,\\mathrm{cm}$, 높이 $6\\,\\mathrm{cm}$인 작은 원뿔을 잘라 낸 것이다. 원기둥의 반지름은 $4\\,\\mathrm{cm}$이고 두 입체는 밑면끼리 맞닿아 있다. 원기둥의 높이는? [4점]",
+      "mappedTo": "panels",
+      "sourceQuote": "원기둥 위에 원뿔대를 붙인 모형의 부피는 $184\\pi\\,\\mat"
+    }
+  ],
+  "newVisualInformation": [
+    "전체184π에서 원뿔대56π를 빼는 역산 구조를 보여 준다."
+  ],
+  "sourceQuote": "원기둥 위에 원뿔대를 붙인 모형의 부피는 $184\\pi\\,\\mat"
+}

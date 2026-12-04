@@ -1,0 +1,92 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "P: 각기둥"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "REGULAR",
+              "n": 6,
+              "side": 3
+            },
+            "height": 5,
+            "names": "............",
+            "count": {
+              "vertices": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "Q: 각뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PYRAMID",
+            "base": {
+              "kind": "REGULAR",
+              "n": 6,
+              "side": 3
+            },
+            "height": 5,
+            "names": ".......",
+            "count": {
+              "vertices": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "R: 각뿔대"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "FRUSTUM",
+            "base": {
+              "kind": "REGULAR",
+              "n": 5,
+              "side": 3
+            },
+            "height": 5,
+            "names": "..........",
+            "count": {
+              "vertices": true
+            },
+            "topScale": 0.5
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "복원한 밑면과 꼭짓점의 개수",
+  "accessibilityDescription": "복원한 밑면과 꼭짓점의 개수이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "각기둥 $P$의 모서리는 $18$개이고, 각뿔 $Q$의 꼭짓점은 $7$개이다. 각뿔대 $R$의 두 밑면은 오각형이다. 세 입체도형에 대한 설명으로 옳은 것은? (3점)",
+      "mappedTo": "panels",
+      "sourceQuote": "각기둥 $P$의 모서리는 $18$개이고, 각뿔 $Q$의 꼭짓점은 "
+    }
+  ],
+  "newVisualInformation": [
+    "밑면의 변의 수를 복원한 뒤 각 부분이 어디에서 세어지는지 보인다."
+  ],
+  "sourceQuote": "각기둥 $P$의 모서리는 $18$개이고, 각뿔 $Q$의 꼭짓점은 "
+}

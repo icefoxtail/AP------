@@ -1,0 +1,601 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "20"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A3",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "40"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A4",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A5",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "80"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A6",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "100"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A7",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A8",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "140"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A9",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "160"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A10",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A11",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "200"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A12",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "220"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A13",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "240"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A14",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "260"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A15",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "280"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A16",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "300"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A17",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "320"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A18",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O0",
+          "A1"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "340"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "e1",
+      "refs": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "id": "e2",
+      "refs": [
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "id": "e3",
+      "refs": [
+        "A3",
+        "A4"
+      ]
+    },
+    {
+      "id": "e4",
+      "refs": [
+        "A4",
+        "A5"
+      ]
+    },
+    {
+      "id": "e5",
+      "refs": [
+        "A5",
+        "A6"
+      ]
+    },
+    {
+      "id": "e6",
+      "refs": [
+        "A6",
+        "A7"
+      ]
+    },
+    {
+      "id": "e7",
+      "refs": [
+        "A7",
+        "A8"
+      ]
+    },
+    {
+      "id": "e8",
+      "refs": [
+        "A8",
+        "A9"
+      ]
+    },
+    {
+      "id": "e9",
+      "refs": [
+        "A9",
+        "A10"
+      ]
+    },
+    {
+      "id": "e10",
+      "refs": [
+        "A10",
+        "A11"
+      ]
+    },
+    {
+      "id": "e11",
+      "refs": [
+        "A11",
+        "A12"
+      ]
+    },
+    {
+      "id": "e12",
+      "refs": [
+        "A12",
+        "A13"
+      ]
+    },
+    {
+      "id": "e13",
+      "refs": [
+        "A13",
+        "A14"
+      ]
+    },
+    {
+      "id": "e14",
+      "refs": [
+        "A14",
+        "A15"
+      ]
+    },
+    {
+      "id": "e15",
+      "refs": [
+        "A15",
+        "A16"
+      ]
+    },
+    {
+      "id": "e16",
+      "refs": [
+        "A16",
+        "A17"
+      ]
+    },
+    {
+      "id": "e17",
+      "refs": [
+        "A17",
+        "A18"
+      ]
+    },
+    {
+      "id": "e18",
+      "refs": [
+        "A18",
+        "A1"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 520
+  },
+  "hiddenPointNames": [
+    "O0",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18"
+  ],
+  "hiddenPointStyle": "NONE",
+  "pointNames": {
+    "A1": "A_1",
+    "A2": "A_2",
+    "A3": "A_3",
+    "A4": "A_4",
+    "A5": "A_5"
+  },
+  "caption": "지정한 두 이웃한 쌍과 정십팔각형의 대각선",
+  "accessibilityDescription": "지정한 두 이웃한 쌍과 정십팔각형의 대각선이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "정십팔각형의 꼭짓점을 둘레를 따라 $A_1,A_2,\\ldots,A_{18}$이라 하자. 이 정십팔각형의 대각선 중 양 끝점의 정확히 한 점만 $A_1,A_2,A_4,A_5$ 중에 있는 대각선의 개수는? (4점)",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "정십팔각형의 꼭짓점을 둘레를 따라 $A_1,A_2,\\ldots,A"
+    }
+  ],
+  "newVisualInformation": [
+    "두 이웃한 쌍과 그 사이 한 꼭짓점의 배치를 명확히 한다."
+  ],
+  "sourceQuote": "정십팔각형의 꼭짓점을 둘레를 따라 $A_1,A_2,\\ldots,A"
+}
