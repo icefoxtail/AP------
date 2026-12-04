@@ -343,7 +343,7 @@ window.questionBank = [
     "subUnitKey": "M1-07-SOLID_FIGURE_MEASURE",
     "subUnit": "입체도형의 측정",
     "subUnitClassificationDepth": "complete_documented",
-    "rpmPrimaryRecordId": "M1-RPM-218",
+    "rpmPrimaryRecordId": "M1-RPM-217",
     "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
     "templateKey": "TPL_M1_SOLID_FIGURE_MEASURE_SPHERE",
     "difficultyBucket": 2,
