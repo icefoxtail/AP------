@@ -1,0 +1,413 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "ㄷ: ASA 합동"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        },
+        "displayLines": [],
+        "displayCircles": [],
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ],
+            "emphasis": "BOLD"
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aA1",
+              "refs": [
+                "B",
+                "A",
+                "C"
+              ],
+              "arcs": 1,
+              "equalGroup": 1,
+              "noLabel": true,
+              "style": "ARC"
+            },
+            {
+              "id": "aA2",
+              "refs": [
+                "C",
+                "A",
+                "D"
+              ],
+              "arcs": 1,
+              "equalGroup": 1,
+              "noLabel": true,
+              "style": "ARC"
+            },
+            {
+              "id": "aC1",
+              "refs": [
+                "B",
+                "C",
+                "A"
+              ],
+              "arcs": 2,
+              "equalGroup": 2,
+              "noLabel": true,
+              "style": "ARC"
+            },
+            {
+              "id": "aC2",
+              "refs": [
+                "A",
+                "C",
+                "D"
+              ],
+              "arcs": 2,
+              "equalGroup": 2,
+              "noLabel": true,
+              "style": "ARC"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 600,
+          "height": 440
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄹ: SAS 합동"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        },
+        "displayLines": [],
+        "displayCircles": [],
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ],
+            "emphasis": "BOLD"
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aA1",
+              "refs": [
+                "B",
+                "A",
+                "C"
+              ],
+              "arcs": 1,
+              "equalGroup": 1,
+              "noLabel": true,
+              "style": "ARC"
+            },
+            {
+              "id": "aA2",
+              "refs": [
+                "C",
+                "A",
+                "D"
+              ],
+              "arcs": 1,
+              "equalGroup": 1,
+              "noLabel": true,
+              "style": "ARC"
+            }
+          ],
+          "equalLengths": [
+            {
+              "id": "eAB",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sDA"
+              ]
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 600,
+          "height": 440
+        }
+      }
+    }
+  ],
+  "caption": "공통변 AC를 기준으로 두 합동 조건 비교",
+  "sourceQuote": "ㄷ. $\\angle ACB=\\angle ACD$이면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대표 배치와 공통변",
+      "mappedTo": "panels[0].plan.displaySegments"
+    },
+    {
+      "id": "c2",
+      "condition": "ASA 두 각",
+      "mappedTo": "panels[0].plan.planeMarks.angles"
+    },
+    {
+      "id": "c3",
+      "condition": "SAS 두 변",
+      "mappedTo": "panels[1].plan.planeMarks.equalLengths"
+    }
+  ],
+  "newVisualInformation": [
+    "추가 조건을 각 패널에서 분리"
+  ]
+}
