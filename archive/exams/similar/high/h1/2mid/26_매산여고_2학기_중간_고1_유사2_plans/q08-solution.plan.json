@@ -1,0 +1,168 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "axis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ar",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "A",
+          "axis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "route",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "Ar",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "route",
+          "axis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "Ar",
+    "C"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "Ar",
+        "C"
+      ]
+    }
+  ],
+  "displayLines": [
+    "axis"
+  ],
+  "displayCircles": [],
+  "pointNames": {
+    "Ar": "A'"
+  },
+  "figureRole": "solution",
+  "caption": "한 점을 직선에 대칭이동하면 꺾인 거리의 합을 한 직선 경로로 비교할 수 있다.",
+  "accessibilityDescription": "한 점을 직선에 대칭이동하면 꺾인 거리의 합을 한 직선 경로로 비교할 수 있다.",
+  "sourceQuote": "$AB$는 일정합니다.\n대칭점 $A'=(-2,1)$에서 $B$까",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$A=(2,1)$, $B=(4,7)$이고 $C$는 $y$축 위를 움직인다. 삼각형 $ABC$의 둘레가 최소가 될 때 $C$의 $y$좌표는?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "한 점을 직선에 대칭이동하면 꺾인 거리의 합을 한 직선 경로로 비교할 수 있다."
+  ],
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  },
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_매산여고_2학기_중간_고1_유사2/q8-solution.svg",
+  "reason": "한 점을 직선에 대칭이동하면 꺾인 거리의 합을 한 직선 경로로 비교할 수 있다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사2_plans/engine_evidence/q08-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사2_plans/engine_evidence/q08-solution-state.json",
+    "svgPath": "archive/assets/images/26_매산여고_2학기_중간_고1_유사2/q8-solution.svg"
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "diag",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ar",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "A",
+          "diag"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "An",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "Ar"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-2"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Br",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "B",
+          "diag"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Bn",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "Br"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-2"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Cr",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "C",
+          "diag"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Cn",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "Cr"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-2"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "An",
+    "Bn",
+    "Cn",
+    "A",
+    "B",
+    "C"
+  ],
+  "coordinateLabels": [
+    "An",
+    "Bn",
+    "Cn"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "An",
+        "Bn"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "Bn",
+        "Cn"
+      ]
+    },
+    {
+      "id": "before0",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "before1",
+      "refs": [
+        "B",
+        "C"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayLines": [
+    "diag"
+  ],
+  "displayCircles": [],
+  "coordinatePlacement": "PANEL",
+  "pointNames": {
+    "An": "A'",
+    "Bn": "B'",
+    "Cn": "C'"
+  },
+  "figureRole": "solution",
+  "caption": "이동한 기준점의 좌표와 연결 상태를 표시한 완성 도형이다.",
+  "accessibilityDescription": "이동한 기준점의 좌표와 연결 상태를 표시한 완성 도형이다.",
+  "sourceQuote": "주어진 도형 위의 점 $(x,y)$에서 원래 도형 위의 좌표는 ",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "도형 $f(y+1,x-2)=0$은 점 $(1,0),(3,0),(3,1)$을 차례대로 이은 두 선분이다. 원래 도형 $f(x,y)=0$의 세 기준점 좌표를 표시하여 그리시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "이동한 기준점의 좌표와 연결 상태를 표시한 완성 도형이다."
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 480
+  },
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사3/q18-solution.svg",
+  "reason": "이동한 기준점의 좌표와 연결 상태를 표시한 완성 도형이다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사3_plans/engine_evidence/q18-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사3_plans/engine_evidence/q18-solution-state.json",
+    "svgPath": "archive/assets/images/26_매산고_2학기_중간_고1_유사3/q18-solution.svg"
+  }
+}

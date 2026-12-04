@@ -1,0 +1,165 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "O",
+          "K"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "centers",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "K"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "crease",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "M",
+          "centers"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "original",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "folded",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "K"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "K",
+    "M"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "O",
+        "K"
+      ]
+    }
+  ],
+  "displayLines": [
+    "crease"
+  ],
+  "displayCircles": [
+    "original",
+    "folded"
+  ],
+  "pointNames": {
+    "K": "O'"
+  },
+  "figureRole": "solution",
+  "caption": "접기 전후의 중심을 이은 선분의 수직이등분선이 접은 선이며, 그 선이 원래 원에서 현을 자른다.",
+  "accessibilityDescription": "접기 전후의 중심을 이은 선분의 수직이등분선이 접은 선이며, 그 선이 원래 원에서 현을 자른다.",
+  "sourceQuote": "새 중심은 $(a,5)$이므로 원래 중심에서 접은 선까지의 거리",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "반지름 5, 중심이 원점인 원을 접었더니 원의 상이 $x$축에 위쪽에서 $(a,0)$으로 접한다. 접은 선이 원래 원에서 자르는 현의 길이가 $\\sqrt{66}$이고 $a>0$일 때 $a$는?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "접기 전후의 중심을 이은 선분의 수직이등분선이 접은 선이며, 그 선이 원래 원에서 현을 자른다."
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_매산여고_2학기_중간_고1_유사2/q12-solution.svg",
+  "reason": "접기 전후의 중심을 이은 선분의 수직이등분선이 접은 선이며, 그 선이 원래 원에서 현을 자른다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사2_plans/engine_evidence/q12-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사2_plans/engine_evidence/q12-solution-state.json",
+    "svgPath": "archive/assets/images/26_매산여고_2학기_중간_고1_유사2/q12-solution.svg"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "S",
+    "T",
+    "O"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "S",
+        "T"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "P",
+        "O"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$P$의 $x$축 대칭점 $S=(3,-4)$, $y$축 대칭점 ",
+  "caption": "각 축에 대한 대칭점 S와 T를 이은 선분은 두 좌표축과 원점에서만 만난다.",
+  "accessibilityDescription": "각 축에 대한 대칭점 S와 T를 이은 선분은 두 좌표축과 원점에서만 만난다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "제1사분면의 점 $P(3,4)$에서 출발해 두 좌표축의 음이 아닌 부분을 $x$축, $y$축 순으로 차례로 거쳐 $P$로 돌아온다. 두 경유점은 원점일 수 있다. ⑴ 경로 길이의 최솟값 ⑵ 두 경유점 모두를 원점과 다르게 잡아도 이 최솟값이 가능한지 풀이와 함께 답하시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "각 축에 대한 대칭점 S와 T를 이은 선분은 두 좌표축과 원점에서만 만난다."
+  ],
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_팔마고_2학기_중간_고1_유사3/q21-solution.svg",
+  "reason": "각 축에 대한 대칭점 S와 T를 이은 선분은 두 좌표축과 원점에서만 만난다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사3_plans/engine_evidence/q21-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사3_plans/engine_evidence/q21-solution-state.json",
+    "svgPath": "archive/assets/images/26_팔마고_2학기_중간_고1_유사3/q21-solution.svg"
+  }
+}

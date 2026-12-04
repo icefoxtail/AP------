@@ -1,0 +1,130 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "M",
+    "A",
+    "B"
+  ],
+  "coordinateLabels": [
+    "M",
+    "A",
+    "B"
+  ],
+  "displaySegments": [],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "boundary",
+        "circle": "circ",
+        "center": "M",
+        "from": "A",
+        "to": "B",
+        "side": "MINOR",
+        "highlight": false
+      }
+    ]
+  },
+  "coordinatePlacement": "PANEL",
+  "figureRole": "problem",
+  "caption": "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다.",
+  "accessibilityDescription": "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다.",
+  "sourceQuote": "도형 $f(x,y)=0$은 중심 $(2,1)$, 양 끝점 $(3,1),(2,2)$인",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "도형 $f(x,y)=0$은 중심 $(2,1)$, 양 끝점 $(3,1),(2,2)$인 짧은 4분원호이다. $f(2-y,x)=0$이 나타내는 원호의 중심과 끝점을 표시하여 그리시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다."
+  ],
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  }
+}

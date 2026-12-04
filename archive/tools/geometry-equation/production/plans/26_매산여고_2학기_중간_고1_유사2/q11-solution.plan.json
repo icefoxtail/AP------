@@ -1,0 +1,38 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A",
+        "count": "18",
+        "countUnit": "명"
+      },
+      {
+        "id": "B",
+        "count": "15",
+        "countUnit": "명"
+      }
+    ],
+    "shade": "(A∪B)^c",
+    "universe": {
+      "name": "U",
+      "count": "30",
+      "countUnit": "명"
+    }
+  },
+  "figureRole": "solution",
+  "caption": "전체 인원을 두 모임 중 한 곳만 속하는 영역, 겹치는 영역, 어느 쪽에도 속하지 않는 영역으로 나눈다.",
+  "accessibilityDescription": "전체 인원을 두 모임 중 한 곳만 속하는 영역, 겹치는 영역, 어느 쪽에도 속하지 않는 영역으로 나눈다.",
+  "sourceQuote": "학생 30명 중 미술을 선택한 학생은 18명, 음악을 선택한 학생은 15명이다. 두",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "학생 30명 중 미술을 선택한 학생은 18명, 음악을 선택한 학생은 15명이다. 두 과목을 모두 선택한 학생 수가 7명 이상 10명 이하일 때 어느 과목도 선택하지 않은 학생 수의 최댓값은?",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "전체 인원을 두 모임 중 한 곳만 속하는 영역, 겹치는 영역, 어느 쪽에도 속하지 않는 영역으로 나눈다."
+  ]
+}

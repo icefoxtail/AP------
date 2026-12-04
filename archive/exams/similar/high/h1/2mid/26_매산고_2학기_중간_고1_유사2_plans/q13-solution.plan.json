@@ -1,0 +1,37 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "shade": "(A-B)∪(B-A)"
+  },
+  "figureRole": "solution",
+  "caption": "집합식이 가리키는 영역을 색칠하여 한쪽에만 속하는 경우와 두 집합에서 소속 여부가 같은 경우를 구별한다.",
+  "accessibilityDescription": "집합식이 가리키는 영역을 색칠하여 한쪽에만 속하는 경우와 두 집합에서 소속 여부가 같은 경우를 구별한다.",
+  "sourceQuote": "$A$에 속한 원소는 $D$에 속하지 않으므로 $B$에도 속해야",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "전체집합 $U$의 두 부분집합 $A,B$에 대해 $D=(A-B)\\cup(B-A)$이다. $D=A^c$이면 반드시 성립하는 등식은?",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "집합식이 가리키는 영역을 색칠하여 한쪽에만 속하는 경우와 두 집합에서 소속 여부가 같은 경우를 구별한다."
+  ],
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사2/q13-solution.svg",
+  "reason": "집합식이 가리키는 영역을 색칠하여 한쪽에만 속하는 경우와 두 집합에서 소속 여부가 같은 경우를 구별한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사2_plans/engine_evidence/q13-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사2_plans/engine_evidence/q13-solution-state.json",
+    "svgPath": "archive/assets/images/26_매산고_2학기_중간_고1_유사2/q13-solution.svg"
+  }
+}

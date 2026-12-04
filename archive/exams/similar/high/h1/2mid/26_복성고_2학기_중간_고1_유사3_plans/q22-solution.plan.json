@@ -1,0 +1,165 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "-2"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "R"
+  ],
+  "displayLines": [
+    "L1"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 474
+  },
+  "coordinateLabels": [
+    "C",
+    "R"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "조건은 분배법칙에 의해 $A\\cap B\\subseteq C$이다",
+  "caption": "경계 높이에서 원과 수평선이 만나는 두 점 가운데 왼쪽 점이 y축 위에 놓인다.",
+  "accessibilityDescription": "경계 높이에서 원과 수평선이 만나는 두 점 가운데 왼쪽 점이 y축 위에 놓인다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "$A$는 원 $(x-1)^2+y^2=9$ 위의 점들의 집합, $B$는 직선 $y=k$ 위의 점들의 집합, $C$는 반평면 $x\\ge0$에 속하는 점들의 집합이다. $(A\\cup C)\\cap(B\\cup C)=C$를 만족하는 실수 $k$의 범위를 구하고 경계가 포함되는지 설명하시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "경계 높이에서 원과 수평선이 만나는 두 점 가운데 왼쪽 점이 y축 위에 놓인다."
+  ],
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사3/q22-solution.svg",
+  "reason": "경계 높이에서 원과 수평선이 만나는 두 점 가운데 왼쪽 점이 y축 위에 놓인다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사3_plans/engine_evidence/q22-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사3_plans/engine_evidence/q22-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사3/q22-solution.svg"
+  }
+}

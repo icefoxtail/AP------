@@ -1,0 +1,172 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "K",
+          "M"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "M",
+    "K",
+    "L"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "A",
+        "K"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "B",
+        "K"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "K",
+        "L"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "A",
+        "L"
+      ]
+    },
+    {
+      "id": "s6",
+      "refs": [
+        "B",
+        "L"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "figureRole": "solution",
+  "caption": "두 외심은 현의 수직이등분선 위에서 중점을 사이에 두고 같은 거리만큼 떨어진다.",
+  "accessibilityDescription": "두 외심은 현의 수직이등분선 위에서 중점을 사이에 두고 같은 거리만큼 떨어진다.",
+  "sourceQuote": "현 $AB$의 중점 $M=(2,1)$에서 두 중심까지의 거리는 ",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$A=(0,0)$, $B=(4,2)$에 대해 $\\angle APB=45^\\circ$를 만족하는 점 $P$를 지나는 삼각형 $APB$의 외접원을 생각하자. 가능한 두 외접원의 중심을 $K,L$이라 할 때 삼각형 $AKL$의 넓이를 구하는 과정을 서술하시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "두 외심은 현의 수직이등분선 위에서 중점을 사이에 두고 같은 거리만큼 떨어진다."
+  ],
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  },
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사3/q21-solution.svg",
+  "reason": "두 외심은 현의 수직이등분선 위에서 중점을 사이에 두고 같은 거리만큼 떨어진다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사3_plans/engine_evidence/q21-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사3_plans/engine_evidence/q21-solution-state.json",
+    "svgPath": "archive/assets/images/26_매산고_2학기_중간_고1_유사3/q21-solution.svg"
+  }
+}

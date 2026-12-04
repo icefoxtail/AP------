@@ -1,0 +1,117 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "axis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "C"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [],
+  "displayLines": [
+    "axis"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "figureRole": "problem",
+  "caption": "움직이는 두 점을 제한하는 직선과 원, 출발점의 배치를 나타낸다.",
+  "accessibilityDescription": "움직이는 두 점을 제한하는 직선과 원, 출발점의 배치를 나타낸다.",
+  "sourceQuote": "점 $A=(0,2)$와 중심이 $(2,10)$이고 반지름이 1인 원이 있다. 직선 ",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "점 $A=(0,2)$와 중심이 $(2,10)$이고 반지름이 1인 원이 있다. 직선 $y=x$ 위의 점 $Q$와 원 위의 점 $P$에 대해 $AQ+QP$가 가장 작을 때, $Q$의 두 좌표의 합은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "움직이는 두 점을 제한하는 직선과 원, 출발점의 배치를 나타낸다."
+  ],
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 550
+  }
+}

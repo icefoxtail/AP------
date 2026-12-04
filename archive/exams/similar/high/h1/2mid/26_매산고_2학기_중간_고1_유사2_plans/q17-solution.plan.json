@@ -1,0 +1,214 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "C",
+          "A"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "P",
+    "Q",
+    "R"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "id": "s6",
+      "refs": [
+        "R",
+        "P"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "figureRole": "solution",
+  "caption": "각 변을 같은 비로 내분한 세 점을 이어 만든 안쪽 삼각형을 표시한다.",
+  "accessibilityDescription": "각 변을 같은 비로 내분한 세 점을 이어 만든 안쪽 삼각형을 표시한다.",
+  "sourceQuote": "세 내분점의 $y$좌표는 차례대로 $(2\\cdot6+0)/3=4",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "세 꼭짓점 $A=(-2,6)$, $B=(4,0)$, $C=(6,-3)$에서 출발하여 각 변 $AB,BC,CA$를 같은 비 $1:2$로 내분한 점들로 삼각형을 만든다. 새 삼각형의 무게중심에서 $x$축까지의 거리를 구하시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "각 변을 같은 비로 내분한 세 점을 이어 만든 안쪽 삼각형을 표시한다."
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사2/q17-solution.svg",
+  "reason": "각 변을 같은 비로 내분한 세 점을 이어 만든 안쪽 삼각형을 표시한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사2_plans/engine_evidence/q17-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사2_plans/engine_evidence/q17-solution-state.json",
+    "svgPath": "archive/assets/images/26_매산고_2학기_중간_고1_유사2/q17-solution.svg"
+  }
+}

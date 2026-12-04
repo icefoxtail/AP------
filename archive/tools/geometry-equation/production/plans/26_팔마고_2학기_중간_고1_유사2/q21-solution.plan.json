@@ -1,0 +1,219 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "3"
+              }
+            ]
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "S",
+    "T"
+  ],
+  "displayLines": [
+    "L1"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "O",
+        "S"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "O",
+        "T"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "S",
+        "T"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 474
+  },
+  "coordinateLabels": [
+    "O"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "한 점 $P$가 각의 크기 $60^\\circ$인 두 반직선 사이에 있고 꼭짓점 $O$에서 $P$까지의 거리는 $4$이다. 두 반직선 위에 차례로 점 $Q,R$을 두고 $P$에서 $Q,R$을 거쳐 $P$로 돌아온다. 가장 짧은 경로의 길이와 그 경로가 존재하는 이유를 서술하시오.",
+  "caption": "각의 이등분선 위에 P를 둔 한 예이다. 양쪽 대칭점 S와 T는 반지름이 같은 원 위에서 중심각 120도를 이룬다.",
+  "accessibilityDescription": "각의 이등분선 위에 P를 둔 한 예이다. 양쪽 대칭점 S와 T는 반지름이 같은 원 위에서 중심각 120도를 이룬다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "한 점 $P$가 각의 크기 $60^\\circ$인 두 반직선 사이에 있고 꼭짓점 $O$에서 $P$까지의 거리는 $4$이다. 두 반직선 위에 차례로 점 $Q,R$을 두고 $P$에서 $Q,R$을 거쳐 $P$로 돌아온다. 가장 짧은 경로의 길이와 그 경로가 존재하는 이유를 서술하시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "각의 이등분선 위에 P를 둔 한 예이다. 양쪽 대칭점 S와 T는 반지름이 같은 원 위에서 중심각 120도를 이룬다."
+  ]
+}

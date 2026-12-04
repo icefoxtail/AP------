@@ -1,0 +1,76 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "coordinatePlacement": "PANEL",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": [
+          "-8",
+          "8",
+          "-1"
+        ],
+        "intersectionX": [
+          "2"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "O",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 4,
+        "y": 8
+      },
+      {
+        "id": "T",
+        "x": 2.0,
+        "y": 4.0
+      }
+    ],
+    "exactCoordinates": {
+      "T": [
+        "2",
+        "4"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다.",
+  "accessibilityDescription": "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다.",
+  "sourceQuote": "포물선 $y=x^2$을 $x$축에 대칭이동하고 오른쪽으로 ",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선 $y=x^2$을 $x$축에 대칭이동하고 오른쪽으로 $4$, 위로 $h$만큼 평행이동하였다. 처음 포물선과 옮긴 포물선이 한 점에서만 만날 때 $h$를 풀이와 함께 구하시오.",
+      "mappedTo": "coordinatePlacement"
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다."
+  ],
+  "figureRole": "solution"
+}

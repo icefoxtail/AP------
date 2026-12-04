@@ -1,0 +1,174 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-1"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "rational",
+            "numerator": "-5",
+            "denominator": "2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L3",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "rational",
+            "numerator": "-11",
+            "denominator": "2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "R"
+  ],
+  "displayLines": [
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 474
+  },
+  "coordinateLabels": [
+    "C",
+    "R"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "⑴ 중심은 $(1,4)$이므로 직선 $y=1$까지의 거리는 $3",
+  "caption": "밑변이 놓인 수평선과 넓이 3과 9에 해당하는 두 높이의 예를 표시하였다. 각 수평선은 원과 두 점에서 만난다.",
+  "accessibilityDescription": "밑변이 놓인 수평선과 넓이 3과 9에 해당하는 두 높이의 예를 표시하였다. 각 수평선은 원과 두 점에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "원 $(x-1)^2+(y-4)^2=4$와 직선 $y=1$이 있다. 이 직선 위에 길이 $4$인 선분 $AB$를 고정한다. ⑴ 중심과 직선 사이의 거리를 구하시오. ⑵ 원 위의 점 $P$ 중 삼각형 $PAB$의 넓이가 홀수인 점의 개수를 구하시오. (⑴ 2점, ⑵ 4점)",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "밑변이 놓인 수평선과 넓이 3과 9에 해당하는 두 높이의 예를 표시하였다. 각 수평선은 원과 두 점에서 만난다."
+  ],
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_팔마고_2학기_중간_고1_유사/q22-solution.svg",
+  "reason": "밑변이 놓인 수평선과 넓이 3과 9에 해당하는 두 높이의 예를 표시하였다. 각 수평선은 원과 두 점에서 만난다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사_plans/engine_evidence/q22-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사_plans/engine_evidence/q22-solution-state.json",
+    "svgPath": "archive/assets/images/26_팔마고_2학기_중간_고1_유사/q22-solution.svg"
+  }
+}

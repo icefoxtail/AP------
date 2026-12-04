@@ -1,0 +1,153 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "axis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "l",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "l",
+          "axis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "P"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "B",
+        "P"
+      ]
+    }
+  ],
+  "displayLines": [
+    "axis"
+  ],
+  "displayCircles": [],
+  "figureRole": "solution",
+  "caption": "두 점을 이은 직선이 가로축과 만나는 지점에서 거리의 차가 두 점 사이의 거리와 같아진다.",
+  "accessibilityDescription": "두 점을 이은 직선이 가로축과 만나는 지점에서 거리의 차가 두 점 사이의 거리와 같아진다.",
+  "sourceQuote": "두 근호는 $P=(x,0)$에서 $A=(3,4)$, $B=(6,",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "양수 $h>4$에 대해 $|\\sqrt{(x-3)^2+16}-\\sqrt{(x-6)^2+h^2}|$의 최댓값이 $x=0$에서 얻어진다. $h$ 및 그 최댓값을 구하는 과정을 서술하시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "두 점을 이은 직선이 가로축과 만나는 지점에서 거리의 차가 두 점 사이의 거리와 같아진다."
+  ],
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  },
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사3/q19-solution.svg",
+  "reason": "두 점을 이은 직선이 가로축과 만나는 지점에서 거리의 차가 두 점 사이의 거리와 같아진다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사3_plans/engine_evidence/q19-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사3_plans/engine_evidence/q19-solution-state.json",
+    "svgPath": "archive/assets/images/26_매산고_2학기_중간_고1_유사3/q19-solution.svg"
+  }
+}

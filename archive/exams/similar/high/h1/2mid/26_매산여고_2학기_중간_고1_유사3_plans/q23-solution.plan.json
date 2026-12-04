@@ -1,0 +1,173 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "dx": {
+            "kind": "rational",
+            "numerator": "3",
+            "denominator": "2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "C",
+          "M"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "M",
+    "C",
+    "D"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "s6",
+      "refs": [
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "figureRole": "solution",
+  "caption": "매개변수가 3일 때 빗변을 공유하는 두 직각이등변삼각형의 꼭짓점이 중점에 대해 대칭으로 놓인다.",
+  "accessibilityDescription": "매개변수가 3일 때 빗변을 공유하는 두 직각이등변삼각형의 꼭짓점이 중점에 대해 대칭으로 놓인다.",
+  "sourceQuote": "빗변 중점 $M=(2,t/2)$에서 수직 방향으로 빗변의 절반만",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$A=(0,t)$, $B=(4,0)$이고 $-2\\le t\\le3$이다. 선분 $AB$를 빗변으로 하는 직각이등변삼각형의 두 가능한 나머지 꼭짓점을 $C,D$라 할 때 $OC^2+OD^2$의 최솟값과 최댓값을 구하는 과정을 서술하시오. ($O$는 원점이다.)",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "매개변수가 3일 때 빗변을 공유하는 두 직각이등변삼각형의 꼭짓점이 중점에 대해 대칭으로 놓인다."
+  ],
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  },
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_매산여고_2학기_중간_고1_유사3/q23-solution.svg",
+  "reason": "매개변수가 3일 때 빗변을 공유하는 두 직각이등변삼각형의 꼭짓점이 중점에 대해 대칭으로 놓인다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사3_plans/engine_evidence/q23-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사3_plans/engine_evidence/q23-solution-state.json",
+    "svgPath": "archive/assets/images/26_매산여고_2학기_중간_고1_유사3/q23-solution.svg"
+  }
+}

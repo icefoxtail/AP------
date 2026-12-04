@@ -1,0 +1,114 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-3"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "P",
+        "H"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayLines": [
+    "L1"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "⑴ 주어진 직선의 기울기는 $2$이므로 수직인 $PH$의 기울기",
+  "caption": "점 P에서 직선에 내린 수선이 H에서 직선과 직각으로 만난다.",
+  "accessibilityDescription": "점 P에서 직선에 내린 수선이 H에서 직선과 직각으로 만난다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "점 $P(7,1)$에서 직선 $2x-y=3$에 내린 수선의 발을 $H$라 한다. ⑴ 직선 $PH$의 기울기 ⑵ 점 $H$의 좌표를 각각 풀이와 함께 구하시오. (각 2점)",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "점 P에서 직선에 내린 수선이 H에서 직선과 직각으로 만난다."
+  ],
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사2/q20-solution.svg",
+  "reason": "점 P에서 직선에 내린 수선이 H에서 직선과 직각으로 만난다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사2_plans/engine_evidence/q20-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사2_plans/engine_evidence/q20-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사2/q20-solution.svg"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "axis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "C"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [],
+  "displayLines": [
+    "axis"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "figureRole": "problem",
+  "caption": "움직이는 두 점을 제한하는 직선과 원, 출발점의 배치를 나타낸다.",
+  "accessibilityDescription": "움직이는 두 점을 제한하는 직선과 원, 출발점의 배치를 나타낸다.",
+  "sourceQuote": "점 $A=(1,2)$, 중심 $C=(7,6)$과 반지름 2인 원",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "점 $A=(1,2)$, 중심 $C=(7,6)$과 반지름 2인 원이 있다. 점 $Q$는 $x$축 위를, 점 $P$는 원 위를 움직인다. $AQ+QP$의 최솟값은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "움직이는 두 점을 제한하는 직선과 원, 출발점의 배치를 나타낸다."
+  ],
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  },
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사/q12-problem.svg",
+  "reason": "움직이는 두 점을 제한하는 직선과 원, 출발점의 배치를 나타낸다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사_plans/engine_evidence/q12-problem-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사_plans/engine_evidence/q12-problem-state.json",
+    "svgPath": "archive/assets/images/26_매산고_2학기_중간_고1_유사/q12-problem.svg"
+  }
+}

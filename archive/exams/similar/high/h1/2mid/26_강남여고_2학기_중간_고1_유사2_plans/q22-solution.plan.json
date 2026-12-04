@@ -1,0 +1,88 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": [
+          "-9",
+          "12",
+          "-2"
+        ],
+        "intersectionX": [
+          "3/2"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "O",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 3,
+        "y": 9
+      },
+      {
+        "id": "T",
+        "x": 1.5,
+        "y": 4.5
+      }
+    ],
+    "exactCoordinates": {
+      "T": [
+        "3/2",
+        "9/2"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다.",
+  "accessibilityDescription": "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다.",
+  "sourceQuote": "이동 뒤의 포물선과 원래 포물선의 식을 연립하여 이차방정식의 중",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선 $y=2x^2$을 $x$축에 대칭이동하고 오른쪽으로 $s$, 위로 $9$만큼 옮겼더니 원래 포물선과 한 점에서 만났다. 양수 $s$를 풀이와 함께 구하시오.",
+      "mappedTo": "coordinatePlacement"
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다."
+  ],
+  "figureRole": "solution",
+  "coordinateLeader": [
+    "O",
+    "V",
+    "T"
+  ],
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고1_유사2/q22-solution.svg",
+  "reason": "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사2_plans/engine_evidence/q22-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사2_plans/engine_evidence/q22-solution-state.json",
+    "svgPath": "archive/assets/images/26_강남여고_2학기_중간_고1_유사2/q22-solution.svg"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "5"
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "5"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-1"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L3",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "R"
+  ],
+  "displayLines": [
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 474
+  },
+  "coordinateLabels": [
+    "C",
+    "R"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "조건은 $A\\cap B$의 모든 점이 $C$에 속한다는 뜻이다.",
+  "caption": "세로선 x=2와 원의 두 교점이 각각 y=1과 y=−1 위에 놓이는 경우를 표시하였다.",
+  "accessibilityDescription": "세로선 x=2와 원의 두 교점이 각각 y=1과 y=−1 위에 놓이는 경우를 표시하였다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "좌표평면에서 $A$는 원 $x^2+y^2=5$ 위의 점, $B$는 직선 $x=k$ 위의 점, $C$는 두 직선 $y=1$ 또는 $y=-1$ 위의 점 전체의 집합이다. $(A\\cap B)\\cup C=C$를 만족하는 모든 $k$를 구하고 이유를 설명하시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "세로선 x=2와 원의 두 교점이 각각 y=1과 y=−1 위에 놓이는 경우를 표시하였다."
+  ],
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사2/q22-solution.svg",
+  "reason": "세로선 x=2와 원의 두 교점이 각각 y=1과 y=−1 위에 놓이는 경우를 표시하였다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사2_plans/engine_evidence/q22-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사2_plans/engine_evidence/q22-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사2/q22-solution.svg"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "25",
+              "denominator": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "25",
+              "denominator": "8"
+            },
+            {
+              "kind": "rational",
+              "numerator": "25",
+              "denominator": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "S",
+    "T",
+    "Q",
+    "R"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "S",
+        "Q"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "R",
+        "T"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "P",
+        "R"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayLines": [
+    "L1"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "$P$를 두 반직선이 놓인 직선에 대하여 각각 대칭이동한 점을 ",
+  "caption": "각 내부의 P 한 예와 두 대칭점 S, T. 선분 ST가 차례로 두 반직선과 만나므로 접힌 경로의 거리 합과 직선거리가 같다.",
+  "accessibilityDescription": "각 내부의 P 한 예와 두 대칭점 S, T. 선분 ST가 차례로 두 반직선과 만나므로 접힌 경로의 거리 합과 직선거리가 같다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "서로 $45^\\circ$로 만나는 두 반직선의 꼭짓점을 $O$라 하고, 그 사이의 점 $P$는 $OP=5$이며 각 변과의 각이 모두 양수이다. 각 반직선에서 점 $Q,R$을 하나씩 택할 때 $PQ+QR+RP$의 최솟값과 그 이유를 서술하시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "각 내부의 P 한 예와 두 대칭점 S, T. 선분 ST가 차례로 두 반직선과 만나므로 접힌 경로의 거리 합과 직선거리가 같다."
+  ],
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_팔마고_2학기_중간_고1_유사/q21-solution.svg",
+  "reason": "각 내부의 P 한 예와 두 대칭점 S, T. 선분 ST가 차례로 두 반직선과 만나므로 접힌 경로의 거리 합과 직선거리가 같다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사_plans/engine_evidence/q21-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사_plans/engine_evidence/q21-solution-state.json",
+    "svgPath": "archive/assets/images/26_팔마고_2학기_중간_고1_유사/q21-solution.svg"
+  }
+}

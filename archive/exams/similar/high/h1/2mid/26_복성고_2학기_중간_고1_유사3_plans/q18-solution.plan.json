@@ -1,0 +1,168 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayLines": [
+    "L1"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "대각선 위 $(t,t)$에서 $(t+1,t)$, $(t,t+1)",
+  "caption": "세 이동을 순서대로 잇고 대각선에 대한 대칭이동과 가로 이동이 다시 같은 구조로 이어지는 것을 나타냈다.",
+  "accessibilityDescription": "세 이동을 순서대로 잇고 대각선에 대한 대칭이동과 가로 이동이 다시 같은 구조로 이어지는 것을 나타냈다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "점 $(0,0)$에서 각 단계마다 $x\\le y$이면 가로로 $1$만큼 움직이고 $x>y$이면 $y=x$에 대하여 대칭이동한다. 이동거리의 누적합이 처음으로 $8+4\\sqrt2$가 되는 것은 몇 번째 이동 직후인가?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "세 이동을 순서대로 잇고 대각선에 대한 대칭이동과 가로 이동이 다시 같은 구조로 이어지는 것을 나타냈다."
+  ],
+  "status": "ENGINE_RENDERED",
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사3/q18-solution.svg",
+  "reason": "세 이동을 순서대로 잇고 대각선에 대한 대칭이동과 가로 이동이 다시 같은 구조로 이어지는 것을 나타냈다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사3_plans/engine_evidence/q18-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사3_plans/engine_evidence/q18-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사3/q18-solution.svg"
+  }
+}
