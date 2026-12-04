@@ -1,0 +1,1458 @@
+{
+  "schemaVersion": "middle16-reviewed-parent-candidates-v1",
+  "revision": "c0df74dca1e0e994a028bef70bb6740a706cf202",
+  "baselineReview": "a02877360d4967519371964004cda395f9f9c262",
+  "parentLinksEvidence": {
+    "path": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/middle16-reviewed-parent-29.parent-labels.json",
+    "sha256": "cdb7e21d846d045d8e7ddc6ba11741b329683061cd56df16cdaaf253a18f48eb"
+  },
+  "rpmMaster": {
+    "path": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+    "sha256": "be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5"
+  },
+  "rows": [
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사2.js",
+      "sourceOrdinal": 6,
+      "questionUid": "qid_v1_703c4d42e2aaa059f151b12d79c76b6c5c69f4632c25d34384e5b363ea9a2119",
+      "sourceGitBlobSha": "11a939b4346728aea591cda3aa483bfa83efc7c0",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE",
+        "subUnit": "입체도형",
+        "rpmPrimaryRecordId": "M1-RPM-207",
+        "problemTypeKey": "PT_M1_POLYHEDRON_COMPONENT_COUNT",
+        "templateKey": "TPL_M1_POLYHEDRON_COMPONENT_COUNT_COUNT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "밑면이 n각형이면 두 밑면에 모서리가 2n개, 두 밑면 사이에 n개 있다.",
+        "decisiveStep": "n=7이므로 옆면 7개에 밑면 2개를 더한 9개이다.",
+        "L1": "입체도형",
+        "L2": "다면체와 회전체",
+        "L3": "다면체의 꼭짓점·모서리·면 개수",
+        "L4": "구성요소 개수"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "efe84914c3ea5ed53f59cc030f360278104ce0c16a84b82bf806735aa047103b",
+      "candidateSha256": "419a32b5c9bd09d6dc237ba2c9c0c59137e04cadffeeb91b667475421c5cc2c8",
+      "delta": {
+        "L1": {
+          "old": "입체도형의 성질",
+          "new": "입체도형"
+        },
+        "L2": {
+          "old": "입체도형",
+          "new": "다면체와 회전체"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "subUnitKey": "M1-07-SOLID_FIGURE",
+        "L1": "입체도형",
+        "L2": "다면체와 회전체"
+      },
+      "priorRequestId": "middle16-review2-d00fa778b724c3962e30"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사2.js",
+      "sourceOrdinal": 8,
+      "questionUid": "qid_v1_84c90f39475c674a625b07308f41f9ed54457e0fd7cf2877dd00f3e06921d07e",
+      "sourceGitBlobSha": "11a939b4346728aea591cda3aa483bfa83efc7c0",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE_MEASURE",
+        "subUnit": "입체도형의 측정",
+        "rpmPrimaryRecordId": "M1-RPM-212-S2P-F278",
+        "problemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
+        "templateKey": "TPL_M1_ROTATION_SOLID_PERPENDICULAR_SECTION",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B23",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "축을 지나는 단면의 가로가 지름이고 세로가 높이이다.",
+        "decisiveStep": "반지름의 제곱은 d²/4=18이므로 원의 넓이는 18π cm²이다.",
+        "L1": "입체도형",
+        "L2": "다면체와 회전체",
+        "L3": "회전체의 단면 성질",
+        "L4": "회전축에 수직인 단면"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "98172e1d28c8d0fa69da4418c3373297dce4229164f2451487310c4356b36a96",
+      "candidateSha256": "f2bde90de111db1635f3f68dcf82b642e4fd55ff516852c27c3a3b5790e5d44e",
+      "delta": {
+        "L1": {
+          "old": "입체도형의 성질",
+          "new": "입체도형"
+        },
+        "L2": {
+          "old": "입체도형의 측정",
+          "new": "다면체와 회전체"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "subUnitKey": "M1-07-SOLID_FIGURE_MEASURE",
+        "L1": "입체도형",
+        "L2": "다면체와 회전체"
+      },
+      "priorRequestId": "middle16-review2-d00fa778b724c3962e30"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사2.js",
+      "sourceOrdinal": 21,
+      "questionUid": "qid_v1_e4500c15863df6c230f46d7f25051a1ff5ab38d732cfbe28136111fe8709ce59",
+      "sourceGitBlobSha": "11a939b4346728aea591cda3aa483bfa83efc7c0",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_RELATIVE_FREQUENCY_POOLED_GROUPS",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B12",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "두 집단을 합칠 때에는 해당 인원과 전체 인원을 각각 더한다.",
+        "decisiveStep": "따라서 전체 상대도수는 25/100=25%이다.",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수",
+        "L3": "자료 범주의 상대도수 백분율",
+        "L4": "두 집단을 합친 상대도수 구하기"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "2dbd0cd2168268c3c04f4b0562d317315b49575c1f55d996092b7c57da799ffd",
+      "candidateSha256": "ed525c45cd74578f64503c8101ceafa68553ebe0ccf4902d711dc5e07c4ca10b",
+      "delta": {
+        "L1": {
+          "old": "자료의 정리와 해석",
+          "new": "통계"
+        },
+        "L2": {
+          "old": "자료의 해석",
+          "new": "도수분포표와 상대도수"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수"
+      },
+      "priorRequestId": "middle16-review2-d00fa778b724c3962e30"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사2.js",
+      "sourceOrdinal": 24,
+      "questionUid": "qid_v1_b556b201de0a12ee8c9fdc72c6ea36490b921edb088836c5443def9efe06a663",
+      "sourceGitBlobSha": "11a939b4346728aea591cda3aa483bfa83efc7c0",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "A반에서 아침을 먹은 학생은 30×0.6=18명이다.",
+        "decisiveStep": "아침을 먹지 않은 학생은 55−38=17명이다.",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수",
+        "L3": "자료 범주의 상대도수 백분율",
+        "L4": "상대도수로 전체 인원 복원"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "859571ffee3df31bdcb11de3fe661db0de4cb26f632660c78737885351c4589f",
+      "candidateSha256": "c4c67a1d55fd145fddbb070c2f33d3d06070749c81794890b771fa86ab068381",
+      "delta": {
+        "L1": {
+          "old": "자료의 정리와 해석",
+          "new": "통계"
+        },
+        "L2": {
+          "old": "자료의 해석",
+          "new": "도수분포표와 상대도수"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수"
+      },
+      "priorRequestId": "middle16-review2-d00fa778b724c3962e30"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사3.js",
+      "sourceOrdinal": 6,
+      "questionUid": "qid_v1_7fba2104d3cdcb9f191a2f69fd7a06b44bd7e8f78fe86370777c05c2f6235494",
+      "sourceGitBlobSha": "bd89211841a1080879d243c96ca924d255049a60",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE",
+        "subUnit": "입체도형",
+        "rpmPrimaryRecordId": "M1-RPM-207",
+        "problemTypeKey": "PT_M1_POLYHEDRON_COMPONENT_COUNT",
+        "templateKey": "TPL_M1_POLYHEDRON_COMPONENT_COUNT_COUNT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "밑면이 n각형인 각뿔은 꼭짓점이 n+1개이다.",
+        "decisiveStep": "2n−(n+1)=5에서 n=6이므로 원래 옆면은 6개이다.",
+        "L1": "입체도형",
+        "L2": "다면체와 회전체",
+        "L3": "다면체의 꼭짓점·모서리·면 개수",
+        "L4": "구성요소 개수"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "ac940e88379f5c6641a1e1d0bcaf60b56ff157aab6aded607004c3afab833bb6",
+      "candidateSha256": "20cc4347f4a17ca0e33e0da26b56106dec7fe5972174b1da6490bddbf83812dc",
+      "delta": {
+        "L1": {
+          "old": "입체도형의 성질",
+          "new": "입체도형"
+        },
+        "L2": {
+          "old": "입체도형",
+          "new": "다면체와 회전체"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "subUnitKey": "M1-07-SOLID_FIGURE",
+        "L1": "입체도형",
+        "L2": "다면체와 회전체"
+      },
+      "priorRequestId": "middle16-review2-b3ea41a482796e0fbee3"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사3.js",
+      "sourceOrdinal": 8,
+      "questionUid": "qid_v1_b2f5aaf70ed6a1c8c3548b9ee0ad6079858375b7c97673e999e43d5cba32d865",
+      "sourceGitBlobSha": "bd89211841a1080879d243c96ca924d255049a60",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE_MEASURE",
+        "subUnit": "입체도형의 측정",
+        "rpmPrimaryRecordId": "M1-RPM-212-S2P-F278",
+        "problemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
+        "templateKey": "TPL_M1_CYLINDER_DIMENSION_FROM_ORTHOGONAL_SECTIONS",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B23",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "축에 수직인 단면은 원기둥의 밑면과 크기가 같은 원이다.",
+        "decisiveStep": "직사각형 단면에서 2×(10+h)=36이므로 h=8 cm이다.",
+        "L1": "입체도형",
+        "L2": "다면체와 회전체",
+        "L3": "회전체의 단면 성질",
+        "L4": "두 단면의 치수로 원기둥의 길이 구하기"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "09968562c822925f5ecb6a0d5e240a794bfc3e05efb9064f9ca944bc07e372af",
+      "candidateSha256": "a1bcc2ce9201a1933596360ced6b5ec3a1da671304095531199a9cf4d90396f5",
+      "delta": {
+        "L1": {
+          "old": "입체도형의 성질",
+          "new": "입체도형"
+        },
+        "L2": {
+          "old": "입체도형의 측정",
+          "new": "다면체와 회전체"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "subUnitKey": "M1-07-SOLID_FIGURE_MEASURE",
+        "L1": "입체도형",
+        "L2": "다면체와 회전체"
+      },
+      "priorRequestId": "middle16-review2-b3ea41a482796e0fbee3"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사3.js",
+      "sourceOrdinal": 21,
+      "questionUid": "qid_v1_8166c85c686b8fff626451759e990cce02fa5daec2319885d7f8255b22d077c6",
+      "sourceGitBlobSha": "bd89211841a1080879d243c96ca924d255049a60",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "A반에서 자전거 통학생의 상대도수는 9/30=0.3이다.",
+        "decisiveStep": "n=6÷0.3=20명이다.",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수",
+        "L3": "자료 범주의 상대도수 백분율",
+        "L4": "상대도수로 전체 인원 복원"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "f31aa0725e54114132056b7ad61f8900cb936a5a318c9b54cba31a2b539b3b8a",
+      "candidateSha256": "ffb216f6a56aa3454995102ac743b9b53105dac01236abc7677232ad81ec6e76",
+      "delta": {
+        "L1": {
+          "old": "자료의 정리와 해석",
+          "new": "통계"
+        },
+        "L2": {
+          "old": "자료의 해석",
+          "new": "도수분포표와 상대도수"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수"
+      },
+      "priorRequestId": "middle16-review2-b3ea41a482796e0fbee3"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사3.js",
+      "sourceOrdinal": 24,
+      "questionUid": "qid_v1_b6b286106b929c8f02aeff836a2f1bc8fecb3ace24908a9874f1d9219003c8cd",
+      "sourceGitBlobSha": "bd89211841a1080879d243c96ca924d255049a60",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_RELATIVE_FREQUENCY_POPULATION_CHANGE_EQUATION",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B34",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "지난달 회원 수를 n명이라 하면 참가자는 0.3n명이다.",
+        "decisiveStep": "이번 달에는 0.3×40+8=20명이 참가했다.",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수",
+        "L3": "자료 범주의 상대도수 백분율",
+        "L4": "상대도수 변화로 원래 집단의 크기 구하기"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "18c96b8f32c3e2c67162c7a39ad9bbf243f84b27b30eb228d8ad0325e6cbaaa2",
+      "candidateSha256": "05040c2f88a95de6c80a416ae22a039d9b724774c36d13fb5b650051294fe8fb",
+      "delta": {
+        "L1": {
+          "old": "자료의 정리와 해석",
+          "new": "통계"
+        },
+        "L2": {
+          "old": "자료의 해석",
+          "new": "도수분포표와 상대도수"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수"
+      },
+      "priorRequestId": "middle16-review2-b3ea41a482796e0fbee3"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_팔마중_2학기_기말_중1_유사2.js",
+      "sourceOrdinal": 1,
+      "questionUid": "qid_v1_3f878b38201c4b2f378cef097ee7465aedc97b1b753bf4e9fea8b1d1aebcbbdb",
+      "sourceGitBlobSha": "d1fb2a405801e93245837e6e8620c6a1dc183e51",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE",
+        "subUnit": "입체도형",
+        "rpmPrimaryRecordId": "M1-RPM-207",
+        "problemTypeKey": "PT_M1_POLYHEDRON_COMPONENT_COUNT",
+        "templateKey": "TPL_M1_POLYHEDRON_COMPONENT_COUNT_COUNT",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "밑면 한 개가 n각형이면 빨간 모서리는 위와 아래를 합해 2n개이다.",
+        "decisiveStep": "두 밑면의 대응하는 꼭짓점을 잇는 모서리는 밑면의 변과 같은 7개이다.",
+        "L1": "입체도형",
+        "L2": "다면체와 회전체",
+        "L3": "다면체의 꼭짓점·모서리·면 개수",
+        "L4": "구성요소 개수"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "00fec97a1563d533b4c3dcc3be946d77eff1e1eaf288e24af003514348d10b37",
+      "candidateSha256": "6d5a1d261a0447511de4eb17797ebd32c3e96c94e190bf47c920495a00b5b310",
+      "delta": {
+        "L1": {
+          "old": "입체도형의 성질",
+          "new": "입체도형"
+        },
+        "L2": {
+          "old": "입체도형",
+          "new": "다면체와 회전체"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "subUnitKey": "M1-07-SOLID_FIGURE",
+        "L1": "입체도형",
+        "L2": "다면체와 회전체"
+      },
+      "priorRequestId": "middle16-review2-e1ce74a776f1356508eb"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_팔마중_2학기_기말_중1_유사2.js",
+      "sourceOrdinal": 18,
+      "questionUid": "qid_v1_7b13cee2c346652a5730eff2877acc325ad08017d6376e8c344f3e53b6f49ca0",
+      "sourceGitBlobSha": "d1fb2a405801e93245837e6e8620c6a1dc183e51",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "전체 인원은 도보 통학생 수를 도보 상대도수로 나눠 12/0.4=30명이다.",
+        "decisiveStep": "30×0.1=3명이므로 자전거 통학생은 3명이다.",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수",
+        "L3": "자료 범주의 상대도수 백분율",
+        "L4": "상대도수로 전체 인원 복원"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "731a33a3ab38abee39b902b75ad1e2766ce7e765c89467f476fb73d3ee487a29",
+      "candidateSha256": "5b2685f500073503389208a93730906d0dddaea9002e12fdab88ea8a11a6f486",
+      "delta": {
+        "L1": {
+          "old": "자료의 정리와 해석",
+          "new": "통계"
+        },
+        "L2": {
+          "old": "자료의 해석",
+          "new": "도수분포표와 상대도수"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수"
+      },
+      "priorRequestId": "middle16-review2-e1ce74a776f1356508eb"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_팔마중_2학기_기말_중1_유사2.js",
+      "sourceOrdinal": 19,
+      "questionUid": "qid_v1_172e5c0633029863292c8da2839de8882554e6cc74042e565a673e09cc1856fc",
+      "sourceGitBlobSha": "d1fb2a405801e93245837e6e8620c6a1dc183e51",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "rpmPrimaryRecordId": "M1-RPM-232",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_GROUP_COUNT_COMPARISON",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "상대도수에 각 학교의 전체 학생 수를 곱해야 인원이 나온다.",
+        "decisiveStep": "따라서 비율은 달라도 실제 해당 학생 수는 같다.",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수",
+        "L3": "자료 범주의 상대도수 백분율",
+        "L4": "상대도수로 집단별 인원 비교"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "c788f0e0b102792c8715679f48e13d005624b295bd0f31fdc7219e8c5ade4016",
+      "candidateSha256": "73c2ddea26cb2266bc85cdb274098f1af40d99846193568ed8084c6795c13a89",
+      "delta": {
+        "L1": {
+          "old": "자료의 정리와 해석",
+          "new": "통계"
+        },
+        "L2": {
+          "old": "자료의 해석",
+          "new": "도수분포표와 상대도수"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수"
+      },
+      "priorRequestId": "middle16-review2-e1ce74a776f1356508eb"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_팔마중_2학기_기말_중1_유사2.js",
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_ea36ef5c01c3272a9fde9d27fb276e4f5a3fb60d32f1ddd1d33a1f365c604fe1",
+      "sourceGitBlobSha": "d1fb2a405801e93245837e6e8620c6a1dc183e51",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_FREQUENCY_FROM_RELATIVE",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B23",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "상대도수의 합은 1이므로 두 가운데 계급에 남는 양은 1−0.20−0.35=0.45이다.",
+        "decisiveStep": "80×0.30=24명이다.",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수",
+        "L3": "자료 범주의 상대도수 백분율",
+        "L4": "상대도수로 계급의 도수 구하기"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "8c3c754b709693a9a2a2147d3010d2cc70a753524507d2d4e936618ad2616ea5",
+      "candidateSha256": "8c3c754b709693a9a2a2147d3010d2cc70a753524507d2d4e936618ad2616ea5",
+      "delta": {},
+      "basicScopeParentRecord": null,
+      "priorRequestId": "middle16-review2-e1ce74a776f1356508eb"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_팔마중_2학기_기말_중1_유사2.js",
+      "sourceOrdinal": 24,
+      "questionUid": "qid_v1_b13ac75b088b404fa29c4871fd5e48003d6eed3f8c2f37570b56f778eb60913a",
+      "sourceGitBlobSha": "d1fb2a405801e93245837e6e8620c6a1dc183e51",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "두 계급의 도수 차는 10−6=4명이다.",
+        "decisiveStep": "따라서 B의 상대도수는 24/40=0.6이다.",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수",
+        "L3": "자료 범주의 상대도수 백분율",
+        "L4": "상대도수로 전체 인원 복원"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "b31d4c9242c93ed78d9f0f7248acb7e247f272b168757755b785d6d69d528c12",
+      "candidateSha256": "a42a797a6acead59c3bda3695cd3bc1a1b24b523951c5462173ca341b07efd75",
+      "delta": {
+        "L1": {
+          "old": "자료의 정리와 해석",
+          "new": "통계"
+        },
+        "L2": {
+          "old": "자료의 해석",
+          "new": "도수분포표와 상대도수"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수"
+      },
+      "priorRequestId": "middle16-review2-e1ce74a776f1356508eb"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_팔마중_2학기_기말_중1_유사3.js",
+      "sourceOrdinal": 1,
+      "questionUid": "qid_v1_ee90ac1c473002ffbd1b2a760f3d860811224f060a88e3813f3dc658df5534ef",
+      "sourceGitBlobSha": "330135e27d7980241a217b94d8eda7a7be02734c",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE",
+        "subUnit": "입체도형",
+        "rpmPrimaryRecordId": "M1-RPM-207",
+        "problemTypeKey": "PT_M1_POLYHEDRON_COMPONENT_COUNT",
+        "templateKey": "TPL_M1_POLYHEDRON_COMPONENT_COUNT_COUNT",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B12",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "팔각뿔은 밑면의 꼭짓점 8개와 꼭대기 1개를 합해 꼭짓점이 9개이다.",
+        "decisiveStep": "사각기둥의 면은 두 밑면과 네 옆면을 합해 6개이다.",
+        "L1": "입체도형",
+        "L2": "다면체와 회전체",
+        "L3": "다면체의 꼭짓점·모서리·면 개수",
+        "L4": "구성요소 개수"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "bff738601282ade483c7a6b281ab79d6851df6ee9289e9273b023172ec6cf0e2",
+      "candidateSha256": "cb90dad37ca66d5cae161d54d672ca602b6cc6ea742008a66d68b355e5d7bf60",
+      "delta": {
+        "L1": {
+          "old": "입체도형의 성질",
+          "new": "입체도형"
+        },
+        "L2": {
+          "old": "입체도형",
+          "new": "다면체와 회전체"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "subUnitKey": "M1-07-SOLID_FIGURE",
+        "L1": "입체도형",
+        "L2": "다면체와 회전체"
+      },
+      "priorRequestId": "middle16-review2-e09c185117a385ed0829"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_팔마중_2학기_기말_중1_유사3.js",
+      "sourceOrdinal": 18,
+      "questionUid": "qid_v1_0e43af88c8007cc14ab7cdc79f7865bf6b5d2c58350603f6f278f691595e817d",
+      "sourceGitBlobSha": "330135e27d7980241a217b94d8eda7a7be02734c",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "B는 8+4=12이다. A와 B를 합한 20은 전체의 1−0.5=0.5이다.",
+        "decisiveStep": "B의 상대도수는 12/40=0.3이다.",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수",
+        "L3": "자료 범주의 상대도수 백분율",
+        "L4": "상대도수로 전체 인원 복원"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "edeffb71ad9623f71e51f82113d573311415220f190a23c6ca043f948fcd6ec7",
+      "candidateSha256": "3197f4482b6d0c38599560e4a5d65c98f153189eea6f5bbff620797802f417b8",
+      "delta": {
+        "L1": {
+          "old": "자료의 정리와 해석",
+          "new": "통계"
+        },
+        "L2": {
+          "old": "자료의 해석",
+          "new": "도수분포표와 상대도수"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수"
+      },
+      "priorRequestId": "middle16-review2-e09c185117a385ed0829"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_팔마중_2학기_기말_중1_유사3.js",
+      "sourceOrdinal": 19,
+      "questionUid": "qid_v1_8e0e2eb778fb1b34fd0382f50bbe55ba27a7a97b67f74e510e6581f3c65996e2",
+      "sourceGitBlobSha": "330135e27d7980241a217b94d8eda7a7be02734c",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_RELATIVE_FREQUENCY_POOLED_GROUPS",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B23",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "두 반의 크기가 달라 상대도수의 평균을 바로 쓰지 않는다.",
+        "decisiveStep": "전체 50명 중 22명이므로 비율은 44%이다.",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수",
+        "L3": "자료 범주의 상대도수 백분율",
+        "L4": "두 집단을 합친 상대도수 구하기"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "5ecf937137106d10176e05305a71c256e166d153f439ee0746f97a38fea2e148",
+      "candidateSha256": "ea4cea25018366cf0177c2ace5388cd4ceb868c8526e420adfc6ee5ecae70039",
+      "delta": {
+        "L1": {
+          "old": "자료의 정리와 해석",
+          "new": "통계"
+        },
+        "L2": {
+          "old": "자료의 해석",
+          "new": "도수분포표와 상대도수"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수"
+      },
+      "priorRequestId": "middle16-review2-e09c185117a385ed0829"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_팔마중_2학기_기말_중1_유사3.js",
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_3ff19dc242b4a960e03fb62d4e93493e11ff94fe490f2e4b39ea3b40c0ad21e5",
+      "sourceGitBlobSha": "330135e27d7980241a217b94d8eda7a7be02734c",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B23",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "12개가 전체의 0.24이므로 전체 도수는 12/0.24=50이다.",
+        "decisiveStep": "3개가 들어오므로 이동 후에는 18개이다.",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수",
+        "L3": "자료 범주의 상대도수 백분율",
+        "L4": "상대도수로 전체 인원 복원"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "cb8afa8767a788ceaea53909c44afd07ed0fd5082e11c785cfd4745319d8d70e",
+      "candidateSha256": "2c8810eec21c99d8c5fb4a6d27d46e7b54b9780e4450d2dc2536c42d2dbcf255",
+      "delta": {
+        "L1": {
+          "old": "자료의 정리와 해석",
+          "new": "통계"
+        },
+        "L2": {
+          "old": "자료의 해석",
+          "new": "도수분포표와 상대도수"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수"
+      },
+      "priorRequestId": "middle16-review2-e09c185117a385ed0829"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m1/2final/26_팔마중_2학기_기말_중1_유사3.js",
+      "sourceOrdinal": 24,
+      "questionUid": "qid_v1_0af225622e18cf4f253ee91c11cf41cd1913f30af179c4a2b756acae5fb2df0a",
+      "sourceGitBlobSha": "330135e27d7980241a217b94d8eda7a7be02734c",
+      "reviewedFields": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B23",
+        "legacyLevelCompatibility": "UNKNOWN",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "전학 후 도보 통학생은 8+2=10명이고 이들이 전체의 0.4이다.",
+        "decisiveStep": "확인하면 전학 뒤에는 10/25=0.4가 된다.",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수",
+        "L3": "자료 범주의 상대도수 백분율",
+        "L4": "상대도수로 전체 인원 복원"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "e3166a23ad86d5d223cb64b9f51ce28bdf694fa94b54189b3d1f9d6cc7a35051",
+      "candidateSha256": "860a1db1eff507014dfc40c8824893371916065feee87c82e740a1514c072b66",
+      "delta": {
+        "L1": {
+          "old": "자료의 정리와 해석",
+          "new": "통계"
+        },
+        "L2": {
+          "old": "자료의 해석",
+          "new": "도수분포표와 상대도수"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중1",
+        "curriculumKey": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "도수분포표와 상대도수"
+      },
+      "priorRequestId": "middle16-review2-e09c185117a385ed0829"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사2.js",
+      "sourceOrdinal": 15,
+      "questionUid": "qid_v1_d99553c3e7d98a6d048a625448341a83c8b750ca929c91d711eaad00a7782bd8",
+      "sourceGitBlobSha": "67280d49503f4eb1354caeb8e866cf13a9dbde9a",
+      "reviewedFields": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학",
+        "standardUnitKey": "M3-07",
+        "standardUnit": "통계",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "subUnit": "통계 자료 해석",
+        "conceptClusterKey": "STATISTICS_DATA_INTERPRETATION",
+        "rpmPrimaryRecordId": "M3-RPM-091-S2P-46A0",
+        "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+        "templateKey": "TPL_M3_CORRELATION_TYPE_JUDGMENT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "상관관계 · 교환",
+        "decisiveStep": "각 점의 두 좌표를 바꾸더라도 이 반대 방향의 경향이 유지됩니다. 축의 교환은 측정값이나 자료의 흩어진 정도를 없애지 않습니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "상관관계의 종류 판정과 근거 설명"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "698ba41767c0e4f62a6be166f3675acce1799c6382c9131d69081bc6eac973bf",
+      "candidateSha256": "698ba41767c0e4f62a6be166f3675acce1799c6382c9131d69081bc6eac973bf",
+      "delta": {},
+      "basicScopeParentRecord": null,
+      "priorRequestId": "middle16-review2-693ecc78074d4eee06fe"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사2.js",
+      "sourceOrdinal": 16,
+      "questionUid": "qid_v1_de01a5ccbac1181dbe3c866fca623574574f3cc099d8fa1ec26037297120e08d",
+      "sourceGitBlobSha": "67280d49503f4eb1354caeb8e866cf13a9dbde9a",
+      "reviewedFields": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학",
+        "standardUnitKey": "M3-07",
+        "standardUnit": "통계",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "subUnit": "통계 자료 해석",
+        "conceptClusterKey": "STATISTICS_DATA_INTERPRETATION",
+        "rpmPrimaryRecordId": "M3-RPM-090-S2P-8569",
+        "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+        "templateKey": "TPL_M3_CORRELATION_TYPE_JUDGMENT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B12",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "산점도 · 관계",
+        "decisiveStep": "노트는 권수가 늘면 총가격도 늘므로 둘째 자료는 양의 상관관계입니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "상관관계의 종류 판정과 근거 설명"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "e831329f03a9b45bfccd134c6b5252cbfe964b1749f247cdfdf08593216fc73c",
+      "candidateSha256": "e831329f03a9b45bfccd134c6b5252cbfe964b1749f247cdfdf08593216fc73c",
+      "delta": {},
+      "basicScopeParentRecord": null,
+      "priorRequestId": "middle16-review2-693ecc78074d4eee06fe"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사2.js",
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_479c3c84858e1c2d2ba8956961c9414d887b4907248e3032ef6bd54189d83024",
+      "sourceGitBlobSha": "67280d49503f4eb1354caeb8e866cf13a9dbde9a",
+      "reviewedFields": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학",
+        "standardUnitKey": "M3-07",
+        "standardUnit": "통계",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "subUnit": "통계 자료 해석",
+        "conceptClusterKey": "STATISTICS_DATA_INTERPRETATION",
+        "rpmPrimaryRecordId": "M3-RPM-088",
+        "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+        "templateKey": "TPL_M3_SCATTER_PLOT_COORDINATE_SUMMARIES_AND_POINT_COUNTS",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B34",
+        "crossConceptKeys": [
+          "CC_MEAN",
+          "CC_MEDIAN"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "각 좌표의 합이 모두 31이고 학생 수가 같으므로 두 평균은 같습니다. 각 점수열을 정렬하면 가운데인 5번째 값은 둘 다 3입니다.",
+        "decisiveStep": "둘째 점수가 더 큰 점은 (1,2), (2,4), (4,5)로 세 개입니다.",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "산점도 두 변량의 대푯값과 좌표 조건 비교",
+        "courseKey": "M3-2"
+      },
+      "assetBlobs": {
+        "assets/images/26_삼산중_2학기_기말_중3_유사2/q20.svg": "66cb3924abd3769cf9f80b70a8abe8826e56a6e1",
+        "assets/images/26_삼산중_2학기_기말_중3_유사2/q20-solution.svg": "1d25bd089cd357cccf60818ec58f28f43da3e99e"
+      },
+      "oldCandidateSha256": "a41e87c53d131ef854d01d0e8647ccf79970d76a834321deb82361af76f10efa",
+      "candidateSha256": "bebd53690f94a8d1ca0451a065df38e565ebd112842eccac726ecddb7d40a76b",
+      "delta": {
+        "courseKey": {
+          "old": null,
+          "new": "M3-2"
+        },
+        "L2": {
+          "old": "통계 자료 해석",
+          "new": "상관관계"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중3",
+        "curriculumKey": "2015",
+        "courseKey": "M3-2",
+        "standardUnitKey": "M3-07",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "상관관계"
+      },
+      "priorRequestId": "middle16-review2-693ecc78074d4eee06fe"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사3.js",
+      "sourceOrdinal": 15,
+      "questionUid": "qid_v1_9a0511185fb632e6a5ca63b3c7b811daede341ceb92f037871040a6c7877eacd",
+      "sourceGitBlobSha": "480879b0a62e67a2445126b97720b9d447daec8b",
+      "reviewedFields": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학",
+        "standardUnitKey": "M3-07",
+        "standardUnit": "통계",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "subUnit": "통계 자료 해석",
+        "conceptClusterKey": "STATISTICS_DATA_INTERPRETATION",
+        "rpmPrimaryRecordId": "M3-RPM-090-S2P-8569",
+        "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+        "templateKey": "TPL_M3_CORRELATION_TYPE_JUDGMENT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "상관관계 · 관계",
+        "decisiveStep": "상관관계는 점 전체의 경향을 보는 것이어서 모든 이웃한 쌍이 같은 방향으로 바뀔 필요는 없습니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "상관관계의 종류 판정과 근거 설명"
+      },
+      "assetBlobs": {
+        "assets/images/26_삼산중_2학기_기말_중3_유사3/q15.svg": "69bc270f82cd9121520d5161d9b4b73b50a3632a",
+        "assets/images/26_삼산중_2학기_기말_중3_유사3/q15-solution.svg": "e54eff38cd47d0dc278be4b0d0d9478cc2a2bbc1"
+      },
+      "oldCandidateSha256": "e547b2800cad459f27e3b804829abe371ab8c8c04ac009ff18d59e7f299d6fd6",
+      "candidateSha256": "e547b2800cad459f27e3b804829abe371ab8c8c04ac009ff18d59e7f299d6fd6",
+      "delta": {},
+      "basicScopeParentRecord": null,
+      "priorRequestId": "middle16-review2-ef16ba1321f7de3aa641"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사3.js",
+      "sourceOrdinal": 16,
+      "questionUid": "qid_v1_493f129ddab7727f8f422ee59cc066dd047cc34d23a8ab98f6eacff815e6310f",
+      "sourceGitBlobSha": "480879b0a62e67a2445126b97720b9d447daec8b",
+      "reviewedFields": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학",
+        "standardUnitKey": "M3-07",
+        "standardUnit": "통계",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "subUnit": "통계 자료 해석",
+        "conceptClusterKey": "STATISTICS_DATA_INTERPRETATION",
+        "rpmPrimaryRecordId": "M3-RPM-090-S2P-8569",
+        "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+        "templateKey": "TPL_M3_CORRELATION_TYPE_JUDGMENT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "산점도 · 변환",
+        "decisiveStep": "따라서 시간이 지날수록 남은 양이 감소하는 경향은 시간을 가로축, 사용한 양을 세로축으로 그렸을 때 증가하는 경향으로 바뀝니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "상관관계의 종류 판정과 근거 설명"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "e895fc829fd7140079656bc5b5ce60664b7047d702e6503ac66d902f2017803d",
+      "candidateSha256": "e895fc829fd7140079656bc5b5ce60664b7047d702e6503ac66d902f2017803d",
+      "delta": {},
+      "basicScopeParentRecord": null,
+      "priorRequestId": "middle16-review2-ef16ba1321f7de3aa641"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m3/2final/26_삼산중_2학기_기말_중3_유사3.js",
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_545ae37b9ac0676b2fab3a6a2b2a57da7d9d510ae448f5d8f7feb5ecf29340ed",
+      "sourceGitBlobSha": "480879b0a62e67a2445126b97720b9d447daec8b",
+      "reviewedFields": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학",
+        "standardUnitKey": "M3-07",
+        "standardUnit": "통계",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "subUnit": "통계 자료 해석",
+        "conceptClusterKey": "STATISTICS_DATA_INTERPRETATION",
+        "rpmPrimaryRecordId": "M3-RPM-088",
+        "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+        "templateKey": "TPL_M3_SCATTER_PLOT_POINT_SELECTION_AND_COUNT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "도수 · 분류",
+        "decisiveStep": "y가 x보다 작은 점은 (4,2), (5,4)로 두 개입니다. 같은 점수인 경우는 양쪽에서 제외하므로 차는 3−2=1입니다.",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "좌표 조건에 맞는 점 찾기와 개수 비교",
+        "courseKey": "M3-2"
+      },
+      "assetBlobs": {
+        "assets/images/26_삼산중_2학기_기말_중3_유사3/q20.svg": "3308d79e1c44ede409c1ceba6e06775d1cfaf66a",
+        "assets/images/26_삼산중_2학기_기말_중3_유사3/q20-solution.svg": "e7e41e1e34532f9c38e3ac20c8b90abcd738772a"
+      },
+      "oldCandidateSha256": "9ab8b573fd96ceb97883c4360b1177eec3111adc746a684a438c3bcd1ff02e5e",
+      "candidateSha256": "ff5b58ed1bf5f82685de2cbb9f5f04599077d74e66340f33dea069113f48643b",
+      "delta": {
+        "courseKey": {
+          "old": null,
+          "new": "M3-2"
+        },
+        "L2": {
+          "old": "통계 자료 해석",
+          "new": "상관관계"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중3",
+        "curriculumKey": "2015",
+        "courseKey": "M3-2",
+        "standardUnitKey": "M3-07",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "상관관계"
+      },
+      "priorRequestId": "middle16-review2-ef16ba1321f7de3aa641"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사2.js",
+      "sourceOrdinal": 17,
+      "questionUid": "qid_v1_0e0dfd23a125324f3a49a9884f5fd79d0d40c82eea5b976329ee4fe009702c98",
+      "sourceGitBlobSha": "3a826d5b6a9c7ba1ce2eb3aae16a6c386b50cb3e",
+      "reviewedFields": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학",
+        "standardUnitKey": "M3-07",
+        "standardUnit": "통계",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "subUnit": "통계 자료 해석",
+        "conceptClusterKey": "STATISTICS_DATA_INTERPRETATION",
+        "rpmPrimaryRecordId": "M3-RPM-090-S2P-8569",
+        "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+        "templateKey": "TPL_M3_CORRELATION_TYPE_JUDGMENT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B12",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "상관관계 · 관계",
+        "decisiveStep": "남은 거리와 시간은 오히려 줄고, 색깔 번호와 생일에는 이 상황에서 일정한 방향의 관계가 없습니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "상관관계의 종류 판정과 근거 설명"
+      },
+      "assetBlobs": {},
+      "oldCandidateSha256": "ad34341ffecf554e5f3d48e7df1728a477b28a88927535204213493d2baa1fa7",
+      "candidateSha256": "ad34341ffecf554e5f3d48e7df1728a477b28a88927535204213493d2baa1fa7",
+      "delta": {},
+      "basicScopeParentRecord": null,
+      "priorRequestId": "middle16-review2-33c3972762a8f2aebdd6"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사2.js",
+      "sourceOrdinal": 18,
+      "questionUid": "qid_v1_27a1bcbe67654a81eb3b1e9f5f7352b36120ff4147dd999005d2ee5ecd5efd02",
+      "sourceGitBlobSha": "3a826d5b6a9c7ba1ce2eb3aae16a6c386b50cb3e",
+      "reviewedFields": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학",
+        "standardUnitKey": "M3-07",
+        "standardUnit": "통계",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "subUnit": "통계 자료 해석",
+        "conceptClusterKey": "STATISTICS_DATA_INTERPRETATION",
+        "rpmPrimaryRecordId": "M3-RPM-088",
+        "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+        "templateKey": "TPL_M3_SCATTER_PLOT_POINT_SELECTION_AND_COUNT",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "산점도 · 분류",
+        "decisiveStep": "A부터 시간만 읽으면 30, 24, 25, 20, 18입니다. 직전보다 늘어난 것은 24초에서 25초로 바뀐 C뿐입니다.",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "좌표 조건에 맞는 점 찾기와 개수 비교",
+        "courseKey": "M3-2"
+      },
+      "assetBlobs": {
+        "assets/images/26_팔마중_2학기_기말_중3_유사2/q18.svg": "f29e413d87519cf7b7085f240c9653c1ab0d1aa5",
+        "assets/images/26_팔마중_2학기_기말_중3_유사2/q18-solution.svg": "8131fd1aeaa5344faaace774e8aea69d19ced5ec"
+      },
+      "oldCandidateSha256": "5a2a0ff564b8698d27f378e319025e981536faafdc84b19899d4e0a67eb4ceb4",
+      "candidateSha256": "bd9f42e2eb346d18efe751873062dcf30feee9957966596523f134a523a0f7f6",
+      "delta": {
+        "courseKey": {
+          "old": null,
+          "new": "M3-2"
+        },
+        "L2": {
+          "old": "통계 자료 해석",
+          "new": "상관관계"
+        }
+      },
+      "basicScopeParentRecord": {
+        "grade": "중3",
+        "curriculumKey": "2015",
+        "courseKey": "M3-2",
+        "standardUnitKey": "M3-07",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "L1": "통계",
+        "L2": "상관관계"
+      },
+      "priorRequestId": "middle16-review2-33c3972762a8f2aebdd6"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사2.js",
+      "sourceOrdinal": 19,
+      "questionUid": "qid_v1_3191a0f2d3fa736802cd2be2d927df42d8d0d3a5865a36ae64731f31658482b5",
+      "sourceGitBlobSha": "3a826d5b6a9c7ba1ce2eb3aae16a6c386b50cb3e",
+      "reviewedFields": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학",
+        "standardUnitKey": "M3-07",
+        "standardUnit": "통계",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "subUnit": "통계 자료 해석",
+        "conceptClusterKey": "STATISTICS_DATA_INTERPRETATION",
+        "rpmPrimaryRecordId": "M3-RPM-088-S2P-FC25",
+        "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+        "templateKey": "TPL_M3_SCATTER_PLOT_READ_POINT_RATIO",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B12",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "primaryMethod": "도수 · 비율",
+        "decisiveStep": "전체 10명 중 3명이므로 30%입니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "산점도에서 조건을 만족하는 점의 비율"
+      },
+      "assetBlobs": {
+        "assets/images/26_팔마중_2학기_기말_중3_유사2/q19.svg": "b0de780a851ddf24c74ee0a5e4b18ed75882846b",
+        "assets/images/26_팔마중_2학기_기말_중3_유사2/q19-solution.svg": "4fc37991ec3397a762d5a47dbbb53769c5aa5502"
+      },
+      "oldCandidateSha256": "dfce59959663140dd3d74f30bb00225165db720a900b1c7460f05a0a95001165",
+      "candidateSha256": "dfce59959663140dd3d74f30bb00225165db720a900b1c7460f05a0a95001165",
+      "delta": {},
+      "basicScopeParentRecord": null,
+      "priorRequestId": "middle16-review2-33c3972762a8f2aebdd6"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사2.js",
+      "sourceOrdinal": 20,
+      "questionUid": "qid_v1_45b5ce0fcf523e83c82c8cc8befb392b09cca99612046254e5170ff764a5e03e",
+      "sourceGitBlobSha": "3a826d5b6a9c7ba1ce2eb3aae16a6c386b50cb3e",
+      "reviewedFields": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학",
+        "standardUnitKey": "M3-07",
+        "standardUnit": "통계",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "subUnit": "통계 자료 해석",
+        "conceptClusterKey": "STATISTICS_DATA_INTERPRETATION",
+        "rpmPrimaryRecordId": "M3-RPM-088-S2P-FC25",
+        "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+        "templateKey": "TPL_M3_SCATTER_PLOT_READ_POINT_RATIO",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B23",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_LOWER_BOUND"
+        ],
+        "integrationPattern": "NONE",
+        "primaryMethod": "도수 · 분류",
+        "decisiveStep": "따라서 조건에 맞는 7명을 분모로 하여 비율은 2/7입니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "산점도에서 조건을 만족하는 점의 비율"
+      },
+      "assetBlobs": {
+        "assets/images/26_팔마중_2학기_기말_중3_유사2/q20.svg": "f966e5b2c8686268e09fe1493501c46130d64023",
+        "assets/images/26_팔마중_2학기_기말_중3_유사2/q20-solution.svg": "ab8fe300a7231b465fef6b89ffec0905c3389382"
+      },
+      "oldCandidateSha256": "65f85567d0f0fa301ba3168392f05765cb9f91a655a3326276b71706d043978a",
+      "candidateSha256": "65f85567d0f0fa301ba3168392f05765cb9f91a655a3326276b71706d043978a",
+      "delta": {},
+      "basicScopeParentRecord": null,
+      "priorRequestId": "middle16-review2-33c3972762a8f2aebdd6"
+    },
+    {
+      "sourceArchiveFile": "similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사2.js",
+      "sourceOrdinal": 24,
+      "questionUid": "qid_v1_233939621ad979176164dd0d99892862ac7879a8bf512877a78e0363d4e6e113",
+      "sourceGitBlobSha": "3a826d5b6a9c7ba1ce2eb3aae16a6c386b50cb3e",
+      "reviewedFields": {
+        "curriculum": "2015",
+        "standardCourse": "중3 수학",
+        "standardUnitKey": "M3-07",
+        "standardUnit": "통계",
+        "subUnitKey": "M3-07-STATISTICS_DATA_INTERPRETATION",
+        "subUnit": "통계 자료 해석",
+        "conceptClusterKey": "STATISTICS_DATA_INTERPRETATION",
+        "rpmPrimaryRecordId": "M3-RPM-088-S2P-FC25",
+        "problemTypeKey": "PT_M3_SCATTER_PLOT_CORRELATION",
+        "templateKey": "TPL_M3_SCATTER_PLOT_READ_POINT_RATIO",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "low",
+        "difficultyBoundaryFlag": "B34",
+        "crossConceptKeys": [
+          "CC_MODE"
+        ],
+        "conditionKeys": [
+          "COND_LOWER_BOUND"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "primaryMethod": "도수 · 분류",
+        "decisiveStep": "둘째 기록이 4인 네 사람의 첫 기록은 1, 3, 4, 5입니다.",
+        "courseKey": "M3-2",
+        "L1": "통계",
+        "L2": "상관관계",
+        "L3": "산점도와 상관관계",
+        "L4": "산점도에서 조건을 만족하는 점의 비율"
+      },
+      "assetBlobs": {
+        "assets/images/26_팔마중_2학기_기말_중3_유사2/q24.svg": "943757a24594a0874df66055075ffa43baf842b8",
+        "assets/images/26_팔마중_2학기_기말_중3_유사2/q24-solution.svg": "0b7e394bedd2ccff29a7f6952e45d6195401171e"
+      },
+      "oldCandidateSha256": "86fcf16e622de66135324008cf294ccef876ffa99db11809c815369f653c13f9",
+      "candidateSha256": "86fcf16e622de66135324008cf294ccef876ffa99db11809c815369f653c13f9",
+      "delta": {},
+      "basicScopeParentRecord": null,
+      "priorRequestId": "middle16-review2-33c3972762a8f2aebdd6"
+    }
+  ]
+}
