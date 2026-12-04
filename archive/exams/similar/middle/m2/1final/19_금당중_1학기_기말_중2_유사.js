@@ -42,7 +42,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "자연수 좌표만 고르면 직선 위의 다섯 점이 남는다.",
+    "solutionImageCaption": "자연수 좌표만 고르면 직선 위의 다섯 점이 남는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -225,7 +229,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "먼저 고정된 두 직선의 교점 (3,1)을 얻고, 그 좌표를 나머지 두 식에 대입해 a,b를 정한다.",
+    "solutionImageCaption": "먼저 고정된 두 직선의 교점 (3,1)을 얻고, 그 좌표를 나머지 두 식에 대입해 a,b를 정한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -689,7 +697,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_금당중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "x절편 4와 y절편 12를 읽고, x가 4 늘 때 y가 12 줄어드는 직선의 기울기를 구한다.",
+    "solutionImageCaption": "x절편 4와 y절편 12를 읽고, x가 4 늘 때 y가 12 줄어드는 직선의 기울기를 구한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,

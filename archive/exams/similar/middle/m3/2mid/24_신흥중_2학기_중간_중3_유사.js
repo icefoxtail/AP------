@@ -193,7 +193,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "기울기는 -tan30°=-√3/3이며 y절편은 6이다.",
+    "solutionImageCaption": "기울기는 -tan30°=-√3/3이며 y절편은 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -331,7 +335,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "7번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "7번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,

@@ -258,7 +258,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 3.6,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q06-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q06-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q06-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q6-solution.svg",
+    "solutionImageAlt": "99% 신뢰구간의 왼쪽 끝 7.35, 중심 8.64, 오른쪽 끝 9.93은 양쪽 오차한계 1.29만큼 떨어져 있다.",
+    "solutionImageCaption": "99% 신뢰구간의 왼쪽 끝 7.35, 중심 8.64, 오른쪽 끝 9.93은 양쪽 오차한계 1.29만큼 떨어져 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -618,7 +622,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 4.0,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q14-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q14-solution.svg",
+    "solutionImageAlt": "공통 평균 18을 기준으로 모집단 경계 30은 오른쪽 12, 표본평균 경계 14는 왼쪽 4이다. 이는 표준편차 비 3을 구하는 실제 거리 관계이다.",
+    "solutionImageCaption": "공통 평균 18을 기준으로 모집단 경계 30은 오른쪽 12, 표본평균 경계 14는 왼쪽 4이다. 이는 표준편차 비 3을 구하는 실제 거리 관계이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -794,7 +802,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "points": 4.1,
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_확률과통계_유사_plans/q18-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_확률과통계_유사/q18-solution.svg",
+    "solutionImageAlt": "상자 총무게 S~N(1250,30²)의 1205~1250g, 1250~1280g 두 면적을 분리한다.",
+    "solutionImageCaption": "상자 총무게 S~N(1250,30²)의 1205~1250g, 1250~1280g 두 면적을 분리한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

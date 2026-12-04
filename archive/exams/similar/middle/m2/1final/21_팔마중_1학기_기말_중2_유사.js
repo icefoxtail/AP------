@@ -649,7 +649,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "y절편이 0 이하이고 기울기가 음수인 조건은 −4≤k<3이다. k=3은 일차함수가 아니므로 제외한다.",
+    "solutionImageCaption": "y절편이 0 이하이고 기울기가 음수인 조건은 −4≤k<3이다. k=3은 일차함수가 아니므로 제외한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -1131,7 +1135,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "고도 0~8 km에서 기온은 y=−6x+28이다. 4°C인 고도는 4 km이고, 8 km에서 −20°C이다. 서로 다른 물리 단위의 축을 보기 좋게 조정했다.",
+    "solutionImageCaption": "고도 0~8 km에서 기온은 y=−6x+28이다. 4°C인 고도는 4 km이고, 8 km에서 −20°C이다. 서로 다른 물리 단위의 축을 보기 좋게 조정했다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 24,

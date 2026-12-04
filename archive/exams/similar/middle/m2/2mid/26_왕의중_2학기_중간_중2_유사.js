@@ -1063,7 +1063,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "점 D는 AB 위에 있고 세 각 35°, 75°, 70°와 길이 BD=7cm, BC=11cm, AC=7cm를 표시한다.",
+    "solutionImageCaption": "점 D는 AB 위에 있고 세 각 35°, 75°, 70°와 길이 BD=7cm, BC=11cm, AC=7cm를 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

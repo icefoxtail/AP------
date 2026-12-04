@@ -177,7 +177,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "y=-3x²/4는 아래로 열린 포물선으로 축은 x=0이다.",
+    "solutionImageCaption": "y=-3x²/4는 아래로 열린 포물선으로 축은 x=0이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -895,7 +899,11 @@ window.questionBank = [
     "image": "assets/images/24_왕운중_2학기_중간_중3_유사/q19-problem.svg",
     "imageAlt": "정육면체의 A,E,G 사이 선분과 각 AGE를 나타냈다.",
     "imageCaption": "정육면체의 A,E,G 사이 선분과 각 AGE를 나타냈다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "정육면체의 A,E,G 사이 선분과 각 AGE를 나타냈다.",
+    "solutionImageCaption": "정육면체의 A,E,G 사이 선분과 각 AGE를 나타냈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

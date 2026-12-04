@@ -890,7 +890,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "선분 AB와 만나는 두 경계 직선",
+    "solutionImageCaption": "선분 AB와 만나는 두 경계 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

@@ -414,7 +414,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "(r-4)²+8²=r²이므로 r=10 cm.",
+    "solutionImageCaption": "(r-4)²+8²=r²이므로 r=10 cm.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,

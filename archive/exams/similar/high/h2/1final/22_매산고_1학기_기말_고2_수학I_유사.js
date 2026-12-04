@@ -713,7 +713,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_매산고_1학기_기말_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "접한 원의 중심을 이으면 길이 6인 정삼각형과 밑변에 평행한 중심열이 드러난다.",
+    "solutionImageCaption": "접한 원의 중심을 이으면 길이 6인 정삼각형과 밑변에 평행한 중심열이 드러난다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 17,

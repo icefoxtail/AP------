@@ -1235,7 +1235,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261029"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q21-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q21-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_확률과통계_유사_plans/q21-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_확률과통계_유사/q21-solution.svg",
+    "solutionImageAlt": "동전을 64회 던질 때 앞면 횟수 X의 정규근사 N(32,4²), X≥38의 오른쪽 꼬리.",
+    "solutionImageCaption": "동전을 64회 던질 때 앞면 횟수 X의 정규근사 N(32,4²), X≥38의 오른쪽 꼬리.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

@@ -239,7 +239,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "평행한 두 직선",
+    "solutionImageCaption": "평행한 두 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -834,7 +838,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "위로 5만큼 평행이동",
+    "solutionImageCaption": "위로 5만큼 평행이동",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -970,7 +978,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "가열 시간과 온도",
+    "solutionImageCaption": "가열 시간과 온도",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

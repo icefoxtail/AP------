@@ -7,16 +7,48 @@
     "colVar": "x",
     "rowVar": "y",
     "highlightGroups": [
-      { "cells": [[2,1],[3,3],[4,5]], "tone": 1 }
+      {
+        "cells": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "tone": 1
+      }
     ]
   },
   "caption": "직선 2x−y=3을 만족하는 주사위 순서쌍 세 개",
-  "accessibilityDescription": "첫째 주사위 x와 둘째 주사위 y의 36개 순서쌍 중 방정식 2x 빼기 y는 3을 만족하는 (2,1), (3,3), (4,5)를 강조한다.",
+  "accessibilityDescription": "표의 36개 주사위 순서쌍 중 2x−y=3을 만족하는 (2,1), (3,3), (4,5) 세 칸을 표시한다.",
   "sourceConditions": [
-    { "id": "x_var", "condition": "첫 번째 주사위의 눈이 x", "mappedTo": "chart.colVar" },
-    { "id": "y_var", "condition": "두 번째 주사위의 눈이 y", "mappedTo": "chart.rowVar" },
-    { "id": "line", "condition": "좌표점 (x,y)가 2x−y=3 위에 있음", "mappedTo": "chart.highlightGroups[0].cells" },
-    { "id": "range", "condition": "x,y는 각각 1부터 6인 정수", "mappedTo": "chart.faces" }
+    {
+      "id": "x_var",
+      "condition": "첫 번째 주사위의 눈이 x",
+      "mappedTo": "chart.colVar"
+    },
+    {
+      "id": "y_var",
+      "condition": "두 번째 주사위의 눈이 y",
+      "mappedTo": "chart.rowVar"
+    },
+    {
+      "id": "line",
+      "condition": "좌표점 (x,y)가 2x−y=3 위에 있음",
+      "mappedTo": "chart.highlightGroups[0].cells"
+    },
+    {
+      "id": "range",
+      "condition": "x,y는 각각 1부터 6인 정수",
+      "mappedTo": "chart.faces"
+    }
   ],
   "newVisualInformation": [
     "직선과 격자점의 교점 (2,1), (3,3), (4,5)를 36개 주사위 순서쌍에서 따로 강조한다.",

@@ -145,7 +145,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 3,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "깨진 원 모양 접시의 일부분을 나타낸 그림으로, 현 AB의 중점 M에서 원호의 꼭대기 C까지의 거리와 현 AB의 길이가 주어져 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "깨진 원 모양 접시의 일부분을 나타낸 그림으로, 현 AB의 중점 M에서 원호의 꼭대기 C까지의 거리와 현 AB의 길이가 주어져 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -763,7 +767,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 15,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_풍덕중_2학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/24_풍덕중_2학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원형 레일의 지름이 24 m이고, 레일 위의 두 점 A, B를 다른 한 점에서 바라본 각이 45도이다. 호 AB가 굵게 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageCaption": "원형 레일의 지름이 24 m이고, 레일 위의 두 점 A, B를 다른 한 점에서 바라본 각이 45도이다. 호 AB가 굵게 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,

@@ -1041,7 +1041,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "한 모서리가 6인 정육면체에서 공간대각선 BH와 수선 DN을 표시했다.",
+    "solutionImageCaption": "한 모서리가 6인 정육면체에서 공간대각선 BH와 수선 DN을 표시했다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
