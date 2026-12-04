@@ -487,7 +487,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 10,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "반원을 다섯 등분한 호 CD와 DE는 각각 36도이다. 이 호에 대한 원주각 CAD와 DAE는 각각 18도이므로 합은 36도이다.",
+    "solutionImageCaption": "반원을 다섯 등분한 호 CD와 DE는 각각 36도이다. 이 호에 대한 원주각 CAD와 DAE는 각각 18도이므로 합은 36도이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 11,
