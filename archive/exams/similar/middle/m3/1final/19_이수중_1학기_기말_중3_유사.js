@@ -660,7 +660,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설: 계수가 다른 두 포물선의 공통 꼭짓점 (2,3)에서 a=11, b=-2를 확인한다.",
+    "solutionImageCaption": "해설: 계수가 다른 두 포물선의 공통 꼭짓점 (2,3)에서 a=11, b=-2를 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -1029,6 +1033,10 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설: 정수 k=2에서 포물선 꼭짓점 (4,18)은 직선 y=3x+6 위에 놓인다.",
+    "solutionImageCaption": "해설: 정수 k=2에서 포물선 꼭짓점 (4,18)은 직선 y=3x+6 위에 놓인다.",
+    "solutionImageSize": "full"
   }
 ];

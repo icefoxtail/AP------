@@ -49,7 +49,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "자연수 해 네 개",
+    "solutionImageCaption": "자연수 해 네 개",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -382,7 +386,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "기울기와 두 절편",
+    "solutionImageCaption": "기울기와 두 절편",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -478,7 +486,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "절편으로 기울기 구하기",
+    "solutionImageCaption": "절편으로 기울기 구하기",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -572,7 +584,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "좌표축과 직선이 만드는 삼각형",
+    "solutionImageCaption": "좌표축과 직선이 만드는 삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -619,7 +635,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "위로 4만큼 평행이동",
+    "solutionImageCaption": "위로 4만큼 평행이동",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -666,7 +686,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "두 직선의 교점",
+    "solutionImageCaption": "두 직선의 교점",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -758,7 +782,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "세 점의 공선성",
+    "solutionImageCaption": "세 점의 공선성",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -899,7 +927,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "삼각형이 생기지 않는 세 가지 대안",
+    "solutionImageCaption": "삼각형이 생기지 않는 세 가지 대안",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -949,7 +981,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "양의 기울기와 음의 절편 — 대표 예",
+    "solutionImageCaption": "양의 기울기와 음의 절편 — 대표 예",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

@@ -94,7 +94,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "a=−12이면 기울기는 2/3으로 같고 y절편은 −5/12, −1/4로 달라 평행하다. 가까운 두 직선의 구분을 위해 세로 눈금을 확대했다.",
+    "solutionImageCaption": "a=−12이면 기울기는 2/3으로 같고 y절편은 −5/12, −1/4로 달라 평행하다. 가까운 두 직선의 구분을 위해 세로 눈금을 확대했다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -188,7 +192,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "상수가 알려진 두 직선의 교점 (−2,3)을 나머지 식에 넣으면 a=3,b=−2이다.",
+    "solutionImageCaption": "상수가 알려진 두 직선의 교점 (−2,3)을 나머지 식에 넣으면 a=3,b=−2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -431,7 +439,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "x=−1에서 처음 값 9가 3으로 감소한다. 아래로 6만큼 평행이동한다.",
+    "solutionImageCaption": "x=−1에서 처음 값 9가 3으로 감소한다. 아래로 6만큼 평행이동한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -480,7 +492,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "보기 ②의 직선은 오른쪽 아래로 향하고 x절편 −8/3은 음수이다.",
+    "solutionImageCaption": "보기 ②의 직선은 오른쪽 아래로 향하고 x절편 −8/3은 음수이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -575,7 +591,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "제1사분면에서 큰 삼각형과 작은 삼각형 사이의 사각형 넓이는 25/2−3/2=11이다. 교점은 제2사분면 (−1,6)이다.",
+    "solutionImageCaption": "제1사분면에서 큰 삼각형과 작은 삼각형 사이의 사각형 넓이는 25/2−3/2=11이다. 교점은 제2사분면 (−1,6)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -672,7 +692,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "기울기 2인 평행 직선에서 x가 4 증가할 때 y가 8 증가하므로 k=10이다.",
+    "solutionImageCaption": "기울기 2인 평행 직선에서 x가 4 증가할 때 y가 8 증가하므로 k=10이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -719,7 +743,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "4x−3y+12=0의 직선은 x축 (−3,0), y축 (0,4)에서 만난다.",
+    "solutionImageCaption": "4x−3y+12=0의 직선은 x축 (−3,0), y축 (0,4)에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -766,7 +794,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "y=3x/4를 위로 3 이동한 직선은 제4사분면을 지나지 않으며 y절편은 3이다.",
+    "solutionImageCaption": "y=3x/4를 위로 3 이동한 직선은 제4사분면을 지나지 않으며 y절편은 3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -813,7 +845,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "b=−2이면 y=x+5이다. 이 직선 위에서 y=7일 때 x=2이다.",
+    "solutionImageCaption": "b=−2이면 y=x+5이다. 이 직선 위에서 y=7일 때 x=2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -906,7 +942,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "3x−y=5와 −x+2y=0의 교점은 (2,1)이다.",
+    "solutionImageCaption": "3x−y=5와 −x+2y=0의 교점은 (2,1)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1125,6 +1165,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "A의 위치는 3x/5+4, B의 위치는 4x/5이다. 20분 후 위치 16에서 만나며, 그림은 출발 후 24분까지 표시한다.",
+    "solutionImageCaption": "A의 위치는 3x/5+4, B의 위치는 4x/5이다. 20분 후 위치 16에서 만나며, 그림은 출발 후 24분까지 표시한다.",
+    "solutionImageSize": "full"
   }
 ];
