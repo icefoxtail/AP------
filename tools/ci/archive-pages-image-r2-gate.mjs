@@ -224,6 +224,19 @@ async function main() {
       log: m => console.log(`image_order ${m}`)
     });
     failed = result.verdict !== "pass";
+    if (process.env.ARCHIVE_VERIFIED_R2_SVGS) {
+      try {
+        const missing = new Set(result.missing.map(item => item.file));
+        const files = [...expected].filter(([file]) => file.endsWith(".svg") && !missing.has(file));
+        const sha = git(["rev-parse", "HEAD"], cwd).trim();
+        const output = process.env.ARCHIVE_VERIFIED_R2_SVGS;
+        fs.mkdirSync(path.dirname(output), { recursive: true });
+        fs.writeFileSync(output + ".tmp", JSON.stringify({ schemaVersion: 1, sha, files }));
+        fs.renameSync(output + ".tmp", output);
+      } catch (error) {
+        console.warn(`SVG_DEFECT_REPORT_INPUT_ERROR ${error.message}`);
+      }
+    }
     verdict = failed ? "IMAGE_ORDER_FAIL" : "IMAGE_ORDER_PASS";
     detail = failed
       ? `${plan.reason}. ${result.missing.length} of ${result.checked} still missing on ${opt.r2Base} after ${opt.timeoutMinutes} min: ${result.missing.slice(0, 5).map(m => `${m.file} (${m.detail})`).join("; ")}${result.missing.length > 5 ? "; ..." : ""}`
