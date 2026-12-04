@@ -1,0 +1,1025 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사2.js",
+  "sourceGitBlobSha": "8031365c826b49e72aedc42d624df0e205e644a9",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "GPT-6 Astra",
+    "at": "2026-12-05"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "stage": "REVIEWED",
+    "basis": "최종 발문·해설의 인용, 용어 사전 및 문항별 실제 풀이 대조"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "다음 중 집합의 원소를 판정하려면 추가로 기준을 정해야 하는 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 중 집합의 원소를 판정하려면 추가로 기준을 정해야 하는 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "원소",
+            "src": "solution",
+            "quote": "생일, 번호, 성, 키에 관한 네 조건은 자료가 있으면 판정 결과가 같습니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각 원소가 해당 집합에 속하는지를 확인한다."
+          },
+          {
+            "term": "판정",
+            "src": "solution",
+            "quote": "생일, 번호, 성, 키에 관한 네 조건은 자료가 있으면 판정 결과가 같습니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_e10fa0cf0d2b990ac6460404871c5ffc3e1a492521dcda74de0d764dd6ce87e2"
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "$A=\\{1,4,7,10\\}$에 $B=\\{4,6,10,12\\}$의 원소를 더하여 $A\\cup B$를 만든다."
+          },
+          {
+            "term": "합집합",
+            "src": "stem",
+            "quote": "$A=\\{1,4,7,10\\}$에 $B=\\{4,6,10,12\\}$의 원소를 더하여 $A\\cup B$를 만든다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "모든 원소의 합은 $A$에서보다 얼마만큼 증가하는가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합집합",
+            "src": "solution",
+            "quote": "이미 있는 $4,10$을 다시 세지 않습니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "어느 한쪽에 속하면 합집합에 포함하고 겹치는 원소는 한 번만 센다."
+          },
+          {
+            "term": "원소",
+            "src": "solution",
+            "quote": "새로 들어오는 원소는 $6,12$이므로 증가량은 $6+12=18$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_a64ad98a0744de13b467741ac88a3e1e5e56cb496e1617a06ba078a4be9b8403"
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "직선 $y=3x-1$에 수직이고 점 $(2,4)$를 지나는 직선이 $x+3y=b$이다."
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "직선 $y=3x-1$에 수직이고 점 $(2,4)$를 지나는 직선이 $x+3y=b$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$b$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "수직인 직선의 기울기는 $-1/3$이므로 $x+3y$가 일정합니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "수선",
+            "src": "solution",
+            "quote": "수직인 직선의 기울기는 $-1/3$이므로 $x+3y$가 일정합니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "직선 또는 평행한 두 변에 수직인 방향을 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "수선",
+            "src": "stem",
+            "quote": "직선 $y=3x-1$에 수직이고 점 $(2,4)$를 지나는 직선이 $x+3y=b$이다."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_4625235e001babe08c6470484e17335c07dec2f5d939a4b3d16fbcd18d6eeafa"
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "평행이동으로 점 $(a,5)$가 $(-1,8)$로, 점 $(4,0)$이 $(2,b)$로 옮겨진다."
+          },
+          {
+            "term": "평행이동",
+            "src": "stem",
+            "quote": "평행이동으로 점 $(a,5)$가 $(-1,8)$로, 점 $(4,0)$이 $(2,b)$로 옮겨진다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "$a-b$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행이동",
+            "src": "solution",
+            "quote": "두 점의 이동량은 같습니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대응하는 두 점의 각 좌표에 일정한 양을 더하거나 뺀다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_2c978877545a0024cb3db9e736a39874bbe2b51ab14712959d2ce539259605f9"
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "원 $x^2+y^2+4x-6y+c=0$의 반지름과 원 $(x-1)^2+y^2=9$의 반지름이 같다."
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $x^2+y^2+4x-6y+c=0$의 반지름과 원 $(x-1)^2+y^2=9$의 반지름이 같다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "1)^2+y^2=9$의 반지름이 같다. $c$는? [4.1점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "첫 원을 정리하면 $(x+2)^2+(y-3)^2=13-c$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "주어진 원을 완전제곱식으로 바꾼 다음 두 반지름의 제곱을 같게 둔다."
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "두 반지름의 제곱이 같아야 하므로 $13-c=9$에서 $c=4$입니",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_3f4e3760b8c245969437b2530a3748a094b2a8054ab514091bb700a1e3a63663"
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 $(a,2)$, $(2a,5)$, $(-6,8)$을 꼭짓점으로 하는 삼각형의 무게중심이 $y$축 위에 있다."
+          },
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "점 $(a,2)$, $(2a,5)$, $(-6,8)$을 꼭짓점으로 하는 삼각형의 무게중심이 $y$축 위에 있다."
+          },
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "점 $(a,2)$, $(2a,5)$, $(-6,8)$을 꼭짓점으로 하는 삼각형의 무게중심이 $y$축 위에 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$a$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "무게중심",
+            "src": "solution",
+            "quote": "$y$축 위 점의 $x$좌표는 0입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "무게중심의 좌표는 세 꼭짓점의 대응 좌표의 평균이다."
+          },
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "따라서 $(a+2a-6)/3=0$이고 $3a=6$에서 $a=2$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "세 꼭짓점의 좌표 합을 3으로 나누거나 주어진 평균에서 성분을 역산한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_f9b2eb8e185c7401ec2497d21a9ce0e6bda430d12506579df4b0bbc5f09f123a"
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "$x^2+y^2+2x-4y+8-t=0$이 반지름이 양수인 원을 나타내는 정수 $t$의 최솟값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "$x^2+y^2+2x-4y+8-t=0$이 반지름이 양수인 원을 나타내는 정수 $t$의 최솟값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "완전제곱한 식은 $(x+1)^2+(y-2)^2=t-3$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이차식을 제곱과 상수의 합으로 정리한다."
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "완전제곱한 식은 $(x+1)^2+(y-2)^2=t-3$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "중심에서 원 위의 점까지의 고정된 거리를 이용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "$x^2+y^2+2x-4y+8-t=0$이 반지름이 양수인 원을 나타내는 정수 $t$의 최솟값은?"
+          },
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "$x^2+y^2+2x-4y+8-t=0$이 반지름이 양수인 원을 나타내는 정수 $t$의 최솟값은?"
+          }
+        ]
+      },
+      "questionUid": "qid_v1_ef887b2b449b7af9755313d05ac602bc00e827db026d90e6a812ad9489253870"
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "포물선",
+            "src": "stem",
+            "quote": "직선 $y=2x+b$가 포물선 $y=x^2+4x+1$에 접한다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "직선 $y=2x+b$가 포물선 $y=x^2+4x+1$에 접한다."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "접점의 $x$좌표와 $b$의 합은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "접점의 $x$좌표와 $b$의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "접함",
+            "src": "solution",
+            "quote": "중근이면 $b=0$, 접점의 $x$좌표는 $-1$이므로 합은 $-1$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "서로 다른 교점이 하나라는 접촉 조건을 적용한다."
+          },
+          {
+            "term": "이차방정식",
+            "src": "solution",
+            "quote": "중근이면 $b=0$, 접점의 $x$좌표는 $-1$이므로 합은 $-1$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이차방정식이 중근을 가질 때 포물선과 직선이 접한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "접함",
+            "src": "stem",
+            "quote": "직선 $y=2x+b$가 포물선 $y=x^2+4x+1$에 접한다."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_a29448fa7ada2352163953d37a21fa8098cbd0391ef4c443f121d4dd5b8e3dde"
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평행이동",
+            "src": "stem",
+            "quote": "원 $(x-2)^2+(y+1)^2=4$를 $y$축 방향으로 $t$만큼 평행이동한다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "옮긴 원이 직선 $3x+4y=2$에 접하게 하는 가장 큰 $t$와 가장 작은 $t$의 차는?"
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $(x-2)^2+(y+1)^2=4$를 $y$축 방향으로 $t$만큼 평행이동한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "옮긴 원이 직선 $3x+4y=2$에 접하게 하는 가장 큰 $t$와 가장 작은 $t$의 차는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행이동",
+            "src": "solution",
+            "quote": "중심은 $(2,t-1)$, 반지름은 2입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대응하는 두 점의 각 좌표에 일정한 양을 더하거나 뺀다."
+          },
+          {
+            "term": "점과직선사이의거리",
+            "src": "solution",
+            "quote": "중심은 $(2,t-1)$, 반지름은 2입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "직선식에 점의 좌표를 대입하고 법선의 길이로 나누어 거리를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "접함",
+            "src": "stem",
+            "quote": "옮긴 원이 직선 $3x+4y=2$에 접하게 하는 가장 큰 $t$와 가장 작은 $t$의 차는?"
+          }
+        ]
+      },
+      "questionUid": "qid_v1_a346e617cf2c0320eae3129b340359f977ea6e03d001cd1f9e06b9fd45733314"
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "두 반직선이 점 $(1,2)$에서 출발하여 각각 $(6,2)$와 $(4,6)$을 지난다."
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "두 반직선이 점 $(1,2)$에서 출발하여 각각 $(6,2)$와 $(4,6)$을 지난다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "기울기",
+            "src": "stem",
+            "quote": "작은 각의 이등분선의 기울기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "각이등분선",
+            "src": "solution",
+            "quote": "이등변삼각형에서 밑변의 중점 $(5,4)$과 꼭짓점을 잇는 직선이 각을 이등분합니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "각의 이등분선이 만드는 길이의 비 또는 두 변에서의 등거리를 이용한다."
+          },
+          {
+            "term": "중점",
+            "src": "solution",
+            "quote": "이등변삼각형에서 밑변의 중점 $(5,4)$과 꼭짓점을 잇는 직선이 각을 이등분합니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_878ff5843d98091fee3647df000a8868d92d14d372c85bb04f1b7d230dacac36"
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "직선 $2x-y=1$을 사이에 두고 점 $A=(1,7)$와 $B=(4,b)$가 있다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "직선 $2x-y=1$을 사이에 두고 점 $A=(1,7)$와 $B=(4,b)$가 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$B$에서 직선까지의 거리가 $A$에서의 거리의 두 배일 때 $b$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "점과직선사이의거리",
+            "src": "solution",
+            "quote": "$B$의 거리분자는 반대 부호이고 절댓값이 두 배이므로 $8-b-1=12$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "직선식에 점의 좌표를 대입하고 법선의 길이로 나누어 거리를 구한다."
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "$B$의 거리분자는 반대 부호이고 절댓값이 두 배이므로 $8-b-1=12$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_4a482e2975dddd36cdd85af3e3421aa01856f2d9e168e8377e3ed837fbbe8115"
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "$A=(3,1)$이고 중심이 $(5,7)$인 원의 반지름은 $r$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "$AQ+QP$의 최솟값이 7일 때 $r$은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭이동",
+            "src": "solution",
+            "quote": "$A$의 $y$축 대칭점은 $(-3,1)$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "좌표의 교환 또는 부호 변화를 이용해 대응하는 점을 찾는다."
+          },
+          {
+            "term": "최단거리",
+            "src": "solution",
+            "quote": "대칭점과 중심을 잇는 선분이 $y$축을 지나므로 최단 경로의 길이는 $10-r$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이동 가능한 점들이 만들 수 있는 길이의 하한과 그 등호 조건을 찾는다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_c3216c396ced73990fd21645b6b7e1104421893b2e173cf6464194d2f5189597"
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "부분집합",
+            "src": "stem",
+            "quote": "전체집합 $U$의 두 부분집합 $A,B$에 대해 $D=(A-B)\\cup(B-A)$이다."
+          },
+          {
+            "term": "합집합",
+            "src": "stem",
+            "quote": "전체집합 $U$의 두 부분집합 $A,B$에 대해 $D=(A-B)\\cup(B-A)$이다."
+          },
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "전체집합 $U$의 두 부분집합 $A,B$에 대해 $D=(A-B)\\cup(B-A)$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "$D=A^c$이면 반드시 성립하는 등식은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭차집합",
+            "src": "solution",
+            "quote": "$A$에 속한 원소는 $D$에 속하지 않으므로 $B$에도 속해야 합니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "정확히 한쪽에만 속하는 원소를 두 차집합의 합으로 나눈다."
+          },
+          {
+            "term": "여집합",
+            "src": "solution",
+            "quote": "$A$에 속한 원소는 $D$에 속하지 않으므로 $B$에도 속해야 합니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "전체집합에서 해당 집합 바깥에 있는 원소를 취한다."
+          },
+          {
+            "term": "원소",
+            "src": "solution",
+            "quote": "$A$에 속한 원소는 $D$에 속하지 않으므로 $B$에도 속해야 합니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_dcf27b23116f33d272cbe8e48118eb02731b55d293d380ba5da9e190056f8782"
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "직선 $3x-4y+20=0$이 중심이 $(a,0)$이고 반지름이 $|a|$인 원에 접한다."
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "직선 $3x-4y+20=0$이 중심이 $(a,0)$이고 반지름이 $|a|$인 원에 접한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "양수 $a$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "접함",
+            "src": "solution",
+            "quote": "$a>0$이므로 중심에서 직선까지의 거리 $(3a+20)/5$가 $a$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "서로 다른 교점이 하나라는 접촉 조건을 적용한다."
+          },
+          {
+            "term": "점과직선사이의거리",
+            "src": "solution",
+            "quote": "$a>0$이므로 중심에서 직선까지의 거리 $(3a+20)/5$가 $a$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "직선식에 점의 좌표를 대입하고 법선의 길이로 나누어 거리를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "양수 $a$는?"
+          },
+          {
+            "term": "접함",
+            "src": "stem",
+            "quote": "직선 $3x-4y+20=0$이 중심이 $(a,0)$이고 반지름이 $|a|$인 원에 접한다."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_f84c86dcf74f794c30e32662d21388255f1f8251c6fdf3459d26dd9f5b77d0c5"
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "중심이 $C=(0,5)$인 원이 직선 $y=\\frac43x$에서 현 $BD$를 만든다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "중심이 $C=(0,5)$인 원이 직선 $y=\\frac43x$에서 현 $BD$를 만든다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "원의 반지름의 제곱은?"
+          },
+          {
+            "term": "거듭제곱",
+            "src": "stem",
+            "quote": "원의 반지름의 제곱은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "현의수직이등분성질",
+            "src": "solution",
+            "quote": "$CH$는 직선에 수직이므로 $CH=|3\\cdot5|/5=3$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "중심에서 현에 내린 수선이 현을 이등분하는 성질을 쓴다."
+          },
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "$CH$는 직선에 수직이므로 $CH=|3\\cdot5|/5=3$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "반지름을 빗변, 중심에서 현까지의 거리와 반현을 두 직각변으로 놓는다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_b3b54a22c5073cc522a648463f2341dc0663487636d8e2f8f4a128613d554e19"
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "유한집합 $A$의 진부분집합이 63개일 때 $A$의 원소 수를 구하시오."
+          },
+          {
+            "term": "부분집합",
+            "src": "stem",
+            "quote": "유한집합 $A$의 진부분집합이 63개일 때 $A$의 원소 수를 구하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "원소의개수",
+            "src": "stem",
+            "quote": "유한집합 $A$의 진부분집합이 63개일 때 $A$의 원소 수를 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "진부분집합",
+            "src": "solution",
+            "quote": "$n(A)=k$라 두면 부분집합은 $2^k$개이고 $A$ 자신만 제외한 진부분집합은 $2^k-1$개입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "부분집합",
+            "src": "solution",
+            "quote": "$n(A)=k$라 두면 부분집합은 $2^k$개이고 $A$ 자신만 제외한 진부분집합은 $2^k-1$개입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_f66cd681c59f6db2ae966e743e73cbcdadcccafaee6b55b3df7ef8bb61543f51"
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "세 꼭짓점 $A=(-2,6)$, $B=(4,0)$, $C=(6,-3)$에서 출발하여 각 변 $AB,BC,CA$를 같은 비 $1:2$로 내분한 점들로 삼각형을 만든다."
+          },
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "새 삼각형의 무게중심에서 $x$축까지의 거리를 구하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "새 삼각형의 무게중심에서 $x$축까지의 거리를 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "내분",
+            "src": "solution",
+            "quote": "세 내분점의 $y$좌표는 차례대로 $(2\\cdot6+0)/3=4$, $(0-3)/3=-1$, $(-6+6)/3=0$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "무게중심",
+            "src": "solution",
+            "quote": "따라서 무게중심의 $y$좌표는 $(4-1+0)/3=1$이고 $x$축까지의 거리는 1입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_cd307e4317dec58ae5853d521ab67d4719c0a28e061450941d1eda9d140e37a1"
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "호",
+            "src": "stem",
+            "quote": "도형 $f(x,y)=0$은 중심 $(2,1)$, 양 끝점 $(3,1),(2,2)$인 짧은 4분원호이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "작도",
+            "src": "stem",
+            "quote": "$f(2-y,x)=0$이 나타내는 원호의 중심과 끝점을 표시하여 그리시오."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "$f(2-y,x)=0$이 나타내는 원호의 중심과 끝점을 표시하여 그리시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭이동",
+            "src": "solution",
+            "quote": "원래 좌표 $(u,v)$는 $u=2-y$, $v=x$를 만족하므로 새 좌표는 $(v,2-u)$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "좌표의 교환 또는 부호 변화를 이용해 대응하는 점을 찾는다."
+          },
+          {
+            "term": "평행이동",
+            "src": "solution",
+            "quote": "원래 좌표 $(u,v)$는 $u=2-y$, $v=x$를 만족하므로 새 좌표는 $(v,2-u)$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "대응하는 두 점의 각 좌표에 일정한 양을 더하거나 뺀다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_d5f359cb72d2eac3d4362fde91fb5987c2ab110430567b4797099e6fa5226d34"
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 $P$가 $x$축 위를 움직이고 $A=(1,2)$, $B=(5,4)$일 때, $|PA-PB|$가 최대인 점 $P$와 $A$ 사이의 거리의 제곱을 구하는 과정을 서술하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "점 $P$가 $x$축 위를 움직이고 $A=(1,2)$, $B=(5,4)$일 때, $|PA-PB|$가 최대인 점 $P$와 $A$ 사이의 거리의 제곱을 구하는 과정을 서술하시오."
+          },
+          {
+            "term": "거듭제곱",
+            "src": "stem",
+            "quote": "점 $P$가 $x$축 위를 움직이고 $A=(1,2)$, $B=(5,4)$일 때, $|PA-PB|$가 최대인 점 $P$와 $A$ 사이의 거리의 제곱을 구하는 과정을 서술하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "$|PA-PB|\\le AB$이고, 등호는 $P$가 직선 $AB$에서 선분 $AB$ 바깥에 있을 때 성립합니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "두 좌표 차의 제곱합 또는 직선 위 점의 위치 관계로 거리를 비교한다."
+          },
+          {
+            "term": "일직선",
+            "src": "solution",
+            "quote": "$|PA-PB|\\le AB$이고, 등호는 $P$가 직선 $AB$에서 선분 $AB$ 바깥에 있을 때 성립합니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "거리 차가 두 고정점 사이 거리와 같으려면 세 점이 일직선에 놓이고 움직이는 점이 선분 바깥에 있어야 한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_e399e4d026a27cd1d92481c41291d0964c0d0cf7f748d636dd58007433294270"
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "복소수",
+            "src": "stem",
+            "quote": "$A=\\{z\\in\\mathbb C\\mid z^6=1\\}$, $B=\\{z\\in\\mat"
+          },
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "$A=\\{z\\in\\mathbb C\\mid z^6=1\\}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "X$, $X\\ne A$인 집합 $X$의 개수를 구하는 과정을 서술하시오. [7점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "인수분해하면 $z^6-1=(z-1)(z^2+z+1)(z+1)(",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "포함관계",
+            "src": "solution",
+            "quote": "1)(z+1)(z^2-z+1)$이므로 $B\\subseteq A$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "복소수 방정식의 해로 집합을 먼저 구하고, 필수·선택·제외되는 원소를 구분하여 부분집합을 센다. 포함배제의 원리는 쓰지 않는다."
+          },
+          {
+            "term": "부분집합",
+            "src": "solution",
+            "quote": "의 두 원소는 반드시 넣고 $A-B$의 네 원소는 각각 고를 수 있습니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "복소수 방정식의 해로 집합을 먼저 구하고, 필수·선택·제외되는 원소를 구분하여 부분집합을 센다. 포함배제의 원리는 쓰지 않는다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "포함관계",
+            "src": "stem",
+            "quote": "0\\}$이다. $A\\cap X=X$, $B\\cup X=X$, $X\\ne A$인 집합 $X$의 개수를 구하는"
+          },
+          {
+            "term": "진부분집합",
+            "src": "stem",
+            "quote": "p X=X$, $B\\cup X=X$, $X\\ne A$인 집합 $X$의 개수를 구하는 과정을 서술하시오"
+          }
+        ]
+      },
+      "questionUid": "qid_v1_833526f0b3ab2338dc8403c55e01ba24971b8ad9280359536b4b7ca1eca26a72"
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 $A=(-2,1)$, $B=(4,5)$를 지나는 원 위에 $\\angle APB=45^\\circ$인 점 $P$가 있다."
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "점 $A=(-2,1)$, $B=(4,5)$를 지나는 원 위에 $\\angle APB=45^\\circ$인 점 $P$가 있다."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "이 원의 중심 중 $y$좌표가 더 큰 점의 좌표를 구하는 과정을 서술하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "이 원의 중심 중 $y$좌표가 더 큰 점의 좌표를 구하는 과정을 서술하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "원주각",
+            "src": "solution",
+            "quote": "작은 중심각이 $90^\\circ$이므로 $M$에서 중심까지의 길이는 $MB$와 같고 방향은 $MB$에 수직입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 호에 대한 중심각이 원주각의 두 배라는 성질을 쓴다."
+          },
+          {
+            "term": "외심",
+            "src": "solution",
+            "quote": "현의 중점은 $M=(1,3)$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각형 꼭짓점에서 같은 거리에 있는 원의 중심 또는 그 반지름을 구한다."
+          },
+          {
+            "term": "중점",
+            "src": "solution",
+            "quote": "현의 중점은 $M=(1,3)$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_98ed370a79e0f95a9fac6dc35c64122da90dab3ff58a6003f67f4943974fe334"
+    }
+  ],
+  "review": {
+    "status": "REVIEWED",
+    "at": "2026-12-05",
+    "reviewers": [
+      {
+        "reviewer": "교차검토 B",
+        "ordinals": [
+          5,
+          20
+        ]
+      },
+      {
+        "reviewer": "교차검토 A",
+        "ordinals": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21
+        ]
+      }
+    ],
+    "sourceGitBlobSha": "8031365c826b49e72aedc42d624df0e205e644a9"
+  }
+}
