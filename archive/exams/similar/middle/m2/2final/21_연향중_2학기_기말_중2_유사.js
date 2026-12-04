@@ -510,7 +510,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "대표 도형의 삼각형 ADE와 사각형 DBCE 넓이비 4:5를 비교한다. G는 무게중심이고 DE∥BC인 대표 삼각형이다. 대표 넓이 4와 5의 두 영역을 표시하여 넓이비를 비교한다.",
+    "solutionImageCaption": "무게중심을 지나는 평행선에 의해 나뉜 삼각형과 사각형의 넓이를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
