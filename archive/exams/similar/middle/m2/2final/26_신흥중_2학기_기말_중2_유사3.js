@@ -27,7 +27,24 @@ window.questionBank = [
       "$7$"
     ],
     "answer": "③",
-    "solution": "오전에 남은 경기는 $3-1=2$종이고 오후에는 $5-2=3$종이다.\n두 목록의 경기가 다르고 한 경기만 신청하므로 $2+3=5$종이다.\n따라서 정답은 ③이다."
+    "solution": "오전에 남은 경기는 $3-1=2$종이고 오후에는 $5-2=3$종이다.\n두 목록의 경기가 다르고 한 경기만 신청하므로 $2+3=5$종이다.\n따라서 정답은 ③이다.",
+    "rpmPrimaryRecordId": "M2-RPM-225",
+    "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+    "templateKey": "TPL_M2_BASIC_COUNTING_ADD_CASES",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "오전에 남은 경기는 $3-1=2$종이고 오후에는 $5-2=3$종이다.",
+    "decisiveStep": "두 목록의 경기가 다르고 한 경기만 신청하므로 $2+3=5$종이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 1,
+      "sourceUid": "qid_v1_617467c162851083090fd298fce94d82913dcc85be9f4ecb6a1bebc4eb431226",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 2,
@@ -55,7 +72,24 @@ window.questionBank = [
       "$\\dfrac{2}{5}$"
     ],
     "answer": "②",
-    "solution": "3의 배수는 $3,6,9,12,15$이다.\n그중 홀수는 $3,9,15$의 세 개이므로 원하는 확률은 $3/15=1/5$이다.\n따라서 정답은 ②이다."
+    "solution": "3의 배수는 $3,6,9,12,15$이다.\n그중 홀수는 $3,9,15$의 세 개이므로 원하는 확률은 $3/15=1/5$이다.\n따라서 정답은 ②이다.",
+    "rpmPrimaryRecordId": "M2-RPM-232",
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "3의 배수는 $3,6,9,12,15$이다.",
+    "decisiveStep": "그중 홀수는 $3,9,15$의 세 개이므로 원하는 확률은 $3/15=1/5$이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 2,
+      "sourceUid": "qid_v1_c4442f6346ad2cee220588694030f6611e5a76f9bb67271c12a92ff06e53f241",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 3,
@@ -83,7 +117,34 @@ window.questionBank = [
       "$8$"
     ],
     "answer": "③",
-    "solution": "사다리 길이의 제곱은 $7^2+24^2=625$이다.\n옮긴 뒤 높이를 $h$라 하면 $h^2=625-15^2=400$이므로 $h=20$이다.\n따라서 $24-20=4$ m 낮아진다.\n따라서 정답은 ③이다."
+    "solution": "사다리 길이의 제곱은 $7^2+24^2=625$이다.\n옮긴 뒤 높이를 $h$라 하면 $h^2=625-15^2=400$이므로 $h=20$이다.\n따라서 $24-20=4$ m 낮아진다.\n따라서 정답은 ③이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q03-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q03-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q03-problem.svg",
+    "imageAlt": "사다리 발의 두 위치와 벽에 닿는 두 높이의 배치",
+    "imageCaption": "사다리 발의 두 위치와 벽에 닿는 두 높이의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q03-solution.svg",
+    "solutionImageAlt": "사다리 발의 두 위치와 벽에 닿는 두 높이의 관계",
+    "solutionImageCaption": "사다리 발의 두 위치와 벽에 닿는 두 높이의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-219",
+    "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+    "templateKey": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "사다리 길이의 제곱은 $7^2+24^2=625$이다.",
+    "decisiveStep": "옮긴 뒤 높이를 $h$라 하면 $h^2=625-15^2=400$이므로 $h=20$이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 3,
+      "sourceUid": "qid_v1_c65ceee2dc7db7eee862dde3f60c5ceff036bc70cfc63fa2489319e9873af8a7",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 4,
@@ -111,7 +172,34 @@ window.questionBank = [
       "$20$"
     ],
     "answer": "①",
-    "solution": "삼각형 ADE와 ABC의 닮음비는 $3:4$이므로 넓이비는 $9:16$이다.\n사다리꼴은 전체 16칸 중 7칸이다.\n한 칸이 $35/7=5$ cm²이므로 ADE의 넓이는 $9\\times 5=45$ cm²이다.\n따라서 정답은 ①이다."
+    "solution": "삼각형 ADE와 ABC의 닮음비는 $3:4$이므로 넓이비는 $9:16$이다.\n사다리꼴은 전체 16칸 중 7칸이다.\n한 칸이 $35/7=5$ cm²이므로 ADE의 넓이는 $9\\times 5=45$ cm²이다.\n따라서 정답은 ①이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q04-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q04-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q04-problem.svg",
+    "imageAlt": "닮은 삼각형에서 잘라 낸 사다리꼴의 배치",
+    "imageCaption": "닮은 삼각형에서 잘라 낸 사다리꼴의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q04-solution.svg",
+    "solutionImageAlt": "닮은 삼각형에서 잘라 낸 사다리꼴의 관계",
+    "solutionImageCaption": "닮은 삼각형에서 잘라 낸 사다리꼴의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-207",
+    "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+    "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "삼각형 ADE와 ABC의 닮음비는 $3:4$이므로 넓이비는 $9:16$이다.",
+    "decisiveStep": "사다리꼴은 전체 16칸 중 7칸이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 4,
+      "sourceUid": "qid_v1_0aad68438453b89d6436ae9ae4838ea46a047987a1261d3f55e82be5533a377d",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 5,
@@ -139,7 +227,34 @@ window.questionBank = [
       "1:2"
     ],
     "answer": "⑤",
-    "solution": "닮은 직각삼각형의 대응변에서 $AB^2=BC\\times BD$, $AC^2=BC\\times DC$이다.\n따라서 $AB^2:AC^2=BD:DC=1:4$이다.\n양의 길이의 비는 $AB:AC=1:2$이다.\n따라서 정답은 ⑤이다."
+    "solution": "닮은 직각삼각형의 대응변에서 $AB^2=BC\\times BD$, $AC^2=BC\\times DC$이다.\n따라서 $AB^2:AC^2=BD:DC=1:4$이다.\n양의 길이의 비는 $AB:AC=1:2$이다.\n따라서 정답은 ⑤이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q05-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q05-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q05-problem.svg",
+    "imageAlt": "빗변을 두 부분으로 나누는 직각삼각형의 높이의 배치",
+    "imageCaption": "빗변을 두 부분으로 나누는 직각삼각형의 높이의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q05-solution.svg",
+    "solutionImageAlt": "빗변을 두 부분으로 나누는 직각삼각형의 높이의 관계",
+    "solutionImageCaption": "빗변을 두 부분으로 나누는 직각삼각형의 높이의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-207",
+    "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+    "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "닮은 직각삼각형의 대응변에서 $AB^2=BC\\times BD$, $AC^2=BC\\times DC$이다.",
+    "decisiveStep": "따라서 $AB^2:AC^2=BD:DC=1:4$이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 5,
+      "sourceUid": "qid_v1_e6cfc7ae017a7b8a367f9727c5694da591b1ef8df9e42222e9a7f9e93004037d",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 6,
@@ -167,7 +282,34 @@ window.questionBank = [
       "$18$"
     ],
     "answer": "②",
-    "solution": "D는 BC의 중점이다.\n$GD=AD/3$, $HD=GD/3=AD/9$이다.\n따라서 $AH=8AD/9=24$에서 $AD=27$ cm이다.\n따라서 정답은 ②이다."
+    "solution": "D는 BC의 중점이다.\n$GD=AD/3$, $HD=GD/3=AD/9$이다.\n따라서 $AH=8AD/9=24$에서 $AD=27$ cm이다.\n따라서 정답은 ②이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q06-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q06-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q06-problem.svg",
+    "imageAlt": "중선 위의 무게중심 두 개와 그 사이의 구간의 배치",
+    "imageCaption": "중선 위의 무게중심 두 개와 그 사이의 구간의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q06-solution.svg",
+    "solutionImageAlt": "중선 위의 무게중심 두 개와 그 사이의 구간의 관계",
+    "solutionImageCaption": "중선 위의 무게중심 두 개와 그 사이의 구간의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-216",
+    "problemTypeKey": "PT_M2_CENTROID",
+    "templateKey": "TPL_M2_CENTROID_NESTED_MEDIAN_LENGTH",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "D는 BC의 중점이다.",
+    "decisiveStep": "$GD=AD/3$, $HD=GD/3=AD/9$이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 6,
+      "sourceUid": "qid_v1_8cc69fdcd42c4dd812276a533fcaed68d1083ee3ec494f03aa52dc387ccd2390",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 7,
@@ -195,7 +337,34 @@ window.questionBank = [
       "$48$"
     ],
     "answer": "①",
-    "solution": "세 중선이 전체를 넓이가 같은 여섯 삼각형으로 나누므로 한 조각은 8 cm²이다.\n사각형 AEGF가 차지하는 조각은 두 개이다.\n남는 네 조각의 넓이는 $4\\times 8=32$ cm²이다.\n따라서 정답은 ①이다."
+    "solution": "세 중선이 전체를 넓이가 같은 여섯 삼각형으로 나누므로 한 조각은 8 cm²이다.\n사각형 AEGF가 차지하는 조각은 두 개이다.\n남는 네 조각의 넓이는 $4\\times 8=32$ cm²이다.\n따라서 정답은 ①이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q07-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q07-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q07-problem.svg",
+    "imageAlt": "중선으로 나눈 도형에서 잘라 내는 부분의 배치",
+    "imageCaption": "중선으로 나눈 도형에서 잘라 내는 부분의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q07-solution.svg",
+    "solutionImageAlt": "중선으로 나눈 도형에서 잘라 내는 부분의 관계",
+    "solutionImageCaption": "중선으로 나눈 도형에서 잘라 내는 부분의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-217",
+    "problemTypeKey": "PT_M2_CENTROID",
+    "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "세 중선이 전체를 넓이가 같은 여섯 삼각형으로 나누므로 한 조각은 8 cm²이다.",
+    "decisiveStep": "사각형 AEGF가 차지하는 조각은 두 개이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 7,
+      "sourceUid": "qid_v1_37bfa244fde755d12efa7cd14619bd894994485e05bbc638c04af857c79fd745",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 8,
@@ -223,7 +392,34 @@ window.questionBank = [
       "$20$"
     ],
     "answer": "④",
-    "solution": "$AE\\parallel CD$이고 맞꼭지각이 같아 삼각형 AEF와 CDF는 닮는다. $AF:FC=AE:CD=1:2$이다.\n$AC=AF+FC=5+10=15$ cm이다.\n따라서 정답은 ④이다."
+    "solution": "$AE\\parallel CD$이고 맞꼭지각이 같아 삼각형 AEF와 CDF는 닮는다. $AF:FC=AE:CD=1:2$이다.\n$AC=AF+FC=5+10=15$ cm이다.\n따라서 정답은 ④이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q08-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q08-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q08-problem.svg",
+    "imageAlt": "대각선과 중점을 이은 선분의 교점 양쪽에 있는 삼각형의 배치",
+    "imageCaption": "대각선과 중점을 이은 선분의 교점 양쪽에 있는 삼각형의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q08-solution.svg",
+    "solutionImageAlt": "대각선과 중점을 이은 선분의 교점 양쪽에 있는 삼각형의 관계",
+    "solutionImageCaption": "대각선과 중점을 이은 선분의 교점 양쪽에 있는 삼각형의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-207",
+    "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+    "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "$AE\\parallel CD$이고 맞꼭지각이 같아 삼각형 AEF와 CDF는 닮는다.",
+    "decisiveStep": "$AF:FC=AE:CD=1:2$이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 8,
+      "sourceUid": "qid_v1_19c0e1e747e6dc2fb1a4996d8102336ed1e3687158c968bbf1093ec32d73da37",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 9,
@@ -251,7 +447,24 @@ window.questionBank = [
       "$24$"
     ],
     "answer": "④",
-    "solution": "같은 비율로 확대하므로 닮음비는 $9/6=3/2$이다.\n원래 남은 두 변의 합은 $6+8=14$이고 확대 후에는 $14\\times 3/2=21$이다.\n따라서 정답은 ④이다."
+    "solution": "같은 비율로 확대하므로 닮음비는 $9/6=3/2$이다.\n원래 남은 두 변의 합은 $6+8=14$이고 확대 후에는 $14\\times 3/2=21$이다.\n따라서 정답은 ④이다.",
+    "rpmPrimaryRecordId": "M2-RPM-207",
+    "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+    "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "같은 비율로 확대하므로 닮음비는 $9/6=3/2$이다.",
+    "decisiveStep": "원래 남은 두 변의 합은 $6+8=14$이고 확대 후에는 $14\\times 3/2=21$이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 9,
+      "sourceUid": "qid_v1_2a723af45bf10476cd4435f5fe4b97725956811c7bc6b1bd6eb99d2af578b597",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 10,
@@ -279,7 +492,24 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "①",
-    "solution": "입구가 빨강이면 출구는 세 가지이다.\n출구가 파랑이면 입구도 세 가지이다.\n입구가 빨강이고 출구가 파랑인 한 배치를 두 번 셌으므로 $3+3-1=5$가지이다.\n따라서 정답은 ①이다."
+    "solution": "입구가 빨강이면 출구는 세 가지이다.\n출구가 파랑이면 입구도 세 가지이다.\n입구가 빨강이고 출구가 파랑인 한 배치를 두 번 셌으므로 $3+3-1=5$가지이다.\n따라서 정답은 ①이다.",
+    "rpmPrimaryRecordId": "M2-RPM-225",
+    "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+    "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "입구가 빨강이면 출구는 세 가지이다.",
+    "decisiveStep": "출구가 파랑이면 입구도 세 가지이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 10,
+      "sourceUid": "qid_v1_e68b31165dc0442033782975da4471f40726fd078438005e63d9231d760239d3",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 11,
@@ -307,7 +537,24 @@ window.questionBank = [
       "두 수의 차는 2이다."
     ],
     "answer": "③",
-    "solution": "가장 작은 두 수가 1과 2이므로 최소 합은 3이다.\n예를 들어 1과 2를 뽑으면 합은 홀수이고 곱은 짝수이며 4가 없고 차는 1이다.\n따라서 나머지 설명은 언제나 참인 것은 아니다.\n따라서 정답은 ③이다."
+    "solution": "가장 작은 두 수가 1과 2이므로 최소 합은 3이다.\n예를 들어 1과 2를 뽑으면 합은 홀수이고 곱은 짝수이며 4가 없고 차는 1이다.\n따라서 나머지 설명은 언제나 참인 것은 아니다.\n따라서 정답은 ③이다.",
+    "rpmPrimaryRecordId": "M2-RPM-231",
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_PROBABILITY_PROPERTIES_APPLICATION_DEFINITION",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "가장 작은 두 수가 1과 2이므로 최소 합은 3이다.",
+    "decisiveStep": "예를 들어 1과 2를 뽑으면 합은 홀수이고 곱은 짝수이며 4가 없고 차는 1이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 11,
+      "sourceUid": "qid_v1_9ca30dda1e3668778c67186103283ecb3e5d7751ee87e9b0342dcfff666ea416",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 12,
@@ -335,7 +582,29 @@ window.questionBank = [
       "$\\dfrac{1}{6}$"
     ],
     "answer": "④",
-    "solution": "합이 7인 순서쌍은 6개이다.\n그중 $(1,6),(6,1)$은 두 눈의 차가 5여서 제외한다.\n나머지 4개가 조건을 만족하므로 확률은 $4/36=1/9$이다.\n따라서 정답은 ④이다."
+    "solution": "합이 7인 순서쌍은 6개이다.\n그중 $(1,6),(6,1)$은 두 눈의 차가 5여서 제외한다.\n나머지 4개가 조건을 만족하므로 확률은 $4/36=1/9$이다.\n따라서 정답은 ④이다.",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q12-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q12-solution.svg",
+    "solutionImageAlt": "합과 차 조건을 모두 만족하는 칸의 관계",
+    "solutionImageCaption": "합과 차 조건을 모두 만족하는 칸의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-233",
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "합이 7인 순서쌍은 6개이다.",
+    "decisiveStep": "그중 $(1,6),(6,1)$은 두 눈의 차가 5여서 제외한다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 12,
+      "sourceUid": "qid_v1_a73ff454559968e921795dc14c7d1282036acc6f325c56d44283532a9f1a48d2",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 13,
@@ -363,7 +632,29 @@ window.questionBank = [
       "$32$"
     ],
     "answer": "①",
-    "solution": "반원의 넓이는 지름의 제곱에 비례하므로 피타고라스 정리에 의해 두 작은 반원의 넓이의 합은 가장 큰 반원의 넓이와 같다.\n25칸의 넓이는 $50\\pi $이고 작은 반원은 9칸이다.\n따라서 넓이는 $50\\pi \\times 9/25=18\\pi $ cm²이다.\n따라서 정답은 ①이다."
+    "solution": "반원의 넓이는 지름의 제곱에 비례하므로 피타고라스 정리에 의해 두 작은 반원의 넓이의 합은 가장 큰 반원의 넓이와 같다.\n25칸의 넓이는 $50\\pi $이고 작은 반원은 9칸이다.\n따라서 넓이는 $50\\pi \\times 9/25=18\\pi $ cm²이다.\n따라서 정답은 ①이다.",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q13-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q13-solution.svg",
+    "solutionImageAlt": "직각삼각형의 세 변을 지름으로 하는 세 반원의 관계",
+    "solutionImageCaption": "직각삼각형의 세 변을 지름으로 하는 세 반원의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-223",
+    "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+    "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "반원의 넓이는 지름의 제곱에 비례하므로 피타고라스 정리에 의해 두 작은 반원의 넓이의 합은 가장 큰 반원의 넓이와 같다.",
+    "decisiveStep": "25칸의 넓이는 $50\\pi $이고 작은 반원은 9칸이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 13,
+      "sourceUid": "qid_v1_d544a09aff7aa6e450f2870d212c0764a9a966e6fba7c0ede4ac1937a6fc9c64",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 14,
@@ -391,7 +682,34 @@ window.questionBank = [
       "$36$"
     ],
     "answer": "④",
-    "solution": "삼각형 AEG와 ABD는 EG와 BD가 평행하여 닮는다. 중선에서 $AG:AD=2:3$이므로 넓이비는 $4:9$이다.\n$[ABD]=12\\times 9/4=27$ cm²이다.\n따라서 정답은 ④이다."
+    "solution": "삼각형 AEG와 ABD는 EG와 BD가 평행하여 닮는다. 중선에서 $AG:AD=2:3$이므로 넓이비는 $4:9$이다.\n$[ABD]=12\\times 9/4=27$ cm²이다.\n따라서 정답은 ④이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q14-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q14-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q14-problem.svg",
+    "imageAlt": "중선과 평행선에 의해 생긴 두 닮은 삼각형의 배치",
+    "imageCaption": "중선과 평행선에 의해 생긴 두 닮은 삼각형의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q14-solution.svg",
+    "solutionImageAlt": "중선과 평행선에 의해 생긴 두 닮은 삼각형의 관계",
+    "solutionImageCaption": "중선과 평행선에 의해 생긴 두 닮은 삼각형의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-217",
+    "problemTypeKey": "PT_M2_CENTROID",
+    "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "삼각형 AEG와 ABD는 EG와 BD가 평행하여 닮는다.",
+    "decisiveStep": "중선에서 $AG:AD=2:3$이므로 넓이비는 $4:9$이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 14,
+      "sourceUid": "qid_v1_4926285588f60ba2275fa909c620b952c2c7a23c64b3e2a78b7a1f304f20433e",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 15,
@@ -419,7 +737,34 @@ window.questionBank = [
       "$27$"
     ],
     "answer": "②",
-    "solution": "$9^2+12^2=15^2$이므로 두 짧은 변이 직각을 이룬다. 전체 넓이는 $9\\times 12/2=54$ cm²이다.\n중점을 이은 작은 삼각형의 닮음비는 $1:2$이므로 넓이는 $54/4=13.5$ cm²이다.\n따라서 정답은 ②이다."
+    "solution": "$9^2+12^2=15^2$이므로 두 짧은 변이 직각을 이룬다. 전체 넓이는 $9\\times 12/2=54$ cm²이다.\n중점을 이은 작은 삼각형의 닮음비는 $1:2$이므로 넓이는 $54/4=13.5$ cm²이다.\n따라서 정답은 ②이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q15-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q15-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q15-problem.svg",
+    "imageAlt": "직각삼각형의 두 변의 중점을 이은 선분의 배치",
+    "imageCaption": "직각삼각형의 두 변의 중점을 이은 선분의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q15-solution.svg",
+    "solutionImageAlt": "직각삼각형의 두 변의 중점을 이은 선분의 관계",
+    "solutionImageCaption": "직각삼각형의 두 변의 중점을 이은 선분의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-221",
+    "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+    "templateKey": "TPL_M2_PYTHAGOREAN_CONVERSE",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "$9^2+12^2=15^2$이므로 두 짧은 변이 직각을 이룬다.",
+    "decisiveStep": "전체 넓이는 $9\\times 12/2=54$ cm²이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 15,
+      "sourceUid": "qid_v1_353df82e37b1065f857154400a36ae0d38b687297f9ca289eeb6c52c1cd85c69",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 16,
@@ -447,7 +792,34 @@ window.questionBank = [
       "$21$"
     ],
     "answer": "②",
-    "solution": "평행한 두 밑변의 길이를 $2x,5x$라 두자. 중점연결정리에 따라 두 대각선 사이 구간은 밑변의 차의 절반이므로 $3x/2=9$이다.\n$x=6$이므로 합은 $7x=42$ cm이다.\n따라서 정답은 ②이다."
+    "solution": "평행한 두 밑변의 길이를 $2x,5x$라 두자. 중점연결정리에 따라 두 대각선 사이 구간은 밑변의 차의 절반이므로 $3x/2=9$이다.\n$x=6$이므로 합은 $7x=42$ cm이다.\n따라서 정답은 ②이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q16-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q16-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q16-problem.svg",
+    "imageAlt": "사다리꼴 중점선과 두 대각선의 교점의 배치",
+    "imageCaption": "사다리꼴 중점선과 두 대각선의 교점의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q16-solution.svg",
+    "solutionImageAlt": "사다리꼴 중점선과 두 대각선의 교점의 관계",
+    "solutionImageCaption": "사다리꼴 중점선과 두 대각선의 교점의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-212",
+    "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "평행한 두 밑변의 길이를 $2x,5x$라 두자.",
+    "decisiveStep": "중점연결정리에 따라 두 대각선 사이 구간은 밑변의 차의 절반이므로 $3x/2=9$이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 16,
+      "sourceUid": "qid_v1_691c34bc9178d83bffef629b4c678b5315e2d3ec8ca6bd17e6f1e7ee73a2c6da",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 17,
@@ -475,7 +847,29 @@ window.questionBank = [
       "$\\dfrac{1}{4}$"
     ],
     "answer": "⑤",
-    "solution": "둘째 상자의 수가 홀수일 확률을 $p$라 두면 독립성이 있으므로 $(1/3)p=1/4$이다.\n따라서 $p=3/4$이고, 짝수일 확률은 $1-3/4=1/4$이다.\n따라서 정답은 ⑤이다."
+    "solution": "둘째 상자의 수가 홀수일 확률을 $p$라 두면 독립성이 있으므로 $(1/3)p=1/4$이다.\n따라서 $p=3/4$이고, 짝수일 확률은 $1-3/4=1/4$이다.\n따라서 정답은 ⑤이다.",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q17-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q17-solution.svg",
+    "solutionImageAlt": "두 상자에서 모두 홀수를 뽑는 경로의 관계",
+    "solutionImageCaption": "두 상자에서 모두 홀수를 뽑는 경로의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "둘째 상자의 수가 홀수일 확률을 $p$라 두면 독립성이 있으므로 $(1/3)p=1/4$이다.",
+    "decisiveStep": "따라서 $p=3/4$이고, 짝수일 확률은 $1-3/4=1/4$이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 17,
+      "sourceUid": "qid_v1_7ef0aee03e242cbc373a376b96d0644decb3d60157ab3187f01d5ae41c80c458",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 18,
@@ -503,7 +897,24 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "③",
-    "solution": "십의 자리는 5 또는 7이어야 한다.\n십의 자리가 5이면 일의 자리는 3 또는 7이다.\n십의 자리가 7이면 일의 자리는 3 또는 5이다.\n따라서 $2+2=4$개이다.\n따라서 정답은 ③이다."
+    "solution": "십의 자리는 5 또는 7이어야 한다.\n십의 자리가 5이면 일의 자리는 3 또는 7이다.\n십의 자리가 7이면 일의 자리는 3 또는 5이다.\n따라서 $2+2=4$개이다.\n따라서 정답은 ③이다.",
+    "rpmPrimaryRecordId": "M2-RPM-227",
+    "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+    "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "십의 자리는 5 또는 7이어야 한다.",
+    "decisiveStep": "십의 자리가 7이면 일의 자리는 3 또는 5이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 18,
+      "sourceUid": "qid_v1_3d6c582c65d3fd14ab32dce99f6db9c6a909b797fe1a83dbda96f98357a0f343",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 19,
@@ -531,7 +942,34 @@ window.questionBank = [
       "$11$"
     ],
     "answer": "③",
-    "solution": "무게중심과 양 끝점을 이은 부분의 넓이는 각각 ABD, ADC의 $\\frac{1}{3}$이다.\n따라서 $[ABD]:[ADC]=12:8=3:2$이다.\n두 삼각형의 높이가 같아 $BD:DC=3:2$이므로 $BD=15\\times 3/5=9$ cm이다.\n따라서 정답은 ③이다."
+    "solution": "무게중심과 양 끝점을 이은 부분의 넓이는 각각 ABD, ADC의 $\\frac{1}{3}$이다.\n따라서 $[ABD]:[ADC]=12:8=3:2$이다.\n두 삼각형의 높이가 같아 $BD:DC=3:2$이므로 $BD=15\\times 3/5=9$ cm이다.\n따라서 정답은 ③이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q19-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q19-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q19-problem.svg",
+    "imageAlt": "두 삼각형에서 같은 비율을 차지하는 두 부분의 배치",
+    "imageCaption": "두 삼각형에서 같은 비율을 차지하는 두 부분의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q19-solution.svg",
+    "solutionImageAlt": "두 삼각형에서 같은 비율을 차지하는 두 부분의 관계",
+    "solutionImageCaption": "두 삼각형에서 같은 비율을 차지하는 두 부분의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-218",
+    "problemTypeKey": "PT_M2_CENTROID",
+    "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "무게중심과 양 끝점을 이은 부분의 넓이는 각각 ABD, ADC의 $\\frac{1}{3}$이다.",
+    "decisiveStep": "따라서 $[ABD]:[ADC]=12:8=3:2$이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 19,
+      "sourceUid": "qid_v1_a45d2ba127d81218414a18013b66d3585380335931f9bfc4dee9beaa8ac81a52",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 20,
@@ -559,7 +997,34 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "①",
-    "solution": "BD, DC의 중점 M, N을 잡으면 $MN=BC/2$이므로 $[AMN]=81/2$이다.\n삼각형 AGH와 AMN의 닮음비는 $2:3$이므로 $[AGH]=(81/2)\\times 4/9=18$ cm²이다.\n따라서 정답은 ①이다."
+    "solution": "BD, DC의 중점 M, N을 잡으면 $MN=BC/2$이므로 $[AMN]=81/2$이다.\n삼각형 AGH와 AMN의 닮음비는 $2:3$이므로 $[AGH]=(81/2)\\times 4/9=18$ cm²이다.\n따라서 정답은 ①이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q20-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q20-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q20-problem.svg",
+    "imageAlt": "두 중선과 무게중심을 잇는 선분이 만드는 삼각형의 배치",
+    "imageCaption": "두 중선과 무게중심을 잇는 선분이 만드는 삼각형의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q20-solution.svg",
+    "solutionImageAlt": "두 중선과 무게중심을 잇는 선분이 만드는 삼각형의 관계",
+    "solutionImageCaption": "두 중선과 무게중심을 잇는 선분이 만드는 삼각형의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-216",
+    "problemTypeKey": "PT_M2_CENTROID",
+    "templateKey": "TPL_M2_CENTROID_MIDPOINT_PARALLEL_PROOF",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "BD, DC의 중점 M, N을 잡으면 $MN=BC/2$이므로 $[AMN]=81/2$이다.",
+    "decisiveStep": "삼각형 AGH와 AMN의 닮음비는 $2:3$이므로 $[AGH]=(81/2)\\times 4/9=18$ cm²이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 20,
+      "sourceUid": "qid_v1_56cf50bba9ccbf6da41f4cafee8401c70d69f2e8d6cd6841bc961833387ebd5d",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 21,
@@ -581,7 +1046,29 @@ window.questionBank = [
     "content": "각각 1부터 4까지의 수와 1부터 6까지의 수가 같은 가능성으로 나오도록 만든 두 원판을 독립적으로 돌린다. 두 수의 합이 5 또는 8일 확률과 풀이 과정을 쓰시오. [4점]",
     "choices": [],
     "answer": "$\\dfrac{7}{24}$",
-    "solution": "전체 순서쌍은 $4\\times 6=24$개이다.\n합이 5이면 $(1,4),(2,3),(3,2),(4,1)$의 네 개이다.\n합이 8이면 $(2,6),(3,5),(4,4)$의 세 개이다.\n두 경우가 겹치지 않아 확률은 $7/24$이다."
+    "solution": "전체 순서쌍은 $4\\times 6=24$개이다.\n합이 5이면 $(1,4),(2,3),(3,2),(4,1)$의 네 개이다.\n합이 8이면 $(2,6),(3,5),(4,4)$의 세 개이다.\n두 경우가 겹치지 않아 확률은 $7/24$이다.",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q21-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q21-solution.svg",
+    "solutionImageAlt": "두 원판에서 합이 5 또는 8인 순서쌍의 관계",
+    "solutionImageCaption": "두 원판에서 합이 5 또는 8인 순서쌍의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-235",
+    "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "전체 순서쌍은 $4\\times 6=24$개이다.",
+    "decisiveStep": "합이 8이면 $(2,6),(3,5),(4,4)$의 세 개이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 21,
+      "sourceUid": "qid_v1_f06c8ab875a1f895aaf750068aaf601685173665eef66f8c0b451b26378ed02f",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 22,
@@ -603,7 +1090,34 @@ window.questionBank = [
     "content": "직사각형 ABCD의 내부에 점 P가 있다. PA의 제곱과 PC의 제곱의 합은 117이고 PB:PD=2:3이다. PB와 PD의 길이를 각각 구하고 풀이 과정을 쓰시오. [4점]",
     "choices": [],
     "answer": "PB=6, PD=9",
-    "solution": "P를 지나 직사각형의 변에 평행한 두 직선을 그으면 네 거리의 제곱을 피타고라스 정리로 나타낼 수 있다.\n두 대각선의 양 끝점까지의 거리 제곱을 더하면 가로·세로 부분의 제곱이 각각 한 번씩 나타나므로 $PB^2+PD^2=PA^2+PC^2=117$이다.\n$PB=2x, PD=3x$라 하면 $13x^2=117$에서 $x^2=9$이다.\n따라서 $x=3$이므로 $PB=6$, $PD=9$이다."
+    "solution": "P를 지나 직사각형의 변에 평행한 두 직선을 그으면 네 거리의 제곱을 피타고라스 정리로 나타낼 수 있다.\n두 대각선의 양 끝점까지의 거리 제곱을 더하면 가로·세로 부분의 제곱이 각각 한 번씩 나타나므로 $PB^2+PD^2=PA^2+PC^2=117$이다.\n$PB=2x, PD=3x$라 하면 $13x^2=117$에서 $x^2=9$이다.\n따라서 $x=3$이므로 $PB=6$, $PD=9$이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q22-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q22-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q22-problem.svg",
+    "imageAlt": "직사각형 안의 점에서 나눈 가로와 세로의 길이의 배치",
+    "imageCaption": "직사각형 안의 점에서 나눈 가로와 세로의 길이의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q22-solution.svg",
+    "solutionImageAlt": "직사각형 안의 점에서 나눈 가로와 세로의 길이의 관계",
+    "solutionImageCaption": "직사각형 안의 점에서 나눈 가로와 세로의 길이의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-223",
+    "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+    "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_ELIMINATION",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "P를 지나 직사각형의 변에 평행한 두 직선을 그으면 네 거리의 제곱을 피타고라스 정리로 나타낼 수 있다.",
+    "decisiveStep": "$PB=2x, PD=3x$라 하면 $13x^2=117$에서 $x^2=9$이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 22,
+      "sourceUid": "qid_v1_33b6b4c45ee7983bf87a820fe9e2a004d929065de07ed81ec66002d47da5ff61",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   },
   {
     "id": 23,
@@ -625,6 +1139,33 @@ window.questionBank = [
     "content": "평행사변형 ABCD에서 AB의 연장선 위에 BE=2AB인 점 E를 잡았다. 선분 DE와 BC의 교점을 F라 하고 삼각형 DFC의 넓이는 8 cm²라 한다. (1) BF:FC [2점] (2) 평행사변형 ABCD의 넓이 [5점] (3) 삼각형 EBF의 넓이 [5점]를 각각 구하고 풀이 과정을 쓰시오.",
     "choices": [],
     "answer": "(1) 2:1 (2) 48 cm² (3) 32 cm²",
-    "solution": "삼각형 EBF와 EAD는 평행선 때문에 닮고 $EB:EA=2:3$이다.\n따라서 $BF=2AD/3$이고 $FC=AD/3$이므로 $BF:FC=2:1$이다.\n삼각형 DFC는 평행사변형과 높이가 같고 밑변이 $\\frac{1}{3}$이므로 평행사변형 넓이의 $1/6$이다.\n전체 넓이는 $8\\times 6=48$ cm²이다.\n삼각형 EAD는 삼각형 ABD의 3배여서 넓이가 $24\\times 3=72$ cm²이다.\n닮음비를 제곱하여 $[EBF]=72\\times 4/9=32$ cm²이다."
+    "solution": "삼각형 EBF와 EAD는 평행선 때문에 닮고 $EB:EA=2:3$이다.\n따라서 $BF=2AD/3$이고 $FC=AD/3$이므로 $BF:FC=2:1$이다.\n삼각형 DFC는 평행사변형과 높이가 같고 밑변이 $\\frac{1}{3}$이므로 평행사변형 넓이의 $1/6$이다.\n전체 넓이는 $8\\times 6=48$ cm²이다.\n삼각형 EAD는 삼각형 ABD의 3배여서 넓이가 $24\\times 3=72$ cm²이다.\n닮음비를 제곱하여 $[EBF]=72\\times 4/9=32$ cm²이다.",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q23-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_기말_중2_유사3/q23-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_기말_중2_유사3/q23-problem.svg",
+    "imageAlt": "변을 연장해 얻은 닮은 삼각형과 남은 부분의 배치",
+    "imageCaption": "변을 연장해 얻은 닮은 삼각형과 남은 부분의 배치",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_신흥중_2학기_기말_중2_유사3/q23-solution.svg",
+    "solutionImageAlt": "변을 연장해 얻은 닮은 삼각형과 남은 부분의 관계",
+    "solutionImageCaption": "변을 연장해 얻은 닮은 삼각형과 남은 부분의 관계",
+    "solutionImageSize": "full",
+    "rpmPrimaryRecordId": "M2-RPM-214",
+    "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "NONE",
+    "primaryMethod": "삼각형 EBF와 EAD는 평행선 때문에 닮고 $EB:EA=2:3$이다.",
+    "decisiveStep": "삼각형 EAD는 삼각형 ABD의 3배여서 넓이가 $24\\times 3=72$ cm²이다.",
+    "provenance": {
+      "kind": "SIMILAR_FROM_ORIGINAL",
+      "sourceExam": "26_신흥중_2학기_기말_중2_기출",
+      "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceQid": 23,
+      "sourceUid": "qid_v1_3d3d16269b846ef2976d41ccff520cc10b7008569b7fe83f96ef92fb9fe46eb3",
+      "sourceFileBlobSha1AtCreation": "640eba50e70c00b9f179a072bdb6cc788afc48fa",
+      "variationType": "EXAM_FOLLOWUP"
+    }
   }
 ];
