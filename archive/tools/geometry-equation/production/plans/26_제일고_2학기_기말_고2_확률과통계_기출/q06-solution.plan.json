@@ -1,0 +1,67 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "X",
+        "mean": "48",
+        "sd": "6",
+        "label": "X"
+      }
+    ],
+    "ticks": [
+      "42",
+      "48",
+      "51"
+    ],
+    "zAxis": true,
+    "shades": [
+      {
+        "from": "42",
+        "to": "48",
+        "color": "BLUE"
+      },
+      {
+        "from": "48",
+        "to": "51",
+        "color": "WARM"
+      }
+    ],
+    "areaLabels": [
+      {
+        "shade": 0,
+        "text": "0.3413"
+      },
+      {
+        "shade": 1,
+        "text": "0.1915"
+      }
+    ]
+  },
+  "sourceQuote": "$X\\sim B\\left(192,\\dfrac14\\right",
+  "caption": "정규근사에서 42부터 48까지와 48부터 51까지의 넓이를 합한다.",
+  "accessibilityDescription": "정규근사에서 42부터 48까지와 48부터 51까지의 넓이를 합한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평균 48, 표준편차 6",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "42,51의 z=-1,0.5와 두 표 값",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.zAxis",
+        "chart.shades",
+        "chart.areaLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표준화 경계와 합할 두 영역을 나눈다."
+  ]
+}

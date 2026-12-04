@@ -4,7 +4,7 @@
   "hierarchy": "standardUnitKey -> subUnitKey -> problemTypeKey -> templateKey",
   "semanticRegistrySharedAcrossCurricula": true,
   "problemTypeCount": 22,
-  "templateCount": 39,
+  "templateCount": 41,
   "foundationPack": "PROBABILITY_STATISTICS",
   "ownerPack": "PROBABILITY_STATISTICS",
   "problemTypes": [
@@ -2581,6 +2581,34 @@
           "decisiveEvidence": "카드의 조건별 원소 개수를 각각 직접 열거하여 비교"
         }
       ]
+    },
+    {
+      "templateKey": "TPL_STANDARD_SCORE_COMPARISON",
+      "canonicalLabelKo": "표준점수 비교",
+      "definition": "서로 다른 평균과 표준편차를 이용하여 각 관측값을 표준점수로 환산한 뒤 비교한다.",
+      "aliases": [],
+      "ownerPack": "PROBABILITY_STATISTICS",
+      "parentProblemTypeKey": "PT_NORMAL_DISTRIBUTION",
+      "status": "ACTIVE",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_784ee2afa4cec0f66963e0ce349452f5c9dc4cbd55e2f0f6416cb6c7a8491af8"
+      ],
+      "internalSkeleton": "각 집단의 관측값에서 평균을 빼고 표준편차로 나눈다. 주어진 환산식과 점수 방향을 적용하여 같은 척도에서 순서를 정한다."
+    },
+    {
+      "templateKey": "TPL_SAMPLE_PROPORTION_DISTRIBUTION",
+      "canonicalLabelKo": "표본비율의 분포",
+      "definition": "표본비율의 평균과 표준오차를 이용하여 표본비율의 확률을 계산하거나 확률 경계를 결정한다.",
+      "aliases": [],
+      "ownerPack": "PROBABILITY_STATISTICS",
+      "parentProblemTypeKey": "PT_STATISTICAL_ESTIMATION",
+      "status": "ACTIVE",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_558d49a037bc654ba91408b6910eff6d46fbd4771e733a8914224128f5301235"
+      ],
+      "internalSkeleton": "모비율과 표본 크기로 표본비율의 평균과 표준오차를 구한다. 비율 경계를 표준화하여 정규근사 구간 또는 꼬리 확률을 읽거나, 주어진 확률에서 경계를 역산한다."
     }
   ],
   "externalReferences": {

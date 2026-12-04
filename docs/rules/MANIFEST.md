@@ -18,8 +18,8 @@ The hashes below are recomputed from the current working tree. A source-pack or 
 - 01_CANONICAL/JS아카이브_세부단원_운영규칙_v1.md | 16671 bytes | sha256 119555a95335390da37e1e8be3685467bc5b7039c3959293ec581531e5d31e55
 - 01_CANONICAL/JS아카이브_문항메타_파운데이션_운영규칙_v1.md | 59213 bytes | sha256 f24566984b8d7bc9fdeb43f36cddc8d643ed4b36e3c85dd595e81b5e6ee79ac9
 - 01_CANONICAL/taxonomy/rpm-primary-v1.0/README.md | 1839 bytes | sha256 3e093ce89158ec59a7a97477334de49861a5709fa93d700e95f27634bacb3332
-- 01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json | 577777 bytes | sha256 a63b6022bdf3a037c7930eaebb2bc6633c57e518094411b4c5c18b41a6558c63
-- 01_CANONICAL/JS아카이브_표준단원키_마스터테이블.md | 75412 bytes | sha256 18514a0e890e38a3661fc9f3682c3aca0a4b2b2613c9a4224716d7dd5d777bb6
+- 01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json | 578227 bytes | sha256 be521e5955465d646f3e6d740014dfec963a61fa0278d3ace78f261c02dee1f5
+- 01_CANONICAL/JS아카이브_표준단원키_마스터테이블.md | 76091 bytes | sha256 2174d13773a66d4f2120cfb1196051632802b3bf53fc7c2281518f5c24eb2712
 - 01_CANONICAL/JS아카이브룰북_v2.6.md | 95682 bytes | sha256 670645d73151fa69debc43b4bb1c6f6d0d84f58047c07f340f4cff1ec2a88833
 - 01_CANONICAL/JS아카이브_difficultyBucket_5단계_운영규칙_v1.3.md | 38634 bytes | sha256 3afb7c110d922847a058a550117b4abd6035b26683771ece21ebcd2f3985f638
 - 02_PIPELINES/COMMON_PROTOCOL_v1.2.10.md | 203308 bytes | sha256 96d82f4f937ea70a4644f808a35f246375cc030a78979829689324e3f5435c9f

@@ -1,0 +1,54 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "신뢰구간(%)",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3726/125",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5274/125",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE",
+        "hideSetLabel": true
+      },
+      {
+        "kind": "POINTS",
+        "label": "표본비율(%)",
+        "band": false,
+        "points": [
+          {
+            "id": "M",
+            "value": "36",
+            "hideName": true
+          }
+        ]
+      }
+    ],
+    "axisVariable": false
+  },
+  "caption": "백분율 척도의 신뢰구간 양 끝은 29.808%, 42.192%이고 표본비율은 중심인 36%이다.",
+  "accessibilityDescription": "백분율 척도의 신뢰구간 양 끝은 29.808%, 42.192%이고 표본비율은 중심인 36%이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "백분율 척도의 신뢰구간 양 끝은 29.808%, 42.192%이고 표본비율은 중심인 36%이다.",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.points"
+      ],
+      "sourceQuote": "구간의 양 끝을 소수로 바꾸면 0.29808과 0.42192이다"
+    }
+  ],
+  "newVisualInformation": [
+    "백분율 척도의 신뢰구간 양 끝은 29.808%, 42.192%이고 표본비율은 중심인 36%이다."
+  ]
+}

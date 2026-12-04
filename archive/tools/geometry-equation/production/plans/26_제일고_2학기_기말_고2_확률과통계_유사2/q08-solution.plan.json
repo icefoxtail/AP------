@@ -1,0 +1,43 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "X",
+        "mean": "30",
+        "sd": "2",
+        "label": "표본평균"
+      }
+    ],
+    "ticks": [
+      "30",
+      "34"
+    ],
+    "zAxis": true,
+    "shades": [
+      {
+        "from": "34",
+        "to": null,
+        "color": "BLUE"
+      }
+    ]
+  },
+  "caption": "표본평균 34 이상인 오른쪽 꼬리는 평균 30에서 두 표준오차 떨어진 곳부터 시작한다.",
+  "accessibilityDescription": "표본평균 34 이상인 오른쪽 꼬리는 평균 30에서 두 표준오차 떨어진 곳부터 시작한다.",
+  "sourceQuote": "표본평균의 평균은 30이다",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "표본평균 34 이상인 오른쪽 꼬리는 평균 30에서 두 표준오차 떨어진 곳부터 시작한다.",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표본평균 34 이상인 오른쪽 꼬리는 평균 30에서 두 표준오차 떨어진 곳부터 시작한다."
+  ]
+}
