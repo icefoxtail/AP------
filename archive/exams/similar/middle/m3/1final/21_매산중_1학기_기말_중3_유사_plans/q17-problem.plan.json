@@ -1,69 +1,25 @@
 {
-  "capability": "piecewise-polynomial-spike-v1",
-  "graphPlan": {
-    "family": "piecewise-polynomial",
-    "pieces": [
-      {
-        "coefficients": [
-          "4",
-          "2",
-          "1/2"
-        ]
-      }
+  "figureType": "coordinate_parabola",
+  "axes": {
+    "xRange": [
+      -6,
+      4
     ],
-    "breakpoints": [],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
-    },
-    "requiredPoints": [
-      {
-        "id": "P1",
-        "x": "-2",
-        "y": "2",
-        "marker": "NONE"
-      },
-      {
-        "id": "P2",
-        "x": "0",
-        "y": "4",
-        "marker": "NONE"
-      },
-      {
-        "id": "P3",
-        "x": "-4",
-        "y": "4",
-        "marker": "NONE"
-      }
-    ],
-    "axisTickValues": {
-      "x": [],
-      "y": []
-    },
-    "overlays": {
-      "points": [
-        {
-          "id": "O",
-          "x": "0",
-          "y": "0",
-          "coordinates": true
-        }
-      ]
-    }
+    "yRange": [
+      -2,
+      6
+    ]
   },
-  "caption": "위로 열린 포물선이 두 좌표축과 함께 그려져 있다.",
-  "accessibilityDescription": "곡선의 가장 낮은 점은 세로축 왼쪽, 가로축 위쪽에 있다. 곡선 전체가 가로축보다 위에 있고 오른쪽 가지가 세로축을 지난다.",
-  "sourceConditions": [
-    {
-      "id": "source-graph",
-      "condition": "원래 포물선의 축에 대한 위치와 표시된 가로축 및 세로축 눈금.",
-      "mappedTo": [
-        "graphPlan.pieces",
-        "graphPlan.requiredPoints",
-        "graphPlan.axisTickValues"
-      ]
-    }
-  ],
-  "newVisualInformation": [
-    "위로 열린 포물선이 두 좌표축과 함께 그려져 있다."
+  "parabola": {
+    "expr": "0.5*(x+2)^2 + 2",
+    "vertex": [
+      -2,
+      2
+    ]
+  },
+  "labels": [
+    "O",
+    "x",
+    "y"
   ]
 }

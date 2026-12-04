@@ -740,11 +740,6 @@ window.questionBank = [
   },
   {
     "id": 17,
-    "image": "assets/images/21_매산중_1학기_기말_중3_유사/q17-problem.svg",
-    "imageAlt": "곡선의 가장 낮은 점은 세로축 왼쪽, 가로축 위쪽에 있다. 곡선 전체가 가로축보다 위에 있고 오른쪽 가지가 세로축을 지난다.",
-    "imageCaption": "위로 열린 포물선이 두 좌표축과 함께 그려져 있다.",
-    "imageSize": "full",
-    "imagePlanRef": "archive/exams/similar/middle/m3/1final/21_매산중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

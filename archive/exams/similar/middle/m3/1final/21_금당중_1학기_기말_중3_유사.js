@@ -545,11 +545,6 @@ window.questionBank = [
   },
   {
     "id": 13,
-    "image": "assets/images/21_금당중_1학기_기말_중3_유사/q13-problem.svg",
-    "imageAlt": "그래프가 세로축의 눈금 6과 가로축의 눈금 −3, 3을 지난다. 두 가로축 교점 사이에서 곡선은 가로축 위에 있다.",
-    "imageCaption": "포물선이 세로축 위에서 가장 높고 가로축과 두 곳에서 만난다.",
-    "imageSize": "full",
-    "imagePlanRef": "archive/exams/similar/middle/m3/1final/21_금당중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -877,11 +872,6 @@ window.questionBank = [
   },
   {
     "id": 20,
-    "image": "assets/images/21_금당중_1학기_기말_중3_유사/q20-problem.svg",
-    "imageAlt": "가로축의 눈금은 왼쪽부터 −3, −2, 1이다. 곡선은 첫 눈금의 위쪽에서 내려와 두 번째 눈금에서 가로축을 통과하고, 세로축과 세 번째 눈금에서는 가로축보다 낮다. 그 오른쪽에서 다시 가로축을 지난다.",
-    "imageCaption": "위로 열린 포물선과 가로축의 세 눈금이 표시되어 있다.",
-    "imageSize": "full",
-    "imagePlanRef": "archive/exams/similar/middle/m3/1final/21_금당중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",
