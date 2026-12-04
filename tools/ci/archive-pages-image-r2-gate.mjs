@@ -213,6 +213,7 @@ async function main() {
 
   const urlFor = file => r2UrlFor(file, { prefix: opt.imagePrefix, r2Base: opt.r2Base });
   let verdict = "IMAGE_ORDER_NOT_NEEDED", detail = plan.reason, failed = false;
+  let verifiedSvgs = [];
   if (plan.failed) { verdict = "IMAGE_ORDER_FAIL"; failed = true; }
   else if (plan.files.length) {
     const expected = new Map(plan.files.map(file => [file, gitImageIdentity({ file, cwd })]));
@@ -225,22 +226,24 @@ async function main() {
     });
     failed = result.verdict !== "pass";
     if (process.env.ARCHIVE_VERIFIED_R2_SVGS) {
-      try {
-        const missing = new Set(result.missing.map(item => item.file));
-        const files = [...expected].filter(([file]) => file.endsWith(".svg") && !missing.has(file));
-        const sha = git(["rev-parse", "HEAD"], cwd).trim();
-        const output = process.env.ARCHIVE_VERIFIED_R2_SVGS;
-        fs.mkdirSync(path.dirname(output), { recursive: true });
-        fs.writeFileSync(output + ".tmp", JSON.stringify({ schemaVersion: 1, sha, files }));
-        fs.renameSync(output + ".tmp", output);
-      } catch (error) {
-        console.warn(`SVG_DEFECT_REPORT_INPUT_ERROR ${error.message}`);
-      }
+      const missing = new Set(result.missing.map(item => item.file));
+      verifiedSvgs = [...expected].filter(([file]) => file.toLowerCase().endsWith(".svg") && !missing.has(file));
     }
     verdict = failed ? "IMAGE_ORDER_FAIL" : "IMAGE_ORDER_PASS";
     detail = failed
       ? `${plan.reason}. ${result.missing.length} of ${result.checked} still missing on ${opt.r2Base} after ${opt.timeoutMinutes} min: ${result.missing.slice(0, 5).map(m => `${m.file} (${m.detail})`).join("; ")}${result.missing.length > 5 ? "; ..." : ""}`
       : `${plan.reason}. All ${result.checked} canonical URLs serve the exact registered SHA-256 bytes on ${opt.r2Base}`;
+  }
+  if (process.env.ARCHIVE_VERIFIED_R2_SVGS) {
+    try {
+      const sha = git(["rev-parse", "HEAD"], cwd).trim();
+      const output = process.env.ARCHIVE_VERIFIED_R2_SVGS;
+      fs.mkdirSync(path.dirname(output), { recursive: true });
+      fs.writeFileSync(output + ".tmp", JSON.stringify({ schemaVersion: 1, sha, files: verifiedSvgs }));
+      fs.renameSync(output + ".tmp", output);
+    } catch (error) {
+      console.warn(`SVG_DEFECT_REPORT_INPUT_ERROR ${error.message}`);
+    }
   }
   console.log(`${verdict}: ${detail}`);
   if (failed) {
