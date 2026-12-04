@@ -1,25 +1,43 @@
 {
-  "capability": "piecewise-polynomial-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "piecewise-polynomial",
-    "pieces": [
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -6,
+      5
+    ],
+    "curves": [
       {
+        "id": "f",
+        "kind": "Y_OF_X",
         "coefficients": [
           "0",
           "0",
           "3"
-        ]
-      }
-    ],
-    "breakpoints": [],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
-    },
-    "requiredPoints": [
+        ],
+        "domain": [
+          "-6/5",
+          "6/5"
+        ],
+        "label": "y=3x^2",
+        "color": "BLUE"
+      },
       {
-        "id": "V",
-        "x": "0",
-        "y": "0"
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-4"
+        ],
+        "domain": [
+          "-6/5",
+          "6/5"
+        ],
+        "label": "y=-4x^2",
+        "color": "WARM"
       }
     ],
     "axisTickValues": {
@@ -96,129 +114,41 @@
           ],
           "fill": "LIGHT"
         }
-      ],
-      "lines": [
-        {
-          "id": "L1",
-          "x": "1",
-          "style": "DASHED",
-          "label": "l"
-        },
-        {
-          "id": "L4",
-          "slope": "0",
-          "intercept": "-4",
-          "style": "DASHED",
-          "label": "y=-4"
-        }
-      ]
-    },
-    "referenceCurves": [
-      {
-        "id": "g",
-        "coefficients": [
-          "0",
-          "0",
-          "-4"
-        ],
-        "intersectionX": [
-          "0"
-        ]
-      }
-    ],
-    "coordinateBand": {
-      "hide": [
-        "V"
       ]
     }
   },
-  "caption": "△ABO=3, AB=2이므로 a=3; BD:CD=3:4에서 b=-4, a+b=-1.",
-  "accessibilityDescription": "△ABO=3, AB=2이므로 a=3; BD:CD=3:4에서 b=-4, a+b=-1.",
+  "caption": "삼각형 ABO의 밑변 2와 넓이 3에서 a=3을 얻고, BD와 CD의 길이비 3:4에서 b=−4를 얻으므로 a+b=−1이다.",
+  "accessibilityDescription": "위로 열린 포물선은 A(−1, 3)과 B(1, 3)을 지나고, 아래로 열린 포물선은 C(1, −4)를 지난다. 원점 O와 두 점 A, B를 이은 삼각형의 넓이는 3이다. D(1, 0)를 기준으로 BD는 3, CD는 4이다.",
   "newVisualInformation": [
-    "문제축 작도 위에 독립 풀이의 중간 좌표·관계 표시",
-    "원본 SVG의 두 보조 직선 x=1 및 y=-4를 DASHED 실제 라인으로 추가; P축은 y=-4 숫자 라벨을 h로 대체"
+    "삼각형 ABO와 위쪽 포물선의 A, B에서 높이 3과 밑변 2를 확인한다.",
+    "아래쪽 포물선 위 C의 높이 −4와 위쪽 포물선 위 B의 높이 3을 이름 붙인 두 곡선에서 비교한다."
   ],
   "sourceQuote": "다음 그림은 이차함수 $y = ax^2$, $y = bx^2$의 그래프이다. $y = ax^2$의 그래프 위의 두 점을 $\\mathrm{A, B}$라 하고, $y = bx^2$의 그래프 위의 점을 $\\mathrm{C}$라 하",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "원문의 포물선 다항식·계수 조건을 엔진 그래프 계수에 연결",
-      "mappedTo": "graphPlan.pieces[0].coefficients"
+      "condition": "넓이 3인 삼각형 ABO의 두 꼭짓점은 x=−1, 1에서 위쪽 포물선 위에 놓인다.",
+      "mappedTo": "graphPlan.curves[0].coefficients"
     },
     {
       "id": "c2",
-      "condition": "점 V의 그래프 위 수학 좌표",
-      "mappedTo": "graphPlan.requiredPoints[0]"
+      "condition": "아래쪽 포물선 위인 C(1, −4)에서 BD:CD=3:4이다.",
+      "mappedTo": "graphPlan.curves[1].coefficients"
     },
     {
       "id": "c3",
-      "condition": "제2곡선 g의 함수식과 대응 교점",
-      "mappedTo": "graphPlan.referenceCurves[0].coefficients"
+      "condition": "두 포물선의 원점과 A, B, C, D를 원문과 같은 위치에 나타낸다.",
+      "mappedTo": "graphPlan.overlays.points"
     },
     {
       "id": "c4",
-      "condition": "points O의 기하 사실",
-      "mappedTo": "graphPlan.overlays.points[0]"
-    },
-    {
-      "id": "c5",
-      "condition": "points A의 기하 사실",
-      "mappedTo": "graphPlan.overlays.points[1]"
-    },
-    {
-      "id": "c6",
-      "condition": "points B의 기하 사실",
-      "mappedTo": "graphPlan.overlays.points[2]"
-    },
-    {
-      "id": "c7",
-      "condition": "points C의 기하 사실",
-      "mappedTo": "graphPlan.overlays.points[3]"
-    },
-    {
-      "id": "c8",
-      "condition": "points D의 기하 사실",
-      "mappedTo": "graphPlan.overlays.points[4]"
-    },
-    {
-      "id": "c9",
-      "condition": "segments AB의 기하 사실",
-      "mappedTo": "graphPlan.overlays.segments[0]"
-    },
-    {
-      "id": "c10",
-      "condition": "segments AO의 기하 사실",
-      "mappedTo": "graphPlan.overlays.segments[1]"
-    },
-    {
-      "id": "c11",
-      "condition": "segments BO의 기하 사실",
-      "mappedTo": "graphPlan.overlays.segments[2]"
-    },
-    {
-      "id": "c12",
-      "condition": "segments BD의 기하 사실",
-      "mappedTo": "graphPlan.overlays.segments[3]"
-    },
-    {
-      "id": "c13",
-      "condition": "segments DC의 기하 사실",
-      "mappedTo": "graphPlan.overlays.segments[4]"
-    },
-    {
-      "id": "c14",
-      "condition": "polygons T의 기하 사실",
-      "mappedTo": "graphPlan.overlays.polygons[0]"
-    },
-    {
-      "id": "xGuide",
-      "condition": "원본 B,C,D를 지나는 x=1 점선 보조직선",
-      "mappedTo": "graphPlan.overlays.lines[0]"
-    },
-    {
-      "id": "yGuide",
-      "condition": "원본 C를 지나는 수평 y=-4 점선(학생용은 보조선 h로 무수치 표기)",
-      "mappedTo": "graphPlan.overlays.lines[1]"
+      "condition": "삼각형 ABO와 수직선분 BD, DC로 넓이와 길이비를 나타낸다.",
+      "mappedTo": "graphPlan.overlays.segments"
     }
-  ]
+  ],
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "C"
+  }
 }
