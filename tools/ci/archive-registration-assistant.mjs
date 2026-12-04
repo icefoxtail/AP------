@@ -119,7 +119,8 @@ function matches(issue, check) {
     if (marker[1] === checkKey(check)) return true;
     // Bind an issue first diagnosed by asset path to its subsequently discovered UID.
     if (check.uid) return marker[1] === digest(check.asset, check.role || '', check.code);
-    return issue.body.includes(`- 대상: \`${check.asset}\`\n`) &&
+    return (issue.body.includes(`- 대상: \`${check.asset}\`\n`) ||
+      issue.body.includes(`- 미해결 자산: \`${check.asset}\`\n`)) &&
       issue.body.includes(`- 그림 역할: \`${check.role}\`\n`) &&
       issue.body.includes(`- 오류 코드: \`${check.code}\`\n`);
   }
@@ -138,14 +139,14 @@ export function parseCheckReport(report) {
         (check.location && !visible(check.location))) {
       throw new Error('Invalid archive content-check row');
     }
-    const key = checkKey(check);
-    // A shared role can reference several assets. A verified failure takes precedence.
+    const key = JSON.stringify([checkKey(check), check.asset]);
+    // Several files can belong to one UID and role. Keep each file's outcome.
     if (results.get(key)?.status !== 'fail') results.set(key, check);
   }
   return { sha: report.sha, checks: [...results.values()] };
 }
 
-function summarizeCheck(check, sha, run, priorMarker) {
+function summarizeCheck(check, sha, run, priorMarker, outstanding) {
   const firstSha = priorMarker?.[2] || sha;
   const target = check.uid || check.asset;
   const label = `${target} ${check.role || ''} ${check.code}`.trim();
@@ -157,6 +158,7 @@ function summarizeCheck(check, sha, run, priorMarker) {
     `- 검사 결과: ${status}`,
     ...(check.uid ? [`- UID: \`${check.uid}\``] : []),
     `- 대상: \`${check.asset}\``,
+    ...[...outstanding].sort().map(asset => `- 미해결 자산: \`${asset}\``),
     ...(check.role ? [`- 그림 역할: \`${check.role}\``] : []),
     ...(check.location ? [`- 검사 위치: \`${check.location}\``] : []),
     ...(visible(check.sourceExamRef) ? [`- 시험지: \`${check.sourceExamRef}\``] : []),
@@ -171,22 +173,42 @@ function summarizeCheck(check, sha, run, priorMarker) {
 
 export function reconcileCheckReport(report, run, issues, { save, canAdvance }) {
   const { sha, checks } = parseCheckReport(report);
+  const groups = new Map();
   for (const check of checks) {
-    const issue = issues.find(candidate => matches(candidate, check));
-    if (!issue && check.status === 'pass') continue;
-    if (issue && check.status === 'pass') {
-      const affected = issue.body.match(/^- 대상: `([^`\n]+)`$/m)?.[1];
-      if (affected && affected !== check.asset) continue;
-    }
+    const key = checkKey(check);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(check);
+  }
+  for (const group of groups.values()) {
+    const failure = group.find(row => row.status === 'fail');
+    const issue = issues.find(candidate => group.some(row => matches(candidate, row)));
+    if (!issue && !failure) continue;
     const prior = issue?.body?.match(CONTENT_MARKER);
     if (prior) {
       if (prior[3] !== sha && !canAdvance(prior[3], sha)) continue;
       if (prior[3] === sha && Number(prior[4]) > Number(run.id)) continue;
-      if (issue.state === 'closed' && check.status === 'pass' && prior[3] === sha) continue;
+      if (issue.state === 'closed' && !failure && prior[3] === sha) continue;
     }
-    // Pages may only know the path. Keep the UID established by the registrar.
-    const uid = check.uid || issue?.body.match(/^- UID: `([^`\n]+)`$/m)?.[1];
-    const update = summarizeCheck({ ...check, uid }, sha, run, prior);
+    const affected = issue?.body.match(/^- 대상: `([^`\n]+)`$/m)?.[1];
+    const outstanding = new Set(Array.from(issue?.body.matchAll(/^- 미해결 자산: `([^`\n]+)`$/gm) || [], match => match[1]));
+    if (!outstanding.size && issue?.state === 'open' && affected) outstanding.add(affected);
+    const rechecked = group.find(row => outstanding.has(row.asset) || row.asset === affected);
+    if (!failure && !rechecked) continue;
+    for (const row of group) {
+      if (row.status === 'fail') outstanding.add(row.asset);
+      else outstanding.delete(row.asset);
+    }
+    const observed = failure || rechecked;
+    const uid = observed.uid || issue?.body.match(/^- UID: `([^`\n]+)`$/m)?.[1];
+    const asset = failure?.asset || outstanding.values().next().value || observed.asset;
+    const check = { ...observed, uid, asset, status: outstanding.size ? 'fail' : 'pass' };
+    if (asset !== observed.asset) {
+      // This remaining file wasn't inspected by this run; don't attribute its sibling's location to it.
+      delete check.location;
+      delete check.sourceExamRef;
+      delete check.sourceQid;
+    }
+    const update = summarizeCheck(check, sha, run, prior, outstanding);
     if (issue?.state === update.state && issue.body === update.body) continue;
     const saved = save(issue, update);
     if (issue) Object.assign(issue, saved);
