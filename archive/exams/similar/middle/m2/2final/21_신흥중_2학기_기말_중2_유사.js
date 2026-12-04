@@ -240,7 +240,8 @@ window.questionBank = [
     "image": "assets/images/21_신흥중_2학기_기말_중2_유사/q5-problem.svg",
     "imageAlt": "삼각형 ABC의 무게중심 G와 삼각형 GBC의 무게중심 G', 변 BC의 중점 D를 나타낸 그림이다.",
     "imageCaption": "삼각형 ABC의 무게중심 G와 삼각형 GBC의 무게중심 G', 변 BC의 중점 D를 나타낸 그림이다.",
-    "imageSize": "full",
+    "imageSize": "full"
+  ,
     "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q5-solution.svg",
     "solutionImageAlt": "G는 삼각형 ABC의 무게중심이고 G′는 삼각형 GBC의 무게중심이다. 색으로 구별한 두 영역은 각각 [△G′BD]=4cm², [△AGC]=24cm²이다.",
     "solutionImageCaption": "두 무게중심이 만드는 서로 다른 넓이의 영역을 비교한다.",
@@ -334,7 +335,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-101",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "합동인 5-12-13 삼각형 두 개에서 AC=CE=13이고 ∠ACE=90°이다. 따라서 삼각형 ACE의 넓이는 169/2 cm²이다.",
+    "solutionImageCaption": "두 합동 직각삼각형과 그 사이에 생긴 직각이등변삼각형 ACE를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -429,7 +436,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-091",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "무게중심과 내심의 같은 높이에서 DE=8cm를 구하는 닮음 관계를 나타낸다. AB=15, AC=9이고 G,I는 각각 무게중심과 내심이다. DE가 BC와 평행하고 내심의 높이는 3이다. BC=12, DE=8로 닮음비 2:3을 읽는다.",
+    "solutionImageCaption": "무게중심과 내심의 같은 높이에서 평행선과 닮음비를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -925,7 +938,8 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 20,
-    "variationType": "NUMERIC",
+    "variationType": "NUMERIC"
+  ,
     "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q20-solution.svg",
     "solutionImageAlt": "첫째 주사위 눈 x와 둘째 주사위 눈 y의 모든 36가지 경우에서 x+y≤6 및 |x−y|≤1을 만족하는 7칸을 강조한다.",
     "solutionImageCaption": "x+y≤6 및 |x−y|≤1 조건을 만족하는 순서쌍을 주사위 36칸 표에서 강조한다.",
@@ -969,7 +983,8 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-101",
     "sourceQid": 21,
-    "variationType": "NUMERIC",
+    "variationType": "NUMERIC"
+  ,
     "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q21-solution.svg",
     "solutionImageAlt": "두 정사각형에서 BE=15, EF=8, BF=17인 직각삼각형을 나타낸다. 두 정사각형 변 길이 7 및 8을 표시한다. BF를 연결하여 15-8-17의 피타고라스 관계를 보여 준다.",
     "solutionImageCaption": "두 정사각형의 밑변과 빗변을 연결하여 피타고라스 관계를 나타낸다.",

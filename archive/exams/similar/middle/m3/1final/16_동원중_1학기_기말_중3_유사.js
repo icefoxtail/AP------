@@ -939,7 +939,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_동원중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_동원중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/16_동원중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설용 대표 예시 a=-1, p=-2, q=3: 아래쪽으로 열리고 꼭짓점은 제2사분면이다.",
+    "solutionImageCaption": "해설용 대표 예시 a=-1, p=-2, q=3: 아래쪽으로 열리고 꼭짓점은 제2사분면이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

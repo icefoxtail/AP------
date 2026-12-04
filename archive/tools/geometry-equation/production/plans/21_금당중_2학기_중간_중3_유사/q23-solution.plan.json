@@ -4,7 +4,7 @@
   "panels": [
     {
       "caption": {
-        "text": "(1) 현의 수직이등분"
+        "text": "(1) AB=18cm, AH=9cm"
       },
       "plan": {
         "capability": "construction-spike-v1",
@@ -156,17 +156,25 @@
           }
         ],
         "planeMarks": {
-          "expressionLabels": [
+          "expressionLabels": [],
+          "dimensions": [
             {
-              "id": "len",
-              "ownerSegment": "sAB",
-              "text": "18",
-              "unit": "cm"
+              "id": "AB18",
+              "from": "A",
+              "to": "B",
+              "label": "18",
+              "unit": "cm",
+              "style": "CURVE",
+              "side": "BELOW"
             },
             {
-              "id": "halfX",
-              "ownerSegment": "sAH",
-              "text": "9"
+              "id": "AH9",
+              "from": "A",
+              "to": "H",
+              "label": "9",
+              "unit": "cm",
+              "style": "CURVE",
+              "side": "ABOVE"
             }
           ]
         },
@@ -185,7 +193,22 @@
           "width": 520,
           "height": 420
         },
-        "caption": "(1) 길이 18cm인 현 AB의 중점 H에 중심 O에서 수선을 내렸다."
+        "labelHints": {
+          "AB18-label": {
+            "prefer": "below-left",
+            "nudge": [
+              -8,
+              8
+            ]
+          },
+          "AH9-label": {
+            "prefer": "above-left",
+            "nudge": [
+              -8,
+              -8
+            ]
+          }
+        }
       }
     },
     {
@@ -451,12 +474,11 @@
         "coordinateCanvas": {
           "width": 520,
           "height": 420
-        },
-        "caption": "(2) 두 현 AB와 CD의 중심으로부터의 거리가 같고 AB=7cm이다."
+        }
       }
     }
   ],
-  "caption": "문항 23 해설: 현에 내린 수선은 현을 이등분하며 중심에서 거리가 같은 두 현의 길이는 같다.",
+  "caption": "해설 그림: (1) AB=18 cm인 현의 절반 AH=9 cm, (2) 중심 O에서 거리가 같은 두 현의 길이를 비교한다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -469,7 +491,7 @@
       "mappedTo": "INDEPENDENT_SOLUTION_REVIEW"
     }
   ],
-  "accessibilityDescription": "풀이의 도형 관계를 확인한다. 현에 내린 수선은 현을 이등분하며 중심에서 거리가 같은 두 현의 길이는 같다.",
+  "accessibilityDescription": "첫 도형에서 현 AB=18 cm의 절반은 AH=9 cm이다. 둘째 도형에서 중심 O로부터의 거리가 같은 두 현은 각각 7 cm이다.",
   "newVisualInformation": [
     "문제에 주어진 점·선·각·길이 관계를 나타낸 실제 도형",
     "문제의 각·선분·원 관계를 해설과 대조하는 도식"

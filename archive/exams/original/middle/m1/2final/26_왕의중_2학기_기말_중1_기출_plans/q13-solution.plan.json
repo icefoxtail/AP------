@@ -1,0 +1,42 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CONE",
+      "radius": 9,
+      "height": 12
+    }
+  ],
+  "dims": [
+    {
+      "radius": "bottom"
+    },
+    {
+      "height": true
+    },
+    {
+      "slant": true
+    }
+  ],
+  "section": {
+    "kind": "AXIAL"
+  },
+  "caption": "전개도에서 접어 만든 원뿔",
+  "sourceQuote": "원뿔의 높이는 $12\\text{ cm}$이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반지름 9, 높이 12, 모선 15",
+      "mappedTo": "solids[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "세 치수",
+      "mappedTo": "dims"
+    }
+  ],
+  "newVisualInformation": [
+    "전개도에서 얻은 반지름을 원뿔에 표시"
+  ]
+}

@@ -237,7 +237,8 @@
         ],
         "value": 53.130102354,
         "label": "x",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "labelPlacement": "LEADER"
       },
       {
         "id": "angle_ACB",
@@ -267,17 +268,23 @@
         "id": "l_sAC_1",
         "ownerSegment": "sAC",
         "text": "1",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "labelAt": "MID",
+        "side": "LEFT",
+        "ownership": "NEAREST"
       },
       {
         "id": "l_sAD_1",
         "ownerSegment": "sAD",
         "text": "1",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "labelAt": "END",
+        "side": "RIGHT",
+        "ownership": "NEAREST"
       }
     ]
   },
-  "caption": "반지름 1인 사분원과 수직선분 BC, DE를 이용한 삼각비 관계",
+  "caption": "중심 A인 사분원에서 반지름 AC=AD=1이다. 선분 BC와 DE는 AD에 수직이다.",
   "sourceQuote": "다음 그림과 같이 반지름의 길이가 $1$인 사분원에 대하여 옳은 것을 <보기>에서 모두 고른 것은? (단, 중심은 $A$, 반지름은 $\\overline{AC} = \\overline{AD} = 1$, $\\overline{CB} \\perp \\overline{AD}$, $\\overline{ED} \\perp \\overline{AD}$이고 $\\angle CAB = x^\\circ$, $\\angle ACB = y^\\circ$, $\\angle AED = z^\\circ$이다.) <보기> (ㄱ) $\\sin x^\\circ = \\overline{BC}$     (ㄴ) $\\cos y^\\circ = \\overline{BC}$ (ㄷ) $\\tan z^\\circ = \\overline{DE}$     (ㄹ) $\\cos x^\\circ = \\overline{AB}$",
   "sourceConditions": [
     {
@@ -341,7 +348,7 @@
       "mappedTo": "planeMarks.arcs[0]"
     }
   ],
-  "accessibilityDescription": "16_왕의중_2학기_기말_중3_유사 5번 문제의 주어진 조건을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+  "accessibilityDescription": "중심 A인 사분원의 반지름 AC와 AD는 각각 1이다. BC와 DE는 반지름 AD에 수직이고 각 CAB, ACB, AED를 x, y, z로 표시한다.",
   "newVisualInformation": [
     "주어진 관계와 구해야 할 요소를 엔진 도형의 그리기 필드에 대응"
   ],

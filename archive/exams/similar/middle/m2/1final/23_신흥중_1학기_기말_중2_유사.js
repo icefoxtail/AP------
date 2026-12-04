@@ -49,7 +49,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 1,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_신흥중_1학기_기말_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "5를 포함하지 않는 오른쪽 반직선",
+    "solutionImageCaption": "5를 포함하지 않는 오른쪽 반직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -569,7 +573,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_신흥중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "가로 증가량 4와 세로 감소량 12",
+    "solutionImageCaption": "가로 증가량 4와 세로 감소량 12",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -617,7 +625,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_신흥중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "가로 2와 세로 4에서 얻는 기울기",
+    "solutionImageCaption": "가로 2와 세로 4에서 얻는 기울기",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -758,7 +770,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_신흥중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "같은 x에서 y값이 7만큼 증가",
+    "solutionImageCaption": "같은 x에서 y값이 7만큼 증가",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -805,7 +821,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_신흥중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "평행한 두 직선과 주어진 점",
+    "solutionImageCaption": "평행한 두 직선과 주어진 점",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -903,7 +923,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 19,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_신흥중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "음의 기울기와 양의 y절편의 대표 개형",
+    "solutionImageCaption": "음의 기울기와 양의 y절편의 대표 개형",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1075,7 +1099,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_신흥중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "가로 3, 아래로 9의 기울기 삼각형",
+    "solutionImageCaption": "가로 3, 아래로 9의 기울기 삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

@@ -96,7 +96,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "4보다 작은 자연수",
+    "solutionImageCaption": "4보다 작은 자연수",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -145,7 +149,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 3,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q3-solution.svg",
+    "solutionImageAlt": "4를 포함하는 오른쪽 반직선",
+    "solutionImageCaption": "4를 포함하는 오른쪽 반직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -192,7 +200,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "두 해집합의 열린 경계가 일치",
+    "solutionImageCaption": "두 해집합의 열린 경계가 일치",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -762,7 +774,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "음의 기울기, 양의 절편, 위로 이동",
+    "solutionImageCaption": "음의 기울기, 양의 절편, 위로 이동",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -809,7 +825,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 17,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "가로 4, 세로 5의 기울기 삼각형",
+    "solutionImageCaption": "가로 4, 세로 5의 기울기 삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -856,7 +876,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "음의 기울기와 두 절편",
+    "solutionImageCaption": "음의 기울기와 두 절편",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -904,7 +928,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "수직 밑변 12, 수평 높이 6",
+    "solutionImageCaption": "수직 밑변 12, 수평 높이 6",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -951,7 +979,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "가로 4 증가, 세로 3 감소",
+    "solutionImageCaption": "가로 4 증가, 세로 3 감소",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1078,7 +1110,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "사용 개월 수와 비용(만원)",
+    "solutionImageCaption": "사용 개월 수와 비용(만원)",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1119,6 +1155,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_향림중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "위로 4만큼 이동한 평행선",
+    "solutionImageCaption": "위로 4만큼 이동한 평행선",
+    "solutionImageSize": "full"
   }
 ];

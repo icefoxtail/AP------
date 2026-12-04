@@ -1,0 +1,53 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "1",
+      "-8",
+      "16"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      1.5
+    ],
+    "viewport": [
+      -1,
+      1.5,
+      -2,
+      12
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 0.25,
+        "y": 0
+      }
+    ]
+  },
+  "caption": "진리집합이 한 점일 때 이차함수는 x축에 접한다",
+  "accessibilityDescription": "진리집합이 한 점일 때 이차함수는 x축에 접한다",
+  "sourceQuote": "[키포인트] $P\\cap Q^C=\\varnothing$이면 $P\\",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "16(x−1/4)²=16x²−8x+1",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "P=Q={1/4}",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이차부등식의 해가 접점 하나만 남는 관계"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "neededCapability": "HETEROGENEOUS_COORDINATE_GRID_2X2: four independent equal-unit coordinate panels mixing isolated points, a full circle, infinite straight lines, polynomial/radical curves, and a sideways parabola; preserve all branches and continuation arrows.",
+  "sourceArchiveFile": "archive/exams/similar/high/h1/2final/26_팔마고_2학기_기말_고1_유사.js",
+  "questionOrdinal": 4,
+  "slot": "P",
+  "sourceConditions": [
+    {
+      "id": "question",
+      "condition": "<보기>의 네 그래프 중 $y$가 $x$의 함수인 것만을 있는 대로 고른 것은?",
+      "mappedTo": [
+        "spec.panels"
+      ]
+    }
+  ],
+  "spec": {
+    "layout": {
+      "rows": 2,
+      "columns": 2
+    },
+    "coordinateUnits": "equal in x and y",
+    "axisTickValues": [
+      -2,
+      -1,
+      1,
+      2
+    ],
+    "allCurvesComplete": true,
+    "isolatedPointsClosed": true,
+    "naturalSqrtEndpointClosed": true,
+    "continuationArrows": true,
+    "panels": [
+      {
+        "label": "ㄱ",
+        "kind": "isolated-points",
+        "points": [
+          [
+            -2,
+            1
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "curveExtent": "EXACTLY_LISTED_POINTS"
+      },
+      {
+        "label": "ㄴ",
+        "kind": "polyline",
+        "points": [
+          [
+            -2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "endpointArrows": true,
+        "curveExtent": "TWO_INFINITE_RAYS"
+      },
+      {
+        "label": "ㄷ",
+        "kind": "isolated-points",
+        "points": [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "curveExtent": "EXACTLY_LISTED_POINTS"
+      },
+      {
+        "label": "ㄹ",
+        "kind": "vertical-line",
+        "x": 1,
+        "curveExtent": "ENTIRE_LINE"
+      }
+    ],
+    "viewWindow": [
+      -3,
+      3,
+      -3,
+      3
+    ]
+  },
+  "manualFallback": {
+    "taskId": "20261203-palma-h1-similar-q04-P",
+    "assetPath": "archive/assets/images/26_팔마고_2학기_기말_고1_유사/q04.svg",
+    "status": "RENDERED_AND_LINKED",
+    "styleWitness": "archive/assets/images/26_팔마고_2학기_기말_고1_기출/q06-solution.svg",
+    "styleWitnessMetadata": {
+      "graphStyleVersion": "AP_GRAPH_PRINT_V1_1_DRAFT",
+      "geometryStyleVersion": "AP_GEOMETRY_PRINT_V1_0_DRAFT",
+      "geometryPreset": "GEOMETRY_STANDARD"
+    },
+    "style": {
+      "curveStroke": 2.1,
+      "axisStroke": 1.2,
+      "tickStroke": 0.8,
+      "pointRadius": 4,
+      "foreground": "#111",
+      "background": "#fff",
+      "mathFontPx": [
+        18,
+        20,
+        21
+      ],
+      "panelFontPx": 24,
+      "typesetter": "Repository MathJax SVG / pinned NotoSansKR outlines"
+    },
+    "sourceSpec": "archive-work/2026-bokseong-palma-h1-similar/palma-q04-figure-specs.json",
+    "visualReviewRef": "archive-work/2026-bokseong-palma-h1-similar/palma-q04-visual-review.json",
+    "svgSha256": "8532065f612a448bf99eb496b60a58dbe8e1a60cc1a66eacbbeb301b94b0cb4a",
+    "studentBrowserStatus": "NOT_RUN"
+  },
+  "engineRenderStatus": "NOT_APPLICABLE_CAPABILITY_PENDING",
+  "publicationStatus": "NOT_PUBLISHED"
+}

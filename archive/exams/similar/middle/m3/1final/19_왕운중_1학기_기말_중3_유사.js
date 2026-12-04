@@ -702,7 +702,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_왕운중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_왕운중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/19_왕운중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "포물선과 직선의 교점은 A(-2,4), B(3,9)이고 y절편은 P(0,6)이다. OP=6은 두 삼각형의 공통 밑변이며, A와 B에서 y축까지의 수직거리는 각각 2와 3이다.",
+    "solutionImageCaption": "해설: OP=6은 △AOP와 △BOP의 공통 밑변이다. y축에 수직인 높이는 각각 2와 3이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,

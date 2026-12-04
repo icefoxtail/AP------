@@ -47,7 +47,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "첫 원 그림에는 길이 8인 두 현과 원주각 34°가 표시되어 있다. 둘째 원 그림에는 115° 원주각과 작은 중심각 130°가 표시되어 있으며, x_1=34°, x_2=130°의 합은 164°이다.",
+    "solutionImageCaption": "첫 그림에서 같은 길이 8인 두 현에 대응하는 원주각은 각각 34°이다. 둘째 그림에서 115° 원주각에 대응하는 작은 중심각은 130°이다. 두 값의 합은 164°이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_2학기_기말_중3_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -247,7 +253,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "한 원에서 원주각 APB는 40°, CQD는 20°이고 호 CD와 호 DE의 길이는 각각 4cm이다. 두 원주각이 보는 호 AB와 호 CD를 나타낸다.",
+    "solutionImageCaption": "원주각 40°와 20°가 보는 호의 길이를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_2학기_기말_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,

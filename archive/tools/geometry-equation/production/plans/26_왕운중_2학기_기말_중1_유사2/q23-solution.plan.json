@@ -1,0 +1,70 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60"
+    ],
+    "xTitle": "독서 시간(분)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          2,
+          5,
+          9,
+          8,
+          4,
+          2
+        ]
+      }
+    ],
+    "showValues": true,
+    "highlightClasses": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "classSums": [
+      {
+        "classes": [
+          4,
+          5
+        ],
+        "label": "6",
+        "unit": "명"
+      },
+      {
+        "classes": [
+          0,
+          1,
+          2
+        ],
+        "label": "16",
+        "unit": "명"
+      }
+    ]
+  },
+  "caption": "계급 경계와 도수의 분포",
+  "accessibilityDescription": "계급 경계와 도수의 분포이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "서답형 3. 다음은 어느 반 학생들의 하루 독서 시간을 조사한 도수분포다각형이다. 다음 물음에 답하고 그 과정을 서술하시오.\n\n(a) 독서 시간이 긴 순서로 $8$번째인 학생이 속하는 계급을 $a$분 이상 $b$분 미만이라 할 때, $a$, $b$의 값을 구하시오. (2점)\n(b) 조사한 학생 전체의 수를 구하시오. (3점)\n(c) 독서 시간이 $30$분 미만인 학생의 상대도수를 구하는 과정을 서술하시오. (2점) (7점)",
+      "mappedTo": "chart",
+      "sourceQuote": "서답형 3. 다음은 어느 반 학생들의 하루 독서 시간을 조사한 도"
+    }
+  ],
+  "newVisualInformation": [
+    "긴쪽누적6명다음계급과30분미만누적16명을구별해두질문의방향을보인다."
+  ]
+}

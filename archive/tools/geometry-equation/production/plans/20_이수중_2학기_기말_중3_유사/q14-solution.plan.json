@@ -1,5 +1,9 @@
 {
   "capability": "construction-spike-v1",
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
     "realization": {
@@ -184,19 +188,6 @@
   "planeMarks": {
     "angles": [
       {
-        "id": "aCAD",
-        "refs": [
-          "C",
-          "A",
-          "D"
-        ],
-        "value": 105,
-        "label": "105°",
-        "arcs": 1,
-        "side": "INNER",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "aADC",
         "refs": [
           "A",
@@ -221,19 +212,6 @@
         "arcs": 1,
         "side": "INNER",
         "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aABD",
-        "refs": [
-          "A",
-          "B",
-          "D"
-        ],
-        "value": 30,
-        "label": "30°",
-        "arcs": 1,
-        "side": "INNER",
-        "factRole": "CONCLUSION"
       }
     ],
     "facts": [
@@ -247,6 +225,56 @@
           "D"
         ]
       }
+    ],
+    "callouts": [
+      {
+        "id": "kA",
+        "kind": "ANGLE",
+        "vertex": "A",
+        "rays": [
+          "C",
+          "D"
+        ],
+        "at": "LEFT",
+        "angles": [
+          {
+            "id": "aCAD",
+            "refs": [
+              "C",
+              "A",
+              "D"
+            ],
+            "value": 105,
+            "label": "105°",
+            "arcs": 1,
+            "factRole": "GIVEN"
+          }
+        ]
+      },
+      {
+        "id": "kB",
+        "kind": "ANGLE",
+        "vertex": "B",
+        "rays": [
+          "A",
+          "D"
+        ],
+        "at": "RIGHT",
+        "angles": [
+          {
+            "id": "aABD",
+            "refs": [
+              "A",
+              "B",
+              "D"
+            ],
+            "value": 30,
+            "label": "30°",
+            "arcs": 1,
+            "factRole": "CONCLUSION"
+          }
+        ]
+      }
     ]
   },
   "caption": "해설 그림: 삼각형 ACD에서 30°를 구한 뒤 같은 현 AD의 원주각 ABD=30°를 대응한다.",
@@ -257,7 +285,8 @@
       "condition": "삼각형 $ACD$에서 세 내각의 합은",
       "mappedTo": [
         "planeMarks.angles",
-        "displaySegments"
+        "displaySegments",
+        "planeMarks.callouts"
       ]
     },
     {
@@ -265,7 +294,8 @@
       "condition": "두 점 $B, C$는 현 $AD$에 대하여 같은 쪽 원주 위에 있으므로",
       "mappedTo": [
         "mathPlan.nodes",
-        "planeMarks.angles"
+        "planeMarks.angles",
+        "planeMarks.callouts"
       ]
     }
   ],

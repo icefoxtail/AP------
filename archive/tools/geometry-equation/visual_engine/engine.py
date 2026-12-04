@@ -478,6 +478,36 @@ def dimension_curve_points(p,q,n,h,trim=DIM_CURVE_END_GAP_PX,samples=DIM_CURVE_S
     cut=math.copysign(min(trim/R,abs(sweep)/4),sweep);start=t0+cut;span=sweep-2*cut
     return [(c[0]+R*math.cos(start+span*i/samples),c[1]+R*math.sin(start+span*i/samples)) for i in range(samples+1)]
 
+DIM_CURVE_LABEL_PAD_PX=10.0       # room on either side of the measured upright fragment
+DIM_CURVE_MIN_ARM_PX=10.0        # at least one complete dash and gap at each end
+
+def center_gap_curve_parts(points, tangent, label_size):
+    """Cut a sampled arc at two planes perpendicular to its chord, leaving the upright label clear.
+    The label occupies a measured screen rectangle. Its support along the chord uses both
+    dimensions, including the unit in the same typeset fragment. The two tips stay in place."""
+    if not isinstance(label_size,(list,tuple)) or len(label_size)!=2 or not all(
+        isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) and v>0 for v in label_size
+    ):
+        raise ValueError('INVALID_DIMENSION_LABEL_MEASUREMENT')
+    width,height=label_size
+    apex=points[len(points)//2]
+    def along(p):return (p[0]-apex[0])*tangent[0]+(p[1]-apex[1])*tangent[1]
+    half_gap=(abs(tangent[0])*width+abs(tangent[1])*height)/2+DIM_CURVE_LABEL_PAD_PX
+    if min(-along(points[0]),along(points[-1]))-half_gap<DIM_CURVE_MIN_ARM_PX:
+        return None
+    def arm(vertices,sign):
+        result=[vertices[0]]
+        for a,b in zip(vertices,vertices[1:]):
+            u,v=sign*along(a),sign*along(b)
+            if v>half_gap:
+                result.append(b)
+                continue
+            fraction=(u-half_gap)/(u-v)
+            result.append((a[0]+fraction*(b[0]-a[0]),a[1]+fraction*(b[1]-a[1])))
+            break
+        return result
+    return arm(points,-1),arm(points[::-1],1)[::-1]
+
 def dimension_frame(p,q,side,offset,oid,first=DIM_FIRST_PX,inline=False):
     """(length, unit direction p->q, outward unit normal, distance of the dimension line from p-q) in screen px. The normal is the one of the two
     perpendiculars that points more along the named screen side; a segment (nearly) perpendicular to that side is ambiguous."""
@@ -510,7 +540,7 @@ def brace_points(length,start,tip):
 # (the golden figures keep every label within 71 px, so they are unchanged). The plane-marks observer checks the same distance on the final SVG (ANGLE_LABEL_TOO_FAR).
 ANGLE_LABEL_FAR_DISTANCE_PX=90.0
 
-def prepare(spec):
+def prepare(spec,dimension_label_sizes=None):
     semantic=validate(spec);spec=semantic['spec'];geometry=semantic['geometry'];tokens=load();critical=[]
     axis_option=spec.get('axes',True)
     show_x=axis_option if isinstance(axis_option,bool) else axis_option['x']
@@ -570,6 +600,18 @@ def prepare(spec):
     if isinstance(axis_option,bool) and axis_option:critical.extend([(0,0)] if spec['viewport'].get('declaredScale') is True else [(0,0),(1,0),(0,1)])   # (G18c) an author-declared axisScale frame keeps its proportion: no 8 % widening for the unit points (0,1) / (1,0) that the window may not reach
     vp=for_spec(spec,critical)
     if not vp.equal and any(isinstance(v,(Circle,CircularArc)) for v in geometry.values()):raise ValueError('CIRCLE_REQUIRES_EQUAL_UNITS')
+    # Rings must remain distinct from every other visible point and inside the canvas.
+    ring_points=[o for o in spec['objects'] if o['kind']=='POINT' and o.get('pointRing') is True]
+    visible_points=[o for o in spec['objects'] if o['kind']=='POINT' and o.get('marker') not in ('NONE','NO_DOT')]
+    for ring in ring_points:
+        x,y=vp.screen(geometry[ring['id']])
+        if min(x,y,vp.width-x,vp.height-y)<8:raise ValueError('POINT_RING_OUT_OF_BOUNDS:'+ring['id'])
+        for other in visible_points:
+            if other['id']==ring['id']:continue
+            distance=math.dist((x,y),vp.screen(geometry[other['id']]))
+            other_radius=7 if other.get('pointRing') else other.get('markerRadius',tokens['criticalPoint'] if other.get('priority')==0 else tokens['point'])
+            min_distance=7+float(other_radius)+2
+            if distance<min_distance:raise ValueError('POINT_RING_NEIGHBOR_TOO_CLOSE:'+ring['id']+':'+other['id'])
     primitives=[];labels=[];obstacles=[];sampling=[]
     def primitive(p,obstacle=None):
         primitives.append(p)
@@ -941,6 +983,7 @@ def prepare(spec):
             dot_line=PALETTE[obj['color']]['line'] if obj.get('color') else None
             dot_look=({'fill':'#fff','stroke':dot_line or '#111','strokeWidth':OPEN_POINT_STROKE_WIDTH,'state':'OPEN'} if obj.get('markerState')=='OPEN' else {'fill':dot_line,'stroke':dot_line} if dot_line else {})
             primitive({'id':oid,'kind':'circle','at':vp.screen(value),'radius':obj['markerRadius'] if obj.get('markerRadius') is not None else tokens['criticalPoint'] if obj.get('priority')==0 else tokens['point'],'layer':70,'role':'point','token':'indicator',**dot_look},'point')
+            if obj.get('pointRing') is True:primitive({'id':oid+'-ring','kind':'circle','at':vp.screen(value),'radius':7,'layer':71,'role':'point-ring','owner':oid,'stroke':'#111','strokeWidth':2,'fill':'none','token':'indicator'},'circle')
             point_names=semantic.get('publication',{}).get('sourcePointLabels',{})
             point_name=point_names.get(oid,obj.get('name',oid))
             if oid not in named and point_name is not None:labels.append({'id':oid+'-name','kind':'POINT_NAME','target':oid,'text':point_name,'at':vp.screen(value),'font':tokens['pointName'],'priority':obj.get('priority',1)})
@@ -1289,14 +1332,22 @@ def prepare(spec):
             def dim_primitive(part,shape,token,**fields):
                 primitive({'id':oid+'-'+part,'kind':shape,'token':token,'layer':52,'role':'indicator','mark':'dimension','markId':oid,'markPart':part,**fields},'curve')
             foot_from,foot_to=at(p,0,dist),at(q,0,dist)
+            centered=False
             if inline:
                 # E32: the length of a segment inside the figure, written on the segment itself: an arrowhead inside each of its two points pointing at the point, no line of its own
                 for part,base,out in (('arrow-from',p,(-d[0],-d[1])),('arrow-to',q,d)):
                     tip=(base[0]-out[0]*DIM_INLINE_TIP_INSET_PX,base[1]-out[1]*DIM_INLINE_TIP_INSET_PX);back=(tip[0]-out[0]*DIM_ARROW_LENGTH_PX,tip[1]-out[1]*DIM_ARROW_LENGTH_PX)
                     dim_primitive(part,'polygon','indicator',points=[tip,(back[0]-out[1]*DIM_ARROW_HALF_WIDTH_PX,back[1]+out[0]*DIM_ARROW_HALF_WIDTH_PX),(back[0]+out[1]*DIM_ARROW_HALF_WIDTH_PX,back[1]-out[0]*DIM_ARROW_HALF_WIDTH_PX)],fill='#111')
             elif style=='CURVE':
-                # a length curve: one thin dashed arc from near p to near q bulging out by `dist`; the label stands beyond its apex
-                dim_primitive('curve','polyline','auxiliary',points=dimension_curve_points(p,q,n,dist),dash=DIM_CURVE_DASH)
+                curve=dimension_curve_points(p,q,n,dist)
+                size=(dimension_label_sizes or {}).get(oid+'-label')
+                arms=center_gap_curve_parts(curve,d,size) if obj.get('labelPlacement')=='CENTER_GAP' and size is not None else None
+                if arms is None:
+                    dim_primitive('curve','polyline','auxiliary',points=curve,dash=DIM_CURVE_DASH)
+                else:
+                    centered=True
+                    for part,arm in zip(('curve-from','curve-to'),arms):
+                        dim_primitive(part,'polyline','auxiliary',points=arm,dash=DIM_CURVE_DASH)
             elif style=='BRACE':
                 start=dist-2*DIM_BRACE_RADIUS_PX
                 if start<DIM_EXT_GAP_PX+2:raise ValueError('DIMENSION_BRACE_TOO_NEAR:'+oid)
@@ -1318,7 +1369,11 @@ def prepare(spec):
                         dim_primitive(part,'polygon','indicator',points=[tip,(base[0]-out[1]*DIM_ARROW_HALF_WIDTH_PX,base[1]+out[0]*DIM_ARROW_HALF_WIDTH_PX),(base[0]+out[1]*DIM_ARROW_HALF_WIDTH_PX,base[1]-out[0]*DIM_ARROW_HALF_WIDTH_PX)],fill='#111')
             # The label stands on the outer side of the dimension line (of the brace's tip), centred on it; the layout slides it along the line when the middle is taken.
             anchor=at(p,length/2,dist)
-            labels.append(weighted(mark_label(oid+'-label',oid,obj['labelText'],obj.get('labelKind','MATH'),anchor,{'dimensionPlacement':{'anchor':list(anchor),'normal':list(n),'tangent':list(d),'length':length,'gaps':DIM_INLINE_LABEL_GAPS if inline else DIM_AUTO_LABEL_GAPS if obj.get('autoOffset') else DIM_LABEL_GAPS,'slides':DIM_LABEL_SLIDES}},obj.get('unit')),obj))
+            if centered:
+                placement={'candidateCenters':[list(anchor)],'allowPanel':False}
+            else:
+                placement={'dimensionPlacement':{'anchor':list(anchor),'normal':list(n),'tangent':list(d),'length':length,'gaps':DIM_INLINE_LABEL_GAPS if inline else DIM_AUTO_LABEL_GAPS if obj.get('autoOffset') else DIM_LABEL_GAPS,'slides':DIM_LABEL_SLIDES}}
+            labels.append(weighted(mark_label(oid+'-label',oid,obj['labelText'],obj.get('labelKind','MATH'),anchor,placement,obj.get('unit')),obj))
         elif kind=='PATH_LABEL':
             # One label for the whole length of a bent path: it stands off the path, tied to it by a visible leader that starts ON a drawn segment of the path.
             path=[vp.screen(p) for p in value['points']];lengths=[math.dist(a,b) for a,b in zip(path,path[1:])];total=sum(lengths)
@@ -1631,7 +1686,7 @@ def curve_equation_near_fallbacks(labels,primitives):
 def build(spec,measurements=None,fragments=None,strict_measured_fragments=False,last_resort=False,tick_leader_clearance=6.0):
     if not isinstance(tick_leader_clearance,(int,float)) or not math.isfinite(tick_leader_clearance) or tick_leader_clearance<6:
         raise ValueError('INVALID_TICK_LEADER_CLEARANCE')
-    prepared,labels,obstacles,vp,semantic,sampling=prepare(spec)
+    prepared,labels,obstacles,vp,semantic,sampling=prepare(spec,measurements)
     if strict_measured_fragments:
         if not isinstance(measurements,dict) or not isinstance(fragments,dict):raise ValueError('BROWSER_MEASURED_TYPOGRAPHY_REQUIRED')
         label_ids={label['id'] for label in labels}

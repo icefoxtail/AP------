@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {phoneFailureReasons,splitPhoneErrors,bankResponseMatches} from '../production/construction-archive-capture-v1.mjs';
+import {phoneFailureReasons,splitPhoneErrors,bankResponseMatches,recordedResponseSha} from '../production/construction-archive-capture-v1.mjs';
 import {recordArchiveEvidence,judgeArchivePage,judgeArchiveTarget} from '../record-visual-browser-evidence.mjs';
 import {loadBank,bankAliasSuffix} from '../build-visual-render-matrix.mjs';
 import {sha256} from '../verify-visual-engine-static.mjs';
@@ -142,4 +142,15 @@ test('splitPhoneErrors: on the phone a cut-off or a failed measurement blocks, g
   const {blocking,notes}=splitPhoneErrors([`${id}:TICK_LABEL_OWNER_LEADER_END_MISMATCH:t`,`${id}:TICK_LABEL_ALONG_AXIS_MISALIGNMENT:t`,`${id}:LABEL_OVERLAP:A:B`,`${id}:LEADER_NEAR_GEOMETRY:l:g`,`${id}:TEXT_CLIPPED:A`,`${id}:GEOMETRY_VIEWPORT_CLIPPING:g`,`${id}:MISSING_GLYPH`.replace(id+':',''),'TARGET_SVG_LOAD_FAIL:'+id,'TARGET_OUTSIDE_SCREEN:'+id,'ACTUAL_LOADED_ASSET_SHA_MISMATCH:'+id,'Error: page crashed'],id);
   assert.deepEqual(notes.map(text=>text.split(':')[1]),['TICK_LABEL_OWNER_LEADER_END_MISMATCH','TICK_LABEL_ALONG_AXIS_MISALIGNMENT','LABEL_OVERLAP','LEADER_NEAR_GEOMETRY']);
   assert.deepEqual(blocking,[`${id}:TEXT_CLIPPED:A`,`${id}:GEOMETRY_VIEWPORT_CLIPPING:g`,'MISSING_GLYPH','TARGET_SVG_LOAD_FAIL:'+id,'TARGET_OUTSIDE_SCREEN:'+id,'ACTUAL_LOADED_ASSET_SHA_MISMATCH:'+id,'Error: page crashed']);
+});
+
+test('repeated Archive requests bind only when all responses succeeded with identical valid bytes', () => {
+  const sha = 'a'.repeat(64);
+  const response = {status:200, sha256:sha};
+  assert.equal(recordedResponseSha([response]), 'sha256:' + sha);
+  assert.equal(recordedResponseSha([response, {...response}]), 'sha256:' + sha);
+  for (const invalid of [
+    [], [{...response, sha256:'missing'}], [response, {...response, sha256:'b'.repeat(64)}],
+    [{...response, status:404}, response], [response, {...response, status:304}]
+  ]) assert.equal(recordedResponseSha(invalid), null);
 });

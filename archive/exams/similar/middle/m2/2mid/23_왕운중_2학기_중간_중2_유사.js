@@ -337,7 +337,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 7,
-    "variationType": "NUMERIC",
+    "variationType": "NUMERIC"
+  ,
     "solutionImage": "assets/images/23_왕운중_2학기_중간_중2_유사/q7-solution.svg",
     "solutionImageAlt": "지름 위 외부점 A, 할선 A-B-C, 반지름 OB와 OC 및 AB의 같은 길이를 나타낸다. θ=24°인 대표 사례에서 BOD와 BAO는 θ, OBC와 BCO는 2θ, COE는 3θ이다. 호 BD의 길이는 8πcm, 호 CE의 길이는 24πcm이다.",
     "solutionImageCaption": "할선과 지름이 만드는 두 호와 중심각의 관계를 나타낸다.",
@@ -682,7 +683,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-091",
     "sourceQid": 14,
-    "variationType": "CONDITION",
+    "variationType": "CONDITION"
+  ,
     "solutionImage": "assets/images/23_왕운중_2학기_중간_중2_유사/q14-solution.svg",
     "solutionImageAlt": "그림은 E와 F를 중점으로 둔 한 가지 대표 사례이며 일반 조건의 증명은 닮음 관계에 따른다. BD∥EF이므로 △CEF∼△CBD이고, 넓이가 같은 △ABE, △AFD, △DBF의 대응을 비교한다.",
     "solutionImageCaption": "E,F가 중점인 대표 도형과 닮음 관계의 두 삼각형을 따로 비교한다.",

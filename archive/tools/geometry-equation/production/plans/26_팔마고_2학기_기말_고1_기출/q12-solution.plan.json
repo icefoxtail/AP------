@@ -1,0 +1,89 @@
+{
+  "capability": "sqrt-affine-spike-v1",
+  "graphPlan": {
+    "family": "sqrt-affine",
+    "radicand": [
+      "9",
+      "-3"
+    ],
+    "offset": "-1",
+    "sourceDomain": {
+      "kind": "NATURAL_SQRT_AFFINE"
+    },
+    "domain": [
+      -5,
+      3
+    ],
+    "viewport": [
+      -5,
+      5,
+      -3,
+      5
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "8/3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "quadrants": [
+        {
+          "id": "q1",
+          "quadrant": 1,
+          "fill": "LIGHT"
+        },
+        {
+          "id": "q2",
+          "quadrant": 2,
+          "fill": "LIGHT"
+        },
+        {
+          "id": "q4",
+          "quadrant": 4,
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "조건을 만족하는 대표 예: a=-3, b=-1",
+  "accessibilityDescription": "왼쪽으로 열린 무리함수의 양의 y절편과 음의 시작점 높이가 세 사분면을 지나는 한 경우를 보여 준다.",
+  "sourceQuote": "$y = \\sqrt{ax+9} + b$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대표 예 a=-3, b=-1로 제한",
+      "mappedTo": [
+        "graphPlan.radicand",
+        "graphPlan.offset"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "y절편 2, x절편 8/3",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "제1·2·4사분면 통과",
+      "mappedTo": [
+        "graphPlan.overlays.quadrants"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "조건을 충족하는 대표 한 경우만 도식화하며 전체 범위의 증명을 대체하지 않음"
+  ]
+}

@@ -141,7 +141,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q3-solution.svg",
+    "solutionImageAlt": "네 식과 다른 한 부등식의 해",
+    "solutionImageCaption": "네 식과 다른 한 부등식의 해",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -238,7 +242,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "자연수 조건을 만족하는 네 점",
+    "solutionImageCaption": "자연수 조건을 만족하는 네 점",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -332,7 +340,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "해가 시작되는 경계",
+    "solutionImageCaption": "해가 시작되는 경계",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -379,7 +391,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "2를 포함하는 왼쪽 해집합",
+    "solutionImageCaption": "2를 포함하는 왼쪽 해집합",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -521,7 +537,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "잘못 읽은 상수에 따른 교점 변화",
+    "solutionImageCaption": "잘못 읽은 상수에 따른 교점 변화",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -662,7 +682,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "위로 2만큼 이동하여 일치",
+    "solutionImageCaption": "위로 2만큼 이동하여 일치",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -709,7 +733,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "아래로 5만큼 이동한 직선",
+    "solutionImageCaption": "아래로 5만큼 이동한 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -756,7 +784,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "두 축과 만나는 점",
+    "solutionImageCaption": "두 축과 만나는 점",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -804,7 +836,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "삼각형 ABO의 밑변과 높이",
+    "solutionImageCaption": "삼각형 ABO의 밑변과 높이",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -852,7 +888,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "가로 4 증가, 세로 6 감소",
+    "solutionImageCaption": "가로 4 증가, 세로 6 감소",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -899,7 +939,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "가로 증가 5, 세로 감소 15",
+    "solutionImageCaption": "가로 증가 5, 세로 감소 15",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -948,7 +992,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "큰 수를 뽑아야 하는 횟수",
+    "solutionImageCaption": "큰 수를 뽑아야 하는 횟수",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1039,7 +1087,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "정가 미만인 대여 일수",
+    "solutionImageCaption": "정가 미만인 대여 일수",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1161,6 +1213,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중2_유사/q25-solution.svg",
+    "solutionImageAlt": "음의 기울기와 양의 y절편",
+    "solutionImageCaption": "음의 기울기와 양의 y절편",
+    "solutionImageSize": "full"
   }
 ];

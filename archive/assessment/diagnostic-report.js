@@ -11,7 +11,7 @@
   const Data = window.DiagnosticReportData;
   const View = window.DiagnosticReportView;
   const esc = View.esc;
-  const A4_FIT_PX = 1112; // 296mm(약 1118px)에서 여유 6px
+  const A4_FIT_PX = Math.floor((297 - 24) * 96 / 25.4) - 6; // 인쇄 상하 여백 각 12mm, 반올림 여유 6px
   const MAX_UIDS = 100;
   // 결과지 머리에 찍는 학원명. 입력·설정 없이 이 상수 한 곳에서만 정한다(2026-11-20 사용자 확정).
   const ORG_NAME = "AP 수학학원";
@@ -42,15 +42,11 @@
   }
   async function loadLabelOf() {
     try {
-      const [taxonomy, concepts, conditions, extensions] = await Promise.all([
-        fetchJson("data/meta-foundation/compiled/taxonomy_registry.json"),
-        fetchJson("data/meta-foundation/compiled/concept_registry.json"),
-        fetchJson("data/meta-foundation/compiled/condition_registry.json"),
-        fetchJson("data/archive2-extension-keys.json"),
-      ]);
-      return { labelOf: Data.createLabelOf({ taxonomy, concepts, conditions, extensions }, window.Archive2KeyResolver), note: "" };
+      const loaded = await window.Archive2KeyResolver.load({ fetchJson });
+      return { labelOf: Data.createLabelOfFromResolver(loaded.resolver),
+        note: loaded.failedSources.length ? "유형 이름표 일부를 불러오지 못했습니다. 확인된 유형 정보만 표시합니다." : "" };
     } catch (error) {
-      return { labelOf: null, note: "유형 이름을 불러오지 못해 모든 문항을 ‘유형 미분류’로 묶었습니다." };
+      return { labelOf: null, note: "유형 이름표를 불러오지 못했습니다. 문항에 기록된 유형 정보만 표시합니다." };
     }
   }
 
@@ -78,10 +74,24 @@
       return {
         no: i + 1,
         questionUid: uid,
+        sourceFile: record.sourceFile || record._sourceFile || record.sourceArchiveFile || record.source_archive_file,
+        sourceKind: record.sourceKind || record.source_kind,
+        generatedUid: record.generatedUid,
         unit: entry && !entry.unclassified ? entry.unitLabel : "",
         unitOrder: entry && !entry.unclassified ? entry.unitOrder : 9999,
         difficulty: Number.isInteger(record.difficultyBucket) ? record.difficultyBucket : null,
         problemTypeKey: (facets && facets.pt) || "",
+        templateKey: (facets && facets.tpl) || "",
+        tags: record.tags,
+        type: record.type,
+        subUnit: record.subUnit,
+        primaryMethod: record.primaryMethod,
+        metadata: record.metadata,
+        meta: record.meta,
+        archiveMetadata: record.archiveMetadata,
+        canonicalMeta: record.canonicalMeta,
+        authoringMeta: record.authoringMeta,
+        facets: record.facets,
       };
     });
     const grade = Object.entries(grades).sort((a, b) => b[1] - a[1])[0];
@@ -90,8 +100,7 @@
 
   // ---- 입력 칸 ----
   function typeNameOf(q) {
-    const label = state.labelOf && q.problemTypeKey ? state.labelOf(q.problemTypeKey) : "";
-    return label || View.UNCLASSIFIED_TYPE;
+    return Data.getQuestionTypeLabel(q, state.labelOf);
   }
   function buildQuestionList() {
     $("qlist").innerHTML = state.questions.map((q) => `<div class="qrow" data-no="${q.no}"><span class="no num">${q.no}</span><div class="info"><b>${esc(q.unit || View.UNCLASSIFIED_UNIT)}</b><span>${levelLabel(q.difficulty)} · ${esc(typeNameOf(q))}</span></div><div class="ox" role="group" aria-label="${q.no}번 정오"><button type="button" class="o" data-no="${q.no}" data-v="O" aria-pressed="false" aria-label="${q.no}번 정답">O</button><button type="button" class="x" data-no="${q.no}" data-v="X" aria-pressed="false" aria-label="${q.no}번 오답">X</button></div></div>`).join("");
@@ -127,14 +136,14 @@
     $("orgLine2").textContent = [name, state.grade ? `${state.grade} 과정 종합 진단` : "종합 진단"].filter(Boolean).join(" · ");
   }
 
-  // ---- 쪽 맞춤: A4 폭(794px)으로 따로 재서, 한 쪽에 들어가는 가장 여유 있는 단계를 고른다 ----
+  // ---- 쪽 맞춤: 인쇄 본문 폭(182mm)으로 따로 재서 가장 여유 있는 단계를 고른다 ----
   // 단계 0~5(5가 가장 촘촘). 5단계로도 넘치면 마지막 수단으로 본문 전체를 비율(--shrink)로 줄여 쪽 아래 푸터가 잘리지 않게 한다.
   const MAX_LEVEL = 5;
   const MIN_SHRINK = 0.55; // 이보다 작으면 글자를 읽기 어려워 더 줄이지 않고 화면 경고만 남긴다
   function measureHeight(sheet, level, shrink) {
     const host = document.createElement("div");
-    host.className = "sheetbox";
-    host.style.cssText = "position:absolute;left:-10000px;top:0;width:794px;visibility:hidden;pointer-events:none;margin:0";
+    host.className = "sheetbox fit-measure";
+    host.style.cssText = "position:absolute;left:-10000px;top:0;visibility:hidden;pointer-events:none;margin:0";
     const clone = sheet.cloneNode(true);
     clone.removeAttribute("id");
     clone.setAttribute("data-fit", String(level));

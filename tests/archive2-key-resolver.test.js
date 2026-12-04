@@ -286,6 +286,8 @@ test('load() is lazy: nothing is fetched at import and only the crosswalks the e
     'data/meta-foundation/compiled/concept_registry.json': readJson('meta-foundation/compiled/concept_registry.json'),
     'data/meta-foundation/compiled/condition_registry.json': readJson('meta-foundation/compiled/condition_registry.json'),
     'data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json': readJson('meta-foundation/crosswalks/rpm-primary-v1.0/high1.json'),
+    'data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-calculus-calculus2.json': readJson('meta-foundation/crosswalks/rpm-primary-v1.0/high2-calculus-calculus2.json'),
+    'data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-geometry.json': readJson('meta-foundation/crosswalks/rpm-primary-v1.0/high2-geometry.json'),
   };
   assert.deepEqual(requested, [], 'requiring the module performs no fetch');
   const loaded = await Resolver.load({
@@ -295,8 +297,10 @@ test('load() is lazy: nothing is fetched at import and only the crosswalks the e
       return files[url];
     },
   });
-  assert.equal(requested.length, 5);
+  assert.equal(requested.length, 7);
   assert.ok(requested.includes('data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json'));
+  assert.ok(requested.includes('data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-calculus-calculus2.json'));
+  assert.ok(requested.includes('data/meta-foundation/crosswalks/rpm-primary-v1.0/high2-geometry.json'));
   assert.deepEqual(loaded.failedSources, []);
   assert.equal(loaded.resolver.stats.extensionKeys, files['data/archive2-extension-keys.json'].definitionCount);
   assert.ok(loaded.elapsedMs < timeBudget(500), `lazy load ${loaded.elapsedMs} ms`);

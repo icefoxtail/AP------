@@ -1,0 +1,311 @@
+{
+  "documentKind": "ENGINE_CAPABILITY_REQUEST_NOT_EXECUTABLE_PLAN",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "workStatus": "MANUAL_ACTIVE_ENGINE_PENDING",
+  "sourceMainSha": "7fd9dcddfe7c5838ed4529a4a300a10311c10dae",
+  "sourceReference": {
+    "repositoryPath": "archive/exams/original/high/h1/2mid/19_복성고_2학기_중간_고1_기출.js",
+    "sourceBlobSha": "0fc528ab1118489daf8464fdbaa42329e790b238",
+    "qid": 16,
+    "axis": "S",
+    "sourceField": "content"
+  },
+  "sourceQuote": "ㄱ. $|xy|+|yz|+|zx|=0$이면 $xyz=0$이다.",
+  "sourceConditions": [
+    {
+      "id": "quoted_statement_1",
+      "condition": "ㄱ. $|xy|+|yz|+|zx|=0$이면 $xyz=0$이다.",
+      "mappedTo": [
+        "neededCapability.rows[0].sourceQuote"
+      ]
+    },
+    {
+      "id": "quoted_statement_2",
+      "condition": "ㄴ. $(x-y)(y-z)(z-x)=0$이면 $|x-y|+|y-z|+|z-x|=0$이다.",
+      "mappedTo": [
+        "neededCapability.rows[1].sourceQuote"
+      ]
+    },
+    {
+      "id": "quoted_statement_3",
+      "condition": "ㄷ. $x>2$이고 $y>2$이면 $\\dfrac{xy}{2}+2>x+y>2$이다.",
+      "mappedTo": [
+        "neededCapability.rows[2].sourceQuote"
+      ]
+    }
+  ],
+  "existingAsset": {
+    "repositoryPath": "archive/assets/images/19_복성고_2학기_중간_고1_기출/q16-solution.svg",
+    "gitBlobSha": "0fcf1d1f9978532be930caaba5519dfb0621eb91"
+  },
+  "confirmedDefect": {
+    "scope": "Original linked asset before the repair",
+    "observedGRow": [
+      {
+        "x": "174",
+        "y": "131.5",
+        "text": "곱=0 ⇒ 절댓값 합=0"
+      },
+      {
+        "x": "490",
+        "y": "131.5",
+        "text": "절댓값 합=0 ⇒ xyz=0"
+      },
+      {
+        "x": "806",
+        "y": "131.5",
+        "text": "거짓: (0,1,1)"
+      }
+    ],
+    "currentOtherRowsPreserved": [
+      {
+        "x": "174",
+        "y": "208.5",
+        "text": "차이값 곱=0 ⇒ 절댓값 합=0"
+      },
+      {
+        "x": "490",
+        "y": "208.5",
+        "text": "절댓값 합=0 ⇒ 차이값 곱=0"
+      },
+      {
+        "x": "806",
+        "y": "208.5",
+        "text": "참"
+      },
+      {
+        "x": "174",
+        "y": "285.5",
+        "text": "x,y>2 ⇒ 주어진 부등식"
+      },
+      {
+        "x": "490",
+        "y": "285.5",
+        "text": "부등식 ⇒ x,y>2"
+      },
+      {
+        "x": "806",
+        "y": "285.5",
+        "text": "거짓: (3/2,3/2)"
+      }
+    ],
+    "productionFixApplied": true
+  },
+  "neededCapability": {
+    "name": "SOURCE_BOUND_PROPOSITION_CONVERSE_TRUTH_COUNTEREXAMPLE_TABLE",
+    "presentSupport": "UNSUPPORTED_BY_CURRENT_OFFICIAL_GEOMETRY_EQUATION_TABLE_KINDS",
+    "capabilityNameIsRequestedNotRegistered": true,
+    "semanticColumns": [
+      "원명제",
+      "역",
+      "역의 판정 및 근거"
+    ],
+    "rows": [
+      {
+        "label": "ㄱ",
+        "sourceQuote": "ㄱ. $|xy|+|yz|+|zx|=0$이면 $xyz=0$이다.",
+        "original": {
+          "premise": "|xy|+|yz|+|zx|=0",
+          "conclusion": "xyz=0"
+        },
+        "converse": {
+          "premise": "xyz=0",
+          "conclusion": "|xy|+|yz|+|zx|=0"
+        },
+        "converseTruth": false,
+        "reason": {
+          "kind": "EXACT_COUNTEREXAMPLE",
+          "values": {
+            "x": "0",
+            "y": "1",
+            "z": "1"
+          },
+          "premiseEvaluation": "xyz=0",
+          "conclusionEvaluation": "|xy|+|yz|+|zx|=1≠0"
+        }
+      },
+      {
+        "label": "ㄴ",
+        "sourceQuote": "ㄴ. $(x-y)(y-z)(z-x)=0$이면 $|x-y|+|y-z|+|z-x|=0$이다.",
+        "original": {
+          "premise": "(x-y)(y-z)(z-x)=0",
+          "conclusion": "|x-y|+|y-z|+|z-x|=0"
+        },
+        "converse": {
+          "premise": "|x-y|+|y-z|+|z-x|=0",
+          "conclusion": "(x-y)(y-z)(z-x)=0"
+        },
+        "converseTruth": true,
+        "reason": {
+          "kind": "NONNEGATIVE_SUM_ZERO",
+          "steps": [
+            "Each absolute difference is nonnegative.",
+            "Sum zero forces every absolute difference to be zero.",
+            "x=y=z, hence the product of differences is zero."
+          ]
+        }
+      },
+      {
+        "label": "ㄷ",
+        "sourceQuote": "ㄷ. $x>2$이고 $y>2$이면 $\\dfrac{xy}{2}+2>x+y>2$이다.",
+        "original": {
+          "premise": "x>2 and y>2",
+          "conclusion": "xy/2+2>x+y>2"
+        },
+        "converse": {
+          "premise": "xy/2+2>x+y>2",
+          "conclusion": "x>2 and y>2"
+        },
+        "converseTruth": false,
+        "reason": {
+          "kind": "EXACT_COUNTEREXAMPLE",
+          "values": {
+            "x": "3/2",
+            "y": "3/2"
+          },
+          "premiseEvaluation": "25/8>3>2",
+          "conclusionEvaluation": "3/2>2 is false for both variables"
+        }
+      }
+    ],
+    "requiredEngineBehavior": [
+      "Bind each displayed original implication to the quoted source and form its converse by swapping only its premise and conclusion.",
+      "Support exact fractions, products, absolute-value sums, chained inequalities, implication arrows and the Korean row/column labels as mathematical cell content.",
+      "Display each proof or counterexample under its own converse judgment, with unambiguous cell ownership and accessible title/description.",
+      "Compute counterexample arithmetic exactly, or consume independently checked exact proof data with an observer that verifies values and implication direction.",
+      "Compare all three rows against source after composition; swapping whole original/converse columns is forbidden because only the existing ㄱ row is wrong.",
+      "Provide no answer information in a problem-axis figure; this request is solution-axis only."
+    ],
+    "verificationConditions": [
+      "For ㄱ, verify xyz=0 and absolute pairwise-product sum=1 at (0,1,1). The false judgment belongs to the converse.",
+      "For ㄴ, validate nonnegative-sum-zero => x=y=z => product of differences zero for real variables.",
+      "For ㄷ, verify 25/8>3>2 at (3/2,3/2), while x>2 and y>2 are both false.",
+      "Preserve the existing correct n/d direction, all three converse truth values, answer ②, source text and source solution.",
+      "Check semantic table cell order and all accessible labels after the future actual render, including mobile and print."
+    ],
+    "accessibility": {
+      "titleRequired": true,
+      "descriptionRequired": true,
+      "currentTitleCount": 0,
+      "currentDescriptionCount": 0
+    }
+  },
+  "currentSupportEvidence": [
+    {
+      "repositoryPath": "archive/tools/geometry-equation/production/AUTHOR_GUIDE.md",
+      "gitBlobSha": "ba860086cceff0d1b8fb59314d9fe5ee0be77eb1",
+      "finding": "Section 3-12 supports VENN, MAPPING and MEMBERSHIP_TABLE; the latter stores finite elements and set-membership marks, not arbitrary proposition and counterexample cells."
+    },
+    {
+      "repositoryPath": "archive/tools/geometry-equation/production/set-diagram-v1.mjs",
+      "gitBlobSha": "ee58cb1007d1f2216a7903fb4c2f36eb298ffd30",
+      "symbols": [
+        "solveTable",
+        "solveDiagram"
+      ],
+      "finding": "solveTable only accepts kind/sets/elements and builds set-membership marks; solveDiagram rejects all kinds outside VENN, MAPPING, MEMBERSHIP_TABLE."
+    },
+    {
+      "repositoryPath": "archive/tools/geometry-equation/production/stat-chart-v1.mjs",
+      "gitBlobSha": "db98125bbd8889a4c40d7f0f383c1a7022e4ba73",
+      "symbols": [
+        "solveStatChart",
+        "solveDice",
+        "solveTree"
+      ],
+      "finding": "DICE_TABLE derives numeric cells from row/column faces or arithmetic expressions. TREE is an enumeration/probability tree, with short labels and branch rules, and supplies no source-bound proposition/converse table."
+    }
+  ],
+  "alternativesReviewed": [
+    {
+      "option": "MEMBERSHIP_TABLE",
+      "decision": "REJECTED_AS_MISREPRESENTATION",
+      "reason": "Encoding propositions as finite elements or membership booleans loses the actual implication/counterexample semantics and supplies false set semantics."
+    },
+    {
+      "option": "Numeric DICE_TABLE or probability TREE",
+      "decision": "REJECTED_AS_MISREPRESENTATION",
+      "reason": "Neither represents these three real-variable implications with exact statement direction and proofs."
+    },
+    {
+      "option": "Replace only the two current SVG text cells manually",
+      "decision": "APPLIED_AS_VERSIONED_MANUAL_FALLBACK",
+      "reason": "Corrected the two swapped statements and laid out all three rows using the shared math and Korean typesetter. The existing file is preserved."
+    },
+    {
+      "option": "HTML text table in the solution",
+      "decision": "OUTSIDE_PROTECTED_SOURCE_SCOPE",
+      "reason": "Would modify protected JS/solution. No such change was made."
+    }
+  ],
+  "independentMath": {
+    "actionId": "audit-action-00098",
+    "exam": "19_복성고_2학기_중간_고1_기출",
+    "qid": 16,
+    "axis": "S",
+    "sourceBlobSha": "0fc528ab1118489daf8464fdbaa42329e790b238",
+    "status": "PASS",
+    "method": "Independent exact algebra from the actual stored source; SymPy assertions plus explicit mathematical sufficiency/necessity proof. Engine/model output not used as oracle.",
+    "exactChecks": [
+      {
+        "claim": "The converse-g premise xyz=0 is true at (0,1,1).",
+        "status": "PASS"
+      },
+      {
+        "claim": "The converse-g conclusion is false: |xy|+|yz|+|zx|=1.",
+        "status": "PASS"
+      },
+      {
+        "claim": "Three equal reals make every difference and their product zero.",
+        "status": "PASS"
+      },
+      {
+        "claim": "At x=y=3/2, xy/2+2=25/8 and x+y=3.",
+        "status": "PASS"
+      },
+      {
+        "claim": "The converse-d premise is true and both consequent inequalities are false.",
+        "status": "PASS"
+      },
+      {
+        "claim": "The original-d excess factors as (x-2)(y-2)/2.",
+        "status": "PASS"
+      }
+    ],
+    "reasoning": [
+      "The original statement g is |xy|+|yz|+|zx|=0 => xyz=0. Only the existing SVG g-row original/converse cells are reversed. The converse is xyz=0 => |xy|+|yz|+|zx|=0 and is false at (0,1,1).",
+      "The converse of n starts with a sum of three nonnegative absolute differences equal to zero; each is zero, so x=y=z and the product of differences is zero. It is true for all real x,y,z.",
+      "At x=y=3/2, 25/8>3>2 while neither variable is greater than 2. The converse of d is false. Thus n alone is correct and the stored answer ② is unchanged. No implication direction in rows n/d or judgment cell should be swapped."
+    ]
+  },
+  "validation": {
+    "jsonParsing": "PASS",
+    "sourceQuoteExactMatch": "PASS",
+    "mappedToActualPaths": "PASS",
+    "officialShallow": "NOT_APPLICABLE_NON_EXECUTABLE_CAPABILITY_REQUEST",
+    "officialFull": "NOT_APPLICABLE_NON_EXECUTABLE_CAPABILITY_REQUEST",
+    "svgRender": "PASS_SHARED_TYPESETTER_AND_BROWSER",
+    "productionParity": "PASS_CORRECTED_ASSET_AND_HALFWIDTH_PRINT_AND_PHONE"
+  },
+  "engineModified": false,
+  "manualSvgWritten": true,
+  "sourceModified": true,
+  "studentAsset": {
+    "repositoryPath": "archive/assets/images/19_복성고_2학기_중간_고1_기출/q16-solution-v2.svg",
+    "priorAsset": "archive/assets/images/19_복성고_2학기_중간_고1_기출/q16-solution.svg",
+    "manualException": "original-bokseong-2019-q16s",
+    "approach": "기존 명제표의 ㄱ행 원명제·역을 교정하고 동일 기출 해설의 문구로 공용 조판기로 배치했다.",
+    "sourceRepositoryPath": "archive/exams/original/high/h1/2mid/19_복성고_2학기_중간_고1_기출.js",
+    "sourceQuote": [
+      {
+        "field": "content",
+        "quote": "ㄱ. $|xy|+|yz|+|zx|=0$이면 $xyz=0$이다."
+      },
+      {
+        "field": "solution",
+        "quote": "ㄱ의 역은 $xyz=0$이면 $|xy|+|yz|+|zx|=0$이라는 명제이다."
+      }
+    ],
+    "questionUid": "qid_v1_1c58b6d08e3e142e0231dc5e0aa4cb785efc0bfda3f0d373b1e24dbf66e81265"
+  }
+}

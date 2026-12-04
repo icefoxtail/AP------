@@ -48,7 +48,7 @@ for (const requiredText of [
 }
 
 assert(
-  /if\s*\(\s*assignmentId\s*\)\s*\{\s*bridgeByOrder\s*=\s*await\s+loadFrozenAssignmentQuestions\(env,\s*assignmentId\);\s*\}\s*else\s+if\s*\(\s*input\.allowBlueprintSnapshot\s*===\s*true\s*\)\s*\{/.test(resultItemsHelper) &&
+  /if\s*\(assignmentId\)\s*\{[\s\S]*?bridgeByOrder\s*=\s*await\s*\(cache \? cache\.get\(assignmentId\) : loadFrozenAssignmentQuestions\(env, assignmentId\)\);\s*\}\s*else\s+if\s*\(input\.allowBlueprintSnapshot === true\)\s*\{/.test(resultItemsHelper) &&
   (resultItemsHelper.match(/=\s*loadNewUnassignedBlueprintSnapshots\(env,\s*input,\s*questionCount\);/g) || []).length === 1 &&
   resultItemsHelper.includes('bridgeByOrder = await pending;') &&
   (examsRoute.match(/allowBlueprintSnapshot:\s*!selectedSession\?\.id\s*&&\s*!assignmentMeta\.assignment_id/g) || []).length === 2 &&
@@ -71,8 +71,10 @@ assert(
 const bulkRouteMatch = examsRoute.match(/if\s*\(method === 'POST' && id === 'bulk-omr'\)\s*\{([\s\S]*?)return jsonResponse\(\{ success: true, saved: sessionRows.length \}\);/);
 assert(bulkRouteMatch, 'bulk OMR route should exist');
 assert(
-  bulkRouteMatch[1].includes('saveAssessmentResultItems'),
-  'bulk OMR flow should call saveAssessmentResultItems'
+  bulkRouteMatch[1].includes('batchStatements: stmts') &&
+  /await saveAssessmentResultItems[\s\S]+?\}, resultOptions\);[\s\S]+?await env\.DB\.batch\(stmts\)/.test(bulkRouteMatch[1]) &&
+  resultItemsHelper.includes('internalOptions.batchStatements.push(...statements)'),
+  'bulk OMR should include result items in the same transaction as sessions and wrong answers'
 );
 
 assert(

@@ -284,7 +284,9 @@ function assertSvgStudentLanguage(svg, options = {}) {
   }
   if (result.status !== 'PASS') {
     const details = result.errors.map(error => `${error.code}${error.token ? `:${error.token}` : ''}${error.surface ? `@${error.surface}` : ''}`).join(',');
-    throw new Error(`SVG_STUDENT_LANGUAGE_CONTRACT_FAIL:${options.assetRef || '<memory>'}:${details}`);
+    const failure = new Error(`SVG_STUDENT_LANGUAGE_CONTRACT_FAIL:${options.assetRef || '<memory>'}:${details}`);
+    failure.svgFindings = result.errors;
+    throw failure;
   }
   return result;
 }

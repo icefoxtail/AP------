@@ -1140,6 +1140,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "가로축 x는 물이 빠지기 시작한 뒤의 시간(분), 세로축 y는 남은 물의 양(L)이다. A는 48L에서 시작해 6분에 비고, B는 30L에서 시작해 15분에 빈다. 두 그래프는 3분 뒤 24L에서 만난다.",
+    "solutionImageCaption": "x분 후 물통 A와 B의 양이 같은 교점 (3,24)",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q23-solution.plan.json"
   }
 ];

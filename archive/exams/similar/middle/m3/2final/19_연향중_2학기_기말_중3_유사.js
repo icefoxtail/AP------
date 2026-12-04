@@ -137,6 +137,10 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "밑면 $EFGH$는 직사각형이고 $\\overline{EH} = \\overline{AD} = 6$, $\\overline{GH} = 2$이므로 밑면의 대각선 $\\overline{EG}$의 길이는 $$\\overline{EG} = \\sqrt{\\overline{EH}^2 + \\overline{GH}^2} = \\sqrt{6^2 + 2^2} = \\sqrt{40} = 2\\sqrt{10}$$ $\\overline{AE} = \\overline{DH} = 3$이고 $\\overline{AE} \\perp \\overline{EG}$이므로 직각삼각형 $AEG$에서 $$\\overline{AG} = \\sqrt{\\overline{AE}^2 + \\overline{EG}^2} = \\sqrt{3^2 + (2\\sqrt{10})^2} = \\sqrt{9 + 40} = \\sqrt{49} = 7$$ $x = \\angle AGE$에 대하여 $$\\sin x = \\dfrac{\\overline{AE}}{\\overline{AG}} = \\dfrac{3}{7}, \\quad \\cos x = \\dfrac{\\overline{EG}}{\\overline{AG}} = \\dfrac{2\\sqrt{10}}{7}$$ 따라서 $$\\sin x - \\cos x = \\dfrac{3 - 2\\sqrt{10}}{7}$$ 이므로 정답은 ③이다.",
+    "image": "assets/images/19_연향중_2학기_기말_중3_유사/q3-problem.svg",
+    "imageAlt": "19_연향중_2학기_기말_중3_유사 3번 문제의 조건을 나타내는 도형",
+    "imageCaption": "가로 2, 세로 6, 높이 3인 직육면체와 공간대각선 AG, 밑면대각선 EG",
+    "imageSize": "full",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -605,7 +609,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "가로 18 cm, 세로 12 cm인 직사각형에 반지름 6 cm인 원이 접하고, D에서 E로 그은 접선의 접점 P를 나타낸다. 해설에서 DP=DT=12 cm, EP=EL=3 cm, DE=15 cm를 확인한다.",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 12번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_2학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -1141,6 +1151,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "AB를 지름으로 하는 반원과 두 할선의 교점을 나타낸다. 주어진 ∠COD=44°에서 해설로 계산한 ∠APB=68°를 표시한다.",
+    "solutionImageCaption": "해설 그림: AB가 지름인 반원에서 ∠COD=44°이고, 해설에서 ∠APB=68°를 얻는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_2학기_기말_중3_유사/q23-solution.plan.json"
   }
 ];

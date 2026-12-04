@@ -513,3 +513,61 @@ test('ignored local evidence retained after rm --cached is skipped with bounded 
     cleanRepo(repo);
   }
 });
+
+test('blobless audit charges a historical resurrection exactly as a full clone and fetches only changed blobs', () => {
+  const repo = makeRepo();
+  const partial = fs.mkdtempSync(path.join(os.tmpdir(), 'git-growth-promisor-'));
+  const git = (root, ...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim();
+  try {
+    git(repo.root, 'config', 'uploadpack.allowFilter', 'true');
+    git(repo.root, 'config', 'uploadpack.allowAnySHA1InWant', 'true');
+    write(repo.root, 'cold/unchanged', 'unrelated current blob');
+    write(repo.root, 'cold/removed', 'unrelated historical blob');
+    write(repo.root, 'cold/resurrected', 'reused from history');
+    write(repo.root, 'outside/edited', 'previous');
+    commit(repo.root, 'historical objects');
+    const unrelated = ['cold/unchanged', 'cold/removed'].map(file => git(repo.root, 'rev-parse', 'HEAD:' + file));
+    git(repo.root, 'rm', '--quiet', 'cold/removed', 'cold/resurrected');
+    commit(repo.root, 'base after deletion');
+    const base = git(repo.root, 'rev-parse', 'HEAD');
+    write(repo.root, 'audit/reused', 'reused from history');
+    write(repo.root, 'outside/edited', 'fresh content, outside the sparse worktree');
+    commit(repo.root, 'resurrection and a fresh replacement');
+
+    git(repo.root, 'clone', '--quiet', '--no-checkout', '--no-local', '--filter=blob:none', repo.root, partial);
+    git(partial, 'sparse-checkout', 'set', 'audit');
+    git(partial, 'checkout', '--quiet', 'HEAD');
+    assert.equal(fs.existsSync(path.join(partial, 'outside/edited')), false);
+    const missing = () => new Set(git(partial, 'rev-list', '--objects', '--no-object-names', '--all', '--missing=print').split('\n'));
+    assert.ok(unrelated.every(oid => missing().has('?' + oid)));
+
+    // A missing, required blob must not turn a failed fetch into a passing audit.
+    git(partial, 'remote', 'set-url', 'origin', path.join(partial, 'unavailable-origin'));
+    assert.throws(() => auditGitGrowth({ root: partial, base, head: 'HEAD' }), /GIT_GROWTH_BLOB_SIZE_UNAVAILABLE|Command failed/);
+    git(partial, 'remote', 'set-url', 'origin', repo.root);
+    const expected = auditGitGrowth({ root: repo.root, base, head: 'HEAD' });
+    const actual = auditGitGrowth({ root: partial, base, head: 'HEAD' });
+    assert.deepEqual(actual, expected);
+    assert.equal(actual.countedChangedBytes, Buffer.byteLength('fresh content, outside the sparse worktree'));
+    assert.equal(actual.files.find(file => file.path === 'outside/edited').baseBytes, Buffer.byteLength('previous'));
+    assert.ok(unrelated.every(oid => missing().has('?' + oid)));
+  } finally {
+    cleanRepo(repo);
+    cleanRepo({ root: partial });
+  }
+});
+
+test('a staged object superseded by smaller worktree content is still charged at its own size', () => {
+  const repo = makeRepo();
+  try {
+    write(repo.root, 'edited.txt', 'staged content');
+    execFileSync('git', ['-C', repo.root, 'add', '--', 'edited.txt']);
+    write(repo.root, 'edited.txt', 'x');
+    const report = auditGitGrowth({ root: repo.root, base: repo.base, changesetBytes: 2 });
+    assert.equal(report.ok, false);
+    assert.equal(report.countedChangedBytes, Buffer.byteLength('staged content') + 1);
+    assert.equal(report.files[0].candidateBytes, Buffer.byteLength('staged content'));
+  } finally {
+    cleanRepo(repo);
+  }
+});

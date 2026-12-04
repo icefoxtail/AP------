@@ -49,7 +49,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "자연수 해 네 개",
+    "solutionImageCaption": "자연수 해 네 개",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -382,7 +386,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "기울기와 두 절편",
+    "solutionImageCaption": "기울기와 두 절편",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -478,7 +486,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "절편으로 기울기 구하기",
+    "solutionImageCaption": "절편으로 기울기 구하기",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -525,7 +537,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "평행한 직선의 기울기",
+    "solutionImageCaption": "평행한 직선의 기울기",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -572,7 +588,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "좌표축과 직선이 만드는 삼각형",
+    "solutionImageCaption": "좌표축과 직선이 만드는 삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -619,7 +639,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "위로 4만큼 평행이동",
+    "solutionImageCaption": "위로 4만큼 평행이동",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -666,7 +690,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "두 직선의 교점",
+    "solutionImageCaption": "두 직선의 교점",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -758,7 +786,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "세 점의 공선성",
+    "solutionImageCaption": "세 점의 공선성",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -805,7 +837,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "주어진 점을 지나는 평행선",
+    "solutionImageCaption": "주어진 점을 지나는 평행선",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -852,7 +888,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "높이와 기온의 관계",
+    "solutionImageCaption": "높이와 기온의 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -899,7 +939,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "삼각형이 생기지 않는 세 가지 대안",
+    "solutionImageCaption": "삼각형이 생기지 않는 세 가지 대안",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -949,7 +993,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "양의 기울기와 음의 절편 — 대표 예",
+    "solutionImageCaption": "양의 기울기와 음의 절편 — 대표 예",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1100,6 +1148,10 @@ window.questionBank = [
     "choices": [],
     "answer": "$\\dfrac{144}{25}\\pi$",
     "solution": "$y = 4x - 12$의 $x$절편은 $3$, $y = -x$의 $x$절편은 $0$이므로 $x$축 위의 밑변의 길이는 $3$이다.  \n두 직선의 교점은 $4x - 12 = -x \\implies 5x = 12 \\implies x = \\dfrac{12}{5}$, $y = -\\dfrac{12}{5}$  \n회전 반지름 $r = \\left|-\\dfrac{12}{5}\\right| = \\dfrac{12}{5}$이고,  \n맞붙은 두 원뿔의 높이의 합 $h_1 + h_2 = 3$이므로  \n$V = \\dfrac{1}{3}\\pi r^2 (h_1 + h_2) = \\dfrac{1}{3}\\pi \\left(\\dfrac{12}{5}\\right)^2 \\times 3 = \\dfrac{144}{25}\\pi$",
+    "image": "assets/images/21_신흥중_1학기_기말_중2_유사/q24-problem.svg",
+    "imageAlt": "두 직선과 x축으로 둘러싸인 영역만 나타낸다. 교점 수치와 회전체의 부피는 표시하지 않는다.",
+    "imageCaption": "회전시키는 영역",
+    "imageSize": "full",
     "score": 6,
     "points": 6,
     "difficultyBucket": 3,

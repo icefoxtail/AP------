@@ -1,0 +1,61 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "축에 수직인 원기둥 단면"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 3,
+            "height": 8
+          }
+        ],
+        "section": {
+          "kind": "LEVEL",
+          "at": "1/2"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "축을 지나는 원뿔 단면"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 3,
+            "height": 8
+          }
+        ],
+        "section": {
+          "kind": "AXIAL"
+        },
+        "marks": {
+          "equalSlant": true
+        }
+      }
+    }
+  ],
+  "caption": "회전체를 자르는 위치와 방향에 따른 단면",
+  "accessibilityDescription": "회전체를 자르는 위치와 방향에 따른 단면이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 중 단면에 대한 설명으로 옳지 않은 것을 모두 고르면? (정답 2개) [4점]",
+      "mappedTo": "panels",
+      "sourceQuote": "다음 중 단면에 대한 설명으로 옳지 않은 것을 모두 고르면? (정"
+    }
+  ],
+  "newVisualInformation": [
+    "원기둥의 원형 단면과 원뿔의 이등변삼각형 단면을 대비한다."
+  ],
+  "sourceQuote": "다음 중 단면에 대한 설명으로 옳지 않은 것을 모두 고르면? (정"
+}

@@ -667,7 +667,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-166",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "원래 그래프의 x절편은 (2,0), (5,0)이고, a=2만큼 오른쪽으로 옮긴 그래프의 x절편은 (4,0), (7,0)이다.",
+    "solutionImageCaption": "x절편 2, 5가 오른쪽으로 a=2만큼 이동하여 새 근은 4, 7이다. 최고차항 계수 −1은 곡선 모양을 위한 예시이며 근의 이동량만 조건에서 확정된다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -1120,6 +1126,10 @@ window.questionBank = [
     "choices": [],
     "answer": "$-\\dfrac{9}{2}$",
     "solution": "바깥 구간($x \\le -2$ 또는 $x \\ge 1$)과 안쪽 구간($-2 < x < 1$)에서 직선 $y = mx - 5$와의 교점 개수를 각각 구한다.\n\n1. 바깥 구간 ($x \\le -2$ 또는 $x \\ge 1$): $$-(x + 1)^2 + 1 = mx - 5 \\implies P_m(x) = x^2 + (m + 2)x - 5 = 0$$ 두 근의 곱이 $-5 < 0$이므로 항상 음의 근 $x_-$와 양의 근 $x_+$가 하나씩 존재한다. $P_m(-2) = -2m - 5 \\le 0 \\iff m \\ge -\\frac{5}{2}$일 때 $x_- \\le -2$이고, $P_m(1) = m - 2 \\le 0 \\iff m \\le 2$일 때 $x_+ \\ge 1$이다. (경계 $x = -2, 1$은 바깥 구간에 포함된다.)  \n     \n2. 안쪽 구간 ($-2 < x < 1$): $$x^2 - 4 = mx - 5 \\implies Q_m(x) = x^2 - mx + 1 = 0$$  \n     \n   - $m < -\\frac{5}{2}$: $Q_m(-2) = 2m + 5 < 0 < Q_m(0) = 1$이므로 $(-2, 0)$에 근 $1$개 (안쪽 $1$개, 바깥쪽 $1$개 $\\implies$ 총 $2$개)  \n   - $m = -\\frac{5}{2}$: $Q_m(x) = (x + 2)\\left(x + \\frac{1}{2}\\right) = 0$이므로 안쪽 근 $x = -\\frac{1}{2}$ $1$개 (총 $1 + 2 = 3$개)  \n   - $-\\frac{5}{2} < m < -2$: $Q_m(-2) > 0, Q_m(-1) = m + 2 < 0, Q_m(0) = 1 > 0$이므로 $(-2, 0)$에 근 $2$개 (총 $2 + 2 = 4$개)  \n   - $m = -2$: $Q_m(x) = (x + 1)^2 = 0$이므로 중근 $x = -1$ $1$개 (총 $1 + 2 = 3$개)  \n   - $-2 < m < 2$: 판별식 $m^2 - 4 < 0$이므로 근 $0$개 (총 $0 + 2 = 2$개)  \n   - $m = 2$: $Q_m(x) = (x - 1)^2 = 0$이고 $x = 1$은 안쪽 구간 제외이므로 근 $0$개 (총 $0 + 2 = 2$개)  \n   - $m > 2$: $Q_m(0) = 1 > 0 > Q_m(1) = 2 - m$이므로 $(0, 1)$에 근 $1$개 (총 $1 + 1 = 2$개)\n\n따라서 서로 다른 세 점에서 만나도록 하는 $m$의 값은 $-\\frac{5}{2}, -2$이고, 그 합은 $$-\\frac{5}{2} + (-2) = -\\frac{9}{2}$$\n\n\n\n\n\n---",
+    "image": "assets/images/26_효천고_1학기_중간_고1_유사/q26-problem.svg",
+    "imageAlt": "x≤−2, −2<x<1, x≥1에서 서로 다른 두 이차식으로 이루어진 연속 그래프이며 경계점 −2와 1을 보여 준다.",
+    "imageCaption": "주어진 세 구간에 따라 하나로 이어지는 y=h(x)의 그래프. 직선의 기울기나 정답 교점은 표시하지 않는다.",
+    "imageSize": "full",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,

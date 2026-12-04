@@ -365,7 +365,8 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-034",
     "sourceQid": null,
-    "variationType": "",
+    "variationType": ""
+  ,
     "image": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q8-problem.svg",
     "imageAlt": "원점 중심 반지름 5인 원에서 하반원의 두 대표점과 원점에서 이어지는 동경을 나타낸다. 점의 정확한 좌표는 표시하지 않는다.",
     "imageCaption": "반지름 5인 원에서 하반원에 놓인 두 점과 동경을 개략적으로 나타낸다. 점의 위치는 비례도가 아니며 좌표를 표시하지 않는다.",
@@ -728,7 +729,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "예시 a=36/25, k=2에서 두 지수곡선의 증가·감소와 높이 1을 경계로 한 네 값의 순서를 보인다. 일반 a>1, k>1에서의 엄밀한 비교는 해설의 단조성 논증으로 완결한다.",
+    "solutionImageCaption": "예시 a=36/25, k=2에서 두 지수곡선의 증가·감소와 높이 1을 경계로 한 네 값의 순서를 보인다. 일반 a>1, k>1에서의 엄밀한 비교는 해설의 단조성 논증으로 완결한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_금당고_1학기_중간_고2_수학I_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -854,7 +860,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-023",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "지수곡선과 로그곡선의 절편 A(0,6), B(-1,0), 원점 O가 이루는 직각삼각형의 외접원에서 AB는 지름이다.",
+    "solutionImageCaption": "지수곡선과 로그곡선의 절편 A(0,6), B(-1,0), 원점 O가 이루는 직각삼각형의 외접원에서 AB는 지름이다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 20,

@@ -248,7 +248,12 @@ window.questionBank = [
       "standardUnit": "확률분포",
       "majorUnit": "통계"
     },
-    "majorUnit": "통계"
+    "majorUnit": "통계",
+    "solutionImage": "assets/images/비상_확률과통계_통계_익힘책_고2/q7-solution.svg",
+    "solutionImageAlt": "x=0부터 12까지 높이가 1/12로 일정한 확률밀도 그래프에서 8부터 12까지의 오른쪽 직사각형 영역을 표시한다.",
+    "solutionImageCaption": "12분 간격으로 기다리는 시간의 밀도는 1/12이고, 8분 이상일 확률은 직사각형 넓이 1/3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_확률과통계_통계_익힘책_고2/q07-solution.plan.json"
   },
   {
     "id": 8,

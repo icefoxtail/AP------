@@ -194,10 +194,11 @@ const featureIds = (query, role) => qf.search(query, ctxFor(role), { types: ['fe
   assert.strictEqual(featureIds('시험지', 'teacher')[0], 'vault');
 }
 {
-  // 권한 밖은 보이지 않는다: 원장에게는 교재·클리닉·원내평가·리포트 센터가 없다(D1)
-  ['진도', '교재', '클리닉', '오답', 'OMR', '원내평가', '리포트', '출석부', '일지', '학교성적'].forEach(word => {
+  // 원장과 교사 모두 출제 결과 상담을 열 수 있다.
+  ['admin', 'teacher'].forEach(role => assert.ok(featureIds('기말 상담', role).includes('report')));
+  ['진도', '교재', '클리닉', '오답', 'OMR', '원내평가', '출석부', '일지', '학교성적'].forEach(word => {
     const ids = featureIds(word, 'admin');
-    ['progress', 'clinic', 'exam', 'report', 'attendance', 'journal', 'school'].forEach(id => {
+    ['progress', 'clinic', 'exam', 'attendance', 'journal', 'school'].forEach(id => {
       assert.ok(!ids.includes(id), `원장에게 ${id}가 보이면 안 됨 (검색어 ${word})`);
     });
   });

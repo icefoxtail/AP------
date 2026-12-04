@@ -363,7 +363,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "가로축은 시간 t(초), 세로축은 높이 h(m)이다. 포물선 h(t)=32t-4t²의 최고점은 (4,64)이다.",
+    "solutionImageCaption": "높이 h(t)=32t-4t²의 꼭짓점은 t=4초, h=64m이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -854,7 +860,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "포물선의 꼭짓점 A(2,0)와 같은 높이의 점 B(-1,9), C(5,9)가 삼각형을 이룬다.",
+    "solutionImageCaption": "꼭짓점 A(2,0)에서 B(-1,9), C(5,9)까지의 높이는 9이고 BC=6이므로 삼각형 ABC의 넓이는 27이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -1023,7 +1035,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "같은 폭으로 위로 열린 두 포물선 y=3x²와 y=3(x-2)²-5의 꼭짓점은 각각 (0,0), (2,-5)이다.",
+    "solutionImageCaption": "y=3x²를 오른쪽으로 2, 아래로 5만큼 옮기면 y=3(x-2)²-5가 된다. 두 그래프의 꼭짓점은 (0,0), (2,-5)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

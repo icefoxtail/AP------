@@ -1,19 +1,19 @@
 # Archive 등록기 자동 진단 — 운영 안내
 
-`Archive Main Auto Metadata`가 유일한 등록 writer이다. `Archive Registration Assistant`는 등록 성공/실패를 읽고 GitHub 이슈 **`[자동 진단] Archive 등록기 차단 오류`**를 갱신하는 읽기 중심 보조 워크플로다.
+`Archive Main Auto Metadata`가 등록 결과를 저장합니다. `Archive Registration Assistant`는 등록과 Pages 실행이 끝난 뒤 GitHub 이슈에 검사 결과를 기록합니다.
 
 ## 자동 실행
 
-- 등록기 실행이 완료되면 `workflow_run`으로 자동 진단한다. 성공하면 기존 열린 차단 이슈를 닫고, 실패하면 등록 잡 로그에서 오류 코드·대상·원인을 추려 하나의 이슈를 만든다/갱신한다.
-- 예전 실행의 늦은 알림은 무시한다. 최신 완료 `main` 등록 실행만 처리한다. PR 테스트 실행은 대상이 아니다.
-- 로그 전체를 이슈에 복사하지 않고 허용된 오류 코드·자산 경로만 기록한다. 불확실한 오류는 `UNCLASSIFIED`로 남긴다.
-- 등록 writer·대기열·UID·승인 영수증·R2·Pages를 이 보조기가 변경하지 않는다. 필수 단계의 실패를 성공으로 처리하거나 검증·배포 게이트를 우회하지 않는다.
+- 등록·Pages가 올린 `archive-content-checks-<run_id>-<run_attempt>` 증거에서 검사한 커밋, 자산 경로, 확인 가능한 UID, 그림 역할, 오류 코드와 판정을 읽습니다.
+- UID(없으면 자산 경로), 그림 역할, 오류 코드가 같으면 같은 이슈를 갱신합니다. 기존 자동 진단 이슈도 경로와 오류 코드가 일치하면 같은 번호로 이어갑니다. 다음 시험지가 배포된 뒤에도 결함은 열린 상태로 남습니다. 같은 대상과 코드의 검사가 통과하면 이슈를 닫고, 이후 같은 오류가 재발하면 다시 엽니다.
+- 진단은 직렬로 처리합니다. 늦게 끝난 실행은 이슈가 기록한 검사 커밋보다 오래된 판정으로 상태를 되돌릴 수 없습니다.
+- 등록 실행 자체가 실패하면 최신 완료 main 등록 실행의 실패 단계를 읽고 기존 차단 오류 이슈에 기록합니다. 이슈 API·진단 오류는 보조 워크플로의 실행 결과와 요약에서 확인할 수 있습니다. 등록과 Pages는 독립적으로 진행합니다.
 
 ## 수동 실행
 
-1. [Actions — Archive Main Auto Metadata](../../.github/workflows/archive-main-auto-meta.yml) → `Run workflow` → `main`으로 **등록 소화 실행**을 요청할 수 있다. 기존 동시성 잠금을 따르므로 실행 중이면 순서를 기다린다.
-2. [Actions — Archive Registration Assistant](../../.github/workflows/archive-registration-assistant.yml) → `Run workflow` → `main`으로 **진단만** 다시 실행한다. `run_id`를 비우면 최신 완료 등록 실행을 본다.
-3. 차단 이슈에 자산/오류가 나타나면 작업 AI에게 해당 문제의 최소 수리·검증·PR 병합·등록 확인을 요청할 수 있다. 이슈 진단만으로 수리/등록/학생 배포가 완료되는 것은 아니다.
+1. 등록을 다시 요청하려면 [등록 워크플로](../../.github/workflows/archive-main-auto-meta.yml)의 `Run workflow`에서 `main`을 선택합니다.
+2. 이슈 처리를 재시도하려면 [자동 진단 워크플로](../../.github/workflows/archive-registration-assistant.yml)의 `Run workflow`에서 `main`과 해당 등록 또는 Pages의 `run_id`를 입력합니다. 비우면 최근 완료 등록 실행을 확인합니다.
+3. 개별 수리에는 이슈에 적힌 커밋·대상·오류 코드를 사용합니다. 학생 사이트 게시 여부는 Pages 배포 실행과 실제 공개 화면에서 확인합니다.
 
 ## 자동 복구의 범위
 

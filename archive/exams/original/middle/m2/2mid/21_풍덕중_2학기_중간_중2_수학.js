@@ -646,7 +646,13 @@ window.examData = {
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "공통각과 같은40도의 삼각형 닮음",
-    "decisiveStep": "ABD와ACB의 대응을 맞춰x:6=6:8로 놓는다."
+    "decisiveStep": "ABD와ACB의 대응을 맞춰x:6=6:8로 놓는다.",
+    "solutionImage": "assets/images/21_풍덕중_2학기_중간_중2_수학/q15-solution.svg",
+    "solutionImageAlt": "삼각형 ABD와 ACB의 같은 각과 대응변 AB=6 cm, AC=8 cm, AD=9/2 cm를 표시한다.",
+    "solutionImageCaption": "닮음으로 구한 대응변의 길이 9/2 cm와 두 같은 각을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중2_수학/q15-solution.plan.json"
   },
   {
     "id": 16,

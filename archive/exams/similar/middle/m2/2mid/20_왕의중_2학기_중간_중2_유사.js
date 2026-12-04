@@ -537,7 +537,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_왕의중_2학기_중간_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "외심 O의 세 중심각은 3:4:5로 90°·120°·150°이고, 호 AB의 원주각 ∠ACB는 중심각 90°의 절반인 45°이다.",
+    "solutionImageCaption": "외심 O의 세 중심각은 3:4:5로 90°·120°·150°이고, 호 AB의 원주각 ∠ACB는 중심각 90°의 절반인 45°이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 12,

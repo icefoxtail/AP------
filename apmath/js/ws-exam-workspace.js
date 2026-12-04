@@ -126,7 +126,9 @@ function wsxOpenOmrTable() {
         state.ui.omrReturnClassId = classId;
         if (typeof ensureOmrInputState === 'function') {
             const omr = ensureOmrInputState();
-            if (classId && !omr.classId) omr.classId = classId;
+            const currentClass = state.db.classes.find(row => String(row.id) === classId);
+            omr.classId = classId;
+            omr.grade = currentClass ? omrClassGrade(currentClass) : '';
         }
     }
     if (typeof closeModal === 'function') closeModal(true);
@@ -164,13 +166,14 @@ function wsxWrongChip(session, qid) {
     return `<span class="wsx-chip">Q${wsxEsc(qid)}${unit ? ` · ${wsxEsc(unit)}` : ''}</span>`;
 }
 
-// 학부모 상담용 한 장(archive/assessment/counsel-report.html)으로 가는 링크. 제출한 학생의 출제(assignment_id)가 있을 때만 단다.
-// 주소에는 내부 id만 둔다(학생 이름은 두지 않는다). 교사 로그인은 같은 사이트의 세션을 보관함이 읽는다.
+// 같은 출제 회차와 응시가 선택된 새 출제 결과 상담지를 연다.
 function wsxCounselLink(row) {
-    const assignmentId = row && row.session ? String(row.session.assignment_id || '') : '';
-    if (!assignmentId || !wsx || !wsx.classId) return '';
-    const query = `class=${encodeURIComponent(wsx.classId)}&assignment=${encodeURIComponent(assignmentId)}&student=${encodeURIComponent(row.sid)}`;
-    return `<a class="wsx-counsel-link" href="../archive/assessment/counsel-report.html?${query}" target="_blank" rel="noopener">상담지</a>`;
+    const assignmentId = String(row?.session?.assignment_id || '');
+    const sessionId = String(row?.session?.id || '');
+    if (!assignmentId || !sessionId || !wsx?.classId || !row.sid) return '';
+    const query = new URLSearchParams({ counselClass: wsx.classId, counselAssignment: assignmentId,
+        counselSession: sessionId, counselStudent: row.sid });
+    return `<a class="wsx-counsel-link" href="./?${wsxEsc(query.toString())}" target="_blank" rel="noopener">상담지</a>`;
 }
 
 // 그 학생·그 시험의 오답 클리닉(기존 출력 센터, 시험 한 개·학생 한 명 선택된 채)으로 가는 단추. 틀린 문항이 있는 제출 학생에게만 단다.

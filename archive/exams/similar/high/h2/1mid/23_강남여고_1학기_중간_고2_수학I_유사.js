@@ -88,7 +88,8 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-034",
     "sourceQid": null,
-    "variationType": "",
+    "variationType": ""
+  ,
     "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q2-solution.svg",
     "solutionImageAlt": "반지름 4로 정규화한 원에서 제3사분면의 교점은 가로 좌표 −√7, 세로 좌표 −3이다. 코사인은 가로 좌표를 반지름 4로 나눈 값이다.",
     "solutionImageCaption": "반지름 4로 정규화한 원에서 제3사분면의 교점은 가로 좌표 −√7, 세로 좌표 −3이다. 코사인은 가로 좌표를 반지름 4로 나눈 값이다.",
@@ -271,6 +272,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M1-RPM-042",
     "sourceQid": null,
     "variationType": "",
+    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q6-solution.svg",
+    "solutionImageAlt": "첫째 함수의 점근선과 둘째 곡선의 교점 P에서 수평 점선이 그림의 왼쪽 테두리까지 이어진다.",
+    "solutionImageCaption": "첫째 로그함수의 점근선과 둘째 로그곡선의 교점을 나타낸다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q06-solution.plan.json"
+  ,
     "image": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q6-problem.svg",
     "imageAlt": "첫째 함수의 점근선 l과 둘째 로그곡선이 만나는 위치를 나타낸다. 교점 좌표와 점근선의 수치는 표시하지 않는다.",
     "imageCaption": "첫째 함수의 점근선 l과 둘째 로그곡선이 만나는 위치를 나타낸다. 교점 좌표와 점근선의 수치는 표시하지 않는다.",
@@ -495,7 +502,13 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "최댓값 5, 최솟값 −1, 중심선 높이 2, 주기 4인 코사인 곡선이다. 진폭은 3이다.",
+    "solutionImageCaption": "최댓값 5, 최솟값 −1, 중심선 높이 2, 주기 4인 코사인 곡선이다. 진폭은 3이다.",
+    "solutionImageSize": "medium",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -675,17 +688,19 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": "",
-    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q15-solution.svg",
-    "solutionImageAlt": "반지름 √5로 정규화하면 P(2,1), Q(−2,−1)이며 두 동경은 원점 대칭이다. Q의 가로 좌표와 반지름의 비는 −2/√5이다.",
-    "solutionImageCaption": "반지름 √5로 정규화하면 P(2,1), Q(−2,−1)이며 두 동경은 원점 대칭이다. Q의 가로 좌표와 반지름의 비는 −2/√5이다.",
-    "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q15-solution.plan.json",
+    "variationType": ""
+  ,
     "image": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q15-problem.svg",
     "imageAlt": "P가 제1사분면에 있고 Q가 O에 대한 대칭임을 나타낸 개략도다. 점의 방향과 좌표는 비례를 나타내지 않으며 수치 표식은 두지 않는다.",
     "imageCaption": "P가 제1사분면에 있고 Q가 O에 대한 대칭임을 나타낸 개략도다. 점의 방향과 좌표는 비례를 나타내지 않으며 수치 표식은 두지 않는다.",
     "imageSize": "full",
     "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q15-problem.plan.json"
+  ,
+    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q15-solution.svg",
+    "solutionImageAlt": "반지름 √5로 정규화하면 P(2,1), Q(−2,−1)이며 두 동경은 원점 대칭이다. Q의 가로 좌표와 반지름의 비는 −2/√5이다.",
+    "solutionImageCaption": "반지름 √5로 정규화하면 P(2,1), Q(−2,−1)이며 두 동경은 원점 대칭이다. Q의 가로 좌표와 반지름의 비는 −2/√5이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -729,7 +744,8 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": "",
+    "variationType": ""
+  ,
     "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q16-solution.svg",
     "solutionImageAlt": "그림은 로그함수 자체가 아니라 진수 t=x²−6x+18=(x−3)²+9의 그래프다. 꼭짓점 V(3,9)가 최솟값을 나타낸다.",
     "solutionImageCaption": "로그함수의 그래프가 아니라 진수 t=x²−6x+18을 포물선으로 나타낸다.",
@@ -827,7 +843,12 @@ window.questionBank = [
     "imageAlt": "첫째 곡선 f, 둘째 곡선 g, 내림 직선 l과 발문에 있는 A,B,C,D,E,O의 관계를 보여 준다. 미정 상수와 교점 좌표, 구하는 넓이의 수치는 표시하지 않는다.",
     "imageCaption": "첫째 곡선 f, 둘째 곡선 g, 내림 직선 l과 발문에 있는 A,B,C,D,E,O의 관계를 보여 준다. 미정 상수와 교점 좌표, 구하는 넓이의 수치는 표시하지 않는다.",
     "imageSize": "full",
-    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q18-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q18-problem.plan.json",
+    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "풀이에서 a=9, b=3일 때 A(2,7), B(7,2), C(9,0)의 내분 관계와 D(0,4), E(4,0)의 삼각형 DOE를 나타낸다.",
+    "solutionImageCaption": "풀이에서 a=9, b=3일 때 A(2,7), B(7,2), C(9,0)의 내분 관계와 D(0,4), E(4,0)의 삼각형 DOE를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -872,6 +893,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
     "variationType": "",
+    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "풀이로 얻은 a=6, b=3√3의 두 삼각함수와 한 변 4인 정삼각형 ABC를 같은 좌표축에 나타낸다.",
+    "solutionImageCaption": "풀이로 얻은 a=6, b=3√3의 두 삼각함수와 한 변 4인 정삼각형 ABC를 같은 좌표축에 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q19-solution.plan.json"
+  ,
     "image": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q19-problem.svg",
     "imageAlt": "두 주기곡선과 수평 기준선의 개략도다. 미지수와 교점, 정삼각형의 길이·위치는 표시하지 않으며 수치 비례를 나타내지 않는다.",
     "imageCaption": "두 주기곡선과 수평 기준선의 개략도다. 미지수와 교점, 정삼각형의 길이·위치는 표시하지 않으며 수치 비례를 나타내지 않는다.",
@@ -969,7 +996,8 @@ window.questionBank = [
     "imageAlt": "반지름의 수치가 정해지지 않은 반원의 닮음 도식이다. AB는 지름이고 PAB는 30도이며 Q와 R은 각각 AP와 AB에 내린 수선의 발이다. 구하는 길이나 값은 표시하지 않는다.",
     "imageCaption": "반지름의 수치가 정해지지 않은 반원의 닮음 도식이다. AB는 지름이고 PAB는 30도이며 Q와 R은 각각 AP와 AB에 내린 수선의 발이다. 구하는 길이나 값은 표시하지 않는다.",
     "imageSize": "full",
-    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q21-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q21-problem.plan.json"
+  ,
     "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q21-solution.svg",
     "solutionImageAlt": "△QAO에서 OQ⊥AQ이며 AQ=√3r/2, OQ=r/2이다. 그림의 변 이름과 정규화된 길이 관계를 따라 AR=3r/2, BR=r/2를 읽는다.",
     "solutionImageCaption": "반지름을 r로 두고 닮음으로 정규화한 반원에서 AQ=√3r/2, OQ=r/2, AR=3r/2, BR=r/2임을 보인다. 실제 넓이에서 구한 반지름의 수치나 넓이 배율 자체는 이 도식에 표시하지 않는다.",

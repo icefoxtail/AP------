@@ -1,0 +1,40 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      4,
+      4,
+      6,
+      6,
+      6,
+      8,
+      10
+    ],
+    "xTitle": "자료의 값",
+    "marks": {
+      "medianLine": {
+        "value": "6"
+      },
+      "highlight": [
+        {
+          "value": 6,
+          "color": "BLUE"
+        }
+      ]
+    }
+  },
+  "caption": "자료의 중앙 위치와 반복되는 값",
+  "accessibilityDescription": "자료의 중앙 위치와 반복되는 값이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 표는 일곱 학생이 읽은 책 수를 나타낸 것이다. 책 수의 중앙값을 $m$, 최빈값을 $n$이라 할 때, $mn$의 값은?\n\n| 책 수(권) | $4$ | $6$ | $8$ | $10$ |\n|---|---|---|---|---|\n| 학생 수(명) | $2$ | $3$ | $1$ | $1$ | [3점]",
+      "mappedTo": "chart",
+      "sourceQuote": "다음 표는 일곱 학생이 읽은 책 수를 나타낸 것이다. 책 수의 중"
+    }
+  ],
+  "newVisualInformation": [
+    "도수표의 반복 개수와 중앙 순위를 연결한다."
+  ]
+}

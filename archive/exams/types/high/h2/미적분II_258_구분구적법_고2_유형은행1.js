@@ -37,7 +37,12 @@ window.questionBank = [
       "CC_SERIES_SUM"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_258_구분구적법_고2_유형은행1/q1-problem.svg",
+    "imageAlt": "y=3x²의 n=2 예시에서 오른쪽 끝 높이로 만든 직사각형 두 개.",
+    "imageCaption": "y=3x²의 n=2 예시에서 오른쪽 끝 높이로 만든 직사각형 두 개.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/미적분II_258_구분구적법_고2_유형은행1/q01-problem.plan.json"
   },
   {
     "id": 2,
@@ -76,7 +81,12 @@ window.questionBank = [
       "CC_SERIES_SUM"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_258_구분구적법_고2_유형은행1/q2-problem.svg",
+    "imageAlt": "f(x)=x²의 n=2 예시에서 오른쪽 끝 높이로 만든 직사각형 두 개.",
+    "imageCaption": "f(x)=x²의 n=2 예시에서 오른쪽 끝 높이로 만든 직사각형 두 개.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/미적분II_258_구분구적법_고2_유형은행1/q02-problem.plan.json"
   },
   {
     "id": 3,

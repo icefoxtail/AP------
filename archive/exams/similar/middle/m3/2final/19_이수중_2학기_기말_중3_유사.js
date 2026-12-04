@@ -690,7 +690,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "19_이수중_2학기_기말_중3_유사 14번 풀이 관계의 원과 선분 도식",
+    "solutionImageCaption": "19_이수중_2학기_기말_중3_유사 14번 풀이 관계의 원과 선분 도식",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -735,7 +739,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q15-problem.plan.json",
+    "image": "assets/images/19_이수중_2학기_기말_중3_유사/q15-problem.svg",
+    "imageAlt": "첫째 원에서 접선 AT와 현 AP가 이루는 각은 55°이고 중심각 AOP가 x이다. 둘째 원에서 각 OBA는 20°이고 접선 AT와 현 AB가 이루는 예각이 y이다.",
+    "imageCaption": "문제 그림: 접선과 현이 이루는 두 원의 상황 및 주어진 각을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 16,

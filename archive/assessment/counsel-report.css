@@ -102,13 +102,12 @@ b { font-weight: 700; }
 }
 
 /* 인쇄: A4 한 장. 화면 전용 요소는 숨기고 종이처럼 그린다. */
-@page { size: A4; margin: 10mm 12mm; }
+@page { size: A4; margin: 12mm 14mm; }
 @media print {
   body { background: #fff; padding: 0; font-size: 12px; line-height: 1.45; }
   .screen-only { display: none !important; }
   .page { max-width: none; padding: 0; }
-  .sheetbox { break-inside: avoid; }
-  .sheet { box-shadow: none; border-radius: 0; padding: 0; gap: 10px; }
+  .sheet { box-shadow: none; border-radius: 0; padding: 0; gap: 10px; min-width: 0; }
   .sheet h1 { font-size: 20px; }
   .grid { font-size: 11.5px; }
   .grid .nos { font-size: 11.5px; }
@@ -127,6 +126,7 @@ b { font-weight: 700; }
   .two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .grid th, .grid td { padding: 2px 5px; }
   .block { gap: 6px; }
-  .block, .top, .two, .head, .who { break-inside: avoid; }
+  .grid thead { display: table-header-group; }
+  .grid tr, .top, .head, .who { break-inside: avoid; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

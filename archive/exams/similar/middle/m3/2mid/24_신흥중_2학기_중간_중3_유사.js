@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC의 세 변 5, 12, 13에서 삼각비를 읽는다.",
+    "solutionImageCaption": "직각삼각형 ABC의 세 변 5, 12, 13에서 삼각비를 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -92,7 +96,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "직각삼각형의 빗변에 수선을 내리고 두 각을 x와 y로 표시한 그림이다.",
+    "solutionImageCaption": "직각삼각형의 빗변에 수선을 내리고 두 각을 x와 y로 표시한 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -170,6 +178,10 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "오른쪽 아래로 향하므로 기울기는 음수이고, 절댓값은 $\\tan 30^\\circ=\\dfrac{\\sqrt{3}}{3}$이다. 기울기가 $-\\dfrac{\\sqrt{3}}{3}$, $y$절편이 $6$이므로 직선의 방정식은 $y=-\\dfrac{\\sqrt{3}}{3}x+6$이다. 양변에 $\\sqrt{3}$을 곱하여 정리하면 $x+\\sqrt{3}y-6\\sqrt{3}=0$이다. 정답은 ④이다.",
+    "image": "assets/images/24_신흥중_2학기_중간_중3_유사/q4-problem.svg",
+    "imageAlt": "y절편 6에서 x축으로 내려가는 직선과 x축의 예각 30°",
+    "imageCaption": "y절편 6에서 x축으로 내려가는 직선과 x축의 예각 30°",
+    "imageSize": "full",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -181,7 +193,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "기울기는 -tan30°=-√3/3이며 y절편은 6이다.",
+    "solutionImageCaption": "기울기는 -tan30°=-√3/3이며 y절편은 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -271,7 +287,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "사분원에서 50°의 탄젠트와 40°의 코사인을 각각 읽는다. 원문의 소수는 근삿값이다.",
+    "solutionImageCaption": "사분원에서 50°의 탄젠트와 40°의 코사인을 각각 읽는다. 원문의 소수는 근삿값이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -315,7 +335,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "7번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageCaption": "7번 해설에서 필요한 선분·각·원 구조",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -853,6 +877,10 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "원의 지름이 $AB=10,\\mathrm{cm}$이므로 반지름은 $5,\\mathrm{cm}$이다. $AD$, $AB$, $BC$, $DH$와 원 $O$의 접점을 각각 $E$, $F$, $G$, $I$라 하면 $AF=AE=5$, $BF=BG=5$이다. $DE = 16-5 = 11$이므로 $DI=11$이고, $GH=HI=x$라 하면 $DH=11+x$, $HC=16-(5+x)=11-x$이다. 따라서 $\\triangle CDH$의 둘레의 길이는 $10 + (11+x) + (11-x) = 32,\\mathrm{cm}$이다. 정답은 ①이다.",
+    "image": "assets/images/24_신흥중_2학기_중간_중3_유사/q18-problem.svg",
+    "imageAlt": "18번 문제에서 필요한 선분·각·원 구조",
+    "imageCaption": "18번 문제에서 필요한 선분·각·원 구조",
+    "imageSize": "full",
     "score": 4,
     "points": 4,
     "difficultyBucket": 4,
@@ -903,6 +931,10 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "중심 $O$에 겹쳐지는 점을 $Q$라 하면 $\\triangle AOQ$, $\\triangle BOQ$는 정삼각형이므로 $\\angle AOB=120^\\circ$이다. 원주각은 중심각의 절반이므로 $\\angle APB=60^\\circ$이다. 따라서 $\\triangle PAB$의 넓이는 $\\dfrac{1}{2}\\times 6\\times 5\\times\\sin 60^\\circ = \\dfrac{15\\sqrt{3}}{2}$이므로 정답은 ③이다.",
+    "image": "assets/images/24_신흥중_2학기_중간_중3_유사/q19-problem.svg",
+    "imageAlt": "19번 문제에서 필요한 선분·각·원 구조",
+    "imageCaption": "19번 문제에서 필요한 선분·각·원 구조",
+    "imageSize": "full",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,

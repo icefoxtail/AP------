@@ -1,0 +1,123 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "기울기와 절편이 작은 예"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "4",
+                "3",
+                "0"
+              ]
+            }
+          ],
+          "breakpoints": [],
+          "formula": "3x+4",
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "referenceLines": [
+            {
+              "id": "m",
+              "slope": "1",
+              "intercept": "+1",
+              "intersectionX": [
+                "-3/2"
+              ]
+            }
+          ],
+          "requiredPoints": [
+            {
+              "id": "P",
+              "x": -1.5,
+              "y": -0.5
+            }
+          ],
+          "exactCoordinates": {
+            "P": [
+              "-3/2",
+              "-1/2"
+            ]
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "기울기와 절편이 큰 예"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "4",
+                "3",
+                "0"
+              ]
+            }
+          ],
+          "breakpoints": [],
+          "formula": "3x+4",
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "referenceLines": [
+            {
+              "id": "m",
+              "slope": "4",
+              "intercept": "+5",
+              "intersectionX": [
+                "-1"
+              ]
+            }
+          ],
+          "requiredPoints": [
+            {
+              "id": "P",
+              "x": -1,
+              "y": 1
+            }
+          ],
+          "exactCoordinates": {
+            "P": [
+              "-1",
+              "1"
+            ]
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    }
+  ],
+  "caption": "기울기와 절편의 두 조건에서 교점이 세로축 왼쪽에 놓이는 예",
+  "accessibilityDescription": "기울기와 절편의 두 조건에서 교점이 세로축 왼쪽에 놓이는 예이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "한 개의 주사위를 두 번 던져 나온 눈을 차례로 $a$, $b$라 하자. 두 직선 $y=ax+b$, $y=3x+4$가 한 점에서 만나고, 그 교점의 $x$좌표가 음수일 확률은? [5점]",
+      "mappedTo": "panels",
+      "sourceQuote": "한 개의 주사위를 두 번 던져 나온 눈을 차례로 $a$, $b$라"
+    }
+  ],
+  "newVisualInformation": [
+    "기울기가작고절편이작은경우와둘다큰경우에서모두교점이y축왼쪽에놓임을보여준다."
+  ],
+  "sourceQuote": "한 개의 주사위를 두 번 던져 나온 눈을 차례로 $a$, $b$라"
+}

@@ -573,7 +573,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_신흥중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "보조 직선 위에서 x,y가 모두 자연수인 점은 네 개뿐이다.",
+    "solutionImageCaption": "보조 직선 위에서 x,y가 모두 자연수인 점은 네 개뿐이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -618,7 +622,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_신흥중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "3을 포함하고 오른쪽으로 뻗는 해집합이다.",
+    "solutionImageCaption": "3을 포함하고 오른쪽으로 뻗는 해집합이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -662,7 +670,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_신흥중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "−7은 제외하며 가장 작은 정수 해는 −6이다.",
+    "solutionImageCaption": "−7은 제외하며 가장 작은 정수 해는 −6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -706,7 +718,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_신흥중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "a=5일 때 2a−3=7이고 두 열린 경계가 일치한다.",
+    "solutionImageCaption": "a=5일 때 2a−3=7이고 두 열린 경계가 일치한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -750,7 +766,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_신흥중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "두 직선의 공통점은 (3,−2)이다.",
+    "solutionImageCaption": "두 직선의 공통점은 (3,−2)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -838,7 +858,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_신흥중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "총 개수와 총 금액을 만족하는 공통점은 빵 12개, 음료수 8개이다.",
+    "solutionImageCaption": "총 개수와 총 금액을 만족하는 공통점은 빵 12개, 음료수 8개이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -996,7 +1020,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_신흥중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "직선에서 x=1인 점의 y는 5이고 y=−5인 점의 x는 −4이다.",
+    "solutionImageCaption": "직선에서 x=1인 점의 y는 5이고 y=−5인 점의 x는 −4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

@@ -2859,6 +2859,26 @@ function drawGradeChart(sid) {
 
     currentStudentChart = new Chart(canvas, {
         type: 'line',
+        plugins: [{
+            id: 'studentScoreLabels',
+            afterDatasetsDraw(chart) {
+                const { ctx } = chart;
+                ctx.save();
+                ctx.font = 'bold 12px sans-serif';
+                ctx.fillStyle = isDark ? '#E5E7EB' : '#4942A1';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                chart.getDatasetMeta(0).data.forEach((point, index) => {
+                    const score = chart.data.datasets[0].data[index];
+                    if (score === null || score === undefined || score === '' || point.skip) return;
+                    const label = String(score);
+                    const halfWidth = ctx.measureText(label).width / 2;
+                    const x = Math.max(halfWidth, Math.min(chart.width - halfWidth, point.x));
+                    ctx.fillText(label, x, point.y - 8);
+                });
+                ctx.restore();
+            }
+        }],
         data: {
             labels: exs.map(e => e.exam_date.slice(5)),
             datasets: [{
@@ -2878,6 +2898,7 @@ function drawGradeChart(sid) {
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: { padding: { top: 20 } },
             plugins: { legend: { display: false } },
             scales: {
                 y: { min: 0, max: 100, ticks: { color: textColor, font: { weight: 'bold', size: 10 } }, grid: { color: gridColor, drawBorder: false } },

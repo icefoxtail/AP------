@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { planMetadataRegistration, planSourceRegistration } from '../tools/ci/archive-registration-source-scope.mjs';
+import { refreshScopedQuestionIndex } from '../archive/tools/scoped-question-index.mjs';
 import { refreshScopedMetadata } from '../tools/ci/archive-registration-refresh-metadata.mjs';
 import { fingerprint, indexRows, nativeLanes, compilePatterns, STATE } from '../tools/ci/archive-registration-writer.mjs';
 import { assembleMetadataFile, shardKey, SHARD_DIR } from '../archive/tools/meta-foundation/question-metadata-format.mjs';
@@ -14,6 +15,7 @@ import extensionKeyExtractor from '../archive/tools/archive2-extension-key-extra
 
 const SOURCE_A = 'archive/exams/original/샘플-A.js';
 const SOURCE_B = 'archive/exams/original/샘플-B.js';
+const SIMILAR = 'archive/exams/similar/middle/m1/샘플-유사.js';
 const DB = 'archive/db.js';
 const IDENTITY = 'archive/data/question_identity_map.json';
 const questions = [
@@ -26,7 +28,7 @@ const sha256 = value => crypto.createHash('sha256').update(value).digest('hex');
 const fromBank = rows => 'window.questionBank = ' + JSON.stringify(rows) + ';\n';
 const fromExamData = (rows, title = '시험지') => 'window.examData = ' + JSON.stringify({ title, questions: rows }) + ';\n';
 
-function fixture(t, { explicit = false } = {}) {
+function fixture(t, { explicit = false, secondSource = SOURCE_B, ledger = false } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-registration-source-scope-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -43,11 +45,12 @@ function fixture(t, { explicit = false } = {}) {
   const uidFor = (file, q) => 'qid_v1_' + sha256(file + '#' + q.id);
   const sourceA = explicit ? questions.map(q => ({ ...q, questionUid: uidFor(SOURCE_A, q) })) : questions;
   write(SOURCE_A, fromBank(sourceA));
-  write(SOURCE_B, fromExamData(questions));
+  write(secondSource, fromExamData(questions));
+  if (ledger) write('archive/data/legacy-similar-reviewed/example.review.json', JSON.stringify({ sourceFile: sourceFile(secondSource) }));
   write(DB, 'window.mainDB = ' + JSON.stringify({
-    exams: [SOURCE_A, SOURCE_B].map(file => ({ file: sourceFile(file), qCount: questions.length, primaryStandardCourse: '중1' })),
+    exams: [SOURCE_A, secondSource].map(file => ({ file: sourceFile(file), qCount: questions.length, primaryStandardCourse: '중1', grade: '중1', subject: '수학', school: '중학교', year: '25', semester: 1, examType: '중간' })),
   }) + ';\n');
-  const records = [SOURCE_A, SOURCE_B].flatMap(file => questions.map(q => ({
+  const records = [SOURCE_A, secondSource].flatMap(file => questions.map(q => ({
       sourceArchiveFile: sourceFile(file), sourceOrdinal: q.id, sourceQuestionNo: q.id,
       questionUid: uidFor(file, q),
   })));
@@ -221,3 +224,35 @@ for (const [name, mutate] of [
     assert.equal(f.plan(), null);
   });
 }
+
+test('similar figure and explanation deltas reproduce all three full legacy index outputs byte-for-byte', t => {
+  const f = fixture(t, { secondSource: SIMILAR });
+  const archive = path.join(f.root, 'archive');
+  const generator = fileURLToPath(new URL('../archive/tools/build-question-index.mjs', import.meta.url));
+  const generate = () => execFileSync(process.execPath, [generator], { cwd: f.root,
+    env: { ...process.env, GEOMETRY_ARCHIVE_ROOT: archive, GEOMETRY_REPO_ROOT: f.root } });
+  const snapshots = () => ['question-index.js', 'question-index-report.md', 'question-index-audit.md']
+    .map(name => fs.readFileSync(path.join(archive, name), 'utf8'));
+  generate();
+  const changed = [{ ...questions[0], image: 'assets/new.svg' },
+    { ...questions[1], solution: '새 해설', solutionImage: 'assets/new-solution.svg', solutionPlanRef: 'archive/tools/geometry-equation/production/plans/sample.json' }];
+  f.write(SIMILAR, fromExamData(changed));
+  f.commit('publish two reviewed similar figures');
+  const { sources } = f.plan();
+  assert.deepEqual(sources[0].changedOrdinals, [1, 2]);
+  assert.deepEqual(sources[0].visualIndexChanges.map(edit => edit.ordinal), [1, 2]);
+  refreshScopedQuestionIndex(archive, sources, sources[0].byteDelta);
+  const scoped = snapshots();
+  generate();
+  assert.deepEqual(scoped, snapshots());
+});
+
+test('a changed similar classification or reviewed legacy binding uses complete registration', t => {
+  for (const ledger of [false, true]) {
+    const f = fixture(t, { secondSource: SIMILAR, ledger });
+    const edit = ledger ? { solutionImage: 'assets/other.svg' } : { standardUnitKey: 'M1-01' };
+    f.write(SIMILAR, fromExamData([{ ...questions[0], ...edit }, questions[1]]));
+    f.commit('change linked input');
+    assert.equal(f.plan(), null);
+  }
+});

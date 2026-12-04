@@ -1031,7 +1031,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_풍덕중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_풍덕중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "중심 O가 같은 큰 원과 작은 원을 그렸다. 큰 원의 현 AB는 작은 원에 M에서 접하고, OM은 AB에 수직이다. 현 AB의 길이는 12 cm이며 두 원 사이를 색칠했다.",
+    "solutionImageCaption": "해설 관계: 중심이 O인 두 원에서 큰 원의 현 AB가 작은 원에 접한다. 현 AB=12 cm이고 M에서 반지름과 현이 수직이다. 두 원 사이의 부분이 색칠되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

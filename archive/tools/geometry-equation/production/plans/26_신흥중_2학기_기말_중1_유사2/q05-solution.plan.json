@@ -1,0 +1,43 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      0,
+      1,
+      8,
+      10,
+      11,
+      24
+    ],
+    "xTitle": "자료의 값",
+    "marks": {
+      "medianLine": {
+        "value": "9"
+      },
+      "highlight": [
+        {
+          "value": 8,
+          "color": "BLUE"
+        },
+        {
+          "value": 10,
+          "color": "BLUE"
+        }
+      ]
+    }
+  },
+  "caption": "정렬한 여섯 자료의 가운데 두 값과 중앙값",
+  "accessibilityDescription": "정렬한 여섯 자료의 가운데 두 값과 중앙값이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 여섯 자료에서 $x>11$이다. 이 자료의 평균과 중앙값이 서로 같을 때, $x$의 값은?\n\n$0,\\ 1,\\ 8,\\ 10,\\ 11,\\ x$ [4점]",
+      "mappedTo": "chart",
+      "sourceQuote": "다음 여섯 자료에서 $x>11$이다. 이 자료의 평균과 중앙값이 "
+    }
+  ],
+  "newVisualInformation": [
+    "세 번째와 네 번째 위치가 x의 범위로 고정됨을 나타낸다."
+  ]
+}

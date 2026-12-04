@@ -88,8 +88,8 @@ export function fingerprint(rows, patterns, exclude) {
 }
 export const inputFingerprint=(rows,lane)=>sha(json({patterns:lane.inputs,...(lane.excludeInputs?.length?{exclude:lane.excludeInputs}:{}),
   parameters:lane.parameters||{},files:fingerprint(rows,lane.inputs,lane.excludeInputs)}));
-function sourceOnlyLaneDelta(lane,rows,cached,sourceEdits) {
-  if(cached?.enabled!==true||!sourceEdits?.length||fingerprint(rows,lane.outputs)!==cached.outputDigest)return false;
+function sourceOnlyLaneDelta(lane,rows,cached,sourceEdits,previousOutputRows=rows) {
+  if(cached?.enabled!==true||!sourceEdits?.length||fingerprint(previousOutputRows,lane.outputs)!==cached.outputDigest)return false;
   const priorBlobs=new Map(sourceEdits.map(edit=>['archive/exams/'+edit.sourceFile,edit.beforeBlob]));
   const priorRows=rows.map(row=>priorBlobs.has(row.path)?{...row,blob:priorBlobs.get(row.path)}:row);
   return inputFingerprint(priorRows,lane)===cached.inputDigest;
@@ -627,7 +627,7 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
     if(!metadataPlan&&(!plan||plan.sources.some(source=>source.identityInputsUnchanged!==true)))
       return runNative();
     const scopeFile=path.join(work,metadataPlan?'metadata-scope.json':'source-scope.json');
-    if(plan&&lane.sourceLeafCommands&&plan.sources.every(source=>source.indexInputsUnchanged===true)) {
+    if(plan&&lane.sourceLeafCommands&&plan.sources.every(source=>source.indexInputsUnchanged===true||source.visualIndexChanges?.length)) {
       try {
         fs.writeFileSync(scopeFile,json({...plan,baselineDir:path.join(nativeWork,'source-leaves'),
           baseQuestionIndexReportBlob:rows.find(row=>row.path===QUESTION_INDEX_REPORT)?.blob}));
@@ -753,12 +753,18 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
       continue;
     }
     if(['studentIndexes','generated'].includes(lane.id)&&registration==='merge'&&!(old.blockedLanes||[]).includes(lane.id)
-      &&laneState.get('shared')?.preparation==='SCOPED_SOURCE_LEAVES'
+      &&['SCOPED_SOURCE_LEAVES','SCOPED_SOURCE'].includes(laneState.get('shared')?.preparation)
       &&laneState.get('shared')?.status==='VERIFIED') {
       try {
         const edits=laneState.get('shared').sourceEdits;
         const svg=lane.id==='studentIndexes';
-        if(sourceOnlyLaneDelta(lane,current,old.lanes[lane.id],edits)
+        // The scoped shared producer has just verified its own output changes (catalog
+        // and legacy index). Generated consumers still bind every current input and
+        // their own output bytes. Use the previous shared bytes only for the old proof.
+        const sharedOutput=compilePatterns(sharedLane.outputs);
+        const outputRows=svg?current:[...before.filter(row=>sharedOutput(row.path)),
+          ...current.filter(row=>!sharedOutput(row.path))];
+        if(sourceOnlyLaneDelta(lane,current,old.lanes[lane.id],edits,outputRows)
           &&(svg?retainSvgIndex(root,edits):retainGeneratedIndex(root,edits))) {
           Object.assign(record,{status:'VERIFIED',preparation:svg?'UNCHANGED_SVG_BINDINGS':'UNCHANGED_GENERATED_APPROVAL_SOURCE',
             rosterAuditPending:svg,changedCount:0});

@@ -7,6 +7,7 @@ import { checkSetDiagramPlan, composeSetDiagramFigure, solveDiagram } from './se
 import { captionText, compositePanels, composeCompositeCandidate, isSetPanel, isSolidPanel } from './composite-candidate-svg-v1.mjs';
 import { composeEllipseFigure, solveEllipseFigure } from './ellipse-figure-v1.mjs';
 import { composeSolidFigurePanel, solveSolidFigure } from './solid-figure-v1.mjs';
+import { FIGURE_CAPABILITY as CLOCK_CAPABILITY, checkClockPlan, composeClockFigure } from './clock-figure-v1.mjs';
 import { composeProblemPresentation } from './problem-figure-presentation.mjs';
 import { splitRoleFields, monoComposed } from './problem-mono.mjs';
 import { isSourceSchematicCapability, composeSourceSchematic } from './source-schematic-figure.mjs';
@@ -30,9 +31,14 @@ for (const { slot, plan, typography } of config.figures) {
   seen.add(slot);
   if (!plan?.capability) throw Error('Missing figure plan: ' + slot);
   if (presentationCapabilities.has(plan.capability)) continue;
-  if (!['set-diagram-figure-v1', 'composite-panels-v1', 'ellipse-figure-v1', 'solid-figure-v1'].includes(plan.capability)
+  if (!['set-diagram-figure-v1', 'composite-panels-v1', 'ellipse-figure-v1', 'solid-figure-v1', CLOCK_CAPABILITY].includes(plan.capability)
     && !isSourceSchematicCapability(plan.capability) && !plan.graphPlan && !plan.mathPlan) throw Error('Unsupported problem figure plan: ' + plan.capability);
   if (plan.capability === 'set-diagram-figure-v1') checkSetDiagramPlan(plan);
+  if (plan.capability === CLOCK_CAPABILITY) {
+    const { plan: clockPlan, role } = splitRoleFields(plan);
+    if (role.figureRole !== undefined && role.figureRole !== 'problem') throw Error('CLOCK_PROBLEM_ROLE_INVALID');
+    checkClockPlan(clockPlan);
+  }
   if (isSourceSchematicCapability(plan.capability) && !['body', 'image'].includes(slot)) throw Error('Schematic requires a body image slot');
   if (typeof typography?.baseFontPx !== 'number' || typeof typography?.displayScale !== 'number') throw Error('Typography is required: ' + slot);
 }
@@ -65,6 +71,9 @@ async function composeProblem(plan, identity, typographyPolicy, browser) {
   }
   if (plan.capability === 'solid-figure-v1') {
     return composeSolidFigurePanel({ ...context, plan, model: solveSolidFigure(plan) });
+  }
+  if (plan.capability === CLOCK_CAPABILITY) {
+    return composeClockFigure({ ...context, plan, model: checkClockPlan(plan) });
   }
   if (plan.capability === 'composite-panels-v1') {
     const panels = [];

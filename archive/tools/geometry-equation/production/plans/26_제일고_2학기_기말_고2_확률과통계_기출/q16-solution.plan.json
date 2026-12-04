@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "5/6",
+          "-25/54"
+        ],
+        "domain": {
+          "from": "0",
+          "to": "9/5",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      },
+      {
+        "id": "R",
+        "kind": "LINE",
+        "coefficients": [
+          "-5/8",
+          "25/72"
+        ],
+        "domain": {
+          "from": "9/5",
+          "to": "3",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      }
+    ],
+    "regions": [
+      {
+        "id": "S1",
+        "under": "L",
+        "from": "9/10",
+        "to": "9/5",
+        "fill": "BLUE"
+      },
+      {
+        "id": "S2",
+        "under": "R",
+        "from": "9/5",
+        "to": "12/5",
+        "fill": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "9/10",
+        "9/5",
+        "12/5",
+        "3"
+      ],
+      "y": [
+        "5/12",
+        "5/6"
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 4
+    },
+    "viewport": [
+      -0.4,
+      3.4,
+      -0.22,
+      1
+    ]
+  },
+  "sourceQuote": "확률은 확률밀도함수의 그래프와 $x$축 사이의 넓이이다.\n",
+  "caption": "a=9/5, k=5/12, m=9/10이다. m~a의 넓이 3/16과 a~12/5의 넓이 1/16을 합한다.",
+  "accessibilityDescription": "a=9/5, k=5/12, m=9/10이다. m~a의 넓이 3/16과 a~12/5의 넓이 1/16을 합한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "조건 (가), 전체 넓이 1에서 a=9/5, k=5/12",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1",
+        "graphPlan.axisTickValues"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "조건 (나)에서 왼쪽 잔여 넓이 3/16, 닮음비 1:2로 m=9/10",
+      "mappedTo": [
+        "graphPlan.regions.0",
+        "graphPlan.axisTickValues.x"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "a~12/5의 작은 삼각형 넓이 1/16",
+      "mappedTo": [
+        "graphPlan.regions.1",
+        "graphPlan.axisTickValues.x"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 목표 확률 영역을 분리해 경계와 넓이를 표시한다."
+  ]
+}

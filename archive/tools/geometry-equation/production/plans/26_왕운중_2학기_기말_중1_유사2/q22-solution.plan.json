@@ -1,0 +1,650 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "물의 수평 단면"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "outer",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "10"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "inner",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "4"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "outer",
+          "inner"
+        ],
+        "displaySegments": [
+          {
+            "id": "oa",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "ob",
+            "refs": [
+              "O",
+              "B"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 518,
+          "height": 486
+        },
+        "hiddenPointNames": [
+          "O",
+          "A",
+          "B"
+        ],
+        "hiddenPointStyle": "NONE",
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "r1",
+              "from": "O",
+              "to": "A",
+              "label": "10",
+              "style": "CURVE",
+              "unit": "cm",
+              "crossArcs": true
+            }
+          ],
+          "regions": [
+            {
+              "id": "ring",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "A",
+                    "steps": [
+                      {
+                        "to": "A",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "holes": [
+                {
+                  "loop": {
+                    "start": "B",
+                    "steps": [
+                      {
+                        "to": "B",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "r2",
+              "ownerSegment": "ob",
+              "text": "4",
+              "unit": "cm",
+              "labelAt": "END"
+            }
+          ]
+        },
+        "caption": "가운데 구멍을 제외한 수평 단면"
+      }
+    },
+    {
+      "caption": {
+        "text": "물의 깊이 5cm"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "L0",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "L1",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "L2",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "20"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "L3",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "20"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "L4",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "L5",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "R0",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "R1",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "R2",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "20"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "R3",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "20"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "R4",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "R5",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "L0",
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "R0",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "Ls0",
+            "refs": [
+              "L0",
+              "L1"
+            ]
+          },
+          {
+            "id": "Ls1",
+            "refs": [
+              "L1",
+              "L2"
+            ]
+          },
+          {
+            "id": "Ls2",
+            "refs": [
+              "L2",
+              "L3"
+            ]
+          },
+          {
+            "id": "Ls3",
+            "refs": [
+              "L3",
+              "L0"
+            ]
+          },
+          {
+            "id": "Lwater",
+            "refs": [
+              "L4",
+              "L5"
+            ]
+          },
+          {
+            "id": "Lw1",
+            "refs": [
+              "L0",
+              "L4"
+            ]
+          },
+          {
+            "id": "Lw2",
+            "refs": [
+              "L1",
+              "L5"
+            ]
+          },
+          {
+            "id": "Rs0",
+            "refs": [
+              "R0",
+              "R1"
+            ]
+          },
+          {
+            "id": "Rs1",
+            "refs": [
+              "R1",
+              "R2"
+            ]
+          },
+          {
+            "id": "Rs2",
+            "refs": [
+              "R2",
+              "R3"
+            ]
+          },
+          {
+            "id": "Rs3",
+            "refs": [
+              "R3",
+              "R0"
+            ]
+          },
+          {
+            "id": "Rwater",
+            "refs": [
+              "R4",
+              "R5"
+            ]
+          },
+          {
+            "id": "Rw1",
+            "refs": [
+              "R0",
+              "R4"
+            ]
+          },
+          {
+            "id": "Rw2",
+            "refs": [
+              "R1",
+              "R5"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 720,
+          "height": 600
+        },
+        "hiddenPointNames": [
+          "L0",
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "R0",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "hiddenPointStyle": "NONE",
+        "planeMarks": {
+          "dimensions": [],
+          "regions": [
+            {
+              "id": "water",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "polygon": [
+                    "L0",
+                    "L1",
+                    "L5",
+                    "L4"
+                  ]
+                },
+                {
+                  "polygon": [
+                    "R0",
+                    "R1",
+                    "R5",
+                    "R4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "textLabels": [
+            {
+              "id": "hole",
+              "at": [
+                0,
+                11
+              ],
+              "text": "구멍",
+              "labelKind": "TEXT"
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "h",
+              "ownerSegment": "Rs1",
+              "text": "20",
+              "unit": "cm",
+              "labelAt": "MID"
+            }
+          ]
+        },
+        "caption": "축을 지나는 단면에서 본 물의 깊이"
+      }
+    }
+  ],
+  "caption": "가운데 구멍이 있는 물통의 수평 단면과 물의 깊이",
+  "accessibilityDescription": "가운데 구멍이 있는 물통의 수평 단면과 물의 깊이이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "서답형 2. 바깥 반지름이 $10\\,\\mathrm{cm}$, 가운데 뚫린 원기둥의 반지름이 $4\\,\\mathrm{cm}$, 높이가 $20\\,\\mathrm{cm}$인 물통이 있다. 두 원기둥의 중심축과 높이는 같고, 용기의 두께는 생각하지 않는다. 처음에는 물이 물통 용량의 $\\dfrac14$만큼 들어 있었다. 일정한 속도로 물을 넣어 $7$분 만에 가득 채웠다면 $1$분에 넣은 물의 부피를 구하는 과정을 서술하시오. (7점)",
+      "mappedTo": "panels",
+      "sourceQuote": "서답형 2. 바깥 반지름이 $10\\,\\mathrm{cm}$, 가운"
+    }
+  ],
+  "newVisualInformation": [
+    "용량과실제로추가한물의양을구별하여유량계산을설명한다."
+  ],
+  "sourceQuote": "서답형 2. 바깥 반지름이 $10\\,\\mathrm{cm}$, 가운"
+}

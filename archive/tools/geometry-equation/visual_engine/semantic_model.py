@@ -20,6 +20,7 @@ FIELDS|={'labelWeight','extension','offsetPx','paths','pathMark','autoOffset','o
 FIELDS|={'squareSize'}   # G13a: the leg of a right-angle square (px) on a graph, bigger than the plane-figure token so it reads on a phone
 FIELDS|={'clipRefine'}   # G18b: a FUNCTION_GRAPH whose frame-cut ends are refined to about a pixel (equalUnits on a rational or a square root)
 FIELDS|={'nearCurve','nearLine','nearEnd','nearAtFirst','nearPoint'}   # G18b: a multi-curve label stands beside its own curve (nearCurve = curve id) or at the end of its own dashed asymptote (nearLine = asymptote primitive id)
+FIELDS|={'pointRing'}   # opt-in ring around a filled POINT, not an open endpoint
 FIELDS|={'markerState'}   # a graph overlay point drawn as a hollow circle (markerState:'OPEN'); with `color` (POINT) a coloured dot
 FIELDS|={'guide','anchorAt'}   # E37: a light dotted guide line (a SEGMENT) from a point of the main figure to its pulled-out copy
 FIELDS|={'axisValue','axisAt'}   # (AXV) a label that names a value on an axis: axisValue 'x'|'y' and axisAt, its point on that axis (the label must read as that axis's tick)
@@ -76,6 +77,7 @@ def validate(spec):
         if 'marker' in obj and (obj['kind']!='POINT' or obj['marker'] not in {'NONE','NO_DOT'} or (obj['marker']=='NONE' and ('name' not in obj or obj['name'] is not None))):raise ValueError('INVALID_POINT_MARKER')
         # markerState:'OPEN' is a POINT drawn as a hollow circle (stroke in its colour, the figure background inside); a dot that draws nothing (marker) cannot be hollow
         if 'markerState' in obj and (obj['kind']!='POINT' or obj['markerState']!='OPEN' or 'marker' in obj):raise ValueError('INVALID_POINT_MARKER_STATE:'+str(obj.get('id')))
+        if 'pointRing' in obj and (obj['kind']!='POINT' or obj['pointRing'] is not True or 'marker' in obj or obj.get('markerState')=='OPEN'):raise ValueError('INVALID_POINT_RING:'+str(obj.get('id')))
         # A fill pattern belongs to a plane region only; no other object carries one.
         if 'pattern' in obj and obj['kind']!='FILL_REGION':raise ValueError('UNKNOWN_OR_MISSING_COMPONENT_FIELD')
         # arrowInset (G3): the head of a vector arrow stops at the dot of its end point; only an arrow segment carries it.
@@ -141,7 +143,9 @@ def validate(spec):
             band=obj['lineBand']
             if obj['kind']!='EQUATION_LABEL' or obj.get('lineOwned') is not True or not isinstance(band,list) or len(band)!=2 or any(isinstance(v,bool) or not isinstance(v,(int,float)) for v in band) or not 0<=band[0]<band[1]<=1:raise ValueError('INVALID_LINE_LABEL_BAND:'+str(obj.get('id')))
         # labelPlacement LEADER puts an angle mark's label outside its angle on a leader from its own arc; nothing else carries it.
-        if 'labelPlacement' in obj and not ((obj['kind'] in {'ANGLE_MARK','CIRCULAR_ARC'} and obj['labelPlacement']=='LEADER') or (obj['kind']=='FILL_REGION' and obj['labelPlacement'] in {'LEADER','AUTO_LEADER'})):raise ValueError('INVALID_ANGLE_LABEL_PLACEMENT')
+        if obj['kind']=='DIMENSION_LINE' and 'labelPlacement' in obj and (obj.get('style')!='CURVE' or obj['labelPlacement'] not in ('OUTSIDE','CENTER_GAP')):
+            raise ValueError('DIMENSION_LABEL_PLACEMENT_INVALID:'+obj['id'])
+        if 'labelPlacement' in obj and obj['kind']!='DIMENSION_LINE' and not ((obj['kind'] in {'ANGLE_MARK','CIRCULAR_ARC'} and obj['labelPlacement']=='LEADER') or (obj['kind']=='FILL_REGION' and obj['labelPlacement'] in {'LEADER','AUTO_LEADER'})):raise ValueError('INVALID_ANGLE_LABEL_PLACEMENT')
         if 'paths' in obj and obj['kind']!='EQUAL_MARK':raise ValueError('UNKNOWN_OR_MISSING_COMPONENT_FIELD')
         if 'markStyle' in obj and (obj['kind']!='EQUAL_MARK' or obj['markStyle']!='CIRCLE' or obj.get('count') not in {1,2} or 'paths' in obj):raise ValueError('EQUAL_MARK_STYLE_INVALID:'+str(obj.get('id')))
         if 'ownership' in obj and (obj['kind']!='EQUATION_LABEL' or obj['ownership']!='NEAREST' or not obj.get('lineOwned')):raise ValueError('SEGMENT_LABEL_OWNERSHIP_INVALID:'+str(obj.get('id')))

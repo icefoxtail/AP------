@@ -1135,7 +1135,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 도형: 그림자 문제와 이등변삼각형 각 이등분 문제를 각 패널에 표시",
+    "solutionImageCaption": "해설: 그림자 문제와 이등변삼각형 각 이등분 문제를 각 패널에 표시",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

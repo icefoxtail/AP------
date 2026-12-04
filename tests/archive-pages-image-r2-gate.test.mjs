@@ -215,17 +215,20 @@ test("CLI: no image change passes at once and makes no request; missing images f
   const evidence = path.join(dir, "context.txt");
 
   // R2 base points at a closed port: a request would fail, so passing proves that none was made.
+  const verified = path.join(dir, "verified-r2-svgs.json");
+  const verifyEnv = { ARCHIVE_VERIFIED_R2_SVGS: verified };
   const quiet = runCli(dir, ["--fallback-base", base, "--r2-base", "http://127.0.0.1:9", "--evidence-file", evidence]);
   assert.equal(quiet.status, 0, quiet.stdout + quiet.stderr);
   assert.match(quiet.stdout, /IMAGE_ORDER_NOT_NEEDED/);
 
-  put("archive/assets/images/25_new/q1.png", "new");
+  put("archive/assets/images/25_new/q1.svg", "new");
   git("add", "-A"); git("commit", "-q", "-m", "new exam images");
-  const failing = runCli(dir, ["--fallback-base", base, "--r2-base", "http://127.0.0.1:9", "--timeout-minutes", "0.002", "--interval-seconds", "0.02", "--evidence-file", evidence]);
+  const failing = runCli(dir, ["--fallback-base", base, "--r2-base", "http://127.0.0.1:9", "--timeout-minutes", "0.002", "--interval-seconds", "0.02", "--evidence-file", evidence], verifyEnv);
   assert.equal(failing.status, 1, failing.stdout + failing.stderr);
+  assert.deepEqual(JSON.parse(fs.readFileSync(verified)).files, [], "unserved bytes cannot prove a content check");
   assert.match(failing.stdout, /IMAGE_ORDER_FAIL/);
   assert.match(failing.stdout, /::error title=Pages release waits for the R2 exam images::/);
-  assert.match(failing.stdout, /archive\/assets\/images\/25_new\/q1\.png/);
+  assert.match(failing.stdout, /archive\/assets\/images\/25_new\/q1\.svg/);
 
   // A real HTTP server plays R2: an old cached image appears first, then the exact registered bytes.
   const seen = [];
@@ -238,14 +241,16 @@ test("CLI: no image change passes at once and makes no request; missing images f
   t.after(() => server.close());
   const arrives = await new Promise(resolve => {
     const proc = spawn(process.execPath, [gateScript, "--fallback-base", base, "--r2-base", `http://127.0.0.1:${server.address().port}`, "--timeout-minutes", "0.5", "--interval-seconds", "0.05", "--evidence-file", evidence],
-      { cwd: dir, env: { PATH: process.env.PATH, HOME: process.env.HOME || dir, GIT_CEILING_DIRECTORIES: path.dirname(dir) } });
+      { cwd: dir, env: { ...verifyEnv, PATH: process.env.PATH, HOME: process.env.HOME || dir, GIT_CEILING_DIRECTORIES: path.dirname(dir) } });
     let out = "";
     proc.stdout.on("data", d => { out += d; });
     proc.on("close", code => resolve({ code, out }));
   });
   assert.equal(arrives.code, 0, arrives.out);
+  assert.deepEqual(JSON.parse(fs.readFileSync(verified)), { schemaVersion: 1, sha: git("rev-parse", "HEAD"),
+    files: [["archive/assets/images/25_new/q1.svg", { expectedSha256: crypto.createHash("sha256").update("new").digest("hex"), expectedBytes: 3 }]] });
   assert.match(arrives.out, /IMAGE_ORDER_PASS/);
-  assert.ok(seen.every(line => line === "GET /exams/images/25_new/q1.png"), seen.join("\n"));
+  assert.ok(seen.every(line => line === "GET /exams/images/25_new/q1.svg"), seen.join("\n"));
   assert.ok(seen.length >= 2, "retried after the HTTP-200 same-path byte mismatch");
   assert.match(arrives.out, /SHA-256 mismatch/);
   const text = fs.readFileSync(evidence, "utf8");

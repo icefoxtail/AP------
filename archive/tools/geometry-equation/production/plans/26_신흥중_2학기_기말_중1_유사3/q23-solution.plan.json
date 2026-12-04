@@ -1,0 +1,266 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원기둥 전체"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 6,
+            "height": 8
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          },
+          {
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "곡면은 포함하고 부피는 뺀다"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "HEMISPHERE",
+            "radius": 3,
+            "orientation": "APEX_DOWN"
+          }
+        ],
+        "dims": [
+          {
+            "radius": "center"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "윗면에 남는 고리"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "c1",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "c2",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "c1",
+          "c2"
+        ],
+        "displaySegments": [
+          {
+            "id": "outerr",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "innerr",
+            "refs": [
+              "O",
+              "B"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 518,
+          "height": 459
+        },
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "d1",
+              "from": "O",
+              "to": "A",
+              "label": "6",
+              "unit": "cm",
+              "style": "CURVE",
+              "crossArcs": true
+            }
+          ],
+          "regions": [
+            {
+              "id": "ring",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "A",
+                    "steps": [
+                      {
+                        "to": "A",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "holes": [
+                {
+                  "loop": {
+                    "start": "B",
+                    "steps": [
+                      {
+                        "to": "B",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "d2",
+              "ownerSegment": "innerr",
+              "text": "3",
+              "unit": "cm",
+              "labelAt": "END"
+            }
+          ]
+        },
+        "hiddenPointNames": [
+          "O",
+          "A",
+          "B"
+        ],
+        "hiddenPointStyle": "NONE",
+        "caption": "가려진 작은 원판 바깥에 남는 고리 부분"
+      }
+    }
+  ],
+  "caption": "안쪽 반구 곡면은 겉넓이에 더하고 빈 부피는 빼는 분해",
+  "accessibilityDescription": "안쪽 반구 곡면은 겉넓이에 더하고 빈 부피는 빼는 분해이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "좌표평면에서 직선 $l$은 $y$축이고 $O=(0,0)$이다. $0\\le x\\le6$, $-8\\le y\\le0$인 직사각형에서, 중심이 $O$이고 반지름이 $3\\,\\mathrm{cm}$인 원판의 오른쪽 아래 사분원 부분을 잘라 냈다. 좌표의 길이 단위는 $\\mathrm{cm}$이다. 남은 평면도형을 직선 $l$ 둘레로 $1$회전시켰을 때 생기는 입체도형의 겉넓이와 부피를 구하는 과정을 서술하시오. (파인 안쪽 면도 겉넓이에 포함한다.) [6점]",
+      "mappedTo": "panels",
+      "sourceQuote": "좌표평면에서 직선 $l$은 $y$축이고 $O=(0,0)$이다. $"
+    }
+  ],
+  "newVisualInformation": [
+    "더해야 하는 안쪽 반구 곡면과 빼야 하는 빈 반구 부피를 분리한다."
+  ],
+  "sourceQuote": "좌표평면에서 직선 $l$은 $y$축이고 $O=(0,0)$이다. $"
+}

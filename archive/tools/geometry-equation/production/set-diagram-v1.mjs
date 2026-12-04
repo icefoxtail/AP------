@@ -238,7 +238,7 @@ export const mappingElementTex=text=>text.replace(/\u2212/g,'-').replace(/\u221a
 function mappingElement(value){
   const text0=cleanText(value,6,'MAPPING_ELEMENT_TEXT_UNSUPPORTED');
   if(text0.length<=4&&(HANGUL.test(text0)||/^[A-Za-z0-9]+$/.test(text0)))return {text:text0,math:labelMath(text0)};
-  if(!MAPPING_NUMBER.test(text0))bad('MAPPING_ELEMENT_TEXT_UNSUPPORTED');
+  if(!MAPPING_NUMBER.test(text0)&&!/^[-\u2212]i$/.test(text0))bad('MAPPING_ELEMENT_TEXT_UNSUPPORTED');
   const text=text0.replace(/-/g,'\u2212');
   return {text,math:true,tex:mappingElementTex(text)};
 }
@@ -1181,12 +1181,16 @@ function segmentHitsBox(a,b,box){
 }
 
 // --- composing ------------------------------------------------------------------------------------------------------------------------------
-const PLAIN_KEYS=['capability','diagram','caption','sourceConditions','newVisualInformation','accessibilityDescription'];
+const PLAIN_KEYS=['capability','diagram','caption','sourceConditions','newVisualInformation','accessibilityDescription','sourceQuote','auditDigitOutlines'];
 export function checkSetDiagramPlan(plan){
   onlyKeys(plan,PLAIN_KEYS,'SET_DIAGRAM_PLAN_INVALID');
   if(plan.capability!==FIGURE_CAPABILITY)bad('SET_DIAGRAM_PLAN_INVALID');
   readAccessibilityDescription(plan);
-  return solveDiagram(plan.diagram);
+  if(plan.sourceQuote!==undefined&&(typeof plan.sourceQuote!=='string'||!plan.sourceQuote.trim()||plan.sourceQuote.length>200))bad('SET_SOURCE_QUOTE_INVALID');
+  if(plan.auditDigitOutlines!==undefined&&typeof plan.auditDigitOutlines!=='boolean')bad('SET_DIGIT_AUDIT_INVALID');
+  const model=solveDiagram(plan.diagram);
+  if(plan.auditDigitOutlines===true&&(model.kind!=='MAPPING'||model.columns.some(c=>c.elements.some(e=>!/^\d$/.test(e.text)))))bad('SET_DIGIT_AUDIT_UNSUPPORTED');
+  return model;
 }
 function printPrim(p){
   const data=Object.entries(p.data??{}).map(([k,v])=>` data-${k}="${esc(v)}"`).join(''),head=`id="${p.id}" data-role="${p.role}"${data}`,style=STYLE[p.cls];
@@ -1296,7 +1300,7 @@ export async function composeSetDiagramFigure({plan,model,identity,typographyPol
     lineage.svgSha256=bytesSha(Buffer.from(svg,'utf8'));
     if(process.env.APMS_DRAFT_DIR)(await import('node:fs')).writeFileSync(process.env.APMS_DRAFT_DIR+'/'+(process.env.APMS_DRAFT_TAG||'draft')+'-set-diagram-'+Date.now()+'.svg',svg);
     let response;
-    try{response=await pythonWorker({diagram:plan.diagram,svg,...(readAccessibilityDescription(plan)!==undefined?{accessibilityDescription:readAccessibilityDescription(plan)}:{})},{script:OBSERVER_SCRIPT,timeoutMs:30000});}catch(error){throw new Stop('WORKER_ERROR',{stage:'setDiagramAudit',code:String(error?.message??error)});}
+    try{response=await pythonWorker({diagram:plan.diagram,svg,...(plan.auditDigitOutlines===true?{auditDigitOutlines:true}:{}),...(readAccessibilityDescription(plan)!==undefined?{accessibilityDescription:readAccessibilityDescription(plan)}:{})},{script:OBSERVER_SCRIPT,timeoutMs:30000});}catch(error){throw new Stop('WORKER_ERROR',{stage:'setDiagramAudit',code:String(error?.message??error)});}
     if(response?.status!=='OK')throw new Stop('WORKER_ERROR',{stage:'setDiagramAudit',code:response?.result?.code??null});
     const audit=response.result;lineage.staticAuditSha256=objectSha(audit);
     const errors=[...(audit.errors??[])];

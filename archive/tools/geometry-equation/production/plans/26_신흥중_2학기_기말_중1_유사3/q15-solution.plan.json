@@ -1,0 +1,54 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "0.0",
+      "10.0",
+      "20.0",
+      "30.0",
+      "40.0",
+      "50.0"
+    ],
+    "xTitle": "운동 시간(분)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          4,
+          12,
+          12,
+          6,
+          6
+        ]
+      }
+    ],
+    "total": 40,
+    "showValues": true,
+    "highlightClasses": [
+      3,
+      4
+    ],
+    "classSums": [
+      {
+        "from": 3,
+        "to": 4
+      }
+    ]
+  },
+  "caption": "계급값과 각 계급의 도수를 나타낸 도수분포다각형",
+  "accessibilityDescription": "계급값과 각 계급의 도수를 나타낸 도수분포다각형이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "학생 $40$명의 하루 운동 시간을 나타낸 도수분포다각형에서 계급의 크기는 $10$분이고, 각 계급값 위 꼭짓점의 도수는 다음 표와 같다. $A:B=2:1$일 때, 운동 시간이 $30$분 이상 $50$분 미만인 학생 수는?\n\n| 계급값(분) | $5$ | $15$ | $25$ | $35$ | $45$ |\n|---|---|---|---|---|---|\n| 도수(명) | $4$ | $A$ | $12$ | $B$ | $6$ | [4점]",
+      "mappedTo": "chart",
+      "sourceQuote": "학생 $40$명의 하루 운동 시간을 나타낸 도수분포다각형에서 계급"
+    }
+  ],
+  "newVisualInformation": [
+    "복원한 B6과 마지막 계급6을 함께 표시한다."
+  ]
+}

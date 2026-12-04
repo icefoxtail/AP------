@@ -1,0 +1,1744 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h2/2final/26_제일고_2학기_기말_고2_확률과통계_유사3.js",
+  "sourceGitBlobSha": "f8455a22b0c272df99841636ce7ede17cad89b91",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "GPT",
+    "at": "2026-12-04"
+  },
+  "items": [
+    {
+      "questionUid": "qid_v1_b47481bf7e2f60f18b9d09a8a40807cb75e2ac4da289f626047c75ebb2d7ad0e",
+      "sourceOrdinal": 1,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "개수",
+            "src": "choices",
+            "quote": "횟수",
+            "termId": 129
+          },
+          {
+            "term": "정수",
+            "src": "choices",
+            "quote": "기록한 정수",
+            "termId": 2
+          }
+        ],
+        "goal": [
+          {
+            "term": "연속확률변수",
+            "src": "stem",
+            "quote": "연속확률변수",
+            "termId": 525
+          }
+        ],
+        "method": [
+          {
+            "term": "이산확률변수",
+            "src": "solution",
+            "quote": "가능한 값을 하나씩 셀 수 있다",
+            "termId": 524,
+            "evidenceType": "IMPLIED",
+            "justification": "정수 기록과 실제 두 수위의 차를 구별한다."
+          },
+          {
+            "term": "분류",
+            "src": "solution",
+            "quote": "실숫값을 가질 수 있다",
+            "termId": 320,
+            "evidenceType": "IMPLIED",
+            "justification": "정수 기록과 실제 두 수위의 차를 구별한다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "정수 기록과 실제 두 수위의 차를 구별한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_bef125ea7ba41b7ef575e04cdac2f7759a2c727c15a792330b25548806a9564e",
+      "sourceOrdinal": 2,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "모집단",
+            "src": "stem",
+            "quote": "등록된 자전거 보관함 2,000칸",
+            "termId": 528
+          },
+          {
+            "term": "표본",
+            "src": "choices",
+            "quote": "100개 번호",
+            "termId": 529
+          }
+        ],
+        "goal": [
+          {
+            "term": "표본조사",
+            "src": "stem",
+            "quote": "조사 방법에 대한 설명 중 옳은 것은",
+            "termId": 730
+          }
+        ],
+        "method": [
+          {
+            "term": "표본추출",
+            "src": "solution",
+            "quote": "같은 확률로 뽑고",
+            "termId": 530,
+            "evidenceType": "IMPLIED",
+            "justification": "조사 대상 전체, 표본의 일부, 비복원 절차의 정의로 판단한다."
+          },
+          {
+            "term": "비복원추출",
+            "src": "solution",
+            "quote": "비복원 임의추출",
+            "termId": 532,
+            "evidenceType": "IMPLIED",
+            "justification": "조사 대상 전체, 표본의 일부, 비복원 절차의 정의로 판단한다."
+          },
+          {
+            "term": "표본조사",
+            "src": "solution",
+            "quote": "일부인 100칸을 골라 조사",
+            "termId": 730,
+            "evidenceType": "IMPLIED",
+            "justification": "조사 대상 전체, 표본의 일부, 비복원 절차의 정의로 판단한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "비복원추출",
+            "src": "choices",
+            "quote": "같은 확률로 비복원추출",
+            "termId": 532
+          }
+        ]
+      },
+      "reasons": {
+        "method": "조사 대상 전체, 표본의 일부, 비복원 절차의 정의로 판단한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_9f54901271ddd5244d77f6fa13127c6128038f86261c6afedafb014d83530902",
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률분포표",
+            "src": "stem",
+            "quote": "대한 표에서",
+            "termId": 636
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "빈칸 $a$를 이용하여",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "확률의총합",
+            "src": "solution",
+            "quote": "세 확률을 더하면",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 확률로 표를 채우고 배반인 두 경우의 확률을 더한다.",
+            "termId": 757
+          },
+          {
+            "term": "확률의덧셈정리",
+            "src": "solution",
+            "quote": "한 개 또는 두 개가 붉을 사건",
+            "termId": 522,
+            "evidenceType": "IMPLIED",
+            "justification": "전체 확률로 표를 채우고 배반인 두 경우의 확률을 더한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "비복원추출",
+            "src": "stem",
+            "quote": "2개를 동시에 임의로",
+            "termId": 532
+          }
+        ]
+      },
+      "reasons": {
+        "method": "전체 확률로 표를 채우고 배반인 두 경우의 확률을 더한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_774d2d224e9c586ff6fbbd95e71f96020b9fe7e6b5d2f56e23ee9cbf979014a9",
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률분포표",
+            "src": "stem",
+            "quote": "확률분포가 표와 같다",
+            "termId": 636
+          },
+          {
+            "term": "확률변수의일차식",
+            "src": "stem",
+            "quote": "찾은 종마다 3점을",
+            "termId": 684
+          }
+        ],
+        "goal": [
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "1점이 되게 하는 $k$",
+            "termId": 745
+          }
+        ],
+        "method": [
+          {
+            "term": "기댓값",
+            "src": "solution",
+            "quote": "각 종수에 그 확률을 곱하여",
+            "termId": 255,
+            "evidenceType": "IMPLIED",
+            "justification": "X의 평균과 선형변환한 순점수의 기댓값을 이용한다."
+          },
+          {
+            "term": "확률변수의일차식",
+            "src": "solution",
+            "quote": "순획득 점수는",
+            "termId": 684,
+            "evidenceType": "IMPLIED",
+            "justification": "X의 평균과 선형변환한 순점수의 기댓값을 이용한다."
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "6-k=1",
+            "termId": 64,
+            "evidenceType": "IMPLIED",
+            "justification": "X의 평균과 선형변환한 순점수의 기댓값을 이용한다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "X의 평균과 선형변환한 순점수의 기댓값을 이용한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_edf3a94bc93fcec2eaed2944371a88afa5b57eac314c78b55e6de099cc6e9335",
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "src": "stem",
+            "quote": "같은 정규모집단",
+            "termId": 258
+          },
+          {
+            "term": "표본의크기",
+            "src": "stem",
+            "quote": "크기를 9에서 36으로",
+            "termId": 638
+          }
+        ],
+        "goal": [
+          {
+            "term": "표준편차",
+            "src": "stem",
+            "quote": "표본평균의 표준편차는",
+            "termId": 728
+          }
+        ],
+        "method": [
+          {
+            "term": "모표준편차",
+            "src": "solution",
+            "quote": "모표준편차를",
+            "termId": 534,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표본평균",
+            "src": "solution",
+            "quote": "표본평균의 표준편차는",
+            "termId": 259,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "두 표준편차의 차는",
+            "termId": 64,
+            "evidenceType": "IMPLIED",
+            "justification": "서로 다른 크기의 표준오차 차로 모표준편차를 결정한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "독립적으로 값을 추출",
+            "termId": 250
+          }
+        ]
+      },
+      "reasons": {
+        "method": "서로 다른 크기의 표준오차 차로 모표준편차를 결정한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_d632df5d6802091483b1135f60ff5d5514aea00301d311ebbaf4a495ef6c4971",
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "확률은 $0.2$",
+            "termId": 130
+          },
+          {
+            "term": "표본의크기",
+            "src": "stem",
+            "quote": "100명의",
+            "termId": 638
+          },
+          {
+            "term": "표준정규분포",
+            "src": "stem",
+            "quote": "0.1915",
+            "termId": 527
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "확률의 근삿값은",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "이항분포",
+            "src": "solution",
+            "quote": "이항분포",
+            "termId": 257,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정규근사",
+            "src": "solution",
+            "quote": "표준화 값은 각각",
+            "evidenceType": "IMPLIED",
+            "justification": "이항분포를 표준화하고 두 바깥 꼬리를 제외한다.",
+            "termId": 758
+          },
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "표준화 값은",
+            "termId": 729,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "여사건",
+            "src": "solution",
+            "quote": "두 꼬리의 전체 넓이",
+            "termId": 253,
+            "evidenceType": "IMPLIED",
+            "justification": "이항분포를 표준화하고 두 바깥 꼬리를 제외한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "서로 독립",
+            "termId": 250
+          },
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "16명 이상 26명 이하",
+            "termId": 296
+          },
+          {
+            "term": "정규근사",
+            "src": "stem",
+            "quote": "연속성 수정은 하지 않는다",
+            "termId": 758
+          }
+        ]
+      },
+      "reasons": {
+        "method": "이항분포를 표준화하고 두 바깥 꼬리를 제외한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_188a7ce4ebeacb75894985bd6463a651985f948f916aca2c235961bfdb144f3c",
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "평소 평균",
+            "termId": 262
+          },
+          {
+            "term": "표준편차",
+            "src": "stem",
+            "quote": "표준편차",
+            "termId": 728
+          },
+          {
+            "term": "표준점수",
+            "src": "stem",
+            "quote": "지수는",
+            "termId": 759
+          }
+        ],
+        "goal": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "지수가 큰 관측소부터",
+            "termId": 29
+          }
+        ],
+        "method": [
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "표준화 값은",
+            "termId": 729,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "나, 다, 가 순",
+            "termId": 28,
+            "evidenceType": "IMPLIED",
+            "justification": "세 관측값을 동일한 표준화 척도에서 비교한다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "세 관측값을 동일한 표준화 척도에서 비교한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_2754df65d3fdd10779e929c95d17797aeee66b09584d050f31a4265b6916338d",
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "src": "stem",
+            "quote": "정규분포",
+            "termId": 258
+          },
+          {
+            "term": "표준편차",
+            "src": "stem",
+            "quote": "표준편차 10분",
+            "termId": 728
+          },
+          {
+            "term": "평균",
+            "src": "stem",
+            "quote": "평균 48분",
+            "termId": 262
+          }
+        ],
+        "goal": [
+          {
+            "term": "표본의크기",
+            "src": "stem",
+            "quote": "$n$의 값은",
+            "termId": 638
+          }
+        ],
+        "method": [
+          {
+            "term": "표본평균",
+            "src": "solution",
+            "quote": "표본평균의 평균은",
+            "termId": 259,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "표준화 값은",
+            "termId": 729,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "양변에 10을 곱하면",
+            "termId": 64,
+            "evidenceType": "IMPLIED",
+            "justification": "한쪽 꼬리가 주는 z값을 이용하여 표본 크기를 역산한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "독립적으로 고른",
+            "termId": 250
+          },
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "45분 이하",
+            "termId": 296
+          }
+        ]
+      },
+      "reasons": {
+        "method": "한쪽 꼬리가 주는 z값을 이용하여 표본 크기를 역산한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_6596339b45ea9b6f95feccf588d354489ec00ba0c9b62b1eab06b00c1ab91bef",
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "모비율",
+            "src": "stem",
+            "quote": "이용할 확률은 $0.36$",
+            "termId": 639
+          },
+          {
+            "term": "표본의크기",
+            "src": "stem",
+            "quote": "방문자 144명",
+            "termId": 638
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "확률의 근삿값은",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "표본비율",
+            "src": "solution",
+            "quote": "표본비율의 평균은",
+            "termId": 640,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "정규근사",
+            "src": "solution",
+            "quote": "따라서 구하는 확률은 약",
+            "evidenceType": "IMPLIED",
+            "justification": "표본비율의 표준오차로 구간의 위·아래 경계를 표준화한다.",
+            "termId": 758
+          },
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "두 경계를 표준화",
+            "termId": 729,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "독립적으로 고른",
+            "termId": 250
+          },
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "$0.36$ 이상 $0.42$ 이하",
+            "termId": 296
+          }
+        ]
+      },
+      "reasons": {
+        "method": "표본비율의 표준오차로 구간의 위·아래 경계를 표준화한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_934570cf1a1e9d090ac1d0a6bef7a5a85b8e1b83389c77ea07398957e1051003",
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "src": "stem",
+            "quote": "각각 $N(36,k^2)$",
+            "termId": 258
+          },
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "$P(X",
+            "termId": 130
+          }
+        ],
+        "goal": [
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "경계 시간",
+            "termId": 745
+          }
+        ],
+        "method": [
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "표준화하면",
+            "termId": 729,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대칭성",
+            "src": "solution",
+            "quote": "대칭성에 의해",
+            "termId": 110,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "(k-4)(k+3)",
+            "termId": 42,
+            "evidenceType": "IMPLIED",
+            "justification": "반대쪽 꼬리 경계의 대칭성과 이차방정식으로 경계 시간을 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부등식",
+            "src": "stem",
+            "quote": "$k>1$",
+            "termId": 63
+          }
+        ]
+      },
+      "reasons": {
+        "method": "반대쪽 꼬리 경계의 대칭성과 이차방정식으로 경계 시간을 구한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_5c294016c8ca53951fd17c5762ca384351f55be2422736f3afc595b1c7db8920",
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률밀도함수",
+            "src": "stem",
+            "quote": "확률밀도함수",
+            "termId": 690
+          },
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "$c(2-x)$",
+            "termId": 167
+          },
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "=2P(X<1)",
+            "termId": 289
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "$P(0",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "확률의총합",
+            "src": "solution",
+            "quote": "두 확률의 합이 1",
+            "evidenceType": "IMPLIED",
+            "justification": "두 구간의 넓이비로 왼쪽 확률을 정하고 필요한 일부의 넓이를 계산한다.",
+            "termId": 757
+          },
+          {
+            "term": "사다리꼴",
+            "src": "solution",
+            "quote": "사다리꼴의 양 끝 높이",
+            "termId": 167,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "구하는 사다리꼴 넓이",
+            "termId": 213,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "나머지 구간에서는 0",
+            "termId": 296
+          }
+        ]
+      },
+      "reasons": {
+        "method": "두 구간의 넓이비로 왼쪽 확률을 정하고 필요한 일부의 넓이를 계산한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0151cb37d23ab03674b678dff16c52319ef444b8f7f6f6aec51acbba315bc45a",
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "이항분포",
+            "src": "stem",
+            "quote": "돋을 확률은 각각",
+            "termId": 257
+          },
+          {
+            "term": "분산",
+            "src": "stem",
+            "quote": "V(2X+3)",
+            "termId": 256
+          },
+          {
+            "term": "확률변수의일차식",
+            "src": "stem",
+            "quote": "2X+3",
+            "termId": 684
+          }
+        ],
+        "goal": [
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "몇 배인가",
+            "termId": 289
+          }
+        ],
+        "method": [
+          {
+            "term": "분산",
+            "src": "solution",
+            "quote": "V(2X+3)",
+            "termId": 256,
+            "evidenceType": "IMPLIED",
+            "justification": "선형변환 분산으로 p를 찾고 두 이항확률에서 조합과 거듭제곱을 약분한다."
+          },
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "(p-1/4)(p-3/4)",
+            "termId": 42,
+            "evidenceType": "IMPLIED",
+            "justification": "선형변환 분산으로 p를 찾고 두 이항확률에서 조합과 거듭제곱을 약분한다."
+          },
+          {
+            "term": "조합",
+            "src": "solution",
+            "quote": "10개 구획에서만 돋을 확률은",
+            "termId": 248,
+            "evidenceType": "IMPLIED",
+            "justification": "선형변환 분산으로 p를 찾고 두 이항확률에서 조합과 거듭제곱을 약분한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "구획마다 독립",
+            "termId": 250
+          },
+          {
+            "term": "부등식",
+            "src": "stem",
+            "quote": "p>",
+            "termId": 63
+          }
+        ]
+      },
+      "reasons": {
+        "method": "선형변환 분산으로 p를 찾고 두 이항확률에서 조합과 거듭제곱을 약분한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_efee291eabcd729dbc08f4175e27d6c86d689d0b4ca3660c963b1e980d6a9c3d",
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "신뢰구간",
+            "src": "stem",
+            "quote": "모비율의 신뢰구간",
+            "termId": 678
+          },
+          {
+            "term": "표본비율",
+            "src": "stem",
+            "quote": "표본비율을 중심",
+            "termId": 640
+          },
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "0.312",
+            "termId": 296
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "몇 명 더 많았는가",
+            "termId": 129
+          }
+        ],
+        "method": [
+          {
+            "term": "표본비율",
+            "src": "solution",
+            "quote": "두 끝점의 평균인 표본비율",
+            "termId": 640,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "신뢰구간",
+            "src": "solution",
+            "quote": "오차한계는",
+            "termId": 678,
+            "evidenceType": "IMPLIED",
+            "justification": "양 끝에서 중심과 반길이를 구해 표본 수를 복원하고 인원 차를 산출한다."
+          },
+          {
+            "term": "표본의크기",
+            "src": "solution",
+            "quote": "$n=400$",
+            "termId": 638,
+            "evidenceType": "IMPLIED",
+            "justification": "양 끝에서 중심과 반길이를 구해 표본 수를 복원하고 인원 차를 산출한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "표본추출",
+            "src": "stem",
+            "quote": "임의추출",
+            "termId": 530
+          }
+        ]
+      },
+      "reasons": {
+        "method": "양 끝에서 중심과 반길이를 구해 표본 수를 복원하고 인원 차를 산출한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_768d9616a7b79891863c2ae5bf1f0ec64e935b7a68579aad215328d3b6a47c2b",
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "src": "stem",
+            "quote": "정규분포",
+            "termId": 258
+          },
+          {
+            "term": "모표준편차",
+            "src": "stem",
+            "quote": "모표준편차가 알려진",
+            "termId": 534
+          },
+          {
+            "term": "신뢰구간",
+            "src": "stem",
+            "quote": "95% 신뢰구간 길이",
+            "termId": 678
+          }
+        ],
+        "goal": [
+          {
+            "term": "표본의크기",
+            "src": "stem",
+            "quote": "새 표본의 크기는",
+            "termId": 638
+          }
+        ],
+        "method": [
+          {
+            "term": "신뢰도",
+            "src": "solution",
+            "quote": "2.58",
+            "termId": 535,
+            "evidenceType": "IMPLIED",
+            "justification": "옛 구간 길이에서 모표준편차를 구한 뒤 새 길이로 표본 수를 역산한다."
+          },
+          {
+            "term": "신뢰구간",
+            "src": "solution",
+            "quote": "신뢰구간 길이는",
+            "termId": 678,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "모표준편차",
+            "src": "solution",
+            "quote": "모표준편차는",
+            "termId": 534,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "모집단",
+            "src": "stem",
+            "quote": "같은 모집단",
+            "termId": 528
+          }
+        ]
+      },
+      "reasons": {
+        "method": "옛 구간 길이에서 모표준편차를 구한 뒤 새 길이로 표본 수를 역산한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_0c1e06a53b69e3fdc62e308d0af0fc4779f39a96d8eb0c47ba8c1c8e384414cb",
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률분포표",
+            "src": "stem",
+            "quote": "확률분포를 얻었다",
+            "termId": 636
+          },
+          {
+            "term": "편차",
+            "src": "stem",
+            "quote": "절대편차",
+            "termId": 422
+          },
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "절대편차",
+            "termId": 24
+          }
+        ],
+        "goal": [
+          {
+            "term": "표준편차",
+            "src": "stem",
+            "quote": "표준편차는",
+            "termId": 728
+          }
+        ],
+        "method": [
+          {
+            "term": "분산",
+            "src": "solution",
+            "quote": "분산이다",
+            "termId": 256,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "기댓값",
+            "src": "solution",
+            "quote": "E(D^2)",
+            "termId": 255,
+            "evidenceType": "IMPLIED",
+            "justification": "편차 제곱의 기댓값을 분산으로 보고 선형변환 후 표준편차를 얻는다."
+          },
+          {
+            "term": "확률변수의일차식",
+            "src": "solution",
+            "quote": "2를 곱하면 두 배가 된다",
+            "termId": 684,
+            "evidenceType": "IMPLIED",
+            "justification": "편차 제곱의 기댓값을 분산으로 보고 선형변환 후 표준편차를 얻는다."
+          }
+        ],
+        "condition": []
+      },
+      "reasons": {
+        "method": "편차 제곱의 기댓값을 분산으로 보고 선형변환 후 표준편차를 얻는다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_cfb720693d6e1c6d7a2d02414138b3c120ed007af0ad2ea90dba8a0d9251b3ff",
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률밀도함수",
+            "src": "stem",
+            "quote": "확률밀도함수의 그래프",
+            "termId": 690
+          },
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "차례로 이은 두 선분",
+            "termId": 158
+          },
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "=\\frac13",
+            "termId": 130
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "$c-b$의 값",
+            "termId": 215
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "닮은 삼각형의 넓이비",
+            "termId": 192,
+            "evidenceType": "IMPLIED",
+            "justification": "좌우 넓이로 a를 구하고 각쪽의 닮은 삼각형 밑변을 더한다."
+          },
+          {
+            "term": "닮음비",
+            "src": "solution",
+            "quote": "밑변비의 제곱",
+            "termId": 721,
+            "evidenceType": "IMPLIED",
+            "justification": "좌우 넓이로 a를 구하고 각쪽의 닮은 삼각형 밑변을 더한다."
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "오른쪽 삼각형 넓이",
+            "termId": 213,
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "0<a<6",
+            "termId": 296
+          },
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "h>0",
+            "termId": 396
+          },
+          {
+            "term": "정의역",
+            "src": "stem",
+            "quote": "그 밖에서는 0",
+            "termId": 101
+          }
+        ]
+      },
+      "reasons": {
+        "method": "좌우 넓이로 a를 구하고 각쪽의 닮은 삼각형 밑변을 더한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_14092dd6dea37f18b123120d9c25f57b061c5282052c7f96d590970b3d711d9d",
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "시행",
+            "src": "stem",
+            "quote": "동전을",
+            "termId": 519
+          },
+          {
+            "term": "확률변수의일차식",
+            "src": "stem",
+            "quote": "$n-3j$",
+            "termId": 684
+          },
+          {
+            "term": "기댓값",
+            "src": "stem",
+            "quote": "E(X(X+1))",
+            "termId": 255
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "$n$은?",
+            "termId": 129
+          }
+        ],
+        "method": [
+          {
+            "term": "이항분포",
+            "src": "solution",
+            "quote": "앞면 수",
+            "termId": 257,
+            "evidenceType": "IMPLIED",
+            "justification": "선형변환의 평균과 분산으로 이차식의 기댓값을 계산하여 자연수 해를 고른다."
+          },
+          {
+            "term": "분산",
+            "src": "solution",
+            "quote": "V(X)",
+            "termId": 256,
+            "evidenceType": "IMPLIED",
+            "justification": "선형변환의 평균과 분산으로 이차식의 기댓값을 계산하여 자연수 해를 고른다."
+          },
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "(n-9)(n+16)",
+            "termId": 42,
+            "evidenceType": "IMPLIED",
+            "justification": "선형변환의 평균과 분산으로 이차식의 기댓값을 계산하여 자연수 해를 고른다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "자연수",
+            "termId": 1
+          },
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "독립적으로 던진다",
+            "termId": 250
+          },
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "각 면의 확률이 같고",
+            "termId": 130
+          }
+        ]
+      },
+      "reasons": {
+        "method": "선형변환의 평균과 분산으로 이차식의 기댓값을 계산하여 자연수 해를 고른다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_e900246d5e20ee44172b739a5f3e694e091a7b3d6f9218e1c9c80aa0225a93dd",
+      "sourceOrdinal": 18,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "모비율",
+            "src": "stem",
+            "quote": "지도를 받는 확률은 $p$",
+            "termId": 639
+          },
+          {
+            "term": "표본의크기",
+            "src": "stem",
+            "quote": "이용객 $n$명",
+            "termId": 638
+          },
+          {
+            "term": "모표준편차",
+            "src": "stem",
+            "quote": "모표준편차가 알려져",
+            "termId": 534
+          }
+        ],
+        "goal": [
+          {
+            "term": "모비율",
+            "src": "stem",
+            "quote": "모비율과",
+            "termId": 639
+          },
+          {
+            "term": "표본비율",
+            "src": "stem",
+            "quote": "표본비율을",
+            "termId": 640
+          },
+          {
+            "term": "확률분포",
+            "src": "stem",
+            "quote": "분포를 쓰시오",
+            "termId": 689
+          },
+          {
+            "term": "비",
+            "src": "stem",
+            "quote": "몇 배인지",
+            "termId": 289
+          }
+        ],
+        "method": [
+          {
+            "term": "이항분포",
+            "src": "solution",
+            "quote": "이항분포",
+            "termId": 257,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "신뢰구간",
+            "src": "solution",
+            "quote": "신뢰구간 길이는",
+            "termId": 678,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "1.2/2=0.6",
+            "termId": 289,
+            "evidenceType": "IMPLIED",
+            "justification": "성공 횟수의 분포를 규명하고 표본 크기와 임계값의 변화율로 구간 길이를 비교한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "독립적으로 조사",
+            "termId": 250
+          },
+          {
+            "term": "비례",
+            "src": "stem",
+            "quote": "4배로",
+            "termId": 741
+          }
+        ]
+      },
+      "reasons": {
+        "method": "성공 횟수의 분포를 규명하고 표본 크기와 임계값의 변화율로 구간 길이를 비교한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_8410064a54f1a70c2f3c57c1edce9a9bfd7e6e21a51c8eb862a9055a3d87d748",
+      "sourceOrdinal": 19,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "정규분포",
+            "src": "stem",
+            "quote": "정규분포",
+            "termId": 258
+          },
+          {
+            "term": "표준편차",
+            "src": "stem",
+            "quote": "표준편차 2",
+            "termId": 728
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "두 상자의 합계 질량",
+            "termId": 286
+          }
+        ],
+        "goal": [
+          {
+            "term": "기댓값",
+            "src": "stem",
+            "quote": "묶음 수의 기댓값",
+            "termId": 255
+          }
+        ],
+        "method": [
+          {
+            "term": "분산",
+            "src": "solution",
+            "quote": "독립이므로 분산은",
+            "termId": 256,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "표준화한다",
+            "termId": 729,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률의덧셈정리",
+            "src": "solution",
+            "quote": "두 꼬리를 합하면",
+            "termId": 522,
+            "evidenceType": "IMPLIED",
+            "justification": "합의 분산으로 두 꼬리 경계를 표준화한 뒤 한 묶음 재검사 확률과 묶음 수를 곱한다."
+          },
+          {
+            "term": "기댓값",
+            "src": "solution",
+            "quote": "각 묶음이 재검사될 확률을 모두 더하면",
+            "termId": 255,
+            "evidenceType": "IMPLIED",
+            "justification": "합의 분산으로 두 꼬리 경계를 표준화한 뒤 한 묶음 재검사 확률과 묶음 수를 곱한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "서로 독립인",
+            "termId": 250
+          },
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "81 미만이거나 105 초과",
+            "termId": 296
+          }
+        ]
+      },
+      "reasons": {
+        "method": "합의 분산으로 두 꼬리 경계를 표준화한 뒤 한 묶음 재검사 확률과 묶음 수를 곱한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_96a2c17e7cbf3161499d69bb5c82e5d787be3cfc2e8a94768f23ec72a44be918",
+      "sourceOrdinal": 20,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "이항분포",
+            "src": "stem",
+            "quote": "확률은 $1/4$",
+            "termId": 257
+          },
+          {
+            "term": "표본의크기",
+            "src": "stem",
+            "quote": "방문자 $n$명",
+            "termId": 638
+          },
+          {
+            "term": "표준정규분포",
+            "src": "stem",
+            "quote": "0.4332",
+            "termId": 527
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "확률의 근삿값을 구하고",
+            "termId": 130
+          }
+        ],
+        "method": [
+          {
+            "term": "정규근사",
+            "src": "solution",
+            "quote": "표준화 값은",
+            "evidenceType": "IMPLIED",
+            "justification": "비선택자 분포의 꼬리를 표준화해 n을 구한 뒤 선택자 분포의 구간 확률로 옮긴다.",
+            "termId": 758
+          },
+          {
+            "term": "표준화",
+            "src": "solution",
+            "quote": "표준화 값은",
+            "termId": 729,
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "이차방정식",
+            "src": "solution",
+            "quote": "t^2",
+            "termId": 65,
+            "evidenceType": "IMPLIED",
+            "justification": "비선택자 분포의 꼬리를 표준화해 n을 구한 뒤 선택자 분포의 구간 확률로 옮긴다."
+          },
+          {
+            "term": "여사건",
+            "src": "solution",
+            "quote": "선택하지 않은 사람 수",
+            "termId": 253,
+            "evidenceType": "IMPLIED",
+            "justification": "비선택자 분포의 꼬리를 표준화해 n을 구한 뒤 선택자 분포의 구간 확률로 옮긴다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "서로 독립",
+            "termId": 250
+          },
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "51명 이상 60명 이하",
+            "termId": 296
+          },
+          {
+            "term": "정규근사",
+            "src": "stem",
+            "quote": "연속성 수정은 하지 않는다",
+            "termId": 758
+          }
+        ]
+      },
+      "reasons": {
+        "method": "비선택자 분포의 꼬리를 표준화해 n을 구한 뒤 선택자 분포의 구간 확률로 옮긴다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "questionUid": "qid_v1_acafdfac66b4c1897262e8274d21e8f08387cc3db4dc7d9eee61e86918482db6",
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "확률밀도함수",
+            "src": "stem",
+            "quote": "확률밀도함수",
+            "termId": 690
+          },
+          {
+            "term": "절댓값",
+            "src": "stem",
+            "quote": "f(x)=k",
+            "termId": 24
+          }
+        ],
+        "goal": [
+          {
+            "term": "미지수",
+            "src": "stem",
+            "quote": "$a,k$의 값",
+            "termId": 745
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "어떤 넓이로",
+            "termId": 213
+          }
+        ],
+        "method": [
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "삼각형 넓이는",
+            "termId": 752,
+            "evidenceType": "IMPLIED",
+            "justification": "전체 확률과 일부 구간의 확률을 절댓값 그래프의 삼각형 넓이로 환산하여 두 미지수를 구한다."
+          },
+          {
+            "term": "비",
+            "src": "solution",
+            "quote": "전체 넓이로 나누면",
+            "termId": 289,
+            "evidenceType": "IMPLIED",
+            "justification": "전체 확률과 일부 구간의 확률을 절댓값 그래프의 삼각형 넓이로 환산하여 두 미지수를 구한다."
+          },
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "(a+1)(a-27)",
+            "termId": 42,
+            "evidenceType": "IMPLIED",
+            "justification": "전체 확률과 일부 구간의 확률을 절댓값 그래프의 삼각형 넓이로 환산하여 두 미지수를 구한다."
+          },
+          {
+            "term": "확률의총합",
+            "src": "solution",
+            "quote": "전체 넓이가 1",
+            "evidenceType": "IMPLIED",
+            "justification": "전체 확률과 일부 구간의 확률을 절댓값 그래프의 삼각형 넓이로 환산하여 두 미지수를 구한다.",
+            "termId": 757
+          }
+        ],
+        "condition": [
+          {
+            "term": "구간",
+            "src": "stem",
+            "quote": "a\\le x\\le a+6",
+            "termId": 296
+          },
+          {
+            "term": "부등식",
+            "src": "stem",
+            "quote": "a<1",
+            "termId": 63
+          },
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "k>0",
+            "termId": 396
+          },
+          {
+            "term": "정의역",
+            "src": "stem",
+            "quote": "나머지 구간에서 0",
+            "termId": 101
+          }
+        ]
+      },
+      "reasons": {
+        "method": "전체 확률과 일부 구간의 확률을 절댓값 그래프의 삼각형 넓이로 환산하여 두 미지수를 구한다."
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "judgedBy": {
+        "agent": "GPT",
+        "at": "2026-12-04"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ],
+  "candidates": [],
+  "selfCheck": {
+    "itemCount": 21,
+    "sourceGitBlobSha": "f8455a22b0c272df99841636ce7ede17cad89b91",
+    "matchedQuotes": 176,
+    "validatorFail": [],
+    "validatorWarn": []
+  }
+}

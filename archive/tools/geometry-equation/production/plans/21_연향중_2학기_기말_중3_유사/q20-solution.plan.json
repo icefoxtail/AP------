@@ -153,9 +153,7 @@
     "D"
   ],
   "displayLines": [],
-  "displayCircles": [
-    "circ"
-  ],
+  "displayCircles": [],
   "displaySegments": [
     {
       "id": "sAD",
@@ -214,17 +212,6 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "aBOC",
-        "refs": [
-          "B",
-          "O",
-          "C"
-        ],
-        "value": 90,
-        "label": "90",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "AOB80",
         "refs": [
           "A",
@@ -233,17 +220,6 @@
         ],
         "value": 80,
         "label": "80",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "COD10",
-        "refs": [
-          "C",
-          "O",
-          "D"
-        ],
-        "value": 10,
-        "label": "10",
         "factRole": "DERIVED_INTERMEDIATE"
       }
     ],
@@ -271,13 +247,56 @@
         "unit": "cm",
         "color": "WARM",
         "factRole": "CONCLUSION"
+      },
+      {
+        "id": "arcBC",
+        "circle": "circ",
+        "center": "O",
+        "from": "B",
+        "to": "C",
+        "side": "MINOR"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kCOD",
+        "kind": "ANGLE",
+        "vertex": "O",
+        "rays": [
+          "C",
+          "D"
+        ],
+        "at": "RIGHT",
+        "angles": [
+          {
+            "id": "COD10",
+            "refs": [
+              "C",
+              "O",
+              "D"
+            ],
+            "value": 10,
+            "label": "10",
+            "labelPlacement": "LEADER",
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ]
       }
     ]
   },
-  "rightAngles": [],
+  "rightAngles": [
+    {
+      "id": "aBOC",
+      "refs": [
+        "B",
+        "O",
+        "C"
+      ]
+    }
+  ],
   "coordinateCanvas": {
-    "width": 480,
-    "height": 360
+    "width": 720,
+    "height": 540
   },
   "caption": "해설 그림: 중심각 ∠AOB=80°, ∠COD=10°를 표시해 호 AB:CD=8:1, 호 AB=32cm를 설명한다.",
   "accessibilityDescription": "중심각 ∠AOB=80°, ∠COD=10°를 표시해 호 AB:CD=8:1, 호 AB=32cm를 설명한다.",

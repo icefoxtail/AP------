@@ -870,7 +870,11 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "동생 출발 기준 시간과 거리: 만남 8분, 동생 도착 12분",
+    "solutionImageCaption": "동생 출발 기준 시간과 거리: 만남 8분, 동생 도착 12분",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -967,7 +971,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 20,
-    "variationType": "STRUCTURAL"
+    "variationType": "STRUCTURAL",
+    "solutionImage": "assets/images/24_왕운중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD의 꼭짓점은 A(1,3), B(5,3), C(5,7), D(1,7)이다. 그래프에는 y=(4/5)x−1, y=8x−1, y=2x−1인 직선들과 중심 M(3,5)가 표시된다.",
+    "solutionImageCaption": "직사각형을 만나는 기울기의 경계는 4/5와 8이고, 중심 (3,5)을 지나는 직선은 y=2x−1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_1학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

@@ -1049,7 +1049,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "첫 패널은 마름모의 대각선 직교와 54°, 36°를 보이고 둘째 패널은 정사각형의 두 대각선과 14의 반인 7을 보인다.",
+    "solutionImageCaption": "마름모에서 x=36, 정사각형에서 y=7이므로 x+y=43이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1190,7 +1196,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_2학기_중간_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "두 직각삼각형 BDM과 CEM은 D와 E에서 직각을 이루며 BM=CM, MD=ME이다. BD=CE=4.7cm이므로 AB=AD+DB=7.3+4.7=12cm이다.",
+    "solutionImageCaption": "AD=7.3cm, BD=CE=4.7cm, AB=12cm",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_중간_중2_유사/q24-solution.plan.json"
   },
   {
     "id": 25,

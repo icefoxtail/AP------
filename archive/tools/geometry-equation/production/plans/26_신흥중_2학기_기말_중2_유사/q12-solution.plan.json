@@ -1,0 +1,96 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "colFaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rowFaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cell": "EXPR",
+    "cellExpr": "a-b",
+    "highlightGroups": [
+      {
+        "cells": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ]
+        ],
+        "tone": 2
+      }
+    ],
+    "colVar": "첫째 눈",
+    "rowVar": "둘째 눈"
+  },
+  "figureRole": "solution",
+  "caption": "조건을 만족하는 두 주사위의 순서쌍의 관계",
+  "accessibilityDescription": "조건을 만족하는 두 주사위의 순서쌍의 관계",
+  "sourceQuote": "차가 3인 순서쌍은 6개, 4인 순서쌍은 4개, 5인 순서쌍은 2개이",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "조건을 만족하는 두 주사위의 순서쌍",
+      "sourceQuote": "차가 3인 순서쌍은 6개, 4인 순서쌍은 4개, 5인 순서쌍은 2개이",
+      "mappedTo": "chart"
+    }
+  ],
+  "newVisualInformation": [
+    "조건을 만족하는 두 주사위의 순서쌍의 관계"
+  ]
+}

@@ -721,7 +721,7 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "layoutTag": "grid",
     "wide": false,
-    "solutionImage": "assets/images/19_복성고_2학기_중간_고1_기출/q16-solution.svg",
+    "solutionImage": "assets/images/19_복성고_2학기_중간_고1_기출/q16-solution-v2.svg",
     "solutionImageAlt": "세 명제의 역과 참·거짓 및 반례를 나란히 정리한 표",
     "solutionImageCaption": "ㄴ의 역만 참이며 ㄱ과 ㄷ에는 각각 반례가 있다.",
     "solutionImageSize": "full"

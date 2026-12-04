@@ -144,7 +144,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 3,
-    "variationType": "NUMERIC",
+    "variationType": "NUMERIC"
+  ,
     "solutionImage": "assets/images/23_신흥중_2학기_중간_중2_유사/q3-solution.svg",
     "solutionImageAlt": "동생은 출발 후 36분에 1800미터에 도달하고 형은 12분에 출발해 24분에 도달한다. 두 그래프의 교점은 18분, 900미터이다.",
     "solutionImageCaption": "두 사람이 이동한 거리 그래프는 동생이 출발한 지 18분에 900미터 지점에서 만난다.",
@@ -340,7 +341,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/23_신흥중_2학기_중간_중2_유사/q7-problem.svg",
+    "imageAlt": "B와 D의 직각, BC와 DC의 같은 길이, A의 주어진 각 52도를 표시한다.",
+    "imageCaption": "직각삼각형 ABC와 빗변 위의 점 D, 수선과 변 AB가 만나는 점 E를 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_신흥중_2학기_중간_중2_유사/q07-problem.plan.json"
   },
   {
     "id": 8,
@@ -579,7 +585,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 12,
-    "variationType": "NUMERIC",
+    "variationType": "NUMERIC"
+  ,
     "image": "assets/images/23_신흥중_2학기_중간_중2_유사/q12-problem.svg",
     "imageAlt": "AI와 BI의 연장선은 각각 BC와 AC를 만나며 AEB는 75도, ADB는 72도이다. 이등분된 각은 같은 호 표식으로 나타낸다.",
     "imageCaption": "삼각형 ABC의 내심 I와 두 각의 이등분선이 변과 만나는 점 D, E를 나타낸다.",

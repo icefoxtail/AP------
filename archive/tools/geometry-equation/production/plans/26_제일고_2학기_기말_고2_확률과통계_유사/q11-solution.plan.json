@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "3/5",
+          "0"
+        ],
+        "domain": {
+          "from": "0",
+          "to": "1",
+          "fromState": "CLOSED",
+          "toState": "OPEN"
+        },
+        "hideLabel": true
+      },
+      {
+        "id": "R",
+        "kind": "LINE",
+        "coefficients": [
+          "3/5",
+          "-1/5"
+        ],
+        "domain": {
+          "from": "1",
+          "to": "3",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        },
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -0.55,
+      3.5,
+      -0.22,
+      0.85
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 4
+    },
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3"
+      ],
+      "y": [
+        "2/5",
+        "3/5"
+      ]
+    },
+    "regions": [
+      {
+        "id": "area1",
+        "under": "L",
+        "from": "0",
+        "to": "1",
+        "fill": "BLUE"
+      },
+      {
+        "id": "area2",
+        "under": "R",
+        "from": "2",
+        "to": "3",
+        "fill": "WARM"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "$2\\le x\\le3$에서 밀도함수 아래는 밑변 $1$, 높이 $b$인 삼각형이다.",
+      "condition": "x=1에서 왼쪽 선분은 높이 3/5에 열린 점, 오른쪽 선분은 높이 2/5에 닫힌 점이다. 구간 [0,1) 직사각형과 [2,3] 삼각형의 넓이는 3/5와 1/10이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "caption": "x=1에서 왼쪽 선분은 높이 3/5에 열린 점, 오른쪽 선분은 높이 2/5에 닫힌 점이다. 구간 [0,1) 직사각형과 [2,3] 삼각형의 넓이는 3/5와 1/10이다.",
+  "accessibilityDescription": "x=1에서 왼쪽 선분은 높이 3/5에 열린 점, 오른쪽 선분은 높이 2/5에 닫힌 점이다. 구간 [0,1) 직사각형과 [2,3] 삼각형의 넓이는 3/5와 1/10이다.",
+  "newVisualInformation": [
+    "x=1에서 왼쪽 선분은 높이 3/5에 열린 점, 오른쪽 선분은 높이 2/5에 닫힌 점이다. 구간 [0,1) 직사각형과 [2,3] 삼각형의 넓이는 3/5와 1/10이다."
+  ],
+  "sourceQuote": "$2\\le x\\le3$에서 밀도함수 아래는 밑변 $1$, 높이 $b$인 삼각형이다."
+}

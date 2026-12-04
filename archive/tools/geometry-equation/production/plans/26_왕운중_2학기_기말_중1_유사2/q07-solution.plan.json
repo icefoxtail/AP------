@@ -1,0 +1,298 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "300"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kB",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kF",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "F"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sOF",
+      "refs": [
+        "O",
+        "F"
+      ]
+    },
+    {
+      "id": "sAF",
+      "refs": [
+        "A",
+        "F"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 520
+  },
+  "hiddenPointNames": [
+    "O",
+    "A",
+    "B",
+    "F"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arcB",
+        "circle": "kB",
+        "center": "B",
+        "from": "O",
+        "to": "A",
+        "side": "MINOR",
+        "highlight": false
+      },
+      {
+        "id": "arcF",
+        "circle": "kF",
+        "center": "F",
+        "from": "O",
+        "to": "A",
+        "side": "MINOR",
+        "highlight": false
+      }
+    ],
+    "regions": [
+      {
+        "id": "petal",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "loop": {
+              "start": "O",
+              "steps": [
+                {
+                  "to": "A",
+                  "arc": {
+                    "center": "B",
+                    "side": "MINOR"
+                  }
+                },
+                {
+                  "to": "O",
+                  "arc": {
+                    "center": "F",
+                    "side": "MINOR"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "ab",
+        "refs": [
+          "O",
+          "B",
+          "A"
+        ],
+        "value": 60,
+        "label": "60",
+        "style": "ARC"
+      },
+      {
+        "id": "af",
+        "refs": [
+          "O",
+          "F",
+          "A"
+        ],
+        "value": 60,
+        "label": "60",
+        "style": "ARC"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "side",
+        "from": "A",
+        "to": "B",
+        "label": "3",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "triup",
+        "at": [
+          1.5,
+          0.8699999999999999
+        ],
+        "text": "S÷6",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "tridown",
+        "at": [
+          1.5,
+          -0.8699999999999999
+        ],
+        "text": "S÷6",
+        "labelKind": "MATH"
+      }
+    ]
+  },
+  "caption": "꽃잎 하나를 만드는 두 60도 부채꼴과 두 정삼각형",
+  "accessibilityDescription": "꽃잎 하나를 만드는 두 60도 부채꼴과 두 정삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형의 각 꼭짓점을 중심으로 반지름이 $3\\,\\mathrm{cm}$인 원의 일부를 그어, 그림과 같이 합동인 꽃잎 모양 $6$개를 만들었다. 정육각형 전체의 넓이가 $S\\,\\mathrm{cm}^2$일 때, 정육각형에서 꽃잎 $6$개를 제외한 부분의 넓이를 $(aS-b\\pi)\\,\\mathrm{cm}^2$로 나타내었다. $a+b$의 값은? (단, $a$, $b$는 자연수이다.) (4점)",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형의 각 꼭"
+    }
+  ],
+  "newVisualInformation": [
+    "꽃잎 하나를 만드는 두 활꼴과 마지막 여집합 계산의 관계를 보여 준다."
+  ],
+  "sourceQuote": "한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형의 각 꼭"
+}

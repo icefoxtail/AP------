@@ -51,7 +51,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_강남여고_2학기_기말_고2_수학II.js#q1",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q01-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q01-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q01-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_수학II_유사/q1-solution.svg",
+    "solutionImageAlt": "롤의 정리: 양 끝 함숫값과 수평 접선",
+    "solutionImageCaption": "롤의 정리: 양 끝 함숫값과 수평 접선",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,

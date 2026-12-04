@@ -400,7 +400,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_매산중_1학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_매산중_1학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "가로 16m, 세로 12m인 직사각형 안에 일정한 폭 x의 도로와 남은 넓이 96m²를 나타낸 그림이다.",
+    "solutionImageCaption": "도로를 제외한 땅의 넓이는 96m²이며, 이를 만족하는 도로의 폭은 4m이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_1학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,

@@ -101,11 +101,59 @@ jobs:
       contents: read
       actions: write
     outputs:
-      skip_register: ${{ steps.handoff.outputs.dispatched }}
+      skip_register: ${{ steps.handoff.outputs.dispatched || steps.handoff.outputs.already_live }}
       pages_dispatched_sha: ${{ steps.handoff.outputs.dispatched_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
+          # The writer hashes the complete Git index. Materialize only its read-only
+          # imports, registration state and evidence. Unknown inputs go to the writer.
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /archive/archive2-canonical.js
+            /archive/archive2-core.js
+            /archive/exam-source-reader.js
+            /archive/mixer-selector.js
+            /archive/question-binding.js
+            /archive/tools/archive2-catalog-evidence.cjs
+            /archive/tools/archive2-registration-source-leaves.mjs
+            /archive/tools/assessment-mock/build-m1-2final-mock.cjs
+            /archive/tools/assessment-mock/clean-stem.cjs
+            /archive/tools/assessment-mock/load-pool.cjs
+            /archive/tools/collect-svg-accessibility-source-index.cjs
+            /archive/tools/generated-meta/active-generated-approval-source.mjs
+            /archive/tools/intelligence/question-uid-backfill-evidence.mjs
+            /archive/tools/intelligence/sync-question-identity-map-v1.mjs
+            /archive/tools/meta-foundation/canonical-parent-retry.mjs
+            /archive/tools/meta-foundation/question-metadata-format.mjs
+            /archive/tools/meta-foundation/registration-mode.mjs
+            /archive/tools/question-index-source-fields.mjs
+            /archive/tools/source-quality-holds.mjs
+            /tools/4slot/bounded-renderer-ui-inputs.mjs
+            /tools/4slot/exam-items.cjs
+            /tools/4slot/original-source-error-hold.cjs
+            /tools/ci/archive-registration-path-patterns.mjs
+            /tools/ci/archive-registration-source-scope.mjs
+            /tools/ci/archive-registration-whitespace.mjs
+            /tools/ci/archive-registration-writer.mjs
+            /tools/ci/refresh-archive-assessment-packs.cjs
+            /tools/sync-diagnostic-content.js
+            /tools/ci/archive-pages-live-inputs.mjs
+            /tools/ci/archive-pages-registration.paths
+            /tools/ci/archive-meta-register-commit.paths
+            /tools/ci/archive-meta-register-trigger-paths.txt
+            /.archive-meta-register/auto/config.json
+            /.archive-meta-register/auto/writer-state.json
+            /.archive-meta-register/auto/state.json
+            /.archive-meta-register/auto/receipts/
+            /archive/assessment/assessment-packs-*.generated.js
+            /archive/data/legacy-similar-visual-rebind/
+            /archive/data/meta-foundation/source-quality-hold*.json
+            /archive/data/meta-foundation/m2s1-e034-original-source-hold-v1.json
+            /archive/data/meta-foundation/main-auto-parent-retries-v1.json
+            /archive/data/meta-foundation/evidence/main-auto-parent-retry/
+            /archive/data/svg-accessibility-index.js
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -125,6 +173,13 @@ jobs:
           # publishable (required lanes current) is the release condition: send it now, even while a long reviewed/inbox pass runs.
           if [[ "$(node -p "const r=require(process.argv[1]);r.publishable===true" "$out/report.json")" != true ]]; then
             echo 'Required registration is needed for this push; the register job handles it.'
+            exit 0
+          fi
+          if [[ -f tools/ci/archive-pages-live-inputs.mjs ]] && \
+             [[ "$(node -p "require(process.argv[1]).needed === false" "$out/report.json")" == true ]] && \
+             node tools/ci/archive-pages-live-inputs.mjs "$PUSH_SHA" | jq -e '.unchanged == true' >/dev/null; then
+            echo 'already_live=true' >> "$GITHUB_OUTPUT"
+            echo 'NO_OP: registration is current and the student release inputs match the live receipt.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           gh workflow run archive-pages-release.yml --ref main -f registered_main_sha="$PUSH_SHA"
@@ -154,8 +209,11 @@ jobs:
           printf 'WRITER_WORK_DIR=%s/archive-registration-writer\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
           ref: main
+      - name: Fetch main history and the previous inputs used by registration
+        run: node tools/ci/archive-registration-checkout.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -180,6 +238,8 @@ jobs:
       # First save: only the lanes publication needs (publishable), so a long reviewed/inbox pass cannot hold a release back.
       - name: Prepare only the required lanes first
         id: prepare_required
+        env:
+          ARCHIVE_SVG_DEFECT_REPORT: ${{ runner.temp }}/archive-content-checks/required.json
         timeout-minutes: 60
         run: node tools/ci/archive-registration-writer.mjs --required-only --work-dir "$WRITER_WORK_DIR"
       - name: Persist the required lanes before the long pass
@@ -219,6 +279,8 @@ jobs:
       # merge's work, which the registration run queued by its push does from the latest main. Stop here instead of computing it twice.
       - name: Prepare only changed native registration lanes in one transaction
         id: prepare
+        env:
+          ARCHIVE_SVG_DEFECT_REPORT: ${{ runner.temp }}/archive-content-checks/continuation.json
         if: success() && steps.persist_required.outputs.overlaid != 'true'
         timeout-minutes: 150
         run: node tools/ci/archive-registration-writer.mjs --work-dir "$WRITER_WORK_DIR"
@@ -293,6 +355,15 @@ jobs:
         with:
           path: ${{ runner.temp }}/uid-image-roster.json
           key: uid-image-roster-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload item and visual check results for issue reconciliation
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-content-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/archive-content-checks/*.json
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Upload registration evidence including isolated failures and no-op decisions
         if: always()
         uses: actions/upload-artifact@v4

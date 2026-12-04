@@ -15,8 +15,8 @@
           "-1",
           "5"
         ],
-        "label": "y=2/3*(x-2)^2",
-        "color": "BLUE"
+        "color": "BLUE",
+        "hideLabel": true
       },
       {
         "id": "lower",
@@ -30,8 +30,8 @@
           "-1",
           "5"
         ],
-        "label": "y=2/3*(x-2)^2-3",
-        "color": "WARM"
+        "color": "WARM",
+        "hideLabel": true
       }
     ],
     "viewport": [
@@ -44,27 +44,21 @@
       "points": [
         {
           "id": "A",
-          "x": "3",
-          "y": "2/3"
+          "x": "9/2",
+          "y": "25/6"
         },
         {
           "id": "B",
-          "x": "3",
-          "y": "-7/3"
+          "x": "9/2",
+          "y": "7/6"
         }
       ],
       "segments": [
         {
           "id": "AB",
           "from": "A",
-          "to": "B"
-        }
-      ],
-      "names": [
-        {
-          "id": "length",
-          "text": "3",
-          "segment": "AB"
+          "to": "B",
+          "length": true
         }
       ]
     }

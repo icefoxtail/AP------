@@ -11,7 +11,7 @@ import {
 
 const sha = value => crypto.createHash('sha256').update(value).digest('hex');
 const A = 'original/high/a.js';
-const B = 'original/high/b.js';
+const B = 'similar/high/b.js';
 const runtimePack = core.Canonical.RUNTIME_INPUT_PATHS[0];
 const catalogPath = 'archive/data/archive2-catalog.json';
 const evidencePath = 'archive/data/archive2-catalog-evidence.json';

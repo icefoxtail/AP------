@@ -367,8 +367,16 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "확률밀도함수의 그래프와 $x$축으로 둘러싸인 부분의 넓이는 $1$이다.\n이 부분은 사다리꼴 $\\mathrm{OABC}$이고, 윗변 $\\overline{\\mathrm{AB}}=1$, 아랫변 $\\overline{\\mathrm{OC}}=5$, 높이는 $a$이다.\n$\\dfrac12\\times(1+5)\\times a=1$\n$3a=1\\;\\Rightarrow\\;a=\\dfrac13$\n선분 $\\mathrm{OA}$는 $(0,0)$과 $\\left(2,\\dfrac13\\right)$을 지나므로 $f(x)=\\dfrac16x$이고, $f(1)=\\dfrac16$이다.\n$P(1\\le X\\le3)$은 전체 넓이 $1$에서 양 끝의 두 삼각형의 넓이를 뺀 값이다.\n$0\\le X\\le1$인 삼각형의 넓이: $\\dfrac12\\times1\\times\\dfrac16=\\dfrac1{12}$\n$3\\le X\\le5$인 삼각형의 넓이: 밑변 $2$, 높이 $f(3)=\\dfrac13$이므로 $\\dfrac12\\times2\\times\\dfrac13=\\dfrac13$\n연속확률변수에서 한 점의 확률은 $0$이므로\n$P(1\\le X\\le3)=1-\\dfrac1{12}-\\dfrac13$\n$=\\dfrac{12-1-4}{12}=\\dfrac7{12}$\n따라서 정답은 ⑤이다.",
+    "image": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q7-problem.svg",
+    "imageAlt": "발문에 주어진 네 점을 순서대로 이은 확률밀도함수 그래프. 공통 높이는 a로 표시한다.",
+    "imageCaption": "발문에 주어진 네 점을 순서대로 이은 확률밀도함수 그래프. 공통 높이는 a로 표시한다.",
+    "imageSize": "full",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q07-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q07-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q07-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q7-solution.svg",
+    "solutionImageAlt": "A·B 높이 a=1/3, x=1에서 f=1/6, 사다리꼴 전체 면적 1과 [1,3]의 정답 면적 7/12",
+    "solutionImageCaption": "A·B 높이 a=1/3, x=1에서 f=1/6, 사다리꼴 전체 면적 1과 [1,3]의 정답 면적 7/12",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -585,7 +593,11 @@ window.questionBank = [
     "answer": "④",
     "solution": "지원자 $1000$명 중 $70$명만 합격하므로 합격자는 상위 $7\\%$이다.\n합격 최저 점수를 $a$점이라 하고 점수를 $X$라 하면\n$P(X\\ge a)=\\dfrac{70}{1000}=0.07$\n표준정규분포표에서\n$P(Z\\ge1.5)=0.5-P(0\\le Z\\le1.5)=0.5-0.43=0.07$\n점수 $X$는 $\\mathrm{N}(60,8^2)$을 따르므로 표준화하면\n$P\\left(Z\\ge\\dfrac{a-60}{8}\\right)=0.07$\n$\\dfrac{a-60}{8}=1.5$\n$a-60=12\\;\\Rightarrow\\;a=72$\n따라서 정답은 ④이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q11-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q11-solution.svg",
+    "solutionImageAlt": "응시자 상위 7%의 오른쪽 꼬리 X≥72, N(60,8²), z≥1.5",
+    "solutionImageCaption": "응시자 상위 7%의 오른쪽 꼬리 X≥72, N(60,8²), z≥1.5",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -638,7 +650,12 @@ window.questionBank = [
     "answer": "②",
     "solution": "과자 $1$봉지의 무게를 $X$라 하면 $X\\sim \\mathrm{N}(60,6^2)$이다.\n$9$봉지의 무게의 합이 $504$ g 이하인 것은 $9$봉지의 표본평균 $\\overline X$가 $\\dfrac{504}{9}=56$ g 이하인 것과 같다.\n표본평균의 평균과 표준편차는\n$E(\\overline X)=60,\\qquad \\sigma(\\overline X)=\\dfrac{6}{\\sqrt9}=2$\n이므로 $\\overline X\\sim \\mathrm{N}(60,2^2)$이다.\n한 상자가 불량품일 확률은\n$P(\\overline X\\le56)=P\\left(Z\\le\\dfrac{56-60}{2}\\right)$\n$=P(Z\\le-2)=0.5-P(0\\le Z\\le2)$\n$=0.5-0.48=0.02$\n$2500$상자 중 불량품의 상자 수를 $Y$라 하면 $Y\\sim \\mathrm{B}(2500,0.02)$이다.\n$E(Y)=2500\\times0.02=50$\n$V(Y)=2500\\times0.02\\times0.98=49$\n$\\sigma(Y)=7$\n시행 횟수가 충분히 크므로 $Y$는 근사적으로 정규분포 $\\mathrm{N}(50,7^2)$을 따른다.\n$P(Y\\le x)\\approx P\\left(Z\\le\\dfrac{x-50}{7}\\right)=0.02$\n$P(Z\\le-2)=0.02$이므로\n$\\dfrac{x-50}{7}=-2$\n$x=50-14=36$\n이 값은 이항분포를 정규분포로 근사하면서 연속성 보정을 하지 않은 계산 결과이다.\n따라서 정답은 ②이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q12-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q12-solution.svg",
+    "solutionImageAlt": "1차 표본평균 N(60,2²)의 X̄≤56과 2차 불량개수 근사 N(50,7²)의 Y≤36을 별도 패널로 묘사",
+    "solutionImageCaption": "1차 표본평균 N(60,2²)의 X̄≤56과 2차 불량개수 근사 N(50,7²)의 Y≤36을 별도 패널로 묘사",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 13,

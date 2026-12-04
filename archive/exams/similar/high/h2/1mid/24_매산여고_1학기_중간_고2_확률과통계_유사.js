@@ -757,7 +757,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-011",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_확률과통계_유사/q17-solution.svg",
+    "solutionImageAlt": "원판에 두 번 꽂힌 수를 6×6 순서쌍 표로 바꾸어 차가 2보다 큰 경우를 강조한다.",
+    "solutionImageCaption": "원판에 두 번 꽂힌 수를 6×6 순서쌍 표로 바꾸어 차가 2보다 큰 경우를 강조한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,

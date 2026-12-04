@@ -459,7 +459,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "두 무게중심으로 넓이가 72에서 24, 다시 8이 되는 분할을 나타낸다. 두 무게중심 G,G′를 각각 원문 삼각형에서 작도한다. GG′C의 실제 영역과 넓이 8을 표시한다.",
+    "solutionImageCaption": "두 무게중심이 만드는 삼각형들의 넓이 분할을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -504,7 +510,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "대표 도형의 삼각형 ADE와 사각형 DBCE 넓이비 4:5를 비교한다. G는 무게중심이고 DE∥BC인 대표 삼각형이다. 대표 넓이 4와 5의 두 영역을 표시하여 넓이비를 비교한다.",
+    "solutionImageCaption": "무게중심을 지나는 평행선에 의해 나뉜 삼각형과 사각형의 넓이를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -549,7 +560,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-101",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "중선 AD=15와 빗변 BC=30에서 직각변 AB=18을 구한다. A의 직각, D의 빗변 중점과 G의 무게중심 조건을 작도한다. GD=5에서 AG=10, 빗변 30 및 AB=18의 치수를 표시한다.",
+    "solutionImageCaption": "중선과 빗변 중점의 외심 성질을 이용한 직각변 길이 관계를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -773,7 +790,12 @@ window.questionBank = [
     "image": "assets/images/21_연향중_2학기_기말_중2_유사/q17-problem.svg",
     "imageAlt": "가로 5칸, 세로 3칸의 바둑판 모양 도로망. A에서 P까지 가로 3칸·세로 1칸, P에서 B까지 가로 2칸·세로 2칸이다.",
     "imageCaption": "가로 5칸, 세로 3칸의 바둑판 모양 도로망. A에서 P까지 가로 3칸·세로 1칸, P에서 B까지 가로 2칸·세로 2칸이다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "P는 두 독립 구간의 경계다. A→P는 4가지이고, P에서 다시 1부터 세는 P→B는 6가지다. 따라서 전체는 4×6=24가지다.",
+    "solutionImageCaption": "A에서 P까지는 4가지로 센 뒤, P에서 다시 1부터 세면 P에서 B까지 6가지다. 두 구간을 곱해 전체 24가지다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

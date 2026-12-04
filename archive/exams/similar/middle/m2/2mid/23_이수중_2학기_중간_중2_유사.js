@@ -193,7 +193,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 4,
-    "variationType": "CONDITION",
+    "variationType": "CONDITION"
+  ,
     "solutionImage": "assets/images/23_이수중_2학기_중간_중2_유사/q4-solution.svg",
     "solutionImageAlt": "원래 △ABC와 △DEF를 따로 나타낸 뒤 AC와 DF를 겹쳐 △ABE를 만든다. AB=DE, AC=DF이고 두 삼각형은 직각삼각형이므로 RHA 합동이다. 붙인 그림에서 C의 각은 평각이고 B,E의 밑각은 같다.",
     "solutionImageCaption": "두 직각삼각형을 따로 본 뒤 공통변을 붙인 도형에서 평각과 밑각의 관계를 확인한다.",
@@ -1012,7 +1013,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 21,
-    "variationType": "NUMERIC",
+    "variationType": "NUMERIC"
+  ,
     "solutionImage": "assets/images/23_이수중_2학기_중간_중2_유사/q21-solution.svg",
     "solutionImageAlt": "동일한 대표 삼각형을 두 패널에 나타낸다. 외심에서는 반지름 OA, OB, OC가 같고 BOC가 148도이다. 내심에서는 B와 C의 내각이 이등분되며 BIC가 127도이다. 대표 이등변삼각형은 한 사례이며 일반 삼각형에서도 두 결과는 같다.",
     "solutionImageCaption": "꼭짓점 A의 각이 74도인 대표 이등변삼각형에서 외심과 내심의 각을 비교한다.",
@@ -1061,7 +1063,8 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 22,
-    "variationType": "NUMERIC",
+    "variationType": "NUMERIC"
+  ,
     "solutionImage": "assets/images/23_이수중_2학기_중간_중2_유사/q22-solution.svg",
     "solutionImageAlt": "정사각형 ABCD에서 B, E, D는 차례로 한 직선 위에 있다. AD와 CD에는 같은 길이 눈금, DE에는 공통변 강조, D의 두 각에는 같은 두 겹 호, A와 C의 24도 각에는 같은 한 겹 호를 표시한다. E에서 삼각형 CDE의 외각 BEC는 69도이다.",
     "solutionImageCaption": "정사각형의 대각선 위 공통변 DE와 두 대응각을 이용해 합동과 외각의 관계를 보여 준다.",

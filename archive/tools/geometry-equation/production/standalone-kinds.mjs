@@ -13,11 +13,13 @@
 // To add a kind (see ops/golden-gate/README.md "새 종류를 표에 더하는 법"): write the figure module, add its row below, list it in ops/golden-gate/lib/kinds.mjs,
 // add an example plan and a guide section.
 import * as cap from './construction-archive-capture-v1.mjs';
+import {settleCappedTreeSize} from './tree-capped-size-settle.mjs';
 import * as sdg from './set-diagram-v1.mjs';
 import * as scf from './stat-chart-v1.mjs';
 import * as ell from './ellipse-figure-v1.mjs';
 import * as cfv from './container-fill-v1.mjs';
 import * as lpf from './lattice-path-v1.mjs';
+import * as clk from './clock-figure-v1.mjs';
 import {runRoomLadder,degradeCollector,bestEffortRecord,marginNeeded} from './label-room.mjs';
 
 // ---- measure/compose policies ----------------------------------------------------------------------------------------------
@@ -62,7 +64,7 @@ const statSettle = async (c, rc = null, tag = '') => {
     composed = await c.compose(measured, {minSize: size, rowScale, ...(rc ?? {})});
     composed.settledScale = rowScale;
   }
-  return {measured, composed};
+  return settleCappedTreeSize({model:c.model,size,measured,composed,rc,tag,sizeOf:scf.statChartSize,measure:c.measure,compose:c.compose});
 };
 const statPolicy = c => statSettle(c);
 
@@ -171,6 +173,7 @@ export const STANDALONE_KINDS = [
   {name: 'stat', capability: scf.FIGURE_CAPABILITY, stage: 'stat-chart', check: scf.checkStatChartPlan, compose: scf.composeStatChartFigure, settle: statPolicy, room: statRoom},
   {name: 'container', capability: cfv.FIGURE_CAPABILITY, stage: 'container-fill', check: cfv.checkContainerFillPlan, compose: cfv.composeContainerFillFigure, settle: sameSizePolicy(cfv.containerFillSize)},
   {name: 'lattice', capability: lpf.FIGURE_CAPABILITY, stage: 'lattice-path', check: lpf.checkLatticePathPlan, compose: lpf.composeLatticePathFigure, settle: onceSizePolicy(lpf.latticePathSize)},
+  {name: 'clock', capability: clk.FIGURE_CAPABILITY, stage: 'clock-figure', check: clk.checkClockPlan, compose: clk.composeClockFigure, settle: onceSizePolicy(clk.clockFigureSize)},
   {name: 'ellipse', capability: ell.FIGURE_CAPABILITY, stage: 'ellipse', check: ell.solveEllipseFigure, compose: ell.composeEllipseFigure, settle: ellipsePolicy, room: ellipseRoom}
 ];
 

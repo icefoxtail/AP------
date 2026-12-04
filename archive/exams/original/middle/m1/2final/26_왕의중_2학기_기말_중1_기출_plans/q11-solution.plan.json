@@ -1,0 +1,104 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "우유가 차 있는 부분"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 6,
+              "depth": 6
+            },
+            "height": 5,
+            "names": "........"
+          }
+        ],
+        "dims": [
+          {
+            "edge": [
+              "#b0",
+              "#b1"
+            ]
+          },
+          {
+            "edge": [
+              "#b1",
+              "#b2"
+            ]
+          },
+          {
+            "edge": [
+              "#b1",
+              "#t1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "우유가 없는 부분"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 6,
+              "depth": 6
+            },
+            "height": 7,
+            "names": "........"
+          }
+        ],
+        "dims": [
+          {
+            "edge": [
+              "#b0",
+              "#b1"
+            ]
+          },
+          {
+            "edge": [
+              "#b1",
+              "#b2"
+            ]
+          },
+          {
+            "edge": [
+              "#b1",
+              "#t1"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "우유갑을 이루는 두 사각기둥의 부피",
+  "sourceQuote": "우유갑 전체의 부피는 우유의 부피와 빈 부분의 부피의 합이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "우유 부분 6×6×5",
+      "mappedTo": "panels[0].plan.solids"
+    },
+    {
+      "id": "c2",
+      "condition": "빈 부분 6×6×7",
+      "mappedTo": "panels[1].plan.solids"
+    }
+  ],
+  "newVisualInformation": [
+    "두 사각기둥의 부피를 더하는 원리"
+  ]
+}

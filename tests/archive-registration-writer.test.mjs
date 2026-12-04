@@ -6,6 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {APPROVAL_MANIFEST} from '../archive/tools/generated-meta/active-generated-approval-source.mjs';
 import {recordRejection} from '../tools/ci/register-reviewed-meta-requests.mjs';
 import {producerClosure} from '../tools/ci/registration-producer-closure.mjs';
 import {LEAF_DIRECTORY,LEAF_INDEX,INDEX_SCHEMA,leafPath} from '../archive/tools/archive2-registration-source-leaves.mjs';
@@ -220,6 +221,49 @@ test('a registered original edit selects scoped registration and a failed scope 
   assert.equal(fallback.publishable,true);
   assert.equal(fallback.lanes[0].scopedFallback,'SCOPED_COMMAND_FAILED');
   assert.deepEqual(calls,['scoped','full']);
+});
+
+test('similar figure registration reuses generated approvals only while their actual source and outputs match', async t => {
+  const f = fixture(t);
+  const sourceFile = 'similar/middle/m2/fixture.js', edit = 'archive/exams/' + sourceFile;
+  const active = 'archive/exams/original/active.js', generated = 'out/generated.json';
+  const catalog = 'archive/data/archive2-catalog.json', evidence = 'archive/data/archive2-catalog-evidence.json';
+  const db = 'archive/db.js', identity = 'archive/data/question_identity_map.json';
+  const sourceText = image => 'window.questions = ' + JSON.stringify([{ id: 1, content: '2+3', solutionImage: image }]) + ';\n';
+  write(f.root, edit, sourceText('assets/a.svg'));
+  write(f.root, active, sourceText('assets/original.svg'));
+  write(f.root, APPROVAL_MANIFEST, { originalSourceExam: active });
+  write(f.root, db, 'window.mainDB=' + JSON.stringify({exams:[{file:sourceFile,qCount:1}]}) + ';\n');
+  write(f.root, identity, {records:[{questionUid:'qid_v1_'+'3'.repeat(64),sourceArchiveFile:sourceFile,sourceOrdinal:1,sourceQuestionNo:1}]});
+  write(f.root, catalog, { sample: true });
+  write(f.root, evidence, { sample: true });
+  commit(f.root, 'register existing similar source');
+  const lanes = [
+    { id: 'shared', required: true, inputs: [edit, db, identity], outputs: [catalog, evidence],
+      commands: [], scopedCommands: [{program:'fixture',args:['scope']}] },
+    { id: 'generated', required: true, inputs: [edit, active, APPROVAL_MANIFEST], outputs: [catalog, generated], commands: [] },
+  ];
+  const calls = [];
+  const options = {...f.options, lanes, env:{ARCHIVE_REGISTRATION_MODE:'merge'}, execute: async ({ lane, env }) => {
+    calls.push(lane.id);
+    if (lane.id === 'shared' && env.ARCHIVE_REGISTRATION_SOURCE_SCOPE)
+      write(f.root, catalog, { source: hash(read(f.root, edit)) });
+  }};
+  await prepareRegistration(options);
+  commit(f.root, 'save initial proof');
+  for (const change of ['similar', 'active', 'generated output']) {
+    calls.length = 0;
+    write(f.root, edit, sourceText('assets/' + change + '.svg'));
+    if (change === 'active') write(f.root, active, sourceText('assets/new-original.svg'));
+    if (change === 'generated output') write(f.root, generated, { changed: true });
+    commit(f.root, change);
+    const prepared = await prepareRegistration(options);
+    assert.equal(prepared.publishable, true);
+    assert.equal(prepared.lanes[0].preparation, 'SCOPED_SOURCE');
+    assert.deepEqual(calls, change === 'similar' ? ['shared'] : ['shared', 'generated']);
+    if (change === 'similar') assert.equal(prepared.lanes[1].preparation, 'UNCHANGED_GENERATED_APPROVAL_SOURCE');
+    commit(f.root, 'save verified inputs');
+  }
 });
 
 test('required source leaf keeps optional work queued, then routes independent inbox input and retires the leaf on a full refresh',async t=>{

@@ -1,0 +1,65 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "POLYGON",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "height": 6,
+      "names": "ABCDEF",
+      "cuts": [
+        {
+          "through": [
+            [
+              "DE",
+              "1/4",
+              "."
+            ],
+            [
+              "DF",
+              "1/3",
+              "."
+            ],
+            [
+              "DA",
+              "1/6",
+              "."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "solidCaption": {
+    "text": "꼭짓점을 잘라 낸 삼각기둥"
+  },
+  "caption": "삼각기둥의 한 꼭짓점을 조금 잘라 낸 모양",
+  "accessibilityDescription": "삼각기둥의 한 꼭짓점을 조금 잘라 낸 모양이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "밑면이 삼각형 $ABC$와 $DEF$인 삼각기둥에서 꼭짓점 $D$를 세 모서리 $DA$, $DE$, $DF$와 만나는 평면으로 조금 잘라 냈다. 원래의 면은 모두 일부씩 남아 있다. 남은 입체도형의 면의 개수는? [3점]",
+      "mappedTo": "solids",
+      "sourceQuote": "밑면이 삼각형 $ABC$와 $DEF$인 삼각기둥에서 꼭짓점 $D$"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 다섯 면과 새 절단면을 구별할 수 있다."
+  ],
+  "sourceQuote": "밑면이 삼각형 $ABC$와 $DEF$인 삼각기둥에서 꼭짓점 $D$"
+}

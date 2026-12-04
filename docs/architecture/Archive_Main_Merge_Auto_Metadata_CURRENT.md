@@ -13,6 +13,8 @@
 ## 델타·누락·실패
 
 - 등록을 끝낸 원본의 수정은 이전 공유 레인의 입력·출력 증명을 실제 Git 트리에서 확인하고 파일·UID·변경 필드를 고른다. DB의 입력이 같으면 DB·UID와 비대상 카탈로그 행을 재사용하고, 바뀐 원본만 평가해 기존 canonical resolver로 source/mixed 검증 shard, 상위 색인과 readiness를 갱신한다. 문항 색인 입력이 바뀌면 해당 생성기만 실행하고, 입력이 같으면 보고서 바이트 합계에 변화량을 반영한다. 메타 shard만 변경된 경우 기존 인벤토리·UID·문항 색인과 메타-UID 위치를 확인하고 메타 이후 단계만 실행한다. 새 원본·이동·문항 수나 UID 변경·DB 입력 변경·공유 입력 또는 출력 증명 불일치는 기존 준비 경로가 처리한다.
+- 등록된 유사 시험지의 그림·해설을 갱신할 때도 이전 등록 트리와 UID·문항 순서를 확인한다. 그림 참조로 바뀐 문항 색인 행과 집계를 함께 갱신하고, 생성문항의 실제 승인 원본·출력이 그대로면 이전 생성 결과를 재사용한다. 신규 시험지, 문항 구조·공유 분류 변경, 이전 근거 불일치는 전체 준비 경로로 넘긴다.
+
 - 변경 원본 검증과 등록 일치 검사·카탈로그 검사·readiness 및 부모 연결 검사를 통과한 뒤에만 준비를 완료한다. 부분 준비가 실패하면 해당 레인의 허용된 출력만 복구하고 기존 레인이 다시 준비한다. 실행 보고서는 범위·UID·실제로 선택한 준비 명령을 기록한다.
 
 - 기준은 `auto/state.json`의 마지막 처리 commit이며 이벤트 하나의 HEAD^가 아니다. 여러 병합/누락 이벤트를 누적 대조한다. UID/ordinal/문항번호/실제 fingerprint를 확인하고 재배치·불명확한 식별은 해당 UID만 후보완으로 분리한다.
@@ -21,17 +23,27 @@
 - 동일 UID·source/메타·registry 판본은 동일 request ID다. 기존 요청 내용이 다르면 덮어쓰지 않는다. 영수증은 immutable, Consumer 검증 결과는 `last-verification.json`으로 분리한다.
 - 배치 상한은 실제 시도한 UID 수에 적용한다. 첫 쓰기의 report는 선택한 UID/ordinal과 이전 source commit, 처리 후 metadata/identity, source bytes, ACTIVE registry, 설정, 대기열/cursor 및 생성한 요청·영수증을 결속한다. `--replay-report`는 그 배치만 다시 공식 planner로 판정하고 새 적용·출력·대기열 변경이 모두 0인지 검사한다. 같은 pending 입력을 건너뛰고 다음 UID를 선택하는 일반 재호출은 다음 배치이며 재실행 검증으로 사용하지 않는다. 다음 배치는 영속 pending에 남고 이후 정상 writer가 처리한다.
 - 원본/비대상 메타 보존, UID별 sidecar/runtime/Consumer 값 대조, 두 번째 실행의 중복 없음이 통과한 뒤 생성물·대기열·cursor를 **한 커밋**으로 저장한다. 실패한 단계의 미검증 생성물과 cursor를 먼저 게시하지 않는다. 고급 메타·4slot 미완료는 상태를 명시하고 기존 독립 처리 정책을 유지하며, 공유 핵심 등록 실패는 publication readiness를 차단한다.
-- 기존 reviewed/AutoMeta concurrency group에서 직렬 실행한다. 병행 PR이 main을 전진시키면 기존 helper로 최신 main에서 재생성·재검증 후 최대 2회(재생성 1회) 비강제 push하고, 또 지면 push 없이 끝내 다음 실행(push·시간별)에 넘긴다. 매 candidate의 정확한 parent..head에 기존 Git footprint 검사를 실행한다. 실행 증거와 단계별 실패를 남기며 시간별 catch-up이 마지막 영속 cursor부터 재시도한다.
+- 기존 reviewed/AutoMeta concurrency group에서 직렬 실행한다. 병행 PR이 main을 전진시키면 기존 helper로 최신 main에서 재생성·재검증 후 최대 2회(재생성 1회) 비강제 push하고, 또 지면 push 없이 끝내 다음 푸시·복구 실행에 넘긴다. 매 candidate의 정확한 parent..head에 기존 Git footprint 검사를 실행한다. 실행 증거와 단계별 실패를 남기며 매일 03:43 KST에 예약된 복구 실행이 마지막 저장 커서부터 재시도한다.
 - 봇 push에 downstream push 이벤트를 기대하지 않는다. 실제 검증한 `registered_sha`를 `registered_main_sha` 입력으로 Pages에 한 번 전달한다. helper의 나중 `main_sha`와 혼동하지 않는다. 배포 성공은 별도 결과이며 등록 성공으로 추정하지 않는다.
+
+## 분류와 체크아웃
+
+분류 잡은 Git 인덱스에서 전체 파일의 식별자를 읽고, 로컬에는 등록 판정에 쓰는 코드와 기존 증거만 받는다. 처리할 등록이 없고 공개 영수증과 입력이 일치하는 문서 변경은 여기서 끝난다. 등록이 남아 있으면 단일 writer가 처리한다. 병합 실행은 main의 이력과 기준 판본의 변경 전 시험지·메타 blob을 먼저 가져온다. 저장 전 Git 용량 검사는 이력의 파일 식별자로 재사용 여부를 판정하고 변경 경로의 파일 크기를 확인한다. 이전 판본을 확인할 수 없거나 대기열을 처리하는 실행은 전체 이력을 가져온다.
+
+## 문항·그림 결함과 학생 게시
+
+등록 중 SVG 접근성 검사에서 특정 그림의 한국어 제목·설명 등 결함을 확인하면 검사한 커밋, 경로, 문항 UID(확인된 경우), 역할과 오류 코드를 실행 증거에 기록한다. 등록기는 그 그림의 잘못된 파생 접근성 행만 제외하고 검증된 행을 저장한다. 그림 파일과 시험지 JS는 배포에 포함하며 해설 화면은 기존 문항 설명을 사용한다. 필수 준비에서 저장한 입력·출력과 같은 판본은 이어지는 준비에서 기존 등록 증명을 사용한다.
+
+등록·Pages 진단은 같은 UID 또는 경로, 역할, 오류 코드의 이슈를 갱신한다. 같은 검사가 수정된 판본에서 통과하면 닫고, 다른 실행이 성공해도 미수리 결함은 열린 상태로 둔다. Pages는 검사한 SVG가 있으면 실행 번호·시도 번호·아티팩트 ID·등록 SHA를 진단기로 직접 보낸다. 진단기는 일치하는 결과를 확인하고 이슈를 갱신한다. 이슈 API 오류는 진단 실행에 기록한다. 단일 writer는 저장한 SHA를 Pages로 넘기고, 게시 결과는 배포 작업과 공개 영수증에서 확인한다.
 
 ## PR 기술검사와 게시 경계
 
 - CI가 PR의 임시 projection과 등록 기술검사를 한 번 수행하고 metadata proof artifact를 남긴다. 같은 러너의 `run-tests`가 같은 PR/base/head/checkout·입력·검사기·CI 실행/attempt에 결속된 proof만 재사용해 중복 카탈로그 빌드를 건너뛴다. 변조·실패·판본 차이는 통과시키지 않는다. 필수 direct Chrome 검사(원본 시험지 접근)는 `Problem Bank Shared Meta`가 `archive/**` PR에서 수행한다(2026-11-07: Archive Registration Sync 제거, Chrome 검사는 Problem Bank Shared Meta, 등록 데이터 검사는 CI). META_V2·검색 보완 진단은 실제 임시 projection이 있는 CI에서 기존 advisory 정책으로 실행한다. PR branch commit/push와 main repair PR 생성은 하지 않는다. 고정 event base와 실제 checkout을 검사하며 이후 무관한 main 이동은 그 결과를 무효화하지 않는다. 실제 merge 충돌과 보호 규칙은 병합 시 별도로 확인한다.
 - `.archive-meta-register/auto/writer-state.json`은 기존 단계의 입력·직접 의존성·검사기·출력 digest와 미완료 상태를 저장하는 작은 실행 cursor다. 새로운 승인 기록이 아니다. 입력이 달라지면 실제 native 검사/생성을 다시 수행하고 이전 PASS에 새 digest만 붙이지 않는다. 동일 유효 입력은 commit 없이 NO_OP다.
 - Pages는 정확한 등록 SHA를 checkout하고 `--check`로 해당 snapshot의 등록 상태를 읽는다. 실행 YAML도 `GITHUB_WORKFLOW_SHA`의 실제 Git blob을 등록 snapshot과 대조한다. 무관한 main 이동은 허용하지만 YAML 판본이 다르면 게시 전에 중단한다. 공유 등록 데이터를 생성하거나 Git에 commit/push하지 않는다. `build-archive2-catalog --package-only`는 등록된 manifest/index와 일치하는 미추적 패키지 shard만 만든다.
-- 실제 학생 패키지 bytes와 외부 R2 이미지·Worker 입력이 게시 receipt와 같으면 NO_OP다. 검사기·비게시 입력이 달라졌으면 이전 검증 PASS를 재사용하거나 새 receipt를 발행하지 않는다. 새 등록 SHA가 이미 게시된 SHA의 과거이면 SUPERSEDED로 끝내며 새 검증 PASS로 표현하지 않는다. 유효한 게시 SHA와 판본 관계가 불명확하면 게시하지 않는다. 게시 receipt가 없거나 조회되지 않으면 checkout 때 고정한 원격 main과 정확히 같은 snapshot만 전체 기술검사 뒤 게시할 수 있다.
+- Pages는 먼저 공개 학생 사이트의 성공 영수증에서 실제 등록 SHA를 읽는다. 동일 판본이거나 Git 변경이 비게시 문서와 패키지에 포함되지 않은 등록 커서 두 파일에 한정되고 R2·Worker와 검사기 판본도 일치하면 패키지 조립 전에 NO_OP로 종료한다. 나머지는 기존 패키지 비교로 넘긴다. 실제 학생 패키지 bytes와 외부 R2 이미지·Worker 입력이 게시 receipt와 같으면 NO_OP다. 검사기·비게시 입력이 달라졌으면 이전 검증 PASS를 재사용하거나 새 receipt를 발행하지 않는다. 새 등록 SHA가 이미 게시된 SHA의 과거이면 SUPERSEDED로 끝내며 새 검증 PASS로 표현하지 않는다. 유효한 게시 SHA와 판본 관계가 불명확하면 게시하지 않는다. 게시 receipt가 없거나 조회되지 않으면 checkout 때 고정한 원격 main과 정확히 같은 snapshot만 전체 기술검사 뒤 게시할 수 있다.
 - 기존 package manifest/용량 상한, 필요한 Chrome 출력, Worker 준비, R2 이미지의 정확한 bytes(첫 전환에는 legacy 존재 확인을 재사용하지 않음), 실제 step outcome을 읽는 release gate를 유지한다. gate 뒤 `_archive-release.json`을 패키지에 기록해 등록 SHA와 실제 게시본을 연결한다. 실패 시 이전 정상 사이트를 유지한다.
-- 시간별 등록 복구와 3시간 주기 Pages 복구는 유지한다. 고정 snapshot이 아직 등록되지 않은 scheduled release는 DEFERRED이며, 정확한 등록 SHA dispatch가 불일치하면 실패다.
+- 등록 복구는 매일 03:43 KST, Pages 복구는 3시간마다 예약되어 있다. 고정 snapshot이 아직 등록되지 않은 scheduled release는 DEFERRED이며, 정확한 등록 SHA dispatch가 불일치하면 실패다.
 - Git 공백 검사는 유지한다. 기존 QID9 SVG는 공식 import manifest의 source와 현재 normalizer로 구한 전체 bytes가 staged 출력과 같고, 지적된 줄도 source에서 그대로 상속됐을 때만 `INHERITED_SOURCE_WHITESPACE`로 구분한다. 원시 Git exit·파일·줄 수를 summary/증거에 남기며 raw `git diff --check` 성공으로 기록하지 않는다. 새 공백·다른 경로·충돌 표식·기존의 더 엄격한 Git 공백 규칙은 계속 차단한다.
 - 구 Reviewed workflow의 수동 실행은 단일 writer로 전달한다. 봉인 legacy Apply의 non-main 복구는 유지하지만 main 직접 쓰기는 차단한다. main 입력은 기존 PR/inbox 경로로 전달한다.
 

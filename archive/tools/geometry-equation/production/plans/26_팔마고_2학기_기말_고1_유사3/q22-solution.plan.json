@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "base",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "1",
+          "-1/4"
+        ],
+        "domain": [
+          "2",
+          "7"
+        ],
+        "label": "y=f^(-1)(x)",
+        "color": "WARM"
+      },
+      {
+        "id": "inv",
+        "inverseOf": "base",
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -1,
+      8,
+      -1,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "6",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "2*sqrt(5)",
+          "y": "2*sqrt(5)",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "감소무리함수와 역함수의 세 교점",
+  "accessibilityDescription": "감소함수에서는 y=x 밖의 두 교점도 존재함을 드러내고 실근 누락을 예방한다.",
+  "sourceQuote": "$f(x)=2+2\\sqrt{6-x}$",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$f(x)=2+2\\sqrt{6-x}$",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    },
+    {
+      "id": "derived",
+      "condition": "감소무리함수와 역함수의 세 교점",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "감소함수에서는 y=x 밖의 두 교점도 존재함을 드러내고 실근 누락을 예방한다."
+  ]
+}

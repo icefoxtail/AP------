@@ -1,0 +1,206 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 450
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "semicircle",
+        "circle": "c",
+        "center": "O",
+        "from": "C",
+        "to": "A",
+        "side": "CCW",
+        "highlight": false
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eq0",
+        "count": 1,
+        "segments": [
+          "sOA",
+          "sOB",
+          "sAB"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d0",
+        "from": "A",
+        "to": "B",
+        "label": "5",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "d1",
+        "from": "A",
+        "to": "C",
+        "label": "10",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ]
+  },
+  "caption": "호와 현 및 중심각의 위치 관계",
+  "accessibilityDescription": "호와 현 및 중심각의 위치 관계이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "반지름이 $5\\,\\mathrm{cm}$인 반원의 지름이 $AC$이고 중심이 $O$이다. 반원 위의 점 $B$에 대하여 $\\angle AOB=60^\\circ$이다. 현 $AB$와 현 $AC$의 길이의 비, 호 $AB$와 반원인 호 $AC$의 길이의 비를 순서대로 바르게 나타낸 것은? (4점)",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "반지름이 $5\\,\\mathrm{cm}$인 반원의 지름이 $AC$이"
+    }
+  ],
+  "newVisualInformation": [
+    "정삼각형으로 구한 현의 길이와 중심각에 비례하는 호를 구별한다."
+  ],
+  "sourceQuote": "반지름이 $5\\,\\mathrm{cm}$인 반원의 지름이 $AC$이"
+}

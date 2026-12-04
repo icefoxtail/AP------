@@ -1,0 +1,53 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "S"
+      }
+    ],
+    "elements": [
+      {
+        "text": "1",
+        "in": []
+      },
+      {
+        "text": "2",
+        "in": [
+          "S"
+        ]
+      },
+      {
+        "text": "3",
+        "in": [
+          "S"
+        ]
+      },
+      {
+        "text": "4",
+        "in": [
+          "S"
+        ]
+      },
+      {
+        "text": "5",
+        "in": []
+      }
+    ]
+  },
+  "caption": "부정한 첫째 명제에서 A⊆S, A≠∅가 된다.",
+  "accessibilityDescription": "첫째 명제의 부정에 따라 공집합이 아닌 집합 A가 집합 S에 포함된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "S={2,3,4}",
+      "mappedTo": [
+        "diagram.elements"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A에 들어갈 수 있는 원소를 전체집합 안에서 먼저 분리한다. B의 선택 수는 해설에서 경우별로 계산한다."
+  ]
+}

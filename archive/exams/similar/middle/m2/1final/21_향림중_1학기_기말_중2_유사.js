@@ -49,7 +49,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "2를 제외한 왼쪽 범위에 주어진 수 0, 1만 속한다.",
+    "solutionImageCaption": "2를 제외한 왼쪽 범위에 주어진 수 0, 1만 속한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -192,7 +196,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "t=−3x−5의 범위는 −11 이상 −4 미만이다.",
+    "solutionImageCaption": "t=−3x−5의 범위는 −11 이상 −4 미만이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -289,7 +297,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "2를 포함하는 왼쪽 해집합 x≤2.",
+    "solutionImageCaption": "2를 포함하는 왼쪽 해집합 x≤2.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -336,7 +348,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "4/3을 포함하는 오른쪽 해집합.",
+    "solutionImageCaption": "4/3을 포함하는 오른쪽 해집합.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -383,7 +399,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "a=4에서 두 해집합의 경계 −2와 방향이 일치한다.",
+    "solutionImageCaption": "a=4에서 두 해집합의 경계 −2와 방향이 일치한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -433,7 +453,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "a는 7을 포함하고 15/2는 포함하지 않는다.",
+    "solutionImageCaption": "a는 7을 포함하고 15/2는 포함하지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -482,7 +506,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "6 미만의 자연수 중 가장 큰 수는 5이다.",
+    "solutionImageCaption": "6 미만의 자연수 중 가장 큰 수는 5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -531,7 +559,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-024",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "거리 x는 0 이상 4km 이하이다.",
+    "solutionImageCaption": "거리 x는 0 이상 4km 이하이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -721,7 +753,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "두 직선의 교점 (3,2)가 연립방정식의 해이다.",
+    "solutionImageCaption": "두 직선의 교점 (3,2)가 연립방정식의 해이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -955,7 +991,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "a=3에서 두 방정식과 비례식 y=2x가 (−3,−6)에서 만난다.",
+    "solutionImageCaption": "a=3에서 두 방정식과 비례식 y=2x가 (−3,−6)에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1094,7 +1134,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "7/2를 제외한 왼쪽 해집합.",
+    "solutionImageCaption": "7/2를 제외한 왼쪽 해집합.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1137,7 +1181,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "음수로 나누면 1을 포함하는 왼쪽 범위가 된다.",
+    "solutionImageCaption": "음수로 나누면 1을 포함하는 왼쪽 범위가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 25,
@@ -1179,7 +1227,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_1학기_기말_중2_유사/q25-solution.svg",
+    "solutionImageAlt": "연속 직선 위에서 두 좌표가 자연수인 세 점 (1,8), (3,5), (5,2)만 해이다.",
+    "solutionImageCaption": "연속 직선 위에서 두 좌표가 자연수인 세 점 (1,8), (3,5), (5,2)만 해이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 26,

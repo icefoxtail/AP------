@@ -89,7 +89,7 @@ const TEACHER_SECTIONS = [
     ['수업', ['시간표', '출석부', '진도·교재', '클리닉', '원내평가·OMR']],
     ['반·학생', ['반 관리', '학생 관리', '퇴원생']],
     ['기록', ['일지', '메모', '일정관리']],
-    ['평가·리포트', ['리포트 센터', '학교성적']],
+    ['평가·리포트', ['출제 결과 상담', '학교성적']],
     ['자료', ['수업자료', '시험지 보관함', '도형·함수 실험실']],
     ['지원', ['시스템 동기화', '사용설명서']]
 ];
@@ -116,7 +116,7 @@ test('선생님 서랍: 이전 서랍의 모든 기능 진입이 그대로 남�
         '일지': 'openDailyJournalModal()',
         '메모': 'openTodoMemoModal()',
         '일정관리': 'openExamScheduleModal()',
-        '리포트 센터': 'openReportCenterHome()',
+        '출제 결과 상담': 'ArchiveCounselCenter.open()',
         '학교성적': 'openSchoolExamLedger()',
         '수업자료': 'openStudyMaterialWrongCenter()',
         '시험지 보관함': 'assessment-mvp.html',
@@ -148,7 +148,7 @@ test('원장 서랍: 항목 구성은 그대로이고(D1) 이름 통일만 적�
     const { parsed } = makeDrawer('admin');
     assert.deepEqual(parsed.sections.map(s => [s.label, s.items.map(i => i.label)]), [
         ['학생 관리', ['학생 관리', '반 관리']],
-        ['운영', ['일정관리', '시간표', '퇴원생', '진단평가']],
+        ['운영', ['일정관리', '시간표', '퇴원생', '진단평가', '출제 결과 상담']],
         ['수업 자료', ['아카이브', '도형·함수 실험실']],
         ['지원', ['관리', '시스템 동기화', '사용설명서']]
     ]);

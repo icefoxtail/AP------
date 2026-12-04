@@ -236,7 +236,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "네 직선의 공통 교점",
+    "solutionImageCaption": "네 직선의 공통 교점",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -282,7 +286,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-030",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "절편이 다른 평행선의 대표 예",
+    "solutionImageCaption": "절편이 다른 평행선의 대표 예",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -471,7 +479,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "아래로 3만큼 평행이동",
+    "solutionImageCaption": "아래로 3만큼 평행이동",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -518,7 +530,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "양의 기울기와 두 절편",
+    "solutionImageCaption": "양의 기울기와 두 절편",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -566,7 +582,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 12,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "두 점과 x절편",
+    "solutionImageCaption": "두 점과 x절편",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -613,7 +633,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "같은 기울기와 다른 절편",
+    "solutionImageCaption": "같은 기울기와 다른 절편",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -661,7 +685,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "반대 부호의 기울기",
+    "solutionImageCaption": "반대 부호의 기울기",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -708,7 +736,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "교점을 지나는 수평선",
+    "solutionImageCaption": "교점을 지나는 수평선",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -756,7 +788,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 16,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "계수를 확정한 두 직선",
+    "solutionImageCaption": "계수를 확정한 두 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -854,7 +890,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "선분 AB와 만나는 두 경계 직선",
+    "solutionImageCaption": "선분 AB와 만나는 두 경계 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -904,7 +944,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 19,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "네 함수의 부호 조건 대표 개형",
+    "solutionImageCaption": "네 함수의 부호 조건 대표 개형",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -951,7 +995,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "동생과 형의 이동 거리",
+    "solutionImageCaption": "동생과 형의 이동 거리",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1034,7 +1082,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "축 위 두 만남을 연결하는 직선",
+    "solutionImageCaption": "축 위 두 만남을 연결하는 직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1121,6 +1173,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "출발 2초 후 사다리꼴 ABCP",
+    "solutionImageCaption": "출발 2초 후 사다리꼴 ABCP",
+    "solutionImageSize": "full"
   }
 ];

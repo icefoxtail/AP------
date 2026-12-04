@@ -1,0 +1,57 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "60",
+      "65",
+      "70",
+      "75",
+      "80",
+      "85",
+      "90"
+    ],
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          12,
+          20,
+          40,
+          28,
+          24,
+          16
+        ]
+      }
+    ],
+    "xTitle": "점수(점)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "total": 140,
+    "showValues": true,
+    "highlightClasses": [
+      2
+    ]
+  },
+  "caption": "세로축 한 눈금이 4명인 도수분포다각형 복원",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "눈금수 3,5,10,7,6,4에 각각 4를 곱함",
+      "mappedTo": "chart.series[0].frequencies"
+    },
+    {
+      "id": "c2",
+      "condition": "전체 140명",
+      "mappedTo": "chart.total"
+    },
+    {
+      "id": "c3",
+      "condition": "70~75점 계급이 가장 높음",
+      "mappedTo": "chart.highlightClasses"
+    }
+  ],
+  "newVisualInformation": [
+    "세로축 숫자가 복원된 해설 그래프"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "universe": {
+      "name": "U",
+      "count": "6"
+    },
+    "sets": [
+      {
+        "id": "Y",
+        "count": "2"
+      },
+      {
+        "id": "A",
+        "count": "4"
+      }
+    ],
+    "subset": [
+      "Y",
+      "A"
+    ],
+    "countStyle": "n",
+    "elements": [
+      {
+        "text": "1",
+        "in": [
+          "Y",
+          "A"
+        ]
+      },
+      {
+        "text": "2",
+        "in": [
+          "Y",
+          "A"
+        ]
+      }
+    ]
+  },
+  "caption": "필수 원소 1, 2를 포함하는 원소 4개의 집합 A를 고른다.",
+  "accessibilityDescription": "필수 원소 1, 2를 포함하는 원소 4개의 집합 A를 고른다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "Y⊆A⊆U",
+      "mappedTo": [
+        "diagram.subset"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "1,2∈Y",
+      "mappedTo": [
+        "diagram.elements"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "반드시 포함할 두 원소와 추가로 고를 두 원소의 역할을 구분한다."
+  ]
+}
