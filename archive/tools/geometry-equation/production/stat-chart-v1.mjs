@@ -1157,7 +1157,7 @@ function freqSpec(m,ctx){
   [...sums.keys()].sort((a,b)=>(groups?(sums[a].runs?1:0)-(sums[b].runs?1:0):0)||a-b).forEach(k=>{const sm=sums[k];let r=0;while(sums.some((o,j)=>rowOf[j]===r&&j!==k&&o.from<=sm.to&&sm.from<=o.to))r++;rowOf[k]=r;});
   const sumRows=rowOf.length?Math.max(...rowOf)+1:0;
   // axis titles longer than 14 characters break into two lines (a y title adds a line of room above the axis); the legend and the x title may widen the frame
-  const xLines=titleLines(m.xTitle),yLines=titleLines(m.yTitle),lineH=Math.ceil(1.5*fontPx),top=AXIS_TOP+(yLines.length-1)*lineH;
+  const xLines=titleLines(m.xTitle),yLines=titleLines(m.yTitle),lineH=Math.ceil(1.5*fontPx),titleTopPad=Math.max(0,SAFE+lineH-AXIS_TOP),top=AXIS_TOP+(yLines.length-1)*lineH+titleTopPad;
   const right=Math.max(...xLines.map(line=>TITLE_X+textWidth(line,fontPx)),...(m.series.length>1?m.series.map(sr=>TITLE_X+27+textWidth(sr.name,fontPx)):[0])),extraWidth=Math.max(0,Math.ceil(right+SAFE)-W);
   const highU=bn+(poly?.8:.45)*w,PLOT_H=210,PT=top+18,BASE=PT+PLOT_H,H=sumRows?BASE+SUM_Y0+(sumRows-1)*pitch+(groups?SUM_JOIN_DROP:0)+SUM_TEXT_GAP+SUM_TEXT_H+SAFE:BASE+TICK+4+LABEL_BELOW+SAFE;
   const px=u=>r6(MAPL+(u-lowU)/(highU-lowU)*(MAPR-MAPL)),T=N(m.y.top),py=v=>r6(BASE-v/T*PLOT_H),yAxisPx=px(yAxisU);
@@ -1194,7 +1194,7 @@ function freqSpec(m,ctx){
   xLines.forEach((line,j)=>labels.push(textLabel(j?`x-title-${j+1}`:'x-title','axis-title','x-axis',line,'start','middle',TITLE_X,BASE+(j-(xLines.length-1)/2)*lineH)));
   yLines.forEach((line,j)=>{ // a y title wider than the room left of the axis starts at the frame's edge instead of overhanging it
     const wide=yAxisPx-textWidth(line,fontPx)/2<SAFE;
-    labels.push(textLabel(j?`y-title-${j+1}`:'y-title','axis-title','y-axis',line,wide?'start':'center','bottom',wide?SAFE:yAxisPx,top-2-(yLines.length-1-j)*lineH));
+    labels.push(textLabel(j?`y-title-${j+1}`:'y-title','axis-title','y-axis',line,wide?'start':'center','bottom',wide?SAFE:yAxisPx,top-(yLines.length-1-j)*lineH));
   });
   const at=(s,k)=>[px(N(m.series[s].vertices[k][0])),py(N(m.series[s].vertices[k][1]))]; // the drawn place of a (known) polygon vertex
   if(poly)for(const [s,sr] of m.series.entries()){

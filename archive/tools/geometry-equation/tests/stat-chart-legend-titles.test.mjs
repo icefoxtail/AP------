@@ -95,10 +95,10 @@ test('the observer passes widened frames and broken titles, and catches each one
     const plain=await compose({...longTitles,xTitle:'시간(분)',yTitle:'도수(명)'},4);
     assert.equal(sizeOf(plain)[0],548);assert.ok(!/id="x-title-2"|id="y-title-2"/.test(plain));
 
-    // A one-line vertical title at the production font size stays inside the 12 px safe margin.
+    // A one-line vertical title at a large production font stays inside the 12 px safe margin.
     const edgeHistogram={kind:'HISTOGRAM',boundaries:['10','15','20','25','30','35','40'],
       series:[{name:'학생',frequencies:[3,5,null,9,7,4]}],xTitle:'운동 시간(분)',yTitle:'도수(명)',grid:true,showValues:true};
-    const edgeSvg=await compose(edgeHistogram,5,{...policy,baseFontPx:27});
+    const edgeSvg=await compose(edgeHistogram,5,{...policy,baseFontPx:32});
     await pass(edgeHistogram,edgeSvg);
     assert.ok(boxOf(edgeSvg,'y-title')[1]>=12-0.01,'one-line y title stays inside the safe top margin: '+boxOf(edgeSvg,'y-title'));
   }finally{await browser.close();}
