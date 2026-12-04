@@ -1,0 +1,64 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "colFaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rowFaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cell": "EXPR",
+    "cellExpr": "a-b",
+    "highlightGroups": [
+      {
+        "cells": [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "tone": 2
+      }
+    ],
+    "colVar": "첫째 눈",
+    "rowVar": "둘째 눈"
+  },
+  "figureRole": "solution",
+  "caption": "조건을 만족하는 두 주사위 결과의 칸의 관계",
+  "accessibilityDescription": "조건을 만족하는 두 주사위 결과의 칸의 관계",
+  "sourceQuote": "조건을 만족하는 순서쌍은 $(3,1),(4,2),(5,3),(6,4)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "조건을 만족하는 두 주사위 결과의 칸",
+      "sourceQuote": "조건을 만족하는 순서쌍은 $(3,1),(4,2),(5,3),(6,4)",
+      "mappedTo": "chart"
+    }
+  ],
+  "newVisualInformation": [
+    "조건을 만족하는 두 주사위 결과의 칸의 관계"
+  ]
+}
