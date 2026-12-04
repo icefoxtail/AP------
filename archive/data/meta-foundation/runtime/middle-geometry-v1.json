@@ -207,19 +207,19 @@
     "reviewedExam_m2s2-e021-q8-current-native-20261116": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-e021-q8-current-native-20261116.json"
   },
   "counts": {
-    "records": 1608,
+    "records": 1627,
     "finalL3": 921,
     "finalL4": 901,
     "explicitL4Hold": 20,
     "routeOut": 7,
     "difficultyHold": 781,
-    "defaultSelectable": 1119,
+    "defaultSelectable": 1138,
     "supplementary": 0,
     "sourceHold": 0,
-    "automaticEligibleExpected": 1027,
-    "catalogUidDirectJoin": 1608,
+    "automaticEligibleExpected": 1046,
+    "catalogUidDirectJoin": 1627,
     "catalogSourceIdentityRepairJoin": 0,
-    "taxonomyRows": 171
+    "taxonomyRows": 178
   },
   "ownedScopes": [
     {
@@ -398,6 +398,18 @@
     },
     {
       "curriculumKey": "2022",
+      "courseKey": "중1 수학",
+      "L1": "평면도형의 성질",
+      "L2": "다각형과 원"
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중1 수학",
+      "L1": "평면도형의 성질",
+      "L2": "평면도형의 측정"
+    },
+    {
+      "curriculumKey": "2022",
       "courseKey": "중2 수학",
       "L1": "도형의 닮음과 피타고라스 정리",
       "L2": "도형의 닮음"
@@ -425,6 +437,12 @@
       "courseKey": "중2 수학",
       "L1": "삼각형의 성질",
       "L2": "삼각형의 성질"
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "피타고라스 정리",
+      "L2": "피타고라스 정리의 활용"
     }
   ],
   "taxonomyRows": [
@@ -2458,6 +2476,32 @@
     },
     {
       "curriculumKey": "2022",
+      "courseKey": "중1 수학",
+      "L1": "평면도형의 성질",
+      "L2": "다각형과 원",
+      "L3": "원주각·중심각과 원의 각 관계",
+      "L4": "원·호·현·부채꼴의 정의 판정",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_DEFINITION_CLAIM_AUDIT",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중1 수학",
+      "L1": "평면도형의 성질",
+      "L2": "평면도형의 측정",
+      "L3": "원주각·중심각과 원의 각 관계",
+      "L4": "부채꼴과 원이 포함된 도형의 길이·넓이",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 3
+    },
+    {
+      "curriculumKey": "2022",
       "courseKey": "중2 수학",
       "L1": "도형의 닮음과 피타고라스 정리",
       "L2": "도형의 닮음",
@@ -2480,7 +2524,7 @@
       "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 3
+      "supportingItemCount": 6
     },
     {
       "curriculumKey": "2022",
@@ -2493,7 +2537,7 @@
       "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 1
+      "supportingItemCount": 2
     },
     {
       "curriculumKey": "2022",
@@ -2506,7 +2550,7 @@
       "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 1
+      "supportingItemCount": 4
     },
     {
       "curriculumKey": "2022",
@@ -2517,6 +2561,19 @@
       "L4": "무게중심과 중점연결선의 평행 관계",
       "problemTypeKey": "PT_M2_CENTROID",
       "templateKey": "TPL_M2_CENTROID_MIDPOINT_PARALLEL_PROOF",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 2
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "삼각형의 무게중심",
+      "L3": "삼각형의 무게중심",
+      "L4": "연속 무게중심의 중선 길이 분할",
+      "problemTypeKey": "PT_M2_CENTROID",
+      "templateKey": "TPL_M2_CENTROID_NESTED_MEDIAN_LENGTH",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "supportingItemCount": 1
@@ -2545,7 +2602,7 @@
       "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 1
+      "supportingItemCount": 3
     },
     {
       "curriculumKey": "2022",
@@ -2579,6 +2636,19 @@
       "L1": "도형의 닮음과 피타고라스 정리",
       "L2": "피타고라스 정리",
       "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "피타고라스 정리의 역으로 직각 판정",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_CONVERSE",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "피타고라스 정리",
+      "L3": "피타고라스 정리·역 및 도형 활용",
       "L4": "넓이와 높이",
       "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
       "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_AREA_LENGTH",
@@ -2595,6 +2665,19 @@
       "L4": "제곱식 소거",
       "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
       "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_ELIMINATION",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "피타고라스 정리",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "피타고라스 정리로 변 길이",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "supportingItemCount": 1
@@ -2650,6 +2733,32 @@
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "supportingItemCount": 2
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "피타고라스 정리",
+      "L2": "피타고라스 정리의 활용",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "피타고라스 넓이 관계의 활용",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "피타고라스 정리",
+      "L2": "피타고라스 정리의 활용",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "제곱식 소거",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_ELIMINATION",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
     }
   ],
   "records": [
@@ -6808,6 +6917,74 @@
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
       "metaFoundationPackVersion": "1.0.0",
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+    },
+    {
+      "questionUid": "qid_v1_0aad68438453b89d6436ae9ae4838ea46a047987a1261d3f55e82be5533a377d",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "sourceFingerprint": "f4f3cf52d72d5f0c0b06f4b8f3289873cedf26db8721308a95601051bc3ebe6e",
+      "contentFingerprint": "834540d96f179972df4a0d778cd7fda4121b5406e1bdf6f0d18dfaf04777b43a",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-06",
+      "standardUnit": "도형의 닮음",
+      "subUnitKey": "M2-06-SIMILAR_FIGURE",
+      "subUnit": "도형의 닮음",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+      "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+      "crossConceptKeys": [
+        "CC_TRIANGLE_SIMILARITY_AA",
+        "CC_PARALLEL_LINE_ANGLES"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-0aad68438453b89d-726c8ba6106aa251f964b7f6",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "primaryMethod": "삼각형 닮음의 활용",
+      "decisiveStep": "따라서 $\\triangle ABC\\sim\\triangle ADE$ (AA 닮음)이다. 대응변의 길이의 비가 같으므로 $BC:DE=AC:AE$이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "도형의 닮음",
+      "L3": "삼각형의 닮음",
+      "L4": "삼각형 닮음의 활용",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-0aad68438453b89d-726c8ba6106aa251f964b7f6.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#4",
+      "approvedSourceFingerprint": "f4f3cf52d72d5f0c0b06f4b8f3289873cedf26db8721308a95601051bc3ebe6e",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_0ab2d2baa06b4ee782b3cd9b80e7a3f504ca448d7d269de8079b11153bb213aa",
@@ -13502,6 +13679,73 @@
       "sourceIdentity": "original/middle/m3/2final/21_연향중_2학기_기말_중3_수학.js#19",
       "approvedSourceFingerprint": "7a54bc6722e23549ad5a2376f180cdefa7482455e07bfb17dd72905cb889b927",
       "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_19c0e1e747e6dc2fb1a4996d8102336ed1e3687158c968bbf1093ec32d73da37",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 8,
+      "sourceQuestionNo": "8",
+      "sourceFingerprint": "ddf075cfe01c3edb0c96ac4cdc4a1a9fcae5d6ed9a91c5d1266e1510435f80e7",
+      "contentFingerprint": "15b2cc848db95ac17c2585d4b1f083c6fdec2af371e28eae6448e1e609d4b6fc",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-06",
+      "standardUnit": "도형의 닮음",
+      "subUnitKey": "M2-06-SIMILAR_FIGURE",
+      "subUnit": "도형의 닮음",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+      "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+      "crossConceptKeys": [
+        "CC_TRIANGLE_SIMILARITY_AA"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-19c0e1e747e6dc2f-f6cfe1054b9b613f5f65e838",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "curriculum": "2022",
+      "primaryMethod": "삼각형 닮음의 활용",
+      "decisiveStep": "따라서 $\\triangle ABE\\sim\\triangle CBD$ (AA 닮음)이다. 대응변의 길이의 비가 같으므로 $AB:CB=AE:CD$이다. $9:CB=6:9$",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "도형의 닮음",
+      "L3": "삼각형의 닮음",
+      "L4": "삼각형 닮음의 활용",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-19c0e1e747e6dc2f-f6cfe1054b9b613f5f65e838.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#8",
+      "approvedSourceFingerprint": "ddf075cfe01c3edb0c96ac4cdc4a1a9fcae5d6ed9a91c5d1266e1510435f80e7",
       "runtimeSelectable": true
     },
     {
@@ -21438,6 +21682,73 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_2a723af45bf10476cd4435f5fe4b97725956811c7bc6b1bd6eb99d2af578b597",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 9,
+      "sourceQuestionNo": "9",
+      "sourceFingerprint": "b6f64eaf8122373b200d5d1cd1ce6d37b89eb8e00e58e125d97d406db165c1e8",
+      "contentFingerprint": "875b3a4b73661f8941db093997c482735ac7ce6274024cc359f3d1a188ba5e70",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-06",
+      "standardUnit": "도형의 닮음",
+      "subUnitKey": "M2-06-SIMILAR_FIGURE",
+      "subUnit": "도형의 닮음",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+      "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA",
+      "crossConceptKeys": [
+        "CC_TRIANGLE_SIMILARITY_SAS"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-2a723af45bf10476-2d62e52709e5f18e125aab35",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "primaryMethod": "삼각형의 닮음 조건",
+      "decisiveStep": "따라서 $AB:DE=BC:EF$이다. 두 쌍의 대응변의 길이의 비가 같고 그 끼인각의 크기가 같다. 그러므로 $\\triangle ABC\\sim\\triangle DEF$ (SAS 닮음)이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "도형의 닮음",
+      "L3": "삼각형의 닮음",
+      "L4": "삼각형의 닮음 조건",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-2a723af45bf10476-2d62e52709e5f18e125aab35.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#9",
+      "approvedSourceFingerprint": "b6f64eaf8122373b200d5d1cd1ce6d37b89eb8e00e58e125d97d406db165c1e8",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_2a8bf15edf4d8df3fe918184b861dc973767b7a3b22767dd007a952fc19594a7",
       "sourceArchiveFile": "original/middle/m3/2mid/22_팔마중_2학기_중간_중3_수학.js",
       "sourceOrdinal": 2,
@@ -24342,6 +24653,73 @@
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
     },
     {
+      "questionUid": "qid_v1_33b6b4c45ee7983bf87a820fe9e2a004d929065de07ed81ec66002d47da5ff61",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 22,
+      "sourceQuestionNo": "22",
+      "sourceFingerprint": "deff66e6a27bb46c2c879ff4fd36d33673a1e6e53a124d418d0855ae339d4d78",
+      "contentFingerprint": "08208060943b11057f37361479c6dd4553d1effc386c94d50a062310c4cff4a0",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-07",
+      "standardUnit": "피타고라스 정리",
+      "subUnitKey": "M2-07-PYTHAGOREAN_APPLICATION",
+      "subUnit": "피타고라스 정리의 활용",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_ELIMINATION",
+      "crossConceptKeys": [
+        "CC_PYTHAGOREAN_THEOREM"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-33b6b4c45ee7983b-94be7523582b087ace9f6ae4",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "curriculum": "2022",
+      "primaryMethod": "제곱식 소거",
+      "decisiveStep": "$BE^2+CD^2=(AB^2+AC^2)+(AD^2+AE^2)$이다. $\\triangle ABC$에서 $AB^2+AC^2=BC^2=13^2$이다. $\\triangle ADE$에서 $AD^2+AE^2=DE^2=4^2$이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "피타고라스 정리",
+      "L2": "피타고라스 정리의 활용",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "제곱식 소거",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-33b6b4c45ee7983b-94be7523582b087ace9f6ae4.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#22",
+      "approvedSourceFingerprint": "deff66e6a27bb46c2c879ff4fd36d33673a1e6e53a124d418d0855ae339d4d78",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_33f49f33adf78019df1acb10e48a89a2e935dadcc5344a44df6d6d948f65a5f6",
       "sourceArchiveFile": "original/middle/m3/2mid/26_삼산중_2학기_중간_중3_기출.js",
       "sourceOrdinal": 19,
@@ -25398,6 +25776,73 @@
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
       "metaFoundationPackVersion": "1.0.0",
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+    },
+    {
+      "questionUid": "qid_v1_353df82e37b1065f857154400a36ae0d38b687297f9ca289eeb6c52c1cd85c69",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 15,
+      "sourceQuestionNo": "15",
+      "sourceFingerprint": "13c9a4f045fdfdacc238db6a8e670349edc46d1334171093a6e787fc60384557",
+      "contentFingerprint": "e4c0a3ff27d029a2fbb2f1f1ccea0d1a6e82a20762fc2e6a1dbfa3f19db6b85c",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-07",
+      "standardUnit": "피타고라스 정리",
+      "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+      "subUnit": "피타고라스 정리",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_CONVERSE",
+      "crossConceptKeys": [
+        "CC_RIGHT_TRIANGLE_CONVERSE"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-353df82e37b1065f-eb5c607200e594b2c70bd369",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "primaryMethod": "피타고라스 정리의 역으로 직각 판정",
+      "decisiveStep": "따라서 $16^2+30^2=34^2$이다. 피타고라스 정리의 역에 의하여 주어진 삼각형은 직각삼각형이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "피타고라스 정리",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "피타고라스 정리의 역으로 직각 판정",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-353df82e37b1065f-eb5c607200e594b2c70bd369.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#15",
+      "approvedSourceFingerprint": "13c9a4f045fdfdacc238db6a8e670349edc46d1334171093a6e787fc60384557",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_354f9b83e5e54324890fc7911aa431354d76bca337c76a9be346e03b1a1cb475",
@@ -26782,6 +27227,73 @@
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
       "metaFoundationPackVersion": "1.0.0",
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+    },
+    {
+      "questionUid": "qid_v1_37bfa244fde755d12efa7cd14619bd894994485e05bbc638c04af857c79fd745",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 7,
+      "sourceQuestionNo": "7",
+      "sourceFingerprint": "8255b6e370c55db4eb53972cbead7e91c9172ac5272cc8025388e486ac6a8e1b",
+      "contentFingerprint": "d509444ba228342a539753219311253b9fe7bf55fbab7d02909f6397c667ef7e",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-06",
+      "standardUnit": "도형의 닮음",
+      "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+      "subUnit": "삼각형의 무게중심의 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_CENTROID",
+      "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+      "crossConceptKeys": [
+        "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-37bfa244fde755d1-6df0082645e273e9c7bbfbfd",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "primaryMethod": "무게중심에 의한 삼각형 넓이 분할",
+      "decisiveStep": "무게중심의 성질에 의하여 $CG:GE=2:1$이다. $\\triangle AEG$와 $\\triangle AEC$는 밑변을 각각 $EG,EC$로 잡으면 높이가 같다. 따라서 $\\triangle AEG=\\dfrac{1}{3}\\times24=8\\mathrm{cm}^2$이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "삼각형의 무게중심",
+      "L3": "삼각형의 무게중심",
+      "L4": "무게중심에 의한 삼각형 넓이 분할",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-37bfa244fde755d1-6df0082645e273e9c7bbfbfd.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#7",
+      "approvedSourceFingerprint": "8255b6e370c55db4eb53972cbead7e91c9172ac5272cc8025388e486ac6a8e1b",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_384797bce6a0acc615b830b705860b3763f2a7793619f74cc94f392d116e7630",
@@ -29205,6 +29717,74 @@
       "sourceIdentity": "original/middle/m3/2mid/26_팔마중_2학기_중간_중3_기출.js#4",
       "approvedSourceFingerprint": "36d4ab525b6731be6bfdff62cff188bbd437041f7592c55827fcee9b617cd724",
       "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_3d3d16269b846ef2976d41ccff520cc10b7008569b7fe83f96ef92fb9fe46eb3",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 23,
+      "sourceQuestionNo": "23",
+      "sourceFingerprint": "97e193095b7834f7853d73c1cfe064dc43222b5d63595450ab85254b8fe86aa5",
+      "contentFingerprint": "197d1d212ba8eb8d2813595a3bf0a61bd6bd8e0b1c5abf3d30246fe6cf510071",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-06",
+      "standardUnit": "도형의 닮음",
+      "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+      "subUnit": "평행선 사이의 선분의 길이의 비",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+      "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+      "crossConceptKeys": [
+        "CC_TRIANGLE_SIMILARITY_AA",
+        "CC_PARALLEL_LINES_RATIO"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-3d3d16269b846ef2-02000b9be7ab7e66a244ef05",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 4,
+      "curriculum": "2022",
+      "primaryMethod": "일반 도형의 평행선과 선분의 비",
+      "decisiveStep": "$MK=FC=\\dfrac{10}{3}\\mathrm{cm}$이므로 두 삼각형의 닮음비는 $1:1$이다. 따라서 $KG=GF$이므로 $G$는 $KF$의 중점이다. 그러므로 $DG=\\dfrac{3}{4}DF$이다. $\\triangle DGC$와 $\\triangle DFC$는 밑변을 각각 $DG,DF$로 잡으면 높이가 같다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "평행선 사이의 선분의 길이의 비",
+      "L3": "평행선과 선분의 길이의 비",
+      "L4": "일반 도형의 평행선과 선분의 비",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-3d3d16269b846ef2-02000b9be7ab7e66a244ef05.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#23",
+      "approvedSourceFingerprint": "97e193095b7834f7853d73c1cfe064dc43222b5d63595450ab85254b8fe86aa5",
       "runtimeSelectable": true
     },
     {
@@ -35495,6 +36075,74 @@
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
       "metaFoundationPackVersion": "1.0.0",
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+    },
+    {
+      "questionUid": "qid_v1_4926285588f60ba2275fa909c620b952c2c7a23c64b3e2a78b7a1f304f20433e",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 14,
+      "sourceQuestionNo": "14",
+      "sourceFingerprint": "efb1112f76a2b03510b9598e0d3aeebb444a51bd3fd6a7975abe799dbaaf9011",
+      "contentFingerprint": "7bc341fca33dccef897d18760f290612f72199413ccc9b2bbdaf05482a804924",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-06",
+      "standardUnit": "도형의 닮음",
+      "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+      "subUnit": "삼각형의 무게중심의 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_CENTROID",
+      "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+      "crossConceptKeys": [
+        "CC_TRIANGLE_CENTROID_MEDIAN_RATIO",
+        "CC_SIMILARITY_RATIO"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-4926285588f60ba2-3288b5396f67483c335c23d1",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "curriculum": "2022",
+      "primaryMethod": "무게중심에 의한 삼각형 넓이 분할",
+      "decisiveStep": "$EG\\parallel BD$이므로 $\\triangle AEG\\sim\\triangle ABD$ (AA 닮음)이다. 두 삼각형의 닮음비는 $2:3$이고 넓이의 비는 $4:9$이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "삼각형의 무게중심",
+      "L3": "삼각형의 무게중심",
+      "L4": "무게중심에 의한 삼각형 넓이 분할",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-4926285588f60ba2-3288b5396f67483c335c23d1.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#14",
+      "approvedSourceFingerprint": "efb1112f76a2b03510b9598e0d3aeebb444a51bd3fd6a7975abe799dbaaf9011",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_493bd0313df273b6763efaf173bb4882d87acab84069b78f5e9fbd3a5e98406f",
@@ -43124,6 +43772,74 @@
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
       "metaFoundationPackVersion": "1.0.0",
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+    },
+    {
+      "questionUid": "qid_v1_56cf50bba9ccbf6da41f4cafee8401c70d69f2e8d6cd6841bc961833387ebd5d",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": "20",
+      "sourceFingerprint": "3215502b2b8298cfaa2c283a413fec3c213db569144b5b82ef0e9611c4e22345",
+      "contentFingerprint": "ce2a837c83e7f7b5e84d79135400ed0c0c1d941837e60307a62aa368be948eb2",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-06",
+      "standardUnit": "도형의 닮음",
+      "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+      "subUnit": "삼각형의 무게중심의 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_CENTROID",
+      "templateKey": "TPL_M2_CENTROID_MIDPOINT_PARALLEL_PROOF",
+      "crossConceptKeys": [
+        "CC_TRIANGLE_CENTROID_MEDIAN_RATIO",
+        "CC_TRIANGLE_SIMILARITY_SAS"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-56cf50bba9ccbf6d-8a9f75d8fb834b69677e89cf",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "curriculum": "2022",
+      "primaryMethod": "무게중심과 중점연결선의 평행 관계",
+      "decisiveStep": "무게중심의 성질에 의하여 $AG:AE=AG':AF=2:3$이다. $\\angle GAG'=\\angle EAF$이므로 $\\triangle AGG'\\sim\\triangle AEF$ (SAS 닮음)이다. $GG'=\\dfrac{2}{3}EF=\\dfrac{2}{3}\\times18=12\\mathrm{cm}$",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "삼각형의 무게중심",
+      "L3": "삼각형의 무게중심",
+      "L4": "무게중심과 중점연결선의 평행 관계",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-56cf50bba9ccbf6d-8a9f75d8fb834b69677e89cf.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#20",
+      "approvedSourceFingerprint": "3215502b2b8298cfaa2c283a413fec3c213db569144b5b82ef0e9611c4e22345",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_56ece415180600a4cc2472d883b90589bdab2d75849cb4249e6a2e9492abc512",
@@ -52655,6 +53371,73 @@
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
     },
     {
+      "questionUid": "qid_v1_691c34bc9178d83bffef629b4c678b5315e2d3ec8ca6bd17e6f1e7ee73a2c6da",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 16,
+      "sourceQuestionNo": "16",
+      "sourceFingerprint": "3cd4a40193d5ea9c5e137d1cadca6b0c3d5e6dcad18da71955b4d47560428dcf",
+      "contentFingerprint": "49e89b589fa2482c663b64b4c4581641e186a18311455cb0ca1a321d67e8224e",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-06",
+      "standardUnit": "도형의 닮음",
+      "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+      "subUnit": "평행선 사이의 선분의 길이의 비",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+      "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+      "crossConceptKeys": [
+        "CC_PARALLEL_LINES_RATIO"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-691c34bc9178d83b-bf35272febe473e791775bda",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "curriculum": "2022",
+      "primaryMethod": "일반 도형의 평행선과 선분의 비",
+      "decisiveStep": "따라서 $MQ=\\dfrac{1}{2}BC=16\\mathrm{cm}$이다. $PQ=MQ-MP=16-10=6\\mathrm{cm}$",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "평행선 사이의 선분의 길이의 비",
+      "L3": "평행선과 선분의 길이의 비",
+      "L4": "일반 도형의 평행선과 선분의 비",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-691c34bc9178d83b-bf35272febe473e791775bda.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#16",
+      "approvedSourceFingerprint": "3cd4a40193d5ea9c5e137d1cadca6b0c3d5e6dcad18da71955b4d47560428dcf",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_6924b95f2fc7a3ac361bf071a3cac7745002ee35c74088d27f0157fc66491582",
       "sourceArchiveFile": "original/middle/m2/2final/25_연향중_2학기_기말_중2_기출.js",
       "sourceOrdinal": 22,
@@ -58786,6 +59569,73 @@
       "sourceIdentity": "original/middle/m3/2mid/22_이수중_2학기_중간_중3_수학.js#13",
       "approvedSourceFingerprint": "948be38534b8e9868a91eaf4bd968ad9639f5828170ecdcefb7a7af2ca326d4a",
       "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_74f06a759171a32a79e7259fff9cdb01a687d07c6a2b310db604693e020885ec",
+      "sourceArchiveFile": "original/middle/m1/2final/26_왕의중_2학기_기말_중1_기출.js",
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "sourceFingerprint": "8d55298ec8108516b8bcc4cc5cecd61b4d91ad7deca1ebd3dd0e16be7c13be93",
+      "contentFingerprint": "a8cbb9cbde9fc0c863c18fa9bf6041bdb330b0c653a62ba20a85e33858ebc48d",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-06",
+      "standardUnit": "평면도형의 성질",
+      "subUnitKey": "M1-06-POLYGON_CIRCLE",
+      "subUnit": "다각형과 원",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_DEFINITION_CLAIM_AUDIT",
+      "crossConceptKeys": [
+        "CC_TRIANGLE_INEQUALITY"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "INTERDEPENDENT",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-74f06a759171a32a-ce2d9eebab1d9db04205150e",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "courseKey": "중1 수학",
+      "primaryMethod": "원·호·현·부채꼴의 정의 판정",
+      "decisiveStep": "한 원에서 중심각의 크기가 같으면 현의 길이도 같으므로 $\\overline{CP}=\\overline{PD}=\\overline{AB}$이다. 삼각형 $CPD$에서 $\\overline{CD}<\\overline{CP}+\\overline{PD}=2\\overline{AB}$이므로 틀리다.",
+      "curriculumKey": "2022",
+      "L1": "평면도형의 성질",
+      "L2": "다각형과 원",
+      "L3": "원주각·중심각과 원의 각 관계",
+      "L4": "원·호·현·부채꼴의 정의 판정",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-74f06a759171a32a-ce2d9eebab1d9db04205150e.json"
+      ],
+      "sourceIdentity": "original/middle/m1/2final/26_왕의중_2학기_기말_중1_기출.js#4",
+      "approvedSourceFingerprint": "8d55298ec8108516b8bcc4cc5cecd61b4d91ad7deca1ebd3dd0e16be7c13be93",
       "runtimeSelectable": true
     },
     {
@@ -69001,6 +69851,71 @@
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
     },
     {
+      "questionUid": "qid_v1_852eb4926001d823e343ef535db917e548da42bd52c333abb6f091c23c26d13f",
+      "sourceArchiveFile": "original/middle/m1/2final/26_왕의중_2학기_기말_중1_기출.js",
+      "sourceOrdinal": 5,
+      "sourceQuestionNo": "5",
+      "sourceFingerprint": "3346ea7c07ef4fd341078c3f711c7cebf1516b976791b7020ad146027b4e584b",
+      "contentFingerprint": "b606f3f81068a0bdaa889d498a0e5b650f8b44b01aa36c73b497a3ebede8c2fb",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-06",
+      "standardUnit": "평면도형의 성질",
+      "subUnitKey": "M1-06-PLANE_FIGURE_MEASURE",
+      "subUnit": "평면도형의 측정",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-852eb4926001d823-8a476ba166192a8b5df12a81",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 1,
+      "curriculum": "2022",
+      "courseKey": "중1 수학",
+      "primaryMethod": "부채꼴과 원이 포함된 도형의 길이·넓이",
+      "decisiveStep": "부채꼴의 넓이는 $\\dfrac12\\times$(반지름)$\\times$(호의 길이)이다. 호의 길이를 $l\\text{ cm}$라 하면 $\\dfrac12\\times10\\times l=40\\pi$",
+      "curriculumKey": "2022",
+      "L1": "평면도형의 성질",
+      "L2": "평면도형의 측정",
+      "L3": "원주각·중심각과 원의 각 관계",
+      "L4": "부채꼴과 원이 포함된 도형의 길이·넓이",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-852eb4926001d823-8a476ba166192a8b5df12a81.json"
+      ],
+      "sourceIdentity": "original/middle/m1/2final/26_왕의중_2학기_기말_중1_기출.js#5",
+      "approvedSourceFingerprint": "3346ea7c07ef4fd341078c3f711c7cebf1516b976791b7020ad146027b4e584b",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_854bb74a7e2e6e4116af01f9eeef75542269f7e6ad8296dba2885c2908af88f0",
       "sourceArchiveFile": "original/middle/m3/2mid/21_매산중_2학기_중간_중3_수학.js",
       "sourceOrdinal": 16,
@@ -71318,6 +72233,71 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_8b9f705db73f9d47de1b9e704892c2558c338a3b042c21b0c9da7cb79365b51a",
+      "sourceArchiveFile": "original/middle/m1/2final/26_왕의중_2학기_기말_중1_기출.js",
+      "sourceOrdinal": 6,
+      "sourceQuestionNo": "6",
+      "sourceFingerprint": "27d2a14e2b034e21f4527cb7a57b7aa68cbef8c76ba1e539d219352160b0df1f",
+      "contentFingerprint": "7d223183f0c89e4a20a8632bb75f5d0d7be6c5fc35f951b1f1ec052eaac58f95",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-06",
+      "standardUnit": "평면도형의 성질",
+      "subUnitKey": "M1-06-PLANE_FIGURE_MEASURE",
+      "subUnit": "평면도형의 측정",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-8b9f705db73f9d47-dc882a6e1fdb768c29d4aad8",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 4,
+      "curriculum": "2022",
+      "courseKey": "중1 수학",
+      "primaryMethod": "부채꼴과 원이 포함된 도형의 길이·넓이",
+      "decisiveStep": "두 반원의 넓이를 더할 때 겹친 부분은 두 번 계산된다. 두 반원이 덮은 넓이 = $64\\pi-$ (겹친 부분의 넓이) 색칠한 부분의 넓이 = $64\\pi-$ (두 반원이 덮은 넓이) 따라서 색칠한 부분의 넓이는 두 반원이 겹친 부분의 넓이와 같다.",
+      "curriculumKey": "2022",
+      "L1": "평면도형의 성질",
+      "L2": "평면도형의 측정",
+      "L3": "원주각·중심각과 원의 각 관계",
+      "L4": "부채꼴과 원이 포함된 도형의 길이·넓이",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-8b9f705db73f9d47-dc882a6e1fdb768c29d4aad8.json"
+      ],
+      "sourceIdentity": "original/middle/m1/2final/26_왕의중_2학기_기말_중1_기출.js#6",
+      "approvedSourceFingerprint": "27d2a14e2b034e21f4527cb7a57b7aa68cbef8c76ba1e539d219352160b0df1f",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_8c2f1c37ae92a5f8d9c4248d0b4488395355b22592f7956c514c7af797045a3e",
       "sourceArchiveFile": "original/middle/m3/2final/25_연향중_2학기_기말_중3_기출.js",
       "sourceOrdinal": 7,
@@ -72068,6 +73048,73 @@
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
       "metaFoundationPackVersion": "1.0.0",
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+    },
+    {
+      "questionUid": "qid_v1_8cc69fdcd42c4dd812276a533fcaed68d1083ee3ec494f03aa52dc387ccd2390",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 6,
+      "sourceQuestionNo": "6",
+      "sourceFingerprint": "ab5c009ccf61a8e80aa4da6927ba29854c40e816d61af47bb29a3f899979671c",
+      "contentFingerprint": "eab54692d6d88ccbc46a54e2995bc928c77d61ac71a5c1df52ca4b6be9ff21a2",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-06",
+      "standardUnit": "도형의 닮음",
+      "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+      "subUnit": "삼각형의 무게중심의 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_CENTROID",
+      "templateKey": "TPL_M2_CENTROID_NESTED_MEDIAN_LENGTH",
+      "crossConceptKeys": [
+        "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-8cc69fdcd42c4dd8-1b33c432cc058f0e254689ce",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "primaryMethod": "연속 무게중심의 중선 길이 분할",
+      "decisiveStep": "$D$는 $BC$의 중점이므로 $GD$는 $\\triangle GBC$의 중선이다. $G'$은 $\\triangle GBC$의 무게중심이므로 $GG':G'D=2:1$이다. $GG'=\\dfrac{2}{3}\\times9=6\\mathrm{cm}$",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "삼각형의 무게중심",
+      "L3": "삼각형의 무게중심",
+      "L4": "연속 무게중심의 중선 길이 분할",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-8cc69fdcd42c4dd8-1b33c432cc058f0e254689ce.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#6",
+      "approvedSourceFingerprint": "ab5c009ccf61a8e80aa4da6927ba29854c40e816d61af47bb29a3f899979671c",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_8cccf8bbac380a7af59a08ca15145bb47585a4652dcf42387650e5e38e1bb52c",
@@ -86238,6 +87285,73 @@
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
       "metaFoundationPackVersion": "1.0.0",
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+    },
+    {
+      "questionUid": "qid_v1_a45d2ba127d81218414a18013b66d3585380335931f9bfc4dee9beaa8ac81a52",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 19,
+      "sourceQuestionNo": "19",
+      "sourceFingerprint": "d8170998e37ae941149471ac44afb24469e0b2948cda5f73c5b0a315315527b3",
+      "contentFingerprint": "3762c9763dfba0af4bf80c50355fc84e09d88433c7bf832368d7479162182cd3",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-06",
+      "standardUnit": "도형의 닮음",
+      "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+      "subUnit": "삼각형의 무게중심의 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_CENTROID",
+      "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+      "crossConceptKeys": [
+        "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-a45d2ba127d81218-c19b0ac5f3565167b1983eec",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "curriculum": "2022",
+      "primaryMethod": "무게중심에 의한 삼각형 넓이 분할",
+      "decisiveStep": "또한 $DG=\\dfrac{2}{3}DE$이고 $\\triangle AGD$와 $\\triangle ADE$는 밑변을 각각 $DG,DE$로 잡으면 높이가 같다. $\\triangle AGD=\\dfrac{2}{3}\\times\\dfrac{1}{2}\\triangle ABD=\\dfrac{1}{3}\\triangle ABD$",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "삼각형의 무게중심",
+      "L3": "삼각형의 무게중심",
+      "L4": "무게중심에 의한 삼각형 넓이 분할",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-a45d2ba127d81218-c19b0ac5f3565167b1983eec.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#19",
+      "approvedSourceFingerprint": "d8170998e37ae941149471ac44afb24469e0b2948cda5f73c5b0a315315527b3",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_a4642d7aecfe828652292a0713a339e2ced66d80520dbb461582bbd435b4129d",
@@ -103953,6 +105067,73 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_c65ceee2dc7db7eee862dde3f60c5ceff036bc70cfc63fa2489319e9873af8a7",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 3,
+      "sourceQuestionNo": "3",
+      "sourceFingerprint": "dbd667c190aff0936f71bf6d39fba496e6f844b5c68bc29d26f60591abae51e4",
+      "contentFingerprint": "34a14632db8d1ee75404a70545342bdb4ca11f0b7d4ae617efb66270b48b7335",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-07",
+      "standardUnit": "피타고라스 정리",
+      "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+      "subUnit": "피타고라스 정리",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
+      "crossConceptKeys": [
+        "CC_RIGHT_TRIANGLE"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-c65ceee2dc7db7ee-188e06b25fee87b6a068ec2c",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 1,
+      "curriculum": "2022",
+      "primaryMethod": "피타고라스 정리로 변 길이",
+      "decisiveStep": "피타고라스 정리에 의하여 $x^2+10^2=26^2$",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "피타고라스 정리",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "피타고라스 정리로 변 길이",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-c65ceee2dc7db7ee-188e06b25fee87b6a068ec2c.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#3",
+      "approvedSourceFingerprint": "dbd667c190aff0936f71bf6d39fba496e6f844b5c68bc29d26f60591abae51e4",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_c6cb2f7b40eba6d81db9e932c3c6439e61b55c5fd27effbebcad22eaaf28ad34",
       "sourceArchiveFile": "original/middle/m3/2mid/25_연향중_2학기_중간_중3_수학.js",
       "sourceOrdinal": 1,
@@ -111311,6 +112492,73 @@
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
       "metaFoundationPackVersion": "1.0.0",
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+    },
+    {
+      "questionUid": "qid_v1_d544a09aff7aa6e450f2870d212c0764a9a966e6fba7c0ede4ac1937a6fc9c64",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 13,
+      "sourceQuestionNo": "13",
+      "sourceFingerprint": "12146db202dfa35e00eb7df2eb80a0cc42dde7e800497fecd37b550244a9c0dc",
+      "contentFingerprint": "8733729817b891e1b25797e640724dc92263db59346902e5119bc8fd1df6f152",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-07",
+      "standardUnit": "피타고라스 정리",
+      "subUnitKey": "M2-07-PYTHAGOREAN_APPLICATION",
+      "subUnit": "피타고라스 정리의 활용",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+      "crossConceptKeys": [
+        "CC_PYTHAGOREAN_THEOREM"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "SEQUENTIAL",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-d544a09aff7aa6e4-ab8b318c1e1794b152b29660",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "primaryMethod": "피타고라스 넓이 관계의 활용",
+      "decisiveStep": "따라서 세 반원의 넓이의 합은 $\\dfrac{\\pi}{8}(AB^2+BC^2+AC^2)$이다. $\\angle B=90^\\circ$이므로 피타고라스 정리에 의하여 $AB^2+BC^2=AC^2=8^2=64$",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "피타고라스 정리",
+      "L2": "피타고라스 정리의 활용",
+      "L3": "피타고라스 정리·역 및 도형 활용",
+      "L4": "피타고라스 넓이 관계의 활용",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-d544a09aff7aa6e4-ab8b318c1e1794b152b29660.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#13",
+      "approvedSourceFingerprint": "12146db202dfa35e00eb7df2eb80a0cc42dde7e800497fecd37b550244a9c0dc",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_d5478717de56fbe7eed31660a4fb93a06a6937fa83c6b8a4187987abf2333826",
@@ -118820,6 +120068,73 @@
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
     },
     {
+      "questionUid": "qid_v1_e6cfc7ae017a7b8a367f9727c5694da591b1ef8df9e42222e9a7f9e93004037d",
+      "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
+      "sourceOrdinal": 5,
+      "sourceQuestionNo": "5",
+      "sourceFingerprint": "4f4bcca0fea2a704a413ffcf6a00284c8ffbee772780e7add6daff0a1bae2efc",
+      "contentFingerprint": "e05828b99b6d18907d9cc57d52c252237b78fb54231dfc0f81046c5d5ba00524",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-06",
+      "standardUnit": "도형의 닮음",
+      "subUnitKey": "M2-06-SIMILAR_FIGURE",
+      "subUnit": "도형의 닮음",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+      "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+      "crossConceptKeys": [
+        "CC_RIGHT_TRIANGLE_SIMILARITY"
+      ],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-e6cfc7ae017a7b8a-856721339692ab60087aa827",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "primaryMethod": "삼각형 닮음의 활용",
+      "decisiveStep": "따라서 $\\triangle ACD\\sim\\triangle BCA$ (AA 닮음)이다. 대응변의 길이의 비가 같으므로 $DC:AC=AC:BC$이다.",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "도형의 닮음",
+      "L3": "삼각형의 닮음",
+      "L4": "삼각형 닮음의 활용",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-e6cfc7ae017a7b8a-856721339692ab60087aa827.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js#5",
+      "approvedSourceFingerprint": "4f4bcca0fea2a704a413ffcf6a00284c8ffbee772780e7add6daff0a1bae2efc",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_e703513936fad9c3158a1bab019403a387db5ee0814d4da2a1f2f34487b29047",
       "sourceArchiveFile": "original/middle/m3/2final/22_풍덕중_2학기_기말_중3_기출.js",
       "sourceOrdinal": 21,
@@ -124423,6 +125738,71 @@
       "sourceIdentity": "original/middle/m2/2final/24_왕운중_2학기_기말_중2_수학.js#6",
       "approvedSourceFingerprint": "3fc068169c3c2ffdfd7b72e8ba730d494f95d84b6366f4de473be14b231b9329",
       "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_efc106a715728931d9dcb22cea1c5cd685ccbbb6b7ae772dbc1da226c0f5e687",
+      "sourceArchiveFile": "original/middle/m1/2final/26_왕의중_2학기_기말_중1_기출.js",
+      "sourceOrdinal": 22,
+      "sourceQuestionNo": "22",
+      "sourceFingerprint": "b808aedbd776042720b4b4a3916082fa54100ee1ea89f415d7ce3bddf1b869a3",
+      "contentFingerprint": "5730070eb132131ad9a71570183a230b994239ca8ec58189f147fed28e08b94d",
+      "standardCourse": "중1 수학",
+      "standardUnitKey": "M1-06",
+      "standardUnit": "평면도형의 성질",
+      "subUnitKey": "M1-06-PLANE_FIGURE_MEASURE",
+      "subUnit": "평면도형의 측정",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+      "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registered_merged_source",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "registered_main_merge",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-efc106a715728931-3ba75299089c71e8654e323a",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "curriculum": "2022",
+      "courseKey": "중1 수학",
+      "primaryMethod": "부채꼴과 원이 포함된 도형의 길이·넓이",
+      "decisiveStep": "두 부채꼴의 넓이가 같으므로 부채꼴 $CO'D$의 넓이도 $24\\pi\\text{ cm}^2$이다. 부채꼴 $CO'D$의 호의 길이를 $l\\text{ cm}$라 하자. 부채꼴의 넓이는 $\\dfrac12\\times$(반지름)$\\times$(호의 길이)이므로 $\\dfrac12\\times8\\times l=24\\pi$",
+      "curriculumKey": "2022",
+      "L1": "평면도형의 성질",
+      "L2": "평면도형의 측정",
+      "L3": "원주각·중심각과 원의 각 관계",
+      "L4": "부채꼴과 원이 포함된 도형의 길이·넓이",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.18",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "metadataApprovalType": "MAIN_MERGE",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-efc106a715728931-3ba75299089c71e8654e323a.json"
+      ],
+      "sourceIdentity": "original/middle/m1/2final/26_왕의중_2학기_기말_중1_기출.js#22",
+      "approvedSourceFingerprint": "b808aedbd776042720b4b4a3916082fa54100ee1ea89f415d7ce3bddf1b869a3",
       "runtimeSelectable": true
     },
     {
@@ -133269,11 +134649,11 @@
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1608,
+    "records": 1627,
     "problemTypes": [
       {
         "key": "PT_CIRCLE_ANGLE_RELATIONS",
-        "count": 314,
+        "count": 318,
         "questionUids": [
           "qid_v1_00087892a62266c1b4b27f5c1484e3ffde2462af32dfc88523f6b53fd79ab619",
           "qid_v1_006d3d7fb3c9f11a0355c15b8df9cc7ec43e9de53da5b4e7d3171318ff7e23d3",
@@ -133397,6 +134777,7 @@
           "qid_v1_712f368118f34fe7502086ae521ea82da12131eb7d8780cf6e33d662d4911292",
           "qid_v1_73d4da5316f252d9835ecaa3d66a8b1eb09a4d7ed5c6aa07e8d20327466ec136",
           "qid_v1_7408978dfa48d55b350283df2a7a2341f0b8aba62c6a553dd0473a15ef004c84",
+          "qid_v1_74f06a759171a32a79e7259fff9cdb01a687d07c6a2b310db604693e020885ec",
           "qid_v1_75355c8767cb2da934696d86cfbddb7d9e412dcac00e314ff1497642ce7f5fbf",
           "qid_v1_75b0664ab650d610a29972bd7176f94902e489ce6ec46e2c96ec89ac3421cd31",
           "qid_v1_76bd5d12df09268493b1f61107cacb61746c366839eba4339034447ac95951e6",
@@ -133433,10 +134814,12 @@
           "qid_v1_83ffe73d5d679c99745a8f0cf485f358d8418ffa59aa357943e14d0d887ff60d",
           "qid_v1_84bd78b65b24df0ac084f1aca967fc3484ea6f8c8cfef40ae106c648ede7e298",
           "qid_v1_8510815903a7c2f219ebd70187837973c0e4ef5692a3892ef4573d71c1e822b8",
+          "qid_v1_852eb4926001d823e343ef535db917e548da42bd52c333abb6f091c23c26d13f",
           "qid_v1_86ba70e492575f8df4fe53445b2a2b6632fd642ccc2493393e1a1799e195f8b4",
           "qid_v1_86da1fccaf8b67065a4d757a507598439c5c4258cc5669c91fd32b6c83521268",
           "qid_v1_8773078d4ed1794b343e98132aee8422dc557c0ee865aea4d32f61bb56737a44",
           "qid_v1_88df42bfe42ca3ea7e4f82e7fe256ccb0d4c29c35fe44b81614db1798903f203",
+          "qid_v1_8b9f705db73f9d47de1b9e704892c2558c338a3b042c21b0c9da7cb79365b51a",
           "qid_v1_8c2f1c37ae92a5f8d9c4248d0b4488395355b22592f7956c514c7af797045a3e",
           "qid_v1_8c842cd9db3e25366ee1889251600e84ed61e03c1e7759346515c20148488d59",
           "qid_v1_8c93825fe35970a88408e92745d80ef4ca7240e95bdf35d91440d2a343a95fcc",
@@ -133569,6 +134952,7 @@
           "qid_v1_ee6e07c33e87ca4b56c85e0987080ff6d28924bc58dcbe5c26b3271cab54b3ef",
           "qid_v1_ee8aff0afb5bacca7aa8c48efe51903582b34b135d286a9292c4cb9e57306bf8",
           "qid_v1_eef02c6fd7ab13f1dfc8e971105bdb08dd7c22fbd765e202f6ee4c0f3753e74f",
+          "qid_v1_efc106a715728931d9dcb22cea1c5cd685ccbbb6b7ae772dbc1da226c0f5e687",
           "qid_v1_f02ca0c6d6f22a766861024269c0d890a68808e08b50949ab0ecc68d1d5268ed",
           "qid_v1_f0b8bed25f89afa2840da1e6980215f102c4e9a44ef272080a3c53a4a5226fe1",
           "qid_v1_f1055c7a2b2c42db168b0beb6f39166fae4ee20bace8031bc30cdb9838aceb54",
@@ -133947,8 +135331,13 @@
       },
       {
         "key": "PT_M2_CENTROID",
-        "count": 2,
+        "count": 7,
         "questionUids": [
+          "qid_v1_37bfa244fde755d12efa7cd14619bd894994485e05bbc638c04af857c79fd745",
+          "qid_v1_4926285588f60ba2275fa909c620b952c2c7a23c64b3e2a78b7a1f304f20433e",
+          "qid_v1_56cf50bba9ccbf6da41f4cafee8401c70d69f2e8d6cd6841bc961833387ebd5d",
+          "qid_v1_8cc69fdcd42c4dd812276a533fcaed68d1083ee3ec494f03aa52dc387ccd2390",
+          "qid_v1_a45d2ba127d81218414a18013b66d3585380335931f9bfc4dee9beaa8ac81a52",
           "qid_v1_da4fd9aa609b78415596e9345851711dcff6bef30cc9a2bc3f3e87e56433abc0",
           "qid_v1_f573ec11297cfeef598bb501283c6b10bac46e5dec68fbfad33c4c4fb6ed1f57"
         ]
@@ -133962,10 +135351,12 @@
       },
       {
         "key": "PT_M2_PYTHAGOREAN_RELATION",
-        "count": 17,
+        "count": 21,
         "questionUids": [
           "qid_v1_0c4c54f35972b43e17af7727db14fa90500072424be5a58f2090fe0325230e19",
           "qid_v1_25addb34d9ab67cd2e1418d12ea5738445c075a5c648907465157d2072073de3",
+          "qid_v1_33b6b4c45ee7983bf87a820fe9e2a004d929065de07ed81ec66002d47da5ff61",
+          "qid_v1_353df82e37b1065f857154400a36ae0d38b687297f9ca289eeb6c52c1cd85c69",
           "qid_v1_3c2c17566158307f0d62a423d92ee16f75e8fe6465477395313fb416f3fee627",
           "qid_v1_54940cea5cf2027a3c3cbc2fc16025f7ccb632d5bd8ee0cff0eb747e108537c9",
           "qid_v1_578b266e333c0ea050c38aafdfde77f81cf8e73f130666f72bc08f15fee3e242",
@@ -133978,7 +135369,9 @@
           "qid_v1_a14cd28d820b2cb2aabe1fc601fc72ebd6679b7eeaf1451c6773b3727ea77758",
           "qid_v1_a75d4a2a6c3130a6336b75ff82d1ec589a6e7bef4a084c8db91abb9a26b96c9a",
           "qid_v1_aef7d39d0048bc7cc66a5cb3ed45a2219aa0033d9b6e3e2a35aed878a9b6b2d7",
+          "qid_v1_c65ceee2dc7db7eee862dde3f60c5ceff036bc70cfc63fa2489319e9873af8a7",
           "qid_v1_cd41264ca9df2b29def15c3bd6647f4f5253ca11982030a5762ddfc472561746",
+          "qid_v1_d544a09aff7aa6e450f2870d212c0764a9a966e6fba7c0ede4ac1937a6fc9c64",
           "qid_v1_f52728bf18c0d1ea1c18d6b40f8872316a43e47d83ac83d5b7fa4745f08c13f9",
           "qid_v1_f8f047b0a3e10820da7cc18b2e4977d067b679fbb3638856cc3aaa9dc885256d"
         ]
@@ -134077,7 +135470,7 @@
       },
       {
         "key": "PT_PARALLEL_SEGMENT_RATIO",
-        "count": 56,
+        "count": 58,
         "questionUids": [
           "qid_v1_004d1eb22fad0b7fb92d787a4579f21cec4c84c51da6951aa71cecfc0de0850f",
           "qid_v1_02838721674952fe74d57f1e53fcd946cd5b3548b35e1b903d115e3a759e177a",
@@ -134093,6 +135486,7 @@
           "qid_v1_343e7824d8a9451a5260291db013aa2946bbb7efd679d973f3b92f47b8387f32",
           "qid_v1_3481b1e290dd087cd65de07c80083ce1c7128e489e5824d7e8f286ba34ff7df7",
           "qid_v1_39cfce1b27c0882095663e82cf44ff82ded0942cd57e646fd395f5e1c1ca2362",
+          "qid_v1_3d3d16269b846ef2976d41ccff520cc10b7008569b7fe83f96ef92fb9fe46eb3",
           "qid_v1_43511cb6bf22835ebaa4d99715ea17098eeffefa3429cc84ad824b6de2ce2b18",
           "qid_v1_456d73e6a2578c5999276080557acee53cf464a21fb0adb57e1f06e2f4a30118",
           "qid_v1_4afb72d9522fe0c057e9972a4fca0574687a3a16c7defcf5813286fdf735939a",
@@ -134102,6 +135496,7 @@
           "qid_v1_5561ae659f7f94bb5d025f3ecdecd12ce9532e5fc91d09f72ed8ea0371377665",
           "qid_v1_585f68a002a5178588d50a8c288e4bde43cbd9a7b9da81c1346da57ec22b9281",
           "qid_v1_62838ae36c190edab501d68ec5a6418356618896240fc1a2eac576fea187452f",
+          "qid_v1_691c34bc9178d83bffef629b4c678b5315e2d3ec8ca6bd17e6f1e7ee73a2c6da",
           "qid_v1_69e8e806a6dbb7c913710ef88977575f0df80c0350e5d3b2505e2975c112430d",
           "qid_v1_6c62d76b472a6ad0d1ba98aa2e7f70156abaefbe317edd7a9ffe19cc7300b123",
           "qid_v1_7118efb828e11d5b320e7691e14d0578272e6690902f53033e336b7ce55f3807",
@@ -134483,13 +135878,16 @@
       },
       {
         "key": "PT_TRIANGLE_SIMILARITY",
-        "count": 48,
+        "count": 52,
         "questionUids": [
           "qid_v1_00cf896406a0e6c00ebf391bc7fd24dc3c56103c673c4fee847994ba20fba5c0",
           "qid_v1_0612fae9934f5af8295a83d866120d05b2d74acdb545424dbbc377bbcf3f7a1a",
+          "qid_v1_0aad68438453b89d6436ae9ae4838ea46a047987a1261d3f55e82be5533a377d",
           "qid_v1_149693b41bb7c7d07f61089bf7e98ff1b5505ac01e2164e1f5b9cae121172453",
+          "qid_v1_19c0e1e747e6dc2fb1a4996d8102336ed1e3687158c968bbf1093ec32d73da37",
           "qid_v1_214cbb7253ddc80447ac27c0576660965f48ee534bcd03ff9b61a1ce1d8fcf98",
           "qid_v1_23f475e88b3fc3b5a899675acb514376c87a87a2995653eb6c02fa1f95544130",
+          "qid_v1_2a723af45bf10476cd4435f5fe4b97725956811c7bc6b1bd6eb99d2af578b597",
           "qid_v1_34218dbd3a6d288a627a722970d234d74da617bd15e1243505867accf2557ffc",
           "qid_v1_40ab56f5f5e00e5cae9652c7b1173eba524b4d1909ccdc687ddc335d37ca6469",
           "qid_v1_59226ef933e59db710d0814eb8f94bfc56270f061f29a306a03837395c1b7472",
@@ -134528,6 +135926,7 @@
           "qid_v1_df7a46a1d2551864d378ffa34389721380b230aa6e36d5a8d064be61aada21ea",
           "qid_v1_e2ddb7fb741e4f1e0efab70b960ba27a25caccece02742a9365fcd27285d5507",
           "qid_v1_e384a4d310ce0eb3484b0a0ea791dbd848e6c18aa03c046f1527863934ce6bec",
+          "qid_v1_e6cfc7ae017a7b8a367f9727c5694da591b1ef8df9e42222e9a7f9e93004037d",
           "qid_v1_e7c98995a1e9b0978afac9b256a22b1c3a15c0cae2676cab82fc1d55b7acdfda",
           "qid_v1_e8cf38e9a17b419579c8a3a7041d51c952a1fb5228bd31d3e519558889f6b9f6",
           "qid_v1_ea8f9602a6a276cbaafa321190b673abbc47deafe5eae964c6d3caf81a3bfdb7",
@@ -135655,14 +137054,15 @@
       },
       {
         "key": "TPL_CIRCLE_ANGLE_DEFINITION_CLAIM_AUDIT",
-        "count": 1,
+        "count": 2,
         "questionUids": [
-          "qid_v1_00087892a62266c1b4b27f5c1484e3ffde2462af32dfc88523f6b53fd79ab619"
+          "qid_v1_00087892a62266c1b4b27f5c1484e3ffde2462af32dfc88523f6b53fd79ab619",
+          "qid_v1_74f06a759171a32a79e7259fff9cdb01a687d07c6a2b310db604693e020885ec"
         ]
       },
       {
         "key": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
-        "count": 15,
+        "count": 18,
         "questionUids": [
           "qid_v1_04adc05ee4d1761f8a35b62c1f5ff1e2680fe04518010a4f48fe323b371153dc",
           "qid_v1_14299ec635ce1deee5e78ce781b44a1e1e541cbab337d6dc7d0cfdd5e283a27a",
@@ -135671,6 +137071,8 @@
           "qid_v1_73d4da5316f252d9835ecaa3d66a8b1eb09a4d7ed5c6aa07e8d20327466ec136",
           "qid_v1_7b207e1ef1d35ff559f5fd6d11c98f5def0051a6fba9651d4ba092f792784e17",
           "qid_v1_83ffe73d5d679c99745a8f0cf485f358d8418ffa59aa357943e14d0d887ff60d",
+          "qid_v1_852eb4926001d823e343ef535db917e548da42bd52c333abb6f091c23c26d13f",
+          "qid_v1_8b9f705db73f9d47de1b9e704892c2558c338a3b042c21b0c9da7cb79365b51a",
           "qid_v1_9216a5060b5da3317c50e54893acf8d00127d140675288be8edf88024a6d3e8d",
           "qid_v1_98066b7d73ae20b7df2d231c5ff3962979c05460a1e0f02206a41ba56701ae0e",
           "qid_v1_bf96f1e1a94e3d1d870f8dcadcfb1b43e00f25468d52ec16892851e7d7902017",
@@ -135678,6 +137080,7 @@
           "qid_v1_c7e5d37effec38dafc5a9f4c1cc24fc969d5d04059bb629972e00276e2c7f3a2",
           "qid_v1_d2cbc30d9662df1b4c91db360ec96239648c4658ac184c83ebe9d4cca29134f9",
           "qid_v1_deee38d5b788ac6e915dbad15defbb555f74f983d513849c7eb1ad227a9d3f07",
+          "qid_v1_efc106a715728931d9dcb22cea1c5cd685ccbbb6b7ae772dbc1da226c0f5e687",
           "qid_v1_fba10cd79c78e131b33c9b8b44799e6585838df323d81eb4b22f9af5a0a786b1"
         ]
       },
@@ -135817,16 +137220,27 @@
       },
       {
         "key": "TPL_M2_CENTROID_AREA_PARTITION",
-        "count": 1,
+        "count": 4,
         "questionUids": [
+          "qid_v1_37bfa244fde755d12efa7cd14619bd894994485e05bbc638c04af857c79fd745",
+          "qid_v1_4926285588f60ba2275fa909c620b952c2c7a23c64b3e2a78b7a1f304f20433e",
+          "qid_v1_a45d2ba127d81218414a18013b66d3585380335931f9bfc4dee9beaa8ac81a52",
           "qid_v1_f573ec11297cfeef598bb501283c6b10bac46e5dec68fbfad33c4c4fb6ed1f57"
         ]
       },
       {
         "key": "TPL_M2_CENTROID_MIDPOINT_PARALLEL_PROOF",
+        "count": 2,
+        "questionUids": [
+          "qid_v1_56cf50bba9ccbf6da41f4cafee8401c70d69f2e8d6cd6841bc961833387ebd5d",
+          "qid_v1_da4fd9aa609b78415596e9345851711dcff6bef30cc9a2bc3f3e87e56433abc0"
+        ]
+      },
+      {
+        "key": "TPL_M2_CENTROID_NESTED_MEDIAN_LENGTH",
         "count": 1,
         "questionUids": [
-          "qid_v1_da4fd9aa609b78415596e9345851711dcff6bef30cc9a2bc3f3e87e56433abc0"
+          "qid_v1_8cc69fdcd42c4dd812276a533fcaed68d1083ee3ec494f03aa52dc387ccd2390"
         ]
       },
       {
@@ -135838,10 +137252,11 @@
       },
       {
         "key": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
-        "count": 2,
+        "count": 3,
         "questionUids": [
           "qid_v1_25addb34d9ab67cd2e1418d12ea5738445c075a5c648907465157d2072073de3",
-          "qid_v1_3c2c17566158307f0d62a423d92ee16f75e8fe6465477395313fb416f3fee627"
+          "qid_v1_3c2c17566158307f0d62a423d92ee16f75e8fe6465477395313fb416f3fee627",
+          "qid_v1_d544a09aff7aa6e450f2870d212c0764a9a966e6fba7c0ede4ac1937a6fc9c64"
         ]
       },
       {
@@ -135855,8 +137270,9 @@
       },
       {
         "key": "TPL_M2_PYTHAGOREAN_CONVERSE",
-        "count": 3,
+        "count": 4,
         "questionUids": [
+          "qid_v1_353df82e37b1065f857154400a36ae0d38b687297f9ca289eeb6c52c1cd85c69",
           "qid_v1_578b266e333c0ea050c38aafdfde77f81cf8e73f130666f72bc08f15fee3e242",
           "qid_v1_6a13c8490934d4d06d1bd3292787a5494129cdbac70cc2161216926ebeb633cd",
           "qid_v1_f8f047b0a3e10820da7cc18b2e4977d067b679fbb3638856cc3aaa9dc885256d"
@@ -135871,14 +137287,15 @@
       },
       {
         "key": "TPL_M2_PYTHAGOREAN_RELATION_ELIMINATION",
-        "count": 1,
+        "count": 2,
         "questionUids": [
-          "qid_v1_0c4c54f35972b43e17af7727db14fa90500072424be5a58f2090fe0325230e19"
+          "qid_v1_0c4c54f35972b43e17af7727db14fa90500072424be5a58f2090fe0325230e19",
+          "qid_v1_33b6b4c45ee7983bf87a820fe9e2a004d929065de07ed81ec66002d47da5ff61"
         ]
       },
       {
         "key": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
-        "count": 7,
+        "count": 8,
         "questionUids": [
           "qid_v1_54940cea5cf2027a3c3cbc2fc16025f7ccb632d5bd8ee0cff0eb747e108537c9",
           "qid_v1_77c5fca006940e9d2de70be0d4f8074bbaa42af04aa3fbd049faca576e623d84",
@@ -135886,6 +137303,7 @@
           "qid_v1_94eb31ec50ba96a7f420e5f0c984071f304dcc76c5b42ad97985f8a257a24af1",
           "qid_v1_a14cd28d820b2cb2aabe1fc601fc72ebd6679b7eeaf1451c6773b3727ea77758",
           "qid_v1_a75d4a2a6c3130a6336b75ff82d1ec589a6e7bef4a084c8db91abb9a26b96c9a",
+          "qid_v1_c65ceee2dc7db7eee862dde3f60c5ceff036bc70cfc63fa2489319e9873af8a7",
           "qid_v1_cd41264ca9df2b29def15c3bd6647f4f5253ca11982030a5762ddfc472561746"
         ]
       },
@@ -135983,7 +137401,7 @@
       },
       {
         "key": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
-        "count": 30,
+        "count": 32,
         "questionUids": [
           "qid_v1_004d1eb22fad0b7fb92d787a4579f21cec4c84c51da6951aa71cecfc0de0850f",
           "qid_v1_02838721674952fe74d57f1e53fcd946cd5b3548b35e1b903d115e3a759e177a",
@@ -135994,12 +137412,14 @@
           "qid_v1_2e129f6257b3e65287cd624222c6ef1b54dbdd4e91b3b1f85363ff4165de1804",
           "qid_v1_343e7824d8a9451a5260291db013aa2946bbb7efd679d973f3b92f47b8387f32",
           "qid_v1_39cfce1b27c0882095663e82cf44ff82ded0942cd57e646fd395f5e1c1ca2362",
+          "qid_v1_3d3d16269b846ef2976d41ccff520cc10b7008569b7fe83f96ef92fb9fe46eb3",
           "qid_v1_43511cb6bf22835ebaa4d99715ea17098eeffefa3429cc84ad824b6de2ce2b18",
           "qid_v1_456d73e6a2578c5999276080557acee53cf464a21fb0adb57e1f06e2f4a30118",
           "qid_v1_4afb72d9522fe0c057e9972a4fca0574687a3a16c7defcf5813286fdf735939a",
           "qid_v1_52217195cbb8fd87b8eb2983352fc0fa3086d9e007e516fc9be2d365dfe6efc5",
           "qid_v1_54ba0d232f65e5d9dc8c74dc7d008c69c2e6c0241cfd48b7ca07b151a5e3c0a8",
           "qid_v1_62838ae36c190edab501d68ec5a6418356618896240fc1a2eac576fea187452f",
+          "qid_v1_691c34bc9178d83bffef629b4c678b5315e2d3ec8ca6bd17e6f1e7ee73a2c6da",
           "qid_v1_6c62d76b472a6ad0d1ba98aa2e7f70156abaefbe317edd7a9ffe19cc7300b123",
           "qid_v1_719b8a04d235330a9ca882111843faea2883ae2932453f4554354f6f2d549a78",
           "qid_v1_79cc43cf9b5046297eff59f6cf68624a64876449c126f6454ea9a716ea5112d0",
@@ -136440,9 +137860,11 @@
       },
       {
         "key": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
-        "count": 29,
+        "count": 32,
         "questionUids": [
           "qid_v1_0612fae9934f5af8295a83d866120d05b2d74acdb545424dbbc377bbcf3f7a1a",
+          "qid_v1_0aad68438453b89d6436ae9ae4838ea46a047987a1261d3f55e82be5533a377d",
+          "qid_v1_19c0e1e747e6dc2fb1a4996d8102336ed1e3687158c968bbf1093ec32d73da37",
           "qid_v1_214cbb7253ddc80447ac27c0576660965f48ee534bcd03ff9b61a1ce1d8fcf98",
           "qid_v1_69bbc373b1677316a8864d62757b03e7077f405c35b6cb1360bb6dc703792fe9",
           "qid_v1_6c34bad9a57c4f4ebf3c8321f32455f10e25f920ac6b8b38c7b580888f1fe19b",
@@ -136467,6 +137889,7 @@
           "qid_v1_da67635473b15e366800e4e59d9fd943df3dd6f734f0ac0636d3ac0f3476249c",
           "qid_v1_df7a46a1d2551864d378ffa34389721380b230aa6e36d5a8d064be61aada21ea",
           "qid_v1_e384a4d310ce0eb3484b0a0ea791dbd848e6c18aa03c046f1527863934ce6bec",
+          "qid_v1_e6cfc7ae017a7b8a367f9727c5694da591b1ef8df9e42222e9a7f9e93004037d",
           "qid_v1_e7c98995a1e9b0978afac9b256a22b1c3a15c0cae2676cab82fc1d55b7acdfda",
           "qid_v1_e8cf38e9a17b419579c8a3a7041d51c952a1fb5228bd31d3e519558889f6b9f6",
           "qid_v1_f609573d96834aca9d5a21693e0ac6150be59ed77721e3cccc0005ed5f6e89fa",
@@ -136475,11 +137898,12 @@
       },
       {
         "key": "TPL_TRIANGLE_SIMILARITY_CRITERIA",
-        "count": 19,
+        "count": 20,
         "questionUids": [
           "qid_v1_00cf896406a0e6c00ebf391bc7fd24dc3c56103c673c4fee847994ba20fba5c0",
           "qid_v1_149693b41bb7c7d07f61089bf7e98ff1b5505ac01e2164e1f5b9cae121172453",
           "qid_v1_23f475e88b3fc3b5a899675acb514376c87a87a2995653eb6c02fa1f95544130",
+          "qid_v1_2a723af45bf10476cd4435f5fe4b97725956811c7bc6b1bd6eb99d2af578b597",
           "qid_v1_34218dbd3a6d288a627a722970d234d74da617bd15e1243505867accf2557ffc",
           "qid_v1_40ab56f5f5e00e5cae9652c7b1173eba524b4d1909ccdc687ddc335d37ca6469",
           "qid_v1_59226ef933e59db710d0814eb8f94bfc56270f061f29a306a03837395c1b7472",
@@ -137720,8 +139144,9 @@
       },
       {
         "key": "CC_PARALLEL_LINE_ANGLES",
-        "count": 10,
+        "count": 11,
         "questionUids": [
+          "qid_v1_0aad68438453b89d6436ae9ae4838ea46a047987a1261d3f55e82be5533a377d",
           "qid_v1_1d54adefc00dc675affa923d916410f8f5c2b56fdcfee14350acf452455939a5",
           "qid_v1_6f71c5715ae1f8a7a1af9d57fc02ff8644583d311e67dee18fb8b3d5c2a199c3",
           "qid_v1_712f368118f34fe7502086ae521ea82da12131eb7d8780cf6e33d662d4911292",
@@ -137743,8 +139168,10 @@
       },
       {
         "key": "CC_PARALLEL_LINES_RATIO",
-        "count": 2,
+        "count": 4,
         "questionUids": [
+          "qid_v1_3d3d16269b846ef2976d41ccff520cc10b7008569b7fe83f96ef92fb9fe46eb3",
+          "qid_v1_691c34bc9178d83bffef629b4c678b5315e2d3ec8ca6bd17e6f1e7ee73a2c6da",
           "qid_v1_848012b5f539fa1f58a6358ff0c5aaea032b0acc9c134b9f91cba0b749a1e303",
           "qid_v1_90eb9983a0cce23d3a1be45d1e563849cd506295c968f72a7a484e14a93e1663"
         ]
@@ -138114,10 +139541,11 @@
       },
       {
         "key": "CC_PYTHAGOREAN_THEOREM",
-        "count": 22,
+        "count": 24,
         "questionUids": [
           "qid_v1_04ffcbf3befa26a307a87e5037cafd0ffecf7cf1e30a57b5dcbf25aeabb24fff",
           "qid_v1_31be3cf034898f29ef8c92b416032ff58d60dfee46bff9e8abc2ef1d229ede98",
+          "qid_v1_33b6b4c45ee7983bf87a820fe9e2a004d929065de07ed81ec66002d47da5ff61",
           "qid_v1_33f49f33adf78019df1acb10e48a89a2e935dadcc5344a44df6d6d948f65a5f6",
           "qid_v1_36ac695ab2daff6f9ed3957197f53a50a1a94264444ae053273c35e3e412e24e",
           "qid_v1_447c1517a0947833bb6defc6a83955bc722d43034a43836bdfafb1e33d021192",
@@ -138136,6 +139564,7 @@
           "qid_v1_bac3c1fdf12dedd4e1ce4354cd4abec4861860ee41c7ab7b489dbdd0f06af761",
           "qid_v1_bcd780965e76a01c553dd7f7a5af5bc445a7e2ee111370e48bab7c685bba22e3",
           "qid_v1_c17d34311e8456c431f15a5111a37fe43dd34d42b626d8b9ff78f7c7f066f456",
+          "qid_v1_d544a09aff7aa6e450f2870d212c0764a9a966e6fba7c0ede4ac1937a6fc9c64",
           "qid_v1_e783bd283bb0b067aa228223bfaaec32d4aed8dac71797c61a02a5dd58277923",
           "qid_v1_f34ac4def739b5c9db53ce1866bd7f4eb1fa8a982ed2b6a601f3e901e9d890f1"
         ]
@@ -138323,13 +139752,14 @@
       },
       {
         "key": "CC_RIGHT_TRIANGLE",
-        "count": 6,
+        "count": 7,
         "questionUids": [
           "qid_v1_5eb43a7628af75cee63c1bd9bc16bfd89d40b6bb9287ec1e8e8b93ddf6b3db7f",
           "qid_v1_6924b95f2fc7a3ac361bf071a3cac7745002ee35c74088d27f0157fc66491582",
           "qid_v1_9ad76dfea4ad1b70be3eef74afcce9beef5f032f0db3fc039c6e15e14ccee4cc",
           "qid_v1_9fb066b8f38205e481a94c6a1c98dd5f159af8a3e1ea77e8ab5ccfd86d9949f7",
           "qid_v1_a128f16ac561a6c75d9c73014a15cd521deedefebf54ef8cd9dfba73c4596dda",
+          "qid_v1_c65ceee2dc7db7eee862dde3f60c5ceff036bc70cfc63fa2489319e9873af8a7",
           "qid_v1_d25432f163f75c5da045c0522b5fb2d5f08213dd67bf52105e16da23579cd5fd"
         ]
       },
@@ -138352,8 +139782,15 @@
         ]
       },
       {
+        "key": "CC_RIGHT_TRIANGLE_CONVERSE",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_353df82e37b1065f857154400a36ae0d38b687297f9ca289eeb6c52c1cd85c69"
+        ]
+      },
+      {
         "key": "CC_RIGHT_TRIANGLE_SIMILARITY",
-        "count": 8,
+        "count": 9,
         "questionUids": [
           "qid_v1_005f7ceb61b19bd61ed690382bf94d6bb2f6c35fdd9e2b6457b5f7b463f8774e",
           "qid_v1_27d6fad6da8fa87d7043f380040bf4103cd774ac885837c9e1db6f33f1b3f1d9",
@@ -138362,6 +139799,7 @@
           "qid_v1_ad9d31a273c6401b5871b80eff14057d8479efde5b37b167c431545ad8b76e23",
           "qid_v1_c6406ed5ada6bf1bba425cc8a0e8bcd461ba3501e34a7e51c659a4c6b3475d94",
           "qid_v1_c9c3f23437c9db41e99e412f28cbb7eee2b6442dbf996d59307708b4fb862366",
+          "qid_v1_e6cfc7ae017a7b8a367f9727c5694da591b1ef8df9e42222e9a7f9e93004037d",
           "qid_v1_ef48ae8d28a927c39679f77d0433e3a1ab0cdee6f72710bc5865e847bb82dcde"
         ]
       },
@@ -138403,6 +139841,13 @@
           "qid_v1_bc22c829da7ecd8043ae570e69908ce564a80dbbc4120ebc091453bd2e21bf41",
           "qid_v1_d52b98d397b36d4690ffd2d5aeae3e4ededc63f975e6751acdb8e998d38abcf3",
           "qid_v1_ff68809eae1dff65f2a6e7a8443c3d42f3fed9f299ae5417e5e1b876014baaa5"
+        ]
+      },
+      {
+        "key": "CC_SIMILARITY_RATIO",
+        "count": 1,
+        "questionUids": [
+          "qid_v1_4926285588f60ba2275fa909c620b952c2c7a23c64b3e2a78b7a1f304f20433e"
         ]
       },
       {
@@ -138828,11 +140273,16 @@
       },
       {
         "key": "CC_TRIANGLE_CENTROID_MEDIAN_RATIO",
-        "count": 4,
+        "count": 9,
         "questionUids": [
           "qid_v1_1042e4bc1d8ffa66ef5d65438e878ade2ec52b168772bfaa3f514f6b94078ea3",
+          "qid_v1_37bfa244fde755d12efa7cd14619bd894994485e05bbc638c04af857c79fd745",
+          "qid_v1_4926285588f60ba2275fa909c620b952c2c7a23c64b3e2a78b7a1f304f20433e",
+          "qid_v1_56cf50bba9ccbf6da41f4cafee8401c70d69f2e8d6cd6841bc961833387ebd5d",
           "qid_v1_6377390a036884a114da2d38588443a733bbf318de7093d7b9c839035ffa33bf",
           "qid_v1_719c286ffcf71eb9f34be502cdb7964b0d74f8401d10a964fed913205341eefc",
+          "qid_v1_8cc69fdcd42c4dd812276a533fcaed68d1083ee3ec494f03aa52dc387ccd2390",
+          "qid_v1_a45d2ba127d81218414a18013b66d3585380335931f9bfc4dee9beaa8ac81a52",
           "qid_v1_ffd1817a98a2cdc42cbfba5f3eda1946e70474632aadaa62c9522a8e2b2ffae3"
         ]
       },
@@ -138888,8 +140338,9 @@
       },
       {
         "key": "CC_TRIANGLE_INEQUALITY",
-        "count": 1,
+        "count": 2,
         "questionUids": [
+          "qid_v1_74f06a759171a32a79e7259fff9cdb01a687d07c6a2b310db604693e020885ec",
           "qid_v1_76bd5d12df09268493b1f61107cacb61746c366839eba4339034447ac95951e6"
         ]
       },
@@ -138910,18 +140361,23 @@
       },
       {
         "key": "CC_TRIANGLE_SIMILARITY_AA",
-        "count": 4,
+        "count": 7,
         "questionUids": [
+          "qid_v1_0aad68438453b89d6436ae9ae4838ea46a047987a1261d3f55e82be5533a377d",
+          "qid_v1_19c0e1e747e6dc2fb1a4996d8102336ed1e3687158c968bbf1093ec32d73da37",
           "qid_v1_1e1d8d69c9f14fec60b36a797af14b81fa4adda3981dc6435b8d7150c90aa443",
           "qid_v1_202ef1e925c5cf592e826c64f89597a8563fe9356d86c53a52f3f4a56ac1a6eb",
+          "qid_v1_3d3d16269b846ef2976d41ccff520cc10b7008569b7fe83f96ef92fb9fe46eb3",
           "qid_v1_5e52e3ad4d8b40b378d52ae361c555d52629dc7bfcfdbb892e958821f59fb2bd",
           "qid_v1_aef7d39d0048bc7cc66a5cb3ed45a2219aa0033d9b6e3e2a35aed878a9b6b2d7"
         ]
       },
       {
         "key": "CC_TRIANGLE_SIMILARITY_SAS",
-        "count": 1,
+        "count": 3,
         "questionUids": [
+          "qid_v1_2a723af45bf10476cd4435f5fe4b97725956811c7bc6b1bd6eb99d2af578b597",
+          "qid_v1_56cf50bba9ccbf6da41f4cafee8401c70d69f2e8d6cd6841bc961833387ebd5d",
           "qid_v1_8fb0de21223e7284ef8460e0341640d7302874e33a97fee32e6e5bc207f786a4"
         ]
       },
