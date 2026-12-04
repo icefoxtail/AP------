@@ -1,7 +1,7 @@
 {
   "schemaVersion": "archive-meta-4slot-v0",
   "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
-  "sourceGitBlobSha": "d26a679108a5980e0a2d31602259c39e26e4b4b5",
+  "sourceGitBlobSha": "d33eaea0ae7e3ee0ce093c1ee7b7053b65c94ebb",
   "dictionaryVersion": "term-dict-v1.6-2026-11-15",
   "judgedBy": {
     "agent": "GPT",
@@ -852,15 +852,10 @@
             "quote": "확률"
           },
           {
-            "term": "주사위",
-            "termId": 370,
+            "term": "시행",
+            "termId": 519,
             "src": "choices",
-            "quote": "주사위"
-          },
-          {
-            "term": "동전",
-            "src": "choices",
-            "quote": "동전"
+            "quote": "던질 때"
           }
         ],
         "goal": [
@@ -899,7 +894,7 @@
         ]
       },
       "steps": [],
-      "scenarioNote": "",
+      "scenarioNote": "동전과 주사위의 확률 비교",
       "reasons": {},
       "judgedBy": {
         "agent": "GPT",
@@ -927,12 +922,6 @@
       "format": "단일 정답",
       "slots": {
         "given": [
-          {
-            "term": "주사위",
-            "termId": 370,
-            "src": "stem",
-            "quote": "주사위"
-          },
           {
             "term": "차",
             "termId": 288,
@@ -990,7 +979,7 @@
         ]
       },
       "steps": [],
-      "scenarioNote": "",
+      "scenarioNote": "주사위 두 번 던지기",
       "reasons": {},
       "judgedBy": {
         "agent": "GPT",
@@ -1783,9 +1772,10 @@
       "slots": {
         "given": [
           {
-            "term": "원판",
+            "term": "시행",
+            "termId": 519,
             "src": "stem",
-            "quote": "원판"
+            "quote": "두 원판을 돌린 후"
           },
           {
             "term": "자연수",
@@ -1864,7 +1854,7 @@
         ]
       },
       "steps": [],
-      "scenarioNote": "",
+      "scenarioNote": "두 회전 원판",
       "reasons": {},
       "judgedBy": {
         "agent": "GPT",
@@ -2082,19 +2072,6 @@
   ],
   "candidates": [
     {
-      "term": "동전",
-      "en": [
-        "COIN"
-      ],
-      "synonyms": [],
-      "kind": "대상",
-      "parent": null,
-      "note": "두 가지 결과를 가지는 시행 도구",
-      "usedIn": [
-        11
-      ]
-    },
-    {
       "term": "넓이비",
       "en": [
         "AREA_RATIO"
@@ -2108,25 +2085,18 @@
         19,
         23
       ]
-    },
-    {
-      "term": "원판",
-      "en": [
-        "SPINNER"
-      ],
-      "synonyms": [],
-      "kind": "대상",
-      "parent": 152,
-      "note": "등분된 회전판의 결과를 읽는 확률 시행",
-      "usedIn": [
-        21
-      ]
     }
   ],
   "selfCheck": {
     "items": 23,
-    "quotesChecked": 187,
+    "quotesChecked": 185,
     "quotesNotFound": 0,
-    "notes": "문항별 직접 판정. 신규 UID는 공식 ordinal UID 식으로 계산; identity map 실제 등록 및 공식 validator 미실행. 독립검수 전."
+    "notes": "4단계 독립 재풀이 및 현행 사전 대조: 폐기 주사위 용어 제거, 동전·원판은 소재 메모로 이동, 시행 구조 사용. q22 용어 수 경고는 유효한 수학 구조만 유지.",
+    "stage4Readback": {
+      "fail": 0,
+      "warn": 1,
+      "officialCli": "NOT_RUN",
+      "validatorLogic": "VALIDATOR_LOGIC_WITH_IN_MEMORY_IO"
+    }
   }
 }

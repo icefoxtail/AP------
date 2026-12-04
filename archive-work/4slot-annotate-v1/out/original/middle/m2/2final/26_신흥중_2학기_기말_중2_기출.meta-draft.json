@@ -1,13 +1,16 @@
 {
   "sourceArchiveFile": "original/middle/m2/2final/26_신흥중_2학기_기말_중2_기출.js",
-  "sourceGitBlobSha": "d26a679108a5980e0a2d31602259c39e26e4b4b5",
+  "sourceGitBlobSha": "d33eaea0ae7e3ee0ce093c1ee7b7053b65c94ebb",
   "approval": {
     "type": "DRAFT_SINGLE_MODEL",
     "judge": "GPT",
     "at": "2026-12-04"
   },
   "review": {
-    "status": "UNREVIEWED"
+    "status": "REVIEWED_WITH_CORRECTIONS",
+    "reviewer": "GPT",
+    "at": "2026-12-04",
+    "scope": "독립 재풀이·메타 등록부·PNG 실물 확인; 별도 모델 승인 아님"
   },
   "items": [
     {
@@ -27,7 +30,7 @@
       ],
       "rpmPrimaryRecordId": "M2-RPM-225",
       "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
-      "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
+      "templateKey": "TPL_M2_BASIC_COUNTING_ADD_CASES",
       "difficultyBucket": 1,
       "standardUnitKey": "M2-08",
       "subUnitKey": "M2-08-PROBABILITY_COUNTING",
@@ -372,7 +375,7 @@
       ],
       "rpmPrimaryRecordId": "M2-RPM-212",
       "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
-      "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_MIDPOINT",
+      "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
       "difficultyBucket": 3,
       "standardUnitKey": "M2-06",
       "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
@@ -580,9 +583,84 @@
   ],
   "validation": {
     "protectedFieldsPreserved": true,
-    "quoteReadback": 187,
+    "quoteReadback": 185,
     "identityMapRegistration": "NOT_RUN",
     "officialValidator": "NOT_RUN",
     "registryMutation": "NOT_RUN"
+  },
+  "finalContentReview": {
+    "sourceHead": "ea7cbdc96e2dbbf28ae88de4ec73a26a55eb9a02",
+    "sourceJsBlobBefore": "d26a679108a5980e0a2d31602259c39e26e4b4b5",
+    "sourceJsBlobAfter": "d33eaea0ae7e3ee0ce093c1ee7b7053b65c94ebb",
+    "math": {
+      "questions": 23,
+      "objective": 20,
+      "subjective": 3,
+      "subparts": 5,
+      "answerMismatch": 0,
+      "solutionCorrection": 0,
+      "totalPoints": 100
+    },
+    "assets": {
+      "checked": 16,
+      "missing": 0,
+      "conditionMismatch": 0,
+      "notes": "q3 및 q22 주변 작은 필기 흔적은 풀이 정보 가리지 않음; 기존 PNG 유지."
+    },
+    "meta": {
+      "unit": 23,
+      "rpmRecordExists": 23,
+      "ptActive": 23,
+      "tplActive": 22,
+      "exactBindingAndTpl": 17,
+      "changes": [
+        {
+          "ordinal": 1,
+          "field": "templateKey",
+          "before": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
+          "after": "TPL_M2_BASIC_COUNTING_ADD_CASES",
+          "reason": "순차 곱이 아닌 배타적 경우의 수 합산"
+        },
+        {
+          "ordinal": 16,
+          "field": "templateKey",
+          "before": "TPL_PARALLEL_SEGMENT_RATIO_MIDPOINT",
+          "after": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+          "reason": "사다리꼴 및 교차 대각선 선분비; 삼각형 세 변 중점 연결 구조와 구별"
+        }
+      ],
+      "registryChangesPending": true
+    },
+    "slot": {
+      "items": 23,
+      "quotes": 185,
+      "fail": 0,
+      "warn": [
+        {
+          "id": 22,
+          "reason": "distinct terms 4"
+        }
+      ],
+      "candidateTerms": [
+        "넓이비"
+      ],
+      "validator": {
+        "status": "VALIDATOR_LOGIC_WITH_IN_MEMORY_IO",
+        "cli": "NOT_RUN",
+        "blobCheck": "SEPARATE",
+        "fail": [],
+        "warn": [
+          "#22 only 4 distinct terms"
+        ],
+        "stats": {
+          "items": 23,
+          "examItems": 23,
+          "quotes": 185
+        }
+      },
+      "identityMap": "NOT_RUN"
+    },
+    "protectedFieldsPreserved": true,
+    "svgPlan": "NOT_STARTED"
   }
 }

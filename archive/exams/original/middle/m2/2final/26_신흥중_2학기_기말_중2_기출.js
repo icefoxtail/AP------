@@ -27,7 +27,7 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "rpmPrimaryRecordId": "M2-RPM-225",
     "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
-    "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
+    "templateKey": "TPL_M2_BASIC_COUNTING_ADD_CASES",
     "difficultyBucket": 1,
     "crossConceptKeys": [
       "CC_MUTUALLY_EXCLUSIVE_CASE_SUM"
@@ -555,7 +555,7 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "rpmPrimaryRecordId": "M2-RPM-212",
     "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
-    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_MIDPOINT",
+    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
     "difficultyBucket": 3,
     "crossConceptKeys": [
       "CC_PARALLEL_LINES_RATIO"
