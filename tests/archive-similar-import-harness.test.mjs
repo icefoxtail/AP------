@@ -14,12 +14,23 @@ import { buildCandidateSet } from '../archive/tools/similar-import/build-candida
 import { checkJudgments, answerMatchesStored } from '../archive/tools/similar-import/check-judgment.mjs';
 import { applyJudgments } from '../archive/tools/similar-import/apply-judgment.mjs';
 import { buildReviewMarkdown } from '../archive/tools/similar-import/build-review-pack.mjs';
-import { gitBlobSha1, readJson, writeJson, stripWs, loadCrosswalkRecords, loadCourseGroups, loadTermDictionary, loadTaxonomy, loadGuideExample, itemFingerprint, readBank, DEFAULT_REPO_ROOT } from '../archive/tools/similar-import/lib.mjs';
+import { gitBlobSha1, readJson, writeJson, stripWs, loadCrosswalkRecords, loadCourseGroups, loadTermDictionary, loadTaxonomy, loadGuideExample, itemFingerprint, readBank, serializeBank, DEFAULT_REPO_ROOT } from '../archive/tools/similar-import/lib.mjs';
 import { buildMd, hq1, hq2 } from './helpers/similar-md-fixture.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const STEM = '99_하네스시험_1학기_중간_중2_유사';
 const quiet = () => {};
+
+test('serialized banks preserve a supplied display title and use the engine fallback when it is missing', () => {
+  for (const displayTitle of [undefined, '유사 2회']) {
+    const window = {};
+    vm.runInNewContext(serializeBank(STEM, displayTitle, [{ id: 1 }]), { window });
+    assert.equal(window.examDisplayTitle, displayTitle ?? '');
+    assert.deepEqual(JSON.parse(JSON.stringify(window)), {
+      examTitle: STEM, examDisplayTitle: displayTitle ?? '', questionBank: [{ id: 1 }]
+    });
+  }
+});
 
 function fresh() {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'sim-harness-'));

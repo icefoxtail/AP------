@@ -56,6 +56,9 @@ test('a bored cylinder draws both rims of the hole and its two hidden generators
 test('a wide hole in a low cylinder shows part of its far rim through the opening',async()=>{
   const plan=figure(pipe({radius:20,height:10,bore:{radius:16}}),[{solid:'s1',radius:'top',label:'20'},{solid:'s1',radius:'bore',label:'16'},{solid:'s1',height:true,side:'RIGHT',label:'10'}]);
   const svg=await panel(plan);
+  const outerBack=[...svg.matchAll(/<path\b[^>]*>/g)].map(match=>match[0]).filter(path=>path.includes('data-circle="bottom"')&&path.includes('data-half="BACK"'));
+  assert.ok(outerBack.length>0);
+  for(const path of outerBack)assert.match(path,/stroke-dasharray=/,'the outer back rim is behind the wall');
   assert.ok(svg.includes('id="s1-bore-bottom-seen"'),'the seen stretch of the lower rim is drawn solid');
   assert.match(/<path id="s1-bore-bottom-seen"[^>]*data-vis="solid"/.exec(svg)?.[0]??'',/data-vis="solid"/);
   assert.equal((await audit(plan,svg)).status,'PASS');

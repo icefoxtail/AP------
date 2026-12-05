@@ -228,6 +228,42 @@ export async function withTransientRetry(fn,{attempts=3,delayMs=1000,sleep=ms=>n
  }
 }
 
+// Send the status as a compressed Git pack. A Contents PUT expanded the full
+// document to base64 for every save, including retries after broken uploads.
+export function publishStatus(value, priorSha, {cwd=process.cwd(), token=process.env.GITHUB_TOKEN}={}) {
+ const branch = 'refs/heads/archive-progress-state';
+ const filename = 'archive-progress.json';
+ const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-progress-index-'));
+ try {
+  const env = {...process.env, GIT_INDEX_FILE:path.join(temp, 'index'), GIT_TERMINAL_PROMPT:'0'};
+  const args = [];
+  if (token) {
+   // Scope the credential to this repository. Keep it out of argv, logs and local config.
+   env.ARCHIVE_STATUS_AUTH = 'AUTHORIZATION: basic ' + Buffer.from('x-access-token:' + token).toString('base64');
+   args.push('--config-env=http.https://github.com/' + REPOSITORY + '/.extraheader=ARCHIVE_STATUS_AUTH');
+  }
+  const git = (command, input) => execFileSync('git', [...args, ...command], {
+   cwd, env, input, encoding:'utf8', timeout:90_000, stdio:['pipe','pipe','pipe']
+  }).trim();
+  git(['fetch','--quiet','--no-tags','--filter=blob:none','origin',branch]);
+  const parent = git(['rev-parse','FETCH_HEAD']);
+  const entry = git(['ls-tree','--format=%(objectname)',parent,'--',filename]) || null;
+  const blob = git(['hash-object','-w','--stdin'], JSON.stringify(value) + '\n');
+  if (entry === blob) return; // A prior push may have succeeded before the connection closed.
+  if (entry !== priorSha) throw Error('Progress status changed during reconciliation');
+  git(['read-tree',parent]);
+  git(['update-index','--add','--cacheinfo','100644',blob,filename]);
+  const tree = git(['write-tree','--missing-ok']);
+  const commit = git(['-c','user.name=github-actions[bot]',
+   '-c','user.email=41898282+github-actions[bot]@users.noreply.github.com',
+   'commit-tree',tree,'-p',parent,'-m','chore(status): refresh GitHub-observed archive progress']);
+  // Only a fast-forward is allowed if another writer advanced the branch.
+  git(['push','--quiet','origin',commit + ':' + branch]);
+ } finally {
+  fs.rmSync(temp, {recursive:true,force:true});
+ }
+}
+
 async function main(){
  if(process.env.GITHUB_REPOSITORY!==REPOSITORY)throw Error('Unexpected GitHub repository');
  const pages=Math.min(100,Math.max(1,Number.parseInt(process.env.ARCHIVE_PROGRESS_HISTORY_PAGES||'1',10)||1));
@@ -237,10 +273,7 @@ async function main(){
   try{await api('/git/refs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:'refs/heads/archive-progress-state',sha:base.object.sha})});}
   catch(e){if(!/GitHub 422/.test(String(e)))throw e;}
  }
- const storeStatus=async(value,priorSha)=>withTransientRetry(()=>api('/contents/archive-progress.json',{method:'PUT',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({message:'chore(status): refresh GitHub-observed archive progress',branch:'archive-progress-state',
-   content:Buffer.from(JSON.stringify(value,null,2)+'\n').toString('base64'),...(priorSha?{sha:priorSha}:{})})}),
-  {log:m=>console.log(m)});
+ const storeStatus=(value,priorSha)=>withTransientRetry(()=>publishStatus(value,priorSha),{log:m=>console.log(m)});
  console.log('OBSERVER_CHECKOUT_SHA='+execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());
  const started=Date.now();
  const log=message=>console.log('['+Math.round((Date.now()-started)/1000)+'s] '+message);

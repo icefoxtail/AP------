@@ -134,7 +134,7 @@ test('real overlay leaves producer workflows byte-identical; observer failure an
 test('actual uploaded Pages ZIP content yields source/asset/registry proof, not checkout digest',async()=>{
  const tmp=mkdtempSync(path.join(os.tmpdir(),'archive-site-proof-'));
  try{
-  const python=String.raw`import io,os,tarfile,zipfile,sys
+  const python=String.raw`import io,os,tarfile,zipfile,sys,tempfile
 root=sys.argv[1]
 files={
  'archive/exams/high/25_샘플고_1학기_중간_고1_기출.js': b'deployed exam bytes',
@@ -145,11 +145,20 @@ raw=io.BytesIO()
 with tarfile.open(fileobj=raw,mode='w:gz') as t:
  for name,body in files.items():
   info=tarfile.TarInfo('./'+name);info.size=len(body);t.addfile(info,io.BytesIO(body))
+ with tempfile.TemporaryFile() as catalog:
+  # The production registry outgrew the 50 MiB per-image limit.
+  size=50*1024*1024+1;catalog.truncate(size)
+  info=tarfile.TarInfo('./archive/data/archive2-catalog.json');info.size=size;t.addfile(info,catalog)
 with zipfile.ZipFile(os.path.join(root,'site.zip'),'w') as z:z.writestr('artifact.tar',raw.getvalue())
 `;
   execFileSync('python3',['-c',python,tmp]);
   const pythonResult=execFileSync('python3',[path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../.github/scripts/archive-progress-site-snapshot.py'),path.join(tmp,'site.zip')],{encoding:'utf8'});
   const files=JSON.parse(pythonResult);
+  const {createHash}=await import('node:crypto');
+  const mib=Buffer.alloc(1024*1024);
+  const expected=createHash('sha1').update('blob '+(50*mib.length+1)+'\0');
+  for(let i=0;i<50;i++)expected.update(mib);
+  assert.equal(files['archive/data/archive2-catalog.json'],expected.update(Buffer.alloc(1)).digest('hex'));
   const {proofFromBlobs}=await import('../archive/tools/archive-progress-content-proof.mjs');
   const result=proofFromBlobs(files);
   assert.match(result.exams[ID].source,/^[a-f0-9]{40}$/);

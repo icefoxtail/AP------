@@ -137,10 +137,11 @@ test('canonical/current authority resolves opaque UID without filename search an
     assert.throws(()=>resolveQuestion(root,{questionUid:row.questionUidV2,sourceRegistryRef:write({...row,sourceSha256:objectSha('wrong')})}),/STALE_SOURCE_AUTHORITY/);
   }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
-test('Cindy refuses unsafe integer/rational and a manufactured double delta-zero PASS',()=>{
+test('Cindy projects in-range rationals and refuses unsafe integer, out-of-range rational and cancellation inputs',()=>{
   const huge={kind:'integer',value:'9007199254740993'};
   assert.throws(()=>scalar(huge),/UNSUPPORTED_CINDY/);
-  assert.throws(()=>scalar({kind:'rational',numerator:'9007199254740993',denominator:'9007199254740992'}),/UNSUPPORTED_CINDY/);
+  // Halfway between 1 and the next binary64 value: one ties-to-even rounding.
+  assert.equal(scalar({kind:'rational',numerator:'9007199254740993',denominator:'9007199254740992'}),1);
   assert.throws(()=>scalar({kind:'rational',numerator:'1',denominator:'1000000000000000000'}),/UNSUPPORTED_CINDY/);
   assert.throws(()=>scalar({kind:'expression',op:'sub',args:[{kind:'integer',value:'1'},{kind:'rational',numerator:'999999999',denominator:'1000000000'}]}),/UNSUPPORTED_CINDY/);
   assert.equal(scalar({kind:'rational',numerator:'1',denominator:'3'}),1/3);

@@ -1,5 +1,5 @@
 // The optional top-level plan field accessibilityDescription of the standalone figure engines (stat, set, lattice, container): one shared rule, written into the SVG <desc>, read back by each
-// engine's independent observer. A plan without the field is written as before (no <title>/<desc> at all for lattice and container). Chrome-using: run with --test-concurrency=1.
+// engine's independent observer. Chrome-using: run with --test-concurrency=1.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
@@ -61,17 +61,24 @@ test('the plan line is the <desc> of the figure and the independent observer rea
   }finally{await browser.close();}
 });
 
-test('without the field a figure is written as before: the fixed kind sentence for stat and set, no <title>/<desc> at all for lattice and container',async()=>{
+test('default accessible descriptions follow each figure kind and the lattice describes its grid and marked points',async()=>{
   const browser=await launchBrowser();
   try{
     for(const kind of Object.keys(plans)){
       const composed=await compose(kind,plans[kind],browser);
       assert.equal(composed.status,'COMPOSED',kind+JSON.stringify(composed.detail));
       const desc=(composed.svg.match(/<desc\b[^>]*>([^<]*)<\/desc>/)||[])[1];
-      if(kind==='stat'||kind==='set'){assert.ok(desc&&desc!==LINE,kind);assert.match(composed.svg,/aria-labelledby="visual-title visual-desc"/);}
+      const latticeLine='가로 3칸, 세로 2칸인 격자 모양의 도로망 그림. 표시된 지점은 A, B이다.';
+      if(kind==='lattice'){
+        assert.equal(desc,latticeLine);
+        assertAccessibleNames(composed.svg);
+        const changed=await observe(kind,plans[kind],composed.svg.replace(latticeLine,LINE),latticeLine);
+        assert.ok(changed.errors.includes('A11Y_DESCRIPTION_MISMATCH'),kind);
+      }
+      else if(kind==='stat'||kind==='set'){assert.ok(desc&&desc!==LINE,kind);assert.match(composed.svg,/aria-labelledby="visual-title visual-desc"/);}
       else{assert.equal(desc,undefined,kind);assert.doesNotMatch(composed.svg,/<title\b|aria-labelledby/,kind);}
-      assert.equal((await observe(kind,plans[kind],composed.svg)).status,'PASS',kind);
-      if(kind==='lattice'||kind==='container'){
+      assert.equal((await observe(kind,plans[kind],composed.svg,kind==='lattice'?latticeLine:undefined)).status,'PASS',kind);
+      if(kind==='container'){
         const named=await observe(kind,plans[kind],composed.svg.replace('>',' aria-labelledby="visual-title visual-desc"><title id="visual-title">가나</title><desc id="visual-desc">다라</desc>'));
         assert.ok(named.errors.includes('A11Y_UNEXPECTED_NAME'),kind);   // a figure that never writes a name is not allowed to write one nobody asked for
       }

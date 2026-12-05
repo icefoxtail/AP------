@@ -388,7 +388,15 @@ test('workflow conditions preserve output/checker Chrome and metadata shared-Con
   assert.match(runtime, /name: Verify finder and current middle RPM selection in actual Chrome\n\s+id: finder_browser\n\s+if: \$\{\{ !cancelled\(\) && steps\.scope\.outputs\.runtime_chrome == 'true' \}\}/);
   assert.match(runtime, /name: Verify image deadlines and render feedback regressions\n\s+id: solution_tests\n\s+if: \$\{\{ !cancelled\(\) && steps\.scope\.outputs\.solution_browser == 'true' \}\}/);
   assert.match(runtime, /Shared Meta Chrome checks retain their own policies/);
-  assert.doesNotMatch(runtime, /continue-on-error: true/);
+  const advisoryStepIds = new Set(['solution_figure_sizing', 'responsive_preview']);
+  for (const block of runtime.split(/(?=^      - )/m)) {
+    const id = /^        id: (\S+)$/m.exec(block)?.[1];
+    const requiredSettings = advisoryStepIds.has(id)
+      ? block.replace(/^        continue-on-error: true$/m, '')
+      : block;
+    assert.doesNotMatch(requiredSettings, /^\s*continue-on-error:/m,
+      `Only the two advisory Chrome steps may continue on error (found in ${id || 'workflow/job'})`);
+  }
 });
 
 test('runtime guard keeps one job whose every check step runs after another check failed and is listed in the summary', () => {
