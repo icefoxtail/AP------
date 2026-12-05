@@ -441,6 +441,7 @@ window.questionBank = [
     "solutionImageAlt": "곡선의 뻗는 방향·시작점·y절편의 부호를 연결한다. 대표값은 전체매개변수 범위를 대신하지 않는다.",
     "solutionImageSize": "medium",
     "id": 12,
+    "choiceColumns": 1,
     "questionType": "객관식",
     "standardCourse": "공통수학2",
     "layoutTag": "grid",
