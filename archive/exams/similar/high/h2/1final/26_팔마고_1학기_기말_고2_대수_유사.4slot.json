@@ -1,7 +1,7 @@
 {
   "schemaVersion": "archive-meta-4slot-v0",
   "sourceArchiveFile": "similar/high/h2/1final/26_팔마고_1학기_기말_고2_대수_유사.js",
-  "sourceGitBlobSha": "8c2b4e8bf71d7def13ca132a7f58af018998dc85",
+  "sourceGitBlobSha": "1dd8848c7ab25d70b92937c1c0d1f2b480d10744",
   "dictionaryVersion": "term-dict-v1.6-2026-11-15",
   "judgedBy": {
     "agent": "similar-import-draft",
@@ -132,20 +132,27 @@
       "sourceOrdinal": 5,
       "format": "단일 정답",
       "slots": {
-        "given": [],
+        "given": [
+          {
+            "term": "수열",
+            "src": "stem",
+            "quote": "$a_2 = 3$이다."
+          }
+        ],
         "goal": [
           {
             "term": "값",
             "src": "stem",
-            "quote": "3$이다. $a_7$의 값으로 알맞은 것은?"
+            "quote": "$a_7$의 값"
           }
         ],
         "method": [
           {
-            "term": "정리",
+            "term": "귀납적정의",
             "src": "solution",
-            "quote": "$n$개의 원판을 옮기려면 위의 $n - 1$",
-            "evidenceType": "NAMED"
+            "quote": "$a_n = 2a_{n-1} + 1$",
+            "evidenceType": "IMPLIED",
+            "justification": "가장 큰 원판을 옮기기 전후로 n−1개를 옮겨 a_n=2a_(n−1)+1. a7=127."
           }
         ],
         "condition": []
@@ -567,23 +574,36 @@
       "sourceOrdinal": 20,
       "format": "서술",
       "slots": {
-        "given": [],
+        "given": [
+          {
+            "term": "등비수열",
+            "src": "stem",
+            "quote": "넓이의 합이 이루는 등비수열"
+          }
+        ],
         "goal": [
           {
-            "term": "값",
+            "term": "합",
             "src": "stem",
-            "quote": "자연수, $m, n$은 서로소인 자연수이다.)"
+            "quote": "$p + q + m + n$의 값"
           }
         ],
         "method": [
           {
-            "term": "정리",
+            "term": "등비수열",
             "src": "solution",
-            "quote": "직각을 낀 두 변이 $2$인 직각이등변삼각형의",
-            "evidenceType": "NAMED"
+            "quote": "등비수열의 제$6$항까지의 합",
+            "evidenceType": "NAMED",
+            "justification": "한 단계에서 새로 칠하는 넓이는 처음 8/9이고 단계마다 4/9배가 된다. S6=(8/5)(1−(2/3)^12). 주어진 공비 조건으로 m/n=2/3이 확정되어 5+8+2+3=18."
           }
         ],
-        "condition": []
+        "condition": [
+          {
+            "term": "공비",
+            "src": "stem",
+            "quote": "새로 색칠하는 정사각형들의 넓이의 합이 이루는 등비수열의 공비"
+          }
+        ]
       },
       "steps": [],
       "scenarioNote": "",
@@ -596,20 +616,27 @@
       "sourceOrdinal": 21,
       "format": "서술",
       "slots": {
-        "given": [],
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "인 삼각형 $ABC$가 있다"
+          }
+        ],
         "goal": [
           {
-            "term": "값",
+            "term": "넓이",
             "src": "stem",
-            "quote": "의 넓이를 구하는 풀이과정과 답을 서술하시오."
+            "quote": "외접원의 넓이를 구하는"
           }
         ],
         "method": [
           {
-            "term": "정리",
+            "term": "사인법칙",
             "src": "solution",
-            "quote": "$\\overline{CD} = x$, $\\ov",
-            "evidenceType": "NAMED"
+            "quote": "사인법칙에서",
+            "evidenceType": "NAMED",
+            "justification": "∠CED=∠BAC, CE=s이면 CD=7−s이고 (7−s)²=25+s²−2s에서 s=2, CD=5. CD=DE라서 ∠DCE=∠CED이고 △ABD에서 AD=BD. AB=2AD cos A로 AD=10, AC=15. BC²=217, 외접원 넓이 π·217/(4sin²A)=5425π/96."
           }
         ],
         "condition": []

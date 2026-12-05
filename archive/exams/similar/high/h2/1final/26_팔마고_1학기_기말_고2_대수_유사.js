@@ -181,7 +181,7 @@ window.questionBank = [
   },
   {
     "id": 5,
-    "image": "assets/images/26_팔마고_1학기_기말_고2_대수_유사/q05-problem.svg",
+    "image": "assets/images/26_팔마고_1학기_기말_고2_대수_유사/q05-problem-conditions.svg",
     "category": "수학적 귀납법 핵심 개념",
     "standardCourse": "대수",
     "curriculum": "2022",
@@ -222,7 +222,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-129",
     "sourceQid": 5,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "imageAlt": "세 기둥 중 왼쪽 기둥에 두 원판이 쌓여 있다. a₂=3은 두 원판을 옮기는 최소 이동 횟수를 뜻한다.",
+    "imageCaption": "왼쪽 기둥에 두 원판이 있다. 두 원판을 옮기는 최소 이동 횟수는 3이다.",
+    "problemPlanRef": "archive/exams/similar/high/h2/1final/26_팔마고_1학기_기말_고2_대수_유사_plans/q05-problem-conditions.plan.json"
   },
   {
     "id": 6,
@@ -835,10 +838,10 @@ window.questionBank = [
       "수열의 활용"
     ],
     "wide": false,
-    "content": "직각을 낀 두 변의 길이가 $2$인 직각이등변삼각형이 있다. 이 직각이등변삼각형의 빗변에 $2$개의 꼭짓점이 있고 직각을 낀 두 변에 나머지 $2$개의 꼭짓점이 있는 정사각형에 색칠하여 얻은 그림을 $R_1$이라 하자. 그림 $R_1$에서 색칠된 정사각형 바깥에 남는 합동인 $2$개의 직각이등변삼각형에 각각 같은 방법으로 정사각형을 색칠하여 얻은 그림을 $R_2$라 하고, 이와 같은 과정을 계속하여 $n$번째 얻은 그림 $R_n$에 색칠되어 있는 모든 정사각형의 넓이의 합을 $S_n$이라 하자. $S_6 = \\frac{q}{p}\\left(1 - \\left(\\frac{m}{n}\\right)^{12}\\right)$일 때, $p + q + m + n$의 값을 구하는 풀이과정과 답을 서술하시오. (단, $p, q$는 서로소인 자연수, $m, n$은 서로소인 자연수이다.)",
+    "content": "직각을 낀 두 변의 길이가 $2$인 직각이등변삼각형이 있다. 이 직각이등변삼각형의 빗변에 $2$개의 꼭짓점이 있고 직각을 낀 두 변에 나머지 $2$개의 꼭짓점이 있는 정사각형에 색칠하여 얻은 그림을 $R_1$이라 하자. 그림 $R_1$에서 색칠된 정사각형 바깥에 남는 합동인 $2$개의 직각이등변삼각형에 각각 같은 방법으로 정사각형을 색칠하여 얻은 그림을 $R_2$라 하고, 이와 같은 과정을 계속하여 $n$번째 얻은 그림 $R_n$에 색칠되어 있는 모든 정사각형의 넓이의 합을 $S_n$이라 하자. 각 단계에서 새로 색칠하는 정사각형들의 넓이의 합이 이루는 등비수열의 공비를 $\\left(\\frac{m}{n}\\right)^2$이라 하자. $S_6 = \\frac{q}{p}\\left(1 - \\left(\\frac{m}{n}\\right)^{12}\\right)$일 때, $p + q + m + n$의 값을 구하는 풀이과정과 답을 서술하시오. (단, $p, q$는 서로소인 자연수, $m, n$은 서로소인 자연수이다.)",
     "choices": [],
     "answer": "$18$",
-    "solution": "직각을 낀 두 변이 $2$인 직각이등변삼각형의 빗변의 길이는 $2\\sqrt{2}$이다.  \n첫 정사각형의 한 변의 길이를 $s$라 하면 양 끝에 생기는 직각이등변삼각형의 빗변 위의 조각 길이도 각각 $s$이므로 $3s = 2\\sqrt{2} \\implies s = \\frac{2\\sqrt{2}}{3}$이다.  \n따라서 첫 정사각형의 넓이는 $A_1 = s^2 = \\frac{8}{9}$이다.  \n각 단계마다 남는 직각이등변삼각형의 닮음비는 $\\frac{s}{2} = \\frac{\\sqrt{2}}{3}$이고 개수가 $2$배씩 늘어나므로 새로 색칠되는 넓이의 비(공비)는 $r = 2 \\times \\left(\\frac{\\sqrt{2}}{3}\\right)^2 = \\frac{4}{9}$이다.  \n따라서 $S_6$은 첫째항 $\\frac{8}{9}$, 공비 $\\frac{4}{9}$인 등비수열의 제$6$항까지의 합이므로  \n$$S_6 = \\frac{\\frac{8}{9}\\left(1 - \\left(\\frac{4}{9}\\right)^6\\right)}{1 - \\frac{4}{9}} = \\frac{8}{5}\\left(1 - \\left(\\frac{2}{3}\\right)^{12}\\right)$$  \n그러므로 $p = 5, q = 8, m = 2, n = 3$이고 $p + q + m + n = 5 + 8 + 2 + 3 = 18$이다.",
+    "solution": "직각을 낀 두 변이 $2$인 직각이등변삼각형의 빗변의 길이는 $2\\sqrt{2}$이다.  \n첫 정사각형의 한 변의 길이를 $s$라 하면 양 끝에 생기는 직각이등변삼각형의 빗변 위의 조각 길이도 각각 $s$이므로 $3s = 2\\sqrt{2} \\implies s = \\frac{2\\sqrt{2}}{3}$이다.  \n따라서 첫 정사각형의 넓이는 $A_1 = s^2 = \\frac{8}{9}$이다.  \n각 단계마다 남는 직각이등변삼각형의 닮음비는 $\\frac{s}{2} = \\frac{\\sqrt{2}}{3}$이고 개수가 $2$배씩 늘어나므로 새로 색칠되는 넓이의 비(공비)는 $r = 2 \\times \\left(\\frac{\\sqrt{2}}{3}\\right)^2 = \\frac{4}{9}$이다.  \n따라서 $S_6$은 첫째항 $\\frac{8}{9}$, 공비 $\\frac{4}{9}$인 등비수열의 제$6$항까지의 합이므로  \n$$S_6 = \\frac{\\frac{8}{9}\\left(1 - \\left(\\frac{4}{9}\\right)^6\\right)}{1 - \\frac{4}{9}} = \\frac{8}{5}\\left(1 - \\left(\\frac{2}{3}\\right)^{12}\\right)$$  \n추가 넓이의 공비가 $4/9$이므로 서로소인 자연수 $m,n$에 대하여 $m/n=2/3$이다. 그러므로 $p = 5, q = 8, m = 2, n = 3$이고 $p + q + m + n = 5 + 8 + 2 + 3 = 18$이다.",
     "score": 7,
     "points": 7,
     "difficultyBucket": 4,
@@ -853,7 +856,7 @@ window.questionBank = [
   },
   {
     "id": 21,
-    "image": "assets/images/26_팔마고_1학기_기말_고2_대수_유사/q21-problem.svg",
+    "image": "assets/images/26_팔마고_1학기_기말_고2_대수_유사/q21-problem-conditions.svg",
     "category": "사인법칙과 코사인법칙 핵심 개념",
     "standardCourse": "대수",
     "curriculum": "2022",
@@ -888,6 +891,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 21,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고2_대수_유사/q21-problem.svg",
+    "solutionImageAlt": "∠BAC와 ∠CED에 같은 호 표시가 있고, 점 D의 맞꼭지각 두 개도 같은 표시로 짝지었다.",
+    "solutionImageCaption": "원주각과 맞꼭지각을 이용한 풀이",
+    "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_팔마고_1학기_기말_고2_대수_유사_plans/q21-problem.plan.json",
+    "imageAlt": "원 위의 A, B, C, E를 표시했다. D는 AC와 BE가 만나는 점이다. AB의 길이는 4, DE의 길이는 5이다.",
+    "imageCaption": "삼각형 ABC의 외접원과 선분 AC 위의 점 D, 직선 BD가 원과 다시 만나는 점 E를 나타낸 그림",
+    "problemPlanRef": "archive/exams/similar/high/h2/1final/26_팔마고_1학기_기말_고2_대수_유사_plans/q21-problem-conditions.plan.json"
   }
 ];
