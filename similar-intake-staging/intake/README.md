@@ -10,3 +10,5 @@
 `draft_title`은 제안이며, 실제 반입은 검수와 최신 main·열린 PR 대조 후 `archive_path_after`에 기록한다.
 원본 JS는 상위 `baseline/`, 변환 JS는 `converted/` 아래에 있다. main 자료 PR에는 검수 완료 운영 파일을 담는다.
 
+
+원문 MD 926개는 상위 `source-md/`에 있다. 장부의 `source_md_snapshot_path`와 `converted_snapshot_path`로 각각 연다. 변환 오류가 있는 MD도 원문 경로를 제공한다.
