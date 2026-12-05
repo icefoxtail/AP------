@@ -1,0 +1,57 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "상자",
+      "children": [
+        {
+          "label": "첫째",
+          "children": [
+            {
+              "label": "금3개"
+            },
+            {
+              "label": "은0개"
+            }
+          ]
+        },
+        {
+          "label": "둘째",
+          "children": [
+            {
+              "label": "금0개"
+            },
+            {
+              "label": "은3개"
+            }
+          ]
+        },
+        {
+          "label": "셋째",
+          "children": [
+            {
+              "label": "금2개"
+            },
+            {
+              "label": "은1개"
+            }
+          ]
+        }
+      ]
+    },
+    "leafLayout": "COMPACT"
+  },
+  "caption": "세 상자에 담긴 동전의 수량을 비교한다. 첫째에는 금화 세 개, 둘째에는 은화 세 개, 셋째에는 금화 두 개와 은화 한 개가 있다.",
+  "accessibilityDescription": "세 상자에 담긴 동전의 수량을 비교한다. 첫째에는 금화 세 개, 둘째에는 은화 세 개, 셋째에는 금화 두 개와 은화 한 개가 있다.",
+  "sourceConditions": [
+    {
+      "id": "figure",
+      "condition": "세 상자에 연결된 각 동전의 종류.",
+      "mappedTo": "chart.root"
+    }
+  ],
+  "newVisualInformation": [
+    "세 상자에 담긴 동전의 수량을 비교한다. 첫째에는 금화 세 개, 둘째에는 은화 세 개, 셋째에는 금화 두 개와 은화 한 개가 있다."
+  ]
+}
