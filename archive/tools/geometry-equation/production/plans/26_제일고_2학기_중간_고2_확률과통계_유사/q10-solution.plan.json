@@ -1,0 +1,62 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "성인",
+      "children": [
+        {
+          "label": "질환 있음",
+          "p": "1/5",
+          "children": [
+            {
+              "label": "있음",
+              "p": "17/20"
+            },
+            {
+              "label": "없음",
+              "p": "3/20"
+            }
+          ]
+        },
+        {
+          "label": "질환 없음",
+          "p": "4/5",
+          "children": [
+            {
+              "label": "있음",
+              "p": "1/4"
+            },
+            {
+              "label": "없음",
+              "p": "3/4"
+            }
+          ]
+        }
+      ]
+    },
+    "showPathProbability": true,
+    "highlightPaths": [
+      [
+        "질환 있음",
+        "있음"
+      ],
+      [
+        "질환 없음",
+        "없음"
+      ]
+    ]
+  },
+  "caption": "질환 유무와 진단 결과의 관계를 나타낸 확률 나무그림이다. 질환이 있고 있음으로 진단한 경로와 질환이 없고 없음으로 진단한 경로를 강조했다.",
+  "accessibilityDescription": "질환 유무와 진단 결과의 관계를 나타낸 확률 나무그림이다. 질환이 있고 있음으로 진단한 경로와 질환이 없고 없음으로 진단한 경로를 강조했다.",
+  "sourceConditions": [
+    {
+      "id": "figure",
+      "condition": "질환 비율 20퍼센트, 진단 민감도 85퍼센트, 특이도 75퍼센트.",
+      "mappedTo": "chart.root"
+    }
+  ],
+  "newVisualInformation": [
+    "질환 유무와 진단 결과의 관계를 나타낸 확률 나무그림이다. 질환이 있고 있음으로 진단한 경로와 질환이 없고 없음으로 진단한 경로를 강조했다."
+  ]
+}

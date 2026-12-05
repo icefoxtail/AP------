@@ -1,0 +1,36 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A",
+        "count": "72",
+        "countUnit": "개"
+      },
+      {
+        "id": "B",
+        "count": "108",
+        "countUnit": "개"
+      }
+    ],
+    "shade": "A∪B",
+    "universe": {
+      "name": "U",
+      "count": "216",
+      "countUnit": "개"
+    }
+  },
+  "caption": "A는 3의 배수, B는 2의 배수인 사건이다. 두 영역을 합치면 겹침 부분은 한 번만 포함한다.",
+  "accessibilityDescription": "A는 3의 배수, B는 2의 배수인 사건이다. 두 영역을 합치면 겹침 부분은 한 번만 포함한다.",
+  "sourceConditions": [
+    {
+      "id": "figure",
+      "condition": "세 자리 수 중 3의 배수 또는 2의 배수인 사건의 합집합.",
+      "mappedTo": "diagram.shade"
+    }
+  ],
+  "newVisualInformation": [
+    "A는 3의 배수, B는 2의 배수인 사건이다. 두 영역을 합치면 겹침 부분은 한 번만 포함한다."
+  ]
+}
