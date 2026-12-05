@@ -159,5 +159,58 @@
   },
   "metaObservation": "6번 기존 단일 모델 초안 problemTypeKey가 단항식 곱셈나눗셈으로 기록되어 원래 단원·풀이와 불일치. 기본 자료를 새로 승인한 것으로 처리하지 않음.",
   "newIntakeGate": "NOT_RUN",
-  "registration": "NOT_RUN"
+  "registration": "기존 UID 24개, 의미 승인 24개 대기",
+  "q6Repair": {
+    "remoteBranch": "intake/2026-wangun-m2-sim1-q6-calendar",
+    "remoteSha": "a7ee3ad18d64572e8bb4bd2fa9bf9ae532a3d457",
+    "sourceBlob": "fe35115748289bf58a7e2b511ed8bc4fe8297b3b",
+    "studentScreens": {
+      "exam-1440": {
+        "labels": 24,
+        "math": 138,
+        "imageCount": 2,
+        "omitted": []
+      },
+      "exam-390": {
+        "labels": 24,
+        "math": 138,
+        "imageCount": 2,
+        "omitted": []
+      },
+      "sol-1440": {
+        "labels": 24,
+        "math": 506,
+        "imageCount": 0,
+        "omitted": []
+      },
+      "sol-390": {
+        "labels": 24,
+        "math": 506,
+        "imageCount": 0,
+        "omitted": []
+      }
+    },
+    "targetedJudgment": {
+      "items": [
+        {
+          "qid": 6,
+          "codes": [],
+          "verdict": "PASS"
+        }
+      ],
+      "examCodes": [],
+      "summary": {
+        "total": 1,
+        "pass": 1,
+        "fail": 0,
+        "hold": 0,
+        "byCode": {}
+      },
+      "releasable": false
+    },
+    "oldLabel": "PT_M2_MONOMIAL_MULTIPLICATION_DIVISION",
+    "confirmedProblemType": "PT_M2_FINITE_DECIMAL",
+    "officialApply": "--only 6 --partial-receipt. 원래 23개 4칸·확장 메타와 24개 정답·배점·보기를 보존.",
+    "operatingRelease": "NOT_RUN"
+  }
 }
