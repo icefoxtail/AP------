@@ -1,6 +1,4 @@
-// R2 exam image ordering gate (tools/ci/archive-pages-image-r2-gate.mjs, workflow step image_order).
-// Decision logic with fake time / fake HTTP, the git range on a throwaway repository, the CLI end to end, and the
-// workflow wiring (required, bounded, after the long verifications, before the gate and the Pages upload).
+// R2 exam image checks and their advisory Pages workflow wiring.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -227,7 +225,7 @@ test("CLI: no image change passes at once and makes no request; missing images f
   assert.equal(failing.status, 1, failing.stdout + failing.stderr);
   assert.deepEqual(JSON.parse(fs.readFileSync(verified)).files, [], "unserved bytes cannot prove a content check");
   assert.match(failing.stdout, /IMAGE_ORDER_FAIL/);
-  assert.match(failing.stdout, /::error title=Pages release waits for the R2 exam images::/);
+  assert.match(failing.stderr, /::warning title=R2 image checks remain open::/);
   assert.match(failing.stdout, /archive\/assets\/images\/25_new\/q1\.svg/);
 
   // A real HTTP server plays R2: an old cached image appears first, then the exact registered bytes.
@@ -248,7 +246,8 @@ test("CLI: no image change passes at once and makes no request; missing images f
   });
   assert.equal(arrives.code, 0, arrives.out);
   assert.deepEqual(JSON.parse(fs.readFileSync(verified)), { schemaVersion: 1, sha: git("rev-parse", "HEAD"),
-    files: [["archive/assets/images/25_new/q1.svg", { expectedSha256: crypto.createHash("sha256").update("new").digest("hex"), expectedBytes: 3 }]] });
+    files: [["archive/assets/images/25_new/q1.svg", { expectedSha256: crypto.createHash("sha256").update("new").digest("hex"), expectedBytes: 3 }]],
+    pending: [], incomplete: false });
   assert.match(arrives.out, /IMAGE_ORDER_PASS/);
   assert.ok(seen.every(line => line === "GET /exams/images/25_new/q1.svg"), seen.join("\n"));
   assert.ok(seen.length >= 2, "retried after the HTTP-200 same-path byte mismatch");
@@ -257,6 +256,73 @@ test("CLI: no image change passes at once and makes no request; missing images f
   assert.match(text, /image_order=IMAGE_ORDER_NOT_NEEDED/);
   assert.match(text, /image_order=IMAGE_ORDER_FAIL/);
   assert.match(text, /image_order=IMAGE_ORDER_PASS/);
+});
+
+
+test("a missing R2 image stays pending across releases and gets a positive recheck without a new deployment", async t => {
+  const { dir, git, put } = tempRepo(t);
+  put("archive/runtime.js", "runtime");
+  git("add", "-A"); git("commit", "-qm", "published base");
+  const base = git("rev-parse", "HEAD");
+  const missing = "archive/assets/images/old/q1.svg", healthy = "archive/assets/images/new/q2.svg";
+  put(missing, "repaired image");
+  git("add", missing); git("commit", "-qm", "image unavailable at the canonical URL");
+
+  const digest = "a".repeat(64);
+  const receipt = (sha, pending) => ({
+    schemaVersion: "ARCHIVE_PAGES_RELEASE_V1", registeredMainSHA: sha,
+    packageDigest: digest, validatorDigest: digest, archiveValidationDigest: digest, externalDependencyDigest: digest,
+    fileCount: 1, totalBytes: 10, releaseGate: "RELEASE_GATE_PASS", r2Pending: pending,
+  });
+  let live = receipt(base, []), repaired = false;
+  const requests = [];
+  const server = createServer((request, response) => {
+    if (request.url === "/receipt") return response.end(JSON.stringify(live));
+    requests.push(request.url);
+    if (request.url.endsWith("/old/q1.svg")) {
+      response.statusCode = repaired ? 200 : 404;
+      return response.end(repaired ? "repaired image" : "");
+    }
+    response.end("new image");
+  });
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const verified = path.join(dir, "verified.json"), report = path.join(dir, "r2.json");
+  const check = (...flags) => new Promise(resolve => {
+    const proc = spawn(process.execPath, [gateScript, "--receipt-url", origin + "/receipt", "--r2-base", origin,
+      "--timeout-minutes", "0.02", "--interval-seconds", "2", ...flags],
+      { cwd: dir, env: { ...process.env, ARCHIVE_VERIFIED_R2_SVGS: verified, ARCHIVE_R2_IMAGE_REPORT: report } });
+    let log = "";
+    proc.stdout.on("data", chunk => { log += chunk; });
+    proc.stderr.on("data", chunk => { log += chunk; });
+    proc.on("close", status => resolve({ status, log }));
+  });
+  const checks = () => JSON.parse(fs.readFileSync(report, "utf8")).checks.map(({ asset, status }) => [asset, status]);
+  const proof = () => JSON.parse(fs.readFileSync(verified, "utf8"));
+
+  const first = await check();
+  assert.equal(first.status, 1, first.log);
+  assert.deepEqual(checks(), [[missing, "fail"]]);
+  assert.deepEqual(proof().pending, [missing]);
+  live = receipt(proof().sha, proof().pending);
+
+  put(healthy, "new image");
+  git("add", healthy); git("commit", "-qm", "unrelated next exam");
+  const second = await check();
+  assert.equal(second.status, 1, second.log);
+  assert.deepEqual(checks(), [[healthy, "pass"], [missing, "fail"]]);
+  assert.deepEqual(proof().pending, [missing]);
+  assert.deepEqual(proof().files.map(([file]) => file), [healthy]);
+  live = receipt(proof().sha, proof().pending);
+
+  repaired = true;
+  requests.length = 0;
+  const next = await check("--pending-only");
+  assert.equal(next.status, 0, next.log);
+  assert.deepEqual(requests, ["/exams/images/old/q1.svg"]);
+  assert.deepEqual(checks(), [[missing, "pass"]]);
+  assert.deepEqual(proof().pending, []);
 });
 
 test("CLI: an unknown release range verifies every image instead of skipping, and bad arguments are refused", t => {
@@ -269,14 +335,14 @@ test("CLI: an unknown release range verifies every image instead of skipping, an
   assert.match(unknown.stdout, /archive\/assets\/images\/old\/q1\.png/);
   assert.notEqual(runCli(dir, ["--nope"]).status, 0);
   assert.notEqual(runCli(dir, ["--timeout-minutes", "0"]).status, 0);
-  const productionUnknown = runCli(dir, ["--fallback-base", git("rev-parse", "HEAD"), "--r2-base", "http://127.0.0.1:9", "--timeout-minutes", "0.002", "--interval-seconds", "0.02"], { GITHUB_REPOSITORY: "o/r" });
+  const productionUnknown = runCli(dir, ["--fallback-base", git("rev-parse", "HEAD"), "--r2-base", "http://127.0.0.1:9", "--timeout-minutes", "0.002", "--interval-seconds", "0.02"], { GITHUB_REPOSITORY: "o/r", ARCHIVE_PAGES_RELEASE_RECEIPT_URL: "http://127.0.0.1:9/receipt" });
   assert.equal(productionUnknown.status, 1, "a push-before tip is not a proven published base");
   assert.match(productionUnknown.stdout, /uncertain=true/);
   assert.match(productionUnknown.stdout, /archive\/assets\/images\/old\/q1\.png/);
 });
 
 // ---- workflow wiring -------------------------------------------------------------------------------------------------------
-test("Pages release: image_order is a required, bounded, non-skippable step between the verifications and the gate", () => {
+test("Pages records image defects independently of the gate and rechecks pending assets on a no-op", () => {
   const build = pages.slice(pages.indexOf("\n  build:\n"), pages.indexOf("\n  deploy:\n"));
   const steps = build.split(/\n(?=      - )/).slice(1);
   const step = steps.find(s => /id: image_order/.test(s));
@@ -284,14 +350,15 @@ test("Pages release: image_order is a required, bounded, non-skippable step betw
   assert.match(step, /continue-on-error: true/);
   const timeout = Number(/timeout-minutes: (\d+)/.exec(step)[1]);
   assert.ok(timeout > 0 && timeout <= 15);
-  const waitMin = Number(/--timeout-minutes (\d+)/.exec(step)[1]);
+  const waitMin = Number(/--timeout-minutes ([\d.]+)/.exec(step)[1]);
   assert.ok(waitMin > 0 && waitMin < timeout, "wait is bounded below the step cap");
   assert.match(step, /node tools\/ci\/archive-pages-image-r2-gate\.mjs/);
-  assert.match(step, /GITHUB_TOKEN: \$\{\{ github\.token \}\}/, "the token reads the latest successful deployment");
+  assert.match(step, /ARCHIVE_R2_IMAGE_REPORT:.*r2\.json/);
+  assert.match(step, /--pending-only/);
   assert.doesNotMatch(step, /--fallback-base|github\.event\.before/, "only the actual published receipt supplies the release base");
   const required = (/--required (\S+)/.exec(pages) || [])[1].split(",");
-  assert.ok(required.includes("image_order"), "image_order is a REQUIRED gate entry");
-  assert.ok(!(/--skip-ok (\S+)/.exec(pages) || [])[1].split(",").includes("image_order"), "it may not be skipped");
+  assert.ok(!required.includes("image_order"), "individual image debts cannot block the whole site");
+  assert.ok((/--advisory (\S+)/.exec(pages) || [])[1].split(",").includes("image_order"));
   const index = id => steps.findIndex(s => new RegExp(`id: ${id}\\b`).test(s));
   assert.ok(index("image_order") > index("staged_site_chrome") && index("image_order") < index("release_gate"));
   assert.ok(index("image_order") > index("pages_build"), "runs after the package is built");
@@ -313,5 +380,5 @@ test("the package, the R2 copy and the registered test list agree", () => {
 // unchanged image bytes for the first exact-content release.
 test("production image base requires a byte-verified live registered receipt", () => {
   const script = read("tools/ci/archive-pages-image-r2-gate.mjs");
-  assert.match(script, /latestSuccessfulDeploymentSha\(get, repo, \{ allowLegacy: false \}\)/);
+  assert.match(script, /validateReleaseIdentity\(receipt, \{ requireGate: true \}\)/);
 });

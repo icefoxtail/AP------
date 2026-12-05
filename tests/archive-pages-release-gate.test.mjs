@@ -78,10 +78,10 @@ test("gate CLI exits 1 on a failed required step, 0 on success, 1 on unreadable 
 test("workflow: every required verification has a bounded real outcome; continued failures reach the gate", () => {
   // Owner decision 2026-11-29: only "the site is built and opens" blocks a student release.
   // Structure, not a pinned list: the registered tree, its package, the build, the real-Chrome open,
-  // the Worker order and the R2 images still block; test suites and campaign witnesses only warn.
-  for (const id of ["registered", "package_shards", "identity", "pages_build", "staged_site_chrome", "worker_order", "image_order", "snapshot_guard"])
+  // the Worker and release order still block. Public comparison and asset defects are advisory.
+  for (const id of ["registered", "package_shards", "pages_build", "release_order", "staged_site_chrome", "worker_order", "snapshot_guard"])
     assert.ok(gateRequired.includes(id), `${id} stays required`);
-  for (const id of ["selection_tests", "mock_qa", "archive2_runtime"])
+  for (const id of ["identity", "image_order", "selection_tests", "mock_qa", "archive2_runtime"])
     assert.ok(!gateRequired.includes(id), `${id} warns instead of blocking`);
   for (const id of gateRequired) {
     const step = steps.find(s => s.id === id);
@@ -152,11 +152,11 @@ test("real workflow gate: advisory steps never block (failed or skipped); any fa
   });
   const skipped = { ...base, ...Object.fromEntries(reused.map(id => [id, { outcome: "skipped" }])) };
   for (const archiveNeeded of ["false", "true", "", "unknown"]) assert.equal(run(archiveNeeded, skipped).status, 0, `skipped advisory steps never block (${archiveNeeded})`);
-  const suites = ["selection_tests", "mock_qa", "archive2_runtime"];
+  const suites = ["identity", "image_order", "selection_tests", "mock_qa", "archive2_runtime"];
   const warned = run("true", { ...base, ...Object.fromEntries(suites.map(id => [id, { outcome: "failure", conclusion: "success" }])) });
   assert.equal(warned.status, 0, "failed test suites warn, the deploy continues");
   for (const id of suites) assert.match(warned.stdout, new RegExp(`^OPEN advisory ${id}: outcome=failure`, "m"));
-  for (const failed of ["identity", "registered", "package_shards", "pages_build", "staged_site_chrome", "image_order", "worker_order", "snapshot_guard"]) {
+  for (const failed of gateRequired) {
     const result = run("false", { ...base, [failed]: { outcome: "failure", conclusion: "success" } });
     assert.equal(result.status, 1, `${failed}: continue-on-error conclusion cannot mask the failed outcome`);
   }
@@ -167,12 +167,26 @@ test("real workflow gate: advisory steps never block (failed or skipped); any fa
     assert.doesNotMatch(steps.find(step => step.id === id).text, /steps\.identity\.outputs\.archive_needed != 'false'/, `required ${id} always runs`);
 });
 
-test("identity process crashes still collect diagnostics, and its real failure stays required at the final gate", () => {
+test("the public comparison reads the existing package, and a crash falls back to verified release order", () => {
   const identity = steps.find(step => step.id === "identity");
+  const build = steps.find(step => step.id === "pages_build");
+  assert.ok(steps.indexOf(build) < steps.indexOf(identity));
   assert.equal(identity.continueOnError, true);
-  assert.ok(gateRequired.includes("identity"));
+  assert.match(identity.text, /--package-report "\$RELEASE_EVIDENCE_DIR\/pages-site-package\.json"/);
+  assert.match(build.text, /steps\.published_inputs\.outputs\.unchanged != 'true'/);
   assert.match(workflow, /needed: \$\{\{ steps\.identity\.outputs\.needed \|\| 'true' \}\}/);
-  assert.match(steps.find(step => step.id === "pages_build").text, /steps\.identity\.outputs\.needed != 'false'/);
+
+  const fresh = "a".repeat(40), older = "b".repeat(40);
+  const script = 'git() { printf "%s\\n" "$FIXED_MAIN"; }\n' +
+    blockScript(steps.find(step => step.id === "release_order").text);
+  const run = (status, outcome, sha) => spawnSync("bash", ["-e", "-c", script], {
+    encoding: "utf8", env: { ...process.env, COMPARE_STATUS: status, COMPARE_OUTCOME: outcome,
+      REGISTERED_MAIN_SHA: sha, FIXED_MAIN: fresh },
+  });
+  assert.equal(run("", "failure", fresh).status, 0, "a crashed comparison of current main still deploys");
+  assert.equal(run("UNAVAILABLE", "success", older).status, 1, "unknown older content cannot replace the live site");
+  assert.equal(run("VALIDATE", "success", older).status, 0, "normal comparison already verified release order");
+  assert.equal(run("BLOCKED", "failure", fresh).status, 1, "a positively rejected ordering is still blocked");
 });
 
 // Probe failures request validation on every event; reusable content identities are exercised in

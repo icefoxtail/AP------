@@ -43,16 +43,26 @@ function globRegex(glob) {
   return new RegExp(`^${pattern}$`);
 }
 
+function workerDependencyMatchers(workerSource) {
+  const lines = workerSource.split(/\r?\n/).map(line => line.trim()).filter(line => line && !line.startsWith("#"));
+  if (!lines.length) throw new Error("Worker dependency paths are empty");
+  return lines.map(globRegex);
+}
+
 export function externalDependencyDigest(entries, workerSource) {
   if (!entries.some(entry => entry.path === "tools/ci/apms-worker-bundle-paths.txt"))
     throw new Error("Worker dependency paths are not in the registered snapshot");
-  const workerGlobs = workerSource.split(/\r?\n/).map(line => line.trim()).filter(line => line && !line.startsWith("#"));
-  if (!workerGlobs.length) throw new Error("Worker dependency paths are empty");
-  const workerMatchers = workerGlobs.map(globRegex);
+  const workerMatchers = workerDependencyMatchers(workerSource);
   const worker = entries.filter(entry => workerMatchers.some(regex => regex.test(entry.path)));
   if (!worker.length) throw new Error("Worker dependency paths match no registered files");
   const images = entries.filter(entry => entry.path.startsWith("archive/assets/images/"));
   return digestValue({ images, worker });
+}
+
+export function validPendingR2Images(files) {
+  return Array.isArray(files) && new Set(files).size === files.length && files.every(file =>
+    typeof file === "string" && file.length <= 1024 && file.startsWith("archive/assets/images/") &&
+    !/[\\\x00-\x1f\x7f`<>]/.test(file) && file.split("/").every(part => part && part !== "." && part !== ".."));
 }
 
 export function validateReleaseIdentity(value, { requireGate = false } = {}) {
@@ -60,6 +70,8 @@ export function validateReleaseIdentity(value, { requireGate = false } = {}) {
     digestFields.every(field => DIGEST.test(String(value[field] || ""))) &&
     Number.isSafeInteger(value.fileCount) && value.fileCount > 0 &&
     Number.isSafeInteger(value.totalBytes) && value.totalBytes >= 0 && value.totalBytes < 1_000_000_000 &&
+    (value.r2Pending === undefined || validPendingR2Images(value.r2Pending)) &&
+    (value.r2AuditIncomplete === undefined || value.r2AuditIncomplete === true) &&
     (!requireGate || value.releaseGate === "RELEASE_GATE_PASS"));
 }
 
@@ -89,7 +101,7 @@ export async function readLiveReceipt(url, { fetchImpl = fetch, timeoutMs = 2000
   if (!response.body) throw new Error("live release receipt has no body");
   for await (const chunk of response.body) {
     bytes += chunk.length;
-    if (bytes > 16384) throw new Error("live release receipt is unexpectedly large");
+    if (bytes > 16 * 1024 * 1024) throw new Error("live release receipt is unexpectedly large");
     chunks.push(Buffer.from(chunk));
   }
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
@@ -144,6 +156,24 @@ function changesOutsidePackage(changes, readFile) {
   return true;
 }
 
+// Both snapshots already passed the writer's registration check in this run.
+export function sameDispatchedInputs({ previous, candidate, sourceRoot = process.cwd() }) {
+  if (!SHA.test(previous || "") || !SHA.test(candidate || "")) return false;
+  if (previous === candidate) return true;
+  try {
+    if (releaseAncestry({ candidateSHA: candidate, liveSHA: previous, sourceRoot }) !== "forward") return false;
+    const changes = git(["diff", "--name-only", "--no-renames", "-z", previous, candidate, "--"], sourceRoot)
+      .split("\0").filter(Boolean);
+    if (!changes.length) return true;
+    const readFile = file => git(["show", candidate + ":" + file], sourceRoot);
+    if (!changes.every(file => registrationStateFiles.has(file)) || !changesOutsidePackage(changes, readFile)) return false;
+    const workerPaths = workerDependencyMatchers(readFile("tools/ci/apms-worker-bundle-paths.txt"));
+    return !changes.some(file => workerPaths.some(pattern => pattern.test(file)));
+  } catch {
+    return false;
+  }
+}
+
 // The receipt must have been obtained from the actual live site. A successful Actions
 // deployment can identify a dispatch tip different from the package that was published.
 export async function publishedInputsMatch({ registeredMainSHA, sourceRoot = process.cwd(),
@@ -173,6 +203,7 @@ export async function publishedInputsMatch({ registeredMainSHA, sourceRoot = pro
     if (digestValue(entries.filter(entry => isArchiveValidatorPath(entry.path))) !== live.validatorDigest)
       return full('validator versions do not match the live receipt');
     return { unchanged: true, liveSHA: live.registeredMainSHA,
+      r2Pending: Boolean(live.r2Pending?.length || live.r2AuditIncomplete),
       reason: 'NO_OP: registered package inputs, R2 images, Worker and validator versions match live ' + live.registeredMainSHA };
   } catch (error) {
     return full('proof unavailable: ' + String(error.message || error).split('\n')[0].slice(0, 150));
@@ -180,6 +211,10 @@ export async function publishedInputsMatch({ registeredMainSHA, sourceRoot = pro
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const result = await publishedInputsMatch({ registeredMainSHA: process.argv[2] });
-  process.stdout.write(JSON.stringify(result) + '\n');
+  if (process.argv[2] === "--same-dispatched") {
+    process.exitCode = sameDispatchedInputs({ previous: process.argv[3], candidate: process.argv[4] }) ? 0 : 1;
+  } else {
+    const result = await publishedInputsMatch({ registeredMainSHA: process.argv[2] });
+    process.stdout.write(JSON.stringify(result) + '\n');
+  }
 }

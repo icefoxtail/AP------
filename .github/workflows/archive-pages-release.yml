@@ -37,7 +37,7 @@ jobs:
       ready: ${{ steps.registered.outputs.publishable }}
       needed: ${{ steps.identity.outputs.needed || 'true' }}
       registered_main_sha: ${{ steps.context.outputs.registered_main_sha }}
-      content_check_artifact_id: ${{ steps.public_svg_checks.outcome == 'success' && steps.content_check_artifact.outcome == 'success' && steps.content_check_artifact.outputs.artifact-id || '' }}
+      content_check_artifact_id: ${{ steps.content_check_artifact.outcome == 'success' && steps.content_check_artifact.outputs.artifact-id || '' }}
     defaults:
       run:
         shell: bash
@@ -116,6 +116,7 @@ jobs:
           node tools/ci/archive-pages-live-inputs.mjs "$REGISTERED_MAIN_SHA" > "$proof"
           cat "$proof"
           printf 'unchanged=%s\n' "$(node -p 'require(process.argv[1]).unchanged === true' "$proof")" >> "$GITHUB_OUTPUT"
+          printf 'r2_pending=%s\n' "$(node -p 'require(process.argv[1]).r2Pending === true' "$proof")" >> "$GITHUB_OUTPUT"
 
       - name: Prepare package input from the registered catalog or source leaves
         id: package_shards
@@ -135,11 +136,28 @@ jobs:
           node tools/ci/archive-pages-registration-projection.mjs prepare-worktree \
             "$REGISTERED_MAIN_SHA" "$RELEASE_EVIDENCE_DIR/registration-projection.json"
 
-      - name: Compare effective package and external dependency content with the live receipt
+      # Record the package inventory once and bind it to the verified registration.
+      # The package manifest sets the fixed Pages limit and the builder reports the remaining headroom.
+      - name: Build the explicit student Pages file set
+        id: pages_build
+        if: steps.registered.outputs.publishable == 'true' && steps.published_inputs.outputs.unchanged != 'true'
+        timeout-minutes: 15
+        env:
+          PACKAGE_ROOT: ${{ steps.package_shards.outputs.root }}
+        run: |
+          set -euo pipefail
+          node tools/build-archive-pages-site.mjs \
+            --root "$PACKAGE_ROOT" \
+            --output "$PACKAGE_ROOT/_site" \
+            --registered-root "$GITHUB_WORKSPACE" \
+            --registered-main-sha "$REGISTERED_MAIN_SHA" \
+            --report "$RELEASE_EVIDENCE_DIR/pages-site-package.json" \
+            2>&1 | tee "$RELEASE_EVIDENCE_DIR/pages-site-package-build.log"
+
+      - name: Compare the built package identity with the live receipt
         id: identity
         if: steps.registered.outputs.publishable == 'true'
-        # Full package hashing exceeded five minutes on the release runner.
-        timeout-minutes: 10
+        timeout-minutes: 2
         continue-on-error: true
         env:
           INPUTS_UNCHANGED: ${{ steps.published_inputs.outputs.unchanged }}
@@ -152,7 +170,27 @@ jobs:
           fi
           node tools/ci/archive-pages-deploy-needed.mjs \
             --registered-main-sha "$REGISTERED_MAIN_SHA" \
-            --identity-file "$RELEASE_EVIDENCE_DIR/release-identity.json"
+            --package-report "$RELEASE_EVIDENCE_DIR/pages-site-package.json"
+
+      - name: Guard the order of student releases
+        id: release_order
+        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+        timeout-minutes: 2
+        env:
+          COMPARE_STATUS: ${{ steps.identity.outputs.status }}
+          COMPARE_OUTCOME: ${{ steps.identity.outcome }}
+        run: |
+          if [[ "$COMPARE_STATUS" == BLOCKED ]]; then
+            echo '::error title=Pages release order::This snapshot cannot replace the live release.'
+            exit 1
+          fi
+          if [[ "$COMPARE_STATUS" != VALIDATE || "$COMPARE_OUTCOME" != success ]]; then
+            # When comparison itself failed, only the exact fetched main tip can safely take its place.
+            if [[ "$REGISTERED_MAIN_SHA" != "$(git rev-parse refs/remotes/origin/main)" ]]; then
+              echo '::error title=Pages release order::Unknown live order and this snapshot is behind fetched main.'
+              exit 1
+            fi
+          fi
 
       - name: Record the content no-op or superseded snapshot
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed == 'false'
@@ -239,26 +277,6 @@ jobs:
           RELEASE_EVIDENCE_DIR: ${{ runner.temp }}/archive-pages-release-evidence
         run: node tools/check-archive2-runtime.cjs --registered 2>&1 | tee "$RELEASE_EVIDENCE_DIR/archive2-runtime.log"
 
-      # The builder prints the largest directories/files and the remaining headroom below the fixed 1,000,000,000-byte
-      # Pages limit, and emits a ::warning annotation (never a failure) when less than 50 MB remain. Size reductions
-      # (compact mixed verification rows, whitespace-only JSON compaction, digest-verified inputs that no page fetches)
-      # are declared in tools/archive-pages-release-manifest.json; maxBytes is never raised.
-
-      - name: Build the explicit student Pages file set
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
-        id: pages_build
-        timeout-minutes: 10
-        env:
-          RELEASE_EVIDENCE_DIR: ${{ runner.temp }}/archive-pages-release-evidence
-          PACKAGE_ROOT: ${{ steps.package_shards.outputs.root }}
-        run: |
-          set -euo pipefail
-          node tools/build-archive-pages-site.mjs \
-            --root "$PACKAGE_ROOT" \
-            --output "$PACKAGE_ROOT/_site" \
-            --report "$RELEASE_EVIDENCE_DIR/pages-site-package.json" \
-            2>&1 | tee "$RELEASE_EVIDENCE_DIR/pages-site-package-build.log"
-
       - name: Verify the staged Pages frontend and archive output in real Chrome
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
         id: staged_site_chrome
@@ -290,29 +308,35 @@ jobs:
             --evidence-file "$RELEASE_EVIDENCE_DIR/context.txt" --summary-file "$GITHUB_STEP_SUMMARY" \
             2>&1 | tee "$RELEASE_EVIDENCE_DIR/worker-order.log"
 
-      - name: Wait for the exact R2 image bytes in this registered release
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+      - name: Record missing or stale public R2 images
+        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.status != 'SUPERSEDED' && (steps.published_inputs.outputs.unchanged != 'true' || steps.published_inputs.outputs.r2_pending == 'true')
         id: image_order
-        timeout-minutes: 15
+        timeout-minutes: 2
         continue-on-error: true
         env:
           ARCHIVE_VERIFIED_R2_SVGS: ${{ runner.temp }}/archive-pages-release-evidence/verified-r2-svgs.json
-          GITHUB_TOKEN: ${{ github.token }}
-          RELEASE_EVIDENCE_DIR: ${{ runner.temp }}/archive-pages-release-evidence
+          ARCHIVE_R2_IMAGE_REPORT: ${{ runner.temp }}/archive-content-checks/r2.json
+          PUBLISH_NEEDED: ${{ steps.identity.outputs.needed }}
         run: |
-          node tools/ci/archive-pages-image-r2-gate.mjs \
-            --timeout-minutes 14 --interval-seconds 30 \
+          scope=()
+          if [[ "$PUBLISH_NEEDED" == false ]]; then scope=(--pending-only); fi
+          node tools/ci/archive-pages-image-r2-gate.mjs "${scope[@]}" \
+            --timeout-minutes 0.75 --interval-seconds 15 \
             --evidence-file "$RELEASE_EVIDENCE_DIR/context.txt" --summary-file "$GITHUB_STEP_SUMMARY" \
             2>&1 | tee "$RELEASE_EVIDENCE_DIR/image-order.log"
 
       - name: Record content checks for the verified public SVGs
         id: public_svg_checks
-        if: steps.image_order.outcome == 'success' && steps.identity.outputs.needed != 'false'
+        if: steps.image_order.outcome == 'success' || steps.image_order.outcome == 'failure'
         continue-on-error: true
         timeout-minutes: 5
         env:
           ARCHIVE_SVG_DEFECT_REPORT: ${{ runner.temp }}/archive-content-checks/pages.json
-        run: node archive/tools/build-svg-accessibility-index.cjs --pages-r2-checks "$RELEASE_EVIDENCE_DIR/verified-r2-svgs.json"
+        run: |
+          proof="$RELEASE_EVIDENCE_DIR/verified-r2-svgs.json"
+          if [[ -f "$proof" ]] && node -e 'process.exit(require(process.argv[1]).files.length ? 0 : 1)' "$proof"; then
+            node archive/tools/build-svg-accessibility-index.cjs --pages-r2-checks "$proof"
+          fi
 
       - name: Guard the unchanged registered tree after all checks
         id: snapshot_guard
@@ -348,13 +372,11 @@ jobs:
           if [[ "$ARCHIVE_NEEDED" == 'false' ]]; then
             printf 'archive_validation=reused_matching_input_dependency_validator_digest\n' >> "$RELEASE_EVIDENCE_DIR/context.txt"
           fi
-          # Owner decision 2026-11-29: only "the site is built and opens" blocks a student release
-          # (registered tree, package, identity, build, real-Chrome open, Worker order, R2 images, snapshot guard).
-          # Everything else is advisory: a failure is a warning + OPEN line, the deploy continues.
+          # Release order and a verified, openable package are required. R2 and the no-op comparison report separately.
           node tools/ci/archive-pages-release-gate.mjs \
-            --required registered,package_shards,identity,pages_build,staged_site_chrome,worker_order,image_order,snapshot_guard \
+            --required registered,package_shards,pages_build,release_order,staged_site_chrome,worker_order,snapshot_guard \
             --skip-ok "$skip_ok" \
-            --advisory published_inputs,public_svg_checks,content_check_artifact,selection_tests,mock_qa,archive2_runtime,chrome_generated_bank,chrome_geumdang,chrome_qid9_student \
+            --advisory published_inputs,identity,image_order,public_svg_checks,content_check_artifact,selection_tests,mock_qa,archive2_runtime,chrome_generated_bank,chrome_geumdang,chrome_qid9_student \
             --evidence-file "$RELEASE_EVIDENCE_DIR/context.txt" \
             --summary-file "$GITHUB_STEP_SUMMARY"
 
@@ -365,9 +387,9 @@ jobs:
         run: |
           node tools/ci/archive-pages-release-identity.mjs \
             --registered-main-sha "$REGISTERED_MAIN_SHA" \
-            --identity-file "$RELEASE_EVIDENCE_DIR/release-identity.json" \
             --package-report "$RELEASE_EVIDENCE_DIR/pages-site-package.json" \
-            --gate-evidence "$RELEASE_EVIDENCE_DIR/context.txt"
+            --gate-evidence "$RELEASE_EVIDENCE_DIR/context.txt" \
+            --r2-audit "$RELEASE_EVIDENCE_DIR/verified-r2-svgs.json"
 
       - name: Upload release diagnostics, including failed and deferred runs
         if: always()
@@ -407,7 +429,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   reconcile_content_checks:
-    name: Send verified SVG checks to the registration assistant
+    name: Send public image checks to the registration assistant
     continue-on-error: true
     needs: build
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.build.outputs.content_check_artifact_id != '' }}
