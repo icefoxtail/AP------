@@ -56,10 +56,10 @@ export function localAncestorResolver({git,remoteHasCommit,apiCompare,log=()=>{}
 export function gitStatus(args,{cwd=process.cwd()}={}){
  return spawnSync('git',args,{cwd,stdio:'ignore',timeout:30000}).status;
 }
-export async function getProof(run,kind,client){
+export async function getProof(run,kind,client,artifacts=null){
  if(run.conclusion!=='success'||run.event==='pull_request'||run.branch!=='main'||!Number.isInteger(run.attempt))return null;
- const artifacts=await client.api('/actions/runs/'+run.id+'/artifacts?per_page=100');
- const item=selectProof(artifacts.artifacts,run);
+ const candidates=artifacts??(await client.api('/actions/runs/'+run.id+'/artifacts?per_page=100')).artifacts;
+ const item=selectProof(candidates,run);
  if(!item||item.size_in_bytes>8*1024*1024)return null;
  const response=await client.fetchImpl(client.origin+'/actions/artifacts/'+item.id+'/zip',{headers:client.headers,redirect:'manual'});
  if(![301,302,303,307,308].includes(response.status))return null;
@@ -82,9 +82,11 @@ export async function getProof(run,kind,client){
 // also be exercised by executeOnce fixture tests without status-branch writes.
 export async function collectEvidence(run,kind,cachedProof,client){
  if(kind==='release')return deployedSiteProof(run,client,cachedProof);
+ if(run.nativeRegistration)return registeredGitProof(run,client,cachedProof);
  if(cachedProof)return registeredGitProof(run,client,cachedProof);
- const provided=await getProof(run,kind,client);
- return provided || registeredGitProof(run,client);
+ const artifacts=(await client.api('/actions/runs/'+run.id+'/artifacts?per_page=100')).artifacts??[];
+ const provided=await getProof(run,kind,client,artifacts);
+ return provided || registeredGitProof(run,client,null,artifacts);
 }
 export const CONTENTS_API_INLINE_LIMIT = 1024 * 1024;
 
@@ -129,15 +131,14 @@ export async function executeOnce({api,getEvidence,historyPages=1,registrationWo
  const [{prs,incompletePRs,completePulls,oldestObservedAt},ciRuns,regRuns,releaseRuns]=await Promise.all([
   mergedPRs(api,historyPages),runs(api,'ci.yml',historyPages),
   registrationWorkflow?runs(api,registrationWorkflow,historyPages):[],runs(api,'archive-pages-release.yml',historyPages)]);
- // 2026-11-07: the PR-only Archive Registration Sync workflow was removed. PR check evidence now comes from CI
- // pull_request runs. No workflow produces observer registration runs on main (the main writer's job is not
- // 'sync'), so registrationWorkflow stays null in production; the registration path is exercised by test fixtures.
+ // CI provides PR check evidence. The main writer's persisted report provides registration evidence.
  const checks=checksFromRuns([...ciRuns,...regRuns]),registrations=[],releases=[];
  const manualHistory=historyPages>1;
  // Incremental by default. History replay remains a separate manual dispatch.
  // The next run always fetches the newest page; updatedAt NEVER gates evidence.
  const count=manualHistory?Infinity:24;
- const selectedRegistration=regRuns.filter(x=>x.event!=='pull_request'&&x.branch==='main').slice(0,count);
+ const selectedRegistration=regRuns.filter(x=>x.event!=='pull_request'&&x.branch==='main').slice(0,count)
+  .map(run=>registrationWorkflow==='archive-main-auto-meta.yml'?{...run,nativeRegistration:true}:run);
  const selectedRelease=releaseRuns.filter(x=>x.branch==='main').slice(0,count);
  const examIds=[...new Set([...Object.keys(old.entries||{}),...prs.flatMap(p=>p.exams||[])])];
  // Run/exam coverage is durable. Once an exam appears in the state, absent
@@ -168,7 +169,7 @@ export async function executeOnce({api,getEvidence,historyPages=1,registrationWo
    .sort((a,b)=>(a.nextRetryAt||'').localeCompare(b.nextRetryAt||''))
    .slice(0,8).map(o=>({...o.run}));
  };
- for(const kind of ['registration','release']){
+ for(const kind of ['release','registration']){
   const recent=kind==='registration'?selectedRegistration:selectedRelease;
   const selection=[...recent,...backfill(kind,recent)];
   for(const r of selection){
@@ -179,14 +180,16 @@ export async function executeOnce({api,getEvidence,historyPages=1,registrationWo
    }
    if(r.conclusion!=='success')continue;
    const key=runKey(kind,r);
+   const oldRecord=key?observations[key]:null;
+   const reusable=r.nativeRegistration&&oldRecord?.run?.nativeRegistration!==true?null:oldRecord;
    // Bounded work: once the budget is spent, stop paying for new evidence. Already stored evidence is
    // reused unchanged (no attempt is consumed), the remaining runs are picked up by the next observer run,
    // and the status is still reconciled and stored so progress is never lost to a job timeout.
    const exhausted=nowMs()>=deadlineAt;
    if(exhausted)deferred++;
-   const {record,proof}=exhausted?{record:key?observations[key]||null:null,proof:key?observations[key]?.proof||null:null}
-    :await observeRun({kind,run:r,old:key?observations[key]:null,clock,manual:manualRetry,
-    getEvidence,examIds,newExamIds:missingFor(r,observations[key])});
+   const {record,proof}=exhausted?{record:reusable||null,proof:reusable?.proof||null}
+    :await observeRun({kind,run:r,old:reusable,clock,manual:manualRetry,
+    getEvidence,examIds,newExamIds:missingFor(r,reusable)});
    if(key&&record)observations[key]=record;
    if(kind==='registration')registrations.push({...r,inputSha:r.sha,registeredSha:proof?.sourceSha,
     proof,proofReason:record?.reason||'현재 실행 차수 증거 없음'});
@@ -286,7 +289,8 @@ async function main(){
   remoteHasCommit:async sha=>!!(await api('/git/commits/'+sha,{allow404:true})),
   apiCompare:async(base,head)=>{const r=await api('/compare/'+base+'...'+head+'?per_page=1');return r.status==='identical'||r.status==='ahead';}});
  log('observer start: budget='+Math.round(budgetMs/1000)+'s ancestry='+(shallow?'api (shallow checkout)':'local git'));
- const current=await executeOnce({api,historyPages:pages,manualRetry:process.env.GITHUB_EVENT_NAME==='workflow_dispatch',
+ const current=await executeOnce({api,historyPages:pages,registrationWorkflow:'archive-main-auto-meta.yml',
+  manualRetry:process.env.GITHUB_EVENT_NAME==='workflow_dispatch',
   getEvidence:(run,kind,cachedProof)=>collectEvidence(run,kind,cachedProof,client),storeStatus,
   ancestor,deadlineAt:started+budgetMs,log});
  ancestor?.log?.();

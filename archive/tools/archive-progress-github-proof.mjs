@@ -17,14 +17,14 @@ async function getSigned(client,url){
  if(!location||!location.startsWith('https://')||new URL(location).hostname==='api.github.com')return null;
  return location;
 }
-async function download(client,artifact,pathToFile){
- if(!artifact||!Number.isFinite(artifact.size_in_bytes)||artifact.size_in_bytes>limit)return false;
+async function download(client,artifact,pathToFile,byteLimit=limit){
+ if(!artifact||!Number.isFinite(artifact.size_in_bytes)||artifact.size_in_bytes>byteLimit)return false;
  const location=await getSigned(client,client.origin+'/actions/artifacts/'+artifact.id+'/zip');
  if(!location)return false;
  const response=await client.fetchImpl(location); // No authentication headers forwarded
  if(!response.ok||!response.body)return false;
  let size=0;
- const guard=new Transform({transform(buf,_encoding,callback){size+=buf.length;callback(size>limit?Error('Artifact size limit'):null,buf);}});
+ const guard=new Transform({transform(buf,_encoding,callback){size+=buf.length;callback(size>byteLimit?Error('Artifact size limit'):null,buf);}});
  await pipeline(Readable.fromWeb(response.body),guard,createWriteStream(pathToFile));
  return true;
 }
@@ -33,23 +33,69 @@ const withTemp=async fn=>{
  try{return await fn(temp);}finally{fs.rmSync(temp,{recursive:true,force:true});}
 };
 const contextOf=raw=>Object.fromEntries(raw.split(/\r?\n/).filter(x=>x.includes('=')).map(x=>[x.slice(0,x.indexOf('=')),x.slice(x.indexOf('=')+1)]));
+const persistedRegistrationStep='Bind the persisted snapshot before any publication handoff';
+const registrationEvidenceStep='Upload registration evidence including isolated failures and no-op decisions';
+const nativeRegistrationLimit=8*1024*1024;
+
+function hasSuccessfulRegistrationBinding(run,jobs){
+ if(run.branch!=='main'||run.conclusion!=='success'||!['push','schedule','workflow_dispatch'].includes(run.event))return false;
+ const matches=(jobs||[]).filter(job=>job.name==='register');
+ if(matches.length!==1||matches[0].conclusion!=='success')return false;
+ return [persistedRegistrationStep,registrationEvidenceStep].every(name=>{
+  const steps=(matches[0].steps||[]).filter(step=>step.name===name);
+  return steps.length===1&&steps[0].conclusion==='success';
+ });
+}
+
+function registeredSnapshotFromReport(raw){
+ const report=JSON.parse(raw);
+ if(report?.schemaVersion!=='archive-registration-writer-v1'||report.mode!=='check'||!validSha(report.inputSha)||
+    report.publishable!==true||report.registrationReady!==true||report.needed!==false||
+    report.backlogDeferred!==false||report.status!=='REGISTERED')return null;
+ return report.inputSha;
+}
+
+async function registrationProofFromCommit(run,client,sha,native=false){
+ if(native&&sha!==run.sha){
+  if(!validSha(run.sha))return null;
+  const source=await client.api('/compare/'+run.sha+'...'+sha+'?per_page=1');
+  if(source?.status!=='ahead')return null;
+ }
+ const reach=await client.api('/compare/'+sha+'...main');
+ if(!['ahead','identical'].includes(reach?.status))return null;
+ const object=await client.api('/git/commits/'+sha);
+ const tree=await client.api('/git/trees/'+object.tree.sha+'?recursive=1');
+ if(tree.truncated||!Array.isArray(tree.tree))return null;
+ const files={};
+ for(const item of tree.tree)if(item.type==='blob'&&validSha(item.sha))files[item.path]=item.sha;
+ return {schema:2,run_id:run.id,run_attempt:run.attempt,sourceSha:sha,...proofFromBlobs(files),
+  actualDeployed:false,evidenceSource:native?'native-registration-report':'trusted-git-tree',
+  ...(native?{triggerSha:run.sha}:{})};
+}
 // Only a successful remote push, or an explicit no-change at a verified main
 // commit, establishes the registration outcome. A discarded local commit never does.
-export async function registeredGitProof(run,client,cachedProof=null){
+export async function registeredGitProof(run,client,cachedProof=null,artifacts=null){
  if(cachedProof?.schema===2&&cachedProof.run_id===run.id&&cachedProof.run_attempt===run.attempt&&
-    validSha(cachedProof.sourceSha)&&cachedProof.registry&&cachedProof.evidenceSource!=='diagnostics-and-deploy-job'){
+    validSha(cachedProof.sourceSha)&&cachedProof.registry&&cachedProof.evidenceSource!=='diagnostics-and-deploy-job'&&
+    (!run.nativeRegistration||cachedProof.evidenceSource==='native-registration-report'&&cachedProof.triggerSha===run.sha)){
   // Previously authenticated commit: inspect only its current tree, not the job log or ZIP again.
-  const sha=cachedProof.sourceSha;
-  const reach=await client.api('/compare/'+sha+'...main');
-  if(!['ahead','identical'].includes(reach?.status))return null;
-  const object=await client.api('/git/commits/'+sha);
-  const tree=await client.api('/git/trees/'+object.tree.sha+'?recursive=1');
-  if(tree.truncated||!Array.isArray(tree.tree))return null;
-  const files={};for(const item of tree.tree)if(item.type==='blob'&&validSha(item.sha))files[item.path]=item.sha;
-  return {schema:2,run_id:run.id,run_attempt:run.attempt,sourceSha:sha,
-   ...proofFromBlobs(files),actualDeployed:false,evidenceSource:'trusted-git-tree'};
+  return registrationProofFromCommit(run,client,cachedProof.sourceSha,run.nativeRegistration===true);
  }
  const jobs=await client.api('/actions/runs/'+run.id+'/attempts/'+run.attempt+'/jobs?per_page=100');
+ if(hasSuccessfulRegistrationBinding(run,jobs.jobs)){
+  const candidates=artifacts??(await client.api('/actions/runs/'+run.id+'/artifacts?per_page=100')).artifacts??[];
+  const expected='archive-main-registration-'+run.id+'-'+run.attempt;
+  const matches=candidates.filter(item=>item.name===expected&&!item.expired);
+  if(matches.length!==1)return null;
+  return withTemp(async tmp=>{
+   const zip=path.join(tmp,'registration.zip');
+   if(!(await download(client,matches[0],zip,nativeRegistrationLimit)))return null;
+   const raw=execFileSync('unzip',['-p',zip,'persisted/report.json'],{encoding:'utf8',maxBuffer:1024*1024,timeout:30000});
+   const sha=registeredSnapshotFromReport(raw);
+   return sha?registrationProofFromCommit(run,client,sha,true):null;
+  });
+ }
+ if(run.nativeRegistration)return null;
  const sync=(jobs.jobs||[]).find(x=>x.name==='sync');
  if(!sync||sync.conclusion!=='success')return null;
  const location=await getSigned(client,client.origin+'/actions/jobs/'+sync.id+'/logs');
@@ -80,15 +126,7 @@ export async function registeredGitProof(run,client,cachedProof=null){
  if(candidate&&accepted===candidate&&!/^chore\(archive\): sync registration artifacts/.test(commit.commit?.message||''))return null;
  // A successful push or no-change is only accepted if GitHub confirms the
  // referenced commit is in main's current ancestry (not a discarded local HEAD).
- const reach=await client.api('/compare/'+sha+'...main');
- if(!['ahead','identical'].includes(reach?.status))return null;
- const object=await client.api('/git/commits/'+sha);
- const tree=await client.api('/git/trees/'+object.tree.sha+'?recursive=1');
- if(tree.truncated||!Array.isArray(tree.tree))return null;
- const files={};
- for(const item of tree.tree)if(item.type==='blob'&&validSha(item.sha))files[item.path]=item.sha;
- return {schema:2,run_id:run.id,run_attempt:run.attempt,sourceSha:sha,...proofFromBlobs(files),
-  actualDeployed:false,evidenceSource:'trusted-git-tree'};
+ return registrationProofFromCommit(run,client,sha);
 }
 export function verifiedReleaseSnapshot(raw,run,jobs,isAncestor){
  const rows=raw.split(/\r?\n/).filter(x=>x.includes('='));const fields={};
