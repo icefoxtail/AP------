@@ -1,0 +1,179 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "axis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "C",
+    "Q",
+    "P"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "aq",
+      "refs": [
+        "A",
+        "Q"
+      ]
+    },
+    {
+      "id": "qp",
+      "refs": [
+        "Q",
+        "P"
+      ]
+    }
+  ],
+  "displayLines": [
+    "axis"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "figureRole": "problem",
+  "caption": "직선 위를 움직이는 Q와 원 위를 움직이는 P를 한 위치에 두고 A에서 Q를 거쳐 P로 이어지는 경로를 그렸다.",
+  "accessibilityDescription": "직선 위를 움직이는 Q와 원 위를 움직이는 P를 한 위치에 두고 A에서 Q를 거쳐 P로 이어지는 경로를 그렸다.",
+  "sourceQuote": "점 $A=(0,2)$와 중심이 $(2,10)$이고 반지름이 1인",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "점 $A=(0,2)$와 중심이 $(2,10)$이고 반지름이 1인 원이 있다. 직선 $y=x$ 위의 점 $Q$와 원 위의 점 $P$에 대해 $AQ+QP$가 가장 작을 때, $Q$의 두 좌표의 합은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "직선 위를 움직이는 Q와 원 위를 움직이는 P를 한 위치에 두고 A에서 Q를 거쳐 P로 이어지는 경로를 그렸다."
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 570
+  },
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사3/q12-problem.svg",
+  "reason": "움직이는 두 점을 제한하는 직선과 원, 출발점의 배치를 나타낸다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사3_plans/engine_evidence/q12-problem-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사3_plans/engine_evidence/q12-problem-state.json",
+    "svgPath": "archive/assets/images/26_매산고_2학기_중간_고1_유사3/q12-problem.svg"
+  }
+}

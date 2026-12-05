@@ -1,0 +1,201 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-3"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "C",
+    "H",
+    "P",
+    "Q"
+  ],
+  "displayLines": [
+    "L1"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "O",
+        "P"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 474
+  },
+  "coordinateLabels": [
+    "O"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "접힌 자국은 $OO'$의 수직이등분선이다. $O$에서 현에 내린",
+  "caption": "접힌 직선이 두 중심 O와 C를 이은 선분을 H에서 수직이등분한다. 중심에서 현에 내린 수선은 현도 이등분한다.",
+  "accessibilityDescription": "접힌 직선이 두 중심 O와 C를 이은 선분을 H에서 수직이등분한다. 중심에서 현에 내린 수선은 현도 이등분한다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "반지름이 $5$인 원 모양 종이의 중심 $O$를 접어 점 $O'$에 포갰다. 접힌 자국은 원의 현 $PQ$이며 $PQ=8$이다. $OO'$의 길이는?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "접힌 직선이 두 중심 O와 C를 이은 선분을 H에서 수직이등분한다. 중심에서 현에 내린 수선은 현도 이등분한다."
+  ],
+  "assetPath": "assets/images/26_팔마고_2학기_중간_고1_유사/q17-solution.svg",
+  "reason": "접힌 직선이 두 중심 O와 C를 이은 선분을 H에서 수직이등분한다. 중심에서 현에 내린 수선은 현도 이등분한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사_plans/engine_evidence/q17-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사_plans/engine_evidence/q17-solution-state.json",
+    "svgPath": "archive/assets/images/26_팔마고_2학기_중간_고1_유사/q17-solution.svg"
+  }
+}

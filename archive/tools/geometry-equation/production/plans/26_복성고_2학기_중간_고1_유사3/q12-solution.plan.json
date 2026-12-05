@@ -1,0 +1,69 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "13",
+          "-6",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1.0,
+      7.0
+    ],
+    "viewport": [
+      -2.0,
+      8.0,
+      0.0,
+      15.0
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "3",
+        "y": "4"
+      },
+      {
+        "id": "T",
+        "x": "4",
+        "y": "5"
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "k",
+        "slope": "2",
+        "intercept": "-3",
+        "intersectionX": [
+          "4"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "포물선 $y=x^2-6x+13$에 접하면서 기울기가 $2$인 직선이 원점 중심인 원에도 접한다. 이 원의 반지름을 $r$라 할 때 $5r^2$은?",
+  "caption": "원의 중심과 직선 사이의 거리에서 정한 공통 접선과 포물선의 교점은 T 하나이다. 접선과 포물선의 식을 연립하면 중근을 얻는다.",
+  "accessibilityDescription": "원의 중심과 직선 사이의 거리에서 정한 공통 접선과 포물선의 교점은 T 하나이다. 접선과 포물선의 식을 연립하면 중근을 얻는다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "포물선 $y=x^2-6x+13$에 접하면서 기울기가 $2$인 직선이 원점 중심인 원에도 접한다. 이 원의 반지름을 $r$라 할 때 $5r^2$은?",
+      "mappedTo": "graphPlan.referenceLines"
+    }
+  ],
+  "newVisualInformation": [
+    "원의 중심과 직선 사이의 거리에서 정한 공통 접선과 포물선의 교점은 T 하나이다. 접선과 포물선의 식을 연립하면 중근을 얻는다."
+  ]
+}

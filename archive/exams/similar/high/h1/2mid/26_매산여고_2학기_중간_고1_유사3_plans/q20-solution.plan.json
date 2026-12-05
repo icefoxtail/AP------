@@ -1,0 +1,227 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "diag",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "v",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "u",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "u",
+          "diag"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "u",
+          "v"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "D",
+    "E"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "O",
+        "E"
+      ]
+    },
+    {
+      "id": "s6",
+      "refs": [
+        "E",
+        "D"
+      ]
+    }
+  ],
+  "displayLines": [
+    "diag",
+    "v"
+  ],
+  "displayCircles": [],
+  "figureRole": "solution",
+  "caption": "반사 조건이 정하는 삼각형에서 두 교점을 잇는 선분과 원점에서의 한 반직선이 수직이다.",
+  "accessibilityDescription": "반사 조건이 정하는 삼각형에서 두 교점을 잇는 선분과 원점에서의 한 반직선이 수직이다.",
+  "sourceQuote": "$A=(2t,t)$, $B=(0,2t)$이고 $AB$는 $y=2",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "양의 $y$축 위의 점 $B$와 제1사분면의 점 $A$는 $OA=AB$를 만족한다. $A$의 $y=x$ 대칭점은 $y=2x$ 위에 있다. $AB$와 $y=x$, $y=2x$의 교점을 차례로 $D,E$라 할 때 삼각형 $ODE$의 외접원의 지름이 $4\\sqrt2$이다. $OB$의 길이는?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "반사 조건이 정하는 삼각형에서 두 교점을 잇는 선분과 원점에서의 한 반직선이 수직이다."
+  ],
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  },
+  "assetPath": "assets/images/26_매산여고_2학기_중간_고1_유사3/q20-solution.svg",
+  "reason": "반사 조건이 정하는 삼각형에서 두 교점을 잇는 선분과 원점에서의 한 반직선이 수직이다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사3_plans/engine_evidence/q20-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사3_plans/engine_evidence/q20-solution-state.json",
+    "svgPath": "archive/assets/images/26_매산여고_2학기_중간_고1_유사3/q20-solution.svg"
+  }
+}

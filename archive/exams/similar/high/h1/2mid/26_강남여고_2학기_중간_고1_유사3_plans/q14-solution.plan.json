@@ -1,0 +1,148 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "D",
+        "A"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "caption": "두 삼각형의 같은 높이를 기준으로 밑변의 길이를 비교한다.",
+  "accessibilityDescription": "두 삼각형의 같은 높이를 기준으로 밑변의 길이를 비교한다.",
+  "sourceQuote": "넓이의 비는 밑변이 같으면 높이의 비이고 높이가 같으면 밑변의 ",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "$A=(1,6)$, $C=(7,0)$이고 $B=(3,0)$이다. $x$축 위에서 $C$의 오른쪽에 있는 점 $D=(d,0)$가 삼각형 $ACD$와 $ABC$의 넓이를 같게 한다. $d$의 값은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "두 삼각형의 같은 높이를 기준으로 밑변의 길이를 비교한다."
+  ],
+  "figureRole": "solution",
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고1_유사3/q14-solution.svg",
+  "reason": "두 삼각형의 같은 높이를 기준으로 밑변의 길이를 비교한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사3_plans/engine_evidence/q14-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사3_plans/engine_evidence/q14-solution-state.json",
+    "svgPath": "archive/assets/images/26_강남여고_2학기_중간_고1_유사3/q14-solution.svg"
+  }
+}

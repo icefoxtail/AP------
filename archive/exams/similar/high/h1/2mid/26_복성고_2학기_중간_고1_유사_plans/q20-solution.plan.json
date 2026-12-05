@@ -1,0 +1,113 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-7"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "P",
+        "H"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayLines": [
+    "L1"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "⑴ $PH$의 기울기는 $(5-1)/(4-1)=4/3$이므로 원",
+  "caption": "점 P에서 직선에 내린 수선이 H에서 직선과 직각으로 만난다.",
+  "accessibilityDescription": "점 P에서 직선에 내린 수선이 H에서 직선과 직각으로 만난다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "점 $P(4,5)$에서 직선 $ax+by=5$에 내린 수선의 발은 $H(1,1)$이다. ⑴ $a:b$를 구하고 ⑵ $a,b$를 각각 구하시오. (각 2점)",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "점 P에서 직선에 내린 수선이 H에서 직선과 직각으로 만난다."
+  ],
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사/q20-solution.svg",
+  "reason": "점 P에서 직선에 내린 수선이 H에서 직선과 직각으로 만난다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사_plans/engine_evidence/q20-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사_plans/engine_evidence/q20-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사/q20-solution.svg"
+  }
+}

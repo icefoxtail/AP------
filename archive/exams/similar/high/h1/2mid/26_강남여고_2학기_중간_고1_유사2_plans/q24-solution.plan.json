@@ -1,0 +1,80 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "6",
+      "-1"
+    ],
+    "domain": [
+      0,
+      6
+    ],
+    "viewport": [
+      0,
+      6,
+      2,
+      11
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        1,
+        5
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": 5
+      },
+      {
+        "id": "B",
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "lines": [
+      {
+        "id": "g",
+        "slope": "0",
+        "intercept": "5",
+        "through": [
+          "A",
+          "B"
+        ]
+      }
+    ]
+  },
+  "caption": "두 끝점을 잇는 밑변과 그 사이의 포물선 호에서 삼각형 높이가 변하는 모습을 비교한다.",
+  "accessibilityDescription": "두 끝점을 잇는 밑변과 그 사이의 포물선 호에서 삼각형 높이가 변하는 모습을 비교한다.",
+  "sourceQuote": "포물선과 두 끝점을 이은 직선 사이의 높이 차를 이차식으로 나타",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선 $y=-x^2+6x$ 위의 $A=(1,5),B=(5,5)$ 사이에서 $P$가 움직인다. 삼각형 $ABP$의 넓이가 최대일 때 $P$의 $y$좌표를 풀이와 함께 구하시오.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "두 끝점을 잇는 밑변과 그 사이의 포물선 호에서 삼각형 높이가 변하는 모습을 비교한다."
+  ],
+  "figureRole": "solution",
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고1_유사2/q24-solution.svg",
+  "reason": "두 끝점을 잇는 밑변과 그 사이의 포물선 호에서 삼각형 높이가 변하는 모습을 비교한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사2_plans/engine_evidence/q24-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사2_plans/engine_evidence/q24-solution-state.json",
+    "svgPath": "archive/assets/images/26_강남여고_2학기_중간_고1_유사2/q24-solution.svg"
+  }
+}

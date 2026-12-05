@@ -1,0 +1,39 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A",
+        "count": "48",
+        "countUnit": "명"
+      },
+      {
+        "id": "B",
+        "count": "35",
+        "countUnit": "명"
+      }
+    ],
+    "shade": "(A-B)∪(B-A)"
+  },
+  "sourceQuote": "교집합 인원을 $t$라 하면 정확히 하나를 본 인원은 $(48-",
+  "caption": "두 전시를 모두 본 영역을 제외하면 정확히 하나만 본 두 영역이 남는다.",
+  "accessibilityDescription": "두 전시를 모두 본 영역을 제외하면 정확히 하나만 본 두 영역이 남는다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "전시 $A$를 본 학생은 $48$명, $B$를 본 학생은 $35$명이다. 두 전시를 모두 본 학생은 $12$명 이상 $20$명 이하이다. 정확히 한 전시만 본 학생 수의 최댓값에서 최솟값을 뺀 값은?",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "두 전시를 모두 본 영역을 제외하면 정확히 하나만 본 두 영역이 남는다."
+  ],
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사2/q15-solution.svg",
+  "reason": "두 전시를 모두 본 영역을 제외하면 정확히 하나만 본 두 영역이 남는다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사2_plans/engine_evidence/q15-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사2_plans/engine_evidence/q15-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사2/q15-solution.svg"
+  }
+}

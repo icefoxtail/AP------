@@ -1,0 +1,166 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bis",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "side",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "bis",
+          "side"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "caption": "각 B의 이등분선이 맞은편 변 AC와 만나는 점이 D이다.",
+  "accessibilityDescription": "각 B의 이등분선이 맞은편 변 AC와 만나는 점이 D이다.",
+  "sourceQuote": "삼각형 $ABC$의 꼭짓점은 $A=(3,4)$, $B=(0,0)",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "삼각형 $ABC$의 꼭짓점은 $A=(3,4)$, $B=(0,0)$, $C=(10,0)$이다. $\\angle B$의 이등분선이 $AC$와 만나는 점을 $D$라 한다. $D$의 $x$좌표를 $d$라 할 때 $3d$의 값은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "각 B의 이등분선이 맞은편 변 AC와 만나는 점이 D이다."
+  ],
+  "figureRole": "problem",
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고1_유사3/q11-problem.svg",
+  "reason": "각 B의 이등분선이 맞은편 변 AC와 만나는 점이 D이다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사3_plans/engine_evidence/q11-problem-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사3_plans/engine_evidence/q11-problem-state.json",
+    "svgPath": "archive/assets/images/26_강남여고_2학기_중간_고1_유사3/q11-problem.svg"
+  }
+}

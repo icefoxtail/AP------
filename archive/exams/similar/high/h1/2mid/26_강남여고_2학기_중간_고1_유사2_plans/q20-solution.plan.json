@@ -1,0 +1,210 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ax",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "diag",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "A",
+          "diag"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "B",
+          "ax"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_THROUGH_3",
+        "inputs": [
+          "A",
+          "O",
+          "C"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "O",
+    "B",
+    "C"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "O",
+        "C"
+      ]
+    }
+  ],
+  "displayLines": [
+    "ax",
+    "diag"
+  ],
+  "displayCircles": [
+    "circ"
+  ],
+  "rightAngles": [
+    {
+      "id": "right1",
+      "refs": [
+        "A",
+        "O",
+        "C"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "caption": "두 번 대칭한 점으로 삼각형을 그리고 세 꼭짓점을 지나는 외접원을 함께 확인한다.",
+  "accessibilityDescription": "두 번 대칭한 점으로 삼각형을 그리고 세 꼭짓점을 지나는 외접원을 함께 확인한다.",
+  "sourceQuote": "대칭이동으로 꼭짓점의 좌표를 정하고 직각삼각형의 외접원 반지름은",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "$A=(a,1)$에서 $y=x$ 대칭한 점을 $B$, $B$에서 $x$축 대칭한 점을 $C$라 한다. $a>1$이고 삼각형 $AOC$의 외접원 반지름의 제곱이 $13$일 때 $a^2$은? ($O$는 원점이다.)",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "두 번 대칭한 점으로 삼각형을 그리고 세 꼭짓점을 지나는 외접원을 함께 확인한다."
+  ],
+  "figureRole": "solution",
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고1_유사2/q20-solution.svg",
+  "reason": "두 번 대칭한 점으로 삼각형을 그리고 세 꼭짓점을 지나는 외접원을 함께 확인한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사2_plans/engine_evidence/q20-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사2_plans/engine_evidence/q20-solution-state.json",
+    "svgPath": "archive/assets/images/26_강남여고_2학기_중간_고1_유사2/q20-solution.svg"
+  }
+}

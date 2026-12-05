@@ -1,0 +1,89 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "elements": [
+      {
+        "text": "8",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "10",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "2",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "4",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "6",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "12",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "1",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "3",
+        "in": [
+          "B"
+        ]
+      }
+    ],
+    "shade": "A-B"
+  },
+  "sourceQuote": "$A=\\{2,4,6,8,10,12\\}$이고 $B=\\{1,2,3,",
+  "caption": "짝수 집합과 약수 집합의 공통 원소를 제외하면 짝수 집합에만 8과 10이 남는다.",
+  "accessibilityDescription": "짝수 집합과 약수 집합의 공통 원소를 제외하면 짝수 집합에만 8과 10이 남는다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "$A$는 $12$ 이하의 양의 짝수의 집합이고 $B$는 $12$의 양의 약수의 집합이다. $A$에 속하면서 $B$에는 속하지 않는 원소의 합은?",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "짝수 집합과 약수 집합의 공통 원소를 제외하면 짝수 집합에만 8과 10이 남는다."
+  ],
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사/q02-solution.svg",
+  "reason": "짝수 집합과 약수 집합의 공통 원소를 제외하면 짝수 집합에만 8과 10이 남는다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사_plans/engine_evidence/q02-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사_plans/engine_evidence/q02-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사/q02-solution.svg"
+  }
+}

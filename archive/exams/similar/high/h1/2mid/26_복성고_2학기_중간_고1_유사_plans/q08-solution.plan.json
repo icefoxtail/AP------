@@ -1,0 +1,236 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "16",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-12",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "16",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "12",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "rational",
+            "numerator": "4",
+            "denominator": "3"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "rational",
+            "numerator": "-20",
+            "denominator": "3"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "rational",
+            "numerator": "-4",
+            "denominator": "3"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "rational",
+            "numerator": "20",
+            "denominator": "3"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "conditionAudits": [
+      {
+        "id": "tan1",
+        "kind": "TANGENCY_AT_POINT",
+        "refs": [
+          "circle",
+          "T1",
+          "L1"
+        ],
+        "sourceConditionId": "condition"
+      },
+      {
+        "id": "tan2",
+        "kind": "TANGENCY_AT_POINT",
+        "refs": [
+          "circle",
+          "T2",
+          "L2"
+        ],
+        "sourceConditionId": "condition"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "P",
+    "T1",
+    "T2"
+  ],
+  "displayLines": [
+    "L1",
+    "L2"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "C",
+        "T1"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "C",
+        "T2"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 515
+  },
+  "coordinateLabels": [],
+  "figureRole": "solution",
+  "sourceQuote": "직선 $x=5$는 원에 접하지 않으므로 접선을 $mx-y-5m=",
+  "caption": "외부점 (5,0)에서 그은 두 접선과 각 접점에 이르는 반지름은 각각 직각으로 만난다.",
+  "accessibilityDescription": "외부점 (5,0)에서 그은 두 접선과 각 접점에 이르는 반지름은 각각 직각으로 만난다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "점 $(5,0)$을 지나는 직선이 원 $x^2+y^2=16$에 접할 때, 그 기울기를 $m$이라 하자. $9m^2$의 값은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "외부점 (5,0)에서 그은 두 접선과 각 접점에 이르는 반지름은 각각 직각으로 만난다."
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinatePlacement": "PANEL",
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사/q08-solution.svg",
+  "reason": "외부점 (5,0)에서 그은 두 접선과 각 접점에 이르는 반지름은 각각 직각으로 만난다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사_plans/engine_evidence/q08-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사_plans/engine_evidence/q08-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사/q08-solution.svg"
+  }
+}

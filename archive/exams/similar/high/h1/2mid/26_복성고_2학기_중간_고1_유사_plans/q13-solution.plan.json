@@ -1,0 +1,169 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-6"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-6"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "B",
+        "P"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayLines": [
+    "L1",
+    "L2"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "대칭인 직선은 $x+2y=6$이다. 두 직선의 $x$절편은 각각",
+  "caption": "서로 대칭인 두 직선의 교점 P와 두 절편 A, B가 만드는 삼각형에서 축을 밑변으로 잡는다.",
+  "accessibilityDescription": "서로 대칭인 두 직선의 교점 P와 두 절편 A, B가 만드는 삼각형에서 축을 밑변으로 잡는다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "직선 $2x+y=6$과 이를 $y=x$에 대하여 대칭이동한 직선 및 $x$축으로 둘러싸인 삼각형의 넓이는?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "서로 대칭인 두 직선의 교점 P와 두 절편 A, B가 만드는 삼각형에서 축을 밑변으로 잡는다."
+  ],
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사/q13-solution.svg",
+  "reason": "서로 대칭인 두 직선의 교점 P와 두 절편 A, B가 만드는 삼각형에서 축을 밑변으로 잡는다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사_plans/engine_evidence/q13-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사_plans/engine_evidence/q13-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사/q13-solution.svg"
+  }
+}

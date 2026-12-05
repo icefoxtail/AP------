@@ -1,0 +1,106 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-10"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "P"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayLines": [
+    "L1"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "직선 $y-1=k(x-2)$와 점 $A(5,5)$ 사이의 거리가 최대일 때의 $k$를 $t$, 그 최대 거리를 $d$라 한다. $4t+d$의 값은?",
+  "caption": "고정점 P를 지나는 직선 중 선분 AP와 수직인 직선에서 점 A와의 거리가 최대가 된다.",
+  "accessibilityDescription": "고정점 P를 지나는 직선 중 선분 AP와 수직인 직선에서 점 A와의 거리가 최대가 된다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "직선 $y-1=k(x-2)$와 점 $A(5,5)$ 사이의 거리가 최대일 때의 $k$를 $t$, 그 최대 거리를 $d$라 한다. $4t+d$의 값은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "고정점 P를 지나는 직선 중 선분 AP와 수직인 직선에서 점 A와의 거리가 최대가 된다."
+  ]
+}

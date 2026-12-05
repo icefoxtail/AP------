@@ -1,0 +1,1203 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사2.js",
+  "sourceGitBlobSha": "f843ac1a34dab1b6f60e6c9ed37d3c503c7a46e7",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "GPT-6 Astra",
+    "at": "2026-12-05"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "stage": "candidate",
+    "basis": "최종 발문과 풀이의 인용 및 현행 4칸 용어 사전"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "세 점 $(1,4)$, $(a,10)$, $(5,12)$가 한 직선 위에 있다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "세 점 $(1,4)$, $(a,10)$, $(5,12)$가 한 직선 위에 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$a$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "양 끝 두 점의 기울기는 $(12-4)/(5-1)=2$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "$y=10$을 넣으면 $6=2(a-1)$이므로 $a=4$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 대입에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_789fa8cf6c77a6570a0c7eb0b49237d510dcbabb9224c99607fb9e6182a22c6a"
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "$U=\\{1,2,3,4,5,6,7,8\\}$에서 $A$는 짝수의 집합, $B$는 $6$의 양의 약수의 집합이다."
+          },
+          {
+            "term": "여집합",
+            "src": "stem",
+            "quote": "$A^C\\cap B$에 속하는 원소들의 합은?"
+          },
+          {
+            "term": "교집합",
+            "src": "stem",
+            "quote": "$A^C\\cap B$에 속하는 원소들의 합은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "$A^C\\cap B$에 속하는 원소들의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "원소",
+            "src": "solution",
+            "quote": "두 집합의 공통 원소는 $1,3$이므로 합은 $4$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "여집합",
+            "src": "solution",
+            "quote": "$A^C=\\{1,3,5,7\\}$, $B=\\{1,2,3,6\\}$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 여집합에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_f1a4503547dd1dab2cc5eec6870ecb4c679eca9b8545a0a48d1960d2d9b5708c"
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "직선 $4x+3y+c=0$과 점 $(1,2)$ 사이의 거리는 $2$이다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "직선 $4x+3y+c=0$과 점 $(1,2)$ 사이의 거리는 $2$이다."
+          },
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "직선 $4x+3y+c=0$과 점 $(1,2)$ 사이의 거리는 $2$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$c$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "거리는 $|4+6+c|/5$이므로 $|10+c|=10$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 절댓값에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "거리는 $|4+6+c|/5$이므로 $|10+c|=10$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "$c=0$ 또는 $c=-20$인데 원점을 지나는 경우는 $c=0$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 경우분류에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_598686fc51788afa93814112d30426c6f79c6571bd15bbeea44276ed0cbab2f2"
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "직선 $3x+y=9$를 $x$축 방향으로 $a$, $y$축 방향으로 $-2$만큼 평행이동했더니 직선의 $x$절편이 $4$가 되었다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$3a$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "점 $(4,0)$을 대입하면 $12=7+3a$이므로 $3a=5$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_bd76dd7c2abca1a55f34eb372c6854bbacfdd4678b2f7a158a9e59d151e76587"
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "수직선에서 좌표 $a$인 점과 좌표 $-2$인 점 사이의 거리는?"
+          },
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "점 $(a,4)$와 $(1,1)$ 사이의 거리가 $5$이고 $a>1$이다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "수직선에서 좌표 $a$인 점과 좌표 $-2$인 점 사이의 거리는?"
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 $(a,4)$와 $(1,1)$ 사이의 거리가 $5$이고 $a>1$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "수직선에서 좌표 $a$인 점과 좌표 $-2$인 점 사이의 거리는?"
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "수직선에서 좌표 $a$인 점과 좌표 $-2$인 점 사이의 거리는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "평면에서의 거리 조건은 $(a-1)^2+3^2=25$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "수직선에서 두 점 사이 거리는 $|5-(-2)|=7$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 절댓값에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "수선",
+            "src": "solution",
+            "quote": "수직선에서 두 점 사이 거리는 $|5-(-2)|=7$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 수선에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "수선",
+            "src": "stem",
+            "quote": "수직선에서 좌표 $a$인 점과 좌표 $-2$인 점 사이의 거리는?"
+          }
+        ]
+      },
+      "questionUid": "qid_v1_6f14f75656ebd462e10c13cbf643f8bbf23d452ef9de631ff7565d6f7b0cad22"
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "직선 $y=mx$는 $4x-2y+1=0$에 평행하고 $y=nx+3$은 $x+3y-9=0$에 수직이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$m^2+n^2$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "둘째 기준 직선의 기울기는 $-1/3$이므로 수직인 직선의 기울기는 $n=3$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "수선",
+            "src": "solution",
+            "quote": "둘째 기준 직선의 기울기는 $-1/3$이므로 수직인 직선의 기울기는 $n=3$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 수선에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "직선 $y=mx$는 $4x-2y+1=0$에 평행하고 $y=nx+3$은 $x+3y-9=0$에 수직이다."
+          },
+          {
+            "term": "수선",
+            "src": "stem",
+            "quote": "직선 $y=mx$는 $4x-2y+1=0$에 평행하고 $y=nx+3$은 $x+3y-9=0$에 수직이다."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_10631535bd229490ce781429a0f23887e8b99b9e4eb993f8f4cf516efb9cc125"
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "직선의 두 절편으로 정해진 점 $A(6,0)$, $B(0,9)$를 잇는 선분에서 점 $C$의 $x$좌표는 $2$이다."
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "직선의 두 절편으로 정해진 점 $A(6,0)$, $B(0,9)$를 잇는 선분에서 점 $C$의 $x$좌표는 $2$이다."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "직선의 두 절편으로 정해진 점 $A(6,0)$, $B(0,9)$를 잇는 선분에서 점 $C$의 $x$좌표는 $2$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "$AC:CB=p:1$이라 할 때 $p$와 $C$의 $y$좌표의 합은?"
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "$AC:CB=p:1$이라 할 때 $p$와 $C$의 $y$좌표의 합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "내분",
+            "src": "solution",
+            "quote": "$x$좌표의 감소가 $A$에서 $C$까지 $4$, $C$에서 $B$까지 $2$이므로 $p=2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 계산을 통해 내분의 관계를 적용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_d31c2b67094d8ff4b5fd31cff3dac0183d56f2d81fe6380105f12079fe876f9d"
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $x^2+y^2=25$의 외부점 $(13,0)$에서 그은 접선 중 기울기가 양수인 직선의 $y$절편을 $b$라 한다."
+          },
+          {
+            "term": "접선",
+            "src": "stem",
+            "quote": "원 $x^2+y^2=25$의 외부점 $(13,0)$에서 그은 접선 중 기울기가 양수인 직선의 $y$절편을 $b$라 한다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "원 $x^2+y^2=25$의 외부점 $(13,0)$에서 그은 접선 중 기울기가 양수인 직선의 $y$절편을 $b$라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$-12b$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "$144m^2=25$에서 양의 기울기 $m=5/12$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "접함",
+            "src": "solution",
+            "quote": "수직선 $x=13$은 접하지 않는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 접함에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "수선",
+            "src": "solution",
+            "quote": "수직선 $x=13$은 접하지 않는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 수선에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "접선을 $y=m(x-13)$이라 두면 원점과의 거리가 $5$이므로 $(13m)^2=25(m^2+1)$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "원 $x^2+y^2=25$의 외부점 $(13,0)$에서 그은 접선 중 기울기가 양수인 직선의 $y$절편을 $b$라 한다."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_a21079c2079c15c3dd8e9b9ca1e7570b3568c9208cd44e4083018096ecb6eafe"
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "이 직선이 지나지 않는 사분면은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "이 직선이 지나지 않는 사분면은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "기울기가 음수이고 $y$절편도 음수이므로 $x>0$일 때 $y<0$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "절편",
+            "src": "solution",
+            "quote": "기울기가 음수이고 $y$절편도 음수이므로 $x>0$일 때 $y<0$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "부호",
+            "src": "solution",
+            "quote": "기울기가 음수이고 $y$절편도 음수이므로 $x>0$일 때 $y<0$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 부호에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "사분면",
+            "src": "solution",
+            "quote": "따라서 제1사분면을 지나지 않는다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "사분면",
+            "src": "stem",
+            "quote": "이 직선이 지나지 않는 사분면은?"
+          }
+        ]
+      },
+      "questionUid": "qid_v1_71c547beeb2d3be90a947c63369fc6d2b0dc5fdc0f8e3dccb7ed0dbe87ef5a06"
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "$x^2+y^2-6x+4y+k=0$이 나타내는 원의 반지름이 $2$ 이상 $4$ 이하가 되는 정수 $k$의 개수는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "$x^2+y^2-6x+4y+k=0$이 나타내는 원의 반지름이 $2$ 이상 $4$ 이하가 되는 정수 $k$의 개수는?"
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$x^2+y^2-6x+4y+k=0$이 나타내는 원의 반지름이 $2$ 이상 $4$ 이하가 되는 정수 $k$의 개수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "완전제곱으로 바꾸면 $(x-3)^2+(y+2)^2=13-k$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 완전제곱식에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "$x^2+y^2-6x+4y+k=0$이 나타내는 원의 반지름이 $2$ 이상 $4$ 이하가 되는 정수 $k$의 개수는?"
+          }
+        ]
+      },
+      "questionUid": "qid_v1_776b7cdba3dfa8ecee639df6c1494240409cd81c9b4a6c102614db8ce36fe310"
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 $A(2,1)$에서 $y$축 위의 점 $P$를 거쳐 $B(4,7)$로 갈 때 $AP+PB$가 최소이다."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "$P$의 $y$좌표는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "$P$의 $y$좌표는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭이동",
+            "src": "solution",
+            "quote": "$A$의 $y$축 대칭점은 $A'=(-2,1)$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 대칭이동에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "최단거리",
+            "src": "solution",
+            "quote": "$AP=A'P$이므로 최단 경로는 선분 $A'B$를 따라간다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 최단거리에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "$A'B$의 기울기는 $(7-1)/(4+2)=1$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "교점",
+            "src": "solution",
+            "quote": "$x=-2$에서 $0$까지 $2$ 증가하므로 교점의 $y$좌표는 $1+2=3$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_d1fdf1c089a5bd3880e3a0eec4eca4d91abaf1acac648ca9600a12bc2642197a"
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "기울기가 $-1$이고 $y$절편이 음수인 직선이 원 $x^2+y^2=18$에 접한다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "기울기가 $-1$이고 $y$절편이 음수인 직선이 원 $x^2+y^2=18$에 접한다."
+          },
+          {
+            "term": "포물선",
+            "src": "stem",
+            "quote": "이 직선이 포물선 $y=x^2+3x+k$에도 접할 때 $k$의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "이 직선이 포물선 $y=x^2+3x+k$에도 접할 때 $k$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "접함",
+            "src": "solution",
+            "quote": "접하므로 $16-4(k+6)=0$에서 $k=-2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 접함에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "교점",
+            "src": "solution",
+            "quote": "포물선과의 교점 방정식은 $x^2+4x+k+6=0$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "접선을 $y=-x+b$라 두면 $|b|/\\sqrt2=\\sqrt{18}$에서 $b=-6$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 절댓값에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "방정식",
+            "src": "solution",
+            "quote": "포물선과의 교점 방정식은 $x^2+4x+k+6=0$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "기울기가 $-1$이고 $y$절편이 음수인 직선이 원 $x^2+y^2=18$에 접한다."
+          },
+          {
+            "term": "접함",
+            "src": "stem",
+            "quote": "기울기가 $-1$이고 $y$절편이 음수인 직선이 원 $x^2+y^2=18$에 접한다."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_fe42d2dd238762734d7ecb412eb5278a3b2c1f000f360ce64156ca6683f1ac9d"
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "직선 $3x+y=8$을 $y=x$에 대하여 대칭이동한 직선을 $m$이라 하자."
+          },
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "두 직선의 교점과 두 직선의 $y$절편으로 만든 삼각형 넓이의 $3$배는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "두 직선의 교점과 두 직선의 $y$절편으로 만든 삼각형 넓이의 $3$배는?"
+          },
+          {
+            "term": "절편",
+            "src": "stem",
+            "quote": "두 직선의 교점과 두 직선의 $y$절편으로 만든 삼각형 넓이의 $3$배는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "절편",
+            "src": "solution",
+            "quote": "두 직선의 교점은 $(2,2)$이고 $y$절편은 각각 $8$, $8/3$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "교점",
+            "src": "solution",
+            "quote": "두 직선의 교점은 $(2,2)$이고 $y$절편은 각각 $8$, $8/3$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "높이",
+            "src": "solution",
+            "quote": "$y$축 위 밑변은 $16/3$, 높이는 $2$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "넓이는 $16/3$이고 그 세 배는 $16$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_d62c8572ed6da929f325c5b1dca6610175003b15b4568867c6d7507b32d2bc02"
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "$1$부터 $90$까지의 자연수 중 $18$과 서로소이고 $50$보다 큰 수는 몇 개인가?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "$1$부터 $90$까지의 자연수 중 $18$과 서로소이고 $50$보다 큰 수는 몇 개인가?"
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$1$부터 $90$까지의 자연수 중 $18$과 서로소이고 $50$보다 큰 수는 몇 개인가?"
+          }
+        ],
+        "method": [
+          {
+            "term": "배수",
+            "src": "solution",
+            "quote": "$51$부터 $90$까지의 $40$개에서 $2$의 배수 $20$개와 $3$의 배수 $14$개를 빼고 $6$의 배수 $7$개를 더한다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "$1$부터 $90$까지의 자연수 중 $18$과 서로소이고 $50$보다 큰 수는 몇 개인가?"
+          },
+          {
+            "term": "서로소",
+            "src": "stem",
+            "quote": "$1$부터 $90$까지의 자연수 중 $18$과 서로소이고 $50$보다 큰 수는 몇 개인가?"
+          }
+        ]
+      },
+      "questionUid": "qid_v1_399b14100b7712deba31377f7c85b2857194a19731fea03df4ba4f6d601a65ce"
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "정확히 한 전시만 본 학생 수의 최댓값에서 최솟값을 뺀 값은?"
+          },
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "정확히 한 전시만 본 학생 수의 최댓값에서 최솟값을 뺀 값은?"
+          },
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "정확히 한 전시만 본 학생 수의 최댓값에서 최솟값을 뺀 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "교집합",
+            "src": "solution",
+            "quote": "교집합 인원을 $t$라 하면 정확히 하나를 본 인원은 $(48-t)+(35-t)=83-2t$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_e306496063bc1dfb3372b0e1a2870dc9a2e54d2051c21235f33c1c6d6a1671ad"
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "합집합",
+            "src": "stem",
+            "quote": "집합 $U=\\{1,2,3,4,5,6,7\\}$에서 $A\\cup B=U$, $A\\cap B=\\{1,4\\}$이다."
+          },
+          {
+            "term": "교집합",
+            "src": "stem",
+            "quote": "집합 $U=\\{1,2,3,4,5,6,7\\}$에서 $A\\cup B=U$, $A\\cap B=\\{1,4\\}$이다."
+          },
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "집합 $U=\\{1,2,3,4,5,6,7\\}$에서 $A\\cup B=U$, $A\\cap B=\\{1,4\\}$이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "$S(X)$를 $X$의 원소의 합이라 할 때, $S(A)S(B)$의 최솟값은?"
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "$S(X)$를 $X$의 원소의 합이라 할 때, $S(A)S(B)$의 최솟값은?"
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$S(X)$를 $X$의 원소의 합이라 할 때, $S(A)S(B)$의 최솟값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "모든 나머지를 한쪽에 넣으면 $t=0$이 가능하므로 최솟값은 $140$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 대입에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_43c234a8a6579a6989b04f593264a049fefe8f9aed4aa17ad9f4df6e54f9accd"
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "부분집합",
+            "src": "stem",
+            "quote": "전체집합 $U$의 부분집합 $A,B$에 대하여, 식 $(A^C\\cup B)^C$가 나타내는 집합은?"
+          },
+          {
+            "term": "합집합",
+            "src": "stem",
+            "quote": "전체집합 $U$의 부분집합 $A,B$에 대하여, 식 $(A^C\\cup B)^C$가 나타내는 집합은?"
+          },
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "전체집합 $U$의 부분집합 $A,B$에 대하여, 식 $(A^C\\cup B)^C$가 나타내는 집합은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "전체집합 $U$의 부분집합 $A,B$에 대하여, 식 $(A^C\\cup B)^C$가 나타내는 집합은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "차집합",
+            "src": "solution",
+            "quote": "$A$에는 속하되 $B$에는 속하지 않는 원소이므로 차집합 $A-B$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "교집합",
+            "src": "solution",
+            "quote": "드모르간 법칙으로 합집합의 여집합을 바꾸면 $(A^C)^C\\cap B^C=A\\cap B^C$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 교집합에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "합집합",
+            "src": "solution",
+            "quote": "드모르간 법칙으로 합집합의 여집합을 바꾸면 $(A^C)^C\\cap B^C=A\\cap B^C$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "여집합",
+            "src": "solution",
+            "quote": "드모르간 법칙으로 합집합의 여집합을 바꾸면 $(A^C)^C\\cap B^C=A\\cap B^C$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_bf9bd27d2278065a0eab47d75b1f97b09fc665b2a60adad40134057d99580864"
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 $(2,0)$에서 시작한다."
+          },
+          {
+            "term": "대칭이동",
+            "src": "stem",
+            "quote": "$x>y$일 때에는 직선 $y=x$에 대하여 대칭이동하고, 그 밖에는 가로로 $2$만큼 이동한다."
+          },
+          {
+            "term": "평행이동",
+            "src": "stem",
+            "quote": "$x>y$일 때에는 직선 $y=x$에 대하여 대칭이동하고, 그 밖에는 가로로 $2$만큼 이동한다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "$x>y$일 때에는 직선 $y=x$에 대하여 대칭이동하고, 그 밖에는 가로로 $2$만큼 이동한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "처음 $10$번의 이동거리의 합을 $a+b\\sqrt2$라 할 때 $a+b$의 값은?"
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "처음 $10$번의 이동거리의 합을 $a+b\\sqrt2$라 할 때 $a+b$의 값은?"
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "처음 $10$번의 이동거리의 합을 $a+b\\sqrt2$라 할 때 $a+b$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행이동",
+            "src": "solution",
+            "quote": "마지막 점은 처음 점을 $(2,2)$만큼 옮긴 것이므로 이후 세 번씩 같은 길이가 반복된다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 평행이동에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_dc54d6023693b4b786f255d912c33316f73aac40880b6f6880e9994ae1592d32"
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 $P$는 중심 $(4,2)$이고 $y$축과 만나지 않는 반지름 $2$의 원 위를 움직인다."
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "점 $P$는 중심 $(4,2)$이고 $y$축과 만나지 않는 반지름 $2$의 원 위를 움직인다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "$OP$의 기울기의 최댓값을 $M$, 최솟값을 $m$이라 할 때 $3(M-m)$은?"
+          },
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "$OP$의 기울기의 최댓값을 $M$, 최솟값을 $m$이라 할 때 $3(M-m)$은?"
+          },
+          {
+            "term": "기울기",
+            "src": "stem",
+            "quote": "$OP$의 기울기의 최댓값을 $M$, 최솟값을 $m$이라 할 때 $3(M-m)$은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "$OP$의 기울기 $t$에 대해 직선 $y=tx$와 원이 만나는 조건은 $(4t-2)^2\\le4(t^2+1)$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "접함",
+            "src": "solution",
+            "quote": "두 끝값은 접할 때 얻어져 $3(M-m)=4$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 접함에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "교점",
+            "src": "solution",
+            "quote": "$OP$의 기울기 $t$에 대해 직선 $y=tx$와 원이 만나는 조건은 $(4t-2)^2\\le4(t^2+1)$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 교점에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_a62b6aac4388ab442e6de4fc47e600f3932a689f7d8dd1869b54c7d51726bad7"
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 $P(7,1)$에서 직선 $2x-y=3$에 내린 수선의 발을 $H$라 한다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "점 $P(7,1)$에서 직선 $2x-y=3$에 내린 수선의 발을 $H$라 한다."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "⑴ 직선 $PH$의 기울기 ⑵ 점 $H$의 좌표를 각각 풀이와 함께 구하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "기울기",
+            "src": "stem",
+            "quote": "⑴ 직선 $PH$의 기울기 ⑵ 점 $H$의 좌표를 각각 풀이와 함께 구하시오."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "⑴ 직선 $PH$의 기울기 ⑵ 점 $H$의 좌표를 각각 풀이와 함께 구하시오."
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "⑴ 직선 $PH$의 기울기 ⑵ 점 $H$의 좌표를 각각 풀이와 함께 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "⑴ 주어진 직선의 기울기는 $2$이므로 수직인 $PH$의 기울기는 $-1/2$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "수선",
+            "src": "solution",
+            "quote": "⑴ 주어진 직선의 기울기는 $2$이므로 수직인 $PH$의 기울기는 $-1/2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 수선에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "여기에 $y=2x-3$을 대입하면 $4x-8=-x+7$, 즉 $x=3$이다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "방정식",
+            "src": "solution",
+            "quote": "⑵ $PH$의 방정식은 $y-1=-(x-7)/2$이다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "수선",
+            "src": "stem",
+            "quote": "점 $P(7,1)$에서 직선 $2x-y=3$에 내린 수선의 발을 $H$라 한다."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_194278d33ed2f23af11e6dd328006502092b8f9b1780662a3533558a49b6f377"
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "소수",
+            "src": "stem",
+            "quote": "$U=\\{1,2,3,4,5,6,7,8,9\\}$의 세 원소로 이루어진 부분집합 $X$에서 정확히 두 원소가 소수이다."
+          },
+          {
+            "term": "부분집합",
+            "src": "stem",
+            "quote": "$U=\\{1,2,3,4,5,6,7,8,9\\}$의 세 원소로 이루어진 부분집합 $X$에서 정확히 두 원소가 소수이다."
+          },
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "$U=\\{1,2,3,4,5,6,7,8,9\\}$의 세 원소로 이루어진 부분집합 $X$에서 정확히 두 원소가 소수이다."
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "$U=\\{1,2,3,4,5,6,7,8,9\\}$의 세 원소로 이루어진 부분집합 $X$에서 정확히 두 원소가 소수이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "$X$의 모든 원소의 곱이 $6$의 배수이면서 $5$와 $7$로는 나누어지지 않도록 하는 $X$의 개수를 풀이와 함께 구하시오."
+          },
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "$X$의 모든 원소의 곱이 $6$의 배수이면서 $5$와 $7$로는 나누어지지 않도록 하는 $X$의 개수를 풀이와 함께 구하시오."
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$X$의 모든 원소의 곱이 $6$의 배수이면서 $5$와 $7$로는 나누어지지 않도록 하는 $X$의 개수를 풀이와 함께 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "남은 비소수 후보 $1,4,6,8,9$는 모두 $5,7$로 나누어지지 않는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 경우분류에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_fc7c135fecdba65b7e57c7df6635e88960fbbfb6a8aac9e5d895bcd355fb140e"
+    },
+    {
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "좌표평면에서 $A$는 원 $x^2+y^2=5$ 위의 점, $B$는 직선 $x=k$ 위의 점, $C$는 두 직선 $y=1$ 또는 $y=-1$ 위의 점 전체의 집합이다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "좌표평면에서 $A$는 원 $x^2+y^2=5$ 위의 점, $B$는 직선 $x=k$ 위의 점, $C$는 두 직선 $y=1$ 또는 $y=-1$ 위의 점 전체의 집합이다."
+          },
+          {
+            "term": "합집합",
+            "src": "stem",
+            "quote": "$(A\\cap B)\\cup C=C$를 만족하는 모든 $k$를 구하고 이유를 설명하시오."
+          },
+          {
+            "term": "교집합",
+            "src": "stem",
+            "quote": "$(A\\cap B)\\cup C=C$를 만족하는 모든 $k$를 구하고 이유를 설명하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$(A\\cap B)\\cup C=C$를 만족하는 모든 $k$를 구하고 이유를 설명하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "포함관계",
+            "src": "solution",
+            "quote": "$|k|=\\sqrt5$에서 접점의 $y$좌표는 $0$이므로 포함하지 않는다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 포함관계에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "교점",
+            "src": "solution",
+            "quote": "$|k|>\\sqrt5$이면 교점이 없으므로 성립한다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "교집합",
+            "src": "solution",
+            "quote": "조건은 $A\\cap B$의 모든 점이 $C$에 속한다는 뜻이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 교집합에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "$|k|>\\sqrt5$이면 교점이 없으므로 성립한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 절댓값에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_71727f79c60edbb274c8e2ddbeb97f362b7c174e6016545edd9b9fcc80a0bcd0"
+    }
+  ]
+}

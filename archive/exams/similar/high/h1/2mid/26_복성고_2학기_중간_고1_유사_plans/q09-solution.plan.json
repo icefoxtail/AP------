@@ -1,0 +1,105 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B"
+  ],
+  "displaySegments": [],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayLines": [
+    "L1"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "$x$절편 $-c/a<0$이므로 $a,c$는 같은 부호이고 $a",
+  "caption": "발문의 부호 조건을 만족하는 대표 직선 한 예이다. 축과의 교점과 직선이 차지하는 사분면을 함께 확인한다.",
+  "accessibilityDescription": "발문의 부호 조건을 만족하는 대표 직선 한 예이다. 축과의 교점과 직선이 차지하는 사분면을 함께 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "직선 $ax+by+c=0$은 $a,b,c$가 모두 $0$이 아니고, $x$절편은 음수이며 $y$절편은 양수이다. 이때 반드시 양수인 식은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "발문의 부호 조건을 만족하는 대표 직선 한 예이다. 축과의 교점과 직선이 차지하는 사분면을 함께 확인한다."
+  ],
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사/q09-solution.svg",
+  "reason": "발문의 부호 조건을 만족하는 대표 직선 한 예이다. 축과의 교점과 직선이 차지하는 사분면을 함께 확인한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사_plans/engine_evidence/q09-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사_plans/engine_evidence/q09-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사/q09-solution.svg"
+  }
+}

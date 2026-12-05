@@ -1,0 +1,149 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-1"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "R"
+  ],
+  "displayLines": [
+    "L1",
+    "L2"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 474
+  },
+  "coordinateLabels": [
+    "C",
+    "R"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "분배법칙을 쓰면 왼쪽은 $(A\\cap B)\\cup C$이다. 따",
+  "caption": "경계 높이에서는 세로축 위의 한 점에서 접하지만 내부 높이의 수평선에서는 세로축 밖에 교점이 생긴다.",
+  "accessibilityDescription": "경계 높이에서는 세로축 위의 한 점에서 접하지만 내부 높이의 수평선에서는 세로축 밖에 교점이 생긴다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "좌표평면에서 $A$는 원 $x^2+y^2=4$ 위의 점들의 집합, $B$는 직선 $y=k$ 위의 점들의 집합, $C$는 직선 $x=0$ 위의 점들의 집합이다. $(A\\cup C)\\cap(B\\cup C)=C$를 만족시키는 실수 $k$의 범위를 이유와 함께 구하시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "경계 높이에서는 세로축 위의 한 점에서 접하지만 내부 높이의 수평선에서는 세로축 밖에 교점이 생긴다."
+  ],
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사/q22-solution.svg",
+  "reason": "경계 높이에서는 세로축 위의 한 점에서 접하지만 내부 높이의 수평선에서는 세로축 밖에 교점이 생긴다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사_plans/engine_evidence/q22-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사_plans/engine_evidence/q22-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사/q22-solution.svg"
+  }
+}

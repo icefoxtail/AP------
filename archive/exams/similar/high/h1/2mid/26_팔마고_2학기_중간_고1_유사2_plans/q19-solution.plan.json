@@ -1,0 +1,133 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-3"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "M"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayLines": [
+    "L1"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "$AB$의 기울기는 $-1/2$이다. 중점에서 $A$로 갈 때 ",
+  "caption": "선분 AB의 중점 M을 지나는 수직이등분선 위의 점은 A와 B에서 같은 거리에 있다.",
+  "accessibilityDescription": "선분 AB의 중점 M을 지나는 수직이등분선 위의 점은 A와 B에서 같은 거리에 있다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "선분 $AB$의 중점이 $(2,1)$이고 그 수직이등분선의 기울기는 $2$이다. $A$의 $x$좌표가 $-2$일 때, 점 $B$의 좌표와 수직이등분선의 방정식을 풀이와 함께 구하시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "선분 AB의 중점 M을 지나는 수직이등분선 위의 점은 A와 B에서 같은 거리에 있다."
+  ],
+  "assetPath": "assets/images/26_팔마고_2학기_중간_고1_유사2/q19-solution.svg",
+  "reason": "선분 AB의 중점 M을 지나는 수직이등분선 위의 점은 A와 B에서 같은 거리에 있다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사2_plans/engine_evidence/q19-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사2_plans/engine_evidence/q19-solution-state.json",
+    "svgPath": "archive/assets/images/26_팔마고_2학기_중간_고1_유사2/q19-solution.svg"
+  }
+}

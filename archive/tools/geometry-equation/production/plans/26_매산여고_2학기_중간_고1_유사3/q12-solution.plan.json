@@ -1,0 +1,163 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "O",
+          "K"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "centers",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "K"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "crease",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "M",
+          "centers"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "original",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "folded",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "K"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "K",
+    "M"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "O",
+        "K"
+      ]
+    }
+  ],
+  "displayLines": [
+    "crease"
+  ],
+  "displayCircles": [
+    "original",
+    "folded"
+  ],
+  "pointNames": {
+    "K": "O'"
+  },
+  "figureRole": "solution",
+  "caption": "접기 전후의 중심을 이은 선분의 수직이등분선이 접은 선이며, 그 선이 원래 원에서 현을 자른다.",
+  "accessibilityDescription": "접기 전후의 중심을 이은 선분의 수직이등분선이 접은 선이며, 그 선이 원래 원에서 현을 자른다.",
+  "sourceQuote": "중심이 원점이고 반지름이 $r$인 원을 접어 그 상이 점 $(4,0)$에서 $x$축",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "중심이 원점이고 반지름이 $r$인 원을 접어 그 상이 점 $(4,0)$에서 $x$축에 위쪽으로 접하게 하였다. 접은 선이 원래 원에서 만드는 현의 길이의 제곱이 32일 때 $r$은?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "접기 전후의 중심을 이은 선분의 수직이등분선이 접은 선이며, 그 선이 원래 원에서 현을 자른다."
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "axisTickValues": {
+    "x": [
+      4
+    ],
+    "y": []
+  }
+}

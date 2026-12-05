@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "coordinatePlacement": "PANEL",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": [
+          "-8",
+          "16",
+          "-4"
+        ],
+        "intersectionX": [
+          "1"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "O",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": 8
+      },
+      {
+        "id": "T",
+        "x": 1.0,
+        "y": 4.0
+      }
+    ],
+    "exactCoordinates": {
+      "T": [
+        "1",
+        "4"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다.",
+  "accessibilityDescription": "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다.",
+  "sourceQuote": "이동 뒤의 포물선과 원래 포물선의 식을 연립하여 이차방정식의 중",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선 $y=ax^2$을 $x$축에 대칭이동한 뒤 오른쪽으로 $2$, 위로 $8$만큼 옮겼다. $a>0$이고 두 포물선이 한 점에서 만날 때 그 교점의 $y$좌표를 풀이와 함께 구하시오.",
+      "mappedTo": "coordinatePlacement"
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다."
+  ],
+  "figureRole": "solution",
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고1_유사3/q22-solution.svg",
+  "reason": "두 포물선의 꼭짓점과 두 그래프가 한 점에서 만나는 위치를 확인한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사3_plans/engine_evidence/q22-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_강남여고_2학기_중간_고1_유사3_plans/engine_evidence/q22-solution-state.json",
+    "svgPath": "archive/assets/images/26_강남여고_2학기_중간_고1_유사3/q22-solution.svg"
+  }
+}

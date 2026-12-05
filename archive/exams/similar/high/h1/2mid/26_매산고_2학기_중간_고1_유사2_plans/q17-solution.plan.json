@@ -1,0 +1,220 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "C",
+          "A"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "P",
+    "Q",
+    "R"
+  ],
+  "coordinateLabels": [
+    "P",
+    "Q",
+    "R"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "B",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "C",
+        "A"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "id": "s6",
+      "refs": [
+        "R",
+        "P"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "figureRole": "solution",
+  "caption": "점선은 원래 삼각형이고 실선은 세 내분점을 이은 삼각형이다. 세 내분점의 y좌표 4, −1, 0의 평균이 무게중심의 y좌표가 된다.",
+  "accessibilityDescription": "세 변 위의 내분점 P, Q, R에 각각 좌표를 표시했다. P는 x축보다 4만큼 위에, Q는 1만큼 아래에 있으며 R은 x축 위에 있다.",
+  "sourceQuote": "세 내분점의 $y$좌표는 차례대로 $(2\\cdot6+0)/3=4",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "세 꼭짓점 $A=(-2,6)$, $B=(4,0)$, $C=(6,-3)$에서 출발하여 각 변 $AB,BC,CA$를 같은 비 $1:2$로 내분한 점들로 삼각형을 만든다. 새 삼각형의 무게중심에서 $x$축까지의 거리를 구하시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "점선은 원래 삼각형이고 실선은 세 내분점을 이은 삼각형이다. 세 내분점의 y좌표 4, −1, 0의 평균이 무게중심의 y좌표가 된다."
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사2/q17-solution.svg",
+  "reason": "각 변을 같은 비로 내분한 세 점을 이어 만든 안쪽 삼각형을 표시한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사2_plans/engine_evidence/q17-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사2_plans/engine_evidence/q17-solution-state.json",
+    "svgPath": "archive/assets/images/26_매산고_2학기_중간_고1_유사2/q17-solution.svg"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 470
+  },
+  "displayLines": [
+    "L1"
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "$x=y$를 직선 식에 넣으면 $3x=12$이므로 $C=(4,4",
+  "caption": "좌표축 위 두 점 A, B를 잇는 선분에서 C가 가로와 세로 변화량을 같은 비로 나눈다.",
+  "accessibilityDescription": "좌표축 위 두 점 A, B를 잇는 선분에서 C가 가로와 세로 변화량을 같은 비로 나눈다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "직선 $2x+y=12$의 두 절편에서 $A(6,0),B(0,12)$를 잡는다. 선분 $AB$를 내분하는 점 $C$에서 $x$좌표와 $y$좌표가 서로 같다. $AC:CB=1:k$일 때 $k$는?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "좌표축 위 두 점 A, B를 잇는 선분에서 C가 가로와 세로 변화량을 같은 비로 나눈다."
+  ],
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사3/q07-solution.svg",
+  "reason": "좌표축 위 두 점 A, B를 잇는 선분에서 C가 가로와 세로 변화량을 같은 비로 나눈다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사3_plans/engine_evidence/q07-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_복성고_2학기_중간_고1_유사3_plans/engine_evidence/q07-solution-state.json",
+    "svgPath": "archive/assets/images/26_복성고_2학기_중간_고1_유사3/q07-solution.svg"
+  }
+}

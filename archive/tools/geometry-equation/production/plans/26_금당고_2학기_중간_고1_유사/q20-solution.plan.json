@@ -1,0 +1,55 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "앞 구간"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "8",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "뒤 구간"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "서로 다른 두 교점이 생기는 범위"
+  },
+  "caption": "두 열린구간의 공통 경계에서는 접하므로 그 경계값을 제외한다.",
+  "accessibilityDescription": "두 열린구간의 공통 경계에서는 접하므로 그 경계값을 제외한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "양수 $t$에 대해 $h(t)$는 $t\\le4$이면 $(t-2)(t-4)$, $t>4$이면 $(t-4)(t-8)$이다. 중심 $(t,t+h(t))$, 반지름 $t$인 원과 직선 $y=k$의 서로 다른 교점 수를 $g(t)$라 하자. $g(4)=1$, $g(3)=2$이다. $a-3<t<a$인 모든 $t$가 양수이고 $g(t)=2$가 되게 하는 $a$의 최댓값을 풀이와 함께 구하시오.",
+      "mappedTo": "numberLine"
+    }
+  ],
+  "newVisualInformation": [
+    "두 열린구간의 공통 경계에서는 접하므로 그 경계값을 제외한다."
+  ]
+}

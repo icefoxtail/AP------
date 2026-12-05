@@ -1,0 +1,138 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "M"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "O",
+        "M"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "figureRole": "solution",
+  "caption": "각의 꼭짓점에서 같은 거리의 두 점을 잡으면 밑변의 중점을 향한 선분이 작은 각을 이등분한다.",
+  "accessibilityDescription": "각의 꼭짓점에서 같은 거리의 두 점을 잡으면 밑변의 중점을 향한 선분이 작은 각을 이등분한다.",
+  "sourceQuote": "제1사분면에서 $x$축과 직선 $5y=12x$가 이루는 작은 각의 이등분선이 직선 ",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "제1사분면에서 $x$축과 직선 $5y=12x$가 이루는 작은 각의 이등분선이 직선 $y=4$와 만나는 점의 $x$좌표는?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "각의 꼭짓점에서 같은 거리의 두 점을 잡으면 밑변의 중점을 향한 선분이 작은 각을 이등분한다."
+  ],
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  }
+}

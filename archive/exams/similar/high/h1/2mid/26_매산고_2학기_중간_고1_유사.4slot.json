@@ -1,0 +1,993 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사.js",
+  "sourceGitBlobSha": "616257319978cf49e874873b8ed475efae2cc9f3",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "GPT-6 Astra",
+    "at": "2026-12-05"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "stage": "candidate",
+    "basis": "최종 발문과 풀이의 인용 및 현행 4칸 용어 사전"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "다음 중 모임에 속하는지를 주어진 조건만으로 분명히 판정할 수 있는 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "어떤 자연수든 양의 약수를 나열하면 개수가 정해집니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 열거에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_94ff33e1d6be535b426c9b8929d48839418fbebf172cee7fb629ad31a94b3633"
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "두 집합 $A=\\{2,5,8\\}$, $B=\\{3,5,k\\}$의 합집합이 $\\{2,3,5,7,8\\}$일 때, $k$의 값은?"
+          },
+          {
+            "term": "합집합",
+            "src": "stem",
+            "quote": "두 집합 $A=\\{2,5,8\\}$, $B=\\{3,5,k\\}$의 합집합이 $\\{2,3,5,7,8\\}$일 때, $k$의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "두 집합 $A=\\{2,5,8\\}$, $B=\\{3,5,k\\}$의 합집합이 $\\{2,3,5,7,8\\}$일 때, $k$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합집합",
+            "src": "solution",
+            "quote": "합집합의 원소 중 $A$와 $\\{3,5\\}$의 어디에도 없는 것은 7입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_8cac29a8e76328514c6ea6eb37566c697c4a6601595fcaba9ed80e16c1f4df74"
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "두 점 $(0,1)$, $(2,5)$를 지나는 직선에 수직인 직선 $x+ky=6$에서 $k$의 값은?"
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "두 점 $(0,1)$, $(2,5)$를 지나는 직선에 수직인 직선 $x+ky=6$에서 $k$의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "두 점 $(0,1)$, $(2,5)$를 지나는 직선에 수직인 직선 $x+ky=6$에서 $k$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "수선",
+            "src": "solution",
+            "quote": "수직인 직선의 기울기는 $-1/2$이므로 $-1/k=-1/2$, 곧 $k=2$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 수선에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "두 점을 지나는 직선의 기울기는 $(5-1)/2=2$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "수선",
+            "src": "stem",
+            "quote": "두 점 $(0,1)$, $(2,5)$를 지나는 직선에 수직인 직선 $x+ky=6$에서 $k$의 값은?"
+          }
+        ]
+      },
+      "questionUid": "qid_v1_b6f1e7e01efecc810414cdd4b947614ca6481888803a813fcdf180a0a410b041"
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 $(2,-3)$을 $(7,1)$로 옮기는 평행이동으로 점 $(-1,6)$이 $(p,q)$로 옮겨진다."
+          },
+          {
+            "term": "평행이동",
+            "src": "stem",
+            "quote": "점 $(2,-3)$을 $(7,1)$로 옮기는 평행이동으로 점 $(-1,6)$이 $(p,q)$로 옮겨진다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$p+q$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행이동",
+            "src": "solution",
+            "quote": "이동량은 $(7-2,1+3)=(5,4)$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 평행이동에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_3ce51cb44ef4fb2a9ad5422aae33cfbe1ed074b6cba8c4cccfda53761346235d"
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "반지름",
+            "src": "stem",
+            "quote": "원 $x^2+y^2-6x+4y=3$과 반지름이 같은 원의 지름의 길이는?"
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $x^2+y^2-6x+4y=3$과 반지름이 같은 원의 지름의 길이는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "원 $x^2+y^2-6x+4y=3$과 반지름이 같은 원의 지름의 길이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "완전제곱하면 $(x-3)^2+(y+2)^2=16$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 완전제곱식에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "반지름은 4이므로 같은 반지름을 가진 원의 지름은 $2\\cdot4=8$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_bad54bf6b7dcbbb14d504b1826551bce7011a9ffaa8ef1361cb9ca2657439804"
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "삼각형의 두 꼭짓점은 $A(-2,5)$, $B(4,-1)$이다."
+          },
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "세 번째 꼭짓점의 $y$좌표가 $k$이고 무게중심의 $y$좌표가 3일 때 $k$는?"
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "세 번째 꼭짓점의 $y$좌표가 $k$이고 무게중심의 $y$좌표가 3일 때 $k$는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "세 번째 꼭짓점의 $y$좌표가 $k$이고 무게중심의 $y$좌표가 3일 때 $k$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "무게중심",
+            "src": "solution",
+            "quote": "무게중심의 $y$좌표는 세 꼭짓점의 $y$좌표의 평균입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "평균",
+            "src": "solution",
+            "quote": "무게중심의 $y$좌표는 세 꼭짓점의 $y$좌표의 평균입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "무게중심의 $y$좌표는 세 꼭짓점의 $y$좌표의 평균입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_839429f736834a3e1787861a131b0e5a7ed87afd7a05e366f225d587bfbea811"
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "$x^2+y^2-4x+6y+k=0$이 반지름이 양수인 원을 나타내도록 하는 정수 $k$의 최댓값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최댓값",
+            "src": "stem",
+            "quote": "$x^2+y^2-4x+6y+k=0$이 반지름이 양수인 원을 나타내도록 하는 정수 $k$의 최댓값은?"
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$x^2+y^2-4x+6y+k=0$이 반지름이 양수인 원을 나타내도록 하는 정수 $k$의 최댓값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "식을 $(x-2)^2+(y+3)^2=13-k$로 정리합니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 계산을 통해 완전제곱식의 관계를 적용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "$x^2+y^2-4x+6y+k=0$이 반지름이 양수인 원을 나타내도록 하는 정수 $k$의 최댓값은?"
+          },
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "$x^2+y^2-4x+6y+k=0$이 반지름이 양수인 원을 나타내도록 하는 정수 $k$의 최댓값은?"
+          }
+        ]
+      },
+      "questionUid": "qid_v1_8837c53b0e3a1f24b04aa702a6ea33403a25956c46a36aa134c5a117d3561c21"
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "접선",
+            "src": "stem",
+            "quote": "포물선 $y=x^2-2x+4$ 위의 점 $(3,7)$에서의 접선과 평행한 직선이 $(1,-1)$을 지난다."
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "포물선 $y=x^2-2x+4$ 위의 점 $(3,7)$에서의 접선과 평행한 직선이 $(1,-1)$을 지난다."
+          },
+          {
+            "term": "포물선",
+            "src": "stem",
+            "quote": "포물선 $y=x^2-2x+4$ 위의 점 $(3,7)$에서의 접선과 평행한 직선이 $(1,-1)$을 지난다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "포물선 $y=x^2-2x+4$ 위의 점 $(3,7)$에서의 접선과 평행한 직선이 $(1,-1)$을 지난다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "절편",
+            "src": "stem",
+            "quote": "이 직선의 $y$절편은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "접선",
+            "src": "solution",
+            "quote": "접선을 $y-7=m(x-3)$로 두면 교점의 방정식은 $(x-3)(x+1-m)=0$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "판별식",
+            "src": "solution",
+            "quote": "접점에서 중근을 가지므로 $3=m-1$, 즉 $m=4$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 판별식에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "교점",
+            "src": "solution",
+            "quote": "접선을 $y-7=m(x-3)$로 두면 교점의 방정식은 $(x-3)(x+1-m)=0$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "방정식",
+            "src": "solution",
+            "quote": "접선을 $y-7=m(x-3)$로 두면 교점의 방정식은 $(x-3)(x+1-m)=0$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "포물선 $y=x^2-2x+4$ 위의 점 $(3,7)$에서의 접선과 평행한 직선이 $(1,-1)$을 지난다."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_b9ef13cfb97057611f85039aa88074444c165e7abc4012d030b6f9d9deef983a"
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평행이동",
+            "src": "stem",
+            "quote": "중심이 $(1,2)$이고 반지름이 5인 원을 가로로 $k$, 세로로 1만큼 옮겼더니 직선 $3x+4y=0$에 접한다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "중심이 $(1,2)$이고 반지름이 5인 원을 가로로 $k$, 세로로 1만큼 옮겼더니 직선 $3x+4y=0$에 접한다."
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "중심이 $(1,2)$이고 반지름이 5인 원을 가로로 $k$, 세로로 1만큼 옮겼더니 직선 $3x+4y=0$에 접한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "두 이동량 $k$의 평균은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "점과직선사이의거리",
+            "src": "solution",
+            "quote": "중심에서 직선까지 거리가 5이므로 $|3k+15|=25$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 점과직선사이의거리에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "새 중심은 $(1+k,3)$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "중심에서 직선까지 거리가 5이므로 $|3k+15|=25$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "중심에서 직선까지 거리가 5이므로 $|3k+15|=25$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 절댓값에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "접함",
+            "src": "stem",
+            "quote": "중심이 $(1,2)$이고 반지름이 5인 원을 가로로 $k$, 세로로 1만큼 옮겼더니 직선 $3x+4y=0$에 접한다."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_0c17a194d1c8539a379e2e7df9284d1abcfb47a4c2ab864a1a2717156d3685f6"
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "두 반직선 $y=0$과 $y=\\frac34x$($x\\ge0$) 사이의 각을 이등분하는 반직선 위에 $(6,k)$가 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$k$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "두 직선까지의 거리가 같아 $k=(18-4k)/5$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_900d2f2d7c1d47d26d62f4b7c6db5af7aa83cc57d77693f7d60c6f139191b65c"
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "직선 $l:3x-4y=0$이 선분 $AB$의 내부를 지난다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "$A=(0,5)$, $B=(t,0)$이고 $A,B$에서 $l$까지의 거리의 비가 $4:3$일 때 $t$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "$A$의 거리분자는 $-20$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_786317942e70706ae1e8c71101bf938471150787713079a31bfac1e658b03ef2"
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "점 $A=(1,2)$, 중심 $C=(7,6)$과 반지름 2인 원이 있다."
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "점 $A=(1,2)$, 중심 $C=(7,6)$과 반지름 2인 원이 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "최솟값",
+            "src": "stem",
+            "quote": "$AQ+QP$의 최솟값은?"
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$AQ+QP$의 최솟값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대칭이동",
+            "src": "solution",
+            "quote": "$A$를 $x$축에 대칭이동한 점 $A'=(1,-2)$에 대해 $AQ=A'Q$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "교점",
+            "src": "solution",
+            "quote": "$A'C$가 $x$축과 만나는 점을 $Q$, 선분 $A'C$가 원에 처음 닿는 점을 $P$로 잡으면 실제로 8입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 교점에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_31d711bb48b24d6c9499fe3eed0072466903cc503192d4fd87e11b01f3a939be"
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "합집합",
+            "src": "stem",
+            "quote": "두 집합 $A,B$에 대해 $D=(A\\cup B)-(A\\cap B)$라 하자."
+          },
+          {
+            "term": "교집합",
+            "src": "stem",
+            "quote": "두 집합 $A,B$에 대해 $D=(A\\cup B)-(A\\cap B)$라 하자."
+          },
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "두 집합 $A,B$에 대해 $D=(A\\cup B)-(A\\cap B)$라 하자."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$n(A)=12$, $n(B)=9$, $n(D)=11$일 때 $n(A\\cup B)$는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "합집합",
+            "src": "solution",
+            "quote": "합집합의 원소 수는 $12+9-5=16$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_e258683a4aa563ff07a2cc5df2eae06372f908144e8ba0a7680d7d2563eb6465"
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "$a\\ne0$일 때 원 $(x-a)^2+y^2=a^2$과 직선 $3x+4y=12$에 공통점이 하나뿐이다."
+          },
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "$a\\ne0$일 때 원 $(x-a)^2+y^2=a^2$과 직선 $3x+4y=12$에 공통점이 하나뿐이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "가능한 $a$의 두 값의 곱은?"
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "가능한 $a$의 두 값의 곱은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "중심 $(a,0)$에서 직선까지의 거리가 $|a|$와 같으므로 $(3a-12)^2=25a^2$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "중심 $(a,0)$에서 직선까지의 거리가 $|a|$와 같으므로 $(3a-12)^2=25a^2$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "중심 $(a,0)$에서 직선까지의 거리가 $|a|$와 같으므로 $(3a-12)^2=25a^2$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 절댓값에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_6755181157e5100fb4fdc5944090aea7e9851337d2ff4c19b81c81ade2b4d989"
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 $x^2+(y-5)^2=17$과 직선 $y=mx$($m>0$)의 두 교점 중 원점 $O$에 가까운 점을 $B$라 한다."
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "원 $x^2+(y-5)^2=17$과 직선 $y=mx$($m>0$)의 두 교점 중 원점 $O$에 가까운 점을 $B$라 한다."
+          },
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "원 $x^2+(y-5)^2=17$과 직선 $y=mx$($m>0$)의 두 교점 중 원점 $O$에 가까운 점을 $B$라 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "중심 $C$에서 이 직선에 내린 수선의 발이 $H$이고 $OH=3BH$일 때 $m$은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "직선의 기울기는 수직선 $OC$와 $OH$가 이루는 각의 여각에 대한 탄젠트이므로 $m=OH/CH=3/4$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "수선",
+            "src": "solution",
+            "quote": "직선의 기울기는 수직선 $OC$와 $OH$가 이루는 각의 여각에 대한 탄젠트이므로 $m=OH/CH=3/4$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 수선에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "수선",
+            "src": "stem",
+            "quote": "중심 $C$에서 이 직선에 내린 수선의 발이 $H$이고 $OH=3BH$일 때 $m$은?"
+          }
+        ]
+      },
+      "questionUid": "qid_v1_3781ba43cf6d1ea57628e8d7400ac5b4c0af37e68281401802b811246e2e3bae"
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "원소가 5개인 집합 $A$의 진부분집합 중 공집합이 아닌 것은 몇 개인지 구하시오."
+          },
+          {
+            "term": "부분집합",
+            "src": "stem",
+            "quote": "원소가 5개인 집합 $A$의 진부분집합 중 공집합이 아닌 것은 몇 개인지 구하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "원소가 5개인 집합 $A$의 진부분집합 중 공집합이 아닌 것은 몇 개인지 구하시오."
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "원소가 5개인 집합 $A$의 진부분집합 중 공집합이 아닌 것은 몇 개인지 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "포함관계",
+            "src": "solution",
+            "quote": "원소별로 포함 여부를 고르면 전체 부분집합은 $2^5=32$개입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 포함관계에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_e45eeafac6f5104878cd62c2532750b46c08bbacb5a003ec9bd485dd31f3bbd8"
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "삼각형 $ABC$의 세 변을 $A$에서 $B$, $B$에서 $C$, $C$에서 $A$ 방향으로 각각 같은 비 $3:1$로 내분한 점을 $P,Q,R$라 한다."
+          },
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "삼각형 $ABC$의 세 변을 $A$에서 $B$, $B$에서 $C$, $C$에서 $A$ 방향으로 각각 같은 비 $3:1$로 내분한 점을 $P,Q,R$라 한다."
+          },
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "$PQR$의 무게중심이 $(3,2)$이고 $A=(1,4)$, $B=(5,-1)$일 때 $C$를 구하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$PQR$의 무게중심이 $(3,2)$이고 $A=(1,4)$, $B=(5,-1)$일 때 $C$를 구하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "내분",
+            "src": "solution",
+            "quote": "각 내분점의 좌표는 양 끝 좌표를 $1:3$의 가중치로 더한 뒤 4로 나눈 값입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "무게중심",
+            "src": "solution",
+            "quote": "세 내분점의 좌표를 더하면 각 꼭짓점에 붙은 계수의 합이 $(1+3)/4=1$이므로 $PQR$과 $ABC$의 무게중심이 같습니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "세 내분점의 좌표를 더하면 각 꼭짓점에 붙은 계수의 합이 $(1+3)/4=1$이므로 $PQR$과 $ABC$의 무게중심이 같습니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "계수",
+            "src": "solution",
+            "quote": "세 내분점의 좌표를 더하면 각 꼭짓점에 붙은 계수의 합이 $(1+3)/4=1$이므로 $PQR$과 $ABC$의 무게중심이 같습니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_2b533659566c9286dd657110e65578c63fd9c0f16998317c3f50f6c6f85dda25"
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "단답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "도형 $f(x,y)=0$은 꼭짓점이 $(0,1),(2,1),(2,3)$인 삼각형의 둘레이다."
+          },
+          {
+            "term": "좌표",
+            "src": "stem",
+            "quote": "$f(y-1,x+2)=0$의 세 꼭짓점 좌표를 구한 뒤 도형을 그리시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "[6점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "이동",
+            "src": "solution",
+            "quote": "원래 점을 $(u,v)$라 놓으면 $u=y-1$, $v=x+2$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 계산을 통해 이동의 관계를 적용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_f6f494dd1d3dfb2f2581e7622f2ef1374b03756e75a8ccec9df864dfafb8fde3"
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "실수 $x$에 대해 $|\\sqrt{(x+2)^2+16}-\\sqrt{(x-4)^2+1}|$이 최대가 되는 $x$를 $a$, 그 최댓값을 $b$라 하자."
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$a+b^2$을 구하는 과정을 서술하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "기울기",
+            "src": "solution",
+            "quote": "직선 $AB$의 기울기는 $-1/2$이고 $x$절편은 6이므로 $a=6$, $b^2=45$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "$P=(x,0)$, $A=(-2,4)$, $B=(4,1)$이라 하면 식은 $|PA-PB|$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 절댓값에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "실수 $x$에 대해 $|\\sqrt{(x+2)^2+16}-\\sqrt{(x-4)^2+1}|$이 최대가 되는 $x$를 $a$, 그 최댓값을 $b$라 하자."
+          }
+        ]
+      },
+      "questionUid": "qid_v1_188d21b5eed1a14bbf425f335ed5d1df1e2ab805b6423c5fcd9025c2a39da2a6"
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "합집합",
+            "src": "stem",
+            "quote": "복소수의 집합 $A=\\{z\\mid z^4=1\\}$, $B=\\{z\\mid z^2+1=0\\}$에 대해 $A\\cup X=A$, $B\\cap X=\\varnothing$인 공집합이 아닌 $X$의 개수를 구하는 과정을 서술하시오."
+          },
+          {
+            "term": "교집합",
+            "src": "stem",
+            "quote": "복소수의 집합 $A=\\{z\\mid z^4=1\\}$, $B=\\{z\\mid z^2+1=0\\}$에 대해 $A\\cup X=A$, $B\\cap X=\\varnothing$인 공집합이 아닌 $X$의 개수를 구하는 과정을 서술하시오."
+          },
+          {
+            "term": "집합",
+            "src": "stem",
+            "quote": "복소수의 집합 $A=\\{z\\mid z^4=1\\}$, $B=\\{z\\mid z^2+1=0\\}$에 대해 $A\\cup X=A$, $B\\cap X=\\varnothing$인 공집합이 아닌 $X$의 개수를 구하는 과정을 서술하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "id z^2+1=0\\}$에 대해 $A\\cup X=A$, $B\\cap X=\\varnothing$인 공집합이 아닌 $X$의 개수를 구하는 과정을 서술하시오."
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "id z^2+1=0\\}$에 대해 $A\\cup X=A$, $B\\cap X=\\varnothing$인 공집합이 아닌 $X$의 개수를 구하는 과정을 서술하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "부분집합",
+            "src": "solution",
+            "quote": "합집합 조건에서 $X$는 $A$의 부분집합이며 $B$와 겹치지 않아 $X\\subseteq\\{1,-1\\}$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "합집합",
+            "src": "solution",
+            "quote": "합집합 조건에서 $X$는 $A$의 부분집합이며 $B$와 겹치지 않아 $X\\subseteq\\{1,-1\\}$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "포함관계",
+            "src": "solution",
+            "quote": "합집합 조건에서 $X$는 $A$의 부분집합이며 $B$와 겹치지 않아 $X\\subseteq\\{1,-1\\}$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 포함관계에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "포함배제의원리",
+            "src": "solution",
+            "quote": "합집합 조건에서 $X$는 $A$의 부분집합이며 $B$와 겹치지 않아 $X\\subseteq\\{1,-1\\}$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 포함배제의원리에 해당하는 식 또는 관계를 사용한다."
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_e91f1318540588af5ea29e4877c7e576d732abc6df772d2dea5971485a4a0854"
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "점",
+            "src": "stem",
+            "quote": "$\\angle APB=45^\\circ$인 점 $P$에 대해 삼각형 $APB$의 외심이 될 수 있는 두 점 사이의 거리를 구하는 과정을 서술하시오."
+          },
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "$\\angle APB=45^\\circ$인 점 $P$에 대해 삼각형 $APB$의 외심이 될 수 있는 두 점 사이의 거리를 구하는 과정을 서술하시오."
+          }
+        ],
+        "goal": [
+          {
+            "term": "거리",
+            "src": "stem",
+            "quote": "$\\angle APB=45^\\circ$인 점 $P$에 대해 삼각형 $APB$의 외심이 될 수 있는 두 점 사이의 거리를 구하는 과정을 서술하시오."
+          },
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$\\angle APB=45^\\circ$인 점 $P$에 대해 삼각형 $APB$의 외심이 될 수 있는 두 점 사이의 거리를 구하는 과정을 서술하시오."
+          }
+        ],
+        "method": [
+          {
+            "term": "수직이등분선",
+            "src": "solution",
+            "quote": "가능한 외심은 $AB$의 수직이등분선 위에서 $M$의 양쪽에 하나씩 있습니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "수선",
+            "src": "solution",
+            "quote": "가능한 외심은 $AB$의 수직이등분선 위에서 $M$의 양쪽에 하나씩 있습니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "이 단계에서 수선에 해당하는 식 또는 관계를 사용한다."
+          },
+          {
+            "term": "중심",
+            "src": "solution",
+            "quote": "현 $AB$에 대응하는 작은 중심각은 $90^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "거리",
+            "src": "solution",
+            "quote": "따라서 두 외심 사이의 거리는 $2\\sqrt{10}$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "questionUid": "qid_v1_7631f2bb50a5b93722dd1a206b05465b57cdd54edf68b5486ab1cafb7649dc10"
+    }
+  ]
+}

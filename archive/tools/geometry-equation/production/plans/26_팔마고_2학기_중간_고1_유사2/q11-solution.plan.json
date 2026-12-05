@@ -1,0 +1,65 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "elements": [
+      {
+        "text": "1",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "5",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "2",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "3",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "6",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "4",
+        "in": []
+      }
+    ],
+    "shade": "(A∪B)-(A∩B)"
+  },
+  "sourceQuote": "$U=\\{1,2,3,4,5,6\\}, A=\\{1,2,5\\}, B=\\{2,3,6\\}$이다. 벤다이어그램에서 $(A\\cup B)-(A\\cap B)$에 해당하는 영역에 들어가는 원소의 합은?",
+  "caption": "두 집합의 공통 원소 2를 제외한 두 바깥 영역이 색칠되어 있다.",
+  "accessibilityDescription": "두 집합의 공통 원소 2를 제외한 두 바깥 영역이 색칠되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "$U=\\{1,2,3,4,5,6\\}, A=\\{1,2,5\\}, B=\\{2,3,6\\}$이다. 벤다이어그램에서 $(A\\cup B)-(A\\cap B)$에 해당하는 영역에 들어가는 원소의 합은?",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "두 집합의 공통 원소 2를 제외한 두 바깥 영역이 색칠되어 있다."
+  ]
+}

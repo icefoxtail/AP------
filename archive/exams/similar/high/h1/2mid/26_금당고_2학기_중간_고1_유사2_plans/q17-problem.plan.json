@@ -1,0 +1,201 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P",
+    "Q"
+  ],
+  "coordinateLabels": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "partition",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "caption": "P와 Q가 서로 마주 보는 변 위에 있고, 점선 PQ가 주어진 넓이비 3:1로 평행사변형을 나누는 한 예이다.",
+  "accessibilityDescription": "P와 Q가 서로 마주 보는 변 위에 있고, 점선 PQ가 주어진 넓이비 3:1로 평행사변형을 나누는 한 예이다.",
+  "sourceQuote": "평행사변형 $A(0,0)B(8,0)C(10,4)D(2,4)$의 ",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "평행사변형 $A(0,0)B(8,0)C(10,4)D(2,4)$의 변 $AB,DC$ 내부의 점을 각각 $P,Q$라 한다. 넓이 $[APQD]:[PBCQ]=3:1$이다. $PQ$가 가장 짧을 때 $DQ$의 길이는?",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "P와 Q가 서로 마주 보는 변 위에 있고, 점선 PQ가 주어진 넓이비 3:1로 평행사변형을 나누는 한 예이다."
+  ],
+  "figureRole": "problem",
+  "assetPath": "assets/images/26_금당고_2학기_중간_고1_유사2/q17-problem.svg",
+  "reason": "P와 Q가 서로 마주 보는 변 위에 있고, 점선 PQ가 주어진 넓이비 3:1로 평행사변형을 나누는 한 예이다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_금당고_2학기_중간_고1_유사2_plans/engine_evidence/q17-problem-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_금당고_2학기_중간_고1_유사2_plans/engine_evidence/q17-problem-state.json",
+    "svgPath": "archive/assets/images/26_금당고_2학기_중간_고1_유사2/q17-problem.svg"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "coordinateLabels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinatePlacement": "PANEL",
+  "figureRole": "problem",
+  "caption": "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다.",
+  "accessibilityDescription": "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다.",
+  "sourceQuote": "도형 $f(x,y)=0$은 꼭짓점이 $(0,1),(2,1),(2",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "도형 $f(x,y)=0$은 꼭짓점이 $(0,1),(2,1),(2,3)$인 삼각형의 둘레이다. $f(y-1,x+2)=0$의 세 꼭짓점 좌표를 구한 뒤 도형을 그리시오.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다."
+  ],
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  },
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사/q18-problem.svg",
+  "reason": "조건에 주어진 기준점의 위치와 어떤 점끼리 이어졌는지 확인한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사_plans/engine_evidence/q18-problem-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사_plans/engine_evidence/q18-problem-state.json",
+    "svgPath": "archive/assets/images/26_매산고_2학기_중간_고1_유사/q18-problem.svg"
+  }
+}

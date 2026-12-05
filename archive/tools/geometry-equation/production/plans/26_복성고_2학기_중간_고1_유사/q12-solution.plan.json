@@ -1,0 +1,69 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "8",
+          "-3",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2.5,
+      5.5
+    ],
+    "viewport": [
+      -3.5,
+      6.5,
+      1.75,
+      16.0
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "3/2",
+        "y": "23/4"
+      },
+      {
+        "id": "T",
+        "x": "2",
+        "y": "6"
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "k",
+        "slope": "1",
+        "intercept": "4",
+        "intersectionX": [
+          "2"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "기울기가 $1$이고 $y$절편이 양수인 직선이 원 $x^2+y^2=8$과 포물선 $y=x^2-3x+k$에 모두 접한다. $k$의 값은?",
+  "caption": "원의 중심과 직선 사이의 거리에서 정한 공통 접선과 포물선의 교점은 T 하나이다. 접선과 포물선의 식을 연립하면 중근을 얻는다.",
+  "accessibilityDescription": "원의 중심과 직선 사이의 거리에서 정한 공통 접선과 포물선의 교점은 T 하나이다. 접선과 포물선의 식을 연립하면 중근을 얻는다.",
+  "sourceConditions": [
+    {
+      "id": "condition",
+      "condition": "기울기가 $1$이고 $y$절편이 양수인 직선이 원 $x^2+y^2=8$과 포물선 $y=x^2-3x+k$에 모두 접한다. $k$의 값은?",
+      "mappedTo": "graphPlan.referenceLines"
+    }
+  ],
+  "newVisualInformation": [
+    "원의 중심과 직선 사이의 거리에서 정한 공통 접선과 포물선의 교점은 T 하나이다. 접선과 포물선의 식을 연립하면 중근을 얻는다."
+  ]
+}

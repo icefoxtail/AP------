@@ -1,0 +1,55 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "3",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "앞 구간"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "7",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "뒤 구간"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "서로 다른 두 교점이 생기는 범위"
+  },
+  "caption": "두 열린구간의 공통 경계에서는 접하므로 그 경계값을 제외한다.",
+  "accessibilityDescription": "두 열린구간의 공통 경계에서는 접하므로 그 경계값을 제외한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "양수 $t$에 대해 $h(t)$는 $t\\le3$이면 $(t-1)(t-3)$, $t>3$이면 $(t-3)(t-7)$이다. 중심 $(t,3t+h(t))$, 반지름 $t/\\sqrt5$인 원과 직선 $y=2x+k$의 교점 수를 $g(t)$라 한다. $g(3)=1$, $g(2)=2$이다. $g(t)=2$인 모든 양의 정수 $t$의 합을 풀이와 함께 구하시오.",
+      "mappedTo": "numberLine"
+    }
+  ],
+  "newVisualInformation": [
+    "두 열린구간의 공통 경계에서는 접하므로 그 경계값을 제외한다."
+  ]
+}

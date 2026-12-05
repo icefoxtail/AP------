@@ -1,0 +1,35 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "shade": "(A-B)∪(B-A)"
+  },
+  "caption": "집합식이 가리키는 영역을 색칠하여 한쪽에만 속하는 경우와 두 집합에서 소속 여부가 같은 경우를 구별한다.",
+  "accessibilityDescription": "집합식이 가리키는 영역을 색칠하여 한쪽에만 속하는 경우와 두 집합에서 소속 여부가 같은 경우를 구별한다.",
+  "sourceQuote": "두 집합에 모두 속하는 원소 수를 $t$라 하면 $D$는 한쪽에",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "두 집합 $A,B$에 대해 $D=(A\\cup B)-(A\\cap B)$라 하자. $n(A)=12$, $n(B)=9$, $n(D)=11$일 때 $n(A\\cup B)$는?",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "집합식이 가리키는 영역을 색칠하여 한쪽에만 속하는 경우와 두 집합에서 소속 여부가 같은 경우를 구별한다."
+  ],
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사/q13-solution.svg",
+  "reason": "집합식이 가리키는 영역을 색칠하여 한쪽에만 속하는 경우와 두 집합에서 소속 여부가 같은 경우를 구별한다.",
+  "engineEvidence": {
+    "resultPath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사_plans/engine_evidence/q13-solution-result.json",
+    "statePath": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사_plans/engine_evidence/q13-solution-state.json",
+    "svgPath": "archive/assets/images/26_매산고_2학기_중간_고1_유사/q13-solution.svg"
+  }
+}
