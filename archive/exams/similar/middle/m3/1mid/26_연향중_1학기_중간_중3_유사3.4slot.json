@@ -1,0 +1,1004 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m3/1mid/26_연향중_1학기_중간_중3_유사3.js",
+  "sourceGitBlobSha": "d6e6648a5f6075125bebcf70d38c2bfad7241457",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "문항 독립 풀이·메타 판정",
+    "at": "2026-12-05"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "note": "단일 모델 초안(UNREVIEWED). 인용은 check-judgment 로 원문 포함을 확인했다."
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "선지 판별",
+      "slots": {
+        "given": [
+          {
+            "term": "제곱근",
+            "src": "choices",
+            "quote": "$-9$는 $81$의 음의 제곱근이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 중 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "제곱근",
+            "src": "solution",
+            "quote": "② $(-9)^2 = 81$이고 $-9 < 0$이므로 $-9$는 $81$의 음의 제곱근이다.",
+            "evidenceType": "NAMED",
+            "justification": "(-9)²=81이고 -9는 음의 제곱근이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "(-9)²=81이고 -9는 음의 제곱근이다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "계산형",
+      "slots": {
+        "given": [
+          {
+            "term": "근호",
+            "src": "stem",
+            "quote": "$$\\sqrt{(-7)^2} - (-\\sqrt{15})^2 \\div \\sqrt{\\frac{25}{9}}$$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "다음 식을 계산한 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "$\\sqrt{(-7)^2} = 7$",
+            "evidenceType": "IMPLIED",
+            "justification": "제곱의 양의 제곱근은 절댓값이어서 −7의 절댓값 7을 쓴다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "7−15÷(5/3)=−2."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "개수형",
+      "slots": {
+        "given": [
+          {
+            "term": "제곱근",
+            "src": "stem",
+            "quote": "$\\sqrt{72x}$가 자연수가 되도록 하는 두 자리 자연수 $x$의 개수는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "$\\sqrt{72x}$가 자연수가 되도록 하는 두 자리 자연수 $x$의 개수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "소인수분해",
+            "src": "solution",
+            "quote": "$\\sqrt{72x} = \\sqrt{6^2 \\times 2x}$가 자연수가 되려면 $x = 2k^2$ ($k$는 자연수) 꼴이어야 한다.",
+            "evidenceType": "IMPLIED",
+            "justification": "72=36×2이므로 x=2k², k=3,4,5,6,7일 때 두 자리 자연수 5개."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "두 자리 자연수 $x$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "72=36×2이므로 x=2k², k=3,4,5,6,7일 때 두 자리 자연수 5개."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "보기 선택",
+      "slots": {
+        "given": [
+          {
+            "term": "부등식",
+            "src": "stem",
+            "quote": "ㄱ. $\\sqrt{11} > 3.3$\nㄴ. $\\sqrt{0.5} < 0.5$\nㄷ. $-4 > -\\sqrt{19}$\nㄹ. $-\\frac{\\sqrt{5}}{3} < -\\frac{\\sqrt{6}}{3}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "대소비교",
+            "src": "stem",
+            "quote": "다음 <보기> 중 대소 관계가 옳은 것을 있는 대로 고른 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "거듭제곱",
+            "src": "solution",
+            "quote": "ㄱ. $3.3 = \\sqrt{3.3^2} = \\sqrt{10.89}$이고 $11 > 10.89$이므로 $\\sqrt{11} > 3.3$이다. (참)",
+            "evidenceType": "IMPLIED",
+            "justification": "11>3.3²=10.89, 16<19라 −4>−√19. 나머지는 부등호 반대."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "11>3.3²=10.89, 16<19라 −4>−√19. 나머지는 부등호 반대."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "개수형",
+      "slots": {
+        "given": [
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "$$\\sqrt{0.04},\\quad \\sqrt{\\frac{16}{49}},\\quad 2\\pi,\\quad 0.\\dot{3}\\dot{6},\\quad \\sqrt{12}-2,\\quad -\\sqrt{25},\\quad 3.14159$$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "다음 <보기> 중 무리수인 것의 개수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "무리수",
+            "src": "solution",
+            "quote": "따라서 무리수는 $2\\pi$, $\\sqrt{12}-2$의 $2$개이다.",
+            "evidenceType": "NAMED",
+            "justification": "2π, √12−2만 무리수."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "2π, √12−2만 무리수."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "선지 판별",
+      "slots": {
+        "given": [
+          {
+            "term": "유리수",
+            "src": "choices",
+            "quote": "서로 다른 두 유리수 사이에는 유한개의 유리수만 존재한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 중 옳지 않은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "유리수",
+            "src": "solution",
+            "quote": "② 서로 다른 두 유리수 사이에는 무수히 많은 유리수가 존재한다. (거짓)",
+            "evidenceType": "NAMED",
+            "justification": "두 유리수 사이에는 유리수가 무한히 많다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "두 유리수 사이에는 유리수가 무한히 많다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "대소 판정",
+      "slots": {
+        "given": [
+          {
+            "term": "무리수",
+            "src": "stem",
+            "quote": "세 수 $A = 4 + \\sqrt{5}$, $B = 9 - \\sqrt{5}$, $C = 3\\sqrt{5}$의 대소 관계로 옳은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "대소비교",
+            "src": "stem",
+            "quote": "세 수 $A = 4 + \\sqrt{5}$, $B = 9 - \\sqrt{5}$, $C = 3\\sqrt{5}$의 대소 관계로 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "$A - C = (4 + \\sqrt{5}) - 3\\sqrt{5} = 4 - 2\\sqrt{5} = \\sqrt{16} - \\sqrt{20} < 0$",
+            "evidenceType": "IMPLIED",
+            "justification": "A≈6.236, C≈6.708, B≈6.764라 A<C<B."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "A≈6.236, C≈6.708, B≈6.764라 A<C<B."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "계산형",
+      "slots": {
+        "given": [
+          {
+            "term": "제곱근",
+            "src": "stem",
+            "quote": "다음 근삿값 $\\sqrt{3.25}\\approx1.803$, $\\sqrt{32.5}\\approx5.701$을 이용하여 계산한다. $a=\\sqrt{3250}$, $b=\\sqrt{0.0325}$일 때 $a-10b$의 근삿값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "다음 근삿값 $\\sqrt{3.25}\\approx1.803$, $\\sqrt{32.5}\\approx5.701$을 이용하여 계산한다. $a=\\sqrt{3250}$, $b=\\sqrt{0.0325}$일 때 $a-10b$의 근삿값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "대입",
+            "src": "solution",
+            "quote": "$a=10\\sqrt{32.5}\\approx57.01$이고, $b=\\sqrt{3.25}/10\\approx0.1803$이다. 따라서 $a-10b\\approx57.01-1.803=55.207$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "√3250=10√32.5=57.01, √0.0325=√3.25/10=0.1803, 차 55.207."
+          }
+        ],
+        "condition": [
+          {
+            "term": "대입",
+            "src": "stem",
+            "quote": "다음 근삿값 $\\sqrt{3.25}\\approx1.803$, $\\sqrt{32.5}\\approx5.701$을 이용하여 계산한다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "√3250=10√32.5=57.01, √0.0325=√3.25/10=0.1803, 차 55.207."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "선지 판별",
+      "slots": {
+        "given": [
+          {
+            "term": "근호",
+            "src": "choices",
+            "quote": "$8\\sqrt{7} - 3\\sqrt{7} = 5\\sqrt{7}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 계산 중 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "사칙연산",
+            "src": "solution",
+            "quote": "⑤ $8\\sqrt{7} - 3\\sqrt{7} = (8-3)\\sqrt{7} = 5\\sqrt{7}$",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 √7의 계수를 빼면 5√7."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "같은 √7의 계수를 빼면 5√7."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "도형 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "다음 그림과 같이 밑변의 길이가 $\\sqrt{54}$, 높이가 $\\sqrt{20}$인 삼각형과 가로의 길이가 $\\sqrt{15}$인 직사각형의 넓이가 서로 같을 때, 이 직사각형의 세로의 길이 $x$의 값은?"
+          },
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "다음 그림과 같이 밑변의 길이가 $\\sqrt{54}$, 높이가 $\\sqrt{20}$인 삼각형과 가로의 길이가 $\\sqrt{15}$인 직사각형의 넓이가 서로 같을 때"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "다음 그림과 같이 밑변의 길이가 $\\sqrt{54}$, 높이가 $\\sqrt{20}$인 삼각형과 가로의 길이가 $\\sqrt{15}$인 직사각형의 넓이가 서로 같을 때, 이 직사각형의 세로의 길이 $x$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "$\\sqrt{15}\\,x = 3\\sqrt{30}$",
+            "evidenceType": "IMPLIED",
+            "justification": "x=(√54·√20)/(2√15)=√18=3√2."
+          }
+        ],
+        "condition": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "직사각형의 넓이가 서로 같을 때"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "x=(√54·√20)/(2√15)=√18=3√2."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "식의 값",
+      "slots": {
+        "given": [
+          {
+            "term": "근호",
+            "src": "stem",
+            "quote": "$$\\frac{a}{2}\\sqrt{\\frac{48bc}{a}} - \\frac{b}{3}\\sqrt{\\frac{27ac}{b}} + c\\sqrt{\\frac{12ab}{c}}$$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "사칙연산",
+            "src": "solution",
+            "quote": "$\\frac{b}{3}\\sqrt{\\frac{27ac}{b}} = \\frac{3\\sqrt{3}}{3}\\sqrt{abc} = \\sqrt{3} \\times 4 = 4\\sqrt{3}$",
+            "evidenceType": "IMPLIED",
+            "justification": "공통인수 √abc로 묶으면 (2√3−√3+2√3)×4=12√3."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "$a > 0$, $b > 0$, $c > 0$"
+          },
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "$\\sqrt{abc} = 4$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "공통인수 √abc로 묶으면 (2√3−√3+2√3)×4=12√3."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "계수 구하기",
+      "slots": {
+        "given": [
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "$$\\frac{12-\\sqrt{3}}{\\sqrt{6}} - \\frac{3\\sqrt{3}-8}{\\sqrt{2}} = a\\sqrt{6} + b\\sqrt{2}$$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "가 성립할 때, $b - a$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "유리화",
+            "src": "solution",
+            "quote": "$\\frac{12-\\sqrt{3}}{\\sqrt{6}} = \\frac{(12-\\sqrt{3})\\sqrt{6}}{6} = \\frac{12\\sqrt{6}-3\\sqrt{2}}{6} = 2\\sqrt{6} - \\frac{1}{2}\\sqrt{2}$",
+            "evidenceType": "IMPLIED",
+            "justification": "좌변=(2−3/2)√6+(−1/2+4)√2, b−a=7/2−1/2=3."
+          }
+        ],
+        "condition": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "유리수 $a, b$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "좌변=(2−3/2)√6+(−1/2+4)√2, b−a=7/2−1/2=3."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "역산형",
+      "slots": {
+        "given": [
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "다음 그림과 같이 윗변의 길이가 $\\sqrt{45}\\text{ cm}$, 아랫변의 길이가 $\\sqrt{80}\\text{ cm}$이고 넓이가 $21\\sqrt{10}\\text{ cm}^2$인 사다리꼴 $ABCD$의 높이 $h\\text{ (cm)}$의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "높이",
+            "src": "stem",
+            "quote": "다음 그림과 같이 윗변의 길이가 $\\sqrt{45}\\text{ cm}$, 아랫변의 길이가 $\\sqrt{80}\\text{ cm}$이고 넓이가 $21\\sqrt{10}\\text{ cm}^2$인 사다리꼴 $ABCD$의 높이 $h\\text{ (cm)}$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "$\\frac{1}{2} \\times 7\\sqrt{5} \\times h = 21\\sqrt{10}$",
+            "evidenceType": "IMPLIED",
+            "justification": "h=42√10/(3√5+4√5)=6√2."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "h=42√10/(3√5+4√5)=6√2."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "선지 판별",
+      "slots": {
+        "given": [
+          {
+            "term": "다항식",
+            "src": "choices",
+            "quote": "$(3x-2)(x+4) = 3x^2+10x-8$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 다항식을 전개한 것으로 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "전개",
+            "src": "solution",
+            "quote": "① $(3x-2)(x+4) = 3x^2 + (12-2)x - 8 = 3x^2 + 10x - 8$ (참)",
+            "evidenceType": "IMPLIED",
+            "justification": "3x²+12x−2x−8=3x²+10x−8."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "3x²+12x−2x−8=3x²+10x−8."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "선택형",
+      "slots": {
+        "given": [
+          {
+            "term": "곱셈공식",
+            "src": "stem",
+            "quote": "다음 중 곱셈공식 $(a-b)^2 = a^2 - 2ab + b^2$을 이용하여 계산하면 가장 편리한 수의 계산은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 중 곱셈공식 $(a-b)^2 = a^2 - 2ab + b^2$을 이용하여 계산하면 가장 편리한 수의 계산은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "③ $97^2 = (100-3)^2$이므로 $(a-b)^2 = a^2-2ab+b^2$을 이용하는 것이 가장 편리하다.",
+            "evidenceType": "IMPLIED",
+            "justification": "97²=(100−3)²가 해당 공식의 곧바른 적용이다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "97²=(100−3)²가 해당 공식의 곧바른 적용이다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "식의 값",
+      "slots": {
+        "given": [
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "$x = \\frac{1}{\\sqrt{13}+2\\sqrt{3}}$, $y = \\frac{1}{\\sqrt{13}-2\\sqrt{3}}$일 때, $x^2 - xy + y^2$의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "$x = \\frac{1}{\\sqrt{13}+2\\sqrt{3}}$, $y = \\frac{1}{\\sqrt{13}-2\\sqrt{3}}$일 때, $x^2 - xy + y^2$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "곱셈공식",
+            "src": "solution",
+            "quote": "$x^2 - xy + y^2 = (x+y)^2 - 3xy = (2\\sqrt{13})^2 - 3 \\times 1 = 52 - 3 = 49$",
+            "evidenceType": "IMPLIED",
+            "justification": "분모 곱 13−12=1이므로 x+y=2√13, xy=1, (x+y)²−3xy=49."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "분모 곱 13−12=1이므로 x+y=2√13, xy=1, (x+y)²−3xy=49."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "도형 대응",
+      "slots": {
+        "given": [
+          {
+            "term": "선분",
+            "src": "stem",
+            "quote": "다음 그림은 한 눈금의 길이가 $1$인 모눈종이 위에 두 선분 $AB$와 $CD$를 그린 후, $\\overline{AB}=\\overline{AP}$, $\\overline{CD}=\\overline{CQ}$가 되도록 수직선 위에 두 점 $P$와 $Q$를 정한 것이다. 점 $A$가 나타내는 수는 $1$, 점 $C$가 나타내는 수는 $6$이고 선분 $AB$는 가로 $1$, 세로 $2$인 직사각형의 대각선, 선분 $CD$는 가로 $2$, 세로 $4$인 직사각형의 대각선이다. 점 $P$는 $A$의 오른쪽, 점 $Q$는 $C$의 왼쪽에 있다."
+          },
+          {
+            "term": "수직선",
+            "src": "stem",
+            "quote": "다음 그림은 한 눈금의 길이가 $1$인 모눈종이 위에 두 선분 $AB$와 $CD$를 그린 후, $\\overline{AB}=\\overline{AP}$, $\\overline{CD}=\\overline{CQ}$가 되도록 수직선 위에 두 점 $P$와 $Q$를 정한 것이다. 점 $A$가 나타내는 수는 $1$, 점 $C$가 나타내는 수는 $6$이고 선분 $AB$는 가로 $1$, 세로 $2$인 직사각형의 대각선, 선분 $CD$는 가로 $2$, 세로 $4$인 직사각형의 대각선이다. 점 $P$는 $A$의 오른쪽, 점 $Q$는 $C$의 왼쪽에 있다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "다음 그림은 한 눈금의 길이가 $1$인 모눈종이 위에 두 선분 $AB$와 $CD$를 그린 후, $\\overline{AB}=\\overline{AP}$, $\\overline{CD}=\\overline{CQ}$가 되도록 수직선 위에 두 점 $P$와 $Q$를 정한 것이다. 점 $A$가 나타내는 수는 $1$, 점 $C$가 나타내는 수는 $6$이고 선분 $AB$는 가로 $1$, 세로 $2$인 직사각형의 대각선, 선분 $CD$는 가로 $2$, 세로 $4$인 직사각형의 대각선이다. 점 $P$는 $A$의 오른쪽, 점 $Q$는 $C$의 왼쪽에 있다. 두 점 $P$와 $Q$가 나타내는 수를 각각 $a$와 $b$라 할 때, $ab$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "$\\overline{AB} = \\sqrt{1^2+2^2} = \\sqrt{5}$, $\\overline{CD} = \\sqrt{2^2+4^2} = \\sqrt{20} = 2\\sqrt{5}$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "도면 설계의 A 중심 오른쪽, C 중심 왼쪽에서 a=1+√5, b=6−2√5. 곱 −4+4√5."
+          }
+        ],
+        "condition": [
+          {
+            "term": "수직선",
+            "src": "stem",
+            "quote": "$\\overline{AB}=\\overline{AP}$, $\\overline{CD}=\\overline{CQ}$가 되도록 수직선 위에 두 점 $P$와 $Q$를 정한 것이다."
+          },
+          {
+            "term": "이동",
+            "src": "stem",
+            "quote": "점 $P$는 $A$의 오른쪽, 점 $Q$는 $C$의 왼쪽에 있다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "도면 설계의 A 중심 오른쪽, C 중심 왼쪽에서 a=1+√5, b=6−2√5. 곱 −4+4√5."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "인수분해형",
+      "slots": {
+        "given": [
+          {
+            "term": "다항식",
+            "src": "stem",
+            "quote": "다항식 $4x^2 - 25 + 10y - y^2$을 인수분해한 것으로 옳은 것은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "인수분해",
+            "src": "stem",
+            "quote": "다항식 $4x^2 - 25 + 10y - y^2$을 인수분해한 것으로 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "$= (2x)^2 - (y - 5)^2$",
+            "evidenceType": "IMPLIED",
+            "justification": "4x²−(y−5)²=(2x+y−5)(2x−y+5)."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "4x²−(y−5)²=(2x+y−5)(2x−y+5)."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "도형 인수분해",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "넓이가 $x^2$인 정사각형 $2$개, 넓이가 $x$인 직사각형 $7$개, 넓이가 $1$인 정사각형 $6$개"
+          },
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "하나의 큰 직사각형을 만들 때"
+          }
+        ],
+        "goal": [
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "다음 그림과 같이 넓이가 $x^2$인 정사각형 $2$개, 넓이가 $x$인 직사각형 $7$개, 넓이가 $1$인 정사각형 $6$개를 겹치지 않게 이어 붙여 하나의 큰 직사각형을 만들 때, 이 새로운 직사각형의 둘레의 길이는? (단, $x > 0$)"
+          }
+        ],
+        "method": [
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "$2x^2 + 7x + 6 = (2x + 3)(x + 2)$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "2x²+7x+6=(2x+3)(x+2), 둘레=2(3x+5)=6x+10. 타일 배치가 이 두 변을 이루게 제시되어야 함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "$x > 0$"
+          },
+          {
+            "term": "배치",
+            "src": "stem",
+            "quote": "겹치지 않게 이어 붙여 하나의 큰 직사각형을 만들 때"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "2x²+7x+6=(2x+3)(x+2), 둘레=2(3x+5)=6x+10. 타일 배치가 이 두 변을 이루게 제시되어야 함."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "미정계수",
+      "slots": {
+        "given": [
+          {
+            "term": "다항식",
+            "src": "stem",
+            "quote": "다항식 $(2x-3)(2x+5) + k$가 완전제곱식이 되도록 하는 상수 $k$의 값은?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "상수",
+            "src": "stem",
+            "quote": "다항식 $(2x-3)(2x+5) + k$가 완전제곱식이 되도록 하는 상수 $k$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "이 식이 완전제곱식이 되려면 $-15 + k = 1^2 = 1$이어야 하므로",
+            "evidenceType": "NAMED",
+            "justification": "전개하면 4x²+4x−15+k이고 (2x+1)²에서 k=16."
+          }
+        ],
+        "condition": [
+          {
+            "term": "완전제곱식",
+            "src": "stem",
+            "quote": "완전제곱식이 되도록 하는 상수 $k$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "전개하면 4x²+4x−15+k이고 (2x+1)²에서 k=16."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "서술형",
+      "slots": {
+        "given": [
+          {
+            "term": "근호",
+            "src": "stem",
+            "quote": "$a < 0 < b$일 때, $\\sqrt{(3a)^2} - \\sqrt{(-2b)^2} + \\sqrt{(a-b)^2}$를 간단히 하는 과정을 서술하시오. [6점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "문자식",
+            "src": "stem",
+            "quote": "$a < 0 < b$일 때, $\\sqrt{(3a)^2} - \\sqrt{(-2b)^2} + \\sqrt{(a-b)^2}$를 간단히 하는 과정을 서술하시오. [6점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "절댓값",
+            "src": "solution",
+            "quote": "$\\sqrt{(-2b)^2} = -(-2b) = 2b$",
+            "evidenceType": "IMPLIED",
+            "justification": "a−b<0이므로 −3a−2b−(a−b)=−4a−b."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부호",
+            "src": "stem",
+            "quote": "$a < 0 < b$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "a−b<0이므로 −3a−2b−(a−b)=−4a−b."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 22,
+      "format": "서술형",
+      "slots": {
+        "given": [
+          {
+            "term": "대칭식",
+            "src": "stem",
+            "quote": "$a + b = 7$, $ab = 5$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "$a + b = 7$, $ab = 5$일 때, $\\frac{a^3 - a^2b + ab^2 - b^3}{a - b}$의 값을 인수분해와 곱셈공식을 이용하여 구하는 과정을 서술하시오. (단, $a \\neq b$) [7점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "분자를 앞의 두 항과 뒤의 두 항으로 묶어 인수분해하면",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "약분",
+            "src": "solution",
+            "quote": "$a \\neq b$이므로 $a - b \\neq 0$이고, 분모와 $(a-b)$를 약분하면",
+            "evidenceType": "IMPLIED",
+            "justification": "분자와 분모의 공통인수 a−b를 없앤다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "$a \\neq b$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "분자를 (a−b)(a²+b²)로 묶어 약분하면 7²−2×5=39.",
+        "condition": "a=b이면 분모가 0이므로 그 값을 제외한다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 23,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "이차식",
+            "src": "stem",
+            "quote": "$x = 5 - \\sqrt{7}$일 때, $x^2 - 10x + 21$의 값을 구하려고 한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "$x = 5 - \\sqrt{7}$일 때, $x^2 - 10x + 21$의 값을 구하려고 한다. 다음 물음에 답하시오. [7점]"
+          },
+          {
+            "term": "인수분해",
+            "src": "stem",
+            "quote": "(1) 인수분해를 이용하여 위의 식의 값을 구하는 과정을 서술하시오. [4점]"
+          },
+          {
+            "term": "완전제곱식",
+            "src": "stem",
+            "quote": "(2) 완전제곱식을 이용하여 위의 식의 값을 구하는 과정을 서술하시오. [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "(1) $x^2 - 10x + 21 = (x - 3)(x - 7)$",
+            "evidenceType": "IMPLIED",
+            "justification": "방법 모두 3. (x−3)(x−7)=(2−√7)(−2−√7)=3. (x−5)²−4=7−4=3."
+          },
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "(2) $x^2 - 10x + 21 = (x^2 - 10x + 25) - 4 = (x - 5)^2 - 4$",
+            "evidenceType": "IMPLIED",
+            "justification": "제곱항과 상수항으로 정리하여 같은 값을 확인한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "방법 모두 3. (x−3)(x−7)=(2−√7)(−2−√7)=3. (x−5)²−4=7−4=3."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ]
+}
