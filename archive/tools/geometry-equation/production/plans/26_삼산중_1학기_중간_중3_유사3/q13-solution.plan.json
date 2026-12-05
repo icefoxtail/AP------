@@ -1,0 +1,314 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "36",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "22",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "4",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-22",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "M",
+    "N",
+    "K",
+    "L"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sA_B",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "style": "DASHED"
+    },
+    {
+      "id": "sA_C",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sC_M",
+      "refs": [
+        "C",
+        "M"
+      ]
+    },
+    {
+      "id": "sM_B",
+      "refs": [
+        "M",
+        "B"
+      ],
+      "style": "DASHED"
+    },
+    {
+      "id": "sB_N",
+      "refs": [
+        "B",
+        "N"
+      ]
+    },
+    {
+      "id": "sN_M",
+      "refs": [
+        "N",
+        "M"
+      ]
+    },
+    {
+      "id": "sB_D",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sD_K",
+      "refs": [
+        "D",
+        "K"
+      ]
+    },
+    {
+      "id": "sK_A",
+      "refs": [
+        "K",
+        "A"
+      ],
+      "style": "DASHED"
+    },
+    {
+      "id": "sA_L",
+      "refs": [
+        "A",
+        "L"
+      ]
+    },
+    {
+      "id": "sL_K",
+      "refs": [
+        "L",
+        "K"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 480
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "e0",
+        "ownerSegment": "sA_B",
+        "text": "8"
+      },
+      {
+        "id": "e1",
+        "ownerSegment": "sM_B",
+        "text": "2sqrt(5)"
+      },
+      {
+        "id": "e2",
+        "ownerSegment": "sK_A",
+        "text": "2sqrt(5)"
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "M",
+    "N",
+    "K",
+    "L"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "길이를 표시한 세 선분은 조각들이 서로 맞닿은 변이다. 바깥 둘레에서는 한 변당 두 번씩 뺀다.",
+  "sourceQuote": "맞닿은 선분은 각 조각의 둘레에 두 번",
+  "accessibilityDescription": "직교변 8과 4인 두 삼각형이 길이 8인 변을 공유한다. 이등변삼각형 두 조각이 각각 길이 2√5인 변으로 붙어, 세 접촉선이 내부에 있다.",
+  "figureRole": "solution",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "맞닿은 선분은 각 조각의 둘레에 두 번",
+      "mappedTo": [
+        "mathPlan",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "길이를 표시한 세 선분은 조각들이 서로 맞닿은 변이다. 바깥 둘레에서는 한 변당 두 번씩 뺀다."
+  ]
+}

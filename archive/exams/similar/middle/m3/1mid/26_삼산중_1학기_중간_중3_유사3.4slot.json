@@ -1,0 +1,1081 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m3/1mid/26_삼산중_1학기_중간_중3_유사3.js",
+  "sourceGitBlobSha": "db16aadac28fba3b0fa4f8435f5a953624c1c5d4",
+  "dictionaryVersion": "term-dict-v1.7-2026-12-04",
+  "judgedBy": {
+    "agent": "검수 담당",
+    "at": "2026-12-05"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "note": "단일 모델 초안(UNREVIEWED). 인용은 check-judgment 로 원문 포함을 확인했다."
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "선지 판별",
+      "slots": {
+        "given": [
+          {
+            "term": "실수",
+            "src": "choices",
+            "quote": "모든 실수는 각각 수직선 위의 한 점에 대응한다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 보기 중 옳은 설명은? [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "수직선",
+            "src": "solution",
+            "quote": "두 방향으로 한없이 뻗은 수직선의 각 점에는 실수 하나가 대응한다. $\\sqrt4=2$는 유리수이고, 순환소수도 유리수이다. 0의 제곱근은 0이며 실수는 유리수와 무리수로 나뉜다.",
+            "evidenceType": "NAMED",
+            "justification": "실수는 수직선의 점과 일대일 대응한다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "실수는 수직선의 점과 일대일 대응한다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "선지 판별",
+      "slots": {
+        "given": [
+          {
+            "term": "근호",
+            "src": "choices",
+            "quote": "$\\sqrt{0.004} \\times \\sqrt{10} = 0.2$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 중 계산 결과가 옳은 것은? [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "사칙연산",
+            "src": "solution",
+            "quote": "$\\sqrt{0.004}\\times\\sqrt{10}=\\sqrt{0.04}=0.2$이다. 예를 들어 $\\sqrt{(-9)^2}=9$이고 $\\sqrt{169}-(-\\sqrt5)^2=8$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "루트 0.004 곱하기 루트 10은 루트 0.04=0.2다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "루트 0.004 곱하기 루트 10은 루트 0.04=0.2다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "선지 판별",
+      "slots": {
+        "given": [
+          {
+            "term": "제곱근",
+            "src": "stem",
+            "quote": "다음 중 두 수 $\\sqrt{6}$과 $\\sqrt{18}$ 사이에 있는 수가 아닌 것은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 중 두 수 $\\sqrt{6}$과 $\\sqrt{18}$ 사이에 있는 수가 아닌 것은? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "대소비교",
+            "src": "solution",
+            "quote": "양 끝은 $2.44<\\sqrt6<2.45$, $4.24<\\sqrt{18}<4.25$이다. $\\sqrt3+3>4.7$은 위쪽 끝보다 크고, 나머지 네 수는 모두 $3.1$과 $3.6$ 사이에 있다.",
+            "evidenceType": "IMPLIED",
+            "justification": "√3+3>√18이고 다른 네 수는 2.449…와 4.243… 사이에 있다."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "√3+3>√18이고 다른 네 수는 2.449…와 4.243… 사이에 있다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "실수",
+            "src": "stem",
+            "quote": "세 실수 $a = 3\\sqrt{5} - 2$, $b = \\sqrt{5} + 2$, $c = 7 - \\sqrt{5}$ 의 대소 관계로 옳은 것은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "대소비교",
+            "src": "stem",
+            "quote": "세 실수 $a = 3\\sqrt{5} - 2$, $b = \\sqrt{5} + 2$, $c = 7 - \\sqrt{5}$ 의 대소 관계로 옳은 것은? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "차",
+            "src": "solution",
+            "quote": "$a-b=2\\sqrt5-4>0$이다. $c-a=9-4\\sqrt5>0$인 것은 $9^2=81>80=(4\\sqrt5)^2$에서 확인된다. 따라서 $b<a<c$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "a≈4.708, b≈4.236, c≈4.764여서 b<a<c."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "a≈4.708, b≈4.236, c≈4.764여서 b<a<c."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "수직선 위의 점 $\\mathrm{B}$를 기준으로, 한 변의 길이가 $3$인 두 정사각형 $\\mathrm{ABCD}$와 $\\mathrm{DCFE}$가 한 변을 공유하며 나란히 놓여 있다. 점 $B$를 중심으로 선분 $\\mathrm{BD}$를 반지름으로 하는 원호가 수직선과 만나는 점을 $\\mathrm{P}$, 같은 점 $B$를 중심으로 선분 $\\mathrm{BE}$를 반지름으로 하는 원호가 수직선과 만나는 점을 $\\mathrm{Q}$라 할 때, 선분 $\\mathrm{PQ}$의 길이는? [4점] (단, 점 $\\mathrm{P}$와 $\\mathrm{Q}$는 점 $\\mathrm{B}$의 오른쪽에 있다.)"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "수직선 위의 점 $\\mathrm{B}$를 기준으로, 한 변의 길이가 $3$인 두 정사각형 $\\mathrm{ABCD}$와 $\\mathrm{DCFE}$가 한 변을 공유하며 나란히 놓여 있다. 점 $B$를 중심으로 선분 $\\mathrm{BD}$를 반지름으로 하는 원호가 수직선과 만나는 점을 $\\mathrm{P}$, 같은 점 $B$를 중심으로 선분 $\\mathrm{BE}$를 반지름으로 하는 원호가 수직선과 만나는 점을 $\\mathrm{Q}$라 할 때, 선분 $\\mathrm{PQ}$의 길이는? [4점] (단, 점 $\\mathrm{P}$와 $\\mathrm{Q}$는 점 $\\mathrm{B}$의 오른쪽에 있다.)"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "정사각형 한 변이 3이므로 $BD=\\sqrt{3^2+3^2}=3\\sqrt2$이다. $BE=\\sqrt{6^2+3^2}=3\\sqrt5$이다. 두 점이 B의 같은 쪽에 있으므로 $PQ=BQ-BP=3\\sqrt5-3\\sqrt2$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "BD=3√2, BE=3√5이고 반지름을 같은 방향에 옮겨 차를 구한다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "중심",
+            "src": "stem",
+            "quote": "같은 점 $B$를 중심으로"
+          },
+          {
+            "term": "위치",
+            "src": "stem",
+            "quote": "점 $\\mathrm{B}$의 오른쪽에 있다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "BD=3√2, BE=3√5이고 반지름을 같은 방향에 옮겨 차를 구한다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "부등식",
+            "src": "stem",
+            "quote": "[보기] $$A = \\frac{x}{y}, \\quad B = \\sqrt{\\frac{x}{y}}, \\quad C = \\sqrt{\\frac{y}{x}}, \\quad D = y$$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "대소비교",
+            "src": "stem",
+            "quote": "$1 < x < y$일 때, 보기의 네 수를 작은 것부터 차례대로 나열한 것으로 옳은 것은? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "거듭제곱",
+            "src": "solution",
+            "quote": "$0<x/y<1$이므로 $A<B<1<C$이다. $C<D$는 두 양변을 제곱하면 $y/x<y^2$, 즉 $1<xy$와 같아 참이다. 그래서 $A<B<C<D$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "0<x/y<1이라 A<B<1<C. C<y는 1<xy와 같다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부등식",
+            "src": "stem",
+            "quote": "$1 < x < y$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "0<x/y<1이라 A<B<1<C. C<y는 1<xy와 같다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "무리수",
+            "src": "stem",
+            "quote": "세 실수 $\\sqrt{x}, \\sqrt{y}, \\sqrt{x+y}$가 모두 무리수가 되도록 하는 $8$ 이하의 자연수 $x, y$의 순서쌍 $(x, y)$의 개수는? [5점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "세 실수 $\\sqrt{x}, \\sqrt{y}, \\sqrt{x+y}$가 모두 무리수가 되도록 하는 $8$ 이하의 자연수 $x, y$의 순서쌍 $(x, y)$의 개수는? [5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱수",
+            "src": "solution",
+            "quote": "가능한 $x,y$는 각각 $2,3,5,6,7,8$로 6개다. 두 수의 합이 제곱수인 경우는 $(2,2)$, $(2,7)$, $(7,2)$, $(3,6)$, $(6,3)$, $(8,8)$으로 6개다. 따라서 $6\\times6-6=30$쌍이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "6×6=36에서 (2,2),(2,7),(7,2),(3,6),(6,3),(8,8)을 빼면 30쌍."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "$8$ 이하의 자연수 $x, y$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "6×6=36에서 (2,2),(2,7),(7,2),(3,6),(6,3),(8,8)을 빼면 30쌍."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "선지 판별",
+      "slots": {
+        "given": [
+          {
+            "term": "근호",
+            "src": "choices",
+            "quote": "$5\\sqrt{2} + 3\\sqrt{7} - 2\\sqrt{2} + 4\\sqrt{7} = 3\\sqrt{2} + 7\\sqrt{7}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "다음 중 제곱근의 계산 결과로 옳은 것은? [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "동류항",
+            "src": "solution",
+            "quote": "같은 근호끼리 묶으면 $(5-2)\\sqrt2+(3+4)\\sqrt7=3\\sqrt2+7\\sqrt7$이다. 서로 다른 근호의 계수는 따로 모은다.",
+            "evidenceType": "IMPLIED",
+            "justification": "√2 계수는 5−2=3, √7 계수는 3+4=7."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "√2 계수는 5−2=3, √7 계수는 3+4=7."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "제곱근",
+            "src": "stem",
+            "quote": "$\\sqrt{48000}$은 $\\sqrt{30}$의 $A$배이고, $\\frac{\\sqrt{0.6}}{\\sqrt{50}}$은 $\\sqrt{1.2}$의 $B$배일 때, $A \\times B$의 값은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "곱",
+            "src": "stem",
+            "quote": "$\\sqrt{48000}$은 $\\sqrt{30}$의 $A$배이고, $\\frac{\\sqrt{0.6}}{\\sqrt{50}}$은 $\\sqrt{1.2}$의 $B$배일 때, $A \\times B$의 값은? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "사칙연산",
+            "src": "solution",
+            "quote": "$A=\\sqrt{48000/30}=40$이다. $B=\\sqrt{0.6/(50\\times1.2)}=1/10$이므로 $AB=4$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "A=√(48000/30)=40, B=√(0.6/(50×1.2))=1/10."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "A=√(48000/30)=40, B=√(0.6/(50×1.2))=1/10."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "밑변의 길이가 $\\sqrt{72}\\text{ cm}$, 높이가 $\\sqrt{40}\\text{ cm}$인 삼각형 $\\mathrm{ABC}$의 넓이가 한 대각선의 길이가 $\\sqrt{5}\\text{ cm}$인 마름모 $\\mathrm{DEFG}$의 넓이의 $4$배일 때, 마름모의 다른 한 대각선 $\\overline{\\mathrm{DF}}$의 길이는? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "밑변의 길이가 $\\sqrt{72}\\text{ cm}$, 높이가 $\\sqrt{40}\\text{ cm}$인 삼각형 $\\mathrm{ABC}$의 넓이가 한 대각선의 길이가 $\\sqrt{5}\\text{ cm}$인 마름모 $\\mathrm{DEFG}$의 넓이의 $4$배일 때, 마름모의 다른 한 대각선 $\\overline{\\mathrm{DF}}$의 길이는? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "삼각형의 넓이는 $\\sqrt{72}\\sqrt{40}/2=12\\sqrt5\\,\\mathrm{cm}^2$이다. 마름모 넓이는 그 4분의 1인 $3\\sqrt5\\,\\mathrm{cm}^2$이다. 다른 대각선을 $d$라 하면 $\\sqrt5\\,d/2=3\\sqrt5$이므로 $d=6\\,\\mathrm{cm}$이다.",
+            "evidenceType": "NAMED",
+            "justification": "삼각형은 12√5 cm², 마름모는 3√5 cm², 다른 대각선=6 cm."
+          }
+        ],
+        "condition": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "넓이의 $4$배일 때"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "삼각형은 12√5 cm², 마름모는 3√5 cm², 다른 대각선=6 cm."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "유리수 $a, b$에 대하여 등식 $$3\\sqrt{5} - 4\\sqrt{3} + a\\sqrt{5} + b\\sqrt{3} = \\frac{5\\sqrt{5}}{2} - \\frac{17\\sqrt{3}}{4}$$ 이 성립할 때, $a + b$의 값은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "유리수 $a, b$에 대하여 등식 $$3\\sqrt{5} - 4\\sqrt{3} + a\\sqrt{5} + b\\sqrt{3} = \\frac{5\\sqrt{5}}{2} - \\frac{17\\sqrt{3}}{4}$$ 이 성립할 때, $a + b$의 값은? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "계수비교",
+            "src": "solution",
+            "quote": "$\\sqrt5$의 계수를 비교하면 $3+a=5/2$에서 $a=-1/2$이다. $\\sqrt3$의 계수는 $-4+b=-17/4$이므로 $b=-1/4$, 따라서 $a+b=-3/4$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "a=−1/2, b=−1/4이므로 합은 −3/4."
+          }
+        ],
+        "condition": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "유리수 $a, b$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "a=−1/2, b=−1/4이므로 합은 −3/4."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "근호",
+            "src": "stem",
+            "quote": "유리수 $a, b$에 대하여 $$-\\sqrt{98}\\left(\\frac{\\sqrt{3}}{7} - \\sqrt{2}\\right) - \\sqrt{54} \\div \\sqrt{2} \\times \\sqrt{32} = a + b\\sqrt{6}$$ 이 성립할 때, $a + b$의 값은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "유리수 $a, b$에 대하여 $$-\\sqrt{98}\\left(\\frac{\\sqrt{3}}{7} - \\sqrt{2}\\right) - \\sqrt{54} \\div \\sqrt{2} \\times \\sqrt{32} = a + b\\sqrt{6}$$ 이 성립할 때, $a + b$의 값은? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "사칙연산",
+            "src": "solution",
+            "quote": "$-\\sqrt{98}(\\sqrt3/7-\\sqrt2)=14-\\sqrt6$이다. 또 $\\sqrt{54}\\div\\sqrt2\\times\\sqrt{32}=12\\sqrt6$이다. 주어진 식은 $14-13\\sqrt6$이므로 $a+b=1$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "14−√6−12√6=14−13√6이므로 합은 1."
+          }
+        ],
+        "condition": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "유리수 $a, b$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "14−√6−12√6=14−13√6이므로 합은 1."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "가로의 길이가 $8$, 세로의 길이가 $4$인 직사각형을 한 대각선을 따라 잘라 합동인 직각삼각형 두 조각을 만들었다. 이와 별도로 밑변의 길이가 $4$이고 두 등변의 길이가 각각 $2\\sqrt{5}$인 이등변삼각형 두 조각이 있다. 이 네 조각을 겹치지 않게 변끼리 이어 붙여 다각형을 만들었다. 맞닿아서 다각형의 내부에 들어간 선분 길이의 합이 $8+4\\sqrt{5}$일 때, 다각형의 바깥 둘레의 길이는? [5점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "가로의 길이가 $8$, 세로의 길이가 $4$인 직사각형을 한 대각선을 따라 잘라 합동인 직각삼각형 두 조각을 만들었다. 이와 별도로 밑변의 길이가 $4$이고 두 등변의 길이가 각각 $2\\sqrt{5}$인 이등변삼각형 두 조각이 있다. 이 네 조각을 겹치지 않게 변끼리 이어 붙여 다각형을 만들었다. 맞닿아서 다각형의 내부에 들어간 선분 길이의 합이 $8+4\\sqrt{5}$일 때, 다각형의 바깥 둘레의 길이는? [5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "둘레",
+            "src": "solution",
+            "quote": "두 직각삼각형의 둘레 합은 $2(8+4+4\\sqrt5)$, 두 이등변삼각형의 둘레 합은 $2(4+4\\sqrt5)$이다. 맞닿은 선분은 각 조각의 둘레에 두 번 들어간다. 바깥 둘레는 $(32+16\\sqrt5)-2(8+4\\sqrt5)=16+8\\sqrt5$이다.",
+            "evidenceType": "NAMED",
+            "justification": "두 직각삼각형만 8×4 직사각형에서 자르고 두 이등변삼각형은 별도 조각이다. 공유변을 두 번 빼면 16+8√5이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "선분 길이의 합이 $8+4\\sqrt{5}$일 때"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "두 직각삼각형만 8×4 직사각형에서 자르고 두 이등변삼각형은 별도 조각이다. 공유변을 두 번 빼면 16+8√5이다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "다항식",
+            "src": "stem",
+            "quote": "다항식 $(3a - 4b)(4a + 3b)$를 전개했을 때, $ab$의 계수는? [3점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "계수",
+            "src": "stem",
+            "quote": "다항식 $(3a - 4b)(4a + 3b)$를 전개했을 때, $ab$의 계수는? [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "전개",
+            "src": "solution",
+            "quote": "$ab$가 생기는 항은 $3a\\times3b=9ab$와 $(-4b)\\times4a=-16ab$이다. 따라서 $ab$의 계수는 $9-16=-7$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "ab 계수는 9−16=−7."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "ab 계수는 9−16=−7."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "유리수 $a, b$에 대하여 $$\\frac{1}{\\sqrt{45}} \\times \\frac{1}{-2+\\sqrt{5}} = a + b\\sqrt{5}$$ 가 성립할 때, $a - b$의 값은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "차",
+            "src": "stem",
+            "quote": "유리수 $a, b$에 대하여 $$\\frac{1}{\\sqrt{45}} \\times \\frac{1}{-2+\\sqrt{5}} = a + b\\sqrt{5}$$ 가 성립할 때, $a - b$의 값은? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "유리화",
+            "src": "solution",
+            "quote": "$(-2+\\sqrt5)(2+\\sqrt5)=1$이다. 따라서 주어진 식은 $(2+\\sqrt5)/(3\\sqrt5)=1/3+2\\sqrt5/15$이므로 $a-b=1/3-2/15=1/5$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "(2+√5)/(3√5)=1/3+(2/15)√5, 따라서 a−b=1/5."
+          }
+        ],
+        "condition": [
+          {
+            "term": "유리수",
+            "src": "stem",
+            "quote": "유리수 $a, b$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "(2+√5)/(3√5)=1/3+(2/15)√5, 따라서 a−b=1/5."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "선지 판별",
+      "slots": {
+        "given": [
+          {
+            "term": "곱셈공식",
+            "src": "stem",
+            "quote": "민호: $96^2 = (100 - 4)^2 = 100^2 + 4^2 = 10016$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "민호와 지우가 곱셈공식을 이용하여 수를 계산하는 과정을 나타낸 것이다. 두 사람의 설명 중 옳은 것만을\n\n[보기]에서 있는 대로 고른 것은? [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "완전제곱식",
+            "src": "solution",
+            "quote": "$96^2=100^2-2\\times100\\times4+4^2=9216$이므로 ㄱ, ㄴ이 옳다. $504\\times496=500^2-4^2$이므로 ㄷ은 틀리다. 두 예처럼 공식을 쓰면 계산이 간단해져 ㄹ은 옳다.",
+            "evidenceType": "IMPLIED",
+            "justification": "96²=9216이고 10016과 차는 800, (500+4)(500−4)=500²−4²라 ㄱ,ㄴ,ㄹ."
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "96²=9216이고 10016과 차는 800, (500+4)(500−4)=500²−4²라 ㄱ,ㄴ,ㄹ."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "한 변의 길이가 $2x$인 정사각형 모양의 사진 $6$장을 빈틈없이 이어 붙여 직사각형 모양의 전시 포스터를 제작하려고 한다. 사진을 가로로 $3$장, 세로로 $2$장 배치한 후, 이 직사각형 둘레를 따라 좌·우에 각각 $3$, 상·하에 각각 $2$의 일정한 폭을 갖는 여백을 두어 전체 포스터를 완성하였다. 포스터 전체의 넓이를 나타내는 다항식은? [4점] (단, 사진과 여백은 서로 겹치지 않는다.)"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "한 변의 길이가 $2x$인 정사각형 모양의 사진 $6$장을 빈틈없이 이어 붙여 직사각형 모양의 전시 포스터를 제작하려고 한다. 사진을 가로로 $3$장, 세로로 $2$장 배치한 후, 이 직사각형 둘레를 따라 좌·우에 각각 $3$, 상·하에 각각 $2$의 일정한 폭을 갖는 여백을 두어 전체 포스터를 완성하였다. 포스터 전체의 넓이를 나타내는 다항식은? [4점] (단, 사진과 여백은 서로 겹치지 않는다.)"
+          }
+        ],
+        "method": [
+          {
+            "term": "전개",
+            "src": "solution",
+            "quote": "사진만 놓은 직사각형의 가로는 $6x$, 세로는 $4x$이다. 여백을 합치면 전체 가로는 $6x+6$, 세로는 $4x+4$이다. 넓이는 $(6x+6)(4x+4)=24x^2+48x+24$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "가로=6x+6, 세로=4x+4. 곱하면 24x²+48x+24."
+          }
+        ],
+        "condition": [
+          {
+            "term": "배치",
+            "src": "stem",
+            "quote": "가로로 $3$장, 세로로 $2$장 배치한 후"
+          },
+          {
+            "term": "도형",
+            "src": "stem",
+            "quote": "사진과 여백은 서로 겹치지 않는다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "가로=6x+6, 세로=4x+4. 곱하면 24x²+48x+24."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "다항식",
+            "src": "stem",
+            "quote": "다항식 $6x^2 - 7x - 20$을 인수분해하면 $(ax + b)(cx + d)$일 때, 두 일차식 $ax + b$와 $cx + d$의 합은? (단, $a, b, c, d$는 정수이고 $a, c > 0$) [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "다항식 $6x^2 - 7x - 20$을 인수분해하면 $(ax + b)(cx + d)$일 때, 두 일차식 $ax + b$와 $cx + d$의 합은? (단, $a, b, c, d$는 정수이고 $a, c > 0$) [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "$6x^2-7x-20=(3x+4)(2x-5)$이다. 두 일차식의 합은 $(3x+4)+(2x-5)=5x-1$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "(3x+4)(2x−5)=6x²−7x−20이고 합은 5x−1."
+          }
+        ],
+        "condition": [
+          {
+            "term": "정수",
+            "src": "stem",
+            "quote": "$a, b, c, d$는 정수이고"
+          },
+          {
+            "term": "양수",
+            "src": "stem",
+            "quote": "$a, c > 0$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "(3x+4)(2x−5)=6x²−7x−20이고 합은 5x−1."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "이차식",
+            "src": "stem",
+            "quote": "다항식 $x^2 + 10x + k$가 두 일차식 $(x + a)(x + b)$의 곱으로 인수분해될 때, 상수 $k$의 최댓값과 최솟값의 합은? (단, $a, b$는 자연수) [5점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "다항식 $x^2 + 10x + k$가 두 일차식 $(x + a)(x + b)$의 곱으로 인수분해될 때, 상수 $k$의 최댓값과 최솟값의 합은? (단, $a, b$는 자연수) [5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "$a+b=10$, $k=ab$이다. 가능한 곱은 $1\\times9, 2\\times8, 3\\times7, 4\\times6, 5\\times5$이므로 최댓값과 최솟값의 합은 $25+9=34$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "a+b=10이면 1×9=9 최소, 5×5=25 최대라 합 34."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "$a, b$는 자연수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "a+b=10이면 1×9=9 최소, 5×5=25 최대라 합 34."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "값 계산",
+      "slots": {
+        "given": [
+          {
+            "term": "공통인수",
+            "src": "stem",
+            "quote": "세 자연수 $a, b, c$에 대하여 $x$에 대한 두 이차식 $x^2 + ax + 36$, $x^2 + bx - 24$를 각각 인수분해했을 때 공통인수가 $x + c$이다. 이때 $a - b + c$의 값은? (단, $c$는 한 자리 자연수) [5점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "세 자연수 $a, b, c$에 대하여 $x$에 대한 두 이차식 $x^2 + ax + 36$, $x^2 + bx - 24$를 각각 인수분해했을 때 공통인수가 $x + c$이다. 이때 $a - b + c$의 값은? (단, $c$는 한 자리 자연수) [5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "약수",
+            "src": "solution",
+            "quote": "두 식의 다른 인수는 각각 $x+36/c$, $x-24/c$이다. $b=c-24/c>0$이고 $c$는 36과 24의 한 자리 공약수이므로 $c=6$이다. 그러면 $a=12$, $b=2$이고 $a-b+c=16$이다.",
+            "evidenceType": "NAMED",
+            "justification": "c는 36,24의 한 자리 공약수이며 b=c−24/c>0이므로 c=6. a=12,b=2이고 합차 16."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "$c$는 한 자리 자연수"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "c는 36,24의 한 자리 공약수이며 b=c−24/c>0이므로 c=6. a=12,b=2이고 합차 16."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "서술형",
+      "slots": {
+        "given": [
+          {
+            "term": "부등식",
+            "src": "stem",
+            "quote": "(1) $\\sqrt{26} < x \\le \\sqrt{95}$를 만족하는 자연수 $x$의 개수를 구하시오. [3점]"
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "(2) $\\sqrt{10}$보다 크거나 같고 $\\sqrt{y}$보다 작은 자연수의 개수가 $5$개가 되도록 하는 자연수 $y$의 개수를 구하시오. [3점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "(1) $\\sqrt{26} < x \\le \\sqrt{95}$를 만족하는 자연수 $x$의 개수를 구하시오. [3점]\n\n(2) $\\sqrt{10}$보다 크거나 같고 $\\sqrt{y}$보다 작은 자연수의 개수가 $5$개가 되도록 하는 자연수 $y$의 개수를 구하시오. [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "범위",
+            "src": "solution",
+            "quote": "(1) $5^2<26<6^2$이고 $9^2<95<10^2$이므로 가능한 자연수는 $6,7,8,9$로 4개이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "6,7,8,9. 두 번째 조건의 자연수는 4,5,6,7,8이므로 8<√y≤9, y=65,…,81."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "자연수 $x$의 개수"
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "자연수의 개수가 $5$개가 되도록"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "6,7,8,9. 두 번째 조건의 자연수는 4,5,6,7,8이므로 8<√y≤9, y=65,…,81."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 22,
+      "format": "서술형",
+      "slots": {
+        "given": [
+          {
+            "term": "등식",
+            "src": "stem",
+            "quote": "[조건 1] $(x + A)(x - 2)$를 전개했을 때의 상수항은 $(x - 3)(x - 7)$을 전개했을 때의 $x$의 계수와 같다."
+          },
+          {
+            "term": "이차식",
+            "src": "stem",
+            "quote": "[조건 2] $x^2 + Bx + 30 = (x + A)(x + C)$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "(1) [조건 1]을 이용하여 자연수 $A$의 값을 구하시오. [1점]\n\n(2) [조건 2]를 이용하여 자연수 $B, C$의 값을 각각 구하시오. [2점]"
+          },
+          {
+            "term": "전개",
+            "src": "stem",
+            "quote": "(3) 구한 $A, B, C$의 값을 이용하여 다항식 $(Ax + B)(Cx - 3)$을 전개하시오. [2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "계수비교",
+            "src": "solution",
+            "quote": "(1) 첫 식의 상수항은 $-2A$, 둘째 식의 $x$ 계수는 $-10$이므로 $A=5$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "−2A=−10, AC=30, B=A+C. (5x+11)(6x−3)."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "세 자연수 $A, B, C$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "−2A=−10, AC=30, B=A+C. (5x+11)(6x−3)."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 23,
+      "format": "서술형",
+      "slots": {
+        "given": [
+          {
+            "term": "다항식",
+            "src": "stem",
+            "quote": "(1) 인수분해 공식을 이용하여 다항식 $x^2 + 14x + 40$을 인수분해하시오. [2점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "인수분해",
+            "src": "stem",
+            "quote": "(1) 인수분해 공식을 이용하여 다항식 $x^2 + 14x + 40$을 인수분해하시오. [2점]"
+          },
+          {
+            "term": "식의값",
+            "src": "stem",
+            "quote": "(2) (1)의 결과를 이용하여 $86^2 + 14 \\times 86 + 40$의 값을 구하시오. [2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "인수분해",
+            "src": "solution",
+            "quote": "(1) 합이 14, 곱이 40인 두 수는 4와 10이므로 $x^2+14x+40=(x+4)(x+10)$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "합 14·곱 40의 두 수 4,10. x=86이면 90×96=8640."
+          }
+        ],
+        "condition": [
+          {
+            "term": "대입",
+            "src": "stem",
+            "quote": "$86^2 + 14 \\times 86 + 40$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "합 14·곱 40의 두 수 4,10. x=86이면 90×96=8640."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 24,
+      "format": "서술형",
+      "slots": {
+        "given": [
+          {
+            "term": "직사각형",
+            "src": "stem",
+            "quote": "[서술형 4] 직사각형 $ABCD$의 가로 $BC=x$이고 세로 $AB=\\sqrt{10}$이다. $x>\\sqrt{10}$이고, 긴 변을 이등분하여 얻은 두 직사각형은 각각 처음 직사각형과 닮음이다. 다음 물음에 답하고 그 과정을 서술하시오. (단, 모든 계산 결과는 가장 간단한 형태로 나타낸다.) [총 5점, 부분점수 있음]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "(1) 가로의 길이 $x$를 구하시오. [1점]"
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "(2) 변 $BC$ 위의 점 $J$에서 $AB$와 평행하게 직사각형 안쪽으로 선분 $JK$를 그었다. $JK=\\dfrac{\\sqrt{10}}{4}$이고 두 평행한 선분 $AB$와 $JK$ 사이의 거리는 $\\dfrac{3\\sqrt{5}}{2}$이다. 사다리꼴 $ABJK$의 넓이를 구하시오. [4점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음비",
+            "src": "solution",
+            "quote": "(1) 이등분한 직사각형을 돌려서 대응하는 변을 비교하면 $x/\\sqrt{10}=\\sqrt{10}/(x/2)$이다. $x^2=20$이고 양수이므로 $x=2\\sqrt5$이다.",
+            "evidenceType": "IMPLIED",
+            "justification": "닮음비에서 x²=20이다. 두 평행변 √10와 √10/4, 거리 3√5/2에서 사다리꼴 넓이는 75√2/16이다."
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "(2) 두 평행한 변 사이의 거리는 $BJ=3\\sqrt5/2$이다. 평행한 두 변은 $AB=\\sqrt{10}$, $JK=\\sqrt{10}/4$이므로 넓이는 $(\\sqrt{10}+\\sqrt{10}/4)(3\\sqrt5/2)/2=75\\sqrt2/16$이다.",
+            "evidenceType": "NAMED",
+            "justification": "닮음비에서 x²=20이다. 두 평행변 √10와 √10/4, 거리 3√5/2에서 사다리꼴 넓이는 75√2/16이다."
+          }
+        ],
+        "condition": [
+          {
+            "term": "부등식",
+            "src": "stem",
+            "quote": "$x>\\sqrt{10}$"
+          },
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "두 평행한 선분 $AB$와 $JK$ 사이의 거리"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "method": "닮음비에서 x²=20이다. 두 평행변 √10와 √10/4, 거리 3√5/2에서 사다리꼴 넓이는 75√2/16이다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ]
+}
