@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { buildStudentSvgRefresh } from './lib/build-student-svg-refresh.mjs';
 import { buildSimilarLinks } from './lib/build-similar-links.mjs';
 import { buildExamList } from './lib/build-exam-list.mjs';
+import { buildArchiveExamAnalyses } from './lib/build-archive-exam-analyses.mjs';
 import { buildQuestionMetadataBrowser } from './lib/build-question-metadata-browser.mjs';
 import { buildCatalogShards, buildStudentTypeShards, STUDENT_TYPE_SHARDS_PREFIX } from './lib/build-archive2-catalog-shards.mjs';
 import { STUDENT_TYPE_SCHEMA } from './lib/build-archive2-student-type-part.mjs';
@@ -706,6 +707,15 @@ export function planPagesSite({
     }
     entries.push(projection);
   }
+  if (manifest.examAnalysis === true) {
+    for (const entry of buildArchiveExamAnalyses(root)) {
+      if (selectedPaths.has(entry.path)) fail('exam analysis projection conflicts with a packaged file');
+      for (const input of entry.examAnalysisInputs) {
+        assertNoSymlinkComponents(root, resolveInside(root, input), 'exam analysis projection input');
+      }
+      entries.push(entry);
+    }
+  }
   const stamp = stampPackageEntries(entries, manifest);
   const unusedTarget = targets.find((item) => !item.used);
   if (unusedTarget) fail(`minifyJson entry matches no packaged JSON file: ${unusedTarget.path}${unusedTarget.tree ? '/' : ''}`);
@@ -842,6 +852,7 @@ export async function buildPagesSite({
         : entry.transform === 'stamp-html-version' ? { transform: 'stamp-html-version', sourceBytes: entry.sourceBytes, stampedReferences: entry.stampedReferences }
         : entry.similarLinkInputs ? { transform: 'similar-links' }
         : entry.examListInputs ? { transform: 'exam-list' }
+        : entry.examAnalysisInputs ? { transform: 'exam-analysis' }
         : entry.questionMetadataBrowserInputs ? { transform: 'question-metadata-browser' }
         : entry.catalogShardInputs ? { transform: 'catalog-shards' }
         : entry.content ? { transform: 'minify-json', sourceBytes: entry.sourceBytes } : {}),
