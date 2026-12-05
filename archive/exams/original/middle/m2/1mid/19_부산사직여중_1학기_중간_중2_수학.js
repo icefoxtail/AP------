@@ -107,8 +107,8 @@ window.examData = {
         "$12ab^3\\text{cm}$",
         "$12a^2b^3\\text{cm}$"
       ],
-      answer: "",
-      solution: ""
+      answer: "③",
+      solution: "<p>(직육면체의 부피) = (가로) × (세로) × (높이)이므로 높이를 $h$라 하면<br>$6a^2\times 2ab^2\times h=72a^5b^5$이다.<br>$6a^2\times 2ab^2=12a^3b^2$이므로 $12a^3b^2\times h=72a^5b^5$이다.<br>$h=72a^5b^5div 12a^3b^2=\frac{72a^5b^5}{12a^3b^2}=6a^2b^3$ (cm)<br>따라서 답은 ③이다.</p>"
     },
     {
       id: 9,
