@@ -112,6 +112,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/26_신흥중_2학기_중간_중2_유사/q3-problem-reviewed.svg",
+    "imageAlt": "평행사변형 ABCD에서 이웃한 각 B와 각 C의 크기의 비는 2 대 3이다.",
+    "imageCaption": "평행사변형 ABCD와 이웃한 두 각",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q03-problem-reviewed.plan.json",
     "category": "사각형의 성질",
     "standardCourse": "중2",
     "curriculum": "2022",
