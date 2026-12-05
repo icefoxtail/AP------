@@ -115,6 +115,90 @@ const item = (k, extra = {}) => ({ k, u: null, src: 1, r: null, why: null, n: 0,
 const post = (mf, body, extra = {}) => call(mf, 'POST', 'student-portal/self-study', { body: { ...studentA, assignment_id: 'as-1', kind: 'wrong', ...body, ...extra } });
 const teacherHeaders = (id = 't1', role = 'teacher') => ({ 'X-Test-Role': role, 'X-Test-Teacher': id });
 
+// Exercise the actual helper on Miniflare's isolated D1 while controlling only
+// request interleaving. No live Worker or remote database is involved.
+async function casFixture(t) {
+  const mf = new Miniflare({ modules:true, script:'export default {fetch(){return new Response("fixture")}}', compatibilityDate:'2026-07-11', d1Databases:['DB'] });
+  t.after(()=>mf.dispose());
+  const db=await mf.getD1Database('DB');await createSelfStudyTable(db);
+  const compiled=await build({entryPoints:[path.join(workerDir,'helpers/student-self-study.js')],bundle:true,write:false,format:'esm',platform:'neutral'});
+  const helper=await import('data:text/javascript;base64,'+Buffer.from(compiled.outputFiles[0].text).toString('base64'));
+  return {db,helper};
+}
+function interleavedD1(db,{barrierReads=0,forceChanges=null,missingMeta=false,forceFailure=false}={}) {
+  let reads=0,writes=0,release;const gate=new Promise(resolve=>{release=resolve});
+  return { get counts(){return {reads,writes}}, prepare(sql){return {bind(...args){const stmt=db.prepare(sql).bind(...args);return {
+    async first(){const row=await stmt.first();if(/^\s*SELECT items_json FROM/.test(sql)&&reads<barrierReads){reads++;if(reads===barrierReads)release();await gate;}return row;},
+    async run(){writes++;if(forceFailure)return {success:false,meta:{changes:1}};if(missingMeta)return {success:true,meta:{}};if(forceChanges!==null)return {success:true,meta:{changes:forceChanges}};return stmt.run();},
+    all(){return stmt.all()}
+  }}}}};
+}
+const casIdentity=(studentId='s-a',assignmentId='as-1',kind='similar')=>({studentId,assignmentId,kind,classId:'class-a'});
+const casGet=(db,who=casIdentity())=>db.prepare('SELECT * FROM student_self_study_sets WHERE student_id=? AND assignment_id=? AND kind=?').bind(who.studentId,who.assignmentId,who.kind).first();
+
+test('CAS preserves different concurrent items and isolates student, assignment and kind', async t => {
+  const {db,helper}=await casFixture(t),id=casIdentity();
+  const save=(D,who,items)=>helper.upsertSelfStudySet({DB:D},{...who,items});
+  assert.ok((await save(db,id,[item('hidden',{r:'w'})])).set);
+  for(const who of [casIdentity('s-b'),casIdentity('s-a','as-2'),casIdentity('s-a','as-1','wrong')])
+    assert.ok((await save(db,who,[item('other',{r:'c'})])).set);
+  const wrapped=interleavedD1(db,{barrierReads:2});
+  const [a,b]=await Promise.all([save(wrapped,id,[item('a',{r:'c',t:T2})]),save(wrapped,id,[item('b',{r:'w',t:T3})])]);
+  assert.ok(a.set && b.set);assert.deepEqual(JSON.parse((await casGet(db,id)).items_json).map(x=>x.k).sort(),['a','b','hidden']);
+  for(const who of [casIdentity('s-b'),casIdentity('s-a','as-2'),casIdentity('s-a','as-1','wrong')])
+    assert.deepEqual(JSON.parse((await casGet(db,who)).items_json).map(x=>x.k),['other']);
+});
+
+test('CAS resolves first insert races and preserves the existing timestamp policy', async t => {
+  const {db,helper}=await casFixture(t),id=casIdentity(),wrapped=interleavedD1(db,{barrierReads:2});
+  const save=(D,items)=>helper.upsertSelfStudySet({DB:D},{...id,items});
+  const [a,b]=await Promise.all([save(wrapped,[item('a',{r:'c',t:T2})]),save(wrapped,[item('b',{r:'w',t:T3})])]);
+  assert.ok(a.set && b.set);assert.deepEqual(JSON.parse((await casGet(db,id)).items_json).map(x=>x.k).sort(),['a','b']);
+  const same=interleavedD1(db,{barrierReads:2});
+  const [newer,older]=await Promise.all([save(same,[item('a',{r:'w',t:T3})]),save(same,[item('a',{r:'c',t:T1})])]);
+  assert.ok(newer.set && older.set);assert.equal(JSON.parse((await casGet(db,id)).items_json).find(x=>x.k==='a').r,'w');
+  assert.ok((await save(db,[item('a',{r:'c',t:T3})])).set);
+  assert.equal(JSON.parse((await casGet(db,id)).items_json).find(x=>x.k==='a').r,'c','equal timestamp keeps existing incoming-wins rule');
+});
+
+test('CAS exhausts conflicts or missing result metadata without reporting success', async t => {
+  const {db,helper}=await casFixture(t),id=casIdentity();
+  const save=(D,items)=>helper.upsertSelfStudySet({DB:D},{...id,items});
+  assert.ok((await save(db,[item('hidden')])).set);const before=(await casGet(db,id)).items_json;
+  const conflict=interleavedD1(db,{forceChanges:0});const result=await save(conflict,[item('a')]);
+  assert.match(result.error,/충돌/);assert.equal(conflict.counts.writes,5);assert.equal((await casGet(db,id)).items_json,before);
+  const uncertain=interleavedD1(db,{missingMeta:true});const unknown=await save(uncertain,[item('a')]);
+  assert.match(unknown.error,/결과를 확인/);assert.equal(uncertain.counts.writes,1);assert.equal((await casGet(db,id)).items_json,before);
+  const failed=interleavedD1(db,{forceFailure:true});const rejected=await save(failed,[item('a')]);
+  assert.match(rejected.error,/결과를 확인/);assert.equal(failed.counts.writes,1);assert.equal((await casGet(db,id)).items_json,before);
+  const unbound=interleavedD1(db);const missing=await helper.upsertSelfStudySet({DB:unbound},{...id,assignmentId:'',items:[item('a')]});
+  assert.match(missing.error,/학생·배정/);assert.equal(unbound.counts.writes,0);assert.equal((await casGet(db,id)).items_json,before);
+});
+
+test('CAS rechecks the stored item limit after a competing writer wins', async t => {
+  const {db,helper}=await casFixture(t),id=casIdentity();
+  const initial=Array.from({length:399},(_,i)=>item(`old-${i}`));
+  await db.prepare('INSERT INTO student_self_study_sets(student_id,assignment_id,kind,items_json) VALUES (?,?,?,?)')
+    .bind(id.studentId,id.assignmentId,id.kind,JSON.stringify(initial)).run();
+  const wrapped=interleavedD1(db,{barrierReads:2});
+  const save=key=>helper.upsertSelfStudySet({DB:wrapped},{...id,items:[item(key)]});
+  const results=await Promise.all([save('new-a'),save('new-b')]);
+  assert.equal(results.filter(result=>result.set).length,1);assert.equal(results.filter(result=>/최대/.test(result.error||'')).length,1);
+  assert.equal(JSON.parse((await casGet(db,id)).items_json).length,400);
+});
+
+test('CAS does not overwrite corrupted or ambiguous stored items and tolerant reads stay unchanged', async t => {
+  const {db,helper}=await casFixture(t),id=casIdentity();
+  for(const damaged of ['{broken','{}','[{"k":"legacy"}]',JSON.stringify([item('bad-time',{t:null})]),JSON.stringify([item('duplicate'),item('duplicate')])]) {
+    await db.prepare('DELETE FROM student_self_study_sets').run();
+    await db.prepare('INSERT INTO student_self_study_sets(student_id,assignment_id,kind,items_json) VALUES (?,?,?,?)').bind(id.studentId,id.assignmentId,id.kind,damaged).run();
+    const result=await helper.upsertSelfStudySet({DB:db},{...id,items:[item('new')]});
+    assert.match(result.error,/안전하게 확인/);assert.equal((await casGet(db,id)).items_json,damaged);
+    const rows=await helper.listSelfStudySetsForStudent({DB:db},id.studentId,{assignmentId:id.assignmentId});
+    assert.equal(rows.length,1);assert.ok(Array.isArray(rows[0].items));
+  }
+});
+
 test('migration and schema.sql define the same table, with the contract columns and indexes', () => {
   assert.equal(normalizedTable(migration), normalizedTable(schemaTable('student_self_study_sets')));
   const table = normalizedTable(migration);
