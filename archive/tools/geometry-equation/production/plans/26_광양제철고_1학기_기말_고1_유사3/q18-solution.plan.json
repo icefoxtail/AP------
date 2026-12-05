@@ -1,0 +1,64 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "K",
+            "value": "-1",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "T",
+            "value": "2/3",
+            "hideName": true,
+            "showValue": true
+          }
+        ],
+        "band": false,
+        "label": "절댓값 분기점"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-1/4",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "5/2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "최종 해"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "절댓값 분기와 열린 해"
+  },
+  "caption": "절댓값 부호의 분기점과 부등식의 두 해 구간",
+  "accessibilityDescription": "절댓값의 부호가 바뀌는 값은 −1과 2/3이다. 부등식의 답은 −1/4보다 작은 범위와 5/2보다 큰 범위이고 두 끝점은 포함하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "2|x+1|−|3x−2|<x−1",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "부호가 바뀌는 두 값과 최종 해의 열린 끝점 두 개를 서로 다른 줄에 표시한다."
+  ]
+}

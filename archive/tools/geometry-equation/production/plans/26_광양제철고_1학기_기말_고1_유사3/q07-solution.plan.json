@@ -1,0 +1,56 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "16",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "label": "텐트 수 하한"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "19",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "텐트 수 상한"
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true,
+        "label": "가능한 정수 t"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "텐트 정수 범위"
+  },
+  "caption": "여섯 명과 여덟 명씩 배정할 때의 텐트 수 범위",
+  "accessibilityDescription": "텐트 수를 나타내는 수직선이다. 첫째 줄은 열여섯 이상, 둘째 줄은 열아홉 이하인 범위를 표시한다. 마지막 줄에는 두 조건을 동시에 만족하는 정수 16, 17, 18, 19가 점으로 나타나 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "8(t−4)<6t+7≤8(t−3)",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "양 끝의 포함 여부와 그 사이 실제 정수 텐트 수를 구분한다."
+  ]
+}
