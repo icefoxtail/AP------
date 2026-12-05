@@ -24,16 +24,16 @@ window.questionBank = [
       "좌표평면"
     ],
     "wide": false,
-    "content": "다음 중 오른쪽 좌표평면 위의 점 $A$, $B$, $C$, $D$, $E$의 좌표를 나타낸 것으로 옳은 것은? [3점]",
+    "content": "원점에서 점 $A$는 왼쪽 3칸과 아래 2칸, $B$는 오른쪽 4칸과 위 2칸, $C$는 오른쪽 3칸과 아래 2칸, $D$는 왼쪽 3칸, $E$는 왼쪽 1칸과 아래 4칸 이동한 위치이다. 다음 중 점의 좌표를 옳게 나타낸 것은? [3점]",
     "choices": [
-      "$A(-3,,2)$",
-      "$B(2,,4)$",
-      "$C(3,,-2)$",
-      "$D(0,,-3)$",
-      "$E(-4,,-1)$"
+      "$A(-3,2)$",
+      "$B(2,4)$",
+      "$C(3,-2)$",
+      "$D(0,-3)$",
+      "$E(-4,-1)$"
     ],
     "answer": "③",
-    "solution": "좌표평면에서 각 점의 $x$좌표와 $y$좌표를 눈금에 맞춰 읽는다. 그림에서 점 $C$는 원점에서 $x$축의 양의 방향으로 $3$만큼, $y$축의 음의 방향으로 $2$만큼 이동한 위치에 있다. $$\\begin{aligned} C(3, -2) \\end{aligned}$$ 나머지 점들은 실제 좌표평면 위의 위치와 부호 또는 $x$좌표·$y$좌표의 순서가 일치하지 않는다. 따라서 옳게 나타낸 것은 ③이다.",
+    "solution": "오른쪽·위는 양수, 왼쪽·아래는 음수이다. 가로 이동량을 먼저 쓰면 $A(-3,-2),B(4,2),C(3,-2),D(-3,0),E(-1,-4)$이므로 ③이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -197,16 +197,16 @@ window.questionBank = [
       "그래프와 관계"
     ],
     "wide": false,
-    "content": "오른쪽 그래프는 어떤 그릇에 매초 일정한 양의 물을 채울 때, 경과 시간 $x$초에 따른 물의 높이 $y,\\mathrm{cm}$의 변화를 나타낸 것이다. 다음 중 해당하는 그릇의 모양으로 가장 적절한 것은? [4점]",
+    "content": "그릇에 매초 같은 부피의 물을 넣었다. 물의 높이는 처음 4초 동안 8 cm만큼 일정한 빠르기로 높아졌고, 그 뒤 4초 동안은 4 cm만큼 일정한 빠르기로 높아졌다. 두 구간에서 그릇의 수평 단면이 모두 원일 때, 물이 찬 범위의 모양으로 가장 알맞은 것은? [4점]",
     "choices": [
-      "그림 ①",
-      "그림 ②",
-      "그림 ③",
-      "그림 ④",
-      "그림 ⑤"
+      "아래와 위의 굵기가 모두 같은 원기둥",
+      "아래는 가는 원기둥, 위는 더 굵은 원기둥",
+      "아래는 굵은 원기둥, 위는 더 가는 원기둥",
+      "위로 갈수록 단면의 넓이가 계속 커지는 그릇",
+      "위로 갈수록 단면의 넓이가 계속 작아지는 그릇"
     ],
     "answer": "②",
-    "solution": "매초 일정한 양(부피)의 물을 넣을 때, 그릇의 단면적이 좁을수록 물의 높이가 빠르게 올라가므로 그래프의 기울기가 크고, 단면적이 넓을수록 물의 높이가 천천히 올라가므로 그래프의 기울기가 작다. $$\\begin{aligned} \\text{처음 구간: } & \\text{기울기가 큰 직선} \\implies \\text{단면적이 일정하고 좁은 원기둥 모양} \\\\ \\text{나중 구간: } & \\text{기울기가 더 작은 직선} \\implies \\text{단면적이 일정하고 더 넓은 원기둥 모양} \\end{aligned}$$ 따라서 아래쪽은 가는 원기둥이고 위쪽은 더 굵은 원기둥으로 이루어진 ②가 가장 적절하다.",
+    "solution": "처음에는 초마다 2 cm, 나중에는 초마다 1 cm씩 높아진다. 같은 양을 채울 때 단면이 넓을수록 높이가 느리게 올라가고, 각 구간에서 상승 속도가 일정하므로 단면 넓이도 각 구간에서 일정하다. 따라서 아래는 가늘고 위는 굵은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -241,7 +241,7 @@ window.questionBank = [
       "그래프와 관계"
     ],
     "wide": false,
-    "content": "민수와 지호가 같은 출발점에서 출발하여 달리기 시합을 할 때, 지호가 출발한 지 $x$분 후에 출발점으로부터 떨어진 거리를 $y,\\mathrm{km}$라 하자. 다음 그림은 $x$와 $y$ 사이의 관계를 그래프로 나타낸 것이다. 민수와 지호가 만나는 시각은 지호가 출발한 지 몇 분 후인지를 모두 고른 것은? [4점]",
+    "content": "민수와 지호가 같은 출발점에서 같은 길을 같은 방향으로 달리며 민수가 먼저 출발했다. 지호가 출발했을 때와 그로부터 30분, 60분 후에 출발점에서 떨어진 거리를 표에 나타냈다. 두 사람은 각각 0~30분과 30~60분 사이에는 일정한 빠르기로 달렸다. 이 60분 동안 두 사람이 만나는 때를 모두 고르면? [4점]\n\n| 지호가 출발한 뒤 지난 시간(분) | 0 | 30 | 60 |\n| --- | --- | --- | --- |\n| 민수의 거리(km) | 1.5 | 4.5 | 13.5 |\n| 지호의 거리(km) | 0 | 6 | 12 |",
     "choices": [
       "$10$분",
       "$15$분",
@@ -250,7 +250,7 @@ window.questionBank = [
       "$15$분, $45$분"
     ],
     "answer": "⑤",
-    "solution": "두 사람이 만난다는 것은 같은 시각 $x$에 출발점으로부터 떨어진 거리 $y$가 서로 같음을 의미한다. 따라서 두 그래프가 만나는 교점의 $x$좌표를 찾는다. $$\\begin{aligned} \\text{첫 번째 교점: } & x = 15 \\\\ \\text{두 번째 교점: } & x = 45 \\end{aligned}$$ 그러므로 두 사람은 지호가 출발한 지 $15$분 후와 $45$분 후에 만난다. 정답은 ⑤이다.",
+    "solution": "민수가 0분에는 1.5 km 앞서 있고 30분에는 1.5 km 뒤에 있다. 거리 차가 일정하게 변하므로 첫 만남은 15분이다. 30분에는 1.5 km 뒤에 있고 60분에는 1.5 km 앞서 있으므로 둘째 만남은 45분이다. 따라서 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -285,16 +285,16 @@ window.questionBank = [
       "그래프와 관계"
     ],
     "wide": false,
-    "content": "다음 그림은 어느 도시의 하루 동안 시간에 따른 기온의 변화를 그래프로 나타낸 것이다. 다음 설명 중 옳지 않은 것은? [3점]",
+    "content": "다음 표는 어느 도시의 시각별 기온이다. 표에서 이웃한 두 시각 사이에는 기온이 일정한 빠르기로 변한다고 할 때, 다음 설명 중 옳지 않은 것은? [3점]\n\n| 시각(시) | 0 | 3 | 6 | 9 | 12 | 15 | 18 | 21 | 24 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 기온(℃) | 20 | 19 | 18 | 22 | 25 | 27 | 24 | 22 | 20 |",
     "choices": [
-      "$3$시와 $9$시의 기온의 차는 $4,^{\\circ}\\mathrm{C}$이다.",
-      "$9$시와 $21$시의 기온은 $22,^{\\circ}\\mathrm{C}$로 같다.",
-      "하루 중 기온이 가장 높은 시각은 $15$시이다.",
-      "$18$시의 기온은 $24,^{\\circ}\\mathrm{C}$이다.",
-      "하루 중 기온이 가장 높을 때와 가장 낮을 때의 기온의 차는 $9,^{\\circ}\\mathrm{C}$이다."
+      "3시와 9시의 기온 차는 4℃이다.",
+      "9시와 21시의 기온은 22℃로 같다.",
+      "하루 중 기온이 가장 높은 시각은 15시이다.",
+      "18시의 기온은 24℃이다.",
+      "하루의 최고 기온과 최저 기온의 차는 9℃이다."
     ],
     "answer": "①",
-    "solution": "그래프의 각 시각에 해당하는 기온을 읽어 옳고 그름을 판별한다. $$\\begin{aligned} \\text{① } & 3\\text{시의 기온은 } 19,^{\\circ}\\mathrm{C}, \\\\ 9\\text{시의 기온은 } 22,^{\\circ}\\mathrm{C}\\text{이므로 차는 } 22 - 19 = 3,^{\\circ}\\mathrm{C}\\text{이다. (}4,^{\\circ}\\mathrm{C}\\text{라는 것은 옳지 않음)} \\\\ \\text{② } & 9\\text{시와 } 21\\text{시의 기온은 모두 } 22,^{\\circ}\\mathrm{C}\\text{로 같다. (옳음)} \\\\ \\text{③ } & \\text{최고 기온은 } 15\\text{시에 } 27,^{\\circ}\\mathrm{C}\\text{이다. (옳음)} \\\\ \\text{④ } & 18\\text{시의 기온은 } 24,^{\\circ}\\mathrm{C}\\text{이다. (옳음)} \\\\ \\text{⑤ } & \\text{최고 기온 } 27,^{\\circ}\\mathrm{C}\\text{와 최저 기온 } 18,^{\\circ}\\mathrm{C}\\text{의 차는 } 27 - 18 = 9,^{\\circ}\\mathrm{C}\\text{이다. (옳음)} \\end{aligned}$$ 따라서 옳지 않은 것은 ①이다.",
+    "solution": "3시와 9시의 차는 22−19=3℃로, 4℃가 아니다. 9시와 21시는 22℃이고 18시는 24℃이다. 최고는 15시 27℃, 최저는 6시 18℃로 차가 9℃이다. 따라서 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -417,7 +417,7 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "다음 그림에서 세 직선이 한 점에서 만날 때, $\\angle a$의 크기는? [3점]",
+    "content": "세 직선 $AB,CD,EF$가 한 점 $O$에서 만난다. 반직선 $OC$는 $\\angle AOE$의 내부에 있고 $\\angle AOC=90^\\circ$, $\\angle COE=35^\\circ$이다. $\\angle BOF$의 크기는? [3점]",
     "choices": [
       "$95^{\\circ}$",
       "$105^{\\circ}$",
@@ -426,7 +426,7 @@ window.questionBank = [
       "$135^{\\circ}$"
     ],
     "answer": "④",
-    "solution": "두 직선이 한 점에서 만나서 생기는 맞꼭지각의 크기는 서로 같다. 그림에서 $\\angle a$는 직각($90^{\\circ}$)과 $35^{\\circ}$인 각을 합한 각의 맞꼭지각이므로 $$\\begin{aligned} \\angle a &= 90^{\\circ} + 35^{\\circ} \\\\ &= 125^{\\circ} \\end{aligned}$$ 따라서 정답은 ④이다.",
+    "solution": "$\\angle AOE=90^\\circ+35^\\circ=125^\\circ$이다. $\\angle BOF$는 $\\angle AOE$의 맞꼭지각이므로 $125^\\circ$이다. 따라서 ④이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -548,7 +548,7 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "다음 그림에서 $l\\parallel m$일 때, $\\angle x$의 크기는? [4점]",
+    "content": "두 수평선 $l,m$이 서로 평행하고 $l$이 $m$보다 위에 있다. $l$ 위의 점 $P$에서 $m$ 위의 점 $S$까지 선분 $PQ,QR,RS$를 차례로 따라간다. $PQ$는 오른쪽 아래로 향하고 오른쪽 수평 방향과 $35^\\circ$를 이룬다. $Q$에서는 진행 방향을 시계 방향으로 $40^\\circ$ 틀어 $R$로 향한다. $RS$는 왼쪽 아래로 향하고 왼쪽 수평 방향과 $30^\\circ$를 이룬다. $\\angle QRS$의 크기는? [4점]",
     "choices": [
       "$105^{\\circ}$",
       "$100^{\\circ}$",
@@ -557,7 +557,7 @@ window.questionBank = [
       "$85^{\\circ}$"
     ],
     "answer": "①",
-    "solution": "두 번 꺾인 지점을 각각 지나면서 두 직선 $l, m$에 평행한 보조선을 긋는다. 평행선에서 엇각의 크기는 서로 같으므로 위에서부터 차례로 각을 옮긴다. $$\\begin{aligned} \\text{첫 번째 보조선 위쪽 각: } & 35^{\\circ} \\quad (l\\text{과의 엇각}) \\\\ \\text{첫 번째 보조선 아래쪽 각: } & 35^{\\circ} + 40^{\\circ} = 75^{\\circ} \\quad (\\text{두 번째 보조선 위쪽으로 엇각 이동}) \\\\ \\text{두 번째 보조선 아래쪽 각: } & 30^{\\circ} \\quad (m\\text{과의 엇각}) \\end{aligned}$$ 따라서 $\\angle x$는 두 번째 보조선 위·아래 두 각의 합이므로 $$\\begin{aligned} \\angle x &= 75^{\\circ} + 30^{\\circ} = 105^{\\circ} \\end{aligned}$$ 정답은 ①이다.",
+    "solution": "$QR$은 오른쪽 수평 방향보다 $35^\\circ+40^\\circ=75^\\circ$ 아래로 향한다. 따라서 $RQ$는 왼쪽 수평 방향보다 $75^\\circ$ 위로, $RS$는 그 방향보다 $30^\\circ$ 아래로 향한다. 따라서 $\\angle QRS=75^\\circ+30^\\circ=105^\\circ$이며 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -635,7 +635,7 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "다음 그림은 직사각형 모양의 종이를 선분 $HE$, 선분 $EF$를 접는 선으로 하여 접은 것이다. $\\angle CGE=54^{\\circ}$, $\\angle DCF=22^{\\circ}$일 때, $\\angle CEG+\\angle CEF$의 크기는? [5점]",
+    "content": "직사각형 종이의 꼭짓점 $O$에서 서로 수직인 두 변을 따라 반직선 $OA,OB$를 잡는다. $\\angle AOB$의 내부에 반직선 $OX,OY$가 $OA,OX,OY,OB$ 순서로 놓여 있고, $\\angle XOB=68^\\circ$, $\\angle XOY=44^\\circ$이다. $OX$를 접는 선으로 하여 변 $OA$를 접었을 때 이 변이 놓이는 방향을 반직선 $OP$라 한다. 종이를 다시 편 뒤 $OY$를 접는 선으로 하여 변 $OB$를 접었을 때 이 변이 놓이는 방향을 반직선 $OQ$라 한다. $\\angle AOP+\\angle BOQ$의 크기는? [5점]",
     "choices": [
       "$88^{\\circ}$",
       "$92^{\\circ}$",
@@ -644,7 +644,7 @@ window.questionBank = [
       "$104^{\\circ}$"
     ],
     "answer": "②",
-    "solution": "직사각형의 네 내각은 $90^{\\circ}$이고, 종이를 접었을 때 접는 선을 기준으로 포개어지는 각의 크기는 같다. 먼저 직각삼각형 $CDF$에서 $\\angle C=90^{\\circ}$, $\\angle DCF=22^{\\circ}$이므로 $$\\begin{aligned} \\angle DFC &= 90^{\\circ} - 22^{\\circ} = 68^{\\circ} \\end{aligned}$$ 선분 $EF$를 접는 선으로 하여 접었으므로 평각 $180^{\\circ}$에서 $$\\begin{aligned} \\angle CFE &= \\dfrac{180^{\\circ} - 68^{\\circ}}{2} = 56^{\\circ} \\\\ \\angle CEF &= 90^{\\circ} - 56^{\\circ} = 34^{\\circ} \\end{aligned}$$ 또한 $\\angle GCE = 90^{\\circ} - 22^{\\circ} = 68^{\\circ}$이므로 $\\triangle GCE$에서 $$\\begin{aligned} \\angle CEG &= 180^{\\circ} - (\\angle CGE + \\angle GCE) \\\\ &= 180^{\\circ} - (54^{\\circ} + 68^{\\circ}) \\\\ &= 58^{\\circ} \\end{aligned}$$ 따라서 구하는 두 각의 합은 $$\\begin{aligned} \\angle CEG + \\angle CEF &= 58^{\\circ} + 34^{\\circ} = 92^{\\circ} \\end{aligned}$$ 정답은 ②이다.",
+    "solution": "$\\angle AOX=90^\\circ-68^\\circ=22^\\circ$이고, $\\angle YOB=68^\\circ-44^\\circ=24^\\circ$이다. 접은 선을 중심으로 대칭이므로 $\\angle AOP=44^\\circ$, $\\angle BOQ=48^\\circ$이다. 합은 $92^\\circ$이므로 정답은 ②이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -679,16 +679,16 @@ window.questionBank = [
       "위치 관계"
     ],
     "wide": false,
-    "content": "오른쪽 그림은 직선 $l$ 위에 있지 않은 한 점 $P$를 지나면서 직선 $l$과 평행한 직선을 작도한 것이다. 다음 중 옳지 않은 것은? [4점]",
+    "content": "직선 $l$ 밖의 점 $P$를 지나 $l$과 평행한 직선을 작도한다. $l$ 위의 점 $Q$를 잡고, 같은 반지름으로 $Q$와 $P$를 중심으로 각각 원을 그린다. $Q$ 중심의 원이 반직선 $QP$와 만나는 점은 $C$, 직선 $l$과 만나는 점 중 하나는 $D$이다. $P$ 중심의 원이 반직선 $PQ$와 만나는 점은 $A$이다. $A$를 중심으로 반지름 $CD$인 원을 그려 $P$ 중심의 원과 만나는 점 중 직선 $PQ$를 기준으로 $D$와 반대쪽에 있는 점을 $B$라 한다. 직선 $PB$를 그었을 때, 다음 중 옳지 않은 것은? [4점]",
     "choices": [
-      "$\\overline{DQ}=\\overline{PB}$이다.",
+      "$DQ=PB$이다.",
       "$\\angle APB=\\angle DQC$이다.",
-      "$\\overline{AB}=\\overline{PA}$이다.",
-      "작도 순서는 ㉣ → ㉠ → ㉤ → ㉡ → ㉥ → ㉢이다.",
-      "‘엇각의 크기가 같으면 두 직선은 서로 평행하다.’는 성질을 이용한 것이다."
+      "$AB=PA$가 항상 성립한다.",
+      "$CD$의 길이를 컴퍼스로 옮겨 점 $B$를 정한다.",
+      "엇각의 크기가 같으면 두 직선이 평행하다는 성질을 이용한다."
     ],
     "answer": "③",
-    "solution": "직선 $l$ 밖의 점 $P$를 지나 $l$에 평행한 직선을 엇각을 이용하여 작도할 때의 성질을 점검한다. $$\\begin{aligned} \\text{① } & \\overline{PA}, \\overline{PB}, \\overline{QC}, \\overline{QD}\\text{는 모두 같은 반지름의 호이므로 } \\overline{DQ} = \\overline{PB}\\text{이다. (옳음)} \\\\ \\text{② } & \\text{크기가 같은 각을 옮겨 작도하였으므로 엇각 } \\angle APB = \\angle DQC\\text{이다. (옳음)} \\\\ \\text{③ } & \\overline{AB}\\text{는 각의 벌어진 크기를 잰 현의 길이이고, } \\overline{PA}\\text{는 원의 반지름이므로 두 길이가 같다고 보장할 수 없다. (옳지 않음)} \\\\ \\text{④, ⑤ } & \\text{기준 직선 긋기, 호 그리기, 현 길이 재어 옮기기, 평행선 긋기 순서와 엇각 성질이 모두 옳다.} \\end{aligned}$$ 따라서 옳지 않은 것은 ③이다.",
+    "solution": "두 원의 반지름이 같아 $QC=PA$, $QD=PB$이고, 옮긴 길이이므로 $CD=AB$이다. 따라서 두 삼각형 $CQD,APB$는 SSS 합동이고 $\\angle DQC=\\angle APB$이다. 두 각은 엇각이므로 $PB\\parallel l$이다. 현 $AB$는 각의 벌어진 정도에 따라 달라지므로 반지름 $PA$와 항상 같지는 않다. 따라서 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -854,7 +854,7 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "오른쪽 그림에서 $\\triangle ABC$와 $\\triangle CDE$는 정삼각형이고 $\\angle DBE=75^{\\circ}$일 때, $\\angle x$의 크기는? [5점]",
+    "content": "두 정삼각형 $ABC,CDE$가 있다. 점 $C$를 중심으로 반직선 $CA$를 $CB$로 $60^\\circ$ 회전시키는 방향과 같은 방향으로 $CD$를 $60^\\circ$ 회전시키면 $CE$가 된다. 반직선 $AD$는 $\\angle BAC$의 내부에 있고, $\\angle ABE$에서 $BA,BD,BC,BE$가 이 순서로 놓인다. $\\angle DBE=75^\\circ$일 때, $\\angle ADB$의 크기는? [5점]",
     "choices": [
       "$105^{\\circ}$",
       "$115^{\\circ}$",
@@ -863,7 +863,7 @@ window.questionBank = [
       "$140^{\\circ}$"
     ],
     "answer": "④",
-    "solution": "$\\triangle ABC$와 $\\triangle CDE$는 모두 정삼각형이므로 세 변의 길이가 같고 세 내각의 크기가 $60^{\\circ}$이다. $\\triangle ACD$와 $\\triangle BCE$에서 $$\\begin{aligned} \\overline{AC} &= \\overline{BC} \\\\ \\overline{CD} &= \\overline{CE} \\\\ \\angle ACD &= 60^{\\circ} + \\angle BCD = \\angle BCE \\end{aligned}$$ 이므로 두 변의 길이와 그 끼인각의 크기가 각각 같아 $$\\begin{aligned} \\triangle ACD &\\equiv \\triangle BCE \\quad (\\text{SAS 합동}) \\end{aligned}$$ 대응각의 크기가 같으므로 $\\angle CAD = \\angle CBE = \\alpha$라 하면 $$\\begin{aligned} \\angle BAD &= 60^{\\circ} - \\alpha \\\\ \\angle ABE &= 60^{\\circ} + \\alpha \\end{aligned}$$ 이때 $\\angle DBE = 75^{\\circ}$이므로 $$\\begin{aligned} \\angle ABD &= \\angle ABE - \\angle DBE = (60^{\\circ} + \\alpha) - 75^{\\circ} = \\alpha - 15^{\\circ} \\end{aligned}$$ 따라서 $\\triangle ABD$에서 세 내각의 크기의 합은 $180^{\\circ}$이므로 $$\\begin{aligned} \\angle x &= 180^{\\circ} - (60^{\\circ} - \\alpha) - (\\alpha - 15^{\\circ}) \\\\ &= 180^{\\circ} - 60^{\\circ} + \\alpha - \\alpha + 15^{\\circ} \\\\ &= 135^{\\circ} \\end{aligned}$$ 정답은 ④이다.",
+    "solution": "회전 관계로 $\\angle ACD=\\angle BCE$이고 $AC=BC$, $CD=CE$이므로 $\\triangle ACD\\equiv\\triangle BCE$이다. $\\alpha=\\angle CAD=\\angle CBE$라 하면 $\\angle BAD=60^\\circ-\\alpha$, $\\angle ABD=60^\\circ+\\alpha-75^\\circ=\\alpha-15^\\circ$이다. 두 각의 합이 $45^\\circ$이므로 $\\angle ADB=135^\\circ$이다. 따라서 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -936,10 +936,10 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "[서술형2] 다음 그림에서 $\\angle a$의 크기를 풀이과정을 포함하여 구하시오. [5점]",
+    "content": "[서술형 2] 직선 $AB$ 위에서 점 $O$는 두 점 $A,B$ 사이에 있다. 직선 $AB$의 같은 쪽에서 반직선 $OA,OD,OE,OB$가 이 순서로 놓인다. $OD,OE$의 반대 방향 반직선을 각각 $OD',OE'$라 한다. $\\angle AOD=(2x-10)^\\circ$, $\\angle D'OE'=(4x+22)^\\circ$, $\\angle EOB=x^\\circ$이다. 직선 $AB$에 수직인 반직선 $OC$가 $OD$와 같은 쪽에 있을 때, $\\angle COE$의 크기를 풀이 과정과 함께 구하시오. [5점]",
     "choices": [],
     "answer": "$66^{\\circ}$",
-    "solution": "맞꼭지각의 성질과 평각($180^{\\circ}$) 및 직각($90^{\\circ}$)의 성질을 차례로 적용한다. $$\\begin{aligned} \\text{1단계: } & \\text{아래쪽의 각 } (4x+22)^{\\circ}\\text{와 맞꼭지각인 위쪽의 각의 크기도 } (4x+22)^{\\circ}\\text{이다.} \\\\ \\text{2단계: } & \\text{수평 직선 위 세 각의 합은 평각 } 180^{\\circ}\\text{이므로} \\\\ & (2x - 10) + (4x + 22) + x = 180 \\\\ & 7x + 12 = 180 \\\\ & 7x = 168 \\\\ & x = 24 \\\\ \\text{3단계: } & \\text{수직선과 수평선이 이루는 각은 직각 } 90^{\\circ}\\text{이므로} \\\\ & \\angle a + x^{\\circ} = 90^{\\circ} \\\\ & \\angle a = 90^{\\circ} - 24^{\\circ} = 66^{\\circ} \\end{aligned}$$ 따라서 $\\angle a$의 크기는 $66^{\\circ}$이다.",
+    "solution": "맞꼭지각이므로 $\\angle DOE=\\angle D'OE'$이다. 평각에서 $(2x-10)+(4x+22)+x=180$이므로 $x=24$이다. $\\angle COB=90^\\circ$이고 $\\angle EOB=24^\\circ$이므로 $\\angle COE=66^\\circ$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

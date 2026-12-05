@@ -416,7 +416,7 @@ window.questionBank = [
       "위치 관계"
     ],
     "wide": false,
-    "content": "아래 그림에서 $l\\parallel m$이고, 직선 $l$과 이루는 각이 $25^{\\circ}$, 꺾인 각이 $120^{\\circ}$, 직선 $m$과 이루는 각이 $140^{\\circ}$일 때, $\\angle x-\\angle y$의 값은? [5점]",
+    "content": "수평인 두 평행선 $l,m$ 위에 각각 점 $A,E$가 있다. 꺾은선 $A$–$B$–$C$–$D$–$E$를 $A$에서 $E$ 방향으로 따라갈 때, $AB$는 오른쪽 위로, $BC$는 왼쪽 위로, $CD$는 왼쪽 아래로, $DE$는 왼쪽 위로 향한다. 반직선 $AB$와 오른쪽 수평 방향 사이의 각은 $25^\\circ$이고, $\\angle BCD=120^\\circ$이다. 반직선 $DE$와 오른쪽 수평 방향 사이의 각은 $140^\\circ$이다. $\\angle CDE-\\angle ABC$의 값은? [5점]",
     "choices": [
       "$40^{\\circ}$",
       "$45^{\\circ}$",
@@ -425,7 +425,7 @@ window.questionBank = [
       "$60^{\\circ}$"
     ],
     "answer": "④",
-    "solution": "$l \\parallel m$이므로 각 꺾인 꼭짓점을 지나며 $l, m$에 평행한 보조선을 그어 엇각과 평각을 이용한다. $y$인 꼭짓점의 보조선 오른쪽 아래 각은 $25^{\\circ}$의 엇각이므로 $25^{\\circ}$이고, 위쪽 각을 $\\beta$라 하면 $$\\begin{aligned} \\angle y &= \\beta + 25^{\\circ} \\end{aligned}$$ $120^{\\circ}$인 꼭짓점에서 왼쪽 엇각이 $\\beta$이고, 오른쪽 아래로 꺾인 선분이 보조선과 이루는 각을 $\\gamma$라 하면 평각에서 $$\\begin{aligned} \\beta + 120^{\\circ} + \\gamma &= 180^{\\circ} \\\\ \\gamma &= 60^{\\circ} - \\beta \\end{aligned}$$ $140^{\\circ}$인 꼭짓점의 보각은 $180^{\\circ} - 140^{\\circ} = 40^{\\circ}$이므로, $\\angle x$인 꼭짓점에서 평각을 이루는 세 각으로부터 $$\\begin{aligned} \\gamma + \\angle x + 40^{\\circ} &= 180^{\\circ} \\\\ \\angle x &= 140^{\\circ} - \\gamma = 140^{\\circ} - (60^{\\circ} - \\beta) = \\beta + 80^{\\circ} \\end{aligned}$$ 따라서 구하는 두 각의 차는 $$\\begin{aligned} \\angle x - \\angle y &= (\\beta + 80^{\\circ}) - (\\beta + 25^{\\circ}) \\\\ &= 55^{\\circ} \\end{aligned}$$ 정답은 ④이다.",
+    "solution": "$BC$와 $CD$가 왼쪽 수평 방향과 이루는 예각을 각각 $\\beta,\\gamma$라 하자. 점 $B$에서 $\\angle ABC=25^\\circ+\\beta$이다. 점 $C$에서 평각을 나누면 $\\beta+120^\\circ+\\gamma=180^\\circ$이다. 점 $D$에서 $\\angle CDE=140^\\circ-\\gamma=80^\\circ+\\beta$이다. 따라서 구하는 차는 $55^\\circ$이므로 정답은 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 3,
@@ -725,7 +725,7 @@ window.questionBank = [
       "다각형과 원"
     ],
     "wide": false,
-    "content": "아래 그림에서 $\\angle a+\\angle b+\\angle c+\\angle d+\\angle e+\\angle f+\\angle g+\\angle h+\\angle i+\\angle j+\\angle k$의 크기는? [4점]",
+    "content": "오목한 내각이 정확히 세 개인 팔각형이 있다. 오목한 꼭짓점 세 곳에서 각각 팔각형 바깥쪽의 작은 각을 꼭짓점각으로 하는 삼각형을 하나씩 만든다. 팔각형의 나머지 다섯 내각과 세 삼각형에서 꼭짓점각을 제외한 여섯 내각, 모두 열한 각의 크기를 더하면? [4점]",
     "choices": [
       "$360^{\\circ}$",
       "$450^{\\circ}$",
@@ -734,7 +734,7 @@ window.questionBank = [
       "$900^{\\circ}$"
     ],
     "answer": "③",
-    "solution": "교차하는 세 선분 쌍의 교점을 각각 $P, Q, R$이라 하고, 각 교점에서의 삼각형 내각을 $x, y, z$라 하자. 세 작은 삼각형에서 내각의 합을 이용하면 $$\\begin{aligned} (\\angle b + \\angle c) + (\\angle f + \\angle g) + (\\angle i + \\angle j) &= (180^{\\circ} - x) + (180^{\\circ} - y) + (180^{\\circ} - z) \\\\ &= 540^{\\circ} - (x + y + z) \\end{aligned}$$ 한편, 가운데 오목 팔각형의 내각의 크기의 합은 $180^{\\circ} \\times (8 - 2) = 1080^{\\circ}$이고, 교점 $P, Q, R$에서의 오목 내각은 각각 $360^{\\circ}-x$, $360^{\\circ}-y$, $360^{\\circ}-z$이므로 $$\\begin{aligned} (\\angle a + \\angle d + \\angle e + \\angle h + \\angle k) + (360^{\\circ}-x) + (360^{\\circ}-y) + (360^{\\circ}-z) &= 1080^{\\circ} \\\\ \\angle a + \\angle d + \\angle e + \\angle h + \\angle k &= x + y + z \\end{aligned}$$ 따라서 구하는 $11$개 각의 크기의 합은 $$\\begin{aligned} {540^{\\circ} - (x + y + z)} + (x + y + z) &= 540^{\\circ} \\end{aligned}$$ 정답은 ③이다.",
+    "solution": "바깥쪽의 세 작은 각을 $x,y,z$라 하면 오목한 내각은 $360^\\circ-x$, $360^\\circ-y$, $360^\\circ-z$이다. 팔각형의 내각합은 $1080^\\circ$이므로 나머지 다섯 내각의 합은 $x+y+z$이다. 세 삼각형에서 꼭짓점각을 뺀 각의 합은 $540^\\circ-(x+y+z)$이므로 구하는 합은 $540^\\circ$이다. 따라서 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,

@@ -372,16 +372,16 @@ window.questionBank = [
       "입체도형"
     ],
     "wide": false,
-    "content": "다음 그림과 같은 전개도를 접어서 만든 직육면체에 대한 설명으로 옳은 것은? [4점]",
+    "content": "직육면체의 전개도에서 높이가 모두 2 cm인 네 직사각형 면 $A,B,C,D$가 왼쪽부터 차례로 한 줄에 놓이며, 이웃한 면은 세로 변 전체를 공유한다. 네 면의 가로 길이는 차례로 3 cm, 4 cm, 3 cm, 4 cm이다. 가로 4 cm, 세로 3 cm인 두 면 $E,F$는 각각 $B$의 위쪽 변과 아래쪽 변에 붙어 있다. 전개도를 접어 직육면체를 만들 때, 다음 설명 중 옳은 것은? (단, 면의 위쪽·오른쪽 등은 접기 전 전개도를 기준으로 한다.) [4점]",
     "choices": [
-      "모서리 $CD$와 면 $JCEH$는 서로 수직이다.",
-      "모서리 $AB$와 모서리 $GF$는 서로 평행하다.",
-      "면 $HEFG$와 평행한 모서리는 $AB$이다.",
-      "모서리 $JC$와 모서리 $IH$는 꼬인 위치에 있다.",
-      "모서리 $HE$와 꼬인 위치에 있는 모서리는 $2$개이다."
+      "면 $A$와 면 $C$는 수직이다.",
+      "면 $B$의 위쪽 변과 면 $D$의 오른쪽 변은 평행하다.",
+      "면 $B$의 위쪽 변과 면 $F$는 수직이다.",
+      "면 $A$의 위쪽 변과 면 $C$의 오른쪽 변은 꼬인 위치에 있다.",
+      "면 $A$의 위쪽 변과 면 $C$의 위쪽 변은 서로 수직이다."
     ],
     "answer": "④",
-    "solution": "전개도를 접어 완성되는 직육면체에서 모서리와 면의 위치 관계를 파악한다. 전개도를 접었을 때: $$\\begin{aligned} \\text{모서리 } JC\\text{와 } IH\\text{: } & \\text{모서리 } JC\\text{는 앞쪽 세로 모서리이고, 모서리 } IH\\text{는 위쪽 가로 모서리이다.} \\\\ & \\text{두 모서리는 만나지 않고 평행하지도 않으므로 꼬인 위치에 있다. (참)} \\\\ \\text{나머지 선지: } & \\text{모서리와 면의 평행·수직 및 모서리 쌍의 관계가 올바르지 않다.} \\end{aligned}$$ 따라서 옳은 것은 ④이다.",
+    "solution": "옆면은 $A,B,C,D$ 순으로 돌아가므로 $A$와 $C$는 마주 보는 면이다. 따라서 두 면과 각 면의 위쪽 변은 각각 평행이다. $B$의 위쪽 변은 윗면 $E$에 놓여 밑면 $F$와 평행이며, 세로 방향인 $D$의 오른쪽 변과는 평행하지 않다. $A$의 위쪽 변과 $C$의 오른쪽 변은 서로 만나지 않고 평행하지도 않다. 따라서 꼬인 위치인 ④가 옳다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -720,16 +720,16 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "다음 중에서 길이가 $6$인 변의 양 끝 각의 크기가 $35^{\\circ}$, $65^{\\circ}$인 삼각형과 서로 합동인 삼각형은? [3점]",
+    "content": "길이가 $6$인 변의 양 끝 각의 크기가 각각 $35^\\circ$와 $65^\\circ$인 삼각형이 있다. 이 삼각형과 합동인 삼각형은? [3점]",
     "choices": [
-      "그림 ①",
-      "그림 ②",
-      "그림 ③",
-      "그림 ④",
-      "그림 ⑤"
+      "두 각이 $35^\\circ,65^\\circ$이고 $35^\\circ$인 각의 맞은편 변의 길이가 $6$인 삼각형",
+      "두 각이 $35^\\circ,65^\\circ$이고 $65^\\circ$인 각의 맞은편 변의 길이가 $6$인 삼각형",
+      "두 각이 $35^\\circ,70^\\circ$이고 두 각 사이에 끼인 변의 길이가 $6$인 삼각형",
+      "두 각이 $45^\\circ,65^\\circ$이고 $45^\\circ$인 각의 맞은편 변의 길이가 $6$인 삼각형",
+      "두 각이 $65^\\circ,80^\\circ$이고 $80^\\circ$인 각의 맞은편 변의 길이가 $6$인 삼각형"
     ],
     "answer": "⑤",
-    "solution": "보기의 삼각형은 한 변의 길이가 $6$이고 그 양 끝 각이 $35^{\\circ}, 65^{\\circ}$이다. 나머지 한 내각의 크기는 $$\\begin{aligned} 180^{\\circ} - (35^{\\circ} + 65^{\\circ}) = 80^{\\circ} \\end{aligned}$$ 그림 ⑤의 삼각형은 두 각의 크기가 $65^{\\circ}, 80^{\\circ}$이고 그 사이 변의 길이가 아닌 각 변의 위치를 확인하면, 나머지 한 각이 $35^{\\circ}$가 되어 길이가 $6$인 변의 양 끝 각이 $35^{\\circ}, 65^{\\circ}$로 정확히 일치한다. 따라서 한 변의 길이와 그 양 끝 각의 크기가 각각 같으므로(ASA 합동) ⑤가 서로 합동이다. 정답은 ⑤이다.",
+    "solution": "세 각은 $35^\\circ,65^\\circ,80^\\circ$이다. 길이가 $6$인 변은 $80^\\circ$인 각의 맞은편 변이고, 양 끝 각은 $35^\\circ,65^\\circ$이다. 따라서 ASA 합동 조건을 만족하는 ⑤가 정답이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
@@ -764,16 +764,16 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "다음 그림에서 $\\overline{AB}=\\overline{AC}=\\overline{CD}=\\overline{DE}$이고, $\\angle FDE=84^{\\circ}$일 때, $\\angle ADC$의 크기는? [4점]",
+    "content": "세 점 $A,C,E$가 이 순서대로 한 직선 위에 있고, 세 점 $A,D,F$가 이 순서대로 다른 한 직선 위에 있다. 반직선 $DC$는 $\\angle ADE$의 내부에 놓여 있다. $AC=CD=DE$이고 $\\angle FDE=84^\\circ$일 때, $\\angle ADC$의 크기는? [4점]",
     "choices": [
-      "$36^{\\circ}$",
-      "$42^{\\circ}$",
-      "$48^{\\circ}$",
-      "$84^{\\circ}$",
-      "$96^{\\circ}$"
+      "$36^\\circ$",
+      "$28^\\circ$",
+      "$48^\\circ$",
+      "$84^\\circ$",
+      "$96^\\circ$"
     ],
     "answer": "②",
-    "solution": "이등변삼각형들의 밑각의 크기가 같음을 이용한다. $\\angle ADC = x$라 하자. $$\\begin{aligned} \\triangle ACD\\text{에서 } \\overline{AC}=\\overline{CD}\\text{이므로 } & \\angle CAD = \\angle ADC = x \\\\ \\text{외각의 성질에 의해 } & \\angle DCE = x + x = 2x \\\\ \\triangle CDE\\text{에서 } \\overline{CD}=\\overline{DE}\\text{이므로 } & \\angle DEC = \\angle DCE = 2x \\\\ \\text{점 } D\\text{에서 직선 } AF\\text{ 위의 각 관계: } & \\angle ADE = 180^{\\circ} - 84^{\\circ} = 96^{\\circ} \\\\ & \\angle CDE = 96^{\\circ} - x \\end{aligned}$$ $\\triangle CDE$의 세 내각의 합은 $180^{\\circ}$이므로 $$\\begin{aligned} 2x + 2x + (96^{\\circ} - x) &= 180^{\\circ} \\\\ 3x + 96^{\\circ} &= 180^{\\circ} \\\\ 3x &= 84^{\\circ} \\\\ x &= 42^{\\circ} \\end{aligned}$$ 따라서 $\\angle ADC$의 크기는 $42^{\\circ}$이다. 정답은 ②이다.",
+    "solution": "$\\angle ADC=x$라 하면 $AC=CD$이므로 $\\angle CAD=x$이다. 따라서 외각 $\\angle DCE=2x$이다. $CD=DE$이므로 $\\angle DEC=2x$이다. 한편 $\\angle ADE=180^\\circ-84^\\circ=96^\\circ$이므로 $\\angle CDE=96^\\circ-x$이다. 삼각형 $CDE$에서 $2x+2x+96^\\circ-x=180^\\circ$이므로 $3x=84^\\circ$, $x=28^\\circ$이다. 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -937,16 +937,16 @@ window.questionBank = [
       "다각형과 원"
     ],
     "wide": false,
-    "content": "다음 그림과 같이 정삼각형과 정사각형, 정오각형이 변을 맞대고 연결되어 있을 때, $\\angle x$의 크기는? [4점]",
+    "content": "정삼각형, 정사각형, 정오각형의 꼭짓점이 한 점 $O$에 모여 있다. 세 다각형의 내부가 서로 겹치지 않고, 점 $O$ 주변에서 세 다각형의 내각이 차례로 맞닿아 이어져 있다. 세 내각이 차지하지 않는 나머지 한 각의 크기는? [4점]",
     "choices": [
-      "$60^{\\circ}$",
-      "$66^{\\circ}$",
-      "$72^{\\circ}$",
-      "$78^{\\circ}$",
-      "$84^{\\circ}$"
+      "$60^\\circ$",
+      "$66^\\circ$",
+      "$72^\\circ$",
+      "$78^\\circ$",
+      "$102^\\circ$"
     ],
     "answer": "⑤",
-    "solution": "각 정다각형의 한 내각의 크기를 구한다. $$\\begin{aligned} \\text{정삼각형: } & 60^{\\circ} \\\\ \\text{정사각형: } & 90^{\\circ} \\\\ \\text{정오각형: } & \\dfrac{180^{\\circ} \\times (5 - 2)}{5} = 108^{\\circ} \\end{aligned}$$ 그림에서 한 점 주위에 모인 각들의 합은 $360^{\\circ}$이고, 맞닿은 변들이 이루는 각의 관계를 이용해 방향각을 합성하면 $$\\begin{aligned} \\angle x &= 84^{\\circ} \\end{aligned}$$ 정답은 ⑤이다.",
+    "solution": "세 다각형의 한 내각은 차례로 $60^\\circ,90^\\circ,108^\\circ$이다. 점 $O$ 둘레의 전체 각은 $360^\\circ$이므로 남는 각은 $360^\\circ-(60^\\circ+90^\\circ+108^\\circ)=102^\\circ$이다. 따라서 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -1024,10 +1024,10 @@ window.questionBank = [
       "입체도형"
     ],
     "wide": false,
-    "content": "다음 물음에 대하여 풀이과정을 포함하여 자세하게 서술하시오. [6점]  \n(1) 공간에서 서로 다른 두 평면의 위치관계를 모두 서술하시오. [3점]\n\n(2) 다음 전개도로 만들 수 있는 직육면체에서 모서리 $IH$와 꼬인 위치에 있는 모서리를 모두 구하시오. [3점]",
+    "content": "다음 물음에 풀이 과정과 함께 답하시오. [6점]\n\n(1) 공간에서 서로 다른 두 평면의 위치 관계를 모두 서술하시오. [3점]\n\n(2) 직육면체의 아랫면을 $ABCD$, 윗면을 $EFGH$라 한다. 각 면의 꼭짓점은 둘레를 따라 순서대로 놓이며, 아랫면과 윗면의 대응점을 잇는 모서리는 $AE,BF,CG,DH$이다. 모서리 $HG$와 꼬인 위치에 있는 모서리를 모두 구하시오. [3점]",
     "choices": [],
-    "answer": "(1) 평행하다, 한 직선에서 만난다 (2) $\\overline{NK}$, $\\overline{CF}$, $\\overline{KJ}$($=\\overline{KL}$), $\\overline{FG}$($=\\overline{FE}$)",
-    "solution": "공간 기하의 평면 위치 관계와 직육면체 조립 후 모서리의 꼬인 위치를 분석한다. $$\\begin{aligned} \\text{(1) 단계: } & \\text{공간에서 서로 다른 두 평면의 위치관계는 다음의 두 가지이다.} \\\\ & 1. \\text{평행하다 (만나지 않는다).} \\\\ & 2. \\text{한 직선에서 만난다 (교선이 생긴다).} \\\\ & (\\text{참고: 서로 다른 두 평면이므로 '일치한다'는 제외하거나, 일반 위치관계로서 평행, 한 직선 만남을 명시한다.)} \\\\ \\text{(2) 단계: } & \\text{전개도를 접어 직육면체를 완성했을 때 모서리 } IH\\text{와} \\\\ & \\text{만나지도 않고 평행하지도 않은 모서리(꼬인 위치)를 찾는다.} \\\\ & \\text{모서리 } IH\\text{는 윗면의 가로 모서리이므로, 이에 꼬인 위치에 있는 모서리는} \\\\ & \\overline{NK}, \\\\ \\overline{CF}, \\\\ \\overline{KJ}\\text{ (접히면 } \\overline{KL}\\text{과 일치), } \\overline{FG}\\text{ (접히면 } \\overline{FE}\\text{와 일치)의 } 4\\text{개이다.} \\end{aligned}$$ 따라서 정답은 (1) 평행하다, 한 직선에서 만난다 (2) $\\overline{NK}$, $\\overline{CF}$, $\\overline{KJ}$($=\\overline{KL}$), $\\overline{FG}$($=\\overline{FE}$)이다.",
+    "answer": "(1) 평행하거나 한 직선에서 만난다. (2) $\\overline{AD},\\overline{BC},\\overline{AE},\\overline{BF}$",
+    "solution": "(1) 서로 다른 두 평면은 만나지 않고 평행하거나, 한 직선에서 만난다.\n\n(2) 모서리 $HG$ 자신과 평행한 $AB,CD,EF$, $HG$와 끝점을 공유하는 $EH,FG,DH,CG$를 제외한다. 남는 $AD,BC,AE,BF$는 $HG$와 만나지 않고 평행하지도 않으므로 꼬인 위치에 있다.",
     "score": 6,
     "points": 6,
     "difficultyBucket": 2,

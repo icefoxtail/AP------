@@ -200,21 +200,10 @@
           "blob": "b1398d8118ba85547e90d1c54c71b680fa7e40f2"
         }
       ],
-      "disposition": "STAGING_HOLD_UNVERIFIED_FIGURE",
-      "blocking": [
-        1,
-        5,
-        6,
-        7,
-        10,
-        13,
-        15,
-        16,
-        20,
-        22
-      ],
+      "disposition": "CORRECTED_STAGING_ONLY",
+      "blocking": [],
       "reviewedPath": "similar-intake-staging/intake/reviewed/2023/23_금당중_2학기_중간_중1_유사2.js",
-      "reviewedBlob": "388e5e4cc94f3614a99613e2ae337f6d1792288e",
+      "reviewedBlob": "25d7f41fb0af14b05b885b6666b5a5285fbd91d9",
       "checks": {
         "questions": 24,
         "score": 100,
@@ -387,7 +376,19 @@
           ]
         ]
       },
-      "notes": "일치하지 않는 운영본 그림은 제거. 원본 이미지 확인 전 10문항 반입 금지. Q9·19·21·23·24는 정합 조건 복원."
+      "notes": "일치하지 않는 운영본 그림은 제거. 원본 이미지 확인 전 10문항 반입 금지. Q9·19·21·23·24는 정합 조건 복원. 보류했던 문항은 기출 원본에 의존하지 않고 같은 평가 개념의 텍스트 유사문제로 재구성·검산함. 기존 운영 그림 미사용.",
+      "reconstructedQuestions": [
+        1,
+        5,
+        6,
+        7,
+        10,
+        13,
+        15,
+        16,
+        20,
+        22
+      ]
     },
     {
       "title": "23_신흥중_2학기_중간_중1_유사2",
@@ -399,16 +400,10 @@
           "blob": "dcf25ce4452ceaebd957357d07ee798677197ff4"
         }
       ],
-      "disposition": "STAGING_HOLD_UNVERIFIED_FIGURE",
-      "blocking": [
-        9,
-        17,
-        18,
-        22,
-        24
-      ],
+      "disposition": "CORRECTED_STAGING_ONLY",
+      "blocking": [],
       "reviewedPath": "similar-intake-staging/intake/reviewed/2023/23_신흥중_2학기_중간_중1_유사2.js",
-      "reviewedBlob": "50514858012147a37edc9a1e6e5b3ec0e288f70a",
+      "reviewedBlob": "08b4d47c334bf2e244892b957ebff9c4df038e3c",
       "checks": {
         "questions": 26,
         "score": 100,
@@ -589,7 +584,14 @@
           ]
         ]
       },
-      "notes": "Q2 정답 ⑤→④(20). Q14 복수 오답을 하나로 수정. Q4·5·10·25 조건 복원. 원본 불명 5문항 반입 금지."
+      "notes": "Q2 정답 ⑤→④(20). Q14 복수 오답을 하나로 수정. Q4·5·10·25 조건 복원. 원본 불명 5문항 반입 금지. 보류했던 문항은 기출 원본에 의존하지 않고 같은 평가 개념의 텍스트 유사문제로 재구성·검산함. 기존 운영 그림 미사용.",
+      "reconstructedQuestions": [
+        9,
+        17,
+        18,
+        22,
+        24
+      ]
     },
     {
       "title": "23_연향중_2학기_중간_중1_유사2",
@@ -601,13 +603,10 @@
           "blob": "4bf1b969b8221dc314cf3476768484b343a7e955"
         }
       ],
-      "disposition": "STAGING_HOLD_UNVERIFIED_FIGURE",
-      "blocking": [
-        10,
-        17
-      ],
+      "disposition": "CORRECTED_STAGING_ONLY",
+      "blocking": [],
       "reviewedPath": "similar-intake-staging/intake/reviewed/2023/23_연향중_2학기_중간_중1_유사2.js",
-      "reviewedBlob": "33b8da4f43d15020805d2e64a3a2fbefbef1f221",
+      "reviewedBlob": "da5b2834f2b1c2fa443bea68cc611f12adfb2ac7",
       "checks": {
         "questions": 24,
         "score": 100,
@@ -764,14 +763,18 @@
           ]
         ]
       },
-      "notes": "정오각기둥, 반직선/직선 순서, Q21 각 수치를 명시. Q22 main/staging SVG 내용 및 SHA 일치, 두 문항의 다른 그림은 반입 금지."
+      "notes": "정오각기둥, 반직선/직선 순서, Q21 각 수치를 명시. Q22 main/staging SVG 내용 및 SHA 일치, 두 문항의 다른 그림은 반입 금지. 보류했던 문항은 기출 원본에 의존하지 않고 같은 평가 개념의 텍스트 유사문제로 재구성·검산함. 기존 운영 그림 미사용.",
+      "reconstructedQuestions": [
+        10,
+        17
+      ]
     }
   ],
   "excluded": [],
   "verification": {
     "reviewedQuestions": 140,
-    "verifiedQuestions": 123,
-    "heldQuestions": 17,
+    "verifiedQuestions": 140,
+    "heldQuestions": 0,
     "allPoints100": true,
     "withinSourcePairs": 3,
     "missingOriginalAssetAudit": "Raw Korean Markdown snapshots contain no embedded image/attachment links; tested operating plans and SVGs, unrelated operating figures not reused.",
@@ -779,6 +782,16 @@
     "changedTex": {
       "n": 706,
       "f": []
+    },
+    "reconstructedQuestions": 17,
+    "supplementTex": {
+      "expressions": 268,
+      "errors": 0
+    },
+    "supplementAnswerChanges": {
+      "신흥중 Q18": "42° → 28°",
+      "신흥중 Q22": "84° → 102°",
+      "신흥중 Q24(2)": "직육면체 표기 및 모서리 목록 변경"
     }
   },
   "formalImport": "NOT_RUN",
