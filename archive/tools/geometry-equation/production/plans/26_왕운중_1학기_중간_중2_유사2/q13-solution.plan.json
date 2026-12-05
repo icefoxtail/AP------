@@ -1,0 +1,60 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원뿔",
+        "math": "h=6xy^2"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 3,
+            "height": 6
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom",
+            "label": "3xy^2"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "구"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "SPHERE",
+            "radius": 3
+          }
+        ],
+        "dims": [
+          {
+            "radius": "center",
+            "label": "3xy^2"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "변 AB를 축으로 한 바퀴 돌렸을 때 생기는 원뿔과 구",
+  "accessibilityDescription": "원뿔의 높이는 6xy²이고 밑면의 반지름은 3xy²이다. 구의 반지름도 3xy²이다.",
+  "sourceQuote": "직각삼각형 $\\text{ABC}$($\\angle\\text{B} = 90^",
+  "sourceConditions": [
+    {
+      "id": "solids",
+      "condition": "AB=6xy², BC=3xy², 반원의 지름은 AB이다.",
+      "mappedTo": "panels"
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형과 반원을 돌렸을 때 각각 생기는 입체의 반지름과 높이를 비교한다."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-6",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "hideSetLabel": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "모든 해가 음수일 때"
+  },
+  "caption": "상수 a는 −6보다 작다.",
+  "accessibilityDescription": "−6에 빈 동그라미를 놓고 왼쪽 범위를 표시한 수직선이다.",
+  "sourceConditions": [
+    {
+      "id": "range",
+      "condition": "3(a+6)/5<0에서 a<−6이다.",
+      "mappedTo": "numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "a가 −6이면 원래 부등식의 해에 0이 포함되어 경계가 제외된다."
+  ]
+}

@@ -1,0 +1,1482 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "26_왕운중_1학기_중간_중2_유사2-candidate-v1",
+  "examUid": "26_왕운중_1학기_중간_중2_유사2",
+  "sourceArchiveFile": "archive/exams/similar/middle/m2/1mid/26_왕운중_1학기_중간_중2_유사2.js",
+  "expectedSourceBlobSha1": "1db82d0c485fdad2ef4f0f6bfd495d49b5625aea",
+  "expectedQuestionCount": 24,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": false,
+    "reviewStatus": "independent_review_passed",
+    "reviewPassCount": 1,
+    "evidenceRefs": [],
+    "approvedBy": "총괄 독립 검수"
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": "qid_v1_34f28ab1a338b2f7b22d9b5b4378fe1c89e7d811cf60429b0c16f0c814217ca4",
+      "sourceOrdinal": 1,
+      "sourceQid": 1,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-REPEATING_DECIMAL",
+        "subUnit": "유리수와 순환소수",
+        "conceptClusterKey": "REPEATING_DECIMAL",
+        "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_FRACTION_ARITHMETIC"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 1,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 1,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "순환소수 0.515151...을 x로 놓고 100x - x = 51을 이용하여 분수로 고친 뒤 분자·분모를 3으로 약분하여 기약분수를 구한다.",
+        "decisiveStep": "99x = 51에서 x = 51/99 = 17/33으로 기약분수 약분 완료",
+        "rpmPrimaryRecordId": "M2-RPM-122",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-REPEATING_DECIMAL: 소수점 아래가 없어져",
+          "curriculum": "M2-RPM-122: 순환소수를 분수로에 해당한다. 100x−x=51이므로 x=51/99=17/33. ①은 기약분수가 아니다.",
+          "problemType": "99x = 51에서 x = 51/99 = 17/33으로 기약분수 약분 완료 반복 블록 51이므로 51/99를 3으로 나누어 17/33.",
+          "difficulty": "반복 블록 51이므로 51/99를 3으로 나누어 17/33. 99x = 51에서 x = 51/99 = 17/33으로 기약분수 약분 완료",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_FRACTION_ARITHMETIC: 원천 마크다운 값, 재판정 안 함",
+          "integration": "NONE: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_dc368d24944f296d87aa06664e4f7b821b13efc00e8e26b1b07cb8f148f21f26",
+      "sourceOrdinal": 2,
+      "sourceQid": 2,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-REPEATING_DECIMAL",
+        "subUnit": "유리수와 순환소수",
+        "conceptClusterKey": "REPEATING_DECIMAL",
+        "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_PRIME_NUMBERS",
+          "CC_NUMBER_OF_ELEMENTS"
+        ],
+        "conditionKeys": [
+          "COND_DIVISIBILITY"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 2,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 2,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "주어진 6개의 분수를 각각 기약분수로 약분한 뒤 분모에 2나 5 이외의 소인수가 남아 있는 분수의 개수를 구한다.",
+        "decisiveStep": "5/12, -4/15, -18/(2×3×11)=-3/11, 22/150=11/75의 4개만 기약분수 분모에 3 또는 11이 남아 순환소수임을 확인",
+        "rpmPrimaryRecordId": "M2-RPM-120",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-REPEATING_DECIMAL: 2와 5 이외의 소인수",
+          "curriculum": "M2-RPM-120: 분모의 소인수 조건에 해당한다. 분모가 2·5 이외의 소인수를 갖는 것은 5/12, -4/15, -3/11, 11/75로 네 개이다.",
+          "problemType": "5/12, -4/15, -18/(2×3×11)=-3/11, 22/150=11/75의 4개만 기약분수 분모에 3 또는 11이 남아 순환소수임을 확인 약분 후 5/12, −4/15, −3/11, 11/75의 분모에 2·5 이외의 소인수가 남고 나머지 1/4, 3/20은 유한하다.",
+          "difficulty": "약분 후 5/12, −4/15, −3/11, 11/75의 분모에 2·5 이외의 소인수가 남고 나머지 1/4, 3/20은 유한하다. 5/12, -4/15, -18/(2×3×11)=-3/11, 22/150=11/75의 4개만 기약분수 분모에 3 또는 11이 남아 순환소수임을 확인",
+          "condition": "COND_DIVISIBILITY: 4칸 condition 칸이 비어 있다.",
+          "crossConcept": "CC_PRIME_NUMBERS, CC_NUMBER_OF_ELEMENTS: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_f6abc953a1658151f3c8df68256016a87115c577248e42eed35fe437609bbfc6",
+      "sourceOrdinal": 3,
+      "sourceQid": 3,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-REPEATING_DECIMAL",
+        "subUnit": "유리수와 순환소수",
+        "conceptClusterKey": "REPEATING_DECIMAL",
+        "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_CLASSIFICATION"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "CASE_BRANCH",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 3,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 3,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "유한소수와 순환소수는 모두 분수로 나타낼 수 있는 유리수이고, 순환하지 않는 무한소수는 유리수가 아님을 이용하여 각 진술의 참·거짓을 판별한다.",
+        "decisiveStep": "ㄱ, ㄴ, ㅁ은 참이고 ㄷ(유한소수 누락)과 ㄹ(39/130=3/10은 유한소수)은 거짓임을 판정",
+        "rpmPrimaryRecordId": "M2-RPM-119",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-REPEATING_DECIMAL: $는 ㄷ의 반례이다. ㄹ의 ",
+          "curriculum": "M2-RPM-119: 유한소수 판별에 해당한다. ㄱ·ㄴ·ㅁ이 참. 1/2과 39/130=3/10은 ㄷ·ㄹ에 대한 반례이다.",
+          "problemType": "ㄱ, ㄴ, ㅁ은 참이고 ㄷ(유한소수 누락)과 ㄹ(39/130=3/10은 유한소수)은 거짓임을 판정 ㄱ·ㄴ·ㅁ 참. 0.5는 ㄷ의 반례이고 39/130=3/10은 ㄹ의 반례이다.",
+          "difficulty": "ㄱ·ㄴ·ㅁ 참. 0.5는 ㄷ의 반례이고 39/130=3/10은 ㄹ의 반례이다. ㄱ, ㄴ, ㅁ은 참이고 ㄷ(유한소수 누락)과 ㄹ(39/130=3/10은 유한소수)은 거짓임을 판정",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_CLASSIFICATION: 원천 마크다운 값, 재판정 안 함",
+          "integration": "CASE_BRANCH: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_71692cf72d6bf120d5abfd1fae4362a9ee7611e7657fd8a6ff921088ce07030d",
+      "sourceOrdinal": 4,
+      "sourceQid": 4,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-REPEATING_DECIMAL",
+        "subUnit": "유리수와 순환소수",
+        "conceptClusterKey": "REPEATING_DECIMAL",
+        "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_PRIME_NUMBERS",
+          "CC_NUMBER_OF_ELEMENTS"
+        ],
+        "conditionKeys": [
+          "COND_RESTRICTED_INTERVAL"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 4,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 4,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "양 끝 분수를 분모가 75인 분수로 통분하여 자연수 분자 n의 범위를 구하고, 분모 75=3×5^2에서 3이 약분되도록 3의 배수의 개수를 센다.",
+        "decisiveStep": "5/75 < n/75 < 45/75에서 6 ≤ n ≤ 44 중 3의 배수는 3×2부터 3×14까지 13개임을 도출",
+        "rpmPrimaryRecordId": "M2-RPM-124",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-REPEATING_DECIMAL: 분수로 통분하면",
+          "curriculum": "M2-RPM-124: 조건을 만족하는 유리수에 해당한다. 분자 n은 5<n<45이고 75=3×25에서 3을 없애야 한다. 6부터 42까지 3의 배수는 13개.",
+          "problemType": "5/75 < n/75 < 45/75에서 6 ≤ n ≤ 44 중 3의 배수는 3×2부터 3×14까지 13개임을 도출 5<n<45 중 75의 소인수 3을 없애는 6,9,…,42는 13개.",
+          "difficulty": "5<n<45 중 75의 소인수 3을 없애는 6,9,…,42는 13개. 5/75 < n/75 < 45/75에서 6 ≤ n ≤ 44 중 3의 배수는 3×2부터 3×14까지 13개임을 도출",
+          "condition": "COND_RESTRICTED_INTERVAL: 4칸 condition: 자연수",
+          "crossConcept": "CC_PRIME_NUMBERS, CC_NUMBER_OF_ELEMENTS: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_77195604f0f0955e7f8e28d92d02a546d03f6dc90606f445c5471543b4558f25",
+      "sourceOrdinal": 5,
+      "sourceQid": 5,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-REPEATING_DECIMAL",
+        "subUnit": "유리수와 순환소수",
+        "conceptClusterKey": "REPEATING_DECIMAL",
+        "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_PLACE_VALUE",
+          "CC_ALGEBRAIC_SIMPLIFICATION"
+        ],
+        "conditionKeys": [
+          "COND_ITERATION_COUNT"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 5,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 5,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "14/37 = 0.378378...에서 순환마디의 숫자의 개수 a=3과 2026을 3으로 나눈 나머지 1에 해당하는 첫째 숫자 b=3을 구해 주어진 식에 대입한다.",
+        "decisiveStep": "a=3, b=3을 (b^a + b^a + b^a)/a = 3×3^3 / 3 = 27에 대입하여 값 도출",
+        "rpmPrimaryRecordId": "M2-RPM-121",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-REPEATING_DECIMAL: 순환마디는 378",
+          "curriculum": "M2-RPM-121: 순환마디와 표현에 해당한다. 14/37=378/999이므로 순환마디 378, a=3. 2026을 3으로 나눈 나머지 1로 b=3. 값은 27.",
+          "problemType": "a=3, b=3을 (b^a + b^a + b^a)/a = 3×3^3 / 3 = 27에 대입하여 값 도출 14/37=378/999이다. 2026≡1(mod 3)이므로 b=3, a=3, 3·3³/3=27.",
+          "difficulty": "14/37=378/999이다. 2026≡1(mod 3)이므로 b=3, a=3, 3·3³/3=27. a=3, b=3을 (b^a + b^a + b^a)/a = 3×3^3 / 3 = 27에 대입하여 값 도출",
+          "condition": "COND_ITERATION_COUNT: 4칸 condition: 자릿수",
+          "crossConcept": "CC_PLACE_VALUE, CC_ALGEBRAIC_SIMPLIFICATION: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_0ce97c450fe60fa14279ee108111398bd2023847ed1e86f9d0314641d8989fe2",
+      "sourceOrdinal": 6,
+      "sourceQid": 6,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-REPEATING_DECIMAL",
+        "subUnit": "유리수와 순환소수",
+        "conceptClusterKey": "REPEATING_DECIMAL",
+        "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_PRIME_NUMBERS",
+          "CC_NUMBER_OF_ELEMENTS"
+        ],
+        "conditionKeys": [
+          "COND_RESTRICTED_INTERVAL"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 6,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 6,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "1보다 작은 분수 a/b(a < b)에서 각 학생이 제시한 월·일 조건을 기약분수의 분모 소인수 조건(2 또는 5뿐)에 대입하여 참·거짓을 판정한다.",
+        "decisiveStep": "지수와 태민은 참이고, 3월(a=3, 4≤b≤31의 28개)에서 유한소수가 되는 b는 12개이므로 순환소수는 28-12=16개여서 현우는 거짓임을 도출",
+        "rpmPrimaryRecordId": "M2-RPM-120",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-REPEATING_DECIMAL: 분모에 2와 5만",
+          "curriculum": "M2-RPM-120: 분모의 소인수 조건에 해당한다. 6/24=1/4. a/12에서는 a=3,6,9. 3월에는 b=4…31 중 유한소수가 되는 날 4,5,6,8,10,12,15,16,20,24,25,30의 12개로 순환소수는 16개다. 지수·태민만 참.",
+          "problemType": "지수와 태민은 참이고, 3월(a=3, 4≤b≤31의 28개)에서 유한소수가 되는 b는 12개이므로 순환소수는 28-12=16개여서 현우는 거짓임을 도출 6/24=1/4, 분모 12에서는 3·6·9월. 3월의 4~31일 중 유한한 날 4,5,6,8,10,12,15,16,20,24,25,30을 빼면 순환은 16일.",
+          "difficulty": "6/24=1/4, 분모 12에서는 3·6·9월. 3월의 4~31일 중 유한한 날 4,5,6,8,10,12,15,16,20,24,25,30을 빼면 순환은 16일. 지수와 태민은 참이고, 3월(a=3, 4≤b≤31의 28개)에서 유한소수가 되는 b는 12개이므로 순환소수는 28-12=16개여서 현우는 거짓임을 도출",
+          "condition": "COND_RESTRICTED_INTERVAL: 4칸 condition: 분수",
+          "crossConcept": "CC_PRIME_NUMBERS, CC_NUMBER_OF_ELEMENTS: 원천 마크다운 값, 재판정 안 함",
+          "integration": "CASE_BRANCH: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_f2136440701211944bccbf611954366b25c17f27e6af0bc3c2243d66f488531b",
+      "sourceOrdinal": 7,
+      "sourceQid": 7,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-REPEATING_DECIMAL",
+        "subUnit": "유리수와 순환소수",
+        "conceptClusterKey": "REPEATING_DECIMAL",
+        "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_FRACTION_ARITHMETIC",
+          "CC_PLACE_VALUE"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 7,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 7,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "소수점 아래 순환마디의 자릿수만큼 9를, 순환하지 않는 숫자의 자릿수만큼 0을 분모에 써서 기약분수로 약분하여 비교한다.",
+        "decisiveStep": "0.14\\dot{7} = (147 - 14)/900 = 133/900이므로 분모를 990으로 쓴 ④가 옳지 않음을 확인",
+        "rpmPrimaryRecordId": "M2-RPM-122",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-REPEATING_DECIMAL: 147 - 14",
+          "curriculum": "M2-RPM-122: 순환소수를 분수로에 해당한다. 0.14777…=(147−14)/900=133/900로 ④가 틀린다. 1.26363…=(1263−12)/990=139/110.",
+          "problemType": "0.14\\dot{7} = (147 - 14)/900 = 133/900이므로 분모를 990으로 쓴 ④가 옳지 않음을 확인 0.14777…=(147−14)/900=133/900. 나머지 보기의 등식은 성립.",
+          "difficulty": "0.14777…=(147−14)/900=133/900. 나머지 보기의 등식은 성립. 0.14\\dot{7} = (147 - 14)/900 = 133/900이므로 분모를 990으로 쓴 ④가 옳지 않음을 확인",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_FRACTION_ARITHMETIC, CC_PLACE_VALUE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "NONE: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_49fc498217110ebd85785725af35b1c383e6a64fc8de2639c4636cafec818427",
+      "sourceOrdinal": 8,
+      "sourceQid": 8,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-REPEATING_DECIMAL",
+        "subUnit": "유리수와 순환소수",
+        "conceptClusterKey": "REPEATING_DECIMAL",
+        "problemTypeKey": "PT_M2_REPEATING_DECIMAL",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_PLACE_VALUE",
+          "CC_LEAST_COMMON_MULTIPLE"
+        ],
+        "conditionKeys": [
+          "COND_NATURAL",
+          "COND_DIGIT_SUM"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 8,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 8,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "4/11 = 0.3636...의 주기 2와 1/7 = 0.142857...의 주기 6의 최소공배수인 6자리 주기로 a_n + b_n을 계산하여 합이 10이 되는 25 이하의 n을 구한다.",
+        "decisiveStep": "6자리 주기마다 두 번째 자리(n = 6k - 4)에서만 a_n + b_n = 6 + 4 = 10이 성립하여 n = 2, 8, 14, 20의 4개 도출",
+        "rpmPrimaryRecordId": "M2-RPM-121",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-REPEATING_DECIMAL: 돌아오는 주기는 6",
+          "curriculum": "M2-RPM-121: 순환마디와 표현에 해당한다. 36과 142857의 6자리 주기에서 합은 4,10,5,14,8,13이다. n=2,8,14,20 네 개.",
+          "problemType": "6자리 주기마다 두 번째 자리(n = 6k - 4)에서만 a_n + b_n = 6 + 4 = 10이 성립하여 n = 2, 8, 14, 20의 4개 도출 36과 142857을 반복해 합이 10인 자리는 6개 중 두 번째. 25 이하에 2,8,14,20 네 자리.",
+          "difficulty": "36과 142857을 반복해 합이 10인 자리는 6개 중 두 번째. 25 이하에 2,8,14,20 네 자리. 6자리 주기마다 두 번째 자리(n = 6k - 4)에서만 a_n + b_n = 6 + 4 = 10이 성립하여 n = 2, 8, 14, 20의 4개 도출",
+          "condition": "COND_NATURAL, COND_DIGIT_SUM: 4칸 condition: 자연수",
+          "crossConcept": "CC_PLACE_VALUE, CC_LEAST_COMMON_MULTIPLE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_152725ef8d6cdec5798ee1b88ea121f25813c8befcc9ddaa859bd9d0bacc3b94",
+      "sourceOrdinal": 9,
+      "sourceQid": 9,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-EXPONENT_LAW",
+        "subUnit": "지수법칙",
+        "conceptClusterKey": "EXPONENT_LAW",
+        "problemTypeKey": "PT_M2_MONOMIAL_MULTIPLICATION_DIVISION",
+        "templateKey": "TPL_M2_EVALUATE_EXPONENT_LAWS_MONOMIAL_OPERATIONS",
+        "crossConceptKeys": [
+          "CC_ALGEBRAIC_SIMPLIFICATION"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 9,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 9,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "지수법칙(곱셈은 지수 합, 거듭제곱은 지수 곱, 나눗셈은 지수 차)을 각 선지에 적용하여 계산 결과가 틀린 것을 찾는다.",
+        "decisiveStep": "(x^3)^4 ÷ x^2 = x^12 ÷ x^2 = x^10이므로 x^5라 한 ①이 옳지 않음을 식별",
+        "rpmPrimaryRecordId": "M2-RPM-126",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-EXPONENT_LAW: 지수법칙을 이용하여",
+          "curriculum": "M2-RPM-126: (x³)⁴를 먼저 계산해 12제곱을 얻고 다시 x²으로 나누면 10제곱이 된다. (x³)⁴÷x²=x¹⁰로 ①만 틀린다.",
+          "problemType": "(x³)⁴를 먼저 계산해 12제곱을 얻고 다시 x²으로 나누면 10제곱이 된다. (x^3)^4 ÷ x^2 = x^12 ÷ x^2 = x^10이므로 x^5라 한 ①이 옳지 않음을 식별 왼쪽은 x^(12−2)=x^10이므로 ①이 틀리다.",
+          "difficulty": "(x³)⁴를 먼저 계산해 12제곱을 얻고 다시 x²으로 나누면 10제곱이 된다. 왼쪽은 x^(12−2)=x^10이므로 ①이 틀리다. (x^3)^4 ÷ x^2 = x^12 ÷ x^2 = x^10이므로 x^5라 한 ①이 옳지 않음을 식별",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 분모 이 있다).",
+          "crossConcept": "CC_ALGEBRAIC_SIMPLIFICATION: 원천 마크다운 값, 재판정 안 함",
+          "integration": "NONE: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_331dd01eb5e81dd7fac424bd63ccf76e400e0531c4ba117c9b4a67bf302ba457",
+      "sourceOrdinal": 10,
+      "sourceQid": 10,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-EXPONENT_LAW",
+        "subUnit": "지수법칙",
+        "conceptClusterKey": "EXPONENT_LAW",
+        "problemTypeKey": "PT_M2_MONOMIAL_MULTIPLICATION_DIVISION",
+        "templateKey": "TPL_M2_MONOMIAL_MULTIPLICATION_DIVISION_CALCULATE",
+        "crossConceptKeys": [
+          "CC_ALGEBRAIC_SIMPLIFICATION"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 10,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 10,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "125 = 5^3, 25 = 5^2으로 밑을 5로 통일하여 지수법칙으로 계산한 뒤 5^3 = A를 대입하여 A의 거듭제곱으로 나타낸다.",
+        "decisiveStep": "125^5 ÷ 25^3 = 5^15 ÷ 5^6 = 5^9 = (5^3)^3 = A^3 도출",
+        "rpmPrimaryRecordId": "M2-RPM-125",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-EXPONENT_LAW: 밑이 $5$인 거듭제곱",
+          "curriculum": "M2-RPM-125: 125는 5의 세제곱이고 25는 5의 제곱이므로 15에서 6을 뺀 지수를 쓴다. 5¹⁵÷5⁶=5⁹=A³.",
+          "problemType": "125는 5의 세제곱이고 25는 5의 제곱이므로 15에서 6을 뺀 지수를 쓴다. 125^5 ÷ 25^3 = 5^15 ÷ 5^6 = 5^9 = (5^3)^3 = A^3 도출 5^(15−6)=5^9=A³.",
+          "difficulty": "125는 5의 세제곱이고 25는 5의 제곱이므로 15에서 6을 뺀 지수를 쓴다. 5^(15−6)=5^9=A³. 125^5 ÷ 25^3 = 5^15 ÷ 5^6 = 5^9 = (5^3)^3 = A^3 도출",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_ALGEBRAIC_SIMPLIFICATION: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_51befb71ec0c1a673d57bdbf73745f0adbaa320926150834d490ad4314f78680",
+      "sourceOrdinal": 11,
+      "sourceQid": 11,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-POLYNOMIAL_OPERATIONS",
+        "subUnit": "다항식의 계산",
+        "conceptClusterKey": "POLYNOMIAL_OPERATIONS",
+        "problemTypeKey": "PT_M1_LINEAR_EXPRESSION_STRUCTURE",
+        "templateKey": "TPL_M1_LINEAR_EXPRESSION_TERM_COEFFICIENT_AUDIT",
+        "crossConceptKeys": [
+          "CC_POLYNOMIAL_DIVISION_BY_MONOMIAL",
+          "CC_POLYNOMIAL_SUBTRACTION"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 11,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 11,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "첫째 다항식을 4xy로 나누고 둘째 괄호의 부호를 분배하여 동류항을 정리한 뒤 각 항의 계수와 계수 합을 확인한다.",
+        "decisiveStep": "(4x^2y - 6xy^2) - (7x^2y - 10xy^2) = -3x^2y + 4xy^2에서 모든 항의 계수의 합 -3 + 4 = 1 도출",
+        "rpmPrimaryRecordId": "M2-RPM-133",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-POLYNOMIAL_OPERATIONS: 계수의 합은",
+          "curriculum": "M2-RPM-133: 앞 괄호의 16x³y²를 4xy로 나누는 항과 뒤의 −7x²y를 모은다. 4x²y−6xy²−7x²y+10xy²=−3x²y+4xy²로 계수의 합은 1.",
+          "problemType": "앞 괄호의 16x³y²를 4xy로 나누는 항과 뒤의 −7x²y를 모은다. (4x^2y - 6xy^2) - (7x^2y - 10xy^2) = -3x^2y + 4xy^2에서 모든 항의 계수의 합 -3 + 4 = 1 도출 4x²y−6xy²−7x²y+10xy²=−3x²y+4xy²이므로 계수 합 1.",
+          "difficulty": "앞 괄호의 16x³y²를 4xy로 나누는 항과 뒤의 −7x²y를 모은다. 4x²y−6xy²−7x²y+10xy²=−3x²y+4xy²이므로 계수 합 1. (4x^2y - 6xy^2) - (7x^2y - 10xy^2) = -3x^2y + 4xy^2에서 모든 항의 계수의 합 -3 + 4 = 1 도출",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 값 이 있다).",
+          "crossConcept": "CC_POLYNOMIAL_DIVISION_BY_MONOMIAL, CC_POLYNOMIAL_SUBTRACTION: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_aebc4ff05ea2ce0b361c3816f15a5aa4c35a2d244ad870f2957729601eae1ab7",
+      "sourceOrdinal": 12,
+      "sourceQid": 12,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-POLYNOMIAL_OPERATIONS",
+        "subUnit": "다항식의 계산",
+        "conceptClusterKey": "POLYNOMIAL_OPERATIONS",
+        "problemTypeKey": "PT_M1_LINEAR_EXPRESSION_STRUCTURE",
+        "templateKey": "TPL_M1_LINEAR_EXPRESSION_SIGNED_SUM_DIFFERENCE",
+        "crossConceptKeys": [
+          "CC_LINEAR_COMBINATION",
+          "CC_POLYNOMIAL_ADDITION",
+          "CC_POLYNOMIAL_SUBTRACTION"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 12,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 12,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "소괄호와 중괄호를 안쪽부터 풀어 A, B에 대한 식 2A - 5B + 5로 간단히 한 뒤 다항식 A, B를 대입하여 x의 계수와 상수항의 합을 구한다.",
+        "decisiveStep": "2(2x^2 - 3x + 4) - 5(-x^2 + 2x - 1) + 5 = 9x^2 - 16x + 18에서 x의 계수 -16과 상수항 18의 합 2 산출",
+        "rpmPrimaryRecordId": "M2-RPM-131",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-POLYNOMIAL_OPERATIONS: 안쪽 괄호를 풀면",
+          "curriculum": "M2-RPM-131: 괄호가 있는 계산에 해당한다. 2A−5B+5=9x²−16x+18. 합은 2.",
+          "problemType": "2(2x^2 - 3x + 4) - 5(-x^2 + 2x - 1) + 5 = 9x^2 - 16x + 18에서 x의 계수 -16과 상수항 18의 합 2 산출 2A−5B+5에서 일차항 계수 −16과 상수 18의 합 2.",
+          "difficulty": "2A−5B+5에서 일차항 계수 −16과 상수 18의 합 2. 2(2x^2 - 3x + 4) - 5(-x^2 + 2x - 1) + 5 = 9x^2 - 16x + 18에서 x의 계수 -16과 상수항 18의 합 2 산출",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_LINEAR_COMBINATION, CC_POLYNOMIAL_ADDITION, CC_POLYNOMIAL_SUBTRACTION: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_fc030b2da722c0b057f28ab56ced88d49e22b1449567e18b3f2f6ad99e0d42b6",
+      "sourceOrdinal": 13,
+      "sourceQid": 13,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-POLYNOMIAL_OPERATIONS",
+        "subUnit": "다항식의 계산",
+        "conceptClusterKey": "POLYNOMIAL_OPERATIONS",
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_SOLID_OF_REVOLUTION",
+          "CC_CONE_VOLUME",
+          "CC_ALGEBRAIC_MODELING"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 13,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 13,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "직각삼각형 ABC를 변 AB를 축으로 1회전시킨 원뿔의 부피 V_1과 지름이 AB인 반원을 1회전시킨 반지름 3xy^2인 구의 부피 V_2를 각각 단항식의 거듭제곱으로 구하여 더한다.",
+        "decisiveStep": "V_1 = (1/3)π(3xy^2)^2(6xy^2) = 18πx^3y^6, V_2 = (4/3)π(3xy^2)^3 = 36πx^3y^6에서 V_1 + V_2 = 54πx^3y^6 도출",
+        "rpmPrimaryRecordId": "M2-RPM-127",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-POLYNOMIAL_OPERATIONS: 두 부피를 더하면",
+          "curriculum": "M2-RPM-127: 단항식의 곱셈에 해당한다. BC=3xy², AB=6xy². 원뿔 부피는 18πx³y⁶, 구는 36πx³y⁶, 합 54πx³y⁶.",
+          "problemType": "V_1 = (1/3)π(3xy^2)^2(6xy^2) = 18πx^3y^6, V_2 = (4/3)π(3xy^2)^3 = 36πx^3y^6에서 V_1 + V_2 = 54πx^3y^6 도출 t=xy²로 놓으면 반지름 3t, 높이 6t인 원뿔 18πt³과 반지름 3t인 구 36πt³의 합 54πt³.",
+          "difficulty": "t=xy²로 놓으면 반지름 3t, 높이 6t인 원뿔 18πt³과 반지름 3t인 구 36πt³의 합 54πt³. V_1 = (1/3)π(3xy^2)^2(6xy^2) = 18πx^3y^6, V_2 = (4/3)π(3xy^2)^3 = 36πx^3y^6에서 V_1 + V_2 = 54πx^3y^6 도출",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 회전체 이 있다).",
+          "crossConcept": "CC_SOLID_OF_REVOLUTION, CC_CONE_VOLUME, CC_ALGEBRAIC_MODELING: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「두 부피를 더하면」)."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_8e4da6bd4d078bdeccd59b990acaad465bc757d8b25700829f395bc7b0ce5e1e",
+      "sourceOrdinal": 14,
+      "sourceQid": 14,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-POLYNOMIAL_OPERATIONS",
+        "subUnit": "다항식의 계산",
+        "conceptClusterKey": "POLYNOMIAL_OPERATIONS",
+        "problemTypeKey": "PT_H1_POLY_IDENTITY_COEFFICIENT",
+        "templateKey": "TPL_H1_IDENTITY_COEFFICIENT_COMPARE",
+        "crossConceptKeys": [
+          "CC_COEFFICIENT_DETERMINATION",
+          "CC_POLYNOMIAL_SUBTRACTION",
+          "CC_POLYNOMIAL_MULTIPLICATION"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 14,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 14,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "조건 (가)의 뺄셈 관계와 조건 (나)의 3x 곱셈 관계로 이차식 A를 각각 나타낸 뒤 일차항의 계수와 상수항을 비교하여 a, b를 구한다.",
+        "decisiveStep": "9x^2 - 12x + 5 + b = 9x^2 - 3ax + 12에서 -12 = -3a (a=4), 5 + b = 12 (b=7)을 얻어 a+b=11 도출",
+        "rpmPrimaryRecordId": "M2-RPM-135",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-POLYNOMIAL_OPERATIONS: 계수와 상수항을 각각 비교",
+          "curriculum": "M2-RPM-135: 조건식 활용에 해당한다. A=9x²−12x+5+b=9x²−3ax+12. a=4, b=7에서 합 11.",
+          "problemType": "9x^2 - 12x + 5 + b = 9x^2 - 3ax + 12에서 -12 = -3a (a=4), 5 + b = 12 (b=7)을 얻어 a+b=11 도출 A=9x²−12x+5+b=9x²−3ax+12에서 a=4,b=7이므로 11.",
+          "difficulty": "A=9x²−12x+5+b=9x²−3ax+12에서 a=4,b=7이므로 11. 9x^2 - 12x + 5 + b = 9x^2 - 3ax + 12에서 -12 = -3a (a=4), 5 + b = 12 (b=7)을 얻어 a+b=11 도출",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 이차식 이 있다).",
+          "crossConcept": "CC_COEFFICIENT_DETERMINATION, CC_POLYNOMIAL_SUBTRACTION, CC_POLYNOMIAL_MULTIPLICATION: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_150725aee21ebabd2f28283346b127a972922b18f8a0526e46161c9013c34d3e",
+      "sourceOrdinal": 15,
+      "sourceQid": 15,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-POLYNOMIAL_OPERATIONS",
+        "subUnit": "다항식의 계산",
+        "conceptClusterKey": "POLYNOMIAL_OPERATIONS",
+        "problemTypeKey": "PT_M1_LINEAR_EXPRESSION_STRUCTURE",
+        "templateKey": "TPL_M1_LINEAR_EXPRESSION_TERM_COEFFICIENT_AUDIT",
+        "crossConceptKeys": [
+          "CC_POLYNOMIAL_DIVISION_BY_MONOMIAL",
+          "CC_POLYNOMIAL_SUBTRACTION"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 15,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 15,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "첫째 분수는 6x로, 둘째 분수는 4y로 각각 약분하여 괄호를 푼 뒤 동류항을 정리하고 모든 항의 계수의 합을 구한다.",
+        "decisiveStep": "(5x - 3y) - (7x - 4y^2) = -2x - 3y + 4y^2에서 모든 항의 계수의 합 -2 + (-3) + 4 = -1 도출",
+        "rpmPrimaryRecordId": "M2-RPM-133",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-POLYNOMIAL_OPERATIONS: 각 항을 $6x$로 나누면",
+          "curriculum": "M2-RPM-133: 항 30x²와 18xy를 각각 6x로 나눈 뒤 둘째 분수의 차를 취한다. 5x−3y−7x+4y²=−2x−3y+4y²로 계수 합은 −1.",
+          "problemType": "항 30x²와 18xy를 각각 6x로 나눈 뒤 둘째 분수의 차를 취한다. (5x - 3y) - (7x - 4y^2) = -2x - 3y + 4y^2에서 모든 항의 계수의 합 -2 + (-3) + 4 = -1 도출 5x−3y−7x+4y²에서 계수 합 −2−3+4=−1.",
+          "difficulty": "항 30x²와 18xy를 각각 6x로 나눈 뒤 둘째 분수의 차를 취한다. 5x−3y−7x+4y²에서 계수 합 −2−3+4=−1. (5x - 3y) - (7x - 4y^2) = -2x - 3y + 4y^2에서 모든 항의 계수의 합 -2 + (-3) + 4 = -1 도출",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 값 이 있다).",
+          "crossConcept": "CC_POLYNOMIAL_DIVISION_BY_MONOMIAL, CC_POLYNOMIAL_SUBTRACTION: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_4f0094d8753442390189e8f0d5cb99f854906543cb53daf81fe8d4ff7e042a1c",
+      "sourceOrdinal": 16,
+      "sourceQid": 16,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-02",
+        "standardUnit": "일차부등식",
+        "standardUnitOrder": 2,
+        "subUnitKey": "M2-02-LINEAR_INEQUALITY",
+        "subUnit": "일차부등식",
+        "conceptClusterKey": "LINEAR_INEQUALITY",
+        "problemTypeKey": "PT_M2_LINEAR_INEQUALITY",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_LINEAR_INEQUALITIES",
+          "CC_DIRECTION_OF_INEQUALITY"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 16,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 16,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "5x와 9를 각각 이항하여 -3x < -15로 정리한 뒤 양변을 음수 -3으로 나누고 부등호 방향을 바꾼다.",
+        "decisiveStep": "-3x < -15의 양변을 -3으로 나누어 x > 5 도출",
+        "rpmPrimaryRecordId": "M2-RPM-138",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-02 / M2-02-LINEAR_INEQUALITY: 우변으로 이항",
+          "curriculum": "M2-RPM-138: 기본형에 해당한다. −3x<−15에서 x>5.",
+          "problemType": "-3x < -15의 양변을 -3으로 나누어 x > 5 도출 15<3x 즉 x>5.",
+          "difficulty": "15<3x 즉 x>5. -3x < -15의 양변을 -3으로 나누어 x > 5 도출",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_LINEAR_INEQUALITIES, CC_DIRECTION_OF_INEQUALITY: 원천 마크다운 값, 재판정 안 함",
+          "integration": "NONE: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_c9f7c988774e033e4b6b9aa4ab0b67a536fc65b71bde52b33195c911d3b4a6f1",
+      "sourceOrdinal": 17,
+      "sourceQid": 17,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-02",
+        "standardUnit": "일차부등식",
+        "standardUnitOrder": 2,
+        "subUnitKey": "M2-02-LINEAR_INEQUALITY",
+        "subUnit": "일차부등식",
+        "conceptClusterKey": "LINEAR_INEQUALITY",
+        "problemTypeKey": "PT_M2_INEQUALITY_PROPERTIES_TRUE_FALSE",
+        "templateKey": "TPL_M2_EVALUATE_INEQUALITY_TRANSFORMATION_PROPERTIES",
+        "crossConceptKeys": [
+          "CC_INEQUALITY_PROPERTIES",
+          "CC_DIRECTION_OF_INEQUALITY"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 17,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 17,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "주어진 조건 -2a + 1 > -2b + 1에서 양변에서 1을 빼고 -2로 나누어 a < b임을 먼저 유도한 뒤 각 선지의 진위를 가린다.",
+        "decisiveStep": "a < b에서 양변에 -5를 곱하고 4를 더하면 -5a + 4 > -5b + 4이므로 -5a + 4 < -5b + 4라 한 ④가 거짓임을 확인",
+        "rpmPrimaryRecordId": "M2-RPM-136",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-02 / M2-02-LINEAR_INEQUALITY: 곱해 방향을 바꾸었다",
+          "curriculum": "M2-RPM-136: 부등식의 성질에 해당한다. −2로 나누면 a<b이고 음수 −5를 곱할 때 부등호가 바뀌므로 ④는 거짓.",
+          "problemType": "a < b에서 양변에 -5를 곱하고 4를 더하면 -5a + 4 > -5b + 4이므로 -5a + 4 < -5b + 4라 한 ④가 거짓임을 확인 a<b이므로 −5a+4>−5b+4. ④의 방향이 반대이다.",
+          "difficulty": "a<b이므로 −5a+4>−5b+4. ④의 방향이 반대이다. a < b에서 양변에 -5를 곱하고 4를 더하면 -5a + 4 > -5b + 4이므로 -5a + 4 < -5b + 4라 한 ④가 거짓임을 확인",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 대소비교 이 있다).",
+          "crossConcept": "CC_INEQUALITY_PROPERTIES, CC_DIRECTION_OF_INEQUALITY: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_e95b31ec98a25cf7e02207d038b638b052b49737b83307a91f98751a4ba0376e",
+      "sourceOrdinal": 18,
+      "sourceQid": 18,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-02",
+        "standardUnit": "일차부등식",
+        "standardUnitOrder": 2,
+        "subUnitKey": "M2-02-LINEAR_INEQUALITY",
+        "subUnit": "일차부등식",
+        "conceptClusterKey": "LINEAR_INEQUALITY",
+        "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
+        "templateKey": "TPL_H1_LINEAR_INEQUALITY_ALL_SOLUTIONS_SIGN",
+        "crossConceptKeys": [
+          "CC_BOUNDARY_VALUE_ANALYSIS",
+          "CC_LINEAR_INEQUALITIES"
+        ],
+        "conditionKeys": [
+          "COND_NEGATIVE"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 18,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 18,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "주어진 일차부등식을 풀어 x ≤ (3/5)(a + 6) 꼴로 정리한 뒤 해에 0이 포함되지 않고 모두 음수가 되도록 우변의 경계값이 0보다 작다는 조건을 세운다.",
+        "decisiveStep": "x ≤ (3/5)(a + 6)의 모든 해가 음수이려면 (3/5)(a + 6) < 0이어야 하므로 a < -6 도출",
+        "rpmPrimaryRecordId": "M2-RPM-141",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-02 / M2-02-LINEAR_INEQUALITY: 해의 최댓값인",
+          "curriculum": "M2-RPM-141: 11/3에서 2를 빼면 양수 5/3이므로 해의 방향을 유지한다. x≤3(a+6)/5의 경계값이 음수여야 하므로 a<−6.",
+          "problemType": "11/3에서 2를 빼면 양수 5/3이므로 해의 방향을 유지한다. x ≤ (3/5)(a + 6)의 모든 해가 음수이려면 (3/5)(a + 6) < 0이어야 하므로 a < -6 도출 x≤3(a+6)/5에 0이 들어가면 안 되므로 a<−6.",
+          "difficulty": "11/3에서 2를 빼면 양수 5/3이므로 해의 방향을 유지한다. x≤3(a+6)/5에 0이 들어가면 안 되므로 a<−6. x ≤ (3/5)(a + 6)의 모든 해가 음수이려면 (3/5)(a + 6) < 0이어야 하므로 a < -6 도출",
+          "condition": "COND_NEGATIVE: 4칸 condition: 음수",
+          "crossConcept": "CC_BOUNDARY_VALUE_ANALYSIS, CC_LINEAR_INEQUALITIES: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「해의 최댓값인」)."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_522f46c51dc7bf14c42e60db3f0f8c6179da88d430c3717edb2915d2592c6855",
+      "sourceOrdinal": 19,
+      "sourceQid": 19,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-02",
+        "standardUnit": "일차부등식",
+        "standardUnitOrder": 2,
+        "subUnitKey": "M2-02-LINEAR_INEQUALITY",
+        "subUnit": "일차부등식",
+        "conceptClusterKey": "LINEAR_INEQUALITY",
+        "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
+        "templateKey": "TPL_H1_LINEAR_INEQUALITY_LEAST_INTEGER_SOLUTION",
+        "crossConceptKeys": [
+          "CC_DECIMAL_COEFFICIENTS",
+          "CC_FRACTION_COEFFICIENTS",
+          "CC_BOUNDARY_VALUE_ANALYSIS"
+        ],
+        "conditionKeys": [
+          "COND_INTEGER"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 19,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 19,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "우변의 괄호를 분배하여 간단히 한 뒤 양변에 5를 곱해 계수를 정수로 만들어 해 x > -10을 구하고 가장 작은 정수를 찾는다.",
+        "decisiveStep": "1.2x + 3 > x + 1에서 0.2x > -2, x > -10을 구하여 가장 작은 정수 -9 도출",
+        "rpmPrimaryRecordId": "M2-RPM-143",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-02 / M2-02-LINEAR_INEQUALITY: 괄호를 분배법칙",
+          "curriculum": "M2-RPM-143: 최소·최대 정수에 해당한다. 0.2x>−2에서 x>−10이므로 최소 정수는 −9.",
+          "problemType": "1.2x + 3 > x + 1에서 0.2x > -2, x > -10을 구하여 가장 작은 정수 -9 도출 0.2x>−2이므로 x>−10, 최소 정수 −9.",
+          "difficulty": "0.2x>−2이므로 x>−10, 최소 정수 −9. 1.2x + 3 > x + 1에서 0.2x > -2, x > -10을 구하여 가장 작은 정수 -9 도출",
+          "condition": "COND_INTEGER: 4칸 condition: 정수",
+          "crossConcept": "CC_DECIMAL_COEFFICIENTS, CC_FRACTION_COEFFICIENTS, CC_BOUNDARY_VALUE_ANALYSIS: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_10dacce4f10eb66abf5055184f9206acbb789978ffd8fb13d1aea666b85e8185",
+      "sourceOrdinal": 20,
+      "sourceQid": 20,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-02",
+        "standardUnit": "일차부등식",
+        "standardUnitOrder": 2,
+        "subUnitKey": "M2-02-LINEAR_INEQUALITY",
+        "subUnit": "일차부등식",
+        "conceptClusterKey": "LINEAR_INEQUALITY",
+        "problemTypeKey": "PT_H1_LINEAR_SYSTEM_INEQUALITY",
+        "templateKey": "TPL_H1_INDEPENDENT_INEQUALITIES_LEAST_INTEGER_SUM",
+        "crossConceptKeys": [
+          "CC_DECIMAL_COEFFICIENTS",
+          "CC_ALGEBRAIC_SUM",
+          "CC_BOUNDARY_VALUE_ANALYSIS"
+        ],
+        "conditionKeys": [
+          "COND_INTEGER"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 20,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 20,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "(가)와 (나)의 일차부등식을 각각 풀어 해의 범위를 구한 뒤 각 범위에서 가장 작은 정수 a와 b를 찾아 더한다.",
+        "decisiveStep": "(가) x > -5에서 최소 정수 a = -4, (나) x > 7에서 최소 정수 b = 8을 얻어 a + b의 최솟값 4 도출",
+        "rpmPrimaryRecordId": "M2-RPM-143",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-02 / M2-02-LINEAR_INEQUALITY: 정수 $a$의 최솟값",
+          "curriculum": "M2-RPM-143: 0.03x−0.55>−0.12x+0.5는 0.15x>1.05가 된다. 첫 부등식 x>−5의 최소 정수는 −4, 둘째 0.15x>1.05의 최소 정수는 8. 합은 4.",
+          "problemType": "0.03x−0.55>−0.12x+0.5는 0.15x>1.05가 된다. (가) x > -5에서 최소 정수 a = -4, (나) x > 7에서 최소 정수 b = 8을 얻어 a + b의 최솟값 4 도출 x>−5와 x>7에서 각각 최소 정수는 −4와 8, 합 4.",
+          "difficulty": "0.03x−0.55>−0.12x+0.5는 0.15x>1.05가 된다. x>−5와 x>7에서 각각 최소 정수는 −4와 8, 합 4. (가) x > -5에서 최소 정수 a = -4, (나) x > 7에서 최소 정수 b = 8을 얻어 a + b의 최솟값 4 도출",
+          "condition": "COND_INTEGER: 4칸 condition: 정수",
+          "crossConcept": "CC_DECIMAL_COEFFICIENTS, CC_ALGEBRAIC_SUM, CC_BOUNDARY_VALUE_ANALYSIS: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_c41e656d9aac954062935a6f6f8a113b52a2f0148e06c1feafbbaf1dce91feb7",
+      "sourceOrdinal": 21,
+      "sourceQid": 21,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-REPEATING_DECIMAL",
+        "subUnit": "유리수와 순환소수",
+        "conceptClusterKey": "REPEATING_DECIMAL",
+        "problemTypeKey": "PT_M2_FINITE_DECIMAL",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_PRIME_NUMBERS",
+          "CC_ALGEBRAIC_SUM"
+        ],
+        "conditionKeys": [
+          "COND_NATURAL",
+          "COND_RESTRICTED_INTERVAL"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 21,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 21,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "분모 540 = 2^2 × 3^3 × 5를 소인수분해하여 유한소수가 되기 위한 x의 27의 배수 조건과 120 < x < 160 조건으로부터 x=135를 구하고 약분하여 y=4를 구한다.",
+        "decisiveStep": "540 = 2^2 × 3^3 × 5에서 x는 27의 배수이고 120 < x < 160이므로 x = 135, 135/540 = 1/4에서 y = 4를 얻어 x + y = 139 도출",
+        "rpmPrimaryRecordId": "M2-RPM-120",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-REPEATING_DECIMAL: 분자에서 $3^3=27$",
+          "curriculum": "M2-RPM-120: 분모의 소인수 조건에 해당한다. 120<x<160과 x/540=1/y에서 27/8<y<9/2. 자연수 y=4, x=135. 1/4은 유한소수로 합 139.",
+          "problemType": "540 = 2^2 × 3^3 × 5에서 x는 27의 배수이고 120 < x < 160이므로 x = 135, 135/540 = 1/4에서 y = 4를 얻어 x + y = 139 도출 x=540/y. 120<x<160에서 3.375<y<4.5, y=4. x=135이고 1/4은 유한하다.",
+          "difficulty": "x=540/y. 120<x<160에서 3.375<y<4.5, y=4. x=135이고 1/4은 유한하다. 540 = 2^2 × 3^3 × 5에서 x는 27의 배수이고 120 < x < 160이므로 x = 135, 135/540 = 1/4에서 y = 4를 얻어 x + y = 139 도출",
+          "condition": "COND_NATURAL, COND_RESTRICTED_INTERVAL: 4칸 condition: 자연수",
+          "crossConcept": "CC_PRIME_NUMBERS, CC_ALGEBRAIC_SUM: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_5cb713adae1c609c55dea3a0b0a68fd4bccc2e9fb88fc57c10e67d1d58050c89",
+      "sourceOrdinal": 22,
+      "sourceQid": 22,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-EXPONENT_LAW",
+        "subUnit": "지수법칙",
+        "conceptClusterKey": "EXPONENT_LAW",
+        "problemTypeKey": "PT_M2_EXPONENT_LAWS",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_PLACE_VALUE",
+          "CC_BOUNDARY_VALUE_ANALYSIS"
+        ],
+        "conditionKeys": [
+          "COND_NATURAL"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 22,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 22,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "2^a × 7 × 5^8을 (7 × 2^(a-8)) × 10^8 꼴로 변형한 뒤 전체가 10자리 자연수가 되려면 앞의 수 7 × 2^(a-8)이 두 자리 자연수(10 이상 100 미만)가 되어야 함을 이용해 a를 모두 구한다.",
+        "decisiveStep": "10 ≤ 7 × 2^(a-8) < 100에서 a - 8 = 1, 2, 3일 때 각각 14, 28, 56이 되어 a = 9, 10, 11 도출",
+        "rpmPrimaryRecordId": "M2-RPM-125",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-EXPONENT_LAW: 두 배가 된다",
+          "curriculum": "M2-RPM-125: 거듭제곱의 곱·몫에 해당한다. 7×10⁸의 2^(a−8)배가 10억 이상 100억 미만일 때 a=9,10,11.",
+          "problemType": "10 ≤ 7 × 2^(a-8) < 100에서 a - 8 = 1, 2, 3일 때 각각 14, 28, 56이 되어 a = 9, 10, 11 도출 7·10^8·2^(a−8). a=8에서는 7억, a=9부터 14억, 28억, 56억이고 a=12부터 112억 이상이다.",
+          "difficulty": "7·10^8·2^(a−8). a=8에서는 7억, a=9부터 14억, 28억, 56억이고 a=12부터 112억 이상이다. 10 ≤ 7 × 2^(a-8) < 100에서 a - 8 = 1, 2, 3일 때 각각 14, 28, 56이 되어 a = 9, 10, 11 도출",
+          "condition": "COND_NATURAL: 4칸 condition: 자릿수",
+          "crossConcept": "CC_PLACE_VALUE, CC_BOUNDARY_VALUE_ANALYSIS: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_46e0255dbfe86e3f14f279973f6ec2ee732b99682192d1c2a8854cde1e5f3397",
+      "sourceOrdinal": 23,
+      "sourceQid": 23,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-01",
+        "standardUnit": "수와 식",
+        "standardUnitOrder": 1,
+        "subUnitKey": "M2-01-POLYNOMIAL_OPERATIONS",
+        "subUnit": "다항식의 계산",
+        "conceptClusterKey": "POLYNOMIAL_OPERATIONS",
+        "problemTypeKey": "PT_M2_POLYNOMIAL_DIVISION_GEOMETRIC_AREA",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_RECTANGLE_AREA",
+          "CC_POLYNOMIAL_DIVISION_BY_MONOMIAL",
+          "CC_POLYNOMIAL_ADDITION"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 23,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 23,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "직사각형 A, B의 넓이를 각각의 세로의 길이 8xy, 5x^2y^2으로 나누어 두 가로의 길이를 구한 뒤 동류항끼리 더하여 합 L을 구한다.",
+        "decisiveStep": "A의 가로 (16x^2y + 32xy^3)/(8xy) = 2x + 4y^2과 B의 가로 (25x^3y^2 - 15x^2y^4)/(5x^2y^2) = 5x - 3y^2을 더하여 L = 7x + y^2 도출",
+        "rpmPrimaryRecordId": "M2-RPM-133",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-01 / M2-01-POLYNOMIAL_OPERATIONS: 넓이를 세로로 나누면",
+          "curriculum": "M2-RPM-133: 16x²y와 32xy³를 각각 8xy로 나누면 A의 가로를 얻는다. A 가로 2x+4y², B 가로 5x−3y²를 더하면 7x+y².",
+          "problemType": "16x²y와 32xy³를 각각 8xy로 나누면 A의 가로를 얻는다. A의 가로 (16x^2y + 32xy^3)/(8xy) = 2x + 4y^2과 B의 가로 (25x^3y^2 - 15x^2y^4)/(5x^2y^2) = 5x - 3y^2을 더하여 L = 7x + y^2 도출 넓이를 해당 세로로 나누면 2x+4y²와 5x−3y². 합은 7x+y².",
+          "difficulty": "16x²y와 32xy³를 각각 8xy로 나누면 A의 가로를 얻는다. 넓이를 해당 세로로 나누면 2x+4y²와 5x−3y². 합은 7x+y². A의 가로 (16x^2y + 32xy^3)/(8xy) = 2x + 4y^2과 B의 가로 (25x^3y^2 - 15x^2y^4)/(5x^2y^2) = 5x - 3y^2을 더하여 L = 7x + y^2 도출",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 직사각형 이 있다).",
+          "crossConcept": "CC_RECTANGLE_AREA, CC_POLYNOMIAL_DIVISION_BY_MONOMIAL, CC_POLYNOMIAL_ADDITION: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「넓이를 세로로 나누면」)."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    },
+    {
+      "questionUid": "qid_v1_a321af5e63aab452b70a3ac003b7eb2890b4ee6c6e9c63a906f6e0e602d75f2b",
+      "sourceOrdinal": 24,
+      "sourceQid": 24,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-1",
+        "standardUnitKey": "M2-02",
+        "standardUnit": "일차부등식",
+        "standardUnitOrder": 2,
+        "subUnitKey": "M2-02-LINEAR_INEQUALITY_WORD",
+        "subUnit": "일차부등식의 활용",
+        "conceptClusterKey": "LINEAR_INEQUALITY_WORD_PROBLEM",
+        "problemTypeKey": "PT_M2_LINEAR_INEQUALITY_WORD_PROBLEM_SPEED",
+        "templateKey": "TPL_M2_SOLVE_ROUND_TRIP_TIME_LIMIT_INEQUALITY",
+        "crossConceptKeys": [
+          "CC_SPEED_DISTANCE_TIME",
+          "CC_APPLIED_WORD_PROBLEMS",
+          "CC_FRACTION_COEFFICIENTS"
+        ],
+        "conditionKeys": [
+          "COND_UPPER_BOUND"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 24,
+        "variationType": "",
+        "provenance": {
+          "kind": "SIMILAR_FROM_ORIGINAL",
+          "sourceExam": "26_왕운중_1학기_중간_중2_기출",
+          "sourceArchiveFile": "archive/exams/original/middle/m2/1mid/26_왕운중_1학기_중간_중2_기출.js",
+          "sourceQid": 24,
+          "variationType": "",
+          "createdAt": "2026-11-27",
+          "createdAtSource": "변환 마크다운 헤더의 generatedAt"
+        },
+        "primaryMethod": "역에서 식당까지의 거리를 x km라 하고 갈 때 시간 x/4, 식사 시간 1/2시간, 올 때 시간 x/6의 합이 3/2시간 이하라는 일차부등식을 세워 푼다.",
+        "decisiveStep": "x/4 + 1/2 + x/6 ≤ 3/2에서 (5/12)x ≤ 1을 얻어 최대 거리 x = 12/5 km (2.4 km) 도출",
+        "rpmPrimaryRecordId": "M2-RPM-144",
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-02 / M2-02-LINEAR_INEQUALITY_WORD: d/4+d/6\\le1",
+          "curriculum": "M2-RPM-144: 시간 제한에 해당한다. 식사 뒤 왕복에 한 시간이 남아 d/4+d/6≤1. 최대 d=12/5km.",
+          "problemType": "x/4 + 1/2 + x/6 ≤ 3/2에서 (5/12)x ≤ 1을 얻어 최대 거리 x = 12/5 km (2.4 km) 도출 왕복 보행 가능 시간은 1시간. d/4+d/6≤1이므로 d≤12/5 km.",
+          "difficulty": "왕복 보행 가능 시간은 1시간. d/4+d/6≤1이므로 d≤12/5 km. x/4 + 1/2 + x/6 ≤ 3/2에서 (5/12)x ≤ 1을 얻어 최대 거리 x = 12/5 km (2.4 km) 도출",
+          "condition": "COND_UPPER_BOUND: 4칸 condition: 속력",
+          "crossConcept": "CC_SPEED_DISTANCE_TIME, CC_APPLIED_WORD_PROBLEMS, CC_FRACTION_COEFFICIENTS: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        }
+      },
+      "hold": "",
+      "reason": "DRAFT_SINGLE_MODEL (왕운중 문항 검수)"
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "48"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "48"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "36"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "47"
+            },
+            {
+              "kind": "integer",
+              "value": "36"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "47"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V"
+  ],
+  "hiddenPointNames": [
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQR",
+      "refs": [
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "id": "sRT",
+      "refs": [
+        "R",
+        "T"
+      ]
+    },
+    {
+      "id": "sTS",
+      "refs": [
+        "T",
+        "S"
+      ]
+    },
+    {
+      "id": "sSP",
+      "refs": [
+        "S",
+        "P"
+      ]
+    },
+    {
+      "id": "sTU",
+      "refs": [
+        "T",
+        "U"
+      ]
+    },
+    {
+      "id": "sUV",
+      "refs": [
+        "U",
+        "V"
+      ]
+    },
+    {
+      "id": "sVS",
+      "refs": [
+        "V",
+        "S"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rightT",
+      "refs": [
+        "S",
+        "T",
+        "U"
+      ]
+    },
+    {
+      "id": "rightS",
+      "refs": [
+        "T",
+        "S",
+        "V"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "A",
+        "fill": "LIGHT",
+        "label": "A",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "P",
+              "Q",
+              "R",
+              "S"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "fill": "LIGHT",
+        "label": "B",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "S",
+              "T",
+              "U",
+              "V"
+            ]
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "lengthA",
+        "from": "P",
+        "to": "Q",
+        "label": "8xy",
+        "side": "LEFT",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lengthB",
+        "from": "V",
+        "to": "U",
+        "label": "5x^2y^2",
+        "side": "RIGHT",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "widthA",
+        "from": "P",
+        "to": "S",
+        "label": "2x+4y^2",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "widthB",
+        "from": "S",
+        "to": "V",
+        "label": "5x-3y^2",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 510,
+    "height": 350
+  },
+  "caption": "넓이를 세로로 나누어 구한 각 직사각형의 가로 길이",
+  "accessibilityDescription": "왼쪽 가로는 2x+4y²이고 오른쪽 가로는 5x−3y²이다. 두 가로를 더하면 전체 가로 길이가 된다.",
+  "sourceQuote": "직사각형의 가로의 길이는 $($넓이$) \\div ($세로의 길이$)$이므",
+  "sourceConditions": [
+    {
+      "id": "rectangles",
+      "condition": "두 직사각형을 옆으로 붙였고 밑변이 일직선이다. 그림 비례는 x=6/5,y=1인 예를 확대했다.",
+      "mappedTo": [
+        "A",
+        "B",
+        "sPQ",
+        "sQR",
+        "sRT",
+        "sTS",
+        "sSP",
+        "sTU",
+        "sUV",
+        "sVS"
+      ]
+    },
+    {
+      "id": "widths",
+      "condition": "A의 가로는 2x+4y², B의 가로는 5x−3y²이다.",
+      "mappedTo": [
+        "lengthA",
+        "lengthB",
+        "widthA",
+        "widthB"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "각각의 넓이를 대응하는 세로로 나눈 두 식을 밑변에 표시한다."
+  ]
+}

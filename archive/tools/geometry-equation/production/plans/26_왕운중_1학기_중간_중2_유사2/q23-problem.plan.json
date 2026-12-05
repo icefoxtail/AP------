@@ -1,0 +1,345 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "48"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "48"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "36"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "47"
+            },
+            {
+              "kind": "integer",
+              "value": "36"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "47"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V"
+  ],
+  "hiddenPointNames": [
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQR",
+      "refs": [
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "id": "sRT",
+      "refs": [
+        "R",
+        "T"
+      ]
+    },
+    {
+      "id": "sTS",
+      "refs": [
+        "T",
+        "S"
+      ]
+    },
+    {
+      "id": "sSP",
+      "refs": [
+        "S",
+        "P"
+      ]
+    },
+    {
+      "id": "sTU",
+      "refs": [
+        "T",
+        "U"
+      ]
+    },
+    {
+      "id": "sUV",
+      "refs": [
+        "U",
+        "V"
+      ]
+    },
+    {
+      "id": "sVS",
+      "refs": [
+        "V",
+        "S"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rightT",
+      "refs": [
+        "S",
+        "T",
+        "U"
+      ]
+    },
+    {
+      "id": "rightS",
+      "refs": [
+        "T",
+        "S",
+        "V"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "A",
+        "fill": "LIGHT",
+        "label": "A",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "P",
+              "Q",
+              "R",
+              "S"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "fill": "LIGHT",
+        "label": "B",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "S",
+              "T",
+              "U",
+              "V"
+            ]
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "lengthA",
+        "from": "P",
+        "to": "Q",
+        "label": "8xy",
+        "side": "LEFT",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lengthB",
+        "from": "V",
+        "to": "U",
+        "label": "5x^2y^2",
+        "side": "RIGHT",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "from": "P",
+        "to": "V",
+        "label": "L",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 510,
+    "height": 350
+  },
+  "caption": "두 직사각형을 나란히 붙인 모습",
+  "accessibilityDescription": "왼쪽 직사각형 A의 세로는 8xy, 오른쪽 직사각형 B의 세로는 5x²y²이다. 두 직사각형의 밑변 전체 길이를 L로 표시했다.",
+  "sourceQuote": "[서술형 3] 넓이가 각각 $16x^2y + 32xy^3$, $25x^3",
+  "sourceConditions": [
+    {
+      "id": "rectangles",
+      "condition": "두 직사각형을 옆으로 붙였고 밑변이 일직선이다. 그림 비례는 x=6/5,y=1인 예를 확대했다.",
+      "mappedTo": [
+        "A",
+        "B",
+        "sPQ",
+        "sQR",
+        "sRT",
+        "sTS",
+        "sSP",
+        "sTU",
+        "sUV",
+        "sVS"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "condition": "세로 길이는 각각 8xy, 5x²y²이고 전체 가로 길이가 L이다.",
+      "mappedTo": [
+        "lengthA",
+        "lengthB",
+        "L"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 세로 길이와 전체 가로 길이의 위치를 각 치수선에 대응시킨다."
+  ]
+}
