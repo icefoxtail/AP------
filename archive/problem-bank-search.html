@@ -36,6 +36,7 @@ body{font-family:system-ui,'Malgun Gothic',sans-serif;background:#f4f7fb;color:#
 <label>난이도<select id="difficulty"><option value="">전체</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option value="UNKNOWN">미지정</option></select></label>
 </div>
 <p id="status" role="status" aria-live="polite">문항 정보를 불러오는 중입니다.</p><button id="scopeRetry" type="button" hidden>다시 시도</button>
+<p id="generatedStatus" role="status" aria-live="polite" hidden></p><button id="generatedRetry" type="button" hidden>생성 문항 다시 시도</button>
 <p id="keynote" role="status" aria-live="polite"></p>
 <div id="results"></div><button id="more" hidden>더 보기</button>
 <section id="pickbar" class="pickbar" hidden aria-label="선택한 기출 문항">
@@ -66,6 +67,7 @@ let inventory=[],matching=[],limit=40,holds=[],previewRequest=0,coreMetaFilterOp
 // 조각 방식(기본): 들어올 때는 조각 색인만 받고, 범위(학년·과목)를 고르면 그 범위의 문항 조각만 받는다. ?shards=0 이거나 조각이 없으면
 // 예전처럼 전체 묶음을 받는다. 범위 안의 문항 목록·순서·필터 칸의 항목은 전체 묶음에서 그 범위만 거른 것과 같다.
 let awaitingScope=false,catalogLoader=null,generatedIndexRequest=null,scopeToken=0,resolverScheduled=false;
+let sourceLoadMessage='';
 // Per-item selection of ORIGINAL questions (S9). The selection survives filter changes and "더 보기".
 // The compose workspace re-validates every UID, so a stale or unusable UID fails closed there.
 const MAX_PICK=100,picked=new Map(),sourceRecords=new Map();let restoreCatalog=null;
@@ -159,6 +161,10 @@ function scheduleKeyResolver(){
  if(typeof requestIdleCallback==='function')requestIdleCallback(start,{timeout:1500});else setTimeout(start,50);
 }
 function render(){
+ if(sourceLoadMessage){
+  matching=[];el('status').textContent=sourceLoadMessage;
+  el('results').replaceChildren();el('more').hidden=true;return;
+ }
  if(awaitingScope){
   matching=[];el('status').textContent='범위(학년·과목)를 고르면 그 범위의 문항을 불러옵니다. 전체를 고르면 모든 문항을 받습니다.';
   el('results').replaceChildren();el('more').hidden=true;return;
@@ -345,6 +351,7 @@ function applyInventory(catalog,index,generatedRows){
  sourceRecords.clear();
  for(const row of sourceRows)if(row.questionUid)sourceRecords.set(row.questionUid,row);
  inventory=ProblemBankMeta.buildIndex(sourceRows,generatedRows,{excludedHoldUids:holds});
+ sourceLoadMessage='';
  options('course','standardCourse',inventory);
  refreshCoreMetaKeyOptions();
  for(const k of ['nativeL1','nativeL2','nativeL3','nativeL4','nativeCurriculum','rpmL1','rpmL2','rpmL3','rpmL4','problemTypeKey','templateKey','integrationPattern'])options(k,k,inventory);
@@ -353,39 +360,61 @@ function applyInventory(catalog,index,generatedRows){
 }
 let retryAction=null;
 function showFailure(error){
- el('status').textContent=error&&error.message||String(error);
+ sourceLoadMessage=error&&error.message||String(error);
+ el('status').textContent=sourceLoadMessage;
  el('scopeRetry').hidden=!retryAction;
 }
+// A generated-index failure never hides source records; only verified generated rows are added.
+let retryGenerated=null;
+function clearGeneratedStatus(){retryGenerated=null;el('generatedStatus').hidden=true;el('generatedRetry').hidden=true;}
+function beginGenerated(token,catalog,key,request){
+ el('generatedStatus').hidden=false;el('generatedStatus').textContent='생성 문항을 불러오는 중입니다.';el('generatedRetry').hidden=true;
+ retryGenerated=()=>beginGenerated(token,catalog,key,generatedIndex().then(index=>({index}),error=>({error})));
+ void request.then(result=>{
+  if(token!==scopeToken)return;
+  if(result.error){el('generatedStatus').textContent='생성 문항을 불러오지 못했습니다. 기출은 계속 이용할 수 있습니다.';el('generatedRetry').hidden=false;return;}
+  try{
+   const index=result.index;
+   const rows=key==='whole'||key==='all'?index.records:index.records.filter(row=>Archive2CatalogShards.courseOfGenerated(catalogLoader.courses(),row)===key);
+   applyInventory(catalog,index,rows);
+   clearGeneratedStatus();
+  }catch(error){generatedIndexRequest=null;el('generatedStatus').textContent='생성 문항을 불러오지 못했습니다. 기출은 계속 이용할 수 있습니다.';el('generatedRetry').hidden=false;}
+ });
+}
 async function loadWholeBundle(){
- awaitingScope=false;el('scopeLabel').hidden=true;window.__bankSearch={mode:'whole',scope:'all'};
+ const token=++scopeToken;
+ awaitingScope=false;sourceLoadMessage='문항 정보를 불러오는 중입니다.';render();el('scopeLabel').hidden=true;window.__bankSearch={mode:'whole',scope:'all'};
+ clearGeneratedStatus();
  retryAction=loadWholeBundle;el('scopeRetry').hidden=true;
+ const generated=generatedIndex().then(index=>({index}),error=>({error}));
  try{
-  const [bundle,index]=await Promise.all([
-    Archive2Canonical.loadInputBundle(url=>fetch(url,{cache:'no-cache'}),document.baseURI),
-    generatedIndex(),
-  ]);
-  applyInventory(Archive2Canonical.resolveCatalog({versionBundle:bundle}),index,index.records);
- }catch(e){showFailure(e);}
+  const bundle=await Archive2Canonical.loadInputBundle(url=>fetch(url,{cache:'no-cache'}),document.baseURI);
+  if(token!==scopeToken)return;
+  const catalog=Archive2Canonical.resolveCatalog({versionBundle:bundle});
+  applyInventory(catalog,{userDisabledUids:[]},[]);
+  beginGenerated(token,catalog,'whole',generated);
+ }catch(e){if(token===scopeToken)showFailure(e);}
 }
 async function loadScope(key){
  const token=++scopeToken;
+ clearGeneratedStatus();
  el('scopeRetry').hidden=true;retryAction=()=>loadScope(key);
- if(!key){awaitingScope=true;inventory=[];window.__bankSearch={mode:'shards',scope:''};render();return;}
- el('status').textContent='문항 정보를 불러오는 중입니다.';el('results').replaceChildren();el('more').hidden=true;
+ if(!key){sourceLoadMessage='';awaitingScope=true;inventory=[];window.__bankSearch={mode:'shards',scope:''};render();return;}
+ sourceLoadMessage='문항 정보를 불러오는 중입니다.';render();
+ const generated=generatedIndex().then(index=>({index}),error=>({error}));
  try{
   const index=await catalogLoader.loadIndex();
   const keys=key==='all'?index.shards.map(shard=>shard.key):catalogLoader.shardKeysOfCourse(key);
-  let catalog=null,generated=null;
+  let catalog=null;
   for(let attempt=0;!catalog;attempt+=1){
-   const [docs,common,generatedDoc]=await Promise.all([catalogLoader.loadShards(keys),catalogLoader.loadCommon(),generatedIndex()]);
-   try{catalog=Archive2CatalogShards.assembleCatalog(await catalogLoader.loadIndex(),common,docs);generated=generatedDoc;}
+   const [docs,common]=await Promise.all([catalogLoader.loadShards(keys),catalogLoader.loadCommon()]);
+   try{catalog=Archive2CatalogShards.assembleCatalog(await catalogLoader.loadIndex(),common,docs);}
    catch(e){if(e.code!=='CATALOG_SHARD_STALE'||attempt)throw e;}
   }
   if(token!==scopeToken)return;
-  const courses=catalogLoader.courses();
-  const generatedRows=key==='all'?generated.records:generated.records.filter(row=>Archive2CatalogShards.courseOfGenerated(courses,row)===key);
   awaitingScope=false;window.__bankSearch={mode:'shards',scope:key};
-  applyInventory(catalog,generated,generatedRows);
+  applyInventory(catalog,{userDisabledUids:[]},[]);
+  beginGenerated(token,catalog,key,generated);
  }catch(e){
   if(token!==scopeToken)return;
   // the files do not match the index (the release is moving) or a piece is missing: the whole bundle, which checks itself, takes over
@@ -402,6 +431,7 @@ function reflectScope(value){
 }
 el('scope').onchange=()=>{clearFilters();reflectScope(el('scope').value);loadScope(el('scope').value);};
 el('scopeRetry').onclick=()=>{if(retryAction)retryAction();};
+el('generatedRetry').onclick=()=>{if(retryGenerated)retryGenerated();};
 (async()=>{
  if(Archive2CatalogShards.shardsDisabled(location.search)){await loadWholeBundle();return;}
  try{
