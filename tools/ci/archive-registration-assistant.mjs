@@ -335,7 +335,8 @@ function main() {
       process.stdout.write('SKIPPED: a newer Pages attempt has started\n');
       return;
     }
-    if (String(run.run_attempt) !== attempt || !['in_progress', 'completed'].includes(run.status)) {
+    // The exact artifact is already available when the Pages run queues its deploy job.
+    if (String(run.run_attempt) !== attempt) {
       throw new Error('Requested Pages attempt is unavailable');
     }
   } else if (run.status !== 'completed') {
