@@ -1,0 +1,60 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 4,
+      "rows": 6
+    },
+    "points": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        4,
+        6
+      ],
+      "C": [
+        0,
+        5
+      ],
+      "D": [
+        1,
+        4
+      ],
+      "E": [
+        2,
+        3
+      ],
+      "F": [
+        3,
+        2
+      ],
+      "G": [
+        4,
+        1
+      ]
+    },
+    "from": "A",
+    "to": "B",
+    "counts": [
+      "C",
+      "D",
+      "E",
+      "F",
+      "G"
+    ]
+  },
+  "caption": "A와 B에서 각각 다섯 칸 떨어진 교점을 C부터 G까지 표시한다. 각 교점 옆의 수는 A에서 해당 교점까지의 최단 경로 수이다.",
+  "accessibilityDescription": "A와 B에서 각각 다섯 칸 떨어진 교점을 C부터 G까지 표시한다. 각 교점 옆의 수는 A에서 해당 교점까지의 최단 경로 수이다.",
+  "sourceConditions": [
+    {
+      "id": "figure",
+      "condition": "동시에 같은 속력으로 출발하므로 총 열 칸 중 다섯 칸을 지났을 때만 만난다.",
+      "mappedTo": "lattice.points"
+    }
+  ],
+  "newVisualInformation": [
+    "A와 B에서 각각 다섯 칸 떨어진 교점을 C부터 G까지 표시한다. 각 교점 옆의 수는 A에서 해당 교점까지의 최단 경로 수이다."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "제품",
+      "children": [
+        {
+          "label": "불량품",
+          "p": "1/5",
+          "children": [
+            {
+              "label": "불량",
+              "p": "9/10"
+            },
+            {
+              "label": "정상",
+              "p": "1/10"
+            }
+          ]
+        },
+        {
+          "label": "정상품",
+          "p": "4/5",
+          "children": [
+            {
+              "label": "불량",
+              "p": "3/20"
+            },
+            {
+              "label": "정상",
+              "p": "17/20"
+            }
+          ]
+        }
+      ]
+    },
+    "showPathProbability": true,
+    "highlightPaths": [
+      [
+        "불량품",
+        "정상"
+      ],
+      [
+        "정상품",
+        "불량"
+      ]
+    ]
+  },
+  "caption": "실제 제품 상태와 판정 결과가 다른 두 경로의 확률을 강조한다. 불량품을 정상으로 판정하거나 정상품을 불량으로 판정할 수 있다.",
+  "accessibilityDescription": "실제 제품 상태와 판정 결과가 다른 두 경로의 확률을 강조한다. 불량품을 정상으로 판정하거나 정상품을 불량으로 판정할 수 있다.",
+  "sourceConditions": [
+    {
+      "id": "figure",
+      "condition": "불량품 비율 20퍼센트, 불량품을 불량으로 판정할 확률 90퍼센트, 정상품을 정상으로 판정할 확률 85퍼센트.",
+      "mappedTo": "chart.root"
+    }
+  ],
+  "newVisualInformation": [
+    "실제 제품 상태와 판정 결과가 다른 두 경로의 확률을 강조한다. 불량품을 정상으로 판정하거나 정상품을 불량으로 판정할 수 있다."
+  ]
+}
