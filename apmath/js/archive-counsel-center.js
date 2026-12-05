@@ -43,8 +43,24 @@
 
     async function readBank(file) {
         if (!hasSource(file)) return null;
-        const payload = await reportCenterFetchArchiveBankByFile(sourceUrl(file));
-        return payload?.ok ? payload.list : null;
+        const payload = await reportCenterFetchArchiveBankByFile(sourceUrl(file), { forAnalysis: true });
+        if (!payload?.ok) return null;
+        const { list: bank, sourceSha256 } = payload;
+        if (!file.startsWith('original/')) return { bank };
+        const unavailable = { bank, unavailable: true };
+        if (!sourceSha256) return unavailable;
+        try {
+            const analysis = Model.analysis;
+            const key = await analysis.digest(file);
+            const url = new URL('../archive/' + analysis.directory + key + '.json', document.baseURI);
+            const response = await fetch(url, { cache: 'no-cache' });
+            if (!response.ok) return unavailable;
+            const data = await response.json();
+            const questions = analysis.boundRows(data, file, sourceSha256, bank);
+            return questions ? { bank, questions, declaredPoints: data.declaredPoints } : unavailable;
+        } catch {
+            return unavailable;
+        }
     }
 
     function typeLabels() {
@@ -112,6 +128,8 @@
         let questionNo = 0;
         let selectedBank = null;
         let previousBank = null;
+        let selectedPaper = null;
+        let previousPaper = null;
         let labels = null;
         let bankStatus = '';
         let refreshError = false;
@@ -216,13 +234,21 @@
             const context = selectedContext();
             return context ? documents.state(context) : null;
         }
+        const analysisRows = (paper, file) => paper?.questions ??
+            Model.sourceQuestions(paper?.bank, labels, file, paper?.unavailable);
+        const currentRows = () => analysisRows(selectedPaper, group?.file);
+        const previousRows = () => analysisRows(previousPaper, group?.previousFile);
+        const currentProfiles = () => ({
+            current: Model.profile(currentRows()), previous: Model.profile(previousRows())
+        });
+
         function selectedAppendix() {
             const rows = appendices.get(sessionId);
             // Current previews follow the same labels as the other tables even
             // when taxonomy arrives after the checkbox was selected. Issued
             // snapshots take their separate, unchanged saved.appendix path.
             return rows && selectedBank?.length
-                ? Model.appendixRows(Model.sourceQuestions(selectedBank, labels, group.file), appendixRateState().rates)
+                ? Model.appendixRows(currentRows(), appendixRateState().rates, true)
                 : rows;
         }
         function appendixRateState(key = sessionId) {
@@ -390,6 +416,8 @@
             group = groups.find(row => row.file === file) || null;
             selectedBank = null;
             previousBank = null;
+            selectedPaper = null;
+            previousPaper = null;
             bankStatus = '';
             tab = group && !hasSource(group.file) ? 'student' : 'analysis';
             chooseAssignment(assignmentId || group?.assignments[0]?.id);
@@ -397,15 +425,17 @@
             const key = group.file;
             bankStatus = hasSource(key) ? '문항 분석을 불러오는 중입니다.' : '';
             render();
-            readBank(key).then(bank => {
+            readBank(key).then(paper => {
                 if (!host.isConnected || paperRequest !== requestId) return;
-                selectedBank = bank;
-                bankStatus = bank || !hasSource(key) ? '' : '문항 원본을 불러오지 못했습니다.';
+                selectedPaper = paper;
+                selectedBank = paper?.bank || null;
+                bankStatus = selectedBank || !hasSource(key) ? '' : '문항 원본을 불러오지 못했습니다.';
                 render();
             });
-            if (group.previousFile) readBank(group.previousFile).then(bank => {
+            if (group.previousFile) readBank(group.previousFile).then(paper => {
                 if (!host.isConnected || paperRequest !== requestId) return;
-                previousBank = bank;
+                previousPaper = paper;
+                previousBank = paper?.bank || null;
                 render();
             });
             typeLabels().then(dictionary => {
@@ -474,7 +504,7 @@
             const pack = selectedPack();
             const session = pack?.submitted.find(row => row.id === sessionId);
             if (!session) return null;
-            return Model.analyzeStudent(pack, session, selectedBank, labels);
+            return Model.analyzeStudent(pack, session, selectedBank, labels, currentRows());
         }
 
         function studentList(pack, showRoster = false) {
@@ -557,7 +587,7 @@
                     (entry.session.archived ? ' readonly' : '') + '>' + esc(row.memo) + '</textarea></label>' +
                     (hasSource(group.file) && bankStatus.includes('불러오는 중')
                         ? '<p class="ac-state" role="status">시험지 분석을 불러오는 중입니다.</p>'
-                        : View.examPage(group, entry, selectedBank, previousBank, true)) +
+                        : View.examPage(group, entry, selectedBank, previousBank, true, currentProfiles())) +
                     '<div data-ac-appendix-preview>' + appendixPreview() + '</div>'
                     : '<p class="ac-empty">' + (rosterStudentId ? '이 학생의 선택한 회차에 저장된 결과가 없습니다.' :
                         '학생을 선택하면 상담지가 표시됩니다.') + '</p>') + '</div></div>';
@@ -574,7 +604,7 @@
             const caption = grade ? 'APMS 전체 ' + grade.grade + ' · 결과가 있는 ' + grade.classCount + '개 반'
                 : assignment.className + ' · ' + assignment.date;
             return '<div class="ac-actions">' + action(tabs[tab] + ' 분석 인쇄', 'print', '', true) + '</div>' +
-                View.groupPaper(group, tabs[tab], caption, report, pack, selectedBank, labels) +
+                View.groupPaper(group, tabs[tab], caption, report, pack, selectedBank, labels, currentRows()) +
                 (!grade && pack ? studentList(pack) : '');
         }
 
@@ -600,9 +630,12 @@
             }
             if (tab === 'analysis') {
                 panel.innerHTML = selectedBank
-                    ? '<div class="ac-actions"><a target="_blank" rel="noopener" href="' + esc(sourceUrl(group.file, 'exam')) +
-                        '">시험지 열기</a>' + action('분석표 인쇄', 'print', '', true) + '</div>' +
-                        View.sourcePaper(group, selectedBank, previousBank, labels)
+                    ? '<div class="ac-actions"><a target="_blank" rel="noopener" href="' + esc(sourceUrl(group.file, 'exam')) + '">시험지 열기</a>' +
+                        '<a target="_blank" rel="noopener" href="' + esc(sourceUrl(group.file, 'sol')) + '">해설 열기</a>' +
+                        action('분석표 인쇄', 'print', '', true) + '</div>' +
+                        View.sourcePaper(group, selectedBank, previousBank, labels, {
+                            current: currentRows(), previous: previousRows(), declaredPoints: selectedPaper?.declaredPoints
+                        })
                     : '<div class="ac-empty" role="status">' + esc(bankStatus || '시험지 분석을 불러오는 중입니다.') +
                         (bankStatus.includes('못했습니다') ? ' ' + action('재시도', 'reload-exam') : '') + '</div>';
                 return;
@@ -645,7 +678,7 @@
             page.innerHTML = saved && entry ? View.attemptPage(saved.group, saved.entry, saved.memo, false) +
                 View.examPage(saved.group, saved.entry, null, null, false, saved.profiles) :
                 entry ? View.attemptPage(group, entry, documentState().memo, false) +
-                    View.examPage(group, entry, selectedBank, previousBank, false) : panel.querySelector('.ac-group-paper, .ac-source-paper')?.outerHTML || '';
+                    View.examPage(group, entry, selectedBank, previousBank, false, currentProfiles()) : panel.querySelector('.ac-group-paper, .ac-source-paper')?.outerHTML || '';
             if (entry) page.insertAdjacentHTML('beforeend', saved
                 ? View.analysisAppendix(saved.group, saved.appendix)
                 : View.analysisAppendix(group, selectedAppendix()));
@@ -657,6 +690,7 @@
                 if (focused?.isConnected) focused.focus({ preventScroll: true });
             }
             document.getElementById(page.id)?.remove();
+            page.querySelectorAll?.('.ac-source-paper details').forEach(detail => { detail.open = true; });
             document.body.append(page);
             document.body.classList.add('ac-printing');
             root.addEventListener('afterprint', clear, { once: true });
@@ -675,8 +709,7 @@
             const select = event.target;
             if (select.matches('[data-ac-appendix]')) {
                 if (select.checked && selectedBank?.length) {
-                    const rows = Model.sourceQuestions(selectedBank, labels, group.file);
-                    appendices.set(sessionId, Model.appendixRows(rows, appendixRateState().rates));
+                    appendices.set(sessionId, Model.appendixRows(currentRows(), appendixRateState().rates, true));
                 } else {
                     appendices.delete(sessionId);
                 }
@@ -784,7 +817,7 @@
                 if (!confirmAppendixReady()) return;
                 const entry = results();
                 if (entry && !entry.session.archived) {
-                    const snapshot = Model.publicationSnapshot(group, entry, selectedBank, previousBank,
+                    const snapshot = Model.publicationSnapshot(group, entry, currentRows(), previousRows(),
                         documentState().memo, selectedAppendix());
                     void documents.publish(context, snapshot).catch(() => {});
                 }
