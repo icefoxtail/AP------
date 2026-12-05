@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "archive-independent-exam-review-receipt-v1",
+  "examUid": "23_중앙여고_1학기_중간_고2_수학I_유사",
+  "candidateJsPath": "archive/exams/similar/high/h2/1mid/23_중앙여고_1학기_중간_고2_수학I_유사.js",
+  "candidateMetaPath": "archive/exams/similar/high/h2/1mid/23_중앙여고_1학기_중간_고2_수학I_유사.meta-q01-q05.json",
+  "candidateGitBlobSha1": "31acd911005f469157f7a81df714f3fd61228e2b",
+  "reviewTimestamp": "2026-12-05T00:00:00+09:00",
+  "reviewerRole": "INDEPENDENT_EXAM_AUDITOR_AND_TEACHER",
+  "reviewRound": 1,
+  "overallVerdict": "PASS",
+  "signOffStatus": "PASS",
+  "reviewer": "AP 수학 독립 재검토",
+  "blindFirstPass": {
+    "totalSolved": 5,
+    "answerMatches": 5,
+    "answerMismatches": 0,
+    "ambiguousStems": 0,
+    "freezeFile": "판정 기록 judgment/qNN.json 의 review.reviewerSolvedAnswer (저장소 밖 보관)",
+    "method": "검수자가 각 문항을 직접 풀어 reviewerSolvedAnswer 를 적은 뒤 저장 정답과 대조했다. 풀이 답이 비어 있으면 이 영수증을 만들지 않는다."
+  },
+  "questionsReview": [
+    {
+      "qid": 1,
+      "blindFrozenAnswer": "②",
+      "candidateAnswer": "②",
+      "match": true,
+      "method": "3/4=1/2+m/8"
+    },
+    {
+      "qid": 2,
+      "blindFrozenAnswer": "④",
+      "candidateAnswer": "④",
+      "match": true,
+      "method": "64−16"
+    },
+    {
+      "qid": 3,
+      "blindFrozenAnswer": "①",
+      "candidateAnswer": "①",
+      "match": true,
+      "method": "xy=m^(4n), x+y=m²"
+    },
+    {
+      "qid": 4,
+      "blindFrozenAnswer": "③",
+      "candidateAnswer": "③",
+      "match": true,
+      "method": "t²−4t=(t−2)²−4, 밑 3"
+    },
+    {
+      "qid": 5,
+      "blindFrozenAnswer": "$8$, $-10<k<0$",
+      "candidateAnswer": "$8$, $-10<k<0$",
+      "match": true,
+      "method": "t∈(−2,0), k=3t−t², t1+t2=3. 발문의 두 근이 어느 식인지 명시 필요 정답과 풀이의 로그방정식 지칭을 확인했다."
+    }
+  ],
+  "metaReview": {
+    "note": "검수 문항 5개: PASS 1, FIXED 4, HOLD 0. approval.reviewStatus=independent_review_passed, reviewPassCount=1."
+  },
+  "reviewerEdits": [
+    "Q1 slots.given: [{\"term\":\"거듭제곱근\",\"src\":\"stem\",\"quote\":\"\\\\sqrt[4]{a^3} = \\\\\"}] -> [{\"term\":\"거듭제곱근\",\"src\":\"stem\",\"quote\":\"\\\\sqrt[4]{a^3} = \\\\sqrt{a\\\\sqrt[4]{a^m}}\"}] (문항과 해설에서 실제 값, 필요한 조건과 결정적인 풀이 단계를 확인하여 인용 범위를 보완했다.)",
+    "Q2 slots.condition: [] -> [{\"term\":\"범위\",\"src\":\"stem\",\"quote\":\"$50 \\\\le a \\\\le 80$\"}] (문항과 해설에서 실제 값, 필요한 조건과 결정적인 풀이 단계를 확인하여 인용 범위를 보완했다.)",
+    "Q3 slots.goal: [{\"term\":\"로그\",\"src\":\"stem\",\"quote\":\"\\\\log_m(x^2 y + x \"}] -> [{\"term\":\"로그\",\"src\":\"stem\",\"quote\":\"\\\\log_m(x^2 y + x y^2)\"}] (문항과 해설에서 실제 값, 필요한 조건과 결정적인 풀이 단계를 확인하여 인용 범위를 보완했다.)",
+    "Q3 slots.method: [{\"term\":\"대입\",\"src\":\"solution\",\"quote\":\"대입하면\",\"evidenceType\":\"NAMED\"}] -> [{\"term\":\"인수분해\",\"src\":\"solution\",\"quote\":\"인수분해\",\"evidenceType\":\"NAMED\"},{\"term\":\"대입\",\"src\":\"solution\",\"quote\":\"대입하면\",\"evidenceType\":\"NAMED\"}] (문항과 해설에서 실제 값, 필요한 조건과 결정적인 풀이 단계를 확인하여 인용 범위를 보완했다.)",
+    "Q5 slots.given: [{\"term\":\"방정식\",\"src\":\"stem\",\"quote\":\"\\\\log_2 x)^2 - 3\\\\l\"}] -> [{\"term\":\"방정식\",\"src\":\"stem\",\"quote\":\"(\\\\log_2 x)^2 - 3\\\\log_2 x + k = 0\"}] (문항과 해설에서 실제 값, 필요한 조건과 결정적인 풀이 단계를 확인하여 인용 범위를 보완했다.)",
+    "Q5 slots.goal: [{\"term\":\"범위\",\"src\":\"stem\",\"quote\":\"$k$의 범위\"}] -> [{\"term\":\"범위\",\"src\":\"stem\",\"quote\":\"$k$의 범위\"},{\"term\":\"곱\",\"src\":\"stem\",\"quote\":\"두 근의 곱\"}] (문항과 해설에서 실제 값, 필요한 조건과 결정적인 풀이 단계를 확인하여 인용 범위를 보완했다.)",
+    "Q5 slots.method: [{\"term\":\"끝점\",\"src\":\"solution\",\"quote\":\"두 끝점은 허용되지\",\"evidenceType\":\"NAMED\"}] -> [{\"term\":\"근과계수의관계\",\"src\":\"solution\",\"quote\":\"근과 계수의 관계\",\"evidenceType\":\"NAMED\"},{\"term\":\"끝점\",\"src\":\"solution\",\"quote\":\"두 끝점은 허용되지\",\"evidenceType\":\"NAMED\"}] (문항과 해설에서 실제 값, 필요한 조건과 결정적인 풀이 단계를 확인하여 인용 범위를 보완했다.)"
+  ],
+  "defects": [],
+  "unresolvedDefects": [],
+  "NOT_RUN": [
+    "Chrome 렌더 확인",
+    "tools/run-tests.js 전체 및 check-archive2-runtime (병합 직전)",
+    "수학 내용 이중 독립 검수"
+  ]
+}
