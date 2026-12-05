@@ -112,6 +112,13 @@ else if (has('/issues') && args.includes('POST')) {
       return result;
     };
     assert.match(verify({}).stdout, /CREATED #3431 open/);
+    fs.writeFileSync(path.join(dir, 'r2.json'), JSON.stringify({
+      ...report, checks: [{ asset: 'archive/assets/images/stale.svg', code: 'R2_IMAGE_NOT_CURRENT', status: 'fail' }]
+    }));
+    execFileSync('zip', ['-q', artifact, 'r2.json'], { cwd: dir });
+    const bothReports = verify({});
+    assert.equal(bothReports.status, 0, bothReports.stderr);
+    assert.equal((bothReports.stdout.match(/CREATED #3431 open/g) || []).length, 2);
     for (const [overrides, inputs, reason] of [
       [{ path: '.github/workflows/archive-main-auto-meta.yml' }, {}, /does not match the requested run/],
       [{ id: 456 }, {}, /does not match the requested run/],

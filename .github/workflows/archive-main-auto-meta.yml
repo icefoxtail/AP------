@@ -329,10 +329,17 @@ jobs:
           REQUIRED_PAGES_SHA: ${{ steps.publish_required.outputs.dispatched_sha }}
         run: |
           [[ "$REGISTERED_MAIN_SHA" =~ ^[a-f0-9]{40}$ ]]
-          if [[ "$REGISTERED_MAIN_SHA" == "${CLASSIFY_PAGES_SHA:-}" || "$REGISTERED_MAIN_SHA" == "${REQUIRED_PAGES_SHA:-}" ]]; then
-            echo "Pages was already dispatched for $REGISTERED_MAIN_SHA in this registration run."
-            exit 0
-          fi
+          for dispatched_sha in "${CLASSIFY_PAGES_SHA:-}" "${REQUIRED_PAGES_SHA:-}"; do
+            if [[ "$REGISTERED_MAIN_SHA" == "$dispatched_sha" ]]; then
+              echo "Pages was already dispatched for $REGISTERED_MAIN_SHA in this registration run."
+              exit 0
+            fi
+            if [[ "$dispatched_sha" =~ ^[a-f0-9]{40}$ ]] &&
+               node tools/ci/archive-pages-live-inputs.mjs --same-dispatched "$dispatched_sha" "$REGISTERED_MAIN_SHA"; then
+              echo "Pages already received the same publication inputs in $dispatched_sha."
+              exit 0
+            fi
+          done
           gh workflow run archive-pages-release.yml --ref main -f registered_main_sha="$REGISTERED_MAIN_SHA"
       - name: Report incomplete required registration without publishing
         if: steps.persist.outcome == 'success' && steps.registered.outputs.publishable != 'true'

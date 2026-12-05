@@ -78,7 +78,7 @@ export async function decideDeployNeeded({ candidate, readLive, fixedMainSHA = "
 
 function parseArgs(argv) {
   const names = { "--registered-main-sha": "registeredMainSHA", "--main-sha": "registeredMainSHA", "--identity-file": "identityFile",
-    "--receipt-url": "receiptURL", "--root": "sourceRoot", "--manifest": "manifestPath" };
+    "--receipt-url": "receiptURL", "--root": "sourceRoot", "--manifest": "manifestPath", "--package-report": "packageReport" };
   const opt = {};
   for (let i = 0; i < argv.length; i += 2) {
     const key = names[argv[i]];
@@ -102,7 +102,14 @@ export async function probe({ args = [], env = process.env, sourceRoot = process
     // Read the checkout's fetched ref exactly once. Never fetch moving main or
     // switch the package snapshot to answer whether an unknown live site is newer.
     try { fixedMainSHA = fetchedMainSha(root); } catch { fixedMainSHA = ""; }
-    candidate = await computeIdentity({ sourceRoot: root, registeredMainSHA, ...(opt.manifestPath ? { manifestPath: opt.manifestPath } : {}) });
+    if (opt.packageReport) {
+      const { releaseIdentity } = JSON.parse(fs.readFileSync(opt.packageReport, "utf8"));
+      if (!validateReleaseIdentity(releaseIdentity) || releaseIdentity.registeredMainSHA !== registeredMainSHA)
+        throw new Error("built package identity does not belong to the registered SHA");
+      candidate = releaseIdentity;
+    } else {
+      candidate = await computeIdentity({ sourceRoot: root, registeredMainSHA, ...(opt.manifestPath ? { manifestPath: opt.manifestPath } : {}) });
+    }
     if (opt.identityFile) {
       fs.mkdirSync(path.dirname(path.resolve(opt.identityFile)), { recursive: true });
       fs.writeFileSync(opt.identityFile, `${JSON.stringify(candidate)}\n`);
@@ -113,7 +120,7 @@ export async function probe({ args = [], env = process.env, sourceRoot = process
   } catch (error) {
     if (candidate) return unknownLiveIdentity({ candidate, fixedMainSHA,
       reason: `probe crashed (${String(error?.message || error).slice(0, 160)})` });
-    return { needed: true, archiveNeeded: true, blocked: false, status: "VALIDATE", reason: `probe crashed (${String(error?.message || error).slice(0, 160)}); checks required` };
+    return { needed: true, archiveNeeded: true, blocked: false, status: "UNAVAILABLE", reason: `probe crashed (${String(error?.message || error).slice(0, 160)}); checks required` };
   }
 }
 

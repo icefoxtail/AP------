@@ -800,6 +800,8 @@ export async function buildPagesSite({
   reportPath = null,
   manifestPath = DEFAULT_MANIFEST,
   manifest: suppliedManifest = null,
+  registeredMainSHA = null,
+  registeredRoot = sourceRoot,
 } = {}) {
   const root = fs.realpathSync(path.resolve(sourceRoot));
   const output = path.resolve(outputDir);
@@ -815,9 +817,8 @@ export async function buildPagesSite({
     if (error.code !== 'ENOENT') throw error;
   }
   if (reportPath && isInside(output, path.resolve(reportPath))) fail('package report must be outside _site');
-  const { entries, totalBytes, maxBytes, buildOnly, sizeSummary, versionStamp, catalogShards } = await planPagesSiteWithShards({
-    sourceRoot: root, manifestPath, manifest: suppliedManifest,
-  });
+  const plan = await planPagesSiteWithShards({ sourceRoot: root, manifestPath, manifest: suppliedManifest });
+  const { entries, totalBytes, maxBytes, buildOnly, sizeSummary, versionStamp, catalogShards } = plan;
   if (totalBytes >= maxBytes) {
     const error = new Error(`Archive Pages package: selected site is ${totalBytes} bytes; must be below the ${maxBytes}-byte Pages limit`);
     error.sizeSummary = sizeSummary;
@@ -864,6 +865,13 @@ export async function buildPagesSite({
     topFiles: sizeSummary.topFiles,
     inventory,
   };
+  if (registeredMainSHA) {
+    const { computeReleaseIdentity } = await import('./ci/archive-pages-release-identity.mjs');
+    report.releaseIdentity = await computeReleaseIdentity({
+      sourceRoot: fs.realpathSync(path.resolve(registeredRoot)), registeredMainSHA,
+      manifestPath, manifest: suppliedManifest, preparedPlan: plan, builtInventory: inventory,
+    });
+  }
   if (reportPath) {
     fs.mkdirSync(path.dirname(path.resolve(reportPath)), { recursive: true });
     fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
@@ -879,7 +887,9 @@ function parseArgs(args) {
     else if (arg === '--output') options.outputDir = path.resolve(args[++i] || '');
     else if (arg === '--manifest') options.manifestPath = path.resolve(args[++i] || '');
     else if (arg === '--report') options.reportPath = path.resolve(args[++i] || '');
-    else fail(`unknown option: ${arg}`);
+    else if (arg === '--registered-main-sha' && args[i + 1]) options.registeredMainSHA = args[++i];
+    else if (arg === '--registered-root' && args[i + 1]) options.registeredRoot = path.resolve(args[++i]);
+    else fail(`unknown or valueless option: ${arg}`);
   }
   return options;
 }

@@ -34,7 +34,7 @@
 
 등록 중 SVG 접근성 검사에서 특정 그림의 한국어 제목·설명 등 결함을 확인하면 검사한 커밋, 경로, 문항 UID(확인된 경우), 역할과 오류 코드를 실행 증거에 기록한다. 등록기는 그 그림의 잘못된 파생 접근성 행만 제외하고 검증된 행을 저장한다. 그림 파일과 시험지 JS는 배포에 포함하며 해설 화면은 기존 문항 설명을 사용한다. 필수 준비에서 저장한 입력·출력과 같은 판본은 이어지는 준비에서 기존 등록 증명을 사용한다.
 
-등록·Pages 진단은 같은 UID 또는 경로, 역할, 오류 코드의 이슈를 갱신한다. 같은 검사가 수정된 판본에서 통과하면 닫고, 다른 실행이 성공해도 미수리 결함은 열린 상태로 둔다. Pages는 검사한 SVG가 있으면 실행 번호·시도 번호·아티팩트 ID·등록 SHA를 진단기로 직접 보낸다. 진단기는 일치하는 결과를 확인하고 이슈를 갱신한다. 이슈 API 오류는 진단 실행에 기록한다. 단일 writer는 저장한 SHA를 Pages로 넘기고, 게시 결과는 배포 작업과 공개 영수증에서 확인한다.
+등록·Pages 진단은 같은 UID 또는 경로, 역할, 오류 코드의 이슈를 갱신한다. 같은 검사가 수정된 판본에서 통과하면 닫고, 다른 실행이 성공해도 미수리 결함은 열린 상태로 둔다. Pages는 SVG 검사 결과와 R2 이미지 접근 결과를 실행 번호·시도 번호·아티팩트 ID·등록 SHA에 묶어 진단기로 보낸다. 진단기는 일치하는 결과를 확인하고 이슈를 갱신한다. 이슈 API 오류는 진단 실행에 기록한다. 단일 writer는 저장한 SHA를 Pages로 넘기고, 게시 결과는 배포 작업과 공개 영수증에서 확인한다.
 
 ## PR 기술검사와 게시 경계
 
@@ -42,7 +42,8 @@
 - `.archive-meta-register/auto/writer-state.json`은 기존 단계의 입력·직접 의존성·검사기·출력 digest와 미완료 상태를 저장하는 작은 실행 cursor다. 새로운 승인 기록이 아니다. 입력이 달라지면 실제 native 검사/생성을 다시 수행하고 이전 PASS에 새 digest만 붙이지 않는다. 동일 유효 입력은 commit 없이 NO_OP다.
 - Pages는 정확한 등록 SHA를 checkout하고 `--check`로 해당 snapshot의 등록 상태를 읽는다. 실행 YAML도 `GITHUB_WORKFLOW_SHA`의 실제 Git blob을 등록 snapshot과 대조한다. 무관한 main 이동은 허용하지만 YAML 판본이 다르면 게시 전에 중단한다. 공유 등록 데이터를 생성하거나 Git에 commit/push하지 않는다. `build-archive2-catalog --package-only`는 등록된 manifest/index와 일치하는 미추적 패키지 shard만 만든다.
 - Pages는 먼저 공개 학생 사이트의 성공 영수증에서 실제 등록 SHA를 읽는다. 동일 판본이거나 Git 변경이 비게시 문서와 패키지에 포함되지 않은 등록 커서 두 파일에 한정되고 R2·Worker와 검사기 판본도 일치하면 패키지 조립 전에 NO_OP로 종료한다. 나머지는 기존 패키지 비교로 넘긴다. 실제 학생 패키지 bytes와 외부 R2 이미지·Worker 입력이 게시 receipt와 같으면 NO_OP다. 검사기·비게시 입력이 달라졌으면 이전 검증 PASS를 재사용하거나 새 receipt를 발행하지 않는다. 새 등록 SHA가 이미 게시된 SHA의 과거이면 SUPERSEDED로 끝내며 새 검증 PASS로 표현하지 않는다. 유효한 게시 SHA와 판본 관계가 불명확하면 게시하지 않는다. 게시 receipt가 없거나 조회되지 않으면 checkout 때 고정한 원격 main과 정확히 같은 snapshot만 전체 기술검사 뒤 게시할 수 있다.
-- 기존 package manifest/용량 상한, 필요한 Chrome 출력, Worker 준비, R2 이미지의 정확한 bytes(첫 전환에는 legacy 존재 확인을 재사용하지 않음), 실제 step outcome을 읽는 release gate를 유지한다. gate 뒤 `_archive-release.json`을 패키지에 기록해 등록 SHA와 실제 게시본을 연결한다. 실패 시 이전 정상 사이트를 유지한다.
+- Pages는 패키지를 빌드할 때 등록 판본에서 파생된 파일 목록과 해시를 한 번 계산한다. 공개 판본 비교에 실패하면 게시 순서를 확인한 뒤 이 목록으로 배포를 계속한다. 필수 등록·패키지·용량·Chrome 열기·Worker 준비·게시 순서는 실제 결과로 확인한다. 공개 영수증은 검사한 등록 SHA와 패키지 바이트를 연결한다.
+- R2 이미지 누락과 바이트 불일치는 경로별 이슈로 남긴다. 미확인 경로는 공개 영수증에 이어서 기록하고 다음 Pages 실행에서 재확인한다. 정상 자료는 같은 실행에서 배포된다. 첫 필수 저장을 이미 Pages에 보냈고 이어진 저장이 등록기 상태 파일만 바꾸면 같은 공개 자료를 다시 요청하지 않는다.
 - 등록 복구는 매일 03:43 KST, Pages 복구는 3시간마다 예약되어 있다. 고정 snapshot이 아직 등록되지 않은 scheduled release는 DEFERRED이며, 정확한 등록 SHA dispatch가 불일치하면 실패다.
 - Git 공백 검사는 유지한다. 기존 QID9 SVG는 공식 import manifest의 source와 현재 normalizer로 구한 전체 bytes가 staged 출력과 같고, 지적된 줄도 source에서 그대로 상속됐을 때만 `INHERITED_SOURCE_WHITESPACE`로 구분한다. 원시 Git exit·파일·줄 수를 summary/증거에 남기며 raw `git diff --check` 성공으로 기록하지 않는다. 새 공백·다른 경로·충돌 표식·기존의 더 엄격한 Git 공백 규칙은 계속 차단한다.
 - 구 Reviewed workflow의 수동 실행은 단일 writer로 전달한다. 봉인 legacy Apply의 non-main 복구는 유지하지만 main 직접 쓰기는 차단한다. main 입력은 기존 PR/inbox 경로로 전달한다.
