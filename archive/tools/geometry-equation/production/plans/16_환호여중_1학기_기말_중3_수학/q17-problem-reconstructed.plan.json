@@ -1,0 +1,122 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-18/5",
+          "18/5"
+        ],
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "9"
+        ],
+        "domain": [
+          "-6/5",
+          "6/5"
+        ],
+        "label": "y=ax^2"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=9"
+      }
+    ],
+    "viewport": [
+      -4,
+      4,
+      -1,
+      13
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "9"
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "9"
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "9"
+        },
+        {
+          "id": "D",
+          "x": "3",
+          "y": "9"
+        }
+      ]
+    }
+  },
+  "caption": "직선 y=9가 y=x^2, y=ax^2의 그래프와 만나는 네 점 A, B, C, D를 나타낸 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "두 이차함수 y=x^2(바깥쪽), y=ax^2(안쪽, 폭이 좁음)",
+      "mappedTo": [
+        "f",
+        "g"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "직선 y=9",
+      "mappedTo": [
+        "h"
+      ]
+    },
+    {
+      "id": "pts",
+      "condition": "왼쪽부터 A, B, C, D이며 원본처럼 AB=BC=CD로 보이게 그린다",
+      "mappedTo": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 섞인 발문 조각과 잘린 아래쪽을 없애고 두 포물선의 꼭짓점까지 보인다.",
+    "a의 값(정답)과 점의 좌표는 쓰지 않는다."
+  ],
+  "sourceQuote": "직선 $y=9$가 두 이차함수 $y=x^2, y=ax^2$의 그래프와 만나는 네 점을 각각 $\\text{A}, \\text{B}, \\text{C}, \\text{D}$라 할 때",
+  "accessibilityDescription": "좌표평면에서 원점을 꼭짓점으로 하는 위로 열린 두 포물선 중 y=x²은 바깥쪽, y=a x²은 안쪽에 있다. 수평선 y=9와의 교점은 왼쪽부터 A, B, C, D 순서이며 A와 D는 바깥쪽 곡선, B와 C는 안쪽 곡선 위에 있다. 선분 AB, BC, CD의 길이는 같다."
+}

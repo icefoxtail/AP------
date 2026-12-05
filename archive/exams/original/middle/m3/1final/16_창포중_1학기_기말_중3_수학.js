@@ -348,6 +348,10 @@ window.examData = {
     },
     {
       "id": 12,
+      "imageSize": "full",
+      "imageCaption": "y=x^2 위의 y축 대칭인 두 점 A, B와, A에서 y축에 평행하게 그은 선이 y=-(1/3)x^2과 만나는 점 C를 나타낸 그림이다.",
+      "imageAlt": "좌표평면에서 위로 열린 y=x² 위에 점 B는 y축 왼쪽, 점 A는 제1사분면에 있고 두 점은 y축에 대칭이다. 선분 AB는 수평이다. A에서 y축과 평행하게 아래로 그은 선분이 아래로 열린 y=−(1/3)x²와 만나는 점은 C이며, AB와 AC의 길이의 비는 3 대 1이다.",
+      "image": "assets/images/16_창포중_1학기_기말_중3_수학/q12-problem-reconstructed.svg",
       "score": 4,
       "level": "상",
       "category": "이차함수",
@@ -368,7 +372,7 @@ window.examData = {
         "그래프"
       ],
       "wide": false,
-      "content": "<p>12. 두 점 $A, B$는 이차함수 $y=x^2$의 그래프 위의 점이고, $y$축에 서로 대칭이다. 점 $A$에서 $y$축에 평행한 선을 그어 이차함수 $y=-\\frac{1}{3}x^2$의 그래프와 만나는 점을 $C$라고 하자. $\\overline{AB}:\\overline{AC}=3:1$일 때, 점 $A$의 좌표를 구하면? (단, 점 $A$는 제1사분면 위에 있다.) (4점)</p><p><img src=\"assets/images/16_창포중_1학기_기말_중3_수학/q12.png\" alt=\"y=x^2과 y=-1/3x^2 그래프 위의 점 A, B, C와 선분 비 문제\" class=\"question-image\" /></p>",
+      "content": "<p>12. 두 점 $A, B$는 이차함수 $y=x^2$의 그래프 위의 점이고, $y$축에 서로 대칭이다. 점 $A$에서 $y$축에 평행한 선을 그어 이차함수 $y=-\\frac{1}{3}x^2$의 그래프와 만나는 점을 $C$라고 하자. $\\overline{AB}:\\overline{AC}=3:1$일 때, 점 $A$의 좌표를 구하면? (단, 점 $A$는 제1사분면 위에 있다.) (4점)</p><p></p>",
       "choices": [
         "$A(\\frac{1}{2}, \\frac{1}{4})$",
         "$A(\\frac{1}{3}, \\frac{1}{9})$",
@@ -378,7 +382,7 @@ window.examData = {
       ],
       "answer": "①",
       "solution": "[원문 조건 및 구할 대상]\n제1사분면 위의 점 $A$와 $y$축 대칭점 $B$는 $y=x^2$ 위에 있고, $A$와 $x$좌표가 같은 점 $C$는 $y=-\\dfrac{1}{3}x^2$ 위에 있을 때, $\\overline{AB}:\\overline{AC}=3:1$을 만족하는 점 $A$의 좌표를 구한다.\n\n[핵심 발상/공식]\n점 $A$의 $x$좌표를 미지수 $t$ ($t > 0$)로 두고, 선분 $\\overline{AB}$와 $\\overline{AC}$의 길이를 $t$에 관한 식으로 나타낸 후 비례식을 푼다.\n\n[연속 등식 및 중간 계산]\n1단계: 점들의 좌표 표현 ($t > 0$)\n- 점 $A(t, t^2)$\n- 점 $B(-t, t^2)$ ($y$축 대칭)\n- 점 $C\\left(t, -\\dfrac{1}{3}t^2\\right)$\n2단계: 선분의 길이 계산\n- $\\overline{AB} = t - (-t) = 2t$\n- $\\overline{AC} = t^2 - \\left(-\\dfrac{1}{3}t^2\\right) = t^2 + \\dfrac{1}{3}t^2 = \\dfrac{4}{3}t^2$\n3단계: 비례식 $\\overline{AB} : \\overline{AC} = 3 : 1$ 풀이\n$\\overline{AB} = 3 \\overline{AC}$\n$2t = 3 \\times \\dfrac{4}{3}t^2$\n$2t = 4t^2$\n4단계: $t > 0$이므로 양변을 $2t$로 나눈다.\n$1 = 2t \\implies t = \\dfrac{1}{2}$\n5단계: 점 $A$의 좌표 계산\n$x = \\dfrac{1}{2}$\n$y = t^2 = \\left(\\dfrac{1}{2}\\right)^2 = \\dfrac{1}{4}$\n따라서 점 $A$의 좌표는 $A\\left(\\dfrac{1}{2}, \\dfrac{1}{4}\\right)$이다.\n\n[경우 나눔 및 선택지 검토]\n점 $A$의 좌표는 $A\\left(\\dfrac{1}{2}, \\dfrac{1}{4}\\right)$이며 선택지 ①번과 정확히 일치한다.\n\n[결론]\n따라서 정답은 ①이다.",
-      "question": "<p>12. 두 점 $A, B$는 이차함수 $y=x^2$의 그래프 위의 점이고, $y$축에 서로 대칭이다. 점 $A$에서 $y$축에 평행한 선을 그어 이차함수 $y=-\\frac{1}{3}x^2$의 그래프와 만나는 점을 $C$라고 하자. $\\overline{AB}:\\overline{AC}=3:1$일 때, 점 $A$의 좌표를 구하면? (단, 점 $A$는 제1사분면 위에 있다.) (4점)</p><p><img src=\"assets/images/16_창포중_1학기_기말_중3_수학/q12.png\" alt=\"y=x^2과 y=-1/3x^2 그래프 위의 점 A, B, C와 선분 비 문제\" class=\"question-image\" /></p>"
+      "question": "<p>12. 두 점 $A, B$는 이차함수 $y=x^2$의 그래프 위의 점이고, $y$축에 서로 대칭이다. 점 $A$에서 $y$축에 평행한 선을 그어 이차함수 $y=-\\frac{1}{3}x^2$의 그래프와 만나는 점을 $C$라고 하자. $\\overline{AB}:\\overline{AC}=3:1$일 때, 점 $A$의 좌표를 구하면? (단, 점 $A$는 제1사분면 위에 있다.) (4점)</p><p></p>"
     },
     {
       "id": 13,
