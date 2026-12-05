@@ -102,14 +102,16 @@ export async function computeReleaseIdentity({ sourceRoot = process.cwd(), regis
   preparedPlan = null, builtInventory = null } = {}) {
   assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
   const projection = resolvePagesRegistrationProjection({ sourceRoot, registeredMainSHA, projectionRoot, proofPath });
-  const { planPagesSiteWithShards } = await import("../build-archive-pages-site.mjs");
   const tree = gitTreeEntries({ sourceRoot });
   const registeredPaths = new Set(tree.map(entry => entry.path));
   if (!manifest && !registeredPaths.has(path.relative(sourceRoot, path.resolve(manifestPath)).split(path.sep).join("/")))
     throw new Error("Pages package manifest is not in the registered snapshot");
   const packageManifest = manifest || JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-  // The site builder already planned and hashed these entries. Validate the same inventory against the registered inputs.
-  const plan = preparedPlan || await planPagesSiteWithShards({ sourceRoot: projection.root, manifestPath, manifest: packageManifest });
+  let plan = preparedPlan;
+  if (!plan) {
+    const { planPagesSiteWithShards } = await import("../build-archive-pages-site.mjs");
+    plan = await planPagesSiteWithShards({ sourceRoot: projection.root, manifestPath, manifest: packageManifest });
+  }
   if (plan.root !== projection.root) throw new Error("package plan is not for this registered projection");
   const built = builtInventory && new Map(normalizedInventory(builtInventory).map(item => [item.path, item]));
   if (built && built.size !== plan.entries.length) throw new Error("built package inventory does not cover the planned files");

@@ -326,8 +326,11 @@ test("the built inventory seals without a live comparison and carries only this 
   const output = file => path.join(f.root, "evidence", file);
   const packageReport = output("package.json"), gateEvidence = output("gate.txt"), r2AuditPath = output("r2.json");
   const expected = await f.identity();
-  const report = await buildPagesSite({ sourceRoot: f.root, manifest: f.manifest, registeredMainSHA: f.sha, reportPath: packageReport });
-  assert.deepEqual(report.releaseIdentity, expected);
+  const builder = fileURLToPath(new URL("../tools/build-archive-pages-site.mjs", import.meta.url));
+  execFileSync(process.execPath, [builder, "--root", f.root, "--registered-root", f.root,
+    "--registered-main-sha", f.sha, "--manifest", path.join(f.root, "tools/archive-pages-release-manifest.json"),
+    "--report", packageReport], { cwd: f.root, encoding: "utf8", timeout: 30000 });
+  assert.deepEqual(JSON.parse(fs.readFileSync(packageReport, "utf8")).releaseIdentity, expected);
 
   const comparison = await probe({ sourceRoot: f.root, env: { GITHUB_REPOSITORY: "o/r" },
     args: ["--package-report", packageReport], fetchedMainSha: () => f.sha,
