@@ -1,0 +1,256 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-129409523",
+              "denominator": "100000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "482962913",
+              "denominator": "100000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-390000000",
+              "denominator": "100000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "60000000",
+              "denominator": "100000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-165000000",
+              "denominator": "100000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-340000000",
+              "denominator": "100000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "390000000",
+              "denominator": "100000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "60000000",
+              "denominator": "100000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "129409523",
+              "denominator": "100000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "482962913",
+              "denominator": "100000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "0",
+              "denominator": "100000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "377582811",
+              "denominator": "100000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "X"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sAF",
+      "refs": [
+        "A",
+        "F"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aAFE",
+        "refs": [
+          "A",
+          "F",
+          "E"
+        ],
+        "label": "30",
+        "value": 30
+      },
+      {
+        "id": "aBXD",
+        "refs": [
+          "B",
+          "X",
+          "D"
+        ],
+        "label": "t",
+        "labelKind": "MATH"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 580,
+    "height": 320
+  },
+  "caption": "선분 AD와 BE가 X에서 교차하고 선분 AF와 EF가 30도를 이룬다.",
+  "accessibilityDescription": "위에 점 A와 E, 아래에 사각형 XBCD가 있고, 점 F는 사각형 안에 있다. 꼭짓점 A에서 D로, E에서 B로 이은 두 선이 X에서 교차한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "선분 AD와 BE가 X에서 교차하고 선분 AF와 EF가 30도를 이룬다.",
+      "mappedTo": [
+        "planeMarks",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "위에 점 A와 E, 아래에 사각형 XBCD가 있고, 점 F는 사각형 안에 있다. 꼭짓점 A에서 D로, E에서 B로 이은 두 선이 X에서 교차한다."
+  ]
+}
