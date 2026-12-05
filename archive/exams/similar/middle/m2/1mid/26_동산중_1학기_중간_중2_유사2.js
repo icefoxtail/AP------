@@ -1065,8 +1065,8 @@ window.questionBank = [
     "solution": "(1) 원기둥의 부피는 밑넓이와 높이의 곱이므로\n$$\n\\begin{aligned}\n(\\text{원기둥의 부피}) &= \\pi \\times (2a)^2 \\times (3a - 6b) \\\\\n&= 4\\pi a^2 (3a - 6b) \\\\\n&= 12\\pi a^3 - 24\\pi a^2b\n\\end{aligned}\n$$\n이다.\n\n(2) 원뿔 모양의 그릇의 높이를 $h$라 하면 원뿔의 부피는\n$$\n\\begin{aligned}\n(\\text{원뿔의 부피}) &= \\dfrac{1}{3} \\times \\pi \\times (3a)^2 \\times h \\\\\n&= 3\\pi a^2 h\n\\end{aligned}\n$$\n이다. 원기둥에 가득 들어 있던 물을 원뿔에 부어 가득 찼으므로 두 그릇의 부피는 서로 같다.\n$$\n\\begin{aligned}\n3\\pi a^2 h &= 12\\pi a^3 - 24\\pi a^2b \\\\\nh &= \\dfrac{12\\pi a^3 - 24\\pi a^2b}{3\\pi a^2} \\\\\n&= \\dfrac{12\\pi a^3}{3\\pi a^2} - \\dfrac{24\\pi a^2b}{3\\pi a^2} \\\\\n&= 4a - 8b\n\\end{aligned}\n$$\n따라서 원뿔 모양의 그릇의 높이는 $4a - 8b$이다.",
     "points": 7,
     "difficultyBucket": 2,
-    "problemTypeKey": "PT_M2_POLYNOMIAL",
-    "templateKey": "",
+    "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+    "templateKey": "TPL_M1_SOLID_FIGURE_VOLUME_CONSERVATION",
     "crossConceptKeys": [
       "CC_CYLINDER_VOLUME",
       "CC_CONE_VOLUME",
