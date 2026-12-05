@@ -13,7 +13,7 @@ import { CATALOG_SHARDS_DIR } from "../lib/build-archive2-catalog-shards.mjs";
 import { questionMetadataBytesAt, META_FILE as METADATA_FILE, SHARD_DIR } from "../../archive/tools/meta-foundation/question-metadata-format.mjs";
 import { resolvePagesRegistrationProjection } from "./archive-pages-registration-projection.mjs";
 
-import { RELEASE_SCHEMA, RELEASE_RECEIPT, digestFields, gitTreeEntries, validateReleaseIdentity, isArchiveValidatorPath, externalDependencyDigest } from "./archive-pages-live-inputs.mjs";
+import { RELEASE_SCHEMA, RELEASE_RECEIPT, digestFields, gitTreeEntries, validateReleaseIdentity, isArchiveValidatorPath, externalDependencyDigest, validPendingR2Images } from "./archive-pages-live-inputs.mjs";
 export { RELEASE_SCHEMA, RELEASE_RECEIPT, gitTreeEntries, validateReleaseIdentity, isArchiveValidatorPath };
 const SHA = /^[a-f0-9]{40}$/;
 const DIGEST = /^[a-f0-9]{64}$/;
@@ -98,7 +98,8 @@ function temporaryShardReferences({ sourceRoot, manifest, registeredPaths }) {
 }
 
 export async function computeReleaseIdentity({ sourceRoot = process.cwd(), registeredMainSHA,
-  manifestPath = path.join(sourceRoot, "tools/archive-pages-release-manifest.json"), manifest = null, projectionRoot, proofPath } = {}) {
+  manifestPath = path.join(sourceRoot, "tools/archive-pages-release-manifest.json"), manifest = null, projectionRoot, proofPath,
+  preparedPlan = null, builtInventory = null } = {}) {
   assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
   const projection = resolvePagesRegistrationProjection({ sourceRoot, registeredMainSHA, projectionRoot, proofPath });
   const { planPagesSiteWithShards } = await import("../build-archive-pages-site.mjs");
@@ -107,8 +108,11 @@ export async function computeReleaseIdentity({ sourceRoot = process.cwd(), regis
   if (!manifest && !registeredPaths.has(path.relative(sourceRoot, path.resolve(manifestPath)).split(path.sep).join("/")))
     throw new Error("Pages package manifest is not in the registered snapshot");
   const packageManifest = manifest || JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-  // Same function the site build uses: a shard build that fails is skipped here exactly as it is skipped there (stage 1: no screen reads the shards).
-  const plan = await planPagesSiteWithShards({ sourceRoot: projection.root, manifestPath, manifest: packageManifest });
+  // The site builder already planned and hashed these entries. Validate the same inventory against the registered inputs.
+  const plan = preparedPlan || await planPagesSiteWithShards({ sourceRoot: projection.root, manifestPath, manifest: packageManifest });
+  if (plan.root !== projection.root) throw new Error("package plan is not for this registered projection");
+  const built = builtInventory && new Map(normalizedInventory(builtInventory).map(item => [item.path, item]));
+  if (built && built.size !== plan.entries.length) throw new Error("built package inventory does not cover the planned files");
   if (plan.totalBytes >= plan.maxBytes) throw new Error(`student package exceeds the existing ${plan.maxBytes}-byte limit`);
   const knownPaths = new Set([...registeredPaths, ...projection.generated]);
   const temporary = temporaryShardReferences({ sourceRoot: projection.root, manifest: packageManifest, registeredPaths: knownPaths });
@@ -116,7 +120,9 @@ export async function computeReleaseIdentity({ sourceRoot = process.cwd(), regis
     throw new Error(`build-only input is not in the registered snapshot: ${entry.path}`);
   const inventory = [];
   for (const entry of plan.entries) {
-    const item = { path: entry.path, bytes: entry.bytes, sha256: entry.content ? sha256(entry.content) : await fileDigest(entry.absolute) };
+    const item = built ? built.get(entry.path)
+      : { path: entry.path, bytes: entry.bytes, sha256: entry.content ? sha256(entry.content) : await fileDigest(entry.absolute) };
+    if (!item || item.bytes !== entry.bytes) throw new Error(`built package inventory differs from the plan: ${entry.path}`);
     if (/^archive\/data\/student-svg-refresh-v1\/[a-z0-9-]+\.json$/.test(entry.path) && packageManifest.studentSvgRefresh === true) {
       if (!entry.studentSvgInputs?.every(input => registeredPaths.has(input)))
         throw new Error("student SVG projection has an input outside the registered snapshot");
@@ -207,16 +213,17 @@ async function stagedInventory(root) {
   return normalizedInventory(inventory);
 }
 
-export async function sealReleaseReceipt({ sourceRoot = process.cwd(), registeredMainSHA, identityFile, packageReport, gateEvidence, projectionRoot, proofPath }) {
+export async function sealReleaseReceipt({ sourceRoot = process.cwd(), registeredMainSHA, identityFile, packageReport, gateEvidence,
+  projectionRoot, proofPath, r2AuditPath }) {
   assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
-  const identity = JSON.parse(fs.readFileSync(identityFile, "utf8"));
+  const report = JSON.parse(fs.readFileSync(packageReport, "utf8"));
+  const identity = identityFile ? JSON.parse(fs.readFileSync(identityFile, "utf8")) : report.releaseIdentity;
   if (!validateReleaseIdentity(identity) || identity.registeredMainSHA !== registeredMainSHA)
     throw new Error("candidate identity does not belong to this exact registered SHA");
   const evidence = fs.readFileSync(gateEvidence, "utf8");
   const lastValue = key => [...evidence.matchAll(new RegExp(`^${key}=(.*)$`, "gm"))].at(-1)?.[1];
   if (lastValue("source_sha") !== registeredMainSHA || lastValue("release_gate") !== "RELEASE_GATE_PASS")
     throw new Error("current registered snapshot has no successful release gate evidence");
-  const report = JSON.parse(fs.readFileSync(packageReport, "utf8"));
   const projection = resolvePagesRegistrationProjection({ sourceRoot, registeredMainSHA, projectionRoot, proofPath });
   const output = path.join(projection.root, "_site");
   if (report.schemaVersion !== "ARCHIVE_PAGES_SITE_PACKAGE_REPORT_V1" || path.resolve(report.outputDir) !== path.resolve(output) ||
@@ -225,12 +232,24 @@ export async function sealReleaseReceipt({ sourceRoot = process.cwd(), registere
   const reportInventory = normalizedInventory(report.inventory);
   if (packageInventoryDigest(reportInventory) !== identity.packageDigest || report.fileCount !== identity.fileCount ||
       report.totalBytes !== identity.totalBytes || reportInventory.reduce((total, row) => total + row.bytes, 0) !== identity.totalBytes)
-    throw new Error("built package does not match the probed registered identity");
+    throw new Error("built package does not match the registered identity");
   if (packageInventoryDigest(await stagedInventory(output)) !== identity.packageDigest)
     throw new Error("staged package bytes changed after the package report");
   const receipt = Object.fromEntries(["schemaVersion", "registeredMainSHA", ...digestFields, "fileCount", "totalBytes"]
     .map(key => [key, identity[key]]));
   receipt.releaseGate = "RELEASE_GATE_PASS";
+  if (r2AuditPath) {
+    try {
+      const audit = JSON.parse(fs.readFileSync(r2AuditPath, "utf8"));
+      if (audit.schemaVersion !== 1 || audit.sha !== registeredMainSHA || !validPendingR2Images(audit.pending) ||
+          typeof audit.incomplete !== "boolean") throw new Error("R2 check is missing or belongs to another snapshot");
+      if (audit.pending.length) receipt.r2Pending = audit.pending;
+      if (audit.incomplete) receipt.r2AuditIncomplete = true;
+    } catch (error) {
+      receipt.r2AuditIncomplete = true;
+      console.warn(`::warning title=R2 image audit incomplete::${error.message}`);
+    }
+  }
   const bytes = Buffer.from(`${JSON.stringify(receipt)}\n`);
   if (identity.totalBytes + bytes.length >= report.maxBytes) throw new Error("release receipt would exceed the existing package size limit");
   assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
@@ -240,14 +259,14 @@ export async function sealReleaseReceipt({ sourceRoot = process.cwd(), registere
 
 function parseArgs(argv) {
   const names = { "--registered-main-sha": "registeredMainSHA", "--identity-file": "identityFile",
-    "--package-report": "packageReport", "--gate-evidence": "gateEvidence", "--root": "sourceRoot" };
+    "--package-report": "packageReport", "--gate-evidence": "gateEvidence", "--root": "sourceRoot", "--r2-audit": "r2AuditPath" };
   const opt = {};
   for (let i = 0; i < argv.length; i += 2) {
     const key = names[argv[i]];
     if (!key || !argv[i + 1]) throw new Error(`unknown or valueless argument: ${argv[i]}`);
     opt[key] = argv[i + 1];
   }
-  for (const key of ["registeredMainSHA", "identityFile", "packageReport", "gateEvidence"])
+  for (const key of ["registeredMainSHA", "packageReport", "gateEvidence"])
     if (!opt[key]) throw new Error(`missing required option: ${key}`);
   return opt;
 }

@@ -1,4 +1,4 @@
-import { publishedInputsMatch } from '../tools/ci/archive-pages-live-inputs.mjs';
+import { publishedInputsMatch, sameDispatchedInputs } from '../tools/ci/archive-pages-live-inputs.mjs';
 import { seedSourceQualityHoldFixture } from './helpers/source-quality-hold-fixture.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -320,6 +320,43 @@ test("sealing requires this snapshot's successful gate and the actual built pack
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(f.root, "_site", RELEASE_RECEIPT), "utf8")), sealed, "repeat seal writes identical bytes");
 });
 
+
+test("the built inventory seals without a live comparison and carries only this snapshot's pending R2 checks", async t => {
+  const f = fixture(t);
+  const output = file => path.join(f.root, "evidence", file);
+  const packageReport = output("package.json"), gateEvidence = output("gate.txt"), r2AuditPath = output("r2.json");
+  const expected = await f.identity();
+  const report = await buildPagesSite({ sourceRoot: f.root, manifest: f.manifest, registeredMainSHA: f.sha, reportPath: packageReport });
+  assert.deepEqual(report.releaseIdentity, expected);
+
+  const comparison = await probe({ sourceRoot: f.root, env: { GITHUB_REPOSITORY: "o/r" },
+    args: ["--package-report", packageReport], fetchedMainSha: () => f.sha,
+    readLive: async () => { throw new Error("comparison timed out"); },
+    computeIdentity: () => assert.fail("would rebuild the package"),
+  });
+  assert.equal(comparison.status, "VALIDATE");
+  assert.equal(comparison.blocked, false);
+  f.put("evidence/gate.txt", "source_sha=" + f.sha + "\nrelease_gate=RELEASE_GATE_PASS\n");
+  const pending = ["archive/assets/images/a.png"];
+  f.put("evidence/r2.json", JSON.stringify({ schemaVersion: 1, sha: f.sha, pending, incomplete: false }));
+
+  const options = { sourceRoot: f.root, registeredMainSHA: f.sha, packageReport, gateEvidence, r2AuditPath };
+  const sealed = await sealReleaseReceipt(options);
+  assert.deepEqual(sealed.r2Pending, pending);
+  assert.equal(validateReleaseIdentity(sealed, { requireGate: true }), true);
+  for (const wrong of [
+    { schemaVersion: 1, sha: "f".repeat(40), pending, incomplete: false },
+    { schemaVersion: 1, sha: f.sha, pending: ["archive/assets/images/../data/a.json"], incomplete: false },
+  ]) {
+    f.put("evidence/r2.json", JSON.stringify(wrong));
+    const fallback = await sealReleaseReceipt(options);
+    assert.equal(fallback.r2Pending, undefined);
+    assert.equal(fallback.r2AuditIncomplete, true);
+  }
+  f.put("_site/archive/runtime.js", "tampered stage");
+  await assert.rejects(sealReleaseReceipt(options), /staged package bytes changed/);
+});
+
 for (const mode of ["full", "promisor", "sparse"]) test(`leaf snapshots seal the verified derived public paths from an isolated ${mode} checkout only`, async t => {
   const f = fixture(t);
   f.git("config", "core.autocrlf", "false");
@@ -379,7 +416,7 @@ test("live receipt URL is configurable, bounded and failure-aware", async () => 
   assert.equal(receiptUrl({ configured: "https://school.example/_archive-release.json" }), "https://school.example/_archive-release.json");
   assert.throws(() => receiptUrl({ configured: "https://secret@example/_archive-release.json" }), /without credentials/);
   await assert.rejects(readLiveReceipt("https://site/receipt", { fetchImpl: async () => new Response("missing", { status: 404 }) }), error => error.status === 404);
-  await assert.rejects(readLiveReceipt("https://site/receipt", { fetchImpl: async () => new Response("x".repeat(16385)) }), /unexpectedly large/);
+  await assert.rejects(readLiveReceipt("https://site/receipt", { fetchImpl: async () => new Response("x".repeat(16 * 1024 * 1024 + 1)) }), /unexpectedly large/);
   const received = await readLiveReceipt("https://site/receipt", { fetchImpl: async (url, init) => {
     assert.equal(init.cache, "no-store"); return new Response('{"ok":true}');
   } });
@@ -623,6 +660,8 @@ test("the Git preflight matches a real sealed-format receipt before package asse
     return publishedInputsMatch({ sourceRoot: f.root, registeredMainSHA, env: { GITHUB_REPOSITORY: "o/r" }, readLive: async () => live });
   };
   assert.equal((await run()).unchanged, true);
+  assert.equal((await run()).r2Pending, false);
+  assert.equal((await run({ ...receipt, r2Pending: ["archive/assets/images/a.png"] })).r2Pending, true);
   f.put("docs/operations/notes.md", "registered documentation"); f.commit();
   assert.equal((await run()).unchanged, true);
   for (const file of [".archive-meta-register/auto/state.json", ".archive-meta-register/auto/writer-state.json"]) {
@@ -661,5 +700,6 @@ test("Git preflight falls back on Worker, R2, runtime or package-manifest inputs
     f.git("update-ref", "refs/remotes/origin/main", registeredMainSHA);
     const result = await publishedInputsMatch({ sourceRoot: f.root, registeredMainSHA, env: { GITHUB_REPOSITORY: "o/r" }, readLive: async () => receipt });
     assert.equal(result.unchanged, false, file);
+    assert.equal(sameDispatchedInputs({ previous: receipt.registeredMainSHA, candidate: registeredMainSHA, sourceRoot: f.root }), false, file);
   }
 });

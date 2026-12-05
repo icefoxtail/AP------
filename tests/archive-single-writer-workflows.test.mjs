@@ -218,6 +218,39 @@ test('actual dispatch shell sends one exact SHA, rejects malformed refs and skip
   }
 });
 
+test('a second dispatch reuses the first when only the writer state changed', t => {
+  const f = fixture(t);
+  git(f.dir, 'init', '-q', '-b', 'main');
+  const commit = () => {
+    git(f.dir, 'add', '.archive-meta-register/auto/writer-state.json', 'archive/exams/a.js', 'tools');
+    git(f.dir, '-c', 'user.name=Fixture', '-c', 'user.email=f@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'fixture');
+    return git(f.dir, 'rev-parse', 'HEAD');
+  };
+  const state = '.archive-meta-register/auto/writer-state.json';
+  f.put(state, '{"required":"settled"}\n');
+  f.put('archive/exams/a.js', 'window.questions=[];\n');
+  f.put('tools/archive-pages-release-manifest.json', JSON.stringify({ schemaVersion: 'ARCHIVE_PAGES_SITE_MANIFEST_V1',
+    trees: [{ path: 'archive' }] }));
+  f.put('tools/ci/apms-worker-bundle-paths.txt', 'archive/**\n');
+  const scriptPath = path.join(root, 'tools', 'ci', 'archive-pages-live-inputs.mjs');
+  f.put('tools/ci/archive-pages-live-inputs.mjs', fs.readFileSync(scriptPath, 'utf8'));
+  const first = commit();
+  f.put(state, '{"required":"settled","optional":"settled"}\n');
+  const second = commit();
+  const script = 'gh() { printf "%s\\n" "$*"; }\n' +
+    shell(step(job(writer, 'register'), /name: Dispatch the exact registered snapshot/));
+  const run = sha => f.run(script, { REQUIRED_PAGES_SHA: first, REGISTERED_MAIN_SHA: sha });
+  const duplicate = run(second);
+  assert.equal(duplicate.status, 0, duplicate.stderr);
+  assert.match(duplicate.stdout, /already received the same publication inputs/);
+  assert.doesNotMatch(duplicate.stdout, /^workflow run/m);
+  f.put('archive/exams/a.js', 'window.questions=[{id:1}];\n');
+  const third = commit();
+  const changed = run(third);
+  assert.equal(changed.status, 0, changed.stderr);
+  assert.match(changed.stdout, new RegExp(`^workflow run.*registered_main_sha=${third}`, 'm'));
+});
+
 test('required-lane handoff remembers only a successful exact dispatch and recognizes the classify handoff', t => {
   const f = fixture(t);
   f.put('bin/git', '#!/usr/bin/env bash\nexit 0\n', 0o755);
@@ -323,7 +356,8 @@ test('only an uploaded Pages content report dispatches diagnosis independently o
   const build = job(pages, 'build');
   const dispatch = job(pages, 'reconcile_content_checks');
   const deploy = job(pages, 'deploy');
-  assert.match(build, /content_check_artifact_id:.*steps\.public_svg_checks\.outcome == 'success'.*steps\.content_check_artifact\.outcome == 'success'.*outputs\.artifact-id/);
+  assert.match(build, /content_check_artifact_id:.*steps\.content_check_artifact\.outcome == 'success'.*outputs\.artifact-id/);
+  assert.doesNotMatch(build, /content_check_artifact_id:.*steps\.public_svg_checks\.outcome/);
   assert.match(dispatch, /github\.ref == 'refs\/heads\/main'.*content_check_artifact_id != ''/);
   assert.match(dispatch, /needs: build/);
   assert.match(dispatch, /continue-on-error: true/);
@@ -350,7 +384,7 @@ test('Pages checks and packages the fixed registered tree, then gates receipt an
   const gate = step(build, /^        id: release_gate$/m);
   assert.match(gate, /STEPS_JSON: \$\{\{ toJSON\(steps\) \}\}/);
   const required = /--required ([\w,]+)/.exec(gate)?.[1].split(',');
-  for (const id of ['registered', 'package_shards', 'identity', 'pages_build', 'staged_site_chrome', 'worker_order', 'image_order', 'snapshot_guard']) {
+  for (const id of ['registered', 'package_shards', 'pages_build', 'release_order', 'staged_site_chrome', 'worker_order', 'snapshot_guard']) {
     assert.ok(required?.includes(id), `${id} outcome must reach the release gate`);
   }
   assert.ok(build.indexOf('id: release_gate') < build.indexOf('id: release_receipt'));

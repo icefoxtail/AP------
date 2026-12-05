@@ -12,8 +12,8 @@ name: R2 Archive Assets Copy
 #     The base lookup (--pick-base in tools/ci/r2-changed-images.sh) tells runs apart by event and by run-name below.
 #   * --no-update-modtime on every copy: a fresh checkout stamps new mtimes on every file; without this flag rclone
 #     refreshes the stored mtime of each "equal" object with a server-side copy (one Class A request per image).
-# Student site releases (archive-pages-release.yml, tools/ci/archive-pages-image-r2-gate.mjs) wait for the exact image
-# bytes on img.wangjiedu.com; they do not read this workflow's logs or conclusion.
+# Pages checks canonical image bytes on img.wangjiedu.com and records unresolved paths for follow-up.
+# Student deployment proceeds independently of this upload workflow.
 
 on:
   workflow_dispatch:

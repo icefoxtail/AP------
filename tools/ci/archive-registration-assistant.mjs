@@ -247,15 +247,20 @@ function loadReports(repository, run, expectedArtifactId) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-content-checks-'));
   try {
     if (expectedArtifactId) {
-      // Read the fixed Pages report from the exact upload selected by the build.
+      // Read only known Pages reports from the exact upload selected by the build.
       const zip = path.join(dir, 'pages-checks.zip');
       const descriptor = fs.openSync(zip, 'wx');
       try {
         execFileSync('gh', ['api', `repos/${repository}/actions/artifacts/${expectedArtifactId}/zip`],
           { stdio: ['ignore', descriptor, 'pipe'] });
       } finally { fs.closeSync(descriptor); }
-      const body = execFileSync('unzip', ['-p', zip, 'pages.json'], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
-      return [parseCheckReport(JSON.parse(body))];
+      const entries = execFileSync('unzip', ['-Z1', zip], { encoding: 'utf8' }).trim().split(/\r?\n/);
+      const reports = ['pages.json', 'r2.json'].filter(file => entries.includes(file));
+      if (!reports.length) throw new Error('The specified Pages artifact has no supported reports');
+      return reports.map(file => {
+        const body = execFileSync('unzip', ['-p', zip, file], { encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 });
+        return parseCheckReport(JSON.parse(body));
+      });
     }
     gh(['run', 'download', String(run.id), '--repo', repository, '--name', name, '--dir', dir]);
     const files = fs.readdirSync(dir, { recursive: true }).filter(file =>
