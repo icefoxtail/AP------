@@ -348,6 +348,11 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "image": "assets/images/기하_033_타원과원2_고2_유형은행1/q8-problem-reviewed.svg",
+    "imageAlt": "타원의 왼쪽 꼭짓점을 중심으로 한 원이 위쪽과 아래쪽 꼭짓점 및 오른쪽 초점 F를 지난다. 두 초점은 F와 F′이다.",
+    "imageCaption": "타원의 한 꼭짓점을 중심으로 하는 원이 타원의 두 꼭짓점과 한 초점을 지나는 그림",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_033_타원과원2_고2_유형은행1/q08-problem-reviewed.plan.json",
     "category": "이차곡선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
