@@ -5,18 +5,20 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { spawnSync } = require('node:child_process');
 
 const checker = path.resolve(__dirname, '../tools/check-archive2-runtime.cjs');
 const source = fs.readFileSync(checker, 'utf8');
 const compiler = 'archive/tools/meta-foundation/compile-meta-foundation.mjs';
 
-function run({ registered = false, compilerResult } = {}) {
+function run({ registered = false, compilerResult, timingAdvisory = false, firstTestResult } = {}) {
   const calls = [];
   let exitCode;
   const stop = new Error('isolated checker exit');
   const processStub = {
     execPath: process.execPath,
-    argv: [process.execPath, checker, ...(registered ? ['--registered'] : [])],
+    env: { ARCHIVE2_PAGES_TIMING_ADVISORY: '1' },
+    argv: [process.execPath, checker, ...(registered ? ['--registered'] : []), ...(timingAdvisory ? ['--timing-advisory'] : [])],
     exit(code) { exitCode = code; throw stop; },
   };
   try {
@@ -29,6 +31,7 @@ function run({ registered = false, compilerResult } = {}) {
         if (name === 'node:child_process') return {
           spawnSync(command, args, options) {
             calls.push({ command, args, options });
+            if (args.includes('--test-concurrency=1') && firstTestResult) return firstTestResult;
             return args[0] === compiler && compilerResult ? compilerResult : { status: 0 };
           },
         };
@@ -56,6 +59,38 @@ test('ordinary runtime checks compile the exact checkout before catalog and reso
   assert.equal(new Set(allTestFiles).size, allTestFiles.length, 'every runtime test file executes exactly once');
   assert.ok(allTestFiles.includes('archive/tools/meta-foundation/rpm-active-resolver.test.mjs'));
   assert.ok(allTestFiles.includes('tests/archive2-runtime-preparation.test.cjs'));
+});
+
+test('only registered Pages timing assertions receive advisory permission', () => {
+  for (const [registered, timingAdvisory, expected] of [
+    [false, false, ['0', '0']], [false, true, ['0', '0']],
+    [true, false, ['0', '0']], [true, true, ['1', '0']],
+  ]) {
+    const { calls } = run({ registered, timingAdvisory });
+    assert.deepEqual(calls.filter(call => call.args[0] === '--test')
+      .map(call => call.options.env.ARCHIVE2_PAGES_TIMING_ADVISORY), expected);
+  }
+  const failed = run({ registered: true, timingAdvisory: true, firstTestResult: { status: 1 } });
+  assert.equal(failed.exitCode, 1, 'a mixed timing-file failure remains fatal');
+  assert.equal(failed.calls.length, 1);
+});
+
+test('a Pages timing warning does not mask the next functional assertion', () => {
+  const helper = path.resolve(__dirname, 'helpers/time-budget.cjs');
+  const sample = (advisory, body) => spawnSync(process.execPath, ['-e',
+    `const check = require(${JSON.stringify(helper)}).check; ${body}`], {
+    encoding: 'utf8',
+    env: { ...process.env, GITHUB_STEP_SUMMARY: '', ARCHIVE2_PAGES_TIMING_ADVISORY: advisory },
+  });
+  const over = 'check(6000, 500, "fixture timing exceeded");';
+  assert.equal(sample('0', over).status, 1);
+  const warned = sample('1', over);
+  assert.equal(warned.status, 0, warned.stderr);
+  assert.match(warned.stderr, /OPEN archive2_runtime timing: fixture timing exceeded/);
+  const mixed = sample('1', over + 'require("node:assert/strict").fail("wrong selected item");');
+  assert.equal(mixed.status, 1);
+  assert.match(mixed.stderr, /wrong selected item/);
+  assert.equal(sample('1', 'check(NaN, 500, "invalid measurement");').status, 1);
 });
 
 for (const [label, compilerResult] of [
