@@ -221,7 +221,7 @@ window.questionBank = [
       "$\\dfrac{1}{8}$"
     ],
     "answer": "⑤",
-    "solution": "전체 인구수는 $600$천명이고 $20$세 이상 $29$세 이하 인구수는 $75$천명이므로 구하는 확률은  \n$$\\dfrac{75}{600}=\\dfrac{1}{8}$$  \n따라서 정답은 ⑤이다.",
+    "solution": "구하는 확률은 $75/600=1/8$이므로 ⑤이다.",
     "score": 3.9,
     "points": 3.9,
     "difficultyBucket": 1,
