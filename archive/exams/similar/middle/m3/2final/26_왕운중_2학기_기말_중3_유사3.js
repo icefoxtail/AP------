@@ -1,5 +1,5 @@
 window.examTitle = "26_왕운중_2학기_기말_중3_유사3";
-window.examDisplayTitle = "26년 왕운중 중3 2학기 기말 유사문제";
+window.examDisplayTitle = "26년 왕운중 중3 2학기 기말 유사문제 3회";
 
 window.questionBank = [
   {
@@ -531,7 +531,7 @@ window.questionBank = [
       "원주각"
     ],
     "wide": false,
-    "content": "그림에서 $\\widehat{UV}=\\widehat{VW}$일 때, 원주각의 크기와 호의 길이 사이의 관계를 이용하여 $\\triangle TUV$와 닮은 삼각형인 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, $\\angle VWX\\ne\\angle UXV$, $\\angle UTX\\ne\\angle TUX$) [5점]\n\n&lt;보기&gt;\nㄱ. $\\triangle TXW$\nㄴ. $\\triangle TUW$\nㄷ. $\\triangle UXV$\nㄹ. $\\triangle TVW$",
+    "content": "그림에서 $\\widehat{UV}=\\widehat{VW}$일 때, 원주각의 크기와 호의 길이 사이의 관계를 이용하여 주어진 조건에서 $\\triangle TUV$와 항상 닮은 삼각형인 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, $\\angle VWX\\ne\\angle UXV$, $\\angle UTX\\ne\\angle TUX$) [5점]\n\n&lt;보기&gt;\nㄱ. $\\triangle TXW$\nㄴ. $\\triangle TUW$\nㄷ. $\\triangle UXV$\nㄹ. $\\triangle TVW$",
     "choices": [
       "ㄱ, ㄴ",
       "ㄱ, ㄷ",
@@ -781,7 +781,7 @@ window.questionBank = [
       "$16$"
     ],
     "answer": "③",
-    "solution": "$8$개 자료의 평균이 $8$이므로 전체 합은\n$$\n\\begin{aligned}\n8 \\times 8 = 64\n\\end{aligned}\n$$\n따라서 $x + y$의 값은\n$$\n\\begin{aligned}\n2 + 4 + 5 + 9 + x + y + 11 + 14 &= 64 \\\nx + y &= 19\n\\end{aligned}\n$$\n최빈값이 $9$이므로 $x$ 또는 $y$ 중 적어도 하나는 $9$이어야 한다.\n만약 $y = 9$이면 $x = 10$이 되어 $x < y$에 모순이다.\n따라서 $x = 9$, $y = 10$이다.\n평균 $8$에 대한 각 자료의 편차를 구하면 $-6,\\ -4,\\ -3,\\ 1,\\ 1,\\ 2,\\ 3,\\ 6$이므로 분산은\n$$\n\\begin{aligned}\n\\dfrac{(-6)^2 + (-4)^2 + (-3)^2 + 1^2 + 1^2 + 2^2 + 3^2 + 6^2}{8} &= \\dfrac{36 + 16 + 9 + 1 + 1 + 4 + 9 + 36}{8} \\\n&= \\dfrac{112}{8} \\\n&= 14\n\\end{aligned}\n$$\n따라서 정답은 ③이다.",
+    "solution": "여덟 수의 합은 $8\\times8=64$이고, 주어진 여섯 수의 합은 $45$이므로 $x+y=19$이다. 최빈값이 $9$이려면 $x$와 $y$ 중 하나가 $9$여야 한다. 다른 수는 $10$이고 $x<y$이다. 따라서 $x = 9$, $y = 10$이다.\n평균 $8$을 빼서 각 자료의 편차를 구하면 $-6,-4,-3,1,1,2,3,6$이다.\n편차 제곱은 $36,16,9,1,1,4,9,36$이고, 합은 $112$이다. 따라서 분산은 $112/8=14$이므로 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,

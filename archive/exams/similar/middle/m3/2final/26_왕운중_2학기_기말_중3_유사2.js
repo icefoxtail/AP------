@@ -1,5 +1,5 @@
 window.examTitle = "26_왕운중_2학기_기말_중3_유사2";
-window.examDisplayTitle = "26년 왕운중 중3 2학기 기말 유사문제";
+window.examDisplayTitle = "26년 왕운중 중3 2학기 기말 유사문제 2회";
 
 window.questionBank = [
   {
@@ -531,7 +531,7 @@ window.questionBank = [
       "원주각"
     ],
     "wide": false,
-    "content": "그림에서 $\\widehat{FG}=\\widehat{GH}$일 때, 원주각의 크기와 호의 길이 사이의 관계를 이용하여 $\\triangle EFG$와 닮은 삼각형인 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, $\\angle GHK\\ne\\angle FKG$, $\\angle FEK\\ne\\angle EFK$) [5점]\n\n&lt;보기&gt;\nㄱ. $\\triangle EGH$\nㄴ. $\\triangle EKH$\nㄷ. $\\triangle FKG$\nㄹ. $\\triangle EFH$",
+    "content": "그림에서 $\\widehat{FG}=\\widehat{GH}$일 때, 원주각의 크기와 호의 길이 사이의 관계를 이용하여 주어진 조건에서 $\\triangle EFG$와 항상 닮은 삼각형인 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, $\\angle GHK\\ne\\angle FKG$, $\\angle FEK\\ne\\angle EFK$) [5점]\n\n&lt;보기&gt;\nㄱ. $\\triangle EGH$\nㄴ. $\\triangle EKH$\nㄷ. $\\triangle FKG$\nㄹ. $\\triangle EFH$",
     "choices": [
       "ㄱ, ㄴ",
       "ㄱ, ㄷ",
@@ -540,7 +540,7 @@ window.questionBank = [
       "ㄴ, ㄹ"
     ],
     "answer": "④",
-    "solution": "호 $FG$와 호 $GH$의 길이가 같으므로 같은 길이의 호에 대한 원주각의 크기는 같다.\n따라서 $\\angle FEG = \\angle GEH$이다.\n점 $E, K, G$가 한 직선 위에 있으므로 $\\angle FEG = \\angle KEH$이다.\n또한 같은 호 $EF$에 대한 원주각이므로 $\\angle EGH = \\angle EFH$이고 $\\angle EGF = \\angle EHF = \\angle EHK$이다.\n두 쌍의 대응각의 크기가 각각 같으므로 $\\triangle EFG \\sim \\triangle EKH$이다. 따라서 ㄴ은 옳다.\n같은 호 $GH$에 대한 원주각이므로 $\\angle GFH = \\angle GEH = \\angle FEG$이다.\n점 $F, K, H$가 한 직선 위에 있으므로 $\\angle GFK = \\angle FEG$이고, 점 $E, K, G$가 한 직선 위에 있으므로 $\\angle FGK = \\angle FGE$이다.\n두 쌍의 대응각의 크기가 각각 같으므로 $\\triangle EFG \\sim \\triangle FKG$이다. 따라서 ㄷ도 옳다.\nㄱ과 ㄹ은 주어진 각 조건만으로 두 쌍의 대응각이 같음이 성립하지 않는다.\n따라서 닮은 삼각형은 ㄴ, ㄷ이고 정답은 ④이다.",
+    "solution": "호 $FG$와 호 $GH$의 길이가 같으므로 같은 길이의 호에 대한 원주각의 크기는 같다.\n따라서 $\\angle FEG = \\angle GEH$이다.\n점 $E, K, G$가 한 직선 위에 있으므로 $\\angle FEG = \\angle KEH$이다.\n같은 호 $EF$를 보는 원주각이므로 $\\angle EGF = \\angle EHF$이다. 점 $F,K,H$가 한 직선 위에 있으므로 $\\angle EHF = \\angle EHK$이다.\n두 쌍의 대응각의 크기가 각각 같으므로 $\\triangle EFG \\sim \\triangle EKH$이다. 따라서 ㄴ은 옳다.\n같은 호 $GH$에 대한 원주각이므로 $\\angle GFH = \\angle GEH = \\angle FEG$이다.\n점 $F, K, H$가 한 직선 위에 있으므로 $\\angle GFK = \\angle FEG$이고, 점 $E, K, G$가 한 직선 위에 있으므로 $\\angle FGK = \\angle FGE$이다.\n두 쌍의 대응각의 크기가 각각 같으므로 $\\triangle EFG \\sim \\triangle FKG$이다. 따라서 ㄷ도 옳다.\nㄱ과 ㄹ은 주어진 각 조건만으로 두 쌍의 대응각이 같음이 성립하지 않는다.\n따라서 닮은 삼각형은 ㄴ, ㄷ이고 정답은 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,
@@ -829,7 +829,7 @@ window.questionBank = [
       "$36$"
     ],
     "answer": "②",
-    "solution": "$3$개의 수 $a,\\ b,\\ c$의 평균이 $10$이므로\n$$\n\\begin{aligned}\na + b + c = 3 \\times 10 = 30\n\\end{aligned}\n$$\n$5$개의 수 $a,\\ b,\\ c,\\ 3,\\ 17$의 평균은\n$$\n\\begin{aligned}\n\\dfrac{(a+b+c) + 3 + 17}{5} &= \\dfrac{30 + 20}{5} \\\n&= 10\n\\end{aligned}\n$$\n로 변하지 않는다.\n기존 $3$개 수의 분산이 $14$이므로 편차 제곱의 합은\n$$\n\\begin{aligned}\n(a-10)^2 + (b-10)^2 + (c-10)^2 = 3 \\times 14 = 42\n\\end{aligned}\n$$\n따라서 $5$개 수의 분산은\n$$\n\\begin{aligned}\n\\dfrac{(a-10)^2 + (b-10)^2 + (c-10)^2 + (3-10)^2 + (17-10)^2}{5} &= \\dfrac{42 + 49 + 49}{5} \\\n&= \\dfrac{140}{5} \\\n&= 28\n\\end{aligned}\n$$\n따라서 정답은 ②이다.",
+    "solution": "기존 세 수의 평균은 $10$이고, 추가한 두 수의 평균도 $(3+17)/2=10$이다. 따라서 다섯 수의 평균은 $10$이다.\n기존 세 수의 편차 제곱의 합은 $3\\times14=42$이다. 추가한 두 수의 편차는 $-7$과 $7$이므로 편차 제곱의 합은 $49+49=98$이다.\n다섯 수의 분산은 $\\dfrac{42+98}{5}=28$이므로 정답은 ②이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,
@@ -1022,7 +1022,7 @@ window.questionBank = [
     "content": "[서술형1] 다음 표는 $A$, $B$ 두 반 학생 각 $20$명씩을 대상으로 일주일 동안 마신 우유 개수를 조사하여 나타낸 것이다. 우유를 마신 개수가 더 고른 반을 찾고, 그 이유를 서술하시오. [7점]\n\n| 우유 개수(개) | $3$ | $4$ | $5$ | $6$ | 합계 |\n| :---: | :---: | :---: | :---: | :---: | :---: |\n| $A$반(명) | $1$ | $7$ | $3$ | $9$ | $20$ |\n| $B$반(명) | $1$ | $8$ | $1$ | $10$ | $20$ |",
     "choices": [],
     "answer": "$A$반 ($A$반의 분산은 $1$이고 $B$반의 분산은 $\\dfrac{11}{10}$이므로 표준편차가 작은 $A$반이 더 고르다.)",
-    "solution": "각 반의 평균을 구하면\n$$\n\\begin{aligned}\nA\\text{반 평균} &= \\dfrac{3\\times 1 + 4\\times 7 + 5\\times 3 + 6\\times 9}{20} = \\dfrac{100}{20} = 5\\,(\\text{개}) \\\nB\\text{반 평균} &= \\dfrac{3\\times 1 + 4\\times 8 + 5\\times 1 + 6\\times 10}{20} = \\dfrac{100}{20} = 5\\,(\\text{개})\n\\end{aligned}\n$$\n두 반의 평균이 모두 $5$개로 같으므로 각 반의 분산을 구한다.\n$$\n\\begin{aligned}\nA\\text{반 분산} &= \\dfrac{1(3-5)^2 + 7(4-5)^2 + 3(5-5)^2 + 9(6-5)^2}{20} \\\n&= \\dfrac{4 + 7 + 0 + 9}{20} = \\dfrac{20}{20} = 1 \\\nB\\text{반 분산} &= \\dfrac{1(3-5)^2 + 8(4-5)^2 + 1(5-5)^2 + 10(6-5)^2}{20} \\\n&= \\dfrac{4 + 8 + 0 + 10}{20} = \\dfrac{22}{20} = \\dfrac{11}{10}\n\\end{aligned}\n$$\n각 반의 표준편차는 $A$반이 $\\sqrt{1} = 1$개, $B$반이 $\\sqrt{\\dfrac{11}{10}} = \\dfrac{\\sqrt{110}}{10}$개이다.\n분산(또는 표준편차)이 더 작을수록 자료의 분포 상태가 고르므로, $1 < \\dfrac{11}{10}$에서 $A$반의 우유를 마신 개수가 더 고르다.",
+    "solution": "각 반의 학생은 $20$명이다. $A$반 학생들이 마신 우유의 총개수는 $3+28+15+54=100$이고, $B$반도 $3+32+5+60=100$이다. 두 반의 평균이 모두 $5$개로 같으므로 평균을 기준으로 각 반의 분산을 비교한다.\n우유를 $3$, $4$, $5$, $6$개 마셨을 때 편차의 제곱은 각각 $4$, $1$, $0$, $1$이다.\n$A$반의 편차 제곱의 합은 $4+7+0+9=20$이다. 따라서 분산은 $20/20=1$이다.\n$B$반의 편차 제곱의 합은 $4+8+0+10=22$이다. 따라서 분산은 $22/20=11/10$이다.\n표준편차는 $A$반이 $1$개이고 $B$반이 $\\sqrt{11/10}$개이다. 분산(또는 표준편차)이 더 작을수록 자료의 분포가 고르므로 $A$반이 더 고르다.",
     "score": 7,
     "points": 7,
     "difficultyBucket": 3,

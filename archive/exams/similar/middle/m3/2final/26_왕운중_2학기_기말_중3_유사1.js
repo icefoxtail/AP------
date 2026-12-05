@@ -1,5 +1,5 @@
 window.examTitle = "26_왕운중_2학기_기말_중3_유사1";
-window.examDisplayTitle = "26년 왕운중 중3 2학기 기말 유사문제";
+window.examDisplayTitle = "26년 왕운중 중3 2학기 기말 유사문제 1회";
 
 window.questionBank = [
   {
