@@ -76,7 +76,7 @@ window.questionBank = [
       "㉠ $7 \\div 12$, ㉡ $0.58333\\cdots$"
     ],
     "answer": "⑤",
-    "solution": "분수 $\\dfrac{a}{b}$는 분자 $a$를 분모 $b$로 나눈 몫이므로\n$$\n\\begin{aligned}\n\\dfrac{7}{12} &= 7 \\div 12\n\\end{aligned}\n$$\n이다. 따라서 ㉠에 알맞은 식은 $7 \\div 12$이다.\n나눗셈 $7 \\div 12$를 계산하면\n$$\n\\begin{aligned}\n7 \\div 12 &= 0.58333\\cdots\n\\end{aligned}\n$$\n이므로 ㉡에 알맞은 소수는 $0.58333\\cdots$이다.\n따라서 바르게 짝지은 것은 ⑤이다.",
+    "solution": "분수 $a/b$는 분자 $a$를 분모 $b$로 나눈 몫이다. 따라서 ㉠은 $7\\div12$이다. 나눗셈을 계속하면 몫은 $0.58333\\cdots$이므로 ㉡도 맞는 보기는 ⑤이다.",
     "points": 4,
     "difficultyBucket": 1,
     "problemTypeKey": "PT_M2_FINITE_DECIMAL",
@@ -400,7 +400,7 @@ window.questionBank = [
       "$21$"
     ],
     "answer": "①",
-    "solution": "몫의 거듭제곱 법칙을 이용하여 좌변을 정리하면\n$$\n\\begin{aligned}\n\\left(-\\dfrac{2x^a}{y^3}\\right)^b &= (-1)^b \\dfrac{2^b x^{ab}}{y^{3b}}\n\\end{aligned}\n$$\n이다. 우변 $-\\dfrac{8x^{15}}{y^c}$과 비교하면\n$$\n\\begin{aligned}\n(-2)^b &= -8 \\implies b = 3\n\\end{aligned}\n$$\n이다. $b = 3$을 대입하여 분자의 $x$의 지수와 분모의 $y$의 지수를 각각 비교하면\n$$\n\\begin{aligned}\n3a &= 15 \\implies a = 5 \\\\\nc &= 3 \\times 3 = 9\n\\end{aligned}\n$$\n이다. 따라서\n$$\n\\begin{aligned}\na + b + c &= 5 + 3 + 9 = 17\n\\end{aligned}\n$$\n이므로 정답은 ①이다.",
+    "solution": "거듭제곱 법칙으로 계수를 비교하면 $(-2)^b=-8$에서 $b=3$이다. 분자의 지수 $ab=15$에서 $a=5$이고 분모의 지수 $c=3b=9$이다. 따라서 $a+b+c=17$이므로 정답은 ①이다.",
     "points": 4,
     "difficultyBucket": 2,
     "problemTypeKey": "PT_M2_MONOMIAL_MULTIPLICATION_DIVISION",
@@ -636,7 +636,7 @@ window.questionBank = [
       "$-1$"
     ],
     "answer": "③",
-    "solution": "주어진 식을 먼저 간단히 정리한 뒤 $x$, $y$의 값을 대입한다.\n나눗셈을 역수의 곱셈으로 바꾸어 전개하면\n$$\n\\begin{aligned}\n6xy(2x - 1) - (9x^2y^2 - 18xy^2) \\div \\left(\\dfrac{3y}{4}\\right) &= (12x^2y - 6xy) - (9x^2y^2 - 18xy^2) \\times \\dfrac{4}{3y} \\\\\n&= (12x^2y - 6xy) - (12x^2y - 24xy) \\\\\n&= 12x^2y - 6xy - 12x^2y + 24xy \\\\\n&= 18xy\n\\end{aligned}\n$$\n이다. 여기에 $x = -\\dfrac{3}{4}$, $y = \\dfrac{2}{9}$를 대입하면\n$$\n\\begin{aligned}\n18xy &= 18 \\times \\left(-\\dfrac{3}{4}\\right) \\times \\dfrac{2}{9} \\\\\n&= 18 \\times \\left(-\\dfrac{1}{6}\\right) \\\\\n&= -3\n\\end{aligned}\n$$\n이므로 정답은 ③이다.",
+    "solution": "첫 곱을 전개하면 $12x^2y-6xy$이다. 둘째 괄호의 각 항을 $3y/4$로 나누면 $12x^2y-24xy$이다. 두 식을 빼면 이차항이 없어져 $18xy$가 남는다. 이제 $x$, $y$의 값을 대입한다. $xy=-1/6$이므로 $18xy=-3$이고 정답은 ③이다.",
     "points": 5,
     "difficultyBucket": 2,
     "problemTypeKey": "PT_M2_POLYNOMIAL",
