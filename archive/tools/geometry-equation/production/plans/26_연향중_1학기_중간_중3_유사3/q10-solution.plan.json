@@ -1,0 +1,398 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "La",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Lb",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Lc",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Hh",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ra",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Rb",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Rc",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Rd",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "La",
+    "Lb",
+    "Lc",
+    "Hh",
+    "Ra",
+    "Rb",
+    "Rc",
+    "Rd"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sLa_Lb",
+      "refs": [
+        "La",
+        "Lb"
+      ]
+    },
+    {
+      "id": "sLb_Lc",
+      "refs": [
+        "Lb",
+        "Lc"
+      ]
+    },
+    {
+      "id": "sLc_La",
+      "refs": [
+        "Lc",
+        "La"
+      ]
+    },
+    {
+      "id": "sLc_Hh",
+      "refs": [
+        "Lc",
+        "Hh"
+      ],
+      "style": "DASHED"
+    },
+    {
+      "id": "sRa_Rb",
+      "refs": [
+        "Ra",
+        "Rb"
+      ]
+    },
+    {
+      "id": "sRb_Rc",
+      "refs": [
+        "Rb",
+        "Rc"
+      ]
+    },
+    {
+      "id": "sRc_Rd",
+      "refs": [
+        "Rc",
+        "Rd"
+      ]
+    },
+    {
+      "id": "sRd_Ra",
+      "refs": [
+        "Rd",
+        "Ra"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 320
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "e0",
+        "ownerSegment": "sLa_Lb",
+        "text": "3sqrt(6)"
+      },
+      {
+        "id": "e1",
+        "ownerSegment": "sLc_Hh",
+        "text": "2sqrt(5)"
+      },
+      {
+        "id": "e2",
+        "ownerSegment": "sRa_Rb",
+        "text": "sqrt(15)"
+      },
+      {
+        "id": "e3",
+        "ownerSegment": "sRb_Rc",
+        "text": "x"
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "La",
+    "Lb",
+    "Lc",
+    "Hh",
+    "Ra",
+    "Rb",
+    "Rc",
+    "Rd"
+  ],
+  "hiddenPointStyle": "NONE",
+  "rightAngles": [
+    {
+      "id": "rt0",
+      "refs": [
+        "Lc",
+        "Hh",
+        "Lb"
+      ]
+    }
+  ],
+  "caption": "넓이가 같은 삼각형과 직사각형이다.",
+  "sourceQuote": "두 도형의 넓이가 같으므로",
+  "accessibilityDescription": "왼쪽 삼각형의 밑변은 √54이고 높이는 √20이다. 오른쪽 직사각형의 가로는 √15, 세로는 x이다.",
+  "figureRole": "solution",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 도형의 넓이가 같으므로",
+      "mappedTo": [
+        "mathPlan",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "넓이가 같은 삼각형과 직사각형이다."
+  ]
+}
