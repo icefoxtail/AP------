@@ -1,0 +1,355 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P00",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P10",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P20",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P01",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P11",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P21",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P02",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P12",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P22",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P00",
+    "P10",
+    "P20",
+    "P01",
+    "P11",
+    "P21",
+    "P02",
+    "P12",
+    "P22"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "s01",
+      "refs": [
+        "P00",
+        "P10"
+      ]
+    },
+    {
+      "id": "s12",
+      "refs": [
+        "P10",
+        "P20"
+      ]
+    },
+    {
+      "id": "s34",
+      "refs": [
+        "P01",
+        "P11"
+      ]
+    },
+    {
+      "id": "s45",
+      "refs": [
+        "P11",
+        "P21"
+      ]
+    },
+    {
+      "id": "s67",
+      "refs": [
+        "P02",
+        "P12"
+      ]
+    },
+    {
+      "id": "s78",
+      "refs": [
+        "P12",
+        "P22"
+      ]
+    },
+    {
+      "id": "s03",
+      "refs": [
+        "P00",
+        "P01"
+      ]
+    },
+    {
+      "id": "s36",
+      "refs": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "id": "s14",
+      "refs": [
+        "P10",
+        "P11"
+      ]
+    },
+    {
+      "id": "s47",
+      "refs": [
+        "P11",
+        "P12"
+      ]
+    },
+    {
+      "id": "s25",
+      "refs": [
+        "P20",
+        "P21"
+      ]
+    },
+    {
+      "id": "s58",
+      "refs": [
+        "P21",
+        "P22"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "P00",
+    "P10",
+    "P20",
+    "P01",
+    "P11",
+    "P21",
+    "P02",
+    "P12",
+    "P22"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 530,
+    "height": 450
+  },
+  "caption": "한 변 x의 제곱 영역과 서로 이웃한 두 직사각형, 추가할 빈 정사각형을 보여 준다.",
+  "accessibilityDescription": "x² 영역·두 직사각형·빈 모서리의 관계를 수치 정답 없이 나타낸다.",
+  "newVisualInformation": [
+    "x² 영역·두 직사각형·빈 모서리의 관계를 수치 정답 없이 나타낸다.",
+    "실제 엔진 점·선·곡선 소비 필드로 현행 발문 관계를 표현한다."
+  ],
+  "sourceQuote": "옛날의 기하적 이차방정식 풀이에서는 한 변이 $x$인 정사각형의 ",
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dx",
+        "from": "P00",
+        "to": "P10",
+        "label": "x",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dy",
+        "from": "P00",
+        "to": "P01",
+        "label": "x",
+        "side": "LEFT",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 변 x인 원래 정사각형의 기준점",
+      "mappedTo": "mathPlan.nodes[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "정사각형 완성을 위한 직사각형과 작은 정사각형의 교점",
+      "mappedTo": "mathPlan.nodes[4]"
+    },
+    {
+      "id": "c3",
+      "condition": "원래 정사각형의 밑변",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "원래 정사각형 가로길이 x",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "c5",
+      "condition": "원래 정사각형 세로길이 x",
+      "mappedTo": "planeMarks.dimensions[1]"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "(1) P와 Q"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "4",
+                "-2",
+                "-1"
+              ],
+              "domain": [
+                "-3",
+                "1"
+              ]
+            },
+            {
+              "id": "g",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "-11",
+                "8",
+                "-1"
+              ],
+              "domain": [
+                "2",
+                "6"
+              ]
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "P",
+                "x": "-1",
+                "y": "5",
+                "coordinates": true
+              },
+              {
+                "id": "Q",
+                "x": "4",
+                "y": "5",
+                "coordinates": true
+              },
+              {
+                "id": "F",
+                "x": "-1",
+                "y": "0",
+                "coordinates": true
+              },
+              {
+                "id": "G",
+                "x": "4",
+                "y": "0",
+                "coordinates": true
+              }
+            ],
+            "segments": [
+              {
+                "id": "top",
+                "from": "P",
+                "to": "Q"
+              },
+              {
+                "id": "left",
+                "from": "P",
+                "to": "F"
+              },
+              {
+                "id": "right",
+                "from": "Q",
+                "to": "G"
+              },
+              {
+                "id": "bottom",
+                "from": "F",
+                "to": "G"
+              }
+            ],
+            "polygons": [
+              {
+                "id": "shaded",
+                "points": [
+                  "P",
+                  "Q",
+                  "G",
+                  "F"
+                ],
+                "fill": "MEDIUM"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "(2) P와 R"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "4",
+                "-2",
+                "-1"
+              ],
+              "domain": [
+                "-3",
+                "1"
+              ]
+            },
+            {
+              "id": "g",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "-164",
+                "26",
+                "-1"
+              ],
+              "domain": [
+                "11",
+                "15"
+              ]
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "P",
+                "x": "-1",
+                "y": "5",
+                "coordinates": true
+              },
+              {
+                "id": "R",
+                "x": "13",
+                "y": "5",
+                "coordinates": true
+              },
+              {
+                "id": "F",
+                "x": "-1",
+                "y": "0",
+                "coordinates": true
+              },
+              {
+                "id": "G",
+                "x": "13",
+                "y": "0",
+                "coordinates": true
+              }
+            ],
+            "segments": [
+              {
+                "id": "top",
+                "from": "P",
+                "to": "R"
+              },
+              {
+                "id": "left",
+                "from": "P",
+                "to": "F"
+              },
+              {
+                "id": "right",
+                "from": "R",
+                "to": "G"
+              },
+              {
+                "id": "bottom",
+                "from": "F",
+                "to": "G"
+              }
+            ],
+            "polygons": [
+              {
+                "id": "shaded",
+                "points": [
+                  "P",
+                  "R",
+                  "G",
+                  "F"
+                ],
+                "fill": "MEDIUM"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "caption": "직사각형 넓이 S₁=25, S₂=70의 차45로 p=9를 설명한다.",
+  "accessibilityDescription": "실제 꼭짓점 좌표와 높이 5 및 두 넓이를 표시한다.",
+  "newVisualInformation": [
+    "실제 꼭짓점 좌표와 높이 5 및 두 넓이를 표시한다.",
+    "실제 엔진 점·선·곡선 소비 필드로 현행 발문 관계를 표현한다."
+  ],
+  "sourceQuote": "두 이차함수의 그래프 $y=-x^2-2x+4$, $y=-x^2+8",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 번째 포물선 y=-x²-2x+4",
+      "mappedTo": "panels[0].plan.graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "두 번째 포물선 y=-x²+8x-11",
+      "mappedTo": "panels[0].plan.graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "c3",
+      "condition": "첫 직사각형 S1=25",
+      "mappedTo": "panels[0].plan.graphPlan.overlays.polygons[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "p=9 평행이동한 두 번째 포물선",
+      "mappedTo": "panels[1].plan.graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "c5",
+      "condition": "두 번째 꼭짓점 R=(13,5)",
+      "mappedTo": "panels[1].plan.graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c6",
+      "condition": "두 번째 직사각형 S2=70",
+      "mappedTo": "panels[1].plan.graphPlan.overlays.polygons[0]"
+    }
+  ]
+}
