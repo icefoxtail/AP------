@@ -1,0 +1,61 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "2",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        -1,
+        0
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "domain": [
+      -1,
+      0
+    ],
+    "viewport": [
+      -3,
+      2,
+      -5,
+      2
+    ],
+    "axisTitles": {
+      "x": "t",
+      "y": "k"
+    },
+    "axisTickValues": {
+      "x": [
+        "-1"
+      ],
+      "y": [
+        "-3"
+      ]
+    }
+  },
+  "caption": "열린 구간 -1<t<0에서 k=2t−t²는 증가한다. 양 끝은 포함되지 않아 k의 범위는 -3<k<0이다.",
+  "accessibilityDescription": "열린 구간 -1<t<0에서 k=2t−t²는 증가한다. 양 끝은 포함되지 않아 k의 범위는 -3<k<0이다.",
+  "sourceConditions": [
+    {
+      "id": "quadratic",
+      "condition": "k=2t−t², -1<t<0이므로 -3<k<0이다.",
+      "mappedTo": "graphPlan.pieces"
+    }
+  ],
+  "newVisualInformation": [
+    "빈 끝점 두 개를 잇는 증가하는 호를 따라 열린 정의역과 열린 치역의 대응을 본다."
+  ]
+}
