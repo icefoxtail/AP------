@@ -41,7 +41,7 @@
     "18S": "기출 −7 경계 표시와 새 문항 −6 불일치",
     "23P/S": "기출 5xy·3x²y² 및 기존 유사 6ab·4a²b² 표기와 새 문항 8xy·5x²y² 불일치. 같은 직사각형 구성 사용 가능."
   },
-  "status": "독립 풀이 기반 두 번째 정답 대조 24/24. 제작 및 최종 화면 검토 중.",
+  "status": "24문항 독립 풀이, 본문 누락 없는 4개 검수 화면. 자료 PR 순차 대기. 필수 그림에 표시된 값만 유사 문항과 맞췄다.",
   "productionPR": "NOT_RUN",
   "actualRegistration": "NOT_RUN",
   "liveStudentScreen": "NOT_RUN",
@@ -70,5 +70,160 @@
     "22\t9,10,11\t7·10^8·2^(a−8). a=8에서는 7억, a=9부터 14억, 28억, 56억이고 a=12부터 112억 이상이다.",
     "23\t7x+y²\t넓이를 해당 세로로 나누면 2x+4y²와 5x−3y². 합은 7x+y².",
     "24\t12/5 km\t왕복 보행 가능 시간은 1시간. d/4+d/6≤1이므로 d≤12/5 km."
-  ]
+  ],
+  "reviewedBranch": "release-ready/2026-wangun-m2-1mid-2",
+  "remoteSha": "b945cf39feac10dada9f767ed947502096c62e41",
+  "candidateArchivePath": "archive/exams/similar/middle/m2/1mid/26_왕운중_1학기_중간_중2_유사2.js",
+  "candidateArchiveBlob": "1db82d0c485fdad2ef4f0f6bfd495d49b5625aea",
+  "mainFamily": [
+    "archive/exams/similar/middle/m2/1mid/26_왕운중_1학기_중간_중2_유사.js"
+  ],
+  "figures": {
+    "q13-problem": {
+      "sourceQuote": "가로의 길이($\\overline{\\text{BC}}$)",
+      "assetPath": "assets/images/26_왕운중_1학기_중간_중2_유사2/q13-problem.svg",
+      "ordinaryEngineRun": "out/figure-result.json",
+      "studentSvgRun": "render/q13-problem/body/image.svg"
+    },
+    "q13-solution": {
+      "sourceQuote": "직각삼각형을 AB 주위로 돌리면 원뿔이 된다. 밑면 반",
+      "assetPath": "assets/images/26_왕운중_1학기_중간_중2_유사2/q13-solution.svg",
+      "ordinaryEngineRun": "out/figure-result.json",
+      "studentSvgRun": "render/q13-solution/out/figure-solution.svg"
+    },
+    "q18-solution": {
+      "sourceQuote": "주어진 일차부등식에서 $x$항은 좌변으로, 상수항은 우",
+      "assetPath": "assets/images/26_왕운중_1학기_중간_중2_유사2/q18-solution.svg",
+      "ordinaryEngineRun": "out/figure-result.json",
+      "studentSvgRun": "render/q18-solution/out/figure-solution.svg"
+    },
+    "q23-problem": {
+      "sourceQuote": "[서술형 3] 넓이가 각각 $16x^2y + 32xy^",
+      "assetPath": "assets/images/26_왕운중_1학기_중간_중2_유사2/q23-problem.svg",
+      "ordinaryEngineRun": "out/figure-result.json",
+      "studentSvgRun": "render/q23-problem/body/image.svg"
+    },
+    "q23-solution": {
+      "sourceQuote": "각 직사각형의 넓이를 세로로 나누면 가로 길이를 얻는다",
+      "assetPath": "assets/images/26_왕운중_1학기_중간_중2_유사2/q23-solution.svg",
+      "ordinaryEngineRun": "out/figure-result.json",
+      "studentSvgRun": "render/q23-solution/out/figure-solution.svg"
+    }
+  },
+  "sourceFigures": {
+    "original-13-image": {
+      "seenLabel": "4x³y, 2x³y",
+      "requiredLabel": "6xy², 3xy²",
+      "reusedAsIs": false
+    },
+    "existing-13-image": {
+      "seenLabel": "3x²y, 2x²y",
+      "requiredLabel": "6xy², 3xy²",
+      "reusedAsIs": false
+    },
+    "original-13-solutionImage": {
+      "seenLabel": "4x³y, 2x³y",
+      "requiredLabel": "6xy², 3xy²",
+      "reusedAsIs": false
+    },
+    "original-18-solutionImage": {
+      "seenLabel": "a=−7",
+      "requiredLabel": "a=−6",
+      "reusedAsIs": false
+    },
+    "original-23-image": {
+      "seenLabel": "5xy, 3x²y²",
+      "requiredLabel": "8xy, 5x²y²",
+      "reusedAsIs": false
+    },
+    "existing-23-image": {
+      "seenLabel": "6ab, 4a²b²",
+      "requiredLabel": "8xy, 5x²y²",
+      "reusedAsIs": false
+    },
+    "original-23-solutionImage": {
+      "seenLabel": "5xy, 3x²y², 2x+3y², 7x−4y²",
+      "requiredLabel": "8xy, 5x²y², 2x+4y², 5x−3y²",
+      "reusedAsIs": false
+    }
+  },
+  "localScreens": [
+    {
+      "mode": "exam",
+      "width": 390,
+      "questions": 24,
+      "unfit": 0,
+      "mathErrors": 0,
+      "clipped": 0,
+      "loaded": 2,
+      "state": "RENDER_READY"
+    },
+    {
+      "mode": "exam",
+      "width": 1280,
+      "questions": 24,
+      "unfit": 0,
+      "mathErrors": 0,
+      "clipped": 0,
+      "loaded": 2,
+      "state": "RENDER_READY"
+    },
+    {
+      "mode": "sol",
+      "width": 390,
+      "questions": 24,
+      "unfit": 0,
+      "mathErrors": 0,
+      "clipped": 0,
+      "loaded": 3,
+      "state": "RENDER_READY"
+    },
+    {
+      "mode": "sol",
+      "width": 1280,
+      "questions": 24,
+      "unfit": 0,
+      "mathErrors": 0,
+      "clipped": 0,
+      "loaded": 3,
+      "state": "RENDER_READY"
+    }
+  ],
+  "strictGate": "[GATE_PASS] 26_왕운중_1학기_중간_중2_유사2: 24 questions, 100 pts, blob 1db82d0c485fdad2ef4f0f6bfd495d49b5625aea",
+  "metadataOutcome": {
+    "auto": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "existingTemplatesPendingBinding": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      24
+    ],
+    "missingSuitableActiveTemplates": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      13,
+      16,
+      21,
+      22,
+      23
+    ],
+    "addOnlyBindings": 4,
+    "sourceBlob": "1db82d0c485fdad2ef4f0f6bfd495d49b5625aea",
+    "productionSearch": "NOT_RUN",
+    "productionWrite": "NOT_RUN"
+  }
 }
