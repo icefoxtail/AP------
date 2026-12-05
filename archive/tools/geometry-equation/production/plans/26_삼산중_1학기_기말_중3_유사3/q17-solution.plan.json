@@ -1,0 +1,351 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "Aa",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Bb",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Cc",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Dd",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ee",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ff",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Gg",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Hh",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ii",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "Aa",
+    "Bb",
+    "Cc",
+    "Dd",
+    "Ee",
+    "Ff",
+    "Gg",
+    "Hh",
+    "Ii"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAa_Bb",
+      "refs": [
+        "Aa",
+        "Bb"
+      ]
+    },
+    {
+      "id": "sBb_Cc",
+      "refs": [
+        "Bb",
+        "Cc"
+      ]
+    },
+    {
+      "id": "sCc_Ff",
+      "refs": [
+        "Cc",
+        "Ff"
+      ]
+    },
+    {
+      "id": "sFf_Ee",
+      "refs": [
+        "Ff",
+        "Ee"
+      ]
+    },
+    {
+      "id": "sEe_Hh",
+      "refs": [
+        "Ee",
+        "Hh"
+      ]
+    },
+    {
+      "id": "sHh_Gg",
+      "refs": [
+        "Hh",
+        "Gg"
+      ]
+    },
+    {
+      "id": "sGg_Dd",
+      "refs": [
+        "Gg",
+        "Dd"
+      ]
+    },
+    {
+      "id": "sDd_Aa",
+      "refs": [
+        "Dd",
+        "Aa"
+      ]
+    },
+    {
+      "id": "sDd_Ee",
+      "refs": [
+        "Dd",
+        "Ee"
+      ]
+    },
+    {
+      "id": "sBb_Ee",
+      "refs": [
+        "Bb",
+        "Ee"
+      ]
+    },
+    {
+      "id": "sFf_Ii",
+      "refs": [
+        "Ff",
+        "Ii"
+      ]
+    },
+    {
+      "id": "sIi_Hh",
+      "refs": [
+        "Ii",
+        "Hh"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 480
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "e0",
+        "ownerSegment": "sAa_Bb",
+        "text": "x"
+      },
+      {
+        "id": "e1",
+        "ownerSegment": "sBb_Cc",
+        "text": "7"
+      },
+      {
+        "id": "e2",
+        "ownerSegment": "sGg_Dd",
+        "text": "7"
+      }
+    ],
+    "regions": [
+      {
+        "id": "shaded",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "Ee",
+              "Ff",
+              "Ii",
+              "Hh"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "Aa",
+    "Bb",
+    "Cc",
+    "Dd",
+    "Ee",
+    "Ff",
+    "Gg",
+    "Hh",
+    "Ii"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "빠진 모서리를 채우면 큰 정사각형이 된다.",
+  "sourceQuote": "$x^2 + 14x$를 완전제곱식으로 만들기 위해 일차항 계수의 절반의 제곱인 $7^2 = 49$를 양변에 더한다.",
+  "accessibilityDescription": "왼쪽 아래에는 한 변이 x인 정사각형이 있다. 그 위와 오른쪽에 가로와 세로가 x, 7인 직사각형을 하나씩 붙이면 오른쪽 위에 한 변 7인 정사각형 한 칸이 남는다.",
+  "figureRole": "solution",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "$x^2 + 14x$를 완전제곱식으로 만들기 위해 일차항 계수의 절반의 제곱인 $7^2 = 49$를 양변에 더한다.",
+      "mappedTo": [
+        "mathPlan",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "빠진 모서리를 채우면 큰 정사각형이 된다."
+  ]
+}

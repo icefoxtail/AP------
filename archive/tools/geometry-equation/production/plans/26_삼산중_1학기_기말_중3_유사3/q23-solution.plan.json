@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "parab",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-8",
+          "-6",
+          "2"
+        ],
+        "domain": [
+          "-3/2",
+          "9/2"
+        ],
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "f"
+        }
+      }
+    ],
+    "viewport": [
+      -2.3,
+      5.2,
+      -15,
+      8.3
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-8",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "두 x절편으로 인수의 꼴을 정하고 y절편에서 계수를 구한다.",
+  "sourceQuote": "그래프가 $x$축과 두 점 $(-1, 0)$, $(4, 0)$에서 만나므로 구하는 이차함수의 식을",
+  "accessibilityDescription": "x절편이 −1과 4이고 y절편이 −8인 위로 열린 포물선이다. x축의 두 교점은 y축 양쪽에 있다.",
+  "figureRole": "solution",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "그래프가 $x$축과 두 점 $(-1, 0)$, $(4, 0)$에서 만나므로 구하는 이차함수의 식을",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 x절편으로 인수의 꼴을 정하고 y절편에서 계수를 구한다."
+  ]
+}

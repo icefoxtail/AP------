@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "parab",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-8",
+          "-6",
+          "2"
+        ],
+        "domain": [
+          "-3/2",
+          "9/2"
+        ],
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "f"
+        }
+      }
+    ],
+    "viewport": [
+      -2.3,
+      5.2,
+      -15,
+      8.3
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-8",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "포물선이 x축과 두 번, y축과 한 번 만난다.",
+  "sourceQuote": "그래프를 나타내는 이차함수의 식",
+  "accessibilityDescription": "x절편이 −1과 4이고 y절편이 −8인 위로 열린 포물선이다. x축의 두 교점은 y축 양쪽에 있다.",
+  "figureRole": "problem",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "그래프를 나타내는 이차함수의 식",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선이 x축과 두 번, y축과 한 번 만난다."
+  ]
+}

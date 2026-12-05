@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "upper",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "3/2"
+        ],
+        "domain": [
+          "-5/2",
+          "5/2"
+        ],
+        "label": "y=ax^2"
+      },
+      {
+        "id": "lower",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-5/2",
+          "5/2"
+        ],
+        "label": "y=bx^2"
+      }
+    ],
+    "viewport": [
+      -3.2,
+      3.4,
+      -7,
+      10.5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "6",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "6",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "-4",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "OB",
+          "from": "O",
+          "to": "B"
+        },
+        {
+          "id": "BD",
+          "from": "B",
+          "to": "D"
+        },
+        {
+          "id": "DC",
+          "from": "D",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "A와 B는 위로 열린 포물선 위에 있고 C는 아래로 열린 포물선 위에 있다.",
+  "sourceQuote": "점 $\\mathrm{A}$의 $y$좌표는 점 $\\mathrm{B}$의 $y$좌표와 같다.",
+  "accessibilityDescription": "점 A와 B는 위쪽의 같은 높이에 있다. 점 B와 C는 x좌표가 2인 수직선 위에서 x축을 사이에 두고 마주 보고, 그 수직선과 x축은 D에서 만난다.",
+  "figureRole": "problem",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "점 $\\mathrm{A}$의 $y$좌표는 점 $\\mathrm{B}$의 $y$좌표와 같다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A와 B는 위로 열린 포물선 위에 있고 C는 아래로 열린 포물선 위에 있다."
+  ]
+}
