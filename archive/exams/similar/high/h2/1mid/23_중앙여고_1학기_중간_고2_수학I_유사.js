@@ -44,7 +44,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-003",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "primaryMethod": "양변의 밑을 a로 맞추면 왼쪽 지수는 3/4, 오른쪽은 (4+m)/8이다.",
+    "decisiveStep": "밑이 1이 아니므로 두 지수를 같게 놓아 m=2을 얻는다."
   },
   {
     "id": 2,
@@ -88,7 +90,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "primaryMethod": "가능한 세제곱수와 제곱수의 범위를 조사하여 a=64, b=16를 얻는다.",
+    "decisiveStep": "두 수의 차는 64−16=48이다."
   },
   {
     "id": 3,
@@ -132,7 +136,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-009",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "primaryMethod": "양의 근 조건에서 xy=m^(4n), x+y=m^2이다.",
+    "decisiveStep": "xy(x+y)=m^(4n+2)이므로 로그값은 4n+2이다."
   },
   {
     "id": 4,
@@ -179,7 +185,9 @@ window.questionBank = [
     "variationType": "NUMERIC",
     "solutionImage": "assets/images/23_중앙여고_1학기_중간_고2_수학I_유사/q04-solution.svg",
     "solutionImageAlt": "이차함수의 그래프는 꼭짓점 (2, −4)에서 가장 낮다. 모든 t에서 성립하려면 로그값이 이 높이 이하여야 한다.",
-    "solutionImageCaption": "이차함수의 그래프는 꼭짓점 (2, −4)에서 가장 낮다. 모든 t에서 성립하려면 로그값이 이 높이 이하여야 한다."
+    "solutionImageCaption": "이차함수의 그래프는 꼭짓점 (2, −4)에서 가장 낮다. 모든 t에서 성립하려면 로그값이 이 높이 이하여야 한다.",
+    "primaryMethod": "t=log_3x로 놓으면 log_3k≤t²−4t이다.",
+    "decisiveStep": "꼭짓점 t=2에서 오른쪽 최소가 −4이므로 0<k≤1/81이다."
   },
   {
     "id": 5,
@@ -220,6 +228,8 @@ window.questionBank = [
     "variationType": "NUMERIC",
     "solutionImage": "assets/images/23_중앙여고_1학기_중간_고2_수학I_유사/q05-solution.svg",
     "solutionImageAlt": "열린 구간 -2<t<0에서 k=3t−t²는 증가한다. 양 끝은 포함되지 않아 k의 범위는 -10<k<0이다.",
-    "solutionImageCaption": "열린 구간 -2<t<0에서 k=3t−t²는 증가한다. 양 끝은 포함되지 않아 k의 범위는 -10<k<0이다."
+    "solutionImageCaption": "열린 구간 -2<t<0에서 k=3t−t²는 증가한다. 양 끝은 포함되지 않아 k의 범위는 -10<k<0이다.",
+    "primaryMethod": "로그방정식의 두 근을 밑 2의 지수형으로 쓰면 지수의 합 3에서 곱 8를 얻는다.",
+    "decisiveStep": "-2<t<0에서 k=3t−t²가 증가하므로 -10<k<0이다."
   }
 ];
