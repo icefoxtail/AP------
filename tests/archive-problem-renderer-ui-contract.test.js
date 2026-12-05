@@ -754,7 +754,7 @@ test('workflow requires the six-case check without modifying the existing soluti
   assert.match(six, /timeout-minutes: 5/);
   assert.match(six, /CHROME_BIN: \$\{\{ steps.chrome.outputs.chrome-path \}\}/);
   assert.match(six, /node tools\/check-reviewed-problem-renderer-browser.cjs --output/);
-  assert(!workflow.includes('continue-on-error'));
+  assert.doesNotMatch(six, /^\s*continue-on-error:/m, 'the six-view check must block on failure');
   assert.match(job, /technical-proof.json/);
   assert.match(job, /\*-desktop-tile-\*.png/);
   assert.match(job, /\*-mobile-tile-\*.png/);

@@ -2507,7 +2507,14 @@ function roundRayHits(member,P){
 function roundArcHidden(solid,circle,u,solids){
   const rad=circle==='top'?solid.r1:solid.r0,z=(circle==='top'?solid.height:0)+(solid.lift??0),t=u+YAW;
   const P=[rad*Math.cos(t),rad*Math.sin(t),z];
-  return roundStackMembers(solid,solids).some(member=>roundRayHits(member,P));
+  return roundStackMembers(solid,solids).some(member=>{
+    if(member===solid&&solid.bore){
+      // At the outer bottom rim an inward ray immediately enters the annular wall,
+      // even if it subsequently exits through the hole. The top rim faces open air.
+      return circle==='bottom'&&P[0]*VIEW[0]+P[1]*VIEW[1]<0;
+    }
+    return roundRayHits(member,P);
+  });
 }
 function roundArcVisibilityRuns(solid,circle,u0,u1,solids){
   const span=u1-u0;if(!(span>1e-7))return null;

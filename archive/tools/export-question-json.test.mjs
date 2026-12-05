@@ -5,6 +5,7 @@ import {
   buildUidEntries,
   buildUidOccurrenceIndex,
   cloneJsonValue,
+  encodeSourceGlobals,
   resolveQuestionArray,
   resolveGeneratedSidecarMetadata,
   UnsupportedJsValueError
@@ -30,6 +31,31 @@ test('JSON cloning preserves exact strings, array order, empty values, and unkno
   assert.deepEqual(Object.keys(copy), Object.keys(source));
   assert.equal(copy.content, source.content);
   assert.deepEqual(copy.choices, source.choices);
+});
+
+test('legacy exams can export an explicitly undefined display title losslessly', () => {
+  const globals = title => resolveQuestionArray(evaluate('window.questions = [{id: 1}];' + title)).sourceGlobals;
+  const legacy = globals('window.examDisplayTitle = undefined');
+  const encoded = JSON.parse(JSON.stringify(encodeSourceGlobals(legacy, 'archive-exam')));
+  assert.deepEqual(encoded.undefinedSourceGlobalPaths, [['window', 'examDisplayTitle']]);
+  assert.equal(encoded.sourceGlobals.window.examDisplayTitle, null);
+  assert.deepEqual(encoded.sourceGlobals.window.questions, [{id: 1}]);
+  assert.equal(legacy.window.examDisplayTitle, undefined);
+  const [owner, field] = encoded.undefinedSourceGlobalPaths[0];
+  encoded.sourceGlobals[owner][field] = undefined;
+  assert.deepEqual(Object.keys(encoded.sourceGlobals.window), Object.keys(legacy.window));
+  assert.equal(encoded.sourceGlobals.window.examDisplayTitle, legacy.window.examDisplayTitle);
+  for (const assignment of ['', 'window.examDisplayTitle = null', 'window.examDisplayTitle = ""']) {
+    const source = globals(assignment);
+    const actual = encodeSourceGlobals(source, 'archive-exam');
+    assert.equal(Object.hasOwn(actual, 'undefinedSourceGlobalPaths'), false);
+    assert.deepEqual(actual.sourceGlobals, cloneJsonValue(source));
+  }
+  assert.throws(() => encodeSourceGlobals(legacy, 'generated'), /UNDEFINED_VALUE/);
+  legacy.window.questions[0].solution = undefined;
+  assert.throws(() => encodeSourceGlobals(legacy, 'archive-exam'), /UNDEFINED_VALUE.*solution/);
+  const accessor = globals("Object.defineProperty(window, 'examDisplayTitle', {enumerable:true, get(){ throw Error('invoked'); }})");
+  assert.throws(() => encodeSourceGlobals(accessor, 'archive-exam'), /ACCESSOR_PROPERTY/);
 });
 
 test('unsupported values fail with explicit codes and paths', () => {

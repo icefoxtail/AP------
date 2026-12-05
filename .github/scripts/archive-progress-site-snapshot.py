@@ -8,6 +8,8 @@ import zipfile
 
 ZIP_FILE = sys.argv[1]
 MAX_FILE = 50 * 1024 * 1024
+# The generated catalog is streamed below. Match the production Git blob ceiling.
+MAX_CATALOG = 64 * 1024 * 1024
 PREFIXES = ('archive/exams/', 'archive/assets/images/', 'archive/data/meta-foundation/runtime/')
 REGISTRY = {
  'archive/db.js', 'archive/question-index.js', 'archive/question-identity.js',
@@ -83,7 +85,8 @@ with zipfile.ZipFile(ZIP_FILE) as z:
                     continue
                 if not (name.startswith(PREFIXES) or name in REGISTRY):
                     continue
-                if member.size > MAX_FILE or member.size < 0:
+                limit = MAX_CATALOG if name == 'archive/data/archive2-catalog.json' else MAX_FILE
+                if member.size > limit or member.size < 0:
                     raise RuntimeError('Oversize witness file: ' + name)
                 f = tf.extractfile(member)
                 if f is None:

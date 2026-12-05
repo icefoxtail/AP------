@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {executeOnce,githubClient,localAncestorResolver,gitStatus} from '../archive/tools/archive-progress-observer.mjs';
+import {executeOnce,githubClient,localAncestorResolver,gitStatus,publishStatus} from '../archive/tools/archive-progress-observer.mjs';
 
 // S16: the Progress Observer used to time out after 30 minutes on every run (234 of 237 cancelled) because
 // reconcile() asked GitHub /compare for thousands of (merge SHA, run SHA) pairs and the status is stored only
@@ -163,4 +163,34 @@ test('status save retries transient socket errors at most 3 attempts and never r
  n=0;
  await assert.rejects(withTransientRetry(async()=>{n++;throw Error('GitHub 409 /contents');},{sleep}),/409/);
  assert.equal(n,1);
+});
+
+test('packed status writes preserve the remote tree, caller index and prior-blob guard',()=>{
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'progress-status-push-'));
+ const remote=path.join(tmp,'remote.git'),cwd=path.join(tmp,'checkout');
+ const git=(dir,...args)=>execFileSync('git',['-C',dir,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+ try{
+  git(tmp,'init','--bare','-b','main',remote);
+  git(tmp,'clone',remote,cwd);
+  fs.writeFileSync(path.join(cwd,'existing'),'published');
+  git(cwd,'add','existing');
+  git(cwd,'-c','user.name=t','-c','user.email=t@example.com','commit','-m','initial');
+  git(cwd,'push','origin','HEAD:refs/heads/archive-progress-state');
+  fs.writeFileSync(path.join(cwd,'existing'),'local pending edit');
+  git(cwd,'add','existing');
+  const staged=git(cwd,'write-tree'),ref='archive-progress-state',file=ref+':archive-progress.json';
+  const status={entries:{'고1':{result:'완료'}},payload:'x'.repeat(2*1024*1024)};
+  const options={cwd,token:null};
+  publishStatus(status,null,options);
+  assert.deepEqual(JSON.parse(execFileSync('git',['-C',remote,'show',file],{encoding:'utf8',maxBuffer:4*1024*1024})),status);
+  const prior=git(remote,'rev-parse',file),tip=git(remote,'rev-parse',ref);
+  publishStatus(status,null,options);
+  assert.equal(git(remote,'rev-parse',ref),tip,'retry acknowledges a previously published write');
+  assert.throws(()=>publishStatus({next:true},null,options),/changed during reconciliation/);
+  publishStatus({next:true},prior,options);
+  assert.deepEqual(JSON.parse(git(remote,'show',file)),{next:true});
+  assert.equal(git(remote,'rev-parse',ref+'^'),tip);
+  assert.equal(git(remote,'show',ref+':existing'),'published');
+  assert.equal(git(cwd,'write-tree'),staged,'the checkout index is never used for status publication');
+ } finally {fs.rmSync(tmp,{recursive:true,force:true});}
 });

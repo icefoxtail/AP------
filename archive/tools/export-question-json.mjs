@@ -933,6 +933,25 @@ function safeJsonRoundTrip(value, pathLabel) {
   return cloned;
 }
 
+// A few legacy exams explicitly set the optional display title to undefined.
+// JSON null plus a path marker preserves that state separately from missing,
+// empty, or explicitly null titles. All other values keep the strict encoder.
+export function encodeSourceGlobals(sourceGlobals, sourceKind) {
+  const { window } = sourceGlobals;
+  const title = Object.getOwnPropertyDescriptor(window, 'examDisplayTitle');
+  if (sourceKind === 'archive-exam' && title?.enumerable &&
+      Object.hasOwn(title, 'value') && title.value === undefined) {
+    const descriptors = Object.getOwnPropertyDescriptors(window);
+    descriptors.examDisplayTitle.value = null;
+    const encodedWindow = Object.create(Object.getPrototypeOf(window), descriptors);
+    return {
+      sourceGlobals: safeJsonRoundTrip({ ...sourceGlobals, window: encodedWindow }, '$.sourceGlobals'),
+      undefinedSourceGlobalPaths: [['window', 'examDisplayTitle']]
+    };
+  }
+  return { sourceGlobals: safeJsonRoundTrip(sourceGlobals, '$.sourceGlobals') };
+}
+
 function runExport(outDirArgument) {
   if (!outDirArgument) throw new Error('REQUIRED_ARGUMENT:--out-dir');
   const outDir = ensureOutputPath(outDirArgument);
@@ -985,7 +1004,8 @@ function runExport(outDirArgument) {
       const context = loadArchiveScript(file, sourceBytes);
       const resolved = resolveQuestionArray(context, sourceKind);
       const originalQuestions = resolved.questions;
-      const sourceGlobals = safeJsonRoundTrip(resolved.sourceGlobals, '$.sourceGlobals');
+      const encodedGlobals = encodeSourceGlobals(resolved.sourceGlobals, sourceKind);
+      const { sourceGlobals } = encodedGlobals;
       const copiedQuestions = getPathValue(sourceGlobals, resolved.questionArrayPath, '$.sourceGlobals');
       if (!Array.isArray(copiedQuestions) || copiedQuestions.length !== originalQuestions.length) {
         throw new Error('QUESTION_ARRAY_ROUNDTRIP_COUNT_MISMATCH:' + sourcePath);
@@ -1092,7 +1112,7 @@ function runExport(outDirArgument) {
         },
         examMetadata: dbMetadata ? safeJsonRoundTrip(dbMetadata, '$.examMetadata') : null,
         examMetadataAuthority: authorityRefs,
-        sourceGlobals,
+        ...encodedGlobals,
         questionMetadata: questionRows,
         generatedMetadataSidecar: sourceKind === 'generated'
           ? {

@@ -107,7 +107,7 @@ export function orderItem(item) {
 export function serializeBank(stem, displayTitle, bank) {
   const lines = [
     `window.examTitle = ${JSON.stringify(stem)};`,
-    `window.examDisplayTitle = ${JSON.stringify(displayTitle)};`,
+    `window.examDisplayTitle = ${JSON.stringify(displayTitle ?? '')};`,
     '',
     'window.questionBank = [',
     bank.map(q => JSON.stringify(q, null, 2).split('\n').map(l => '  ' + l).join('\n')).join(',\n'),
