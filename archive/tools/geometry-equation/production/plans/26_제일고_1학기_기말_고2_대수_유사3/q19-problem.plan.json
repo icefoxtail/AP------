@@ -1,0 +1,180 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "l1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "l2",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-2"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "X",
+    "P",
+    "Q"
+  ],
+  "hiddenPointNames": [
+    "X",
+    "P",
+    "Q"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [],
+  "displayLines": [
+    "l1",
+    "l2"
+  ],
+  "displayCircles": [],
+  "lineLabels": [
+    {
+      "nodeId": "l1",
+      "form": "SLOPE_INTERCEPT"
+    },
+    {
+      "nodeId": "l2",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 400
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angle",
+        "refs": [
+          "Q",
+          "O",
+          "P"
+        ],
+        "label": "θ",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "원점을 지나는 두 직선의 예각",
+  "accessibilityDescription": "좌표평면의 원점을 지나는 직선 y=3x와 y=x/2 사이 제1사분면의 예각을 θ로 둔다.",
+  "sourceConditions": [
+    {
+      "id": "p1",
+      "condition": "y=3x와 y=x/2가 원점에서 만나고 0°<θ<90°.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayLines",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 두 식과 제1사분면에서 선택한 예각을 표시한다."
+  ],
+  "sourceQuote": "y=3x와 y=x/2가 원점에서 만나고 0°<θ<90°."
+}
