@@ -1,0 +1,80 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "2"
+        ]
+      },
+      {
+        "coefficients": [
+          "4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "2",
+        "y": "2"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      0,
+      4
+    ],
+    "viewport": [
+      -0.6,
+      5.6,
+      -0.45,
+      3.1
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": [
+        "2"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 2,
+        "y": 2,
+        "marker": "NONE"
+      }
+    ],
+    "axisTitles": {
+      "y": "속력"
+    }
+  },
+  "caption": "속력의 변화를 설명하는 예로, 2초간 초속 2 m로 달리다가 감속해 4초에 멈추는 경우이다.",
+  "accessibilityDescription": "속력 2 m/s가 출발 후 2초까지 유지되고 그래프가 내려가 4초에 시간축과 만나는 예이다.",
+  "sourceQuote": "일정한 속력은 수평선으로 나타난다.",
+  "sourceConditions": [
+    {
+      "id": "speed",
+      "condition": "일정한 속력으로 달리다가 속력을 점점 줄여 멈춘다. 시간과 속력의 구체적인 값이 없는 개형 예시이다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    }
+  ],
+  "figureRole": "solution"
+}

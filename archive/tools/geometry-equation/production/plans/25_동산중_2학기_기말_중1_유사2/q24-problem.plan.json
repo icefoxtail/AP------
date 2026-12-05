@@ -1,0 +1,114 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "1/15"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "30"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      0,
+      30
+    ],
+    "viewport": [
+      -4,
+      45,
+      -0.4,
+      3.6
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 9
+    },
+    "axisTitles": {
+      "x": "시간(분)",
+      "y": "거리(km)"
+    },
+    "axisTickValues": {
+      "x": [
+        "10",
+        "30",
+        "40"
+      ],
+      "y": [
+        "2",
+        "3"
+      ]
+    },
+    "requiredPoints": [],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "10",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "40",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "M",
+          "x": "30",
+          "y": "2",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "sJ",
+          "from": "A",
+          "to": "B",
+          "dashed": true
+        }
+      ],
+      "names": [
+        {
+          "id": "nM",
+          "text": "민수",
+          "curveX": "12",
+          "labelDirection": "N"
+        },
+        {
+          "id": "nJ",
+          "text": "지호",
+          "segment": "sJ",
+          "labelDirection": "SE"
+        }
+      ]
+    }
+  },
+  "caption": "민수와 지호의 시간에 따른 이동 거리",
+  "sourceConditions": [
+    {
+      "id": "times",
+      "condition": "민수의 구간은 (0,0)에서 (30,2)까지, 지호의 구간은 (10,0)에서 (40,3)까지이며 각각 일정한 속력으로 걷는다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "sourceQuote": "민수와 지호가 직선 코스에서 각각 일정한 속력으로 걷는다.",
+  "accessibilityDescription": "민수의 실선은 원점에서 30분, 2 km인 점까지 이어지고, 지호의 점선은 10분, 0 km인 점에서 40분, 3 km인 점까지 이어진다."
+}

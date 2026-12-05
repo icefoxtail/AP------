@@ -1,0 +1,128 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "1/15"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "30"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      0,
+      30
+    ],
+    "viewport": [
+      -4,
+      52,
+      -0.4,
+      4
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 9
+    },
+    "axisTitles": {
+      "y": "거리(km)"
+    },
+    "axisTickValues": {
+      "x": [
+        "10",
+        "30",
+        "40"
+      ],
+      "y": [
+        "2",
+        "3"
+      ]
+    },
+    "requiredPoints": [],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "10",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "40",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "M",
+          "x": "30",
+          "y": "2",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "sJ",
+          "from": "A",
+          "to": "B",
+          "dashed": true
+        }
+      ],
+      "names": [
+        {
+          "id": "nM",
+          "text": "민수",
+          "curveX": "12",
+          "labelDirection": "N"
+        },
+        {
+          "id": "nJ",
+          "text": "지호",
+          "segment": "sJ",
+          "labelDirection": "SE"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gM",
+          "from": "M",
+          "axis": "x"
+        },
+        {
+          "id": "gJ",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "caption": "가로축은 민수가 출발한 뒤 지난 시간(분)이다. 두 끝점에서 내린 보조선으로 30분과 40분을 읽는다.",
+  "sourceConditions": [
+    {
+      "id": "times",
+      "condition": "민수의 구간은 (0,0)에서 (30,2)까지, 지호의 구간은 (10,0)에서 (40,3)까지이며 각각 일정한 속력으로 걷는다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "sourceQuote": "민수의 그래프 위 점 $(30,2)$",
+  "accessibilityDescription": "민수의 실선은 원점에서 30분, 2 km인 점까지 이어지고, 지호의 점선은 10분, 0 km인 점에서 40분, 3 km인 점까지 이어진다.",
+  "newVisualInformation": [
+    "각각 도달한 점에서 시간축까지 그은 보조선으로 시각을 읽을 수 있다."
+  ]
+}
