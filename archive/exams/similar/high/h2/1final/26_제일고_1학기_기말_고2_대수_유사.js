@@ -705,7 +705,14 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 16,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "imageAlt": "변 AC와 BC의 길이는 17이고 AB의 길이는 3√34이다. 반원과 AC는 D와 C에서 만나며 작은 호에서 E와 D, E와 C의 거리가 같다.",
+    "imageCaption": "한 변을 지름으로 하는 반원과 이등변삼각형",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사/q16-problem.plan.json",
+    "solutionImage": "assets/images/26_제일고_1학기_기말_고2_대수_유사/q16-solution.svg",
+    "solutionImageAlt": "B와 D를 이으면 직각삼각형 BCD가 된다. 현의 길이는 8이며 중심 O와 현의 중점 H 사이 거리는 15/2이다. 같은 직선 위의 E와 H 사이는 1이다.",
+    "solutionImageCaption": "현의 중점과 반원의 중심을 잇는 수선",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -750,7 +757,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 17,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/26_제일고_1학기_기말_고2_대수_유사/q17-solution.svg",
+    "solutionImageAlt": "원의 중심 O와 외부 점 P를 이은 선분은 두 접점 A, B가 만드는 현을 M에서 수직으로 이등분한다. 반지름 OA는 3이고 AP는 5이며 OP는 √34이다.",
+    "solutionImageCaption": "두 접점 사이의 현과 중심을 지나는 직선의 교점",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
