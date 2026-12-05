@@ -116,7 +116,8 @@ else if (has('/issues') && args.includes('POST')) {
       ...report, checks: [{ asset: 'archive/assets/images/stale.svg', code: 'R2_IMAGE_NOT_CURRENT', status: 'fail' }]
     }));
     execFileSync('zip', ['-q', artifact, 'r2.json'], { cwd: dir });
-    const bothReports = verify({});
+    // Pages has uploaded both reports but its deploy job may still be queued.
+    const bothReports = verify({ status: 'queued' });
     assert.equal(bothReports.status, 0, bothReports.stderr);
     assert.equal((bothReports.stdout.match(/CREATED #3431 open/g) || []).length, 2);
     for (const [overrides, inputs, reason] of [
