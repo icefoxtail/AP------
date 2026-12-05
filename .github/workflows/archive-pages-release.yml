@@ -154,6 +154,17 @@ jobs:
             --report "$RELEASE_EVIDENCE_DIR/pages-site-package.json" \
             2>&1 | tee "$RELEASE_EVIDENCE_DIR/pages-site-package-build.log"
 
+      - name: Report unresolved school exam analysis fields
+        id: exam_analysis_audit
+        if: steps.pages_build.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PACKAGE_ROOT: ${{ steps.package_shards.outputs.root }}
+        run: |
+          node tools/lib/build-archive-exam-analyses.mjs --audit \
+            "$RELEASE_EVIDENCE_DIR/exam-analysis.json" "$PACKAGE_ROOT"
+
       - name: Compare the built package identity with the live receipt
         id: identity
         if: steps.registered.outputs.publishable == 'true'
@@ -376,7 +387,7 @@ jobs:
           node tools/ci/archive-pages-release-gate.mjs \
             --required registered,package_shards,pages_build,release_order,staged_site_chrome,worker_order,snapshot_guard \
             --skip-ok "$skip_ok" \
-            --advisory published_inputs,identity,image_order,public_svg_checks,content_check_artifact,selection_tests,mock_qa,archive2_runtime,chrome_generated_bank,chrome_geumdang,chrome_qid9_student \
+            --advisory published_inputs,identity,image_order,public_svg_checks,content_check_artifact,selection_tests,mock_qa,archive2_runtime,chrome_generated_bank,chrome_geumdang,chrome_qid9_student,exam_analysis_audit \
             --evidence-file "$RELEASE_EVIDENCE_DIR/context.txt" \
             --summary-file "$GITHUB_STEP_SUMMARY"
 
