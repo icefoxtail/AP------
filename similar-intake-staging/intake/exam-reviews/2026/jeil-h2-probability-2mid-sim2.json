@@ -1,0 +1,982 @@
+{
+  "driveId": "1g8PX2Wwz-OBds78ACl257YUuQcKRCahf",
+  "originalTitle": "26_제일고_2학기_중간_고2_확률과통계_유사.js",
+  "sourceSha256": "1cf79b59a24461e57cd63c74d46dfd78606a72a2e157bebad28a08fa6ffc5a0a",
+  "sourceArchive": "archive/exams/original/high/h2/2mid/26_제일고_2학기_중간_고2_확률과통계.js",
+  "otherDriveMd": "1up7HLwQ7fYkhb6fnJyXpdGq1-39ahgFyhcbjQC6ay_w",
+  "comparison": "서로 독립 풀이 21/21. 동명 MD도 21/21 별도로 풀고 발문·해설 차이 및 정답 순서 확인.",
+  "proposedArchivePath": "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_확률과통계_유사2.js",
+  "candidateBranch": "intake/2026-jeil-h2-probability-2mid-reviewed-2",
+  "candidateSha": "6869d249ee12d0cc5717b587e1536696bcbe4345",
+  "sourceBlob": "a1bafdfda173ded350f1ffd820f5ec0343c8d00c",
+  "files": [
+    "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_확률과통계_유사2.js",
+    "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_확률과통계_유사2.meta-q01-q21.json",
+    "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_확률과통계_유사2.4slot.json",
+    "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_확률과통계_유사2.review-receipt.json",
+    "archive/assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q10-solution.svg",
+    "archive/assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q12-solution.svg",
+    "archive/assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q18-solution.svg",
+    "archive/assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q19-problem.svg",
+    "archive/assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q19-solution.svg",
+    "archive/assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q20-problem.svg",
+    "archive/assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q20-solution.svg",
+    "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q10-solution.plan.json",
+    "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q12-solution.plan.json",
+    "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q18-solution.plan.json",
+    "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q19-problem.plan.json",
+    "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q19-solution.plan.json",
+    "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q20-problem.plan.json",
+    "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q20-solution.plan.json"
+  ],
+  "questionLevel": [
+    {
+      "sourceQid": 1,
+      "score": 3.9,
+      "mathProof": [
+        "두 중복순열의 합이 2ⁿ+2ⁿ⁺¹=3·2ⁿ이다.",
+        "24=3·8이므로 n=3이다."
+      ],
+      "checkedAnswer": "②",
+      "independentReview": {
+        "reviewerSolvedAnswer": "②",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "② 3. 3·2ⁿ=24."
+      },
+      "unit": "H22-PS-01",
+      "rpm": "H2-PS-RPM-033",
+      "difficulty": 1,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "두 중복순열은 수식으로 모두 주어진다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. 24=3·8이므로 n=3이다."
+      }
+    },
+    {
+      "sourceQid": 2,
+      "score": 3.9,
+      "mathProof": [
+        "가운데 눈 b를 고정하면 (a,c)는 b(6−b)가지다.",
+        "b=1부터 5에서 5+8+9+8+5=35."
+      ],
+      "checkedAnswer": "⑤",
+      "independentReview": {
+        "reviewerSolvedAnswer": "⑤",
+        "verdict": "FIXED",
+        "fixes": [
+          {
+            "field": "slots.method",
+            "from": [
+              {
+                "term": "중복조합",
+                "src": "solution",
+                "quote": "중복조합",
+                "evidenceType": "NAMED",
+                "justification": "가운데 눈 b를 고정하면 (a,c)는 b(6−b)가지다."
+              }
+            ],
+            "to": [
+              {
+                "term": "중복조합",
+                "src": "solution",
+                "quote": "중복을 허용하여 $3$개를 택하는 중복조합",
+                "evidenceType": "NAMED",
+                "justification": "해설은 c에서 1을 빼 1≤a≤b≤c′≤5로 고쳐 5종에서 3개를 중복 선택한다."
+              }
+            ],
+            "why": "발문에 주어진 제약 또는 해설에 사용한 계산이 해당 용어의 근거가 되도록 확인했다."
+          }
+        ],
+        "note": "⑤ 35. b=1,…,5에서 a는 b가지, c는 6−b가지, 합 35."
+      },
+      "unit": "H22-PS-01",
+      "rpm": "H2-PS-RPM-036",
+      "difficulty": 2,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "주사위 눈의 순서 조건을 부등식으로 모두 표시한다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. b=1부터 5에서 5+8+9+8+5=35."
+      }
+    },
+    {
+      "sourceQid": 3,
+      "score": 3.9,
+      "mathProof": [
+        "일반항의 지수 12−3r=3이면 r=3이다.",
+        "6C3·a³=540이므로 a³=27, 양수 a=3."
+      ],
+      "checkedAnswer": "③",
+      "independentReview": {
+        "reviewerSolvedAnswer": "③",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "③ 3. 12−3k=3이라 k=3. 20a³=540."
+      },
+      "unit": "H22-PS-02",
+      "rpm": "H2-PS-RPM-039",
+      "difficulty": 2,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "전개식에서 지수와 계수를 비교한다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. 6C3·a³=540이므로 a³=27, 양수 a=3."
+      }
+    },
+    {
+      "sourceQid": 4,
+      "score": 3.9,
+      "mathProof": [
+        "1에서 12의 소수는 2,3,5,7,11의 다섯 개다.",
+        "확률 5/12."
+      ],
+      "checkedAnswer": "④",
+      "independentReview": {
+        "reviewerSolvedAnswer": "④",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "④ 5/12. 2,3,5,7,11."
+      },
+      "unit": "H22-PS-03",
+      "rpm": "H2-PS-RPM-042",
+      "difficulty": 1,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "카드에 적힌 자연수 범위를 열거할 수 있다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. 확률 5/12."
+      }
+    },
+    {
+      "sourceQid": 5,
+      "score": 3.9,
+      "mathProof": [
+        "서로 겹치지 않는 수학 65명과 과학 75명으로 총 140명이다.",
+        "140/400=7/20."
+      ],
+      "checkedAnswer": "③",
+      "independentReview": {
+        "reviewerSolvedAnswer": "③",
+        "verdict": "FIXED",
+        "fixes": [
+          {
+            "field": "slots.condition",
+            "from": [
+              {
+                "term": "조건",
+                "src": "stem",
+                "quote": "한 곳에만 속한다"
+              }
+            ],
+            "to": [
+              {
+                "term": "배반사건",
+                "src": "stem",
+                "quote": "한 곳에만 속한다"
+              }
+            ],
+            "why": "발문에 주어진 제약 또는 해설에 사용한 계산이 해당 용어의 근거가 되도록 확인했다."
+          }
+        ],
+        "note": "③ 7/20. (65+75)/400."
+      },
+      "unit": "H22-PS-03",
+      "rpm": "H2-PS-RPM-043",
+      "difficulty": 1,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "동아리 수치는 문항에 연결한 AP 표에 모두 있다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. 140/400=7/20."
+      }
+    },
+    {
+      "sourceQid": 6,
+      "score": 3.9,
+      "mathProof": [
+        "P(B)=5/6−1/4=7/12이다.",
+        "P(Bᶜ)=1−7/12=5/12."
+      ],
+      "checkedAnswer": "①",
+      "independentReview": {
+        "reviewerSolvedAnswer": "①",
+        "verdict": "FIXED",
+        "fixes": [
+          {
+            "field": "slots.method",
+            "from": [
+              {
+                "term": "여사건",
+                "src": "solution",
+                "quote": "$\n\n여사건의 확률에",
+                "evidenceType": "NAMED",
+                "justification": "P(B)=5/6−1/4=7/12이다."
+              }
+            ],
+            "to": [
+              {
+                "term": "확률",
+                "src": "solution",
+                "quote": "확률의 덧셈정리에 의해",
+                "evidenceType": "NAMED"
+              },
+              {
+                "term": "여사건",
+                "src": "solution",
+                "quote": "여사건의 확률에 의해",
+                "evidenceType": "NAMED"
+              }
+            ],
+            "why": "발문에 주어진 제약 또는 해설에 사용한 계산이 해당 용어의 근거가 되도록 확인했다."
+          }
+        ],
+        "note": "① 5/12. P(B)=5/6−1/4=7/12."
+      },
+      "unit": "H22-PS-03",
+      "rpm": "H2-PS-RPM-045",
+      "difficulty": 2,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "배반사건 조건과 두 확률이 모두 주어진다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. P(Bᶜ)=1−7/12=5/12."
+      }
+    },
+    {
+      "sourceQid": 7,
+      "score": 4.4,
+      "mathProof": [
+        "8장의 배열은 8!/(2!2!)=10080이다.",
+        "세 특정 문자의 상대 순서 여섯 가지 중 abc 하나이므로 1680이다."
+      ],
+      "checkedAnswer": "⑤",
+      "independentReview": {
+        "reviewerSolvedAnswer": "⑤",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "⑤ 1680. (8!/(2!2!))/3!, a,b,c 상대 순서 고정."
+      },
+      "unit": "H22-PS-01",
+      "rpm": "H2-PS-RPM-032",
+      "difficulty": 3,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "문자의 개수와 상대적 순서를 글로 완전히 정한다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. 세 특정 문자의 상대 순서 여섯 가지 중 abc 하나이므로 1680이다."
+      }
+    },
+    {
+      "sourceQid": 8,
+      "score": 4.4,
+      "mathProof": [
+        "f(3)=2이면 1·4=4쌍, f(3)=4이면 3·2=6쌍이다.",
+        "제한된 세 함수값 125개의 배치 중 10개라서 2/25."
+      ],
+      "checkedAnswer": "④",
+      "independentReview": {
+        "reviewerSolvedAnswer": "④",
+        "verdict": "FIXED",
+        "fixes": [
+          {
+            "field": "slots.condition",
+            "from": [
+              {
+                "term": "짝수",
+                "src": "stem",
+                "quote": "$f(3)$은 짝수"
+              }
+            ],
+            "to": [
+              {
+                "term": "짝수",
+                "src": "stem",
+                "quote": "$f(3)$은 짝수"
+              },
+              {
+                "term": "부등식",
+                "src": "stem",
+                "quote": "$f(1)<f(3)\\le f(5)$"
+              }
+            ],
+            "why": "발문에 주어진 제약 또는 해설에 사용한 계산이 해당 용어의 근거가 되도록 확인했다."
+          }
+        ],
+        "note": "④ 2/25. f(3)=2,4에서 1·4+3·2, 전체 5³."
+      },
+      "unit": "H22-PS-03",
+      "rpm": "H2-PS-RPM-043",
+      "difficulty": 3,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "정의역 및 공역, 함수값 조건을 모두 기호로 준다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. 제한된 세 함수값 125개의 배치 중 10개라서 2/25."
+      }
+    },
+    {
+      "sourceQid": 9,
+      "score": 4.4,
+      "mathProof": [
+        "4개를 꺼낼 때 검은 공 0,1,2개인 경우의 수는 1,20,60이다.",
+        "81/126=9/14이므로 p+q=23."
+      ],
+      "checkedAnswer": "②",
+      "independentReview": {
+        "reviewerSolvedAnswer": "②",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "② 23. 뽑은 검은 공 2개 이하. 81/126=9/14, 9+14."
+      },
+      "unit": "H22-PS-03",
+      "rpm": "H2-PS-RPM-043",
+      "difficulty": 3,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "흰 공과 검은 공 수, 두 번의 추출 조건이 명시된다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. 81/126=9/14이므로 p+q=23."
+      }
+    },
+    {
+      "sourceQid": 10,
+      "score": 4.4,
+      "mathProof": [
+        "불량을 정상으로 0.2·0.1, 정상을 불량으로 0.8·0.15이다.",
+        "잘못 판정 확률 0.14."
+      ],
+      "checkedAnswer": "④",
+      "independentReview": {
+        "reviewerSolvedAnswer": "④",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "④ .14. .2×.1+.8×.15."
+      },
+      "unit": "H22-PS-04",
+      "rpm": "H2-PS-RPM-046",
+      "difficulty": 2,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "원래 제품 상태와 판정 확률이 모두 문장에 있다."
+      },
+      "solution": {
+        "status": "ENGINE_RENDERED",
+        "SHA256": "a3a29072c4688507de6c73b9410426b1e08d5763bbbc0db2f5689c42df1789ca",
+        "asset": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q10-solution.svg",
+        "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q10-solution.plan.json",
+        "reason": "실제 제품 상태와 판정 결과가 다른 두 경로의 확률을 강조한다. 불량품을 정상으로 판정하거나 정상품을 불량으로 판정할 수 있다.",
+        "engineState": "ARCHIVE_BOUND",
+        "PNG": "DIRECTLY_OPENED",
+        "language": "PASS",
+        "studentView": "390 / 1440"
+      }
+    },
+    {
+      "sourceQid": 11,
+      "score": 4.4,
+      "mathProof": [
+        "1인 공을 n개라 놓으면 n(9−n)=36·7/18=14이다.",
+        "많은 쪽이 1이므로 n=7이다. 곱이 짝수일 확률은 1−7C2/9C2=5/12."
+      ],
+      "checkedAnswer": "①",
+      "independentReview": {
+        "reviewerSolvedAnswer": "①",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "① 5/12. 1의 개수 7, 2의 개수 2. 둘 다 1일 21/36 제외."
+      },
+      "unit": "H22-PS-03",
+      "rpm": "H2-PS-RPM-045",
+      "difficulty": 3,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "공에 적힌 수의 조건과 확률이 발문에 있다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. 많은 쪽이 1이므로 n=7이다. 곱이 짝수일 확률은 1−7C2/9C2=5/12."
+      }
+    },
+    {
+      "sourceQid": 12,
+      "score": 4.9,
+      "mathProof": [
+        "8C3−4=52개 삼각형 중 넓이 8은 세 꼭짓점, 또는 한 변 두 끝점과 맞은편 중점의 4+4개다.",
+        "넓이 6은 AFG의 회전형 4개라서 (8+4)/52=3/13이다."
+      ],
+      "checkedAnswer": "②",
+      "independentReview": {
+        "reviewerSolvedAnswer": "②",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "② 3/13. 52개 삼각형 중 넓이 6 또는 8인 12개, 12/52."
+      },
+      "unit": "H22-PS-04",
+      "rpm": "H2-PS-RPM-046",
+      "difficulty": 4,
+      "problem": {
+        "status": "EXISTING_MATCHED",
+        "SHA256": "7eb07f342b502cb7ab66e020905594297b87fb5081a467e0be4d20e91af85987",
+        "asset": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사/q12-problem.svg",
+        "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사/q12-problem.plan.json",
+        "reason": "한 변이 4인 정사각형의 위쪽부터 시계 방향으로 중점 E, F, G, H가 놓여 있다.",
+        "engineState": "ARCHIVE_BOUND",
+        "PNG": "DIRECTLY_OPENED",
+        "language": "PASS",
+        "studentView": "390 / 1440"
+      },
+      "solution": {
+        "status": "ENGINE_RENDERED",
+        "SHA256": "d4ae6d54e9772d6b76e9fd1e5a593f6d0d50550ad058e00ac2978b16fb8adb1d",
+        "asset": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q12-solution.svg",
+        "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q12-solution.plan.json",
+        "reason": "세 꼭짓점으로 만든 삼각형 ABC와 두 꼭짓점에서 맞은편 중점까지 이은 삼각형 ABG의 넓이는 8이고, 꼭짓점과 멀리 있는 두 중점을 이은 삼각형 AFG의 넓이는 6이다.",
+        "engineState": "ARCHIVE_BOUND",
+        "PNG": "DIRECTLY_OPENED",
+        "language": "PASS",
+        "studentView": "390 / 1440"
+      }
+    },
+    {
+      "sourceQid": 13,
+      "score": 4.9,
+      "mathProof": [
+        "길이 n이고 연속 aa가 없는 문자열 수 Tn=2(Tn−1+Tn−2), T0=1,T1=3.",
+        "T2=8,T3=22,T4=60,T5=164. 전체 243개에서 빼면 79개이다."
+      ],
+      "checkedAnswer": "③",
+      "independentReview": {
+        "reviewerSolvedAnswer": "③",
+        "verdict": "FIXED",
+        "fixes": [
+          {
+            "field": "slots.method",
+            "from": [
+              {
+                "term": "여사건",
+                "src": "solution",
+                "quote": "여사건인",
+                "evidenceType": "NAMED",
+                "justification": "길이 n이고 연속 aa가 없는 문자열 수 Tn=2(Tn−1+Tn−2), T0=1,T1=3."
+              }
+            ],
+            "to": [
+              {
+                "term": "여사건",
+                "src": "solution",
+                "quote": "여사건인 ‘$a$가 어느 두 개도 연속하지 않도록 나열하는 경우의 수’",
+                "evidenceType": "NAMED",
+                "justification": "해설은 a가 인접하지 않는 배열을 a의 개수별로 세고 전체 243개에서 제외한다."
+              }
+            ],
+            "why": "발문에 주어진 제약 또는 해설에 사용한 계산이 해당 용어의 근거가 되도록 확인했다."
+          }
+        ],
+        "note": "③ 79. aa 없는 길이 n 문자열 T₀=1, T₁=3, Tₙ=2Tₙ₋₁+2Tₙ₋₂ (a로 끝나지 않거나 뒤 두 글자가 ba/ca). T₅=164. 3⁵−164."
+      },
+      "unit": "H22-PS-01",
+      "rpm": "H2-PS-RPM-033",
+      "difficulty": 3,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "다섯 자리 문자열의 문자 종류, 연속 조건이 모두 정해진다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. T2=8,T3=22,T4=60,T5=164. 전체 243개에서 빼면 79개이다."
+      }
+    },
+    {
+      "sourceQid": 14,
+      "score": 4.9,
+      "mathProof": [
+        "차수 4의 계수 누적은 12C5이고 차수 5의 계수 누적은 12C6이다.",
+        "합은 13C6."
+      ],
+      "checkedAnswer": "⑤",
+      "independentReview": {
+        "reviewerSolvedAnswer": "⑤",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "⑤ C(13,6). k=4…11의 C(k,4)+C(k,5) 합 = C(12,5)+C(12,6)."
+      },
+      "unit": "H22-PS-02",
+      "rpm": "H2-PS-RPM-040",
+      "difficulty": 3,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "계수합을 구하는 다항식이 제시된다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. 합은 13C6."
+      }
+    },
+    {
+      "sourceQid": 15,
+      "score": 5,
+      "mathProof": [
+        "ㄱ과 ㄴ은 10C3=120, ㄷ은 7³=343, ㄹ은 10C2=45, ㅁ은 3개 의자를 안 붙게 골라 10C3=120.",
+        "ㄱ,ㄴ,ㅁ."
+      ],
+      "checkedAnswer": "①",
+      "independentReview": {
+        "reviewerSolvedAnswer": "①",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "① ㄱ·ㄴ·ㅁ 120, ㄷ=343, ㄹ=C(10,2)=45."
+      },
+      "unit": "H22-PS-01",
+      "rpm": "H2-PS-RPM-036",
+      "difficulty": 3,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "함수의 정의역, 공역, 치역 조건을 문장으로 지정한다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. ㄱ,ㄴ,ㅁ."
+      }
+    },
+    {
+      "sourceQid": 16,
+      "score": 4.9,
+      "mathProof": [
+        "모자와 양말의 두 교대 순서가 있고 모자 두 개 배열은 2, 색 순서 2, 파랑과 노랑 실물을 한 켤레씩 고르는 방법은 9이다.",
+        "2·2·2·9/8P4=72/1680=3/70."
+      ],
+      "checkedAnswer": "⑤",
+      "independentReview": {
+        "reviewerSolvedAnswer": "⑤",
+        "verdict": "FIXED",
+        "fixes": [
+          {
+            "field": "slots.condition",
+            "from": [
+              {
+                "term": "순서",
+                "src": "stem",
+                "quote": "뽑힌 순서대로"
+              }
+            ],
+            "to": [
+              {
+                "term": "순서",
+                "src": "stem",
+                "quote": "모자와 양말은 서로 번갈아 가며 진열한다"
+              },
+              {
+                "term": "적어도",
+                "src": "stem",
+                "quote": "적어도 $1$켤레씩 진열한다"
+              }
+            ],
+            "why": "발문에 주어진 제약 또는 해설에 사용한 계산이 해당 용어의 근거가 되도록 확인했다."
+          }
+        ],
+        "note": "⑤ 3/70. 실제 8개 실물을 균등 추출/배열함을 명시. 모자-양말 두 순서, 모자 두 순열, 양말 색깔 두 순서와 각 색의 실물 3가지. 72/(8P4)."
+      },
+      "unit": "H22-PS-03",
+      "rpm": "H2-PS-RPM-043",
+      "difficulty": 4,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "각각 동일 확률로 실물을 비복원추출하는 순서를 글로 명시한다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. 2·2·2·9/8P4=72/1680=3/70."
+      }
+    },
+    {
+      "sourceQid": 17,
+      "score": 5.5,
+      "mathProof": [
+        "첫 자릿값을 1 줄여 나머지 합을 10으로 두면 제한 전 13C3=286개이다.",
+        "첫자리 상한 위반 4개, 나머지 세 자리 각 1개를 빼서 279."
+      ],
+      "checkedAnswer": "279",
+      "independentReview": {
+        "reviewerSolvedAnswer": "279",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "279. 천의 자리에서 1을 뺀 뒤 C(13,3)−C(4,3)−3C(3,3)."
+      },
+      "unit": "H22-PS-01",
+      "rpm": "H2-PS-RPM-037",
+      "difficulty": 3,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "자릿수 합과 수의 범위가 발문에 주어진다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. 첫자리 상한 위반 4개, 나머지 세 자리 각 1개를 빼서 279."
+      }
+    },
+    {
+      "sourceQid": 18,
+      "score": 6,
+      "mathProof": [
+        "자리 1~6의 세 자리 수는 216개.",
+        "3배수 72개, 끝 두 자리 12,16,24,32,36,44,52,56,64의 4배수 54개, 교집합은 18개이므로 합집합 (72+54−18)/216=1/2."
+      ],
+      "checkedAnswer": "$\\dfrac{1}{2}$",
+      "independentReview": {
+        "reviewerSolvedAnswer": "$\\dfrac{1}{2}$",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "1/2. 3의 배수 1/3. 가능한 끝 두 자리 36개 중 4의 배수 9개. 교집합 확률 1/12(백의 자리의 나머지 3종 균등)."
+      },
+      "unit": "H22-PS-03",
+      "rpm": "H2-PS-RPM-043",
+      "difficulty": 3,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "세 값은 각각 1~6이며 합과 곱의 배수 조건은 문장에 포함된다."
+      },
+      "solution": {
+        "status": "ENGINE_RENDERED",
+        "SHA256": "e8c1a3c2185c22890822b6f83337c97ae48fc15e2975de28c6e85751da9db13a",
+        "asset": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q18-solution.svg",
+        "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q18-solution.plan.json",
+        "reason": "A는 3의 배수, B는 4의 배수이다. 두 조건을 모두 만족하는 수 18개는 두 집합이 겹친 영역에 표시되어 있다.",
+        "engineState": "ARCHIVE_BOUND",
+        "PNG": "DIRECTLY_OPENED",
+        "language": "PASS",
+        "studentView": "390 / 1440"
+      }
+    },
+    {
+      "sourceQid": 19,
+      "score": 6,
+      "mathProof": [
+        "4×6의 최단경로 10C4=210.",
+        "다섯 칸 지난 지점의 일인 경로 수는 5Ck·5C(4−k)로 5,50,100,50,5. 두 사람이 만나는 경우는 제곱합 15050. 210²−15050=29050."
+      ],
+      "checkedAnswer": "29050",
+      "independentReview": {
+        "reviewerSolvedAnswer": "29050",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "29050. 4×6 길, 전체 210². 중간 다섯 지점별 경유 경로수 (5,50,100,50,5). 제곱합 15050을 제외한다."
+      },
+      "unit": "H22-PS-01",
+      "rpm": "H2-PS-RPM-032",
+      "difficulty": 4,
+      "problem": {
+        "status": "ENGINE_RENDERED",
+        "SHA256": "6a658408239484f36a0b048db6d6a686409e025477c9d0d713d740f6fd8bd034",
+        "asset": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q19-problem.svg",
+        "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q19-problem.plan.json",
+        "reason": "가로 네 칸, 세로 여섯 칸의 도로망이다. 지점 A는 왼쪽 아래 꼭짓점이고 지점 B는 오른쪽 위 꼭짓점이다.",
+        "engineState": "ARCHIVE_BOUND",
+        "PNG": "DIRECTLY_OPENED",
+        "language": "PASS",
+        "studentView": "390 / 1440"
+      },
+      "solution": {
+        "status": "ENGINE_RENDERED",
+        "SHA256": "774d5fc4747a084eb5f01438ff822cf492c5559a8a83d7cbd3b97a60fe49a30a",
+        "asset": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q19-solution.svg",
+        "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q19-solution.plan.json",
+        "reason": "A와 B에서 각각 다섯 칸 떨어진 교점을 C부터 G까지 표시한다. 각 교점 옆의 수는 A에서 해당 교점까지의 최단 경로 수이다.",
+        "engineState": "ARCHIVE_BOUND",
+        "PNG": "DIRECTLY_OPENED",
+        "language": "PASS",
+        "studentView": "390 / 1440"
+      }
+    },
+    {
+      "sourceQid": 20,
+      "score": 6,
+      "mathProof": [
+        "상자 세 개의 동전 9개는 같은 확률이고 첫 금화 4개 중 첫째 상자 3개, 셋째 1개다.",
+        "처음 금화 확률은 4/9. 남은 동전이 다시 금화일 확률은 첫째를 골랐을 때 1, 셋째는 0이므로 3/4이다.",
+        "세 상자에서 서로 다른 두 동전을 뽑는 18가지 결과 중 첫 금화는 8가지, 두 금화는 6가지다."
+      ],
+      "checkedAnswer": "$(1)\\ \\dfrac{4}{9},\\quad (2)\\ \\dfrac{3}{4}$ (문장은 틀림)",
+      "independentReview": {
+        "reviewerSolvedAnswer": "$(1)\\ \\dfrac{4}{9},\\quad (2)\\ \\dfrac{3}{4}$ (문장은 틀림)",
+        "verdict": "PASS",
+        "fixes": [],
+        "note": "(1) 4/9. (2) 틀림. 첫 번째 금화가 4개 중 어느 것인지 균등. 순금화 상자일 확률 3/4이고 이때만 두 번째도 금화."
+      },
+      "unit": "H22-PS-04",
+      "rpm": "H2-PS-RPM-046",
+      "difficulty": 3,
+      "problem": {
+        "status": "ENGINE_RENDERED",
+        "SHA256": "6198f08cbf5e808a0c81f301b9257f465250a617b4401204baef760ff207aaad",
+        "asset": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q20-problem.svg",
+        "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q20-problem.plan.json",
+        "reason": "세 상자에 들어 있는 동전 수량을 비교한다. 첫째 상자에는 금화 세 개, 둘째에는 은화 세 개, 셋째에는 금화 한 개와 은화 두 개가 들어 있다.",
+        "engineState": "ARCHIVE_BOUND",
+        "PNG": "DIRECTLY_OPENED",
+        "language": "PASS",
+        "studentView": "390 / 1440"
+      },
+      "solution": {
+        "status": "ENGINE_RENDERED",
+        "SHA256": "5ee72a86c4a46385b778753d927f7fad57b43b1afd320a0e17e349d3f0f5e8ed",
+        "asset": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q20-solution.svg",
+        "plan": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_확률과통계_유사2/q20-solution.plan.json",
+        "reason": "금화가 처음 나온 두 경로를 비교한다. 첫째 상자에서 금화를 꺼낼 확률은 삼분의 일, 셋째에서 금화를 꺼낼 확률은 구분의 일이다.",
+        "engineState": "ARCHIVE_BOUND",
+        "PNG": "DIRECTLY_OPENED",
+        "language": "PASS",
+        "studentView": "390 / 1440"
+      }
+    },
+    {
+      "sourceQid": 21,
+      "score": 6.5,
+      "mathProof": [
+        "d,e 중 하나가 1이므로 d+e는 2~5이고 해당 쌍은 1,2,2,2개.",
+        "합이 10,8,6,4인 (a,b,c)가 하나 이상 1일 때 수는 21,15,9,3. 합 21+30+18+6=75이다."
+      ],
+      "checkedAnswer": "75",
+      "independentReview": {
+        "reviewerSolvedAnswer": "75",
+        "verdict": "FIXED",
+        "fixes": [
+          {
+            "field": "slots.condition",
+            "from": [
+              {
+                "term": "자연수",
+                "src": "stem",
+                "quote": "자연수 $a, b, c, d, e$"
+              }
+            ],
+            "to": [
+              {
+                "term": "자연수",
+                "src": "stem",
+                "quote": "자연수 $a, b, c, d, e$"
+              },
+              {
+                "term": "곱",
+                "src": "stem",
+                "quote": "$(a-1)(b-1)(c-1)=0$, $(d-1)(e-1)=0$"
+              }
+            ],
+            "why": "발문에 주어진 제약 또는 해설에 사용한 계산이 해당 용어의 근거가 되도록 확인했다."
+          }
+        ],
+        "note": "75. s=d+e=2,3,4,5일 때 d 또는 e가 1인 쌍은 1,2,2,2. a+b+c=10,8,6,4에서 적어도 한 수가 1인 경우는 21,15,9,3. 가중 합 75."
+      },
+      "unit": "H22-PS-01",
+      "rpm": "H2-PS-RPM-037",
+      "difficulty": 4,
+      "problem": {
+        "status": "EXEMPT",
+        "reason": "정수쌍의 범위와 두 정수의 관계를 식으로 제시한다."
+      },
+      "solution": {
+        "status": "EXEMPT",
+        "reason": "도식 없이 두 계산 단계에서 결론을 얻는다. 합이 10,8,6,4인 (a,b,c)가 하나 이상 1일 때 수는 21,15,9,3. 합 21+30+18+6=75이다."
+      }
+    }
+  ],
+  "localScreen": {
+    "exam-1440": {
+      "questions": 21,
+      "mathJaxExpressions": 207,
+      "mathErrors": [],
+      "resolvedFigures": [
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사/q12-problem.svg?v=20261014.1",
+          "ok": true
+        },
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q19-problem.svg?v=20261014.1",
+          "ok": true
+        },
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q20-problem.svg?v=20261014.1",
+          "ok": true
+        }
+      ],
+      "pageErrors": [],
+      "unavailablePreviewCatalogFallbacks": [
+        [
+          404,
+          "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/index.json"
+        ],
+        [
+          404,
+          "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/svg-alt/b81b4b8ce3356c9c75213a391a48f888.json"
+        ],
+        [
+          404,
+          "http://127.0.0.1:8764/archive/data/svg-accessibility-index.js?v=20261014.1"
+        ]
+      ]
+    },
+    "exam-390": {
+      "questions": 21,
+      "mathJaxExpressions": 207,
+      "mathErrors": [],
+      "resolvedFigures": [
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사/q12-problem.svg?v=20261014.1",
+          "ok": true
+        },
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q19-problem.svg?v=20261014.1",
+          "ok": true
+        },
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q20-problem.svg?v=20261014.1",
+          "ok": true
+        }
+      ],
+      "pageErrors": [],
+      "unavailablePreviewCatalogFallbacks": [
+        [
+          404,
+          "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/index.json"
+        ],
+        [
+          404,
+          "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/svg-alt/b81b4b8ce3356c9c75213a391a48f888.json"
+        ],
+        [
+          404,
+          "http://127.0.0.1:8764/archive/data/svg-accessibility-index.js?v=20261014.1"
+        ]
+      ]
+    },
+    "sol-1440": {
+      "questions": 21,
+      "mathJaxExpressions": 583,
+      "mathErrors": [],
+      "resolvedFigures": [
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q10-solution.svg?v=20261014.1",
+          "ok": true
+        },
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q12-solution.svg?v=20261014.1",
+          "ok": true
+        },
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q18-solution.svg?v=20261014.1",
+          "ok": true
+        },
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q19-solution.svg?v=20261014.1",
+          "ok": true
+        },
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q20-solution.svg?v=20261014.1",
+          "ok": true
+        }
+      ],
+      "pageErrors": [],
+      "unavailablePreviewCatalogFallbacks": [
+        [
+          404,
+          "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/index.json"
+        ],
+        [
+          404,
+          "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/svg-alt/b81b4b8ce3356c9c75213a391a48f888.json"
+        ],
+        [
+          404,
+          "http://127.0.0.1:8764/archive/data/svg-accessibility-index.js?v=20261014.1"
+        ]
+      ]
+    },
+    "sol-390": {
+      "questions": 21,
+      "mathJaxExpressions": 583,
+      "mathErrors": [],
+      "resolvedFigures": [
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q10-solution.svg?v=20261014.1",
+          "ok": true
+        },
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q12-solution.svg?v=20261014.1",
+          "ok": true
+        },
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q18-solution.svg?v=20261014.1",
+          "ok": true
+        },
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q19-solution.svg?v=20261014.1",
+          "ok": true
+        },
+        {
+          "src": "assets/images/26_제일고_2학기_중간_고2_확률과통계_유사2/q20-solution.svg?v=20261014.1",
+          "ok": true
+        }
+      ],
+      "pageErrors": [],
+      "unavailablePreviewCatalogFallbacks": [
+        [
+          404,
+          "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/index.json"
+        ],
+        [
+          404,
+          "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/svg-alt/b81b4b8ce3356c9c75213a391a48f888.json"
+        ],
+        [
+          404,
+          "http://127.0.0.1:8764/archive/data/svg-accessibility-index.js?v=20261014.1"
+        ]
+      ]
+    }
+  },
+  "nativeDryRun": {
+    "status": "PASS",
+    "write": false,
+    "requestId": "h2-jeil-2026-probability-2mid-sim2-20261205",
+    "approvalType": "FINAL_QA",
+    "totalQuestions": 21,
+    "registryChangeCount": 2,
+    "runtimeMaterialized": 21,
+    "fingerprintRepairCount": 0,
+    "consumerSearchStatus": "NOT_RUN",
+    "replay": false,
+    "plannedPaths": [
+      "archive/data/meta-foundation/compiled/curriculum_bindings.json",
+      "archive/data/meta-foundation/compiled/taxonomy_registry.json",
+      "archive/data/meta-foundation/compiled/meta_foundation_compiled.json",
+      "archive/data/meta-foundation/canonical/registry_index.json",
+      "archive/data/meta-foundation/canonical/packs/probability-statistics/bindings.json",
+      "archive/data/meta-foundation/canonical/packs/probability-statistics/pack.json",
+      "archive/data/meta-foundation/runtime/probability-statistics-v1.json",
+      "archive/data/question_metadata.json",
+      "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/h2-jeil-2026-probability-2mid-sim2-20261205.json"
+    ]
+  },
+  "productionPR": "NOT_RUN",
+  "actualRegistration": "NOT_RUN",
+  "liveStudentScreen": "NOT_RUN"
+}
