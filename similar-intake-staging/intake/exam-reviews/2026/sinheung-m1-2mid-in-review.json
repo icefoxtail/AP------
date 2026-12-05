@@ -1,0 +1,799 @@
+{
+  "driveId": "1u5r6ntpgpw9X4shERtjQ9Lth137HFYCQCFuniF3loj0",
+  "originalTitle": "26_신흥중_2학기_중간_중1_유사_일체형.md",
+  "sourceMDSha256": "a5a623fd3d73386a10f92c58ea690375d4673f5acaba6bd7609be71c5581a5b5",
+  "sourceTree": "773e2e53a",
+  "mainCompared": "72ad95094d7b38ec0fd614e18ac5bf421a77101d",
+  "family": [
+    {
+      "archivePath": "archive/exams/original/middle/m1/2mid/26_신흥중_2학기_중간_중1_기출.js",
+      "blob": "26a0e38d3565da9983ca127d445660958cf9e281",
+      "numQuestions": 24,
+      "stemsAbove95Pct": 0,
+      "stemsAbove80Pct": 4,
+      "identicalChoiceArrays": 5
+    },
+    {
+      "archivePath": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사.js",
+      "blob": "779e9e9cd69b86d35afeeadc8934bcaeed699c88",
+      "numQuestions": 24,
+      "stemsAbove95Pct": 1,
+      "stemsAbove80Pct": 6,
+      "identicalChoiceArrays": 5
+    }
+  ],
+  "officialConversion": "PASS",
+  "freshVsStoredJS": {
+    "content": 0,
+    "choices": 0,
+    "answer": 0,
+    "solution": 0,
+    "points": 0,
+    "image": 0,
+    "solutionImage": 0
+  },
+  "newPR": "NOT_RUN",
+  "status": "DISTINCT_EDITION_MATH_CONFIRMED_REQUIRED_FIGURES_PENDING",
+  "review": "24개 발문·보기 독립 풀이를 먼저 저장하고 정답과 비교. 21문항에서 조건 보완을 전제로 포함해 답을 재현. 아래 세 문항은 원문만으로 유일값을 결정할 수 없어 원본 그림과 대조 중.",
+  "issues": {
+    "2": "합의 동위각이라는 표현으로 실제 각 위치 불명확",
+    "4": "점 Q 정의와 시연 단계가 필요",
+    "7": "네 점 A,B,C 불일치. 중점 간 길이는 A-B-C 순서면 15, A-C-B면 30",
+    "9": "x, y 위치 미정",
+    "16": "각 변의 다른 교점 D,E라 명시",
+    "18": "두 정삼각형의 회전 방향 및 점 배치 누락",
+    "19": "교차점 F와 꼭짓점·변 연결 미정",
+    "22": "반직선 OD 및 OA,OC,OD,OE,OB의 순서 미제시",
+    "24": "D,E 내부점 명시"
+  },
+  "archivePath": null,
+  "newNumber": "NOT_ASSIGNED",
+  "strictCandidateIntake": "NOT_RUN",
+  "productionStudent": "NOT_RUN",
+  "registration": "NOT_RUN",
+  "sourceChanges": "원문 보존. 11개 발문에 필요한 점 순서와 각의 구성 추가. 23번은 중1이 제곱근 공식을 알아야 한다는 조건을 없애기 위해 해당 정삼각형의 넓이를 다음 단계의 주어진 값으로 제공. 24문항 해설 수식의 한 줄짜리 역슬래시(줄바꿈 변환 손실)와 복잡한 긴 문장 교정.",
+  "blindRecovery": {
+    "q9": "평행선과 두 번의 꺾임에서 x=35+t, t+y=80. 합 115°/③.",
+    "q18": "C 중심 회전에 따른 △ACD≡△BCE; ∠BDC+∠BEC=360−70−60=230. D 둘레 나머지 130°/①.",
+    "q19": "X=AD∩BE, t=∠BXD. XBCD에서 세 각 합 360−t, 오목사각형 AXEF에서 A+E=t−30. 합 330°/③."
+  },
+  "officialConverter": "PASS (24문항, 100점), source-reviewed.md. 원본 JS를 변환기 지정 경로에 두고 재실행.",
+  "independentFull": "24/24 저장 정답의 수학적 값을 원문 및 기출 배치에서 재현",
+  "roleMatrix": [
+    {
+      "qid": 1,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q01.svg"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "기존 P의 A,B,C,D 순서와 무수치 선 그대로 사용할 수 있다."
+    },
+    {
+      "qid": 2,
+      "problem": {
+        "action": "new"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출 P/S의 60°,40° 중 첫 값은 70°로 바뀌며 합110°, y140°로 문항값이 달라진다. 유사1 P는 두 횡단선이 윗선에서 만나지 않는다."
+    },
+    {
+      "qid": 3,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q03.svg"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "직각사다리꼴의 수직 AB와 두 대각선을 기출·유사 모두 적절히 표시."
+    },
+    {
+      "qid": 4,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q04-audit-rework.svg"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "유사1 그림은 기울어진 선의 두 점 Q,P와 하·상단의 호를 표시한다."
+    },
+    {
+      "qid": 5,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "n−3와 대각선 개수식."
+    },
+    {
+      "qid": 6,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "같은 원의 호 길이 3배."
+    },
+    {
+      "qid": 7,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q07.svg"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "유사1 P에 A,M,B,N,C 순서와 MN=10cm가 모두 맞음."
+    },
+    {
+      "qid": 8,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q08-quality-v4.svg"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "유사1 P는 정육면체의 임의 기준 모서리를 붉게 표시. 절단 기출 도형은 해당하지 않음."
+    },
+    {
+      "qid": 9,
+      "problem": {
+        "action": "new"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출 P/S의 정확한 두 번 꺾인 선에서 30°,75°를 35°,80°로 교정해야 함. 기존 유사1은 한 번 꺾여 사용 불가."
+    },
+    {
+      "qid": 10,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "네 꼭짓점 자료별 삼각형 성립과 합동 조건."
+    },
+    {
+      "qid": 11,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "정수 변 4개 조합 나열."
+    },
+    {
+      "qid": 12,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q12-audit-rework.svg"
+      },
+      "solution": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_기출/q12-solution.svg"
+      },
+      "reason": "정삼각형 두 개가 같은 쪽, A,C,B 일직선이고 AE,BD 교차. 기출 S의 두 120° 및 대응변은 실제 일치."
+    },
+    {
+      "qid": 13,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "정육각형·정팔각형 일반 외/내각, 이전 오각형 포함 도형은 부적합."
+    },
+    {
+      "qid": 14,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "10각형 내각 합."
+    },
+    {
+      "qid": 15,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q15.svg"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "유사1의 루트 도형에는 길이 수치가 없고 OC/BD, O,D와 반원의 둘레가 일치. S의 호길이/배수 실제 라벨 확인 후 합당한 경우 재사용."
+    },
+    {
+      "qid": 16,
+      "problem": {
+        "action": "new"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출 A=50°와 65°,80° 해설 수치, 유사1은 D,E가 실제로 AB,AC 위에 놓이지 않음."
+    },
+    {
+      "qid": 17,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "같은 평면의 법선 방향 판정."
+    },
+    {
+      "qid": 18,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_기출/q18.png"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출 문제 자체에는 각도 숫자가 전혀 없고 정삼각형 배치와 D,E가 정확히 맞음. 기출·유사1 해설 80°/75°가 인쇄되어 70°일 때 그대로 사용할 수 없음."
+    },
+    {
+      "qid": 19,
+      "problem": {
+        "action": "new"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출 AFE 라벨이 실제로 20°이고 목표는 30°. 유사1은 완전히 다른 일반 오각별."
+    },
+    {
+      "qid": 20,
+      "problem": {
+        "action": "new"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출은 4×3와 줄6, 유사1은 5×3·줄6, 대상은 5×4·줄7. 해설의 3/4원과 두 사분원 장면 필요."
+    },
+    {
+      "qid": 21,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "AB:BC=3:4 및 MN:BC=7:8. 이전 해설의 기출 2:3 사용 불가."
+    },
+    {
+      "qid": 22,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q22.svg"
+      },
+      "solution": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q22-solution.svg"
+      },
+      "reason": "유사1 같은 분수 1/4·동일 반직선 순서. 일반 배치 그대로 재사용."
+    },
+    {
+      "qid": 23,
+      "problem": {
+        "action": "new"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출 8cm를 6cm로 표시해야 하고 유사1은 다른 꼭짓점 B/D와 렌즈 모양 영역. 학생용 원호 2개와 선분 경계를 명시."
+    },
+    {
+      "qid": 24,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_기출/q24.png"
+      },
+      "solution": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_기출/q24-solution.svg"
+      },
+      "reason": "기출은 같은 그림·같은 (2) PBD+PDB, 각 표시 자체에는 정답 값이 없다."
+    }
+  ],
+  "newRolesNotRendered": "P/S q2,9,16,19,20,23; S q15,18. 링크 후보는 실물 검토 완료, 바뀐 실제 학생 페이지·공식 출고검사·메타 검수는 NOT_RUN",
+  "independentReview": {
+    "exam": "2026 신흥중 중1 2학기 중간 유사 후보",
+    "totalSolveConfirmed": 24,
+    "mathHolds": 0,
+    "totalPoints": 100,
+    "questions": [
+      {
+        "qid": 1,
+        "independentValue": "②",
+        "storedAnswer": "②",
+        "basis": "시작점 C에서 A,B가 같은 방향이다.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 3
+      },
+      {
+        "qid": 2,
+        "independentValue": "④",
+        "storedAnswer": "④",
+        "basis": "40+70=110, 180−40=140, 차 30°",
+        "status": "MATCH",
+        "conditions": "기출 실제 배치/수리 발문 확인",
+        "points": 3
+      },
+      {
+        "qid": 3,
+        "independentValue": "①",
+        "storedAnswer": "①",
+        "basis": "AD∥BC이고 수선의 발 B이다. 평면 위에서 꼬인 위치 불가, 대각선 수직은 일반 성질 아님.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 4
+      },
+      {
+        "qid": 4,
+        "independentValue": "③",
+        "storedAnswer": "③",
+        "basis": "점 Q에서의 각을 P로 옮길 때 같은 반지름의 두 호와 동위각을 이용, ㄱ·ㄴ.",
+        "status": "MATCH",
+        "conditions": "기출 실제 배치/수리 발문 확인",
+        "points": 4
+      },
+      {
+        "qid": 5,
+        "independentValue": "⑤",
+        "storedAnswer": "⑤",
+        "basis": "n−3=9에서 n=12, 12×9/2=54.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 4
+      },
+      {
+        "qid": 6,
+        "independentValue": "②",
+        "storedAnswer": "②",
+        "basis": "120/40=3배라 호의 길이는 12 cm.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 3
+      },
+      {
+        "qid": 7,
+        "independentValue": "④",
+        "storedAnswer": "④",
+        "basis": "A–B–C 순서를 명시한 뒤 중점 간 10=(3t+t)/2로 t=5, AB=15cm.",
+        "status": "MATCH",
+        "conditions": "기출 실제 배치/수리 발문 확인",
+        "points": 4
+      },
+      {
+        "qid": 8,
+        "independentValue": "①",
+        "storedAnswer": "①",
+        "basis": "두 끝점에 직교 모서리 각 2개, 평행 3개와 기준·인접 5개를 빼면 꼬인 모서리 4개. 합 8.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 4
+      },
+      {
+        "qid": 9,
+        "independentValue": "③",
+        "storedAnswer": "③",
+        "basis": "두 번 꺾인 선에서 x=35+t, t+y=80, 합 115°.",
+        "status": "MATCH",
+        "conditions": "기출 실제 배치/수리 발문 확인",
+        "points": 4
+      },
+      {
+        "qid": 10,
+        "independentValue": "⑤",
+        "storedAnswer": "⑤",
+        "basis": "ㄱ은 4+5<10, ㄷ은 AAA 크기 미정. ㄴ은 SAS, ㄹ은 ASA로 결정.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 4
+      },
+      {
+        "qid": 11,
+        "independentValue": "②",
+        "storedAnswer": "②",
+        "basis": "세 변을 오름차순으로 써 (4,5,5), (2,6,6), (3,5,6), (4,4,6) 네 개.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 4
+      },
+      {
+        "qid": 12,
+        "independentValue": "④",
+        "storedAnswer": "④",
+        "basis": "△ACE≡△DCB (SAS, C의 끼인각 120°). E의 대응점은 B여서 ④는 일반적으로 성립하지 않는다. AE·BD 교차점에서 ∠APD는 60°.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 4
+      },
+      {
+        "qid": 13,
+        "independentValue": "①",
+        "storedAnswer": "①",
+        "basis": "내각은 각 120°,135°, 외각은 60°,45°.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 4
+      },
+      {
+        "qid": 14,
+        "independentValue": "③",
+        "storedAnswer": "③",
+        "basis": "n=360/36=10, 내각합=8×180=1440°.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 4
+      },
+      {
+        "qid": 15,
+        "independentValue": "⑤",
+        "storedAnswer": "⑤",
+        "basis": "중심각 AC=t, BD=2t. OB=OD라 ∠OBD=90−t, 평행선의 동위각으로 ∠AOC와 같아 t=45°.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 4
+      },
+      {
+        "qid": 16,
+        "independentValue": "②",
+        "storedAnswer": "②",
+        "basis": "△ABC가 정삼각형. D,E는 원지름이 만드는 직각의 발이라 양 변의 중점, ∠DOE=60°, 넓이 36π/6=6π. D,E는 각각 B,C 이외의 교점이라고 명시.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 4
+      },
+      {
+        "qid": 17,
+        "independentValue": "④",
+        "storedAnswer": "④",
+        "basis": "같은 평면에 수직인 두 직선의 방향이 같다.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 5
+      },
+      {
+        "qid": 18,
+        "independentValue": "①",
+        "storedAnswer": "①",
+        "basis": "△ACD≡△BCE, ∠BDC+∠BEC=360−70−60=230°, ∠ADB=360−230=130°.",
+        "status": "MATCH",
+        "conditions": "기출 실제 배치/수리 발문 확인",
+        "points": 5
+      },
+      {
+        "qid": 19,
+        "independentValue": "③",
+        "storedAnswer": "③",
+        "basis": "X=AD∩BE. 사각형 XBCD의 세 각 합 360−t, 오목사각형 AXEF의 두 각 합 t−30이므로 합 330°.",
+        "status": "MATCH",
+        "conditions": "기출 실제 배치/수리 발문 확인",
+        "points": 4
+      },
+      {
+        "qid": 20,
+        "independentValue": "⑤",
+        "storedAnswer": "⑤",
+        "basis": "처음 3/4원 r7, 양 옆으로 1/4원 r2와 r3. 합 (147+4+9)π/4=40π.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 5
+      },
+      {
+        "qid": 21,
+        "independentValue": "7:8",
+        "storedAnswer": "$7 : 8$",
+        "basis": "AB=3t, BC=4t면 MN=AC/2=7t/2.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 5
+      },
+      {
+        "qid": 22,
+        "independentValue": "45°",
+        "storedAnswer": "$45^\\circ$",
+        "basis": "OA,OC,OD,OE,OB 순서, ∠COE=(∠AOD+∠BOD)/4=45°.",
+        "status": "MATCH",
+        "conditions": "기출 실제 배치/수리 발문 확인",
+        "points": 4
+      },
+      {
+        "qid": 23,
+        "independentValue": "(6+4π)cm; (12π−9√3)cm²",
+        "storedAnswer": "둘레: $(6 + 4\\pi)\\text{ cm}$, 넓이: $(12\\pi - 9\\sqrt{3})\\text{ cm}^2$",
+        "basis": "AB=AE=BE=6. 호 두 개의 길이 각 2π, 넓이는 반지름 6의 60° 부채꼴 두 개에서 한 변 6의 정삼각형 한 개를 뺀다.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 5
+      },
+      {
+        "qid": 24,
+        "independentValue": "△ABD≡△BCE, SAS; 120°",
+        "storedAnswer": "(1) $\\triangle ABD \\equiv \\triangle BCE$ (SAS 합동), (2) $120^\\circ$",
+        "basis": "AB=BC, BD=CE, 끼인각 B=C=60°. BAD=CBE=α라 ∠APE=α+(60°−α)=60°이고 맞꼭지각 BPD=60°. 나머지 두 내각 합 120°. D,E는 각 변 내부점이어야 퇴화하지 않는다.",
+        "status": "MATCH",
+        "conditions": "발문·보기",
+        "points": 6
+      }
+    ],
+    "renderStatus": "IN_PROGRESS",
+    "productionStatus": "NOT_RUN"
+  },
+  "figureRoles": [
+    {
+      "qid": 1,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q01.svg"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "기존 P의 A,B,C,D 순서와 무수치 선 그대로 사용할 수 있다."
+    },
+    {
+      "qid": 2,
+      "problem": {
+        "action": "new"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출 P/S의 60°,40° 중 첫 값은 70°로 바뀌며 합110°, y140°로 문항값이 달라진다. 유사1 P는 두 횡단선이 윗선에서 만나지 않는다."
+    },
+    {
+      "qid": 3,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q03.svg"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "직각사다리꼴의 수직 AB와 두 대각선을 기출·유사 모두 적절히 표시."
+    },
+    {
+      "qid": 4,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q04-audit-rework.svg"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "유사1 그림은 기울어진 선의 두 점 Q,P와 하·상단의 호를 표시한다."
+    },
+    {
+      "qid": 5,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "n−3와 대각선 개수식."
+    },
+    {
+      "qid": 6,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "같은 원의 호 길이 3배."
+    },
+    {
+      "qid": 7,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q07.svg"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "유사1 P에 A,M,B,N,C 순서와 MN=10cm가 모두 맞음."
+    },
+    {
+      "qid": 8,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q08-quality-v4.svg"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "유사1 P는 정육면체의 임의 기준 모서리를 붉게 표시. 절단 기출 도형은 해당하지 않음."
+    },
+    {
+      "qid": 9,
+      "problem": {
+        "action": "new"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출 P/S의 정확한 두 번 꺾인 선에서 30°,75°를 35°,80°로 교정해야 함. 기존 유사1은 한 번 꺾여 사용 불가."
+    },
+    {
+      "qid": 10,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "네 꼭짓점 자료별 삼각형 성립과 합동 조건."
+    },
+    {
+      "qid": 11,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "정수 변 4개 조합 나열."
+    },
+    {
+      "qid": 12,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q12-audit-rework.svg"
+      },
+      "solution": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_기출/q12-solution.svg"
+      },
+      "reason": "정삼각형 두 개가 같은 쪽, A,C,B 일직선이고 AE,BD 교차. 기출 S의 두 120° 및 대응변은 실제 일치."
+    },
+    {
+      "qid": 13,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "정육각형·정팔각형 일반 외/내각, 이전 오각형 포함 도형은 부적합."
+    },
+    {
+      "qid": 14,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "10각형 내각 합."
+    },
+    {
+      "qid": 15,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q15.svg"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "유사1의 루트 도형에는 길이 수치가 없고 OC/BD, O,D와 반원의 둘레가 일치. S의 호길이/배수 실제 라벨 확인 후 합당한 경우 재사용."
+    },
+    {
+      "qid": 16,
+      "problem": {
+        "action": "new"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출 A=50°와 65°,80° 해설 수치, 유사1은 D,E가 실제로 AB,AC 위에 놓이지 않음."
+    },
+    {
+      "qid": 17,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "같은 평면의 법선 방향 판정."
+    },
+    {
+      "qid": 18,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_기출/q18.png"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출 문제 자체에는 각도 숫자가 전혀 없고 정삼각형 배치와 D,E가 정확히 맞음. 기출·유사1 해설 80°/75°가 인쇄되어 70°일 때 그대로 사용할 수 없음."
+    },
+    {
+      "qid": 19,
+      "problem": {
+        "action": "new"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출 AFE 라벨이 실제로 20°이고 목표는 30°. 유사1은 완전히 다른 일반 오각별."
+    },
+    {
+      "qid": 20,
+      "problem": {
+        "action": "new"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출은 4×3와 줄6, 유사1은 5×3·줄6, 대상은 5×4·줄7. 해설의 3/4원과 두 사분원 장면 필요."
+    },
+    {
+      "qid": 21,
+      "problem": {
+        "action": "text"
+      },
+      "solution": {
+        "action": "text"
+      },
+      "reason": "AB:BC=3:4 및 MN:BC=7:8. 이전 해설의 기출 2:3 사용 불가."
+    },
+    {
+      "qid": 22,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q22.svg"
+      },
+      "solution": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_유사/q22-solution.svg"
+      },
+      "reason": "유사1 같은 분수 1/4·동일 반직선 순서. 일반 배치 그대로 재사용."
+    },
+    {
+      "qid": 23,
+      "problem": {
+        "action": "new"
+      },
+      "solution": {
+        "action": "new"
+      },
+      "reason": "기출 8cm를 6cm로 표시해야 하고 유사1은 다른 꼭짓점 B/D와 렌즈 모양 영역. 학생용 원호 2개와 선분 경계를 명시."
+    },
+    {
+      "qid": 24,
+      "problem": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_기출/q24.png"
+      },
+      "solution": {
+        "action": "reuse",
+        "archive": "archive/assets/images/26_신흥중_2학기_중간_중1_기출/q24-solution.svg"
+      },
+      "reason": "기출은 같은 그림·같은 (2) PBD+PDB, 각 표시 자체에는 정답 값이 없다."
+    }
+  ]
+}

@@ -14,7 +14,7 @@
     "stageJs": "similar-intake-staging/converted/1_5lsjlaWyFtY1Wwof3_RRdOE6M_cSbT6ZGEITVH-YQU/c9d6b5979baa3560ca325d4a31d7ea7f979c31e25eab61ded64850103cc80220.js"
   },
   "linkedArchivePath": "archive/exams/similar/high/h2/1final/26_제일고_1학기_기말_고2_대수_유사.js",
-  "result": "ALL_21_STEMS_CHOICES_KEYS_POINTS_SOLUTIONS_MATCH_EXISTING; FIGURE_FOLLOWUP",
+  "result": "LINK_EXISTING_EXACT_21; LOCAL_REQUIRED_FIGURE_REPAIR_READY",
   "newExamPR": "NOT_APPLICABLE_EXISTING_SET",
   "reconversion": "PASS 21/21 original linked (exact source MD and staging JS)",
   "axisMatches": {
@@ -167,7 +167,9 @@
       "solutionVisual": "EXEMPT",
       "figureReason": "사인법칙으로 BC=2×6×sin45°=6√2. 작도·그래프의 해석을 요구하지 않는다.",
       "existingP": null,
-      "existingS": null
+      "existingS": null,
+      "mandatoryChoiceSortDiagnostic": "FAIL_ORIGINAL_ORDER_PRESERVED",
+      "keyValueVerified": true
     },
     {
       "qid": 2,
@@ -271,7 +273,9 @@
       "solutionVisual": "EXEMPT",
       "figureReason": "b8=10+15d=100이라서 d=6. a8=5+7×6=47. 작도·그래프의 해석을 요구하지 않는다.",
       "existingP": null,
-      "existingS": null
+      "existingS": null,
+      "mandatoryChoiceSortDiagnostic": "FAIL_ORIGINAL_ORDER_PRESERVED",
+      "keyValueVerified": true
     },
     {
       "qid": 10,
@@ -284,7 +288,9 @@
       "solutionVisual": "EXEMPT",
       "figureReason": "cos(kπ)는 홀수에서 −1, 짝수에서 1이다. 15−21=−6. 작도·그래프의 해석을 요구하지 않는다.",
       "existingP": null,
-      "existingS": null
+      "existingS": null,
+      "mandatoryChoiceSortDiagnostic": "FAIL_ORIGINAL_ORDER_PRESERVED",
+      "keyValueVerified": true
     },
     {
       "qid": 11,
@@ -310,7 +316,9 @@
       "solutionVisual": "EXEMPT",
       "figureReason": "두 각의 합을 차례로 4t,5t,3t라 두면 12t=360°, t=30°. A=(120+150−90)/2=90°로 BC=지름 12. 작도·그래프의 해석을 요구하지 않는다.",
       "existingP": null,
-      "existingS": null
+      "existingS": null,
+      "mandatoryChoiceSortDiagnostic": "FAIL_ORIGINAL_ORDER_PRESERVED",
+      "keyValueVerified": true
     },
     {
       "qid": 13,
@@ -333,10 +341,12 @@
       "blindDerivation": "BC=√k, OC=k, AC=3√k여서 등비중항 조건 k²=3k. k>0이므로 3.",
       "storedKeyVerified": true,
       "problemVisual": "EXEMPT",
-      "solutionVisual": "BENEFICIAL_MISSING",
+      "solutionVisual": "OPTIONAL: text solution sufficient; supplemental plan kept local only",
       "figureReason": "함수와 수직선은 발문에 완전히 주어졌다. A,B,C의 위아래 순서와 세 길이를 비교하는 그래프가 해설을 보완한다.",
       "existingP": null,
-      "existingS": null
+      "existingS": null,
+      "mandatoryChoiceSortDiagnostic": "FAIL_ORIGINAL_ORDER_PRESERVED",
+      "keyValueVerified": true
     },
     {
       "qid": 15,
@@ -358,8 +368,8 @@
       "storedAnswer": "③",
       "blindDerivation": "C에서 AC를 x축으로 두면 코사인법칙으로 cos C=8/17. B=(8,15), D=(8,0), 원 중심 (4,15/2), 반지름 17/2이다. 작은 호 중점 E=(4,−1)에서 밑변 CD=8까지 높이 1, 넓이 4.",
       "storedKeyVerified": true,
-      "problemVisual": "PRESENT_EXTRA_SOLUTION_LINE",
-      "solutionVisual": "REQUIRED_MISSING",
+      "problemVisual": "CORRECTED_OFFICIAL_ENGINE; removed BD",
+      "solutionVisual": "CREATED_OFFICIAL_ENGINE; BD, OH, H, CH=4, OH=15/2",
       "figureReason": "명시한 AB, AC, BC, CE, DE 및 호 외에 BD가 표시되어 검토했다. 해설에서 새 중심 O와 현 CD의 중점 H를 연결한 OH 및 EH, BD를 사용한다.",
       "existingP": "assets/images/26_제일고_1학기_기말_고2_대수_유사/q16-problem.svg",
       "existingS": null
@@ -372,7 +382,7 @@
       "blindDerivation": "OP=√34. 삼각형 OAP 넓이에서 A에서 OP에 내린 높이=15/√34. 접현 AB는 두 배라 30/√34=(15/17)√34이며 b−a=2.",
       "storedKeyVerified": true,
       "problemVisual": "EXISTING_MATCHED",
-      "solutionVisual": "REQUIRED_MISSING",
+      "solutionVisual": "CREATED_OFFICIAL_ENGINE; OP perpendicular chord AB at M",
       "figureReason": "문제 그림에서 OA=3, AP=5, 두 접점과 직각이 맞다. 해설은 OP와 AB의 교점 M 및 높이 AM으로 현 길이를 계산한다.",
       "existingP": "assets/images/26_제일고_1학기_기말_고2_대수_유사/q17-problem.svg",
       "existingS": null
@@ -398,7 +408,7 @@
       "blindDerivation": "두 직선의 기울기 3, −2에서 예각의 탄젠트 절댓값은 |(3+2)/(1−6)|=1이다. 요구한 둔각은 180°−45°=135°.",
       "storedKeyVerified": true,
       "problemVisual": "EXISTING_MATCHED",
-      "solutionVisual": "BENEFICIAL_MISSING",
+      "solutionVisual": "OPTIONAL: text solution sufficient; supplemental plan kept local only",
       "figureReason": "기존 문제 그림의 오른쪽 둔각과 두 식이 맞다. 해설은 두 직선 위의 구체적 점 P(1,3), Q(1,-2), 삼각형 OPQ를 구성한다. θ에 도 기호가 덧붙은 표기 사항도 보존했다.",
       "existingP": "assets/images/26_제일고_1학기_기말_고2_대수_유사/q19-problem.svg",
       "existingS": null
@@ -430,10 +440,148 @@
       "existingS": null
     }
   ],
-  "visualFollowup": "INITIAL_REVIEW; q14S/q16P/q16S/q17S/q19S under local engine review",
+  "visualFollowup": "q16P replace, q16S and q17S create; q17P and q19P reuse. Optional q14S and q19S not linked.",
   "independentReviewerSecondPass": "NOT_RUN",
   "existingPublishedSHA": "626ad6720c22920db255f6ef035cdbd5a983fe14",
   "visualChangePR": "NOT_RUN",
-  "originalIntakePR": 2815,
-  "originalMergeSha": "89cde1d2d34a947f4af7556fa8605f6257e5a9ae"
+  "localDelivery": {
+    "commit": "771094267484f63ba69eaf159f1bebaff774dea2",
+    "branch": "intake/2026-jeil-h2-algebra-existing-figures",
+    "base": "72ad95094d7b38ec0fd614e18ac5bf421a77101d",
+    "files": [
+      "archive/exams/similar/high/h2/1final/26_제일고_1학기_기말_고2_대수_유사.js",
+      "archive/exams/similar/high/h2/1final/26_제일고_1학기_기말_고2_대수_유사.4slot.json",
+      "archive/exams/similar/high/h2/1final/26_제일고_1학기_기말_고2_대수_유사.meta-q01-q21.json",
+      "archive/assets/images/26_제일고_1학기_기말_고2_대수_유사/q16-problem.svg",
+      "archive/assets/images/26_제일고_1학기_기말_고2_대수_유사/q16-solution.svg",
+      "archive/assets/images/26_제일고_1학기_기말_고2_대수_유사/q17-solution.svg",
+      "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사/q16-problem.plan.json",
+      "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사/q16-solution.plan.json",
+      "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사/q17-solution.plan.json"
+    ],
+    "blob": "ed77c143a8f2523b911f4cbad1cd186b01591c09",
+    "exactPreviouslyLinkedPath": "archive/exams/similar/high/h2/1final/26_제일고_1학기_기말_고2_대수_유사.js",
+    "changedContentCount": 0,
+    "changedChoicesCount": 0,
+    "changedAnswersCount": 0,
+    "changedUidsCount": 0,
+    "math": "21/21 independently verified; all scores and solutions preserved",
+    "checks": {
+      "sol-390": {
+        "questionLabels": 21,
+        "images": 2,
+        "omitted": [],
+        "mathJaxErrors": [],
+        "failedLoaderRequests": [
+          [
+            404,
+            "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/index.json"
+          ],
+          [
+            404,
+            "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/svg-alt/428295b17be7a686f66e9c8e2eb11a96.json"
+          ],
+          [
+            404,
+            "http://127.0.0.1:8764/archive/data/svg-accessibility-index.js?v=20261014.1"
+          ]
+        ]
+      },
+      "exam-390": {
+        "questionLabels": 21,
+        "images": 3,
+        "omitted": [],
+        "mathJaxErrors": [],
+        "failedLoaderRequests": [
+          [
+            404,
+            "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/index.json"
+          ],
+          [
+            404,
+            "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/svg-alt/428295b17be7a686f66e9c8e2eb11a96.json"
+          ],
+          [
+            404,
+            "http://127.0.0.1:8764/archive/data/svg-accessibility-index.js?v=20261014.1"
+          ]
+        ]
+      },
+      "exam-1440": {
+        "questionLabels": 21,
+        "images": 3,
+        "omitted": [],
+        "mathJaxErrors": [],
+        "failedLoaderRequests": [
+          [
+            404,
+            "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/index.json"
+          ],
+          [
+            404,
+            "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/svg-alt/428295b17be7a686f66e9c8e2eb11a96.json"
+          ],
+          [
+            404,
+            "http://127.0.0.1:8764/archive/data/svg-accessibility-index.js?v=20261014.1"
+          ]
+        ]
+      },
+      "sol-1440": {
+        "questionLabels": 21,
+        "images": 2,
+        "omitted": [],
+        "mathJaxErrors": [],
+        "failedLoaderRequests": [
+          [
+            404,
+            "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/index.json"
+          ],
+          [
+            404,
+            "http://127.0.0.1:8764/archive/data/archive2-catalog-shards-v1/svg-alt/428295b17be7a686f66e9c8e2eb11a96.json"
+          ],
+          [
+            404,
+            "http://127.0.0.1:8764/archive/data/svg-accessibility-index.js?v=20261014.1"
+          ]
+        ]
+      }
+    },
+    "officialChoiceOrder": "FAIL inherited q1/q9/q10/q12/q14, values, keys and original order preserved per instruction",
+    "assetScope": {
+      "published": [
+        "q16-problem",
+        "q16-solution",
+        "q17-solution"
+      ],
+      "optionalRetainedLocally": [
+        "q14-solution",
+        "q19-solution"
+      ]
+    },
+    "production": "NOT_RUN"
+  },
+  "existingPR": 2815,
+  "existingMergeSha": "89cde1d2d34a947f4af7556fa8605f6257e5a9ae",
+  "requiredFigureRepair": {
+    "branch": "intake/2026-jeil-h2-algebra-existing-figures",
+    "sha": "3edb5cc29880c177a8ed75b757378aac23840deb",
+    "files": [
+      "archive/exams/similar/high/h2/1final/26_제일고_1학기_기말_고2_대수_유사.js",
+      "archive/exams/similar/high/h2/1final/26_제일고_1학기_기말_고2_대수_유사.4slot.json",
+      "archive/exams/similar/high/h2/1final/26_제일고_1학기_기말_고2_대수_유사.meta-q01-q21.json",
+      "archive/assets/images/26_제일고_1학기_기말_고2_대수_유사/q16-problem.svg",
+      "archive/assets/images/26_제일고_1학기_기말_고2_대수_유사/q16-solution.svg",
+      "archive/assets/images/26_제일고_1학기_기말_고2_대수_유사/q17-solution.svg",
+      "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사/q16-problem.plan.json",
+      "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사/q16-solution.plan.json",
+      "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사/q17-solution.plan.json"
+    ],
+    "blob": "ed77c143a8f2523b911f4cbad1cd186b01591c09",
+    "sourceChange": "발문·보기·정답·해설·배점 21/21 byte 일치",
+    "localScreens": "390/1440, 수식오류·본문 대체 0",
+    "choiceOrderCheck": "Q1·9·10·12·14 권장 정렬 불일치. 기존 위치의 정답과 보기는 모두 맞고 원문 보존.",
+    "production": "NOT_RUN"
+  }
 }
