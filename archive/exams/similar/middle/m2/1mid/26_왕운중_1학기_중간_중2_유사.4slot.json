@@ -1,7 +1,7 @@
 {
   "schemaVersion": "archive-meta-4slot-v0",
   "sourceArchiveFile": "similar/middle/m2/1mid/26_왕운중_1학기_중간_중2_유사.js",
-  "sourceGitBlobSha": "d21a763a9c7c7e82e5181646962c3242c01768f3",
+  "sourceGitBlobSha": "fe35115748289bf58a7e2b511ed8bc4fe8297b3b",
   "dictionaryVersion": "term-dict-v1.6-2026-11-15",
   "judgedBy": {
     "agent": "similar-import-draft",
@@ -161,23 +161,36 @@
       "sourceOrdinal": 6,
       "format": "단일 정답",
       "slots": {
-        "given": [],
+        "given": [
+          {
+            "term": "분수",
+            "src": "stem",
+            "quote": "날짜 $a$월 $b$일을 분수"
+          }
+        ],
         "goal": [
           {
-            "term": "값",
+            "term": "성립조건",
             "src": "stem",
-            "quote": "수가 20개야."
+            "quote": "옳은 설명을 한 학생을 모두 고른 것은"
           }
         ],
         "method": [
           {
-            "term": "정리",
+            "term": "기약분수",
             "src": "solution",
-            "quote": "$1$보다 작은",
-            "evidenceType": "NAMED"
+            "quote": "약분 후 기약분수의 분모의 소인수가",
+            "evidenceType": "NAMED",
+            "justification": "평년 2월 3~28일 중 약분하여 분모의 소인수가 2, 5뿐인 일곱 분모를 찾는다. 26−7=19이므로 민준, 서아만 참이다."
           }
         ],
-        "condition": []
+        "condition": [
+          {
+            "term": "부등식",
+            "src": "stem",
+            "quote": "$1$보다 작은 분수"
+          }
+        ]
       },
       "steps": [],
       "scenarioNote": "",

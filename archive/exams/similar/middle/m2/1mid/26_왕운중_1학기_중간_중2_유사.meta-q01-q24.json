@@ -3,7 +3,7 @@
   "requestId": "26_왕운중_1학기_중간_중2_유사-candidate-v1",
   "examUid": "26_왕운중_1학기_중간_중2_유사",
   "sourceArchiveFile": "archive/exams/similar/middle/m2/1mid/26_왕운중_1학기_중간_중2_유사.js",
-  "expectedSourceBlobSha1": "d21a763a9c7c7e82e5181646962c3242c01768f3",
+  "expectedSourceBlobSha1": "fe35115748289bf58a7e2b511ed8bc4fe8297b3b",
   "expectedQuestionCount": 24,
   "approval": {
     "type": "CANDIDATE_CREATION_GATE",
@@ -331,7 +331,7 @@
         "subUnitKey": "M2-01-REPEATING_DECIMAL",
         "subUnit": "유리수와 순환소수",
         "conceptClusterKey": "REPEATING_DECIMAL",
-        "problemTypeKey": "PT_M2_MONOMIAL_MULTIPLICATION_DIVISION",
+        "problemTypeKey": "PT_M2_FINITE_DECIMAL",
         "templateKey": "",
         "crossConceptKeys": [
           "CC_FRACTION_ARITHMETIC",
@@ -342,7 +342,7 @@
         ],
         "integrationPattern": "CASE_BRANCH",
         "difficultyBucket": 2,
-        "difficultyConfidence": "high",
+        "difficultyConfidence": "medium",
         "difficultyBoundaryFlag": "NONE",
         "sourceQid": 6,
         "variationType": "NUMERIC",
@@ -355,14 +355,13 @@
           "createdAt": "2026-11-12",
           "createdAtSource": "변환 마크다운 헤더의 generatedAt"
         },
-        "rpmPrimaryRecordId": "M2-RPM-119",
         "metaRationale": {
           "draftTier": "SINGLE_MODEL_DRAFT",
-          "unit": "M2-01 / M2-01-REPEATING_DECIMAL: 다음 보기는 세 학생이 어느 날의 날짜 $a$월 $b$",
-          "curriculum": "M2-RPM-119: Q6번 문제로 유리수와 순환소수 단원의 RPM M2-RPM-119 유형에 해당하며 수식 조건은 20인 Q6 문항이다",
-          "problemType": "Q6번 문제로 유리수와 순환소수 단원의 핵심 개념을 확인하는 유형이며 수식 조건은 20인 Q6 문항이다",
-          "difficulty": "Q6번 문제로 유리수와 순환소수 단원의 기본 개념과 계산을 적용하는 난이도 2 문항이며 수식 조건은 20인 Q6 문항이다",
-          "condition": "COND_NATURAL: 4칸 condition 칸이 비어 있다.",
+          "unit": "M2-01 / M2-01-REPEATING_DECIMAL: 기약분수의 분모 소인수",
+          "curriculum": "M2-RPM-120: 유한소수가 되는 분모를 판단한다. 평년 2월 3~28일 중 약분하여 분모의 소인수가 2, 5뿐인 일곱 분모를 찾는다. 26−7=19이므로 민준, 서아만 참이다.",
+          "problemType": "평년 2월 3~28일 중 약분하여 분모의 소인수가 2, 5뿐인 일곱 분모를 찾는다. 26−7=19이므로 민준, 서아만 참이다.",
+          "difficulty": "2월에 2/b를 약분하여 홀수와 짝수를 각각 세야 하지만 새로운 정의를 조합할 필요는 없다. 평년 2월 3~28일 중 약분하여 분모의 소인수가 2, 5뿐인 일곱 분모를 찾는다. 26−7=19이므로 민준, 서아만 참이다.",
+          "condition": "COND_NATURAL: 4칸 condition: 부등식",
           "crossConcept": "CC_FRACTION_ARITHMETIC, CC_NUMBER_OF_ELEMENTS: 원천 마크다운 값, 재판정 안 함",
           "integration": "CASE_BRANCH: 원천 마크다운 값, 재판정 안 함"
         },
@@ -371,10 +370,11 @@
           "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
           "solution": "EXEMPT",
           "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
-        }
+        },
+        "rpmPrimaryRecordId": "M2-RPM-120"
       },
       "hold": "",
-      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+      "reason": "DRAFT_SINGLE_MODEL (기존 문항 6번 검토)"
     },
     {
       "questionUid": "qid_v1_b6b6c64a1a3372c3ad5b3fd10696f27e517137eb95b1140adb0a6facb7bbf9bf",

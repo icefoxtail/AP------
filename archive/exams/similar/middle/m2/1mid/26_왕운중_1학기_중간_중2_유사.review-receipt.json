@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "archive-independent-exam-review-receipt-v1",
+  "examUid": "26_왕운중_1학기_중간_중2_유사",
+  "candidateJsPath": "archive/exams/similar/middle/m2/1mid/26_왕운중_1학기_중간_중2_유사.js",
+  "candidateMetaPath": "archive/exams/similar/middle/m2/1mid/26_왕운중_1학기_중간_중2_유사.meta-q01-q24.json",
+  "candidateGitBlobSha1": "fe35115748289bf58a7e2b511ed8bc4fe8297b3b",
+  "reviewTimestamp": "2026-12-05T00:00:00+09:00",
+  "reviewerRole": "INDEPENDENT_EXAM_AUDITOR_AND_TEACHER",
+  "reviewRound": 1,
+  "overallVerdict": "PARTIAL",
+  "signOffStatus": "PARTIAL_NOT_FOR_RELEASE",
+  "reviewer": "독립 풀이 대조",
+  "blindFirstPass": {
+    "totalSolved": 1,
+    "answerMatches": 1,
+    "answerMismatches": 0,
+    "ambiguousStems": 0,
+    "freezeFile": "판정 기록 judgment/qNN.json 의 review.reviewerSolvedAnswer (저장소 밖 보관)",
+    "method": "검수자가 각 문항을 직접 풀어 reviewerSolvedAnswer 를 적은 뒤 저장 정답과 대조했다. 풀이 답이 비어 있으면 이 영수증을 만들지 않는다."
+  },
+  "questionsReview": [
+    {
+      "qid": 6,
+      "blindFrozenAnswer": "②",
+      "candidateAnswer": "②",
+      "match": true,
+      "method": "평년 2월 3~28일 중 약분하여 분모의 소인수가 2, 5뿐인 일곱 분모를 찾는다. 26−7=19이므로 민준, 서아만 참이다."
+    }
+  ],
+  "metaReview": {
+    "note": "검수 문항 1개: PASS 0, FIXED 1, HOLD 0. approval.reviewStatus=independent_review_passed, reviewPassCount=1."
+  },
+  "reviewerEdits": [
+    "Q6 problemTypeKey: \"PT_M2_MONOMIAL_MULTIPLICATION_DIVISION\" -> \"PT_M2_FINITE_DECIMAL\" (분수 2/b를 기약분수로 나타내 유한소수 여부를 확인한다.)"
+  ],
+  "defects": [],
+  "unresolvedDefects": [],
+  "NOT_RUN": [
+    "Chrome 렌더 확인",
+    "tools/run-tests.js 전체 및 check-archive2-runtime (병합 직전)",
+    "수학 내용 이중 독립 검수"
+  ],
+  "partial": {
+    "reviewedQids": [
+      6
+    ],
+    "totalQuestions": 24,
+    "note": "일부 문항만 검수한 시험 기록이다. 출고 근거로 쓰지 않는다."
+  },
+  "calendarClarification": "기존 해설의 2월 28일 가정을 발문에 명시. 순환소수의 날은 평년 19일이며 윤년은 20일.",
+  "otherQuestions": "나머지 23문항의 발문·보기·정답·해설·배점과 기존 4칸·확장 메타를 유지했다."
+}

@@ -270,7 +270,7 @@ window.questionBank = [
       "유리수와 순환소수"
     ],
     "wide": false,
-    "content": "다음 보기는 세 학생이 어느 날의 날짜 $a$월 $b$일을 분수 $\\dfrac{a}{b}$로 나타내는 활동을 하고 이에 대한 내용을 나눈 대화이다. 옳은 설명을 한 학생을 모두 고른 것은? (단, $1$보다 작은 분수로 나타낼 수 있는 날짜만 생각한다.) [4점]\n\n민준: 5월 20일은 분수를 소수로 나타내면 유한소수야.\n\n서아: $b=16$일 때, 분수가 순환소수가 되는 $a$는 존재하지 않아.\n\n하은: 2월은 분수가 순환소수가 되는 날의 개수가 20개야.",
+    "content": "다음 보기는 세 학생이 어느 날의 날짜 $a$월 $b$일을 분수 $\\dfrac{a}{b}$로 나타내는 활동을 하고 이에 대한 내용을 나눈 대화이다. 옳은 설명을 한 학생을 모두 고른 것은? (단, 2월이 28일까지인 평년을 기준으로 하며, $1$보다 작은 분수로 나타낼 수 있는 날짜만 생각한다.) [4점]\n\n민준: 5월 20일은 분수를 소수로 나타내면 유한소수야.\n\n서아: $b=16$일 때, 분수가 순환소수가 되는 $a$는 존재하지 않아.\n\n하은: 2월은 분수가 순환소수가 되는 날의 개수가 20개야.",
     "choices": [
       "민준",
       "민준, 서아",
@@ -283,7 +283,7 @@ window.questionBank = [
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
-    "problemTypeKey": "PT_M2_MONOMIAL_MULTIPLICATION_DIVISION",
+    "problemTypeKey": "PT_M2_FINITE_DECIMAL",
     "templateKey": "",
     "crossConceptKeys": [
       "CC_FRACTION_ARITHMETIC",
@@ -293,7 +293,7 @@ window.questionBank = [
       "COND_NATURAL"
     ],
     "integrationPattern": "CASE_BRANCH",
-    "rpmPrimaryRecordId": "M2-RPM-119",
+    "rpmPrimaryRecordId": "M2-RPM-120",
     "sourceQid": 6,
     "variationType": "NUMERIC",
     "problemPlanRef": "archive/exams/similar/middle/m2/1mid/26_왕운중_1학기_중간_중2_유사_plans/q06-problem.plan.json"
