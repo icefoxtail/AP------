@@ -896,6 +896,11 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "image": "assets/images/23_매산중_2학기_기말_중2_유사/q21-problem-reviewed.svg",
+    "imageAlt": "첫째 그림에서 D는 BC의 중점이고 G는 삼각형 ABC의 무게중심이며 삼각형 GDC의 넓이는 4 제곱센티미터이다. 둘째 그림은 각 A가 직각이고 AB는 9 cm, AC는 12 cm이다. D는 BC 위에 있고 G와 G′은 각각 삼각형 ABD와 ADC의 무게중심이다. D의 위치는 한 예이다.",
+    "imageCaption": "(1) G는 삼각형 ABC의 무게중심, D는 BC의 중점이며 삼각형 GDC의 넓이는 4 제곱센티미터이다. (2) 직각삼각형 ABC에서 AB는 9 cm, AC는 12 cm이고 D는 BC 위의 점이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_2학기_기말_중2_유사/q21-problem-reviewed.plan.json",
     "category": "도형의 닮음",
     "standardCourse": "중2",
     "curriculum": "2015",
