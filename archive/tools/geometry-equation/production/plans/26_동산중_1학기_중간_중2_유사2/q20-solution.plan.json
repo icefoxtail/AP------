@@ -1,0 +1,78 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "P1",
+            "hideName": true,
+            "value": "1",
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P2",
+            "hideName": true,
+            "value": "2",
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P3",
+            "hideName": true,
+            "value": "3",
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P4",
+            "hideName": true,
+            "value": "4",
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P5",
+            "hideName": true,
+            "value": "5",
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P6",
+            "hideName": true,
+            "value": "6",
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P7",
+            "hideName": true,
+            "value": "7",
+            "showValue": true,
+            "style": "FILLED"
+          }
+        ],
+        "band": false
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "자연수인 해"
+  },
+  "caption": "조건을 만족시키는 자연수는 일부터 칠까지이다.",
+  "accessibilityDescription": "수직선에 일부터 칠까지 일곱 자연수의 자리를 점으로 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "x는 자연수이고 x<22/3이다.",
+      "mappedTo": "numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "합을 구할 일곱 개의 자연수."
+  ]
+}

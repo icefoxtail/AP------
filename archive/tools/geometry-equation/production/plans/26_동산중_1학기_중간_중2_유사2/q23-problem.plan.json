@@ -1,0 +1,61 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "math": "3a-6b",
+        "text": "원기둥 높이"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 4,
+            "height": 11
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom",
+            "label": "2a"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "원뿔 모양 그릇"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 6,
+            "height": 12,
+            "orientation": "APEX_DOWN"
+          }
+        ],
+        "dims": [
+          {
+            "radius": "top",
+            "label": "3a"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "원기둥과 원뿔 모양 그릇의 밑면 반지름과 주어진 높이이다.",
+  "accessibilityDescription": "원기둥의 밑면 반지름은 2a이고 높이는 3a−6b이다. 원뿔의 밑면 반지름은 3a이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "원기둥 밑면 반지름 2a, 높이 3a-6b, 원뿔 밑면 반지름 3a.",
+      "mappedTo": "panels"
+    }
+  ],
+  "newVisualInformation": [
+    "각 반지름은 밑면의 중심에서 둘레까지, 원기둥 높이는 두 밑면 사이에 표시한다."
+  ]
+}

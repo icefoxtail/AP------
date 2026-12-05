@@ -1,0 +1,1015 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P1A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-32"
+            },
+            {
+              "kind": "integer",
+              "value": "96"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "96"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "100"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-39"
+            },
+            {
+              "kind": "integer",
+              "value": "98"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "29"
+            },
+            {
+              "kind": "integer",
+              "value": "100"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "96"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-11"
+            },
+            {
+              "kind": "integer",
+              "value": "100"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "P1C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P2A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-32"
+            },
+            {
+              "kind": "integer",
+              "value": "72"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P2B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "72"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P2C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "76"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P2L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-39"
+            },
+            {
+              "kind": "integer",
+              "value": "74"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P2R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-29"
+            },
+            {
+              "kind": "integer",
+              "value": "76"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P2K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "72"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P2S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "76"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P3A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-32"
+            },
+            {
+              "kind": "integer",
+              "value": "48"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P3B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "48"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P3C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "52"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P3L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-39"
+            },
+            {
+              "kind": "integer",
+              "value": "50"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P3R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-29"
+            },
+            {
+              "kind": "integer",
+              "value": "52"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P3K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "48"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P3S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "52"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C3",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "P3C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P4A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-32"
+            },
+            {
+              "kind": "integer",
+              "value": "24"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P4B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "24"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P4C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "28"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P4L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-39"
+            },
+            {
+              "kind": "integer",
+              "value": "26"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P4R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "29"
+            },
+            {
+              "kind": "integer",
+              "value": "28"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P4K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "24"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P4S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "28"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P5A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-32"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P5B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "32"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P5C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P5L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-39"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P5R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-29"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P5K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P5S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-13"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C5",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "P5C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayLines": [],
+  "displayPoints": [
+    "P1A",
+    "P1B",
+    "P1C",
+    "P1L",
+    "P1R",
+    "P1K",
+    "P1S",
+    "P2A",
+    "P2B",
+    "P2C",
+    "P2L",
+    "P2R",
+    "P2K",
+    "P2S",
+    "P3A",
+    "P3B",
+    "P3C",
+    "P3L",
+    "P3R",
+    "P3K",
+    "P3S",
+    "P4A",
+    "P4B",
+    "P4C",
+    "P4L",
+    "P4R",
+    "P4K",
+    "P4S",
+    "P5A",
+    "P5B",
+    "P5C",
+    "P5L",
+    "P5R",
+    "P5K",
+    "P5S"
+  ],
+  "displaySegments": [
+    {
+      "id": "S1",
+      "refs": [
+        "P1A",
+        "P1B"
+      ],
+      "arrow": "BOTH"
+    },
+    {
+      "id": "S2",
+      "refs": [
+        "P1S",
+        "P1R"
+      ],
+      "arrow": "END",
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "S3",
+      "refs": [
+        "P2A",
+        "P2B"
+      ],
+      "arrow": "BOTH"
+    },
+    {
+      "id": "S4",
+      "refs": [
+        "P2C",
+        "P2R"
+      ],
+      "arrow": "END",
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "S5",
+      "refs": [
+        "P3A",
+        "P3B"
+      ],
+      "arrow": "BOTH"
+    },
+    {
+      "id": "S6",
+      "refs": [
+        "P3S",
+        "P3R"
+      ],
+      "arrow": "END",
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "S7",
+      "refs": [
+        "P4A",
+        "P4B"
+      ],
+      "arrow": "BOTH"
+    },
+    {
+      "id": "S8",
+      "refs": [
+        "P4C",
+        "P4R"
+      ],
+      "arrow": "END",
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "S9",
+      "refs": [
+        "P5A",
+        "P5B"
+      ],
+      "arrow": "BOTH"
+    },
+    {
+      "id": "S10",
+      "refs": [
+        "P5S",
+        "P5R"
+      ],
+      "arrow": "END",
+      "emphasis": "BOLD"
+    }
+  ],
+  "displayCircles": [
+    "C1",
+    "C3",
+    "C5"
+  ],
+  "hiddenPointNames": [
+    "P1A",
+    "P1B",
+    "P1C",
+    "P1L",
+    "P1R",
+    "P1K",
+    "P1S",
+    "P2A",
+    "P2B",
+    "P2C",
+    "P2L",
+    "P2R",
+    "P2K",
+    "P2S",
+    "P3A",
+    "P3B",
+    "P3C",
+    "P3L",
+    "P3R",
+    "P3K",
+    "P3S",
+    "P4A",
+    "P4B",
+    "P4C",
+    "P4L",
+    "P4R",
+    "P4K",
+    "P4S",
+    "P5A",
+    "P5B",
+    "P5C",
+    "P5L",
+    "P5R",
+    "P5K",
+    "P5S"
+  ],
+  "unmarkedPointNames": [
+    "P1A",
+    "P1B",
+    "P1C",
+    "P1L",
+    "P1R",
+    "P1K",
+    "P1S",
+    "P2A",
+    "P2B",
+    "P2L",
+    "P2R",
+    "P2K",
+    "P2S",
+    "P3A",
+    "P3B",
+    "P3C",
+    "P3L",
+    "P3R",
+    "P3K",
+    "P3S",
+    "P4A",
+    "P4B",
+    "P4L",
+    "P4R",
+    "P4K",
+    "P4S",
+    "P5A",
+    "P5B",
+    "P5C",
+    "P5L",
+    "P5R",
+    "P5K",
+    "P5S"
+  ],
+  "coordinateCanvas": {
+    "width": 448,
+    "height": 496
+  },
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "N1",
+        "at": "P1L",
+        "text": "①",
+        "labelKind": "TEXT",
+        "anchor": "W"
+      },
+      {
+        "id": "T1",
+        "at": "P1K",
+        "text": "-3",
+        "labelKind": "MATH",
+        "anchor": "S"
+      },
+      {
+        "id": "N2",
+        "at": "P2L",
+        "text": "②",
+        "labelKind": "TEXT",
+        "anchor": "W"
+      },
+      {
+        "id": "T2",
+        "at": "P2K",
+        "text": "-3",
+        "labelKind": "MATH",
+        "anchor": "S"
+      },
+      {
+        "id": "N3",
+        "at": "P3L",
+        "text": "③",
+        "labelKind": "TEXT",
+        "anchor": "W"
+      },
+      {
+        "id": "T3",
+        "at": "P3K",
+        "text": "3",
+        "labelKind": "MATH",
+        "anchor": "S"
+      },
+      {
+        "id": "N4",
+        "at": "P4L",
+        "text": "④",
+        "labelKind": "TEXT",
+        "anchor": "W"
+      },
+      {
+        "id": "T4",
+        "at": "P4K",
+        "text": "3",
+        "labelKind": "MATH",
+        "anchor": "S"
+      },
+      {
+        "id": "N5",
+        "at": "P5L",
+        "text": "⑤",
+        "labelKind": "TEXT",
+        "anchor": "W"
+      },
+      {
+        "id": "T5",
+        "at": "P5K",
+        "text": "-3",
+        "labelKind": "MATH",
+        "anchor": "S"
+      }
+    ]
+  },
+  "caption": "각 수직선은 보기의 경계값과 그 옆으로 이어지는 범위를 나타낸다.",
+  "accessibilityDescription": "다섯 보기의 수직선이다. 첫째는 음의 삼에서 오른쪽으로 열린 범위, 둘째는 음의 삼에서 왼쪽으로 닫힌 범위, 셋째는 삼에서 왼쪽으로 열린 범위, 넷째는 삼에서 오른쪽으로 닫힌 범위, 다섯째는 음의 삼에서 왼쪽으로 열린 범위이다.",
+  "sourceConditions": [
+    {
+      "id": "choices",
+      "condition": "다섯 보기의 순서대로 경계값 -3, -3, 3, 3, -3 및 경계의 포함 여부와 방향을 표시한다.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "각 보기에서 끝점의 포함 여부와 왼쪽 또는 오른쪽 반직선을 확인한다."
+  ]
+}
