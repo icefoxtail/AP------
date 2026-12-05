@@ -1,0 +1,307 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "Aa",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Bb",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Cc",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Dd",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ee",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ff",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Gg",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Hh",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "Aa",
+    "Bb",
+    "Cc",
+    "Dd",
+    "Ee",
+    "Ff",
+    "Gg",
+    "Hh"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAa_Bb",
+      "refs": [
+        "Aa",
+        "Bb"
+      ]
+    },
+    {
+      "id": "sBb_Cc",
+      "refs": [
+        "Bb",
+        "Cc"
+      ]
+    },
+    {
+      "id": "sCc_Dd",
+      "refs": [
+        "Cc",
+        "Dd"
+      ]
+    },
+    {
+      "id": "sDd_Aa",
+      "refs": [
+        "Dd",
+        "Aa"
+      ]
+    },
+    {
+      "id": "sEe_Ff",
+      "refs": [
+        "Ee",
+        "Ff"
+      ]
+    },
+    {
+      "id": "sFf_Gg",
+      "refs": [
+        "Ff",
+        "Gg"
+      ]
+    },
+    {
+      "id": "sGg_Hh",
+      "refs": [
+        "Gg",
+        "Hh"
+      ]
+    },
+    {
+      "id": "sHh_Ee",
+      "refs": [
+        "Hh",
+        "Ee"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 480
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "e0",
+        "ownerSegment": "sAa_Bb",
+        "text": "2x+3"
+      },
+      {
+        "id": "e1",
+        "ownerSegment": "sEe_Ff",
+        "text": "2x-3"
+      }
+    ],
+    "regions": [
+      {
+        "id": "frame",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "Aa",
+              "Bb",
+              "Cc",
+              "Dd"
+            ]
+          }
+        ],
+        "holes": [
+          {
+            "polygon": [
+              "Ee",
+              "Ff",
+              "Gg",
+              "Hh"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "Aa",
+    "Bb",
+    "Cc",
+    "Dd",
+    "Ee",
+    "Ff",
+    "Gg",
+    "Hh"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "안쪽의 작은 정사각형을 잘라 내고 바깥쪽 테두리가 남았다.",
+  "sourceQuote": "정사각형에서 한 변의 길이가",
+  "accessibilityDescription": "한 변 2x+3인 바깥 정사각형과 한 변 2x−3인 안쪽 정사각형이 있다. 잘라 낸 안쪽은 하얗고 남은 테두리는 회색이다.",
+  "figureRole": "problem",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "정사각형에서 한 변의 길이가",
+      "mappedTo": [
+        "mathPlan",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "안쪽의 작은 정사각형을 잘라 내고 바깥쪽 테두리가 남았다."
+  ]
+}
