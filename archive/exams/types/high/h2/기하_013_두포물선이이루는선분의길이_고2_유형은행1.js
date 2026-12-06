@@ -205,6 +205,11 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/기하_013_두포물선이이루는선분의길이_고2_유형은행1/q05-problem.svg",
+    "imageAlt": "좌표축 위에 두 포물선 p₁,p₂와 점 A,B,O,F가 보인다. 두 포물선은 y축의 위아래 교점 C,D에서 만나고, B는 A와 초점 F의 중점이다. 선분 AB의 길이는 3이다.",
+    "imageCaption": "두 포물선 p₁,p₂와 x축 위의 점 A,B",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_013_두포물선이이루는선분의길이_고2_유형은행1/q05-problem.plan.json",
     "category": "이차곡선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -223,7 +228,7 @@ window.questionBank = [
       "이차곡선 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 좌표평면에서 $x$축 위의 두 점 $\\mathrm{A}, \\mathrm{B}$에 대하여 꼭짓점이 $\\mathrm{A}$인 포물선 $p_1$과 꼭짓점이 $\\mathrm{B}$인 포물선 $p_2$가 다음 세 조건을 만족한다.\n\n(가) $p_1$의 초점 $\\mathrm{F}$에 대하여 점 $\\mathrm{B}$는 선분 $\\mathrm{AF}$의 중점이고, $p_2$의 초점은 원점 $\\mathrm{O}$이다.\n(나) $p_1$과 $p_2$는 $y$축 위의 두 점 $\\mathrm{C}, \\mathrm{D}$에서 만난다.\n(다) $\\overline{\\mathrm{AB}} = 3$\n\n이때 삼각형 $\\mathrm{ABC}$의 넓이는? (단, 점 $\\mathrm{A}$의 $x$좌표는 음수이고, 점 $\\mathrm{B}$의 $x$좌표는 양수이다.) [그림: 좌표평면에서 $x$축 음의 부분에 점 $\\mathrm{A}$, 원점 $\\mathrm{O}$, $x$축 양의 부분에 점 $\\mathrm{B}$가 있고 $\\overline{\\mathrm{AB}} = 3$이 표시되어 있다. 꼭짓점이 $\\mathrm{A}$이고 오른쪽으로 열린 포물선 $p_1$과, 꼭짓점이 $\\mathrm{B}$이고 왼쪽으로 열린 포물선 $p_2$가 $y$축 위의 두 점 $\\mathrm{C}$(양의 부분), $\\mathrm{D}$(음의 부분)에서 만난다.]",
+    "content": "그림과 같이 좌표평면에서 $x$축 위의 두 점 $\\mathrm{A}, \\mathrm{B}$에 대하여 꼭짓점이 $\\mathrm{A}$인 포물선 $p_1$과 꼭짓점이 $\\mathrm{B}$인 포물선 $p_2$가 다음 세 조건을 만족한다.\n\n(가) $p_1$의 초점 $\\mathrm{F}$에 대하여 점 $\\mathrm{B}$는 선분 $\\mathrm{AF}$의 중점이고, $p_2$의 초점은 원점 $\\mathrm{O}$이다.\n(나) $p_1$과 $p_2$는 $y$축 위의 두 점 $\\mathrm{C}, \\mathrm{D}$에서 만난다.\n(다) $\\overline{\\mathrm{AB}} = 3$\n\n이때 삼각형 $\\mathrm{ABC}$의 넓이는? (단, 점 $\\mathrm{A}$의 $x$좌표는 음수이고, 점 $\\mathrm{B}$의 $x$좌표는 양수이다.)",
     "choices": [
       "$6(\\sqrt{2}-1)$",
       "$9(\\sqrt{2}-1)$",

@@ -53,6 +53,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/기하_024_타원의정의의활용-삼각형의둘레의길이와장_고2_유형은행1/q02-problem.svg",
+    "imageAlt": "가로로 긴 타원 위의 점 P, 두 초점 F,F′, PF′ 위의 수선의 발 H와 직각 표식이 표시된다. FP에는 발문에서 주어진 길이가 적혀 있다.",
+    "imageCaption": "타원 위 P, 두 초점 F,F′와 PF′ 위 수선의 발 H",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_024_타원의정의의활용-삼각형의둘레의길이와장_고2_유형은행1/q02-problem.plan.json",
     "category": "이차곡선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -71,7 +76,7 @@ window.questionBank = [
       "이차곡선 핵심 개념"
     ],
     "wide": false,
-    "content": "오른쪽 그림과 같이 두 초점 $\\mathrm{F}$, $\\mathrm{F}'$이 $x$축 위에 있는 타원 $\\frac{x^2}{64}+\\frac{y^2}{a}=1$ 위의 점 $\\mathrm{P}$가 $\\overline{\\mathrm{FP}}=10$을 만족시킨다. 점 $\\mathrm{F}$에서 선분 $\\mathrm{PF}'$에 내린 수선의 발 $\\mathrm{H}$에 대하여 $\\overline{\\mathrm{FH}}=4\\sqrt{6}$일 때, 상수 $a$의 값은? (단, $0<a<64$) [그림: 초점 $\\mathrm{F}(c, 0)$, $\\mathrm{F}'(-c, 0)$이 $x$축 위에 있는 타원 $\\frac{x^2}{64}+\\frac{y^2}{a}=1$ 위의 제$2$사분면의 점 $\\mathrm{P}$에서 선분 $\\mathrm{PF}'$에 점 $\\mathrm{F}$로부터 내린 수선의 발 $\\mathrm{H}$가 선분 $\\mathrm{PF}'$ 위에 있고, $\\angle \\mathrm{FHP}=90^\\circ$이다.]",
+    "content": "그림과 같이 두 초점 $\\mathrm{F}$, $\\mathrm{F}'$이 $x$축 위에 있는 타원 $\\frac{x^2}{64}+\\frac{y^2}{a}=1$ 위의 점 $\\mathrm{P}$가 $\\overline{\\mathrm{FP}}=10$을 만족시킨다. 점 $\\mathrm{F}$에서 선분 $\\mathrm{PF}'$에 내린 수선의 발 $\\mathrm{H}$에 대하여 $\\overline{\\mathrm{FH}}=4\\sqrt{6}$일 때, 상수 $a$의 값은? (단, $0<a<64$)",
     "choices": [
       "36",
       "38",

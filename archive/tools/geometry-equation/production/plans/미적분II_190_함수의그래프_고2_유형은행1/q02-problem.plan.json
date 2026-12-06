@@ -1,36 +1,123 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_PRODUCT_EXP_LOG: xe^(2x),2x ln x,x²e^(2x),(x-2)e^x,xe^(-2x) 다섯 비아핀 함수 패널 미지원",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "지수·로그가 포함된 다섯 그래프를 독립 좌표축과 보기 순서로 배치하고 열린 끝점을 유지하는 기능이 필요하다.",
+  "neededCapability": "FIVE_INDEPENDENT_EXPRESSION_CHOICE_PANELS",
+  "spec": {
+    "panelOrder": [
+      "①",
+      "②",
+      "③",
+      "④",
+      "⑤"
+    ],
+    "hideEquationsOnStudentFigure": true,
+    "panelDefinitions": [
+      {
+        "num": "①",
+        "function": "x*exp(2*x)",
+        "defined": "all reals",
+        "extrema": [
+          {
+            "kind": "MIN",
+            "x": "-1/2",
+            "numericLabel": false
+          }
+        ]
+      },
+      {
+        "num": "②",
+        "function": "2*x*ln(x)",
+        "defined": "x>0",
+        "leftEndpoint": {
+          "endpoint": [
+            "0",
+            "0"
+          ],
+          "state": "OPEN"
+        },
+        "extrema": [
+          {
+            "kind": "MIN",
+            "x": "1/e",
+            "numericLabel": false
+          }
+        ]
+      },
+      {
+        "num": "③",
+        "function": "x^2*exp(2*x)",
+        "defined": "all reals",
+        "extrema": [
+          {
+            "kind": "MAX",
+            "x": "-1",
+            "numericLabel": false
+          },
+          {
+            "kind": "MIN",
+            "x": "0",
+            "numericLabel": false
+          }
+        ]
+      },
+      {
+        "num": "④",
+        "function": "(x-2)*exp(x)",
+        "defined": "all reals",
+        "extrema": [
+          {
+            "kind": "MIN",
+            "x": "1",
+            "numericLabel": false
+          }
+        ],
+        "verticalIntercept": "-2"
+      },
+      {
+        "num": "⑤",
+        "function": "x*exp(-2*x)",
+        "defined": "all reals",
+        "extrema": [
+          {
+            "kind": "MAX",
+            "x": "1/2",
+            "numericLabel": false
+          }
+        ]
+      }
+    ],
+    "validation": [
+      "다섯 좌표축의 보기 순서",
+      "원점의 열린 끝",
+      "학생이 비교할 수 있도록 그림에 함수식을 덧붙이지 않음"
+    ]
+  },
+  "caption": "보기별 함수 그래프",
+  "accessibilityDescription": "보기 ①부터 ⑤까지의 그래프. ① 왼쪽에서 x축 아래에 있고 한 번 낮아진 뒤 원점을 지나 증가한다. ② x>0에서 그렸고 원점은 빈 점이다. 원점 아래로 내려갔다가 x=1에서 x축을 지난다. ③ 왼쪽에서 x축 위로 올라갔다가 내려와 원점에서 x축에 닿은 뒤 다시 증가한다. ④ x축 아래쪽에서 한 번 낮아진 뒤 x=2에서 x축을 지나 증가한다. ⑤ 원점을 지나 위로 올라갔다가 오른쪽으로 갈수록 x축에 위쪽에서 가까워진다.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "보기별 개형 y=xe^(2x)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_PRODUCT_EXP_LOG: xe^(2x),2x ln x,x²e^(2x),(x-2)e^x,xe^(-2x) 다섯 비아핀 함수 패널 미지원"
+      "condition": "독립 좌표평면 다섯 개",
+      "mappedTo": "spec"
     },
     {
       "id": "c2",
-      "condition": "보기별 개형 y=2x ln x (원점 빈 점)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_PRODUCT_EXP_LOG: xe^(2x),2x ln x,x²e^(2x),(x-2)e^x,xe^(-2x) 다섯 비아핀 함수 패널 미지원"
+      "condition": "②의 원점 빈 점",
+      "mappedTo": "spec"
     },
     {
       "id": "c3",
-      "condition": "보기별 개형 y=x²e^(2x)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_PRODUCT_EXP_LOG: xe^(2x),2x ln x,x²e^(2x),(x-2)e^x,xe^(-2x) 다섯 비아핀 함수 패널 미지원"
-    },
-    {
-      "id": "c4",
-      "condition": "보기별 개형 y=(x-2)e^x",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_PRODUCT_EXP_LOG: xe^(2x),2x ln x,x²e^(2x),(x-2)e^x,xe^(-2x) 다섯 비아핀 함수 패널 미지원"
-    },
-    {
-      "id": "c5",
-      "condition": "보기별 개형 y=xe^(-2x)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_PRODUCT_EXP_LOG: xe^(2x),2x ln x,x²e^(2x),(x-2)e^x,xe^(-2x) 다섯 비아핀 함수 패널 미지원"
+      "condition": "보기에는 번호와 곡선 개형만 표시",
+      "mappedTo": "spec"
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_PRODUCT_EXP_LOG: xe^(2x),2x ln x,x²e^(2x),(x-2)e^x,xe^(-2x) 다섯 비아핀 함수 패널 미지원",
-    "원문 원본 JS 불변. 임의의 수치 대체로 미지원 기하조건을 채우지 않는다."
+    "보기 ①부터 ⑤에 대응하는 곡선이 개별 좌표축에 놓인다. 두 번째 그래프의 원점은 빈 점이다."
   ],
-  "sourceQuote": "[그림: 보기 순서대로 $y=xe^{2x}$, $y=2x\\ln x$, $y=x^2e^{2x}$, $y=(x-2)e^x$, $y=xe^{-2x}$를 각각 그린다. 두 번째는 원점에 빈 점을 표시한다.]"
+  "sourceQuote": "보기 순서대로 $y=xe^{2x}$, $y=2x\\ln x$,",
+  "manualFallback": {
+    "trace": "calc190-choice-graphs-20261206",
+    "technique": "PRODUCTION_MATHJAX_AND_NOTO_OUTLINES_WITH_GRAPH_STYLES",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs"
+  }
 }
