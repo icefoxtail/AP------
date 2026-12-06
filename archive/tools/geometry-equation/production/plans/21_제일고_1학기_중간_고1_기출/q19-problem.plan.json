@@ -1,29 +1,83 @@
 {
   "capability": "solid-figure-v1",
   "solids": [
-    { "id": "s1", "kind": "PRISM", "base": { "kind": "RECT", "width": 1.072557, "depth": 1.072557 }, "height": 7.854886, "names": "........" }
+    {
+      "id": "s1",
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 1.072557,
+        "depth": 1.072557
+      },
+      "height": 7.854886,
+      "names": "........"
+    }
   ],
   "dims": [
-    { "edge": ["#b0", "#b1"], "label": "a" },
-    { "edge": ["#b1", "#b2"], "label": "b" },
-    { "edge": ["#b0", "#t0"], "label": "c" }
+    {
+      "edge": [
+        "#b0",
+        "#b1"
+      ],
+      "label": "a"
+    },
+    {
+      "edge": [
+        "#b1",
+        "#b2"
+      ],
+      "label": "b"
+    },
+    {
+      "edge": [
+        "#b0",
+        "#t0"
+      ],
+      "label": "c"
+    }
   ],
   "segments": [
-    { "from": "#b0", "to": "#t2", "style": "AUTO", "role": "REF" }
+    {
+      "from": "#b0",
+      "to": "#t2",
+      "style": "AUTO",
+      "role": "REF"
+    }
   ],
-  "solidCaption": { "text": "직육면체의 세 방향과 공간대각선" },
+  "solidCaption": {
+    "text": "직육면체의 세 방향과 공간대각선"
+  },
   "sourceQuote": "가로의 길이를 $a$, 세로의 길이를 $b$, 높이를 $c$",
-  "caption": "가로 a·세로 b·높이 c와 마주 보는 꼭짓점을 잇는 공간대각선의 위치만 표시한다. 한 예시의 비율이며 대각선의 길이는 표시하지 않는다.",
-  "accessibilityDescription": "직육면체의 서로 다른 세 모서리에 a, b, c를 붙이고, 서로 마주 보는 아래 꼭짓점과 위 꼭짓점을 공간대각선으로 연결하였다. 구하는 길이와 정답은 적지 않았다.",
+  "caption": "직육면체의 세 모서리와 공간대각선",
+  "accessibilityDescription": "가로 a와 세로 b가 같은 밑면에서 만나고, 높이 c는 밑면에 수직인 모서리이다. 한쪽 아래 꼭짓점에서 반대쪽 위 꼭짓점까지 직육면체 안쪽으로 선분을 그었다.",
   "sourceConditions": [
-    { "id": "rectangular-prism", "condition": "문제의 대상은 가로·세로·높이가 서로 수직인 직육면체다. 모양은 설명용 예시 비율이다.", "mappedTo": "solids[0].kind" },
-    { "id": "length-a", "condition": "가로 길이 a는 밑면 앞 모서리 방향이다.", "mappedTo": "dims[0].label" },
-    { "id": "length-b", "condition": "세로 길이 b는 밑면 깊이 방향이다.", "mappedTo": "dims[1].label" },
-    { "id": "length-c", "condition": "높이 c는 수직 모서리 방향이다.", "mappedTo": "dims[2].label" },
-    { "id": "space-diagonal", "condition": "구할 직육면체의 공간대각선은 #b0에서 반대편 윗꼭짓점 #t2로 향한다. 길이 값은 숨긴다.", "mappedTo": "segments[0]" }
+    {
+      "id": "rectangular-prism",
+      "condition": "문제의 대상은 가로·세로·높이가 서로 수직인 직육면체다. 모양은 설명용 예시 비율이다.",
+      "mappedTo": "solids[0].kind"
+    },
+    {
+      "id": "length-a",
+      "condition": "가로 길이 a는 밑면 앞 모서리 방향이다.",
+      "mappedTo": "dims[0].label"
+    },
+    {
+      "id": "length-b",
+      "condition": "세로 길이 b는 밑면 깊이 방향이다.",
+      "mappedTo": "dims[1].label"
+    },
+    {
+      "id": "length-c",
+      "condition": "높이 c는 수직 모서리 방향이다.",
+      "mappedTo": "dims[2].label"
+    },
+    {
+      "id": "space-diagonal",
+      "condition": "구할 직육면체의 공간대각선은 #b0에서 반대편 윗꼭짓점 #t2로 향한다. 길이 값은 숨긴다.",
+      "mappedTo": "segments[0]"
+    }
   ],
   "newVisualInformation": [
-    "가로·세로·높이가 서로 다른 세 직교 방향의 모서리임을 길이 라벨로 보인다.",
-    "공간대각선이 한 면의 대각선과 달리 직육면체 내부의 마주 보는 꼭짓점을 잇는 선분임을 보여 준다."
+    "직육면체의 세 모서리와 공간대각선"
   ]
 }

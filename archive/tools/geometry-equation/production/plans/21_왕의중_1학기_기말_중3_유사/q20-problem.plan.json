@@ -1,1 +1,93 @@
-{"capability":"piecewise-polynomial-spike-v1","graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["3","-4","1"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"V","x":"2","y":"-1","marker":"NONE"}],"overlays":{"points":[{"id":"A","x":"2","y":"-1","coordinates":false},{"id":"B","x":"0","y":"3","coordinates":false},{"id":"O","x":"0","y":"0","coordinates":false}],"segments":[{"id":"sAB","from":"A","to":"B"},{"id":"sBO","from":"B","to":"O"},{"id":"sOA","from":"O","to":"A"}]},"axisTickValues":{"x":[],"y":[]}},"caption":"문제 그림: 포물선 꼭짓점 A, y축 교점 B, 원점 O를 잇는 삼각형 ABO.","accessibilityDescription":"y=x²−4x+3의 포물선 위 꼭짓점 A와 y축 교점 B를 원점 O와 선분으로 연결한다. 길이·넓이 정답은 나타내지 않는다.","sourceQuote":"그래프의 꼭짓점을","sourceConditions":[{"id":"curve","condition":"y=x²−4x+3","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"vertices","condition":"A 꼭짓점, B y절편, O 원점","mappedTo":"graphPlan.overlays.points[2]"},{"id":"triangle","condition":"삼각형 ABO의 세 변","mappedTo":"graphPlan.overlays.segments[2]"}],"newVisualInformation":["원문이 명명한 세 점으로 삼각형을 복원하되 P축에서 계산 좌표와 넓이는 숨긴다."]}
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "-1",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "-1",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": false
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "sAB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "sBO",
+          "from": "B",
+          "to": "O"
+        },
+        {
+          "id": "sOA",
+          "from": "O",
+          "to": "A"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "포물선의 꼭짓점과 세로축 위의 두 점을 이은 삼각형",
+  "accessibilityDescription": "위로 열린 포물선의 가장 낮은 곳을 A라고 한다. 포물선이 세로축을 지나는 점 B는 원점 O 위에 있고, A와 B, B와 O, O와 A를 이어 삼각형을 그렸다.",
+  "sourceQuote": "그래프의 꼭짓점을",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=x²−4x+3",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertices",
+      "condition": "A 꼭짓점, B y절편, O 원점",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "triangle",
+      "condition": "삼각형 ABO의 세 변",
+      "mappedTo": "graphPlan.overlays.segments[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점과 세로축 위의 두 점을 이은 삼각형"
+  ]
+}

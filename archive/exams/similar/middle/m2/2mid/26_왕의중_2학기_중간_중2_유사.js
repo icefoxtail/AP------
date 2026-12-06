@@ -776,6 +776,11 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "image": "assets/images/26_왕의중_2학기_중간_중2_유사/q16-problem.svg",
+    "imageAlt": "첫 번째 삼각뿔에서 AB는 8, BC는 z, VC는 x센티미터이다. 두 번째에서 대응하는 모서리의 길이는 각각 12, 9, 18센티미터이다. 첫 번째의 각 VAC는 62도이고 두 번째의 대응하는 꼭짓점에는 미지각 y가 표시되어 있다.",
+    "imageCaption": "서로 닮은 두 삼각뿔의 대응하는 모서리와 각",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q16-problem.plan.json",
     "category": "닮은 도형의 성질과 겉넓이·부피의 비",
     "standardCourse": "중2",
     "curriculum": "2022",
