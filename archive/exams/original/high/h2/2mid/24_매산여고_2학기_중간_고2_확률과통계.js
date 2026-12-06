@@ -213,7 +213,7 @@ window.questionBank=[
       "표"
     ],
     "wide": false,
-    "content": "확률변수 $X$의 확률분포를 표로 나타내면 다음과 같다. $E(X)$를 구하면? [3.8점]",
+    "content": "확률변수 $X$의 확률분포를 표로 나타내면 다음과 같다.\n\n| $X$ | $2$ | $4$ | $6$ | $8$ | 합계 |\n| :---: | :---: | :---: | :---: | :---: | :---: |\n| $P(X=x)$ | $a$ | $\\dfrac{1}{9}$ | $a$ | $\\dfrac{2}{9}$ | $1$ |\n\n$E(X)$를 구하면? [3.8점]",
     "choices": [
       "$\\dfrac{47}{9}$",
       "$\\dfrac{44}{9}$",
@@ -223,7 +223,6 @@ window.questionBank=[
     ],
     "answer": "②",
     "solution": "[키포인트] 확률의 총합이 $1$임을 이용해 미지수 $a$를 먼저 정한다.\n조건 정리: 표에서 $X$의 값은 $2,4,6,8$이고 대응하는 확률은 차례로 $a$, $\\dfrac19$, $a$, $\\dfrac29$이다.\n풀이 방향: 확률의 합에서 $a$를 구한 뒤 $E(X)=\\sum xP(X=x)$를 계산한다.\n정석 풀이: $a+\\dfrac19+a+\\dfrac29=1$에서 $2a=1-\\dfrac13=\\dfrac23$이므로 $a=\\dfrac13$이다. 따라서\n$E(X)=2\\times\\dfrac13+4\\times\\dfrac19+6\\times\\dfrac13+8\\times\\dfrac29=\\dfrac69+\\dfrac49+\\dfrac{18}9+\\dfrac{16}9=\\dfrac{44}9$이다.\n따라서 정답은 ②이다.",
-    "image": "assets/images/24_매산여고_2학기_중간_고2_확률과통계/q7.png",
     "subUnitKey": "H15-PS-05-PROBABILITY_DISTRIBUTION",
     "subUnit": "확률분포",
     "subUnitConfidence": "category_or_cue_inferred",
