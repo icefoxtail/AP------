@@ -1,10 +1,11 @@
 (function (root, factory) {
     const node = typeof module === 'object' && module.exports;
     const diagnostic = node ? require('../../archive/assessment/diagnostic-report-data.js') : root.DiagnosticReportData;
-    const model = factory(diagnostic);
+    const analysis = node ? require('./archive-exam-analysis.js') : root.ArchiveExamAnalysis;
+    const model = factory(diagnostic, analysis);
     if (node) module.exports = model;
     else root.ArchiveCounselModel = model;
-})(globalThis, function (Diagnostic) {
+})(globalThis, function (Diagnostic, Analysis) {
     'use strict';
 
     const text = value => String(value ?? '').trim();
@@ -169,7 +170,7 @@
         };
     }
 
-    function questionsFor(pack, bank, total = pack.assignment.count, items = [], labelOf) {
+    function questionsFor(pack, bank, total = pack.assignment.count, items = [], labelOf, analysisRows) {
         const bridges = new Map(pack.questionRows.map(row => [count(row.order_no), row]));
         const itemByNo = new Map(items.map(row => [count(row.order_no), row]));
         const source = Array.isArray(bank) && bank.length === total && !pack.assignment.file.startsWith('MIXED:') ? bank : [];
@@ -205,7 +206,15 @@
                 method: text(typeFields.method), sourceKind: primary.sourceKind || fallback.sourceKind,
                 generatedUid: primary.generatedUid || fallback.generatedUid, sourceMatched: Boolean(question)
             };
-            result.type = Diagnostic.getQuestionTypeLabel(result, labelOf);
+            const verified = question && analysisRows?.[index];
+            if (verified) {
+                result.difficulty = verified.difficulty;
+                result.unit = verified.unit;
+                result.type = verified.type || '유형 미분류';
+                result.method = verified.method;
+            } else {
+                result.type = Diagnostic.getQuestionTypeLabel(result, labelOf);
+            }
             return result;
         });
     }
@@ -228,10 +237,10 @@
         return marks.map((_, index) => wrong.has(index + 1) ? 'wrong' : complete ? 'correct' : 'unchecked');
     }
 
-    function analyzeStudent(pack, session, bank, labelOf) {
+    function analyzeStudent(pack, session, bank, labelOf, analysisRows) {
         const totalQuestions = pack.assignment.count || session.count;
         const countMismatch = Boolean(session.recordedCount && totalQuestions !== session.recordedCount);
-        const questions = questionsFor(pack, bank, totalQuestions, countMismatch ? [] : session.items, labelOf);
+        const questions = questionsFor(pack, bank, totalQuestions, countMismatch ? [] : session.items, labelOf, analysisRows);
         const marks = countMismatch ? questions.map(() => 'unchecked') : marksFor(session, questions.length);
         const report = Diagnostic.computeDiagnosticReport({
             questions,
@@ -300,31 +309,19 @@
     function profile(bank) {
         if (!Array.isArray(bank) || !bank.length) return null;
         const stages = [0, 0, 0, 0, 0, 0];
-        for (const row of bank) stages[level(row?.difficultyBucket) || 0]++;
+        for (const row of bank) stages[level(row?.difficultyBucket) ?? level(row?.difficulty) ?? 0]++;
         return { total: bank.length, stages, hard: stages[4] + stages[5] };
     }
 
-    function sourceQuestions(bank, labelFor, sourceFile = '') {
-        return list(bank).map((row, index) => {
-            const metadata = row || {};
-            const statedPoints = metadata.points ?? metadata.point ?? metadata.score ?? metadata.allocation;
-            const inlinePoints = text(metadata.content || metadata.question).match(/(?:\(|\[)\s*(\d+(?:\.\d+)?)\s*점\s*(?:\)|\])\s*$/u);
-            const points = Number(statedPoints ?? inlinePoints?.[1]);
-            const id = text(metadata.questionNo ?? metadata.no ?? metadata.number ?? metadata.id);
-            const simpleNumber = /^(?:Q)?(\d+)(?:번)?$/i.exec(id);
-            return {
-                no: simpleNumber ? String(Number(simpleNumber[1])) : id || String(index + 1),
-                difficulty: level(metadata.difficultyBucket), points: Number.isFinite(points) && points > 0 ? points : null,
-                form: text(metadata.questionType), unit: text(metadata.standardUnit || metadata.standard_unit || metadata.unit),
-                type: Diagnostic.getQuestionTypeLabel(sourceFile ? { ...metadata, sourceFile } : metadata, labelFor),
-                method: text(metadata.primaryMethod || metadata.method), decisive: text(metadata.decisiveStep)
-            };
-        });
+    function sourceQuestions(bank, labelFor, sourceFile = '', unavailable = false) {
+        return list(bank).map((row, index) => Analysis.inlineRow(sourceFile ? { ...row, sourceFile } : row, index,
+            labelFor, unavailable));
     }
 
-    function appendixRows(rows, rates) {
-        return rows.map(({ no, difficulty, unit, type, correctRate }, index) => ({
+    function appendixRows(rows, rates, includeStatus = false) {
+        return rows.map(({ no, difficulty, unit, type, correctRate, status }, index) => ({
             no, difficulty, unit, type,
+            ...(includeStatus && status ? { status } : {}),
             ...(rates ? { correctRate: rates.get(index + 1) ?? null } :
                 correctRate !== undefined ? { correctRate } : {})
         }));
@@ -352,6 +349,6 @@
         }));
     }
 
-    return { examGroups, examIdentity, sourceQuestions, studentRoster, buildPack, questionsFor, marksFor, analyzeStudent, parentMessage, aggregate, profile, appendixRows, publicationSnapshot,
+    return { analysis: Analysis, examGroups, examIdentity, sourceQuestions, studentRoster, buildPack, questionsFor, marksFor, analyzeStudent, parentMessage, aggregate, profile, appendixRows, publicationSnapshot,
         getQuestionTypeLabel: Diagnostic.getQuestionTypeLabel, createTypeLabelOf: Diagnostic.createTypeLabelOf };
 });

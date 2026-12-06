@@ -1021,27 +1021,32 @@ async function reportCenterFetchArchiveBankByFile(rawArchiveFile, options = {}) 
         };
     }
 
-    await reportCenterLoadQuestionTypeLabels();
+    const { forAnalysis = false } = options;
+    if (!forAnalysis) await reportCenterLoadQuestionTypeLabels();
     const cacheKey = archiveInfo.url || archiveInfo.path || archiveInfo.original;
-    const cached = reportCenterArchiveBankCache()[cacheKey];
+    const cached = forAnalysis ? null : reportCenterArchiveBankCache()[cacheKey];
     if (cached && (cached.ok || !options.retry)) return cached;
 
     try {
-        const res = await fetch(archiveInfo.url, { cache: 'force-cache' });
+        const res = await fetch(archiveInfo.url, { cache: forAnalysis ? 'no-cache' : 'force-cache' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const jsText = await res.text();
         const bank = reportCenterExtractQuestionBankFromText(jsText);
         const list = reportCenterNormalizeQuestionBank(bank);
         if (!list.length) throw new Error('questionBank empty');
 
+        const analysis = globalThis.ArchiveExamAnalysis;
+        const sourceSha256 = forAnalysis && analysis
+            ? await analysis.digest(analysis.normalizeSource(jsText)).catch(() => '') : '';
         const payload = {
             ok: true,
             archiveInfo,
             list,
+            ...(forAnalysis ? { sourceSha256 } : {}),
             totalQuestions: list.length,
             message: '아카이브 문항 원문을 불러왔습니다.'
         };
-        reportCenterArchiveBankCache()[cacheKey] = payload;
+        if (!forAnalysis) reportCenterArchiveBankCache()[cacheKey] = payload;
         return payload;
     } catch (e) {
         const message = String(e?.message || '');
@@ -1057,7 +1062,7 @@ async function reportCenterFetchArchiveBankByFile(rawArchiveFile, options = {}) 
             list: [],
             message: isNotFound ? '문항 원문 파일을 찾을 수 없습니다.' : '문항 원문 로드 중 오류가 발생했습니다.'
         };
-        reportCenterArchiveBankCache()[cacheKey] = payload;
+        if (!forAnalysis) reportCenterArchiveBankCache()[cacheKey] = payload;
         return payload;
     }
 }
