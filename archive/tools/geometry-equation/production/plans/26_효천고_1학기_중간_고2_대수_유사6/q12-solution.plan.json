@@ -1,0 +1,115 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      2,
+      -5,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "12",
+        "coefficients": [
+          "1",
+          "-1/6",
+          "-3"
+        ],
+        "domain": [
+          "-8",
+          "2"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-6"
+      ],
+      "y": [
+        "-3",
+        "9"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-6",
+          "y": "9"
+        },
+        {
+          "id": "B",
+          "x": "-6",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "-6",
+          "y": "-3"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "lines": [
+        {
+          "id": "as",
+          "slope": "0",
+          "intercept": "-3",
+          "style": "DASHED"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ab",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "bc",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "oa",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "oc",
+          "from": "O",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "세로 밑변 AC의 길이와 가로 높이",
+  "accessibilityDescription": "A와 C 사이의 세로 길이는 12, 원점에서 세 점을 지나는 수직선까지의 가로 거리는 6이다.",
+  "sourceConditions": [
+    {
+      "id": "q12-1",
+      "condition": "정해진 밑 a=12^(1/6)으로 그린 지수곡선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "q12-2",
+      "condition": "같은 수직선 위 A,B,C와 원점 O",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "q12-3",
+      "condition": "AOC의 세로 밑변과 점근선",
+      "mappedTo": "graphPlan.overlays.lines"
+    }
+  ],
+  "newVisualInformation": [
+    "A와 C 사이의 세로 길이는 12, 원점에서 세 점을 지나는 수직선까지의 가로 거리는 6이다."
+  ],
+  "sourceQuote": "곡선 $y=a^{-x}-3$의 점근선은 $y=-3$이다.\n점 "
+}

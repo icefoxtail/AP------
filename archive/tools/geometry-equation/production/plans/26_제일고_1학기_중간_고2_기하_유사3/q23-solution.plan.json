@@ -1,0 +1,132 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "c1",
+      "kind": "HYPERBOLA",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "4",
+      "bSquared": "12",
+      "transverse": "Y"
+    },
+    {
+      "id": "c2",
+      "kind": "ELLIPSE",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "25",
+      "bSquared": "9",
+      "major": "Y"
+    }
+  ],
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1,
+      "curve": "c1"
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1,
+      "curve": "c1"
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "3*sqrt(3)/2",
+      "y": "5/2"
+    },
+    {
+      "id": "H",
+      "kind": "FOOT",
+      "from": "P",
+      "onto": "ax",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "ax",
+      "x": "0",
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "pf",
+      "from": "P",
+      "to": "F",
+      "label": "3"
+    },
+    {
+      "id": "gp",
+      "from": "F'",
+      "to": "P",
+      "label": "7"
+    },
+    {
+      "id": "hp",
+      "from": "H",
+      "to": "P"
+    },
+    {
+      "id": "go",
+      "from": "F'",
+      "to": "O",
+      "label": "4"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "tri",
+      "points": [
+        "P",
+        "F'",
+        "O"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "sourceQuote": "쌍곡선 $\\dfrac{y^2}{4}-\\dfrac{x^2}{12}=1$의",
+  "caption": "두 곡선은 세로축의 두 초점을 공유한다. 첫 사분면의 교점에서 위·아래 초점까지의 거리는 3과 7이고, 삼각형의 높이는 P의 x좌표이다.",
+  "accessibilityDescription": "두 곡선은 세로축의 두 초점을 공유한다. 첫 사분면의 교점에서 위·아래 초점까지의 거리는 3과 7이고, 삼각형의 높이는 P의 x좌표이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "공통 초점 타원과 쌍곡선",
+      "mappedTo": "conics"
+    },
+    {
+      "id": "c2",
+      "condition": "첫 사분면 P의 초점거리",
+      "mappedTo": [
+        "points[3]",
+        "segments[0]",
+        "segments[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "삼각형 밑변 F′O와 수평 높이",
+      "mappedTo": [
+        "segments[2]",
+        "segments[3]",
+        "polygons[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "쌍곡선의 초점거리 차로 얻은 점에서 세로 밑변에 대한 가로 높이를 읽는다."
+  ]
+}

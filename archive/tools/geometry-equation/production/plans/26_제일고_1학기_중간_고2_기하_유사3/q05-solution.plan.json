@@ -1,0 +1,93 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "c1",
+      "kind": "HYPERBOLA",
+      "center": [
+        "-2",
+        "1"
+      ],
+      "aSquared": "16",
+      "bSquared": "9",
+      "transverse": "Y"
+    },
+    {
+      "id": "c2",
+      "kind": "ELLIPSE",
+      "center": [
+        "-2",
+        "1"
+      ],
+      "aSquared": "36",
+      "bSquared": "11",
+      "major": "Y"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1,
+      "curve": "c1"
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1,
+      "curve": "c1"
+    },
+    {
+      "id": "A",
+      "kind": "VERTEX",
+      "side": 1,
+      "curve": "c1"
+    },
+    {
+      "id": "A'",
+      "kind": "VERTEX",
+      "side": -1,
+      "curve": "c1"
+    }
+  ],
+  "lines": [
+    {
+      "id": "asc",
+      "role": "ASYMPTOTE",
+      "sign": 1,
+      "dashed": true,
+      "curve": "c1"
+    },
+    {
+      "id": "des",
+      "role": "ASYMPTOTE",
+      "sign": -1,
+      "dashed": true,
+      "curve": "c1"
+    }
+  ],
+  "segments": [],
+  "sourceQuote": "양변에 $-1$을 곱하여 우변을 $1$로 만들면",
+  "caption": "두 곡선은 중심과 초점 F, F′을 공유한다. 쌍곡선의 꼭짓점 A, A′ 및 점근선은 초점과 구별된다.",
+  "accessibilityDescription": "두 곡선은 중심과 초점 F, F′을 공유한다. 쌍곡선의 꼭짓점 A, A′ 및 점근선은 초점과 구별된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "중심과 초점이 같은 타원·쌍곡선",
+      "mappedTo": "conics"
+    },
+    {
+      "id": "c2",
+      "condition": "두 초점 및 꼭짓점",
+      "mappedTo": "points"
+    },
+    {
+      "id": "c3",
+      "condition": "두 점근선",
+      "mappedTo": "lines"
+    }
+  ],
+  "newVisualInformation": [
+    "중심 이동, 방향, 초점과 꼭짓점의 차이를 동시에 확인한다."
+  ]
+}

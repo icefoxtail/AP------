@@ -1,0 +1,115 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "y=x^2-2x"
+      },
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "-6"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "y=-6x-4"
+      },
+      {
+        "id": "R",
+        "kind": "LINE",
+        "coefficients": [
+          "-16",
+          "6"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "y=6x-16"
+      }
+    ],
+    "viewport": [
+      -4,
+      6,
+      -15,
+      15
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "8"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "8"
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "-10"
+        }
+      ],
+      "guides": [
+        {
+          "id": "a",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "b",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        -2,
+        1,
+        4
+      ],
+      "y": [
+        -10,
+        8
+      ]
+    }
+  },
+  "sourceQuote": "좌표는 $-2$와 $4$이다",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "좌표는 $-2$와 $4$이다",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "caption": "두 접선의 공통점은 (1,-10)이고 두 접점은 x=-2와 x=4에 놓인다.",
+  "accessibilityDescription": "두 접선의 공통점은 (1,-10)이고 두 접점은 x=-2와 x=4에 놓인다.",
+  "newVisualInformation": [
+    "포물선 y=x²−2x, 접선 y=−6x−4와 y=6x−16.",
+    "접점 A=(-2,8), B=(4,8), 접선 공통점 P=(1,-10).",
+    "A, B에서 x축에 투영해 x좌표 차를 보인다."
+  ]
+}

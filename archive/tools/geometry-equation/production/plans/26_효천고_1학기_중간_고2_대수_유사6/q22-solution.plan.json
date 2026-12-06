@@ -1,0 +1,88 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "첫째 로그",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "둘째 로그",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1/2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "셋째 로그",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1/2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "넷째 로그",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "-1/2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "네 로그값이 속하는 서로 겹치지 않는 범위"
+  },
+  "caption": "네 로그값이 속하는 서로 겹치지 않는 범위",
+  "accessibilityDescription": "첫째 로그는 1과 2 사이, 둘째는 1/2과 1 사이, 셋째는 0과 1/2 사이, 넷째는 −1과 −1/2 사이이다. 왼쪽으로 갈수록 작다.",
+  "sourceConditions": [
+    {
+      "id": "q22-1",
+      "condition": "수직선에 표시하는 조건 및 범위",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "$1<a<b<a^2$이므로 $a>1$, $b>1$이다.\n부등식"
+    }
+  ],
+  "newVisualInformation": [
+    "첫째 로그는 1과 2 사이, 둘째는 1/2과 1 사이, 셋째는 0과 1/2 사이, 넷째는 −1과 −1/2 사이이다. 왼쪽으로 갈수록 작다."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "3",
+    "bSquared": "3",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "2",
+      "sign": "POS",
+      "coordinates": true
+    },
+    {
+      "id": "H",
+      "kind": "FOOT",
+      "from": "O",
+      "onto": "l",
+      "rightAngle": true
+    },
+    {
+      "id": "Q",
+      "kind": "LINE_CONIC",
+      "line": "m",
+      "which": 1
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "tangent": true,
+      "at": "P",
+      "label": "l"
+    },
+    {
+      "id": "m",
+      "through": [
+        "O",
+        "H"
+      ],
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "ho",
+      "from": "H",
+      "to": "O"
+    },
+    {
+      "id": "oq",
+      "from": "O",
+      "to": "Q"
+    },
+    {
+      "id": "ph",
+      "from": "P",
+      "to": "H"
+    },
+    {
+      "id": "pq",
+      "from": "P",
+      "to": "Q"
+    }
+  ],
+  "sourceQuote": "다음 그림과 같이 쌍곡선 $x^2-y^2=3$ 위의 점 $P(2,1)$",
+  "caption": "P에서의 접선 l에 원점에서 수선을 내리면 발이 H이고, 그 수직선은 제2사분면의 쌍곡선에서 Q와 만난다.",
+  "accessibilityDescription": "P에서의 접선 l에 원점에서 수선을 내리면 발이 H이고, 그 수직선은 제2사분면의 쌍곡선에서 Q와 만난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "쌍곡선 x²−y²=3과 주어진 점 P(2,1)",
+      "mappedTo": [
+        "conic",
+        "points[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "접선 l과 수선의 발 H",
+      "mappedTo": [
+        "lines[0]",
+        "points[2]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "OH의 연장과 제2사분면 Q",
+      "mappedTo": [
+        "lines[1]",
+        "points[3]",
+        "segments[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 좌표 P만 표시하고 H,Q 및 넓이의 계산 과정은 문제 그림에 넣지 않는다."
+  ]
+}

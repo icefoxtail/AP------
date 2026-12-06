@@ -1,0 +1,162 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "-5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPO",
+      "refs": [
+        "P",
+        "O"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "oa",
+        "from": "O",
+        "to": "A",
+        "label": "12",
+        "side": "ABOVE",
+        "style": "BAR",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ap",
+        "from": "A",
+        "to": "P",
+        "label": "5",
+        "side": "RIGHT",
+        "style": "BAR",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "op",
+        "from": "O",
+        "to": "P",
+        "label": "13",
+        "side": "BELOW",
+        "style": "BAR",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 610,
+    "height": 450
+  },
+  "rightAngles": [
+    {
+      "id": "right",
+      "refs": [
+        "O",
+        "A",
+        "P"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "caption": "제4사분면에서 코사인과 사인의 부호",
+  "accessibilityDescription": "오른쪽 12, 아래 5, 빗변 13인 직각삼각형에서 수평 성분은 양, 수직 성분은 음이다.",
+  "sourceConditions": [
+    {
+      "id": "q5-1",
+      "condition": "tanθ=−5/12에 대응하는 제4사분면 직각삼각형",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "q5-2",
+      "condition": "수평 12, 수직 아래 5, 빗변 13",
+      "mappedTo": "planeMarks.dimensions"
+    }
+  ],
+  "newVisualInformation": [
+    "오른쪽 12, 아래 5, 빗변 13인 직각삼각형에서 수평 성분은 양, 수직 성분은 음이다."
+  ],
+  "sourceQuote": "$\\tan\\theta<0$이고 $\\sin\\theta<0$이므로"
+}

@@ -1,0 +1,66 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "c1",
+      "kind": "ELLIPSE",
+      "center": [
+        "2",
+        "-1"
+      ],
+      "aSquared": "9",
+      "bSquared": "4",
+      "major": "Y"
+    },
+    {
+      "id": "c2",
+      "kind": "HYPERBOLA",
+      "center": [
+        "2",
+        "-1"
+      ],
+      "aSquared": "3",
+      "bSquared": "2",
+      "transverse": "Y"
+    }
+  ],
+  "points": [
+    {
+      "id": "C",
+      "kind": "CENTER",
+      "curve": "c1"
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1,
+      "curve": "c1"
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1,
+      "curve": "c1"
+    }
+  ],
+  "lines": [],
+  "segments": [],
+  "sourceQuote": "두 곡선을 각각 표준형으로 바꾼다.",
+  "caption": "두 곡선의 중심은 (2,−1)이며 초점이 지나는 공통 세로축 위에서 같은 두 초점을 갖는다.",
+  "accessibilityDescription": "두 곡선의 중심은 (2,−1)이며 초점이 지나는 공통 세로축 위에서 같은 두 초점을 갖는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "완전제곱으로 얻은 두 세로축 곡선",
+      "mappedTo": "conics"
+    },
+    {
+      "id": "c2",
+      "condition": "공통 중심 및 두 초점",
+      "mappedTo": "points"
+    }
+  ],
+  "newVisualInformation": [
+    "쌍곡선에서 양의 제곱항이 y 방향으로 오도록 해야 초점의 방향이 같아진다."
+  ]
+}

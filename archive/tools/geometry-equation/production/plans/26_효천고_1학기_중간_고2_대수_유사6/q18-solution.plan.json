@@ -1,0 +1,216 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "X",
+    "L",
+    "Y",
+    "D",
+    "P",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "hor",
+      "refs": [
+        "L",
+        "X"
+      ]
+    },
+    {
+      "id": "ver",
+      "refs": [
+        "D",
+        "Y"
+      ]
+    },
+    {
+      "id": "ray",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "guide",
+      "refs": [
+        "P",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {},
+  "coordinateCanvas": {
+    "width": 610,
+    "height": 450
+  },
+  "hiddenPointNames": [
+    "X",
+    "L",
+    "Y",
+    "D",
+    "H"
+  ],
+  "caption": "코사인은 양수, 사인은 음수",
+  "accessibilityDescription": "예시 동경은 양의 x축 아래인 제4사분면을 향한다. 가로 성분의 부호는 양수, 세로 성분의 부호는 음수이다.",
+  "sourceConditions": [
+    {
+      "id": "q18-1",
+      "condition": "부호를 적용한 오른쪽 아래의 동경",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "q18-2",
+      "condition": "양수 코사인, 음수 사인의 좌표 방향",
+      "mappedTo": "displaySegments[3]"
+    }
+  ],
+  "newVisualInformation": [
+    "예시 동경은 양의 x축 아래인 제4사분면을 향한다. 가로 성분의 부호는 양수, 세로 성분의 부호는 음수이다."
+  ],
+  "sourceQuote": "$\\sin\\theta\\cos\\theta<0$이므로 $\\sin\\"
+}

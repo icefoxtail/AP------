@@ -1,0 +1,113 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "xWindow": [
+      -3,
+      4
+    ],
+    "pieces": [
+      {
+        "coefficients": [
+          "-1"
+        ],
+        "domain": [
+          null,
+          -1
+        ],
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "0",
+          "-2"
+        ],
+        "domain": [
+          -1,
+          0
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "0",
+          "2"
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "-5",
+          "3"
+        ],
+        "domain": [
+          1,
+          2
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "3"
+        ],
+        "domain": [
+          2,
+          null
+        ],
+        "start": "OPEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1,
+        2
+      ],
+      "y": [
+        -2,
+        -1,
+        1,
+        2,
+        3
+      ]
+    },
+    "functionName": "f",
+    "jumpValues": [
+      {
+        "x": "1",
+        "y": "1"
+      }
+    ]
+  },
+  "sourceQuote": "좌표평면 위에 함수 $y=f(x)$의 그래프가",
+  "caption": "원문에 지정된 빈 점과 채운 점이 있는 구간별 그래프",
+  "accessibilityDescription": "왼쪽 수평선, 원점을 지나는 V자 가지, 오른쪽 선분과 수평선을 원문의 구간대로 표시한다. 빈 점과 채운 점을 구분하고 x=1에 따로 정의된 점을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "네 구간 및 V자 부분을 원문 좌표와 열림·닫힘 상태로 연결",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTickValues"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "x=1의 따로 정의된 채운 점",
+      "mappedTo": [
+        "graphPlan.jumpValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "[-1,0] 및 [0,1]의 선분 경계에서 V자 연결",
+    "x=-1,1,2의 열린 점과 닫힌 점을 구분"
+  ]
+}

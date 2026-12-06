@@ -1,0 +1,249 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cy",
+        "op": "CIRCLE_THROUGH_3",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "BD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "DC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "AD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 480
+  },
+  "rightAngles": [
+    {
+      "id": "r",
+      "refs": [
+        "A",
+        "D",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "legpair",
+        "count": 1,
+        "segments": [
+          "AB",
+          "AC"
+        ]
+      },
+      {
+        "id": "basepair",
+        "count": 2,
+        "segments": [
+          "BD",
+          "DC"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "h",
+        "ownerSegment": "AD",
+        "text": "5",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "base",
+        "ownerSegment": "BD",
+        "text": "2b/3",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "leg",
+        "ownerSegment": "AB",
+        "text": "b",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "이등변삼각형의 중선 AD는 밑변에 수직이다.",
+  "accessibilityDescription": "AD의 길이는 5이고, 왼쪽 직각삼각형에서 빗변은 b, 밑변은 그 3분의 2이다. 외접원은 A, B, C를 지난다.",
+  "sourceQuote": "꼭짓점 A와 밑변의 중점 D를 이은 선분은 밑변에 수직이므로 $",
+  "sourceConditions": [
+    {
+      "id": "mid",
+      "condition": "이등변의 두 변과 밑변 이등분",
+      "mappedTo": "planeMarks.equalLengths"
+    },
+    {
+      "id": "right",
+      "condition": "중선 AD가 높이",
+      "mappedTo": "rightAngles[0]"
+    },
+    {
+      "id": "ratio",
+      "condition": "직각삼각형의 세 길이 관계",
+      "mappedTo": "planeMarks.expressionLabels"
+    }
+  ],
+  "newVisualInformation": [
+    "직각삼각형에서 코사인 비를 읽고 외접원을 연결한다."
+  ],
+  "displayCircles": [
+    "cy"
+  ]
+}

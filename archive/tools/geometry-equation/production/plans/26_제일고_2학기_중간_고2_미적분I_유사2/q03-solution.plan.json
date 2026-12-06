@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.8,
+      7,
+      -1,
+      20
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-4",
+          "1"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "domain": [
+          "0",
+          "13/2"
+        ]
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "3"
+        ],
+        "label": "y=3x-1",
+        "color": "WARM",
+        "domain": [
+          "0",
+          "13/2"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        6
+      ],
+      "y": [
+        2,
+        17
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "17"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gA",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "gB",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$x$의 값이 $1$에서 $a$까지 변할 때의 평균변화율은",
+  "caption": "평균변화율을 두 점을 지나는 할선의 기울기로 확인",
+  "accessibilityDescription": "포물선의 A(1,2), B(6,17)를 할선이 지나며 두 점의 x좌표를 축으로 내린다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대입 구간과 평균변화율 3을 좌표·할선으로 연결",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A와 B를 잇는 기울기 3의 할선"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "12",
+    "bSquared": "6",
+    "major": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "2",
+      "branch": "POS"
+    },
+    {
+      "id": "A",
+      "kind": "LINE_LINE",
+      "lines": [
+        "t",
+        "xaxis"
+      ]
+    },
+    {
+      "id": "B",
+      "kind": "LINE_LINE",
+      "lines": [
+        "t",
+        "yaxis"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "t",
+      "tangent": true,
+      "at": "P",
+      "label": "l"
+    },
+    {
+      "id": "xaxis",
+      "y": "0",
+      "hidden": true
+    },
+    {
+      "id": "yaxis",
+      "x": "0",
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "OA",
+      "from": "O",
+      "to": "A",
+      "label": "6"
+    },
+    {
+      "id": "OB",
+      "from": "O",
+      "to": "B",
+      "label": "3"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "tri",
+      "points": [
+        "O",
+        "A",
+        "B"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "sourceQuote": "타원 $\\dfrac{x^2}{12}+\\dfrac{y^2}{6}=1$ 위",
+  "caption": "(2,2)에서의 접선은 x축과 y축에 각각 6, 3의 절편을 만든다.",
+  "accessibilityDescription": "(2,2)에서의 접선은 x축과 y축에 각각 6, 3의 절편을 만든다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "타원과 접점",
+      "mappedTo": [
+        "conic",
+        "points[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 축의 교점이 만드는 직각삼각형",
+      "mappedTo": [
+        "lines[0]",
+        "points[2]",
+        "points[3]",
+        "polygons[0]",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접선의 두 절편이 넓이 공식의 밑변과 높이이다."
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "c1",
+      "kind": "ELLIPSE",
+      "center": [
+        "-3/2",
+        "0"
+      ],
+      "aSquared": "225/4",
+      "bSquared": "36",
+      "major": "X"
+    },
+    {
+      "id": "c2",
+      "kind": "ELLIPSE",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "25",
+      "bSquared": "16",
+      "major": "X"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1,
+      "curve": "c1"
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1,
+      "curve": "c1"
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "-4",
+      "branch": "POS",
+      "curve": "c1"
+    },
+    {
+      "id": "Q",
+      "kind": "ON_CONIC",
+      "x": "-5/3",
+      "branch": "POS",
+      "curve": "c2"
+    }
+  ],
+  "lines": [],
+  "segments": [
+    {
+      "id": "fp",
+      "from": "F",
+      "to": "P",
+      "label": "9"
+    },
+    {
+      "id": "gp",
+      "from": "F'",
+      "to": "P",
+      "label": "6"
+    }
+  ],
+  "sourceQuote": "$\\overline{FF'}=3-(-6)=9$이므로 $\\overline",
+  "caption": "P는 처음 타원 위에서 두 초점까지 거리가 9와 6이다. FP 위에 놓인 내분점 Q는 초점 F를 공유하는 두 번째 타원 위에 있다.",
+  "accessibilityDescription": "P는 처음 타원 위에서 두 초점까지 거리가 9와 6이다. FP 위에 놓인 내분점 Q는 초점 F를 공유하는 두 번째 타원 위에 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "처음 타원과 새로운 타원",
+      "mappedTo": "conics"
+    },
+    {
+      "id": "c2",
+      "condition": "두 초점거리 및 FP에 놓인 Q",
+      "mappedTo": [
+        "points",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "처음 타원에서 결정된 점과 두 번째 타원 방정식에 대입할 점을 혼동하지 않도록 한다."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "2*tan(pi*x+3*pi/4)",
+        "domain": [
+          "-1/8",
+          "5/8"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "2*tan(pi*x+3*pi/4)",
+        "domain": [
+          "7/8",
+          "13/8"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -0.15,
+      1.95,
+      -4.5,
+      4.5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "l",
+          "x": "3/4",
+          "style": "DASHED",
+          "label": "x=3pi/4"
+        },
+        {
+          "id": "m",
+          "x": "7/4",
+          "style": "DASHED",
+          "label": "x=7pi/4"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "1/4",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "1/2",
+          "y": "2",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "그래프에서 이웃한 두 점근선이 $x=\\dfrac{3}{4}\\pi",
+  "sourceConditions": [
+    {
+      "id": "branches",
+      "condition": "탄젠트 그래프의 가지",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "poles",
+      "condition": "서로 이웃한 두 수직 점근선",
+      "mappedTo": "graphPlan.overlays.lines"
+    },
+    {
+      "id": "given",
+      "condition": "주어진 영점과 함수값",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "점근선 간격이 주기를 정한다. (π/4, 0)은 가로 이동, (π/2, 2)는 세로배율을 읽는 점이다.",
+  "accessibilityDescription": "두 이웃한 점근선의 거리, 주어진 영점 및 높이 2인 점을 서로 다른 표식으로 비교한다.",
+  "newVisualInformation": [
+    "두 점근선과 주어진 두 점의 위치를 함께 읽는다."
+  ]
+}

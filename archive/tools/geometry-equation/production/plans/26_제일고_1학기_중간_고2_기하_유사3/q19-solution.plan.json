@@ -1,0 +1,118 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "36",
+    "bSquared": "20",
+    "major": "X"
+  },
+  "points": [
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "4",
+      "y": "15"
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1
+    },
+    {
+      "id": "F",
+      "kind": "FOOT",
+      "from": "A",
+      "onto": "base",
+      "rightAngle": true
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "4",
+      "branch": "POS"
+    }
+  ],
+  "lines": [
+    {
+      "id": "base",
+      "y": "0",
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "af",
+      "from": "A",
+      "to": "F",
+      "label": "15"
+    },
+    {
+      "id": "ag",
+      "from": "A",
+      "to": "F'",
+      "label": "17"
+    },
+    {
+      "id": "fg",
+      "from": "F'",
+      "to": "F",
+      "label": "8"
+    },
+    {
+      "id": "pg",
+      "from": "P",
+      "to": "F'"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "tri",
+      "points": [
+        "A",
+        "F'",
+        "F"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "sourceQuote": "타원의 두 초점을 $F(c,0)$, $F'(-c,0)$ ($c>0$)이",
+  "caption": "작은 삼각형의 둘레에서 초점 간 거리를 구한 뒤, 큰 직각삼각형의 밑변 8과 높이 15를 얻는다.",
+  "accessibilityDescription": "작은 삼각형의 둘레에서 초점 간 거리를 구한 뒤, 큰 직각삼각형의 밑변 8과 높이 15를 얻는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "타원과 두 초점 및 수직인 선분 AF",
+      "mappedTo": [
+        "conic",
+        "points[1]",
+        "points[2]",
+        "segments[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "빗변 AF′=17 및 타원 교점 P",
+      "mappedTo": [
+        "segments[1]",
+        "points[3]",
+        "segments[3]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "큰 직각삼각형의 밑변과 높이",
+      "mappedTo": [
+        "segments[0]",
+        "segments[2]",
+        "polygons[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "둘레가 주어진 작은 삼각형과 넓이를 구할 큰 삼각형을 나눈다."
+  ]
+}

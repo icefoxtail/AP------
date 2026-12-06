@@ -1,0 +1,75 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "formula": "x^3",
+    "referenceLines": [
+      {
+        "id": "t",
+        "slope": "3",
+        "intercept": "2",
+        "intersectionX": [
+          "-1",
+          "2"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "2",
+        "y": "8"
+      },
+      {
+        "id": "B",
+        "x": "-1",
+        "y": "-1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "coordinateBand": {
+      "hide": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  "sourceQuote": "곡선 위의 제1사분면 점 $A$와",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "곡선 위의 제1사분면 점 $A$와",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.referenceLines",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "제1사분면 점 A와 제3사분면의 접점 B를 잇는 해안선과 다리.",
+  "accessibilityDescription": "제1사분면 점 A와 제3사분면의 접점 B를 잇는 해안선과 다리. 해안선의 오른쪽 아래가 육지, 왼쪽 위가 바다이다.",
+  "newVisualInformation": [
+    "해안선 y=x³.",
+    "계산 좌표와 식을 쓰지 않고 A를 지나 B에 접하는 직선만 표시.",
+    "A, B의 이름만 표시."
+  ]
+}

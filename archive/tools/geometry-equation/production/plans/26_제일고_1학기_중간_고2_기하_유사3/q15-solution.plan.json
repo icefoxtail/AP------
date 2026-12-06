@@ -1,0 +1,153 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "3",
+    "bSquared": "3",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "2",
+      "sign": "POS",
+      "coordinates": true
+    },
+    {
+      "id": "H",
+      "kind": "FOOT",
+      "from": "O",
+      "onto": "l",
+      "rightAngle": true,
+      "coordinates": true
+    },
+    {
+      "id": "Q",
+      "kind": "LINE_CONIC",
+      "line": "m",
+      "which": 1,
+      "coordinates": true
+    },
+    {
+      "id": "V",
+      "kind": "FOOT",
+      "from": "H",
+      "onto": "base",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "tangent": true,
+      "at": "P",
+      "label": "l"
+    },
+    {
+      "id": "m",
+      "through": [
+        "O",
+        "H"
+      ],
+      "hidden": true
+    },
+    {
+      "id": "base",
+      "through": [
+        "P",
+        "Q"
+      ],
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "ho",
+      "from": "H",
+      "to": "O"
+    },
+    {
+      "id": "oq",
+      "from": "O",
+      "to": "Q"
+    },
+    {
+      "id": "ph",
+      "from": "P",
+      "to": "H"
+    },
+    {
+      "id": "pq",
+      "from": "P",
+      "to": "Q",
+      "label": "4"
+    },
+    {
+      "id": "hv",
+      "from": "H",
+      "to": "V"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "tri",
+      "points": [
+        "P",
+        "Q",
+        "H"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "sourceQuote": "쌍곡선 $x^2-y^2=3$ 위의 점 $P(2,1)$에서의 접선 $l$",
+  "caption": "PQ는 수평이고 그 길이는 4이다. H에서 직선 PQ까지 수직 높이는 8/5이다.",
+  "accessibilityDescription": "PQ는 수평이고 그 길이는 4이다. H에서 직선 PQ까지 수직 높이는 8/5이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "쌍곡선 x²−y²=3과 주어진 점 P(2,1)",
+      "mappedTo": [
+        "conic",
+        "points[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "접선 l과 수선의 발 H",
+      "mappedTo": [
+        "lines[0]",
+        "points[2]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "OH의 연장과 제2사분면 Q",
+      "mappedTo": [
+        "lines[1]",
+        "points[3]",
+        "segments[1]"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "밑변 PQ와 그 수직 높이",
+      "mappedTo": [
+        "segments[3]",
+        "segments[4]",
+        "points[4]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접선에 대한 수선 OH와, 넓이의 높이인 HV를 서로 구별한다."
+  ]
+}

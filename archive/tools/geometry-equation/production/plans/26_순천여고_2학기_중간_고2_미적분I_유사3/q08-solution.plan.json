@@ -1,0 +1,82 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "4",
+          "0",
+          "-3",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "referenceLines": [
+      {
+        "id": "t",
+        "slope": "9",
+        "intercept": "9",
+        "intersectionX": [
+          "-1",
+          "5"
+        ],
+        "hideLabel": false
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-1",
+        "y": "0"
+      },
+      {
+        "id": "M",
+        "x": "0",
+        "y": "4"
+      },
+      {
+        "id": "N",
+        "x": "2",
+        "y": "0"
+      }
+    ],
+    "viewport": [
+      -2,
+      5,
+      -6,
+      10
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        2
+      ],
+      "y": []
+    }
+  },
+  "sourceQuote": "점 $A(-1,0)$에서의 접선의 방정식",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "점 $A(-1,0)$에서의 접선의 방정식",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.referenceLines",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "음의 x절편 A에서 삼차곡선과 접선을 구별한다.",
+  "accessibilityDescription": "음의 x절편 A에서 삼차곡선과 접선을 구별한다.",
+  "newVisualInformation": [
+    "y=x³−3x²+4.",
+    "접선 y=9x+9의 A에서 중근.",
+    "A=(-1,0)."
+  ]
+}

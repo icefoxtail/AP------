@@ -1,0 +1,158 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "x^2-3",
+    "domain": [
+      -3.5,
+      3.5
+    ],
+    "viewport": [
+      -3.7,
+      3.9,
+      -4,
+      6.1
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0,
+        "y": -3,
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "l",
+          "slope": "1/2",
+          "intercept": "0",
+          "label": "y=tx"
+        }
+      ],
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P1",
+          "curveX": "2"
+        },
+        {
+          "id": "P2",
+          "curveX": "-3/2"
+        },
+        {
+          "id": "Q1",
+          "axis": "x",
+          "value": "5/2"
+        },
+        {
+          "id": "Q2",
+          "axis": "x",
+          "value": "-15/8"
+        }
+      ],
+      "segments": [
+        {
+          "id": "p1",
+          "from": "P1",
+          "to": "Q1"
+        },
+        {
+          "id": "p2",
+          "from": "P2",
+          "to": "Q2"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "S1",
+          "points": [
+            "O",
+            "P1",
+            "Q1"
+          ],
+          "fill": "LIGHT"
+        },
+        {
+          "id": "S2",
+          "points": [
+            "O",
+            "P2",
+            "Q2"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "P1",
+          "from": [
+            "O",
+            "Q1"
+          ]
+        },
+        {
+          "at": "P2",
+          "from": [
+            "O",
+            "Q2"
+          ]
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "O": "O",
+    "P1": "P_1",
+    "P2": "P_2",
+    "Q1": "Q_1",
+    "Q2": "Q_2"
+  },
+  "sourceQuote": "좌표평면 위에 곡선 $y=x^2-3$과 원점",
+  "caption": "x축에서 만나는 수선과 색칠한 두 직각삼각형",
+  "accessibilityDescription": "대표 배치이다. 포물선과 y=tx의 두 교점에서 각각 수선을 그으면 x축에서 Q1과 Q2를 만난다. O-P1-Q1과 O-P2-Q2를 옅게 칠하며 교점 좌표나 대표 t값은 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "포물선과 원점 지나는 양의 기울기 직선의 제1·3사분면 교점",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "P1·P2의 수직선이 만드는 양쪽 x절편 및 색칠한 두 삼각형",
+      "mappedTo": [
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.polygons",
+        "graphPlan.overlays.rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 Q가 y축이 아닌 x축 위",
+    "P1·P2의 직각표시와 두 삼각형 음영"
+  ]
+}

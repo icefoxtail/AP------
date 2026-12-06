@@ -1,0 +1,107 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "CIRCLE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "rSquared": "1"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "A",
+      "x": "0",
+      "y": "1",
+      "kind": "POINT"
+    },
+    {
+      "id": "B",
+      "kind": "LINE_CONIC",
+      "line": "l",
+      "which": 2
+    },
+    {
+      "id": "C",
+      "x": "1/2",
+      "y": "0",
+      "kind": "POINT"
+    },
+    {
+      "id": "H",
+      "x": "4/5",
+      "y": "0",
+      "kind": "POINT",
+      "label": false
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "slope": "-2",
+      "intercept": "1",
+      "label": "l"
+    }
+  ],
+  "segments": [
+    {
+      "from": "O",
+      "to": "B",
+      "id": "s0"
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "id": "s1"
+    },
+    {
+      "from": "C",
+      "to": "O",
+      "id": "s2"
+    },
+    {
+      "from": "B",
+      "to": "H",
+      "dashed": true,
+      "id": "s3"
+    }
+  ],
+  "polygons": [
+    {
+      "points": [
+        "O",
+        "B",
+        "C"
+      ],
+      "fill": "LIGHT",
+      "id": "tri"
+    }
+  ],
+  "sourceQuote": "밑변 $OC$의 길이는",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "밑변 $OC$의 길이는",
+      "mappedTo": [
+        "conic",
+        "points",
+        "lines",
+        "segments",
+        "polygons"
+      ]
+    }
+  ],
+  "caption": "단위원, A를 지나는 음의 기울기의 직선, 삼각형 OBC 및 B에서 x축으로 내린 높이.",
+  "accessibilityDescription": "단위원, A를 지나는 음의 기울기의 직선, 삼각형 OBC 및 B에서 x축으로 내린 높이.",
+  "newVisualInformation": [
+    "중심 O, 반지름 1.",
+    "A=(0,1), B는 두 번째 원 교점, C는 양의 x절편.",
+    "기울기 -t인 직선의 대표 t=2 (그림에서 수치 미표기).",
+    "밑변 OC 및 B의 수직 높이.",
+    "넓이 S(t)에 해당하는 OBC."
+  ]
+}

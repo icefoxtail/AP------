@@ -1,0 +1,111 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "0",
+      "0"
+    ],
+    "p": "45/14",
+    "axis": "X"
+  },
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS"
+    },
+    {
+      "id": "A",
+      "kind": "ON_CONIC",
+      "x": "81/14",
+      "branch": "POS"
+    },
+    {
+      "id": "B",
+      "kind": "LINE_CONIC",
+      "line": "k",
+      "which": 1
+    },
+    {
+      "id": "M",
+      "kind": "FOOT",
+      "from": "A",
+      "onto": "d",
+      "rightAngle": true
+    },
+    {
+      "id": "N",
+      "kind": "FOOT",
+      "from": "B",
+      "onto": "d",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "d",
+      "role": "DIRECTRIX",
+      "label": "l"
+    },
+    {
+      "id": "k",
+      "through": [
+        "A",
+        "F"
+      ],
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "AM",
+      "from": "A",
+      "to": "M"
+    },
+    {
+      "id": "BN",
+      "from": "B",
+      "to": "N"
+    },
+    {
+      "id": "AF",
+      "from": "A",
+      "to": "F"
+    },
+    {
+      "id": "BF",
+      "from": "B",
+      "to": "F"
+    }
+  ],
+  "sourceQuote": "오른쪽 그림과 같이 포물선의 초점 $F$를 지나는 직선과 포물선이 만나",
+  "caption": "오른쪽으로 열린 포물선의 초점을 지나는 현의 끝이 A와 B이다. M과 N은 각각 준선에 내린 수선의 발이다.",
+  "accessibilityDescription": "오른쪽으로 열린 포물선의 초점을 지나는 현의 끝이 A와 B이다. M과 N은 각각 준선에 내린 수선의 발이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "오른쪽 포물선과 초점을 지나는 현",
+      "mappedTo": [
+        "conic",
+        "points[0]",
+        "points[1]",
+        "points[2]",
+        "lines[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "수직 준선과 두 수선의 발",
+      "mappedTo": [
+        "lines[0]",
+        "points[3]",
+        "points[4]",
+        "segments[0]",
+        "segments[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "초점 현과 준선의 직각을 복원하고 AF, AM, BN의 숫자는 쓰지 않는다."
+  ]
+}

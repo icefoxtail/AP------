@@ -1,0 +1,85 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "9",
+          "-6",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "9",
+          "-6",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "0",
+        "y": "9"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "viewport": [
+      -9,
+      9,
+      -9,
+      22
+    ],
+    "requiredPoints": [
+      {
+        "id": "U",
+        "x": -3,
+        "y": 18
+      },
+      {
+        "id": "V",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "id": "W",
+        "x": 0,
+        "y": 9
+      }
+    ],
+    "coordinateBand": {
+      "hide": [
+        "U",
+        "V",
+        "W"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "9"
+      ]
+    }
+  },
+  "sourceQuote": "$(0,9)$에서 만나 이어진 함수",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$(0,9)$에서 만나 이어진 함수",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    }
+  ],
+  "caption": "두 이차 조각이 y축의 같은 점에서 이어지는 f의 그래프.",
+  "accessibilityDescription": "두 이차 조각이 y축의 같은 점에서 이어지는 f의 그래프.",
+  "newVisualInformation": [
+    "왼쪽 -(x+3)^2+18, 오른쪽 (x-3)^2.",
+    "(0,9)에서 연속 연결."
+  ]
+}

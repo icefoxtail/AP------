@@ -1,0 +1,92 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "xWindow": [
+      -1.5,
+      2.5
+    ],
+    "pieces": [
+      {
+        "coefficients": [
+          "1"
+        ],
+        "domain": [
+          null,
+          0
+        ],
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "3"
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "1"
+        ],
+        "domain": [
+          1,
+          null
+        ],
+        "start": "OPEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1
+      ],
+      "y": [
+        1,
+        2,
+        3
+      ]
+    },
+    "functionName": "g",
+    "jumpValues": [
+      {
+        "x": "0",
+        "y": "2"
+      },
+      {
+        "x": "1",
+        "y": "2"
+      }
+    ],
+    "axisTitles": {
+      "x": "m",
+      "y": "y"
+    }
+  },
+  "sourceQuote": "$g(x)$는 $x=0$과 $x=1$에서 불연속이므로",
+  "caption": "교점 개수 함수의 두 점프와 경계의 실제 점 개수",
+  "accessibilityDescription": "m<0 및 m>1에서는 1개, 0<m<1에서는 3개이다. m=0,1에서는 모두 채운 높이 2이며 각 경계 높이 1,3은 열린 점이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "교점 개수의 세 개 열린 구간",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTitles",
+        "graphPlan.axisTickValues"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "m=0 및 1에서 실제 교점 수 2",
+      "mappedTo": [
+        "graphPlan.jumpValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 불연속점은 h가 0이어야 할 자리"
+  ]
+}

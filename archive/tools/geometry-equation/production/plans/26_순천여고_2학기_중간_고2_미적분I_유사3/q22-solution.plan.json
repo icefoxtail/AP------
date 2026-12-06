@@ -1,0 +1,80 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "formula": "x^3",
+    "referenceLines": [
+      {
+        "id": "t",
+        "slope": "3",
+        "intercept": "2",
+        "intersectionX": [
+          "-1",
+          "2"
+        ],
+        "hideLabel": false
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "2",
+        "y": "8"
+      },
+      {
+        "id": "B",
+        "x": "-1",
+        "y": "-1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "X",
+          "x": "-2/3",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "직선 $AB$의 방정식은",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선 $AB$의 방정식은",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.referenceLines",
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "A를 지나는 접선이 B에서 삼차곡선에 접하고 x축을 만난다.",
+  "accessibilityDescription": "A를 지나는 접선이 B에서 삼차곡선에 접하고 x축을 만난다.",
+  "newVisualInformation": [
+    "해안선 y=x³.",
+    "접선 y=3x+2, 교점 x=-1,2.",
+    "A=(2,8), B=(-1,-1).",
+    "X=(-2/3,0)."
+  ]
+}

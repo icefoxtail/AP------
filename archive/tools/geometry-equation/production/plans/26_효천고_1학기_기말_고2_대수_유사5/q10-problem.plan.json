@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "2*tan(pi*x+3*pi/4)",
+        "domain": [
+          "-1/8",
+          "5/8"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "2*tan(pi*x+3*pi/4)",
+        "domain": [
+          "7/8",
+          "13/8"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -0.15,
+      1.95,
+      -4.5,
+      4.5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "l",
+          "x": "3/4",
+          "style": "DASHED",
+          "label": "x=3pi/4"
+        },
+        {
+          "id": "m",
+          "x": "7/4",
+          "style": "DASHED",
+          "label": "x=7pi/4"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "1/4",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "1/2",
+          "y": "2",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "서로 이웃한 두 점근선이다.]",
+  "sourceConditions": [
+    {
+      "id": "branches",
+      "condition": "탄젠트 그래프의 가지",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "poles",
+      "condition": "서로 이웃한 두 수직 점근선",
+      "mappedTo": "graphPlan.overlays.lines"
+    },
+    {
+      "id": "given",
+      "condition": "주어진 영점과 함수값",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "가로축을 지나는 점은 (π/4, 0), 그 오른쪽 점은 (π/2, 2)이다. 세로 점선은 주어진 두 점근선이다.",
+  "accessibilityDescription": "탄젠트 그래프에서 가로축을 지나는 주어진 점과 높이 2인 주어진 점을 표시했다. 두 세로 점선은 이웃한 점근선이다.",
+  "newVisualInformation": [
+    "두 점근선과 주어진 두 점의 위치를 함께 읽는다."
+  ]
+}

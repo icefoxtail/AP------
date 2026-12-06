@@ -1,0 +1,231 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "변 AB와 만나는 경우"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "0",
+                "1"
+              ]
+            }
+          ],
+          "breakpoints": [],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "viewport": [
+            -1,
+            6,
+            -1,
+            8
+          ],
+          "axisTickValues": {
+            "x": [
+              4
+            ],
+            "y": [
+              6
+            ]
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "O",
+                "x": "0",
+                "y": "0"
+              },
+              {
+                "id": "A",
+                "x": "4",
+                "y": "0"
+              },
+              {
+                "id": "B",
+                "x": "4",
+                "y": "6"
+              },
+              {
+                "id": "C",
+                "x": "0",
+                "y": "6"
+              },
+              {
+                "id": "D",
+                "x": "4",
+                "y": "4",
+                "unnamed": true
+              }
+            ],
+            "segments": [
+              {
+                "id": "oa",
+                "from": "O",
+                "to": "A"
+              },
+              {
+                "id": "ab",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "id": "bc",
+                "from": "B",
+                "to": "C"
+              },
+              {
+                "id": "co",
+                "from": "C",
+                "to": "O"
+              }
+            ],
+            "polygons": [
+              {
+                "id": "sel",
+                "points": [
+                  "O",
+                  "D",
+                  "B",
+                  "C"
+                ],
+                "fill": "LIGHT"
+              }
+            ]
+          },
+          "functionName": "g"
+        },
+        "caption": "변 AB에서 직선이 나간다."
+      }
+    },
+    {
+      "caption": {
+        "text": "변 BC와 만나는 경우"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "0",
+                "3"
+              ]
+            }
+          ],
+          "breakpoints": [],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "viewport": [
+            -1,
+            6,
+            -1,
+            8
+          ],
+          "axisTickValues": {
+            "x": [
+              4
+            ],
+            "y": [
+              6
+            ]
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "O",
+                "x": "0",
+                "y": "0"
+              },
+              {
+                "id": "A",
+                "x": "4",
+                "y": "0"
+              },
+              {
+                "id": "B",
+                "x": "4",
+                "y": "6"
+              },
+              {
+                "id": "C",
+                "x": "0",
+                "y": "6"
+              },
+              {
+                "id": "D",
+                "x": "2",
+                "y": "6",
+                "unnamed": true
+              }
+            ],
+            "segments": [
+              {
+                "id": "oa",
+                "from": "O",
+                "to": "A"
+              },
+              {
+                "id": "ab",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "id": "bc",
+                "from": "B",
+                "to": "C"
+              },
+              {
+                "id": "co",
+                "from": "C",
+                "to": "O"
+              }
+            ],
+            "polygons": [
+              {
+                "id": "sel",
+                "points": [
+                  "O",
+                  "D",
+                  "C"
+                ],
+                "fill": "LIGHT"
+              }
+            ]
+          },
+          "functionName": "g"
+        },
+        "caption": "변 BC에서 직선이 나간다."
+      }
+    }
+  ],
+  "sourceQuote": "변 $AB$와 만나는 경우와 변 $BC$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "변 $AB$와 만나는 경우와 변 $BC$",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.overlays",
+        "panels.1.plan.graphPlan.overlays",
+        "panels.0.plan.graphPlan.pieces",
+        "panels.1.plan.graphPlan.pieces"
+      ]
+    }
+  ],
+  "caption": "직사각형 안에서 C를 포함하는 영역이 사각형 또는 삼각형이 되는 두 배치.",
+  "accessibilityDescription": "직사각형 안에서 C를 포함하는 영역이 사각형 또는 삼각형이 되는 두 배치.",
+  "newVisualInformation": [
+    "AB와 만날 때 ODBC를 색칠. O,A,B,C는 정확한 원문 좌표.",
+    "BC와 만날 때 ODC를 색칠. 임의의 기울기 수치를 표시하지 않음.",
+    "t=1의 예시로 (4,4)에서 AB를 만남.",
+    "t=3의 예시로 (2,6)에서 BC를 만남."
+  ]
+}

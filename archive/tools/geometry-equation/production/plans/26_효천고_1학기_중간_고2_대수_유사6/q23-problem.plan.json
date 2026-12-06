@@ -1,0 +1,118 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      20,
+      -1,
+      20
+    ],
+    "curves": [
+      {
+        "id": "e",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "17/4"
+        ],
+        "color": "BLUE",
+        "label": "y=2^x"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/2",
+          "19"
+        ],
+        "color": "WARM"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "20",
+          "-1"
+        ],
+        "domain": [
+          "1",
+          "19"
+        ],
+        "color": "GREEN",
+        "label": "l"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "16"
+        },
+        {
+          "id": "B",
+          "x": "16",
+          "y": "4"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "oa",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "ob",
+          "from": "O",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "caption": "지수함수와 로그함수를 가르는 한 직선",
+  "accessibilityDescription": "지수곡선 위 A와 로그곡선 위 B를 기울기가 −1인 직선으로 이었고, 두 점을 원점 O에도 연결했다. A와 B의 수치 좌표는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q23-1",
+      "condition": "역함수 두 곡선과 기울기 −1인 직선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q23-2",
+      "condition": "A, B 및 O의 배치",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "q23-3",
+      "condition": "넓이를 구하는 삼각형의 윤곽선",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "지수곡선 위 A와 로그곡선 위 B를 기울기가 −1인 직선으로 이었고, 두 점을 원점 O에도 연결했다. A와 B의 수치 좌표는 표시하지 않는다."
+  ],
+  "sourceQuote": "그림과 같이 기울기가 $-1$인 직선이 두 곡선 $y=2^x$"
+}

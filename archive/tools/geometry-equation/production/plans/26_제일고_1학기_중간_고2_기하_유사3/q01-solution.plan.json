@@ -1,0 +1,71 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "0",
+      "0"
+    ],
+    "p": "3",
+    "axis": "X"
+  },
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS"
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "3",
+      "branch": "POS"
+    },
+    {
+      "id": "H",
+      "kind": "FOOT",
+      "from": "F",
+      "onto": "d",
+      "rightAngle": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "d",
+      "role": "DIRECTRIX",
+      "label": "l"
+    }
+  ],
+  "segments": [
+    {
+      "id": "dist",
+      "from": "F",
+      "to": "H",
+      "label": "6"
+    }
+  ],
+  "sourceQuote": "포물선이 점 $(3,6)$을 지나므로 $x=3$, $y=6$을 $y^2",
+  "caption": "초점 F는 (3,0)이고 준선은 x=−3이다. 그 사이 수직 거리는 6이다.",
+  "accessibilityDescription": "초점 F는 (3,0)이고 준선은 x=−3이다. 그 사이 수직 거리는 6이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "결정된 오른쪽 포물선과 주어진 점 (3,6)",
+      "mappedTo": [
+        "conic",
+        "points[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "초점과 준선의 수선거리",
+      "mappedTo": [
+        "points[0]",
+        "lines[0]",
+        "segments[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정점 양쪽의 두 위치를 읽어 초점에서 준선까지 2p인 이유를 보여 준다."
+  ]
+}

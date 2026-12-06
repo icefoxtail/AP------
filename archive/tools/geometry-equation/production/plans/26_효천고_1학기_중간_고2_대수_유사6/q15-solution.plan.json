@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      8,
+      0,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "4",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "1/2",
+          "31/4"
+        ],
+        "color": "BLUE",
+        "label": "y=4/x"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "WARM",
+        "label": "y=8-x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "4"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "U",
+          "x": "4-2*sqrt(3)",
+          "y": "4+2*sqrt(3)"
+        },
+        {
+          "id": "V",
+          "x": "4+2*sqrt(3)",
+          "y": "4-2*sqrt(3)"
+        }
+      ],
+      "lines": [
+        {
+          "id": "mid",
+          "x": "4",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "caption": "두 로그의 진수를 비교해 교점 x좌표 구하기",
+  "accessibilityDescription": "이 그림은 원래 로그 대신 진수 4/x와 8−x를 비교한다. 두 교점의 x좌표 평균은 4이다. 원래 로그의 y좌표 평균은 진수의 곱을 이용하여 −1로 구한다.",
+  "sourceConditions": [
+    {
+      "id": "q15-1",
+      "condition": "로그 안의 진수 4/x와 8−x를 따로 그린 두 곡선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q15-2",
+      "condition": "두 원래 교점과 x좌표를 공유하는 진수의 교점",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "q15-3",
+      "condition": "두 x좌표의 중점인 4",
+      "mappedTo": "graphPlan.overlays.lines"
+    }
+  ],
+  "newVisualInformation": [
+    "이 그림은 원래 로그 대신 진수 4/x와 8−x를 비교한다. 두 교점의 x좌표 평균은 4이다. 원래 로그의 y좌표 평균은 진수의 곱을 이용하여 −1로 구한다."
+  ],
+  "sourceQuote": "두 곡선이 만나는 점에서는 진수가 같으므로\n$\\dfrac{4}"
+}

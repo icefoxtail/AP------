@@ -1,0 +1,147 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.6,
+      5.1,
+      -0.7,
+      4.8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "0",
+          "3"
+        ],
+        "denominator": [
+          "1",
+          "1"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "domain": [
+          "0",
+          "5"
+        ]
+      },
+      {
+        "id": "d",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "label": "y=x",
+        "color": "WARM",
+        "domain": [
+          "0",
+          "23/5"
+        ]
+      },
+      {
+        "id": "t",
+        "kind": "LINE",
+        "coefficients": [
+          "48/25",
+          "3/25"
+        ],
+        "label": "y=t(x)",
+        "color": "GREEN",
+        "domain": [
+          "13/5",
+          "49/10"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "2",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "12/5"
+        },
+        {
+          "id": "a0",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "b0",
+          "x": "4",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "ga",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "gb",
+          "from": "B",
+          "axis": "x"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "ca",
+          "point": "a0",
+          "text": "a",
+          "direction": "S",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cb",
+          "point": "b0",
+          "text": "b",
+          "direction": "S",
+          "labelKind": "MATH"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 점 $(a, f(a))$, $(b, f(b))$를 잇는",
+  "caption": "할선과 b의 접선의 기울기 관계 비교",
+  "accessibilityDescription": "동일한 대표 위로 볼록 곡선에서 A와 B를 잇는 할선과 B에서의 접선을 대조한다. 이 대표에서는 할선이 더 가파르고, 일반적으로 할선 기울기는 접선 기울기 이상이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "할선 AB와 B에서의 접선 비교",
+      "mappedTo": [
+        "graphPlan.overlays.segments",
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "예시 곡선에서 할선 1/5, 접선 3/25 (숫자 라벨 미표시)"
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "p0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "2"
+            },
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p5",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p6",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "9",
+              "denominator": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p7",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "9",
+              "denominator": "4"
+            },
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p8",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "2"
+            },
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p9",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "9",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p10",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "4"
+            },
+            {
+              "kind": "rational",
+              "numerator": "9",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p11",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "4"
+            },
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "p0",
+        "p1"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "p0",
+        "p2"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "p0",
+        "p3"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "p3",
+        "p4"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "p4",
+        "p5"
+      ]
+    },
+    {
+      "id": "s6",
+      "refs": [
+        "p5",
+        "p0"
+      ]
+    },
+    {
+      "id": "s7",
+      "refs": [
+        "p3",
+        "p6"
+      ]
+    },
+    {
+      "id": "s8",
+      "refs": [
+        "p6",
+        "p7"
+      ]
+    },
+    {
+      "id": "s9",
+      "refs": [
+        "p7",
+        "p8"
+      ]
+    },
+    {
+      "id": "s10",
+      "refs": [
+        "p8",
+        "p3"
+      ]
+    },
+    {
+      "id": "s11",
+      "refs": [
+        "p5",
+        "p9"
+      ]
+    },
+    {
+      "id": "s12",
+      "refs": [
+        "p9",
+        "p10"
+      ]
+    },
+    {
+      "id": "s13",
+      "refs": [
+        "p10",
+        "p11"
+      ]
+    },
+    {
+      "id": "s14",
+      "refs": [
+        "p11",
+        "p5"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 550
+  },
+  "hiddenPointNames": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "r0",
+        "shapes": [
+          {
+            "polygon": [
+              "p0",
+              "p3",
+              "p4",
+              "p5"
+            ]
+          }
+        ],
+        "fill": "LIGHT"
+      },
+      {
+        "id": "r1",
+        "shapes": [
+          {
+            "polygon": [
+              "p3",
+              "p6",
+              "p7",
+              "p8"
+            ]
+          }
+        ],
+        "fill": "LIGHT"
+      },
+      {
+        "id": "r2",
+        "shapes": [
+          {
+            "polygon": [
+              "p5",
+              "p9",
+              "p10",
+              "p11"
+            ]
+          }
+        ],
+        "fill": "LIGHT"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lengthH",
+        "ownerSegment": "s0",
+        "text": "3"
+      },
+      {
+        "id": "lengthV",
+        "ownerSegment": "s1",
+        "text": "3"
+      },
+      {
+        "id": "first",
+        "ownerSegment": "s4",
+        "text": "3/2"
+      },
+      {
+        "id": "second",
+        "ownerSegment": "s8",
+        "text": "3/4"
+      }
+    ]
+  },
+  "caption": "남은 두 삼각형에서 새 정사각형의 한 변은 이전 정사각형 한 변의 절반이다.",
+  "accessibilityDescription": "남은 두 삼각형에서 새 정사각형의 한 변은 이전 정사각형 한 변의 절반이다.",
+  "sourceQuote": "처음 직각이등변삼각형에서 직각을 낀 두 변의 길이가 $3$이",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "첫째 단계와 다음 단계의 정사각형",
+      "mappedTo": [
+        "planeMarks.regions"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "두 단계의 각 정사각형 한 변",
+      "mappedTo": [
+        "planeMarks.expressionLabels.2",
+        "planeMarks.expressionLabels.3"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "남은 두 삼각형에서 새 정사각형의 한 변은 이전 정사각형 한 변의 절반이다."
+  ]
+}
