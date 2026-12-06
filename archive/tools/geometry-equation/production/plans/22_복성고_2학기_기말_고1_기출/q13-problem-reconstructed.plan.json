@@ -1,0 +1,72 @@
+{
+  "capability": "sqrt-affine-spike-v1",
+  "graphPlan": {
+    "family": "sqrt-affine",
+    "radicand": [
+      "2",
+      "1"
+    ],
+    "amplitude": "2",
+    "sign": -1,
+    "offset": "2",
+    "sourceDomain": {
+      "kind": "NATURAL_SQRT_AFFINE"
+    },
+    "domain": [
+      -2,
+      2.5
+    ],
+    "viewport": [
+      -3,
+      3,
+      -3.5,
+      4
+    ],
+    "hideLabels": [
+      "formula",
+      "start"
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "-1"
+      ],
+      "y": [
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-2",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gA",
+          "from": "A",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "caption": "주어진 무리함수 그래프",
+  "accessibilityDescription": "무리함수 그래프의 시작점은 가로좌표 −2, 세로좌표 2이며 가로축의 −1에서 축과 만난다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "원본 그래프는 시작점 (−2,2)과 x절편 −1을 보이며 오른쪽으로 내려간다.",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 그래프와 좌표축 눈금을 나타낸다."
+  ],
+  "labelHints": {
+    "tick-x--2-label": {
+      "prefer": "below-left"
+    }
+  }
+}
