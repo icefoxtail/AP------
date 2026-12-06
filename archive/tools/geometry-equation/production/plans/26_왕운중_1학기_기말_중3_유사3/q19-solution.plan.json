@@ -1,0 +1,110 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "네 사분면을 지나는 예"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "-1",
+            "1",
+            "1/8"
+          ],
+          "domain": [
+            -14,
+            7
+          ],
+          "viewport": [
+            -15,
+            8,
+            -5,
+            13
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": -4,
+              "y": -3
+            },
+            {
+              "id": "B",
+              "x": 0,
+              "y": -1
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "원점을 지나는 경계"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "0",
+            "3/2",
+            "3/16"
+          ],
+          "domain": [
+            -14,
+            7
+          ],
+          "viewport": [
+            -15,
+            8,
+            -5,
+            13
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": -4,
+              "y": -3
+            },
+            {
+              "id": "B",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "$y$절편이 음수($y < 0$)이어야",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$y$절편이 음수($y < 0$)이어야",
+      "mappedTo": [
+        "panels.0.plan.graphPlan",
+        "panels.1.plan.graphPlan"
+      ]
+    }
+  ],
+  "caption": "꼭짓점이 같아도 y축을 지나는 높이에 따라 제4사분면이 달라진다.",
+  "newVisualInformation": [
+    "a가 경계에 이르면 오른쪽 가지는 제4사분면에 들어가지 않는다."
+  ]
+}

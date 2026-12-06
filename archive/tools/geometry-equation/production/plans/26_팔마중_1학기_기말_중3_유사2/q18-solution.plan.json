@@ -1,0 +1,61 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -7,
+      1.4
+    ],
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "color": "BLUE",
+        "domainStates": [
+          "OPEN",
+          "OPEN"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        6
+      ],
+      "y": [
+        -6
+      ]
+    },
+    "overlays": {
+      "points": [],
+      "segments": []
+    }
+  },
+  "sourceQuote": "$(2a, 2a - 6)$이다.",
+  "caption": "제4사분면 꼭짓점의 자취",
+  "accessibilityDescription": "꼭짓점 좌표 (2a,2a−6)는 y=x−6을 따라 움직인다. 그림은 두 좌표축 사이의 열린 선분을 보인다. 두 축 위의 끝점은 제4사분면에서 제외된다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "제4사분면 꼭짓점의 자취",
+      "mappedTo": [
+        "graphPlan.curves.0.domain",
+        "graphPlan.curves.0.domainStates",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점이 움직이는 자취와 양쪽 좌표축을 만나기 직전의 경계를 동시 확인한다."
+  ]
+}

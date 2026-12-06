@@ -1,0 +1,96 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "거리 1",
+        "points": [
+          {
+            "id": "P0",
+            "value": "3",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P1",
+            "value": "4",
+            "hideName": true,
+            "showValue": true,
+            "style": "TICK"
+          },
+          {
+            "id": "P2",
+            "value": "5",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "거리 2",
+        "points": [
+          {
+            "id": "P3",
+            "value": "2",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P4",
+            "value": "4",
+            "hideName": true,
+            "showValue": true,
+            "style": "TICK"
+          },
+          {
+            "id": "P5",
+            "value": "6",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "거리 3",
+        "points": [
+          {
+            "id": "P6",
+            "value": "1",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P7",
+            "value": "4",
+            "hideName": true,
+            "showValue": true,
+            "style": "TICK"
+          },
+          {
+            "id": "P8",
+            "value": "7",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 해가 서로 다른 자연수가 되려면",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "중심 4에서 같은 거리에 있는 자연수 근의 쌍",
+  "newVisualInformation": [
+    "거리를 1, 2, 3으로 늘려도 양쪽 근이 자연수인 세 쌍을 비교한다."
+  ]
+}

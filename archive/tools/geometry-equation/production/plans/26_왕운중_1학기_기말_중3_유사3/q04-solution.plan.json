@@ -1,0 +1,104 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "m=5인 경우"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "9",
+            "-6",
+            "1"
+          ],
+          "domain": [
+            0,
+            6
+          ],
+          "viewport": [
+            -0.4,
+            6.4,
+            -2,
+            13
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": 3,
+              "y": 0
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              3
+            ],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "m=-7인 경우"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "9",
+            "6",
+            "1"
+          ],
+          "domain": [
+            -6,
+            0
+          ],
+          "viewport": [
+            -6.4,
+            0.4,
+            -2,
+            13
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "B",
+              "x": -3,
+              "y": 0
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              -3
+            ],
+            "y": []
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "좌변이 완전제곱식이 되어야 하므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "좌변이 완전제곱식이 되어야 하므로",
+      "mappedTo": [
+        "panels.0.plan.graphPlan",
+        "panels.1.plan.graphPlan"
+      ]
+    }
+  ],
+  "caption": "가능한 두 포물선은 x축에 각각 한 점에서만 닿는다.",
+  "newVisualInformation": [
+    "두 m값의 접점 위치를 비교한다."
+  ]
+}

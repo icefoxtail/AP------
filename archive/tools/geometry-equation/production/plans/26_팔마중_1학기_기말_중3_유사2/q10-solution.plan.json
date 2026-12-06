@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.7,
+      2.7,
+      -23,
+      25
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-4"
+        ],
+        "domain": [
+          "-23/10",
+          "23/10"
+        ],
+        "color": "BLUE",
+        "label": "y=-4x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-23/10",
+          "23/10"
+        ],
+        "color": "WARM",
+        "label": "y=4x^2"
+      },
+      {
+        "id": "k",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "9/2"
+        ],
+        "domain": [
+          "-23/10",
+          "23/10"
+        ],
+        "color": "GREEN",
+        "label": "y=(9/2)x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        2
+      ],
+      "y": [
+        -16,
+        16
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-2",
+          "y": "-16",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "-2",
+          "y": "16",
+          "unnamed": true
+        }
+      ],
+      "segments": []
+    }
+  },
+  "sourceQuote": "$x$축 대칭이면 $y = 4x^2$",
+  "caption": "포물선 폭과 x축에 대한 대칭",
+  "accessibilityDescription": "아래로 열린 −4x²는 위로 열린 4x²와 x축에 대해 대칭이다. 양의 이차항 계수 9/2인 포물선은 4x²보다 폭이 좁다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "포물선 폭과 x축에 대한 대칭",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "부호를 바꾸면 x축 대칭이지만 폭은 유지되고, 더 큰 계수 절댓값이 폭을 좁힌다는 두 판단을 따로 보여 준다."
+  ]
+}

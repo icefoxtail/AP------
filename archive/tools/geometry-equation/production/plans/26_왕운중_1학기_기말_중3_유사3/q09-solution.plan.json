@@ -1,0 +1,37 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "(2-sqrt(43))/3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "(2+sqrt(43))/3",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 두 근 사이의 정수는",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "두 근 사이에 포함되는 정수",
+  "newVisualInformation": [
+    "두 실근과 그 사이의 네 정수의 위치를 함께 표시한다."
+  ]
+}

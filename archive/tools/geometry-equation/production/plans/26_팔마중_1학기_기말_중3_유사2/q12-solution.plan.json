@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -43,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-47/10",
+          "47/10"
+        ],
+        "color": "BLUE",
+        "label": "y=-2x^2"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "-32",
+          "0"
+        ],
+        "domain": [
+          "-47/10",
+          "47/10"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=-32"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -4,
+        4
+      ],
+      "y": [
+        -32
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-4",
+          "y": "-32",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "-32",
+          "coordinates": true
+        }
+      ],
+      "segments": []
+    }
+  },
+  "sourceQuote": "모든 $k$의 값의 곱",
+  "caption": "같은 높이의 두 점과 대칭",
+  "accessibilityDescription": "y=−32인 수평선이 y=−2x²를 x=−4와 4에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "같은 높이의 두 점과 대칭",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "하나의 높이가 대칭인 두 x좌표를 만드는 구조를 보인다."
+  ]
+}

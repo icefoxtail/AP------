@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.8,
+      6.8,
+      -54,
+      38
+    ],
+    "curves": [
+      {
+        "id": "given",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "32",
+          "-16",
+          "2"
+        ],
+        "domain": [
+          "-1/5",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "y=2(x-4)^2"
+      },
+      {
+        "id": "found",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-48",
+          "24",
+          "-3"
+        ],
+        "domain": [
+          "-1/5",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "y=-3(x-4)^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        4
+      ],
+      "y": [
+        -48
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "2",
+          "y": "-12",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "-48",
+          "coordinates": true
+        }
+      ],
+      "segments": []
+    }
+  },
+  "sourceQuote": "$y = -3(x - 4)^2$",
+  "caption": "공통 꼭짓점과 서로 다른 개형",
+  "accessibilityDescription": "두 포물선의 꼭짓점은 (4,0)으로 같다. 찾는 곡선은 (2,−12)를 지나 아래로 열리고, y축을 (0,−48)에서 지난다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "공통 꼭짓점과 서로 다른 개형",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 곡선이 한 꼭짓점을 공유해도 폭과 방향은 다를 수 있음을 보여 주고 구하는 절편을 별도로 표시한다."
+  ]
+}

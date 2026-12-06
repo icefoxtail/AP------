@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "15",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "-4/5",
+          "47/10"
+        ],
+        "color": "BLUE",
+        "label": "y=2*x^2-8*x+15"
+      }
+    ],
+    "viewport": [
+      -1.5,
+      5.1,
+      -1,
+      26
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "7"
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "15"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "abo",
+          "points": [
+            "A",
+            "B",
+            "O"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "$\\triangle\\mathrm{ABO}$의 넓이를",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$\\triangle\\mathrm{ABO}$의 넓이를",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "caption": "꼭짓점 A, y축과 만나는 B, 원점 O",
+  "newVisualInformation": [
+    "세 점의 관계와 삼각형을 표시한다."
+  ],
+  "accessibilityDescription": "포물선의 꼭짓점 A, y축에서의 교점 B, 원점 O를 이어 삼각형을 보인다."
+}

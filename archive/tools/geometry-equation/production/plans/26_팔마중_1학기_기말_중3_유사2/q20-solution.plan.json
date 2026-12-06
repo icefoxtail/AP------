@@ -1,0 +1,117 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-10",
+          "-3",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3,
+      6
+    ],
+    "viewport": [
+      -3.4,
+      6.4,
+      -14.6,
+      8
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "3/2",
+        "y": "-49/4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        -10
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "3/2",
+          "y": "-49/4",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "3/2",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        },
+        {
+          "id": "CH",
+          "from": "C",
+          "to": "H",
+          "dashed": true
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "sourceQuote": "$\\overline{\\mathrm{AB}} = 5 - (-2) = 7$",
+  "caption": "밑변 AB와 꼭짓점에서 그은 높이 CH",
+  "accessibilityDescription": "두 x절편은 A=(−2,0)과 B=(5,0)이다. C=(3/2,−49/4)에서 x축까지 수선 CH를 내려 밑변 7과 높이 49/4를 구분한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "밑변 AB와 꼭짓점에서 그은 높이 CH",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "문제 도식에 없던 수선을 추가하고 높이가 꼭짓점의 y좌표의 절댓값인 이유를 보여 준다."
+  ]
+}

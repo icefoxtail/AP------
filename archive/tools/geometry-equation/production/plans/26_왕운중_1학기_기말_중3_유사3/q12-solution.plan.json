@@ -1,0 +1,63 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "0",
+      "-3"
+    ],
+    "domain": [
+      -2,
+      2
+    ],
+    "viewport": [
+      -2.6,
+      2.6,
+      -13,
+      2
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "O",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "A",
+        "x": -1,
+        "y": -3
+      },
+      {
+        "id": "B",
+        "x": 1,
+        "y": -3
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1
+      ],
+      "y": []
+    }
+  },
+  "sourceQuote": "값이 증가하면 $y$의 값은",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "값이 증가하면 $y$의 값은",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "양의 x가 커질 때 포물선은 내려간다.",
+  "newVisualInformation": [
+    "꼭짓점 오른쪽의 감소를 그림에서 확인한다."
+  ]
+}

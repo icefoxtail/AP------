@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=1/4*x^2"
+      }
+    ],
+    "viewport": [
+      -2.35,
+      2.35,
+      -0.3,
+      4.5
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "4"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "1"
+        },
+        {
+          "id": "H",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "-sqrt(2)",
+          "y": "2"
+        },
+        {
+          "id": "D",
+          "x": "-sqrt(2)",
+          "y": "1/2"
+        },
+        {
+          "id": "E",
+          "x": "-sqrt(2)",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "sAB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "sBH",
+          "from": "B",
+          "to": "H"
+        },
+        {
+          "id": "sCD",
+          "from": "C",
+          "to": "D",
+          "color": "WARM"
+        },
+        {
+          "id": "sDE",
+          "from": "D",
+          "to": "E"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "1/2",
+        "2"
+      ]
+    }
+  },
+  "sourceQuote": "따라서 $\\overline{\\mathrm{CE}} = u^2 = 2$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 $\\overline{\\mathrm{CE}} = u^2 = 2$",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "같은 높이비를 두 번째 수직선에 적용한다.",
+  "newVisualInformation": [
+    "높이 CE와 ED를 이용해 CD에 해당하는 부분을 읽는다."
+  ]
+}

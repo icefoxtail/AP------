@@ -1,0 +1,212 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "이동 전"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "-3",
+                "-2",
+                "1"
+              ],
+              "domain": [
+                "-1",
+                "4"
+              ],
+              "color": "BLUE",
+              "label": "y=x^2-2*x-3"
+            },
+            {
+              "id": "g",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "12",
+                "-8",
+                "1"
+              ],
+              "domain": [
+                "17/10",
+                "63/10"
+              ],
+              "color": "GREEN",
+              "label": "y=x^2-8*x+12"
+            }
+          ],
+          "viewport": [
+            -1.8,
+            12.7,
+            -5.2,
+            5.8
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "P",
+                "x": "1",
+                "y": "-4"
+              },
+              {
+                "id": "Q",
+                "x": "4",
+                "y": "-4"
+              },
+              {
+                "id": "H",
+                "x": "1",
+                "y": "0",
+                "unnamed": true
+              },
+              {
+                "id": "K",
+                "x": "4",
+                "y": "0",
+                "unnamed": true
+              }
+            ],
+            "polygons": [
+              {
+                "id": "box",
+                "points": [
+                  "P",
+                  "Q",
+                  "K",
+                  "H"
+                ],
+                "fill": "LIGHT"
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [
+              1,
+              4
+            ],
+            "y": [
+              -4
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "오른쪽으로 이동한 뒤"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "-3",
+                "-2",
+                "1"
+              ],
+              "domain": [
+                "-1",
+                "4"
+              ],
+              "color": "BLUE",
+              "label": "y=x^2-2*x-3"
+            },
+            {
+              "id": "g",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "96",
+                "-20",
+                "1"
+              ],
+              "domain": [
+                "77/10",
+                "123/10"
+              ],
+              "color": "GREEN",
+              "label": "y=(x-10)^2-4"
+            }
+          ],
+          "viewport": [
+            -1.8,
+            12.7,
+            -5.2,
+            5.8
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "P",
+                "x": "1",
+                "y": "-4"
+              },
+              {
+                "id": "R",
+                "x": "10",
+                "y": "-4"
+              },
+              {
+                "id": "H",
+                "x": "1",
+                "y": "0",
+                "unnamed": true
+              },
+              {
+                "id": "K",
+                "x": "10",
+                "y": "0",
+                "unnamed": true
+              }
+            ],
+            "polygons": [
+              {
+                "id": "box",
+                "points": [
+                  "P",
+                  "R",
+                  "K",
+                  "H"
+                ],
+                "fill": "LIGHT"
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [
+              1,
+              10
+            ],
+            "y": [
+              -4
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "직사각형은 가로가 $4 - 1 = 3$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직사각형은 가로가 $4 - 1 = 3$",
+      "mappedTo": [
+        "panels.0.plan.graphPlan",
+        "panels.1.plan.graphPlan"
+      ]
+    }
+  ],
+  "caption": "두 직사각형의 높이는 같고 이동 후 가로가 길어진다.",
+  "newVisualInformation": [
+    "높이 4는 유지되고 가로가 3에서 9로 바뀌는 관계를 비교한다."
+  ]
+}

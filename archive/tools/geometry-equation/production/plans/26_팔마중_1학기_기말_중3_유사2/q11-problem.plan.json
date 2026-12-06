@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.2,
+      3.2,
+      -13,
+      2
+    ],
+    "curves": [
+      {
+        "id": "narrow",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-4"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "y=-4x^2"
+      },
+      {
+        "id": "mid",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "color": "GREEN",
+        "label": "y=ax^2"
+      },
+      {
+        "id": "wide",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "color": "WARM",
+        "label": "y=(-1/2)x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": []
+    }
+  },
+  "sourceQuote": "세 이차함수 $y = ax^2$",
+  "caption": "원점을 꼭짓점으로 하는 세 포물선",
+  "accessibilityDescription": "세 포물선은 모두 아래로 열린다. y=ax²는 두 주어진 포물선의 폭 사이에 놓이는 대표 모양이며 a의 수치는 표시되지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "원점을 꼭짓점으로 하는 세 포물선",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "발문이 가리키는 세 곡선의 폭 관계를 보인다. 미지 계수값은 공개하지 않으며 모형 계수 −2는 보기에도 없는 임의 대표값이다."
+  ]
+}

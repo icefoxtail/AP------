@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2-2*x+2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "26",
+          "-10",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "8"
+        ],
+        "color": "GREEN",
+        "label": "y=x^2-10*x+26"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "8"
+        ],
+        "color": "WARM",
+        "label": "y=4"
+      }
+    ],
+    "viewport": [
+      -2.5,
+      8.5,
+      -1,
+      9
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1-sqrt(3)",
+          "y": "4"
+        },
+        {
+          "id": "B",
+          "x": "1+sqrt(3)",
+          "y": "4"
+        },
+        {
+          "id": "C",
+          "x": "5-sqrt(3)",
+          "y": "4"
+        },
+        {
+          "id": "D",
+          "x": "5+sqrt(3)",
+          "y": "4"
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "1"
+        },
+        {
+          "id": "Q",
+          "x": "5",
+          "y": "1"
+        }
+      ],
+      "segments": [
+        {
+          "id": "sPQ",
+          "from": "P",
+          "to": "Q",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        4
+      ]
+    }
+  },
+  "sourceQuote": "즉 두 그래프는 $x$축의 방향으로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "즉 두 그래프는 $x$축의 방향으로",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "두 포물선과 수평선 위 네 점 A, B, C, D",
+  "newVisualInformation": [
+    "두 포물선의 평행이동이 A→C, B→D를 같은 거리로 옮긴다."
+  ]
+}

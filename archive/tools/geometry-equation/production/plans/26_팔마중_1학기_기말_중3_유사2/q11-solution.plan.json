@@ -1,0 +1,51 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "-1/2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "X",
+            "value": "-1/3",
+            "hideName": true,
+            "style": "CROSS"
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "포물선 계수 a의 범위"
+  },
+  "caption": "폭에서 얻은 계수의 범위",
+  "accessibilityDescription": "a가 −4와 −1/2 사이에 있고 끝점은 제외된다. −1/3을 오른쪽 바깥의 ×로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "폭에서 얻은 계수의 범위",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "음수 계수에서는 폭을 비교한 절댓값의 순서가 계수의 수직선에서 어떻게 나타나는지 확인한다."
+  ]
+}
