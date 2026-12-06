@@ -4,7 +4,7 @@ export const MAX_RETRIES=4;
 export const RETRY_BASE_MS=5*60*1000;
 const EVIDENCE_TYPES=new Set(['registration','release']);
 const TEMP_REASONS=new Set(['API 조회 실패','증거 조회 실패','증거 다운로드 실패','현재 실행 차수 증거 없음','배포 진단 증거 없음','등록 결과 커밋 불명','Pages ZIP 다운로드 실패','배포 파일 산출물 미식별']);
-const EVIDENCE_SOURCES=new Set(['trusted-git-tree','uploaded-pages-artifact','diagnostics-and-deploy-job']);
+const EVIDENCE_SOURCES=new Set(['trusted-git-tree','native-registration-report','uploaded-pages-artifact','diagnostics-and-deploy-job']);
 const FILE_REASONS=new Set(['Pages ZIP 크기 초과','Pages ZIP 만료','Pages ZIP 다운로드 실패','배포 파일 산출물 미식별']);
 const PERMANENT_REASONS=new Set(['Pages ZIP 크기 초과','Pages ZIP 만료','증거 만료','증거 크기 초과','실행 산출물 크기 초과']);
 const EXAM=/^[\w가-힣.-]{3,140}$/u;
@@ -40,11 +40,12 @@ export function safeRun(run){
  if(!runKey(run.kind||'registration',run)||!validTime(run.at)||!validRunUrl(run.url))return null;
  return {id:run.id,attempt:run.attempt,sha:run.sha,at:run.at,url:run.url,
   conclusion:['success','failure','cancelled'].includes(run.conclusion)?run.conclusion:'unknown',
-  event:['push','workflow_dispatch','pull_request'].includes(run.event)?run.event:'unknown',
-  branch:run.branch==='main'?'main':null};
+  event:['push','workflow_dispatch','pull_request','schedule'].includes(run.event)?run.event:'unknown',
+  branch:run.branch==='main'?'main':null,...(run.nativeRegistration===true?{nativeRegistration:true}:{})};
 }
 function exactProof(proof,run,kind){
  return proof?.run_id===run.id&&proof?.run_attempt===run.attempt&&validSha(proof.sourceSha)&&
+  (!run.nativeRegistration||proof.evidenceSource==='native-registration-report'&&proof.triggerSha===run.sha)&&
   (kind!=='release'||proof.sourceSha.toLowerCase()===run.sha.toLowerCase()||proof.deploymentJobVerified===true&&proof.triggerSha?.toLowerCase()===run.sha.toLowerCase());
 }
 function proofStatus(proof,kind){
@@ -78,7 +79,8 @@ export function sanitizeObservation(key,r,examIds=[]){
 export async function observeRun({kind,run,old,clock,manual=false,getEvidence,examIds=[],newExamIds=[]}){
  const key=runKey(kind,run);
  if(!key)return {key:null,record:null,proof:null};
- let record=sanitizeObservation(key,old,examIds)||{key,status:'unverified',attempts:0};
+ const sanitized=sanitizeObservation(key,old,examIds);
+ let record=(run.nativeRegistration&&sanitized?.run?.nativeRegistration!==true?null:sanitized)||{key,status:'unverified',attempts:0};
  const now=clock(),cached=record.proof||null;
  // A newly discovered exam is not covered merely because the run itself was verified.
  const missing=newExamIds.filter(id=>EXAM.test(id)&&!cached?.exams?.[id]&&!record.checkedExamIds?.includes(id));
