@@ -19,6 +19,8 @@ ROOT's compact verified completion receipt identifies the evidence cohort and Dr
 
 ## 2026-10-10 — 최신 작업 범위·종료 조건 우선
 
+[UID 검수 큐](../../agents/uid-review.md)가 현행 Codex R1·R2·R3 검수 범위와 기록 경로를 정한다. 아래 전 qid·파일 SHA 규칙은 해당 형식의 과거 증거와 명시된 레거시 인계에서 사용한다.
+
 루트 `AGENTS.md`의 ‘최신 요청의 작업 범위·종료 조건 우선’을 먼저 적용한다. 기존 문항의 명시적 한정 수정은 지정 대상과 필수 직접 의존 부분만 수정·영향 검증하고 지정된 종료 조건에서 끝낸다. 아래 전체 stage/전수 분모는 명시적으로 맡긴 전체 제작·전수 검수에 적용한다. 한정 수정을 CREATE/R1/R2/R3 전체 재실행이나 unchanged 시험지 재풀이로 승격하지 않는다. 범위 밖 발견은 보고만 하고 확장에는 사용자 승인이 필요하다. 이 구분은 품질 기준·qualityContractVersion·예약 실행 설정을 변경하지 않는다.
 
 ## 2026-10-09 DIRECT USER OVERRIDE — 추출 JS·에셋 우선
