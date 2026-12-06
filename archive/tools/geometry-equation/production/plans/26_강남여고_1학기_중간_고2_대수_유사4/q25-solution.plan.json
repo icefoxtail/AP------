@@ -1,0 +1,90 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "u",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "사인 상한",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "1/6",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "5/6",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "코사인 비교",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "1/4",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "5/4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "제외 전 공통"
+      },
+      {
+        "kind": "POINTS",
+        "label": "제외되는 값",
+        "points": [
+          {
+            "id": "P0",
+            "value": "3/2",
+            "hideName": true,
+            "showValue": true,
+            "style": "HOLLOW"
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "㉠과 ㉡의 공통 범위를 구하면",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "u=x/π에서 두 조건의 공통 부분 중 3/2를 뺀다.",
+  "newVisualInformation": [
+    "사인 상한과 코사인 비교의 공통 부분을 그린 뒤 sin x=-1인 3/2를 제외한다."
+  ]
+}

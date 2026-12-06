@@ -1,0 +1,66 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "1",
+      "0"
+    ],
+    "ratePi": "1/3",
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "11/2",
+        "11"
+      ],
+      "states": [
+        "OPEN",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "6",
+        "9",
+        "11"
+      ],
+      "y": [
+        "-1"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "n11",
+        "slope": "-2/11",
+        "intercept": "1",
+        "intersectionCount": 3,
+        "color": "BLUE"
+      }
+    ]
+  },
+  "caption": "n=11에서는 두 음의 반파에서 세 번 만남",
+  "accessibilityDescription": "치환한 변수에서 n=11일 때 왼쪽 음의 반파의 남은 부분에서 한 번, 오른쪽 음의 반파에서 두 번 만나는 예이다.",
+  "sourceConditions": [
+    {
+      "id": "q19-1",
+      "condition": "변수 치환 후 사인 곡선의 주기",
+      "mappedTo": "graphPlan.ratePi"
+    },
+    {
+      "id": "q19-2",
+      "condition": "n=11인 대표 예의 직선과 제4사분면 구간",
+      "mappedTo": "graphPlan.referenceLines"
+    },
+    {
+      "id": "q19-3",
+      "condition": "교점 후보 11/2<t≤11",
+      "mappedTo": "graphPlan.sourceDomain"
+    }
+  ],
+  "newVisualInformation": [
+    "치환한 변수에서 n=11일 때 왼쪽 음의 반파의 남은 부분에서 한 번, 오른쪽 음의 반파에서 두 번 만나는 예이다."
+  ],
+  "sourceQuote": "$t=\\dfrac32x$로 치환하면 두 그래프는 $y=\\sin"
+}

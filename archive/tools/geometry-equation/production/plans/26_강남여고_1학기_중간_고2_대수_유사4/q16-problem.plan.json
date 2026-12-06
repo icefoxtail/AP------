@@ -1,0 +1,79 @@
+{
+  "capability": "exponential-affine-spike-v1",
+  "graphPlan": {
+    "family": "exponential-affine",
+    "base": "3",
+    "coefficients": [
+      "1",
+      "1/2",
+      "0"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -0.4,
+      4.25
+    ],
+    "viewport": [
+      -0.5,
+      4.8,
+      -0.6,
+      10.5
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "9",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "직선 $x=4$로 둘러싸인 도형과",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선 $x=4$로 둘러싸인 도형과",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "caption": "지수곡선과 두 축, 오른쪽 경계로 닫힌 영역",
+  "newVisualInformation": [
+    "영역의 주어진 모양만 표시하고 정수점과 개수는 적지 않는다."
+  ],
+  "accessibilityDescription": "지수곡선은 높이 1에서 세로축과 만난다. 곡선의 아래쪽과 가로축 사이에서 오른쪽 경계는 x=4이다."
+}

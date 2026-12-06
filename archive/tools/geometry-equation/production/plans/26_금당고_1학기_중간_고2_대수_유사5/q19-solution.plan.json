@@ -1,0 +1,110 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "3",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "3",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "-3",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-3",
+        "y": "0"
+      },
+      {
+        "x": "0",
+        "y": "3"
+      },
+      {
+        "x": "3",
+        "y": "0"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-3",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "V",
+        "x": "0",
+        "y": "3",
+        "marker": "NONE"
+      },
+      {
+        "id": "B",
+        "x": "3",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickValues": {
+      "x": [
+        -6,
+        -3,
+        3,
+        6
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "u",
+      "y": "y"
+    },
+    "referenceLines": [
+      {
+        "id": "c",
+        "y": "3",
+        "intersectionX": [
+          "-6",
+          "0",
+          "6"
+        ]
+      }
+    ]
+  },
+  "sourceQuote": "실근 개수는 $c=3$일 때만",
+  "caption": "겹절댓값 그래프에서 교점이 세 개 되는 높이",
+  "accessibilityDescription": "가로좌표를 u=x−k라 한다. 두 골짜기 사이의 꼭대기는 높이 3이다. 수평선 y=3은 꼭대기 u=0과 바깥 갈래 u=−6, 6을 만난다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "겹절댓값 그래프에서 교점이 세 개 되는 높이",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가운데 두 교점이 꼭대기에서 하나로 합쳐지고 바깥의 두 교점은 남는 경우를 보여 준다."
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      8,
+      -2,
+      11
+    ],
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "1"
+        ],
+        "domain": [
+          "-8",
+          "-2"
+        ],
+        "color": "BLUE",
+        "label": "y=x+10"
+      },
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "-1",
+          "-8"
+        ],
+        "domain": [
+          "-2",
+          "-1"
+        ],
+        "color": "WARM",
+        "shiftX": "2"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "-1",
+          "-1",
+          "8"
+        ],
+        "domain": [
+          "-1",
+          "8"
+        ],
+        "color": "WARM",
+        "shiftX": "2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "-1"
+      ],
+      "y": [
+        "4",
+        "8"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "8"
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "0"
+        }
+      ],
+      "lines": [
+        {
+          "id": "y8",
+          "slope": "0",
+          "intercept": "8",
+          "style": "DASHED"
+        },
+        {
+          "id": "y4",
+          "slope": "0",
+          "intercept": "4",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "caption": "높이에 따라 교점 개수가 바뀌는 조각 함수",
+  "accessibilityDescription": "직선은 (−2,8)에서 지수 가지와 이어지며 지수 쪽은 (−1,0)에서 꺾인다. 높이 8에서는 결합점 하나, 예시 높이 4에서는 서로 다른 교점 셋이다.",
+  "sourceConditions": [
+    {
+      "id": "q23-1",
+      "condition": "세 구간의 직선·지수 가지",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q23-2",
+      "condition": "결합점 (−2,8)과 접힌 점 (−1,0)",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "q23-3",
+      "condition": "기준높이 8 및 중간 높이 4의 교점 비교",
+      "mappedTo": "graphPlan.overlays.lines"
+    }
+  ],
+  "newVisualInformation": [
+    "직선은 (−2,8)에서 지수 가지와 이어지며 지수 쪽은 (−1,0)에서 꺾인다. 높이 8에서는 결합점 하나, 예시 높이 4에서는 서로 다른 교점 셋이다."
+  ],
+  "sourceQuote": "$x < -2$일 때 $f(x) = x+10$은 기울기가 $1"
+}

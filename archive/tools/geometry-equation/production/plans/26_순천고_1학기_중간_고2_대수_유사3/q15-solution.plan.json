@@ -1,0 +1,128 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.14,
+      0.86,
+      -0.2,
+      1.5
+    ],
+    "curves": [
+      {
+        "id": "e",
+        "kind": "EXPONENTIAL",
+        "base": "1/16",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1/8",
+          "4/5"
+        ],
+        "label": "f(x)"
+      },
+      {
+        "id": "l",
+        "kind": "LOGARITHMIC",
+        "base": "4",
+        "coefficients": [
+          "-1",
+          "1",
+          "1/4",
+          "0"
+        ],
+        "domain": [
+          "-1/8",
+          "4/5"
+        ],
+        "label": "g(x)",
+        "style": "DASHED"
+      },
+      {
+        "id": "d",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1/4",
+          "y": "1/4",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "1/2",
+          "y": "1/4",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "1/4",
+          "y": "1/2",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        },
+        {
+          "id": "QR",
+          "from": "Q",
+          "to": "R"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "1/4",
+        "1/2"
+      ],
+      "y": [
+        "1/4",
+        "1/2"
+      ]
+    }
+  },
+  "caption": "P, Q, R을 좌표로 표시하면 두 직각변의 길이가 각각 4분의 1이다.",
+  "accessibilityDescription": "P, Q, R을 좌표로 표시하면 두 직각변의 길이가 각각 4분의 1이다.",
+  "sourceQuote": "점 $P$의 좌표를 $(k, k)$라 하면 점 $Q$의 $y",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "주어진 지수·로그 함수와 직선",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "P,Q,R 위치와 삼각형",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "P, Q, R을 좌표로 표시하면 두 직각변의 길이가 각각 4분의 1이다."
+  ]
+}

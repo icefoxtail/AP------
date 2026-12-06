@@ -1,0 +1,50 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "각의 범위",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1/6",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1/2",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "1/2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "5/6",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "π 단위에서 탄젠트 정의역 경계 나누기"
+  },
+  "caption": "π 단위에서 탄젠트 정의역 경계 나누기",
+  "accessibilityDescription": "각을 π로 나눈 값이 1/6과 1/2 사이 또는 1/2과 5/6 사이이다. 1/2의 점근선이 두 탄젠트 범위를 가른다.",
+  "sourceConditions": [
+    {
+      "id": "q21-1",
+      "condition": "수직선에 표시하는 조건 및 범위",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "$\\sin(\\pi-\\theta) = \\sin\\theta$, $"
+    }
+  ],
+  "newVisualInformation": [
+    "각을 π로 나눈 값이 1/6과 1/2 사이 또는 1/2과 5/6 사이이다. 1/2의 점근선이 두 탄젠트 범위를 가른다."
+  ]
+}

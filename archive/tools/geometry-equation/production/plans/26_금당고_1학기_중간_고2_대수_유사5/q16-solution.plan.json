@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.65,
+      10.55,
+      -0.55,
+      4.0
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "0",
+          "1"
+        ],
+        "amplitude": "1",
+        "domain": [
+          "1/20",
+          "10"
+        ],
+        "label": "y=sqrt(x)",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        8
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "P",
+          "x": "8",
+          "y": "2*sqrt(2)",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "8",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "lines": [],
+      "segments": [
+        {
+          "id": "OP",
+          "from": "O",
+          "to": "P"
+        },
+        {
+          "id": "PH",
+          "from": "P",
+          "to": "H",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "직선 $OP$의 기울기가",
+  "caption": "곡선 위의 점과 원점에서 그은 동경",
+  "accessibilityDescription": "P는 그래프에 있는 (8,2√2)이고 원점 O와 이어진다. P에서 x축에 내린 점선으로 가로 8과 세로 2√2를 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "곡선 위의 점과 원점에서 그은 동경",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "tanθ가 곡선 접선의 기울기가 아니라 원점을 지나 P로 가는 선분의 기울기임을 보여 준다."
+  ]
+}

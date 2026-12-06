@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "shift",
+        "kind": "LOGARITHMIC",
+        "base": "5",
+        "coefficients": [
+          "1",
+          "1",
+          "-4",
+          "2"
+        ],
+        "domain": [
+          "401/100",
+          "12"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      12.5,
+      -2,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "asym",
+          "x": "4",
+          "style": "DASHED",
+          "label": "x=4"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "9",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "5",
+          "y": "2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "점근선의 오른쪽 한 단위에 있는 로그 기준점과 주어진 점을 함께 표시한다.",
+  "accessibilityDescription": "x=4는 수직 점근선이다. (5,2)는 로그 안의 값이 1인 기준점이고, (9,3)은 로그 안의 값이 5인 주어진 점이다.",
+  "sourceQuote": "점근선의 방정식은 $x=-a$이므로 $-a=4$에서 $a=",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수직 점근선에서 가로 이동을 읽음",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "세로 이동이 반영된 기준점",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c3",
+      "condition": "주어진 점",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "x좌표의 차로 읽는 가로 이동과 높이 차를 서로 다른 단서로 연결한다."
+  ]
+}

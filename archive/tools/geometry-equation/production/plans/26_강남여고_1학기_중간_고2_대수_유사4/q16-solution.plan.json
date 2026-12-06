@@ -1,0 +1,68 @@
+{
+  "capability": "exponential-affine-spike-v1",
+  "graphPlan": {
+    "family": "exponential-affine",
+    "base": "3",
+    "coefficients": [
+      "1",
+      "1/2",
+      "0"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -0.4,
+      4.25
+    ],
+    "viewport": [
+      -0.5,
+      4.8,
+      -0.6,
+      10.5
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "lim",
+          "x": "4"
+        }
+      ],
+      "latticePoints": {
+        "region": "BELOW_CURVE",
+        "xRange": [
+          0,
+          4
+        ],
+        "yMin": 0,
+        "strict": false,
+        "counts": true,
+        "color": "WARM"
+      }
+    }
+  },
+  "sourceQuote": "만족시키는 정수 $y$의 개수를 세면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "만족시키는 정수 $y$의 개수를 세면",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "caption": "열마다 경계를 포함해 정수 점을 센다.",
+  "newVisualInformation": [
+    "x=0,1,2,3,4의 각 정수 열에서 곡선 위와 아래의 정수점을 표시한다."
+  ]
+}

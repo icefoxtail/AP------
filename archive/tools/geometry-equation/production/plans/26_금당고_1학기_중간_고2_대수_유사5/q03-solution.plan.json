@@ -1,0 +1,52 @@
+{
+  "capability": "exp-log-pair-spike-v1",
+  "graphPlan": {
+    "family": "exp-log-pair",
+    "identityLine": true,
+    "curves": [
+      {
+        "id": "f",
+        "family": "exponential-affine",
+        "base": "1/7",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "sourceDomain": {
+          "kind": "ALL_REALS"
+        }
+      },
+      {
+        "id": "g",
+        "family": "logarithmic-affine",
+        "base": "1/7",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "sourceDomain": {
+          "kind": "NATURAL_LOG_AFFINE"
+        }
+      }
+    ]
+  },
+  "sourceQuote": "$x$와 $y$를 서로 바꾸면",
+  "caption": "역함수의 대칭과 같은 밑",
+  "accessibilityDescription": "밑이 1/7인 감소 지수함수와 그 역함수인 감소 로그함수가 대각선 y=x를 기준으로 서로 대칭이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "역함수의 대칭과 같은 밑",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.identityLine"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x와 y를 맞바꾸어도 밑은 바뀌지 않는다는 사실을 두 곡선의 대칭으로 연결한다."
+  ]
+}

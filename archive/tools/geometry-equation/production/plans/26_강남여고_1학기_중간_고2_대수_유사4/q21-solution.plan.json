@@ -1,0 +1,66 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "1",
+      "2",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h1",
+        "y": "1/2",
+        "intersectionCount": 4,
+        "color": "BLUE"
+      },
+      {
+        "id": "h2",
+        "y": "-1/6",
+        "intersectionCount": 4,
+        "color": "WARM"
+      }
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1/4",
+        "3/4",
+        "5/4",
+        "7/4"
+      ],
+      "y": []
+    },
+    "displaySize": "full"
+  },
+  "sourceQuote": "에서 각각 대칭성이 성립한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "에서 각각 대칭성이 성립한다.",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "caption": "두 높이에서 각각 좌우로 짝을 이루는 교점",
+  "newVisualInformation": [
+    "양수 높이와 음수 높이에서 두 근의 가운데 각을 직접 확인한다."
+  ]
+}

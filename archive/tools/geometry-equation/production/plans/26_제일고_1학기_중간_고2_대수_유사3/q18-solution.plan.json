@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      13,
+      -3,
+      6
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "-1",
+          "3",
+          "0"
+        ],
+        "domain": [
+          "-7",
+          "11/4"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "right",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "-3",
+          "0"
+        ],
+        "domain": [
+          "13/4",
+          "13"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-5",
+        "2",
+        "4",
+        "11"
+      ],
+      "y": [
+        "3"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "-5",
+          "y": "3"
+        },
+        {
+          "id": "D",
+          "x": "11",
+          "y": "3"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ab",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "bd",
+          "from": "B",
+          "to": "D"
+        },
+        {
+          "id": "dc",
+          "from": "D",
+          "to": "C"
+        },
+        {
+          "id": "ca",
+          "from": "C",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "높이 0과 3에서의 두 평행한 밑변",
+  "accessibilityDescription": "아래 밑변은 (2,0)에서 (4,0)까지, 위 밑변은 (−5,3)에서 (11,3)까지이다. 두 밑변 사이의 높이는 3이다.",
+  "sourceConditions": [
+    {
+      "id": "q18-1",
+      "condition": "x=3 양쪽의 절댓값 로그 가지",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q18-2",
+      "condition": "높이 0과 3의 교점으로 만든 사다리꼴",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "아래 밑변은 (2,0)에서 (4,0)까지, 위 밑변은 (−5,3)에서 (11,3)까지이다. 두 밑변 사이의 높이는 3이다."
+  ],
+  "sourceQuote": "$f(x)=0$에서 $\\log_2|x-3|=0 \\implies"
+}

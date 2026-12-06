@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [
+        "-2"
+      ],
+      "y": []
+    },
+    "viewport": [
+      -6,
+      1,
+      -4,
+      12
+    ],
+    "axisTitles": {
+      "x": "t"
+    },
+    "curves": [
+      {
+        "id": "edge",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "12",
+          "3"
+        ],
+        "domain": [
+          "-5",
+          "1"
+        ],
+        "color": "BLUE",
+        "label": "y=3*t^2+12*t+12"
+      },
+      {
+        "id": "bad",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "19",
+          "16",
+          "3"
+        ],
+        "domain": [
+          "-5",
+          "1"
+        ],
+        "color": "WARM",
+        "label": "y=3*t^2+16*t+19"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "이 이차부등식이 모든 실수 $t$에 대하여 성립해야 하므로",
+  "caption": "경계 k=−3의 이차식은 x축에 접하지만, 더 작은 예 k=−4의 이차식은 음수가 되는 부분이 있다. 변수 t는 가로축에서 모든 실수 값을 갖는다.",
+  "accessibilityDescription": "경계 k=−3의 이차식은 x축에 접하지만, 더 작은 예 k=−4의 이차식은 음수가 되는 부분이 있다. 변수 t는 가로축에서 모든 실수 값을 갖는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "k=−3 및 k=−4에 대응하는 치환 포물선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "경계 포물선의 접점",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "모든 t에서 비음수인 조건과 판별식 경계의 접점을 연결한다."
+  ]
+}

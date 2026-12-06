@@ -1,0 +1,68 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "2",
+      "3",
+      "-1"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1.2,
+      1.2
+    ],
+    "viewport": [
+      -1.35,
+      1.35,
+      -3.6,
+      1.75
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        -3,
+        1
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "hi",
+          "slope": "0",
+          "intercept": "1",
+          "style": "DASHED",
+          "labelAt": "START"
+        },
+        {
+          "id": "lo",
+          "slope": "0",
+          "intercept": "-3",
+          "style": "DASHED",
+          "labelAt": "START"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "-3 \\le 2\\cos 3x - 1 &\\le 1",
+  "caption": "코사인 곡선의 최저선과 최고선",
+  "accessibilityDescription": "진폭 2인 코사인 곡선의 최고가 1이고 최저가 −3이다. 두 점선 사이의 모든 높이에 곡선이 닿는다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "코사인 곡선의 최저선과 최고선",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "변형한 부등식의 양쪽 수가 단순한 경계가 아니라 실제 최고점과 최저점임을 보인다."
+  ]
+}

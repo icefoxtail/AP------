@@ -1,0 +1,52 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "TAN",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "-3/4",
+        "3/4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "-1/2",
+        "1/2"
+      ],
+      "y": [
+        -1,
+        1
+      ]
+    },
+    "displaySize": "full"
+  },
+  "sourceQuote": "치역은 실수 전체의 집합이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "치역은 실수 전체의 집합이므로",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "caption": "탄젠트의 가지는 점근선 가까이에서 끝없이 위아래로 뻗는다.",
+  "newVisualInformation": [
+    "치역을 -1과 1 사이로 제한할 수 없는 이유를 보인다."
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=2^x",
+        "base": "2"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "16",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "7/2"
+        ],
+        "color": "WARM",
+        "label": "y=16*2^x",
+        "base": "2"
+      }
+    ],
+    "viewport": [
+      -5.5,
+      4.2,
+      -0.5,
+      9
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1",
+          "unnamed": false
+        },
+        {
+          "id": "B",
+          "x": "-4",
+          "y": "1",
+          "unnamed": false
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "8",
+          "unnamed": false
+        },
+        {
+          "id": "D",
+          "x": "-1",
+          "y": "8",
+          "unnamed": false
+        },
+        {
+          "id": "P",
+          "x": "2",
+          "y": "4",
+          "unnamed": false
+        },
+        {
+          "id": "Q",
+          "x": "-2",
+          "y": "4",
+          "unnamed": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        1,
+        8
+      ]
+    }
+  },
+  "sourceQuote": "같은 $y$값에 대하여 두 곡선 사이의",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "같은 $y$값에 대하여 두 곡선 사이의",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "같은 높이에서 두 곡선 사이의 폭은 일정하다.",
+  "newVisualInformation": [
+    "높이 1, 4, 8의 수평 절단으로 폭이 일정한 것을 비교한다."
+  ]
+}

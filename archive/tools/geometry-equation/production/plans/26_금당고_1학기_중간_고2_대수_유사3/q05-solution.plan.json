@@ -1,0 +1,54 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "1",
+      "4",
+      "-2"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "1/2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "-3",
+        "-1"
+      ]
+    },
+    "keyPoints": true
+  },
+  "sourceQuote": "모든 실수 $x$에 대하여 $-1\\le \\sin 4x\\le",
+  "caption": "한 주기에서 가장 높은 y값은 −1, 가장 낮은 y값은 −3이며 두 경계 모두 실제 곡선에서 얻어진다.",
+  "accessibilityDescription": "한 주기에서 가장 높은 y값은 −1, 가장 낮은 y값은 −3이며 두 경계 모두 실제 곡선에서 얻어진다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세로 평행이동을 포함한 사인 계수",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "한 주기의 위아래 높이",
+      "mappedTo": [
+        "graphPlan.axisTickValues.y",
+        "graphPlan.keyPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "사인파 전체가 x축 아래로 내려가며 치역의 두 경계를 볼 수 있다."
+  ]
+}

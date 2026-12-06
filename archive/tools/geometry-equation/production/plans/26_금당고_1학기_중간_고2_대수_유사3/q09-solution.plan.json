@@ -1,0 +1,74 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      8,
+      -5,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "4",
+          "-2"
+        ],
+        "domain": [
+          "-31/8",
+          "7"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "a",
+          "x": "-4",
+          "style": "DASHED",
+          "label": "x=-4"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "4",
+          "y": "1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "함수 $y=\\log_2(x+a)+b$의 점근선은 진수가 $",
+  "caption": "로그곡선의 수직 점근선은 x=−4이고, 곡선이 주어진 점 (4,1)을 지나므로 세로 이동까지 정해진다.",
+  "accessibilityDescription": "로그곡선의 수직 점근선은 x=−4이고, 곡선이 주어진 점 (4,1)을 지나므로 세로 이동까지 정해진다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "로그 함수의 확정 계수",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.overlays.lines[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "지나는 점 (4,1)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "가로 이동은 점근선에, 세로 이동은 곡선 위의 점에 반영되는 것을 보여 준다."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/2",
+          "18"
+        ],
+        "color": "BLUE",
+        "label": "f",
+        "base": "2"
+      }
+    ],
+    "viewport": [
+      -1,
+      19,
+      -1.5,
+      5.5
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "16",
+          "y": "4"
+        },
+        {
+          "id": "C",
+          "x": "16",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "4"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "quad",
+          "points": [
+            "A",
+            "C",
+            "B",
+            "D"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        4
+      ]
+    }
+  },
+  "sourceQuote": "사각형 $ACBD$는 $\\overline",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "사각형 $ACBD$는 $\\overline",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "caption": "로그 곡선의 기준점과 사다리꼴 ACBD",
+  "newVisualInformation": [
+    "높이가 4인 두 밑변과 비스듬한 DA를 구별한다."
+  ]
+}

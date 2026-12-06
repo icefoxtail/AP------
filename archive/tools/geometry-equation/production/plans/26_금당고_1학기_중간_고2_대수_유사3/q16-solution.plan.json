@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      6,
+      -1,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "1/4",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "y=sqrt(x)"
+      },
+      {
+        "id": "ray",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "y=x/2"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "4",
+          "y": "2",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "p",
+          "from": "P",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "동경 $OP$의 기울기는 $\\tan\\theta = \\dfr",
+  "caption": "동경 OP의 기울기는 1/2이다. 원점을 지나는 직선 y=x/2와 y=√x의 양의 x 쪽 교점은 (4,2)이다.",
+  "accessibilityDescription": "동경 OP의 기울기는 1/2이다. 원점을 지나는 직선 y=x/2와 y=√x의 양의 x 쪽 교점은 (4,2)이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 곡선과 동경의 기울기",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "양의 쪽 교점과 수선",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "동경 각에서 얻은 기울기와 곡선 위의 점의 좌표를 연결한다."
+  ]
+}

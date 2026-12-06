@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "1",
+          "-4",
+          "-5"
+        ],
+        "domain": [
+          "17/4",
+          "25"
+        ],
+        "color": "BLUE",
+        "label": "f",
+        "base": "4"
+      }
+    ],
+    "viewport": [
+      2,
+      26,
+      -8,
+      0
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "20",
+          "y": "-3"
+        }
+      ],
+      "lines": [
+        {
+          "id": "asym",
+          "x": "4"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        20
+      ],
+      "y": [
+        -3
+      ]
+    }
+  },
+  "sourceQuote": "점근선은 $x=4$이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "점근선은 $x=4$이므로",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "caption": "옮긴 로그 곡선의 지정점과 세로 점근선",
+  "newVisualInformation": [
+    "x방향 이동이 정의역 경계 x=4로 나타난다."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5.7,
+      0.5,
+      -7,
+      16
+    ],
+    "curves": [
+      {
+        "id": "edge",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "25",
+          "20",
+          "4"
+        ],
+        "domain": [
+          "-27/5",
+          "1/5"
+        ],
+        "label": "k=-4",
+        "color": "BLUE"
+      },
+      {
+        "id": "bad",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "34",
+          "25",
+          "4"
+        ],
+        "domain": [
+          "-27/5",
+          "1/5"
+        ],
+        "label": "k=-5",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -2.5
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-5/2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "W",
+          "x": "-25/8",
+          "y": "-81/16",
+          "coordinates": true
+        }
+      ],
+      "lines": [],
+      "segments": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    }
+  },
+  "sourceQuote": "$D\\le 0$이어야 한다.",
+  "caption": "x축에 접하는 경계와 축 아래로 내려간 경우",
+  "accessibilityDescription": "k=−4에서는 t의 이차함수 전체가 축 위 또는 축 위의 점에 놓인다. k=−5에서는 꼭짓점 높이가 음수여서 부등식을 모든 t에서 만족하지 못한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "x축에 접하는 경계와 축 아래로 내려간 경우",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "모든 실수에서 0 이상이라는 판별식 경계가 꼭짓점이 축에 닿는 경우임을 비교한다."
+  ]
+}

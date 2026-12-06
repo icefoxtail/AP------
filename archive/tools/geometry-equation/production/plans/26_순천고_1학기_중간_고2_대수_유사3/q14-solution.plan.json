@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      6,
+      12,
+      0,
+      7
+    ],
+    "curves": [
+      {
+        "id": "ni",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "512/25",
+          "-1/3",
+          "0"
+        ],
+        "domain": [
+          "6",
+          "12"
+        ],
+        "label": "NI"
+      },
+      {
+        "id": "ne",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "2/25",
+          "1/2",
+          "0"
+        ],
+        "domain": [
+          "6",
+          "12"
+        ],
+        "label": "NE",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "9",
+        "10"
+      ],
+      "y": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    }
+  },
+  "caption": "운행 대수를 100대 단위로 보면 감소 곡선과 증가 곡선이 9년과 10년 사이에서 만난다.",
+  "accessibilityDescription": "운행 대수를 100대 단위로 보면 감소 곡선과 증가 곡선이 9년과 10년 사이에서 만난다.",
+  "sourceQuote": "$N_E(t) > N_I(t)$이어야 하므로 $\\begin{",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "두 변화 모형",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "역전이 일어나는 정수 연도 비교",
+      "mappedTo": [
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "운행 대수를 100대 단위로 보면 감소 곡선과 증가 곡선이 9년과 10년 사이에서 만난다."
+  ]
+}
