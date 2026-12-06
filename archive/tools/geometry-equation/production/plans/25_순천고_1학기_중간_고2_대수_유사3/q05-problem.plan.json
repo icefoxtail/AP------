@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      2,
+      -5,
+      10
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "-3"
+      ]
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "shiftX": "-3",
+        "coefficients": [
+          "1",
+          "1",
+          "-3"
+        ],
+        "domain": [
+          "-7",
+          "1/2"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "asy",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "0"
+        ],
+        "domain": [
+          "-7",
+          "1"
+        ],
+        "style": "DASHED",
+        "label": "y=-3",
+        "color": "WARM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "점근선과 주어진 통과점",
+  "accessibilityDescription": "증가하는 지수곡선은 점 (0,5)를 지나고 점근선 y=−3에 다가간다. 평행이동을 완료한 숫자식은 쓰지 않았다.",
+  "newVisualInformation": [
+    "증가하는 지수곡선은 점 (0,5)를 지나고 점근선 y=−3에 다가간다. 평행이동을 완료한 숫자식은 쓰지 않았다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q5-1",
+      "condition": "주어진 수평점근선 y=−3",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "q5-2",
+      "condition": "주어진 통과점 (0,5)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "q5-3",
+      "condition": "숫자 완성식 숨김",
+      "mappedTo": "graphPlan.curves[0].hideLabel"
+    }
+  ],
+  "sourceQuote": "함수 $y = 2^{x-a} + b$의 그래프가 다음 그림과 "
+}

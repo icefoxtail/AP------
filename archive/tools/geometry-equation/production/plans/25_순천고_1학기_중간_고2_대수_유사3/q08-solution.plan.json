@@ -1,0 +1,156 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "factRole": "GIVEN",
+        "outputType": "POINT"
+      },
+      {
+        "id": "U",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE",
+        "outputType": "POINT"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE",
+        "outputType": "POINT"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE",
+        "outputType": "POINT"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "H"
+  ],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "ray",
+      "refs": [
+        "O",
+        "P"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "height",
+      "refs": [
+        "P",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "third",
+        "at": "P",
+        "anchor": "SW",
+        "text": "제3사분면",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "coordinateLabels": [
+    "P"
+  ],
+  "caption": "제3사분면 동경에서의 사인",
+  "accessibilityDescription": "P=(−√3,−1)을 한 예로 잡았다. 수직 성분은 −1이고 OP의 길이는 2이므로 사인값은 음수이다.",
+  "newVisualInformation": [
+    "P=(−√3,−1)을 한 예로 잡았다. 수직 성분은 −1이고 OP의 길이는 2이므로 사인값은 음수이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q8-1",
+      "condition": "정의역에 맞는 제3사분면 표본",
+      "mappedTo": "mathPlan.nodes[2].args.coordinates"
+    },
+    {
+      "id": "q8-2",
+      "condition": "동경과 수직 성분",
+      "mappedTo": "displaySegments"
+    }
+  ],
+  "sourceQuote": "예로 $\\text{P}(-\\sqrt{3},\\ -1)$을 잡으면"
+}

@@ -1,0 +1,125 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "집합 A",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "1",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "2",
+            "hideName": true
+          },
+          {
+            "id": "C",
+            "value": "3",
+            "hideName": true
+          },
+          {
+            "id": "D",
+            "value": "4",
+            "hideName": true
+          },
+          {
+            "id": "E",
+            "value": "5",
+            "hideName": true
+          },
+          {
+            "id": "F",
+            "value": "6",
+            "hideName": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "집합 B",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "3",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "4",
+            "hideName": true
+          },
+          {
+            "id": "C",
+            "value": "5",
+            "hideName": true
+          },
+          {
+            "id": "D",
+            "value": "6",
+            "hideName": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "공통 정수",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "3",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "4",
+            "hideName": true
+          },
+          {
+            "id": "C",
+            "value": "5",
+            "hideName": true
+          },
+          {
+            "id": "D",
+            "value": "6",
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 집합에 함께 속하는 정수"
+  },
+  "caption": "두 집합에 함께 속하는 정수",
+  "accessibilityDescription": "A의 1은 밑이 1인 특별한 경우이다. B에는 3부터 6까지가 있고 그 네 점이 A에도 있다.",
+  "newVisualInformation": [
+    "A의 1은 밑이 1인 특별한 경우이다. B에는 3부터 6까지가 있고 그 네 점이 A에도 있다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q18-1",
+      "condition": "A의 특별한 1과 일반 경우",
+      "mappedTo": "numberLine.rows[0].points",
+      "sourceQuote": "집합 $A$ 구하기 ($x > 0$인 정수 $x$):\n* $x"
+    },
+    {
+      "id": "q18-2",
+      "condition": "두 지수 부등식을 모두 만족하는 B",
+      "mappedTo": "numberLine.rows[1].points"
+    },
+    {
+      "id": "q18-3",
+      "condition": "두 집합에 공통인 네 정수",
+      "mappedTo": "numberLine.rows[2].points"
+    }
+  ]
+}

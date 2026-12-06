@@ -1,0 +1,71 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 4,
+        "depth": 3
+      },
+      "height": 8,
+      "names": "........"
+    }
+  ],
+  "segments": [
+    {
+      "from": "#b0",
+      "to": "#t2",
+      "style": "DASHED",
+      "role": "REF"
+    }
+  ],
+  "dims": [
+    {
+      "from": "#b0",
+      "to": "#b1",
+      "label": "a"
+    },
+    {
+      "from": "#b1",
+      "to": "#b2",
+      "label": "b"
+    },
+    {
+      "from": "#b1",
+      "to": "#t1",
+      "label": "c"
+    },
+    {
+      "from": "#b0",
+      "to": "#t2",
+      "label": "d"
+    }
+  ],
+  "sourceQuote": "이 직육면체의 대각선의 길이는?",
+  "caption": "세 모서리 a, b, c와 공간대각선 d. 길이는 비례와 무관한 모식도이다.",
+  "accessibilityDescription": "직육면체에서 만나는 세 모서리를 a, b, c로, 서로 마주 보는 두 꼭짓점을 이은 공간대각선을 d로 표시한 모식도.",
+  "sourceConditions": [
+    {
+      "id": "prism",
+      "condition": "직육면체의 서로 수직인 세 모서리 a,b,c",
+      "mappedTo": [
+        "solids[0]",
+        "dims[0]",
+        "dims[1]",
+        "dims[2]"
+      ]
+    },
+    {
+      "id": "diag",
+      "condition": "구할 공간대각선 d",
+      "mappedTo": [
+        "segments[0]",
+        "dims[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "면의 대각선이 아니라 내부를 지나 맞은편 꼭짓점으로 이어지는 선분을 표시한다."
+  ]
+}

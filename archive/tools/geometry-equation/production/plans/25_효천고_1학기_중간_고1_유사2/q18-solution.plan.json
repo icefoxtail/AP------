@@ -1,0 +1,214 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "K"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "K",
+    "A",
+    "B",
+    "C",
+    "T"
+  ],
+  "displayCircles": [
+    "c"
+  ],
+  "displaySegments": [
+    {
+      "id": "ta",
+      "refs": [
+        "T",
+        "A"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "tb",
+      "refs": [
+        "T",
+        "B"
+      ]
+    },
+    {
+      "id": "tc",
+      "refs": [
+        "T",
+        "C"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "label",
+        "at": [
+          -1,
+          6
+        ],
+        "text": "자연수 격자점 세 곳",
+        "labelKind": "TEXT",
+        "anchor": "CENTER"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 520
+  },
+  "sourceQuote": "$(a, b)$는 $(1, 5), (4, 4), (5, 3)$이다.",
+  "caption": "원 위의 자연수 격자점 세 개 중 T(0,−2)에서 가장 먼 점은 B(4,4)이다.",
+  "accessibilityDescription": "중심 K(1,0), 반지름 5인 원 위의 A(1,5), B(4,4), C(5,3)을 T(0,−2)와 연결했다. TA²=50, TB²=52, TC²=50이다.",
+  "sourceConditions": [
+    {
+      "id": "locus",
+      "condition": "중심 (1,0), 반지름 5",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[5]",
+        "displayCircles[0]"
+      ]
+    },
+    {
+      "id": "candidates",
+      "condition": "자연수 격자점 A(1,5), B(4,4), C(5,3)",
+      "mappedTo": [
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]",
+        "displayPoints",
+        "planeMarks.textLabels[0]"
+      ]
+    },
+    {
+      "id": "compare",
+      "condition": "(0,−2)에서 후보까지의 거리 제곱 50,52,50",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "displaySegments[0]",
+        "displaySegments[1]",
+        "displaySegments[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "복소수 조건을 원 위 자연수 격자점으로, 목적식을 한 점에서의 거리 제곱으로 바꾸어 비교한다."
+  ]
+}

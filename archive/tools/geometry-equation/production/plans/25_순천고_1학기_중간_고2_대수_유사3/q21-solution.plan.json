@@ -1,0 +1,151 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "factRole": "GIVEN",
+        "outputType": "POINT"
+      },
+      {
+        "id": "U",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE",
+        "outputType": "POINT"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE",
+        "outputType": "POINT"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE",
+        "outputType": "POINT"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "Q"
+  ],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "rTheta",
+      "refs": [
+        "O",
+        "P"
+      ],
+      "arrow": "END",
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "rTriple",
+      "refs": [
+        "O",
+        "Q"
+      ],
+      "arrow": "END",
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "mirror",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "dashed": true
+    }
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "hiddenPointNames": [
+    "P",
+    "Q"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "theta",
+        "at": "P",
+        "anchor": "NW",
+        "text": "θ의 동경",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "three",
+        "at": "Q",
+        "anchor": "NE",
+        "text": "3θ의 동경",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "caption": "제2사분면 동경과 y축 대칭 동경",
+  "accessibilityDescription": "θ=3π/4는 위 왼쪽, 3θ의 동경은 위 오른쪽이다. 같은 높이에서 y축을 사이에 두고 두 방향이 대칭이다.",
+  "newVisualInformation": [
+    "θ=3π/4는 위 왼쪽, 3θ의 동경은 위 오른쪽이다. 같은 높이에서 y축을 사이에 두고 두 방향이 대칭이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q21-1",
+      "condition": "θ와 3θ가 향하는 실제 방향",
+      "mappedTo": "mathPlan.nodes"
+    },
+    {
+      "id": "q21-2",
+      "condition": "동경 두 개와 y축 대칭의 보조선",
+      "mappedTo": "displaySegments"
+    }
+  ],
+  "sourceQuote": "두 동경 $\\theta$와 $3\\theta$가 $y$축에 대하"
+}

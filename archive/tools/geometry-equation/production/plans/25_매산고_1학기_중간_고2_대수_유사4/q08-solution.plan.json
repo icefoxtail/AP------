@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -1,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-4",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-6",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "g(x)",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        "1"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "1",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "진수의 이차식은 a=5일 때 꼭짓점이 x축 위에 있고 a=6일 때 x축에 닿아, 엄격한 양수 조건을 구분할 수 있다.",
+  "accessibilityDescription": "진수의 이차식은 a=5일 때 꼭짓점이 x축 위에 있고 a=6일 때 x축에 닿아, 엄격한 양수 조건을 구분할 수 있다.",
+  "sourceQuote": "밑 조건에 의하여 $a - 3 > 0$, $a - 3 \\neq",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "a=5,6인 진수의 정확한 두 포물선",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "최솟값 1과 0의 엄격한 양수 대비",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "진수의 이차식은 a=5일 때 꼭짓점이 x축 위에 있고 a=6일 때 x축에 닿아, 엄격한 양수 조건을 구분할 수 있다."
+  ]
+}

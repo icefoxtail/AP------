@@ -1,0 +1,72 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "30",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        30
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "domain": [
+      0,
+      30
+    ],
+    "viewport": [
+      -2,
+      32,
+      -15,
+      245
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 15,
+        "y": 225
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        15,
+        30
+      ],
+      "y": [
+        225
+      ]
+    }
+  },
+  "caption": "반지름의 차를 x라 하면 넓이 그래프는 0<x<30에서 정점 (15,225)에 이른다.",
+  "accessibilityDescription": "반지름의 차를 x라 하면 넓이 그래프는 0<x<30에서 정점 (15,225)에 이른다.",
+  "sourceQuote": "두 부채꼴의 중심각의 크기를 $\\theta$ ($\\theta ",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "둘레 60으로부터 넓이 −x²+30x",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "넓이가 최대인 반지름 차 15",
+      "mappedTo": [
+        "graphPlan.requiredPoints.0",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "반지름의 차를 x라 하면 넓이 그래프는 0<x<30에서 정점 (15,225)에 이른다."
+  ]
+}

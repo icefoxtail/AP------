@@ -1,0 +1,285 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "55"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "co",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "8"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ci",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "OC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "CA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "OD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "DB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 550,
+    "height": 390
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "outer",
+        "circle": "co",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CCW",
+        "highlight": false
+      },
+      {
+        "id": "inner",
+        "circle": "ci",
+        "center": "O",
+        "from": "C",
+        "to": "D",
+        "side": "CCW",
+        "highlight": false
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "r1",
+        "ownerSegment": "OC",
+        "text": "r_1",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "gap1",
+        "ownerSegment": "CA",
+        "text": "x",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "gap2",
+        "ownerSegment": "DB",
+        "text": "x",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "r2",
+        "from": "O",
+        "to": "B",
+        "label": "r_2",
+        "side": "LEFT",
+        "style": "ARROW"
+      }
+    ],
+    "angles": [
+      {
+        "id": "angle",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "value": 55,
+        "label": "theta",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "sourceQuote": "구하는 선분 $\\mathrm{AC}$의 길이를 $x = r_2 ",
+  "sourceConditions": [
+    {
+      "id": "arcs",
+      "condition": "안쪽 호 CD와 바깥쪽 호 AB",
+      "mappedTo": "planeMarks.arcs"
+    },
+    {
+      "id": "sides",
+      "condition": "두 동경에서의 안쪽/바깥쪽 점 순서",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "r",
+      "condition": "안쪽 반지름과 바깥쪽 반지름",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "gap",
+      "condition": "AC와 BD의 길이가 공통 x",
+      "mappedTo": "planeMarks.expressionLabels"
+    },
+    {
+      "id": "angle",
+      "condition": "두 부채꼴의 동일 중심각",
+      "mappedTo": "planeMarks.angles[0]"
+    }
+  ],
+  "caption": "안쪽과 바깥쪽 반지름의 차가 AC와 BD의 공통 길이 x이다.",
+  "accessibilityDescription": "두 부채꼴의 공통 중심각을 표시했다. 작은 반지름은 r1, 큰 반지름은 r2이고 두 반지름의 차가 두 곧은 경계 x이다.",
+  "newVisualInformation": [
+    "둘레에 들어가는 두 호와 두 곧은 경계를 구별한다."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "left",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "-1",
+          "1",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "1/8",
+          "1"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "right",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "1",
+          "16"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -1,
+      17,
+      -1,
+      8
+    ],
+    "axisTickValues": {
+      "x": [
+        "1/8",
+        1,
+        16
+      ],
+      "y": [
+        3,
+        7
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1/8",
+          "y": "6",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "3",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "16",
+          "y": "7",
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "caption": "절댓값을 취한 로그함수의 두 가지",
+  "accessibilityDescription": "x=1/8에서 높이 6, x=1에서 높이 3, x=16에서 높이 7이다. 두 가지가 만나는 x=1에서 가장 작고 오른쪽 끝 x=16에서 가장 크다.",
+  "newVisualInformation": [
+    "x=1/8에서 높이 6, x=1에서 높이 3, x=16에서 높이 7이다. 두 가지가 만나는 x=1에서 가장 작고 오른쪽 끝 x=16에서 가장 크다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q12-1",
+      "condition": "절댓값을 취해 나뉜 정확한 로그 곡선 두 조각",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q12-2",
+      "condition": "양 끝과 절댓값 꺾임의 높이",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "sourceQuote": "따라서 $0 \\le \\left|\\log_{\\frac{1}{2}"
+}

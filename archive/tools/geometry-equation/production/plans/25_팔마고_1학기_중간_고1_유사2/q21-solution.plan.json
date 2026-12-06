@@ -1,0 +1,107 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "15",
+          "10",
+          "-5"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        3
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/5"
+    },
+    "axisTitles": {
+      "x": "t(초)",
+      "y": "y(m)"
+    },
+    "axisTickValues": {
+      "x": [
+        1,
+        2,
+        3
+      ],
+      "y": [
+        15,
+        20
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "0",
+        "y": "15"
+      },
+      {
+        "id": "V",
+        "x": "1",
+        "y": "20"
+      },
+      {
+        "id": "B",
+        "x": "2",
+        "y": "15"
+      },
+      {
+        "id": "C",
+        "x": "3",
+        "y": "0"
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "15",
+        "intersectionX": [
+          "0",
+          "2"
+        ]
+      }
+    ],
+    "viewport": [
+      -0.7,
+      3.8,
+      -3,
+      23
+    ]
+  },
+  "sourceQuote": "높이가 $15\\text{m}$ 이상인 시간은 총",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "높이가 $15\\text{m}$ 이상인 시간은 총",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.sourceDomain",
+        "graphPlan.requiredPoints",
+        "graphPlan.referenceLines",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "caption": "공이 날아 있는 동안의 높이, 최대 높이, 지면에 닿는 시점, 높이 15 이상인 시간을 읽는다.",
+  "accessibilityDescription": "공이 날아 있는 동안의 높이, 최대 높이, 지면에 닿는 시점, 높이 15 이상인 시간을 읽는다.",
+  "newVisualInformation": [
+    "h(t)=15+10t−5t².",
+    "물리적으로 공이 지면에 닿기 전까지 0≤t≤3.",
+    "(0,15),(1,20),(2,15),(3,0).",
+    "높이 15는 t=0,2에서 만나므로 [0,2] 유지.",
+    "가로 시간 초, 세로 높이 m."
+  ]
+}

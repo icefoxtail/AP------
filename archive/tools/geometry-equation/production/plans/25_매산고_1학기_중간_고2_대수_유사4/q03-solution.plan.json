@@ -1,0 +1,67 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "5/6",
+        "7/6"
+      ],
+      "y": [
+        "-1",
+        "1"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "-sqrt(3)/2",
+        "intersectionCount": 2,
+        "color": "WARM"
+      }
+    ],
+    "displaySize": "full"
+  },
+  "caption": "코사인 그래프가 높이 −√3/2의 수평선과 만나는 두 점의 x좌표를 나타낸다.",
+  "accessibilityDescription": "코사인 그래프가 높이 −√3/2의 수평선과 만나는 두 점의 x좌표를 나타낸다.",
+  "sourceQuote": "$0 \\le x < 2\\pi$에서 방정식 $\\cos x = -",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "한 주기에서 방정식의 두 교점",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "해 5π/6와 7π/6",
+      "mappedTo": [
+        "graphPlan.axisTickValues.x"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "코사인 그래프가 높이 −√3/2의 수평선과 만나는 두 점의 x좌표를 나타낸다."
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "m",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "검토 대상",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      },
+      {
+        "kind": "POINTS",
+        "label": "성립하는 값",
+        "points": [
+          {
+            "id": "T0",
+            "value": "-4",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T1",
+            "value": "-3",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T2",
+            "value": "-2",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T3",
+            "value": "2",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T4",
+            "value": "3",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T5",
+            "value": "4",
+            "hideName": true,
+            "showValue": false
+          }
+        ],
+        "band": false
+      },
+      {
+        "kind": "POINTS",
+        "label": "탈락하는 값",
+        "points": [
+          {
+            "id": "T0",
+            "value": "-1",
+            "hideName": true,
+            "showValue": false,
+            "style": "CROSS"
+          },
+          {
+            "id": "T1",
+            "value": "0",
+            "hideName": true,
+            "showValue": false,
+            "style": "CROSS"
+          },
+          {
+            "id": "T2",
+            "value": "1",
+            "hideName": true,
+            "showValue": false,
+            "style": "CROSS"
+          }
+        ],
+        "band": false
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "범위와 정수 확인"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "조건을 만족시키는 $m$은 $-4, -3, -2",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.points",
+        "numberLine.rows.2.points"
+      ]
+    }
+  ],
+  "caption": "정수 m 후보 가운데 양쪽 3개씩 남고 가운데 후보는 탈락한다.",
+  "accessibilityDescription": "정수 m 후보 가운데 양쪽 3개씩 남고 가운데 후보는 탈락한다.",
+  "newVisualInformation": [
+    "n=m²≤20이면 검토 대상은 −4,…,4.",
+    "성립 −4,−3,−2,2,3,4.",
+    "−1,0,1은 불성립."
+  ]
+}

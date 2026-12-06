@@ -1,0 +1,114 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-2"
+        ]
+      },
+      {
+        "coefficients": [
+          "1",
+          "0",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "0",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "2"
+      },
+      {
+        "x": "1",
+        "y": "2"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": "-1",
+        "y": "2"
+      },
+      {
+        "id": "V",
+        "x": "0",
+        "y": "1"
+      },
+      {
+        "id": "R",
+        "x": "1",
+        "y": "2"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "8",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "10",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "-4",
+        "-1",
+        "1",
+        "5"
+      ],
+      "y": [
+        "1",
+        "8",
+        "10"
+      ]
+    },
+    "axisTitles": {
+      "x": "a",
+      "y": "M(a)"
+    }
+  },
+  "caption": "M(a)는 두 경계 a=−1,1의 안쪽에서는 포물선, 바깥쪽에서는 직선이고, 세 입력 −4,0,5에서의 높이를 비교한다.",
+  "accessibilityDescription": "M(a)는 두 경계 a=−1,1의 안쪽에서는 포물선, 바깥쪽에서는 직선이고, 세 입력 −4,0,5에서의 높이를 비교한다.",
+  "sourceQuote": "$s = \\sin t$라 하면 $0 \\le t \\le 2\\pi",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "치환 후 최대값의 세 가지 분기",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "세 입력에서 읽는 값 8,1,10",
+      "mappedTo": [
+        "graphPlan.requiredPoints.1",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "M(a)는 두 경계 a=−1,1의 안쪽에서는 포물선, 바깥쪽에서는 직선이고, 세 입력 −4,0,5에서의 높이를 비교한다."
+  ]
+}

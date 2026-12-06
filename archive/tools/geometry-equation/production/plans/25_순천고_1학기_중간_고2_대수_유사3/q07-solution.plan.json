@@ -1,0 +1,66 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "진수 양수",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "5",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "값 비교",
+        "pieces": [
+          {
+            "lo": {
+              "value": "19/4",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "감소하는 로그의 부등식 해"
+  },
+  "caption": "감소하는 로그의 부등식 해",
+  "accessibilityDescription": "진수는 양수여야 하고 감소하는 로그에서는 비교 방향이 뒤집힌다. 19/4와 5 사이만 남고 양 끝은 빠진다.",
+  "newVisualInformation": [
+    "진수는 양수여야 하고 감소하는 로그에서는 비교 방향이 뒤집힌다. 19/4와 5 사이만 남고 양 끝은 빠진다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q7-1",
+      "condition": "진수 양수의 열린 오른쪽 끝",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "진수 조건과 연립하면 $\\dfrac{19}{4} < x < 5"
+    },
+    {
+      "id": "q7-2",
+      "condition": "감소하는 로그의 열린 왼쪽 끝",
+      "mappedTo": "numberLine.rows[1].pieces"
+    },
+    {
+      "id": "q7-3",
+      "condition": "공통 범위",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ]
+}

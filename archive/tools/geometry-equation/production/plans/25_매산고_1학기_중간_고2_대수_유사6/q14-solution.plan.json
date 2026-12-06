@@ -1,0 +1,104 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "curve",
+        "kind": "EXPRESSION",
+        "expression": "2^x-x",
+        "domain": [
+          "28/5",
+          "63/10"
+        ],
+        "label": "y=2^x-x",
+        "color": "BLUE"
+      },
+      {
+        "id": "n57",
+        "kind": "LINE",
+        "coefficients": [
+          "57",
+          "0"
+        ],
+        "domain": [
+          "28/5",
+          "63/10"
+        ],
+        "style": "DASHED",
+        "label": "n=57"
+      },
+      {
+        "id": "n58",
+        "kind": "LINE",
+        "coefficients": [
+          "58",
+          "0"
+        ],
+        "domain": [
+          "28/5",
+          "63/10"
+        ],
+        "style": "DASHED",
+        "label": "n=58"
+      }
+    ],
+    "viewport": [
+      5.58,
+      6.32,
+      39,
+      75
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "gate",
+          "x": "6",
+          "style": "DASHED",
+          "label": "x=6"
+        }
+      ],
+      "points": [
+        {
+          "id": "boundary",
+          "x": "6",
+          "y": "58",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "k = 5 &\\implies n = 2^6 - 5 - 2 = 5",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "큰 교점에서 증가하는 2^x-x",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "57",
+      "condition": "n=57의 수평선",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "58",
+      "condition": "n=58의 수평선",
+      "mappedTo": "graphPlan.curves[2]"
+    },
+    {
+      "id": "gate",
+      "condition": "정수 6의 경계",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "caption": "n이 57에서 58이 되면 큰 교점 가로좌표가 정수 6에 도달한다.",
+  "accessibilityDescription": "증가 곡선과 높이 57의 교점은 가로좌표 6의 왼쪽에 있다. 높이 58의 교점은 가로좌표 6과 일치해 자연수 부분이 5에서 6으로 바뀐다.",
+  "newVisualInformation": [
+    "g(n) 자체가 아니라 그 정수 부분이 바뀌는 경계를 확대한다."
+  ]
+}

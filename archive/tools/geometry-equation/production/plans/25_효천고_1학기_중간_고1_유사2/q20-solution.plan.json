@@ -1,0 +1,81 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "판별식과 이차항 조건",
+        "math": "10-2k"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "variable": "k",
+          "rows": [
+            {
+              "kind": "SET",
+              "label": "실근 조건",
+              "pieces": [
+                {
+                  "lo": null,
+                  "hi": {
+                    "value": "5",
+                    "state": "CLOSED"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "SET",
+              "label": "최종 범위",
+              "pieces": [
+                {
+                  "lo": null,
+                  "hi": {
+                    "value": "3",
+                    "state": "OPEN"
+                  }
+                },
+                {
+                  "lo": {
+                    "value": "3",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "5",
+                    "state": "CLOSED"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "$k\\le 5$이고 $k\\ne 3$을 만족하는 정수",
+  "caption": "k=5는 중근이 허용되어 포함하고, k=3은 이차방정식이 아니어서 뺀다.",
+  "accessibilityDescription": "첫 수직선은 5 이하의 범위를 보여 준다. 둘째 수직선에서 5는 닫힌 끝점이고 3은 제외되는 열린 점이다. 가장 큰 가능한 정수는 5이다.",
+  "sourceConditions": [
+    {
+      "id": "disc",
+      "condition": "D/4=10−2k, 영점 k=5",
+      "mappedTo": [
+        "panels[0].caption.math",
+        "panels[0].plan.numberLine.rows[0].pieces[0].hi"
+      ]
+    },
+    {
+      "id": "domain",
+      "condition": "실근 조건 k≤5와 이차항 비영 조건 k≠3",
+      "mappedTo": [
+        "panels[0].plan.numberLine.rows[0].pieces[0]",
+        "panels[0].plan.numberLine.rows[1].pieces[0]",
+        "panels[0].plan.numberLine.rows[1].pieces[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "닫힌 범위와 최고차항 조건을 합친 고립 제외점 3을 함께 보여 준다."
+  ],
+  "chain": "number-line-figure-v1"
+}

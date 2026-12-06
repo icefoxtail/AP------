@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      2.96,
+      3.035,
+      0,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "-60"
+        ],
+        "domain": [
+          "74/25",
+          "607/200"
+        ],
+        "label": "n=60",
+        "color": "WARM"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "-61"
+        ],
+        "domain": [
+          "74/25",
+          "607/200"
+        ],
+        "label": "n=61",
+        "color": "BLUE"
+      },
+      {
+        "id": "d",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3"
+      ],
+      "y": [
+        "3",
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "큰 교점 부근을 확대한 그림이다. x=3에서 n=60의 곡선은 대각선 위에 있고 n=61의 곡선은 대각선과 만난다.",
+  "accessibilityDescription": "큰 교점 부근을 확대한 그림이다. x=3에서 n=60의 곡선은 대각선 위에 있고 n=61의 곡선은 대각선과 만난다.",
+  "sourceQuote": "$f(x) = 4^x - n$은 증가함수이므로 $y = f(x",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "증가 지수함수와 역함수의 고정점 판정",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1",
+        "graphPlan.curves.2"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "상위 근에서 정수 3의 경계",
+      "mappedTo": [
+        "graphPlan.viewport",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "큰 교점 부근을 확대한 그림이다. x=3에서 n=60의 곡선은 대각선 위에 있고 n=61의 곡선은 대각선과 만난다."
+  ]
+}
