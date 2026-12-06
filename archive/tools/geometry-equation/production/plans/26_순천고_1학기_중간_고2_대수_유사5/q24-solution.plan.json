@@ -3,7 +3,7 @@
   "panels": [
     {
       "caption": {
-        "text": "첫째 경우의 예시"
+        "text": "u=(1/2)^x: 첫째 경우"
       },
       "plan": {
         "capability": "multi-curve-figure-v1",
@@ -35,7 +35,7 @@
               ],
               "domain": [
                 "4",
-                "9"
+                "11"
               ],
               "hideLabel": true,
               "color": "BLUE"
@@ -49,7 +49,7 @@
               ],
               "domain": [
                 "0",
-                "9"
+                "11"
               ],
               "label": "y=3",
               "color": "GREEN"
@@ -63,7 +63,7 @@
               ],
               "domain": [
                 "0",
-                "9"
+                "11"
               ],
               "label": "y=6",
               "color": "WARM"
@@ -71,9 +71,9 @@
           ],
           "viewport": [
             -1,
-            10,
+            12,
             -1,
-            9
+            11
           ],
           "axisTickValues": {
             "x": [
@@ -81,13 +81,17 @@
             ],
             "y": []
           },
-          "overlays": {}
+          "overlays": {},
+          "axisTitles": {
+            "x": "u",
+            "y": "y"
+          }
         }
       }
     },
     {
       "caption": {
-        "text": "둘째 경우의 경계 예시"
+        "text": "u=(1/2)^x: 둘째 경계"
       },
       "plan": {
         "capability": "multi-curve-figure-v1",
@@ -119,7 +123,7 @@
               ],
               "domain": [
                 "5",
-                "9"
+                "11"
               ],
               "hideLabel": true,
               "color": "BLUE"
@@ -133,7 +137,7 @@
               ],
               "domain": [
                 "0",
-                "9"
+                "11"
               ],
               "label": "y=3",
               "color": "GREEN"
@@ -147,7 +151,7 @@
               ],
               "domain": [
                 "0",
-                "9"
+                "11"
               ],
               "label": "y=6",
               "color": "WARM"
@@ -155,9 +159,9 @@
           ],
           "viewport": [
             -1,
-            10,
+            12,
             -1,
-            9
+            11
           ],
           "axisTickValues": {
             "x": [
@@ -165,13 +169,17 @@
             ],
             "y": []
           },
-          "overlays": {}
+          "overlays": {},
+          "axisTitles": {
+            "x": "u",
+            "y": "y"
+          }
         }
       }
     }
   ],
   "caption": "치환한 변수의 값이 양수일 때 높이 3, 6과 만나는 점을 두 사례에서 비교한다.",
-  "accessibilityDescription": "가로축은 양수 u=(1/2)^x이다. 위는 a=4,b=3으로 높이 3에서 한 번, 6에서 두 번 만난다. 아래는 a=5,b=1로 높이 3에서 두 번 만나며, 높이 6에 닿는 왼쪽 끝 u=0은 제외된다.",
+  "accessibilityDescription": "가로축은 양수 u=(1/2)^x이다. 위는 a=4,b=3으로 높이 3에서 한 번, 6에서 두 번 만난다. 아래는 a=5,b=1로 높이 3에서 두 번 만나고, 높이 6에서는 u=0은 제외되고 오른쪽 u=10에서만 만난다.",
   "sourceQuote": "$t=f(x)>0$이라 두면 $t+\\dfrac{18}{t}",
   "sourceConditions": [
     {

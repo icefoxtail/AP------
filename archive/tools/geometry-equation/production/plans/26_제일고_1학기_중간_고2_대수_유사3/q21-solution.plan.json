@@ -1,29 +1,35 @@
 {
   "capability": "number-line-figure-v1",
   "numberLine": {
-    "variable": "t",
+    "variable": "u",
     "rows": [
       {
         "kind": "SET",
-        "label": "각의 범위",
+        "label": "제1사분면",
         "pieces": [
           {
             "lo": {
-              "value": "1/6",
+              "value": "1",
               "state": "OPEN"
             },
             "hi": {
-              "value": "1/2",
+              "value": "3",
               "state": "OPEN"
             }
-          },
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "제2사분면",
+        "pieces": [
           {
             "lo": {
-              "value": "1/2",
+              "value": "3",
               "state": "OPEN"
             },
             "hi": {
-              "value": "5/6",
+              "value": "5",
               "state": "OPEN"
             }
           }
@@ -32,10 +38,10 @@
     ]
   },
   "numberLineCaption": {
-    "text": "π 단위에서 탄젠트 정의역 경계 나누기"
+    "text": "u=6θ/π에서 두 각의 범위"
   },
-  "caption": "π 단위에서 탄젠트 정의역 경계 나누기",
-  "accessibilityDescription": "각을 π로 나눈 값이 1/6과 1/2 사이 또는 1/2과 5/6 사이이다. 1/2의 점근선이 두 탄젠트 범위를 가른다.",
+  "caption": "u=6θ/π에서 두 각의 범위",
+  "accessibilityDescription": "u=6θ/π에 대하여 1<u<3 또는 3<u<5이다. 양쪽 범위에 u=3은 포함되지 않으며 탄젠트의 두 범위를 가른다.",
   "sourceConditions": [
     {
       "id": "q21-1",
@@ -45,6 +51,6 @@
     }
   ],
   "newVisualInformation": [
-    "각을 π로 나눈 값이 1/6과 1/2 사이 또는 1/2과 5/6 사이이다. 1/2의 점근선이 두 탄젠트 범위를 가른다."
+    "u=6θ/π에 대하여 1<u<3 또는 3<u<5이다. 양쪽 범위에 u=3은 포함되지 않으며 탄젠트의 두 범위를 가른다."
   ]
 }

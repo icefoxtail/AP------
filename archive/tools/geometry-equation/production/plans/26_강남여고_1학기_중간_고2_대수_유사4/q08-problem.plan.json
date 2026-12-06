@@ -13,7 +13,7 @@
         ],
         "domain": [
           "-5",
-          "4"
+          "7/2"
         ],
         "color": "BLUE",
         "label": "y=2^x",
@@ -29,7 +29,7 @@
         ],
         "domain": [
           "-5",
-          "7/2"
+          "-1/2"
         ],
         "color": "WARM",
         "label": "y=16*2^x",
@@ -69,25 +69,26 @@
           "unnamed": true
         }
       ],
-      "segments": [
+      "lines": [
         {
-          "id": "AB",
-          "from": "A",
-          "to": "B"
+          "id": "low",
+          "label": "y=1",
+          "ownership": "NEAREST",
+          "slope": "0",
+          "intercept": "1"
         },
         {
-          "id": "CD",
-          "from": "C",
-          "to": "D"
+          "id": "high",
+          "label": "y=8",
+          "ownership": "NEAREST",
+          "slope": "0",
+          "intercept": "8"
         }
       ]
     },
     "axisTickValues": {
       "x": [],
-      "y": [
-        1,
-        8
-      ]
+      "y": []
     }
   },
   "sourceQuote": "그래프와 두 직선 $y=1$, $y=8$로",

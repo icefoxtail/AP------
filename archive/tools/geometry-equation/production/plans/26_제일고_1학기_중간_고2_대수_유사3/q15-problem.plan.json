@@ -113,6 +113,44 @@
         "args": {},
         "outputType": "CIRCLE",
         "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE",
+        "outputType": "POINT"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-5"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE",
+        "outputType": "POINT"
       }
     ]
   },
@@ -121,7 +159,9 @@
     "P",
     "Q",
     "L",
-    "R"
+    "R",
+    "U",
+    "D"
   ],
   "displaySegments": [
     {
@@ -137,6 +177,13 @@
         "L",
         "R"
       ]
+    },
+    {
+      "id": "ud",
+      "refs": [
+        "U",
+        "D"
+      ]
     }
   ],
   "planeMarks": {},
@@ -149,10 +196,12 @@
   ],
   "hiddenPointNames": [
     "L",
-    "R"
+    "R",
+    "U",
+    "D"
   ],
   "caption": "원과 직선이 만나는 두 사분면",
-  "accessibilityDescription": "중심 O를 지나는 직선이 원과 만나 제2사분면에서 P, 제4사분면에서 Q를 이룬다. 교점의 수치 좌표는 표시하지 않았다.",
+  "accessibilityDescription": "좌표축이 만나는 중심 O를 지나는 직선이 원과 만나 제2사분면에서 P, 제4사분면에서 Q를 이룬다. 교점의 수치 좌표와 삼각비는 표시하지 않았다.",
   "sourceConditions": [
     {
       "id": "q15-1",
@@ -166,7 +215,7 @@
     }
   ],
   "newVisualInformation": [
-    "중심 O를 지나는 직선이 원과 만나 제2사분면에서 P, 제4사분면에서 Q를 이룬다. 교점의 수치 좌표는 표시하지 않았다."
+    "좌표축이 만나는 중심 O를 지나는 직선이 원과 만나 제2사분면에서 P, 제4사분면에서 Q를 이룬다. 교점의 수치 좌표와 삼각비는 표시하지 않았다."
   ],
   "sourceQuote": "직선 $y = -\\dfrac{3}{4}x$와 원 $x^2 + "
 }

@@ -1,15 +1,22 @@
 {
-  "capability": "polynomial-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "polynomial",
-    "coefficients": [
-      "2",
-      "-2",
-      "1"
-    ],
-    "domain": [
-      2,
-      5
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "5"
+        ],
+        "label": "y=(t-1)^2+1"
+      }
     ],
     "viewport": [
       0,
@@ -17,50 +24,41 @@
       -1,
       18
     ],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
     },
     "overlays": {
-      "lines": [
+      "points": [
         {
-          "id": "threshold",
+          "id": "P",
           "x": "2",
-          "style": "DASHED"
+          "y": "2",
+          "coordinates": true
         }
-      ]
-    },
-    "requiredPoints": [
-      {
-        "id": "P",
-        "x": 2,
-        "y": 2
-      }
-    ],
-    "axisTickValues": {
-      "x": [
-        2
-      ],
-      "y": [
-        2
       ]
     }
   },
-  "caption": "t가 2 이상인 부분의 최솟값",
-  "accessibilityDescription": "t의 표시 범위는 2부터 5까지이다. 꼭짓점 t=1은 허용되지 않고, t=2부터 증가하므로 최솟값은 2이다.",
+  "caption": "t≥2인 곡선의 왼쪽 끝에서 최솟값",
+  "accessibilityDescription": "가로축 t에서 유효 범위는 t가 2 이상인 부분이다. t가 2일 때의 점 (2,2)가 가장 낮고, 그래프는 오른쪽으로 증가한다. 오른쪽 끝은 그림에 나타내는 범위의 경계일 뿐이다.",
   "sourceConditions": [
     {
       "id": "q11-1",
       "condition": "치환 후의 식 t²−2t+2",
-      "mappedTo": "graphPlan.coefficients"
+      "mappedTo": "graphPlan.curves[0].coefficients"
     },
     {
       "id": "q11-2",
       "condition": "허용되는 왼쪽 끝에서 얻는 최솟값",
-      "mappedTo": "graphPlan.requiredPoints"
+      "mappedTo": "graphPlan.overlays.points"
     }
   ],
   "newVisualInformation": [
-    "t의 표시 범위는 2부터 5까지이다. 꼭짓점 t=1은 허용되지 않고, t=2부터 증가하므로 최솟값은 2이다."
+    "가로축 t에서 유효 범위는 t가 2 이상인 부분이다. t가 2일 때의 점 (2,2)가 가장 낮고, 그래프는 오른쪽으로 증가한다. 오른쪽 끝은 그림에 나타내는 범위의 경계일 뿐이다."
   ],
   "sourceQuote": "$t = 5^x + 5^{-x}$라 하면 산술평균과 기하평균의"
 }

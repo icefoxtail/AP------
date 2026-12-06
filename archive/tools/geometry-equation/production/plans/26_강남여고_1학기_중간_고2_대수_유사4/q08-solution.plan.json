@@ -13,7 +13,7 @@
         ],
         "domain": [
           "-5",
-          "4"
+          "7/2"
         ],
         "color": "BLUE",
         "label": "y=2^x",
@@ -29,7 +29,7 @@
         ],
         "domain": [
           "-5",
-          "7/2"
+          "-1/2"
         ],
         "color": "WARM",
         "label": "y=16*2^x",
@@ -48,50 +48,56 @@
           "id": "A",
           "x": "0",
           "y": "1",
-          "unnamed": false
+          "unnamed": true
         },
         {
           "id": "B",
           "x": "-4",
           "y": "1",
-          "unnamed": false
+          "unnamed": true
         },
         {
           "id": "C",
           "x": "3",
           "y": "8",
-          "unnamed": false
+          "unnamed": true
         },
         {
           "id": "D",
           "x": "-1",
           "y": "8",
-          "unnamed": false
+          "unnamed": true
         },
         {
           "id": "P",
           "x": "2",
           "y": "4",
-          "unnamed": false
+          "unnamed": true
         },
         {
           "id": "Q",
           "x": "-2",
           "y": "4",
-          "unnamed": false
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "low",
+          "label": "y=1",
+          "ownership": "NEAREST",
+          "slope": "0",
+          "intercept": "1"
+        },
+        {
+          "id": "high",
+          "label": "y=8",
+          "ownership": "NEAREST",
+          "slope": "0",
+          "intercept": "8"
         }
       ],
       "segments": [
-        {
-          "id": "AB",
-          "from": "A",
-          "to": "B"
-        },
-        {
-          "id": "CD",
-          "from": "C",
-          "to": "D"
-        },
         {
           "id": "PQ",
           "from": "P",
@@ -102,10 +108,7 @@
     },
     "axisTickValues": {
       "x": [],
-      "y": [
-        1,
-        8
-      ]
+      "y": []
     }
   },
   "sourceQuote": "같은 $y$값에 대하여 두 곡선 사이의",
@@ -120,8 +123,9 @@
       ]
     }
   ],
-  "caption": "같은 높이에서 두 곡선 사이의 폭은 일정하다.",
+  "caption": "중간 높이에서도 두 곡선 사이의 가로 폭은 4로 같고, 높이 범위는 1에서 8이다.",
   "newVisualInformation": [
     "높이 1, 4, 8의 수평 절단으로 폭이 일정한 것을 비교한다."
-  ]
+  ],
+  "accessibilityDescription": "중간 높이에서도 두 곡선 사이의 가로 폭은 4로 같고, 높이 범위는 1에서 8이다."
 }

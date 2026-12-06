@@ -1,19 +1,21 @@
 {
-  "capability": "piecewise-polynomial-spike-v1",
+  "capability": "piecewise-discontinuous-spike-v1",
   "graphPlan": {
-    "family": "piecewise-polynomial",
+    "family": "piecewise-discontinuous",
     "pieces": [
       {
         "coefficients": [
           "16",
           "-8",
           "1"
-        ]
+        ],
+        "domain": [
+          0,
+          null
+        ],
+        "start": "OPEN"
       }
     ],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
-    },
     "requiredPoints": [
       {
         "id": "V",
@@ -22,22 +24,35 @@
       }
     ],
     "axisTickValues": {
-      "x": [
-        "4"
-      ],
+      "x": [],
       "y": []
+    },
+    "domain": [
+      0,
+      8
+    ],
+    "viewport": [
+      -0.3,
+      8.3,
+      -1,
+      18
+    ],
+    "axisTitles": {
+      "x": "u",
+      "y": "k가 2/3일 때"
     }
   },
-  "caption": "k가 3분의 2일 때 양의 t=4에서 포물선이 축에 접하므로 그 값은 제외한다.",
-  "accessibilityDescription": "k가 3분의 2일 때 양의 t=4에서 포물선이 축에 접하므로 그 값은 제외한다.",
+  "caption": "k가 3분의 2일 때 양의 u=4에서 포물선이 축에 접하므로 그 값은 제외한다.",
+  "accessibilityDescription": "가로축 u는 3의 −x제곱이며 0보다 크다. k가 3분의 2일 때 허용점 (4,0)에서 포물선이 가로축에 닿으므로 그 k는 제외한다.",
   "sourceQuote": "$u = \\left(\\dfrac{1}{3}\\right)^x ",
   "sourceConditions": [
     {
       "id": "c0",
       "condition": "치환 t>0에서 임계 k=2/3의 포물선",
       "mappedTo": [
-        "graphPlan.pieces.0",
-        "graphPlan.requiredPoints.0"
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTitles"
       ]
     }
   ],

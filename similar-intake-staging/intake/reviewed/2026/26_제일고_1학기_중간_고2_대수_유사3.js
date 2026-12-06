@@ -438,7 +438,7 @@ window.questionBank = [
       "$6$"
     ],
     "answer": "①",
-    "solution": "$\\begin{aligned} \\text{밑 조건: } & x-3 > 0,\\\\ x-3 \\neq 1 \\implies x > 3,\\\\ x \\neq 4 \\\\ \\text{진수 조건: } & -x^2+8x-7 > 0 \\\\ & (x-1)(x-7) < 0 \\implies 1 < x < 7 \\end{aligned}$ 두 조건을 동시에 만족하는 $x$의 범위는 $3 < x < 7$, $x \\neq 4$이므로 정수 $x$는 $5$, $6$의 $2$개다. 따라서 정답은 ①이다.",
+    "solution": "$\\begin{aligned} \\text{밑 조건: } & x-3>0,\\quad x-3\\ne1 \\end{aligned}$\n따라서 $x>3$이고 $x\\ne4$이다.\n진수 조건에서 $-x^2+8x-7>0$이어야 한다.\n$(x-1)(x-7)<0$이므로 $1<x<7$이다.\n두 조건의 공통 범위는 $3<x<7$, $x\\ne4$이다.\n이를 만족하는 정수는 $5,\\,6$의 두 개이므로 정답은 ①이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."
@@ -734,7 +734,7 @@ window.questionBank = [
       "곡선 $y = f(x)$는 $a$, $b$의 값에 관계없이 항상 점 $(a+1,\\ b)$를 지난다."
     ],
     "answer": "③",
-    "solution": "$\\begin{aligned} \\text{① } & x-a>0\\text{이므로 정의역은 }{x\\mid x>a}\\text{, 치역은 실수 전체의 집합이다. (참)} \\\\ \\text{② } & 0<c<1\\text{이면 감소함수이므로 }x\\text{가 증가할 때 }f(x)\\text{는 감소한다. (참)} \\\\ \\text{③ } & \\text{로그함수는 일대일함수이므로 }f(x_1)=f(x_2)\\text{이면 항상 }x_1=x_2\\text{이다. (거짓)} \\\\ \\text{④ } & \\text{점근선의 방정식은 }x=a\\text{이다. (참)} \\\\ \\text{⑤ } & f(a+1)=\\log_c 1+b=b\\text{이므로 항상 }(a+1,b)\\text{를 지난다. (참)} \\end{aligned}$ 따라서 틀린 설명은 ③이다.",
+    "solution": "$\\begin{aligned} \\text{① } & x-a>0 \\end{aligned}$이므로 정의역은 $\\{x\\mid x>a\\}$이고, 치역은 실수 전체이다.\n② $0<c<1$이면 로그함수는 감소한다.\n3번 보기: 로그함수는 일대일함수이므로 $f(x_1)=f(x_2)$이면 반드시 $x_1=x_2$이다. 따라서 3번 보기는 틀리다.\n④ 점근선의 방정식은 $x=a$이다.\n⑤ $f(a+1)=\\log_c 1+b=b$이므로 항상 $(a+1,b)$를 지난다.\n따라서 틀린 설명은 3번이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."

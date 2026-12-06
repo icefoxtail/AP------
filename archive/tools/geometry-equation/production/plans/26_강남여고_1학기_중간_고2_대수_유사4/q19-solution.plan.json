@@ -200,19 +200,8 @@
         "to": "Q",
         "side": "CCW",
         "label": "3rθ/4",
-        "labelKind": "MATH"
-      }
-    ],
-    "expressionLabels": [
-      {
-        "id": "labPA",
-        "ownerSegment": "sPA",
-        "text": "r/4"
-      },
-      {
-        "id": "labQB",
-        "ownerSegment": "sQB",
-        "text": "r/4"
+        "labelKind": "MATH",
+        "labelPlacement": "LEADER"
       }
     ]
   },
@@ -228,13 +217,13 @@
       "mappedTo": [
         "mathPlan.nodes",
         "planeMarks.arcs",
-        "planeMarks.expressionLabels",
         "displaySegments"
       ]
     }
   ],
-  "caption": "원래 호와 안쪽 호, 두 직선 부분으로 나눈 둘레",
+  "caption": "바깥 호의 길이 rθ, 안쪽 호의 길이 3rθ/4이며 직선 부분 AP와 BQ의 길이는 각각 r/4이다.",
   "newVisualInformation": [
     "대표 부채꼴에서 호의 길이 비와 두 바깥 선분의 길이를 구분한다."
-  ]
+  ],
+  "accessibilityDescription": "바깥 호의 길이 rθ, 안쪽 호의 길이 3rθ/4이며 직선 부분 AP와 BQ의 길이는 각각 r/4이다."
 }

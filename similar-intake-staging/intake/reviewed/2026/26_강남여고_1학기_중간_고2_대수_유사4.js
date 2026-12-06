@@ -421,7 +421,7 @@ window.questionBank = [
       "$\\dfrac{345}{136}$"
     ],
     "answer": "②",
-    "solution": "$\\begin{aligned}r &= \\overline{OP} = \\sqrt{(-8)^2+(-15)^2} = \\sqrt{64+225} = \\sqrt{289} = 17 \\\\\\sin\\theta &= -\\frac{15}{17},\\quad \\cos\\theta = -\\frac{8}{17},\\quad \\tan\\theta = \\frac{-15}{-8} = \\frac{15}{8} \\\\\\tan\\theta\\times(\\sin\\theta+\\cos\\theta) &= \\frac{15}{8}\\times\\left(-\\frac{15}{17}-\\frac{8}{17}\\right) = \\frac{15}{8}\\times\\left(-\\frac{23}{17}\\right) = -\\frac{345}{136}\\end{aligned}$\n따라서 구하는 값은 ②이다.",
+    "solution": "$r = \\overline{OP} = \\sqrt{(-8)^2+(-15)^2}$\n$=\\sqrt{64+225}=\\sqrt{289}=17$\n$\\sin\\theta=-\\dfrac{15}{17}$, $\\cos\\theta=-\\dfrac{8}{17}$\n$\\tan\\theta=\\dfrac{-15}{-8}=\\dfrac{15}{8}$\n$\\sin\\theta+\\cos\\theta=-\\dfrac{23}{17}$\n따라서 $\\tan\\theta\\times(\\sin\\theta+\\cos\\theta)=-\\dfrac{345}{136}$이므로 ②이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "좌표가 주어진 동경의 삼각함수 값 계산 문항으로 도형이 불필요하다."
@@ -1275,7 +1275,7 @@ window.questionBank = [
       "$\\sqrt{17}$"
     ],
     "answer": "②",
-    "solution": "$\\sin\\theta-\\cos\\theta=\\dfrac{1}{3}$의 양변을 제곱하면\n$\\begin{aligned}\\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta &= \\frac{1}{9} \\\\1 - 2\\sin\\theta\\cos\\theta &= \\frac{1}{9} \\implies 2\\sin\\theta\\cos\\theta = \\frac{8}{9}\\end{aligned}$\n따라서 $(\\sin\\theta+\\cos\\theta)^2$의 값은\n$\\begin{aligned}(\\sin\\theta+\\cos\\theta)^2 &= \\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = 1 + \\frac{8}{9} = \\frac{17}{9}\\end{aligned}$\n$\\pi<\\theta<\\dfrac{3}{2}\\pi$이므로 $\\sin\\theta<0$, $\\cos\\theta<0$이다. 즉, $\\sin\\theta+\\cos\\theta<0$이므로\n$\\begin{aligned}\\sin\\theta+\\cos\\theta &= -\\frac{\\sqrt{17}}{3}\\end{aligned}$\n따라서 구하는 값은 ②이다.",
+    "solution": "$\\sin\\theta-\\cos\\theta=\\dfrac13$의 양변을 제곱한다.\n$1-2\\sin\\theta\\cos\\theta=\\dfrac19$\n따라서 $2\\sin\\theta\\cos\\theta=\\dfrac89$이다.\n$(\\sin\\theta+\\cos\\theta)^2=1+2\\sin\\theta\\cos\\theta=\\dfrac{17}{9}$\n$\\pi<\\theta<\\dfrac32\\pi$이므로 $\\sin\\theta<0$, $\\cos\\theta<0$이다.\n따라서 $\\sin\\theta+\\cos\\theta=-\\dfrac{\\sqrt{17}}3$이므로 ②이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "삼각함수 사이의 관계를 이용한 식의 값 계산 문항으로 도형이 불필요하다."

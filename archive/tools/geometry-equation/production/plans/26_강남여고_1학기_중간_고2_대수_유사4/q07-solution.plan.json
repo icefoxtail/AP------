@@ -10,28 +10,23 @@
     ],
     "phasePi": "0",
     "sourceDomain": {
-      "kind": "INTERVAL_PI",
-      "rangePi": [
-        "-3/4",
-        "3/4"
-      ],
-      "states": [
-        "CLOSED",
-        "CLOSED"
-      ]
+      "kind": "ALL_REALS_WITH_TAN_POLES"
     },
-    "axisTickPi": true,
     "axisTickValues": {
-      "x": [
-        "-1/2",
-        "1/2"
-      ],
-      "y": [
-        -1,
-        1
-      ]
+      "x": [],
+      "y": []
     },
-    "displaySize": "full"
+    "displaySize": "full",
+    "domain": [
+      -4,
+      4
+    ],
+    "viewport": [
+      -5,
+      5,
+      -5,
+      5
+    ]
   },
   "sourceQuote": "치역은 실수 전체의 집합이므로",
   "sourceConditions": [
@@ -48,5 +43,6 @@
   "caption": "탄젠트의 가지는 점근선 가까이에서 끝없이 위아래로 뻗는다.",
   "newVisualInformation": [
     "치역을 -1과 1 사이로 제한할 수 없는 이유를 보인다."
-  ]
+  ],
+  "accessibilityDescription": "탄젠트의 한 가지가 양쪽 세로 점근선 근처에서 제한 없이 위아래로 뻗으므로 치역은 실수 전체이다."
 }
