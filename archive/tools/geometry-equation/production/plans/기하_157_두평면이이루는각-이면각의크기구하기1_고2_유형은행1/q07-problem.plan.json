@@ -6,11 +6,11 @@
       "kind": "PRISM",
       "base": {
         "kind": "RECT",
-        "width": 1,
-        "depth": 2
+        "width": 2,
+        "depth": 1
       },
       "height": 1,
-      "names": "EFGHABCD"
+      "names": "FGHEBCDA"
     }
   ],
   "segments": [
@@ -50,11 +50,11 @@
       "label": "1"
     }
   ],
-  "caption": "직육면체의 단면 삼각형 DEG",
+  "caption": "직육면체 ABCD-EFGH와 평면 DEG의 단면 삼각형",
   "solidCaption": {
-    "text": "직육면체의 단면 삼각형 DEG"
+    "text": "직육면체와 단면 DEG"
   },
-  "sourceQuote": "[그림: 직육면체 $\\mathrm{ABCD-EFGH}$에서 $\\overline{\\mathrm{AB}}=1$, $\\overline{\\mathrm{AD}}=2$, $\\overline{\\mathrm{AE}}=1$이다. 세 꼭짓점 $\\mathrm{D, E, G}$를 연결한 삼각형 $\\mathrm{DEG}$가 그려져 있다.]",
+  "sourceQuote": "직육면체 $\\mathrm{ABCD-EFGH}$에서",
   "sourceConditions": [
     {
       "id": "c1",
@@ -73,11 +73,19 @@
     },
     {
       "id": "c4",
-      "condition": "DE·EG·GD 단면",
-      "mappedTo": "segments[1]"
+      "condition": "평면 DEG의 세 변 DE, EG, GD를 모두 그린다.",
+      "mappedTo": [
+        "segments[0]",
+        "segments[1]",
+        "segments[2]"
+      ]
     }
   ],
   "newVisualInformation": [
     "한 변의 비율이 다른 DEG 단면"
-  ]
+  ],
+  "view": {
+    "yawDeg": 39
+  },
+  "accessibilityDescription": "직육면체 ABCD-EFGH에서 AB=1, AD=2, AE=1이고, 평면 DEG가 만드는 단면 삼각형의 세 변 DE, EG, GD가 표시된다."
 }

@@ -193,6 +193,11 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/기하_163_정사영의넓이1_고2_유형은행1/q05-problem.svg",
+    "imageAlt": "평면 알파의 이등변삼각형 ABC를 평면 베타에 수직으로 내리면 정삼각형 A′B′C′가 된다.",
+    "imageCaption": "두 평면과 삼각형의 정사영",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_163_정사영의넓이1_고2_유형은행1/q05-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -211,7 +216,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 평행하지 않은 두 평면 $\\alpha, \\beta$가 있고 평면 $\\alpha$ 위에 $\\overline{\\text{AB}}=\\overline{\\text{AC}}=\\sqrt{7}$, $\\overline{\\text{BC}}=2\\sqrt{3}$인 삼각형 $\\text{ABC}$가 있다. 삼각형 $\\text{ABC}$의 평면 $\\beta$ 위로의 정사영이 한 변의 길이가 $2$인 정삼각형일 때, 두 평면 $\\alpha, \\beta$가 이루는 각의 크기를 $\\theta$ ($0^\\circ < \\theta < 90^\\circ$)라 할 때, $\\tan\\theta$의 값은?\n[그림: 서로 만나는 두 평면 $\\alpha, \\beta$가 있다. 평면 $\\alpha$ 위에 $\\overline{\\text{AB}}=\\overline{\\text{AC}}=\\sqrt{7}$, $\\overline{\\text{BC}}=2\\sqrt{3}$인 이등변삼각형 $\\text{ABC}$가 있고, 평면 $\\beta$ 위에 정사영된 한 변의 길이가 2인 정삼각형이 표시되어 있다.]",
+    "content": "그림과 같이 평행하지 않은 두 평면 $\\alpha, \\beta$가 있고 평면 $\\alpha$ 위에 $\\overline{\\text{AB}}=\\overline{\\text{AC}}=\\sqrt{7}$, $\\overline{\\text{BC}}=4$인 삼각형 $\\text{ABC}$가 있다. 삼각형 $\\text{ABC}$의 평면 $\\beta$ 위로의 정사영이 한 변의 길이가 $2$인 정삼각형일 때, 두 평면 $\\alpha, \\beta$가 이루는 각의 크기를 $\\theta$ ($0^\\circ < \\theta < 90^\\circ$)라 할 때, $\\tan\\theta$의 값은?",
     "choices": [
       "$\\frac{\\sqrt{3}}{3}$",
       "$\\frac{\\sqrt{2}}{2}$",
@@ -220,7 +225,7 @@ window.questionBank = [
       "$\\sqrt{3}$"
     ],
     "answer": "⑤",
-    "solution": "삼각형 $\\text{ABC}$는 $\\overline{\\text{AB}}=\\overline{\\text{AC}}=\\sqrt{7}$, $\\overline{\\text{BC}}=2\\sqrt{3}$인 이등변삼각형이므로 꼭짓점 $\\text{A}$에서 변 $\\text{BC}$에 내린 수선의 발을 $\\text{M}$이라 하면 $\\overline{\\text{BM}} = \\sqrt{3}$이다.\n직각삼각형 $\\text{ABM}$에서 삼각형 $\\text{ABC}$의 높이는\n$\\overline{\\text{AM}} = \\sqrt{(\\sqrt{7})^2 - (\\sqrt{3})^2} = \\sqrt{7 - 3} = 2$\n따라서 삼각형 $\\text{ABC}$의 넓이를 $S$라 하면\n$S = \\frac{1}{2} \\times 2\\sqrt{3} \\times 2 = 2\\sqrt{3}$\n삼각형 $\\text{ABC}$의 평면 $\\beta$ 위로의 정사영은 한 변의 길이가 $2$인 정삼각형이므로 그 넓이를 $S'$이라 하면\n$S' = \\frac{\\sqrt{3}}{4} \\times 2^2 = \\sqrt{3}$\n정사영의 넓이 관계식 $S' = S \\cos\\theta$에 대입하면\n$\\sqrt{3} = 2\\sqrt{3} \\cos\\theta \\implies \\cos\\theta = \\frac{1}{2}$\n$0^\\circ < \\theta < 90^\\circ$이므로 $\\theta = 60^\\circ$이다.\n따라서 $\\tan\\theta = \\tan 60^\\circ = \\sqrt{3}$이다.\n따라서 정답은 ⑤이다.",
+    "solution": "점 $\\mathrm{A}$에서 변 $\\mathrm{BC}$에 내린 수선의 발을 $\\mathrm{M}$이라 하자. $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AC}}$이므로 $\\overline{\\mathrm{BM}}=2$이고, $\\overline{\\mathrm{AM}}=\\sqrt{7-4}=\\sqrt3$이다.\n삼각형 $\\mathrm{ABC}$의 넓이는 $\\dfrac12\\cdot4\\cdot\\sqrt3=2\\sqrt3$이다. 정사영은 한 변의 길이가 $2$인 정삼각형이므로 그 넓이는 $\\dfrac{\\sqrt3}{4}\\cdot 2^2=\\sqrt3$이다.\n정사영의 넓이는 원래 넓이에 $\\cos\\theta$를 곱한 값이므로 $\\sqrt3=2\\sqrt3\\cos\\theta$이다. 따라서 $\\cos\\theta=\\dfrac12$이고, $0^\\circ<\\theta<90^\\circ$에서 $\\theta=60^\\circ$이다.\n따라서 $\\tan\\theta=\\sqrt3$이다.",
     "difficultyBucket": 3,
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B34",

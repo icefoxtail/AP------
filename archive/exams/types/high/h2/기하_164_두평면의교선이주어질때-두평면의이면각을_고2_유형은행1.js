@@ -48,6 +48,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/기하_164_두평면의교선이주어질때-두평면의이면각을_고2_유형은행1/q02-problem.svg",
+    "imageAlt": "모서리 BC를 공유하는 윗면 ABCD와 기울어진 평면 BCNM. 정육면체 한 모서리 4; AE와 DH의 중점 M,N; 두 평면의 공통 모서리 BC.",
+    "imageCaption": "모서리 BC를 공유하는 윗면 ABCD와 기울어진 평면 BCNM",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_164_두평면의교선이주어질때-두평면의이면각을_고2_유형은행1/q02-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -66,7 +71,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "한 모서리의 길이가 $4$인 정육면체 $\\mathrm{ABCD-EFGH}$에서 두 모서리 $\\mathrm{AE, DH}$의 중점을 각각 $\\mathrm{M, N}$이라 하자. 사각형 $\\mathrm{ABCD}$의 평면 $\\mathrm{BCNM}$ 위로의 정사영의 넓이는?\n[그림: 한 모서리의 길이가 4인 정육면체 $\\mathrm{ABCD-EFGH}$에서 윗면 $\\mathrm{ABCD}$와 모서리 $\\mathrm{AE, DH}$의 중점 $\\mathrm{M, N}$을 지나는 기울어진 평면 $\\mathrm{BCNM}$이 표시된 입체도형]",
+    "content": "한 모서리의 길이가 $4$인 정육면체 $\\mathrm{ABCD-EFGH}$에서 두 모서리 $\\mathrm{AE, DH}$의 중점을 각각 $\\mathrm{M, N}$이라 하자. 사각형 $\\mathrm{ABCD}$의 평면 $\\mathrm{BCNM}$ 위로의 정사영의 넓이는?",
     "choices": [
       "$\\dfrac{16\\sqrt{5}}{5}$",
       "$\\dfrac{24\\sqrt{5}}{5}$",

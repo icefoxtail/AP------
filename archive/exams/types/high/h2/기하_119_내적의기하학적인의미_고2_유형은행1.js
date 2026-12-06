@@ -21,7 +21,7 @@ window.questionBank = [
       "벡터의 내적"
     ],
     "wide": false,
-    "content": "그림과 같이 삼각형 $\\mathrm{ABC}$에서 $\\angle \\mathrm{A} = \\angle \\mathrm{B}$이고 $\\overline{\\mathrm{AB}}=8$일 때, $\\vec{\\mathrm{AB}} \\cdot \\vec{\\mathrm{AC}}$의 값은?\n[그림: $\\angle \\mathrm{A} = \\angle \\mathrm{B}$인 이등변삼각형 $\\mathrm{ABC}$, 밑변 $\\overline{\\mathrm{AB}}=8$]",
+    "content": "그림과 같이 삼각형 $\\mathrm{ABC}$에서 $\\angle \\mathrm{A} = \\angle \\mathrm{B}$이고 $\\overline{\\mathrm{AB}}=8$일 때, $\\vec{\\mathrm{AB}} \\cdot \\vec{\\mathrm{AC}}$의 값은?",
     "choices": [
       "24",
       "28",
@@ -44,7 +44,8 @@ window.questionBank = [
     ],
     "conditionKeys": [],
     "integrationPattern": "REINTERPRETATION",
-    "image": "assets/images/기하_119_내적의기하학적인의미_고2_유형은행1/q1-problem.svg",
+    "image": "assets/images/기하_119_내적의기하학적인의미_고2_유형은행1/q01-problem-equal-angles.svg",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_119_내적의기하학적인의미_고2_유형은행1/q01-problem.plan.json",
     "imageAlt": "밑변 AB=8이고 양쪽 밑각 A=B인 이등변삼각형",
     "imageCaption": "밑변 AB=8이고 양쪽 밑각 A=B인 이등변삼각형",
     "imageSize": "full"

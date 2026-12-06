@@ -97,6 +97,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/기하_157_두평면이이루는각-이면각의크기구하기1_고2_유형은행1/q03-problem.svg",
+    "imageAlt": "정사각형 밑면을 가진 사각뿔의 높이와 밑변 BC의 중점에서 그은 단면을 표시했다. 옆면과 밑면 사이의 60도 각이 나타난다.",
+    "imageCaption": "정사각형 밑면과 꼭짓점 A, 모서리 BC의 중점 M, 밑면 중심 H 및 60° 이면각",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_157_두평면이이루는각-이면각의크기구하기1_고2_유형은행1/q03-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -115,7 +120,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "밑면이 한 변의 길이가 $2$인 정사각형이고 $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AC}}=\\overline{\\mathrm{AD}}=\\overline{\\mathrm{AE}}=a$인 사각뿔 $\\mathrm{A-BCDE}$가 있다. 옆면 $\\mathrm{ABC}$와 밑면 $\\mathrm{BCDE}$가 이루는 이면각의 크기가 $60^\\circ$일 때, $a$의 값은? [그림: 밑면 $\\mathrm{BCDE}$가 한 변의 길이가 $2$인 정사각형이고, 옆모서리의 길이가 모두 $a$인 사각뿔 $\\mathrm{A-BCDE}$가 있다. 모서리 $\\mathrm{BC}$의 중점 $\\mathrm{M}$과 밑면의 중심 $\\mathrm{H}$에 대하여 선분 $\\mathrm{AM, HM}$이 그어져 있고 $\\angle\\mathrm{AMH}=60^\\circ$로 표시되어 있다.]",
+    "content": "밑면이 한 변의 길이가 $2$인 정사각형이고 $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AC}}=\\overline{\\mathrm{AD}}=\\overline{\\mathrm{AE}}=a$인 사각뿔 $\\mathrm{A-BCDE}$가 있다. 옆면 $\\mathrm{ABC}$와 밑면 $\\mathrm{BCDE}$가 이루는 이면각의 크기가 $60^\\circ$일 때, $a$의 값은?",
     "choices": [
       "$\\sqrt{5}$",
       "$\\sqrt{6}$",
@@ -289,6 +294,11 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "image": "assets/images/기하_157_두평면이이루는각-이면각의크기구하기1_고2_유형은행1/q07-problem.svg",
+    "imageAlt": "직육면체 ABCD-EFGH에서 AB=1, AD=2, AE=1이고, 평면 DEG가 만드는 단면 삼각형의 세 변 DE, EG, GD가 표시된다.",
+    "imageCaption": "직육면체 ABCD-EFGH와 평면 DEG의 단면 삼각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_157_두평면이이루는각-이면각의크기구하기1_고2_유형은행1/q07-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -307,7 +317,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "직육면체 $\\mathrm{ABCD-EFGH}$에서 $\\overline{\\mathrm{AB}}=1$, $\\overline{\\mathrm{AD}}=2$, $\\overline{\\mathrm{AE}}=1$이다. 평면 $\\mathrm{DEG}$와 밑면인 평면 $\\mathrm{EFGH}$가 이루는 예각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값은? [그림: 직육면체 $\\mathrm{ABCD-EFGH}$에서 $\\overline{\\mathrm{AB}}=1$, $\\overline{\\mathrm{AD}}=2$, $\\overline{\\mathrm{AE}}=1$이다. 세 꼭짓점 $\\mathrm{D, E, G}$를 연결한 삼각형 $\\mathrm{DEG}$가 그려져 있다.]",
+    "content": "직육면체 $\\mathrm{ABCD-EFGH}$에서 $\\overline{\\mathrm{AB}}=1$, $\\overline{\\mathrm{AD}}=2$, $\\overline{\\mathrm{AE}}=1$이다. 평면 $\\mathrm{DEG}$와 밑면인 평면 $\\mathrm{EFGH}$가 이루는 예각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값은?",
     "choices": [
       "$\\frac{1}{3}$",
       "$\\frac{1}{2}$",

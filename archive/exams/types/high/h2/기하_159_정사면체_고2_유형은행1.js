@@ -3,6 +3,11 @@ window.examTitle = "기하_159_정사면체_고2_유형은행1";
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/기하_159_정사면체_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "정사면체의 중점과 정사영. 정사면체 모든 모서리 6; AD 중점 M; A의 밑면 수선발 H; M의 밑면 수선발 H′; ∠MBH′=θ 관계를 표시한 공간도형.",
+    "imageCaption": "정사면체의 중점과 정사영",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_159_정사면체_고2_유형은행1/q01-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -21,7 +26,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 한 모서리의 길이가 $6$인 정사면체 $\\mathrm{ABCD}$에서 선분 $\\mathrm{AD}$의 중점을 $\\mathrm{M}$이라 하자. 직선 $\\mathrm{BM}$과 평면 $\\mathrm{BCD}$가 이루는 각의 크기를 $\\theta$라 할 때, $\\sin\\theta$의 값은?\n[그림: 한 모서리의 길이가 6인 정사면체 ABCD에서 모서리 AD의 중점이 M이고, 꼭짓점 A에서 밑면 BCD에 내린 수선의 발이 H이며, M에서 밑면 BCD에 내린 수선의 발이 H'일 때 직선 BM과 평면 BCD가 이루는 각은 ∠MBH'=θ이다.]",
+    "content": "그림과 같이 한 모서리의 길이가 $6$인 정사면체 $\\mathrm{ABCD}$에서 선분 $\\mathrm{AD}$의 중점을 $\\mathrm{M}$이라 하자. 직선 $\\mathrm{BM}$과 평면 $\\mathrm{BCD}$가 이루는 각의 크기를 $\\theta$라 할 때, $\\sin\\theta$의 값은?",
     "choices": [
       "$\\frac{1}{4}$",
       "$\\frac{1}{3}$",

@@ -47,6 +47,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/기하_031_타원의정의를이용한거리의합의최대최소_고2_유형은행1/q02-problem.svg",
+    "imageAlt": "수평 장축 타원과 그 두 초점을 중심으로 하는 같은 크기의 원 두 개가 타원 안에 있다. 타원 위 P에서 각 원 위 대표점 Q,R로 선분이 이어진다.",
+    "imageCaption": "타원 위 P와 두 초점 중심의 반지름 1인 원 위 Q,R",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_031_타원의정의를이용한거리의합의최대최소_고2_유형은행1/q02-problem.plan.json",
     "category": "이차곡선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -65,7 +70,7 @@ window.questionBank = [
       "이차곡선 핵심 개념"
     ],
     "wide": false,
-    "content": "오른쪽 그림과 같이 타원 $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$의 내부에 두 초점 $\\mathrm{F, F'}$을 각각 중심으로 하고 반지름의 길이가 1인 두 원이 있다. 타원 위의 점 $\\mathrm{P}$와 두 원 위의 점 $\\mathrm{Q, R}$에 대하여 $\\overline{\\mathrm{PQ}} + \\overline{\\mathrm{PR}}$의 최솟값은?\n[그림: 타원 $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$과 두 초점 $\\mathrm{F}(3, 0), \\mathrm{F'}(-3, 0)$을 중심으로 하는 반지름 1인 두 원이 내부에 있고, 타원 위의 점 $\\mathrm{P}$와 각 원 위의 점 $\\mathrm{Q, R}$을 이은 선분 $\\mathrm{PQ, PR}$이 표시되어 있음]",
+    "content": "그림과 같이 타원 $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$의 내부에 두 초점 $\\mathrm{F, F'}$을 각각 중심으로 하고 반지름의 길이가 1인 두 원이 있다. 타원 위의 점 $\\mathrm{P}$와 두 원 위의 점 $\\mathrm{Q, R}$에 대하여 $\\overline{\\mathrm{PQ}} + \\overline{\\mathrm{PR}}$의 최솟값은?",
     "choices": [
       "6",
       "7",

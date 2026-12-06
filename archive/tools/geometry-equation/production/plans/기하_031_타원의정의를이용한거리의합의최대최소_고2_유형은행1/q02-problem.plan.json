@@ -1,0 +1,118 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "e",
+      "kind": "ELLIPSE",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "25",
+      "bSquared": "16",
+      "major": "X"
+    },
+    {
+      "id": "c1",
+      "kind": "CIRCLE",
+      "center": [
+        "-3",
+        "0"
+      ],
+      "rSquared": "1"
+    },
+    {
+      "id": "c2",
+      "kind": "CIRCLE",
+      "center": [
+        "3",
+        "0"
+      ],
+      "rSquared": "1"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "curve": "e",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "curve": "e",
+      "side": -1
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "curve": "e",
+      "x": "0",
+      "branch": "POS"
+    },
+    {
+      "id": "Q",
+      "kind": "ON_CONIC",
+      "curve": "c1",
+      "y": "1",
+      "branch": "POS"
+    },
+    {
+      "id": "R",
+      "kind": "ON_CONIC",
+      "curve": "c2",
+      "y": "1",
+      "branch": "POS"
+    }
+  ],
+  "segments": [
+    {
+      "id": "PQ",
+      "from": "P",
+      "to": "Q"
+    },
+    {
+      "id": "PR",
+      "from": "P",
+      "to": "R"
+    }
+  ],
+  "pointNameLeader": [
+    "F",
+    "F'",
+    "Q",
+    "R"
+  ],
+  "caption": "타원 위 P와 두 초점 중심의 반지름 1인 원 위 Q,R",
+  "accessibilityDescription": "수평 장축 타원과 그 두 초점을 중심으로 하는 같은 크기의 원 두 개가 타원 안에 있다. 타원 위 P에서 각 원 위 대표점 Q,R로 선분이 이어진다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "타원 x²/25+y²/16=1, F=(3,0), F′=(−3,0), 각 초점 중심 원의 반지름은 1이다. P=(0,4) 및 Q=(−3,1), R=(3,1)은 조건을 만족하는 대표점이다.",
+      "mappedTo": [
+        "e",
+        "c1",
+        "c2",
+        "F",
+        "F'",
+        "P",
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "각 거리 합을 최소화하는 점의 위치, 8이라는 최소값과 정답을 그림에 노출하지 않고 주어진 선분 PQ, PR만 표시한다.",
+      "mappedTo": [
+        "PQ",
+        "PR"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "타원, 초점 F,F′ 중심의 두 반지름 1인 원",
+    "P에서 두 원 위 대표점 Q,R로 향하는 선분"
+  ],
+  "sourceQuote": "타원 $\\frac{x^2}{25} + \\frac{y^2}{16} ="
+}

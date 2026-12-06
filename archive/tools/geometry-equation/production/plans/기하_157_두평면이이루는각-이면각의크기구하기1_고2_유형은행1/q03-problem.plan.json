@@ -10,7 +10,7 @@
         "depth": 2
       },
       "height": 1.7320508075688772,
-      "names": "BCDEA",
+      "names": "DEBCA",
       "points": [
         {
           "id": "M",
@@ -80,21 +80,24 @@
       }
     ]
   },
-  "caption": "사각뿔의 높이와 60도 이면각",
+  "caption": "정사각형 밑면과 꼭짓점 A, 모서리 BC의 중점 M, 밑면 중심 H 및 60° 이면각",
   "solidCaption": {
-    "text": "사각뿔의 높이와 60도 이면각"
+    "text": "사각뿔 A-BCDE의 단면과 이면각"
   },
-  "sourceQuote": "[그림: 밑면 $\\mathrm{BCDE}$가 한 변의 길이가 $2$인 정사각형이고, 옆모서리의 길이가 모두 $a$인 사각뿔 $\\mathrm{A-BCDE}$가 있다. 모서리 $\\mathrm{BC}$의 중점 $\\mathrm{M}$과 밑면의 중심 $\\mathrm{H}$에 대하여 선분 $\\mathrm{AM, HM}$이 그어져 있고 $\\angle\\",
+  "sourceQuote": "밑면 $\\mathrm{BCDE}$가 한 변의 길이가 $2$인",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "BC=2",
+      "condition": "밑면 BCDE는 한 변 2인 정사각형이고, 사각뿔의 밑면 순서는 같은 정사각형을 순환 회전한 DEBC이다.",
       "mappedTo": "dims[0]"
     },
     {
       "id": "c2",
-      "condition": "옆모서리 AB=a (미지)",
-      "mappedTo": "dims[1]"
+      "condition": "네 옆모서리 AB, AC, AD, AE의 길이는 모두 a.",
+      "mappedTo": [
+        "dims[1]",
+        "marks.equalLengths[0]"
+      ]
     },
     {
       "id": "c3",
@@ -113,6 +116,11 @@
     }
   ],
   "newVisualInformation": [
-    "미지 a의 값 없이 실제 60°가 되도록 높이 설정"
-  ]
+    "BC의 중점 M과 밑면 중심 H",
+    "AM과 HM 및 ∠AMH=60°"
+  ],
+  "view": {
+    "yawDeg": 32
+  },
+  "accessibilityDescription": "정사각형 밑면을 가진 사각뿔의 높이와 밑변 BC의 중점에서 그은 단면을 표시했다. 옆면과 밑면 사이의 60도 각이 나타난다."
 }
