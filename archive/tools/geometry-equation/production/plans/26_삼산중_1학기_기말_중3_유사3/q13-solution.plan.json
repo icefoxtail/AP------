@@ -1,0 +1,74 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.85,
+      4.9,
+      -8,
+      5.4
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "8",
+          "-2"
+        ],
+        "domain": [
+          "-55/100",
+          "460/100"
+        ],
+        "color": "BLUE",
+        "label": "y=-2(x-2)^2+3"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "3",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "3",
+          "label": "y=3",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "주어진 식을 표준형으로 변형하면",
+  "caption": "꼭짓점은 (2,k+8)이고, 이 점이 수평선 y=3 위에 있으므로 꼭짓점의 높이가 3이어야 한다.",
+  "accessibilityDescription": "꼭짓점은 (2,k+8)이고, 이 점이 수평선 y=3 위에 있으므로 꼭짓점의 높이가 3이어야 한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "완전제곱으로 정리하고 계수가 정해진 그래프",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "y=3 위의 꼭짓점",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "조건이 포물선 전체의 교점이 아니라 꼭짓점의 높이를 지정함을 보여 준다."
+  ]
+}

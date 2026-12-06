@@ -1,0 +1,38 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1/3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "3",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "두 경계는 제외하고 그 사이에 있는 정수 0, 1, 2만 센다.",
+  "accessibilityDescription": "두 경계는 제외하고 그 사이에 있는 정수 0, 1, 2만 센다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "차의 이차식이 음수가 되는 열린 구간",
+      "mappedTo": [
+        "numberLine.rows.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 경계는 제외하고 그 사이에 있는 정수 0, 1, 2만 센다."
+  ]
+}

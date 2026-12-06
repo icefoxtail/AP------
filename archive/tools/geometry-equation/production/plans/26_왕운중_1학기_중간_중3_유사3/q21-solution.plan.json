@@ -1,0 +1,90 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능한 제곱",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "10/3",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "33",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "완전제곱",
+        "points": [
+          {
+            "id": "K0",
+            "value": "1",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "K1",
+            "value": "4",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "K2",
+            "value": "9",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "K3",
+            "value": "16",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "K4",
+            "value": "25",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "K5",
+            "value": "36",
+            "hideName": true,
+            "showValue": false
+          }
+        ],
+        "band": false,
+        "within": 1
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "수직선에서 비교"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이를 만족하는 자연수 $k$는 $2, 3, 4,",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.points",
+        "numberLine.rows.1.within"
+      ]
+    }
+  ],
+  "caption": "두 자리 x를 만드는 완전제곱수만 닫힌 범위에서 고른다.",
+  "accessibilityDescription": "두 자리 x를 만드는 완전제곱수만 닫힌 범위에서 고른다.",
+  "newVisualInformation": [
+    "10/3≤k²≤33.",
+    "k=1…6에서 1,4,9,16,25,36.",
+    "4,9,16,25만 범위 안. 그 뒤의 제곱은 36보다 크다."
+  ]
+}

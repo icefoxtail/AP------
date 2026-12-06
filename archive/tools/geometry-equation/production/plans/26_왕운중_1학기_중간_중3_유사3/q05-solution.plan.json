@@ -1,0 +1,47 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "대소 관계",
+        "points": [
+          {
+            "id": "A",
+            "value": "5-sqrt(6)",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "5-sqrt(3)",
+            "hideName": true
+          },
+          {
+            "id": "C",
+            "value": "5",
+            "hideName": true
+          }
+        ],
+        "band": false
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "수직선에서 비교"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 $5 - \\sqrt{3} > 5 - \\s",
+      "mappedTo": [
+        "numberLine.rows.0.points"
+      ]
+    }
+  ],
+  "caption": "5에서 더 큰 근호를 빼면 더 왼쪽에 놓인다.",
+  "accessibilityDescription": "5에서 더 큰 근호를 빼면 더 왼쪽에 놓인다.",
+  "newVisualInformation": [
+    "5−√6 < 5−√3 < 5의 정확한 표시. 보기 ①의 차이에 집중."
+  ]
+}

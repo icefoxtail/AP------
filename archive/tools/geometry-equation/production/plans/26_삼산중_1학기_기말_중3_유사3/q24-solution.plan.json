@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5.1,
+      1.77,
+      -9,
+      6.8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "out",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-4",
+          "-1"
+        ],
+        "domain": [
+          "-485/100",
+          "145/100"
+        ],
+        "color": "WARM",
+        "label": "a=-1"
+      },
+      {
+        "id": "edge",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-5",
+          "-5/4"
+        ],
+        "domain": [
+          "-465/100",
+          "125/100"
+        ],
+        "color": "BLUE",
+        "label": "a=-5/4"
+      },
+      {
+        "id": "in",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1",
+          "-6",
+          "-3/2"
+        ],
+        "domain": [
+          "-450/100",
+          "115/100"
+        ],
+        "color": "GREEN",
+        "label": "a=-3/2"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "(1) 꼭짓점의 좌표가 $(-2, 5)$이므로 표준형으로 나타내면",
+  "caption": "세 포물선의 꼭짓점은 같다. 경계 a=−5/4의 파란 곡선은 원점을 지나지만 제1사분면으로 올라가지 않는다. 주황색은 y절편이 양수라 제1사분면도 지나고, 초록색은 y절편이 음수라 그렇지 않다.",
+  "accessibilityDescription": "세 포물선의 꼭짓점은 같다. 경계 a=−5/4의 파란 곡선은 원점을 지나지만 제1사분면으로 올라가지 않는다. 주황색은 y절편이 양수라 제1사분면도 지나고, 초록색은 y절편이 음수라 그렇지 않다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "같은 꼭짓점을 가진 세 계수의 사례",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "경계의 원점과 공통 꼭짓점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "y절편이 0인 경우도 허용되며 양수이면 제1사분면에 그래프가 나타난다는 것을 비교한다."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.7,
+      5.6,
+      -6,
+      19
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "14",
+          "-12",
+          "2"
+        ],
+        "domain": [
+          "65/100",
+          "525/100"
+        ],
+        "color": "WARM",
+        "label": "y=2(x-3)^2-4"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "4",
+          "2"
+        ],
+        "domain": [
+          "-335/100",
+          "175/100"
+        ],
+        "color": "BLUE",
+        "label": "y=2(x+1)^2+5"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "-4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "5",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "move",
+          "from": "A",
+          "to": "B",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "이차함수 $y = 2(x-3)^2 - 4$의 그래프의 꼭짓점은 $(3,",
+  "caption": "주황색 포물선의 꼭짓점 A에서 파란색 포물선의 꼭짓점 B로 가려면, x방향으로 −4, y방향으로 9만큼 이동한다.",
+  "accessibilityDescription": "주황색 포물선의 꼭짓점 A에서 파란색 포물선의 꼭짓점 B로 가려면, x방향으로 −4, y방향으로 9만큼 이동한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 그래프가 같은 폭이고 위치만 다른 식",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "두 꼭짓점과 평행이동 연결선",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 식의 꼭짓점 좌표 차가 이동량이 되는 이유를 같은 좌표계에서 보인다."
+  ]
+}

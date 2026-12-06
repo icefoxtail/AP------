@@ -1,0 +1,48 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "0",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "바깥 경계는 포함하고 안쪽 경계는 제외한 두 구간에서 정수만 확인한다.",
+  "accessibilityDescription": "바깥 경계는 포함하고 안쪽 경계는 제외한 두 구간에서 정수만 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "절댓값 양쪽 범위 및 정수",
+      "mappedTo": [
+        "numberLine.rows.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "바깥 경계는 포함하고 안쪽 경계는 제외한 두 구간에서 정수만 확인한다."
+  ]
+}

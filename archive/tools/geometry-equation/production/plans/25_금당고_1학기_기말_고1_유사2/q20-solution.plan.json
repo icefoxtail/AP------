@@ -1,0 +1,128 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "왼쪽 경계"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "2",
+                "-2*sqrt(2)",
+                "1"
+              ]
+            }
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": "sqrt(2)",
+              "y": "0"
+            },
+            {
+              "id": "A",
+              "x": "1",
+              "y": "3-2*sqrt(2)"
+            },
+            {
+              "id": "B",
+              "x": "4",
+              "y": "18-8*sqrt(2)"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              "1",
+              "4"
+            ],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "오른쪽 경계"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "2",
+                "-3",
+                "1"
+              ]
+            }
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": "3/2",
+              "y": "-1/4"
+            },
+            {
+              "id": "A",
+              "x": "1",
+              "y": "0"
+            },
+            {
+              "id": "B",
+              "x": "2",
+              "y": "0"
+            },
+            {
+              "id": "C",
+              "x": "4",
+              "y": "6"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              "1",
+              "4"
+            ],
+            "y": []
+          }
+        }
+      }
+    }
+  ],
+  "caption": "아래쪽 매개변수 경계에서는 중근이 생기고, 위쪽 경계에서는 한 근이 1에 놓이므로 둘 다 제외한다.",
+  "accessibilityDescription": "아래쪽 매개변수 경계에서는 중근이 생기고, 위쪽 경계에서는 한 근이 1에 놓이므로 둘 다 제외한다.",
+  "sourceQuote": "$x=-2$를 대입하면 $-8+4(2-m)-2(2-2m)+4",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "왼쪽 경계 m=2√2에서 중근",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.pieces.0",
+        "panels.0.plan.graphPlan.requiredPoints.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "오른쪽 경계 m=3에서 한 근이 1",
+      "mappedTo": [
+        "panels.1.plan.graphPlan.pieces.0",
+        "panels.1.plan.graphPlan.requiredPoints.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "아래쪽 매개변수 경계에서는 중근이 생기고, 위쪽 경계에서는 한 근이 1에 놓이므로 둘 다 제외한다."
+  ]
+}

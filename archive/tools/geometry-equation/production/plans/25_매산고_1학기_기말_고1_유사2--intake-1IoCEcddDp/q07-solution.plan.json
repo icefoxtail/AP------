@@ -1,0 +1,41 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능한 범위",
+        "pieces": [
+          {
+            "lo": {
+              "value": "8",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "10",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "경계 조건을 만족하는 자연수"
+  },
+  "caption": "경계 조건을 만족하는 자연수",
+  "accessibilityDescription": "a는 8보다 크고 10 이하여서 9, 10만 가능하다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "각 조건의 수직선 범위와 교집합 또는 끝점",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "양변에 $-2$를 곱하면 $8<a\\le 10$이다.\n이를 만족"
+    }
+  ],
+  "newVisualInformation": [
+    "a는 8보다 크고 10 이하여서 9, 10만 가능하다."
+  ]
+}

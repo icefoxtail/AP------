@@ -1,0 +1,113 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 4,
+        "depth": 4
+      },
+      "height": 4,
+      "names": {
+        "base": "EFGH",
+        "top": "ABCD"
+      }
+    }
+  ],
+  "segments": [
+    {
+      "to": "B",
+      "style": "AUTO",
+      "role": "REF",
+      "color": "VIOLET",
+      "from": "A"
+    },
+    {
+      "to": "D",
+      "style": "AUTO",
+      "role": "REF",
+      "color": "BLUE",
+      "from": "A"
+    },
+    {
+      "to": "E",
+      "style": "AUTO",
+      "role": "REF",
+      "color": "BLUE",
+      "from": "A"
+    },
+    {
+      "to": "C",
+      "style": "AUTO",
+      "role": "REF",
+      "color": "BLUE",
+      "from": "B"
+    },
+    {
+      "to": "F",
+      "style": "AUTO",
+      "role": "REF",
+      "color": "BLUE",
+      "from": "B"
+    },
+    {
+      "to": "G",
+      "style": "AUTO",
+      "role": "REF",
+      "color": "WARM",
+      "from": "C"
+    },
+    {
+      "to": "H",
+      "style": "AUTO",
+      "role": "REF",
+      "color": "WARM",
+      "from": "D"
+    },
+    {
+      "to": "H",
+      "style": "AUTO",
+      "role": "REF",
+      "color": "WARM",
+      "from": "E"
+    },
+    {
+      "to": "G",
+      "style": "AUTO",
+      "role": "REF",
+      "color": "WARM",
+      "from": "F"
+    }
+  ],
+  "sourceQuote": "기준 모서리의 두 끝점마다 수직으로 만나는",
+  "caption": "정육면체의 기준 모서리와 두 모서리 모둠",
+  "accessibilityDescription": "보라색 AB가 기준이다. AD, AE, BC, BF는 파란색으로 AB와 직각으로 만나는 네 모서리다. CG, DH, EH, FG는 주황색으로 AB와 만나지 않고 평행도 아닌 네 모서리다. 나머지 평행 모서리는 중립 색으로 남긴다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이름 붙인 정확한 정육면체와 기준 모서리",
+      "mappedTo": [
+        "solids.0",
+        "segments.0"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "수직 네 모서리 및 꼬인 네 모서리의 별도 색",
+      "mappedTo": [
+        "segments.1",
+        "segments.2",
+        "segments.3",
+        "segments.4",
+        "segments.5",
+        "segments.6",
+        "segments.7",
+        "segments.8"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "한 기준 모서리에 수직으로 만나는 4개와 꼬인 위치 4개"
+  ]
+}

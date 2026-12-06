@@ -1,0 +1,238 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "135"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "O"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arcOAC",
+        "circle": "k",
+        "center": "O",
+        "from": "A",
+        "to": "C",
+        "side": "MINOR",
+        "highlight": false,
+        "label": "6 cm",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "arcOCD",
+        "circle": "k",
+        "center": "O",
+        "from": "C",
+        "to": "D",
+        "side": "MINOR",
+        "highlight": false
+      },
+      {
+        "id": "arcODB",
+        "circle": "k",
+        "center": "O",
+        "from": "D",
+        "to": "B",
+        "side": "MINOR",
+        "highlight": false,
+        "label": "12 cm",
+        "labelKind": "TEXT"
+      }
+    ],
+    "parallels": [
+      {
+        "id": "ocbd",
+        "count": 1,
+        "segments": [
+          "sOC",
+          "sBD"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 420
+  },
+  "caption": "호 길이가 6 cm, 12 cm이고 OC와 BD가 평행한 반원",
+  "accessibilityDescription": "지름 AB인 반원에서 A,C,D,B 순으로 점이 놓인다. 호 AC에 6 cm, 호 BD에 12 cm를 쓰고 OC와 BD의 평행을 같은 화살표로 보여 준다. 반지름은 모식도용이며 중심각 수치는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반원과 원문 점 순서",
+      "mappedTo": [
+        "mathPlan.nodes.3",
+        "mathPlan.nodes.4",
+        "mathPlan.nodes.5",
+        "planeMarks.arcs"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 두 호 길이와 평행 관계",
+      "mappedTo": [
+        "planeMarks.arcs.0.label",
+        "planeMarks.arcs.2.label",
+        "planeMarks.parallels",
+        "displaySegments.1",
+        "displaySegments.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 회차의 2:5 표시를 6:12 조건에 맞게 복원",
+    "풀이의 OD와 45도·90도·t·2t는 쓰지 않음"
+  ],
+  "sourceQuote": "호 $AC$의 길이가 $6\\text{ cm}$"
+}

@@ -1,0 +1,77 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "자연수 범위",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "16",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "19.36",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      },
+      {
+        "kind": "POINTS",
+        "label": "정수 선택",
+        "points": [
+          {
+            "id": "T0",
+            "value": "16",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T1",
+            "value": "17",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T2",
+            "value": "18",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T3",
+            "value": "19",
+            "hideName": true,
+            "showValue": false
+          }
+        ],
+        "band": false,
+        "within": 1
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "수직선에서 비교"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "각 변을 제곱하면 $16 \\le x < 19.3",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.0.integerPoints"
+      ]
+    }
+  ],
+  "caption": "제곱해서 얻은 닫힌 왼쪽 끝과 열린 오른쪽 끝 사이의 정수를 센다.",
+  "accessibilityDescription": "제곱해서 얻은 닫힌 왼쪽 끝과 열린 오른쪽 끝 사이의 정수를 센다.",
+  "newVisualInformation": [
+    "16≤x<19.36, 왼쪽만 포함.",
+    "실제 정수 x=16,17,18,19."
+  ]
+}
