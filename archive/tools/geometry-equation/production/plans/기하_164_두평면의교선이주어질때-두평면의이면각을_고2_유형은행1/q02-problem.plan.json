@@ -10,46 +10,26 @@
         "depth": 4
       },
       "height": 4,
-      "names": "EFGHABCD",
-      "points": [
-        {
-          "id": "M",
-          "at": {
-            "midpoint": [
-              "A",
-              "E"
-            ]
-          }
-        },
-        {
-          "id": "N",
-          "at": {
-            "midpoint": [
-              "D",
-              "H"
-            ]
-          }
-        }
-      ]
+      "names": "EFGHABCD"
     }
   ],
   "segments": [
     {
       "from": "B",
       "to": "M",
-      "style": "AUTO",
+      "style": "SOLID",
       "role": "REF"
     },
     {
       "from": "M",
       "to": "N",
-      "style": "AUTO",
+      "style": "SOLID",
       "role": "REF"
     },
     {
       "from": "N",
       "to": "C",
-      "style": "AUTO",
+      "style": "SOLID",
       "role": "REF"
     }
   ],
@@ -82,10 +62,10 @@
   ],
   "caption": "모서리 BC를 공유하는 윗면 ABCD와 기울어진 평면 BCNM",
   "solidCaption": {
-    "text": "164번 유형 · 2번 그림"
+    "text": "정육면체와 단면 BCNM"
   },
   "accessibilityDescription": "모서리 BC를 공유하는 윗면 ABCD와 기울어진 평면 BCNM. 정육면체 한 모서리 4; AE와 DH의 중점 M,N; 두 평면의 공통 모서리 BC.",
-  "sourceQuote": "[그림: 한 모서리의 길이가 4인 정육면체 $\\mathrm{ABCD-EFGH}$에서 윗면 $\\mathrm{ABCD}$와 모서리 $\\mathrm{AE, DH}$의 중점 $\\mathrm{M, N}$을 지나는 기울어진 평면 $\\mathrm{BCNM}$이 표시된 입체도형]",
+  "sourceQuote": "한 모서리의 길이가 4인 정육면체",
   "sourceConditions": [
     {
       "id": "c1",
@@ -95,7 +75,7 @@
     {
       "id": "c2",
       "condition": "AE와 DH의 중점 M,N",
-      "mappedTo": "solids[0].points"
+      "mappedTo": "space.points"
     },
     {
       "id": "c3",
@@ -104,6 +84,28 @@
     }
   ],
   "newVisualInformation": [
-    "중점 두 개와 교선 BC를 공유하는 두 평면의 실제 기울기"
-  ]
+    "M,N은 각각 AE,DH의 정확한 중점으로 유지하고, 점 라벨을 보조점 레이어 대신 공간점 자동 배치 경로로 놓아 M 표식과 이름의 충돌을 피한다."
+  ],
+  "space": {
+    "points": [
+      {
+        "id": "M",
+        "at": {
+          "midpoint": [
+            "A",
+            "E"
+          ]
+        }
+      },
+      {
+        "id": "N",
+        "at": {
+          "midpoint": [
+            "D",
+            "H"
+          ]
+        }
+      }
+    ]
+  }
 }

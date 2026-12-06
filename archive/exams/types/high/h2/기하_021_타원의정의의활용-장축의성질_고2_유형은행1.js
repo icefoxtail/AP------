@@ -3,6 +3,11 @@ window.examTitle = "기하_021_타원의정의의활용-장축의성질_고2_유
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/기하_021_타원의정의의활용-장축의성질_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "원점 중심의 세로로 긴 타원에서 오른쪽 단축 끝점 A의 좌표는 (5,0), 왼쪽은 A′(-5,0)이다. 위아래 장축 끝점 B,B′와 두 초점 F,F′가 표시되며 AF 길이 13, OA 길이 5가 적혀 있다.",
+    "imageCaption": "세로 장축 타원의 꼭짓점과 초점, 주어진 AF=13 및 OA=5",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_021_타원의정의의활용-장축의성질_고2_유형은행1/q01-problem.plan.json",
     "category": "이차곡선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -21,7 +26,7 @@ window.questionBank = [
       "이차곡선 핵심 개념"
     ],
     "wide": false,
-    "content": "오른쪽 그림과 같이 중심이 원점 $\\mathrm{O}$이고 두 초점이 $y$축 위의 점 $\\mathrm{F}$, $\\mathrm{F}'$인 타원이 $x$축과 만나는 두 점을 $\\mathrm{A}$, $\\mathrm{A}'$, $y$축과 만나는 두 점을 $\\mathrm{B}$, $\\mathrm{B}'$이라 하자. $\\overline{\\mathrm{AF}} = 13$이고 $\\overline{\\mathrm{OA}} = 5$일 때, 이 타원의 장축의 길이와 두 초점 사이의 거리의 합은? [그림: 중심이 원점 $\\mathrm{O}$이고 장축이 $y$축 위에 있는 타원. $x$축 위의 꼭짓점 $\\mathrm{A}(5, 0)$, $\\mathrm{A}'(-5, 0)$과 $y$축 위의 꼭짓점 $\\mathrm{B}$, $\\mathrm{B}'$, 두 초점 $\\mathrm{F}$($y$축 양의 방향), $\\mathrm{F}'$($y$축 음의 방향)가 표시되어 있으며 선분 $\\mathrm{AF}$의 길이가 $13$, 선분 $\\mathrm{OA}$의 길이가 $5$로 표기됨]",
+    "content": "그림과 같이 중심이 원점 $\\mathrm{O}$이고 두 초점이 $y$축 위의 점 $\\mathrm{F}$, $\\mathrm{F}'$인 타원이 $x$축과 만나는 두 점을 $\\mathrm{A}$, $\\mathrm{A}'$, $y$축과 만나는 두 점을 $\\mathrm{B}$, $\\mathrm{B}'$이라 하자. $\\overline{\\mathrm{AF}} = 13$이고 $\\overline{\\mathrm{OA}} = 5$일 때, 이 타원의 장축의 길이와 두 초점 사이의 거리의 합은?",
     "choices": [
       "$34$",
       "$38$",

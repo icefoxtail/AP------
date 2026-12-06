@@ -1,0 +1,114 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "h",
+      "kind": "HYPERBOLA",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "9",
+      "bSquared": "7",
+      "transverse": "X"
+    },
+    {
+      "id": "k1",
+      "kind": "CIRCLE",
+      "center": [
+        "-4",
+        "0"
+      ],
+      "rSquared": "25"
+    },
+    {
+      "id": "k2",
+      "kind": "CIRCLE",
+      "center": [
+        "4",
+        "0"
+      ],
+      "rSquared": "9"
+    }
+  ],
+  "points": [
+    {
+      "id": "F1",
+      "kind": "FOCUS",
+      "curve": "h",
+      "side": -1
+    },
+    {
+      "id": "F2",
+      "kind": "FOCUS",
+      "curve": "h",
+      "side": 1
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "curve": "h",
+      "x": "-6",
+      "sign": "POS"
+    },
+    {
+      "id": "Q",
+      "kind": "ON_CONIC",
+      "curve": "h",
+      "x": "9/2",
+      "sign": "NEG"
+    }
+  ],
+  "segments": [
+    {
+      "id": "foci",
+      "from": "F1",
+      "to": "F2"
+    },
+    {
+      "id": "left",
+      "from": "F1",
+      "to": "P",
+      "label": "5"
+    },
+    {
+      "id": "right",
+      "from": "F2",
+      "to": "Q",
+      "label": "3"
+    },
+    {
+      "id": "PtoF",
+      "from": "P",
+      "to": "F2"
+    },
+    {
+      "id": "QtoF",
+      "from": "Q",
+      "to": "F1"
+    }
+  ],
+  "caption": "쌍곡선의 두 초점을 중심으로 하는 외접원",
+  "accessibilityDescription": "쌍곡선의 왼쪽 초점 F₁과 오른쪽 초점 F₂를 중심으로 하는 원이 서로 외접한다. 원과 쌍곡선이 만나는 P, Q를 각각 두 초점과 이었다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 초점은 반지름 5와 3인 원의 중심이며 두 원은 외접한다.",
+      "mappedTo": "conics;points[F1,F2]"
+    },
+    {
+      "id": "c2",
+      "condition": "P는 왼쪽 원과 왼쪽 가지, Q는 오른쪽 원과 오른쪽 가지에 놓인다.",
+      "mappedTo": "points[P,Q]"
+    },
+    {
+      "id": "c3",
+      "condition": "P와 두 초점, Q와 두 초점을 각각 연결한다.",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "쌍곡선의 왼쪽 초점 F₁과 오른쪽 초점 F₂를 중심으로 하는 원이 서로 외접한다. 원과 쌍곡선이 만나는 P, Q를 각각 두 초점과 이었다."
+  ],
+  "sourceQuote": "좌표평면 위에 서로 외접하는 두 원 $C_1, C_2$의 중심이 각각"
+}

@@ -3,6 +3,11 @@ window.examTitle = "미적분II_204_유리무리방정식의실근의개수_고2
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/미적분II_204_유리무리방정식의실근의개수_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "도함수의 그래프는 x=2에서 x축을 가로지른다. 오른쪽에서는 x축 아래로 내려간 뒤 다시 올라가며 x축에 가까워진다.",
+    "imageCaption": "도함수가 양수에서 음수로 바뀌는 그래프",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_204_유리무리방정식의실근의개수_고2_유형은행1/q01-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -16,7 +21,7 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "$x\\ge0$에서 연속이고 $x>0$에서 미분가능한 함수 $f$가 있다. $f(0)=-2$, $f(2)=4$, $\\lim_{x\\to\\infty}f(x)=1$이다. 아래 그림과 같은 도함수를 가질 때, $f(x)=k$가 서로 다른 두 실근을 갖는 $k$의 범위는? [그림: 제1사분면에서 시작한 $y=f'(x)$가 $x=2$에서 $x$축을 위에서 아래로 가로지른다. 이후 $x$축 아래에서 감소하다가 증가하며 $x$축에 아래쪽에서 접근한다.]",
+    "content": "$x\\ge0$에서 연속이고 $x>0$에서 미분가능한 함수 $f$가 있다. $f(0)=-2$, $f(2)=4$, $\\lim_{x\\to\\infty}f(x)=1$이다. 아래 그림과 같은 도함수를 가질 때, $f(x)=k$가 서로 다른 두 실근을 갖는 $k$의 범위는?",
     "choices": [
       "$-2<k<1$",
       "$k=1$",

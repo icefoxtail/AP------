@@ -1,26 +1,74 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "ENGINE_CAPABILITY_PENDING: DERIVATIVE_DECAY_SIGN_PROFILE: x=2에서 양→음 교차하며 x>2에서 먼저 감소·나중 증가하고 0으로 아래 접근하는 미지 도함수 형태를 정확히 표현할 비다항 대표 곡선 지원 필요",
+  "capability": "multi-curve-figure-v1",
+  "caption": "도함수가 양수에서 음수로 바뀌는 그래프",
+  "accessibilityDescription": "도함수의 그래프는 x=2에서 x축을 가로지른다. 오른쪽에서는 x축 아래로 내려간 뒤 다시 올라가며 x축에 가까워진다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.38,
+      8.4,
+      -1.55,
+      6.55
+    ],
+    "axisTitles": {
+      "x": "x",
+      "y": "도함수"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "before",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-3"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "after",
+        "kind": "EXPRESSION",
+        "expression": "-3*(x-2)*exp(2-x)",
+        "domain": [
+          "2",
+          "8"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "Z2",
+          "x": "2",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "0<x<2에서 f’(x)>0",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: DERIVATIVE_DECAY_SIGN_PROFILE: x=2에서 양→음 교차하며 x>2에서 먼저 감소·나중 증가하고 0으로 아래 접근하는 미지 도함수 형태를 정확히 표현할 비다항 대표 곡선 지원 필요"
+      "condition": "0<x<2에서 도함수 양수, x=2에서 0",
+      "mappedTo": "graphPlan.curves[0];graphPlan.overlays.points[Z2]"
     },
     {
       "id": "c2",
-      "condition": "x=2에서 도함수 0 상향→하향 교차",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: DERIVATIVE_DECAY_SIGN_PROFILE: x=2에서 양→음 교차하며 x>2에서 먼저 감소·나중 증가하고 0으로 아래 접근하는 미지 도함수 형태를 정확히 표현할 비다항 대표 곡선 지원 필요"
-    },
-    {
-      "id": "c3",
-      "condition": "x>2의 음수 곡선과 0으로 접근하는 점근 형태",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: DERIVATIVE_DECAY_SIGN_PROFILE: x=2에서 양→음 교차하며 x>2에서 먼저 감소·나중 증가하고 0으로 아래 접근하는 미지 도함수 형태를 정확히 표현할 비다항 대표 곡선 지원 필요"
+      "condition": "x>2에서 도함수가 음수이고 감소하다 증가하며 0에 아래에서 접근",
+      "mappedTo": "graphPlan.curves[1]"
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: DERIVATIVE_DECAY_SIGN_PROFILE: x=2에서 양→음 교차하며 x>2에서 먼저 감소·나중 증가하고 0으로 아래 접근하는 미지 도함수 형태를 정확히 표현할 비다항 대표 곡선 지원 필요",
-    "미지원 도형을 임의의 근사 그림으로 대체하지 않는다."
+    "도함수의 부호 변화와 x=2에서의 영점을 정확한 교점 좌표 (2,0)로 읽을 수 있다."
   ],
-  "sourceQuote": "[그림: 제1사분면에서 시작한 $y=f'(x)$가 $x=2$에서 $x$축을 위에서 아래로 가로지른다. 이후 $x$축 아래에서 감소하다가 증가하며 $x$축에 아래쪽에서 접근한다.]"
+  "sourceQuote": "제1사분면에서 시작한 $y=f'(x)$가 $x=2$에서 $x$축을"
 }

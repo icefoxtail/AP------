@@ -51,6 +51,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/기하_090_정육각형의벡터의연산3_고2_유형은행1/q02-problem.svg",
+    "imageAlt": "두 합동 정육각형이 변 ID를 공유한다. 왼쪽 꼭짓점 순서는 A, B, C, D, I, J이고 오른쪽은 I, H, G, F, E, D이다.",
+    "imageCaption": "ID를 공유하는 두 정육각형과 주어진 벡터 AB, AJ",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_090_정육각형의벡터의연산3_고2_유형은행1/q02-problem.plan.json",
     "category": "벡터의 성분",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -69,7 +74,7 @@ window.questionBank = [
       "벡터의 성분"
     ],
     "wide": false,
-    "content": "그림과 같이 한 변의 길이가 $1$인 두 개의 정육각형이 한 변을 공유하며 평면 위에 놓여 있다. $\\vec{AB} = \\vec{a}$, $\\vec{AJ} = \\vec{b}$라 할 때, 다음 [보기] 중 옳은 것만을 있는 대로 고른 것은? [그림: 한 변 $ID$를 공유하는 합동인 두 정육각형 $ABCDEJ$와 $DEFGHI$가 있다. 왼쪽 정육각형은 위에서부터 시계 방향으로 꼭짓점 $J, I, D, C, B, A$이고, 오른쪽 정육각형은 꼭짓점 $I, H, G, F, E, D$ 순서이다. 변 $AB$와 변 $ID$는 수직이다. 벡터 $\\vec{AB}=\\vec{a}$, $\\vec{AJ}=\\vec{b}$이다.]\n\n<보기>\nㄱ. $\\vec{BE} = 2\\vec{a} + 3\\vec{b}$\nㄴ. $\\vec{AG} = 2\\vec{a} + 4\\vec{b}$\nㄷ. $\\vec{BH} = \\vec{a} + 3\\vec{b}$",
+    "content": "그림과 같이 한 변의 길이가 $1$인 두 정육각형 $ABCDIJ$와 $DEFGHI$가 변 $ID$를 공유하며 평면 위에 놓여 있다. $\\vec{AB} = \\vec{a}$, $\\vec{AJ} = \\vec{b}$라 할 때, 다음 [보기] 중 옳은 것만을 있는 대로 고른 것은?\n\n<보기>\nㄱ. $\\vec{BE} = 2\\vec{a} + 3\\vec{b}$\nㄴ. $\\vec{AG} = 2\\vec{a} + 4\\vec{b}$\nㄷ. $\\vec{BH} = \\vec{a} + 3\\vec{b}$",
     "choices": [
       "ㄱ",
       "ㄴ",
@@ -77,8 +82,8 @@ window.questionBank = [
       "ㄴ, ㄷ",
       "ㄱ, ㄴ, ㄷ"
     ],
-    "answer": "②",
-    "solution": "1단계(기본 벡터의 성분 설정): 점 $A$를 원점 $(0, 0)$이라 두면, 변 $AB$는 $y$축의 음의 방향이므로 $\\vec{a} = \\vec{AB} = (0, -1)$이고, 변 $AJ$는 $x$축 양의 방향과 $30^\\circ$를 이루므로 $\\vec{b} = \\vec{AJ} = \\left(\\frac{\\sqrt{3}}{2}, \\frac{1}{2}\\right)$이다.\n2단계(꼭짓점의 위치 벡터 계산): 점 $E, G, H$의 좌표를 구하면 $E\\left(\\frac{3\\sqrt{3}}{2}, -\\frac{1}{2}\\right)$, $G(2\\sqrt{3}, 0)$, $H\\left(\\frac{3\\sqrt{3}}{2}, \\frac{1}{2}\\right)$이다.\n3단계(보기 ㄱ 판단): $\\vec{BE} = \\vec{AE} - \\vec{AB}$이다. $\\vec{AE} = 2\\vec{a} + 3\\vec{b} = 2(0, -1) + 3\\left(\\frac{\\sqrt{3}}{2}, \\frac{1}{2}\\right) = \\left(\\frac{3\\sqrt{3}}{2}, -\\frac{1}{2}\\right)$이므로 $\\vec{BE} = (2\\vec{a} + 3\\vec{b}) - \\vec{a} = \\vec{a} + 3\\vec{b}$이다. 따라서 ㄱ은 거짓이다.\n4단계(보기 ㄴ 판단): 점 $G$의 위치 벡터는 $\\vec{AG} = (2\\sqrt{3}, 0)$이다. $2\\vec{a} + 4\\vec{b} = 2(0, -1) + 4\\left(\\frac{\\sqrt{3}}{2}, \\frac{1}{2}\\right) = (0, -2) + (2\\sqrt{3}, 2) = (2\\sqrt{3}, 0) = \\vec{AG}$이므로 ㄴ은 참이다.\n5단계(보기 ㄷ 판단): 점 $H$의 위치 벡터는 $\\vec{AH} = \\vec{a} + 3\\vec{b}$이다. 따라서 $\\vec{BH} = \\vec{AH} - \\vec{AB} = (\\vec{a} + 3\\vec{b}) - \\vec{a} = 3\\vec{b}$이다. 따라서 ㄷ은 거짓이다.\n따라서 정답은 ②이다.",
+    "answer": "③",
+    "solution": "한 변의 길이가 $1$이므로 점 $A$를 원점, $B$를 $(0,-1)$로 놓으면 $J=\\left(\\frac{\\sqrt3}{2},\\frac12\\right)$이다. 따라서 $\\vec a=(0,-1)$, $\\vec b=\\left(\\frac{\\sqrt3}{2},\\frac12\\right)$이다.\n두 정육각형의 꼭짓점을 차례로 따라가면 $E=\\left(\\frac{3\\sqrt3}{2},-\\frac32\\right)$, $G=(2\\sqrt3,0)$, $H=\\left(\\frac{3\\sqrt3}{2},\\frac12\\right)$이다.\nㄱ. $\\vec{BE}=\\left(\\frac{3\\sqrt3}{2},-\\frac12\\right)=2\\vec a+3\\vec b$이므로 참이다.\nㄴ. $\\vec{AG}=(2\\sqrt3,0)=2\\vec a+4\\vec b$이므로 참이다.\nㄷ. $\\vec{BH}=\\left(\\frac{3\\sqrt3}{2},\\frac32\\right)=3\\vec b$이므로 거짓이다.\n따라서 옳은 것은 ㄱ, ㄴ이다.",
     "difficultyBucket": 4,
     "difficultyConfidence": "low",
     "difficultyBoundaryFlag": "B34",
@@ -88,7 +93,7 @@ window.questionBank = [
     "templateKey": "TPL_GEO_VECTOR_BASIC_OPERATION",
     "crossConceptKeys": [
       "CC_REGULAR_HEXAGON",
-      "CC_PERPENDICULAR"
+      "CC_PARALLEL_LINES"
     ],
     "conditionKeys": [],
     "integrationPattern": "NONE"

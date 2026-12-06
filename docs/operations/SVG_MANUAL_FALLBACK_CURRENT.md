@@ -70,3 +70,7 @@
 ## 2019 복성고 고1 2학기 중간 16번 해설
 
 [16번 해설](../../archive/exams/original/high/h1/2mid/19_복성고_2학기_중간_고1_기출.js)의 [명제표](../../archive/assets/images/19_복성고_2학기_중간_고1_기출/q16-solution-v2.svg)는 ㄱ의 원명제와 역을 구분하고 반례 (0, 1, 1)을 표시한다. ㄴ의 역만 참이므로 정답은 ②이다. 공용 수식·한글 조판기로 표를 제작하고 휴대폰과 A4 인쇄 크기에서 확인했다. 현재 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이며, 명제·역·판정·반례를 원문에 연결하는 기능은 [대응 플랜](../../archive/tools/geometry-equation/production/plans/19_복성고_2학기_중간_고1_기출/q16-solution.pending.json)에 기록했다.
+
+## 고2 기하 유형은행 196번 유형, 4번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1.js)의 [세 구 그림](../../archive/assets/images/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1/q04-problem-three-tangent-spheres.svg)은 중심 A, B, C와 평면 α, 반지름 8, 18, r을 표시한다. 세 구의 외접과 평면 접촉은 작도 좌표로 대조했다. 대표 작도에 쓰인 미지 반지름의 숫자는 표시하지 않는다. 엔진에서 이 배치를 지원하기 전까지 수동 SVG를 사용한다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1/q04-problem.plan.json)

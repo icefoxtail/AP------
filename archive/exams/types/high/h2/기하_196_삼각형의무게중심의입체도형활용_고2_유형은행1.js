@@ -175,7 +175,7 @@ window.questionBank = [
       "공간좌표 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 반지름의 길이가 각각 $8$, $18$, $r$이고 서로 외접하는 세 개의 구가 평면 $\\alpha$ 위에 놓여 있다. 세 구의 중심을 각각 $\\mathrm{A}$, $\\mathrm{B}$, $\\mathrm{C}$라 할 때, 삼각형 $\\mathrm{ABC}$의 무게중심으로부터 평면 $\\alpha$까지의 거리가 $20$이다. 이때 $r$의 값은? [그림: 평면 $\\alpha$ 위에 서로 외접하며 평면 $\\alpha$에 접하는 크기가 다른 세 개의 구가 놓여 있다.]",
+    "content": "그림과 같이 반지름의 길이가 각각 $8$, $18$, $r$이고 서로 외접하는 세 개의 구가 각각 평면 $\\alpha$에 접한다. 세 구의 중심을 각각 $\\mathrm{A}$, $\\mathrm{B}$, $\\mathrm{C}$라 할 때, 삼각형 $\\mathrm{ABC}$의 무게중심으로부터 평면 $\\alpha$까지의 거리가 $20$이다. 이때 $r$의 값은?",
     "choices": [
       "$26$",
       "$28$",
@@ -197,9 +197,10 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "image": "assets/images/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1/q4-problem.svg",
-    "imageAlt": "기하 196 q04: 반지름 8·18인 두 구의 비접촉 예시. 미지 반지름 r의 구, 접촉 및 높이20은 미표시.",
-    "imageCaption": "기하 196 q04: 반지름 8·18인 두 구의 비접촉 예시. 미지 반지름 r의 구, 접촉 및 높이20은 미표시.",
+    "image": "assets/images/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1/q04-problem-three-tangent-spheres.svg",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1/q04-problem.plan.json",
+    "imageAlt": "중심이 A, B, C인 세 구가 서로 외접하고 평면 α에 접한다. 구의 반지름은 차례로 8, 18, r이다.",
+    "imageCaption": "중심이 A, B, C인 세 구가 서로 외접하고 평면 α에 접한다. 구의 반지름은 차례로 8, 18, r이다.",
     "imageSize": "full"
   },
   {

@@ -1,0 +1,244 @@
+{
+  "capability": "solid-figure-v1",
+  "caption": "두 평면과 삼각형의 정사영",
+  "accessibilityDescription": "평면 알파의 이등변삼각형 ABC를 평면 베타에 수직으로 내리면 정삼각형 A′B′C′가 된다.",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          "0",
+          "sqrt(3)",
+          "2"
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          "-1",
+          "0",
+          "2-sqrt(3)"
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          "1",
+          "0",
+          "2+sqrt(3)"
+        ]
+      },
+      {
+        "id": "U",
+        "at": [
+          "-2",
+          "-1",
+          "0"
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "V",
+        "at": [
+          "2",
+          "-1",
+          "0"
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "W",
+        "at": [
+          "0",
+          "2",
+          "0"
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "A′",
+        "at": {
+          "projection": {
+            "from": "A",
+            "plane": "beta"
+          }
+        }
+      },
+      {
+        "id": "B′",
+        "at": {
+          "projection": {
+            "from": "B",
+            "plane": "beta"
+          }
+        }
+      },
+      {
+        "id": "C′",
+        "at": {
+          "projection": {
+            "from": "C",
+            "plane": "beta"
+          }
+        }
+      }
+    ],
+    "planes": [
+      {
+        "id": "alpha",
+        "name": "\\alpha",
+        "through": [
+          "A",
+          "B",
+          "C"
+        ],
+        "extent": {
+          "center": [
+            "-1/3",
+            "1/2",
+            "2-sqrt(3)/3"
+          ],
+          "u": [
+            "8/5",
+            "0",
+            "8*sqrt(3)/5"
+          ],
+          "v": [
+            "0",
+            "2",
+            "0"
+          ]
+        }
+      },
+      {
+        "id": "beta",
+        "name": "\\beta",
+        "through": [
+          "U",
+          "V",
+          "W"
+        ],
+        "extent": {
+          "center": [
+            "0",
+            "1/2",
+            "0"
+          ],
+          "u": [
+            "2",
+            "0",
+            "0"
+          ],
+          "v": [
+            "0",
+            "2",
+            "0"
+          ]
+        }
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "A",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "A′",
+        "to": "B′",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "B′",
+        "to": "C′",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "C′",
+        "to": "A′",
+        "style": "AUTO",
+        "role": "REF"
+      },
+      {
+        "from": "A",
+        "to": "A′",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "B",
+        "to": "B′",
+        "style": "DASHED",
+        "role": "REF"
+      },
+      {
+        "from": "C",
+        "to": "C′",
+        "style": "DASHED",
+        "role": "REF"
+      }
+    ]
+  },
+  "dims": [
+    {
+      "from": "B",
+      "to": "C",
+      "label": "4",
+      "side": "LEFT",
+      "line": 1
+    },
+    {
+      "from": "B′",
+      "to": "C′",
+      "label": "2",
+      "side": "BOTTOM"
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "ABC는 평면 알파 위의 이등변삼각형이고 AB=AC=√7, BC=4이다.",
+      "mappedTo": [
+        "A",
+        "B",
+        "C",
+        "alpha"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "각 꼭짓점에서 평면 베타에 내린 수선의 발이 변 길이 2인 정삼각형을 이룬다.",
+      "mappedTo": [
+        "A′",
+        "B′",
+        "C′",
+        "beta"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "BC=4와 B′C′=2의 값은 유지한다. BC의 라벨은 바깥쪽 LEFT 1단 치수선에 붙이고, 투영 변의 라벨은 바깥 BOTTOM 쪽에 둔다."
+  ],
+  "sourceQuote": "그림과 같이 평행하지 않은 두 평면 $\\alpha, \\beta$가 있",
+  "solidCaption": {
+    "text": "삼각형 ABC와 정사영"
+  }
+}

@@ -166,6 +166,11 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/미적분II_221_도함수가주어진연속함수의부정적분_고2_유형은행1/q05-problem.svg",
+    "imageAlt": "가로축은 x, 세로축은 f′(x)이다. x<−2와 x>2에서는 각각 y=2와 y=−2인 수평 반직선이고, −2<x<2에서는 원점을 지나는 y=sin(πx/4) 곡선이다. x=±2의 끝점은 빈 원이며 수직 점선으로 구간을 나타낸다.",
+    "imageCaption": "세 구간에서 달라지는 도함수 그래프",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_221_도함수가주어진연속함수의부정적분_고2_유형은행1/q05-problem.plan.json",
     "category": "여러 가지 적분법",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -179,7 +184,7 @@ window.questionBank = [
       "여러 가지 적분법"
     ],
     "wide": false,
-    "content": "실수 전체에서 연속인 함수 $f$가 $f(0)=0$이고 $f'(x)=\\begin{cases}2&(x<-2)\\\\ \\sin(\\frac{\\pi x}{4})&(-2<x<2)\\\\ -2&(x>2)\\end{cases}$를 만족시킨다. $f(-3)+f(3)$의 값은? [그림: 좌표평면에 $y=f'(x)$의 그래프를 그린다. $x<-2$에서는 높이 $2$, $x>2$에서는 높이 $-2$인 수평 반직선을 그린다. $-2<x<2$에서는 원점 $(0,0)$을 지나는 증가하는 사인 곡선 $y=\\sin(\\frac{\\pi x}{4})$를 그린다. $(-2,2),(-2,-1),(2,1),(2,-2)$에는 빈 원을 표시하고, $x=\\pm2$에는 수직 점선을 그린다.]",
+    "content": "실수 전체에서 연속인 함수 $f$가 $f(0)=0$이고 $f'(x)=\\begin{cases}2&(x<-2)\\\\ \\sin(\\frac{\\pi x}{4})&(-2<x<2)\\\\ -2&(x>2)\\end{cases}$를 만족시킨다. $f(-3)+f(3)$의 값은?",
     "choices": [
       "$\\frac8\\pi-8$",
       "$\\frac8\\pi-7$",

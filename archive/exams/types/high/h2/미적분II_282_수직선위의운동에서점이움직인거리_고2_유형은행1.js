@@ -3,6 +3,11 @@ window.examTitle = "미적분II_282_수직선위의운동에서점이움직인�
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/미적분II_282_수직선위의운동에서점이움직인거리_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "가로축은 시각 t, 세로축은 속도 v(t)이다. 0초부터 8초까지 진폭이 π인 코사인 곡선이 두 주기를 이룬다.",
+    "imageCaption": "시간에 따른 점 P의 속도",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_282_수직선위의운동에서점이움직인거리_고2_유형은행1/q01-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -16,7 +21,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "그림은 원점을 출발하여 수직선 위를 움직이는 점 $\\mathrm{P}$의 시각 $t$에서의 속도 $v(t) = \\pi \\cos\\left(\\frac{\\pi}{2}t\\right)$의 그래프이다. [보기]에서 옳은 것만을 있는 대로 고른 것은? (단, $0 \\le t \\le 8$)\n\n<보기>\nㄱ. $0 < t < 7$에서 점 $\\mathrm{P}$는 원점을 $3$번 지난다.\nㄴ. 점 $\\mathrm{P}$가 $t=1$에서 $t=3$까지 움직인 거리와 $t=2$에서 $t=5$까지 움직인 거리는 같다.\nㄷ. $0 < t < 6$에서 점 $\\mathrm{P}$는 운동 방향을 $4$번 바꾼다.\nㄹ. $t=3$일 때, 점 $\\mathrm{P}$의 위치는 $2$이다.\n\n[그림: 가로축은 $t$축, 세로축은 $v(t)$축이다. $t=0$부터 $t=8$까지 함수 $v(t)=\\pi\\cos\\left(\\frac{\\pi}{2}t\\right)$의 그래프가 그려져 있다. 점 $(0, \\pi)$에서 시작하여 $(1, 0)$을 지나고 $(2, -\\pi)$에서 극솟값을 가지며, $(3, 0)$을 지나 $(4, \\pi)$에서 극댓값을 갖는다. 이어 $(5, 0)$, $(6, -\\pi)$, $(7, 0)$, $(8, \\pi)$를 순서대로 매끄럽게 잇는 코사인 곡선이다.]",
+    "content": "그림은 원점을 출발하여 수직선 위를 움직이는 점 $\\mathrm{P}$의 시각 $t$에서의 속도 $v(t) = \\pi \\cos\\left(\\frac{\\pi}{2}t\\right)$의 그래프이다. [보기]에서 옳은 것만을 있는 대로 고른 것은? (단, $0 \\le t \\le 8$)\n\n<보기>\nㄱ. $0 < t < 7$에서 점 $\\mathrm{P}$는 원점을 $3$번 지난다.\nㄴ. 점 $\\mathrm{P}$가 $t=1$에서 $t=3$까지 움직인 거리와 $t=2$에서 $t=5$까지 움직인 거리는 같다.\nㄷ. $0 < t < 6$에서 점 $\\mathrm{P}$는 운동 방향을 $4$번 바꾼다.\nㄹ. $t=3$일 때, 점 $\\mathrm{P}$의 위치는 $2$이다.",
     "choices": [
       "① ㄱ",
       "② ㄱ, ㄴ",

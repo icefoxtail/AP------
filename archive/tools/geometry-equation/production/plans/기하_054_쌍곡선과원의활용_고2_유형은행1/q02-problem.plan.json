@@ -1,0 +1,82 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "h",
+      "kind": "HYPERBOLA",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "9",
+      "bSquared": "16",
+      "transverse": "X"
+    },
+    {
+      "id": "k1",
+      "kind": "CIRCLE",
+      "center": [
+        "5",
+        "0"
+      ],
+      "rSquared": "25/16"
+    },
+    {
+      "id": "k2",
+      "kind": "CIRCLE",
+      "center": [
+        "-5",
+        "0"
+      ],
+      "rSquared": "841/16"
+    },
+    {
+      "id": "k",
+      "kind": "CIRCLE",
+      "center": [
+        "15/4",
+        "3"
+      ],
+      "rSquared": "4"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "curve": "h",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "curve": "h",
+      "side": -1
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "curve": "h",
+      "x": "15/4",
+      "sign": "POS"
+    }
+  ],
+  "caption": "쌍곡선 위 점을 중심으로 두 원에 외접하는 원",
+  "accessibilityDescription": "두 초점 F, F′에 원을 두고 쌍곡선의 오른쪽 가지 위에 P를 표시했다. P를 중심으로 하는 원은 두 원 각각에 외접한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "쌍곡선 x²/9−y²/16=1의 두 초점은 F(5,0), F′(−5,0)이다.",
+      "mappedTo": "conics[0];points[F,Fprime]"
+    },
+    {
+      "id": "c2",
+      "condition": "P는 오른쪽 가지에 있고 P 중심의 원은 F, F′ 중심의 원에 각각 외접한다.",
+      "mappedTo": "points[P];conics[k,k1,k2]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 초점 F, F′에 원을 두고 쌍곡선의 오른쪽 가지 위에 P를 표시했다. P를 중심으로 하는 원은 두 원 각각에 외접한다."
+  ],
+  "sourceQuote": "좌표평면에서 두 초점 $F(5, 0), F'(-5, 0)$을 중심으로"
+}
