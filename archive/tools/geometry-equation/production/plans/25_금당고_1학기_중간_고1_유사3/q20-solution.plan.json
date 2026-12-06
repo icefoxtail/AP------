@@ -1,0 +1,98 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "6",
+      "4",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2,
+      5
+    ],
+    "viewport": [
+      -2,
+      5,
+      -8,
+      12
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 2,
+        "y": 10
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": [
+        10
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "g",
+          "slope": "1",
+          "intercept": "2"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-1",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "curveX": "4",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "k=6에서 최대는 V(2, 10), 최소는 왼쪽 교점 A(−1, 1)이다.",
+  "accessibilityDescription": "두 교점 A(−1, 1), B(4, 6) 사이에 꼭짓점 V(2, 10)가 있다. A가 대칭축 x=2에서 B보다 멀다.",
+  "sourceQuote": "f(2)=k+4=10\\implies k=6",
+  "sourceConditions": [
+    {
+      "id": "parabola",
+      "condition": "k=6에서 f(x)=−x²+4x+6",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "직선 y=x+2",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]"
+      ]
+    },
+    {
+      "id": "vertex",
+      "condition": "축 x=2 및 꼭짓점 (2,10)",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.axisTickValues.x[0]"
+      ]
+    },
+    {
+      "id": "ends",
+      "condition": "교점 x=−1,4에서 각각 함수값 1,6",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "교점과 꼭짓점의 위치 및 먼 끝점 비교"
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.8,
+      3.5,
+      -9.1,
+      5.5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "0",
+          "-1"
+        ],
+        "label": "y=p(x)",
+        "domain": [
+          "-9/2",
+          "13/4"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "2"
+        ],
+        "label": "y=2x",
+        "domain": [
+          "-9/2",
+          "13/4"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1-sqrt(5)",
+          "y": "-2-2*sqrt(5)"
+        },
+        {
+          "id": "B",
+          "x": "-1+sqrt(5)",
+          "y": "-2+2*sqrt(5)"
+        },
+        {
+          "id": "C",
+          "x": "-1-sqrt(5)",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "-1+sqrt(5)",
+          "y": "0"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ac",
+          "from": "A",
+          "to": "C",
+          "dashed": true
+        },
+        {
+          "id": "bd",
+          "from": "B",
+          "to": "D",
+          "dashed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T1",
+          "points": [
+            "A",
+            "O",
+            "C"
+          ],
+          "fill": "NONE"
+        },
+        {
+          "id": "T2",
+          "points": [
+            "B",
+            "O",
+            "D"
+          ],
+          "fill": "NONE"
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "C",
+          "from": [
+            "O",
+            "A"
+          ]
+        },
+        {
+          "at": "D",
+          "from": [
+            "O",
+            "B"
+          ]
+        }
+      ]
+    }
+  },
+  "sourceQuote": "양수 $m$에 대하여 이차함수 $y=-x^2+m$의 그래프와 직선 ",
+  "caption": "포물선과 2x 직선의 교점에서 축으로 내린 두 수선",
+  "accessibilityDescription": "아래로 열린 포물선과 원점을 지나는 y=2x의 대표 그림이다. 교점 A는 제3사분면, B는 제1사분면에 있고, C,D는 각각 x축 위의 수선의 발이다. 대표 매개값, 각 점 좌표 및 두 삼각형 넓이는 쓰지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문 지정 곡선·직선과 교점의 두 사분면 배치",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "각 수선의 발 C,D 및 공통 원점을 갖는 두 삼각형 구도",
+      "mappedTo": [
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.rightAngles",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "실제 답 m=3과 다른 모식값을 사용하되 수치를 숨김"
+  ]
+}

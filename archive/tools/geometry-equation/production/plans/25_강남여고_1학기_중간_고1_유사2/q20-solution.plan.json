@@ -1,0 +1,86 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "첫째 두 실근",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "둘째 두 실근",
+        "color": "GREEN",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "첫째 중근",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "1",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "둘째 두 허근",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-1",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "범위와 경계 비교"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "항상 옳은 것은 ㄱ, ㄴ, ㄷ이다.",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2.points",
+        "numberLine.rows.3.pieces"
+      ]
+    }
+  ],
+  "caption": "두 판별식의 0 경계가 −1과 1로 다른 점을 수직선에서 비교한다.",
+  "accessibilityDescription": "두 판별식의 0 경계가 −1과 1로 다른 점을 수직선에서 비교한다.",
+  "newVisualInformation": [
+    "Dp>0인 a>1.",
+    "Dq>0인 a>−1.",
+    "Dp=0인 a=1은 Dq>0 범위에 있음.",
+    "Dq<0인 a<−1은 Dp<0인 a<1에도 포함."
+  ]
+}

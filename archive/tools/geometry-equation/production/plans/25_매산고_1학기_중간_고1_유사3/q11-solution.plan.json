@@ -1,0 +1,98 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "48",
+          "-4"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        12
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "domain": [
+      0,
+      12
+    ],
+    "viewport": [
+      -0.7,
+      12.7,
+      -11,
+      165
+    ],
+    "axisTickValues": {
+      "x": [
+        6,
+        12
+      ],
+      "y": [
+        144
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "T",
+        "x": 6,
+        "y": 144,
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "6",
+          "y": "144",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "xV",
+          "from": "V",
+          "axis": "x"
+        },
+        {
+          "id": "yV",
+          "from": "V",
+          "axis": "y"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "a",
+      "y": "y"
+    }
+  },
+  "sourceQuote": "최댓값은 $144$, 즉 $b$의 최댓값은 $12$이다.\n따라서 구",
+  "caption": "구멍 높이 a에 대한 수평거리 제곱의 최댓값",
+  "accessibilityDescription": "세로축은 b²이다. 높이 a가 0과 12 사이일 때 꼭짓점 (6,144)에서 수평거리의 제곱이 최대이므로 수평거리 자체는 12이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "구멍 높이 a에 대한 수평거리 제곱의 최댓값",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.sourceDomain",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정의역의 양끝을 포함하지 않아도 내부 꼭짓점이 최대"
+  ]
+}

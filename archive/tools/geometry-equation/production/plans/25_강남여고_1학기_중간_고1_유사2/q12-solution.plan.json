@@ -1,0 +1,52 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "10",
+      "-4",
+      "4"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "viewport": [
+      -2,
+      3,
+      7,
+      17
+    ],
+    "axisTickValues": {
+      "x": [
+        "1/2"
+      ],
+      "y": [
+        9
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0.5,
+        "y": 9
+      }
+    ]
+  },
+  "sourceQuote": "따라서 $k=\\dfrac{1}{2}$일 때 최솟",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 $k=\\dfrac{1}{2}$일 때 최솟",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "두 근의 제곱합을 매개변수에 대한 포물선으로 나타내면 꼭짓점의 높이가 최솟값이다.",
+  "accessibilityDescription": "두 근의 제곱합을 매개변수에 대한 포물선으로 나타내면 꼭짓점의 높이가 최솟값이다.",
+  "newVisualInformation": [
+    "4k²−4k+10=(2k−1)²+9.",
+    "k=1/2에서 최솟값 9."
+  ]
+}

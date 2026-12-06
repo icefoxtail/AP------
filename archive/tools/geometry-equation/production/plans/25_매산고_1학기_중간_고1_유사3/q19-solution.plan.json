@@ -1,0 +1,299 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "POLAR_POINT",
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "240"
+          },
+          "turn": "CCW"
+        },
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "POLAR_POINT",
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "300"
+          },
+          "turn": "CCW"
+        },
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "inputs": [
+          "O"
+        ],
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displaySegments": [
+    {
+      "id": "dAD",
+      "refs": [
+        "A",
+        "D"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "dBE",
+      "refs": [
+        "B",
+        "E"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "dCF",
+      "refs": [
+        "C",
+        "F"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "a",
+        "at": [
+          4.65,
+          0
+        ],
+        "text": "1",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "b",
+        "at": [
+          2.4,
+          4
+        ],
+        "text": "알파",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "c",
+        "at": [
+          -2.4,
+          4
+        ],
+        "text": "알파 제곱",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "d",
+        "at": [
+          -4.65,
+          0
+        ],
+        "text": "-1",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "e",
+        "at": [
+          -2.4,
+          -4
+        ],
+        "text": "베타 제곱",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "f",
+        "at": [
+          2.4,
+          -4
+        ],
+        "text": "베타",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "displayCircles": [
+    "k"
+  ],
+  "coordinateCanvas": {
+    "width": 550,
+    "height": 430
+  },
+  "hiddenPointNames": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "hiddenPointStyle": "NONE",
+  "sourceQuote": "$\\alpha^3=\\beta^3=-1, \\alpha^6=\\beta^",
+  "caption": "여섯 점이 원을 돌며 서로 반대편의 항끼리 소거",
+  "accessibilityDescription": "복소평면을 모식적으로 확대했다. 1에서 반시계 방향으로 α, α², −1, β², β가 60도 간격으로 놓인다. 세 점쌍이 각각 중심에서 반대편이라 연속 6개 거듭제곱의 합이 0이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "여섯 점이 원을 돌며 서로 반대편의 항끼리 소거",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "displaySegments",
+        "planeMarks.textLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 켤레근의 여섯 거듭제곱은 같은 여섯 점의 역방향 순서"
+  ]
+}

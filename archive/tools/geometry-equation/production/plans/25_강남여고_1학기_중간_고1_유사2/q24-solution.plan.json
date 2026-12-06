@@ -1,0 +1,103 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "a=1",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      },
+      {
+        "kind": "SET",
+        "label": "a=2",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      },
+      {
+        "kind": "SET",
+        "label": "a=3",
+        "color": "GREEN",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "6",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      },
+      {
+        "kind": "SET",
+        "label": "a=4",
+        "color": "ROSE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "8",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "범위와 경계 비교"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 $\\langle 1\\rangle=1$ (",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2.pieces",
+        "numberLine.rows.3.pieces"
+      ]
+    }
+  ],
+  "caption": "k는 자연수이고 2a보다 작으므로 네 a에서 오른쪽 열린 경계와 자연수 개수를 비교한다.",
+  "accessibilityDescription": "k는 자연수이고 2a보다 작으므로 네 a에서 오른쪽 열린 경계와 자연수 개수를 비교한다.",
+  "newVisualInformation": [
+    "a=1이면 [1,2), 자연수 1개.",
+    "a=2이면 [1,4), 자연수 3개.",
+    "a=3이면 [1,6), 자연수 5개.",
+    "a=4이면 [1,8), 자연수 7개."
+  ]
+}

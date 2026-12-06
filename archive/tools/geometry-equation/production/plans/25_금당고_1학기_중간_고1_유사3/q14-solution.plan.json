@@ -1,0 +1,61 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-22",
+      "8",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -11,
+      4
+    ],
+    "viewport": [
+      -12,
+      4,
+      -43,
+      17
+    ],
+    "requiredPoints": [
+      {
+        "id": "P",
+        "x": 2,
+        "y": -2
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": []
+    },
+    "overlays": {}
+  },
+  "caption": "최소 정수 n=4일 때 점 P(2, −2)는 x축 아래에 있다.",
+  "accessibilityDescription": "위로 열린 포물선의 x축 아래 부분은 서로 다른 두 x절편 사이에 있다. n=4에서 x=2가 그 안에 놓인다.",
+  "sourceQuote": "10-3n<0\\implies n>\\dfrac{10}{3}",
+  "sourceConditions": [
+    {
+      "id": "minimum",
+      "condition": "n=4에서 f(x)=x²+8x−22",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "sign",
+      "condition": "f(2)=−2: x=2는 두 근 사이에 위치",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.axisTickValues.x[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선이 x축 아래인 구간과 두 근 사이의 관계"
+  ]
+}

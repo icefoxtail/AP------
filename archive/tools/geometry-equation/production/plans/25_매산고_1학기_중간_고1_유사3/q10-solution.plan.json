@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5.3,
+      9.3,
+      -12,
+      48
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-6",
+          "1"
+        ],
+        "label": "y=f(x)",
+        "domain": [
+          "-5",
+          "9"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "32",
+          "-2"
+        ],
+        "label": "y=-2x+32",
+        "domain": [
+          "-5",
+          "9"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -4,
+        2,
+        8
+      ],
+      "y": [
+        16,
+        40
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "40"
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "16"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gA",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "gB",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 근의 합이 $4$, 곱이 $g(k)=-k$이므로 두 근의 차의 ",
+  "caption": "k=32에서 두 교점의 x좌표와 그 가로 간격",
+  "accessibilityDescription": "포물선 y=x²−6x와 직선 y=−2x+32의 두 교점의 x좌표는 −4와 8이다. x축에 내린 점선을 통해 두 수의 차와 곱이 y좌표가 아닌 x좌표로 계산되는 것을 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "k=32에서 두 교점의 x좌표와 그 가로 간격",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 교점의 가로좌표 간격 12"
+  ]
+}

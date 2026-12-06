@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "P",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "-7",
+          "1"
+        ],
+        "domain": [
+          "1",
+          "6"
+        ],
+        "label": "P(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "Q",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "10",
+          "-7",
+          "1"
+        ],
+        "domain": [
+          "1",
+          "6"
+        ],
+        "label": "Q(x)",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      0.8,
+      6.25,
+      -3.2,
+      7.5
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "R0",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "R1",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "R2",
+          "x": "4",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "R3",
+          "x": "5",
+          "y": "0",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$P(x)-Q(x)=2$이므로\n$Q(x)=(x-n)(x-n-3)",
+  "sourceConditions": [
+    {
+      "id": "two",
+      "condition": "상수항만 2만큼 다른 두 포물선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "roots",
+      "condition": "연속하는 네 영점에서 안쪽·바깥쪽 근 배치",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "두 그래프의 대칭축은 같다. 낮은 Q의 두 근은 바깥쪽에, 높은 P의 두 근은 안쪽에 놓인다.",
+  "accessibilityDescription": "가로축의 연속한 네 점은 2,3,4,5이다. 낮은 포물선 Q는 2와 5, 높은 포물선 P는 3과 4에서 가로축과 만난다.",
+  "newVisualInformation": [
+    "연속 네 근을 서로 엇갈리게 배정하지 않고 같은 축의 바깥 쌍·안쪽 쌍으로 묶는 이유를 보인다."
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.6,
+      4.6,
+      -32,
+      34
+    ],
+    "curves": [
+      {
+        "id": "u",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "-2",
+          "-1"
+        ],
+        "label": "y=u(x)",
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "VIOLET"
+      },
+      {
+        "id": "v",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "4",
+          "-1"
+        ],
+        "label": "y=v(x)",
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "w",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "12",
+          "-1"
+        ],
+        "label": "y=w(x)",
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        4
+      ],
+      "y": [
+        -5,
+        -1,
+        27
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "0",
+          "y": "-5"
+        },
+        {
+          "id": "M",
+          "x": "2",
+          "y": "-1"
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "27"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "구간 $[0, 4]$에서 감소하므로 $g(-1)=f(0)=-5$\n(",
+  "caption": "축이 왼쪽·안쪽·오른쪽일 때 닫힌구간의 최대 위치",
+  "accessibilityDescription": "세 곡선 u, v, w는 각각 a=−1, 2, 6이고 실제 x가 0에서 4까지인 부분만 그린다. L은 u의 최대 x=0, M은 v의 최대 x=2, R은 w의 최대 x=4를 표시한다. 세 곡선이 x=0에서 공유하는 값은 u의 최댓값이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "축이 왼쪽·안쪽·오른쪽일 때 닫힌구간의 최대 위치",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점이 범위 밖에 있을 때 구간 끝점에서 최대"
+  ]
+}

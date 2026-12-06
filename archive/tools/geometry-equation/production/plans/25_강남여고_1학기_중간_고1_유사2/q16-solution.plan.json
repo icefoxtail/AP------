@@ -1,0 +1,74 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 2,
+        "depth": 2
+      },
+      "height": 2.5,
+      "names": "........"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#b0",
+        "#b1"
+      ],
+      "label": "x",
+      "side": "BOTTOM"
+    },
+    {
+      "edge": [
+        "#b1",
+        "#b2"
+      ],
+      "label": "x",
+      "side": "RIGHT"
+    },
+    {
+      "edge": [
+        "#b0",
+        "#t0"
+      ],
+      "label": "\\dfrac{y-x}{2}",
+      "side": "LEFT"
+    }
+  ],
+  "highlights": [
+    {
+      "face": "top",
+      "fill": "MEDIUM"
+    },
+    {
+      "face": "side0",
+      "fill": "LIGHT"
+    },
+    {
+      "face": "side1",
+      "fill": "LIGHT"
+    }
+  ],
+  "sourceQuote": "한 방향의 겉넓이는 끝면 $x^2$과 옆면 $4",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 방향의 겉넓이는 끝면 $x^2$과 옆면 $4",
+      "mappedTo": [
+        "solids.0",
+        "dims",
+        "highlights"
+      ]
+    }
+  ],
+  "caption": "여섯 방향 중 한 돌출부의 정사각형 끝면과 옆면을 구분한다. 중심에 붙는 밑면은 바깥에 드러나지 않는다.",
+  "accessibilityDescription": "여섯 방향 중 한 돌출부의 정사각형 끝면과 옆면을 구분한다. 중심에 붙는 밑면은 바깥에 드러나지 않는다.",
+  "newVisualInformation": [
+    "한 돌출부는 x×x×(y−x)/2인 기둥이며 비율은 도식 예시.",
+    "x,x,(y−x)/2의 세 길이.",
+    "바깥 끝면의 진한 색과 옆면의 연한 색을 구분해 붙는 면을 제외."
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.8,
+      3.5,
+      -9.1,
+      5.5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "-1"
+        ],
+        "label": "y=p(x)",
+        "domain": [
+          "-9/2",
+          "13/4"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "2"
+        ],
+        "label": "y=2x",
+        "domain": [
+          "-9/2",
+          "13/4"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -3,
+        1
+      ],
+      "y": [
+        -6,
+        2
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "-6"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "2"
+        },
+        {
+          "id": "C",
+          "x": "-3",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ac",
+          "from": "A",
+          "to": "C",
+          "dashed": true
+        },
+        {
+          "id": "bd",
+          "from": "B",
+          "to": "D",
+          "dashed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T1",
+          "points": [
+            "A",
+            "O",
+            "C"
+          ],
+          "fill": "LIGHT"
+        },
+        {
+          "id": "T2",
+          "points": [
+            "B",
+            "O",
+            "D"
+          ],
+          "fill": "WARM"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 점 $A, B$의 좌표는 $(\\alpha, 2\\alpha), (",
+  "caption": "교점의 x좌표를 제곱하면 각 직각삼각형의 넓이가 됨",
+  "accessibilityDescription": "실제 m=3에서는 교점 x좌표가 −3과 1이다. AOC의 밑변 및 높이는 3과 6이고 BOD의 밑변 및 높이는 1과 2이다. 부호에 관계없이 두 직각삼각형의 넓이는 각각 9와 1이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "교점의 x좌표를 제곱하면 각 직각삼각형의 넓이가 됨",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.polygons",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "음의 좌표도 길이로 읽으면 양수임을 강조"
+  ]
+}
