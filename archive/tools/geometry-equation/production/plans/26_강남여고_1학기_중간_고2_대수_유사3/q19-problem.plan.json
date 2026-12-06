@@ -114,7 +114,7 @@
         ],
         "args": {},
         "outputType": "CIRCLE",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "inner",
@@ -125,7 +125,7 @@
         ],
         "args": {},
         "outputType": "CIRCLE",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -236,24 +236,14 @@
         "factRole": "GIVEN"
       }
     ],
-    "dimensions": [
-      {
-        "id": "dOA",
-        "from": "O",
-        "to": "A",
-        "label": "r",
-        "side": "BELOW",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      }
-    ]
+    "dimensions": []
   },
   "coordinateCanvas": {
     "width": 610,
     "height": 440
   },
   "caption": "두 동심 호 사이 영역의 개형",
-  "accessibilityDescription": "공통 중심 O의 두 부채꼴 사이 영역이다. OA의 P는 4 대 1 내분점이며 Q는 같은 작은 원 위에 있다. 중심각과 안팎의 반지름은 기호 관계만 나타낸 개형이다.",
+  "accessibilityDescription": "중심 O인 바깥 호 AB와 안쪽 호 PQ 사이가 칠해져 있다. OA 위에 P, OB 위에 Q가 놓이며 OP와 PA의 비는 4 대 1이다. 중심각은 θ이고 OA의 길이는 r이다.",
   "sourceConditions": [
     {
       "id": "q19-1",
@@ -262,8 +252,8 @@
     },
     {
       "id": "q19-2",
-      "condition": "그림에서 비교하는 반지름 또는 반지름 조각",
-      "mappedTo": "planeMarks.dimensions"
+      "condition": "OA 위에 P, OB 위에 Q가 놓이는 두 반지름",
+      "mappedTo": "displaySegments"
     },
     {
       "id": "q19-3",
@@ -272,7 +262,8 @@
     }
   ],
   "newVisualInformation": [
-    "공통 중심 O의 두 부채꼴 사이 영역이다. OA의 P는 4 대 1 내분점이며 Q는 같은 작은 원 위에 있다. 중심각과 안팎의 반지름은 기호 관계만 나타낸 개형이다."
+    "중심 O인 바깥 호 AB와 안쪽 호 PQ 사이가 칠해져 있다. OA 위에 P, OB 위에 Q가 놓이며 OP와 PA의 비는 4 대 1이다. 중심각은 θ이고 OA의 길이는 r이다."
   ],
-  "sourceQuote": "그림과 같이 중심이 $O$이고 반지름의 길이가 $r$, 중심각"
+  "sourceQuote": "그림과 같이 중심이 $O$이고 반지름의 길이가 $r$, 중심각",
+  "displayCircles": []
 }

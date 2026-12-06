@@ -10,29 +10,26 @@
     ],
     "phasePi": "0",
     "sourceDomain": {
-      "kind": "INTERVAL_PI",
-      "rangePi": [
-        "-3",
-        "7"
-      ],
-      "states": [
-        "CLOSED",
-        "CLOSED"
-      ]
+      "kind": "ALL_REALS_WITH_TAN_POLES"
     },
     "axisTickPi": true,
     "axisTickValues": {
-      "x": [
-        "-2",
-        "2",
-        "4",
-        "6"
-      ],
+      "x": [],
       "y": []
-    }
+    },
+    "domain": [
+      -4,
+      4
+    ],
+    "viewport": [
+      -7,
+      7,
+      -7,
+      7
+    ]
   },
   "caption": "탄젠트에서 4π 간격으로 반복되는 가지",
-  "accessibilityDescription": "y=−3tan(x/4)는 감소하는 가지가 4π마다 반복된다. 수직 점근선은 −2π, 2π, 6π에서 보이고 값은 위아래로 제한되지 않는다.",
+  "accessibilityDescription": "y=−3tan(x/4)는 감소하는 탄젠트 가지가 4π마다 반복된다. 중앙 가지의 양끝은 수직 점근선 x=−2π, x=2π이며 함수값은 위아래로 제한되지 않는다.",
   "sourceConditions": [
     {
       "id": "q15-1",
@@ -42,11 +39,11 @@
     {
       "id": "q15-2",
       "condition": "표시된 주기와 점근선 위치",
-      "mappedTo": "graphPlan.axisTickValues.x"
+      "mappedTo": "graphPlan.sourceDomain"
     }
   ],
   "newVisualInformation": [
-    "y=−3tan(x/4)는 감소하는 가지가 4π마다 반복된다. 수직 점근선은 −2π, 2π, 6π에서 보이고 값은 위아래로 제한되지 않는다."
+    "y=−3tan(x/4)는 감소하는 탄젠트 가지가 4π마다 반복된다. 중앙 가지의 양끝은 수직 점근선 x=−2π, x=2π이며 함수값은 위아래로 제한되지 않는다."
   ],
   "sourceQuote": "$\\begin{aligned} \\text{ㄱ. } & \\tex"
 }

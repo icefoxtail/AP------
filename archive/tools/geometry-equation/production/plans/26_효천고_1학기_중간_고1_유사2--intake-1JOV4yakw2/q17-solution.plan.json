@@ -1,36 +1,39 @@
 {
-  "capability": "polynomial-spike-v1",
+  "capability": "piecewise-discontinuous-spike-v1",
   "graphPlan": {
-    "family": "polynomial",
-    "coefficients": [
-      "1",
-      "4",
-      "-1"
-    ],
-    "domain": [
-      -1,
-      5
-    ],
-    "viewport": [
-      -2,
-      6,
-      -5,
-      6
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "1",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          -1,
+          1
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "1",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          3,
+          5
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      }
     ],
     "requiredPoints": [
       {
         "id": "A",
         "x": -1,
-        "y": -4
-      },
-      {
-        "id": "V",
-        "x": 2,
-        "y": 5
-      },
-      {
-        "id": "B",
-        "x": 5,
         "y": -4
       },
       {
@@ -42,8 +45,18 @@
         "id": "D",
         "x": 3,
         "y": 4
+      },
+      {
+        "id": "B",
+        "x": 5,
+        "y": -4
       }
-    ]
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "functionName": "f"
   },
   "coordinatePlacement": "PANEL",
   "caption": "구간 [-1, 1]과 [3, 5]에서 최댓값 4, 최솟값 -4를 갖는다.",
@@ -54,13 +67,15 @@
       "id": "c0",
       "condition": "구간과 꼭짓점을 결정하는 이차함수",
       "mappedTo": [
-        "graphPlan.coefficients"
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints"
       ]
     },
     {
       "id": "c1",
       "condition": "풀이에서 비교하는 점",
       "mappedTo": [
+        "graphPlan.pieces",
         "graphPlan.requiredPoints"
       ]
     }

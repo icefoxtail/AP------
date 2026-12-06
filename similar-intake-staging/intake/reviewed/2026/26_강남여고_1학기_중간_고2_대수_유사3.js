@@ -447,7 +447,7 @@ window.questionBank = [
       "$-\\dfrac{84}{65}$"
     ],
     "answer": "⑤",
-    "solution": "점 $P(-5,-12)$에 대하여 $r = \\overline{OP} = \\sqrt{(-5)^2+(-12)^2} = \\sqrt{169} = 13$이므로 $\\begin{aligned} \\sin\\theta &= \\frac{-12}{13} = -\\frac{12}{13}, \\quad \\cos\\theta = \\frac{-5}{13} = -\\frac{5}{13}, \\quad \\tan\\theta = \\frac{-12}{-5} = \\frac{12}{5} \\\\ \\tan\\theta\\times(\\sin\\theta-\\cos\\theta) &= \\frac{12}{5}\\times\\left(-\\frac{12}{13}-\\left(-\\frac{5}{13}\\right)\\right) \\\\ &= \\frac{12}{5}\\times\\left(-\\frac{7}{13}\\right) = -\\frac{84}{65} \\end{aligned}$ 따라서 정답은 ⑤이다.",
+    "solution": "점 $P(-5,-12)$에 대하여 $r = \\overline{OP}$이다.\n$r=\\sqrt{(-5)^2+(-12)^2}=13$이다.\n따라서 $\\sin\\theta=-\\dfrac{12}{13}$, $\\cos\\theta=-\\dfrac{5}{13}$이다.\n$\\tan\\theta=\\dfrac{-12}{-5}=\\dfrac{12}{5}$이다.\n$\\tan\\theta\\times(\\sin\\theta-\\cos\\theta)$\n$=\\dfrac{12}{5}\\times\\left(-\\dfrac{12}{13}+\\dfrac{5}{13}\\right)$\n$=\\dfrac{12}{5}\\times\\left(-\\dfrac{7}{13}\\right)=-\\dfrac{84}{65}$\n따라서 정답은 ⑤이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."
@@ -1458,7 +1458,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "①",
-    "solution": "$\\begin{aligned} \\text{ㄱ. } & \\text{주기는 } \\frac{\\pi}{\\frac{1}{4}} = 4\\pi \\quad (\\text{참}) \\\\ \\text{ㄴ. } & x\\text{축 방향으로 } \\frac{\\pi}{2}\\text{만큼 평행이동하면 } y = -3\\tan\\frac{1}{4}\\left(x-\\frac{\\pi}{2}\\right) = -3\\tan\\left(\\frac{x}{4}-\\frac{\\pi}{8}\\right) \\quad (\\text{거짓}) \\\\ \\text{ㄷ. } & \\frac{x}{4} = n\\pi+\\frac{\\pi}{2} \\implies x = 4n\\pi+2\\pi\\text{ (}n\\text{은 정수)} \\quad (\\text{거짓}) \\\\ \\text{ㄹ. } & \\text{탄젠트함수는 치역이 실수 전체이므로 최댓값과 최솟값이 없다.} \\quad (\\text{거짓}) \\end{aligned}$ 따라서 옳은 것은 ㄱ뿐이므로 정답은 ①이다.",
+    "solution": "$\\begin{aligned} \\text{ㄱ. } & \\text{주기는 } \\dfrac{\\pi}{\\frac14}=4\\pi \\quad (\\text{참}) \\end{aligned}$\nㄴ. $x$축 방향으로 $\\dfrac{\\pi}{2}$만큼 옮기면\n$y=-3\\tan\\left(\\dfrac{x-\\pi/2}{4}\\right)=-3\\tan\\left(\\dfrac{x}{4}-\\dfrac{\\pi}{8}\\right)$이다. (거짓)\nㄷ. $\\dfrac{x}{4}=n\\pi+\\dfrac{\\pi}{2}$이므로 점근선은\n$x=4n\\pi+2\\pi$ ($n$은 정수)이다. (거짓)\nㄹ. 치역은 실수 전체이므로 최댓값과 최솟값은 없다. (거짓)\n따라서 옳은 것은 ㄱ뿐이므로 정답은 ①이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."
@@ -1671,7 +1671,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "②",
-    "solution": "곡선 $y=\\log_a x$가 $x$축과 만나는 점은 $A(1,0)$, 직선 $y=4$와 만나는 점은 $B(a^4, 4)$이다. 점 $B$에서 $x$축, $y$축에 내린 수선의 발은 각각 $C(a^4, 0)$, $D(0, 4)$이다. 사각형 $ACBD$는 $AC\\parallel DB$인 사다리꼴이고 $\\overline{AC}=a^4-1$, $\\overline{DB}=a^4$, 높이가 $4$이므로 $\\begin{aligned} \\frac{1}{2}\\left\\{(a^4-1)+a^4\\right\\}\\times 4 &= 18 \\\\ 2(2a^4-1) &= 18 \\\\ 2a^4 - 1 &= 9 \\implies a^4 = 5 \\end{aligned}$ 따라서 $B(5,4), C(5,0), D(0,4)$이므로 $\\begin{aligned} \\overline{AC} &= 5-1 = 4, \\quad \\overline{CB} = 4, \\quad \\overline{BD} = 5, \\quad \\overline{DA} = \\sqrt{(1-0)^2+(0-4)^2} = \\sqrt{17} \\\\ (\\text{둘레}) &= 4 + 4 + 5 + \\sqrt{17} = 13 + \\sqrt{17} \\end{aligned}$ $b=13$, $c=17$이므로 $\\dfrac{b+c}{a^4} = \\dfrac{13+17}{5} = \\dfrac{30}{5} = 6$이다. 따라서 정답은 ②이다.",
+    "solution": "곡선 $y=\\log_a x$가 $x$축과 만나는 점은 $A(1,0)$이다.\n직선 $y=4$와 만나는 점은 $B(a^4,4)$이다.\n두 수선의 발은 $C(a^4,0)$, $D(0,4)$이다.\n사다리꼴 $ACBD$에서 두 밑변은 $a^4-1$, $a^4$이고 높이는 $4$이다.\n넓이가 $18$이므로 $\\dfrac12\\{(a^4-1)+a^4\\}\\times4=18$이다.\n$4a^4-2=18$에서 $a^4=5$이다.\n따라서 $\\overline{AC}=4$, $\\overline{CB}=4$, $\\overline{BD}=5$이다.\n$\\overline{DA}=\\sqrt{1^2+4^2}=\\sqrt{17}$이다.\n둘레는 $4+4+5+\\sqrt{17}=13+\\sqrt{17}$이다.\n따라서 $b=13$, $c=17$이고 $\\dfrac{b+c}{a^4}=\\dfrac{13+17}{5}=6$이다.\n따라서 정답은 ②이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "로그곡선과 수선의 발로 이루어진 사다리꼴의 넓이·둘레를 구하는 문항으로 발문 그림이 불필요함."
@@ -1891,7 +1891,7 @@ window.questionBank = [
       "$125$"
     ],
     "answer": "②",
-    "solution": "$\\overline{OP}=\\overline{OQ}=\\dfrac{4}{5}r$이고 $\\overline{AP}=\\overline{BQ}=\\dfrac{1}{5}r$이다. 둘레의 길이가 $6$이므로 $\\begin{aligned} r\\theta + \\frac{4}{5}r\\theta + 2\\times\\frac{1}{5}r &= 6 \\\\ \\frac{9}{5}r\\theta + \\frac{2}{5}r &= 6 \\implies r\\theta = \\frac{30-2r}{9} \\end{aligned}$ 넓이가 $2$이므로 $\\begin{aligned} \\frac{1}{2}\\left\\{r^2 - \\left(\\frac{4}{5}r\\right)^2\\right\\}\\theta &= 2 \\\\ \\frac{9}{50}r^2\\theta &= 2 \\implies r^2\\theta = \\frac{100}{9} \\end{aligned}$ 앞의 식을 대입하면 $\\begin{aligned} r\\cdot\\frac{30-2r}{9} &= \\frac{100}{9} \\\\ 2r^2 - 30r + 100 &= 0 \\\\ r^2 - 15r + 50 &= 0 \\\\ (r-5)(r-10) &= 0 \\implies r = 5 \\text{ 또는 } r = 10 \\end{aligned}$ $r=5$일 때 $\\theta=\\dfrac{4}{9}<2\\pi$, $r=10$일 때 $\\theta=\\dfrac{1}{9}<2\\pi$로 모두 조건을 만족한다. 따라서 모든 $r$의 값의 곱은 $5\\times 10 = 50$이므로 정답은 ②이다.",
+    "solution": "$\\overline{OP}=\\overline{OQ}=\\dfrac{4}{5}r$이고, $\\overline{AP}=\\overline{BQ}=\\dfrac15r$이다.\n둘레가 $6$이므로 $r\\theta+\\dfrac45r\\theta+2\\times\\dfrac15r=6$이다.\n$\\dfrac95r\\theta+\\dfrac25r=6$에서 $r\\theta=\\dfrac{30-2r}{9}$이다.\n넓이가 $2$이므로 $\\dfrac12\\left\\{r^2-\\left(\\dfrac45r\\right)^2\\right\\}\\theta=2$이다.\n$\\dfrac{9}{50}r^2\\theta=2$에서 $r^2\\theta=\\dfrac{100}{9}$이다.\n앞에서 구한 $r\\theta$를 대입하면 $r\\cdot\\dfrac{30-2r}{9}=\\dfrac{100}{9}$이다.\n이를 정리하면 $r^2-15r+50=(r-5)(r-10)=0$이다.\n$r=5$일 때 $\\theta=\\dfrac49$, $r=10$일 때 $\\theta=\\dfrac19$이다.\n두 경우 모두 $0<\\theta<2\\pi$이므로 모든 $r$의 값의 곱은 $5\\times10=50$이다.\n따라서 정답은 ②이다.",
     "questionPlan": {
       "status": "UNSUPPORTED",
       "reason": "중심 O, 반지름 r(5 또는 10 기준 비례 작도), 중심각 theta인 부채꼴 OAB와 선분 OA, OB 위의 4:1 내분점 P, Q 및 동심 호 AB, PQ로 둘러싸인 영역을 나타내는 기하 도형"
@@ -2008,7 +2008,7 @@ window.questionBank = [
       "$580$"
     ],
     "answer": "③",
-    "solution": "직선 $l$의 기울기가 $-\\dfrac{2}{5}$이고 $\\dfrac{\\pi}{2}<\\theta<\\pi$이므로 $\\tan\\theta = -\\frac{2}{5}$ 제2사분면 각이므로 $\\sin\\theta = \\dfrac{2}{\\sqrt{29}}$, $\\cos\\theta = -\\dfrac{5}{\\sqrt{29}}$이다. 각 변환에 의하여 $\\begin{aligned} \\cos\\left(\\frac{\\pi}{2}-\\theta\\right) &= \\sin\\theta, \\quad \\cos(\\pi-\\theta) = -\\cos\\theta \\\\ \\cos\\left(\\frac{\\pi}{2}-\\theta\\right)\\times\\cos(\\pi-\\theta) &= -\\sin\\theta\\cos\\theta \\\\ &= -\\left(\\frac{2}{\\sqrt{29}}\\right)\\left(-\\frac{5}{\\sqrt{29}}\\right) = \\frac{10}{29} \\end{aligned}$ $p=29$, $q=10$은 서로소인 자연수이므로 $pq = 29\\times 10 = 290$이다. 따라서 정답은 ③이다.",
+    "solution": "직선 $l$의 기울기가 $-\\dfrac{2}{5}$이고 $\\dfrac{\\pi}{2}<\\theta<\\pi$이다.\n따라서 $\\tan\\theta=-\\dfrac25$이고, 제2사분면이므로\n$\\sin\\theta=\\dfrac{2}{\\sqrt{29}}$, $\\cos\\theta=-\\dfrac{5}{\\sqrt{29}}$이다.\n$\\cos(\\dfrac{\\pi}{2}-\\theta)=\\sin\\theta$, $\\cos(\\pi-\\theta)=-\\cos\\theta$이다.\n따라서 두 코사인값의 곱은 $-\\sin\\theta\\cos\\theta$이다.\n$-\\sin\\theta\\cos\\theta=-\\dfrac{2}{\\sqrt{29}}\\times\\left(-\\dfrac{5}{\\sqrt{29}}\\right)=\\dfrac{10}{29}$\n$p=29$, $q=10$이 서로소이므로 $pq=29\\times10=290$이다.\n따라서 정답은 ③이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."
@@ -2115,7 +2115,7 @@ window.questionBank = [
       "$7\\pi$"
     ],
     "answer": "①",
-    "solution": "$|4\\cos 2x - 1|=3$에서 $4\\cos 2x - 1 = 3$ 또는 $4\\cos 2x - 1 = -3$이므로 $\\cos 2x = 1 \\quad \\text{또는} \\quad \\cos 2x = -\\frac{1}{2}$ $0\\le x<2\\pi$에서 $0\\le 2x<4\\pi$이다. $\\begin{aligned} \\text{(i) } \\cos 2x = 1 &: 2x = 0,, 2\\pi \\implies x = 0,, \\pi \\\\ \\text{(ii) } \\cos 2x = -\\frac{1}{2} &: 2x = \\frac{2\\pi}{3},, \\frac{4\\pi}{3},, \\frac{8\\pi}{3},, \\frac{10\\pi}{3} \\\\ &\\implies x = \\frac{\\pi}{3},, \\frac{2\\pi}{3},, \\frac{4\\pi}{3},, \\frac{5\\pi}{3} \\end{aligned}$ 따라서 모든 해의 합은 $0 + \\pi + \\left(\\frac{\\pi}{3}+\\frac{2\\pi}{3}+\\frac{4\\pi}{3}+\\frac{5\\pi}{3}\\right) = \\pi + 4\\pi = 5\\pi$ 이므로 정답은 ①이다.",
+    "solution": "$|4\\cos 2x - 1|=3$에서 $4\\cos 2x - 1 = 3$ 또는 $4\\cos 2x-1=-3$이다.\n따라서 $\\cos 2x=1$ 또는 $\\cos 2x=-\\dfrac12$이다.\n$0\\le x<2\\pi$이므로 $0\\le 2x<4\\pi$이다.\n(i) $\\cos 2x=1$이면 $2x=0,\\,2\\pi$에서 $x=0,\\,\\pi$이다.\n(ii) $\\cos 2x=-\\dfrac12$이면 $2x=\\dfrac{2\\pi}{3},\\,\\dfrac{4\\pi}{3},\\,\\dfrac{8\\pi}{3},\\,\\dfrac{10\\pi}{3}$이다.\n따라서 $x=\\dfrac{\\pi}{3},\\,\\dfrac{2\\pi}{3},\\,\\dfrac{4\\pi}{3},\\,\\dfrac{5\\pi}{3}$이다.\n모든 해의 합은 $\\pi+4\\pi=5\\pi$이다. 따라서 정답은 ①이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."

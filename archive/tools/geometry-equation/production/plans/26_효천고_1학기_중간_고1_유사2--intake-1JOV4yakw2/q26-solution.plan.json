@@ -1,109 +1,118 @@
 {
-  "capability": "piecewise-discontinuous-spike-v1",
+  "capability": "piecewise-polynomial-spike-v1",
   "graphPlan": {
-    "family": "piecewise-discontinuous",
+    "family": "piecewise-polynomial",
     "pieces": [
       {
         "coefficients": [
           "-1",
           "2",
           "-1"
-        ],
-        "domain": [
-          null,
-          -1
-        ],
-        "end": "CLOSED"
+        ]
       },
       {
         "coefficients": [
           "-5",
           "0",
           "1"
-        ],
-        "domain": [
-          -1,
-          2
-        ],
-        "start": "OPEN",
-        "end": "OPEN"
+        ]
       },
       {
         "coefficients": [
           "-1",
           "2",
           "-1"
-        ],
-        "domain": [
-          2,
-          null
-        ],
-        "start": "CLOSED"
+        ]
       }
     ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "-4"
+      },
+      {
+        "x": "2",
+        "y": "-1"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
     "requiredPoints": [
       {
         "id": "V",
-        "x": 0,
-        "y": -5
+        "x": "0",
+        "y": "-5",
+        "marker": "NONE"
+      },
+      {
+        "id": "A",
+        "x": "-1",
+        "y": "-4",
+        "marker": "NONE"
+      },
+      {
+        "id": "B",
+        "x": "2",
+        "y": "-1"
       }
     ],
+    "coordinateBand": {
+      "hide": [
+        "V",
+        "A"
+      ]
+    },
     "axisTickValues": {
       "x": [
-        "-1",
-        "2"
+        "-1"
       ],
       "y": []
     },
     "functionName": "h",
-    "layout": "SHARED",
-    "xWindow": [
-      -4,
-      4
+    "domain": [
+      -3,
+      5
     ],
-    "referenceCurves": [
+    "viewport": [
+      -3.2,
+      5.2,
+      -17,
+      1
+    ],
+    "referenceLines": [
       {
         "id": "l",
-        "pieces": [
-          {
-            "coefficients": [
-              "-6",
-              "5/2"
-            ],
-            "domain": [
-              -4,
-              4
-            ],
-            "start": "CLOSED",
-            "end": "CLOSED"
-          }
-        ],
-        "style": "DASHED",
-        "name": "l",
-        "requiredPoints": [],
-        "axisTickValues": {
-          "x": [],
-          "y": []
-        }
+        "slope": "5/2",
+        "intercept": "-6",
+        "intersectionX": [
+          "-5/2",
+          "1/2",
+          "2"
+        ]
       }
     ]
   },
   "caption": "기울기가 5/2인 직선은 x=2에서 포함된 오른쪽 조각과 만난다.",
-  "accessibilityDescription": "직선과 바깥 조각 두 곳 및 안쪽 조각 한 곳이 만나며, 경계의 열린 끝은 세지 않는다.",
+  "accessibilityDescription": "기울기가 5/2인 직선이 x=−5/2, x=1/2, x=2에서 그래프와 만난다. x=2의 점은 오른쪽 조각에 포함되므로 한 번만 센다.",
   "sourceQuote": "바깥 구간에서 교점의 $x$좌표는 $P(x)=x^2+(m-",
   "sourceConditions": [
     {
       "id": "c0",
       "condition": "바깥 두 구간과 안쪽 열린 구간",
       "mappedTo": [
-        "graphPlan.pieces"
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.referenceLines"
       ]
     },
     {
       "id": "c1",
       "condition": "경계 기울기 5/2 직선",
       "mappedTo": [
-        "graphPlan.referenceCurves.0"
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.referenceLines"
       ]
     }
   ],

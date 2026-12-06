@@ -1,71 +1,100 @@
 {
-  "capability": "piecewise-discontinuous-spike-v1",
+  "capability": "piecewise-polynomial-spike-v1",
   "graphPlan": {
-    "family": "piecewise-discontinuous",
+    "family": "piecewise-polynomial",
     "pieces": [
       {
         "coefficients": [
           "-1",
           "2",
           "-1"
-        ],
-        "domain": [
-          null,
-          -1
-        ],
-        "end": "CLOSED"
+        ]
       },
       {
         "coefficients": [
           "-5",
           "0",
           "1"
-        ],
-        "domain": [
-          -1,
-          2
-        ],
-        "start": "OPEN",
-        "end": "OPEN"
+        ]
       },
       {
         "coefficients": [
           "-1",
           "2",
           "-1"
-        ],
-        "domain": [
-          2,
-          null
-        ],
-        "start": "CLOSED"
+        ]
       }
     ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "-4"
+      },
+      {
+        "x": "2",
+        "y": "-1"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
     "requiredPoints": [
       {
         "id": "V",
-        "x": 0,
-        "y": -5
+        "x": "0",
+        "y": "-5",
+        "marker": "NONE"
+      },
+      {
+        "id": "A",
+        "x": "-1",
+        "y": "-4",
+        "marker": "NONE"
+      },
+      {
+        "id": "B",
+        "x": "2",
+        "y": "-1",
+        "marker": "NONE"
       }
     ],
+    "coordinateBand": {
+      "hide": [
+        "V",
+        "A",
+        "B"
+      ]
+    },
     "axisTickValues": {
       "x": [
-        "-1",
-        "2"
+        -1,
+        2
       ],
       "y": []
     },
-    "functionName": "h"
+    "functionName": "h",
+    "domain": [
+      -3,
+      5
+    ],
+    "viewport": [
+      -3.2,
+      5.2,
+      -17,
+      1
+    ]
   },
-  "caption": "경계에서 열린 점과 닫힌 점을 다르게 표시한 함수 h의 그래프.",
-  "accessibilityDescription": "왼쪽·가운데·오른쪽 포물선을 그리고 두 경계에서 포함되는 점을 구분한다.",
+  "caption": "끝점이 포함된 세 구간의 그래프",
+  "accessibilityDescription": "왼쪽과 오른쪽은 아래로 열린 포물선, 가운데는 위로 열린 포물선이다. x=−1과 x=2의 함수값은 바깥 조각이 정하며 가운데 조각이 같은 점으로 다가온다. 직선은 표시하지 않는다.",
   "sourceQuote": "[서술형 4] 두 이차함수 $f(x)=-(x-1)^2$, ",
   "sourceConditions": [
     {
       "id": "c0",
       "condition": "바깥 두 구간과 안쪽 열린 구간",
       "mappedTo": [
-        "graphPlan.pieces"
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.sourceDomain"
       ]
     }
   ],

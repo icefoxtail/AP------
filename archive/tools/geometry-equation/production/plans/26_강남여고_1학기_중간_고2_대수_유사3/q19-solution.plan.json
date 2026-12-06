@@ -114,7 +114,7 @@
         ],
         "args": {},
         "outputType": "CIRCLE",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "inner",
@@ -125,7 +125,7 @@
         ],
         "args": {},
         "outputType": "CIRCLE",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -236,20 +236,46 @@
         "factRole": "GIVEN"
       }
     ],
-    "dimensions": [
+    "dimensions": [],
+    "callouts": [
       {
-        "id": "dOP",
-        "from": "O",
-        "to": "P",
-        "label": "4r/5",
-        "side": "BELOW",
-        "style": "BAR",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "id": "rad",
+        "kind": "SEGMENT",
+        "path": [
+          "O",
+          "P",
+          "A"
+        ],
+        "at": "RIGHT",
+        "scale": 0.83,
+        "gap": 1,
+        "orientation": "HORIZONTAL",
+        "link": "NONE",
+        "dimensions": [
+          {
+            "id": "in",
+            "from": "O",
+            "to": "P",
+            "label": "4r/5",
+            "side": "BELOW",
+            "style": "BAR",
+            "offset": "AUTO"
+          },
+          {
+            "id": "out",
+            "from": "P",
+            "to": "A",
+            "label": "r/5",
+            "side": "BELOW",
+            "style": "BAR",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 610,
+    "width": 720,
     "height": 440
   },
   "caption": "큰 부채꼴에서 작은 부채꼴을 뺀 부분",
@@ -263,7 +289,7 @@
     {
       "id": "q19-2",
       "condition": "그림에서 비교하는 반지름 또는 반지름 조각",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": "planeMarks.callouts"
     },
     {
       "id": "q19-3",
@@ -274,5 +300,6 @@
   "newVisualInformation": [
     "같은 중심각의 두 부채꼴에서 안쪽 반지름은 4r/5이고 두 짧은 양 옆의 길이는 각각 r/5이다. 곡선 두 호와 두 짧은 변을 모두 둘레에 넣는다."
   ],
-  "sourceQuote": "$\\overline{OP}=\\overline{OQ}=\\dfra"
+  "sourceQuote": "$\\overline{OP}=\\overline{OQ}=\\dfra",
+  "displayCircles": []
 }
