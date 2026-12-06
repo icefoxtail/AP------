@@ -714,7 +714,14 @@ function specForFamily(plan,model,id){
     if(!features||!['EXPONENTIAL_AFFINE_FEATURES_v1','EXPONENTIAL_BASE_FEATURES_v1'].includes(features.schemaVersion)||!policy||!['EXPONENTIAL_AFFINE_FEATURE_POLICY_v1','EXPONENTIAL_BASE_FEATURE_POLICY_v1'].includes(policy.schemaVersion))throw Error('EXPONENTIAL_FEATURE_INVENTORY_REQUIRED');
     const [a,k,c]=p.coefficients,expression=basePlan?expLogExpression({family:'exponential-affine',base:p.base,shiftX:p.shiftX,coefficients:p.coefficients}):`(${a})*exp((${k})*x)+(${c})`,showX=v[2]<0&&v[3]>0,showY=v[0]<=0&&v[1]>=0,refX=Number(String(features.referencePoint.x).split('/')[0])/(String(features.referencePoint.x).includes('/')?Number(String(features.referencePoint.x).split('/')[1]):1),refY=Number(features.referencePoint.y.split('/')[0])/(features.referencePoint.y.includes('/')?Number(features.referencePoint.y.split('/')[1]):1);
     const objects=[{id:'f',kind:'FUNCTION_GRAPH',expression,domain:p.domain,criticalX:[refX]},{id:'reference-value',kind:'EQUATION_LABEL',text:'f('+features.referencePoint.x+')='+features.referencePoint.y,at:[refX,refY+(v[3]-v[2])*.08],math:true,priority:0,nearCurve:'f',nearAtFirst:true,nearPoint:[refX,refY]}];
-    if(basePlan&&!expLogHidden(p,basePlan).has('formula'))objects.push({id:'formula',kind:'EQUATION_LABEL',text:expLogFormulaText({family:'exponential-affine',base:p.base,shiftX:p.shiftX,coefficients:p.coefficients}),at:[v[0]+(v[1]-v[0])*.12,v[2]+(v[3]-v[2])*.10],math:true,priority:0,nearCurve:'f',nearAtFirst:true});
+    if(basePlan&&!expLogHidden(p,basePlan).has('formula')){
+      const labelAtGrowthEnd=p.formulaPlacement==='GROWTH_END';
+      const spanX=v[1]-v[0],spanY=v[3]-v[2];
+      const growthRight=p.exponentialFeatures.growthSide==='RIGHT';
+      const growthUp=p.exponentialFeatures.growthDirection==='UP';
+      const at=labelAtGrowthEnd?[v[0]+spanX*(growthRight?.88:.12),v[2]+spanY*(growthUp?.85:.15)]:[v[0]+spanX*.12,v[2]+spanY*.10];
+      objects.push({id:'formula',kind:'EQUATION_LABEL',text:expLogFormulaText({family:'exponential-affine',base:p.base,shiftX:p.shiftX,coefficients:p.coefficients}),at,math:true,priority:0,nearCurve:'f',nearAtFirst:true,...(labelAtGrowthEnd&&growthRight?{nearEnd:'END'}:{})});
+    }
     return {id,visualType:'function_graph',viewport:p.equalUnits===true?{...graphViewport(v,expLogEqualCanvas(p)),equalUnits:true}:basePlan?graphViewport(v):{xMin:v[0],xMax:v[1],yMin:v[2],yMax:v[3],width:384,height:320,panel:140},axes:{x:showX,y:showY},title:plan.caption,sourceFacts:{},derivedFacts:{},displayFacts:{exponentialFeatures:features,exponentialFeaturePolicy:policy},objects};
   }
   if(plan.capability==='logarithmic-affine-spike-v1'){
