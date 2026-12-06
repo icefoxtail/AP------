@@ -3,16 +3,13 @@
   "graphPlan": {
     "family": "multi-curve",
     "viewport": [
-      -1.28,
-      1.35,
-      -0.65,
+      -1.48,
+      1.48,
+      -0.86,
       2.45
     ],
     "axisTickValues": {
-      "x": [
-        "-1",
-        "1"
-      ],
+      "x": [],
       "y": []
     },
     "curves": [
@@ -37,12 +34,14 @@
         {
           "id": "A",
           "x": "-1",
-          "y": "0"
+          "y": "0",
+          "coordinates": true
         },
         {
           "id": "B",
           "x": "1",
-          "y": "0"
+          "y": "0",
+          "coordinates": true
         },
         {
           "id": "P",
@@ -57,7 +56,7 @@
         {
           "id": "R",
           "x": "0",
-          "y": "(1-sqrt(5))/4"
+          "y": "(1-sqrt(5))/2"
         }
       ],
       "segments": [
@@ -106,9 +105,9 @@
     }
   },
   "figureRole": "problem",
-  "sourceQuote": "곡선 $y=2-2x^2$이 $x$축과 만나는 두 점을 각각 $A(-1,",
+  "sourceQuote": "두 점을 각각 $A(-1,\\,0)$, $B(1,\\,0)$이라 하자.",
   "caption": "0<t<1인 한 위치의 P에서 각 APB의 이등분선을 그었다. Q와 R은 각각 그 직선과 x축, y축의 교점이다.",
-  "accessibilityDescription": "0<t<1인 한 위치의 P에서 각 APB의 이등분선을 그었다. Q와 R은 각각 그 직선과 x축, y축의 교점이다.",
+  "accessibilityDescription": "포물선은 x축의 A(−1,0), B(1,0)를 지난다. 0<t<1인 한 위치의 P에서 각 APB의 이등분선을 그었다. 이 직선은 x축과 Q, y축과 R에서 만난다.",
   "sourceConditions": [
     {
       "id": "c1",

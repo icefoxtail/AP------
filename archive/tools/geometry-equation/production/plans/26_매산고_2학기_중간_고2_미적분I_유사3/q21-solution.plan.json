@@ -130,6 +130,27 @@
         "args": {},
         "outputType": "LINE",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "FrameOrigin",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "FrameUnitAxis",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -162,9 +183,7 @@
   ],
   "axisTickValues": {
     "x": [],
-    "y": [
-      "1/2"
-    ]
+    "y": []
   },
   "figureRole": "solution",
   "sourceQuote": "$G(x)=2g(x)$라 하면 주어진 두 항등식은",

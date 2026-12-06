@@ -21,7 +21,8 @@
           "to": "6",
           "fromState": "OPEN"
         },
-        "label": "F(u)"
+        "label": "F(y)=8-y",
+        "color": "BLUE"
       },
       {
         "id": "vR",
@@ -34,7 +35,8 @@
           "6",
           "13"
         ],
-        "hideLabel": true
+        "color": "BLUE",
+        "label": "F(y)=y-4"
       },
       {
         "id": "low",
@@ -43,8 +45,9 @@
           "3",
           "0"
         ],
-        "label": "y=3",
-        "style": "DASHED"
+        "label": "F=3",
+        "style": "DASHED",
+        "color": "WARM"
       },
       {
         "id": "high",
@@ -53,8 +56,9 @@
           "8",
           "0"
         ],
-        "label": "y=8",
-        "style": "DASHED"
+        "label": "F=8",
+        "style": "DASHED",
+        "color": "GREEN"
       }
     ],
     "axisTickValues": {
@@ -69,6 +73,10 @@
         "3",
         "8"
       ]
+    },
+    "axisTitles": {
+      "x": "y",
+      "y": "예시 F(y)"
     }
   },
   "caption": "a=6, b=2인 경계에서 높이 8은 양수 쪽에서 한 번만, 높이 3은 두 번 만난다.",

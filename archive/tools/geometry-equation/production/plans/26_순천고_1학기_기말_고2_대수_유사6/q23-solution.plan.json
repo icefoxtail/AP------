@@ -70,33 +70,13 @@
         },
         "outputType": "POINT",
         "factRole": "GIVEN"
-      },
-      {
-        "id": "H",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
       }
     ]
   },
   "displayPoints": [
     "B",
     "C",
-    "A",
-    "H"
+    "A"
   ],
   "displaySegments": [
     {
@@ -119,28 +99,10 @@
         "A",
         "B"
       ]
-    },
-    {
-      "id": "AH",
-      "refs": [
-        "A",
-        "H"
-      ],
-      "dashed": true
     }
   ],
   "displayLines": [],
   "displayCircles": [],
-  "rightAngles": [
-    {
-      "id": "rh",
-      "refs": [
-        "A",
-        "H",
-        "C"
-      ]
-    }
-  ],
   "planeMarks": {
     "equalLengths": [
       {
@@ -180,7 +142,6 @@
       "mappedTo": [
         "mathPlan.nodes",
         "displaySegments",
-        "rightAngles",
         "planeMarks.equalLengths",
         "planeMarks.expressionLabels"
       ]

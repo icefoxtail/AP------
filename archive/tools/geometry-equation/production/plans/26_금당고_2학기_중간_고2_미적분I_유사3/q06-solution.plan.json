@@ -30,7 +30,8 @@
           "2"
         ],
         "color": "GREEN",
-        "label": "y=1"
+        "style": "DASHED",
+        "hideLabel": true
       }
     ],
     "viewport": [
@@ -44,23 +45,20 @@
         {
           "id": "A",
           "x": "-1",
-          "y": "1"
+          "y": "1",
+          "coordinates": true
         },
         {
           "id": "B",
           "x": "1",
-          "y": "1"
+          "y": "1",
+          "coordinates": true
         }
       ]
     },
     "axisTickValues": {
-      "x": [
-        -1,
-        1
-      ],
-      "y": [
-        1
-      ]
+      "x": [],
+      "y": []
     }
   },
   "sourceQuote": "$a>0$이므로\n$a=1$",

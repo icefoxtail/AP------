@@ -16,9 +16,7 @@
             14
           ],
           "axisTickValues": {
-            "x": [
-              "-1"
-            ],
+            "x": [],
             "y": []
           },
           "curves": [
@@ -61,12 +59,14 @@
               {
                 "id": "A",
                 "x": "-1",
-                "y": "0"
+                "y": "0",
+                "coordinates": true
               },
               {
                 "id": "B",
                 "x": "0",
-                "y": "0"
+                "y": "0",
+                "unnamed": true
               }
             ]
           }
@@ -101,7 +101,7 @@
                 "815/100"
               ],
               "color": "BLUE",
-              "label": "y=x*(x^2-7*x-5)/10"
+              "hideLabel": true
             }
           ],
           "overlays": {
@@ -122,6 +122,10 @@
                 "y": "0"
               }
             ]
+          },
+          "axisTitles": {
+            "x": "t",
+            "y": "y"
           }
         }
       }
