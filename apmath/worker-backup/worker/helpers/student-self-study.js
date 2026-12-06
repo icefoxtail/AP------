@@ -171,41 +171,67 @@ function shapeSet(row, includeItems, includeWhyCounts = false) {
   return set;
 }
 
-export async function upsertSelfStudySet(env, { studentId, assignmentId, kind, classId, items }) {
-  const nowIso = new Date().toISOString();
-  const existingRow = await env.DB.prepare(
-    `SELECT items_json FROM ${SELF_STUDY_TABLE} WHERE student_id = ? AND assignment_id = ? AND kind = ? LIMIT 1`,
-  ).bind(studentId, assignmentId, kind).first();
-  const existingItems = existingRow ? parseStoredItems(existingRow.items_json) : [];
-  const merged = mergeSelfStudyItems(existingItems, items);
-  if (merged.length > SELF_STUDY_MAX_STORED_ITEMS) {
-    return invalid(`한 세트에 저장할 수 있는 문항은 최대 ${SELF_STUDY_MAX_STORED_ITEMS}개입니다.`);
+const SELF_STUDY_CAS_ATTEMPTS = 5;
+
+// GET keeps its tolerant legacy behavior. Writes must not replace a damaged or
+// ambiguous stored array with an empty one, or silently collapse duplicate keys.
+function storedItemsForWrite(json, nowIso) {
+  let parsed;
+  try { parsed = JSON.parse(json); } catch { return null; }
+  if (!Array.isArray(parsed) || parsed.length > SELF_STUDY_MAX_STORED_ITEMS) return null;
+  const keys = new Set();
+  for (const raw of parsed) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw) ||
+        !['k', 'u', 'src', 'r', 'why', 'n', 't'].every(field => Object.prototype.hasOwnProperty.call(raw, field)) ||
+        typeof raw.t !== 'string' || parseTime(raw.t) === null || !isInteger(raw.n) ||
+        normalizeItem(raw, nowIso).error || keys.has(raw.k)) return null;
+    keys.add(raw.k);
   }
-  const summary = summarizeSelfStudyItems(merged);
-  await env.DB.prepare(`
-    INSERT INTO ${SELF_STUDY_TABLE} (
-      student_id, assignment_id, kind, class_id, total, correct, wrong,
-      items_json, started_at, updated_at, completed_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(student_id, assignment_id, kind) DO UPDATE SET
-      class_id = excluded.class_id,
-      total = excluded.total,
-      correct = excluded.correct,
-      wrong = excluded.wrong,
-      items_json = excluded.items_json,
-      started_at = COALESCE(${SELF_STUDY_TABLE}.started_at, excluded.started_at),
-      updated_at = excluded.updated_at,
-      completed_at = COALESCE(${SELF_STUDY_TABLE}.completed_at, excluded.completed_at)
-  `).bind(
-    studentId, assignmentId, kind, classId || null,
-    summary.total, summary.correct, summary.wrong,
-    JSON.stringify(merged), nowIso, nowIso, summary.complete ? nowIso : null,
-  ).run();
-  const row = await env.DB.prepare(
-    `SELECT ${SET_COLUMNS}, items_json FROM ${SELF_STUDY_TABLE}
-     WHERE student_id = ? AND assignment_id = ? AND kind = ? LIMIT 1`,
-  ).bind(studentId, assignmentId, kind).first();
-  return { set: shapeSet(row, true) };
+  return parsed;
+}
+
+export async function upsertSelfStudySet(env, { studentId, assignmentId, kind, classId, items }) {
+  if (typeof studentId !== 'string' || !studentId.trim() || typeof assignmentId !== 'string' || !assignmentId.trim() ||
+      !SELF_STUDY_KINDS.includes(kind) || !Array.isArray(items)) return invalid('자습 기록의 학생·배정 정보를 확인할 수 없습니다.');
+  const nowIso = new Date().toISOString();
+  for (let attempt = 0; attempt < SELF_STUDY_CAS_ATTEMPTS; attempt += 1) {
+    const existingRow = await env.DB.prepare(
+      `SELECT items_json FROM ${SELF_STUDY_TABLE} WHERE student_id = ? AND assignment_id = ? AND kind = ? LIMIT 1`,
+    ).bind(studentId, assignmentId, kind).first();
+    const existingItems = existingRow ? storedItemsForWrite(existingRow.items_json, nowIso) : [];
+    if (!existingItems) return invalid('저장된 자습 기록을 안전하게 확인할 수 없습니다.');
+    const merged = mergeSelfStudyItems(existingItems, items);
+    if (merged.length > SELF_STUDY_MAX_STORED_ITEMS)
+      return invalid(`한 세트에 저장할 수 있는 문항은 최대 ${SELF_STUDY_MAX_STORED_ITEMS}개입니다.`);
+    const summary = summarizeSelfStudyItems(merged);
+    const next = JSON.stringify(merged);
+    const completed = summary.complete ? nowIso : null;
+    const result = existingRow
+      ? await env.DB.prepare(`UPDATE ${SELF_STUDY_TABLE} SET
+          class_id = ?, total = ?, correct = ?, wrong = ?, items_json = ?,
+          started_at = COALESCE(started_at, ?), updated_at = ?, completed_at = COALESCE(completed_at, ?)
+          WHERE student_id = ? AND assignment_id = ? AND kind = ? AND items_json = ?`)
+        .bind(classId || null, summary.total, summary.correct, summary.wrong, next, nowIso, nowIso, completed,
+          studentId, assignmentId, kind, existingRow.items_json).run()
+      : await env.DB.prepare(`INSERT INTO ${SELF_STUDY_TABLE}
+          (student_id, assignment_id, kind, class_id, total, correct, wrong, items_json, started_at, updated_at, completed_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          ON CONFLICT(student_id, assignment_id, kind) DO NOTHING`)
+        .bind(studentId, assignmentId, kind, classId || null, summary.total, summary.correct, summary.wrong,
+          next, nowIso, nowIso, completed).run();
+    // D1 reports the number of changed rows in meta.changes. Missing metadata
+    // is not proof of either success or a safe conflict retry.
+    if (!result || result.success !== true || !Number.isInteger(result.meta?.changes) || result.meta.changes < 0 || result.meta.changes > 1)
+      return invalid('자습 기록 저장 결과를 확인할 수 없습니다.');
+    if (result.meta.changes === 0) continue;
+    const row = await env.DB.prepare(
+      `SELECT ${SET_COLUMNS}, items_json FROM ${SELF_STUDY_TABLE}
+       WHERE student_id = ? AND assignment_id = ? AND kind = ? LIMIT 1`,
+    ).bind(studentId, assignmentId, kind).first();
+    if (!row || !storedItemsForWrite(row.items_json, nowIso)) return invalid('저장된 자습 기록을 확인할 수 없습니다.');
+    return { set: shapeSet(row, true) };
+  }
+  return invalid('다른 저장과 충돌했습니다. 잠시 뒤 다시 시도해 주세요.');
 }
 
 // One student's sets. Without an assignment id only the aggregates come back;
