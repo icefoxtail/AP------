@@ -1,130 +1,68 @@
 {
-  "capability": "composite-panels-v1",
-  "panels": [
-    {
-      "caption": {
-        "text": "n=2일 때 둘째 식"
-      },
-      "plan": {
-        "capability": "polynomial-spike-v1",
-        "graphPlan": {
-          "family": "polynomial",
-          "coefficients": [
-            "10",
-            "-7",
-            "1"
-          ],
-          "domain": [
-            0,
-            7
-          ],
-          "viewport": [
-            0,
-            7,
-            -5,
-            12
-          ],
-          "requiredPoints": [
-            {
-              "id": "A",
-              "x": 2,
-              "y": 0
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "m=-3",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "CLOSED"
             },
-            {
-              "id": "B",
-              "x": 5,
-              "y": 0
+            "hi": {
+              "value": "3",
+              "state": "CLOSED"
             }
-          ],
-          "sourceDomain": {
-            "kind": "ALL_REALS"
-          },
-          "axisTickValues": {
-            "x": [],
-            "y": []
           }
-        }
-      }
-    },
-    {
-      "caption": {
-        "text": "수직선에서 비교"
+        ]
       },
-      "plan": {
-        "capability": "number-line-v1",
-        "numberLine": {
-          "rows": [
-            {
-              "kind": "SET",
-              "label": "m=-3 쪽",
-              "pieces": [
-                {
-                  "lo": null,
-                  "hi": {
-                    "value": "3",
-                    "state": "CLOSED"
-                  }
-                }
-              ],
-              "hideSetLabel": true
+      {
+        "kind": "SET",
+        "label": "n=1",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
             },
-            {
-              "kind": "SET",
-              "label": "n=1",
-              "pieces": [
-                {
-                  "lo": {
-                    "value": "1",
-                    "state": "OPEN"
-                  },
-                  "hi": {
-                    "value": "5",
-                    "state": "OPEN"
-                  }
-                }
-              ],
-              "hideSetLabel": true,
-              "integerPoints": true
-            },
-            {
-              "kind": "SET",
-              "label": "n=2",
-              "pieces": [
-                {
-                  "lo": {
-                    "value": "2",
-                    "state": "OPEN"
-                  },
-                  "hi": {
-                    "value": "5",
-                    "state": "OPEN"
-                  }
-                }
-              ],
-              "hideSetLabel": true,
-              "integerPoints": true
+            "hi": {
+              "value": "5",
+              "state": "OPEN"
             }
-          ]
-        }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "n=2",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "5",
+              "state": "OPEN"
+            }
+          }
+        ]
       }
-    }
-  ],
-  "sourceQuote": "(ii) $m\\in\\{-1, -2, -3\\}$일 때: $\\",
+    ],
+    "variable": "x"
+  },
   "caption": "m=−3에서 양의 후보는 x≤3을 만족해야 한다. n=1에서는 2와 3이 남고 n=2에서는 3만 남는다.",
-  "accessibilityDescription": "m=−3에서 양의 후보는 x≤3을 만족해야 한다. n=1에서는 2와 3이 남고 n=2에서는 3만 남는다.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "n=2일 때 둘째 식",
-      "mappedTo": "panels[0].plan.graphPlan"
-    },
-    {
-      "id": "c2",
-      "condition": "경계값과 해 집합 표시",
-      "mappedTo": "panels[1].plan.numberLine.rows"
+      "condition": "(ii) $m\\in\\{-1, -2, -3\\}$일 때: $\\",
+      "mappedTo": "numberLine.rows"
     }
   ],
   "newVisualInformation": [
     "마지막까지 포함되는 3과 열린 시작 경계 2를 대조한다."
-  ]
+  ],
+  "accessibilityDescription": "m=−3에서 양의 후보는 x≤3을 만족해야 한다. n=1에서는 2와 3이 남고 n=2에서는 3만 남는다."
 }

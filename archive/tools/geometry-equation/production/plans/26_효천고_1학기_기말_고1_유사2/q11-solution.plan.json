@@ -8,25 +8,7 @@
         "pieces": [
           {
             "lo": {
-              "value": "-1/2",
-              "state": "CLOSED"
-            },
-            "hi": {
-              "value": "1/2",
-              "state": "CLOSED"
-            }
-          }
-        ],
-        "label": "a=1/2",
-        "color": "VIOLET",
-        "integerPoints": true
-      },
-      {
-        "kind": "SET",
-        "pieces": [
-          {
-            "lo": {
-              "value": "-3/2",
+              "value": "-1",
               "state": "CLOSED"
             },
             "hi": {
@@ -35,7 +17,7 @@
             }
           }
         ],
-        "label": "a=3/2",
+        "label": "a=1",
         "color": "BLUE",
         "integerPoints": true
       },
@@ -60,20 +42,21 @@
     ]
   },
   "numberLineCaption": {
-    "text": "서로 다른 매개변수 예시"
+    "text": "두 경계 예시"
   },
-  "caption": "정수점이 늘어나는 연립부등식 교집합의 세 예시",
-  "accessibilityDescription": "a=1/2에는 정수점 0, a=3/2에는 −1,0,1, 경계 a=2에서는 −2가 추가된다. 수직선 세 줄은 각 분기를 설명하는 예시이다.",
+  "caption": "경계 a=1과 a=2에서 달라지는 정수점",
+  "accessibilityDescription": "a=1의 교집합은 닫힌 구간 [−1,1]로 정수점이 −1, 0, 1이다. a=2의 교집합은 닫힌 구간 [−2,1]로 정수점 −2가 추가된다.",
   "sourceConditions": [
     {
       "id": "given",
-      "condition": "정수점이 늘어나는 연립부등식 교집합의 세 예시",
+      "condition": "a=1과 a=2의 경계에서 교집합의 정수점",
       "mappedTo": [
         "numberLine.rows"
-      ]
+      ],
+      "sourceQuote": "정수 $x$는 $-1, 0, 1$의"
     }
   ],
   "newVisualInformation": [
-    "상한·하한의 움직임이 세 분기에서 정수점을 어떻게 늘리는지 같은 x축 위에서 비교한다."
+    "a=1의 닫힌 구간과 a=2의 닫힌 구간에서 달라지는 정수점 −2를 비교한다."
   ]
 }

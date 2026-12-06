@@ -1,61 +1,17 @@
 {
-  "capability": "trigonometric-spike-v1",
-  "graphPlan": {
-    "family": "trigonometric",
-    "function": "TAN",
-    "coefficients": [
-      "4",
-      "2/3",
-      "0"
-    ],
-    "phasePi": "-1/2",
-    "sourceDomain": {
-      "kind": "INTERVAL_PI",
-      "rangePi": [
-        "0",
-        "13/4"
-      ],
-      "states": [
-        "OPEN",
-        "CLOSED"
-      ]
-    },
-    "axisTickPi": true,
-    "axisTickValues": {
-      "x": [
-        "3/8",
-        "3/4",
-        "3/2",
-        "3"
-      ],
-      "y": [
-        "-4",
-        "4"
-      ]
-    },
-    "displaySize": "full"
-  },
-  "caption": "이웃한 두 점근선의 간격이 주기이고, 영점과 음의 높이에 대응하는 눈금이 이동과 세로배율을 고정한다.",
-  "accessibilityDescription": "가로축에서 영점은 3π/4이고, 3π/8에서 곡선의 높이가 -4이다. 점근선 3π/2와 3π의 간격이 주기이다.",
-  "sourceQuote": "서로 이웃한 두 점근선이 $x = \\frac{3}{",
-  "sourceConditions": [
-    {
-      "id": "period",
-      "condition": "두 이웃 점근선이 3π/2, 3π",
-      "mappedTo": "graphPlan.coefficients[1]"
-    },
-    {
-      "id": "zero",
-      "condition": "영점 3π/4",
-      "mappedTo": "graphPlan.phasePi"
-    },
-    {
-      "id": "scale",
-      "condition": "3π/8에서 함숫값 -4",
-      "mappedTo": "graphPlan.coefficients[0]"
-    }
-  ],
-  "newVisualInformation": [
-    "주기, 가로 이동, 세로배율을 읽는 세 자리를 한 그림에서 분리한다."
-  ]
+ "capability":"number-line-figure-v1",
+ "numberLine":{
+  "variable":"t",
+  "rows":[
+   {"kind":"POINTS","label":"함숫값을 준 위치","band":false,"points":[{"id":"F","value":"3/8","hideName":true,"style":"FILLED"},{"id":"Z","value":"3/4","hideName":true,"style":"FILLED"}]},
+   {"kind":"POINTS","label":"두 점근선 위치","band":false,"points":[{"id":"L","value":"3/2","hideName":true,"style":"HOLLOW"},{"id":"R","value":"3","hideName":true,"style":"HOLLOW"}]}
+  ]},
+ "caption":"t=x/π에서 함수의 위치 비교",
+ "numberLineCaption":{"text":"t=x/π에서 위치 비교"},
+ "accessibilityDescription":"t=x/π라 두면 3/8에서 함숫값 −4, 3/4에서 영점, 3/2와 3에서 수직 점근선이다. 두 번째 줄의 빈 점들은 함수가 정의되지 않는 점근선 위치이고 간격은 3/2이다. 함수 정의역 자체는 이 도식으로 자르지 않는다.",
+ "sourceConditions":[
+  {"id":"data","condition":"두 점의 가로좌표","mappedTo":"numberLine.rows[0].points","sourceQuote":"서로 이웃한 두 점근선이 $x = \\frac{3}{"},
+  {"id":"poles","condition":"두 점근선의 위치와 간격","mappedTo":"numberLine.rows[1].points"}
+ ],
+ "newVisualInformation":["두 점근선의 간격은 t 단위로 3/2이며, 첫 줄 두 점은 a와 c를 결정한다."]
 }

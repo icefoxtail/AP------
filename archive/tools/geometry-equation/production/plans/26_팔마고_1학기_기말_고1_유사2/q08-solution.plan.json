@@ -1,124 +1,104 @@
 {
-  "capability": "composite-panels-v1",
-  "panels": [
-    {
-      "caption": {
-        "text": "둘째 식의 그래프"
-      },
-      "plan": {
-        "capability": "polynomial-spike-v1",
-        "graphPlan": {
-          "family": "polynomial",
-          "coefficients": [
-            "-10",
-            "-3",
-            "1"
-          ],
-          "domain": [
-            -4,
-            7
-          ],
-          "viewport": [
-            -4,
-            7,
-            -15,
-            20
-          ],
-          "requiredPoints": [
-            {
-              "id": "A",
-              "x": -2,
-              "y": 0
-            },
-            {
-              "id": "B",
-              "x": 5,
-              "y": 0
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-3",
+              "state": "OPEN"
             }
-          ],
-          "sourceDomain": {
-            "kind": "ALL_REALS"
           },
-          "axisTickValues": {
-            "x": [],
-            "y": []
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": null
           }
-        }
-      }
-    },
-    {
-      "caption": {
-        "text": "수직선에서 비교"
+        ],
+        "hideSetLabel": true
       },
-      "plan": {
-        "capability": "number-line-v1",
-        "numberLine": {
-          "rows": [
-            {
-              "kind": "SET",
-              "label": "첫째",
-              "pieces": [
-                {
-                  "lo": null,
-                  "hi": {
-                    "value": "-3",
-                    "state": "OPEN"
-                  }
-                },
-                {
-                  "lo": {
-                    "value": "-2",
-                    "state": "OPEN"
-                  },
-                  "hi": null
-                }
-              ],
-              "hideSetLabel": true
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "CLOSED"
             },
-            {
-              "kind": "SET",
-              "label": "둘째",
-              "pieces": [
-                {
-                  "lo": {
-                    "value": "-2",
-                    "state": "CLOSED"
-                  },
-                  "hi": {
-                    "value": "5",
-                    "state": "CLOSED"
-                  }
-                }
-              ],
-              "hideSetLabel": true
-            },
-            {
-              "kind": "RESULT",
-              "label": "공통 정수",
-              "hideSetLabel": true,
-              "integerPoints": true
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
             }
-          ]
-        }
+          }
+        ],
+        "hideSetLabel": true
+      },
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "P0",
+            "value": "-1",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P1",
+            "value": "0",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P2",
+            "value": "1",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P3",
+            "value": "2",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P4",
+            "value": "3",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P5",
+            "value": "4",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P6",
+            "value": "5",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
       }
-    }
-  ],
-  "sourceQuote": "따라서 연립부등식의 해는 $-2<x\\le 5$이고, 이를",
+    ],
+    "variable": "x"
+  },
   "caption": "−2는 둘째에 포함되지만 첫째에 포함되지 않는다. 5는 둘 다 포함되므로 공통 정수는 −1부터 5까지이다.",
-  "accessibilityDescription": "−2는 둘째에 포함되지만 첫째에 포함되지 않는다. 5는 둘 다 포함되므로 공통 정수는 −1부터 5까지이다.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "둘째 식의 그래프",
-      "mappedTo": "panels[0].plan.graphPlan"
-    },
-    {
-      "id": "c2",
-      "condition": "경계값과 해 집합 표시",
-      "mappedTo": "panels[1].plan.numberLine.rows"
+      "condition": "따라서 연립부등식의 해는 $-2<x\\le 5$이고, 이를",
+      "mappedTo": "numberLine.rows"
     }
   ],
   "newVisualInformation": [
     "공통 범위의 열린 왼쪽·닫힌 오른쪽 경계를 비교한다."
-  ]
+  ],
+  "accessibilityDescription": "−2는 둘째에 포함되지만 첫째에 포함되지 않는다. 5는 둘 다 포함되므로 공통 정수는 −1부터 5까지이다."
 }

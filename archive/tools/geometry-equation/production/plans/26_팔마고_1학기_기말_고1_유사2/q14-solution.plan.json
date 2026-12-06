@@ -1,152 +1,83 @@
 {
-  "capability": "composite-panels-v1",
-  "panels": [
-    {
-      "caption": {
-        "text": "둘째 식의 고정 범위"
-      },
-      "plan": {
-        "capability": "polynomial-spike-v1",
-        "graphPlan": {
-          "family": "polynomial",
-          "coefficients": [
-            "-2",
-            "-1",
-            "1"
-          ],
-          "domain": [
-            -3,
-            4
-          ],
-          "viewport": [
-            -3,
-            4,
-            -4,
-            11
-          ],
-          "requiredPoints": [
-            {
-              "id": "A",
-              "x": -1,
-              "y": 0
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "CLOSED"
             },
-            {
-              "id": "B",
-              "x": 2,
-              "y": 0
+            "hi": {
+              "value": "2",
+              "state": "CLOSED"
             }
-          ],
-          "sourceDomain": {
-            "kind": "ALL_REALS"
-          },
-          "axisTickValues": {
-            "x": [],
-            "y": []
           }
-        }
-      }
-    },
-    {
-      "caption": {
-        "text": "수직선에서 비교"
+        ]
       },
-      "plan": {
-        "capability": "number-line-v1",
-        "numberLine": {
-          "rows": [
-            {
-              "kind": "SET",
-              "label": "고정",
-              "pieces": [
-                {
-                  "lo": {
-                    "value": "-1",
-                    "state": "CLOSED"
-                  },
-                  "hi": {
-                    "value": "2",
-                    "state": "CLOSED"
-                  }
-                }
-              ],
-              "hideSetLabel": true,
-              "integerPoints": true
+      {
+        "kind": "SET",
+        "label": "k=0",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "OPEN"
             },
-            {
-              "kind": "SET",
-              "label": "k=0",
-              "pieces": [
-                {
-                  "lo": {
-                    "value": "-3",
-                    "state": "OPEN"
-                  },
-                  "hi": {
-                    "value": "3",
-                    "state": "OPEN"
-                  }
-                }
-              ],
-              "hideSetLabel": true,
-              "integerPoints": true
-            },
-            {
-              "kind": "SET",
-              "label": "k=1",
-              "pieces": [
-                {
-                  "lo": {
-                    "value": "-2",
-                    "state": "OPEN"
-                  },
-                  "hi": {
-                    "value": "4",
-                    "state": "OPEN"
-                  }
-                }
-              ],
-              "hideSetLabel": true,
-              "integerPoints": true
-            },
-            {
-              "kind": "SET",
-              "label": "k=4",
-              "pieces": [
-                {
-                  "lo": {
-                    "value": "1",
-                    "state": "OPEN"
-                  },
-                  "hi": {
-                    "value": "7",
-                    "state": "OPEN"
-                  }
-                }
-              ],
-              "hideSetLabel": true,
-              "integerPoints": true
+            "hi": {
+              "value": "3",
+              "state": "OPEN"
             }
-          ]
-        }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "k=1",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "k=4",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "7",
+              "state": "OPEN"
+            }
+          }
+        ]
       }
-    }
-  ],
-  "sourceQuote": "$k=0$: $\\{-1, 0, 1, 2\\}$, $p=2$",
+    ],
+    "variable": "x"
+  },
   "caption": "k=0,1에서는 고정 구간의 네 정수가 모두 겹치고, k=4에는 정수 2만 겹친다. 세 경우 모두 합이 2이다.",
-  "accessibilityDescription": "k=0,1에서는 고정 구간의 네 정수가 모두 겹치고, k=4에는 정수 2만 겹친다. 세 경우 모두 합이 2이다.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "둘째 식의 고정 범위",
-      "mappedTo": "panels[0].plan.graphPlan"
-    },
-    {
-      "id": "c2",
-      "condition": "경계값과 해 집합 표시",
-      "mappedTo": "panels[1].plan.numberLine.rows"
+      "condition": "$k=0$: $\\{-1, 0, 1, 2\\}$, $p=2$",
+      "mappedTo": "numberLine.rows"
     }
   ],
   "newVisualInformation": [
     "고정 범위에 이동 창을 얹어 같은 합이 나오는 서로 다른 공통점 구성을 비교한다."
-  ]
+  ],
+  "accessibilityDescription": "k=0,1에서는 고정 구간의 네 정수가 모두 겹치고, k=4에는 정수 2만 겹친다. 세 경우 모두 합이 2이다."
 }
