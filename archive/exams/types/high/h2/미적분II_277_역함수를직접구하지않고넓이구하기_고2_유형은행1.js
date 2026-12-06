@@ -3,7 +3,7 @@ window.examTitle = "미적분II_277_역함수를직접구하지않고넓이구�
 window.questionBank = [
   {
     "id": 1,
-    "image": "assets/images/미적분II_277_역함수를직접구하지않고넓이구하기_고2_유형은행1/q01-problem.svg",
+    "image": "assets/images/미적분II_277_역함수를직접구하지않고넓이구하기_고2_유형은행1/q01-problem-color.svg",
     "imageAlt": "원점에서 출발하는 곡선 y=sin(2x)와 수평선 y=1/2, y=1을 그렸다. 두 수평선 사이에서 y축부터 곡선까지의 부분을 칠했다.",
     "imageCaption": "사인곡선과 두 수평선 사이의 넓이",
     "imageSize": "full",

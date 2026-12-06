@@ -22,7 +22,9 @@
           "pi/2"
         ],
         "label": "y=cos(x)*ln(x)",
-        "color": "BLUE"
+        "color": "BLUE",
+        "style": "SOLID",
+        "weight": "BOLD"
       },
       {
         "id": "lower",
@@ -33,7 +35,9 @@
           "pi/2"
         ],
         "label": "y=-sin(x)/x",
-        "color": "WARM"
+        "color": "WARM",
+        "style": "DASHED",
+        "weight": "BOLD"
       }
     ],
     "overlays": {
@@ -85,5 +89,6 @@
     "곡선 사이를 정확한 x구간 [1,π/2]에서만 색칠하고 양 끝을 정확히 닫는다.",
     "x=1 경계선은 정수 좌표로 그리고, π/2 끝은 region의 exact to 값으로 둔다."
   ],
-  "sourceQuote": "닫힌구간 $[1, \\pi/2]$에서 곡선 $y=(\\cos x)\\ln"
+  "sourceQuote": "닫힌구간 $[1, \\pi/2]$에서 곡선 $y=(\\cos x)\\ln",
+  "keepProblemColor": true
 }

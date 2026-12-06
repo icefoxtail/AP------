@@ -130,6 +130,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/미적분II_117_지수로그함수와삼각함수의극한의활용_고2_유형은행1/q04-problem-manual.svg",
+    "imageAlt": "사분원 위 P와 지수곡선 위 Q는 같은 높이에 있다. Q에서 x축에 내린 수선은 선분 OP와 T에서 만나고 x축과 R에서 만난다.",
+    "imageCaption": "사분원과 지수곡선 위의 점",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_117_지수로그함수와삼각함수의극한의활용_고2_유형은행1/q04-problem.plan.json",
     "category": "삼각함수의 미분",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -143,7 +148,7 @@ window.questionBank = [
       "삼각함수의 미분"
     ],
     "wide": false,
-    "content": "$P=(2\\cos\\theta,2\\sin\\theta)$를 지나는 수평선이 $y=e^{2x}-1$과 $Q$에서 만난다. $R$은 $Q$의 $x$축 정사영, $T=OP\\cap QR$이다. 충분히 작은 $\\theta>0$에서 $\\lim_{\\theta\\to0^+}20[ORT]/\\theta^3$은? [그림: 원점 중심 반지름 2인 사분원의 $P$, 그 높이에 있는 지수곡선 위 $Q$, $QR$과 $OP$의 교점 $T$.]",
+    "content": "$P=(2\\cos\\theta,2\\sin\\theta)$를 지나는 수평선이 $y=e^{2x}-1$과 $Q$에서 만난다. $R$은 $Q$의 $x$축 정사영, $T=OP\\cap QR$이다. 충분히 작은 $\\theta>0$에서 $\\lim_{\\theta\\to0^+}\\frac{20[ORT]}{\\theta^3}$은?",
     "choices": [
       "$7$",
       "$8$",
@@ -171,6 +176,11 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/미적분II_117_지수로그함수와삼각함수의극한의활용_고2_유형은행1/q05-problem-manual.svg",
+    "imageAlt": "사분원 위 P에서 y축에 내린 수선의 발이 H이고, 같은 수평선이 로그곡선과 Q에서 만난다. O, P, Q가 삼각형을 이룬다.",
+    "imageCaption": "사분원과 로그곡선을 잇는 수평선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_117_지수로그함수와삼각함수의극한의활용_고2_유형은행1/q05-problem.plan.json",
     "category": "삼각함수의 미분",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -184,7 +194,7 @@ window.questionBank = [
       "삼각함수의 미분"
     ],
     "wide": false,
-    "content": "$P=(2\\cos\\theta,2\\sin\\theta)$에서 $y$축에 내린 수선의 발을 $H$, 그 수선과 $y=\\ln(1+2x)$의 교점을 $Q$라 한다. 충분히 작은 $\\theta>0$에서 $\\lim_{\\theta\\to0^+}[OPQ]/HQ$는? [그림: 반지름 2인 사분원과 로그 곡선, 수평선 위에 왼쪽부터 $H,Q,P$.]",
+    "content": "$P=(2\\cos\\theta,2\\sin\\theta)$에서 $y$축에 내린 수선의 발을 $H$, 그 수선과 $y=\\ln(1+2x)$의 교점을 $Q$라 한다. 충분히 작은 $\\theta>0$에서 $\\lim_{\\theta\\to0^+}\\frac{[OPQ]}{HQ}$는?",
     "choices": [
       "$-2$",
       "$-1$",

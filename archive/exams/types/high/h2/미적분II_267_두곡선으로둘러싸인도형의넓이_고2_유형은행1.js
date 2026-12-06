@@ -374,7 +374,7 @@ window.questionBank = [
   },
   {
     "id": 10,
-    "image": "assets/images/미적분II_267_두곡선으로둘러싸인도형의넓이_고2_유형은행1/q10-problem.svg",
+    "image": "assets/images/미적분II_267_두곡선으로둘러싸인도형의넓이_고2_유형은행1/q10-problem-color.svg",
     "imageAlt": "1≤x≤π/2에서 위쪽 곡선 y=(cos x)ln x와 아래쪽 곡선 y=−sin x/x 사이를 색칠한 그림.",
     "imageCaption": "1≤x≤π/2에서 y=(cos x)ln x와 y=−sin x/x 사이의 영역.",
     "imageSize": "full",
