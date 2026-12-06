@@ -144,3 +144,23 @@ Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
 ## 고2 미적분II 유형은행 279 유형 6번 문제 그림
 
 [문항](../../archive/exams/types/high/h2/미적분II_279_밑면과평행한평면으로자른단면의한변의길이_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_279_밑면과평행한평면으로자른단면의한변의길이_고2_유형은행1/q06-problem-manual.svg)에 수면까지의 깊이와 전체 높이를 서로 다른 치수선으로 표시했다. 수면의 한 변은 원문의 문자식으로 나타냈다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_279_밑면과평행한평면으로자른단면의한변의길이_고2_유형은행1/q06-problem.plan.json)과 추적 표시 `ap-typebank-87-calc-279-q06`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 173 유형 5번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_173_함수y=eˣy=lnx의접선의방정식_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_173_함수y=eˣy=lnx의접선의방정식_고2_유형은행1/q05-problem-manual.svg)에 두 곡선을 파란 실선과 주황 점선으로 구분했다. 각 곡선을 원점에서 그은 접선과 대응시키고 수식 앞에 같은 색과 선 모양을 표시했다. 로그식의 분수를 공용 수식 윤곽으로 세로 조판했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_173_함수y=eˣy=lnx의접선의방정식_고2_유형은행1/q05-problem.plan.json)과 추적 표시 `ap-typebank-87-calc-173-q05`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 193 유형 3번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_193_함수fx=xe⁻ˣ의그래프개형_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_193_함수fx=xe⁻ˣ의그래프개형_고2_유형은행1/q03-problem-manual.svg)에 곡선 위의 점 P와 두 축으로 내린 수선, 직사각형을 표시했다. 주어진 함수와 점 이름은 공용 수식 윤곽으로 조판했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_193_함수fx=xe⁻ˣ의그래프개형_고2_유형은행1/q03-problem.plan.json)과 추적 표시 `ap-typebank-87-calc-193-q03`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 273 유형 8번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q08-problem-manual.svg)에 곡선과 직선의 색을 구분하고 왼쪽 영역 A와 오른쪽 영역 B의 이름을 표시했다. 원문의 넓이 조건으로 경계 위치를 검산했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q08-problem.plan.json)과 추적 표시 `calc-symbolic-cuts-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 274 유형 3번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1/q03-problem-manual.svg)에 두 수직 경계와 수평 이등분선을 표시하고 식에 있는 분수는 공용 윤곽으로 세로 조판했다. 원문의 넓이 조건으로 경계 위치를 검산했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1/q03-problem.plan.json)과 추적 표시 `calc-symbolic-cuts-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 274 유형 4번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1/q04-problem-manual.svg)에 곡선 아래의 영역 A, B와 원문의 두 수직 경계를 표시했다. 원문의 넓이 조건으로 경계 위치를 검산했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1/q04-problem.plan.json)과 추적 표시 `calc-symbolic-cuts-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.

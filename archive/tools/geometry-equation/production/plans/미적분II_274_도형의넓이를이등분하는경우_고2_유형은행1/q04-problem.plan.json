@@ -1,27 +1,81 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "LOG_OVER_X_GRAPH_AND_SYMBOLIC_AREA_SPLIT: y=ln(x)/x 곡선과 x=e^(2sqrt2), 미지 k의 동등 면 미지원",
-  "caption": "274/q04: 엔진 미지원 — LOG_OVER_X_GRAPH_AND_SYMBOLIC_AREA_SPLIT: y=ln(x)/x 곡선과 x=e^(2sqrt2), 미지 k의 동등 면 미지원",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "neededCapability": "SYMBOLIC_VERTICAL_AREA_CUT_AND_REGION_SPLIT",
+  "spec": {
+    "requiredGeometry": "Represent y=ln(x)/x exactly over [1,e^(2*sqrt(2))], including its full positive area above the x-axis. The unknown x=k must be the shared endpoint of regions A and B and the exact vertical cut. Needed: a symbolic vertical overlay and two regions with common symbolic endpoint, preserving the exact transcendental right boundary. Do not choose k or label equal areas.",
+    "verifiedConditions": [
+      "Exact y=ln(x)/x over [1,e^(2√2)]",
+      "x=k must split the region into A/B",
+      "No representative k or equality label is used"
+    ],
+    "mathCheck": "d/dx[ln(x)/x]=(1−ln x)/x², so the curve rises to x=e and then falls; it stays nonnegative on the given interval. No k is computed.",
+    "currentEngineDraft": {
+      "capability": "multi-curve-figure-v1",
+      "graphPlan": {
+        "family": "multi-curve",
+        "viewport": [
+          0,
+          18,
+          -1,
+          1
+        ],
+        "axisTickValues": {
+          "x": [
+            "1"
+          ],
+          "y": []
+        },
+        "curves": [
+          {
+            "id": "f",
+            "kind": "EXPRESSION",
+            "expression": "ln(x)/x",
+            "domain": [
+              "1",
+              "e^(2*sqrt(2))"
+            ],
+            "label": "y=ln(x)/x",
+            "color": "BLUE"
+          }
+        ],
+        "regions": [
+          {
+            "id": "total",
+            "under": "f",
+            "from": "1",
+            "to": "e^(2*sqrt(2))",
+            "fill": "LIGHT"
+          }
+        ]
+      },
+      "caption": "y=ln(x)/x와 x=1, x=e^(2√2) 사이의 전체 영역.",
+      "accessibilityDescription": "정확한 초월함수 오른쪽 끝점을 가진 양의 곡선 아래 영역."
+    }
+  },
+  "caption": "미지의 수직선 양쪽 두 영역",
+  "accessibilityDescription": "곡선과 x축 사이 영역이 수직선 x=k로 나뉜다. 왼쪽은 A, 오른쪽은 B로 표시했다.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "y=ln x/x, x≥1",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: LOG_OVER_X_GRAPH"
+      "condition": "y=ln(x)/x from x=1 to x=e^(2√2)",
+      "mappedTo": "supportedGraphDraft.graphPlan.curves[f];supportedGraphDraft.graphPlan.regions[total]"
     },
     {
       "id": "c2",
-      "condition": "x=e^(2sqrt2) 오른쪽 경계",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXPONENTIAL_RADICAL_BOUNDARY"
-    },
-    {
-      "id": "c3",
-      "condition": "x=k로 A/B 면 이등분",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: SYMBOLIC_EQUAL_AREA_CUT"
+      "condition": "unknown x=k divides the source region into A and B",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: SYMBOLIC_VERTICAL_AREA_CUT_AND_REGION_SPLIT"
     }
   ],
   "newVisualInformation": [
-    "원문의 수학적 형상을 근사·대체하지 않고 미지원 기능을 지정하였다."
+    "The known total domain and area are represented exactly; the equal-area cut remains unset."
   ],
-  "sourceQuote": "[그림: 좌표평면의 제1사분면에서 곡선 $y=\\frac{\\ln x}{x}$가 점 $(1,0)$에서 $x$축과 만나며 증가하다가 감소하는 형태로 그려져 있다. $x=1$부터 $x=k$까지 곡선과 $x$축 사이의 영역을 $A$, $x=k$부터 $x=e^{2\\sqrt{2}}$까지 곡선과 $x$축 사이의 영역을 $B$라 표시하고, 수직선 $x=k$와 $x=e^{2\\sqrt{2}}$가 그어져 있다.]",
-  "accessibilityDescription": "274/q04: 실제 엔진에서 지원하지 않는 도형을 임의로 그리지 않았다."
+  "sourceQuote": "좌표평면의 제1사분면에서 곡선 $y=\\frac{\\ln x}{x}$가 점",
+  "reason": "The logarithmic-over-x shape and exact right domain endpoint are now representable; the required unknown cut and shared region boundary remain symbolic.",
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "calc-symbolic-cuts-20261206",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  },
+  "keepProblemColor": true
 }

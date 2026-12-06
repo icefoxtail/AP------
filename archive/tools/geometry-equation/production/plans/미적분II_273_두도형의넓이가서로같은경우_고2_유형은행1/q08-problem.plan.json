@@ -1,27 +1,75 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "PRODUCT_TRIGONOMETRIC_CURVE_AND_EQUAL_AREAS: y=2x sin x 원곡선과 (π,0)을 지나는 미지 음의 기울기 직선의 두 면 경계 미지원",
-  "caption": "273/q08: 엔진 미지원 — PRODUCT_TRIGONOMETRIC_CURVE_AND_EQUAL_AREAS: y=2x sin x 원곡선과 (π,0)을 지나는 미지 음의 기울기 직선의 두 면 경계 미지원",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "neededCapability": "SYMBOLIC_SLOPE_LINE_THROUGH_PI_ENDPOINT_AND_REGION_SPLIT",
+  "spec": {
+    "requiredGeometry": "Represent y=2*x*sin(x) over [0,pi]. The source line has unknown negative slope and passes through (pi,0); its interior intersection with the curve divides A and B. Needed: symbolic slope and region boundary, plus a visible exact label for the endpoint (pi,0). Do not insert the requested slope or any answer value.",
+    "verifiedConditions": [
+      "Exact product-trigonometric curve over [0,π]",
+      "Line slope is unknown and negative",
+      "Line anchor/intersection and A/B split need symbolic-slope and exact-pi endpoint support"
+    ],
+    "mathCheck": "f(0)=f(π)=0 and f(x)>0 for 0<x<π. The line-curve crossing used to divide the regions depends on its unknown slope; no slope is solved.",
+    "currentEngineDraft": {
+      "capability": "multi-curve-figure-v1",
+      "graphPlan": {
+        "family": "multi-curve",
+        "viewport": [
+          -1,
+          4,
+          -1,
+          7
+        ],
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        },
+        "curves": [
+          {
+            "id": "f",
+            "kind": "EXPRESSION",
+            "expression": "2*x*sin(x)",
+            "domain": [
+              "0",
+              "pi"
+            ],
+            "label": "y=2*x*sin(x)",
+            "color": "BLUE"
+          }
+        ]
+      },
+      "caption": "y=2x sin x와 (π,0)을 지나는 직선의 두 영역.",
+      "accessibilityDescription": "0≤x≤π에서 y=2x sin x와 끝점 (π,0)을 나타낸 좌표평면."
+    }
+  },
+  "caption": "아치 모양의 곡선과 직선 사이의 두 영역",
+  "accessibilityDescription": "곡선과 직선 사이에서 y축에 닿는 왼쪽 영역이 A이고 오른쪽 영역이 B이다. 두 그래프는 오른쪽에서 x축의 π 위치에 닿는다.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "0≤x≤π의 y=2x sin x",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: PRODUCT_TRIGONOMETRIC_CURVE"
+      "condition": "y=2x sin x on [0,π]",
+      "mappedTo": "supportedGraphDraft.graphPlan.curves[f]"
     },
     {
       "id": "c2",
-      "condition": "(π,0)을 지나는 음의 기울기의 직선 l",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: IRRATIONAL_PI_POINT_AND_SYMBOLIC_SLOPE"
+      "condition": "point (π,0)",
+      "mappedTo": "supportedGraphDraft.graphPlan.curves[f].domain endpoint pi; exact point coordinate annotation remains pending"
     },
     {
       "id": "c3",
-      "condition": "A/B 두 면이 같다",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: SYMBOLIC_EQUAL_AREAS_ON_PRODUCT_TRIGONOMETRIC_CURVE"
+      "condition": "unknown negative-slope line through (π,0) and crossing-defined A/B regions",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: SYMBOLIC_SLOPE_LINE_THROUGH_PI_ENDPOINT_AND_REGION_SPLIT"
     }
   ],
   "newVisualInformation": [
-    "원문의 수학적 형상을 근사·대체하지 않고 미지원 기능을 지정하였다."
+    "The curve is exact; the slope and region split are not guessed."
   ],
-  "sourceQuote": "[그림: 좌표평면에 $0 \\le x \\le \\pi$에서 곡선 $y=2x\\sin x$가 아치 모양으로 그려져 있고, 점 $(\\pi, 0)$을 지나는 기울기가 음수인 직선 $l$이 곡선과 교점을 가지며 $y$축의 양의 부분을 지난다. $y$축, 직선 $l$, 곡선으로 둘러싸인 영역이 $A$, 곡선과 직선 $l$로 둘러싸인 영역이 $B$로 표시되어 있다.]",
-  "accessibilityDescription": "273/q08: 실제 엔진에서 지원하지 않는 도형을 임의로 그리지 않았다."
+  "sourceQuote": "좌표평면에 $0 \\le x \\le \\pi$에서 곡선 $y=2x\\sin",
+  "reason": "The transcendental product curve is now expressible, but its line has the requested unknown slope and a pi-coordinate anchor; the exact intersection determines the two regions.",
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "calc-symbolic-cuts-20261206",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  },
+  "keepProblemColor": true
 }
