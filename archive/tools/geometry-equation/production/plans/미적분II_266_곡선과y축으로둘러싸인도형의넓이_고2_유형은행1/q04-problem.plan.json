@@ -1,18 +1,185 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "ENGINE_CAPABILITY_PENDING: LOG_SHIFT_EXPONENTIAL_CONSTANT_AND_SIDE_REGIONS: y=ln(x+e²)처럼 로그 진수의 비유리수 평행이동, x=e^y−e²의 좌우 영역 및 y=1,2,3의 두 면색을 정확히 지원하지 않음",
-  "caption": "원문 그림의 정확한 작도는 엔진 기능 지원 전까지 보류한다.",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "ENGINE_CAPABILITY_PENDING: 로그 그래프의 exact 식은 가능하더라도 y축 양쪽에 걸친 두 곡선-수직축 영역을 y=1,2,3에서 분리 색칠하고 e 기반 경계점을 표현하는 현행 region/overlay 조합이 없다.",
+  "neededCapability": "LOG_SHIFT_WITH_X_OF_Y_CURVE_AND_YAXIS_BOUNDED_REGIONS",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "원문 그림 전체의 수학적 선·곡선·치수·음영 및 관계",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: LOG_SHIFT_EXPONENTIAL_CONSTANT_AND_SIDE_REGIONS: y=ln(x+e²)처럼 로그 진수의 비유리수 평행이동, x=e^y−e²의 좌우 영역 및 y=1,2,3의 두 면색을 정확히 지원하지 않음"
+      "condition": "curve y=ln(x+e²)",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: LOG_SHIFT_EXPONENTIAL_CONSTANT_AND_SIDE_REGIONS"
+    },
+    {
+      "id": "c2",
+      "condition": "y-axis and horizontal boundaries y=1, y=3",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: LOG_SHIFT_EXPONENTIAL_CONSTANT_AND_SIDE_REGIONS"
+    },
+    {
+      "id": "c3",
+      "condition": "shade curve/y-axis gap on the left for 1≤y≤2 and on the right for 2≤y≤3",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: LOG_SHIFT_EXPONENTIAL_CONSTANT_AND_SIDE_REGIONS"
+    },
+    {
+      "id": "c4",
+      "condition": "exact crossings include (−e²+1,0) and (0,2)",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: LOG_SHIFT_EXPONENTIAL_CONSTANT_AND_SIDE_REGIONS"
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: LOG_SHIFT_EXPONENTIAL_CONSTANT_AND_SIDE_REGIONS: y=ln(x+e²)처럼 로그 진수의 비유리수 평행이동, x=e^y−e²의 좌우 영역 및 y=1,2,3의 두 면색을 정확히 지원하지 않음",
-    "상태 전용 기록이며 SVG 실행 plan이 아니다. 원문 대신 다른 곡선·도형을 그리지 않는다."
+    "ENGINE_CAPABILITY_PENDING: 로그 그래프의 exact 식은 가능하더라도 y축 양쪽에 걸친 두 곡선-수직축 영역을 y=1,2,3에서 분리 색칠하고 e 기반 경계점을 표현하는 현행 region/overlay 조합이 없다.",
+    "이 파일은 capability backlog와 exact 수학 명세이며, SVG 실행 plan이 아니다. 근사 좌표나 선택된 매개변수 값으로 원문 그림을 대신하지 않는다."
   ],
-  "sourceQuote": "[그림: 좌표평면에 곡선 $y = \\ln(x+e^2)$가 그려져 있고, 점 $(-e^2+1, 0)$에서 $x$축과 만난다. 곡선과 $y$축의 교점은 $(0, 2)$이다. 두 직선 $y=1, y=3$이 가로로 그어져 있으며, $1 \\le y \\le 2$ 구간에서 곡선과 $y$축 사이의 부분($y$축의 왼쪽 영역)과 $2 \\le y \\le 3$ 구간에서 곡선과 $y$축 사이의 부분($y$축의 오른쪽 영역)이 각각 색칠되어 있다.]",
-  "accessibilityDescription": "원문 그림의 정확한 작도는 엔진 기능 지원 전까지 보류한다."
+  "sourceQuote": "좌표평면에 곡선 $y = \\ln(x+e^2)$가 그려져 있고, 점",
+  "spec": {
+    "curve": "y=ln(x+e^2), equivalently x=exp(y)-e^2",
+    "yIntercept": [
+      "0",
+      "2"
+    ],
+    "xIntercept": [
+      "1-e^2",
+      "0"
+    ],
+    "areas": [
+      {
+        "yRange": [
+          "1",
+          "2"
+        ],
+        "side": "left of y-axis",
+        "horizontalWidth": "e^2-exp(y)"
+      },
+      {
+        "yRange": [
+          "2",
+          "3"
+        ],
+        "side": "right of y-axis",
+        "horizontalWidth": "exp(y)-e^2"
+      }
+    ],
+    "requiredBoundaries": [
+      "y=1",
+      "y=2 crossing/split",
+      "y=3",
+      "x=0"
+    ],
+    "exactness": "retain e and e^2; no decimal coordinate substitutes",
+    "requiredGeometry": {
+      "viewTransform": {
+        "scale": 24,
+        "x0": 240,
+        "y0": 210
+      },
+      "exactCurve": "y=ln(x+e^2)",
+      "inverse": "x=e^y-e^2",
+      "exactPoints": {
+        "xIntercept": [
+          "1-e^2",
+          "0"
+        ],
+        "yIntercept": [
+          "0",
+          "2"
+        ],
+        "y1Curve": [
+          "e-e^2",
+          "1"
+        ],
+        "y2YAxis": [
+          "0",
+          "2"
+        ],
+        "y3Curve": [
+          "e^3-e^2",
+          "3"
+        ]
+      },
+      "regions": [
+        {
+          "yRange": [
+            "1",
+            "2"
+          ],
+          "xBetween": [
+            "e^y-e^2",
+            "0"
+          ]
+        },
+        {
+          "yRange": [
+            "2",
+            "3"
+          ],
+          "xBetween": [
+            "0",
+            "e^y-e^2"
+          ]
+        }
+      ],
+      "viewport": [
+        -8,
+        15,
+        -1.2,
+        4.5
+      ],
+      "reviewLabelBoxes": {
+        "xIntercept": {
+          "viewBox": {
+            "x": 112,
+            "y": 214,
+            "width": "87.1369",
+            "height": "18.4263"
+          },
+          "leaderFrom": [
+            86.6626536256644,
+            210
+          ],
+          "leaderTo": [
+            112,
+            214
+          ]
+        },
+        "yIntercept": {
+          "viewBox": {
+            "x": 272,
+            "y": 165,
+            "width": "37.7859",
+            "height": "17"
+          },
+          "leaderFrom": [
+            240,
+            162
+          ],
+          "leaderTo": [
+            272,
+            165
+          ]
+        },
+        "curve": {
+          "viewBox": {
+            "x": 365,
+            "y": 155,
+            "width": "122.652",
+            "height": "21.678"
+          }
+        }
+      },
+      "palette": {
+        "curve": "#1f5fa8",
+        "guideLines": "black dashed 6 4",
+        "regionFill": "#e4e7ec"
+      }
+    },
+    "manualException": "calc266-q04-manual-review-20261206"
+  },
+  "figureRole": "problem",
+  "keepProblemColor": true,
+  "manualFallback": {
+    "trace": "calc266-q04-manual-review-20261206",
+    "technique": "PRODUCTION_MATHJAX_OUTLINES_AND_GRAPH_STYLE",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "figureLanguage": "ko"
+  },
+  "caption": "로그곡선과 y축 사이의 두 영역",
+  "accessibilityDescription": "로그곡선은 x축과 (-e²+1, 0)에서, y축과 (0, 2)에서 만난다. 높이 1에서 2까지 곡선과 y축 사이 왼쪽 영역, 높이 2에서 3까지 오른쪽 영역이 음영으로 표시되어 있다."
 }

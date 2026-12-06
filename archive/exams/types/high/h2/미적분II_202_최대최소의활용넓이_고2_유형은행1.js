@@ -228,7 +228,7 @@ window.questionBank = [
   },
   {
     "id": 6,
-    "image": "assets/images/미적분II_202_최대최소의활용넓이_고2_유형은행1/q06-problem.svg",
+    "image": "assets/images/미적분II_202_최대최소의활용넓이_고2_유형은행1/q06-problem-color.svg",
     "imageAlt": "서로 같은 높이의 곡선 위 두 점을 직사각형의 위쪽 꼭짓점으로 삼았다. 아래쪽 두 꼭짓점은 x축 위에 있다.",
     "imageCaption": "두 지수곡선 위에 꼭짓점을 둔 직사각형",
     "imageSize": "full",

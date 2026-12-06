@@ -125,6 +125,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/미적분II_266_곡선과y축으로둘러싸인도형의넓이_고2_유형은행1/q04-problem-manual.svg",
+    "imageAlt": "로그곡선은 x축과 (-e²+1, 0)에서, y축과 (0, 2)에서 만난다. 높이 1에서 2까지 곡선과 y축 사이 왼쪽 영역, 높이 2에서 3까지 오른쪽 영역이 음영으로 표시되어 있다.",
+    "imageCaption": "로그곡선과 y축 사이의 두 영역",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_266_곡선과y축으로둘러싸인도형의넓이_고2_유형은행1/q04-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -138,7 +143,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "그림과 같이 곡선 $y = \\ln(x+e^2)$과 $y$축 및 두 직선 $y = 1, y = 3$으로 둘러싸인 부분의 넓이는?\n[그림: 좌표평면에 곡선 $y = \\ln(x+e^2)$가 그려져 있고, 점 $(-e^2+1, 0)$에서 $x$축과 만난다. 곡선과 $y$축의 교점은 $(0, 2)$이다. 두 직선 $y=1, y=3$이 가로로 그어져 있으며, $1 \\le y \\le 2$ 구간에서 곡선과 $y$축 사이의 부분($y$축의 왼쪽 영역)과 $2 \\le y \\le 3$ 구간에서 곡선과 $y$축 사이의 부분($y$축의 오른쪽 영역)이 각각 색칠되어 있다.]",
+    "content": "그림과 같이 곡선 $y = \\ln(x+e^2)$과 $y$축 및 두 직선 $y = 1, y = 3$으로 둘러싸인 부분의 넓이는?",
     "choices": [
       "$(e-1)^2$",
       "$e^2 - e$",

@@ -86,7 +86,7 @@ window.questionBank = [
   },
   {
     "id": 3,
-    "image": "assets/images/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q03-problem.svg",
+    "image": "assets/images/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q03-problem-color.svg",
     "imageAlt": "곡선 y=√(x+4)가 수평선 y=2와 만난다. 직선 x=-4에서 교점까지의 왼쪽 부분과 교점에서 직선 x=k까지의 오른쪽 부분을 칠했다.",
     "imageCaption": "무리함수 곡선과 수평선 양쪽의 영역",
     "imageSize": "full",

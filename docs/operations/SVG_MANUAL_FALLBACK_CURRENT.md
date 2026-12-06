@@ -80,3 +80,21 @@
 ## 고2 미적분II 유형은행 171 유형 3번 문제 그림
 
 [문항](../../archive/exams/types/high/h2/미적분II_171_기울기가주어질때접선의방정식의활용_고2_유형은행1.js)의 [수동 SVG](../../archive/assets/images/미적분II_171_기울기가주어질때접선의방정식의활용_고2_유형은행1/q03-problem-manual.svg)에 탄젠트 곡선의 한 가지와 점근선, 예시점 P 및 삼각형 ABP를 표시했다. 엔진 조판기로 점근선과 예시점의 두 분수 라벨을 세로 조판했다. 엔진 그래프와 학생 화면의 선과 라벨을 대조했다. 엔진 교체는 대기 중이다. manual-calc-exact-20261206 [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_171_기울기가주어질때접선의방정식의활용_고2_유형은행1/q03-problem.plan.json)
+
+## 고2 미적분II 유형은행 117 유형 4번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_117_지수로그함수와삼각함수의극한의활용_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_117_지수로그함수와삼각함수의극한의활용_고2_유형은행1/q04-problem-manual.svg)에 사분원·지수곡선과 수직선에서 Q, R, T의 관계를 표시했다. 공용 MathJax 조판과 그래프 선 스타일을 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_117_지수로그함수와삼각함수의극한의활용_고2_유형은행1/q04-problem.plan.json)의 추적 표시는 `calc117-q04-manual-review-20261206`이며 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다.
+
+Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
+
+## 고2 미적분II 유형은행 117 유형 5번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_117_지수로그함수와삼각함수의극한의활용_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_117_지수로그함수와삼각함수의극한의활용_고2_유형은행1/q05-problem-manual.svg)에 사분원·로그곡선과 같은 높이의 H, Q, P를 표시했다. 공용 MathJax 조판과 그래프 선 스타일을 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_117_지수로그함수와삼각함수의극한의활용_고2_유형은행1/q05-problem.plan.json)의 추적 표시는 `calc117-q05-manual-review-20261206`이며 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다.
+
+Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
+
+## 고2 미적분II 유형은행 266 유형 4번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_266_곡선과y축으로둘러싸인도형의넓이_고2_유형은행1.js)의 [로그 그래프](../../archive/assets/images/미적분II_266_곡선과y축으로둘러싸인도형의넓이_고2_유형은행1/q04-problem-manual.svg)에 두 절편의 좌표와 높이 1에서 3까지의 음영 영역을 표시했다. 파란 실선과 검정 점선으로 곡선·경계를 구분하고, 절편 좌표는 짧은 지시선으로 점과 연결했다. 엔진의 MathJax 윤곽과 그래프 선 스타일을 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_266_곡선과y축으로둘러싸인도형의넓이_고2_유형은행1/q04-problem.plan.json)의 추적 표시는 `calc266-q04-manual-review-20261206`이며 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다.
+
+Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.

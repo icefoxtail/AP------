@@ -1,91 +1,140 @@
 {
-  "capability": "exponential-affine-spike-v1",
-  "graphPlan": {
-    "family": "exponential-affine",
-    "coefficients": [
-      "1",
-      "2",
-      "-1"
-    ],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "원호와 지수곡선의 혼합 좌표축에서 ln(3/2)가 포함된 교점·수선·교점 T를 같은 정확한 좌표로 연결해야 한다.",
+  "neededCapability": "EXACT_CIRCULAR_ARC_AND_EXPONENTIAL_INTERSECTION",
+  "caption": "사분원과 지수곡선 위의 점",
+  "accessibilityDescription": "사분원 위 P와 지수곡선 위 Q는 같은 높이에 있다. Q에서 x축에 내린 수선은 선분 OP와 T에서 만나고 x축과 R에서 만난다.",
+  "spec": {
+    "arc": {
+      "center": [
+        "0",
+        "0"
+      ],
+      "radius": "2",
+      "quadrant": 1
     },
-    "domain": [
-      -0.2,
-      1.3
-    ],
-    "viewport": [
-      -0.5,
-      2.4,
-      -0.5,
-      3.2
-    ],
-    "axisTickValues": {
-      "x": [],
-      "y": []
+    "curve": "exp(2*x)-1",
+    "sample": {
+      "sinTheta": "1/4"
     },
-    "overlays": {
-      "circles": [
-        {
-          "id": "C",
-          "center": [
-            "0",
-            "0"
-          ],
-          "radiusSquared": "4"
-        }
+    "points": {
+      "O": [
+        "0",
+        "0"
       ],
-      "points": [
-        {
-          "id": "O",
-          "x": "0",
-          "y": "0"
-        },
-        {
-          "id": "P",
-          "x": "8/5",
-          "y": "6/5",
-          "onCircle": "C"
-        }
+      "P": [
+        "sqrt(15)/2",
+        "1/2"
       ],
-      "segments": [
-        {
-          "id": "OP",
-          "from": "O",
-          "to": "P"
-        }
+      "Q": [
+        "ln(3/2)/2",
+        "1/2"
       ],
-      "lines": [
-        {
-          "id": "horizontal",
-          "slope": "0",
-          "intercept": "6/5"
-        }
+      "R": [
+        "ln(3/2)/2",
+        "0"
+      ],
+      "T": [
+        "ln(3/2)/2",
+        "ln(3/2)/(2*sqrt(15))"
       ]
-    }
+    },
+    "segments": [
+      "PQ",
+      "QR",
+      "OP",
+      "OR"
+    ],
+    "order": [
+      "R",
+      "T",
+      "Q"
+    ],
+    "requiredGeometry": {
+      "representativeThetaRadians": 0.5,
+      "exactPoints": {
+        "O": [
+          "0",
+          "0"
+        ],
+        "P": [
+          "2*cos(theta)",
+          "2*sin(theta)"
+        ],
+        "Q": [
+          "(1/2)*ln(1+2*sin(theta))",
+          "2*sin(theta)"
+        ],
+        "R": [
+          "(1/2)*ln(1+2*sin(theta))",
+          "0"
+        ],
+        "T": [
+          "(1/2)*ln(1+2*sin(theta))",
+          "(1/2)*ln(1+2*sin(theta))*tan(theta)"
+        ]
+      },
+      "curve": "y=exp(2*x)-1",
+      "circle": "x^2+y^2=4, first-quadrant arc",
+      "segments": [
+        "OP",
+        "PQ",
+        "QR"
+      ],
+      "reviewLabelBoxes": {
+        "Q": {
+          "viewBox": {
+            "x": "100.8773",
+            "y": "164.045"
+          },
+          "reason": "left of Q and QR, clear of rising curve"
+        },
+        "curveLabel": {
+          "viewBox": {
+            "x": 148,
+            "y": 84,
+            "width": "97.06",
+            "height": "20.778"
+          },
+          "leaderFrom": [
+            148,
+            105
+          ],
+          "leaderTo": [
+            136.64865468072006,
+            112
+          ]
+        }
+      },
+      "palette": {
+        "curve": "#1f5fa8",
+        "circleAndConstruction": "#111"
+      }
+    },
+    "manualException": "calc117-q04-manual-review-20261206"
   },
-  "caption": "지수곡선과 반지름 2인 원의 제1사분면 P, P를 지나는 수평선을 보인다. Q·R·T는 엔진 기능 보강이 필요하다.",
-  "accessibilityDescription": "지수곡선과 반지름 2인 원의 제1사분면 P, P를 지나는 수평선을 보인다. Q·R·T는 엔진 기능 보강이 필요하다.",
-  "sourceQuote": "[그림: 원점 중심 반지름 2인 사분원의 $P$, 그 높이에 있는 지수곡선 위 $Q$, $QR$과 $OP$의 교점 $T$.]",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "원문 함수의 종류·식·정의역과 해당 좌표평면",
-      "mappedTo": "graphPlan.family;graphPlan.coefficients;graphPlan.sourceDomain;graphPlan.domain;graphPlan.viewport"
+      "condition": "문제에서 요구하는 실제 함수나 원호와 대응 점을 그린다.",
+      "mappedTo": "spec.curve;spec.curves;spec.arc;spec.points"
     },
     {
       "id": "c2",
-      "condition": "사분원의 점 P와 그 높이의 수평선(대표 sinθ=3/5)",
-      "mappedTo": "graphPlan.overlays.circles[0];graphPlan.overlays.points[1];graphPlan.overlays.lines[0]"
-    },
-    {
-      "id": "c3",
-      "condition": "Q=(ln(1+2sinθ)/2,2sinθ), R=(x_Q,0), T=OP∩QR",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: 초월로그 x좌표의 Q,R와 T 수선 교점 미구현"
+      "condition": "사분원 호 위 P에서 수평으로 가면 지수곡선의 Q에 닿는다. Q의 수직선은 x축의 R과 선분 OP 위의 T를 지난다.",
+      "mappedTo": "spec.segments;spec.rightAngle;spec.tangents"
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: 정확한 x_Q=ln(7/5)/2 점과 그 수선/교점을 계산·표시할 수 없다.",
-    "문제의 정답·풀이 결론은 그래프에 쓰지 않는다."
-  ]
+    "사분원 호 위 P에서 수평으로 가면 지수곡선의 Q에 닿는다. Q의 수직선은 x축의 R과 선분 OP 위의 T를 지난다."
+  ],
+  "sourceQuote": "원점 중심 반지름 2인 사분원의 $P$, 그 높이에 있는 지수곡선 위",
+  "figureRole": "problem",
+  "keepProblemColor": true,
+  "manualFallback": {
+    "trace": "calc117-q04-manual-review-20261206",
+    "technique": "PRODUCTION_MATHJAX_OUTLINES_AND_GRAPH_STYLE",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "figureLanguage": "ko"
+  }
 }

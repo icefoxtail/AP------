@@ -1,102 +1,120 @@
 {
-  "capability": "logarithmic-affine-spike-v1",
-  "graphPlan": {
-    "family": "logarithmic-affine",
-    "coefficients": [
-      "1",
-      "2",
-      "1",
-      "0"
-    ],
-    "sourceDomain": {
-      "kind": "NATURAL_LOG_AFFINE"
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "사분원과 로그곡선의 혼합 좌표축에서 지수식으로 주어진 교점 Q와 수선, 삼각형을 정확히 연결해야 한다.",
+  "neededCapability": "EXACT_CIRCULAR_ARC_AND_LOGARITHMIC_INTERSECTION",
+  "caption": "사분원과 로그곡선을 잇는 수평선",
+  "accessibilityDescription": "사분원 위 P에서 y축에 내린 수선의 발이 H이고, 같은 수평선이 로그곡선과 Q에서 만난다. O, P, Q가 삼각형을 이룬다.",
+  "spec": {
+    "arc": {
+      "center": [
+        "0",
+        "0"
+      ],
+      "radius": "2",
+      "quadrant": 1
     },
-    "domain": [
-      -0.3,
-      2
-    ],
-    "viewport": [
-      -0.5,
-      2.6,
-      -0.6,
-      2.2
-    ],
-    "axisTickValues": {
-      "x": [],
-      "y": []
+    "curve": "ln(1+2*x)",
+    "sample": {
+      "sinTheta": "1/4"
     },
-    "overlays": {
-      "circles": [
-        {
-          "id": "C",
-          "center": [
-            "0",
-            "0"
-          ],
-          "radiusSquared": "4"
-        }
+    "points": {
+      "O": [
+        "0",
+        "0"
       ],
-      "points": [
-        {
-          "id": "O",
-          "x": "0",
-          "y": "0"
-        },
-        {
-          "id": "P",
-          "x": "8/5",
-          "y": "6/5",
-          "onCircle": "C"
-        },
-        {
-          "id": "H",
-          "x": "0",
-          "y": "6/5"
-        }
+      "P": [
+        "sqrt(15)/2",
+        "1/2"
       ],
-      "segments": [
-        {
-          "id": "OP",
-          "from": "O",
-          "to": "P"
-        },
-        {
-          "id": "HP",
-          "from": "H",
-          "to": "P"
-        }
+      "Q": [
+        "(exp(1/2)-1)/2",
+        "1/2"
       ],
-      "lines": [
-        {
-          "id": "horizontal",
-          "slope": "0",
-          "intercept": "6/5"
-        }
+      "H": [
+        "0",
+        "1/2"
       ]
-    }
+    },
+    "segments": [
+      "HP",
+      "OP",
+      "OQ"
+    ],
+    "order": [
+      "H",
+      "Q",
+      "P"
+    ],
+    "requiredGeometry": {
+      "representativeThetaRadians": 0.5,
+      "exactPoints": {
+        "O": [
+          "0",
+          "0"
+        ],
+        "P": [
+          "2*cos(theta)",
+          "2*sin(theta)"
+        ],
+        "H": [
+          "0",
+          "2*sin(theta)"
+        ],
+        "Q": [
+          "(exp(2*sin(theta))-1)/2",
+          "2*sin(theta)"
+        ]
+      },
+      "curve": "y=ln(1+2*x)",
+      "circle": "x^2+y^2=4, first-quadrant arc",
+      "segments": [
+        "OP",
+        "OQ",
+        "HP"
+      ],
+      "reviewLabelBoxes": {
+        "curveLabel": {
+          "viewBox": {
+            "x": 265,
+            "y": 143,
+            "width": "124.6",
+            "height": "20"
+          },
+          "nearestCurveAtViewBox": [
+            265,
+            "132.9451"
+          ]
+        }
+      },
+      "palette": {
+        "curve": "#1f5fa8",
+        "circleAndConstruction": "#111"
+      }
+    },
+    "manualException": "calc117-q05-manual-review-20261206"
   },
-  "caption": "로그곡선·원점 중심 사분원·동일 높이의 H,P를 표시한다. 두 곡선의 수평 교점 Q는 미지원이다.",
-  "accessibilityDescription": "로그곡선·원점 중심 사분원·동일 높이의 H,P를 표시한다. 두 곡선의 수평 교점 Q는 미지원이다.",
-  "sourceQuote": "[그림: 반지름 2인 사분원과 로그 곡선, 수평선 위에 왼쪽부터 $H,Q,P$.]",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "원문 함수의 종류·식·정의역과 해당 좌표평면",
-      "mappedTo": "graphPlan.family;graphPlan.coefficients;graphPlan.sourceDomain;graphPlan.domain;graphPlan.viewport"
+      "condition": "문제에서 요구하는 실제 함수나 원호와 대응 점을 그린다.",
+      "mappedTo": "spec.curve;spec.curves;spec.arc;spec.points"
     },
     {
       "id": "c2",
-      "condition": "사분원 위 P와 y축 수선 발 H, 수평선",
-      "mappedTo": "graphPlan.overlays.circles[0];graphPlan.overlays.points[1..2];graphPlan.overlays.segments[1];graphPlan.overlays.lines[0]"
-    },
-    {
-      "id": "c3",
-      "condition": "Q=((exp(2sinθ)−1)/2,2sinθ) 및 QP·HQ",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: 초월지수 x좌표 Q와 HQ 분할·OPQ 삼각형 미구현"
+      "condition": "사분원 호 위 P와 로그곡선 위 Q에서 y축의 H까지 같은 높이로 연결된다. O, P, Q가 삼각형을 이룬다.",
+      "mappedTo": "spec.segments;spec.rightAngle;spec.tangents"
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: x_Q=(e^(6/5)−1)/2를 정확한 overlay.point로 구성할 수 없다.",
-    "문제의 정답·풀이 결론은 그래프에 쓰지 않는다."
-  ]
+    "사분원 호 위 P와 로그곡선 위 Q에서 y축의 H까지 같은 높이로 연결된다. O, P, Q가 삼각형을 이룬다."
+  ],
+  "sourceQuote": "반지름 2인 사분원과 로그 곡선, 수평선 위에 왼쪽부터",
+  "figureRole": "problem",
+  "keepProblemColor": true,
+  "manualFallback": {
+    "trace": "calc117-q05-manual-review-20261206",
+    "technique": "PRODUCTION_MATHJAX_OUTLINES_AND_GRAPH_STYLE",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "figureLanguage": "ko"
+  }
 }
