@@ -1,0 +1,224 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "l",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-4"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "12"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-6"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c2",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "l"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "D",
+          "l"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "C",
+    "D",
+    "P",
+    "Q"
+  ],
+  "displayLines": [
+    "l"
+  ],
+  "displayCircles": [
+    "c1",
+    "c2"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "C",
+        "P"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "D",
+        "Q"
+      ]
+    }
+  ],
+  "coordinateLabels": [
+    "C",
+    "D"
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  },
+  "lineLabels": [
+    {
+      "nodeId": "l",
+      "form": "GENERAL"
+    }
+  ],
+  "coordinatePlacement": "PANEL",
+  "figureRole": "solution",
+  "sourceQuote": "중심 $(-a,a)$, 반지름 $|a|$",
+  "caption": "a=1과 a=6의 원이 직선 l의 서로 다른 쪽에서 각각 한 점으로 접한다.",
+  "accessibilityDescription": "a=1과 a=6의 원이 직선 l의 서로 다른 쪽에서 각각 한 점으로 접한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "집합 A가 나타내는 직선",
+      "mappedTo": "mathPlan.nodes[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "a=1,6에 대응하는 중심과 반지름",
+      "mappedTo": [
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "교점 한 개인 각각의 접점",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "하나의 조건이 직선 양쪽의 두 접하는 원을 만든다."
+  ]
+}

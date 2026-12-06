@@ -1,0 +1,100 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "ㄱ 두 식의 영역"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            },
+            {
+              "id": "C"
+            }
+          ],
+          "shade": "(A∪B)-C"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄴ 두 식의 영역"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "shade": "(A∪B)-(A∩B)"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄷ 두 식의 영역"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            },
+            {
+              "id": "C"
+            }
+          ],
+          "shade": "(A∩B)-C"
+        }
+      }
+    }
+  ],
+  "caption": "보기의 세 등식에서 좌변과 우변이 공통으로 나타내는 부분을 나란히 표시한다.",
+  "accessibilityDescription": "보기의 세 등식에서 좌변과 우변이 공통으로 나타내는 부분을 나란히 표시한다.",
+  "sourceQuote": "차집합의 성질과 분배법칙을 이용하면 ㄱ. $(A\\cap C^",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "보기 ㄱ의 두 집합식이 일치하는 영역",
+      "mappedTo": [
+        "panels.0.plan.diagram"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "보기 ㄴ의 대칭차",
+      "mappedTo": [
+        "panels.1.plan.diagram"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "보기 ㄷ의 공통 영역에서 C 제외",
+      "mappedTo": [
+        "panels.2.plan.diagram"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "보기의 세 등식에서 좌변과 우변이 공통으로 나타내는 부분을 나란히 표시한다."
+  ]
+}

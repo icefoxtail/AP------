@@ -1,0 +1,180 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "R",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "AR",
+      "refs": [
+        "A",
+        "R"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "RC",
+      "refs": [
+        "R",
+        "C"
+      ]
+    },
+    {
+      "id": "CB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "pointNames": {
+    "R": "A'"
+  },
+  "coordinateLabels": [
+    "A",
+    "R",
+    "B",
+    "C"
+  ],
+  "coordinatePlacement": "PANEL",
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eq",
+        "count": 1,
+        "segments": [
+          "AC",
+          "RC"
+        ]
+      }
+    ]
+  },
+  "sourceQuote": "대칭이동한 점은 $A'(1,-4)$이다.",
+  "caption": "대칭이동 후 이어지는 최단 경로",
+  "accessibilityDescription": "A를 x축 아래의 A′로 옮긴다. AC와 A′C는 길이가 같다. A′와 B를 연결한 직선이 x축과 만나는 곳 C=(5,0)에서 두 구간의 합이 가장 작다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "대칭이동 후 이어지는 최단 경로",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "coordinateLabels",
+        "planeMarks.equalLengths"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꺾은 경로의 첫 구간을 같은 길이의 반사 구간으로 바꾸어 접선이 아닌 직선 최단거리로 연결한다."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.45,
+      4.5,
+      -4.8,
+      4.8
+    ],
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "label": "y=x",
+        "color": "BLUE"
+      },
+      {
+        "id": "R",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "label": "y=-x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        4
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "2",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "2",
+          "y": "-2",
+          "coordinates": true
+        },
+        {
+          "id": "S",
+          "x": "4",
+          "y": "-4",
+          "coordinates": true
+        }
+      ],
+      "segments": [],
+      "polygons": []
+    }
+  },
+  "sourceQuote": "$4\\le a+6\\le 8$이고 $4\\le 6-a\\le 8$",
+  "caption": "가능한 두 꼭짓점의 자취와 거리의 양 끝",
+  "accessibilityDescription": "C의 두 자취는 y=x와 y=−x 위에서 x가 2에서 4까지인 두 선분이다. 각 선분에서 원점에 가장 가까운 점은 x=2, 가장 먼 점은 x=4에 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "가능한 두 꼭짓점의 자취와 거리의 양 끝",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "점 C가 움직이는 실제 두 자취를 한 축에 놓아 거리의 최소와 최대가 각 끝점에서 달성됨을 보인다."
+  ]
+}

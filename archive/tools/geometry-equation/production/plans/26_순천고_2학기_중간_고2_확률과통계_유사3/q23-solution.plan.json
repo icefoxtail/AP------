@@ -1,0 +1,49 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "첫 선택",
+      "children": [
+        {
+          "label": "황금 문",
+          "p": "1/4",
+          "children": [
+            {
+              "label": "바꾸면 실패",
+              "p": "1"
+            }
+          ]
+        },
+        {
+          "label": "돌멩이 문",
+          "p": "3/4",
+          "children": [
+            {
+              "label": "바꾸면 성공",
+              "p": "1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "처음 돌멩이 문을 골랐을 때만 교체 성공",
+  "accessibilityDescription": "교수는 항상 돌멩이가 있는 문 두 개를 연다. 최초 선택이 황금 문이면 유지가 성공하고, 돌멩이 문이면 교체가 성공한다. 교체 성공 확률은 3/4이다.",
+  "sourceConditions": [
+    {
+      "id": "q23-1",
+      "condition": "처음 황금 문 또는 돌멩이 문을 선택",
+      "mappedTo": "chart.root.children"
+    },
+    {
+      "id": "q23-2",
+      "condition": "돌멩이 문을 열어 준 다음 바꾼 결과",
+      "mappedTo": "chart.root.children[1].children"
+    }
+  ],
+  "newVisualInformation": [
+    "교수는 항상 돌멩이가 있는 문 두 개를 연다. 최초 선택이 황금 문이면 유지가 성공하고, 돌멩이 문이면 교체가 성공한다. 교체 성공 확률은 3/4이다."
+  ],
+  "sourceQuote": "처음에 돌멩이가 있는 문을 선택하는 사건을 $M$, 교수가 학"
+}

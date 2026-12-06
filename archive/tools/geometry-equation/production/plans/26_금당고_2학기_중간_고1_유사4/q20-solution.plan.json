@@ -1,0 +1,119 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "24",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "1/10",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "f"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-96",
+          "15",
+          "-1"
+        ],
+        "domain": [
+          "8",
+          "13"
+        ],
+        "color": "BLUE",
+        "label": "g"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "5"
+        ],
+        "domain": [
+          "0",
+          "13"
+        ],
+        "color": "WARM",
+        "label": "y=5*t"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-5"
+        ],
+        "domain": [
+          "0",
+          "13"
+        ],
+        "color": "GREEN",
+        "label": "y=-5*t"
+      }
+    ],
+    "viewport": [
+      -0.8,
+      13.8,
+      -77,
+      73
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "15"
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "-40"
+        },
+        {
+          "id": "C",
+          "x": "12",
+          "y": "-60"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        3,
+        8,
+        12
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "거리 식"
+    }
+  },
+  "sourceQuote": "g(t)=2 \\iff |2t-f(t)+13|<5t",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "g(t)=2 \\iff |2t-f(t)+13|<5t",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "caption": "거리 식이 두 직선 사이에 놓일 때 원과 직선은 두 점에서 만난다.",
+  "newVisualInformation": [
+    "t=3,8,12에서 경계와 만난다. 엄격 부등호 때문에 8도 빠져 열린 두 구간으로 나뉜다."
+  ]
+}

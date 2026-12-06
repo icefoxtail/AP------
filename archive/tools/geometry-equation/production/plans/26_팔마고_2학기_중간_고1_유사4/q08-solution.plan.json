@@ -1,0 +1,211 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "J",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "diag",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "J"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "hQ",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P",
+          "diag"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "P",
+          "hQ"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "orig",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "new",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "Q",
+    "O",
+    "J"
+  ],
+  "displaySegments": [
+    {
+      "id": "pq",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 500
+  },
+  "hiddenPointNames": [
+    "J"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [
+    "orig",
+    "new",
+    "diag"
+  ],
+  "coordinateLabels": [
+    "P",
+    "Q"
+  ],
+  "caption": "점 (-2,4)와 대칭점 (4,-2)를 연결하면 y=x에서 그 중점이 놓인다.",
+  "accessibilityDescription": "대칭 후 직선 위의 P(-2,4)를 대각선 아래로 반사하면 원래 직선 위의 Q(4,-2)가 된다.",
+  "sourceQuote": "대칭이동한 직선이 $(-2,4)$를 지나면 원래 직선 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대칭의 기준 직선",
+      "mappedTo": "displayLines[2]"
+    },
+    {
+      "id": "c2",
+      "condition": "한 쌍의 대칭 위치",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "좌표가 교환되는 두 점",
+      "mappedTo": "coordinateLabels"
+    }
+  ],
+  "newVisualInformation": [
+    "식의 x,y를 바꾸는 계산이 실제 점의 자리 바꿈과 같음을 설명한다."
+  ]
+}

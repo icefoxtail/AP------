@@ -1,0 +1,110 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "가장 적은 교집합"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "elements": [
+            {
+              "text": "9",
+              "in": [
+                "A"
+              ]
+            },
+            {
+              "text": "10",
+              "in": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "text": "12",
+              "in": [
+                "B"
+              ]
+            },
+            {
+              "text": "4",
+              "in": []
+            }
+          ],
+          "shade": "A∩B"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "가장 많은 교집합"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "elements": [
+            {
+              "text": "19",
+              "in": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "text": "3",
+              "in": [
+                "B"
+              ]
+            },
+            {
+              "text": "13",
+              "in": []
+            }
+          ],
+          "subset": [
+            "A",
+            "B"
+          ],
+          "shade": "A"
+        }
+      }
+    }
+  ],
+  "sourceQuote": "$n(A\\cap B)\\le \\min(19, 22)=19$",
+  "caption": "교집합의 최솟값과 최댓값을 실제 배치로 확인",
+  "accessibilityDescription": "교집합이 10인 그림은 A만 9명, B만 12명, 둘 다 아닌 학생 4명이다. 교집합이 19인 그림은 A가 B에 포함되고 B만 3명, 둘 다 아닌 학생은 13명이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "교집합의 최솟값과 최댓값을 실제 배치로 확인",
+      "mappedTo": [
+        "panels.0.plan.diagram.elements",
+        "panels.1.plan.diagram.elements",
+        "panels.1.plan.diagram.subset"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 끝값이 단순한 상하한이 아니라 35명을 실제로 배치할 수 있는 경우임을 보인다."
+  ]
+}

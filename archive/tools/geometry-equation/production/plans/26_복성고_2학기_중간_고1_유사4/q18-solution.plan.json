@@ -1,0 +1,186 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "mirror",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "displaySegments": [
+    {
+      "id": "seg0",
+      "refs": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "id": "seg1",
+      "refs": [
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "id": "seg2",
+      "refs": [
+        "A3",
+        "A4"
+      ]
+    }
+  ],
+  "displayLines": [
+    "mirror"
+  ],
+  "displayCircles": [],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 530
+  },
+  "coordinateLabels": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "mirror",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "caption": "처음 세 이동은 가로, 대각선 반사, 가로 순서이며 같은 패턴이 다음 정사각형에서 반복된다.",
+  "accessibilityDescription": "처음 세 이동은 가로, 대각선 반사, 가로 순서이며 같은 패턴이 다음 정사각형에서 반복된다.",
+  "sourceQuote": "점 $(t,t)$에서 시작하면 3번의 이동은 $(t,t)\\t",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "A1에서 출발하는 세 단계",
+      "mappedTo": [
+        "displaySegments",
+        "coordinateLabels"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "대칭축",
+      "mappedTo": [
+        "displayLines.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "처음 세 이동은 가로, 대각선 반사, 가로 순서이며 같은 패턴이 다음 정사각형에서 반복된다."
+  ]
+}

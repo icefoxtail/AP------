@@ -1,0 +1,230 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "T"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "8"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "8"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "f",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "8"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cuts",
+        "op": "INTERSECTION",
+        "inputs": [
+          "k",
+          "f"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "cuts"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "C"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "Q",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "cuts"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "C"
+          ],
+          "sign": -1
+        }
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "O",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "C",
+    "T",
+    "P",
+    "Q"
+  ],
+  "displaySegments": [
+    {
+      "id": "PQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 500
+  },
+  "hiddenPointNames": [
+    "C"
+  ],
+  "unmarkedPointNames": [
+    "C"
+  ],
+  "coordinateLabels": [
+    "T"
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "original",
+        "circle": "k",
+        "center": "O",
+        "from": "P",
+        "to": "Q",
+        "side": "MINOR"
+      },
+      {
+        "id": "flap",
+        "circle": "f",
+        "center": "C",
+        "from": "P",
+        "to": "Q",
+        "side": "MINOR"
+      }
+    ]
+  },
+  "caption": "현 PQ를 기준으로 원의 호가 접혀 x축의 주어진 점에 닿는 배치를 표시한다.",
+  "accessibilityDescription": "P와 Q를 잇는 접는 선의 양쪽에 원래 호와 접힌 호가 있다. 접힌 호는 x축 위의 점 (2,0)에 접한다. 현의 길이나 새 원의 중심은 표시하지 않는다.",
+  "sourceQuote": "선분 $PQ$를 접는 선으로 하여 원의 호 $PQ$를 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "접는 선인 현 PQ",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "접기 전후의 호",
+      "mappedTo": "planeMarks.arcs"
+    },
+    {
+      "id": "c3",
+      "condition": "문제에서 주어진 접점 (2,0)",
+      "mappedTo": "coordinateLabels[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "현을 경계로 서로 뒤집힌 두 호를 구별한다."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "CIRCLE",
+    "center": [
+      "4",
+      "3"
+    ],
+    "rSquared": "4"
+  },
+  "points": [
+    {
+      "id": "C",
+      "kind": "POINT",
+      "x": "4",
+      "y": "3"
+    },
+    {
+      "id": "L",
+      "kind": "POINT",
+      "x": "14/5",
+      "y": "7/5"
+    },
+    {
+      "id": "U",
+      "kind": "POINT",
+      "x": "26/5",
+      "y": "23/5"
+    }
+  ],
+  "lines": [
+    {
+      "id": "base",
+      "slope": "-3/4",
+      "intercept": "1",
+      "label": "l"
+    },
+    {
+      "id": "low",
+      "slope": "-3/4",
+      "intercept": "7/2",
+      "label": "m",
+      "tangent": true
+    },
+    {
+      "id": "mid",
+      "slope": "-3/4",
+      "intercept": "6",
+      "label": "n"
+    },
+    {
+      "id": "up",
+      "slope": "-3/4",
+      "intercept": "17/2",
+      "label": "p",
+      "tangent": true
+    }
+  ],
+  "caption": "두 경계의 평행선은 원에 접하고 중간의 평행선은 원을 두 곳에서 자른다.",
+  "accessibilityDescription": "밑변을 포함하는 직선과 평행한 선들의 간격으로 가능한 높이를 읽는다. 가장 가까운 경우와 먼 경우는 접점 한 개씩, 중간은 두 점씩이다.",
+  "sourceQuote": "접점이 각각 $1$개씩 존재하고, $11\\le S\\le",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 AB의 직선",
+      "mappedTo": "lines[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "가까운 쪽과 먼 쪽의 접선",
+      "mappedTo": "lines[1]"
+    },
+    {
+      "id": "c3",
+      "condition": "원 중심을 통과하는 중간 예",
+      "mappedTo": "lines[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "넓이의 최솟값·최댓값에서만 각각 한 점임을 기하적으로 비교한다."
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "20"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "upper",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-10"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lower",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-4"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O",
+          "upper"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O",
+          "lower"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "F",
+    "T",
+    "S"
+  ],
+  "displaySegments": [
+    {
+      "id": "seg0",
+      "refs": [
+        "O",
+        "T"
+      ]
+    },
+    {
+      "id": "seg1",
+      "refs": [
+        "O",
+        "S"
+      ]
+    }
+  ],
+  "displayLines": [
+    "upper",
+    "lower",
+    "C"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 530
+  },
+  "coordinateLabels": [
+    "T",
+    "S"
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "C",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "caption": "공통점을 지나는 두 경계 직선 중 위쪽 접선의 접점만 y=4 위에 있다.",
+  "accessibilityDescription": "공통점을 지나는 두 경계 직선 중 위쪽 접선의 접점만 y=4 위에 있다.",
+  "sourceQuote": "분배법칙에 의하여 $(A\\cup C)\\cap(B\\cup C)",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "원 A와 y=4의 집합 C",
+      "mappedTo": [
+        "displayCircles.0",
+        "displayLines.2"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "k가 양·음의 경계일 때의 접점",
+      "mappedTo": [
+        "displayLines.0",
+        "displayLines.1",
+        "mathPlan.nodes.6",
+        "mathPlan.nodes.7"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "공통점을 지나는 두 경계 직선 중 위쪽 접선의 접점만 y=4 위에 있다."
+  ]
+}

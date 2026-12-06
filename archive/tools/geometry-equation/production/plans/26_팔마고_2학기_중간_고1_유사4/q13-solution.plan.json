@@ -1,0 +1,97 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "start",
+      "kind": "CIRCLE",
+      "center": [
+        "-4",
+        "2"
+      ],
+      "rSquared": "9"
+    },
+    {
+      "id": "mid",
+      "kind": "CIRCLE",
+      "center": [
+        "-3",
+        "3"
+      ],
+      "rSquared": "9"
+    },
+    {
+      "id": "last",
+      "kind": "CIRCLE",
+      "center": [
+        "3",
+        "-3"
+      ],
+      "rSquared": "9"
+    }
+  ],
+  "points": [
+    {
+      "id": "I",
+      "kind": "POINT",
+      "x": "-4",
+      "y": "2"
+    },
+    {
+      "id": "J",
+      "kind": "POINT",
+      "x": "-3",
+      "y": "3"
+    },
+    {
+      "id": "C",
+      "kind": "POINT",
+      "x": "3",
+      "y": "-3",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "axis",
+      "slope": "1",
+      "intercept": "0",
+      "label": "y=x"
+    }
+  ],
+  "segments": [
+    {
+      "id": "move",
+      "from": "I",
+      "to": "J"
+    },
+    {
+      "id": "flip",
+      "from": "J",
+      "to": "C",
+      "dashed": true
+    }
+  ],
+  "caption": "시작 원, 옮긴 원, 대칭시킨 원의 중심을 순서대로 표시한다.",
+  "accessibilityDescription": "중심은 (-4,2)에서 (-3,3)으로 이동한 뒤 y=x의 반대쪽 (3,-3)으로 간다. 반지름은 3이고 마지막 원이 두 좌표축에 접한다.",
+  "sourceQuote": "대칭이동한 원 $C$의 중심은 $(2+b, -4+a)$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 원의 중심과 동일한 반지름",
+      "mappedTo": "conics"
+    },
+    {
+      "id": "c2",
+      "condition": "두 변환을 거치는 중심 위치",
+      "mappedTo": "points"
+    },
+    {
+      "id": "c3",
+      "condition": "대칭의 기준 직선",
+      "mappedTo": "lines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "평행이동과 대칭이동의 순서, 그리고 접하는 최종 원의 위치를 구별한다."
+  ]
+}

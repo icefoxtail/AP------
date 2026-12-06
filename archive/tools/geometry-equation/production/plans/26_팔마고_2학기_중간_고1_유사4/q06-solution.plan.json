@@ -1,0 +1,62 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "CIRCLE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "rSquared": "10"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "1",
+      "y": "3",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "t",
+      "tangent": true,
+      "at": "P",
+      "label": "l"
+    }
+  ],
+  "segments": [
+    {
+      "id": "op",
+      "from": "O",
+      "to": "P"
+    }
+  ],
+  "caption": "접점에서 원의 반지름과 접선이 수직으로 만난다.",
+  "accessibilityDescription": "원점에서 (1,3)인 접점으로 향하는 반지름과 해당 점에서의 접선을 표시했다.",
+  "sourceQuote": "접선의 방정식은 $x+3y=10$이다. 즉 $x+3y-",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원과 접점",
+      "mappedTo": "points[1]"
+    },
+    {
+      "id": "c2",
+      "condition": "접점 반지름",
+      "mappedTo": "segments[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "해당 점의 접선",
+      "mappedTo": "lines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "접선 식의 두 계수가 반지름의 방향벡터에서 나오는 이유를 보여 준다."
+  ]
+}

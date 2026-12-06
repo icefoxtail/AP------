@@ -1,0 +1,42 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 4,
+      "rows": 4
+    },
+    "points": {},
+    "counts": false,
+    "cellPair": {
+      "cells": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "relation": "DIAGONAL"
+    }
+  },
+  "caption": "대각선으로 꼭짓점만 만나는 쌍",
+  "accessibilityDescription": "네 칸짜리 작은 정사각형 안에서 두 대각선 칸이 한 꼭짓점에서 만나는 예이다. 이 경우도 가로·세로로 변을 공유하는 경우와 함께 제외한다.",
+  "sourceConditions": [
+    {
+      "id": "q16-1",
+      "condition": "대각선상에서 꼭짓점 하나만 공유하는 두 칸",
+      "mappedTo": "lattice.cellPair"
+    },
+    {
+      "id": "q16-2",
+      "condition": "세는 격자의 전체 크기",
+      "mappedTo": "lattice.grid"
+    }
+  ],
+  "newVisualInformation": [
+    "네 칸짜리 작은 정사각형 안에서 두 대각선 칸이 한 꼭짓점에서 만나는 예이다. 이 경우도 가로·세로로 변을 공유하는 경우와 함께 제외한다."
+  ],
+  "sourceQuote": "$16$개의 정사각형 중 $2$개를 택하는 전체 경우의 수는 "
+}

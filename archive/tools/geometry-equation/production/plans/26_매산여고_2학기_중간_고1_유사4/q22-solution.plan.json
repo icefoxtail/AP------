@@ -1,0 +1,253 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "Q가 x축 위에 있는 경우"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -5.25,
+            7,
+            -3.7,
+            14.2
+          ],
+          "curves": [
+            {
+              "id": "AB",
+              "kind": "LINE",
+              "coefficients": [
+                "8",
+                "-2"
+              ],
+              "domain": [
+                "0",
+                "7"
+              ],
+              "label": "AB",
+              "color": "BLUE"
+            },
+            {
+              "id": "AC",
+              "kind": "LINE",
+              "coefficients": [
+                "8",
+                "2"
+              ],
+              "domain": [
+                "-21/4",
+                "3"
+              ],
+              "label": "AC",
+              "color": "WARM"
+            },
+            {
+              "id": "OQ",
+              "kind": "LINE",
+              "coefficients": [
+                "0",
+                "6"
+              ],
+              "domain": [
+                "-21/4",
+                "2"
+              ],
+              "label": "OQ",
+              "color": "GREEN",
+              "style": "DASHED"
+            },
+            {
+              "id": "OP",
+              "kind": "LINE",
+              "coefficients": [
+                "0",
+                "-1/6"
+              ],
+              "domain": [
+                "0",
+                "7"
+              ],
+              "label": "OP",
+              "color": "VIOLET",
+              "style": "DASHED"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "O",
+                "x": "0",
+                "y": "0"
+              },
+              {
+                "id": "C",
+                "x": "-4",
+                "y": "0"
+              },
+              {
+                "id": "Q",
+                "x": "2",
+                "y": "12",
+                "coordinates": true
+              },
+              {
+                "id": "P",
+                "x": "48/11",
+                "y": "-8/11",
+                "coordinates": true
+              }
+            ],
+            "segments": [
+              {
+                "id": "CQ",
+                "from": "C",
+                "to": "Q"
+              }
+            ],
+            "polygons": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "Q가 x축 아래에 있는 경우"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -12.3,
+            8,
+            -14,
+            10
+          ],
+          "curves": [
+            {
+              "id": "AB",
+              "kind": "LINE",
+              "coefficients": [
+                "8",
+                "-2"
+              ],
+              "domain": [
+                "0",
+                "7"
+              ],
+              "label": "AB",
+              "color": "BLUE"
+            },
+            {
+              "id": "AC",
+              "kind": "LINE",
+              "coefficients": [
+                "8",
+                "2"
+              ],
+              "domain": [
+                "-11",
+                "3"
+              ],
+              "label": "AC",
+              "color": "WARM"
+            },
+            {
+              "id": "OQ",
+              "kind": "LINE",
+              "coefficients": [
+                "0",
+                "6/5"
+              ],
+              "domain": [
+                "-10",
+                "2"
+              ],
+              "label": "OQ",
+              "color": "GREEN",
+              "style": "DASHED"
+            },
+            {
+              "id": "OP",
+              "kind": "LINE",
+              "coefficients": [
+                "0",
+                "-5/6"
+              ],
+              "domain": [
+                "0",
+                "7"
+              ],
+              "label": "OP",
+              "color": "VIOLET",
+              "style": "DASHED"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "O",
+                "x": "0",
+                "y": "0"
+              },
+              {
+                "id": "C",
+                "x": "-4",
+                "y": "0"
+              },
+              {
+                "id": "Q",
+                "x": "-10",
+                "y": "-12",
+                "coordinates": true
+              },
+              {
+                "id": "P",
+                "x": "48/7",
+                "y": "-40/7",
+                "coordinates": true
+              }
+            ],
+            "segments": [
+              {
+                "id": "CQ",
+                "from": "C",
+                "to": "Q"
+              }
+            ],
+            "polygons": []
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "v=12$ 또는 $v=-12$이다.",
+  "caption": "삼각형 높이가 같아도 Q가 위아래에 놓이는 두 경우",
+  "accessibilityDescription": "높이 절댓값은 12로 같지만 Q의 y좌표 부호는 두 가지이다. Q를 정하면 OQ에 수직인 OP와 AB의 교점에서 각 P가 정해진다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "삼각형 높이가 같아도 Q가 위아래에 놓이는 두 경우",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.curves",
+        "panels.0.plan.graphPlan.overlays.points",
+        "panels.1.plan.graphPlan.curves",
+        "panels.1.plan.graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 삼각형의 같은 높이에서 시작하지만 서로 다른 수직 방향과 a가 생기는 두 경우를 분리한다."
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "k=3/2일 때 평행"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "LINE",
+              "coefficients": [
+                "5",
+                "1/2"
+              ],
+              "domain": [
+                "-4",
+                "5"
+              ],
+              "color": "BLUE",
+              "label": "f"
+            },
+            {
+              "id": "g",
+              "kind": "LINE",
+              "coefficients": [
+                "4/3",
+                "1/2"
+              ],
+              "domain": [
+                "-4",
+                "5"
+              ],
+              "color": "WARM",
+              "label": "g"
+            }
+          ],
+          "viewport": [
+            -4.7,
+            5.7,
+            -3.5,
+            10
+          ],
+          "overlays": {},
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "k=3일 때 수직"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "LINE",
+              "coefficients": [
+                "5",
+                "-1"
+              ],
+              "domain": [
+                "-4",
+                "5"
+              ],
+              "color": "BLUE",
+              "label": "f"
+            },
+            {
+              "id": "g",
+              "kind": "LINE",
+              "coefficients": [
+                "4/3",
+                "1"
+              ],
+              "domain": [
+                "-4",
+                "5"
+              ],
+              "color": "WARM",
+              "label": "g"
+            }
+          ],
+          "viewport": [
+            -4.7,
+            5.7,
+            -3.5,
+            10
+          ],
+          "overlays": {},
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "axisScale": {
+            "x": 1,
+            "y": 1
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "두 직선이 평행할 때 $2-k=",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 직선이 평행할 때 $2-k=",
+      "mappedTo": [
+        "panels.0.plan.graphPlan",
+        "panels.1.plan.graphPlan"
+      ]
+    }
+  ],
+  "caption": "같은 기울기의 평행쌍과 기울기 곱이 −1인 직교쌍",
+  "newVisualInformation": [
+    "두 k값에서 동일한 직선군의 상대 위치가 달라지는 것을 비교한다."
+  ]
+}

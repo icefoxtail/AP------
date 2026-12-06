@@ -1,0 +1,136 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.5,
+      0.5,
+      -0.4,
+      3.45
+    ],
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1/3"
+        ],
+        "domain": [
+          "-33/10",
+          "3/20"
+        ],
+        "label": "l",
+        "color": "BLUE"
+      },
+      {
+        "id": "m",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "3/2"
+        ],
+        "domain": [
+          "-11/5",
+          "3/20"
+        ],
+        "label": "m",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1"
+        },
+        {
+          "id": "B",
+          "x": "-3",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "3"
+        },
+        {
+          "id": "D",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "-12/7",
+          "y": "3/7"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PB",
+          "from": "P",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "PD",
+          "from": "P",
+          "to": "D"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "quad",
+          "points": [
+            "P",
+            "D",
+            "O",
+            "A"
+          ],
+          "fill": "LIGHT"
+        },
+        {
+          "id": "tri",
+          "points": [
+            "P",
+            "C",
+            "B"
+          ],
+          "fill": "MEDIUM"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$[PDOA]=\\triangle POA+\\triangle POD",
+  "caption": "넓이가 같은 두 영역의 위치 비교",
+  "accessibilityDescription": "a를 1로 정규화한 같은 비례의 도식이다. 원점과 D, P, A가 이루는 사각형 및 P, C, B의 삼각형을 두 농도로 나누었다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "넓이가 같은 두 영역의 위치 비교",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "풀이가 다루는 두 영역을 같은 좌표 그림에서 분리하여 사각형과 삼각형의 밑변·높이를 잘못 읽지 않게 한다."
+  ]
+}

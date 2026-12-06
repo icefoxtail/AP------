@@ -1,0 +1,197 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "36",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-12",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "cir",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "K"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "l",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "T",
+          "V"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "K",
+    "T",
+    "V"
+  ],
+  "displaySegments": [
+    {
+      "id": "OK",
+      "refs": [
+        "O",
+        "K"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "KT",
+      "refs": [
+        "K",
+        "T"
+      ]
+    }
+  ],
+  "displayCircles": [
+    "cir"
+  ],
+  "displayLines": [
+    "l"
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateLabels": [
+    "O",
+    "K"
+  ],
+  "coordinatePlacement": "PANEL",
+  "hiddenPointNames": [
+    "V"
+  ],
+  "hiddenPointStyle": "NONE",
+  "rightAngles": [
+    {
+      "id": "r",
+      "refs": [
+        "K",
+        "T",
+        "V"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lKT",
+        "ownerSegment": "KT",
+        "text": "3"
+      }
+    ]
+  },
+  "sourceQuote": "중심은 $(2+k, 0)$, 반지름은 $3$",
+  "caption": "평행이동한 원의 중심과 접점까지의 수선",
+  "accessibilityDescription": "평행이동 전 중심 (2,0)과 양수 이동 후 중심 (9,0)을 점선으로 연결했다. 새 중심과 직선의 접점 T 사이 수선 길이는 반지름 3이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "평행이동한 원의 중심과 접점까지의 수선",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "displayCircles",
+        "displayLines",
+        "rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "중심만 평행이동하고 반지름은 보존되므로 접선과의 거리를 계산한다는 구조를 보인다."
+  ]
+}

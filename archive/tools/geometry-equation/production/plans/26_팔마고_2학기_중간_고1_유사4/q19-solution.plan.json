@@ -1,0 +1,152 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ab",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "perp",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "M",
+          "ab"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "M"
+  ],
+  "displaySegments": [
+    {
+      "id": "AM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "MB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 500
+  },
+  "displayLines": [
+    "perp"
+  ],
+  "coordinateLabels": [
+    "A",
+    "B",
+    "M"
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "same",
+        "count": 1,
+        "segments": [
+          "AM",
+          "MB"
+        ]
+      }
+    ]
+  },
+  "caption": "두 점의 중점에서 AB에 수직인 직선을 그어 수직이등분선의 두 조건을 확인한다.",
+  "accessibilityDescription": "A는 (2,5), B는 (6,-3), 중점 M은 (4,1)이다. 이등분 표시가 있는 AB를 그 중점에서 수직으로 가르는 직선이다.",
+  "sourceQuote": "중점은 $M\\left(\\dfrac{2+6}{2}, \\d",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB의 중점",
+      "mappedTo": "mathPlan.nodes[2]"
+    },
+    {
+      "id": "c2",
+      "condition": "중점에서 수직인 직선",
+      "mappedTo": "displayLines[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "이등분 관계",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "수직이라는 방향 조건과 중점을 지난다는 위치 조건을 구분한다."
+  ]
+}

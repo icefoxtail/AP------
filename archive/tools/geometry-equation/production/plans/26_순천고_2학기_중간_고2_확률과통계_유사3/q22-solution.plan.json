@@ -1,0 +1,35 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A",
+        "count": "39"
+      },
+      {
+        "id": "B",
+        "count": "34"
+      }
+    ],
+    "shade": "A∩B"
+  },
+  "caption": "서답형의 두 경우와 중복",
+  "accessibilityDescription": "A는 a=2b인 39가지, B는 a=3c인 34가지이다. 공통 7가지를 한 번 빼면 두 조건의 합집합은 66가지이다.",
+  "sourceConditions": [
+    {
+      "id": "q22-1",
+      "condition": "a=2b인 A와 a=3c인 B의 해 개수",
+      "mappedTo": "diagram.sets"
+    },
+    {
+      "id": "q22-2",
+      "condition": "두 조건이 동시에 성립하는 중복 부분",
+      "mappedTo": "diagram.shade"
+    }
+  ],
+  "newVisualInformation": [
+    "A는 a=2b인 39가지, B는 a=3c인 34가지이다. 공통 7가지를 한 번 빼면 두 조건의 합집합은 66가지이다."
+  ],
+  "sourceQuote": "전체 음이 아닌 정수해의 개수는 ${}_5\\mathrm{H}_"
+}

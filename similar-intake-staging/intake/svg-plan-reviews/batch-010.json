@@ -1,0 +1,1976 @@
+{
+  "mode": "PLAN_ONLY",
+  "batch": 10,
+  "sourceRef": "56d163c5b02c826633dee20d0941c564c9e229b7",
+  "engineRef": "56d163c5b02c826633dee20d0941c564c9e229b7",
+  "mainComparisonRef": "95b0ba8dafd0a743eeaf21dd4d4d7609a49a2c4b",
+  "questionCount": 132,
+  "axisCount": 264,
+  "counts": {
+    "KEEP": 3,
+    "REQUIRED": 2,
+    "BENEFICIAL": 87,
+    "EXEMPT": 172,
+    "BLOCKED": 0,
+    "OPERATING_BACKLOG": 0
+  },
+  "planCount": 89,
+  "exactSourceQuotes": 89,
+  "resolvedMappedTo": 345,
+  "render": "NOT_RUN",
+  "studentBinding": "NOT_RUN",
+  "merge": "NOT_RUN",
+  "exams": [
+    {
+      "stem": "26_금당고_2학기_중간_고1_유사4",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_금당고_2학기_중간_고1_유사4.js",
+      "sourceBlob": "d5c03385bcc59c45ab752cfa1a1ed3607fb8e5f1",
+      "sourceInternalTitle": "26_금당고_2학기_중간_고1_유사",
+      "sourceTitleMatchesFilename": false,
+      "intakeDisposition": null,
+      "mainReferencePath": null,
+      "duplicateEvidence": null,
+      "operatingBacklog": null,
+      "existingPlanLint": null,
+      "operatingAccessibilityBacklog": null,
+      "questionCount": 20,
+      "counts": {
+        "KEEP": 0,
+        "REQUIRED": 0,
+        "BENEFICIAL": 19,
+        "EXEMPT": 21,
+        "BLOCKED": 0,
+        "OPERATING_BACKLOG": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "sourceQid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원의 방정식과 미지수 범위를 정확히 준다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "반지름 제곱이 양수가 되는 열린 범위와 정수들을 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q01-solution.plan.json",
+            "sourceQuote": "정수 $k$는 $-2, -1, 0, 1, 2, 3, 4$"
+          }
+        },
+        {
+          "qid": 2,
+          "sourceQid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "집합의 원소를 직접 나열한 보기 문항이다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "공집합과 공집합을 원소로 하는 집합을 기호로 구별해 원소를 세면 충분하다."
+          }
+        },
+        {
+          "qid": 3,
+          "sourceQid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원과 접점 및 접선 위 점이 좌표로 완비되고 숫자를 문제 그림에 먼저 표시하지 않는다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "반지름과 접선의 직각 및 높이 4에서의 교점을 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q03-solution.plan.json",
+            "sourceQuote": "접선의 방정식은 $-x+3y=10$"
+          }
+        },
+        {
+          "qid": 4,
+          "sourceQid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "이동 방향·거리와 좌표가 문자로 명확하다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "가로 및 세로 이동을 각각 표시하여 좌표 변화의 역할을 구분한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q04-solution.plan.json",
+            "sourceQuote": "평행이동하면 $(-3+a, 8)$이다."
+          }
+        },
+        {
+          "qid": 5,
+          "sourceQid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원 및 대칭축이 방정식으로 제시된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "대칭축을 기준으로 두 중심의 좌표가 바뀌되 반지름이 그대로임을 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q05-solution.plan.json",
+            "sourceQuote": "중심의 좌표는 $(-1,4)$로 이동하고"
+          }
+        },
+        {
+          "qid": 6,
+          "sourceQid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 꼭짓점이 좌표로 정확하게 주어진다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "중점과 중선의 실제 교점으로 무게중심을 연결한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q06-solution.plan.json",
+            "sourceQuote": "삼각형 $ABC$의 무게중심의 좌표는"
+          }
+        },
+        {
+          "qid": 7,
+          "sourceQid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "수직 관계와 두 점 조건이 수식으로 제시된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "수직인 두 직선과 높이를 읽는 두 점의 배치를 함께 볼 수 있다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q07-solution.plan.json",
+            "sourceQuote": "이에 수직인 직선의 기울기는"
+          }
+        },
+        {
+          "qid": 8,
+          "sourceQid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 집합과 양방향 포함 조건이 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "공통 원소 대입과 두 후보의 집합 대조가 핵심이다."
+          }
+        },
+        {
+          "qid": 9,
+          "sourceQid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 끝점과 내분 조건이 직접 주어진다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "P가 선분 안쪽에서 3:4로 나누는 위치를 두 부분으로 표시한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q09-solution.plan.json",
+            "sourceQuote": "선분 $AB$를 $3:4$로 내분한다."
+          }
+        },
+        {
+          "qid": 10,
+          "sourceQid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 직선 조건과 모든 k에 대한 공통점이 수식으로 주어진다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 기본 직선의 교점과 다른 직선에 내린 수선으로 거리를 읽는다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q10-solution.plan.json",
+            "sourceQuote": "실수 $k$의 값에 관계없이 항상 점 $P$를"
+          }
+        },
+        {
+          "qid": 11,
+          "sourceQid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "평행·수직의 두 경우 및 매개변수의 방향 조건이 명시된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "평행한 방향과 수직인 방향을 별도의 패널로 비교한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q11-solution.plan.json",
+            "sourceQuote": "두 직선이 평행할 때 $2-k="
+          }
+        },
+        {
+          "qid": 12,
+          "sourceQid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 원과 공통 직선의 이등분·현 길이가 텍스트로 완결된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "첫 원의 직경 방향과 둘째 원의 반지름–거리–반쪽 현 삼각형을 한 장에 연결한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q12-solution.plan.json",
+            "sourceQuote": "현 $AB$의 길이가 $8$이므로"
+          }
+        },
+        {
+          "qid": 13,
+          "sourceQid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원과 외부점이 명시되며 접선 두 개는 해설에서 표시한다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 접점과 두 직각을 실제 작도로 확인할 수 있다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q13-solution.plan.json",
+            "sourceQuote": "반지름은 $2$이므로 접선 조건은"
+          }
+        },
+        {
+          "qid": 14,
+          "sourceQid": 14,
+          "problem": {
+            "status": "BENEFICIAL",
+            "reason": "직선 위 P를 거쳐 원 위 Q로 이어지는 경로가 어떻게 생겼는지 보여 주는 것이 유익하다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q14-problem.plan.json",
+            "sourceQuote": "직선 $l$ 위를 움직이는 점 $P$"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "반사점–최단 직선–원의 가장 가까운 점이라는 해법을 도형으로 직접 읽는다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q14-solution.plan.json",
+            "sourceQuote": "$\\overline{AP}=\\overline{A'P}$이다."
+          }
+        },
+        {
+          "qid": 15,
+          "sourceQid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "고정 두 원 위 점과 최대화 대상을 주고 최적의 P를 먼저 표시하지 않는다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "밑변에 수직인 지름 방향과 최대 높이, 그 점에서 접선의 평행 관계를 확인한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q15-solution.plan.json",
+            "sourceQuote": "이 점에서의 접선은 기울기가 $-1$"
+          }
+        },
+        {
+          "qid": 16,
+          "sourceQid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원소 선택과 합동 조건이 텍스트로 모두 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "부분집합 개수 및 모듈로 4 분류 후 최댓값을 산술로 얻는다."
+          }
+        },
+        {
+          "qid": 17,
+          "sourceQid": 17,
+          "problem": {
+            "status": "BENEFICIAL",
+            "reason": "두 변 내부의 점과 서로 다른 두 영역의 배치가 그림으로 더 명확해진다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q17-problem.plan.json",
+            "sourceQuote": "선분 $AB$와 점 $P$에서 만나고"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 변에 동시에 수직인 절단에서 가장 짧아짐을 직각으로 보기 쉽게 표시한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q17-solution.plan.json",
+            "sourceQuote": "최소이고, $P\\left(\\dfrac{3}{5}"
+          }
+        },
+        {
+          "qid": 18,
+          "sourceQid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "이동·대칭 및 점과 직선 사이 거리가 모두 주어져, 문제에는 후보 직선을 미리 그리지 않는다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "중심의 두 이동 단계와 양옆 평행 후보를 같이 비교한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q18-solution.plan.json",
+            "sourceQuote": "대칭이동하면 $C(3,2)$이다."
+          }
+        },
+        {
+          "qid": 19,
+          "sourceQid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "기준 집합과 최대·최소 차가 모두 텍스트로 명시된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "세 끝점쌍과 네 가운데 자리의 고정/선택 차이를 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q19-solution.plan.json",
+            "sourceQuote": "가능한 양 끝 원소의 쌍은"
+          }
+        },
+        {
+          "qid": 20,
+          "sourceQid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원과 직선 수 및 조각함수의 범위가 수식으로 주어져 해를 그림에서 먼저 제공하지 않는다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "거리식의 두 가지와 ±5t 경계를 함께 그려 3,8,12 및 열린 구간을 확인한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고1_유사4/q20-solution.plan.json",
+            "sourceQuote": "g(t)=2 \\iff |2t-f(t)+13|<5t"
+          }
+        }
+      ],
+      "notes": [
+        "수직선에서 별도 sourceQuote 키를 허용하지 않아 exact 인용을 plan sourceConditions 및 이 감사에 보존한다.",
+        "문항 20은 실제 반지름과 거리의 엄격 비교로 (3,8)∪(8,12). 그림은 t=0을 표시하지 않고 첫 조각을 t=1/10부터 그려, 모든 경계와 해 구간을 보이는 발췌 창이다."
+      ]
+    },
+    {
+      "stem": "26_매산고_2학기_중간_고1_유사4",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_매산고_2학기_중간_고1_유사4.js",
+      "sourceBlob": "e3e190bbb42703d332830ad2396b9bbfedc7454e",
+      "sourceInternalTitle": "26_매산고_2학기_중간_고1_유사",
+      "sourceTitleMatchesFilename": false,
+      "intakeDisposition": null,
+      "mainReferencePath": null,
+      "duplicateEvidence": null,
+      "operatingBacklog": null,
+      "existingPlanLint": null,
+      "operatingAccessibilityBacklog": null,
+      "questionCount": 21,
+      "counts": {
+        "KEEP": 0,
+        "REQUIRED": 0,
+        "BENEFICIAL": 13,
+        "EXEMPT": 29,
+        "BLOCKED": 0,
+        "OPERATING_BACKLOG": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "sourceQid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "주관·객관의 판별 기준을 문장으로 명시한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "기준이 명확한 ㄴ·ㄹ을 고르는 판정이다."
+          }
+        },
+        {
+          "qid": 2,
+          "sourceQid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 원소 목록에서 합집합을 곧바로 읽는다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "공통 원소를 한 번씩 써서 합하는 계산이다."
+          }
+        },
+        {
+          "qid": 3,
+          "sourceQid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "직선식만으로 수직 조건이 완전히 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "기울기의 곱 −1을 대입하는 계산으로 교점이 필요 없다."
+          }
+        },
+        {
+          "qid": 4,
+          "sourceQid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "시작점·도착점·평행이동 조건이 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "x,y에 각각 평행이동량을 더해 좌표만 비교한다."
+          }
+        },
+        {
+          "qid": 5,
+          "sourceQid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 원의 방정식과 반지름 합을 제시한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "첫 원을 완전제곱하고 9−4를 계산한다."
+          }
+        },
+        {
+          "qid": 6,
+          "sourceQid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 점과 무게중심 축 조건이 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "세 점 y좌표의 평균에 0을 대입한다."
+          }
+        },
+        {
+          "qid": 7,
+          "sourceQid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원 방정식과 후보값이 완전하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "완전제곱 후 반지름 제곱의 양수 여부만 검사한다."
+          }
+        },
+        {
+          "qid": 8,
+          "sourceQid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "접점과 평행선 기준점을 글로 특정한다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "기울기는 같지만 접선과 찾는 직선의 절편은 다름을 구분한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q08-solution.plan.json",
+            "sourceQuote": "교점이 하나로 겹쳐야 하므로"
+          }
+        },
+        {
+          "qid": 9,
+          "sourceQid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "평행이동·직선 계수로 접함을 완전히 특정한다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "절댓값의 두 부호가 직선을 사이에 둔 두 접하는 원에 대응한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q09-solution.plan.json",
+            "sourceQuote": "평행이동 후 중심은 $(k-2, 1)$"
+          }
+        },
+        {
+          "qid": 10,
+          "sourceQid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "작은 각의 두 직선을 식으로 특정한다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "같은 각을 이루는 점의 두 수선 거리가 같다는 식의 근거를 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q10-solution.plan.json",
+            "sourceQuote": "점 $R$에서 $y=0$과 $5x-12y=0$"
+          }
+        },
+        {
+          "qid": 11,
+          "sourceQid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "교점·수선 발이 정의되며 B의 실제 위치는 풀이에서 구한다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "서로 반대편의 수선과 AB의 교점 P를 한 화면에서 구별한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q11-solution.plan.json",
+            "sourceQuote": "점에서 직선까지의 거리 공식에 의하여"
+          }
+        },
+        {
+          "qid": 12,
+          "sourceQid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원과 반사축은 글로 충분하고 최적 경로를 미리 주지 않는다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "반사된 꺾은 경로가 직선이 될 때의 점 순서를 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q12-solution.plan.json",
+            "sourceQuote": "선분 $A'C$가 $y=x$와 점"
+          }
+        },
+        {
+          "qid": 13,
+          "sourceQid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 집합과 연산식이 완결된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "합집합에서 S를 제외하면 교집합만 남음을 영역으로 읽는다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q13-solution.plan.json",
+            "sourceQuote": "드모르간 법칙에 의하여"
+          }
+        },
+        {
+          "qid": 14,
+          "sourceQid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "직선·원 집합의 방정식이 주어지며 접하는 배치는 풀이에서 제시한다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "하나의 조건이 직선 양쪽의 두 접하는 원을 만든다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q14-solution.plan.json",
+            "sourceQuote": "중심 $(-a,a)$, 반지름 $|a|$"
+          }
+        },
+        {
+          "qid": 15,
+          "sourceQid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "현·수선·가까운 교점이 명시된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 피타고라스 등식에서 같은 AH를 빼는 이유가 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q15-solution.plan.json",
+            "sourceQuote": "직각삼각형 $AOH$와 $ABH$에서"
+          }
+        },
+        {
+          "qid": 16,
+          "sourceQid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원소 목록과 진부분집합 요청으로 충분하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "2⁵에서 자기 자신 하나를 뺀다."
+          }
+        },
+        {
+          "qid": 17,
+          "sourceQid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 변의 내분 방향·비를 텍스트가 특정한다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "세 변을 AB, BC, CA 방향으로 읽어 안쪽 삼각형을 정확히 구성한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q17-solution.plan.json",
+            "sourceQuote": "MNP$의 무게중심의 좌표는"
+          }
+        },
+        {
+          "qid": 18,
+          "sourceQid": 18,
+          "problem": {
+            "status": "BENEFICIAL",
+            "reason": "출발 도형의 정확한 모양만 정리하고 변환된 그림의 좌표는 넣지 않는다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q18-problem.plan.json",
+            "sourceQuote": "방정식 $f(x,y)=0$이 나타내는 도형"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "좌표식의 역방향 해석으로 구한 도형을 실제 좌표평면에 확인한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q18-solution.plan.json",
+            "sourceQuote": "즉 점 $(u,v)$는 $(v-1, u+1)$로"
+          }
+        },
+        {
+          "qid": 19,
+          "sourceQid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "거리 해석은 풀이의 핵심이므로 문제에 미리 노출하지 않는다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "X가 AB 사이가 아니라 연장선 쪽일 때의 등호 조건을 명확히 한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q19-solution.plan.json",
+            "sourceQuote": "등호는 $A, B, X$가 한 직선 위에"
+          }
+        },
+        {
+          "qid": 20,
+          "sourceQid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "복소수 방정식과 집합 연산이 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "B의 두 근이 A에 있음을 인수분해로 확인한 뒤 남은 네 원소로 부분집합 개수만 센다."
+          }
+        },
+        {
+          "qid": 21,
+          "sourceQid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 좌표와 원주각이 명시되고 가능한 외심은 구할 결과이다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 가능한 원이 동일한 현을 공유하지만 중심은 그 반대쪽에 있음을 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고1_유사4/q21-solution.plan.json",
+            "sourceQuote": "선분 $AB$의 중점 $M(5,2)$"
+          }
+        }
+      ],
+      "notes": null
+    },
+    {
+      "stem": "26_매산여고_2학기_중간_고1_유사4",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_매산여고_2학기_중간_고1_유사4.js",
+      "sourceBlob": "9033beaf08acc3a59760eca521b76091637e679f",
+      "sourceInternalTitle": "26_매산여고_2학기_중간_고1_유사",
+      "sourceTitleMatchesFilename": false,
+      "intakeDisposition": null,
+      "mainReferencePath": null,
+      "duplicateEvidence": null,
+      "operatingBacklog": null,
+      "existingPlanLint": null,
+      "operatingAccessibilityBacklog": null,
+      "questionCount": 23,
+      "counts": {
+        "KEEP": 2,
+        "REQUIRED": 2,
+        "BENEFICIAL": 15,
+        "EXEMPT": 27,
+        "BLOCKED": 0,
+        "OPERATING_BACKLOG": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "sourceQid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 집합의 원소가 모두 주어진다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "공통인 8 하나를 빼고 남긴 두 수를 더한다."
+          }
+        },
+        {
+          "qid": 2,
+          "sourceQid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "삼각형 그림은 미지 꼭짓점 좌표를 보여 줄 수 있고 정의는 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "무게중심 각 좌표가 산술평균이라는 정형식만 적용한다."
+          }
+        },
+        {
+          "qid": 3,
+          "sourceQid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 끝점과 내분 비 및 내분점 좌표가 지정되어 있다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "내분점이 A보다 B에 가까운 위치에 있어 좌표 평균에서 B의 가중치가 더 크다는 방향을 확인한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q03-solution.plan.json",
+            "sourceQuote": "내분점 공식에 의하여 $\\dfra"
+          }
+        },
+        {
+          "qid": 4,
+          "sourceQid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 점이 식을 결정하므로 추가 위치 단서가 없다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "기울기와 절편을 구한 뒤 단일 함숫값을 계산한다."
+          }
+        },
+        {
+          "qid": 5,
+          "sourceQid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "집합을 원소로 다시 가지고 있는 괄호의 형태가 핵심이다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "벤 그림은 숫자 3과 원소 {3}을 혼동하기 쉬워 기호로 구분한다."
+          }
+        },
+        {
+          "qid": 6,
+          "sourceQid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 집합의 값과 조건이 명확하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "9개의 연속 정수에 세 후보가 얼마나 겹치는지 부등식으로 비교한다."
+          }
+        },
+        {
+          "qid": 7,
+          "sourceQid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "정확한 중심 좌표를 그림이 먼저 알려 주지 않게 한다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "중심의 세로좌표 부호와 접축까지 가로 거리라는 두 조건의 역할을 구분한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q07-solution.plan.json",
+            "sourceQuote": "중심이 제3사분면 위에 있으므로"
+          }
+        },
+        {
+          "qid": 8,
+          "sourceQid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "최단 경로에 해당하는 C를 미리 그리는 대신 발문을 보존한다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "꺾은 경로의 첫 구간을 같은 길이의 반사 구간으로 바꾸어 접선이 아닌 직선 최단거리로 연결한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q08-solution.plan.json",
+            "sourceQuote": "대칭이동한 점은 $A'(1,-4)$이다."
+          }
+        },
+        {
+          "qid": 9,
+          "sourceQid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 접선의 위치를 학생이 구해야 하므로 정확한 배치를 먼저 주지 않는다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "점과 직선 사이의 거리를 반지름에 맞추는 이유를 두 접점의 직각으로 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q09-solution.plan.json",
+            "sourceQuote": "접선 조건은 $\\dfrac{|4m-1-m-4|}"
+          }
+        },
+        {
+          "qid": 10,
+          "sourceQid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "정확한 접점이나 이동 후 중심의 위치는 유도 대상이다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "중심만 평행이동하고 반지름은 보존되므로 접선과의 거리를 계산한다는 구조를 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q10-solution.plan.json",
+            "sourceQuote": "중심은 $(2+k, 0)$, 반지름은 $3$"
+          }
+        },
+        {
+          "qid": 11,
+          "sourceQid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 집단의 규모와 제외 조건이 텍스트로 충분하다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 끝값이 단순한 상하한이 아니라 35명을 실제로 배치할 수 있는 경우임을 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q11-solution.plan.json",
+            "sourceQuote": "$n(A\\cap B)\\le \\min(19, 22)=19$"
+          }
+        },
+        {
+          "qid": 12,
+          "sourceQid": 12,
+          "problem": {
+            "status": "REQUIRED",
+            "reason": "발문의 접힌 호를 실제로 x축에 접하게 하고 유도할 O′와 수직이등분선 표시, 현 길이는 숨긴다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q12-problem.plan.json",
+            "sourceQuote": "아래 그림과 같이 원 $x^2+y^2=100$"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "현의 구조에서 길이 절반이 직각삼각형의 한 변으로 나타나는 이유를 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q12-solution.plan.json",
+            "sourceQuote": "선분 $OO'$의 수직이등분선이므로"
+          }
+        },
+        {
+          "qid": 13,
+          "sourceQid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "집합 사이 포함 여부가 일반적이므로 정확한 원 배치를 문제에서 확정하지 않는다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "식에 나타난 B−C가 오직 B 쪽 겹치지 않는 영역이라 C 전체와 더할 수 있음을 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q13-solution.plan.json",
+            "sourceQuote": "$C$와 $B-C$의 서로소인 합"
+          }
+        },
+        {
+          "qid": 14,
+          "sourceQid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "어느 교점이 직각인지 풀이 대상이라 문제 그림에 드러내지 않는다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "어떤 교점이 직각인지, 그 반대편의 중점을 왜 외심으로 고르는지를 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q14-solution.plan.json",
+            "sourceQuote": "직각삼각형의 외심은 빗변의 중점이므로"
+          }
+        },
+        {
+          "qid": 15,
+          "sourceQid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "집합의 조건만으로 전체집합 크기를 먼저 풀어야 한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "가능한 약수 집합과 합 조건을 수치로 비교하는 풀이이다."
+          }
+        },
+        {
+          "qid": 16,
+          "sourceQid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "포함 및 원소 대응 규칙이 완결돼 있다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "합이 6인 유일한 경우와 다음 경우의 구성만 비교하므로 그림을 추가하지 않는다."
+          }
+        },
+        {
+          "qid": 17,
+          "sourceQid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원 위 움직이는 점의 실제 최솟값 위치를 그림에서 미리 밝히지 않는다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "제곱 거리의 합을 한 점 M까지의 거리로 바꾼 다음 가장 가까운 원 위 점을 찾는 단계를 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q17-solution.plan.json",
+            "sourceQuote": "$\\overline{PM}$의 최솟값은 $10-3=7$"
+          }
+        },
+        {
+          "qid": 18,
+          "sourceQid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "조건을 만족시키는 할선 방향은 유도 대상이다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "한 해의 기하를 예시하여 수직인 반지름에서 직각이등변삼각형의 높이가 나오는 이유를 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q18-solution.plan.json",
+            "sourceQuote": "반지름 $CA, CB$도 서로 수직이고"
+          }
+        },
+        {
+          "qid": 19,
+          "sourceQid": 19,
+          "problem": {
+            "status": "KEEP",
+            "reason": "기출의 문제 SVG에는 같은 직선 방향, 동일한 비례 OA:OC=1:3, 동일한 A,B,C,D,P,O 위치 관계가 있다. 영역 넓이 6과 9의 차이는 전체 확대뿐이고 눈금 및 넓이 숫자·좌표·답은 SVG에 없어서 현재 발문에 안전하다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "풀이가 다루는 두 영역을 같은 좌표 그림에서 분리하여 사각형과 삼각형의 밑변·높이를 잘못 읽지 않게 한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q19-solution.plan.json",
+            "sourceQuote": "$[PDOA]=\\triangle POA+\\triangle POD"
+          }
+        },
+        {
+          "qid": 20,
+          "sourceQid": 20,
+          "problem": {
+            "status": "REQUIRED",
+            "reason": "주어진 이등변삼각형과 반사·교차를 복원한다. E의 직각 및 외접원의 지름은 표시하지 않는다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q20-problem.plan.json",
+            "sourceQuote": "아래 그림과 같이 좌표평면 위에"
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "운영 유사1은 A=(3,1), B=(0,2), D,E와 y=x, y=3x가 모두 동일하고 E의 수직 관계가 맞는다. 다른 물음의 원의 넓이 수치가 SVG에 없으므로 이번 둘레 해설에서도 그대로 활용할 수 있다."
+          }
+        },
+        {
+          "qid": 21,
+          "sourceQid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 집합의 포함 관계 자체가 첫 소문항 답이다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "A의 원소는 반드시 들어가고 B 밖의 원소는 올 수 없다는 선택 구조를 도식화한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q21-solution.plan.json",
+            "sourceQuote": "포함 관계는 $A\\subset X\\subset B$"
+          }
+        },
+        {
+          "qid": 22,
+          "sourceQid": 22,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "넓이 조건으로 얻는 Q의 두 위치는 먼저 보여 주면 답 도출을 암시한다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 삼각형의 같은 높이에서 시작하지만 서로 다른 수직 방향과 a가 생기는 두 경우를 분리한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q22-solution.plan.json",
+            "sourceQuote": "v=12$ 또는 $v=-12$이다."
+          }
+        },
+        {
+          "qid": 23,
+          "sourceQid": 23,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "가능한 C 방향과 움직이는 범위가 유도 대상이다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "점 C가 움직이는 실제 두 자취를 한 축에 놓아 거리의 최소와 최대가 각 끝점에서 달성됨을 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산여고_2학기_중간_고1_유사4/q23-solution.plan.json",
+            "sourceQuote": "$4\\le a+6\\le 8$이고 $4\\le 6-a\\le 8$"
+          }
+        }
+      ],
+      "notes": [
+        "Q19 기출 문제 SVG는 숫자 없는 동일한 비례라 재사용, Q20 유사1 해설 SVG는 같은 A/B/D/E 좌표와 직각을 보여 재사용. 그 외 타 회차의 EXEMPT 참조는 현재 P/S 판정으로 간주하지 않는다.",
+        "Q21 원문은 ⊂를 부분집합(등호 허용) 기호로 쓰고 (3)에서 양 끝을 제외한다."
+      ]
+    },
+    {
+      "stem": "26_복성고_2학기_중간_고1_유사4",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_복성고_2학기_중간_고1_유사4.js",
+      "sourceBlob": "357d434bf0972ea22591af538661b622b3aa23c1",
+      "sourceInternalTitle": "26_복성고_2학기_중간_고1_유사",
+      "sourceTitleMatchesFilename": false,
+      "intakeDisposition": null,
+      "mainReferencePath": null,
+      "duplicateEvidence": null,
+      "operatingBacklog": null,
+      "existingPlanLint": null,
+      "operatingAccessibilityBacklog": null,
+      "questionCount": 22,
+      "counts": {
+        "KEEP": 0,
+        "REQUIRED": 0,
+        "BENEFICIAL": 13,
+        "EXEMPT": 31,
+        "BLOCKED": 0,
+        "OPERATING_BACKLOG": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "sourceQid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 점과 목표 절편은 식에 충분."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "기울기 −4/3을 이용하여 한 번 대입."
+          }
+        },
+        {
+          "qid": 2,
+          "sourceQid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 집합 원소를 미리 배치하면 보기의 답을 알려 줌."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "A에만 속하는 원소와 교집합을 그림으로 구분.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q02-solution.plan.json",
+            "sourceQuote": "원소나열법으로 나타내면 $A=\\{1,3,5,7,9,11,13"
+          }
+        },
+        {
+          "qid": 3,
+          "sourceQid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "점과 직선이 문자로 충분."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "거리 식 |2a+4|/√50=2√2에서 양수 해."
+          }
+        },
+        {
+          "qid": 4,
+          "sourceQid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "이동량과 지나는 점이 명확."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "좌표에 역이동을 적용해 8−2a=0."
+          }
+        },
+        {
+          "qid": 5,
+          "sourceQid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "거리 조건과 부호가 명시됨."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "a=−4, b²=58인 두 계산을 결합."
+          }
+        },
+        {
+          "qid": 6,
+          "sourceQid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 쌍의 관계와 방정식이 명확."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "평행은 기울기 같음, 수직은 기울기 곱 −1."
+          }
+        },
+        {
+          "qid": 7,
+          "sourceQid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "절편을 먼저 표시하면 내분 계산 정보를 드러냄."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "절편과 내분점의 상대 위치 및 3:1 분할을 확인.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q07-solution.plan.json",
+            "sourceQuote": "$f(x)=-(3x+1)^2$이므로 $x$축과 만나는 점은 "
+          }
+        },
+        {
+          "qid": 8,
+          "sourceQid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "접선과 x=1 지점에 값을 표시하면 답을 누설함."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "외부점에서의 두 접선과 양수 높이인 후보를 비교.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q08-solution.plan.json",
+            "sourceQuote": "점 $(3,-1)$을 지나는 접선의 기울기를 $t$라 하면 "
+          }
+        },
+        {
+          "qid": 9,
+          "sourceQid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "부호 가정을 특정 수치 사례로 대체하지 않음."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "a,b 부호가 반대, b,c의 부호가 같다는 식으로 일반적으로 판정."
+          }
+        },
+        {
+          "qid": 10,
+          "sourceQid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "정수 범위를 먼저 그리면 답을 예고함."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "열린 실제 범위와 그 안의 정수 양끝을 구분.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q10-solution.plan.json",
+            "sourceQuote": "원의 표준형으로 정리하면 $(x-3)^2+(y-k)^2=25"
+          }
+        },
+        {
+          "qid": 11,
+          "sourceQid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "최적 P와 반사점은 문제에 드러내면 안 됨."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "점 A를 반사하고 삼각부등식이 등호가 되는 직선을 표시.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q11-solution.plan.json",
+            "sourceQuote": "점 $A(2,5)$를 직선 $y=x$에 대하여 대칭이동한 점"
+          }
+        },
+        {
+          "qid": 12,
+          "sourceQid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "공통접선의 수치와 접점은 풀이 결과임."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "하나의 접선과 두 서로 다른 접점을 시각화.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q12-solution.plan.json",
+            "sourceQuote": "기울기가 $2$인 접선을 $2x-y+d=0$이라 하면 $\\d"
+          }
+        },
+        {
+          "qid": 13,
+          "sourceQid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "대칭이동 결과와 넓이 경계는 학생이 먼저 구해야 함."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "그려진 사각형이 대칭인 두 삼각형으로 나뉨을 표시.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q13-solution.plan.json",
+            "sourceQuote": "직선 $\\ell$을 $y=x$에 대하여 대칭이동한 직선은 $"
+          }
+        },
+        {
+          "qid": 14,
+          "sourceQid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "자연수 범위와 서로소 조건은 완결."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "2와 3의 배수를 포함배제로 제거."
+          }
+        },
+        {
+          "qid": 15,
+          "sourceQid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "겹치는 설문 범위의 결과 수를 미리 그림에 넣지 않음."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 집합과 교집합을 분리해 포함배제의 의미를 보여 줌.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q15-solution.plan.json",
+            "sourceQuote": "모두 선택한 학생 수를 $x$라 하면 $25\\le x\\le "
+          }
+        },
+        {
+          "qid": 16,
+          "sourceQid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "합집합과 교집합 및 각 원소를 수식으로 다룰 수 있음."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "양쪽 공통 합 19, 나머지 26을 한쪽에 몰면 최솟값."
+          }
+        },
+        {
+          "qid": 17,
+          "sourceQid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "색칠을 발문에 먼저 넣으면 등식의 진위를 노출함."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "세 등식이 공통으로 뜻하는 원자 영역을 패널로 구분.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q17-solution.plan.json",
+            "sourceQuote": "차집합의 성질과 분배법칙을 이용하면 ㄱ. $(A\\cap C^"
+          }
+        },
+        {
+          "qid": 18,
+          "sourceQid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "초반 이동 패턴을 표시하면 반복 규칙 도출을 대신함."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "세 이동이 주기 하나인 좌표 패턴을 표시.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q18-solution.plan.json",
+            "sourceQuote": "점 $(t,t)$에서 시작하면 3번의 이동은 $(t,t)\\t"
+          }
+        },
+        {
+          "qid": 19,
+          "sourceQid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원 중심·반지름과 접선 기울기는 풀이 결론임."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "원과 만나는 직선의 가능한 기울기 양끝이 접선임을 표시.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q19-solution.plan.json",
+            "sourceQuote": "$\\overline{AB}=\\sqrt{6^2+(-8)^2}="
+          }
+        },
+        {
+          "qid": 20,
+          "sourceQid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "수선발이나 직선 수치를 말하면 답을 드러냄."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "수선의 방향벡터와 직선의 법선이 평행이라는 기하 관계.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q20-solution.plan.json",
+            "sourceQuote": "1-(1). 직선 $PH$의 기울기는 $\\dfrac{y_1-"
+          }
+        },
+        {
+          "qid": 21,
+          "sourceQid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "전체집합과 소수 조건 및 원소수를 모두 줌."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "합성수·1에 따른 소인수 유형별 조합을 계산."
+          }
+        },
+        {
+          "qid": 22,
+          "sourceQid": 22,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "경계 접선을 미리 그리면 포함 여부의 답을 노출함."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "위·아래 두 접점 중 한 접점만 C에 들어감을 비교.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_복성고_2학기_중간_고1_유사4/q22-solution.plan.json",
+            "sourceQuote": "분배법칙에 의하여 $(A\\cup C)\\cap(B\\cup C)"
+          }
+        }
+      ],
+      "notes": null
+    },
+    {
+      "stem": "26_팔마고_2학기_중간_고1_유사4",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_팔마고_2학기_중간_고1_유사4.js",
+      "sourceBlob": "055b1f30b86b1f04944f7616041bcf4ec64ea3dc",
+      "sourceInternalTitle": "26_팔마고_2학기_중간_고1_유사",
+      "sourceTitleMatchesFilename": false,
+      "intakeDisposition": null,
+      "mainReferencePath": null,
+      "duplicateEvidence": null,
+      "operatingBacklog": null,
+      "existingPlanLint": null,
+      "operatingAccessibilityBacklog": null,
+      "questionCount": 22,
+      "counts": {
+        "KEEP": 0,
+        "REQUIRED": 0,
+        "BENEFICIAL": 14,
+        "EXEMPT": 30,
+        "BLOCKED": 0,
+        "OPERATING_BACKLOG": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "sourceQid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "소수 범위의 정의와 다섯 소속 보기가 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "17은 20 이하의 소수임을 보기에서 판정"
+          }
+        },
+        {
+          "qid": 2,
+          "sourceQid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 원소 나열 집합과 같음의 조건이 완결"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "1이 B에 속하는 경우부터 원소를 대조"
+          }
+        },
+        {
+          "qid": 3,
+          "sourceQid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원점과 직선 방정식이 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "점과 직선 거리 공식 한 번 대입"
+          }
+        },
+        {
+          "qid": 4,
+          "sourceQid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "좌표·이동 방향·도착 성분이 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "x,y 변화량에서 a,b를 각각 대입"
+          }
+        },
+        {
+          "qid": 5,
+          "sourceQid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원의 방정식이 바로 완전제곱 가능한 꼴"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "완전제곱으로 중심과 반지름을 한번에 읽는 계산"
+          }
+        },
+        {
+          "qid": 6,
+          "sourceQid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "접점과 원 방정식·접선식이 완결"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "반지름의 방향이 접선식에 들어가는 이유를 보여 줌",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q06-solution.plan.json",
+            "sourceQuote": "접선의 방정식은 $x+3y=10$이다. 즉 $x+3y-"
+          }
+        },
+        {
+          "qid": 7,
+          "sourceQid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 직선과 두 경우 평행/수직이 완결"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "표준 직선의 기울기로 평행/수직 조건을 각각 대입"
+          }
+        },
+        {
+          "qid": 8,
+          "sourceQid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "대칭의 기준 직선과 옮긴 직선 위 점이 명시됨"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "실제로 점의 두 좌표가 서로 바뀌며 직선 두 개가 대응",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q08-solution.plan.json",
+            "sourceQuote": "대칭이동한 직선이 $(-2,4)$를 지나면 원래 직선 "
+          }
+        },
+        {
+          "qid": 9,
+          "sourceQid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "한 꼭짓점과 무게중심의 좌표가 완결"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "중선 2:1에서 중점 착오를 막는 도식",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q09-solution.plan.json",
+            "sourceQuote": "무게중심 $G$는 중선 $AM$을 꼭짓점 $A$로부터 "
+          }
+        },
+        {
+          "qid": 10,
+          "sourceQid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "네 진술의 모든 식과 계수 조건이 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "각 계수에서 직선 방향을 확인하고 k=2의 반례를 대입"
+          }
+        },
+        {
+          "qid": 11,
+          "sourceQid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 집합의 연산식과 보기 전부 기호로 제시돼 문제 그림은 답을 노출할 수 있음"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "중간에 제외되는 세 영역과 마지막 교집합 색칠을 대조",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q11-solution.plan.json",
+            "sourceQuote": "드모르간 법칙에 의하여 $(A^C\\cup B^C)^C="
+          }
+        },
+        {
+          "qid": 12,
+          "sourceQid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 집합의 원소 및 포함을 뜻하는 등식이 완결"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "A를 포함하고 B에 포함되는 조건을 네 선택 원소에 적용"
+          }
+        },
+        {
+          "qid": 13,
+          "sourceQid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 변환 순서와 조건이 모두 명시되며 특정 최종 중심을 미리 고정하지 않음"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "변환 전·중간·후 중심 위치와 마지막 원의 축 접촉을 비교",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q13-solution.plan.json",
+            "sourceQuote": "대칭이동한 원 $C$의 중심은 $(2+b, -4+a)$"
+          }
+        },
+        {
+          "qid": 14,
+          "sourceQid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원과 외부점이 명시되며 두 접선은 풀이에서 구성"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "세로 접선과 기울어진 접선을 구별하여 누락 방지",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q14-solution.plan.json",
+            "sourceQuote": "점 $(2,4)$에서 원 $x^2+y^2=4$에 그은 "
+          }
+        },
+        {
+          "qid": 15,
+          "sourceQid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "직선족과 바깥 점을 지정; 공통점·최적선을 문제에 미리 표시하지 않음"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "직선족의 공통점과 최대 거리의 수직 관계를 연결",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q15-solution.plan.json",
+            "sourceQuote": "최대이므로 $M^2=\\overline{AP}^2=(2+"
+          }
+        },
+        {
+          "qid": 16,
+          "sourceQid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "배수인 집합과 포함관계가 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "교집합이 최소공배수의 배수이며 약수 갯수 직접 계산"
+          }
+        },
+        {
+          "qid": 17,
+          "sourceQid": 17,
+          "problem": {
+            "status": "BENEFICIAL",
+            "reason": "접기 전·후 호와 현이 놓이는 위치를 수치 유도 없이 표시하면 공간 관계가 쉽게 읽힘",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q17-problem.plan.json",
+            "sourceQuote": "선분 $PQ$를 접는 선으로 하여 원의 호 $PQ$를 "
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 중심의 중점에서 접는 현이 직각으로 만나 현의 절반을 얻음",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q17-solution.plan.json",
+            "sourceQuote": "수직이등분선이므로 중심 $O$에서 현 $PQ$에 내린 "
+          }
+        },
+        {
+          "qid": 18,
+          "sourceQid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "호의 범위와 점 A, Q가 만족할 조건이 완결"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "중점이 같은 두 대각선으로 실제 평행사변형을 그리고 넓이 관계를 구별",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q18-solution.plan.json",
+            "sourceQuote": "평행사변형이므로 $\\triangle A'QP=\\tria"
+          }
+        },
+        {
+          "qid": 19,
+          "sourceQid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 끝점과 구하는 직선 정의가 완결"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "수직이등분선의 위치 조건과 방향 조건을 시각적으로 분리",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q19-solution.plan.json",
+            "sourceQuote": "중점은 $M\\left(\\dfrac{2+6}{2}, \\d"
+          }
+        },
+        {
+          "qid": 20,
+          "sourceQid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "전체, 음악과 미술의 수, 둘 다 선택하지 않은 수가 명시됨"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 집합의 중복 영역과 둘 다 아닌 바깥 영역을 인원수와 구별",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q20-solution.plan.json",
+            "sourceQuote": "음악을 선택한 학생의 집합을 $M$, 미술을 선택한 학"
+          }
+        },
+        {
+          "qid": 21,
+          "sourceQid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "짧은 호 및 P,Q,R의 움직이는 범위가 식과 좌표로 명시됨"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 반사점 사이의 직선이 원하는 두 양의 선분을 통과하는 달성 예",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q21-solution.plan.json",
+            "sourceQuote": "대칭이동한 점을 $P_1$, 직선 $OB$에 대하여 대"
+          }
+        },
+        {
+          "qid": 22,
+          "sourceQid": 22,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원·밑변을 포함하는 직선·밑변 길이가 명시됨"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "양끝의 접선과 내부의 평행 절단선이 만드는 점 개수 차를 설명",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고1_유사4/q22-solution.plan.json",
+            "sourceQuote": "접점이 각각 $1$개씩 존재하고, $11\\le S\\le"
+          }
+        }
+      ],
+      "notes": null
+    },
+    {
+      "stem": "26_순천고_2학기_중간_고2_확률과통계_유사3",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_순천고_2학기_중간_고2_확률과통계_유사3.js",
+      "sourceBlob": "14b882df86681a293a1d262dc73fd610cf0de791",
+      "sourceInternalTitle": "26_순천고_2학기_중간_고2_확률과통계_유사",
+      "sourceTitleMatchesFilename": false,
+      "intakeDisposition": "DISTINCT_STAGED_NEW_ROUND_WITH_MISLABELED_INTERNAL_TITLE",
+      "mainReferencePath": null,
+      "duplicateEvidence": null,
+      "operatingBacklog": null,
+      "existingPlanLint": null,
+      "operatingAccessibilityBacklog": null,
+      "questionCount": 24,
+      "counts": {
+        "KEEP": 1,
+        "REQUIRED": 0,
+        "BENEFICIAL": 13,
+        "EXEMPT": 34,
+        "BLOCKED": 0,
+        "OPERATING_BACKLOG": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "sourceQid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "계수와 지수만 세는 전개식."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "일반항 한 줄과 지수 비교."
+          }
+        },
+        {
+          "qid": 2,
+          "sourceQid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "배반이 명시되어 별도 사건 영역 필요 없음."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "덧셈과 비례식 한 줄 충분."
+          }
+        },
+        {
+          "qid": 3,
+          "sourceQid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 경우의 수 기준이 이미 식과 문장에 구별됨."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "순서 유무의 공식 비교이면 간단하여 별도 칸 그림 없음."
+          }
+        },
+        {
+          "qid": 4,
+          "sourceQid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "보기 판단 대상인 교집합을 미리 그림으로 강조하지 않음."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "합집합에서 겹치는 부분이 이중 집계되는 이유를 벤 그림으로 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q04-solution.plan.json",
+            "sourceQuote": "① $P(S)=1$, $P(\\varnothing)=0$이므로 "
+          }
+        },
+        {
+          "qid": 5,
+          "sourceQid": 5,
+          "problem": {
+            "status": "KEEP",
+            "reason": "시행횟수 n·횟수 r·상대도수를 정확히 대응한 본문 표 유지.",
+            "reuse": {
+              "kind": "INLINE_MARKDOWN_TABLE",
+              "path": "similar-intake-staging/intake/reviewed/2026/26_순천고_2학기_중간_고2_확률과통계_유사3.js",
+              "blob": "14b882df86681a293a1d262dc73fd610cf0de791",
+              "field": "questionBank[4].content"
+            }
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "표에서 두 상대도수와 기준 1/6의 정확한 차를 쓰는 것이 직접적이며 연결 그래프로 시행 간 추세를 가정하지 않음."
+          }
+        },
+        {
+          "qid": 6,
+          "sourceQid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "조건부확률과 조건 사건의 확률이 명시됨."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "곱셈 공식에 두 수를 대입하는 한 단계."
+          }
+        },
+        {
+          "qid": 7,
+          "sourceQid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "행의 범위와 홀수/전체가 수식에 명시됨."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "(1+1)ⁿ과 (1−1)ⁿ의 덧셈·뺄셈으로 완결."
+          }
+        },
+        {
+          "qid": 8,
+          "sourceQid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "다섯 제곱항을 찾을 구간이 명확함."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "파스칼 항등식의 망원 소거를 수식으로 쓰면 큰 삼각형을 중복 그릴 필요 없음."
+          }
+        },
+        {
+          "qid": 9,
+          "sourceQid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 집단과 학년별 인원이 이미 명시됨."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "조건부 분모를 남학생 20명으로 고정하는 한 줄이 핵심."
+          }
+        },
+        {
+          "qid": 10,
+          "sourceQid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 거듭제곱과 자리 요구가 모두 제시됨."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "서로 부호가 반대인 항을 수식끼리 대조하는 것이 직접적이다."
+          }
+        },
+        {
+          "qid": 11,
+          "sourceQid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "자릿수 제한이 문제 정의로 주어짐."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "상한 위반 경우가 서로 겹치지 않는 이유를 식과 목록으로 제시할 수 있음."
+          }
+        },
+        {
+          "qid": 12,
+          "sourceQid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "글자를 두 개 붙여 주면 인접 조건 처리 핵심을 보여 줄 수 있음."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "SN/NS 두 블록을 시각화해도 해설 첫 문장을 그대로 반복하므로 별도 자산 불필요."
+          }
+        },
+        {
+          "qid": 13,
+          "sourceQid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 배수 조건을 여사건으로 나누는 것은 풀이의 핵심."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 함수 집합의 포함배제에서 공통 8개를 한 번 빼는 위치를 확인.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q13-solution.plan.json",
+            "sourceQuote": "$A$에서 $B$로의 전체 함수의 개수는 $6^3=216$이다"
+          }
+        },
+        {
+          "qid": 14,
+          "sourceQid": 14,
+          "problem": {
+            "status": "BENEFICIAL",
+            "reason": "여섯 가로 칸·네 세로 칸과 세 모서리의 위치만 표시.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q14-problem.plan.json",
+            "sourceQuote": "가로 $6$칸, 세로 $4$칸으로 이루어지고 한 칸의 크기가 "
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "왼쪽 및 위쪽 변을 따라 C를 지나는 유일 제외 경로를 표시.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q14-solution.plan.json",
+            "sourceQuote": "$A$에서 $B$까지 최단 거리로 가는 전체 경우의 수는 오른"
+          }
+        },
+        {
+          "qid": 15,
+          "sourceQid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "앞·뒷면이 고르는 개수와 총 흑백 수가 모두 명시됨."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 단계 수형도로 앞·뒷면의 확률과 가지별 같은 색인 확률을 곱해 합한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q15-solution.plan.json",
+            "sourceQuote": "동전의 앞면이 나오는 사건을 $H$, 뒷면이 나오는 사건을 $"
+          }
+        },
+        {
+          "qid": 16,
+          "sourceQid": 16,
+          "problem": {
+            "status": "BENEFICIAL",
+            "reason": "4×4의 빈 격자만 그려 어떤 칸도 미리 골라 두지 않는다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q16-problem.plan.json",
+            "sourceQuote": "가로 $4$칸, 세로 $4$칸, 총 $16$개의 정사각형으로 "
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "꼭짓점만 닿는 대각선 칸도 제외됨을 예로 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q16-solution.plan.json",
+            "sourceQuote": "$16$개의 정사각형 중 $2$개를 택하는 전체 경우의 수는 "
+          }
+        },
+        {
+          "qid": 17,
+          "sourceQid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 조건 그룹이 (가)/(나)로 분리되어 보임."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "중복조합 두 개의 서로 독립인 입력 그룹 계산이며 큰 도식 불필요."
+          }
+        },
+        {
+          "qid": 18,
+          "sourceQid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 집합의 소속 패턴을 발문에서 미리 나열하지 않음."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "한 원소의 소속을 A/B/C 세 열로 보여 패턴 1과5의 차이를 확인.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q18-solution.plan.json",
+            "sourceQuote": "전체 순서 있는 세 부분집합의 쌍 $(A,B,C)$의 개수는 "
+          }
+        },
+        {
+          "qid": 19,
+          "sourceQid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "카드와 추출 순서가 발문에서 완결됨."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "여사건에서 비복원 선택 가능한 카드 수가 4→3→2로 감소함을 나란히 표시.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q19-solution.plan.json",
+            "sourceQuote": "비복원 추출로 $3$장을 뽑는 전체 경우의 수는 $6\\cdot"
+          }
+        },
+        {
+          "qid": 20,
+          "sourceQid": 20,
+          "problem": {
+            "status": "BENEFICIAL",
+            "reason": "시계 방향 동일 간격 여덟 점만 표시; P·Q 및 예각 예시를 미리 그리지 않음.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q20-problem.plan.json",
+            "sourceQuote": "원 위에 같은 간격으로 배열된 $8$개의 점 $A, B, C,"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "예각인 대표 삼각형으로 반원 미만의 호 간격 2,3,3이 어떻게 생기는지 확인.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q20-solution.plan.json",
+            "sourceQuote": "$1\\le a, b\\le 6$이므로 $P\\ne A$이고 $Q\\"
+          }
+        },
+        {
+          "qid": 21,
+          "sourceQid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "전개식과 목표 계수가 충분."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 항 조합만 수식으로 나열하면 됨."
+          }
+        },
+        {
+          "qid": 22,
+          "sourceQid": 22,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 선형 조건은 곱이 0인 형태로 제시됨."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 해집합의 공통 원소를 한 번 빼는 구조를 영역으로 표시.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q22-solution.plan.json",
+            "sourceQuote": "전체 음이 아닌 정수해의 개수는 ${}_5\\mathrm{H}_"
+          }
+        },
+        {
+          "qid": 23,
+          "sourceQid": 23,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "행동 규칙은 대화에서 주어지고 확률 비교는 직접 해야 함."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "처음 상품을 고른 경우와 처음 실패한 경우가 바꾸었을 때 반대로 작동함을 수형도로 보임.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사3/q23-solution.plan.json",
+            "sourceQuote": "처음에 돌멩이가 있는 문을 선택하는 사건을 $M$, 교수가 학"
+          }
+        },
+        {
+          "qid": 24,
+          "sourceQid": 24,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 자연수 조건과 식이 완전."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "소수 지수의 네 배분과 각 소수 독립 곱을 표 또는 식으로 짧게 정리하면 충분."
+          }
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "crossBatchNotes": {
+    "notes": [
+      {
+        "status": "ROOT_REVIEWED_PARTIAL_ARC_AND_CONSTRUCTION",
+        "exams": [
+          "26_매산여고_2학기_중간_고1_유사4",
+          "26_팔마고_2학기_중간_고1_유사4"
+        ],
+        "qids": [
+          12,
+          17
+        ],
+        "finding": "접힌 부분은 나타낼 호의 양 끝과 방향을 지정하고 접점에 일치하는지 대조했다. 접힌 원의 중심을 접점에서 반지름만큼 올리는 작도 노드로 표현하며, 현 끝은 실제 두 원의 교점에서 선택한다. 문제 그림에서 유도한 중심 값과 현 길이는 표시하지 않는다. 실물 렌더는 미실행."
+      }
+    ]
+  },
+  "planLint": {
+    "shallow": {
+      "pass": 89,
+      "fail": 0
+    },
+    "full": {
+      "pass": 89,
+      "fail": 0
+    },
+    "visualLayout": "NOT_RUN"
+  }
+}

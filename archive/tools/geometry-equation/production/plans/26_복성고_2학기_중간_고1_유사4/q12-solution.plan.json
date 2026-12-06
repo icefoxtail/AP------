@@ -1,0 +1,89 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "44",
+          "-12",
+          "1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "6",
+        "y": "8"
+      },
+      {
+        "id": "T",
+        "x": "7",
+        "y": "9"
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "k",
+        "slope": "2",
+        "intercept": "-5",
+        "intersectionX": [
+          "7"
+        ]
+      }
+    ],
+    "overlays": {
+      "circles": [
+        {
+          "id": "C",
+          "center": [
+            "0",
+            "0"
+          ],
+          "radiusSquared": "5"
+        }
+      ],
+      "points": [
+        {
+          "id": "S",
+          "x": "2",
+          "y": "-1",
+          "onCircle": "C"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "직선 y=2x−5가 원의 제4사분면 점과 포물선 위의 점에서 각각 한 번 접한다.",
+  "accessibilityDescription": "직선 y=2x−5가 원의 제4사분면 점과 포물선 위의 점에서 각각 한 번 접한다.",
+  "sourceQuote": "기울기가 $2$인 접선을 $2x-y+d=0$이라 하면 $\\d",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "공통 접선과 포물선의 접점",
+      "mappedTo": [
+        "graphPlan.referenceLines.0",
+        "graphPlan.pieces.0",
+        "graphPlan.requiredPoints.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "원과 제4사분면 접점",
+      "mappedTo": [
+        "graphPlan.overlays.circles.0",
+        "graphPlan.overlays.points.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직선 y=2x−5가 원의 제4사분면 점과 포물선 위의 점에서 각각 한 번 접한다."
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "5",
+              "denominator": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "5",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "5",
+              "denominator": "3"
+            },
+            {
+              "kind": "rational",
+              "numerator": "5",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "line",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-5"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "mirror",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-5"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "diag",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "seg0",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "seg1",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "seg2",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "seg3",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "seg4",
+      "refs": [
+        "O",
+        "P"
+      ]
+    }
+  ],
+  "displayLines": [
+    "line",
+    "mirror",
+    "diag"
+  ],
+  "displayCircles": [],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 530
+  },
+  "coordinateLabels": [
+    "A",
+    "B",
+    "P"
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "area",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "A",
+              "P",
+              "B"
+            ]
+          }
+        ],
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "두 축으로 둘러싸인 영역을 대칭축 y=x가 합동인 두 삼각형으로 나눈다.",
+  "accessibilityDescription": "두 축으로 둘러싸인 영역을 대칭축 y=x가 합동인 두 삼각형으로 나눈다.",
+  "sourceQuote": "직선 $\\ell$을 $y=x$에 대하여 대칭이동한 직선은 $",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "대칭인 두 직선과 대칭축",
+      "mappedTo": [
+        "displayLines"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "둘러싸인 사각형 및 분할",
+      "mappedTo": [
+        "planeMarks.regions.0",
+        "displaySegments.4"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 축으로 둘러싸인 영역을 대칭축 y=x가 합동인 두 삼각형으로 나눈다."
+  ]
+}

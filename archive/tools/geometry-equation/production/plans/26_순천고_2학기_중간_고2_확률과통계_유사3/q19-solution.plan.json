@@ -1,0 +1,33 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SLOTS",
+    "slots": [
+      {
+        "count": "4",
+        "title": "첫째"
+      },
+      {
+        "count": "3",
+        "title": "둘째"
+      },
+      {
+        "count": "2",
+        "title": "셋째"
+      }
+    ]
+  },
+  "caption": "여사건에서 비복원으로 세 장 고르기",
+  "accessibilityDescription": "1, 2, 4, 5 중 첫째는 4가지, 둘째는 남은 3가지, 셋째는 남은 2가지라서 24가지이다.",
+  "sourceConditions": [
+    {
+      "id": "q19-1",
+      "condition": "여사건에서 네 장으로부터 재사용 없이 고른 세 자리",
+      "mappedTo": "chart.slots"
+    }
+  ],
+  "newVisualInformation": [
+    "1, 2, 4, 5 중 첫째는 4가지, 둘째는 남은 3가지, 셋째는 남은 2가지라서 24가지이다."
+  ],
+  "sourceQuote": "비복원 추출로 $3$장을 뽑는 전체 경우의 수는 $6\\cdot"
+}

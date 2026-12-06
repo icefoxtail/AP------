@@ -1,0 +1,54 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "M",
+        "name": "음악",
+        "count": "22",
+        "countUnit": "명"
+      },
+      {
+        "id": "A",
+        "name": "미술",
+        "count": "28",
+        "countUnit": "명"
+      }
+    ],
+    "universe": {
+      "name": "U",
+      "count": "45",
+      "countUnit": "명"
+    },
+    "elements": [
+      {
+        "text": "6명",
+        "in": []
+      }
+    ]
+  },
+  "caption": "음악·미술 두 집합의 겹치는 부분과 두 과목을 모두 선택하지 않은 학생을 구별한다.",
+  "accessibilityDescription": "전체는 45명, 음악은 22명, 미술은 28명이다. 두 원 바깥은 6명이다. 두 원의 겹친 부분은 둘 다 선택한 학생이고 미술 원의 나머지는 미술만 선택한 학생이다.",
+  "sourceQuote": "음악을 선택한 학생의 집합을 $M$, 미술을 선택한 학",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "음악 22명과 미술 28명",
+      "mappedTo": "diagram.sets"
+    },
+    {
+      "id": "c2",
+      "condition": "전체 45명",
+      "mappedTo": "diagram.universe"
+    },
+    {
+      "id": "c3",
+      "condition": "두 원 바깥의 6명",
+      "mappedTo": "diagram.elements[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "전체에서 바깥을 빼는 경우와 두 집합의 중복을 세는 경우의 차이를 보여 준다."
+  ]
+}

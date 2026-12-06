@@ -1,0 +1,54 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "elements": [
+      {
+        "text": "1",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "2",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "3",
+        "in": [
+          "B"
+        ]
+      }
+    ],
+    "shade": "(A-B)∪(B-A)"
+  },
+  "sourceQuote": "드모르간 법칙에 의하여",
+  "caption": "S(A,B)의 원소는 한 집합에만 속한다. 두 집합의 바깥쪽 두 영역을 색칠했으며, 예시 1은 공통 영역에 있다.",
+  "accessibilityDescription": "S(A,B)의 원소는 한 집합에만 속한다. 두 집합의 바깥쪽 두 영역을 색칠했으며, 예시 1은 공통 영역에 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대칭차 영역 A−B와 B−A",
+      "mappedTo": "diagram.shade"
+    },
+    {
+      "id": "c2",
+      "condition": "ㄷ 반례에 쓰인 A,B 원소 배치",
+      "mappedTo": "diagram.elements"
+    }
+  ],
+  "newVisualInformation": [
+    "합집합에서 S를 제외하면 교집합만 남음을 영역으로 읽는다."
+  ]
+}

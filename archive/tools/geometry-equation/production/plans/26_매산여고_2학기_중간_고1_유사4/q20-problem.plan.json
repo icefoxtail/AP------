@@ -1,0 +1,116 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.4,
+      3.5,
+      -0.5,
+      3.7
+    ],
+    "curves": [
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "16/5"
+        ],
+        "label": "y=x",
+        "color": "BLUE"
+      },
+      {
+        "id": "steep",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "23/20"
+        ],
+        "label": "y=3x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "3",
+          "y": "1"
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "2"
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "3"
+        },
+        {
+          "id": "D",
+          "x": "3/2",
+          "y": "3/2"
+        },
+        {
+          "id": "E",
+          "x": "3/5",
+          "y": "9/5"
+        }
+      ],
+      "segments": [
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C",
+          "dashed": true
+        }
+      ],
+      "polygons": []
+    }
+  },
+  "sourceQuote": "아래 그림과 같이 좌표평면 위에",
+  "caption": "이등변삼각형과 두 직선의 교점",
+  "accessibilityDescription": "원점 O, y축 위의 B, 제1사분면의 A를 이었다. A를 y=x에 대칭한 C가 y=3x 위에 있고 AB는 y=x에서 D, y=3x에서 E와 만난다. 점의 좌표와 각도 표시는 없다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "이등변삼각형과 두 직선의 교점",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 이등변삼각형과 반사·교차를 복원한다. E의 직각 및 외접원의 지름은 표시하지 않는다."
+  ]
+}

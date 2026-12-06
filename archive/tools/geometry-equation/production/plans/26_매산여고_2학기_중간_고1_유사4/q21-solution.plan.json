@@ -1,0 +1,39 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "X"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "elements": [],
+    "subset": [
+      "A",
+      "X",
+      "B"
+    ]
+  },
+  "sourceQuote": "포함 관계는 $A\\subset X\\subset B$",
+  "caption": "세 집합의 포함 구조",
+  "accessibilityDescription": "세 원은 안에서부터 A, X, B이다. 중간 집합 X의 일반적인 모습을 그렸고, A 또는 B와 같아지는 두 경계 경우도 포함 관계 단계에서는 허용된다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "세 집합의 포함 구조",
+      "mappedTo": [
+        "diagram.sets",
+        "diagram.subset"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A의 원소는 반드시 들어가고 B 밖의 원소는 올 수 없다는 선택 구조를 도식화한다."
+  ]
+}
