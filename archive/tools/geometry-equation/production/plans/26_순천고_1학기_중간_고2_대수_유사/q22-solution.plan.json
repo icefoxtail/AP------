@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-2, 6, 5, 19],
+    "curves": [
+      {
+        "id": "T",
+        "kind": "Y_OF_X",
+        "coefficients": ["12", "4", "-1"],
+        "domain": ["-1", "5"],
+        "label": "T",
+        "color": "BLUE"
+      },
+      {
+        "id": "min",
+        "kind": "LINE",
+        "coefficients": ["7", "0"],
+        "domain": ["-1", "5"],
+        "label": "y=7",
+        "style": "DASHED",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": ["-1", "2", "5"],
+      "y": ["7", "16"]
+    },
+    "overlays": {
+      "points": [
+        { "id": "L", "x": "-1", "y": "7" },
+        { "id": "V", "x": "2", "y": "16" },
+        { "id": "R", "x": "5", "y": "7" }
+      ]
+    }
+  },
+  "caption": "진수 t=16−(x−2)²은 −1≤x≤5에서 양끝의 값이 7이고 꼭짓점의 값이 16이다. 밑 0<a<1인 로그함수의 최댓값은 t=7에서 정해진다.",
+  "accessibilityDescription": "아래로 열린 포물선 T의 꼭짓점은 (2,16)이고, 양쪽 끝점 (−1,7), (5,7)이 같은 높이에 있다. 수평선 y=7은 진수의 최솟값이다.",
+  "sourceQuote": "$x=-1$ 또는 $x=5$일 때 $t=7$",
+  "sourceConditions": [
+    {
+      "id": "quadratic",
+      "condition": "t=−x²+4x+12=16−(x−2)²",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "left_min",
+      "condition": "x=−1에서 t=7",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "vertex",
+      "condition": "x=2에서 t=16",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "right_min",
+      "condition": "x=5에서 t=7",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "진수 포물선의 꼭짓점과 같은 높이의 양 끝점으로 정의역에서 7≤t≤16임을 보이고, 감소 로그의 최댓값이 양 끝점의 작은 진수에서 생김을 설명한다."
+  ]
+}
