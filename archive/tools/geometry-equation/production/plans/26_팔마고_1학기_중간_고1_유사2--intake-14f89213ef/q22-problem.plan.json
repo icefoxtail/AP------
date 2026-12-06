@@ -1,0 +1,103 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "1",
+          "-2",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "1",
+          "2",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "1",
+          "-2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "0",
+        "y": "1"
+      },
+      {
+        "x": "2",
+        "y": "1"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "0",
+        "y": "1",
+        "marker": "NONE"
+      },
+      {
+        "id": "B",
+        "x": "2",
+        "y": "1",
+        "marker": "NONE"
+      },
+      {
+        "id": "V",
+        "x": "1",
+        "y": "2",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": []
+    },
+    "functionName": "h",
+    "domain": [
+      -1.8,
+      4
+    ],
+    "viewport": [
+      -2.1,
+      4.3,
+      -0.7,
+      6
+    ],
+    "coordinateBand": {
+      "hide": [
+        "A",
+        "B",
+        "V"
+      ]
+    }
+  },
+  "sourceQuote": "함수 $y=h(x)$의 그래프가 서로 다른",
+  "caption": "구간별로 정의된 h의 그래프",
+  "accessibilityDescription": "x=0과 x=2 바깥은 위로 열린 곡선의 두 갈래이고, 그 사이에서는 아래로 열린 곡선 조각이다. 움직이는 직선과 교점 수는 표시하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "구간별로 정의된 h의 그래프",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "발문에 있는 함수 자체의 조각 연결만 나타내고 답을 주는 직선은 넣지 않는다."
+  ]
+}

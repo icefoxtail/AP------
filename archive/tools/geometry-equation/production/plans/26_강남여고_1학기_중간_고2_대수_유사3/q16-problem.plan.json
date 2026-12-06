@@ -1,0 +1,57 @@
+{
+  "capability": "exponential-affine-spike-v1",
+  "graphPlan": {
+    "family": "exponential-affine",
+    "base": "2",
+    "coefficients": [
+      "1",
+      "1/3",
+      "0"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      7
+    ],
+    "viewport": [
+      -1,
+      7,
+      -1,
+      6
+    ],
+    "axisTickValues": {
+      "x": [
+        6
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "right",
+          "x": "6"
+        }
+      ]
+    }
+  },
+  "caption": "곡선과 세 직선이 둘러싸는 부분",
+  "accessibilityDescription": "증가하는 지수곡선과 두 좌표축, x=6이 경계다. 정수 좌표 점은 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q16-1",
+      "condition": "주어진 지수함수, x=6 및 좌표축",
+      "mappedTo": "graphPlan.overlays.lines"
+    },
+    {
+      "id": "q16-2",
+      "condition": "지수함수의 기저와 증가율",
+      "mappedTo": "graphPlan.coefficients"
+    }
+  ],
+  "newVisualInformation": [
+    "증가하는 지수곡선과 두 좌표축, x=6이 경계다. 정수 좌표 점은 표시하지 않는다."
+  ],
+  "sourceQuote": "지수함수 $y=2^{\\frac{x}{3}}$의 그래프와 $x$"
+}

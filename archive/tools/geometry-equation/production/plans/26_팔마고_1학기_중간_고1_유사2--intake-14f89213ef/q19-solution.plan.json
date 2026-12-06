@@ -1,0 +1,144 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rb",
+      "refs": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lBC",
+        "ownerSegment": "sBC",
+        "text": "a"
+      },
+      {
+        "id": "lCA",
+        "ownerSegment": "sCA",
+        "text": "b"
+      },
+      {
+        "id": "lAB",
+        "ownerSegment": "sAB",
+        "text": "c"
+      }
+    ]
+  },
+  "sourceQuote": "빗변의 길이가 $b$인 직각삼각형",
+  "caption": "길이 b가 직각 맞은편에 놓이는 삼각형",
+  "accessibilityDescription": "AB는 c, BC는 a, AC는 b이다. B에서 직각이고 AC가 빗변인 대표 직각삼각형이다. 숫자 길이는 표시하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "길이 b가 직각 맞은편에 놓이는 삼각형",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "rightAngles",
+        "planeMarks.expressionLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "표준 변 표기 a,b,c와 직각 꼭짓점 B를 대응시켜 피타고라스 정리의 역에서 각을 찾는 단계를 드러낸다."
+  ]
+}

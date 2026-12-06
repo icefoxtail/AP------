@@ -1,0 +1,141 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "REGULAR_POLYHEDRON",
+      "faces": 4,
+      "side": 12,
+      "names": "BCDA",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "midpoint": [
+              "A",
+              "C"
+            ]
+          }
+        },
+        {
+          "id": "N",
+          "at": {
+            "midpoint": [
+              "A",
+              "D"
+            ]
+          }
+        },
+        {
+          "id": "G",
+          "at": {
+            "projection": {
+              "from": "A",
+              "plane": [
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          }
+        },
+        {
+          "id": "M′",
+          "at": {
+            "projection": {
+              "from": "M",
+              "plane": [
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          }
+        },
+        {
+          "id": "N′",
+          "at": {
+            "projection": {
+              "from": "N",
+              "plane": [
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "A",
+      "to": "G",
+      "role": "REF",
+      "style": "DASHED"
+    },
+    {
+      "from": "M",
+      "to": "M′",
+      "role": "REF",
+      "style": "DASHED"
+    },
+    {
+      "from": "N",
+      "to": "N′",
+      "role": "REF",
+      "style": "DASHED"
+    },
+    {
+      "from": "B",
+      "to": "M′",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "B",
+      "to": "N′",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "M′",
+      "to": "N′",
+      "role": "ACCENT",
+      "style": "AUTO"
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "B",
+        "M′",
+        "N′"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "caption": "세 꼭짓점을 밑면에 옮긴 정사영 삼각형을 표시한다.",
+  "accessibilityDescription": "A는 G로, M과 N은 각각 M′과 N′으로 밑면에 내려간다. B는 그대로이고 M′N′은 CD와 평행이다.",
+  "sourceQuote": "정사영은 삼각형 $BM'N'$이다.\n삼각형 $BCD$에",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정사영하는 세 점",
+      "mappedTo": "solids[0].points"
+    },
+    {
+      "id": "c2",
+      "condition": "내려가는 투영선",
+      "mappedTo": "segments"
+    },
+    {
+      "id": "c3",
+      "condition": "밑면의 정사영 삼각형",
+      "mappedTo": "highlights[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "평행한 두 밑변과 밑면 높이의 비를 읽을 수 있다."
+  ]
+}

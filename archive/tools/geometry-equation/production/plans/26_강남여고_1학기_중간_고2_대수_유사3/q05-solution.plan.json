@@ -1,0 +1,162 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "-12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "H",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "oh",
+      "refs": [
+        "O",
+        "H"
+      ]
+    },
+    {
+      "id": "hp",
+      "refs": [
+        "H",
+        "P"
+      ]
+    },
+    {
+      "id": "op",
+      "refs": [
+        "O",
+        "P"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "x",
+        "from": "H",
+        "to": "O",
+        "label": "5",
+        "side": "ABOVE",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "y",
+        "from": "H",
+        "to": "P",
+        "label": "12",
+        "side": "LEFT",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "r",
+        "from": "P",
+        "to": "O",
+        "label": "13",
+        "side": "BELOW",
+        "style": "BAR",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 610,
+    "height": 440
+  },
+  "rightAngles": [
+    {
+      "id": "right",
+      "refs": [
+        "O",
+        "H",
+        "P"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "caption": "제3사분면 점의 수평·수직 성분",
+  "accessibilityDescription": "P는 원점에서 왼쪽으로 5, 아래로 12만큼 떨어져 있고 원점까지 거리는 13이다.",
+  "sourceConditions": [
+    {
+      "id": "q5-1",
+      "condition": "제3사분면의 점 P의 좌표",
+      "mappedTo": "mathPlan.nodes[2]"
+    },
+    {
+      "id": "q5-2",
+      "condition": "직각삼각형의 5,12,13 길이",
+      "mappedTo": "planeMarks.dimensions"
+    }
+  ],
+  "newVisualInformation": [
+    "P는 원점에서 왼쪽으로 5, 아래로 12만큼 떨어져 있고 원점까지 거리는 13이다."
+  ],
+  "sourceQuote": "점 $P(-5,-12)$에 대하여 $r = \\overline{"
+}

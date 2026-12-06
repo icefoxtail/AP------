@@ -1,0 +1,56 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "짝수 n",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3/4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "홀수 n",
+        "pieces": [
+          {
+            "lo": {
+              "value": "7/4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "반각을 π 단위로 나타낸 두 범위"
+  },
+  "caption": "반각을 π 단위로 나타낸 두 범위",
+  "accessibilityDescription": "한 바퀴로 줄이면 각을 π로 나눈 값이 3/4과 1 사이 또는 7/4과 2 사이다. 양쪽 끝은 포함하지 않아 제2 또는 제4사분면이다.",
+  "sourceConditions": [
+    {
+      "id": "q22-1",
+      "condition": "π 단위 t의 부등식별 열린·닫힌 해집합",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "$\\theta$가 제4사분면의 각이므로 정수 $n$에 대하여 "
+    }
+  ],
+  "newVisualInformation": [
+    "한 바퀴로 줄이면 각을 π로 나눈 값이 3/4과 1 사이 또는 7/4과 2 사이다. 양쪽 끝은 포함하지 않아 제2 또는 제4사분면이다."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          null,
+          -1
+        ],
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "-5",
+          "0",
+          "1"
+        ],
+        "domain": [
+          -1,
+          2
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "-1",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          2,
+          null
+        ],
+        "start": "CLOSED"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0,
+        "y": -5
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "2"
+      ],
+      "y": []
+    },
+    "functionName": "h"
+  },
+  "caption": "경계에서 열린 점과 닫힌 점을 다르게 표시한 함수 h의 그래프.",
+  "accessibilityDescription": "왼쪽·가운데·오른쪽 포물선을 그리고 두 경계에서 포함되는 점을 구분한다.",
+  "sourceQuote": "[서술형 4] 두 이차함수 $f(x)=-(x-1)^2$, ",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "바깥 두 구간과 안쪽 열린 구간",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽·가운데·오른쪽 포물선을 그리고 두 경계에서 포함되는 점을 구분한다."
+  ]
+}

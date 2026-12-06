@@ -1,0 +1,93 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 6,
+        "depth": 6
+      },
+      "height": 6,
+      "names": "ABCDEFGH",
+      "points": [
+        {
+          "id": "P",
+          "at": {
+            "midpoint": [
+              "A",
+              "E"
+            ]
+          }
+        },
+        {
+          "id": "Q",
+          "at": {
+            "divide": [
+              "B",
+              "C"
+            ],
+            "ratio": "1:2"
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "D",
+      "to": "P",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "P",
+      "to": "Q",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "Q",
+      "to": "D",
+      "role": "ACCENT",
+      "style": "AUTO"
+    }
+  ],
+  "dims": [
+    {
+      "edge": "AB"
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "D",
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "caption": "정육면체에서 P와 Q의 위치 및 넓이를 묻는 삼각형을 표시한다.",
+  "accessibilityDescription": "P는 AE의 중점이다. Q는 BC를 B에서부터 1대 2로 나눈 점이다. D,P,Q를 이은 삼각형이 목표이다.",
+  "sourceQuote": "모서리 $AE$의 중점을 $P$, 모서리 $BC$를 $",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정육면체 한 모서리 6",
+      "mappedTo": "solids[0].base.width"
+    },
+    {
+      "id": "c2",
+      "condition": "중점 P와 내분점 Q",
+      "mappedTo": "solids[0].points"
+    },
+    {
+      "id": "c3",
+      "condition": "목표 삼각형",
+      "mappedTo": "highlights[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 면의 두 점을 정확한 위치에 놓고 삼각형을 읽는다."
+  ]
+}

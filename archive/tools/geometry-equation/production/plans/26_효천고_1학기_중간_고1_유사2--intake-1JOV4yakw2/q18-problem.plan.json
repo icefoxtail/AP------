@@ -1,0 +1,115 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "16",
+          "-10",
+          "1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "P",
+        "x": "5",
+        "y": "-9"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": []
+    },
+    "coordinateBand": {
+      "hide": [
+        "P"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "pb",
+        "slope": "3",
+        "intercept": "-24",
+        "hideLabel": true,
+        "intersectionX": [
+          "5",
+          "8"
+        ]
+      },
+      {
+        "id": "aq",
+        "slope": "3",
+        "intercept": "-6",
+        "hideLabel": true,
+        "intersectionX": [
+          "2",
+          "11"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "0"
+        },
+        {
+          "id": "Q",
+          "x": "11",
+          "y": "27"
+        },
+        {
+          "id": "R",
+          "x": "11",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "QR",
+          "from": "Q",
+          "to": "R",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "포물선 위의 A, B, P, Q와 수선의 발 R을 나타낸 예시.",
+  "accessibilityDescription": "두 평행선과 포물선의 교점들, Q에서 x축으로 내린 수선을 표시한다.",
+  "sourceQuote": "최고차항의 계수가 $1$인 이차함수 $y=f(x)$의 그래",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "포물선·꼭짓점·A,B",
+      "mappedTo": [
+        "graphPlan.pieces.0",
+        "graphPlan.requiredPoints.0",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "AQ와 PB의 평행 및 QR 수선",
+      "mappedTo": [
+        "graphPlan.referenceLines",
+        "graphPlan.overlays.segments.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 평행선과 포물선의 교점들, Q에서 x축으로 내린 수선을 표시한다."
+  ]
+}

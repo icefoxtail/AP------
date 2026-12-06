@@ -1,0 +1,71 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "15",
+    "bSquared": "10",
+    "major": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "3",
+      "branch": "POS",
+      "coordinates": true
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "5",
+      "y": "0",
+      "coordinates": true
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "0",
+      "y": "5",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "t",
+      "tangent": true,
+      "at": "P",
+      "label": "x+y=5"
+    }
+  ],
+  "caption": "접선이 두 좌표축에서 같은 값의 절편을 갖는다.",
+  "accessibilityDescription": "접점은 (3,2)이다. 접선은 가로축의 (5,0)과 세로축의 (0,5)에서 만난다.",
+  "sourceQuote": "접선과 $x$축, $y$축의 교점은 각각 $A(5, 0",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "타원 위 접점",
+      "mappedTo": "points[1]"
+    },
+    {
+      "id": "c2",
+      "condition": "접선의 두 절편",
+      "mappedTo": "points[2]"
+    },
+    {
+      "id": "c3",
+      "condition": "접선",
+      "mappedTo": "lines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "접점과 두 절편이 각각 어떤 위치인지 보여 준다."
+  ]
+}

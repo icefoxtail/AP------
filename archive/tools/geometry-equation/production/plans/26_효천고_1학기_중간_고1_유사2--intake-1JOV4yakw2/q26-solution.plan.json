@@ -1,0 +1,113 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          null,
+          -1
+        ],
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "-5",
+          "0",
+          "1"
+        ],
+        "domain": [
+          -1,
+          2
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "-1",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          2,
+          null
+        ],
+        "start": "CLOSED"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0,
+        "y": -5
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "2"
+      ],
+      "y": []
+    },
+    "functionName": "h",
+    "layout": "SHARED",
+    "xWindow": [
+      -4,
+      4
+    ],
+    "referenceCurves": [
+      {
+        "id": "l",
+        "pieces": [
+          {
+            "coefficients": [
+              "-6",
+              "5/2"
+            ],
+            "domain": [
+              -4,
+              4
+            ],
+            "start": "CLOSED",
+            "end": "CLOSED"
+          }
+        ],
+        "style": "DASHED",
+        "name": "l",
+        "requiredPoints": [],
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        }
+      }
+    ]
+  },
+  "caption": "기울기가 5/2인 직선은 x=2에서 포함된 오른쪽 조각과 만난다.",
+  "accessibilityDescription": "직선과 바깥 조각 두 곳 및 안쪽 조각 한 곳이 만나며, 경계의 열린 끝은 세지 않는다.",
+  "sourceQuote": "바깥 구간에서 교점의 $x$좌표는 $P(x)=x^2+(m-",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "바깥 두 구간과 안쪽 열린 구간",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "경계 기울기 5/2 직선",
+      "mappedTo": [
+        "graphPlan.referenceCurves.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직선과 바깥 조각 두 곳 및 안쪽 조각 한 곳이 만나며, 경계의 열린 끝은 세지 않는다."
+  ]
+}

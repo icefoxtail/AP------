@@ -1,0 +1,107 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 6,
+        "depth": 6
+      },
+      "height": 6,
+      "names": "ABCDV",
+      "points": [
+        {
+          "id": "O",
+          "at": {
+            "base": "center"
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "V",
+      "to": "O",
+      "role": "REF",
+      "style": "DASHED"
+    },
+    {
+      "from": "O",
+      "to": "A",
+      "role": "REF",
+      "style": "DASHED"
+    },
+    {
+      "from": "V",
+      "to": "A",
+      "role": "ACCENT",
+      "style": "AUTO"
+    }
+  ],
+  "dims": [
+    {
+      "from": "O",
+      "to": "A"
+    },
+    {
+      "from": "V",
+      "to": "O"
+    }
+  ],
+  "marks": {
+    "angles": [
+      {
+        "refs": [
+          "V",
+          "A",
+          "O"
+        ],
+        "arcs": 1,
+        "label": "\\theta"
+      }
+    ],
+    "rightAngles": [
+      {
+        "at": "O",
+        "refs": [
+          "V",
+          "A"
+        ]
+      }
+    ]
+  },
+  "caption": "직각삼각형 VOA에서 밑면 위 정사영 AO와 높이 VO를 읽는다.",
+  "accessibilityDescription": "O에서 높이 VO와 밑면 위 선분 AO가 직각을 이룬다. 세타는 A에서 읽는다.",
+  "sourceQuote": "직각삼각형 $VOA$에서\n$$\\cos\\theta = \\",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정사영이 포함된 삼각형",
+      "mappedTo": "highlights[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "AO와 VO의 직각",
+      "mappedTo": "marks.rightAngles[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "밑변과 높이의 산출 길이",
+      "mappedTo": "dims"
+    }
+  ],
+  "newVisualInformation": [
+    "코사인식의 인접변과 높이를 구분한다."
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "V",
+        "O",
+        "A"
+      ]
+    }
+  ]
+}

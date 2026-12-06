@@ -1,0 +1,102 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "사인 하한",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "7/6",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "11/6",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "사인 상한",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "1/2",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "1/2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "둘째 부등식",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "3/4",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "7/4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "x를 π로 나눈 t의 세 조건"
+  },
+  "caption": "x를 π로 나눈 t의 세 조건",
+  "accessibilityDescription": "가로축 t=x/π에서 세 줄이 겹치는 곳은 0 이상 1/2 미만, 1/2 초과 3/4 미만, 11/6 초과 2 미만이다.",
+  "sourceConditions": [
+    {
+      "id": "q25-1",
+      "condition": "π 단위 t의 부등식별 열린·닫힌 해집합",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "첫 번째 부등식에 $\\cos^2 x = 1 - \\sin^2 x"
+    }
+  ],
+  "newVisualInformation": [
+    "가로축 t=x/π에서 세 줄이 겹치는 곳은 0 이상 1/2 미만, 1/2 초과 3/4 미만, 11/6 초과 2 미만이다."
+  ]
+}

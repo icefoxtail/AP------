@@ -1,0 +1,50 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "TAN",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "-1",
+        "1"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "-1/2",
+        "1/2"
+      ],
+      "y": []
+    }
+  },
+  "caption": "탄젠트가 정의되지 않는 x",
+  "accessibilityDescription": "탄젠트의 가지는 x=−π/2, π/2에서 끊어진다. 이 값들은 정의역에 포함되지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q7-1",
+      "condition": "탄젠트식",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q7-2",
+      "condition": "탄젠트의 정의역에서 제외하는 좌우 점근선",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    }
+  ],
+  "newVisualInformation": [
+    "탄젠트의 가지는 x=−π/2, π/2에서 끊어진다. 이 값들은 정의역에 포함되지 않는다."
+  ],
+  "sourceQuote": "\\text{③ } & y=\\tan x \\text{의 정의역은 "
+}

@@ -1,0 +1,52 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "TAN",
+    "coefficients": [
+      "-3",
+      "1/4",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "-3",
+        "7"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2",
+        "4",
+        "6"
+      ],
+      "y": []
+    }
+  },
+  "caption": "탄젠트에서 4π 간격으로 반복되는 가지",
+  "accessibilityDescription": "y=−3tan(x/4)는 감소하는 가지가 4π마다 반복된다. 수직 점근선은 −2π, 2π, 6π에서 보이고 값은 위아래로 제한되지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q15-1",
+      "condition": "x 앞 계수 1/4인 탄젠트와 세로방향 반전",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q15-2",
+      "condition": "표시된 주기와 점근선 위치",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    }
+  ],
+  "newVisualInformation": [
+    "y=−3tan(x/4)는 감소하는 가지가 4π마다 반복된다. 수직 점근선은 −2π, 2π, 6π에서 보이고 값은 위아래로 제한되지 않는다."
+  ],
+  "sourceQuote": "$\\begin{aligned} \\text{ㄱ. } & \\tex"
+}

@@ -1,0 +1,167 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          15,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          0,
+          20,
+          0
+        ]
+      },
+      {
+        "id": "P",
+        "at": [
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "id": "H",
+        "at": [
+          "48/5",
+          "36/5",
+          0
+        ]
+      }
+    ],
+    "planes": [
+      {
+        "id": "alpha",
+        "name": "\\alpha",
+        "through": [
+          "A",
+          "B",
+          "C"
+        ],
+        "extent": {
+          "center": [
+            7,
+            9,
+            0
+          ],
+          "u": [
+            9,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            11,
+            0
+          ]
+        }
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B",
+        "role": "REF",
+        "style": "AUTO"
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "role": "REF",
+        "style": "AUTO"
+      },
+      {
+        "from": "B",
+        "to": "H",
+        "role": "REF",
+        "style": "AUTO"
+      },
+      {
+        "from": "H",
+        "to": "C",
+        "role": "REF",
+        "style": "AUTO"
+      },
+      {
+        "from": "P",
+        "to": "A",
+        "role": "ACCENT",
+        "style": "AUTO"
+      },
+      {
+        "from": "A",
+        "to": "H",
+        "role": "ACCENT",
+        "style": "AUTO"
+      },
+      {
+        "from": "P",
+        "to": "H",
+        "role": "ACCENT",
+        "style": "AUTO"
+      }
+    ]
+  },
+  "caption": "PA와 AH 그리고 BC까지의 거리 PH가 이루는 직각삼각형을 표시한다.",
+  "accessibilityDescription": "A에서 BC에 수선을 내린 점이 H이다. P에서 H를 이은 PH도 BC와 직각이라 요구한 거리 13에 해당한다.",
+  "sourceQuote": "삼수선 정리에 의해 $PH\\perp BC$이다.\n따라서",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "밑면에서의 수선",
+      "mappedTo": "space.segments[5]"
+    },
+    {
+      "id": "c2",
+      "condition": "점에서 직선까지의 최단 선분",
+      "mappedTo": "space.segments[6]"
+    },
+    {
+      "id": "c3",
+      "condition": "삼수선 및 삼각형 PAH의 직각",
+      "mappedTo": "marks.rightAngles"
+    }
+  ],
+  "newVisualInformation": [
+    "평면에 내린 수선 PA와 직선에 내린 수선 PH를 구별한다."
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "A",
+        "refs": [
+          "P",
+          "H"
+        ]
+      },
+      {
+        "at": "H",
+        "refs": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "at": "H",
+        "refs": [
+          "P",
+          "C"
+        ]
+      }
+    ]
+  }
+}

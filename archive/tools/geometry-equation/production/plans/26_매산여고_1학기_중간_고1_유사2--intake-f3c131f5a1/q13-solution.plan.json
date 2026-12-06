@@ -1,0 +1,140 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "k=6일 때 접함"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "6",
+                "-3",
+                "1"
+              ],
+              "domain": [
+                "-1",
+                "5"
+              ],
+              "color": "BLUE",
+              "label": "y=x^2-3*x+6"
+            },
+            {
+              "id": "g",
+              "kind": "LINE",
+              "coefficients": [
+                "2",
+                "1"
+              ],
+              "domain": [
+                "-1",
+                "5"
+              ],
+              "color": "WARM",
+              "label": "y=x+2"
+            }
+          ],
+          "viewport": [
+            -1.5,
+            5.4,
+            -1,
+            10
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "T",
+                "x": "2",
+                "y": "4"
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [
+              2
+            ],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "k=7일 때 만나지 않음"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "7",
+                "-3",
+                "1"
+              ],
+              "domain": [
+                "-1",
+                "5"
+              ],
+              "color": "BLUE",
+              "label": "y=x^2-3*x+7"
+            },
+            {
+              "id": "g",
+              "kind": "LINE",
+              "coefficients": [
+                "2",
+                "1"
+              ],
+              "domain": [
+                "-1",
+                "5"
+              ],
+              "color": "WARM",
+              "label": "y=x+2"
+            }
+          ],
+          "viewport": [
+            -1.5,
+            5.4,
+            -1,
+            10
+          ],
+          "overlays": {
+            "points": []
+          },
+          "axisTickValues": {
+            "x": [
+              2
+            ],
+            "y": []
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "그래프가 직선과 만나지 않으므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "그래프가 직선과 만나지 않으므로",
+      "mappedTo": [
+        "panels.0.plan.graphPlan",
+        "panels.1.plan.graphPlan"
+      ]
+    }
+  ],
+  "caption": "접하던 포물선을 올리면 직선과 교점이 사라진다.",
+  "newVisualInformation": [
+    "접하는 경계 k=6과 그 다음 자연수 k=7을 대비한다."
+  ]
+}

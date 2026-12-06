@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -3,
+      5,
+      -7,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2-2*x+3"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=2*x-2"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "-6",
+          "4"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "color": "GREEN",
+        "label": "y=4*x-6"
+      },
+      {
+        "id": "j",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-2"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "color": "ROSE",
+        "label": "y=-2*x+3"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "6",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 만나는 직선은 (나), (다)이다.",
+  "caption": "(가)는 포물선과 만나지 않고, (나)는 (3,6), (다)는 (0,3)에서 각각 접한다.",
+  "accessibilityDescription": "(가)는 포물선과 만나지 않고, (나)는 (3,6), (다)는 (0,3)에서 각각 접한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "포물선과 보기의 세 직선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "서로 다른 두 접점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "판별식이 0인 두 직선과 음수인 직선을 한 좌표평면에서 구분한다."
+  ]
+}

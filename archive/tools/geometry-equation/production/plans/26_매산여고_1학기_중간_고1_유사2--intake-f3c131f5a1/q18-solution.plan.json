@@ -1,0 +1,76 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "14",
+          "-13",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=3*x^2-13*x+14"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "WARM",
+        "label": "y=8-x"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      4.5,
+      -2,
+      16
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2-sqrt(2)",
+          "y": "6+sqrt(2)"
+        },
+        {
+          "id": "B",
+          "x": "2+sqrt(2)",
+          "y": "6-sqrt(2)"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "이차식 $f(x)-(8-x)$는",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이차식 $f(x)-(8-x)$는",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "두 근에서 포물선과 직선이 만난다.",
+  "newVisualInformation": [
+    "공통으로 갖는 두 함수값을 통해 f(x)-(8-x)의 두 영점을 읽는다."
+  ]
+}

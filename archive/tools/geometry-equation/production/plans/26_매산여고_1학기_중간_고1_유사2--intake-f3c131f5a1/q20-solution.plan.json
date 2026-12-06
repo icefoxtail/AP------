@@ -1,0 +1,152 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "a=2: 두 값이 같음"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "6",
+                "4",
+                "-1"
+              ],
+              "domain": [
+                "0",
+                "12"
+              ],
+              "color": "BLUE",
+              "label": "y=-(x-2)^2+10"
+            }
+          ],
+          "viewport": [
+            -0.8,
+            12.6,
+            -31,
+            13
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "0",
+                "y": "6"
+              },
+              {
+                "id": "B",
+                "x": "6",
+                "y": "-6"
+              },
+              {
+                "id": "V",
+                "x": "2",
+                "y": "10"
+              }
+            ],
+            "guides": [
+              {
+                "id": "g6",
+                "from": "B",
+                "axis": "x"
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [
+              6
+            ],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "a=4: 왼쪽 끝이 낮음"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "-6",
+                "8",
+                "-1"
+              ],
+              "domain": [
+                "0",
+                "12"
+              ],
+              "color": "BLUE",
+              "label": "y=-(x-4)^2+10"
+            }
+          ],
+          "viewport": [
+            -0.8,
+            12.6,
+            -31,
+            13
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "0",
+                "y": "-6"
+              },
+              {
+                "id": "B",
+                "x": "6",
+                "y": "6"
+              },
+              {
+                "id": "V",
+                "x": "4",
+                "y": "10"
+              }
+            ],
+            "guides": [
+              {
+                "id": "g6",
+                "from": "B",
+                "axis": "x"
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [
+              6
+            ],
+            "y": []
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "최솟값도 $f(6)$이므로 조건 (나)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최솟값도 $f(6)$이므로 조건 (나)",
+      "mappedTo": [
+        "panels.0.plan.graphPlan",
+        "panels.1.plan.graphPlan"
+      ]
+    }
+  ],
+  "caption": "두 구간이 만나는 x=6과 왼쪽 끝 높이를 비교한다.",
+  "newVisualInformation": [
+    "a가 경계 3을 지나면 첫 구간의 최솟값이 다른 끝으로 바뀐다."
+  ]
+}

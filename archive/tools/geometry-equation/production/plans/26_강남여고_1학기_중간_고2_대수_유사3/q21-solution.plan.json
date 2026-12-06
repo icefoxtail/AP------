@@ -1,0 +1,76 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "1",
+      "2",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1/3",
+        "2/3",
+        "1",
+        "4/3",
+        "5/3"
+      ],
+      "y": [
+        "-1/2",
+        "1"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h1",
+        "y": "1",
+        "intersectionCount": 2,
+        "color": "BLUE",
+        "endCrossing": true
+      },
+      {
+        "id": "h2",
+        "y": "-1/2",
+        "intersectionCount": 4,
+        "color": "WARM"
+      }
+    ]
+  },
+  "caption": "두 높이와 만나는 여섯 해",
+  "accessibilityDescription": "코사인 곡선이 높이 1과 두 번, 높이 −1/2와 네 번 만난다. 왼쪽 끝 x=0은 포함하고 오른쪽 끝 2π는 제외한다.",
+  "sourceConditions": [
+    {
+      "id": "q21-1",
+      "condition": "두 주기를 포함하는 cos 2x",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q21-2",
+      "condition": "분리한 높이 1과 −1/2",
+      "mappedTo": "graphPlan.referenceLines"
+    },
+    {
+      "id": "q21-3",
+      "condition": "0 닫힘, 2π 열림",
+      "mappedTo": "graphPlan.sourceDomain"
+    }
+  ],
+  "newVisualInformation": [
+    "코사인 곡선이 높이 1과 두 번, 높이 −1/2와 네 번 만난다. 왼쪽 끝 x=0은 포함하고 오른쪽 끝 2π는 제외한다."
+  ],
+  "sourceQuote": "$|4\\cos 2x - 1|=3$에서 $4\\cos 2x - 1"
+}

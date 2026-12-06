@@ -1,0 +1,119 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=(x-2)^2+1"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "color": "GREEN",
+        "label": "y=-(x-1)^2+8"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=4"
+      }
+    ],
+    "viewport": [
+      -2.5,
+      5.5,
+      -1,
+      10
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "(3-sqrt(13))/2",
+          "y": "(9+sqrt(13))/2"
+        },
+        {
+          "id": "Q",
+          "x": "(3+sqrt(13))/2",
+          "y": "(9-sqrt(13))/2"
+        },
+        {
+          "id": "X0",
+          "x": "2-sqrt(3)",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "X1",
+          "x": "2+sqrt(3)",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "X2",
+          "x": "-1",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "X3",
+          "x": "3",
+          "y": "4",
+          "unnamed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        1,
+        4,
+        8
+      ]
+    }
+  },
+  "sourceQuote": "두 교점의 $y$좌표는 정수가 아니다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 교점의 $y$좌표는 정수가 아니다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "정수 높이의 수평선과 두 포물선의 만남",
+  "newVisualInformation": [
+    "대표 높이 4에서는 네 점이 서로 다르고 두 포물선이 공유하는 점의 높이는 4와 다르다."
+  ]
+}

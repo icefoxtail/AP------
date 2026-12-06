@@ -1,0 +1,117 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "8",
+          "-6",
+          "1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "P",
+        "x": "3",
+        "y": "-1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4",
+        "5"
+      ],
+      "y": []
+    },
+    "coordinateBand": {
+      "hide": [
+        "P"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "pb",
+        "slope": "1",
+        "intercept": "-4",
+        "hideLabel": false,
+        "intersectionX": [
+          "3",
+          "4"
+        ]
+      },
+      {
+        "id": "aq",
+        "slope": "1",
+        "intercept": "-2",
+        "hideLabel": false,
+        "intersectionX": [
+          "2",
+          "5"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "Q",
+          "x": "5",
+          "y": "3"
+        },
+        {
+          "id": "R",
+          "x": "5",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "QR",
+          "from": "Q",
+          "to": "R",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "m=1인 경우 삼각형 BQR에서 밑변 BR과 수선 QR을 확인한다.",
+  "accessibilityDescription": "두 평행선의 기울기가 같고, R에서 삼각형 BQR의 높이를 읽을 수 있다.",
+  "sourceQuote": "$f(x)=(x-2)(x-a)$이므로 꼭짓점 $P\\left",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "포물선·꼭짓점·A,B",
+      "mappedTo": [
+        "graphPlan.pieces.0",
+        "graphPlan.requiredPoints.0",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "AQ와 PB의 평행 및 QR 수선",
+      "mappedTo": [
+        "graphPlan.referenceLines",
+        "graphPlan.overlays.segments.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 평행선의 기울기가 같고, R에서 삼각형 BQR의 높이를 읽을 수 있다."
+  ]
+}

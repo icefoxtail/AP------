@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      8,
+      -3,
+      40
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "12",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "y=-x^2+12*x"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "11",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "32",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "6",
+          "y": "36",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gA",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "gB",
+          "from": "B",
+          "axis": "x"
+        },
+        {
+          "id": "gV",
+          "from": "V",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 $a=2$이고 최솟값은 $f(1)=-1+6(2)=1",
+  "caption": "a=2인 그래프에서 x=1과 x=4 사이가 문제 구간이다. 꼭짓점의 x좌표 6은 이 범위 밖이므로 최대는 (4,32), 최소는 (1,11)에서 나온다.",
+  "accessibilityDescription": "a=2인 그래프에서 x=1과 x=4 사이가 문제 구간이다. 꼭짓점의 x좌표 6은 이 범위 밖이므로 최대는 (4,32), 최소는 (1,11)에서 나온다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "실제 함수식",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "두 끝과 구간 밖 꼭짓점",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "전체 포물선의 꼭짓점과 제한 구간의 최대점을 구별한다."
+  ]
+}

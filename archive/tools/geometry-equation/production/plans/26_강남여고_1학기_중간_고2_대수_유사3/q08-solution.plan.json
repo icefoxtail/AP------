@@ -1,0 +1,180 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      2,
+      -1,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "5",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "6/5"
+        ],
+        "color": "BLUE",
+        "label": "y=5^x"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "5",
+        "coefficients": [
+          "25",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "-4/5"
+        ],
+        "color": "WARM",
+        "label": "y=25*5^x"
+      },
+      {
+        "id": "bottom",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "2"
+        ],
+        "color": "GREEN",
+        "label": "y=1"
+      },
+      {
+        "id": "top",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "2"
+        ],
+        "color": "GREEN",
+        "label": "y=5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "-1",
+        "1"
+      ],
+      "y": [
+        "1",
+        "5"
+      ]
+    },
+    "regions": [
+      {
+        "id": "left",
+        "between": [
+          "g",
+          "bottom"
+        ],
+        "from": "-2",
+        "to": "-1"
+      },
+      {
+        "id": "mid",
+        "between": [
+          "top",
+          "bottom"
+        ],
+        "from": "-1",
+        "to": "0"
+      },
+      {
+        "id": "right",
+        "between": [
+          "top",
+          "f"
+        ],
+        "from": "0",
+        "to": "1"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "-1",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "1",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "E",
+          "x": "-3/2",
+          "y": "sqrt(5)",
+          "unnamed": true
+        },
+        {
+          "id": "F",
+          "x": "1/2",
+          "y": "sqrt(5)",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "width",
+          "from": "E",
+          "to": "F",
+          "color": "BLUE"
+        }
+      ]
+    }
+  },
+  "caption": "가로 단면의 길이가 항상 2",
+  "accessibilityDescription": "높이 1에서는 x=−2와 0 사이, 높이 5에서는 x=−1과 1 사이다. 가운데 수평 단면도 길이 2로, 높이 차는 4이다.",
+  "sourceConditions": [
+    {
+      "id": "q8-1",
+      "condition": "같은 높이에 두 곡선의 가로 차가 2",
+      "mappedTo": "graphPlan.overlays.segments"
+    },
+    {
+      "id": "q8-2",
+      "condition": "높이 1과 5 사이의 영역",
+      "mappedTo": "graphPlan.regions"
+    }
+  ],
+  "newVisualInformation": [
+    "높이 1에서는 x=−2와 0 사이, 높이 5에서는 x=−1과 1 사이다. 가운데 수평 단면도 길이 2로, 높이 차는 4이다."
+  ],
+  "sourceQuote": "$y = 25\\times 5^x = 5^{x+2}$이므로 함수"
+}
