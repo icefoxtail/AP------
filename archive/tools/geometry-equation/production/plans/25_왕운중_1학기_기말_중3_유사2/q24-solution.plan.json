@@ -1,0 +1,132 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.55,
+      5.55,
+      -24,
+      9.5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "12",
+          "-3"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "domain": [
+          "-3/2",
+          "11/2"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "-4",
+          "1"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM",
+        "domain": [
+          "-3/2",
+          "11/2"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        2,
+        5
+      ],
+      "y": [
+        -20,
+        -5,
+        7
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "-20"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "-20"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-5"
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "7"
+        }
+      ],
+      "guides": [
+        {
+          "id": "a",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "b",
+          "from": "B",
+          "axis": "x"
+        },
+        {
+          "id": "v",
+          "from": "V",
+          "axis": "x"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "dashed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "sym",
+          "x": "2",
+          "label": "x=2",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "만나는 점은 $(0, -5)$이므로 $f(0) = c = -5$이다",
+  "caption": "공통 y절편과 f의 대칭축을 동시에 읽기",
+  "accessibilityDescription": "두 그래프가 y축에서 만나는 C는 (0,−5)이다. f에서 x=−1과 5의 점은 같은 높이이므로 그 중간 x=2가 대칭축이다. 아래로 여는 폭의 계수 −3을 사용하면 꼭짓점은 (2,7)이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "공통 y절편과 f의 대칭축을 동시에 읽기",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.guides",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "y절편 일치와 x대칭축의 조건을 따로 확인"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9",
+          "8",
+          "2"
+        ],
+        "domain": [
+          "-5",
+          "2"
+        ],
+        "label": "y=2(x+2)^2+1",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -6,
+      3,
+      -3,
+      13
+    ],
+    "axisTickValues": {
+      "x": [
+        -2
+      ],
+      "y": [
+        1
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "1",
+          "coordinates": true
+        }
+      ],
+      "quadrants": [
+        {
+          "id": "q1",
+          "quadrant": 1,
+          "label": "제1사분면",
+          "fill": "LIGHT"
+        },
+        {
+          "id": "q2",
+          "quadrant": 2,
+          "label": "제2사분면",
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "그래프는 제$1$, 제$2$사분면만 지나고, 제",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "그래프는 제$1$, 제$2$사분면만 지나고, 제",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.quadrants"
+      ]
+    }
+  ],
+  "caption": "최솟값 1 때문에 포물선 전체가 x축 위에 놓인다.",
+  "accessibilityDescription": "최솟값 1 때문에 포물선 전체가 x축 위에 놓인다.",
+  "newVisualInformation": [
+    "2(x+2)²+1.",
+    "최솟값을 갖는 (−2,1).",
+    "지나는 제1·2사분면만 표시."
+  ]
+}

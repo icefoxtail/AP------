@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=-2x^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=2x^2",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -6,
+      6,
+      -55,
+      55
+    ],
+    "axisTickValues": {
+      "x": [
+        -5,
+        3,
+        5
+      ],
+      "y": [
+        -18,
+        50
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "-18"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "18"
+        },
+        {
+          "id": "C",
+          "x": "-5",
+          "y": "50"
+        },
+        {
+          "id": "D",
+          "x": "5",
+          "y": "50"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ab",
+          "from": "A",
+          "to": "B",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$50 = 2m^2 \\implies m^2 = ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$50 = 2m^2 \\implies m^2 = ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "x축에 대한 반사와 높이 50에서 음의 x좌표를 고르는 과정을 보인다.",
+  "accessibilityDescription": "x축에 대한 반사와 높이 50에서 음의 x좌표를 고르는 과정을 보인다.",
+  "newVisualInformation": [
+    "원래 −2x²와 반사된 2x².",
+    "(3,−18)과 (3,18)의 반사, y=50의 두 점 x=±5.",
+    "원래 점과 같은 x의 반사점 연결."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.2,
+      5.0,
+      -5,
+      3.5
+    ],
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "1"
+        ],
+        "label": "y=ax+b",
+        "color": "WARM",
+        "domain": [
+          "-4",
+          "5"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-3",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "cB",
+          "point": "B",
+          "text": "b",
+          "direction": "W",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 일차함수 $y = ax + b$는 기울기 $a > 0$이므로",
+  "caption": "기울기는 양수이고 y절편은 음수인 일차함수",
+  "accessibilityDescription": "왼쪽에서 오른쪽으로 올라가는 대표 직선이 y축의 원점 아래 b에서 자른다. 모식도의 배율과 숫자는 결론이 아니며 양의 기울기와 음의 절편만 뜻한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "기울기는 양수이고 y절편은 음수인 일차함수",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.callouts"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선에서 읽은 부호를 일차함수의 두 특성으로 옮김"
+  ]
+}

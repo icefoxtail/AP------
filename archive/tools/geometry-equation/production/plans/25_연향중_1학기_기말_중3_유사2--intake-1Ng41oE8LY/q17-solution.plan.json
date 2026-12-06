@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "v",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "1",
+          "-1/9"
+        ],
+        "domain": [
+          "-6",
+          "33"
+        ],
+        "label": "y=-x^2/9+x+5",
+        "color": "BLUE"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "-2"
+        ],
+        "domain": [
+          "-6",
+          "33"
+        ],
+        "label": "y=-2x-5",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -8,
+      36,
+      -72,
+      17
+    ],
+    "axisTickValues": {
+      "x": [
+        -3,
+        30
+      ],
+      "y": [
+        -65,
+        1
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "30",
+          "y": "-65",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "이 점이 직선 $y = -2x - 5$ 위에 있",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이 점이 직선 $y = -2x - 5$ 위에 있",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "꼭짓점의 자취와 주어진 직선의 두 교점을 높은 쪽과 낮은 쪽으로 분리한다.",
+  "accessibilityDescription": "꼭짓점의 자취와 주어진 직선의 두 교점을 높은 쪽과 낮은 쪽으로 분리한다.",
+  "newVisualInformation": [
+    "x=3k에서 y=−k²+3k+5를 y=−x²/9+x+5로 표시, 직선과 비교.",
+    "(-3,1)↔k=-1, (30,-65)↔k=10."
+  ]
+}

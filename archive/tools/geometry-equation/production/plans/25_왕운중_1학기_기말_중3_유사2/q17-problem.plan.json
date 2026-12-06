@@ -1,0 +1,86 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "-4",
+          "-2"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3.2,
+      1.5
+    ],
+    "viewport": [
+      -3.5,
+      1.8,
+      -6.1,
+      6.3
+    ],
+    "axisTickValues": {
+      "x": [
+        -1
+      ],
+      "y": [
+        3,
+        5
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "T",
+        "x": -1,
+        "y": 5,
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-1",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gV",
+          "from": "V",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "오른쪽 그림과 같이 꼭짓점이 $(-1, 5)$이고 $y$축과 점 $",
+  "caption": "주어진 꼭짓점과 y축 위의 점을 지나는 포물선",
+  "accessibilityDescription": "꼭짓점 V의 좌표 (−1,5)와 y축 위 P의 좌표 (0,3)를 표시한다. 함수식 및 미지 계수는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문에 주어진 두 위치만 수치 표기",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "미지 a,b,c 또는 완성 식은 문제 그림에 없음"
+  ]
+}

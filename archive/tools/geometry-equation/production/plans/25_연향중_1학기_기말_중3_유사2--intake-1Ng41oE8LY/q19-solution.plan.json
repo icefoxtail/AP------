@@ -1,0 +1,62 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-8",
+          "-8",
+          "-2"
+        ],
+        "domain": [
+          "-5",
+          "1"
+        ],
+        "label": "y=-2(x+2)^2",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -6,
+      2,
+      -12,
+      3
+    ],
+    "axisTickValues": {
+      "x": [
+        -2
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "꼭짓점 $(-2, 3a + 3)$이 $x$축 위",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점 $(-2, 3a + 3)$이 $x$축 위",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "a=-1에서 꼭짓점이 x축에 놓이는 모습을 확인한다.",
+  "accessibilityDescription": "a=-1에서 꼭짓점이 x축에 놓이는 모습을 확인한다.",
+  "newVisualInformation": [
+    "a=−1인 포물선 −2(x+2)².",
+    "x축 위 꼭짓점 (−2,0)."
+  ]
+}

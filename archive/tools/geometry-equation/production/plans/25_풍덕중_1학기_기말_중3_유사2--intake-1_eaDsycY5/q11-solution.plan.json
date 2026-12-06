@@ -1,0 +1,209 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "add",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "1"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "6"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "integer",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "expression",
+            "op": "add",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "1"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              }
+            ]
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "a",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "b",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "c",
+      "refs": [
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 500,
+    "height": 410
+  },
+  "rightAngles": [
+    {
+      "id": "right",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "leg1",
+        "ownerSegment": "a",
+        "text": "x",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "leg2",
+        "ownerSegment": "b",
+        "text": "x+2",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "hyp",
+        "ownerSegment": "c",
+        "text": "x+3",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "sourceQuote": "가장 긴 변의 길이가 $x + 3$이므로 피타고라스 정리에 의해",
+  "sourceConditions": [
+    {
+      "id": "legs",
+      "condition": "짧은 두 변의 길이 표현",
+      "mappedTo": "planeMarks.expressionLabels"
+    },
+    {
+      "id": "right",
+      "condition": "두 짧은 변 사이의 직각",
+      "mappedTo": "rightAngles[0]"
+    },
+    {
+      "id": "hyp",
+      "condition": "가장 긴 변이 직각 맞은편",
+      "mappedTo": "planeMarks.expressionLabels[2]"
+    }
+  ],
+  "caption": "두 직각변 x와 x+2, 빗변 x+3의 위치를 구별한다.",
+  "accessibilityDescription": "직각을 끼는 두 변에 x와 x+2, 직각 맞은편의 빗변에 x+3을 표시했다.",
+  "newVisualInformation": [
+    "세 변 중 가장 긴 변만 피타고라스 관계의 한쪽에 놓인다."
+  ]
+}

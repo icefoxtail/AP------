@@ -1,0 +1,82 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "제곱수 범위",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "10",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "제곱수 후보",
+        "band": false,
+        "points": [
+          {
+            "id": "T0",
+            "value": "0",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T1",
+            "value": "1",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T2",
+            "value": "4",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T3",
+            "value": "9",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T4",
+            "value": "16",
+            "hideName": true,
+            "showValue": false
+          }
+        ],
+        "within": 1
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "수직선에서 비교"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "가능한 제곱수는 $0, 1, 4, 9$이다.\n•",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.within"
+      ]
+    }
+  ],
+  "caption": "자연수 a 조건에서 가능한 11−a의 제곱수만 가려낸다.",
+  "accessibilityDescription": "자연수 a 조건에서 가능한 11−a의 제곱수만 가려낸다.",
+  "newVisualInformation": [
+    "a≥1이면 0≤11−a≤10.",
+    "0,1,4,9만 포함, 16은 제외."
+  ]
+}

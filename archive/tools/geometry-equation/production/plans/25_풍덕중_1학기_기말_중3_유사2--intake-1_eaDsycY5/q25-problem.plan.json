@@ -1,0 +1,91 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "6",
+      "-5",
+      "1"
+    ],
+    "domain": [
+      -1,
+      6
+    ],
+    "viewport": [
+      -1.15,
+      6.2,
+      -1.5,
+      11
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "6",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "5",
+          "y": "6",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "OB",
+          "from": "O",
+          "to": "B"
+        },
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "제$1$사분면 위의 점 $\\mathrm{A}(a, b)$는 이차",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "주어진 이차함수",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "axis",
+      "condition": "원점과 y축 위 B",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "triangle",
+      "condition": "제1사분면 위의 A와 삼각형",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "caption": "제1사분면의 A, 세로축의 B, 원점 O를 이은 삼각형이다.",
+  "accessibilityDescription": "원점 O와 세로축 위의 B, 포물선 위 제1사분면에 있는 A를 잇는다. 숫자 좌표나 눈금은 표시하지 않는다.",
+  "newVisualInformation": [
+    "좌표평면의 세로 선분이 삼각형의 밑변이 되는 방향을 읽는다."
+  ]
+}

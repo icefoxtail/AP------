@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=4-3x^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-6",
+          "-3"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "label": "y=-3(x+1)^2+6",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -5,
+      4,
+      -16,
+      8
+    ],
+    "axisTickValues": {
+      "x": [
+        -1
+      ],
+      "y": [
+        4,
+        6
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "0",
+          "y": "4"
+        },
+        {
+          "id": "W",
+          "x": "-1",
+          "y": "6"
+        }
+      ],
+      "segments": [
+        {
+          "id": "vw",
+          "from": "V",
+          "to": "W",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "계수는 ㄱ: $-3$, ㄴ: $3$, ㄷ: $-",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "계수는 ㄱ: $-3$, ㄴ: $3$, ㄷ: $-",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "같은 이차항 계수를 가진 ㄱ과 ㅁ의 꼭짓점 위치만 달라진다.",
+  "accessibilityDescription": "같은 이차항 계수를 가진 ㄱ과 ㅁ의 꼭짓점 위치만 달라진다.",
+  "newVisualInformation": [
+    "두 식의 이차항 계수 모두 −3.",
+    "V에서 W로 왼쪽 1·위쪽 2의 평행이동."
+  ]
+}

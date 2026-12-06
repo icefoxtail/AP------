@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "broad",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=x^2/3",
+        "color": "BLUE"
+      },
+      {
+        "id": "second",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2/5"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=2x^2/5",
+        "color": "WARM"
+      },
+      {
+        "id": "height",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "style": "DASHED",
+        "label": "y=1"
+      }
+    ],
+    "viewport": [
+      -3.2,
+      3.2,
+      -0.4,
+      3.25
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {}
+  },
+  "sourceQuote": "계수 $a$의 절댓값 $|a|$가 작을수록 넓다.\n각 식의 $|",
+  "sourceConditions": [
+    {
+      "id": "width",
+      "condition": "가장 작은 절댓값 두 개를 같은 꼭짓점에 놓은 비교 곡선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "height",
+      "condition": "폭을 비교하는 공통 가로 기준",
+      "mappedTo": "graphPlan.curves[2]"
+    }
+  ],
+  "caption": "같은 높이에서 더 멀리 벌어지는 포물선의 이차항 계수 절댓값이 더 작다.",
+  "accessibilityDescription": "폭만 비교하기 위해 위아래 방향과 꼭짓점을 같게 놓았다. 계수 절댓값 1/3과 2/5 중 1/3 쪽이 더 넓고, 다른 세 절댓값은 모두 2/5보다 크다.",
+  "newVisualInformation": [
+    "이동이나 위아래 방향 대신 이차항 계수의 절댓값으로 폭을 비교한다."
+  ]
+}

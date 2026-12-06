@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-4",
+          "3"
+        ],
+        "label": "y=-2x^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "-8",
+          "-2"
+        ],
+        "domain": [
+          "-5",
+          "2"
+        ],
+        "label": "y=-2(x+2)^2+3",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -6,
+      4,
+      -20,
+      7
+    ],
+    "axisTickValues": {
+      "x": [
+        -2
+      ],
+      "y": [
+        3
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "3"
+        },
+        {
+          "id": "H",
+          "x": "-2",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "a",
+          "from": "O",
+          "to": "H",
+          "dashed": true
+        },
+        {
+          "id": "b",
+          "from": "H",
+          "to": "V",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "평행이동하면\n$y = -2\\{x - (-2)\\}",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행이동하면\n$y = -2\\{x - (-2)\\}",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "같은 폭과 방향을 유지하며 꼭짓점을 왼쪽 2, 위쪽 3만큼 이동한다.",
+  "accessibilityDescription": "같은 폭과 방향을 유지하며 꼭짓점을 왼쪽 2, 위쪽 3만큼 이동한다.",
+  "newVisualInformation": [
+    "−2x²와 −2(x+2)²+3.",
+    "수평 −2 이동과 수직 +3 이동을 구분."
+  ]
+}

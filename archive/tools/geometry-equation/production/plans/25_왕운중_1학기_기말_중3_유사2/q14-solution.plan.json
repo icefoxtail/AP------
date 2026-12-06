@@ -1,0 +1,118 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.2,
+      4.2,
+      -7.5,
+      40
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "label": "y=g(x)",
+        "color": "VIOLET",
+        "domain": [
+          "-4",
+          "4"
+        ]
+      },
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "0",
+          "4"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "domain": [
+          "-4",
+          "4"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "31",
+          "0"
+        ],
+        "label": "y=31",
+        "color": "WARM",
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -3,
+        3
+      ],
+      "y": [
+        -5,
+        31
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "31"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "31"
+        },
+        {
+          "id": "V",
+          "x": "0",
+          "y": "-5"
+        }
+      ],
+      "guides": [
+        {
+          "id": "xA",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "xB",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "평행이동한 식은 $y = 4x^2 - 5$이다.\n이 그래프가 점 $",
+  "caption": "포물선을 아래로 5 옮겨 높이 31의 두 교점을 찾음",
+  "accessibilityDescription": "같은 폭인 두 포물선 중 아래쪽은 y=4x²−5이다. 수평선 y=31은 이동된 포물선과 x=−3,3에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "포물선을 아래로 5 옮겨 높이 31의 두 교점을 찾음",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이동 전 그래프와 이동 후 그래프를 구별"
+  ]
+}

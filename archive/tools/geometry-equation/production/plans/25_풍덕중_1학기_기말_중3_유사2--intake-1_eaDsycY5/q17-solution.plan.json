@@ -1,0 +1,55 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-6",
+      "4",
+      "2"
+    ],
+    "domain": [
+      -6,
+      4
+    ],
+    "viewport": [
+      -6,
+      4,
+      -10,
+      45
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -1,
+        "y": -8
+      },
+      {
+        "id": "P",
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "축 $x = -1$의 오른쪽($x > -1$)에서 $x$가 증가",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "주어진 포물선",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점과 양의 절편",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "caption": "포물선은 세로축 오른쪽에서도 가로축 아래를 지나므로 제4사분면을 지난다.",
+  "accessibilityDescription": "꼭짓점은 (-1, -8)이다. 포물선은 세로축과 높이 -6에서 만나고 양의 가로절편 1을 지나므로, 그 사이에는 가로좌표가 양수이고 세로좌표가 음수인 점이 있다.",
+  "newVisualInformation": [
+    "제4사분면을 지나지 않는다는 보기의 반례를 정확한 곡선에서 확인한다."
+  ]
+}

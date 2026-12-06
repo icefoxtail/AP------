@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/4"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=-x^2/4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-6",
+          "2",
+          "-1/4"
+        ],
+        "domain": [
+          "-2",
+          "9"
+        ],
+        "label": "y=-(x-4)^2/4-2",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -5,
+      10,
+      -12,
+      4
+    ],
+    "axisTickValues": {
+      "x": [
+        4
+      ],
+      "y": [
+        -2
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "V",
+          "x": "4",
+          "y": "-2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ov",
+          "from": "O",
+          "to": "V",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "꼭짓점의 좌표가 $(4, -2)$이므로 구하는 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점의 좌표가 $(4, -2)$이므로 구하는 ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "이차항 계수 −1/4인 같은 모양을 꼭짓점 (4,-2)로 옮긴다.",
+  "accessibilityDescription": "이차항 계수 −1/4인 같은 모양을 꼭짓점 (4,-2)로 옮긴다.",
+  "newVisualInformation": [
+    "원래 −x²/4와 이동 뒤 −(x−4)²/4−2.",
+    "원점과 주어진 꼭짓점 (4,−2)."
+  ]
+}

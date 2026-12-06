@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-2x^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-2x^2+5",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -4,
+      4,
+      -15,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        5
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "V",
+          "x": "0",
+          "y": "5"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ov",
+          "from": "O",
+          "to": "V",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "방향으로 $5$만큼 평행이동한 그래프이다.\n따라",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "방향으로 $5$만큼 평행이동한 그래프이다.\n따라",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "두 포물선의 꼭짓점은 가로 변화 없이 세로로 5만큼 차이 난다.",
+  "accessibilityDescription": "두 포물선의 꼭짓점은 가로 변화 없이 세로로 5만큼 차이 난다.",
+  "newVisualInformation": [
+    "동일한 이차계수 −2인 이동 전후.",
+    "(0,0)과 (0,5).",
+    "수직 이동만 표시."
+  ]
+}

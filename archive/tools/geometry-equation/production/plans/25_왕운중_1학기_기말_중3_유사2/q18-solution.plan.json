@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      4.6,
+      11.4,
+      13.5,
+      31
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "144",
+          "-32",
+          "2"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "domain": [
+          "5",
+          "11"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "208",
+          "-48",
+          "3"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM",
+        "domain": [
+          "5",
+          "11"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        8
+      ],
+      "y": [
+        16
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "8",
+          "y": "16",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "xV",
+          "from": "V",
+          "axis": "x"
+        },
+        {
+          "id": "yV",
+          "from": "V",
+          "axis": "y"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 꼭짓점이 일치하므로 $b = 2a$이고 $a^2 = 4a$이다.",
+  "caption": "폭이 다른 두 포물선이 한 꼭짓점을 공유",
+  "accessibilityDescription": "정해진 두 식은 y=2(x−8)²+16과 y=3(x−8)²+16이다. 두 곡선은 폭이 다르지만 꼭짓점 (8,16)이 같다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "폭이 다른 두 포물선이 한 꼭짓점을 공유",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "공통 꼭짓점은 두 좌표 조건이며 두 그래프가 같은 식이라는 뜻이 아님"
+  ]
+}

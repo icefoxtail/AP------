@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "7"
+        ],
+        "label": "y=(x+1)(x-5)",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -4,
+      8,
+      -11,
+      10
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        2,
+        5
+      ],
+      "y": [
+        -9,
+        -5
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "d",
+          "x": "2",
+          "label": "x=2"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-9",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "대칭축 $x = 2$와 한 $x$절편 $(-1,",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대칭축 $x = 2$와 한 $x$절편 $(-1,",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "a=1인 예로 대칭 절편과 음의 꼭짓점 높이를 표시한다.",
+  "accessibilityDescription": "a=1인 예로 대칭 절편과 음의 꼭짓점 높이를 표시한다.",
+  "newVisualInformation": [
+    "a>0의 대표 a=1, 두 인수와 x=2에서의 부호를 확인.",
+    "주어진 대칭축 x=2.",
+    "(−1,0),(5,0),(2,−9)의 대표 배치. 일반 꼭짓점 높이는 −9a."
+  ]
+}

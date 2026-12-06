@@ -1,0 +1,535 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "V0",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V1",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V2",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              ]
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V3",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V4",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              ]
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V5",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-1"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V6",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V7",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-1"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V8",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-1"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V9",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V10",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-1"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V11",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "V0",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11"
+  ],
+  "pointNames": {
+    "V0": "A"
+  },
+  "hiddenPointNames": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "V0",
+        "V1"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "V1",
+        "V2"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "V2",
+        "V3"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "V3",
+        "V4"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "V5",
+        "V6"
+      ]
+    },
+    {
+      "id": "s6",
+      "refs": [
+        "V6",
+        "V7"
+      ]
+    },
+    {
+      "id": "s7",
+      "refs": [
+        "V7",
+        "V8"
+      ]
+    },
+    {
+      "id": "s8",
+      "refs": [
+        "V8",
+        "V9"
+      ]
+    },
+    {
+      "id": "s9",
+      "refs": [
+        "V9",
+        "V10"
+      ]
+    },
+    {
+      "id": "s10",
+      "refs": [
+        "V10",
+        "V11"
+      ]
+    },
+    {
+      "id": "s11",
+      "refs": [
+        "V11",
+        "V0"
+      ]
+    },
+    {
+      "id": "d0",
+      "refs": [
+        "V0",
+        "V2"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "d1",
+      "refs": [
+        "V0",
+        "V3"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "d2",
+      "refs": [
+        "V0",
+        "V4"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "d3",
+      "refs": [
+        "V0",
+        "V5"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "d4",
+      "refs": [
+        "V0",
+        "V6"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "d5",
+      "refs": [
+        "V0",
+        "V7"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "d6",
+      "refs": [
+        "V0",
+        "V8"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "d7",
+      "refs": [
+        "V0",
+        "V9"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "d8",
+      "refs": [
+        "V0",
+        "V10"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "sourceQuote": "한 꼭짓점에서 그을 수 있는 대각선의 개수는 $",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 꼭짓점에서 그을 수 있는 대각선의 개수는 $",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    }
+  ],
+  "caption": "한 꼭짓점 A에서 자기 자신과 바로 양옆 두 꼭짓점을 빼면 나머지 아홉 꼭짓점으로 대각선을 그을 수 있다.",
+  "accessibilityDescription": "한 꼭짓점 A에서 자기 자신과 바로 양옆 두 꼭짓점을 빼면 나머지 아홉 꼭짓점으로 대각선을 그을 수 있다.",
+  "newVisualInformation": [
+    "꼭짓점이 열두 개인 다각형의 한 구체적 예로 정십이각형.",
+    "테두리 12변과 A에서 이웃이 아닌 정점으로 향하는 대각선 9개를 두께로 구분."
+  ]
+}

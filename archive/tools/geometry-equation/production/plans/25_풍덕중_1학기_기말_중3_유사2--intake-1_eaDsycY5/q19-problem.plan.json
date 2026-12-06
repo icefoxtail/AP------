@@ -1,0 +1,133 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "up",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "5/8"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=ax^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "down",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-2x^2",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -5.35,
+      5.35,
+      -15,
+      14
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "10",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "10",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "-8",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "-2",
+          "y": "-8",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "trap",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "선분 $\\mathrm{AB}$가 $x$축과 평행하도록 두 점 $",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "위쪽 미정 계수 포물선과 아래쪽 주어진 포물선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "given",
+      "condition": "발문에 직접 제시된 C의 좌표",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "parallel",
+      "condition": "평행한 두 밑변을 가진 사다리꼴",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    }
+  ],
+  "caption": "두 포물선 위의 평행한 두 선분이 사다리꼴을 이룬다.",
+  "accessibilityDescription": "아래 포물선에 있는 C의 좌표가 (2, -8)이다. 위의 두 점과 아래의 두 점을 이은 사다리꼴이 보인다. 다른 좌표와 미정 계수는 표시하지 않았다.",
+  "newVisualInformation": [
+    "두 포물선의 대칭과 수평인 두 밑변을 같은 좌표평면에서 읽는다."
+  ]
+}

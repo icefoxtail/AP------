@@ -1,0 +1,72 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-18",
+          "12",
+          "-2"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -2,
+      8,
+      -22,
+      3
+    ],
+    "axisTickValues": {
+      "x": [
+        3
+      ],
+      "y": [
+        -18
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "0",
+          "y": "-18",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "다음 그림과 같이 꼭짓점이 $(3, 0)$이고 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "다음 그림과 같이 꼭짓점이 $(3, 0)$이고 ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "caption": "꼭짓점 (3,0)과 y축 위 점 (0,-18)이 표시된 포물선.",
+  "accessibilityDescription": "꼭짓점 (3,0)과 y축 위 점 (0,-18)이 표시된 포물선.",
+  "newVisualInformation": [
+    "발문 두 조건으로 정해진 개형만 표시하고 계산 계수·식을 숨긴다.",
+    "발문에 이미 주어진 꼭짓점과 y축 위 점만 좌표 표시.",
+    "문제에 주어진 좌표 성분 외 새 수치를 눈금에 쓰지 않는다."
+  ]
+}

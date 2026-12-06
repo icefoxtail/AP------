@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5.25,
+      2.25,
+      -15,
+      -2
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-4",
+          "0",
+          "-2"
+        ],
+        "label": "y=g(x)",
+        "color": "VIOLET",
+        "domain": [
+          "-5",
+          "2"
+        ]
+      },
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-22",
+          "-12",
+          "-2"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "domain": [
+          "-5",
+          "2"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -3
+      ],
+      "y": [
+        -4
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "0",
+          "y": "-4"
+        },
+        {
+          "id": "W",
+          "x": "-3",
+          "y": "-4"
+        }
+      ],
+      "segments": [
+        {
+          "id": "move",
+          "from": "V",
+          "to": "W",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "평행이동한 식은 $y = a(x + 3)^2 - 4$이다.\n이 식이",
+  "caption": "같은 폭과 높이의 꼭짓점이 왼쪽으로 3 이동",
+  "accessibilityDescription": "기준 포물선의 꼭짓점은 (0,−4)이고 왼쪽으로 이동한 그래프의 꼭짓점은 (−3,−4)이다. 두 포물선은 같은 아래 방향과 폭을 유지한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "같은 폭과 높이의 꼭짓점이 왼쪽으로 3 이동",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x축 방향 부호가 식의 (x+3) 안에서 반대로 나타남"
+  ]
+}

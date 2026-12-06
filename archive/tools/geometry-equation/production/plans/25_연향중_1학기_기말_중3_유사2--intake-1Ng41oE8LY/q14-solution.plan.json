@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "-4",
+          "-2"
+        ],
+        "domain": [
+          "-4",
+          "3"
+        ],
+        "label": "y=-2(x+1)^2+4",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -5,
+      4,
+      -12,
+      7
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1
+      ],
+      "y": [
+        -4,
+        2,
+        4
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-1",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "0",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "1",
+          "y": "-4",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "꼭짓점이 $(-1, 4)$이므로 $y = a(x",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점이 $(-1, 4)$이므로 $y = a(x",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "x=1에서의 높이가 a+b+c라는 점을 셈과 연결한다.",
+  "accessibilityDescription": "x=1에서의 높이가 a+b+c라는 점을 셈과 연결한다.",
+  "newVisualInformation": [
+    "꼭짓점형으로 완성한 식.",
+    "주어진 두 점과 (1,−4)."
+  ]
+}

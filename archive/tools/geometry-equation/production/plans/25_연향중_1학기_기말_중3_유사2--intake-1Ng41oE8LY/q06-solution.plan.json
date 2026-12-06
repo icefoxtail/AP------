@@ -1,0 +1,82 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "두 근 사이",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1/4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "정수 후보",
+        "band": false,
+        "points": [
+          {
+            "id": "T0",
+            "value": "-3",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T1",
+            "value": "-2",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T2",
+            "value": "-1",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T3",
+            "value": "0",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "T4",
+            "value": "1",
+            "hideName": true,
+            "showValue": false
+          }
+        ],
+        "within": 1
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "수직선에서 비교"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "사이에 있는 정수는 $-2, -1, 0$이다.\n",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.within"
+      ]
+    }
+  ],
+  "caption": "근을 포함하지 않는 열린 구간 안의 정수만 표시한다.",
+  "accessibilityDescription": "근을 포함하지 않는 열린 구간 안의 정수만 표시한다.",
+  "newVisualInformation": [
+    "(−3,1/4), 두 끝점 열림.",
+    "정수 비교 결과 −2,−1,0만 포함."
+  ]
+}
