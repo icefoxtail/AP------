@@ -35,22 +35,23 @@
           }
         ]
       }
-    ]
+    ],
+    "variable": "t"
   },
   "numberLineCaption": {
-    "text": "하한의 위치"
+    "text": "하한 t=(a+3)/3의 범위"
   },
-  "caption": "하한의 위치",
-  "accessibilityDescription": "−5는 허용되지만 하한이 −4이면 정수 −4가 빠진다.",
+  "caption": "하한 t=(a+3)/3의 범위",
+  "accessibilityDescription": "t=(a+3)/3은 정수해 x의 움직이는 하한이다. −5는 포함되지만, t가 −4이면 정수해 −4가 빠지므로 포함되지 않는다.",
   "sourceConditions": [
     {
       "id": "q10-1",
       "condition": "가장 작은 정수해가 −4인 하한의 범위",
       "mappedTo": "numberLine.rows[0].pieces",
-      "sourceQuote": "첫째 부등식 $4x+5>6x$에서 $2x<5 \\implies "
+      "sourceQuote": "가장 작은 정수해는 $-4$이다."
     }
   ],
   "newVisualInformation": [
-    "−5는 허용되지만 하한이 −4이면 정수 −4가 빠진다."
+    "t=(a+3)/3은 정수해 x의 움직이는 하한이다. −5는 포함되지만, t가 −4이면 정수해 −4가 빠지므로 포함되지 않는다."
   ]
 }

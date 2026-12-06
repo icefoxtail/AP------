@@ -44,17 +44,14 @@
       "y": [
         20000,
         40000,
-        60000,
-        80000,
-        100000,
-        120000
+        60000
       ]
     },
     "applicationAxes": true
   },
   "coordinatePlacement": "PANEL",
-  "caption": "하루 이익이 최대가 되는 지점",
-  "accessibilityDescription": "가격 인상 횟수 25에서 하루 이익의 포물선이 허용 구간 안의 최고점에 이른다.",
+  "caption": "가로축 x는 10원씩 올린 횟수(0~60의 정수), 세로축 y는 하루 이익(원)",
+  "accessibilityDescription": "가로축 x는 10원씩 가격을 올린 횟수이며 0 이상 60 이하인 정수이다. 포물선은 하루 이익 식의 연속 그래프이고, 허용 정수 x=25에서 최대 이익은 122500원이다.",
   "sourceConditions": [
     {
       "id": "q20-1",
@@ -65,6 +62,11 @@
       "id": "q20-2",
       "condition": "허용 구간의 이익 최대점",
       "mappedTo": "graphPlan.requiredPoints"
+    },
+    {
+      "id": "q20-integer-range",
+      "condition": "가격을 $10$원씩 올린 횟수를 정수 $x$라 하면 판매량은 $600-10x\\ge 0$이므로 $0\\le x\\le 60$이다.",
+      "mappedTo": "graphPlan.sourceDomain"
     }
   ],
   "newVisualInformation": [

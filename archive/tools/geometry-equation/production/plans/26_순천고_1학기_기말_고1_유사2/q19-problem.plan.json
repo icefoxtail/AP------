@@ -41,36 +41,48 @@
       {
         "id": "g",
         "name": "g",
-        "coefficients": [
-          "0",
-          "-3",
-          "-1/2"
-        ],
         "intersectionX": [
           "-4",
           "0"
+        ],
+        "pieces": [
+          {
+            "coefficients": [
+              "0",
+              "-3",
+              "-1/2"
+            ]
+          }
         ]
       }
     ]
   },
   "caption": "두 포물선의 개형",
-  "accessibilityDescription": "아래로 볼록한 포물선과 위로 볼록한 포물선이 서로 만난다. 가로축에 발문에서 주어진 위치가 표시된다.",
+  "accessibilityDescription": "아래로 볼록한 f와 위로 볼록한 g가 x가 −4일 때와 원점에서 만난다. f는 x축과 x가 −2일 때와 원점에서 만난다.",
   "sourceQuote": "아래로 볼록한 포물선 $y=f(x)$는",
   "sourceConditions": [
     {
       "id": "f",
-      "condition": "f 아래로 볼록, x절편 −2와 0",
+      "condition": "아래로 볼록한 포물선 $y=f(x)$는",
       "mappedTo": "graphPlan.pieces[0].coefficients"
     },
     {
       "id": "g",
-      "condition": "g 위로 볼록, −4와 0에서 만나고 그 사이에 위쪽",
-      "mappedTo": "graphPlan.referenceCurves[0]"
+      "condition": "위로 볼록한 포물선 $y=g(x)$는",
+      "mappedTo": [
+        "graphPlan.referenceCurves[0].pieces[0].coefficients",
+        "graphPlan.referenceCurves[0].intersectionX"
+      ]
     },
     {
       "id": "axis",
-      "condition": "문제에 주어진 교점·절편 x 위치",
+      "condition": "$(-2, 0)$, $(0, 0)$에서 만나고",
       "mappedTo": "graphPlan.axisTickValues.x"
+    },
+    {
+      "id": "gIntersections",
+      "condition": "$(-4, f(-4))$, $(0, 0)$에서 만나며",
+      "mappedTo": "graphPlan.referenceCurves[0].intersectionX"
     }
   ],
   "newVisualInformation": [

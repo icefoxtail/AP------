@@ -125,20 +125,99 @@
     }
   ],
   "sourceQuote": "실수 계수 사차방정식의 두 허근 $\\alpha=3+2i$,",
-  "caption": "t=0인 예: A=3+2i와 B=2i의 허수부는 같다. 켤레 C와 D는 실수축 아래에 있고, 각각 A, B와 세로로 짝을 이룬다.",
+  "caption": "t=0일 때를 그린 예시이다. 위쪽 두 근은 허수부가 같고, 각각 실수축 아래의 켤레근과 세로로 짝을 이룬다.",
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "예시 t=0의 두 근과 켤레",
-      "mappedTo": "mathPlan.nodes"
+      "id": "roots",
+      "condition": "α=3+2i, β=t+2i와 두 켤레근을 허용된 t=0으로 예시",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.textLabels"
+      ]
     },
     {
-      "id": "c2",
-      "condition": "같은 허수부와 켤레 대칭",
-      "mappedTo": "displaySegments"
+      "id": "real",
+      "condition": "α와 그 켤레근의 실수부 3",
+      "mappedTo": [
+        "axisTickValues.x",
+        "displaySegments.2.refs"
+      ]
+    },
+    {
+      "id": "conjugates",
+      "condition": "두 근이 허수부를 공유하며 각각 실수축 대칭의 켤레와 짝지음",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.textLabels"
+      ]
     }
   ],
   "newVisualInformation": [
     "두 켤레쌍 사이의 실수축 대칭을 한 예로 비교한다."
-  ]
+  ],
+  "accessibilityDescription": "예시 t=0에서 α=3+2i, β=2i이고, 실수축 아래에 각각 켤레근 3−2i, −2i가 있다. 최솟값을 만드는 경우를 그린 것이 아니다.",
+  "axisTickValues": {
+    "x": [
+      3
+    ],
+    "y": []
+  },
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "case",
+        "at": [
+          1.5,
+          1
+        ],
+        "text": "t=0 예시",
+        "anchor": "CENTER",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "alpha",
+        "at": "A",
+        "text": "α 근",
+        "anchor": "E",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "beta",
+        "at": "B",
+        "text": "β 근",
+        "anchor": "W",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "conjAlpha",
+        "at": "C",
+        "text": "α의 켤레",
+        "anchor": "E",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "conjBeta",
+        "at": "D",
+        "text": "β의 켤레",
+        "anchor": "W",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  }
 }

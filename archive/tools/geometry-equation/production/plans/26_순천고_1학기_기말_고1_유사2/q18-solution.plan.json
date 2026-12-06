@@ -170,13 +170,6 @@
   "planeMarks": {
     "dimensions": [
       {
-        "id": "width",
-        "from": "A",
-        "to": "B",
-        "label": "40",
-        "style": "CURVE"
-      },
-      {
         "id": "height",
         "from": "B",
         "to": "C",
@@ -190,6 +183,13 @@
         "label": "50",
         "side": "ABOVE",
         "style": "INLINE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "width",
+        "ownerSegment": "AB",
+        "text": "40"
       }
     ]
   },
@@ -205,7 +205,10 @@
     {
       "id": "rectangle",
       "condition": "가로와 세로 40, 30",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": [
+        "planeMarks.expressionLabels[0]",
+        "planeMarks.dimensions[0]"
+      ]
     },
     {
       "id": "diagonal",

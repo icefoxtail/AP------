@@ -11,7 +11,7 @@
               "state": "CLOSED"
             },
             "hi": {
-              "value": "150",
+              "value": "1.5",
               "state": "CLOSED"
             }
           }
@@ -22,11 +22,11 @@
         "pieces": [
           {
             "lo": {
-              "value": "100",
+              "value": "1",
               "state": "CLOSED"
             },
             "hi": {
-              "value": "400",
+              "value": "4",
               "state": "CLOSED"
             }
           }
@@ -35,13 +35,14 @@
       {
         "kind": "RESULT"
       }
-    ]
+    ],
+    "variable": "t"
   },
   "numberLineCaption": {
-    "text": "섭취량의 공통 범위"
+    "text": "식품 A의 무게 t (100g 단위)"
   },
-  "caption": "섭취량의 공통 범위",
-  "accessibilityDescription": "열량으로 얻은 150의 상한과 단백질로 얻은 100의 하한을 같은 수직선에서 비교한다.",
+  "caption": "식품 A의 무게 t (100g 단위)",
+  "accessibilityDescription": "t는 식품 A의 무게를 100g 단위로 나타낸 값이다. 물리적 범위 0≤t≤4에서 열량은 t≤1.5, 단백질은 t≥1을 요구하여 1≤t≤1.5, 즉 100g 이상 150g 이하가 공통 범위이다.",
   "sourceConditions": [
     {
       "id": "q9-1",
@@ -61,6 +62,6 @@
     }
   ],
   "newVisualInformation": [
-    "열량으로 얻은 150의 상한과 단백질로 얻은 100의 하한을 같은 수직선에서 비교한다."
+    "t는 식품 A의 무게를 100g 단위로 나타낸 값이다. 물리적 범위 0≤t≤4에서 열량은 t≤1.5, 단백질은 t≥1을 요구하여 1≤t≤1.5, 즉 100g 이상 150g 이하가 공통 범위이다."
   ]
 }

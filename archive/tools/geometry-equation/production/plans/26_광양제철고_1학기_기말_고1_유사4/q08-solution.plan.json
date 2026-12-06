@@ -1,33 +1,103 @@
 {
-  "capability": "quadratic-inequality-chain-v1",
-  "inequality": {
-    "coefficients": [
-      "4",
-      "5",
-      "1"
-    ],
-    "variable": "a",
-    "comparator": "<=",
-    "integerPoints": true
-  },
-  "graphCaption": {
-    "text": "판별식의 그래프"
-  },
-  "numberLineCaption": {
-    "text": "정수 범위"
-  },
+  "capability": "composite-panels-v1",
+  "chain": "quadratic-inequality-chain-v1",
+  "panels": [
+    {
+      "caption": {
+        "math": "D/4",
+        "text": "의 그래프"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "4",
+            "5",
+            "1"
+          ],
+          "domain": [
+            -7.5,
+            2.5
+          ],
+          "viewport": [
+            -8.5,
+            3.5,
+            -10,
+            10
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": -4,
+              "y": 0
+            },
+            {
+              "id": "B",
+              "x": -1,
+              "y": 0
+            },
+            {
+              "id": "V",
+              "x": -2.5,
+              "y": -2.25
+            }
+          ],
+          "exactCoordinates": {
+            "V": [
+              "-5/2",
+              "-9/4"
+            ]
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "axisVariable": "a"
+        },
+        "coordinatePanel": [
+          "V"
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "정수 범위"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "coefficients": [
+            "4",
+            "5",
+            "1"
+          ],
+          "variable": "a",
+          "comparator": "<=",
+          "integerPoints": true
+        }
+      }
+    }
+  ],
+  "caption": "D/4가 0 이하인 닫힌 구간",
   "sourceConditions": [
     {
       "id": "c1",
       "condition": "$a^2+5a+4=(a+1)(a+4)\\le 0$",
       "mappedTo": [
-        "inequality.coefficients",
-        "inequality.comparator",
-        "inequality.integerPoints"
+        "panels.0.plan.graphPlan.coefficients",
+        "panels.0.plan.coordinatePanel",
+        "panels.0.plan.graphPlan.requiredPoints",
+        "panels.1.plan.numberLine.coefficients",
+        "panels.1.plan.numberLine.comparator",
+        "panels.1.plan.numberLine.integerPoints",
+        "panels.1.plan.numberLine.variable"
       ]
     }
   ],
-  "caption": "판별식이 0 이하인 닫힌 구간",
   "newVisualInformation": [
     "두 영점과 그 사이의 네 정수를 그래프와 수직선으로 비교한다."
   ]
