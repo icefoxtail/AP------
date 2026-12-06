@@ -1,0 +1,133 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "고정된 이차부등식"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "-2",
+            "-1",
+            "1"
+          ],
+          "domain": [
+            -3,
+            4
+          ],
+          "viewport": [
+            -3,
+            4,
+            -4,
+            11
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": -1,
+              "y": 0
+            },
+            {
+              "id": "B",
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "수직선에서 비교"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "rows": [
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "-1",
+                    "state": "CLOSED"
+                  },
+                  "hi": {
+                    "value": "2",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "label": "고정 범위",
+              "hideSetLabel": true,
+              "integerPoints": true
+            },
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "-4",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "0",
+                    "state": "OPEN"
+                  }
+                }
+              ],
+              "label": "k=-2",
+              "hideSetLabel": true,
+              "integerPoints": true
+            },
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "-3",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "1",
+                    "state": "OPEN"
+                  }
+                }
+              ],
+              "label": "k=-1",
+              "hideSetLabel": true,
+              "integerPoints": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "두 집합의 교집합과 그 합 $p$를 $k$별로 구하면 다음",
+  "caption": "고정 정수 범위를 위에 두고 k=−2일 때와 k=−1일 때의 열린 창을 비교한다. 공통 정수는 각각 −1 / −1,0이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "고정 이차부등식의 근",
+      "mappedTo": "panels[0].plan.graphPlan.requiredPoints"
+    },
+    {
+      "id": "c2",
+      "condition": "비교한 두 이동 창",
+      "mappedTo": "panels[1].plan.numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "두 경계 사례에서 열린 창의 정수 중 어느 것이 고정 범위에 남는지 대조한다."
+  ]
+}

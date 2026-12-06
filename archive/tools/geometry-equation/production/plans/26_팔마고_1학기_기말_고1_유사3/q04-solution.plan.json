@@ -1,0 +1,75 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-1",
+      "4",
+      "-1"
+    ],
+    "domain": [
+      1,
+      4
+    ],
+    "viewport": [
+      -1,
+      5,
+      -2,
+      5
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        1,
+        4
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": -1
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "주어진 범위 $1\\le x\\le 4$에 꼭짓점의 $x$좌표",
+  "caption": "정의역 1≤x≤4에서 양 끝의 높이보다 꼭짓점 (2,3)의 높이가 크다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "포물선 식",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "닫힌 정의역",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "c3",
+      "condition": "양 끝과 꼭짓점",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "newVisualInformation": [
+    "제한된 포물선 위의 양 끝과 내부 꼭짓점을 비교한다."
+  ]
+}

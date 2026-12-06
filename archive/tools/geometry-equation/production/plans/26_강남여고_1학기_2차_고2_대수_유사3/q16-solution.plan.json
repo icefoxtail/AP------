@@ -1,0 +1,44 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "-1"
+          },
+          {
+            "id": "O",
+            "value": "0",
+            "showValue": false
+          },
+          {
+            "id": "B",
+            "value": "5"
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "원점까지 거리 비교"
+  },
+  "caption": "부호가 바뀌는 두 항",
+  "accessibilityDescription": "아홉째 항 −1과 여덟째 항 5를 원점의 양쪽에 놓고 절댓값의 크기를 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "near0",
+      "condition": "부호가 바뀌는 두 항은 a₈=5, a₉=−1",
+      "mappedTo": [
+        "numberLine.rows[0].points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "아홉째 항 −1과 여덟째 항 5를 원점의 양쪽에 놓고 절댓값의 크기를 비교한다."
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "14"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cA",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cC",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bSet",
+        "op": "INTERSECTION",
+        "inputs": [
+          "cA",
+          "cC"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "bSet"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "A",
+            "C"
+          ],
+          "sign": -1
+        }
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "14"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cy",
+        "op": "CIRCLE_THROUGH_3",
+        "inputs": [
+          "A",
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lenAB",
+        "ownerSegment": "sAB",
+        "text": "10",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lenBC",
+        "ownerSegment": "sBC",
+        "text": "6",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lenCD",
+        "ownerSegment": "sCD",
+        "text": "14",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lenDA",
+        "ownerSegment": "sDA",
+        "text": "14",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lenAC",
+        "ownerSegment": "sAC",
+        "text": "14",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "facts": [
+      {
+        "kind": "ON_CIRCLE",
+        "circle": "cy",
+        "points": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "angB",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 120,
+        "label": "120",
+        "labelKind": "DEGREE",
+        "arcs": 1,
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "angD",
+        "refs": [
+          "C",
+          "D",
+          "A"
+        ],
+        "value": 60,
+        "label": "60",
+        "labelKind": "DEGREE",
+        "arcs": 1,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 550,
+    "height": 470
+  },
+  "displayCircles": [
+    "cy"
+  ],
+  "caption": "내접사각형을 대각선으로 나누기",
+  "accessibilityDescription": "대각선 AC로 나눈 두 삼각형과 서로 보각인 두 각을 나타내어 넓이의 합을 읽는다.",
+  "sourceConditions": [
+    {
+      "id": "sides",
+      "condition": "주어진 네 변의 길이 10,6,14,14",
+      "mappedTo": [
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "cyclic",
+      "condition": "네 점이 한 원 위에 있고 B,D가 보각",
+      "mappedTo": [
+        "planeMarks.facts",
+        "planeMarks.angles"
+      ]
+    },
+    {
+      "id": "diagonal",
+      "condition": "코사인법칙으로 얻은 AC=14",
+      "mappedTo": [
+        "displaySegments[4]",
+        "planeMarks.expressionLabels[4]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대각선 AC로 나눈 두 삼각형과 서로 보각인 두 각을 나타내어 넓이의 합을 읽는다."
+  ],
+  "sourceQuote": "대각선 $\\overline{\\mathrm{AC}} = x$라 두고"
+}

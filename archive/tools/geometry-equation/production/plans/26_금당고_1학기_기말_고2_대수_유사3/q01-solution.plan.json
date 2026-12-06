@@ -1,0 +1,44 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "5",
+      "4",
+      "-1"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      0,
+      1.6
+    ],
+    "viewport": [
+      -0.5,
+      2.1,
+      -8,
+      6
+    ]
+  },
+  "caption": "사인함수의 한 주기와 치역",
+  "accessibilityDescription": "가로 한 주기와 중심 높이, 최댓값 4 및 최솟값 −6을 같은 파형에서 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "q1-1",
+      "condition": "식의 정확한 삼각함수 계수",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q1-2",
+      "condition": "해설에서 비교하는 정의역",
+      "mappedTo": "graphPlan.sourceDomain"
+    }
+  ],
+  "newVisualInformation": [
+    "가로 한 주기와 중심 높이, 최댓값 4 및 최솟값 −6을 같은 파형에서 확인한다."
+  ],
+  "sourceQuote": "사인함수 $y = 5\\sin(4x) - 1$에서 $-1 \\le"
+}

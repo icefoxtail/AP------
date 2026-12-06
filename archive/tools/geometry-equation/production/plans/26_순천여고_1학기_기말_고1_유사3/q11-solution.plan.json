@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.7,
+      2.5,
+      -2,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "4",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTitles": {
+      "x": "x",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "16"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 $-2\\le x\\le 2$)에서 항상 성립한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 $-2\\le x\\le 2$)에서 항상 성립한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "a=-2인 경계 사례에서 왼쪽 끝의 높이가 0이다.",
+  "newVisualInformation": [
+    "정해진 구간에서는 그래프가 x축 아래로 내려가지 않는다."
+  ]
+}

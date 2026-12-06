@@ -1,0 +1,123 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "첫째 식의 양수 구간"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "10",
+            "7",
+            "1"
+          ],
+          "domain": [
+            -7,
+            3
+          ],
+          "viewport": [
+            -7,
+            3,
+            -4,
+            28
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": -5,
+              "y": 0
+            },
+            {
+              "id": "B",
+              "x": -2,
+              "y": 0
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "수직선에서 비교"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "rows": [
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": null,
+                  "hi": {
+                    "value": "-5",
+                    "state": "OPEN"
+                  }
+                },
+                {
+                  "lo": {
+                    "value": "-2",
+                    "state": "OPEN"
+                  },
+                  "hi": null
+                }
+              ],
+              "label": "첫째",
+              "hideSetLabel": true
+            },
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "-3",
+                    "state": "CLOSED"
+                  },
+                  "hi": {
+                    "value": "4",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "label": "둘째",
+              "hideSetLabel": true
+            },
+            {
+              "kind": "RESULT",
+              "label": "공통 정수",
+              "hideSetLabel": true,
+              "integerPoints": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "두 해집합의 공통부분은 $-2<x\\le4$이므로 정수 $x",
+  "caption": "첫째 해는 두 열린 바깥 구간, 둘째 해는 닫힌 구간이다. 공통 정수는 −1부터 4까지이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 식의 두 근",
+      "mappedTo": "panels[0].plan.graphPlan.requiredPoints"
+    },
+    {
+      "id": "c2",
+      "condition": "두 해집합과 공통 정수",
+      "mappedTo": "panels[1].plan.numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "공통 범위의 왼쪽은 열리고 오른쪽은 닫힌다는 차이를 정수점으로 확인한다."
+  ]
+}

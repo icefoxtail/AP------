@@ -1,0 +1,77 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        1000
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "-600",
+          "9",
+          "-1/100"
+        ]
+      }
+    ],
+    "domain": [
+      0,
+      1000
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 450,
+        "y": 1425
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "k",
+        "y": "800",
+        "intersectionX": [
+          "200",
+          "700"
+        ]
+      }
+    ],
+    "axisTitles": {
+      "x": "판매 수량(개)",
+      "y": "총이익(만 원)"
+    }
+  },
+  "sourceQuote": "따라서 $200\\le x\\le700$이며($0\\le x\\l",
+  "caption": "총이익 그래프가 높이 800에 닿거나 그보다 높은 구간은 200≤x≤700이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "총이익식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "수량 범위",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "c3",
+      "condition": "이익 기준선과 두 교점",
+      "mappedTo": "graphPlan.referenceLines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선과 800만 원 기준선 사이의 위치로 판매량의 두 경계를 비교한다."
+  ]
+}

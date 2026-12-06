@@ -1,0 +1,63 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true,
+        "label": "음수인 항"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "6",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "15",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true,
+        "label": "양수인 항"
+      }
+    ],
+    "variable": "m"
+  },
+  "numberLineCaption": {
+    "text": "일반항의 부호가 달라지는 첨자"
+  },
+  "caption": "일반항의 부호가 달라지는 첨자",
+  "accessibilityDescription": "항의 첨자 1부터 5까지는 부호를 바꾸어 더하고, 6부터 15까지는 그대로 더한다.",
+  "sourceConditions": [
+    {
+      "id": "q17-1",
+      "condition": "음수항의 첨자 범위",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "공차를 자연수 $d$라 하면 $a_k + a_{k+1} + a"
+    },
+    {
+      "id": "q17-2",
+      "condition": "양수항의 첨자 범위",
+      "mappedTo": "numberLine.rows[1].pieces"
+    }
+  ],
+  "newVisualInformation": [
+    "항의 첨자 1부터 5까지는 부호를 바꾸어 더하고, 6부터 15까지는 그대로 더한다."
+  ]
+}

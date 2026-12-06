@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      2,
+      -23,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "9",
+          "1"
+        ],
+        "domain": [
+          "-8",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "3"
+        ],
+        "domain": [
+          "-8",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=3*x-5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "-3",
+          "y": "-14",
+          "coordinates": true
+        },
+        {
+          "id": "U",
+          "x": "-1",
+          "y": "-4",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "한편 $f(-1)=1-a+4=5-a<0$에서 $a>5$이므",
+  "caption": "a=9일 때 포물선은 (−3,−14)에서 주어진 직선에 접하고, x=−1에서의 함숫값은 −4로 음수이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "채택한 포물선과 직선의 계수",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "접점 및 부호 확인점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "접점과 x축 아래의 판별점을 같은 화면에 표시한다."
+  ]
+}

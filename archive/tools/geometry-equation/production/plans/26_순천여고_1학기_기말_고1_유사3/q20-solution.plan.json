@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0.5,
+      6.6,
+      -5,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "6",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "1",
+          "6"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTitles": {
+      "x": "x",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "1"
+        },
+        {
+          "id": "V",
+          "x": "3",
+          "y": "-3"
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "6"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "에서 서로 다른 두 실근을 가져야 한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "에서 서로 다른 두 실근을 가져야 한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "k=3에서 축은 두 경계 사이이고 꼭짓점과 끝점의 부호가 다르다.",
+  "newVisualInformation": [
+    "x=1과 x=6의 값은 양수이고 꼭짓점은 x축 아래에 있으므로 사잇구간에서 두 번 만난다."
+  ]
+}

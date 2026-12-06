@@ -1,0 +1,129 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "첫째 식의 고정 범위"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "6",
+                "-1"
+              ]
+            },
+            {
+              "coefficients": [
+                "-6",
+                "1"
+              ]
+            }
+          ],
+          "breakpoints": [
+            {
+              "x": "6",
+              "y": "0"
+            }
+          ],
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": 6,
+              "y": 0
+            }
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "referenceLines": [
+            {
+              "id": "k",
+              "y": "3",
+              "intersectionX": [
+                "3",
+                "9"
+              ]
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "수직선에서 비교"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "rows": [
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "3",
+                    "state": "CLOSED"
+                  },
+                  "hi": {
+                    "value": "9",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "label": "첫째",
+              "hideSetLabel": true
+            },
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "8",
+                    "state": "CLOSED"
+                  },
+                  "hi": {
+                    "value": "27",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "label": "둘째",
+              "hideSetLabel": true
+            },
+            {
+              "kind": "RESULT",
+              "label": "공통 정수",
+              "hideSetLabel": true,
+              "integerPoints": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "$10-a=2$에서 $a=8$이다.  \n- $a\\ge10$",
+  "caption": "a=8인 때, 둘째 해 [8,27] 중 첫째 해 [3,9]와 겹치는 정수는 8과 9이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째 식의 고정 범위 3≤x≤9",
+      "mappedTo": "panels[0].plan.graphPlan.referenceLines[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "두 해집합과 포함된 두 정수",
+      "mappedTo": "panels[1].plan.numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "첫째 고정 구간과 a=8인 둘째 구간의 겹침을 보여 준다."
+  ]
+}

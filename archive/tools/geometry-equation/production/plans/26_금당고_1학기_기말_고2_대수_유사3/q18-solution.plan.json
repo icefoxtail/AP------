@@ -1,0 +1,64 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "4",
+      "0"
+    ],
+    "phasePi": "1/10",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "14"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "ratePi": "1/10",
+    "keyPoints": true,
+    "axisTickValues": {
+      "x": [
+        4,
+        9,
+        14
+      ],
+      "y": [
+        -4,
+        4
+      ]
+    }
+  },
+  "caption": "구간 오른쪽 끝이 바뀔 때의 높이 차",
+  "accessibilityDescription": "x=4에서 꼭대기, x=9에서 음수로 내려가는 기준, x=14에서 바닥에 이르는 관계를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "q18-1",
+      "condition": "식의 정확한 삼각함수 계수",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q18-2",
+      "condition": "해설에서 비교하는 정의역",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "q18-3",
+      "condition": "함수의 x 계수와 위상",
+      "mappedTo": "graphPlan.ratePi"
+    },
+    {
+      "id": "q18-4",
+      "condition": "평행이동된 위상",
+      "mappedTo": "graphPlan.phasePi"
+    }
+  ],
+  "newVisualInformation": [
+    "x=4에서 꼭대기, x=9에서 음수로 내려가는 기준, x=14에서 바닥에 이르는 관계를 나타낸다."
+  ],
+  "sourceQuote": "$t = \\frac{\\pi}{10}(x + 1)$이라 두면 $"
+}

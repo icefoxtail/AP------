@@ -1,0 +1,129 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "n=6인 둘째 식"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "18",
+            "-9",
+            "1"
+          ],
+          "domain": [
+            1,
+            8
+          ],
+          "viewport": [
+            0,
+            8,
+            -5,
+            19
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "B",
+              "x": 6,
+              "y": 0
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "수직선에서 비교"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "rows": [
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "3",
+                    "state": "CLOSED"
+                  },
+                  "hi": null
+                }
+              ],
+              "label": "m=1 양의 후보",
+              "hideSetLabel": true
+            },
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "3",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "5",
+                    "state": "OPEN"
+                  }
+                }
+              ],
+              "label": "n=5",
+              "hideSetLabel": true,
+              "integerPoints": true
+            },
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "3",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "6",
+                    "state": "OPEN"
+                  }
+                }
+              ],
+              "label": "n=6",
+              "hideSetLabel": true,
+              "integerPoints": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "모든 후보 $x$가 양수이므로 첫째 부등식 $(mx-3)(",
+  "caption": "m=1일 때 양의 후보에 대한 첫 조건은 x≥3이다. n=5에서는 4만 남고 n=6에서는 4와 5가 남는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "n=6에서 둘째 식의 근",
+      "mappedTo": "panels[0].plan.graphPlan.requiredPoints"
+    },
+    {
+      "id": "c2",
+      "condition": "양의 후보 쪽 첫 조건과 두 n의 열린 구간",
+      "mappedTo": "panels[1].plan.numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "열린 둘째 범위가 한 칸 늘어날 때 남는 정수의 개수 차이가 생긴다."
+  ]
+}

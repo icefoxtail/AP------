@@ -1,0 +1,1812 @@
+{
+  "mode": "PLAN_ONLY",
+  "batch": 2,
+  "sourceRef": "56d163c5b02c826633dee20d0941c564c9e229b7",
+  "engineRef": "56d163c5b02c826633dee20d0941c564c9e229b7",
+  "mainComparisonRef": "95b0ba8dafd0a743eeaf21dd4d4d7609a49a2c4b",
+  "questionCount": 141,
+  "axisCount": 282,
+  "counts": {
+    "KEEP": 9,
+    "REQUIRED": 1,
+    "BENEFICIAL": 49,
+    "EXEMPT": 223,
+    "BLOCKED": 0
+  },
+  "planCount": 50,
+  "exactSourceQuotes": 50,
+  "resolvedMappedTo": 129,
+  "render": "NOT_RUN",
+  "studentBinding": "NOT_RUN",
+  "merge": "NOT_RUN",
+  "exams": [
+    {
+      "stem": "26_순천여고_1학기_기말_고1_유사3",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_순천여고_1학기_기말_고1_유사3.js",
+      "sourceBlob": "c4126901ddb316707f7a43c2c83a3f0aa701feab",
+      "questionCount": 23,
+      "counts": {
+        "KEEP": 0,
+        "REQUIRED": 1,
+        "BENEFICIAL": 13,
+        "EXEMPT": 32,
+        "BLOCKED": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 음식 종류와 독립 선택이 모두 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "세 선택 수의 곱 한 줄이면 충분하다."
+          }
+        },
+        {
+          "qid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "계산식과 팩토리얼 규칙까지 주어진다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "약분 계산에 도형 관계가 없다."
+          }
+        },
+        {
+          "qid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "자연수 정의와 일차부등식만으로 조건 완비."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "좌표점의 열마다 3·2·1개를 보는 그림이 경우 나눔을 연결한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q03-solution.plan.json",
+            "sourceQuote": "$x, y$는 자연수이므로 $1$ 이상이다."
+          }
+        },
+        {
+          "qid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "행렬과 검사할 곱이 글자로 완비된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "행·열 크기를 대조하는 짧은 표/식이 더 정확하다."
+          }
+        },
+        {
+          "qid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "절댓값 부등식 하나의 조건을 바로 읽는다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "정수점과 제외되는 양 끝을 한 줄로 가른다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q05-solution.plan.json",
+            "sourceQuote": "이 범위에 속하는 정수 $x$는"
+          }
+        },
+        {
+          "qid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "교점의 좌표가 식에 이미 주어지며 임의 스케치가 미지 교점을 암시할 수 있다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "포물선이 x축을 만나는 두 점을 두 근과 직접 연결한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q06-solution.plan.json",
+            "sourceQuote": "이차방정식 $x^2+ax-12=0$의 두 근이"
+          }
+        },
+        {
+          "qid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "기저열과 목표열이 행렬로 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "첫째·둘째 열에 대한 대입과 행렬곱으로 끝난다."
+          }
+        },
+        {
+          "qid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 부등식의 조건에 누락된 위치 정보가 없다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "공통 범위의 붙은 구간과 고립점 2를 분리해서 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q08-solution.plan.json",
+            "sourceQuote": "두 부등식의 공통 정수해는"
+          }
+        },
+        {
+          "qid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 행렬과 전체합이 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "거듭제곱의 한 성분 변화는 행렬식으로 가장 간단하다."
+          }
+        },
+        {
+          "qid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "닫힌 원변수 범위와 식이 모두 주어진다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "치환 범위의 양 끝과 내부 꼭짓점을 높이로 비교한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q10-solution.plan.json",
+            "sourceQuote": "꼭짓점 $t=2$가 구간 안에 있으므로"
+          }
+        },
+        {
+          "qid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "구간과 항상 성립이라는 양화 조건이 분명하다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "경계 값의 포물선이 구간의 왼쪽 끝에서만 닿고 올라가는 것을 확인한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q11-solution.plan.json",
+            "sourceQuote": "따라서 $-2\\le x\\le 2$)에서 항상 성립한다."
+          }
+        },
+        {
+          "qid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "절댓값과 비대칭 정의역이 수식으로 분명하다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "치환 후 양 끝과 내부 꼭짓점을 비교한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q12-solution.plan.json",
+            "sourceQuote": "꼭짓점 $t=2$일 때 최솟값"
+          }
+        },
+        {
+          "qid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "문자와 상대순서가 전부 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "자리 선택과 모음 순열 분리는 두 계산으로 충분하다."
+          }
+        },
+        {
+          "qid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "근의 정의, 행렬과 합이 수식으로 완비된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "근의 대칭합을 써서 스칼라 식으로 정리한다."
+          }
+        },
+        {
+          "qid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "보기는 켤레·역수·거듭제곱의 성질을 묻는다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "세 보기를 가르는 항등식과 홀짝이 핵심이며 복소평면은 중복이다."
+          }
+        },
+        {
+          "qid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "숫자와 정렬 기준, 목표 순번이 모두 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "선행자리에 따른 24개·6개 묶음과 마지막 여섯 수의 짧은 목록이면 충분하다."
+          }
+        },
+        {
+          "qid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "주사위와 그래프 불교차가 텍스트로 완비된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 눈 차의 조건을 주대각선과 양쪽 한 줄로 한눈에 센다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q17-solution.plan.json",
+            "sourceQuote": "|a-b|<2$이다. $a, b"
+          }
+        },
+        {
+          "qid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "항등식에서 변수 이동이 식으로 완비된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "계수 대조가 요구된 값을 직접 정하며 그래프 이동은 계수 값을 읽기 어렵다."
+          }
+        },
+        {
+          "qid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "방정식과 두 실근이라는 조건이 완비된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "허용되는 m≥0에서 경계부터 증가하는 형태가 최소의 위치를 설명한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q19-solution.plan.json",
+            "sourceQuote": "는 증가하므로 $m=0$일 때 최솟값"
+          }
+        },
+        {
+          "qid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "근의 위치가 두 구간으로 명시된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "유일한 정수 사례에서 이차인수의 경계·축·꼭짓점 부호를 설명한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q20-solution.plan.json",
+            "sourceQuote": "에서 서로 다른 두 실근을 가져야 한다."
+          }
+        },
+        {
+          "qid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "서로 다른 세 실근 조건과 방정식 완비."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "열린 구간에서 중복근 발생점 0을 제거한 결과를 수직선으로 구분한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q21-solution.plan.json",
+            "sourceQuote": "따라서 구하는 범위는 $-3<a<0$"
+          }
+        },
+        {
+          "qid": 22,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 이차부등식과 목표 정수 개수가 모두 주어진다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "고정된 여섯 정수에서 이동하는 열린 구간이 한 정수만 지우는 사례를 읽는다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q22-solution.plan.json",
+            "sourceQuote": "열린구간 $n-2<x<n$에 속하는 정수는"
+          }
+        },
+        {
+          "qid": 23,
+          "problem": {
+            "status": "REQUIRED",
+            "reason": "‘그림과 같이’라고 명시하며, 조명과 지면, 포물선, 접점, 그림자 끝의 공간 관계를 복원한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q23-problem.plan.json",
+            "sourceQuote": "조형물이 지면과 만나는 두 지점을 각각"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "실제 접점·그림자 끝 삼각형에 수직 높이를 더하여 넓이 계산을 연결한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_순천여고_1학기_기말_고1_유사3/q23-solution.plan.json",
+            "sourceQuote": "그림자의 끝 $D$의 $x$좌표는"
+          }
+        }
+      ],
+      "notes": null
+    },
+    {
+      "stem": "26_팔마고_1학기_기말_고1_유사3",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_팔마고_1학기_기말_고1_유사3.js",
+      "sourceBlob": "c2c86cf0c205f6ed65e570dba17ce4a3aae48fe4",
+      "questionCount": 22,
+      "counts": {
+        "KEEP": 6,
+        "REQUIRED": 0,
+        "BENEFICIAL": 11,
+        "EXEMPT": 27,
+        "BLOCKED": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "팩토리얼과 순열 값이 직접 제시된 기호식이다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "4!과 5P2를 각각 전개하고 합산하는 산술 계산이다."
+          }
+        },
+        {
+          "qid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "행렬 배열 자체가 항의 위치를 고정한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "동일한 위치의 성분끼리 더하는 모습을 기존 행렬 식이 이미 보여 준다."
+          }
+        },
+        {
+          "qid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "x절편 좌표 두 개를 직접 제공한다. 수치 포물선 표시가 필요한 계수에 대한 힌트가 될 수 있다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "주어진 두 근으로 (x+2)(x−5)를 만들기만 하면 된다."
+          }
+        },
+        {
+          "qid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "구간과 식이 명시되어 있고 꼭짓점을 찍은 그림은 최댓값을 미리 안내한다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "닫힌 구간 안의 내부 꼭짓점과 양쪽 끝점의 높이를 비교한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사3/q04-solution.plan.json",
+            "sourceQuote": "주어진 범위 $1\\le x\\le 4$에 꼭짓점의 $x$좌표"
+          }
+        },
+        {
+          "qid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "약수 선택에 공간·위치 조건이 없다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "세 소인수 지수의 선택지 수를 각각 한 번 곱하는 계산으로 끝난다."
+          }
+        },
+        {
+          "qid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "수직선 경계는 절댓값을 풀어서 구할 값이다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "닫힌 두 경계 사이 정수를 빠뜨리지 않도록 절댓값 그래프와 정수점을 대조한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사3/q06-solution.plan.json",
+            "sourceQuote": "만족시키는 정수 $x$는 $-2,-1,0,1,2,3,4,5"
+          }
+        },
+        {
+          "qid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "행렬식 자체가 대상을 충분히 지정한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "5X−4X=X 뒤 2A와 3B의 성분별 덧셈만 한다."
+          }
+        },
+        {
+          "qid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 이차부등식의 근과 공통 정수는 풀이 대상이다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "양쪽 해집합을 겹쳐 −2는 제외하고 4는 포함하는 이유를 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사3/q08-solution.plan.json",
+            "sourceQuote": "두 해집합의 공통부분은 $-2<x\\le4$이므로 정수 $x"
+          }
+        },
+        {
+          "qid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "사과와 배 가격·합계는 이미 주어지고 실제 배치가 없으며 구간 숫자는 미정이다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "x>7, x≤9에서 8,9 두 정수를 바로 확인할 수 있다."
+          }
+        },
+        {
+          "qid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "자리 선택이 아닌 여섯 사람의 일렬배치로 공간 지시가 없다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "AB를 한 묶음으로 세는 5!×2와 전체 6!를 식에서 직접 비교한다."
+          }
+        },
+        {
+          "qid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "조합과 순열 항등식 세 개를 그대로 비교한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "곱팩토리얼 식 혹은 작은 반례 계산으로 진위를 판단한다."
+          }
+        },
+        {
+          "qid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "a에 따른 교집합의 형상은 풀이 대상이라 고정 배치가 발문에 적합하지 않다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "둘째 구간의 오른쪽 끝이 고정 범위 밖인 a=8에서 남는 두 정수를 나타낸다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사3/q12-solution.plan.json",
+            "sourceQuote": "$10-a=2$에서 $a=8$이다.  \n- $a\\ge10$"
+          }
+        },
+        {
+          "qid": 13,
+          "problem": {
+            "status": "KEEP",
+            "reason": "좌표축의 세 교점이 이루는 삼각형을 예시로 보이되 밑변·높이·정답은 숨긴다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "넓이 함수가 a=1에서 a=3까지 증가하는 기존 그래프와 수치가 정확히 일치한다.",
+            "reuseAsset": "archive/assets/images/26_팔마고_1학기_기말_고1_유사/q13-solution.svg",
+            "reuseAssetBlob": "ad96e473b4bb89faf273d594ea682df7d7d73206"
+          }
+        },
+        {
+          "qid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "정수 k를 대입한 배치는 답 후보를 선제시할 수 있다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 해에 해당하는 이동 창을 비교해 겹치는 정수 −1과 0의 포함 여부를 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사3/q14-solution.plan.json",
+            "sourceQuote": "두 집합의 교집합과 그 합 $p$를 $k$별로 구하면 다음"
+          }
+        },
+        {
+          "qid": 15,
+          "problem": {
+            "status": "KEEP",
+            "reason": "같은 줄 바로 옆만 인접하는 2×4 좌석 구조가 기존 실물과 동일하다.",
+            "reuseAsset": "archive/assets/images/26_팔마고_1학기_기말_고1_유사/q15-problem.svg",
+            "reuseAssetBlob": "490178af1fe80be85f4a89dc49c5043e712e1cba"
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "끝에 놓인 AB와 CD의 네 가능한 이웃쌍만 표현한 기존 실물은 6명·8명에 관계없이 같고 풀이에서 빼는 경우를 보조한다.",
+            "reuseAsset": "archive/assets/images/26_팔마고_1학기_기말_고1_유사/q15-solution.svg",
+            "reuseAssetBlob": "3960a0bb78e92a3bc0da41096cd7356df415dc73"
+          }
+        },
+        {
+          "qid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "놀이기구의 실제 위치는 없고 정원만 의미가 있다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "정원이 충분한 기구 조합과 어른 수에 따른 경우의 분류가 수형도로 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사3/q16-solution.plan.json",
+            "sourceQuote": "어린이가 탄 기구에는 반드시 어른이 $1$명 이상 타야 하"
+          }
+        },
+        {
+          "qid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "m과 n의 범위는 주어졌고 어느 정수 x가 가능한지는 풀이 대상이다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 n의 사례에서 열린 자연수 후보 창과 첫 부등식의 닫힌 경계를 겹쳐 비교한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사3/q17-solution.plan.json",
+            "sourceQuote": "모든 후보 $x$가 양수이므로 첫째 부등식 $(mx-3)("
+          }
+        },
+        {
+          "qid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "미정 p의 상대 위치와 최댓값은 풀이 대상이므로 대표 그래프 하나를 발문에 고정하지 않는다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "p+q의 세 조각과 p=5/2에서의 꼭짓점을 하나의 그래프에서 찾는다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사3/q18-solution.plan.json",
+            "sourceQuote": "$p\\ge2$이면 $p+q=-p^2+5p=-\\left(p-"
+          }
+        },
+        {
+          "qid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "순서가 숫자의 자릿값으로 고정되어 별도 도식이 없어도 읽힌다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "처음 다른 자리에 따른 세 비교 분류와 누적 48+18+4가 한눈에 보인다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사3/q19-solution.plan.json",
+            "sourceQuote": "$34201$보다 작은 다섯 자리 자연수의 개수를 앞자리부"
+          }
+        },
+        {
+          "qid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "a가 미정이고 특정한 포물선을 그리면 채택할 a가 먼저 드러난다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 해 중 채택된 포물선의 직선 접점 및 f(−1)<0을 함께 시각화한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사3/q20-solution.plan.json",
+            "sourceQuote": "한편 $f(-1)=1-a+4=5-a<0$에서 $a>5$이므"
+          }
+        },
+        {
+          "qid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "가격·수량·원가가 모두 주어지며 이익 함수는 학생이 구성할 식이다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "이익 포물선과 800만 원 수평선의 만남과 사이 구간을 연결한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사3/q21-solution.plan.json",
+            "sourceQuote": "따라서 $200\\le x\\le700$이며($0\\le x\\l"
+          }
+        },
+        {
+          "qid": 22,
+          "problem": {
+            "status": "KEEP",
+            "reason": "정사각형, 외부 정삼각형 및 H,I,J,K의 소속이 같은 기존 문제 그림으로 충분하다.",
+            "reuseAsset": "archive/assets/images/26_팔마고_1학기_기말_고1_유사/q22-problem.svg",
+            "reuseAssetBlob": "8adf5e02d852393ef7b2951abb90ef0f936016d5"
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "기존 해설 그림은 AH, DJ, HJ, AI와 E에서 AD까지의 보조 수선을 모두 표시하여 그대로 대응한다.",
+            "reuseAsset": "archive/assets/images/26_팔마고_1학기_기말_고1_유사/q22-solution.svg",
+            "reuseAssetBlob": "dc4d7575c6cdbad354ba489e9c2afb22f8eff432"
+          }
+        }
+      ],
+      "notes": [
+        "q13-P는 재사용 후보 계획만 있고 유사1 문제 SVG도 찾지 못했다. 기존 계획을 우선 쓰되 새 회차 발문의 정확 인용은 이 감사에 남겼다. 유사3 렌더·연결 여부는 미검증.",
+        "q15-S는 최종 계산이 아니라 이웃 좌석쌍의 실제 SVG만 재사용한다. 기존 SVG 제목·설명에 6명/최종 숫자는 없다. q22는 H,I,J,K의 소속이 F와 G가 어느 쪽에 있는지 결정한다.",
+        "q13·15·22의 오래된 problemPlanRef를 렌더/연결 담당자가 검토해야 한다."
+      ]
+    },
+    {
+      "stem": "26_강남여고_1학기_2차_고2_대수_유사3",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_강남여고_1학기_2차_고2_대수_유사3.js",
+      "sourceBlob": "2cfb7dd06eb0e2b94dbb689be129e42ad25e2dc1",
+      "questionCount": 25,
+      "counts": {
+        "KEEP": 1,
+        "REQUIRED": 0,
+        "BENEFICIAL": 5,
+        "EXEMPT": 44,
+        "BLOCKED": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "외접원 반지름과 두 각만으로 사인법칙 이용"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "B=45° 도출 후 대변 CA를 사인법칙에 대입하는 단일 단계"
+          }
+        },
+        {
+          "qid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원의 넓이·한 대변이 주어짐"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "넓이에서 반지름을 얻고 사인법칙을 바로 적용"
+          }
+        },
+        {
+          "qid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "끼인각과 두 변이 식으로 충분, 제시 조건만의 삼각형은 해설 그림에 포함"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "둔각의 사인에 해당하는 높이가 밑변 연장선에 놓임을 표시",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사3/q03-solution.plan.json",
+            "sourceQuote": "두 변의 길이와 그 끼인각의 크기가 주어졌으므로 삼각형 $\\mat"
+          }
+        },
+        {
+          "qid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 등차수열의 항·공차가 문자로 완결"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 일반항에 n 대입하는 단순 계산"
+          }
+        },
+        {
+          "qid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 등비수열의 시작값·공비가 명확"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 거듭제곱을 계산하는 풀이"
+          }
+        },
+        {
+          "qid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 항의 위치와 값, 합 범위가 명확"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "등차 부분합의 처음과 끝을 해설 수식이 명확하게 제시"
+          }
+        },
+        {
+          "qid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 부분합·양수 조건이 명확"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "공비 두 후보 및 첫째항의 부호를 식으로 직접 판정"
+          }
+        },
+        {
+          "qid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 합과 다섯 등식이 각각 명확"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "합의 선형성과 하나의 반례로 비교가 충분"
+          }
+        },
+        {
+          "qid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 항 번호와 등비중항이라는 데이터가 명확"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "등비중항을 전개하고 공차를 약분하는 대수"
+          }
+        },
+        {
+          "qid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 삼각형의 주어진 길이와 각이 글로 완전"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 각·대변을 같은 척도로 오해하지 않게 패널로 구분하여 짝지음",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사3/q10-solution.plan.json",
+            "sourceQuote": "삼각형 $\\mathrm{ABC}$에서 $\\angle\\mathrm{"
+          }
+        },
+        {
+          "qid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 호의 비와 반지름으로 완전. 운영 유사2 P의 90°는 여기서 계산값이어서 재사용 금지"
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "기존 동일 반지름과 중심각의 세 중심삼각형 해설 SVG를 재사용 가능",
+            "reuseAsset": "archive/assets/images/26_강남여고_1학기_2차_고2_대수_유사2/q11-solution.svg",
+            "reuseAssetBlob": "9eddcd8102e9c434ac795ee5083b0540cb95d2da"
+          }
+        },
+        {
+          "qid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "네 변 길이와 원에 내접한다는 구성 정보로 완전"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "대각선 AC를 추가하고 두 대각 보각과 넓이 분할을 보임",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사3/q12-solution.plan.json",
+            "sourceQuote": "대각선 $\\overline{\\mathrm{AC}} = x$라 두고"
+          }
+        },
+        {
+          "qid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "a₃+a₁₃ 및 두 합의 지수가 명확"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 부분합이 같은 선형 조합이 되는 계수 계산"
+          }
+        },
+        {
+          "qid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "Sₙ 일반식과 요구 항 번호가 명확"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "부분합 차와 세 값의 대입"
+          }
+        },
+        {
+          "qid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "발문 정보는 글·식으로 충분하나 p,q,r 표현의 유일성은 따로 해결할 사항"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "홀짝 부분수열 각각의 합은 글·식으로 충분, p,q,r의 결속 필요"
+          }
+        },
+        {
+          "qid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 항 위치와 절댓값 최소 조건 완결"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "부호가 바뀌는 a₈·a₉의 원점 거리 비교",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사3/q16-solution.plan.json",
+            "sourceQuote": "공차를 $d$라 하면 $a_6 = 47 + 5d = 17$에서 $"
+          }
+        },
+        {
+          "qid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "홀수 항 등비 조건과 짝수 합 조건이 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "짝수 부분합 두 개를 빼면 이웃 두 항의 합 0이라는 식으로 충분"
+          }
+        },
+        {
+          "qid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "공비·첫째항을 정할 정보 충분"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "공비 방정식의 인수분해·로그 계산"
+          }
+        },
+        {
+          "qid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 정기 적금의 기간, 월 이율, 적립 시점 모두 명시"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "동일 시점까지의 등비급수 항과 근사 규칙이 글과 식으로 이미 제시됨"
+          }
+        },
+        {
+          "qid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "함수와 수평선이 정확히 주어지고 별도 그림 의존 없음"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "한 주기의 두 교점이 다음 주기에 수평 이동하는 반복을 표시",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사3/q20-solution.plan.json",
+            "sourceQuote": "$y = \\sin\\pi x$의 주기는 $2$이고, $[0, 2)$"
+          }
+        },
+        {
+          "qid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "부호 패턴을 규정하는 지수식 완결"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "네 부호로 나눈 가중합과 나머지 항을 식으로 충분히 비교"
+          }
+        },
+        {
+          "qid": 22,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "사인 비와 코사인 관계가 식으로 완결"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "사인·코사인법칙으로 피타고라스 관계를 유도하는 증명, 직각 도식만 더해도 논증에 새 정보 없음"
+          }
+        },
+        {
+          "qid": 23,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "부분합 식과 양수 조건이 완결"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "a₁과 n≥2 분리를 해설이 명시하고 나머지는 일차 부등식"
+          }
+        },
+        {
+          "qid": 24,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "부분분수 일반항과 항 범위가 명확"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "소거할 분수항이 해설에 직접 쌍으로 전개됨"
+          }
+        },
+        {
+          "qid": 25,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "귀납법 절차와 증명할 등식이 모두 제시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "초항 검증과 귀납단계를 대수로 완결"
+          }
+        }
+      ],
+      "notes": [
+        "Q15: 보기 내 정답은 유일. 식의 표현만으로 p,q,r가 유일하지 않아 향후 문구 개선 권장. SVG와 JS 수정은 분리."
+      ]
+    },
+    {
+      "stem": "26_강남여고_1학기_2차_고2_대수_유사4",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_강남여고_1학기_2차_고2_대수_유사4.js",
+      "sourceBlob": "7b0a65288eac4133c4f0562b7f7d266cd2adc58f",
+      "questionCount": 25,
+      "counts": {
+        "KEEP": 0,
+        "REQUIRED": 0,
+        "BENEFICIAL": 7,
+        "EXEMPT": 43,
+        "BLOCKED": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원 반지름과 두 내각만으로 사인법칙을 정할 수 있고 그림 언급도 없다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "외접원 반지름 하나와 내각합·사인법칙의 직접 대입이 핵심이다."
+          }
+        },
+        {
+          "qid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "외접원의 넓이와 현 길이가 모두 수치로 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "넓이에서 반지름을 구하고 한 각의 사인을 식으로 바로 계산한다."
+          }
+        },
+        {
+          "qid": 3,
+          "problem": {
+            "status": "BENEFICIAL",
+            "reason": "두 변과 끼인각 표식이 발문에서 언급한 그림을 복원한다. 텍스트만으로도 풀 수 있다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사4/q03-problem.plan.json",
+            "sourceQuote": "그림과 같이 $\\overline{\\mathrm{AB}}"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "둔각 바깥쪽 높이를 표시하여 두 변과 끼인각 넓이 공식을 구체화한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사4/q03-solution.plan.json",
+            "sourceQuote": "두 변의 길이 $\\overline{\\mathrm{AB}"
+          }
+        },
+        {
+          "qid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "각 등차수열의 첫 항과 공차 또는 연속 두 항이 전부 제시되어 있다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 일반항을 세우고 지정된 숫자를 대입하는 계산이다."
+          }
+        },
+        {
+          "qid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 등비수열의 초항과 공비를 수식으로 충분히 비교할 수 있다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "등비수열 항 공식의 거듭제곱을 직접 계산한다."
+          }
+        },
+        {
+          "qid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 항과 항 번호가 문자로 모두 주어진다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "주어진 항을 빼 공차를 얻고 등차합 공식을 적용한다."
+          }
+        },
+        {
+          "qid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "부분합의 지표와 값이 식에 명시돼 있다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "앞 세 항과 뒤 세 항의 공비 세제곱 관계는 수식으로 바로 비교된다."
+          }
+        },
+        {
+          "qid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "합의 선형성에 관한 진술이며 그림으로 옮길 조건이 없다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "합의 선형성과 반례를 직접 대조한다."
+          }
+        },
+        {
+          "qid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 항의 번호와 순서가 발문에 명확하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "중항 제곱 조건으로 공차를 소거해 비를 정한다."
+          }
+        },
+        {
+          "qid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 삼각형 모두 변과 각 대응이 문자로 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "첫 삼각형은 사인법칙, 둘째는 코사인법칙에 대입하며 두 계산 사이 공간 관계는 없다."
+          }
+        },
+        {
+          "qid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 호의 비와 원의 반지름이 명시되어 문제에서 중심각까지 표기할 필요 없다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "중심을 잇는 세 반지름과 중심각이 넓이 분할의 핵심이다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사4/q11-solution.plan.json",
+            "sourceQuote": "세 중심각이 모두 $180^\\circ$보다 작으므로 원"
+          }
+        },
+        {
+          "qid": 12,
+          "problem": {
+            "status": "BENEFICIAL",
+            "reason": "발문이 언급한 내접사각형과 네 변 수치가 새 그림에 연결된다. 계산으로 얻은 각은 표시하지 않는다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사4/q12-problem.plan.json",
+            "sourceQuote": "그림과 같이 원에 내접하는 사각형 $\\mathrm{AB"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "공통 대각선과 보각을 보여 주면 두 코사인법칙이 같은 길이에 적용되는 구조가 분명하다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사4/q12-solution.plan.json",
+            "sourceQuote": "대각선 $\\mathrm{AC}$를 그으면 사각형 $\\m"
+          }
+        },
+        {
+          "qid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "등차수열의 항 위치만으로 조건이 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "항 번호 대칭을 활용한 두 등차합의 합성으로 충분하다."
+          }
+        },
+        {
+          "qid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "부분합 공식과 구하는 항 번호를 식에 모두 제시한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "연속 부분합의 차를 구한 뒤 세 항을 계산한다."
+          }
+        },
+        {
+          "qid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 일반항과 합의 지표가 이미 수식에 보인다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "등차합과 등비합을 분리해 계산한다."
+          }
+        },
+        {
+          "qid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 주어진 항으로 수열이 확정되므로 영점 근방을 문제에 미리 표기하지 않는다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "일반항 59−6n의 0에 인접한 정수 두 개만 비교하는 계산으로 충분하다."
+          }
+        },
+        {
+          "qid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "홀수항 부분수열 및 짝수 번째 부분합의 조건이 완비돼 있다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "짝수 부분합의 차가 0임을 써 홀수·짝수 항을 짝짓는다."
+          }
+        },
+        {
+          "qid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "초항과 항 관계, 항 범위가 모두 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "공비의 양근을 구하고 유한 등비합을 계산한다."
+          }
+        },
+        {
+          "qid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 적립 방식의 월초 납부와 기간을 발문에서 분리하여 서술한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "월초 납입을 설명한 두 등비급수식이 누적 기간과 수치를 이미 전달한다."
+          }
+        },
+        {
+          "qid": 20,
+          "problem": {
+            "status": "BENEFICIAL",
+            "reason": "발문이 언급한 사인 곡선과 수평선을 수치 해 없이 복원한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사4/q20-problem.plan.json",
+            "sourceQuote": "그림과 같이 함수 $y = \\sin\\pi x$ ($x"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "첫 두 교점과 다음 주기의 반복을 좌표로 시각화한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사4/q20-solution.plan.json",
+            "sourceQuote": "주기 $2$에 의해 모든 자연수 $n$에 대하여  \n$"
+          }
+        },
+        {
+          "qid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "부호의 정의와 합 범위를 식으로 전달한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "네 항씩 부호 주기를 묶고 블록 합을 더하는 계산이다."
+          }
+        },
+        {
+          "qid": 22,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "관계식이 조건 전부이며, 직각을 발문에 그리면 답이 노출된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "사인·코사인법칙을 소거하면 피타고라스의 역에 바로 대응하므로 정답 그림만 추가하지 않는다."
+          }
+        },
+        {
+          "qid": 23,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "부분합과 자연수 부호 조건이 완비된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "첫 항 예외와 그 뒤 일반항 부등식을 구분하는 계산이다."
+          }
+        },
+        {
+          "qid": 24,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "분수 일반항과 합의 범위만 사용한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "부분분수로 바꾼 뒤 첫 항과 끝 항만 남는 계산이다."
+          }
+        },
+        {
+          "qid": 25,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "증명할 식과 귀납법의 두 단계가 발문에 제공된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "기초 단계와 귀납적 전개를 하는 대수 증명이다."
+          }
+        }
+      ],
+      "notes": [
+        {
+          "q": 15,
+          "kind": "WORDING",
+          "reason": "객관식 보기 중 ②만 등식을 만족하므로 키 유효. p,q,r가 식 하나로 각자 유일하다는 해설은 아님(2^12=4^6). 풀이에서 a부분의 합을 p, b부분의 공비를 q, 항수를 r로 해석한다고 명시 또는 보기 대입."
+        }
+      ]
+    },
+    {
+      "stem": "26_강남여고_1학기_2차_고2_대수_유사5",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_강남여고_1학기_2차_고2_대수_유사5.js",
+      "sourceBlob": "479ecc3167d243a05cb7185b22b79527d44ecab8",
+      "questionCount": 25,
+      "counts": {
+        "KEEP": 2,
+        "REQUIRED": 0,
+        "BENEFICIAL": 2,
+        "EXEMPT": 46,
+        "BLOCKED": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "반지름과 두 각이 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "사인법칙을 바로 대입한다."
+          }
+        },
+        {
+          "qid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원넓이와 대변이 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "반지름 5를 대입한다."
+          }
+        },
+        {
+          "qid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 변과 끼인각이 지정된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "넓이 공식을 직접 적용한다."
+          }
+        },
+        {
+          "qid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 수열 조건과 빈칸이 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "일반항 두 개에 대입한다."
+          }
+        },
+        {
+          "qid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "초항·공비·항 번호가 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "거듭제곱 두 번을 구한다."
+          }
+        },
+        {
+          "qid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 항의 번호와 값이 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "공차와 양끝 합을 계산한다."
+          }
+        },
+        {
+          "qid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "연속 부분합이 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "세 항 블록의 배율을 식으로 구한다."
+          }
+        },
+        {
+          "qid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "선지의 합 연산이 직접 제시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "합의 선형성과 곱의 비선형성을 비교한다."
+          }
+        },
+        {
+          "qid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 항의 순서가 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "세 등비 항의 관계식 하나로 판정한다."
+          }
+        },
+        {
+          "qid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 삼각형의 조건이 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "사인법칙과 코사인법칙을 따로 쓴다."
+          }
+        },
+        {
+          "qid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "호 순서와 비가 말로 완결된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "세 중심각을 표시해 넓이를 세 삼각형으로 분할한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사5/q11-solution.plan.json",
+            "sourceQuote": "세 호의 길이 비가 $5 : 5 : 2$이므로"
+          }
+        },
+        {
+          "qid": 12,
+          "problem": {
+            "status": "KEEP",
+            "reason": "유사2와 네 변 및 원 내접 조건이 동일하다.",
+            "reuseAsset": "archive/assets/images/26_강남여고_1학기_2차_고2_대수_유사2/q12-problem.svg",
+            "reuseAssetBlob": "07f095934641ad74e3c5f1f0ed1909e1c2477f3b"
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "유사2와 넓이를 위한 도형·수치가 동일하다.",
+            "reuseAsset": "archive/assets/images/26_강남여고_1학기_2차_고2_대수_유사2/q12-solution.svg",
+            "reuseAssetBlob": "663e762694fe095df229fcfd3af73b68091ea469"
+          }
+        },
+        {
+          "qid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "항과 부분합 문자가 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 부분합을 같은 항 합으로 묶는다."
+          }
+        },
+        {
+          "qid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "항 범위와 부분합이 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "S4−S1을 계산한다."
+          }
+        },
+        {
+          "qid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "짝수 인덱스가 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "등차 부분과 등비 부분을 분리한다."
+          }
+        },
+        {
+          "qid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "주어진 조건이 일반항을 결정한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "영점을 둘러싼 8,9만 비교한다."
+          }
+        },
+        {
+          "qid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "짝수 부분합과 홀수 부분수열이 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "연속 부분합 차를 이용해 항을 묶는다."
+          }
+        },
+        {
+          "qid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "수열의 양수 조건이 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "공비 이차식과 등비합이 충분하다."
+          }
+        },
+        {
+          "qid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "적립 시점과 기간이 직접 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 이자 지수의 거듭제곱합으로 충분하다."
+          }
+        },
+        {
+          "qid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 식과 정의역 및 교점 정렬로 완결된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "처음 두 주기의 교점 네 개가 홀짝 패턴과 2의 평행이동을 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_2차_고2_대수_유사5/q20-solution.plan.json",
+            "sourceQuote": "에서 $\\cos \\pi x = \\frac{1}{2}$의 해는"
+          }
+        },
+        {
+          "qid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "지수 합의 일반형이 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "부호의 네 항 반복과 남은 항을 계산한다."
+          }
+        },
+        {
+          "qid": 22,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "그림에서 직각을 미리 정하면 정답이 노출된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "사인·코사인법칙을 피타고라스 관계로 환원한다."
+          }
+        },
+        {
+          "qid": 23,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "부분합과 질문이 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "첫 항을 따로 보고 정수 부등식을 푼다."
+          }
+        },
+        {
+          "qid": 24,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "일반항과 합 범위가 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "부분분수의 연쇄 소거를 보인다."
+          }
+        },
+        {
+          "qid": 25,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "증명식과 귀납 조건이 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "기초 단계와 다음 단계의 식을 변형한다."
+          }
+        }
+      ],
+      "notes": null
+    },
+    {
+      "stem": "26_금당고_1학기_기말_고2_대수_유사3",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_금당고_1학기_기말_고2_대수_유사3.js",
+      "sourceBlob": "98da75f0772eeb5a0793d39e3a262e577534e2ad",
+      "questionCount": 21,
+      "counts": {
+        "KEEP": 0,
+        "REQUIRED": 0,
+        "BENEFICIAL": 11,
+        "EXEMPT": 31,
+        "BLOCKED": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "식과 다섯 선택지로 조건 완결; 문제 그림은 주기 선택의 정답 단서"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "한 주기, 이동한 중심 및 극값이 한 파형에서 연결됨",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사3/q01-solution.plan.json",
+            "sourceQuote": "사인함수 $y = 5\\sin(4x) - 1$에서 $-1 \\le"
+          }
+        },
+        {
+          "qid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 항의 번호와 값만으로 완결"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "항 번호 차가 네 번의 공차임을 계산으로 직접 확인"
+          }
+        },
+        {
+          "qid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "각과 마주 보는 변 표기가 관례로 유일"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "한 번의 사인법칙 적용이며 특별한 각 위치를 읽을 필요가 없음"
+          }
+        },
+        {
+          "qid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 변과 끼인각이 표준 표기로 충분"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "둔각 삼각형의 높이가 밑변 연장선으로 내려가는 이유를 보임",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사3/q04-solution.plan.json",
+            "sourceQuote": "두 변의 길이 $a = 10$, $c = 8$과 끼인각 $B "
+          }
+        },
+        {
+          "qid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "코사인 부등식과 한 주기의 범위가 명시됨"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 경계각의 열린 구간을 π 단위 수직선에서 확인",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사3/q05-solution.plan.json",
+            "sourceQuote": "$0 \\le x < 2\\pi$에서 $\\cos x = -\\fra"
+          }
+        },
+        {
+          "qid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "첫째항·공비·임계값이 완결"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "인접한 두 항만 수치 비교하면 최초 항을 고름"
+          }
+        },
+        {
+          "qid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "합 기호와 계수가 완결됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "상수항 20개를 더하는 선형성 계산"
+          }
+        },
+        {
+          "qid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "각의 합과 코사인 값이 주어짐"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "여각·보각 공식과 제곱 항등식을 연결하는 순수 식 처리"
+          }
+        },
+        {
+          "qid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "등변사다리꼴과 대각선 각 조건이 충분; 실측 가능한 시각 숫자는 불필요"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "등변사다리꼴의 같은 길이 대각선 두 개와 실제 둔각을 보임",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사3/q09-solution.plan.json",
+            "sourceQuote": "등변사다리꼴의 두 대각선의 길이는 서로 같으므로 한 대각선의 "
+          }
+        },
+        {
+          "qid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "사인 합의 비가 정확히 주어짐"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "비례식과 코사인법칙을 바로 쓰며 별도 삼각형 모양은 1:6:6의 비 유도보다 후행"
+          }
+        },
+        {
+          "qid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 수열 항이 수식으로 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "공비 제곱과 등비합으로 완결"
+          }
+        },
+        {
+          "qid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "서로 세 칸 차이의 두 합과 새 항의 정의가 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "공비를 세제곱으로 우선 구한 뒤 등비합으로 완결"
+          }
+        },
+        {
+          "qid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "직육면체와 세 모서리 등차 관계를 언어로 특정"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "세 길이를 x−d,x,x+d로 두고 모서리 합/면적식을 세우는 직접 계산이며 추가 표시를 읽을 필요 없음"
+          }
+        },
+        {
+          "qid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 함수의 식으로 완결; 입력 범위는 학생이 얻어야 함"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "안쪽 함수 치역을 바깥 코사인의 입력 구간으로 옮겨 양 끝과 중앙 높이를 비교",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사3/q14-solution.plan.json",
+            "sourceQuote": "$t = g(x) = \\frac{\\pi}{3}\\sin(\\pi "
+          }
+        },
+        {
+          "qid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 변의 끼인각 및 넓이가 충분; 등변 모습은 최솟값 단서"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "곱이 일정한 상태에서 합의 최소를 얻는 AM–GM 관계가 결정적"
+          }
+        },
+        {
+          "qid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "첫항, 마지막 항, 정수 공비의 조건이 수식으로 충분"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "약수의 개수와 지수 유형의 비교로 완결"
+          }
+        },
+        {
+          "qid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 첨자 조건이 식으로 주어짐"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "일반항 부호가 바뀌는 5번째와 6번째 사이를 나누어 절댓값 합을 정리",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사3/q17-solution.plan.json",
+            "sourceQuote": "공차를 자연수 $d$라 하면 $a_k + a_{k+1} + a"
+          }
+        },
+        {
+          "qid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "가변 닫힌구간과 삼각함수 식을 모두 줌"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "오른쪽 끝이 꼭대기·영점·바닥을 순서대로 통과할 때 높이 차가 달라짐",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사3/q18-solution.plan.json",
+            "sourceQuote": "$t = \\frac{\\pi}{10}(x + 1)$이라 두면 $"
+          }
+        },
+        {
+          "qid": 19,
+          "problem": {
+            "status": "BENEFICIAL",
+            "reason": "현과 교차점을 한 화면에 제시하면 AB·BC와 주어진 각의 위치를 분리해 읽을 수 있음",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사3/q19-problem.plan.json",
+            "sourceQuote": "원 $\\mathrm{O}$ 위의 네 점 $\\mathrm{A}$"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "교차점의 맞꼭지각과 사인법칙을 잇고 CD를 구한 뒤 삼각형 BCD로 옮겨 가는 관계를 보임",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사3/q19-solution.plan.json",
+            "sourceQuote": "$\\triangle\\mathrm{EAB}$, $\\triangl"
+          }
+        },
+        {
+          "qid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "함수식과 열린 정의역 자체로 충분"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "열린 치역의 양 끝을 제외하고 정수항을 나열하는 이유를 시각화",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사3/q20-solution.plan.json",
+            "sourceQuote": "$f(x) = \\frac{k(x + 1) + (2k + 12)"
+          }
+        },
+        {
+          "qid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 합성 순서와 대칭·교점 조건이 모두 제시됨; 문제 그림 한 예는 정답 후보를 누설"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "한 성립 예에서 꼭짓점 높이는 한 점, 다음 배수는 두 점, 세 번째 배수는 없음이라는 일반 판정 구조를 보임",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사3/q21-solution.plan.json",
+            "sourceQuote": "(1) 조건 (가)에서 $f(g(x)) = \\frac{5}{a"
+          }
+        }
+      ],
+      "notes": [
+        "소스 파일명 유사3과 화면 제목 유사2 불일치. 원본은 건드리지 않았으며 등록·병합 전에 판본명 정정 필요. 운영 유사2와 다른 시험지."
+      ]
+    }
+  ],
+  "planLint": {
+    "shallow": {
+      "pass": 50,
+      "fail": 0
+    },
+    "full": {
+      "pass": 50,
+      "fail": 0
+    },
+    "visualLayout": "NOT_RUN"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "ratePi": "1",
+    "coefficients": [
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "1/2",
+        "intersectionCount": 4
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3"
+      ],
+      "y": [
+        "1"
+      ]
+    }
+  },
+  "caption": "사인 곡선과 수평선의 교점 배열을 보여 준다.",
+  "accessibilityDescription": "사인 곡선과 수평선의 교점 배열을 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "sine",
+      "condition": "발문의 사인 곡선 중 두 주기",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.ratePi",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "발문에 주어진 수평선",
+      "mappedTo": [
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "사인 곡선과 수평선의 교점 배열을 보여 준다."
+  ],
+  "sourceQuote": "그림과 같이 함수 $y = \\sin\\pi x$ ($x"
+}

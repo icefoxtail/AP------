@@ -1,0 +1,31 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "1,2 시작: 48개"
+        },
+        {
+          "label": "30~32 시작:18개"
+        },
+        {
+          "label": "340,341: 4개"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$34201$보다 작은 다섯 자리 자연수의 개수를 앞자리부",
+  "caption": "처음 다른 자리별로 나눈다. 만의 자리에서 48개, 천의 자리에서 18개, 백의 자리에서 4개가 앞선다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "앞의 수가 결정되는 자리를 기준으로 세 종류의 앞자리 묶음을 구분한다.",
+      "mappedTo": "chart.root.children"
+    }
+  ],
+  "newVisualInformation": [
+    "앞의 수가 결정되는 자리를 기준으로 세 종류의 앞자리 묶음을 구분한다."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "9/2",
+          "-5/4"
+        ]
+      },
+      {
+        "coefficients": [
+          "-1/2",
+          "5/4"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "4"
+      ]
+    },
+    "domain": [
+      0,
+      4
+    ],
+    "viewport": [
+      -1,
+      5,
+      -1,
+      7
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 2,
+        "y": 2
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        4
+      ],
+      "y": []
+    },
+    "breakpoints": [
+      {
+        "x": "2",
+        "y": "2"
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "L2",
+        "y": "4",
+        "intersectionX": [
+          "2/5",
+          "18/5"
+        ]
+      },
+      {
+        "id": "L3",
+        "y": "6",
+        "intersectionX": []
+      }
+    ]
+  },
+  "caption": "대표 예에서 배수 높이와 만나는 점",
+  "accessibilityDescription": "a=4, b=2인 예에서 꼭짓점 높이 2의 교점 하나, 높이 4의 두 교점, 높이 6의 교점 없음이 나타난다.",
+  "sourceConditions": [
+    {
+      "id": "q21-1",
+      "condition": "해설 조건을 만족하는 대표 예 a=4, b=2의 f",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "q21-2",
+      "condition": "b, 2b, 3b에 대한 교점 비교",
+      "mappedTo": "graphPlan.referenceLines"
+    }
+  ],
+  "newVisualInformation": [
+    "a=4, b=2인 예에서 꼭짓점 높이 2의 교점 하나, 높이 4의 두 교점, 높이 6의 교점 없음이 나타난다."
+  ],
+  "sourceQuote": "(1) 조건 (가)에서 $f(g(x)) = \\frac{5}{a"
+}

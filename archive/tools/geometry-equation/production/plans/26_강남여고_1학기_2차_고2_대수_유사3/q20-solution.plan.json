@@ -1,0 +1,75 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "ratePi": "1",
+    "coefficients": [
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "hideIntervalEndLabels": [
+      "START",
+      "END"
+    ],
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "sqrt(2)/2",
+        "intersectionCount": 4
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1/4",
+        "3/4",
+        "9/4",
+        "11/4"
+      ],
+      "y": []
+    },
+    "displaySize": "full"
+  },
+  "caption": "사인함수의 두 교점과 반복",
+  "accessibilityDescription": "첫 두 주기에서 각각 두 교점을 표시하여 다음 주기로 갈 때 두 x좌표에 같은 수를 더하는 구조를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "sin πx의 주기 2를 설명하기 위한 첫 두 주기",
+      "mappedTo": [
+        "graphPlan.ratePi",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "level",
+      "condition": "수평선 y=√2/2와 만남",
+      "mappedTo": [
+        "graphPlan.referenceLines[0]"
+      ]
+    },
+    {
+      "id": "pattern",
+      "condition": "첫 두 주기의 각 교점 x좌표",
+      "mappedTo": [
+        "graphPlan.axisTickValues.x"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "첫 두 주기에서 각각 두 교점을 표시하여 다음 주기로 갈 때 두 x좌표에 같은 수를 더하는 구조를 나타낸다."
+  ],
+  "sourceQuote": "$y = \\sin\\pi x$의 주기는 $2$이고, $[0, 2)$"
+}
