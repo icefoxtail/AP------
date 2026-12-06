@@ -3,6 +3,11 @@ window.examTitle = "미적분II_277_역함수를직접구하지않고넓이구�
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/미적분II_277_역함수를직접구하지않고넓이구하기_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "원점에서 출발하는 곡선 y=sin(2x)와 수평선 y=1/2, y=1을 그렸다. 두 수평선 사이에서 y축부터 곡선까지의 부분을 칠했다.",
+    "imageCaption": "사인곡선과 두 수평선 사이의 넓이",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_277_역함수를직접구하지않고넓이구하기_고2_유형은행1/q01-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -16,7 +21,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "그림과 같이 곡선 $y=\\sin 2x$ $\\left(0 \\le x \\le \\frac{\\pi}{4}\\right)$와 $y$축 및 두 직선 $y=\\frac{1}{2}$, $y=1$로 둘러싸인 도형의 넓이는? [그림: 좌표평면의 제1사분면에 곡선 $y=\\sin 2x$ $\\left(0 \\le x \\le \\frac{\\pi}{4}\\right)$가 원점 $(0,0)$에서 시작하여 점 $\\left(\\frac{\\pi}{4}, 1\\right)$까지 증가하는 모양으로 그려져 있다. $y$축 위의 점 $\\left(0, \\frac{1}{2}\\right)$과 $(0, 1)$을 지나고 $x$축에 평행한 두 직선 $y=\\frac{1}{2}$, $y=1$이 곡선과 만나는 점의 $x$좌표는 각각 $\\frac{\\pi}{12}$, $\\frac{\\pi}{4}$이다. 곡선 $y=\\sin 2x$와 $y$축 및 두 직선 $y=\\frac{1}{2}$, $y=1$로 둘러싸인 도형이 색칠되어 있다.]",
+    "content": "그림과 같이 곡선 $y=\\sin 2x$ $\\left(0 \\le x \\le \\frac{\\pi}{4}\\right)$와 $y$축 및 두 직선 $y=\\frac{1}{2}$, $y=1$로 둘러싸인 도형의 넓이는?",
     "choices": [
       "$\\frac{1}{6}\\pi - \\frac{\\sqrt{3}}{4}$",
       "$\\frac{5}{24}\\pi - \\frac{\\sqrt{3}}{4}$",

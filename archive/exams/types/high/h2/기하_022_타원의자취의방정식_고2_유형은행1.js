@@ -52,6 +52,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/기하_022_타원의자취의방정식_고2_유형은행1/q02-problem.svg",
+    "imageAlt": "중심 F가 원점인 반지름 8의 원 위에 A를 왼쪽 끝으로 두고 F′=(0,−6)을 표시한다. AF와 AF′가 그려져 있고, AF′의 수직이등분선이 AF와 만나는 점 P는 선분 AF 안쪽에 있다.",
+    "imageCaption": "원 위의 대표점 A와 F′, AF와 AF′의 수직이등분선이 만나는 점 P",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_022_타원의자취의방정식_고2_유형은행1/q02-problem.plan.json",
     "category": "이차곡선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -70,7 +75,7 @@ window.questionBank = [
       "이차곡선 핵심 개념"
     ],
     "wide": false,
-    "content": "원 $x^2 + y^2 = 64$ 위를 움직이는 점 $\\mathrm{A}$와 두 점 $\\mathrm{F}(0, 0)$, $\\mathrm{F'}(0, -6)$에 대하여 선분 $\\mathrm{AF'}$의 수직이등분선과 선분 $\\mathrm{AF}$의 교점을 $\\mathrm{P}$라 할 때, 점 $\\mathrm{P}$가 나타내는 도형의 방정식은? [그림: 중심이 원점 $\\mathrm{F}(0, 0)$이고 반지름이 $8$인 원 위의 점 $\\mathrm{A}$와 내부의 점 $\\mathrm{F'}(0, -6)$, 선분 $\\mathrm{AF'}$의 수직이등분선과 선분 $\\mathrm{AF}$의 교점 $\\mathrm{P}$가 표시된 그림]",
+    "content": "원 $x^2 + y^2 = 64$ 위를 움직이는 점 $\\mathrm{A}$와 두 점 $\\mathrm{F}(0, 0)$, $\\mathrm{F'}(0, -6)$에 대하여 선분 $\\mathrm{AF'}$의 수직이등분선과 선분 $\\mathrm{AF}$의 교점을 $\\mathrm{P}$라 할 때, 점 $\\mathrm{P}$가 나타내는 도형의 방정식은?",
     "choices": [
       "$\\frac{x^2}{16} + \\frac{(y-3)^2}{7} = 1$",
       "$\\frac{x^2}{7} + \\frac{(y+3)^2}{16} = 1$",

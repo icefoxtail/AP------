@@ -374,6 +374,11 @@ window.questionBank = [
   },
   {
     "id": 10,
+    "image": "assets/images/미적분II_267_두곡선으로둘러싸인도형의넓이_고2_유형은행1/q10-problem.svg",
+    "imageAlt": "1≤x≤π/2에서 위쪽 곡선 y=(cos x)ln x와 아래쪽 곡선 y=−sin x/x 사이를 색칠한 그림.",
+    "imageCaption": "1≤x≤π/2에서 y=(cos x)ln x와 y=−sin x/x 사이의 영역.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_267_두곡선으로둘러싸인도형의넓이_고2_유형은행1/q10-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -387,7 +392,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "그림과 같이 두 곡선 $y=(\\cos x)\\ln x, y=-\\frac{\\sin x}{x}$와 두 직선 $x=1, x=\\frac{\\pi}{2}$로 둘러싸인 부분의 넓이는?\n\n[그림: 닫힌구간 $[1, \\pi/2]$에서 곡선 $y=(\\cos x)\\ln x$는 점 $(1, 0)$에서 시작하여 제1사분면에 그려지고, 곡선 $y=-\\frac{\\sin x}{x}$는 제4사분면에 그려지며, 두 곡선과 두 직선 $x=1, x=\\pi/2$로 둘러싸인 영역이 색칠되어 있다.]",
+    "content": "그림과 같이 두 곡선 $y=(\\cos x)\\ln x, y=-\\frac{\\sin x}{x}$와 두 직선 $x=1, x=\\frac{\\pi}{2}$로 둘러싸인 부분의 넓이는?",
     "choices": [
       "$\\frac{1}{4}\\ln\\frac{\\pi}{2}$",
       "$\\frac{1}{2}\\ln\\frac{\\pi}{2}$",

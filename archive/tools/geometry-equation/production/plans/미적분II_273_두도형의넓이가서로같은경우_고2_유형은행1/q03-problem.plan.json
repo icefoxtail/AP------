@@ -3,36 +3,25 @@
   "graphPlan": {
     "family": "multi-curve",
     "viewport": [
-      -4.6,
-      3,
-      -0.4,
-      3
+      -5.1,
+      6.05,
+      -0.55,
+      3.8
     ],
     "axisTickValues": {
-      "x": [
-        "-4",
-        "2"
-      ],
-      "y": [
-        "2"
-      ]
+      "x": [],
+      "y": []
     },
     "curves": [
       {
         "id": "f",
-        "kind": "SQRT",
-        "radicand": [
-          "4",
-          "1"
-        ],
-        "amplitude": "1",
-        "offset": "0",
+        "kind": "EXPRESSION",
+        "expression": "sqrt(x+4)",
         "domain": [
           "-4",
-          "2"
+          "6"
         ],
-        "label": "y=sqrt(x+4)",
-        "color": "BLUE"
+        "label": "y=sqrt(x+4)"
       },
       {
         "id": "h",
@@ -42,56 +31,75 @@
           "0"
         ],
         "domain": [
-          "-4",
-          "2"
+          "-5",
+          "6"
         ],
-        "label": "y=2",
-        "color": "WARM"
+        "label": "y=2"
       }
     ],
     "overlays": {
-      "points": [
-        {
-          "id": "S",
-          "x": "-4",
-          "y": "0"
-        },
-        {
-          "id": "P",
-          "x": "0",
-          "y": "2"
-        }
-      ],
       "lines": [
         {
-          "id": "k",
-          "x": "2",
-          "label": "x=k"
+          "id": "left",
+          "x": "-4",
+          "label": "x=-4",
+          "style": "DASHED"
+        },
+        {
+          "id": "right",
+          "x": "5",
+          "label": "x=k",
+          "labelValues": {
+            "k": "5"
+          },
+          "style": "DASHED"
         }
       ]
-    }
+    },
+    "regions": [
+      {
+        "id": "areaA",
+        "between": [
+          "h",
+          "f"
+        ],
+        "from": "-4",
+        "to": "0",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "areaB",
+        "between": [
+          "h",
+          "f"
+        ],
+        "from": "0",
+        "to": "5",
+        "fill": "MEDIUM"
+      }
+    ]
   },
-  "caption": "y=√(x+4)의 시작점 (-4,0), y=2와의 교점 (0,2), 대표 미지 경계 x=k>0을 표시한다.",
+  "caption": "무리함수 곡선과 수평선 양쪽의 영역",
+  "accessibilityDescription": "곡선 y=√(x+4)가 수평선 y=2와 만난다. 직선 x=-4에서 교점까지의 왼쪽 부분과 교점에서 직선 x=k까지의 오른쪽 부분을 칠했다.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "곡선 y=sqrt(x+4), 시작점 (-4,0), 교점 (0,2)",
-      "mappedTo": "graphPlan.curves[0];graphPlan.overlays.points[0..1]"
+      "condition": "무리함수 y=√(x+4)와 수평선 y=2",
+      "mappedTo": "graphPlan.curves"
     },
     {
       "id": "c2",
-      "condition": "직선 y=2와 수직경계 x=k",
-      "mappedTo": "graphPlan.curves[1];graphPlan.overlays.lines[0]"
+      "condition": "수직선 x=-4와 x=k 및 양쪽의 둘러싸인 영역",
+      "mappedTo": "graphPlan.overlays.lines;graphPlan.regions"
     },
     {
       "id": "c3",
-      "condition": "[-4,0], [0,k]의 두 영역 같은 넓이",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: SYMBOLIC_EQUAL_AREA_WITH_UNKNOWN_K: k의 정답 5는 문제 그림에 노출 금지, 대표 k=2는 A=B가 아니므로 정확한 두 면 채움을 생략"
+      "condition": "넓이가 같은 위치에 기호 x=k를 두며, k의 수치는 표시하지 않는다.",
+      "mappedTo": "graphPlan.overlays.lines[1].label"
     }
   ],
   "newVisualInformation": [
-    "대표 k=2는 위치만 그린다. 원문 답 k=5를 그리지 않고 면적 동등은 pending."
+    "왼쪽과 오른쪽 영역의 정확한 경계를 표시하고 미지의 수직선은 x=k로 읽게 한다."
   ],
-  "sourceQuote": "[그림: 좌표평면에 곡선 $y=\\sqrt{x+4}$가 시작점 $(-4,0)$부터 제1사분면으로 뻗어가고, 직선 $y=2$와 점 $(0,2)$에서 만난다. $-4 \\le x \\le 0$에서 곡선과 두 직선 $x=-4, y=2$로 둘러싸인 영역이 빗금쳐져 있고, $0 \\le x \\le k$에서 곡선과 두 직선 $x=k, y=2$로 둘러싸인 영역이 색칠되어 있다.]",
-  "accessibilityDescription": "y=√(x+4)의 시작점 (-4,0), y=2와의 교점 (0,2), 대표 미지 경계 x=k>0을 표시한다."
+  "sourceQuote": "좌표평면에 곡선 $y=\\sqrt{x+4}$가 시작점 $(-4,0)$부터"
 }

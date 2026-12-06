@@ -184,6 +184,11 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/미적분II_202_최대최소의활용넓이_고2_유형은행1/q05-problem.svg",
+    "imageAlt": "서로 같은 높이의 곡선 위 두 점을 직사각형의 위쪽 꼭짓점으로 삼았다. 아래쪽 두 꼭짓점은 x축 위에 있다.",
+    "imageCaption": "지수곡선과 x축 사이의 직사각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_202_최대최소의활용넓이_고2_유형은행1/q05-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -197,7 +202,7 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "아래 두 꼭짓점은 $x$축 위, 위의 두 꼭짓점은 $y=3e^{-2x^2}$ 위에 있는 직사각형의 최대 넓이는? [그림: 위의 두 꼭짓점을 $(-t,3e^{-2t^2})$, $(t,3e^{-2t^2})$로 잡고 $x$축에 수직으로 내려 직사각형을 그린다.]",
+    "content": "아래 두 꼭짓점은 $x$축 위, 위의 두 꼭짓점은 $y=3e^{-2x^2}$ 위에 있는 직사각형의 최대 넓이는?",
     "choices": [
       "$1/\\sqrt e$",
       "$3/(2\\sqrt e)$",
@@ -223,6 +228,11 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "image": "assets/images/미적분II_202_최대최소의활용넓이_고2_유형은행1/q06-problem.svg",
+    "imageAlt": "서로 같은 높이의 곡선 위 두 점을 직사각형의 위쪽 꼭짓점으로 삼았다. 아래쪽 두 꼭짓점은 x축 위에 있다.",
+    "imageCaption": "두 지수곡선 위에 꼭짓점을 둔 직사각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_202_최대최소의활용넓이_고2_유형은행1/q06-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -236,7 +246,7 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "위의 두 꼭짓점이 각각 $y=2e^{4x}$ ($x<0$), $y=2e^{-4x}$ ($x>0$) 위에 있고 아래 두 꼭짓점이 $x$축 위인 직사각형의 최대 넓이는? [그림: $x=-t,t$에서 같은 높이 $2e^{-4t}$에 꼭짓점을 표시하고 $x$축까지 수직선을 내린다.]",
+    "content": "위의 두 꼭짓점이 각각 $y=2e^{4x}$ ($x<0$), $y=2e^{-4x}$ ($x>0$) 위에 있고 아래 두 꼭짓점이 $x$축 위인 직사각형의 최대 넓이는?",
     "choices": [
       "$1/(4e)$",
       "$1/(2e)$",
@@ -308,6 +318,11 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "image": "assets/images/미적분II_202_최대최소의활용넓이_고2_유형은행1/q08-problem.svg",
+    "imageAlt": "반원의 지름을 사다리꼴의 아래쪽 변으로 삼았다. 위쪽 변은 지름과 평행하고 양 끝이 반원 위에 있다.",
+    "imageCaption": "반원에 내접하는 사다리꼴",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_202_최대최소의활용넓이_고2_유형은행1/q08-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -321,7 +336,7 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "반지름이 $4$인 반원에 지름을 아랫변으로 하는 사다리꼴을 내접시킬 때 최대 넓이는? [그림: $x^2+y^2=16$의 위 반원에 아랫변의 끝점 $(-4,0),(4,0)$, 윗변의 끝점 $(-t,\\sqrt{16-t^2}),(t,\\sqrt{16-t^2})$를 표시한다.]",
+    "content": "반지름이 $4$인 반원에 지름을 아랫변으로 하는 사다리꼴을 내접시킬 때 최대 넓이는?",
     "choices": [
       "$4\\sqrt3$",
       "$6\\sqrt3$",
@@ -474,6 +489,11 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "image": "assets/images/미적분II_202_최대최소의활용넓이_고2_유형은행1/q12-problem.svg",
+    "imageAlt": "제1사분면의 사분원 호 위에 A가 있다. x축 위의 수선의 발 B로부터 오른쪽으로 정사각형 ABCD가 놓여 있다.",
+    "imageCaption": "사분원과 정사각형이 겹치는 그림",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_202_최대최소의활용넓이_고2_유형은행1/q12-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -487,7 +507,7 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "반지름이 $2$인 제1사분면의 사분원에서 호 위 점 A의 $x$축으로의 수선의 발을 B라 한다. AB를 왼쪽 변으로 하여 오른쪽에 정사각형 ABCD를 만든다. 정사각형에서 사분원과 겹치지 않는 넓이가 최대일 때 AB의 길이는? [그림: 중심 O, 호 끝점 $(0,2),(2,0)$, A$(2\\cos\\theta,2\\sin\\theta)$, B$(2\\cos\\theta,0)$를 표시하고 오른쪽에 정사각형을 그린다.]",
+    "content": "반지름이 $2$인 제1사분면의 사분원에서 호 위 점 A의 $x$축으로의 수선의 발을 B라 한다. AB를 왼쪽 변으로 하여 오른쪽에 정사각형 ABCD를 만든다. 정사각형에서 사분원과 겹치지 않는 넓이가 최대일 때 AB의 길이는?",
     "choices": [
       "$2\\sqrt5/5$",
       "$3\\sqrt5/5$",

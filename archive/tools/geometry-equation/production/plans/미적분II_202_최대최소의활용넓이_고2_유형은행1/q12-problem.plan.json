@@ -1,26 +1,259 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "ENGINE_CAPABILITY_PENDING: QUARTER_ARC_SQUARE_DIFFERENCE: 제1사분면 사분원 호와 문자 θ로 이동하는 정사각형, 겹친 원호 영역의 정확한 연결이 필요",
+  "capability": "construction-spike-v1",
+  "caption": "사분원과 정사각형이 겹치는 그림",
+  "accessibilityDescription": "제1사분면의 사분원 호 위에 A가 있다. x축 위의 수선의 발 B로부터 오른쪽으로 정사각형 ABCD가 놓여 있다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "8",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "6",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "8",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "14",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "14",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "6",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 560
+  },
+  "displayPoints": [
+    "O",
+    "X",
+    "Y",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "X",
+    "Y"
+  ],
+  "axisTickValues": {
+    "x": [
+      2
+    ],
+    "y": [
+      2
+    ]
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "boundary",
+        "circle": "k",
+        "center": "O",
+        "from": "X",
+        "to": "Y",
+        "side": "MINOR"
+      }
+    ]
+  },
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "반지름 2인 1사분면 원호",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: QUARTER_ARC_SQUARE_DIFFERENCE: 제1사분면 사분원 호와 문자 θ로 이동하는 정사각형, 겹친 원호 영역의 정확한 연결이 필요"
+      "condition": "원점 중심 반지름 2의 제1사분면 호",
+      "mappedTo": "planeMarks.arcs[0]"
     },
     {
       "id": "c2",
-      "condition": "A(2cosθ,2sinθ), B(2cosθ,0)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: QUARTER_ARC_SQUARE_DIFFERENCE: 제1사분면 사분원 호와 문자 θ로 이동하는 정사각형, 겹친 원호 영역의 정확한 연결이 필요"
+      "condition": "호 위 A와 같은 가로좌표의 수선의 발 B",
+      "mappedTo": "mathPlan.nodes;displaySegments[0]"
     },
     {
       "id": "c3",
-      "condition": "AB를 왼쪽 변으로 하는 오른쪽 정사각형",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: QUARTER_ARC_SQUARE_DIFFERENCE: 제1사분면 사분원 호와 문자 θ로 이동하는 정사각형, 겹친 원호 영역의 정확한 연결이 필요"
+      "condition": "AB를 왼쪽 변으로 하는 오른쪽 정사각형 ABCD",
+      "mappedTo": "displaySegments"
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: QUARTER_ARC_SQUARE_DIFFERENCE: 제1사분면 사분원 호와 문자 θ로 이동하는 정사각형, 겹친 원호 영역의 정확한 연결이 필요",
-    "미지원 도형을 임의의 근사 그림으로 대체하지 않는다."
+    "제1사분면의 사분원 호 위에 A가 있다. x축 위의 수선의 발 B로부터 오른쪽으로 정사각형 ABCD가 놓여 있다."
   ],
-  "sourceQuote": "[그림: 중심 O, 호 끝점 $(0,2),(2,0)$, A$(2\\cos\\theta,2\\sin\\theta)$, B$(2\\cos\\theta,0)$를 표시하고 오른쪽에 정사각형을 그린다.]"
+  "sourceQuote": "중심 O, 호 끝점 $(0,2),(2,0)$,"
 }
