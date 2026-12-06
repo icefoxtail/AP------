@@ -1,0 +1,222 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "The named diameter endpoints and triangle can be represented in space coordinates, but the required cylinder surface and rim circles cannot be combined with the free-space model; the 60° angle is between parallel-plane diameter directions and has no supported dihedral/line-angle mark.",
+  "neededCapability": "CYLINDER_RIM_DIAMETER_ANGLE",
+  "spec": {
+    "currentEngineDraft": {
+      "newVisualInformation": [
+        "Exact representative placement uses radius 2, height 5 and a 60° rotation of the upper diameter.",
+        "Solid-figure-v1 cannot draw the cylinder shell and circular rims together with this arbitrary named-point model."
+      ],
+      "caption": "원기둥의 두 평행 밑면에 놓인 지름 AB, CD와 삼각형 CAB",
+      "sourceQuote": "[그림: 지름 4, 높이 5인 원기둥의 아래 밑면 지름 AB와 위 밑면 지름 CD가 60°를 이루고, C와 A,B를 이은 삼각형 CAB]",
+      "space": {
+        "planes": [
+          {
+            "through": [
+              "O",
+              "A",
+              "B"
+            ],
+            "name": "\\alpha",
+            "id": "bottom",
+            "extent": {
+              "u": [
+                3,
+                0,
+                0
+              ],
+              "v": [
+                0,
+                3,
+                0
+              ],
+              "center": "O"
+            }
+          },
+          {
+            "through": [
+              "T",
+              "C",
+              "D"
+            ],
+            "name": "",
+            "id": "top",
+            "extent": {
+              "u": [
+                3,
+                0,
+                0
+              ],
+              "v": [
+                0,
+                3,
+                0
+              ],
+              "center": "T"
+            }
+          }
+        ],
+        "points": [
+          {
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "id": "O"
+          },
+          {
+            "at": [
+              0,
+              0,
+              5
+            ],
+            "hideDot": true,
+            "hideName": true,
+            "id": "T"
+          },
+          {
+            "at": [
+              -2,
+              0,
+              0
+            ],
+            "id": "A"
+          },
+          {
+            "at": [
+              2,
+              0,
+              0
+            ],
+            "id": "B"
+          },
+          {
+            "at": [
+              1,
+              "sqrt(3)",
+              5
+            ],
+            "id": "C"
+          },
+          {
+            "at": [
+              -1,
+              "-sqrt(3)",
+              5
+            ],
+            "id": "D"
+          }
+        ],
+        "segments": [
+          {
+            "role": "REF",
+            "to": "B",
+            "from": "A",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "D",
+            "from": "C",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "A",
+            "from": "C",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "B",
+            "from": "C",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "T",
+            "from": "O",
+            "style": "DASHED"
+          }
+        ]
+      },
+      "capability": "solid-figure-v1",
+      "accessibilityDescription": "반지름 2, 높이 5의 원기둥에서 아래·위 밑면의 지름 AB, CD가 서로 60° 방향을 이루고 C와 A, B가 삼각형을 만드는 관계.",
+      "sourceConditions": [
+        {
+          "mappedTo": "space.planes[0];space.planes[1];space.points",
+          "condition": "Cylinder base diameter 4 and height 5",
+          "id": "c1"
+        },
+        {
+          "mappedTo": "space.segments[0]",
+          "condition": "AB is a lower-base diameter",
+          "id": "c2"
+        },
+        {
+          "mappedTo": "space.segments[1]",
+          "condition": "CD is an upper-base diameter",
+          "id": "c3"
+        },
+        {
+          "mappedTo": "ENGINE_CAPABILITY_PENDING:CYLINDER_RIM_DIAMETER_ANGLE",
+          "condition": "The direction angle between AB and CD is 60°",
+          "id": "c4"
+        },
+        {
+          "mappedTo": [
+            "space.segments[2]",
+            "space.segments[3]"
+          ],
+          "condition": "Triangle CAB",
+          "id": "c5"
+        }
+      ],
+      "solidCaption": {
+        "text": "원기둥의 평행한 두 밑면"
+      }
+    },
+    "missing": "Render the cylinder shell and circular rims in the same frame as A,B,C,D; observe AB and CD are true base diameters and their direction angle is 60 degrees."
+  },
+  "caption": "원기둥의 두 밑면 지름과 삼각형 CAB",
+  "accessibilityDescription": "높이 5, 지름 4인 원기둥의 아래 지름 AB와 위 지름 CD의 방향이 60° 차이 난다. 위쪽 점 C를 아래쪽 A, B에 연결해 삼각형 CAB를 보인다.",
+  "sourceConditions": [
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "Cylinder base diameter 4 and height 5",
+      "id": "c1"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "AB is a lower-base diameter",
+      "id": "c2"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "CD is an upper-base diameter",
+      "id": "c3"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "The direction angle between AB and CD is 60°",
+      "id": "c4"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "Triangle CAB",
+      "id": "c5"
+    }
+  ],
+  "newVisualInformation": [
+    "Exact representative placement uses radius 2, height 5 and a 60° rotation of the upper diameter.",
+    "Solid-figure-v1 cannot draw the cylinder shell and circular rims together with this arbitrary named-point model."
+  ],
+  "sourceQuote": "밑면의 지름이 $4$, 높이가 $5$인 원기둥의 아래 밑면 지름이",
+  "manualFallback": {
+    "trace": "typebank-geometry-20261206",
+    "technique": "PRODUCTION_MATHJAX_AND_NOTO_OUTLINES_WITH_SOLID_STYLES",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs"
+  }
+}

@@ -3,6 +3,11 @@ window.examTitle = "기하_162_교선에수직이아닌정사영의길이_고2_�
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/기하_162_교선에수직이아닌정사영의길이_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "교선 l 위의 B와 C를 지나는 정삼각형 ABC가 평면 알파 위에 놓여 있다. A를 평면 베타에 정사영한 점은 A′이다.",
+    "imageCaption": "정삼각형의 기울어진 평면 정사영",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_162_교선에수직이아닌정사영의길이_고2_유형은행1/q01-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -21,7 +26,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 두 면이 $\\alpha, \\beta$이고 각의 크기가 $60^\\circ$인 이면각의 면 $\\alpha$에 포함되고 한 변의 길이가 $8$인 정삼각형 $\\text{ABC}$가 있다. 이 삼각형의 두 꼭짓점 $\\text{B, C}$가 교선 $l$ 위에 있을 때, 선분 $\\text{AB}$의 평면 $\\beta$ 위로의 정사영의 길이는?\n[그림: 두 평면 $\\alpha, \\beta$가 교선 $l$에서 $60^\\circ$의 각을 이루고 있다. 평면 $\\alpha$ 위에 한 변의 길이가 8인 정삼각형 $\\text{ABC}$가 놓여 있고, 변 $\\text{BC}$는 교선 $l$ 위에 있다. 점 $\\text{A}$에서 평면 $\\beta$에 내린 수선의 발을 $\\text{A}'$이라 할 때, 선분 $\\text{A}'\\text{B}$가 평면 $\\beta$ 위에 표시되어 있다.]",
+    "content": "그림과 같이 두 면이 $\\alpha, \\beta$이고 각의 크기가 $60^\\circ$인 이면각의 면 $\\alpha$에 포함되고 한 변의 길이가 $8$인 정삼각형 $\\text{ABC}$가 있다. 이 삼각형의 두 꼭짓점 $\\text{B, C}$가 교선 $l$ 위에 있을 때, 선분 $\\text{AB}$의 평면 $\\beta$ 위로의 정사영의 길이는?",
     "choices": [
       "$\\sqrt{26}$",
       "$2\\sqrt{7}$",

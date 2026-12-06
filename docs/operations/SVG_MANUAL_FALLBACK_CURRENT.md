@@ -104,3 +104,15 @@ Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
 [문항](../../archive/exams/types/high/h2/미적분II_190_함수의그래프_고2_유형은행1.js)의 [1번](../../archive/assets/images/미적분II_190_함수의그래프_고2_유형은행1/q01-problem-manual.svg)과 [2번](../../archive/assets/images/미적분II_190_함수의그래프_고2_유형은행1/q02-problem-manual.svg)에 각각 다섯 그래프를 같은 번호의 보기와 연결했다. 공식 MathJax와 고정 한글 윤곽 조판을 쓰고, 1번의 보기 분수 두 개를 세로 조판했다. 기존 엔진의 그래프 선과 점근선 스타일을 적용했다. PC와 폭 390px의 문제·정답·해설을 확인했다.
 
 독립된 다섯 축과 열린 끝점을 한 그림에 결합하는 엔진 기능은 [1번 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_190_함수의그래프_고2_유형은행1/q01-problem.plan.json)과 [2번 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_190_함수의그래프_고2_유형은행1/q02-problem.plan.json)에 남겼다. 추적 표시는 `calc190-choice-graphs-20261206`이며 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다.
+
+## 고2 기하 유형은행 163 유형 9번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/기하_163_정사영의넓이1_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/기하_163_정사영의넓이1_고2_유형은행1/q09-problem-manual.svg)에 세 반평면의 순서와 두 정사영을 표시했다. 그림의 β 위치 조건을 발문에도 명시했다. 입체 엔진의 선과 고정 수식·한글 글리프를 사용했다. PC 및 폭 390px 학생 화면을 확인했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/기하_163_정사영의넓이1_고2_유형은행1/q09-problem.plan.json)과 추적 표시 `typebank-geometry-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다.
+
+## 고2 기하 유형은행 153 유형 4번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1/q04-problem-manual.svg)에 PQ가 그리는 고리와 조건 삼각형, 평면까지의 수선을 함께 그렸다. 고리의 길이 5는 해당 선분에 짧은 지시선으로 연결했다. 입체 엔진의 선과 고정 수식·한글 글리프를 사용했다. PC 및 폭 390px 학생 화면을 확인했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1/q04-problem.plan.json)과 추적 표시 `typebank-geometry-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다.
+
+## 고2 기하 유형은행 153 유형 6번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1/q06-problem-manual.svg)에 두 밑면의 지름과 삼각형을 표시하고, 위에서 본 두 지름으로 주어진 60°를 표시했다. 입체 엔진의 선과 고정 수식·한글 글리프를 사용했다. PC 및 폭 390px 학생 화면을 확인했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1/q06-problem.plan.json)과 추적 표시 `typebank-geometry-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다.

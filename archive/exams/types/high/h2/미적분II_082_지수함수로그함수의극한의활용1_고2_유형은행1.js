@@ -45,6 +45,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/미적분II_082_지수함수로그함수의극한의활용1_고2_유형은행1/q02-problem.svg",
+    "imageAlt": "로그 곡선 위의 점 P에서 x축에 내린 수선의 발을 H로 나타낸 그림.",
+    "imageCaption": "로그 곡선 위의 점 P에서 x축에 내린 수선의 발을 H로 나타낸 그림.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_082_지수함수로그함수의극한의활용1_고2_유형은행1/q02-problem.plan.json",
     "category": "지수함수와 로그함수의 미분",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -58,7 +63,7 @@ window.questionBank = [
       "지수함수와 로그함수의 미분"
     ],
     "wide": false,
-    "content": "곡선 $y=\\ln(1+4x)$의 제1사분면 위의 점 $P$에서 $x$축에 내린 수선의 발을 $H$라 한다. $P$가 원점 $O$로 가까워질 때 $\\frac{\\overline{OH}}{\\overline{PH}}$의 극한값은?\n[그림: $P=(t,\\ln(1+4t))$와 $H=(t,0)$를 표시한다. $PH$를 수직으로 그리고 $H$에 직각 기호를 넣는다.]",
+    "content": "곡선 $y=\\ln(1+4x)$의 제1사분면 위의 점 $P$에서 $x$축에 내린 수선의 발을 $H$라 한다. $P$가 원점 $O$로 가까워질 때 $\\frac{\\overline{OH}}{\\overline{PH}}$의 극한값은?",
     "choices": [
       "$\\frac14$",
       "$\\frac13$",

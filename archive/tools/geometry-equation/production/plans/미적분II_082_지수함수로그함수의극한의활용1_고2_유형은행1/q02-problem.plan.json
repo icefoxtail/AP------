@@ -34,46 +34,51 @@
         },
         {
           "id": "H",
-        "x": "1/8",
+          "x": "1/2",
           "y": "0"
+        },
+        {
+          "id": "P",
+          "curveX": "1/2"
         }
       ],
       "segments": [
         {
-          "id": "OH",
-          "from": "O",
+          "id": "PH",
+          "from": "P",
           "to": "H"
         }
       ],
-      "lines": [
+      "rightAngles": [
         {
-          "id": "v",
-        "x": "1/8"
+          "id": "r",
+          "at": "H",
+          "from": [
+            "O",
+            "P"
+          ]
         }
       ]
-    }
+    },
+    "hideLabels": [
+      "reference",
+      "boundary"
+    ]
   },
-  "caption": "자연로그 y=ln(1+4x), 원점과 x축 위 H 및 x=1/8 수직 보조선; P·직각은 ENGINE_CAPABILITY_PENDING.",
-  "accessibilityDescription": "자연로그 곡선, 원점 O, x축 위 H와 수직선 x=1/8이 있다. 수직선과 곡선의 P 교점 및 H 직각 기호는 없다.",
+  "caption": "로그 곡선 위의 점 P에서 x축에 내린 수선의 발을 H로 나타낸 그림.",
+  "accessibilityDescription": "로그 곡선 위의 점 P에서 x축에 내린 수선의 발을 H로 나타낸 그림.",
   "sourceQuote": "[그림: $P=(t,\\ln(1+4t))$와 $H=(t,0)$를 표시한다. $PH$를 수직으로 그리고 $H$에 직각 기호를 넣는다.]",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "자연로그 y=ln(1+4x)",
-      "mappedTo": "graphPlan.coefficients;graphPlan.sourceDomain"
+      "condition": "곡선 y=ln(1+4x)",
+      "mappedTo": "graphPlan.coefficients"
     },
     {
       "id": "c2",
-      "condition": "대표 t=1의 P,H 및 PH·OH",
-      "mappedTo": "graphPlan.overlays.points[0..1];graphPlan.overlays.segments[0];ENGINE_CAPABILITY_PENDING:P와 PH"
-    },
-    {
-      "id": "c3",
-      "condition": "H의 직각 기호",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: 자연로그의 초월값 점 P가 미지원이므로 PH에 소유되는 직각 기호를 정확하게 구성하지 못함"
+      "condition": "곡선 위의 점 P와 x축에 내린 수선의 발 H",
+      "mappedTo": "graphPlan.overlays.points;graphPlan.overlays.segments;graphPlan.overlays.rightAngles"
     }
   ],
-  "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: NATURAL_LOG_AFFINE에서 t=1의 ln5 값을 exact overlay.point로 구성 불가. x=1 보조선은 정확하지만 P·PH·직각 표시는 빠져 있다."
-  ]
+  "newVisualInformation": []
 }

@@ -44,6 +44,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/미적분II_117_지수로그함수와삼각함수의극한의활용_고2_유형은행1/q02-problem.svg",
+    "imageAlt": "로그 곡선 위의 점 P에서 x축에 내린 수선의 발을 H로 나타낸 그림.",
+    "imageCaption": "로그 곡선 위의 점 P에서 x축에 내린 수선의 발을 H로 나타낸 그림.",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_117_지수로그함수와삼각함수의극한의활용_고2_유형은행1/q02-problem.plan.json",
     "category": "삼각함수의 미분",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -57,7 +62,7 @@ window.questionBank = [
       "삼각함수의 미분"
     ],
     "wide": false,
-    "content": "$P=(x,\\ln(1+6x))$에서 $x$축에 내린 수선의 발이 $H$이다. $\\lim_{x\\to0^+}[OHP]/\\sin^2x$는? [그림: 로그 곡선 위 $P$에서 $H=(x,0)$까지 수직선, 원점 $O$.]",
+    "content": "$P=(x,\\ln(1+6x))$에서 $x$축에 내린 수선의 발이 $H$이다. $\\lim_{x\\to0^+}\\frac{[OHP]}{\\sin^2 x}$는?",
     "choices": [
       "$2$",
       "$3$",
