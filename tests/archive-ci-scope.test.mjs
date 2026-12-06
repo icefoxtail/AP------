@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { classifyPaths, planCiScope, readScope, scopeChecks, TECHNICAL_INPUTS } from '../tools/ci/archive-ci-scope.mjs';
+import { classifyPaths, planCiScope, readScope, scopeChecks, isAuditOnlyGuardScope, TECHNICAL_INPUTS } from '../tools/ci/archive-ci-scope.mjs';
 import { commandsForScope, selectTechnicalCommands, runScopedTests, packageShardsReady } from '../tools/ci/run-scoped-tests.mjs';
 
 const source = 'archive/exams/original/high/example.js';
@@ -526,4 +526,52 @@ test('a later code-only main snapshot with pending requests prepares registratio
   assert.deepEqual(readScope(scopePath, f.root).pendingRequestPaths, [pending], 'mutable files cannot enlarge the fixed queue');
   fs.writeFileSync(scopePath, JSON.stringify({ ...plan, pendingRequestPaths: [] }));
   assert.throws(() => readScope(scopePath, f.root), /no longer matches snapshot: pendingRequestPaths/);
+});
+
+
+test('runtime guard audit-only decision uses verified no-rename Git changes and fails closed', t => {
+  const audit = 'archive/tools/geometry-equation/production/plans/x/VISUAL_AUDIT.md';
+  const f = fixture(t, { [audit]: 'audit' });
+  const plan = f.plan();
+  const exists = file => fs.existsSync(path.join(f.root, file));
+  assert.equal(isAuditOnlyGuardScope(plan, exists), true, 'only the existing audit is eligible');
+  assert.equal(isAuditOnlyGuardScope({...plan, eventName: 'workflow_dispatch'}, exists), false);
+  assert.equal(isAuditOnlyGuardScope({...plan, baseSha: '0'.repeat(40)}, exists), false);
+  assert.equal(isAuditOnlyGuardScope({...plan, changedFiles: null}, exists), false);
+  assert.equal(isAuditOnlyGuardScope({...plan, pendingRequestPaths: ['pending.json']}, exists), false);
+  assert.equal(isAuditOnlyGuardScope({...plan, changedFiles: [audit, 'archive/tools/geometry-equation/production/plans/x/q1.plan.json']}, () => true), false);
+  assert.equal(isAuditOnlyGuardScope({...plan, changedFiles: [audit, 'archive/engine.html']}, () => true), false);
+  assert.equal(isAuditOnlyGuardScope(plan, () => false), false, 'deleted audit is not eligible');
+  const renamed = f.git('diff', '--name-only', '--no-renames', f.baseSha, f.headSha, '--').split('\n');
+  assert.deepEqual(renamed, [audit]);
+  const auditHead = f.headSha;
+  const planFile = 'archive/tools/geometry-equation/production/plans/x/q1.plan.json';
+  f.write(planFile, '{}'); f.git('add', '.'); f.git('commit', '-qm', 'add plan');
+  const mixed = f.git('diff', '--name-only', '--no-renames', f.baseSha, 'HEAD', '--').split('\n');
+  assert.ok(mixed.includes(audit) && mixed.includes(planFile));
+  assert.equal(isAuditOnlyGuardScope({...plan, changedFiles: mixed}, exists), false);
+  fs.unlinkSync(path.join(f.root, planFile)); f.git('add', '-A'); f.git('commit', '-qm', 'remove plan');
+  fs.unlinkSync(path.join(f.root, audit)); f.git('add', '-A'); f.git('commit', '-qm', 'remove audit');
+  const deleted = f.git('diff', '--name-only', '--no-renames', auditHead, 'HEAD', '--').split('\n');
+  assert.deepEqual(deleted, [audit]);
+  assert.equal(isAuditOnlyGuardScope({...plan, changedFiles: deleted}, exists), false);
+  f.write(audit, 'audit'); f.git('add', '.'); f.git('commit', '-qm', 'restore audit');
+  // A tracked engine moved to audit appears under both names with --no-renames.
+  f.write('archive/engine.html', 'engine'); f.git('add', '.'); f.git('commit', '-qm', 'engine');
+  const before = f.git('rev-parse', 'HEAD');
+  fs.unlinkSync(path.join(f.root, audit));
+  fs.renameSync(path.join(f.root, 'archive/engine.html'), path.join(f.root, audit));
+  f.git('add', '-A'); f.git('commit', '-qm', 'move engine to audit');
+  const changed = f.git('diff', '--name-only', '--no-renames', before, 'HEAD', '--').split('\n');
+  assert.ok(changed.includes('archive/engine.html') && changed.includes(audit));
+  assert.equal(isAuditOnlyGuardScope({...plan, changedFiles: changed}, exists), false);
+  const workflow = read('.github/workflows/archive2-runtime-guard.yml');
+  assert.match(workflow, /readScope\(process\.env\.RUNNER_TEMP/);
+  assert.match(workflow, /isAuditOnlyGuardScope\(scope/);
+  assert.ok(workflow.indexOf('id: plan') < workflow.indexOf('id: audit_only'));
+  assert.match(workflow, /steps\.plan\.outcome == 'success' && steps\.plan\.outputs\.required == 'false'/);
+  assert.match(workflow, /!\(steps\.audit_only\.outcome == 'success' && steps\.audit_only\.outputs\.skip == 'true'\)/);
+  assert.match(workflow, /id: ui_six_cases\n\s+if: \$\{\{ !cancelled\(\) && steps\.plan\.outputs\.required == 'true' \}\}/);
+  assert.match(workflow, /name: Upload only problem screenshots[\s\S]*?if: always\(\) && steps\.plan\.outputs\.required == 'true'/);
+  assert.match(workflow, /id: ui_contract[\s\S]*?steps\.scope\.outcome == 'success'/);
 });

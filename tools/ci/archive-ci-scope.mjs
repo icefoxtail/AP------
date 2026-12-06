@@ -110,6 +110,17 @@ export const isScreenFile = file => SCREEN_FILE.test(file) && !SCREEN_EXCLUDED.h
 const UI_FILE = /^archive\/.+\.(?:js|css|html)$/;
 const groupOf = file => INPUT_GROUP.get(file) ?? (METADATA_SHARD.test(file) ? 'metadata' : isScreenFile(file) ? 'screen' : undefined);
 
+// Runtime Guard only: a proven, present audit document never controls student output.
+// This does not change classifyPaths, scopeChecks, main CI or registration decisions.
+export function isAuditOnlyGuardScope(scope, exists = () => false) {
+  const audit = /^archive\/tools\/geometry-equation\/production\/plans\/(?:[^/]+\/)+VISUAL_AUDIT\.md$/;
+  return Boolean(scope && ['push', 'pull_request'].includes(scope.eventName) &&
+    SHA.test(scope.baseSha || '') && !/^0+$/.test(scope.baseSha) && SHA.test(scope.headSha || '') &&
+    Array.isArray(scope.pendingRequestPaths) && scope.pendingRequestPaths.length === 0 &&
+    Array.isArray(scope.changedFiles) && scope.changedFiles.length > 0 &&
+    scope.changedFiles.every(file => typeof file === 'string' && audit.test(file) && exists(file)));
+}
+
 export function scopeChecks(scope) {
   const full = scope.mode === 'full';
   const groups = scope.groups || [];
