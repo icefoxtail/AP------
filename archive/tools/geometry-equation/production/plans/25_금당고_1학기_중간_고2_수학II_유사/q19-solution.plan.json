@@ -1,0 +1,94 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "0",
+      "0",
+      "3"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -0.8,
+      0.8
+    ],
+    "viewport": [
+      -0.8,
+      0.8,
+      -1.7,
+      1.7
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "t",
+          "slope": "1",
+          "intercept": "-2/9",
+          "color": "BLUE"
+        },
+        {
+          "id": "s",
+          "slope": "1",
+          "intercept": "2/9",
+          "color": "WARM"
+        }
+      ],
+      "points": [
+        {
+          "id": "T",
+          "x": "1/3",
+          "y": "1/9",
+          "coordinates": true
+        },
+        {
+          "id": "S",
+          "x": "-1/3",
+          "y": "-1/9",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "2/9",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "2/9",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "서로 원점 대칭인 접점에서 기울기가 1인 서로 평행한 두 직선이 생긴다. 각 직선은 주어진 x축 또는 y축 위의 점을 지난다.",
+  "accessibilityDescription": "서로 원점 대칭인 접점에서 기울기가 1인 서로 평행한 두 직선이 생긴다. 각 직선은 주어진 x축 또는 y축 위의 점을 지난다.",
+  "sourceQuote": "$y=3x^3$에서 $y'=9x^2$이므로 접점 $(t, 3t",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "정확한 삼차곡선과 두 평행 접선",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays.lines"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "접점과 각 축 위의 점",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "서로 원점 대칭인 접점에서 기울기가 1인 서로 평행한 두 직선이 생긴다. 각 직선은 주어진 x축 또는 y축 위의 점을 지난다."
+  ]
+}

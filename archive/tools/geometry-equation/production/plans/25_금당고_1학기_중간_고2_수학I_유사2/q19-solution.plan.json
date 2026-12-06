@@ -1,0 +1,57 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "진수 조건",
+        "hideSetLabel": true
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "부등식 조건",
+        "hideSetLabel": true
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위",
+        "hideSetLabel": true
+      }
+    ]
+  },
+  "caption": "진수 조건과 부등식 해의 열린 공통 범위",
+  "accessibilityDescription": "첫 줄은 두 로그의 진수가 모두 양수가 되도록 x>2이고 둘째 줄은 밑이 3인 로그 부등식에서 얻는 x<4이다. 마지막 줄은 2와 4를 제외하는 공통 구간이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 열린 조건과 교집합",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2.kind"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정의역이 α의 열린 경계가 되는 이유"
+  ]
+}

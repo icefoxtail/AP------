@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.1,
+      1.1,
+      -1.5,
+      7.85
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "label": "y=f(u)",
+        "domain": [
+          "0",
+          "1"
+        ],
+        "color": "BLUE",
+        "expression": "4*sin(3*pi*x)+3"
+      },
+      {
+        "id": "m",
+        "kind": "LINE",
+        "label": "y=3",
+        "domain": [
+          "0",
+          "1"
+        ],
+        "color": "GREEN",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1/6",
+        "5/6"
+      ],
+      "y": [
+        -1,
+        3,
+        7
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1/6",
+          "y": "7"
+        },
+        {
+          "id": "B",
+          "x": "5/6",
+          "y": "7"
+        },
+        {
+          "id": "C",
+          "x": "1/2",
+          "y": "-1"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gA",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "gB",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "u",
+      "y": "y"
+    }
+  },
+  "sourceQuote": "최댓값은 $7$, 최솟값은 $-1$이고 $a > 0$이므로\n$$\\be",
+  "caption": "두 최대점 사이의 주기와 위아래 범위로부터 중간선을 읽음",
+  "accessibilityDescription": "가로축 u=x/π이다. 두 최대점의 u가 1/6,5/6로 정확히 한 주기 2/3만큼 떨어져 있다. 높이 7과 −1의 중간선 y=3으로 이동량 d를 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 최대점 사이의 주기와 위아래 범위로부터 중간선을 읽음",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 최대점 사이의 간격과 진폭·수직이동을 분리"
+  ]
+}

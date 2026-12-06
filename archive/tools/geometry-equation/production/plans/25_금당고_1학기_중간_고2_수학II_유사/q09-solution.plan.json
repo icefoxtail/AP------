@@ -1,0 +1,140 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "-2"
+        ]
+      },
+      {
+        "coefficients": [
+          "-2",
+          "1/2",
+          "3/2"
+        ]
+      },
+      {
+        "coefficients": [
+          "1",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "-5",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "-1"
+      },
+      {
+        "x": "1",
+        "y": "0"
+      },
+      {
+        "x": "2",
+        "y": "-1"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-2",
+        "3"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-1",
+        "y": "-1"
+      },
+      {
+        "id": "B",
+        "x": "0",
+        "y": "-2"
+      },
+      {
+        "id": "C",
+        "x": "1",
+        "y": "0"
+      },
+      {
+        "id": "D",
+        "x": "2",
+        "y": "-1"
+      },
+      {
+        "id": "V",
+        "x": "-1/6",
+        "y": "-49/24"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "E",
+          "x": "-2",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "F",
+          "x": "3",
+          "y": "1",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "-1",
+        "1",
+        "2",
+        "3"
+      ],
+      "y": [
+        "-2",
+        "-1",
+        "1"
+      ]
+    }
+  },
+  "caption": "차이 함수의 여섯 값을 모두 지나는 한 가지 연속 그래프이다. 처음과 마지막 부호 변화에서 한 번씩, 가운데의 표시된 점에서 한 번 x축과 만난다.",
+  "accessibilityDescription": "차이 함수의 여섯 값을 모두 지나는 한 가지 연속 그래프이다. 처음과 마지막 부호 변화에서 한 번씩, 가운데의 표시된 점에서 한 번 x축과 만난다.",
+  "sourceQuote": "$h(x)=f(x)-x^2$이라 두면 $h(x)$는 연속함수이",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "여섯 h(x) 값과 한 가지 연속 예",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "지정된 근 x=1 및 양쪽 부호 변화",
+      "mappedTo": [
+        "graphPlan.requiredPoints.2",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "차이 함수의 여섯 값을 모두 지나는 한 가지 연속 그래프이다. 처음과 마지막 부호 변화에서 한 번씩, 가운데의 표시된 점에서 한 번 x축과 만난다."
+  ]
+}

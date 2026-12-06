@@ -1,0 +1,68 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "2/3",
+        "1",
+        "4/3"
+      ],
+      "y": [
+        -1,
+        1
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "k",
+        "y": "-1/2",
+        "intersectionCount": 2,
+        "color": "WARM"
+      }
+    ]
+  },
+  "sourceQuote": "직선 $x = \\pi$에 대하여 대칭이다.",
+  "caption": "x=π를 기준으로 두 교점이 대칭이다. 두 x좌표는 2π/3과 4π/3이다.",
+  "accessibilityDescription": "코사인 곡선과 y=−1/2의 수평선이 두 점에서 만나며 그 x좌표는 π에서 같은 거리만큼 떨어져 있다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "코사인 한 주기",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "solutions",
+      "condition": "y=−1/2의 두 교점 및 해의 x 눈금",
+      "mappedTo": [
+        "graphPlan.referenceLines[0]",
+        "graphPlan.axisTickValues.x"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x=π를 기준으로 두 교점이 대칭이다. 두 x좌표는 2π/3과 4π/3이다."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MEMBERSHIP_TABLE",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "elements": [
+      {
+        "text": "1",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "2",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "3",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "4",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "5",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "6",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "7",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "8",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "9",
+        "in": [
+          "B"
+        ]
+      }
+    ]
+  },
+  "caption": "한 자리 수를 넣었을 때 분모에 남는 소인수",
+  "accessibilityDescription": "A는 2와 5만 남거나 그중 하나만 남는 경우, B는 다른 소인수 3이나 7도 남는 경우이다. B에는 3, 6, 7, 9가 속한다.",
+  "newVisualInformation": [
+    "A는 2와 5만 남거나 그중 하나만 남는 경우, B는 다른 소인수 3이나 7도 남는 경우이다. B에는 3, 6, 7, 9가 속한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q6-1",
+      "condition": "한 자리 자연수를 기약분수 분모의 성질에 따라 구분",
+      "mappedTo": "diagram.elements"
+    }
+  ],
+  "sourceQuote": "한 자리 자연수 $x = 1, 2, 3, 4, 5, 6, 7,"
+}

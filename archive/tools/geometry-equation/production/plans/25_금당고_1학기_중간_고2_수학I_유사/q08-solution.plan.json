@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      3,
+      -1,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "3"
+        ],
+        "base": "3",
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "2"
+        ],
+        "domain": [
+          "-4",
+          "3"
+        ],
+        "base": "3",
+        "shiftX": "-1",
+        "color": "WARM",
+        "label": "g(x)"
+      },
+      {
+        "id": "asym",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "3"
+        ],
+        "style": "DASHED",
+        "label": "y=2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "점근선이 $y = 2$이므로 $b = 2$이다.",
+  "caption": "옮긴 지수곡선은 왼쪽으로 1, 위로 2 이동하여 (0,5)를 지나고 y=2에 가까워진다.",
+  "accessibilityDescription": "원래 y=3^x와 옮긴 y=3^(x+1)+2가 있다. 옮긴 그래프는 y=2 수평 점근선과 y절편 (0,5)를 가진다.",
+  "sourceConditions": [
+    {
+      "id": "graphs",
+      "condition": "좌측 1·위쪽 2 이동",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "constraints",
+      "condition": "점 (0,5)와 수평점근선 y=2",
+      "mappedTo": [
+        "graphPlan.curves[2]",
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "옮긴 지수곡선은 왼쪽으로 1, 위로 2 이동하여 (0,5)를 지나고 y=2에 가까워진다."
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "capability": "composite-panels-v1",
+  "layout": "STACKED",
+  "panels": [
+    {
+      "caption": {
+        "text": "정수 거듭제곱 높이가 두 개"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -0.065,
+            1.065,
+            0.66,
+            3.34
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "EXPRESSION",
+              "label": "y=f(x)",
+              "domain": [
+                "0",
+                "1"
+              ],
+              "color": "BLUE",
+              "expression": "cos(5*pi*x)+2"
+            },
+            {
+              "id": "m",
+              "kind": "LINE",
+              "label": "y=1",
+              "domain": [
+                "0",
+                "1"
+              ],
+              "color": "WARM",
+              "coefficients": [
+                "1",
+                "0"
+              ]
+            },
+            {
+              "id": "n",
+              "kind": "LINE",
+              "label": "y=2",
+              "domain": [
+                "0",
+                "1"
+              ],
+              "color": "GREEN",
+              "coefficients": [
+                "2",
+                "0"
+              ]
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              1
+            ],
+            "y": [
+              1,
+              2,
+              3
+            ]
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "M1",
+                "x": "1/5",
+                "y": "1",
+                "unnamed": true
+              },
+              {
+                "id": "M3",
+                "x": "3/5",
+                "y": "1",
+                "unnamed": true
+              },
+              {
+                "id": "M5",
+                "x": "1",
+                "y": "1",
+                "unnamed": true
+              },
+              {
+                "id": "N0",
+                "x": "1/10",
+                "y": "2",
+                "unnamed": true
+              },
+              {
+                "id": "N1",
+                "x": "3/10",
+                "y": "2",
+                "unnamed": true
+              },
+              {
+                "id": "N2",
+                "x": "1/2",
+                "y": "2",
+                "unnamed": true
+              },
+              {
+                "id": "N3",
+                "x": "7/10",
+                "y": "2",
+                "unnamed": true
+              },
+              {
+                "id": "N4",
+                "x": "9/10",
+                "y": "2",
+                "unnamed": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "정수 거듭제곱 높이가 한 개"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -0.065,
+            1.065,
+            2.65,
+            5.35
+          ],
+          "curves": [
+            {
+              "id": "g",
+              "kind": "EXPRESSION",
+              "label": "y=g(x)",
+              "domain": [
+                "0",
+                "1"
+              ],
+              "color": "BLUE",
+              "expression": "cos(8*pi*x)+4"
+            },
+            {
+              "id": "m",
+              "kind": "LINE",
+              "label": "y=4",
+              "domain": [
+                "0",
+                "1"
+              ],
+              "color": "WARM",
+              "coefficients": [
+                "4",
+                "0"
+              ]
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              1
+            ],
+            "y": [
+              3,
+              4,
+              5
+            ]
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "M0",
+                "x": "1/16",
+                "y": "4",
+                "unnamed": true
+              },
+              {
+                "id": "M1",
+                "x": "3/16",
+                "y": "4",
+                "unnamed": true
+              },
+              {
+                "id": "M2",
+                "x": "5/16",
+                "y": "4",
+                "unnamed": true
+              },
+              {
+                "id": "M3",
+                "x": "7/16",
+                "y": "4",
+                "unnamed": true
+              },
+              {
+                "id": "M4",
+                "x": "9/16",
+                "y": "4",
+                "unnamed": true
+              },
+              {
+                "id": "M5",
+                "x": "11/16",
+                "y": "4",
+                "unnamed": true
+              },
+              {
+                "id": "M6",
+                "x": "13/16",
+                "y": "4",
+                "unnamed": true
+              },
+              {
+                "id": "M7",
+                "x": "15/16",
+                "y": "4",
+                "unnamed": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "$b = 1$일 때: $1 \\le f(x) \\le 3$이므로 가능한 ",
+  "caption": "두 높이를 세는 경우와 한 높이만 세는 경우",
+  "accessibilityDescription": "위는 b=1, a=5의 실제 그래프이다. 높이 1에는 3개(오른쪽 끝 포함), 높이 2에는 5개의 교점이 있다. 아래는 b≥2 가운데 b=2, a=8의 대표 경우이고 허용 높이 4에서 교점 8개가 있다. 두 패널 모두 0≤x≤1이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "b=1에서 두 수평 높이와 3+5개 교점",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.curves",
+        "panels.0.plan.graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "b=2 예시에서 높이 4의 8개 교점",
+      "mappedTo": [
+        "panels.1.plan.graphPlan.curves",
+        "panels.1.plan.graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "b=1에서는 바닥 높이에도 교점이 있어 예외",
+    "닫힌 구간의 오른쪽 끝을 포함"
+  ]
+}

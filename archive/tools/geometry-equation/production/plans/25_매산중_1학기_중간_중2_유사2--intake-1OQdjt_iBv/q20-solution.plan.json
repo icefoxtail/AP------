@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -100,
+      1800,
+      0,
+      105
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 16
+    },
+    "curves": [
+      {
+        "id": "total",
+        "kind": "LINE",
+        "coefficients": [
+          "14",
+          "1/24"
+        ],
+        "domain": [
+          "0",
+          "1600"
+        ],
+        "color": "BLUE",
+        "label": "y=x/24+14"
+      },
+      {
+        "id": "limit",
+        "kind": "LINE",
+        "coefficients": [
+          "74",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "1600"
+        ],
+        "color": "WARM",
+        "label": "y=74",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1440
+      ],
+      "y": [
+        14,
+        74
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1440",
+          "y": "74"
+        }
+      ]
+    }
+  },
+  "caption": "거리와 총 시간 제한이 만나는 곳",
+  "accessibilityDescription": "가로축은 집에서 우체국까지의 거리(m), 세로축은 왕복과 볼일을 합한 시간(분)이다. 기다리는 14분과 거리당 걸리는 시간이 더해진 직선이 74분과 만나는 거리는 1440m이다.",
+  "newVisualInformation": [
+    "가로축은 집에서 우체국까지의 거리(m), 세로축은 왕복과 볼일을 합한 시간(분)이다. 기다리는 14분과 거리당 걸리는 시간이 더해진 직선이 74분과 만나는 거리는 1440m이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q20-1",
+      "condition": "왕복과 대기 시간을 더한 실제 직선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "q20-2",
+      "condition": "허용하는 74분 상한",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "q20-3",
+      "condition": "최대 거리에 대응하는 교점",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "sourceQuote": "총 소요 시간은\n$$\n\\begin{aligned}\n\\dfrac"
+}

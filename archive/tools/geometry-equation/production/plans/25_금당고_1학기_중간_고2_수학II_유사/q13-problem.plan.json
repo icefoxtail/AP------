@@ -1,0 +1,100 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "-5",
+      "0",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2.2,
+      1.6
+    ],
+    "viewport": [
+      -2.2,
+      1.6,
+      -10,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "-6",
+          "coordinates": false
+        },
+        {
+          "id": "P",
+          "x": "-1/2",
+          "y": "9/4",
+          "coordinates": false
+        }
+      ],
+      "lines": [
+        {
+          "id": "t",
+          "slope": "1",
+          "intercept": "-4",
+          "label": "t"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AP",
+          "from": "A",
+          "to": "P"
+        },
+        {
+          "id": "BP",
+          "from": "B",
+          "to": "P"
+        }
+      ]
+    }
+  },
+  "caption": "곡선 위의 A를 지나는 접선은 다시 B에서 만난다. A와 B 사이의 곡선 위에 있는 점 P와 삼각형을 나타낸다.",
+  "accessibilityDescription": "곡선 위의 A를 지나는 접선은 다시 B에서 만난다. A와 B 사이의 곡선 위에 있는 점 P와 삼각형을 나타낸다.",
+  "sourceQuote": "오른쪽 그림과 같이 곡선 $y=2x^3-5x$ 위의 점 $\\m",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "주어진 삼차곡선과 A의 접선이 B를 지남",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays.lines.0",
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "최대점이 아닌 대표 P와 삼각형",
+      "mappedTo": [
+        "graphPlan.overlays.points.2",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "곡선 위의 A를 지나는 접선은 다시 B에서 만난다. A와 B 사이의 곡선 위에 있는 점 P와 삼각형을 나타낸다."
+  ],
+  "pointNames": {
+    "A": "A"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "4*sin(pi*x/6)",
+        "domain": [
+          "0",
+          "12"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -1,
+      13,
+      -6,
+      6
+    ],
+    "axisTickValues": {
+      "x": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "y": [
+        -4,
+        4
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "M",
+          "x": "3",
+          "y": "4"
+        },
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "12",
+          "y": "0",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "최댓값은 $a = 4$이다.\n또 $b > 0$이",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최댓값은 $a = 4$이다.\n또 $b > 0$이",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "최고 높이 4와 같은 위상으로 돌아오는 한 주기의 가로 길이 12를 비교한다.",
+  "accessibilityDescription": "최고 높이 4와 같은 위상으로 돌아오는 한 주기의 가로 길이 12를 비교한다.",
+  "newVisualInformation": [
+    "그래프 y=4sin(πx/6)의 진폭 4와 주기 12.",
+    "(3,4)가 최대이고, x=0과 x=12에서 한 주기를 끝낸다."
+  ]
+}

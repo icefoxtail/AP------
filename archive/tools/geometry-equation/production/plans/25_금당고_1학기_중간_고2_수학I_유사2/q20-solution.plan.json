@@ -1,0 +1,110 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.3,
+      4.85,
+      -2.4,
+      2.35
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "label": "y=f(x)",
+        "domain": [
+          "1/64",
+          "19/4"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "-1",
+          "1",
+          "0",
+          "0"
+        ],
+        "base": "16"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1/4",
+        "17/8",
+        4
+      ],
+      "y": [
+        "-1/2",
+        "1/2"
+      ]
+    },
+    "overlays": {
+      "circles": [
+        {
+          "id": "C",
+          "center": [
+            "17/8",
+            "0"
+          ],
+          "radiusSquared": "241/64"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "1/4",
+          "y": "1/2"
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "-1/2"
+        },
+        {
+          "id": "M",
+          "x": "17/8",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "pq",
+          "from": "P",
+          "to": "Q"
+        }
+      ],
+      "guides": [
+        {
+          "id": "p",
+          "from": "P",
+          "axis": "x"
+        },
+        {
+          "id": "q",
+          "from": "Q",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "원 $C$의 중심을 $\\mathrm{M}\\left(\\dfrac{17}",
+  "caption": "원 중심 M과 반대 높이를 갖는 두 지름 끝점",
+  "accessibilityDescription": "중심 M=(17/8,0)이고, 두 끝 P=(1/4,1/2), Q=(4,−1/2)가 원과 감소 로그곡선 위에 있다. x좌표 곱이 1임과 y좌표가 반대임을 읽을 수 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원 중심 M과 반대 높이를 갖는 두 지름 끝점",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.circles",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "지름 양 끝의 중점과 로그식의 좌표 곱 대응"
+  ]
+}

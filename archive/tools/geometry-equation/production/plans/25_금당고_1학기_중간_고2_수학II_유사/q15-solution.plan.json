@@ -1,0 +1,76 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-54",
+      "45",
+      "-12",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      2,
+      8
+    ],
+    "viewport": [
+      1,
+      8,
+      -8,
+      55
+    ],
+    "axisTickValues": {
+      "x": [
+        3,
+        6,
+        8
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "3",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "curveX": "6",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "curveX": "8",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "삼차함수는 중근인 x=3에서 x축에 닿고, x=6에서는 x축을 가로지른다.",
+  "accessibilityDescription": "삼차함수는 중근인 x=3에서 x축에 닿고, x=6에서는 x축을 가로지른다.",
+  "sourceQuote": "$x\\ne 3$에서 $g(x)=\\dfrac{|f(x)|}{x-",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "연속 조건이 강제하는 중근과 추가 실근",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "최종 확인값 f(8)",
+      "mappedTo": [
+        "graphPlan.overlays.points.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼차함수는 중근인 x=3에서 x축에 닿고, x=6에서는 x축을 가로지른다."
+  ]
+}

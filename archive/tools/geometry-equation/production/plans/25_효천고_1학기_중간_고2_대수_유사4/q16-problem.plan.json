@@ -1,0 +1,730 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Pend",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lOP",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "90",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q1",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P1",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "180",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q2",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P2",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P3",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "270",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q3",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P3",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P4",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "360",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q4",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P4",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P5",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "450",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q5",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P5",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P6",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "540",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q6",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P6",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P7",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "630",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q7",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P7",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P8",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "720",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q8",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P8",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P9",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "810",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q9",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P9",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P10",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "900",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q10",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P10",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P11",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "990",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q11",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P11",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P12",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Pend"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "1080",
+            "denominator": "13"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q12",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P12",
+          "lOP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "Pend",
+    "Q",
+    "P1",
+    "Q1",
+    "P2",
+    "Q2",
+    "P3",
+    "Q3",
+    "P4",
+    "Q4",
+    "P5",
+    "Q5",
+    "P6",
+    "Q6",
+    "P7",
+    "Q7",
+    "P8",
+    "Q8",
+    "P9",
+    "Q9",
+    "P10",
+    "Q10",
+    "P11",
+    "Q11",
+    "P12",
+    "Q12"
+  ],
+  "pointNames": {
+    "Pend": "P",
+    "P1": "P_1",
+    "Q1": "Q_1",
+    "P4": "P_4",
+    "Q4": "Q_4",
+    "P9": "P_9",
+    "Q9": "Q_9"
+  },
+  "displaySegments": [
+    {
+      "id": "op",
+      "refs": [
+        "O",
+        "Pend"
+      ]
+    },
+    {
+      "id": "oq",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    },
+    {
+      "id": "d1",
+      "refs": [
+        "P1",
+        "Q1"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d2",
+      "refs": [
+        "P2",
+        "Q2"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d3",
+      "refs": [
+        "P3",
+        "Q3"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d4",
+      "refs": [
+        "P4",
+        "Q4"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d5",
+      "refs": [
+        "P5",
+        "Q5"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d6",
+      "refs": [
+        "P6",
+        "Q6"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d7",
+      "refs": [
+        "P7",
+        "Q7"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d8",
+      "refs": [
+        "P8",
+        "Q8"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d9",
+      "refs": [
+        "P9",
+        "Q9"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d10",
+      "refs": [
+        "P10",
+        "Q10"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d11",
+      "refs": [
+        "P11",
+        "Q11"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "d12",
+      "refs": [
+        "P12",
+        "Q12"
+      ],
+      "dashed": true
+    }
+  ],
+  "hiddenPointNames": [
+    "P2",
+    "Q2",
+    "P3",
+    "Q3",
+    "P5",
+    "Q5",
+    "P6",
+    "Q6",
+    "P7",
+    "Q7",
+    "P8",
+    "Q8",
+    "P10",
+    "Q10",
+    "P11",
+    "Q11",
+    "P12",
+    "Q12"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "pq",
+        "circle": "c",
+        "center": "O",
+        "from": "Pend",
+        "to": "Q",
+        "side": "MINOR"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "labelP12",
+        "at": [
+          0.06,
+          1.065
+        ],
+        "text": "P12",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "labelQ12",
+        "at": [
+          0.04,
+          -0.06
+        ],
+        "text": "Q12",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "r1",
+        "at": [
+          0.54,
+          -0.095
+        ],
+        "text": "1",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "sourceQuote": "사분원의 호 $\\mathrm{PQ}$를 $13$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "사분원의 호 $\\mathrm{PQ}$를 $13$",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.arcs"
+      ]
+    }
+  ],
+  "caption": "단위 사분원의 13등분점과 OP 위의 12개 수선발을 나타낸다.",
+  "accessibilityDescription": "단위 사분원의 13등분점과 OP 위의 12개 수선발을 나타낸다.",
+  "newVisualInformation": [
+    "P_i는 90i/13도의 정확한 작도점 12개, Q_i는 각각 OP의 수선발.",
+    "12개 수선을 전부 그리고 가까운 글자끼리 겹치지 않도록 일부 대표 번호만 표기.",
+    "반지름 1인 사분원호 PQ."
+  ]
+}

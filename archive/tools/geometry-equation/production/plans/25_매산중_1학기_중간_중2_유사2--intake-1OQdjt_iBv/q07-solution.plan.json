@@ -1,0 +1,35 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "처음 기약분수",
+      "children": [
+        {
+          "label": "분모 45를 보존"
+        },
+        {
+          "label": "분자 7을 보존"
+        }
+      ]
+    }
+  },
+  "caption": "잘못 읽지 않은 숫자를 하나씩 되찾기",
+  "accessibilityDescription": "수빈은 분자를 잘못 읽었으므로 47/45의 분모 45는 맞다. 도윤은 분모를 잘못 읽었으므로 7/18의 분자 7은 맞다.",
+  "newVisualInformation": [
+    "수빈은 분자를 잘못 읽었으므로 47/45의 분모 45는 맞다. 도윤은 분모를 잘못 읽었으므로 7/18의 분자 7은 맞다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q7-1",
+      "condition": "수빈이 읽은 분수의 올바른 분모",
+      "mappedTo": "chart.root.children[0]"
+    },
+    {
+      "id": "q7-2",
+      "condition": "도윤이 읽은 분수의 올바른 분자",
+      "mappedTo": "chart.root.children[1]"
+    }
+  ],
+  "sourceQuote": "수빈이가 잘못 보고 나타낸 순환소수를 기약분수로 고치면\n$$\n"
+}

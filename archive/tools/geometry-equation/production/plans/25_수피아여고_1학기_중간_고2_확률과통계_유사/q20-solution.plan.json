@@ -1,0 +1,700 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "짝수부터 놓기"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "45"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "90"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "D",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "135"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "180"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "F",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "225"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "G",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "270"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "H",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "315"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cir",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "4"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "displaySegments": [],
+        "displayLines": [],
+        "displayCircles": [
+          "cir"
+        ],
+        "coordinateCanvas": {
+          "width": 460,
+          "height": 390
+        },
+        "hiddenPointNames": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "unmarkedPointNames": [
+          "O"
+        ],
+        "planeMarks": {
+          "textLabels": [
+            {
+              "id": "seat0",
+              "at": [
+                4.85,
+                0
+              ],
+              "text": "2",
+              "labelKind": "MATH",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat1",
+              "at": [
+                3.57,
+                3.57
+              ],
+              "text": "빈자리",
+              "labelKind": "TEXT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat2",
+              "at": [
+                0,
+                4.82
+              ],
+              "text": "4",
+              "labelKind": "MATH",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat3",
+              "at": [
+                -3.57,
+                3.57
+              ],
+              "text": "빈자리",
+              "labelKind": "TEXT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat4",
+              "at": [
+                -4.85,
+                0
+              ],
+              "text": "6",
+              "labelKind": "MATH",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat5",
+              "at": [
+                -3.57,
+                -3.57
+              ],
+              "text": "빈자리",
+              "labelKind": "TEXT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat6",
+              "at": [
+                0,
+                -4.82
+              ],
+              "text": "8",
+              "labelKind": "MATH",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat7",
+              "at": [
+                3.57,
+                -3.57
+              ],
+              "text": "빈자리",
+              "labelKind": "TEXT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "짝수 사이에 홀수 놓기"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "45"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "90"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "D",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "135"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "180"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "F",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "225"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "G",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "270"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "H",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "315"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cir",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "4"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "displaySegments": [],
+        "displayLines": [],
+        "displayCircles": [
+          "cir"
+        ],
+        "coordinateCanvas": {
+          "width": 460,
+          "height": 390
+        },
+        "hiddenPointNames": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "unmarkedPointNames": [
+          "O"
+        ],
+        "planeMarks": {
+          "textLabels": [
+            {
+              "id": "seat0",
+              "at": [
+                4.85,
+                0
+              ],
+              "text": "2",
+              "labelKind": "MATH",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat1",
+              "at": [
+                3.57,
+                3.57
+              ],
+              "text": "1",
+              "labelKind": "MATH",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat2",
+              "at": [
+                0,
+                4.82
+              ],
+              "text": "4",
+              "labelKind": "MATH",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat3",
+              "at": [
+                -3.57,
+                3.57
+              ],
+              "text": "3",
+              "labelKind": "MATH",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat4",
+              "at": [
+                -4.85,
+                0
+              ],
+              "text": "6",
+              "labelKind": "MATH",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat5",
+              "at": [
+                -3.57,
+                -3.57
+              ],
+              "text": "5",
+              "labelKind": "MATH",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat6",
+              "at": [
+                0,
+                -4.82
+              ],
+              "text": "8",
+              "labelKind": "MATH",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "seat7",
+              "at": [
+                3.57,
+                -3.57
+              ],
+              "text": "7",
+              "labelKind": "MATH",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "배열된 짝수 사이의 $4$개 자리에 홀수 $4$개를 일렬로 배열",
+  "sourceConditions": [
+    {
+      "id": "ring",
+      "condition": "자리들이 원형으로 이어짐",
+      "mappedTo": "panels[0].plan.displayCircles"
+    },
+    {
+      "id": "gaps",
+      "condition": "짝수 사이의 네 빈자리",
+      "mappedTo": "panels[0].plan.planeMarks.textLabels"
+    },
+    {
+      "id": "alternating",
+      "condition": "그 자리에 홀수를 놓는 예",
+      "mappedTo": "panels[1].plan.planeMarks.textLabels"
+    }
+  ],
+  "caption": "먼저 짝수 네 개를 원형으로 놓고 그 사이의 네 자리에 홀수를 하나씩 놓는다.",
+  "accessibilityDescription": "왼쪽에서 짝수 2,4,6,8 사이에 빈자리 네 개가 있다. 오른쪽은 그 빈자리마다 홀수 1,3,5,7을 하나씩 채운 한 가지 예다.",
+  "newVisualInformation": [
+    "홀수끼리 이웃하지 않으려면 짝수 사이 네 칸에 각각 홀수 하나가 들어가야 함을 보인다."
+  ]
+}

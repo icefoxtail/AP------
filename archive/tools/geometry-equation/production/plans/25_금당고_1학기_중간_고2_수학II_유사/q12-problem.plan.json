@@ -1,0 +1,114 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -3,
+      5
+    ],
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "1"
+        ],
+        "domain": {
+          "from": "-5",
+          "to": "-2",
+          "toState": "OPEN"
+        },
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "m",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": {
+          "from": "-2",
+          "to": "2",
+          "fromState": "OPEN",
+          "toState": "OPEN"
+        },
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "r",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-1"
+        ],
+        "domain": {
+          "from": "2",
+          "to": "5",
+          "fromState": "OPEN"
+        },
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": [
+        "-1",
+        "1",
+        "3"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "1",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "제시된 조건을 만족하는 예시 그림이다. x가 −2인 수직선의 두 점은 비어 있고, x가 2일 때 높이 3에는 빈 점, 높이 1에는 채운 점이 있다.",
+  "accessibilityDescription": "제시된 조건을 만족하는 예시 그림이다. x가 −2인 수직선의 두 점은 비어 있고, x가 2일 때 높이 3에는 빈 점, 높이 1에는 채운 점이 있다.",
+  "sourceQuote": "함수 $y=f(x)$는 $x=-2$, $x=2$를 제외한 모든",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "x=−2 좌·우 접근점이 각각 높이 1,−1이며 두 가지가 열린 끝",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "x=2의 두 쪽 같은 빈 점과 따로 정의된 높이 1",
+      "mappedTo": [
+        "graphPlan.curves.1",
+        "graphPlan.curves.2",
+        "graphPlan.overlays.points.0"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "발문에 직접 주어진 수치만 표시",
+      "mappedTo": [
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "제시된 조건을 만족하는 예시 그림이다. x가 −2인 수직선의 두 점은 비어 있고, x가 2일 때 높이 3에는 빈 점, 높이 1에는 채운 점이 있다."
+  ]
+}

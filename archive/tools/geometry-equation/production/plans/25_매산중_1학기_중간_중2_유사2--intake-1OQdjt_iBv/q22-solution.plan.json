@@ -1,0 +1,62 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 15,
+        "depth": 24
+      },
+      "height": 13,
+      "names": "....."
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#b0",
+        "#b1"
+      ]
+    },
+    {
+      "edge": [
+        "#b1",
+        "#b2"
+      ]
+    },
+    {
+      "height": true,
+      "direct": true,
+      "label": "h"
+    }
+  ],
+  "caption": "직사각형 밑면과 꼭짓점에서 내린 높이",
+  "accessibilityDescription": "밑면은 15와 24인 직사각형이다. 빗모서리가 아니라 꼭짓점에서 밑면으로 내린 수선이 높이 h이다. 높이의 수치 축척이 없는 예시이다.",
+  "newVisualInformation": [
+    "밑면은 15와 24인 직사각형이다. 빗모서리가 아니라 꼭짓점에서 밑면으로 내린 수선이 높이 h이다. 높이의 수치 축척이 없는 예시이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q22-1",
+      "condition": "가로 15 세로 24의 직사각형 밑면",
+      "mappedTo": "solids[0].base"
+    },
+    {
+      "id": "q22-2",
+      "condition": "실제 두 밑변 치수",
+      "mappedTo": "dims[0]"
+    },
+    {
+      "id": "q22-3",
+      "condition": "두 번째 밑변 치수",
+      "mappedTo": "dims[1]"
+    },
+    {
+      "id": "q22-4",
+      "condition": "수치를 가정하지 않은 높이 h의 수선",
+      "mappedTo": "dims[2]"
+    }
+  ],
+  "sourceQuote": "사각뿔의 높이를 $h$라 하면 밑면인 직사각형의 넓이는\n$$\n"
+}
