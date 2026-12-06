@@ -1,0 +1,380 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "LA",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "RA",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "25"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "LB",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "RB",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "25"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ap",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Bp",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "19"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "BT",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "AT",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ApT",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "BpT",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "19"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "LA",
+    "RA",
+    "LB",
+    "RB",
+    "B",
+    "A",
+    "Ap",
+    "Bp",
+    "BT",
+    "AT",
+    "ApT",
+    "BpT"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "axisA",
+      "refs": [
+        "LA",
+        "RA"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "axisB",
+      "refs": [
+        "LB",
+        "RB"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "tB",
+      "refs": [
+        "B",
+        "BT"
+      ]
+    },
+    {
+      "id": "tA",
+      "refs": [
+        "A",
+        "AT"
+      ]
+    },
+    {
+      "id": "tAp",
+      "refs": [
+        "Ap",
+        "ApT"
+      ]
+    },
+    {
+      "id": "tBp",
+      "refs": [
+        "Bp",
+        "BpT"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "LA",
+    "RA",
+    "LB",
+    "RB",
+    "B",
+    "A",
+    "Ap",
+    "Bp",
+    "BT",
+    "AT",
+    "ApT",
+    "BpT"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 440,
+    "height": 350
+  },
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "be",
+        "at": "B",
+        "text": "b=10",
+        "labelKind": "MATH",
+        "anchor": "N"
+      },
+      {
+        "id": "ae",
+        "at": "A",
+        "text": "a=12",
+        "labelKind": "MATH",
+        "anchor": "N"
+      },
+      {
+        "id": "ape",
+        "at": "Ap",
+        "text": "7-3a=-29",
+        "labelKind": "MATH",
+        "anchor": "N"
+      },
+      {
+        "id": "bpe",
+        "at": "Bp",
+        "text": "7-3b=-23",
+        "labelKind": "MATH",
+        "anchor": "N"
+      }
+    ]
+  },
+  "sourceQuote": "부등식의 양변에 같은 수를 더하거나 빼거나",
+  "caption": "두 수직선은 각각 오른쪽으로 갈수록 수가 커진다. 위에서는 a=12가 b=10의 오른쪽에 있지만, 아래에서는 7−3a=−29가 7−3b=−23의 왼쪽에 있다.",
+  "accessibilityDescription": "두 수직선은 각각 오른쪽으로 갈수록 수가 커진다. 위에서는 a=12가 b=10의 오른쪽에 있지만, 아래에서는 7−3a=−29가 7−3b=−23의 왼쪽에 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "위 수직선의 두 수 10,12 와 증가 방향",
+      "mappedTo": [
+        "displaySegments[0]",
+        "planeMarks.textLabels[0]",
+        "planeMarks.textLabels[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "음수를 곱한 뒤 더한 두 값의 뒤집힌 순서",
+      "mappedTo": [
+        "displaySegments[1]",
+        "planeMarks.textLabels[2]",
+        "planeMarks.textLabels[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "예시 두 수의 좌우 순서가 음수를 곱한 뒤 반대로 바뀜을 보여 준다."
+  ]
+}

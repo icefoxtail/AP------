@@ -1,0 +1,53 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 2,
+        "depth": 8
+      },
+      "height": 4,
+      "names": "........"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#b0",
+        "#b1"
+      ]
+    },
+    {
+      "edge": [
+        "#b1",
+        "#b2"
+      ]
+    },
+    {
+      "edge": [
+        "#b0",
+        "#t0"
+      ]
+    }
+  ],
+  "caption": "겉넓이를 이루는 세 쌍의 직사각형",
+  "accessibilityDescription": "세 모서리가 2, 4, 8이다. 서로 마주 보는 면을 한 쌍씩 묶으면 2×4, 4×8, 2×8인 면이 각각 두 개이다.",
+  "sourceConditions": [
+    {
+      "id": "q8-1",
+      "condition": "세 직교 방향 모서리의 실제 크기",
+      "mappedTo": "solids[0]"
+    },
+    {
+      "id": "q8-2",
+      "condition": "세 면의 조합이 보이도록 세 방향 치수 표시",
+      "mappedTo": "dims"
+    }
+  ],
+  "newVisualInformation": [
+    "세 모서리가 2, 4, 8이다. 서로 마주 보는 면을 한 쌍씩 묶으면 2×4, 4×8, 2×8인 면이 각각 두 개이다."
+  ],
+  "sourceQuote": "겉넓이는\n$2(lm+mn+nl)=2\\{m(l+n)+ln\\}$\n"
+}

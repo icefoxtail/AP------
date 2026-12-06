@@ -1,0 +1,79 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "상자",
+      "children": [
+        {
+          "label": "첫째",
+          "p": "1/3",
+          "children": [
+            {
+              "label": "금화",
+              "p": "1"
+            }
+          ]
+        },
+        {
+          "label": "둘째",
+          "p": "1/3",
+          "children": [
+            {
+              "label": "은화",
+              "p": "1"
+            }
+          ]
+        },
+        {
+          "label": "셋째",
+          "p": "1/3",
+          "children": [
+            {
+              "label": "금화",
+              "p": "1/3"
+            },
+            {
+              "label": "은화",
+              "p": "2/3"
+            }
+          ]
+        }
+      ]
+    },
+    "showPathProbability": true,
+    "highlightPaths": [
+      [
+        "첫째",
+        "금화"
+      ],
+      [
+        "셋째",
+        "금화"
+      ]
+    ]
+  },
+  "caption": "첫째 상자를 고르고 첫 금화가 나오는 결합확률은 1/3, 셋째 상자를 고르고 첫 금화가 나오는 결합확률은 1/9이다.",
+  "accessibilityDescription": "먼저 상자 선택 확률은 각각 1/3이다. 첫째 상자에서는 금화가 나올 조건부확률이 1, 셋째 상자에서는 1/3이다. 상자 선택과 첫 금화를 함께 만족하는 두 경로의 결합확률은 각각 1/3과 1/9이다.",
+  "sourceConditions": [
+    {
+      "id": "select",
+      "condition": "세 상자의 선택 확률이 동일함",
+      "mappedTo": "chart.root.children"
+    },
+    {
+      "id": "joint",
+      "condition": "각 가지의 확률을 곱해 두 금화 경로의 결합확률을 비교함",
+      "mappedTo": "chart.showPathProbability"
+    },
+    {
+      "id": "gold",
+      "condition": "첫째와 셋째 상자의 금화 경로 강조",
+      "mappedTo": "chart.highlightPaths"
+    }
+  ],
+  "newVisualInformation": [
+    "두 금화 경로의 가지 조건부확률과 전체 경로의 결합확률을 분리해 비교한다."
+  ],
+  "sourceQuote": "세 상자를 선택할 확률은 각각 $\\dfrac{1}{3}$이다."
+}

@@ -1,0 +1,152 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "a>0인 예"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "0",
+            "2",
+            "1"
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "viewport": [
+            -4,
+            4,
+            -4,
+            7
+          ],
+          "axisTickValues": {
+            "x": [
+              1
+            ],
+            "y": []
+          },
+          "overlays": {
+            "quadrants": [
+              {
+                "id": "q2",
+                "quadrant": 2,
+                "label": "제2사분면",
+                "fill": "LIGHT"
+              }
+            ]
+          }
+        },
+        "caption": "a>0인 예"
+      }
+    },
+    {
+      "caption": {
+        "text": "a<0, b<0인 예"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "0",
+            "-2",
+            "-1"
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "viewport": [
+            -4,
+            4,
+            -4,
+            7
+          ],
+          "axisTickValues": {
+            "x": [
+              1
+            ],
+            "y": []
+          },
+          "overlays": {
+            "quadrants": [
+              {
+                "id": "q2",
+                "quadrant": 2,
+                "label": "제2사분면",
+                "fill": "LIGHT"
+              }
+            ]
+          }
+        },
+        "caption": "a<0, b<0인 예"
+      }
+    },
+    {
+      "caption": {
+        "text": "a<0, b>0인 예"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "0",
+            "2",
+            "-1"
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "viewport": [
+            -4,
+            4,
+            -4,
+            7
+          ],
+          "axisTickValues": {
+            "x": [
+              1
+            ],
+            "y": []
+          },
+          "overlays": {
+            "quadrants": [
+              {
+                "id": "q2",
+                "quadrant": 2,
+                "label": "제2사분면",
+                "fill": "LIGHT"
+              }
+            ]
+          }
+        },
+        "caption": "a<0, b>0인 예"
+      }
+    }
+  ],
+  "sourceQuote": "제2사분면을 지나지 않을 조건은 모든 $x<0$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "제2사분면을 지나지 않을 조건은 모든 $x<0$",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.coefficients",
+        "panels.1.plan.graphPlan.coefficients",
+        "panels.2.plan.graphPlan.coefficients",
+        "panels.2.plan.graphPlan.overlays.quadrants"
+      ]
+    }
+  ],
+  "caption": "원점을 지나는 세 대표 포물선을 제2사분면과 함께 비교한다.",
+  "accessibilityDescription": "원점을 지나는 세 대표 포물선을 제2사분면과 함께 비교한다.",
+  "newVisualInformation": [
+    "a=1,b=2,c=0이면 x가 충분히 작을 때 y가 양수라 제2사분면을 지난다.",
+    "a=-1,b=-2,c=0이면 왼쪽 일부가 제2사분면.",
+    "a=-1,b=2,c=0이면 x<0인 모든 부분이 x축 아래.",
+    "문항이 판정하는 제2사분면."
+  ]
+}

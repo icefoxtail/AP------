@@ -1,0 +1,86 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "a=4: 축보다 위"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "4",
+            "-6",
+            "3"
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "viewport": [
+            -2,
+            4,
+            -2,
+            11
+          ],
+          "axisTickValues": {
+            "x": [
+              1
+            ],
+            "y": []
+          }
+        },
+        "caption": "a=4: 축보다 위"
+      }
+    },
+    {
+      "caption": {
+        "text": "a=5: 축에 접함"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "4",
+            "-8",
+            "4"
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "viewport": [
+            -2,
+            4,
+            -2,
+            11
+          ],
+          "axisTickValues": {
+            "x": [
+              1
+            ],
+            "y": []
+          }
+        },
+        "caption": "a=5: 축에 접함"
+      }
+    }
+  ],
+  "sourceQuote": "이차부등식이 모든 실수 $x$에 대하여 항상 성",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이차부등식이 모든 실수 $x$에 대하여 항상 성",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.coefficients",
+        "panels.1.plan.graphPlan.coefficients"
+      ]
+    }
+  ],
+  "caption": "양의 이차계수인 두 경계 사례에서 엄격한 양수와 x축 접촉을 비교한다.",
+  "accessibilityDescription": "양의 이차계수인 두 경계 사례에서 엄격한 양수와 x축 접촉을 비교한다.",
+  "newVisualInformation": [
+    "a=4: 3(x−1)²+1은 항상 양수.",
+    "a=5: 4(x−1)²는 x=1에서 0이라 배제."
+  ]
+}

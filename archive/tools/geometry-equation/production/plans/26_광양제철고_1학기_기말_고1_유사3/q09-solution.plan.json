@@ -1,0 +1,72 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "CIRCLE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "rSquared": "5"
+  },
+  "points": [
+    {
+      "id": "A",
+      "x": "1",
+      "y": "2",
+      "kind": "POINT",
+      "coordinates": true
+    },
+    {
+      "id": "B",
+      "x": "2",
+      "y": "1",
+      "kind": "POINT",
+      "coordinates": true
+    },
+    {
+      "id": "C",
+      "x": "-1",
+      "y": "-2",
+      "kind": "POINT",
+      "coordinates": true
+    },
+    {
+      "id": "D",
+      "x": "-2",
+      "y": "-1",
+      "kind": "POINT",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "L",
+      "slope": "-1",
+      "intercept": "3"
+    },
+    {
+      "id": "M",
+      "slope": "-1",
+      "intercept": "-3"
+    }
+  ],
+  "sourceQuote": "두 식을 더하면 $2(x^2+y^2)=10$에서",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 식을 더하면 $2(x^2+y^2)=10$에서",
+      "mappedTo": [
+        "conic",
+        "lines",
+        "points"
+      ]
+    }
+  ],
+  "caption": "원과 두 평행선으로 네 실수해를 배치해 x+y=3인 점이 실제 존재함을 보인다.",
+  "accessibilityDescription": "원과 두 평행선으로 네 실수해를 배치해 x+y=3인 점이 실제 존재함을 보인다.",
+  "newVisualInformation": [
+    "합에서 얻은 x²+y²=5.",
+    "곱 조건과 연립해서 얻은 합 x+y=3 또는 −3.",
+    "(1,2),(2,1),(−1,−2),(−2,−1)은 모두 원래 두 식을 만족한다."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "n",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "25",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "hideSetLabel": true,
+        "color": "BLUE",
+        "label": "자리 범위"
+      },
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "P0",
+            "value": "2",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P1",
+            "value": "8",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P2",
+            "value": "14",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P3",
+            "value": "20",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "Next",
+            "value": "26",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": false
+          }
+        ],
+        "label": "합이 십인 위치"
+      }
+    ]
+  },
+  "caption": "여섯 자리마다 한 번 생기는 위치와 25의 경계",
+  "accessibilityDescription": "2, 8, 14, 20번째 자리만 닫힌 범위 1부터 25 안에서 합이 10이다. 다음 위치 26은 같은 주기의 후보이지만 범위 밖이라 ×로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "n의 범위는 양끝 포함 1에서 25",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "6 간격 실제 네 위치 및 범위 밖 26",
+      "mappedTo": [
+        "numberLine.rows.1.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "26번째는 주기에는 맞지만 상한을 넘음"
+  ]
+}
