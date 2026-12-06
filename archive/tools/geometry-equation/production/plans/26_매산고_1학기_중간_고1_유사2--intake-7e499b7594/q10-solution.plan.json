@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "a",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-3",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=x^2-3",
+        "color": "WARM"
+      },
+      {
+        "id": "b",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=x^2"
+      },
+      {
+        "id": "c",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=x^2+3",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -3,
+      3,
+      -4,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "-3",
+        "3"
+      ]
+    }
+  },
+  "sourceQuote": "이차함수의 그래프가 $x$축과 만나지 않으므로 이차방정식 $x",
+  "sourceConditions": [
+    {
+      "id": "q10-1",
+      "condition": "꼭짓점을 가로로 모아 비교한 m=0,1,2의 세 높이",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q10-2",
+      "condition": "꼭짓점이 x축 아래, 위, 정확히 위에 닿는 경우",
+      "mappedTo": "graphPlan.axisTickValues.y"
+    }
+  ],
+  "caption": "꼭짓점의 높이로 비교하는 세 경우",
+  "accessibilityDescription": "가로로 옮겨 꼭짓점을 세로축에 놓았다. m이 0, 1, 2일 때 높이가 각각 −3, 0, 3이어서 x축과 두 번 만나거나, 한 번 닿거나, 만나지 않는다.",
+  "newVisualInformation": [
+    "가로로 옮겨 꼭짓점을 세로축에 놓았다. m이 0, 1, 2일 때 높이가 각각 −3, 0, 3이어서 x축과 두 번 만나거나, 한 번 닿거나, 만나지 않는다."
+  ]
+}

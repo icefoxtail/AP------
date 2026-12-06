@@ -1,0 +1,64 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-8",
+      "10",
+      "-2"
+    ],
+    "domain": [
+      0,
+      5
+    ],
+    "viewport": [
+      -1,
+      6,
+      -5,
+      6
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 2.5,
+        "y": 4.5
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        4
+      ],
+      "y": []
+    }
+  },
+  "sourceQuote": "이차함수 $f(x)-g(x)$의 최고차항의 계수는 $-2$이고",
+  "sourceConditions": [
+    {
+      "id": "q15-1",
+      "condition": "두 근이 1,4인 차의 함수",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q15-2",
+      "condition": "두 x절편 및 차의 최댓점",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "caption": "차의 함수에서 읽는 최댓값",
+  "accessibilityDescription": "차의 포물선은 x축의 1과 4를 지나고, 꼭짓점 (5/2,9/2)에서 최대가 된다.",
+  "newVisualInformation": [
+    "차의 포물선은 x축의 1과 4를 지나고, 꼭짓점 (5/2,9/2)에서 최대가 된다."
+  ],
+  "coordinatePlacement": "PANEL"
+}

@@ -1,0 +1,56 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "11",
+      "-8",
+      "1"
+    ],
+    "domain": [
+      -1,
+      8
+    ],
+    "viewport": [
+      -1,
+      8,
+      -6,
+      14
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 11
+      },
+      {
+        "id": "B",
+        "x": 2,
+        "y": -1
+      }
+    ]
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "m=4일 때 f(0)=11>0, f(2)=-1<0으로 조건을 만족한다.",
+  "accessibilityDescription": "m=4일 때 f(0)=11>0, f(2)=-1<0으로 조건을 만족한다.",
+  "sourceQuote": "$f(x)=x^2-2mx+2m+3$이라 하면\n한 근이 $0$",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "독립 검산한 이차함수의 계수",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "풀이에서 확인하는 필수점",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "m=4일 때 f(0)=11>0, f(2)=-1<0으로 조건을 만족한다."
+  ]
+}

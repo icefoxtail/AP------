@@ -1,0 +1,2270 @@
+{
+  "mode": "PLAN_ONLY",
+  "batch": 6,
+  "sourceRef": "56d163c5b02c826633dee20d0941c564c9e229b7",
+  "engineRef": "56d163c5b02c826633dee20d0941c564c9e229b7",
+  "mainComparisonRef": "95b0ba8dafd0a743eeaf21dd4d4d7609a49a2c4b",
+  "questionCount": 136,
+  "axisCount": 272,
+  "counts": {
+    "KEEP": 27,
+    "REQUIRED": 1,
+    "BENEFICIAL": 23,
+    "EXEMPT": 200,
+    "BLOCKED": 0,
+    "OPERATING_BACKLOG": 21
+  },
+  "planCount": 24,
+  "exactSourceQuotes": 24,
+  "resolvedMappedTo": 66,
+  "render": "NOT_RUN",
+  "studentBinding": "NOT_RUN",
+  "merge": "NOT_RUN",
+  "exams": [
+    {
+      "stem": "26_왕운중_1학기_기말_중2_유사2",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_왕운중_1학기_기말_중2_유사2.js",
+      "sourceBlob": "33c04b23748f23ab8a4e809f634c3f2ca1cbf067",
+      "sourceInternalTitle": "26_왕운중_1학기_기말_중2_유사",
+      "sourceTitleMatchesFilename": false,
+      "intakeDisposition": "SAME_ROUND_REUSE",
+      "mainReferencePath": "archive/exams/similar/middle/m2/1final/26_왕운중_1학기_기말_중2_유사.js",
+      "duplicateEvidence": {
+        "questions": 24,
+        "identicalContent": 23,
+        "identicalChoicesAnswersScores": 24,
+        "identicalSolutions": 23,
+        "soleDifference": "Q16 발문은 감소량이 완충 용량 기준임을 분명히 한다. 해설은 5분 단위로 서술하지만 125분·2시간 5분은 운영본과 일치한다."
+      },
+      "operatingBacklog": [
+        {
+          "qid": 2,
+          "axis": "solution",
+          "description": "일차식의 자연수 격자점과 가능한 차를 표시"
+        },
+        {
+          "qid": 4,
+          "axis": "solution",
+          "description": "연립방정식 두 쌍의 교점 패널"
+        },
+        {
+          "qid": 6,
+          "axis": "solution",
+          "description": "주어진 연립방정식 교점"
+        },
+        {
+          "qid": 7,
+          "axis": "solution",
+          "description": "평행·일치·교차 세 사례"
+        },
+        {
+          "qid": 9,
+          "axis": "solution",
+          "description": "x=6의 다중 약수 대응"
+        },
+        {
+          "qid": 12,
+          "axis": "solution",
+          "description": "일차함수의 기울기·절편·평행 비교"
+        },
+        {
+          "qid": 16,
+          "axis": "solution",
+          "description": "연속 직선은 5분 단위 표본의 보간임을 설명하거나 추후 정수 n에서 5분마다 찍힌 점으로 교체. 기존 125분 종점과 정답은 맞다."
+        }
+      ],
+      "existingPlanLint": {
+        "engine": "59124e1e32cef022d780d881549dd12a201a92f5",
+        "newPlans": "N/A: duplicate round",
+        "existingOfficialShallow": "16/16 OK",
+        "existingOfficialFull": "16/16 OK",
+        "render": "NOT_RUN"
+      },
+      "operatingAccessibilityBacklog": null,
+      "questionCount": 24,
+      "counts": {
+        "KEEP": 15,
+        "REQUIRED": 0,
+        "BENEFICIAL": 0,
+        "EXEMPT": 27,
+        "BLOCKED": 0,
+        "OPERATING_BACKLOG": 6
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "sourceQid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "등식에 계수와 상수항이 모두 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "계수를 이항하여 두 비영 조건을 구하면 된다."
+          }
+        },
+        {
+          "qid": 2,
+          "sourceQid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "자연수 및 일차방정식 조건이 이미 완전하다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "좌표평면에서 일차식 위의 다섯 자연수 격자점을 그림으로 확인할 수 있다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 3,
+          "sourceQid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "대입할 순서쌍과 미지계수 식이 명확하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "순서쌍 대입과 정수 계산만 필요하다."
+          }
+        },
+        {
+          "qid": 4,
+          "sourceQid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 연립식의 기호가 모두 주어진다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "연립식 두 쌍을 각각 두 직선의 교점으로 시각화할 수 있다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 5,
+          "sourceQid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "순환소수 등식이 텍스트로 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "분수 변환과 소거를 수식에서 더 분명히 확인한다."
+          }
+        },
+        {
+          "qid": 6,
+          "sourceQid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "연립식과 절편 정보가 모두 수식으로 명시된다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "기울기와 절편이 다른 두 직선이 한 점에서 만나는 해석을 보강할 수 있다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 7,
+          "sourceQid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "다섯 보기의 계수 관계가 완결되며 정답형 그래프는 먼저 제공하지 않는다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "교차·평행·일치 세 경우를 별도의 그래프로 비교할 수 있다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 8,
+          "sourceQid": 8,
+          "problem": {
+            "status": "KEEP",
+            "reason": "위 5장과 아래 6장의 방향 및 배열을 보여 주는 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q08-problem.svg",
+            "reuseAssetBlob": "80aafabb1ef6da5e14ed17bfc4ead0ad6b041133",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q08-problem.svg",
+              "assetBlob": "80aafabb1ef6da5e14ed17bfc4ead0ad6b041133",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q08-problem.plan.json",
+              "planBlob": "52738d58e0c71780423f2639d1df400529d8a48e",
+              "sourceQuote": "모양과 크기가 같은 직사각형 모양의 타일 $11$장을 겹치지 "
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q08-problem.plan.json",
+            "reusePlanBlob": "52738d58e0c71780423f2639d1df400529d8a48e"
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "위아래 가로가 같고 전체 폭·높이를 구분하는 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q8-solution.svg",
+            "reuseAssetBlob": "73c7cb0f8b393697391bb83714572979ad84f166",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q8-solution.svg",
+              "assetBlob": "73c7cb0f8b393697391bb83714572979ad84f166",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q08-solution.plan.json",
+              "planBlob": "868a5e7dd8e5fed86e7ebcf1ad592bf8785369a4",
+              "sourceQuote": "모양과 크기가 같은 직사각형 모양의 타일 $11$장을 겹치지 "
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q08-solution.plan.json",
+            "reusePlanBlob": "868a5e7dd8e5fed86e7ebcf1ad592bf8785369a4"
+          }
+        },
+        {
+          "qid": 9,
+          "sourceQid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "각 보기의 대응 규칙이 자연어로 완결된다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "약수 사례를 한 입력 여러 출력 대응도로 나타내 함수 실패를 비교할 수 있다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 10,
+          "sourceQid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "함수식과 두 함숫값이 직접 주어진다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 차례 대입으로 계수와 입력을 바로 구한다."
+          }
+        },
+        {
+          "qid": 11,
+          "sourceQid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "수직 이동량과 이동 후 x절편이 수식으로 명확하다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "이동 전후 직선 및 지정 절편을 보여 주는 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q11-solution.svg",
+            "reuseAssetBlob": "db0783fa26dcdb7b957e63ea20e35c12bfd372c0",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q11-solution.svg",
+              "assetBlob": "db0783fa26dcdb7b957e63ea20e35c12bfd372c0",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q11-solution.plan.json",
+              "planBlob": "0a16882729c1a7d32d14e142b51022dde827656e",
+              "sourceQuote": "일차함수 $y = -3x + a$의 그래프를 $y$축의 방향으"
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q11-solution.plan.json",
+            "reusePlanBlob": "0a16882729c1a7d32d14e142b51022dde827656e"
+          }
+        },
+        {
+          "qid": 12,
+          "sourceQid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "기울기와 절편을 판정하는 보기에 먼저 그래프를 넣지 않는다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "다섯 직선 또는 핵심 세 경우를 비교해 양의 기울기, 평행, 원점 통과를 구분할 수 있다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 13,
+          "sourceQid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "x와 y의 변화를 수치로 직접 제시한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 변화량의 몫을 구해 보기의 계수 하나만 대조한다."
+          }
+        },
+        {
+          "qid": 14,
+          "sourceQid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 고정점과 한 점의 조건을 좌표로 명시한다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "세 점과 직선의 관계를 확인하는 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q14-solution.svg",
+            "reuseAssetBlob": "58fb60fa17763b7a0252da34482a603ec4ac0a07",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q14-solution.svg",
+              "assetBlob": "58fb60fa17763b7a0252da34482a603ec4ac0a07",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q14-solution.plan.json",
+              "planBlob": "9842f8329c1e0ed40243b3787f5a4a0d88d6be03",
+              "sourceQuote": "두 점 $(-2, 1)$, $(3, 11)$을 지나는 직선의 "
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q14-solution.plan.json",
+            "reusePlanBlob": "9842f8329c1e0ed40243b3787f5a4a0d88d6be03"
+          }
+        },
+        {
+          "qid": 15,
+          "sourceQid": 15,
+          "problem": {
+            "status": "KEEP",
+            "reason": "주어진 사분면만 보여 주며 a, b의 임의 수치가 화면에 나오지 않는 운영 대표 개형을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q15-problem.svg",
+            "reuseAssetBlob": "37627dcf193120f7d3fb76d7ff9936bb12ee800b",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q15-problem.svg",
+              "assetBlob": "37627dcf193120f7d3fb76d7ff9936bb12ee800b",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q15-problem.plan.json",
+              "planBlob": "1737257c49034eb84f73199221e5898d25ab0513",
+              "sourceQuote": "일차함수 $y = bx - a$의 그래프가 제$1, 2, 4$"
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q15-problem.plan.json",
+            "reusePlanBlob": "1737257c49034eb84f73199221e5898d25ab0513"
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "부호가 바뀐 직선과 제2사분면 비통과를 보여 주는 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q15-solution.svg",
+            "reuseAssetBlob": "9596ee4df54cce5e635af28aafc976e73a072c59",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q15-solution.svg",
+              "assetBlob": "9596ee4df54cce5e635af28aafc976e73a072c59",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q15-solution.plan.json",
+              "planBlob": "049f186e89391dc6b1b891ed9c36b9fb03c83568",
+              "sourceQuote": "일차함수 $y = bx - a$의 그래프가 제$1, 2, 4$"
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q15-solution.plan.json",
+            "reusePlanBlob": "049f186e89391dc6b1b891ed9c36b9fb03c83568"
+          }
+        },
+        {
+          "qid": 16,
+          "sourceQid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "배터리 시작량과 5분당 변화율을 문장으로 완결한다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "125분에서 0이 되는 시점과 변화율을 보여 주는 운영 자산을 재사용하되, 연속 보간이라는 표현만 운영 백로그에 기록한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q16-solution.svg",
+            "reuseAssetBlob": "d01edf7041f71ed07df587ab82c3db02786dd10d",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q16-solution.svg",
+              "assetBlob": "d01edf7041f71ed07df587ab82c3db02786dd10d",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q16-solution-reviewed.plan.json",
+              "planBlob": "b26ffc70975b52973da64c313c95c448c9ee1d92",
+              "sourceQuote": "어떤 스마트폰 배터리의 잔량이 $5$분마다 완전히 충전된 용량"
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q16-solution-reviewed.plan.json",
+            "reusePlanBlob": "b26ffc70975b52973da64c313c95c448c9ee1d92"
+          }
+        },
+        {
+          "qid": 17,
+          "sourceQid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "직선의 성질에 관한 정오 문항이므로 문제 그래프를 추가하면 보기 판단이 드러난다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "절편·기울기를 정확히 나타낸 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q17-solution.svg",
+            "reuseAssetBlob": "02a7ad7b3b20dee89fca0e990c933f3645f7eb8b",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q17-solution.svg",
+              "assetBlob": "02a7ad7b3b20dee89fca0e990c933f3645f7eb8b",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q17-solution.plan.json",
+              "planBlob": "bc73a9f188bc4d81d896f46855b3cb5325d4cbcf",
+              "sourceQuote": "다음 중 일차방정식 $-4x + 3y + 2 = 0$의 그래프"
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q17-solution.plan.json",
+            "reusePlanBlob": "bc73a9f188bc4d81d896f46855b3cb5325d4cbcf"
+          }
+        },
+        {
+          "qid": 18,
+          "sourceQid": 18,
+          "problem": {
+            "status": "KEEP",
+            "reason": "A, B, C의 배치와 수평 밑변을 보여 주되 구하는 값을 쓰지 않은 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q18-problem.svg",
+            "reuseAssetBlob": "ad9e2d22cf32d3dc5b935b001b645390706390ce",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q18-problem.svg",
+              "assetBlob": "ad9e2d22cf32d3dc5b935b001b645390706390ce",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q18-problem.plan.json",
+              "planBlob": "0ef634a85d4627439b8eb0bf786128d1816d552d",
+              "sourceQuote": "세 직선 $y = -2x + 11$, $ax + y + b ="
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q18-problem.plan.json",
+            "reusePlanBlob": "0ef634a85d4627439b8eb0bf786128d1816d552d"
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "높이·밑변 및 실제 교점으로 넓이 조건을 해석하는 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q18-solution.svg",
+            "reuseAssetBlob": "458fa6ab73632f8f9001d1363df0668606cfbe6c",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q18-solution.svg",
+              "assetBlob": "458fa6ab73632f8f9001d1363df0668606cfbe6c",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q18-solution.plan.json",
+              "planBlob": "4e38daa114238689b280eaed803f913e634f90f1",
+              "sourceQuote": "세 직선 $y = -2x + 11$, $ax + y + b ="
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q18-solution.plan.json",
+            "reusePlanBlob": "4e38daa114238689b280eaed803f913e634f90f1"
+          }
+        },
+        {
+          "qid": 19,
+          "sourceQid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 점과 y축 평행 조건이 모두 좌표로 제시된다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "같은 x좌표의 수직선 위에 있는 두 점을 보여 주는 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q19-solution.svg",
+            "reuseAssetBlob": "51239b9e2e3d0eee7bfabecbb54dbbbbeed3439a",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q19-solution.svg",
+              "assetBlob": "51239b9e2e3d0eee7bfabecbb54dbbbbeed3439a",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q19-solution.plan.json",
+              "planBlob": "77759dffbcef374307cf52b31312ac216afd6520",
+              "sourceQuote": "두 점 $(3a,\\ a + 2)$, $(-a + 12,\\ 7)"
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q19-solution.plan.json",
+            "reusePlanBlob": "77759dffbcef374307cf52b31312ac216afd6520"
+          }
+        },
+        {
+          "qid": 20,
+          "sourceQid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 직선식과 일치·불교차 조건을 수식으로 제공한다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "일치 조건과 평행 조건을 비교하는 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q20-solution.svg",
+            "reuseAssetBlob": "d5e4965330ca6764fa42ae584be3079c9ae35898",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q20-solution.svg",
+              "assetBlob": "d5e4965330ca6764fa42ae584be3079c9ae35898",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q20-solution.plan.json",
+              "planBlob": "0590fed269bb2312877a9c70896c2a1844865d4c",
+              "sourceQuote": "일차방정식 $-x + 2y = 4$의 그래프는 $ax - 4y"
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q20-solution.plan.json",
+            "reusePlanBlob": "0590fed269bb2312877a9c70896c2a1844865d4c"
+          }
+        },
+        {
+          "qid": 21,
+          "sourceQid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "연립식과 두 미지수 사이의 차가 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "x=y-4 대입 및 k 계산만이면 충분하다."
+          }
+        },
+        {
+          "qid": 22,
+          "sourceQid": 22,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "승패별 이동과 두 사람의 마지막 위치 차를 텍스트로 전달한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "승리 횟수와 패배 횟수의 기호를 바꾸어 연립하는 짧은 수식이 더 명료하다."
+          }
+        },
+        {
+          "qid": 23,
+          "sourceQid": 23,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 학생의 오류 유형과 관측한 점·절편이 주어진다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "두 잘못 그린 직선과 원래 직선을 비교하는 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q23-solution.svg",
+            "reuseAssetBlob": "317ade2d3a88d12c4a4cd39a575c93bab46f1e0f",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q23-solution.svg",
+              "assetBlob": "317ade2d3a88d12c4a4cd39a575c93bab46f1e0f",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q23-solution.plan.json",
+              "planBlob": "9614f00f06a942a4eba178669761c46c99bb797e",
+              "sourceQuote": "민수와 수진이가 어떤 일차함수의 식을 보고 그래프를 그리는데 "
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q23-solution.plan.json",
+            "reusePlanBlob": "9614f00f06a942a4eba178669761c46c99bb797e"
+          }
+        },
+        {
+          "qid": 24,
+          "sourceQid": 24,
+          "problem": {
+            "status": "KEEP",
+            "reason": "정해진 두 직선과 세 번째 직선의 주어진 y절편을 표시한 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q24-problem.svg",
+            "reuseAssetBlob": "9645b0d874177eb32972fab0675fdc40ffe2c7c8",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q24-problem.svg",
+              "assetBlob": "9645b0d874177eb32972fab0675fdc40ffe2c7c8",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q24-problem.plan.json",
+              "planBlob": "1a18c5a82aacfd89e4f9f00244339a30ce05ec27",
+              "sourceQuote": "세 일차방정식 $-x + y - 3 = 0$, $2x + y "
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q24-problem.plan.json",
+            "reusePlanBlob": "1a18c5a82aacfd89e4f9f00244339a30ce05ec27"
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "두 평행 경우와 한 동시교점 경우를 비교하는 운영 자산을 재사용한다.",
+            "reuseAsset": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q24-solution.svg",
+            "reuseAssetBlob": "feb0f86bd493a28aab3b2cae340888e9e2999b49",
+            "reuse": {
+              "assetPath": "archive/assets/images/26_왕운중_1학기_기말_중2_유사/q24-solution.svg",
+              "assetBlob": "feb0f86bd493a28aab3b2cae340888e9e2999b49",
+              "planPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q24-solution.plan.json",
+              "planBlob": "659c745c9ba1b0443fb8ecd4d1554ad7f4d4ed37",
+              "sourceQuote": "세 일차방정식 $-x + y - 3 = 0$, $2x + y "
+            },
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q24-solution.plan.json",
+            "reusePlanBlob": "659c745c9ba1b0443fb8ecd4d1554ad7f4d4ed37"
+          }
+        }
+      ],
+      "notes": null
+    },
+    {
+      "stem": "26_왕의중_1학기_기말_중2_유사2",
+      "sourcePath": "similar-intake-staging/converted/1Cxc_tuy6dLqld9yMu_n_y7vD6W35jZzcQxRokqOpGUo/557c4cf4f15176b677e45c796a33fde4d8f94e6c5503da53e67879d182ac09d2.js",
+      "sourceBlob": "5834b80d71a80a394517f135ff7137a06b1b7644",
+      "sourceInternalTitle": "26_왕의중_1학기_기말_중2_유사",
+      "sourceTitleMatchesFilename": false,
+      "intakeDisposition": "EXCLUDE_NEW_ROUND_DUPLICATE_OF_OPERATING",
+      "mainReferencePath": "archive/exams/similar/middle/m2/1final/26_왕의중_1학기_기말_중2_유사.js",
+      "duplicateEvidence": {
+        "ref": "95b0ba8dafd0a743eeaf21dd4d4d7609a49a2c4b",
+        "path": "archive/exams/similar/middle/m2/1final/26_왕의중_1학기_기말_중2_유사.js",
+        "blob": "00ca449815a59f06ea27bccff2c4cd0515faacd7",
+        "equality": "RAW JSON field comparison, no normalization",
+        "fields": [
+          "id",
+          "content",
+          "choices",
+          "answer",
+          "points",
+          "score",
+          "solution"
+        ],
+        "differences": {
+          "id": [],
+          "content": [],
+          "choices": [],
+          "answer": [],
+          "points": [],
+          "score": [],
+          "solution": []
+        }
+      },
+      "operatingBacklog": {
+        "requiredMissing": [],
+        "existingPlanNotConnected": [
+          "q11-solution",
+          "q12-problem",
+          "q17-solution",
+          "q22-solution"
+        ],
+        "noPlanCandidates": [
+          "q07-S",
+          "q15-S",
+          "q20-S",
+          "q24-S"
+        ],
+        "textCorrectionCandidates": [
+          "q20-S"
+        ],
+        "scope": "기존 운영 유사 회차의 후속 작업만. 신규 유사2는 중복으로 제외.",
+        "rerenderPlanLint": [
+          "q17-S: shallow/full MULTI_CURVE_FIELD_UNKNOWN:equalUnits (미연결)",
+          "q18-S·q19-S: full PUBLICATION_TEXT_NOT_READY (현재 SVG는 연결, 재렌더 때만 보완)"
+        ]
+      },
+      "existingPlanLint": {
+        "shallow": {
+          "receipt": "existing-lint-shallow.jsonl",
+          "count": 12,
+          "passed": 11,
+          "failed": [
+            {
+              "file": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q17-solution.plan.json",
+              "status": "FAIL",
+              "code": "MULTI_CURVE_FIELD_UNKNOWN:equalUnits"
+            }
+          ]
+        },
+        "full": {
+          "receipt": "existing-lint-full.jsonl",
+          "count": 12,
+          "passed": 9,
+          "failed": [
+            {
+              "file": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q18-solution.plan.json",
+              "status": "FAIL",
+              "code": "PUBLICATION_TEXT_NOT_READY",
+              "detail": {
+                "panel": 0
+              }
+            },
+            {
+              "file": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q19-solution.plan.json",
+              "status": "FAIL",
+              "code": "PUBLICATION_TEXT_NOT_READY",
+              "detail": {
+                "panel": 0
+              }
+            },
+            {
+              "file": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q17-solution.plan.json",
+              "status": "FAIL",
+              "code": "MULTI_CURVE_FIELD_UNKNOWN:equalUnits"
+            }
+          ]
+        }
+      },
+      "operatingAccessibilityBacklog": null,
+      "questionCount": 24,
+      "counts": {
+        "KEEP": 8,
+        "REQUIRED": 0,
+        "BENEFICIAL": 0,
+        "EXEMPT": 32,
+        "BLOCKED": 0,
+        "OPERATING_BACKLOG": 8
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "sourceQid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "자연수라는 조건과 방정식이 모두 있다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "짝수 x와 양의 범위 조건으로 (2,8),(4,5),(6,2)를 바로 센다."
+          }
+        },
+        {
+          "qid": 2,
+          "sourceQid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "검사할 순서쌍과 각 보기가 이미 주어진다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "한 점을 식마다 직접 대입하는 문제가 핵심이다."
+          }
+        },
+        {
+          "qid": 3,
+          "sourceQid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "공통해 좌표가 미지이고 그래프 교점 표시는 문제 해를 앞당긴다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "운영 SVG의 두 직선과 교점 (2,3)이 해설과 일치한다.",
+            "reuseAsset": "archive/assets/images/26_왕의중_1학기_기말_중2_유사/q03-solution.followup.svg",
+            "reuseAssetBlob": "931edbc1f6172e455ca28de3960bd5aee5a4ec0d",
+            "reusePlanPath": "archive/exams/similar/middle/m2/1final/26_왕의중_1학기_기말_중2_유사_plans/q03-solution.followup.plan.json",
+            "reusePlanBlob": "8139631f9aaa86060c6b81b6757b0c61d8033e90"
+          }
+        },
+        {
+          "qid": 4,
+          "sourceQid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "유리수·소수 계수를 정리할 식이 직접 보인다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "분모를 없앤 뒤 가감하여 (4,3)을 구하므로 그래프가 풀이에 쓰이지 않는다."
+          }
+        },
+        {
+          "qid": 5,
+          "sourceQid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "어느 학생이 어느 상수를 잘못 읽었는지 발문이 명시한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 오독의 식에서 계수와 상수를 회복하는 가감/대입 계산이다."
+          }
+        },
+        {
+          "qid": 6,
+          "sourceQid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "지난달과 이번 달의 인원 및 증감률의 대응은 글로 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "기준 인원 x,y에서 변화량 두 개의 합을 만드는 대입 계산이다."
+          }
+        },
+        {
+          "qid": 7,
+          "sourceQid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "함수인지 고르는 데 필요한 네 대응은 문장으로 주어진다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "함수가 아닌 두 사례에서 한 입력에 출력이 두 개 이상인 모습을 대조하면 유익하다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 8,
+          "sourceQid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "함수식과 두 대입값이 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "함숫값 −8와 4의 산술 계산뿐이다."
+          }
+        },
+        {
+          "qid": 9,
+          "sourceQid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "k 또는 옮긴 직선의 실제 절편을 발문에서 먼저 드러내면 안 된다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "기존 SVG의 동일 기울기 직선과 이동 후 점 (−3,−4)이 7만큼의 수직 이동과 일치한다.",
+            "reuseAsset": "archive/assets/images/26_왕의중_1학기_기말_중2_유사/q9-solution.svg",
+            "reuseAssetBlob": "067061103c95b7bbba6549e201697c353ac7b74d",
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q09-solution.plan.json",
+            "reusePlanBlob": "9a9fa735c82d0e1178c7ca899958054c4ca51b37"
+          }
+        },
+        {
+          "qid": 10,
+          "sourceQid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "네 점 중 하나가 미지라 위치를 실제 값으로 먼저 표시하지 않는다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "운영 SVG가 실제 네 점과 같은 기울기의 두 직선을 함께 보여 준다.",
+            "reuseAsset": "archive/assets/images/26_왕의중_1학기_기말_중2_유사/q10-solution.followup.svg",
+            "reuseAssetBlob": "97ee0c1eba2427fcace94c59db87978abfac1cc0",
+            "reusePlanPath": "archive/exams/similar/middle/m2/1final/26_왕의중_1학기_기말_중2_유사_plans/q10-solution.followup.plan.json",
+            "reusePlanBlob": "43b67e2039cd9c3216b5af0935f662802d144696"
+          }
+        },
+        {
+          "qid": 11,
+          "sourceQid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "그래프 특징이 문항 자체의 선택 대상이므로 문제 그림이 정답을 선제시할 수 있다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "기존 엔진 계획으로 Δx=6에서 Δy=−4를 그래프에서 읽게 할 수 있으나 현행 SVG 연결이 없다.",
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q11-solution.plan.json",
+            "reusePlanBlob": "21ecf0714e6fdfe2ebf3009b3b8ba15adac5acec",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 12,
+          "sourceQid": 12,
+          "problem": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "공통 y절편과 삼각형은 주어지고 미지 기울기 값을 쓰지 않는 기존 문제 계획은 공간 구조를 설명한다.",
+            "reusePlanPath": "archive/exams/similar/middle/m2/1final/26_왕의중_1학기_기말_중2_유사_plans/q12-problem.followup.plan.json",
+            "reusePlanBlob": "5e72d1406477e8d8c4f1567ec2b791815a74ed11",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "운영 SVG가 절편 −4와 2, 공통 높이 8 및 넓이 24를 정확히 보여 준다.",
+            "reuseAsset": "archive/assets/images/26_왕의중_1학기_기말_중2_유사/q12-solution.svg",
+            "reuseAssetBlob": "d4e357687bbb59dc6b3a51d04c6f427f3adf49c7",
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q12-solution.plan.json",
+            "reusePlanBlob": "aa9f8d1238bc98d75be18bb33019e149fbf72c3e"
+          }
+        },
+        {
+          "qid": 13,
+          "sourceQid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "기울기와 한 점은 직접 주어진다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "b=−7을 한 번 대입해 구하는 점·기울기 계산이다."
+          }
+        },
+        {
+          "qid": 14,
+          "sourceQid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 점과 평행 조건이 모두 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "기울기 5/3과 y절편 4를 바로 직선식으로 연결한다."
+          }
+        },
+        {
+          "qid": 15,
+          "sourceQid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "수직 관계와 두 점의 대수 좌표가 직접 주어진다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "y축에 수직인 직선이 수평이라는 사실과 두 y좌표 일치를 그림에서 보조할 수 있다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 16,
+          "sourceQid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "통과 사분면을 실제 대표 직선으로 주면 기울기와 절편 부호를 먼저 드러낸다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "운영 SVG의 대표 y=x+1이 제1·2·3사분면을 지나며 결과 부호와 맞는다.",
+            "reuseAsset": "archive/assets/images/26_왕의중_1학기_기말_중2_유사/q16-solution.svg",
+            "reuseAssetBlob": "2f4ae4a94e02d599679c71e30f8bab2c962ea42e",
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q16-solution.plan.json",
+            "reusePlanBlob": "c4dd9052a775c8354a76abbd5042ff073d4f4b6f"
+          }
+        },
+        {
+          "qid": 17,
+          "sourceQid": 17,
+          "problem": {
+            "status": "KEEP",
+            "reason": "두 직선의 주어진 절편 네 개만 표시한 운영 SVG를 보존한다.",
+            "reuseAsset": "archive/assets/images/26_왕의중_1학기_기말_중2_유사/q17-problem.svg",
+            "reuseAssetBlob": "50ad3bb241ad46103c1372c54bf25a73addbe33d",
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q17-problem.plan.json",
+            "reusePlanBlob": "68fddffa2d48073d078321bd0233173362fd8d69"
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "기존 해설 플랜이 두 직선의 식과 정확한 교점 (3,5)을 표시하나 전용 운영 SVG가 없다.",
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q17-solution.plan.json",
+            "reusePlanBlob": "584ae7d12bbe70ec312ac9ec1ef5948284f69451",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 18,
+          "sourceQid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "매개변수의 사례를 선제시하면 틀린 보기일 수 있는 경우를 가리킨다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "운영 SVG가 일치·평행·한 점 교차와 (9,2)를 세 패널로 구분한다.",
+            "reuseAsset": "archive/assets/images/26_왕의중_1학기_기말_중2_유사/q18-solution.svg",
+            "reuseAssetBlob": "a34e7d49fd1854cd939ad9de721bb5a06c0a5e0a",
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q18-solution.plan.json",
+            "reusePlanBlob": "ab1653864bc2b1a045c27504a5ba18114dbb63d4"
+          }
+        },
+        {
+          "qid": 19,
+          "sourceQid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "미정 기울기의 세 경계 모델은 풀이 대상이다."
+          },
+          "solution": {
+            "status": "KEEP",
+            "reason": "운영 SVG가 두 평행 경우와 삼중교점 (1,−1)을 정확히 드러낸다.",
+            "reuseAsset": "archive/assets/images/26_왕의중_1학기_기말_중2_유사/q19-solution.svg",
+            "reuseAssetBlob": "5313bbcb12f89135898e39b2d344512a855821a8",
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q19-solution.plan.json",
+            "reusePlanBlob": "871155260ab670265d107bba29d749bedb734411"
+          }
+        },
+        {
+          "qid": 20,
+          "sourceQid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 물통의 시작값과 감소율은 발문 수치로 완비되어 있다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "비워질 때까지 정의한 두 직선, 교차 시간 8분과 서로 다른 감소율이 정답 판단을 뒷받침한다. 기존 해설 표기도 운영판에서 바로잡아야 한다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 21,
+          "sourceQid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 코스의 거리·속력·시간 수치가 주어지고 코스의 실제 지도는 사용하지 않는다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "거리 합과 시간 합을 세운 뒤 연립방정식을 푸는 수식 관계로 충분하다."
+          }
+        },
+        {
+          "qid": 22,
+          "sourceQid": 22,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "잘못 읽은 기울기와 절편의 실제 수치가 풀이 대상이다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "세 직선을 비교하는 기존 계획으로 현우의 기울기와 예나의 절편을 실제 직선에 옮길 수 있으나 연결된 SVG가 없다.",
+            "reusePlanPath": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q22-solution.plan.json",
+            "reusePlanBlob": "4c852da43042b181bf565db497e7b2d49ba77537",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 23,
+          "sourceQid": 23,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "가격과 무게의 관계가 글에 주어진다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "g당 단가 5와 정액 4000 합을 쓰고 1200을 한 번 대입한다."
+          }
+        },
+        {
+          "qid": 24,
+          "sourceQid": 24,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "매개변수 정수 범위와 방정식식이 완결되며 그래프 예를 발문에서 고정하면 경우를 암시한다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "일치와 평행의 차이를 예로 보여 주면 비례계수가 같아도 상수항 비가 다르면 해가 없음을 이해하기 쉽다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        }
+      ],
+      "notes": [
+        "독립 답: 3개, ㄱ·ㄷ, 5, 11, 5, 300, ㄷ·ㄹ, 4, 7, 8, ⑤, 2, y=3x−7, y=(5/3)x+4, 3, a>0·b<0, x+y=8·x−y=−2, ④, −1, ⑤, 1200m·1600m, −2, y=5x+4000·10000원, A=6·B=7. q20 해설 표현은 별도 정정 후보이다."
+      ]
+    },
+    {
+      "stem": "26_팔마중_1학기_기말_중2_유사2",
+      "sourcePath": "similar-intake-staging/converted/1QicQdefSu412EOtxrCSjzK_lqiHZPVw3_tX_vLfgVyc/2f972dfa9c66043eee06d93a2208bc5355c3d33f1e5a096a98be703a84c3fab7.js",
+      "sourceBlob": "6d5916308e00c7909cef7a1c83058bc814159c6b",
+      "sourceInternalTitle": "26_팔마중_1학기_기말_중2_유사",
+      "sourceTitleMatchesFilename": false,
+      "intakeDisposition": null,
+      "mainReferencePath": null,
+      "duplicateEvidence": null,
+      "operatingBacklog": [
+        "9-problem",
+        "13-solution",
+        "14-solution",
+        "16-solution",
+        "19-solution",
+        "20-solution",
+        "24-solution"
+      ],
+      "existingPlanLint": null,
+      "operatingAccessibilityBacklog": null,
+      "questionCount": 24,
+      "counts": {
+        "KEEP": 3,
+        "REQUIRED": 0,
+        "BENEFICIAL": 0,
+        "EXEMPT": 38,
+        "BLOCKED": 0,
+        "OPERATING_BACKLOG": 7
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "sourceQid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "보기의 식에서 두 미지수와 일차 여부를 읽는 문항이다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "각 항의 차수 및 전개 후 남는 문자만 판정한다."
+          }
+        },
+        {
+          "qid": 2,
+          "sourceQid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "대입할 좌표와 후보 식이 모두 완전하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "좌표를 수치로 대입하여 등식이 성립하는지만 판별한다."
+          }
+        },
+        {
+          "qid": 3,
+          "sourceQid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 식이 연립계를 완전히 규정한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "대입 소거를 묻는 산술 풀이이며 교점 그래프는 사용하지 않는다."
+          }
+        },
+        {
+          "qid": 4,
+          "sourceQid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "계수가 주어져 두 연립식이 명확하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "가감법 계수 맞춤과 한 번의 대입으로 끝난다."
+          }
+        },
+        {
+          "qid": 5,
+          "sourceQid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "네 식으로 공통해 조건을 정확히 준다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "계수가 알려진 두 식을 소거한 뒤 공통해를 대입한다."
+          }
+        },
+        {
+          "qid": 6,
+          "sourceQid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 구간의 총 시간·거리·속도가 문장으로 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "거리 합과 시간 합을 분리해 연립하며 경로 모양은 계산에 쓰이지 않는다."
+          }
+        },
+        {
+          "qid": 7,
+          "sourceQid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "대응 규칙이 다섯 문장에 드러난다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "x=6에 대한 홀수 후보 세 개만 제시하면 유일성이 깨진다."
+          }
+        },
+        {
+          "qid": 8,
+          "sourceQid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "함수식과 함숫값을 직접 준다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "미정계수와 함숫값을 두 번 대입하는 단순 계산이다."
+          }
+        },
+        {
+          "qid": 9,
+          "sourceQid": 9,
+          "problem": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "정오각형을 한 변씩 붙인 실제 구조는 보이지만 정답 수식은 노출하지 않는 도식이 유익하다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "첫 회 5개와 이후 4개가 발문에서 주어져 기존 해설에서 등차식을 세울 때 그림이 추가 사실을 주지 않는다."
+          }
+        },
+        {
+          "qid": 10,
+          "sourceQid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "보기 식의 최고차수와 일차항 존재를 대조한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "일차함수 정의에 각 보기를 직접 대입한다."
+          }
+        },
+        {
+          "qid": 11,
+          "sourceQid": 11,
+          "problem": {
+            "status": "KEEP",
+            "reason": "두 평행 직선과 세로 이동 7을 보여 준다. 이동 후 절편 −2/3, 2 및 완성식은 표시되지 않는다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "그림은 이미 문제축에서 이동을 보여 주고, 해설의 새 작업은 한 식의 절편 계산이다."
+          }
+        },
+        {
+          "qid": 12,
+          "sourceQid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "절편 합 조건과 선택지마다 필요한 식이 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "각 식에서 x=0, y=0을 대입한 수치 표가 그림을 대신한다."
+          }
+        },
+        {
+          "qid": 13,
+          "sourceQid": 13,
+          "problem": {
+            "status": "KEEP",
+            "reason": "좌표 (0,4), (5,0)과 이를 지나는 직선만 보여 준다. 기울기 −4/5 또는 변화량은 표시되지 않는다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "문제 그림에 없는 가로 변화 +5, 세로 변화 −4의 기울기 삼각형이 유익하다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 14,
+          "sourceQid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "답으로 판단해야 할 기울기·절편의 부호를 대표 그래프가 먼저 밝힐 수 있다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "세 사분면을 통과하는 직선의 방향과 음의 y절편을 한 번에 볼 수 있다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 15,
+          "sourceQid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 점의 좌표가 완전히 주어진다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 점으로 기울기를 구하고 y= ax+b에 대입하므로 별도 그림은 필수가 아니다."
+          }
+        },
+        {
+          "qid": 16,
+          "sourceQid": 16,
+          "problem": {
+            "status": "KEEP",
+            "reason": "직사각형, BC 위 P, ABPD 영역 및 주어진 10·20·140만 표시한다. P의 위치를 내부에서 정확히 잡지만 BP=8과 4초를 라벨·alt에 쓰지 않는다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "평행한 AD·BP와 높이 AB를 달리 표시하면 사다리꼴 식의 요소를 눈으로 확인할 수 있다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 17,
+          "sourceQid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "기울기와 한 점의 좌표가 명확하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "점-기울기식에서 상수항을 맞추는 대수 변형이다."
+          }
+        },
+        {
+          "qid": 18,
+          "sourceQid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 점의 좌표와 수직 조건이 명확하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "가로 직선의 y좌표가 같다는 단일 조건으로 충분하다."
+          }
+        },
+        {
+          "qid": 19,
+          "sourceQid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 방정식과 공통 교점 조건이 직접 주어진다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "먼저 두 직선의 교점을 고정하고 셋째가 그 점을 지나야 한다는 구조를 보이는 그림이 유익하다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 20,
+          "sourceQid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "세 직선이 전부 식으로 제시되므로 문제축 그림은 학생이 찾아야 할 둘러싸인 형태를 미리 보여 줄 수 있다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "세 교점, 수평 밑변과 수직 높이를 좌표 도식으로 밝혀 좌표 계산을 넓이식과 연결한다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        },
+        {
+          "qid": 21,
+          "sourceQid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 식의 순서와 미지수 조건이 명확하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "요구하는 합 a+b가 바로 둘째 식에 적혀 있고 교점 그림은 필요하지 않다."
+          }
+        },
+        {
+          "qid": 22,
+          "sourceQid": 22,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 일차함수와 대입할 값이 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 함숫값을 숫자로 계산하는 문제이다."
+          }
+        },
+        {
+          "qid": 23,
+          "sourceQid": 23,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "절편과 점의 조건이 문자로 완결된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "x절편에서 y=0, 요구점에서 x=−3을 각각 대입하면 충분하다."
+          }
+        },
+        {
+          "qid": 24,
+          "sourceQid": 24,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 계수의 정의와 마지막 연립식이 모두 명시된다."
+          },
+          "solution": {
+            "status": "OPERATING_BACKLOG",
+            "reason": "a와 b를 정한 뒤 기울기가 다른 두 직선의 한 교점을 도식으로 보여 줄 수 있다.",
+            "operatingBacklog": true,
+            "originalAxisStatus": "BENEFICIAL"
+          }
+        }
+      ],
+      "notes": null
+    },
+    {
+      "stem": "26_강남여고_1학기_중간_고1_유사3",
+      "sourcePath": "similar-intake-staging/intake/reviewed/2026/26_강남여고_1학기_중간_고1_유사3.js",
+      "sourceBlob": "f0a3098d0b6c8ca92cec991daacd89bbdbce07a9",
+      "sourceInternalTitle": "26_강남여고_1학기_중간_고1_유사2",
+      "sourceTitleMatchesFilename": false,
+      "intakeDisposition": null,
+      "mainReferencePath": null,
+      "duplicateEvidence": null,
+      "operatingBacklog": null,
+      "existingPlanLint": null,
+      "operatingAccessibilityBacklog": null,
+      "questionCount": 24,
+      "counts": {
+        "KEEP": 0,
+        "REQUIRED": 1,
+        "BENEFICIAL": 8,
+        "EXEMPT": 39,
+        "BLOCKED": 0,
+        "OPERATING_BACKLOG": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "sourceQid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "다항식 등식 완결."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "동류항을 묶어 계수 2,1,−1을 읽음."
+          }
+        },
+        {
+          "qid": 2,
+          "sourceQid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "복소수 식에 조건이 완결."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "음의 실수인 제곱은 원래 복소수가 순허수일 때이며 x=1은 0이라 제외."
+          }
+        },
+        {
+          "qid": 3,
+          "sourceQid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "인수 선택은 식 자체로 충분."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "t=x²+3x로 치환하면 t(t−4)."
+          }
+        },
+        {
+          "qid": 4,
+          "sourceQid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "나누는 식과 나머지가 명시됨."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "P(1)=0,P(−2)=6에서 a=3,b=−2."
+          }
+        },
+        {
+          "qid": 5,
+          "sourceQid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "특정 k의 그래프는 전체 범위 조건을 표현하지 않음."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "차함수에서 첫 허용 정수 k=2의 두 교점을 확인.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_중간_고1_유사3/q05-solution.plan.json",
+            "sourceQuote": "서로 다른 두 점에서 만나므로 판별식 $D>0$이어야 한다."
+          }
+        },
+        {
+          "qid": 6,
+          "sourceQid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "복소수 연산 조건이 명료."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "(1+6i)(1−i)=7+5i."
+          }
+        },
+        {
+          "qid": 7,
+          "sourceQid": 7,
+          "problem": {
+            "status": "REQUIRED",
+            "reason": "발문에서 직접 지시하는 포물선과 직선, P·Q를 수치 비공개로 제시.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_중간_고1_유사3/q07-problem.plan.json",
+            "sourceQuote": "다음 그림과 같이 이차함수 $y=x^2-2x$의 그래프와 직"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "켤레근 두 개와 직선 y=2x−1의 일치를 확인.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_중간_고1_유사3/q07-solution.plan.json",
+            "sourceQuote": "$x^2-2x=ax+b$에서 $x^2-(a+2)x-b=0$\n"
+          }
+        },
+        {
+          "qid": 8,
+          "sourceQid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "대칭식과 x>y가 계산에 충분."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "(x−y)(x+y)²에서 차를 양수 2로 선택."
+          }
+        },
+        {
+          "qid": 9,
+          "sourceQid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "실수 계수와 한 근이 명시됨."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "2±i에서 합과 곱은 각각 4,5."
+          }
+        },
+        {
+          "qid": 10,
+          "sourceQid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "양수 매개변수 조건이 완결."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "근과 계수에서 k²+4k−45=0."
+          }
+        },
+        {
+          "qid": 11,
+          "sourceQid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "가중 거듭제곱 합을 폭넓게 인쇄할 필요 없음."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "네 항 단위 주기를 정리하고 남는 항의 부호로 제외."
+          }
+        },
+        {
+          "qid": 12,
+          "sourceQid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "나눗셈 대상을 식으로 비교할 수 있음."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "xR을 (R/3)(3x−2)+2R/3로 분해."
+          }
+        },
+        {
+          "qid": 13,
+          "sourceQid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "켤레복소수 비의 합이 조건에 명확."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "합 4와 곱 5로 통분 후 계산."
+          }
+        },
+        {
+          "qid": 14,
+          "sourceQid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 근이 이동한다는 조건이 충분."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "이동한 두 근의 합이 7, 곱이 k+6."
+          }
+        },
+        {
+          "qid": 15,
+          "sourceQid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "특정 m을 선그림으로 제시하면 시험의 최소값을 시사."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "x=0에서 양수·x=2에서 음수이고 위로 열린 모양으로 근의 위치를 연결.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_중간_고1_유사3/q15-solution.plan.json",
+            "sourceQuote": "$f(x)=x^2-2mx+2m+3$이라 하면\n한 근이 $0$"
+          }
+        },
+        {
+          "qid": 16,
+          "sourceQid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "움직이는 구간을 미리 확정하면 해를 암시."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "높이 4 교점 두 개와 꼭짓점을 비교해 어느 구간 끝이 가까운지 설명.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_중간_고1_유사3/q16-solution.plan.json",
+            "sourceQuote": "$f(x)=(x-2)^2+3$이므로 꼭짓점은 $(2,3)$이"
+          }
+        },
+        {
+          "qid": 17,
+          "sourceQid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "f 또는 g의 한 특수 예는 출제 조건에 필요하지 않음."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "차함수의 두 영점과 꼭짓점을 한 화면에 표시.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_중간_고1_유사3/q17-solution.plan.json",
+            "sourceQuote": "$h(x)=f(x)-g(x)$는 최고차항의 계수가 $-1$인"
+          }
+        },
+        {
+          "qid": 18,
+          "sourceQid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "네 점 조건은 평가 수치로 완결."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "P−x²의 네 일차 인수부터 P(5)를 계산."
+          }
+        },
+        {
+          "qid": 19,
+          "sourceQid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "나눈 식과 나머지 정보를 글로 완전하게 전달."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "f(1)=3, f(2)=5에서 최종 나머지 19x−13 및 Q(4) 산출."
+          }
+        },
+        {
+          "qid": 20,
+          "sourceQid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "가격과 판매량의 관계가 문장으로 충분."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "이익 포물선 꼭짓점은 최대 이익과 가격 조정량을 연결.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_중간_고1_유사3/q20-solution.plan.json",
+            "sourceQuote": "가격을 $1000x$원 올렸을 때 한 켤레당 이익은 $(10"
+          }
+        },
+        {
+          "qid": 21,
+          "sourceQid": 21,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 근이 식으로 정의되어 있음."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "합 4, 곱 7로 제곱합 2를 나눔."
+          }
+        },
+        {
+          "qid": 22,
+          "sourceQid": 22,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "접하는 특수 포물선을 미리 그리면 계수 해를 암시."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "서로 다른 두 k에서 꼭짓점이 x축을 따라 이동하는 접함 구조를 보여 줌.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_중간_고1_유사3/q22-solution.plan.json",
+            "sourceQuote": "실수 $k$의 값에 관계없이 성립하므로"
+          }
+        },
+        {
+          "qid": 23,
+          "sourceQid": 23,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "나눗셈과 짝수 위치의 계수합은 시각 구조 없음."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "몫이 항별 계수 1인 등비 전개식."
+          }
+        },
+        {
+          "qid": 24,
+          "sourceQid": 24,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "직각과 변의 길이는 물어보는 답으로 이어지므로 발문에 표기하지 않음."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "직각의 위치에서 6과 8이 밑변과 높이인 이유를 보여 줌.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_강남여고_1학기_중간_고1_유사3/q24-solution.plan.json",
+            "sourceQuote": "즉 삼각형 $ABC$는 빗변의 길이가 $c$인 직각삼각형이"
+          }
+        }
+      ],
+      "notes": null
+    },
+    {
+      "stem": "26_금당고_1학기_중간_고1_유사2--intake-6386264e98",
+      "sourcePath": "similar-intake-staging/baseline/1l1w1XKFfoOsjlLF0YuO575AmeUfnb9eK/c8d8408e4bd37d22739c5c2246c123682d3699ce2529eb31313d8a8500854142.js",
+      "sourceBlob": "6386264e98a5bc47aa4f542d8abb84a08c684088",
+      "sourceInternalTitle": "26_금당고_1학기_중간_고1_유사2",
+      "sourceTitleMatchesFilename": false,
+      "intakeDisposition": null,
+      "mainReferencePath": null,
+      "duplicateEvidence": null,
+      "operatingBacklog": null,
+      "existingPlanLint": null,
+      "operatingAccessibilityBacklog": null,
+      "questionCount": 20,
+      "counts": {
+        "KEEP": 1,
+        "REQUIRED": 0,
+        "BENEFICIAL": 7,
+        "EXEMPT": 32,
+        "BLOCKED": 0,
+        "OPERATING_BACKLOG": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "sourceQid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 다항식과 관계식이 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 배를 뺀 뒤 동류항 계산"
+          }
+        },
+        {
+          "qid": 2,
+          "sourceQid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "합·세제곱합으로 목표 제곱합이 결정됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "합의 세제곱 항등식으로 곱을 구하고 제곱합 계산"
+          }
+        },
+        {
+          "qid": 3,
+          "sourceQid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "전개식에서 비교할 두 항이 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "순수 y와 y² 계수끼리 정리"
+          }
+        },
+        {
+          "qid": 4,
+          "sourceQid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "다섯 이차방정식이 각각 완결"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "판별식의 부호를 직접 비교"
+          }
+        },
+        {
+          "qid": 5,
+          "sourceQid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "근의 합과 곱을 명시"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "비에타 정리에서 두 계수를 얻음"
+          }
+        },
+        {
+          "qid": 6,
+          "sourceQid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "이차함수 식과 닫힌 구간이 완결"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "닫힌 구간 양끝과 내부 꼭짓점의 높이 비교를 그래프로 보여 줌",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_중간_고1_유사2--intake-6386264e98/q06-solution.plan.json",
+            "sourceQuote": "꼭짓점의 $x$좌표 $1$이 구간 $-2\\le x\\le 3"
+          }
+        },
+        {
+          "qid": 7,
+          "sourceQid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "항등식과 정리 기준 x−1이 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "x−1을 한 문자로 치환해 계수 비교"
+          }
+        },
+        {
+          "qid": 8,
+          "sourceQid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "복소수의 등식과 실수 계수가 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "실수부와 허수부 연립식 소거"
+          }
+        },
+        {
+          "qid": 9,
+          "sourceQid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "접하는 두 식이 주어져 미정 k를 그림에 고정하면 안 됨"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 식의 차가 중근인 경우를 접점으로 보여 줌",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_중간_고1_유사2--intake-6386264e98/q09-solution.plan.json",
+            "sourceQuote": "그래프와 직선이 접하므로 판별식 $D=0$이어야 한다.\n$"
+          }
+        },
+        {
+          "qid": 10,
+          "sourceQid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "원래 방정식과 새 두 근의 식이 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "새 두 근의 합과 곱만 계산"
+          }
+        },
+        {
+          "qid": 11,
+          "sourceQid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "인수 조건과 목표 함숫값이 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "x² 계수를 비교한 뒤 함수식 결정"
+          }
+        },
+        {
+          "qid": 12,
+          "sourceQid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 나눗셈에서 몫과 나머지의 관계 완결"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "x=−2를 나머지 항등식과 몫식에 대입"
+          }
+        },
+        {
+          "qid": 13,
+          "sourceQid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "모든 k에 대한 접촉 조건이 명시되며 특정 접선을 문제에 표시하면 답 추론을 앞당김"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "k의 부호가 서로 다른 두 포물선이 같은 점에서 같은 직선에 접하는 구조를 시각화",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_중간_고1_유사2--intake-6386264e98/q13-solution.plan.json",
+            "sourceQuote": "따라서 $a=2$, $b=2$이므로 $ab=4$"
+          }
+        },
+        {
+          "qid": 14,
+          "sourceQid": 14,
+          "problem": {
+            "status": "KEEP",
+            "reason": "원본의 숫자 없는 대칭 포물선 및 얹힌 직사각형이 폭:높이 1:1인 같은 배치의 개략 그림으로 적합",
+            "reuseAsset": "archive/assets/images/26_금당고_1학기_중간_고1_기출/q14.png",
+            "reuseAssetBlob": "8bee5dee20bec08cf46ab24bc827221b965884f6"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "둘레를 최대화한 t와 해당 점으로 직사각형의 가로와 높이 확인",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_중간_고1_유사2--intake-6386264e98/q14-solution.plan.json",
+            "sourceQuote": "윗변의 오른쪽 꼭짓점은 $\\left(t, -\\frac{1}"
+          }
+        },
+        {
+          "qid": 15,
+          "sourceQid": 15,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "복소수의 성질과 자연수 범위가 명시됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "순수 허수 조건으로 a를 구한 뒤 거듭제곱의 8주기 확인"
+          }
+        },
+        {
+          "qid": 16,
+          "sourceQid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "교점 양쪽 부호, 절댓값의 비 및 함숫값이 문자로 완결"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "교점의 양·음 비로 만든 양의 매개변수 t에서 k의 최소점을 시각화",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_중간_고1_유사2--intake-6386264e98/q16-solution.plan.json",
+            "sourceQuote": "일 때 $k$의 최솟값은 $\\frac{13}{2}$이다."
+          }
+        },
+        {
+          "qid": 17,
+          "sourceQid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "두 조각함수의 모든 식·경계가 명시됨; 특정 a를 그림에 고정하면 답을 드러냄"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "왼쪽은 접점·가운데는 원점·오른쪽은 교차점 하나씩을 구별",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_중간_고1_유사2--intake-6386264e98/q17-solution.plan.json",
+            "sourceQuote": "세 점에서 만나려면 $x<-2$에서 교점이 정확히 $1$개"
+          }
+        },
+        {
+          "qid": 18,
+          "sourceQid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "기존 HTML 조립제법 표가 행과 열 관계를 완전히 표시함"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "표에 있는 조립제법과 나머지정리만으로 충분"
+          }
+        },
+        {
+          "qid": 19,
+          "sourceQid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "외접과 중심 거리로 반지름 합이 직접 결정됨"
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "외접으로 두 반지름의 합을 알고 세제곱합 항등식으로 겉넓이를 계산"
+          }
+        },
+        {
+          "qid": 20,
+          "sourceQid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "이차함수와 이동 구간, 세 비교 높이가 명시됨"
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "네 조각에서 얻은 변화량의 그래프와 주어진 높이 세 개의 교점수를 연결",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_중간_고1_유사2--intake-6386264e98/q20-solution.plan.json",
+            "sourceQuote": "최솟값 $1$을 갖고 $g(1)=g(3)=4$이다.\n그러므"
+          }
+        }
+      ],
+      "notes": null
+    },
+    {
+      "stem": "26_매산고_1학기_중간_고1_유사2--intake-7e499b7594",
+      "sourcePath": "similar-intake-staging/baseline/1K-eyTcIoK37FCVPCgT6ySQsYq3Ac3Z1C/29f1956fc2d89008153b33aec2cf9ae21dc763195288be80cbec5b887865c63b.js",
+      "sourceBlob": "7e499b7594134e1a1c6d2d80229b7fbc5e99cb9c",
+      "sourceInternalTitle": "26_매산고_1학기_중간_고1_유사2",
+      "sourceTitleMatchesFilename": false,
+      "intakeDisposition": "DISTINCT_STAGING_NAME_COLLISION",
+      "mainReferencePath": null,
+      "duplicateEvidence": null,
+      "operatingBacklog": null,
+      "existingPlanLint": null,
+      "operatingAccessibilityBacklog": null,
+      "questionCount": 20,
+      "counts": {
+        "KEEP": 0,
+        "REQUIRED": 0,
+        "BENEFICIAL": 8,
+        "EXEMPT": 32,
+        "BLOCKED": 0,
+        "OPERATING_BACKLOG": 0
+      },
+      "questions": [
+        {
+          "qid": 1,
+          "sourceQid": 1,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "주어진 다항식과 특정 계수의 값이 식에 명시된다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "계수만 뽑는 다항식 빼기 한 단계."
+          }
+        },
+        {
+          "qid": 2,
+          "sourceQid": 2,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "항등식과 평가할 결합이 완전하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "정확한 x 대입이 핵심이며 그래프는 중복."
+          }
+        },
+        {
+          "qid": 3,
+          "sourceQid": 3,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "인수분해 형태와 묻는 계수들이 주어졌다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "세제곱 공식과 계수 대응을 두 줄에서 볼 수 있다."
+          }
+        },
+        {
+          "qid": 4,
+          "sourceQid": 4,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "정확히 그리면 묻는 최댓값과 최솟값이 미리 보인다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "포함된 꼭짓점과 구간의 두 닫힌 끝을 같은 곡선에서 비교한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_중간_고1_유사2--intake-7e499b7594/q04-solution.plan.json",
+            "sourceQuote": "$y=-x^2+6x-2=-(x-3)^2+7$\n꼭짓점의 $x$좌"
+          }
+        },
+        {
+          "qid": 5,
+          "sourceQid": 5,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "나눗셈 조건과 대입점이 식에 보인다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "나머지정리 및 인수분해로 충분하다."
+          }
+        },
+        {
+          "qid": 6,
+          "sourceQid": 6,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "큰 수의 나눗셈으로 그림 요소가 없다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "치환과 음수 대표값을 양의 표준 나머지로 바꾸는 두 식."
+          }
+        },
+        {
+          "qid": 7,
+          "sourceQid": 7,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "실계수의 인수라는 조건을 그대로 유지한다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "판별식 음수의 짧은 논증 이후 x=−1 대입이면 충분."
+          }
+        },
+        {
+          "qid": 8,
+          "sourceQid": 8,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "복소수 명제 진위 판정에서 도형 정보는 없다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "켤레곱 및 실계수 이차식 정리의 직접 적용으로 완결."
+          }
+        },
+        {
+          "qid": 9,
+          "sourceQid": 9,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "부호 판별을 먼저 묻기 때문에 특정 예시 그래프가 조건을 누설할 수 있다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "세 판별식과 반례 한 쌍을 식으로 비교하면 된다."
+          }
+        },
+        {
+          "qid": 10,
+          "sourceQid": 10,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "미정 m의 대표 개형을 주면 경계 판단을 앞당긴다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "m=0,1,2의 꼭짓점 높이를 가로이동 후 비교해 교점 개수 2/1/0을 읽는다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_중간_고1_유사2--intake-7e499b7594/q10-solution.plan.json",
+            "sourceQuote": "이차함수의 그래프가 $x$축과 만나지 않으므로 이차방정식 $x"
+          }
+        },
+        {
+          "qid": 11,
+          "sourceQid": 11,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "미정 계수의 접선 조건이 완전하고 구체 접점은 풀이 정보다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 k에 대해 같은 직선에 생기는 접점이 서로 다름을 한 좌표축에서 확인한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_중간_고1_유사2--intake-7e499b7594/q11-solution.plan.json",
+            "sourceQuote": "$x^2+kx+6=2x-3$에서 $x^2+(k-2)x+9=0$"
+          }
+        },
+        {
+          "qid": 12,
+          "sourceQid": 12,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "복소식과 x 실수 조건으로 닫힌 문제다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "두 다항식의 상등을 두 경우로 나눠 계산하며 그래프를 더하면 핵심 순허수 조건을 흐린다."
+          }
+        },
+        {
+          "qid": 13,
+          "sourceQid": 13,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "실수 p,q와 p 양수 조건이 완전하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "복소수 상등과 근·계수 관계 두 단계로 충분."
+          }
+        },
+        {
+          "qid": 14,
+          "sourceQid": 14,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "가장 작은 admissible a를 그려서 미리 보일 필요가 없다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "최소 자연수 a=3에서 실제 근 −1과 7 및 값의 달성을 확인한다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_중간_고1_유사2--intake-7e499b7594/q14-solution.plan.json",
+            "sourceQuote": "이차방정식 $x^2-2ax+20-3a^2=0$이 서로 다른 두"
+          }
+        },
+        {
+          "qid": 15,
+          "sourceQid": 15,
+          "problem": {
+            "status": "BENEFICIAL",
+            "reason": "그림을 지칭하며 두 곡선의 상대적 배치가 유익하다. 주어진 두 x좌표 1과 4만 표시하고 특정 교점 y값·차의 꼭짓점은 숨긴다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_중간_고1_유사2--intake-7e499b7594/q15-problem.plan.json",
+            "sourceQuote": "교점의 $x$좌표는 $1, 4$이다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "차의 함수만 그려 두 영점과 최대점의 관계를 읽는다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_중간_고1_유사2--intake-7e499b7594/q15-solution.plan.json",
+            "sourceQuote": "이차함수 $f(x)-g(x)$의 최고차항의 계수는 $-2$이고"
+          }
+        },
+        {
+          "qid": 16,
+          "sourceQid": 16,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "대수 조건과 묻는 대칭식이 완전하다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "역수 대칭식의 항등변환만 필요하다. main 유사2 q16도 동일 수학이나 양쪽에 재사용할 그림이 없다."
+          }
+        },
+        {
+          "qid": 17,
+          "sourceQid": 17,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "복소수 거듭제곱이 주어져 있으며 주기를 그림으로 미리 제공하지 않는다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "나머지 0,1,2의 짧은 분류와 등차수열 세기로 충분하다."
+          }
+        },
+        {
+          "qid": 18,
+          "sourceQid": 18,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "정확한 그림에 두 공유점 높이가 드러날 수 있고 함수식만으로 문제는 완결된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 포물선과 공유점의 수평 높이를 겹쳐 2+2에서 한 점을 빼는 이유를 보여 준다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_중간_고1_유사2--intake-7e499b7594/q18-solution.plan.json",
+            "sourceQuote": "$y=x^2+1$의 최솟값은 $1$이므로 $y=t$와 서로 다"
+          }
+        },
+        {
+          "qid": 19,
+          "sourceQid": 19,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "서로 같은 나머지와 복소수 대입 조건을 발문이 모두 준다."
+          },
+          "solution": {
+            "status": "EXEMPT",
+            "reason": "인수정리와 실·허수부 대조 단계로 충분하다."
+          }
+        },
+        {
+          "qid": 20,
+          "sourceQid": 20,
+          "problem": {
+            "status": "EXEMPT",
+            "reason": "미지 포물선을 특정하면 계수 결정이 노출된다."
+          },
+          "solution": {
+            "status": "BENEFICIAL",
+            "reason": "두 x절편과 꼭짓점 접점 하나, 그리고 f(t)=12의 좌우 해를 세 높이로 분리해 읽는다.",
+            "planPath": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_중간_고1_유사2--intake-7e499b7594/q20-solution.plan.json",
+            "sourceQuote": "$f(x)=(x-p)^2+q$라 하자.\n방정식 $f(x)\\le"
+          }
+        }
+      ],
+      "notes": null
+    }
+  ],
+  "crossBatchNotes": {
+    "notes": [
+      {
+        "status": "ROOT_FIXED_NEW_PLAN_LINT",
+        "exam": "26_강남여고_1학기_중간_고1_유사3",
+        "qid": 7,
+        "axis": "problem",
+        "change": "공식 full에서 공개 텍스트가 없는 오류가 발생해 발문에 이미 있는 포물선 식만 표시했다. 풀이로 구하는 직선 계수와 교점 좌표는 숨긴 상태를 유지한다."
+      }
+    ]
+  },
+  "planLint": {
+    "shallow": {
+      "pass": 24,
+      "fail": 0
+    },
+    "full": {
+      "pass": 24,
+      "fail": 0
+    },
+    "visualLayout": "NOT_RUN"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=x^2+1",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=-x^2+4x+3",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -3,
+      5,
+      -3,
+      10
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "1",
+        "7"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1-sqrt(2)",
+          "y": "4-2*sqrt(2)"
+        },
+        {
+          "id": "B",
+          "x": "1+sqrt(2)",
+          "y": "4+2*sqrt(2)"
+        }
+      ],
+      "lines": [
+        {
+          "id": "lower",
+          "slope": "0",
+          "intercept": "4-2*sqrt(2)"
+        },
+        {
+          "id": "upper",
+          "slope": "0",
+          "intercept": "4+2*sqrt(2)"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$y=x^2+1$의 최솟값은 $1$이므로 $y=t$와 서로 다",
+  "sourceConditions": [
+    {
+      "id": "q18-1",
+      "condition": "두 포물선의 각각의 정확한 식",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q18-2",
+      "condition": "서로 공유하는 두 교점",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "q18-3",
+      "condition": "공유점의 두 제외 높이",
+      "mappedTo": "graphPlan.overlays.lines"
+    }
+  ],
+  "caption": "겹친 교점이 생기는 두 높이",
+  "accessibilityDescription": "두 포물선은 각 높이 1과 7 사이에서 수평선과 두 점씩 만난다. 그중 두 곡선이 서로 만나는 A와 B를 지나는 두 높이에서는 교점 하나가 겹친다.",
+  "newVisualInformation": [
+    "두 포물선은 각 높이 1과 7 사이에서 수평선과 두 점씩 만난다. 그중 두 곡선이 서로 만나는 A와 B를 지나는 두 높이에서는 교점 하나가 겹친다."
+  ]
+}

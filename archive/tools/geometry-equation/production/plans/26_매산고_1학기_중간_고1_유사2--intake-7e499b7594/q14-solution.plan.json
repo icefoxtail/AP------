@@ -1,0 +1,59 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-7",
+      "-6",
+      "1"
+    ],
+    "domain": [
+      -2,
+      8
+    ],
+    "viewport": [
+      -2,
+      8,
+      -18,
+      10
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 7,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        7
+      ],
+      "y": []
+    }
+  },
+  "sourceQuote": "이차방정식 $x^2-2ax+20-3a^2=0$이 서로 다른 두",
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "가능한 최소 자연수 a=3을 대입한 함수",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q14-2",
+      "condition": "두 절편 −1 및 7",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "caption": "가능한 최소 a에서의 두 근",
+  "accessibilityDescription": "자연수 a가 처음 가능한 3일 때 x절편은 −1과 7이다. 이때 두 근의 제곱합은 50이다.",
+  "newVisualInformation": [
+    "자연수 a가 처음 가능한 3일 때 x절편은 −1과 7이다. 이때 두 근의 제곱합은 50이다."
+  ],
+  "coordinatePlacement": "PANEL"
+}

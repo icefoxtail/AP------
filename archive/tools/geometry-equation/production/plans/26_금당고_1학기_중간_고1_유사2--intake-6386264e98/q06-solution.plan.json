@@ -1,0 +1,63 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "5",
+      "2",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2,
+      3
+    ],
+    "viewport": [
+      -3,
+      4,
+      -5,
+      8
+    ],
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": -2,
+        "y": -3
+      },
+      {
+        "id": "V",
+        "x": 1,
+        "y": 6
+      },
+      {
+        "id": "R",
+        "x": 3,
+        "y": 2
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "닫힌 구간에서 꼭짓점의 높이는 양끝보다 크고, 왼쪽 끝의 높이가 오른쪽 끝보다 낮다.",
+  "accessibilityDescription": "왼쪽 끝은 (-2,-3), 꼭짓점은 (1,6), 오른쪽 끝은 (3,2)이다.",
+  "sourceQuote": "꼭짓점의 $x$좌표 $1$이 구간 $-2\\le x\\le 3",
+  "sourceConditions": [
+    {
+      "id": "window",
+      "condition": "구간에서 두 끝점과 꼭짓점만 비교",
+      "mappedTo": "graphPlan.requiredPoints"
+    },
+    {
+      "id": "curve",
+      "condition": "아래로 열린 포물선",
+      "mappedTo": "graphPlan.coefficients"
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점과 양쪽 끝의 높이를 한 눈에 비교한다."
+  ]
+}

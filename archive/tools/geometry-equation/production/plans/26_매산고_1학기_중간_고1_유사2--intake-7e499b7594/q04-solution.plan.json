@@ -1,0 +1,75 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-2",
+      "6",
+      "-1"
+    ],
+    "domain": [
+      0,
+      4
+    ],
+    "viewport": [
+      -1,
+      5,
+      -4,
+      9
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        4
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 3,
+        "y": 7
+      },
+      {
+        "id": "A",
+        "x": 0,
+        "y": -2
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": 6
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        3,
+        4
+      ],
+      "y": [
+        -2,
+        6,
+        7
+      ]
+    }
+  },
+  "sourceQuote": "$y=-x^2+6x-2=-(x-3)^2+7$\n꼭짓점의 $x$좌",
+  "sourceConditions": [
+    {
+      "id": "q4-1",
+      "condition": "해설의 식과 제한 구간",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q4-2",
+      "condition": "정의역의 두 끝과 포함되는 꼭짓점 비교",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "caption": "제한 구간의 꼭짓점과 양 끝",
+  "accessibilityDescription": "0부터 4까지의 그래프에서 꼭짓점 (3,7)과 두 끝 (0,−2), (4,6)의 높이를 비교한다.",
+  "newVisualInformation": [
+    "0부터 4까지의 그래프에서 꼭짓점 (3,7)과 두 끝 (0,−2), (4,6)의 높이를 비교한다."
+  ],
+  "coordinatePlacement": "PANEL"
+}

@@ -1,0 +1,74 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "13/3",
+      "-6",
+      "3"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -0.2,
+      2.75
+    ],
+    "viewport": [
+      -0.5,
+      3,
+      -2,
+      8
+    ],
+    "requiredPoints": [
+      {
+        "id": "T",
+        "x": 1.3333333333333333,
+        "y": 1.6666666666666667
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "exactCoordinates": {
+      "T": [
+        "4/3",
+        "5/3"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "line",
+          "slope": "2",
+          "intercept": "-1",
+          "label": "y=2x-1"
+        }
+      ]
+    }
+  },
+  "caption": "판별식이 0일 때 두 그래프는 한 점에서 접하고 포물선은 그 외에 직선 위쪽에 있다.",
+  "accessibilityDescription": "위로 열린 포물선과 직선 y=2x−1이 하나의 접점을 공유한다.",
+  "sourceQuote": "그래프와 직선이 접하므로 판별식 $D=0$이어야 한다.\n$",
+  "sourceConditions": [
+    {
+      "id": "quad",
+      "condition": "판별식이 0이 되는 k로 정한 포물선",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "line",
+      "condition": "주어진 직선과 한 점 접촉",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "point",
+      "condition": "접점",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "교점이 두 개인 경우가 아니라 포물선과 직선이 한 점에서 접하는 경우를 구별한다."
+  ]
+}

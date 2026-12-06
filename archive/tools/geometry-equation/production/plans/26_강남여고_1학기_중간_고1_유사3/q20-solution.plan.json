@@ -1,0 +1,82 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "400",
+      "20",
+      "-2"
+    ],
+    "domain": [
+      -10,
+      20
+    ],
+    "viewport": [
+      -11,
+      21,
+      -20,
+      500
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        -10,
+        20
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 5,
+        "y": 450
+      }
+    ],
+    "applicationAxes": true,
+    "axisVariable": "x",
+    "axisTickValues": {
+      "x": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "y": [
+        100,
+        200,
+        300,
+        400
+      ]
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "하루 이익을 천 원 단위로 보면 가격 조정 변수 x=5에서 최대 450이다.",
+  "accessibilityDescription": "하루 이익을 천 원 단위로 보면 가격 조정 변수 x=5에서 최대 450이다.",
+  "sourceQuote": "가격을 $1000x$원 올렸을 때 한 켤레당 이익은 $(10",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "독립 검산한 이차함수의 계수",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "풀이에서 확인하는 필수점",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "천 원 단위 이익과 정의역",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "하루 이익을 천 원 단위로 보면 가격 조정 변수 x=5에서 최대 450이다."
+  ]
+}

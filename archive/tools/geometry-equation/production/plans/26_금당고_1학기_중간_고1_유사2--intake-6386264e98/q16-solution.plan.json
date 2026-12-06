@@ -1,0 +1,61 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "7",
+      "-2",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      0,
+      2.2
+    ],
+    "viewport": [
+      -0.2,
+      2.5,
+      5.8,
+      13.5
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0.5,
+        "y": 6.5
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisVariable": "t",
+    "functionName": "k",
+    "exactCoordinates": {
+      "V": [
+        "1/2",
+        "13/2"
+      ]
+    }
+  },
+  "caption": "양수 매개변수 t에 대한 k의 그래프에서 꼭짓점이 허용 범위 안에 있다.",
+  "accessibilityDescription": "가로축은 양수 t이다. 위로 열린 그래프의 꼭짓점에서 t는 1/2, k는 13/2이다.",
+  "sourceQuote": "일 때 $k$의 최솟값은 $\\frac{13}{2}$이다.",
+  "sourceConditions": [
+    {
+      "id": "formula",
+      "condition": "k=2t²−2t+7",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "min",
+      "condition": "양의 t에서 꼭짓점",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "부호 제약으로 꼭짓점을 버리는 상황이 아님을 드러낸다."
+  ]
+}

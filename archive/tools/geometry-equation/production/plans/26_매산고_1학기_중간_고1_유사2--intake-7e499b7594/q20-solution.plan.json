@@ -1,0 +1,92 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "5",
+      "-6",
+      "1"
+    ],
+    "domain": [
+      -2,
+      8
+    ],
+    "viewport": [
+      -2,
+      8,
+      -6,
+      16
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 3,
+        "y": -4
+      },
+      {
+        "id": "A",
+        "x": -1,
+        "y": 12
+      },
+      {
+        "id": "B",
+        "x": 7,
+        "y": 12
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "tangent",
+        "y": "-4",
+        "intersectionX": [
+          "3"
+        ]
+      },
+      {
+        "id": "level",
+        "y": "12",
+        "intersectionX": [
+          "-1",
+          "7"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1,
+        3,
+        5,
+        7
+      ],
+      "y": [
+        -4,
+        12
+      ]
+    }
+  },
+  "sourceQuote": "$f(x)=(x-p)^2+q$라 하자.\n방정식 $f(x)\\le",
+  "sourceConditions": [
+    {
+      "id": "q20-1",
+      "condition": "해설에서 결정한 f(x)=(x−3)²−4",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q20-2",
+      "condition": "y=0의 두 교점과 꼭짓점으로 서로 다른 근을 읽음",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    },
+    {
+      "id": "q20-3",
+      "condition": "f(t)=12의 두 점과 높이 −4에서의 접촉",
+      "mappedTo": "graphPlan.referenceLines"
+    }
+  ],
+  "caption": "두 근과 꼭짓점의 접점",
+  "accessibilityDescription": "x축과의 교점 두 개에 높이 −4의 접점 하나가 더해진다. 높이 12에 놓인 두 점의 x좌표 −1, 7이 t의 조건이다.",
+  "newVisualInformation": [
+    "x축과의 교점 두 개에 높이 −4의 접점 하나가 더해진다. 높이 12에 놓인 두 점의 x좌표 −1, 7이 t의 조건이다."
+  ],
+  "coordinatePlacement": "PANEL"
+}
