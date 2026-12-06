@@ -1,129 +1,77 @@
 {
-  "capability": "composite-panels-v1",
-  "panels": [
-    {
-      "caption": {
-        "text": "n=6인 둘째 식"
-      },
-      "plan": {
-        "capability": "polynomial-spike-v1",
-        "graphPlan": {
-          "family": "polynomial",
-          "coefficients": [
-            "18",
-            "-9",
-            "1"
-          ],
-          "domain": [
-            1,
-            8
-          ],
-          "viewport": [
-            0,
-            8,
-            -5,
-            19
-          ],
-          "sourceDomain": {
-            "kind": "ALL_REALS"
-          },
-          "requiredPoints": [
-            {
-              "id": "A",
-              "x": 3,
-              "y": 0
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "CLOSED"
             },
-            {
-              "id": "B",
-              "x": 6,
-              "y": 0
-            }
-          ],
-          "axisTickValues": {
-            "x": [],
-            "y": []
+            "hi": null
           }
-        }
-      }
-    },
-    {
-      "caption": {
-        "text": "수직선에서 비교"
+        ],
+        "label": "m=1"
       },
-      "plan": {
-        "capability": "number-line-v1",
-        "numberLine": {
-          "rows": [
-            {
-              "kind": "SET",
-              "pieces": [
-                {
-                  "lo": {
-                    "value": "3",
-                    "state": "CLOSED"
-                  },
-                  "hi": null
-                }
-              ],
-              "label": "m=1 양의 후보",
-              "hideSetLabel": true
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
             },
-            {
-              "kind": "SET",
-              "pieces": [
-                {
-                  "lo": {
-                    "value": "3",
-                    "state": "OPEN"
-                  },
-                  "hi": {
-                    "value": "5",
-                    "state": "OPEN"
-                  }
-                }
-              ],
-              "label": "n=5",
-              "hideSetLabel": true,
-              "integerPoints": true
-            },
-            {
-              "kind": "SET",
-              "pieces": [
-                {
-                  "lo": {
-                    "value": "3",
-                    "state": "OPEN"
-                  },
-                  "hi": {
-                    "value": "6",
-                    "state": "OPEN"
-                  }
-                }
-              ],
-              "label": "n=6",
-              "hideSetLabel": true,
-              "integerPoints": true
+            "hi": {
+              "value": "5",
+              "state": "OPEN"
             }
-          ]
-        }
+          }
+        ],
+        "label": "n=5",
+        "integerPoints": true
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "6",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "n=6",
+        "integerPoints": true
       }
-    }
-  ],
-  "sourceQuote": "모든 후보 $x$가 양수이므로 첫째 부등식 $(mx-3)(",
-  "caption": "m=1일 때 양의 후보에 대한 첫 조건은 x≥3이다. n=5에서는 4만 남고 n=6에서는 4와 5가 남는다.",
+    ]
+  },
+  "numberLineCaption": {
+    "text": "양의 정수 후보에서 비교"
+  },
+  "caption": "m=1인 양의 정수 후보와 n=5, n=6인 두 사례",
+  "accessibilityDescription": "양의 정수에서 m이 1이면 x는 3 이상이다. n이 5인 둘째 식은 3보다 크고 5보다 작은 x이며, n이 6인 둘째 식은 3보다 크고 6보다 작은 x다. 공통 정수는 각각 4 하나와 4,5 두 개다.",
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "n=6에서 둘째 식의 근",
-      "mappedTo": "panels[0].plan.graphPlan.requiredPoints"
+      "id": "m1",
+      "condition": "양의 후보에서 m=1이면 x≥3",
+      "mappedTo": "numberLine.rows[0].pieces"
     },
     {
-      "id": "c2",
-      "condition": "양의 후보 쪽 첫 조건과 두 n의 열린 구간",
-      "mappedTo": "panels[1].plan.numberLine.rows"
+      "id": "n56",
+      "condition": "n=5와 n=6인 두 열린 구간의 정수 후보",
+      "mappedTo": [
+        "numberLine.rows[1]",
+        "numberLine.rows[2]"
+      ]
     }
   ],
   "newVisualInformation": [
-    "열린 둘째 범위가 한 칸 늘어날 때 남는 정수의 개수 차이가 생긴다."
+    "양의 후보에서 m=1일 때 n=5이면 4만, n=6이면 4,5가 공통임을 비교한다."
   ]
 }

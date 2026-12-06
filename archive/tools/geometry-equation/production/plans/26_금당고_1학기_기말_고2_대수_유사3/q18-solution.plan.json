@@ -1,64 +1,43 @@
 {
-  "capability": "trigonometric-spike-v1",
-  "graphPlan": {
-    "family": "trigonometric",
-    "function": "SIN",
-    "coefficients": [
-      "4",
-      "0"
-    ],
-    "phasePi": "1/10",
-    "sourceDomain": {
-      "kind": "INTERVAL",
-      "range": [
-        "0",
-        "14"
-      ],
-      "states": [
-        "CLOSED",
-        "CLOSED"
-      ]
-    },
-    "ratePi": "1/10",
-    "keyPoints": true,
-    "axisTickValues": {
-      "x": [
-        4,
-        9,
-        14
-      ],
-      "y": [
-        -4,
-        4
-      ]
-    }
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "n",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "9",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "14",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
   },
-  "caption": "구간 오른쪽 끝이 바뀔 때의 높이 차",
-  "accessibilityDescription": "x=4에서 꼭대기, x=9에서 음수로 내려가는 기준, x=14에서 바닥에 이르는 관계를 나타낸다.",
+  "numberLineCaption": {
+    "text": "높이 차가 4보다 크고 8보다 작은 n"
+  },
+  "caption": "높이 차가 4보다 크고 8보다 작은 n",
+  "accessibilityDescription": "n=9에서 높이 차가 4이고 n=14에서 높이 차가 8이므로 양끝을 제외한다. 허용되는 자연수 n은 10, 11, 12, 13이다.",
   "sourceConditions": [
     {
-      "id": "q18-1",
-      "condition": "식의 정확한 삼각함수 계수",
-      "mappedTo": "graphPlan.coefficients"
-    },
-    {
-      "id": "q18-2",
-      "condition": "해설에서 비교하는 정의역",
-      "mappedTo": "graphPlan.sourceDomain"
-    },
-    {
-      "id": "q18-3",
-      "condition": "함수의 x 계수와 위상",
-      "mappedTo": "graphPlan.ratePi"
-    },
-    {
-      "id": "q18-4",
-      "condition": "평행이동된 위상",
-      "mappedTo": "graphPlan.phasePi"
+      "id": "q18-n",
+      "condition": "높이 차 조건을 만족하는 n의 열린 경계와 허용 정수",
+      "mappedTo": [
+        "numberLine.rows[0].pieces",
+        "numberLine.rows[0].integerPoints"
+      ],
+      "sourceQuote": "$t = \\frac{\\pi}{10}(x + 1)$이라 두면 $"
     }
   ],
   "newVisualInformation": [
-    "x=4에서 꼭대기, x=9에서 음수로 내려가는 기준, x=14에서 바닥에 이르는 관계를 나타낸다."
-  ],
-  "sourceQuote": "$t = \\frac{\\pi}{10}(x + 1)$이라 두면 $"
+    "n=9와 n=14를 제외한 열린 범위에 자연수 10부터 13까지가 놓인다."
+  ]
 }

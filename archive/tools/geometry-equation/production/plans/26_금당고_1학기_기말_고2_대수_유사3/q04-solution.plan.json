@@ -167,21 +167,20 @@
     ],
     "dimensions": [
       {
-        "id": "dAB",
-        "from": "A",
-        "to": "B",
-        "label": "8",
-        "side": "ABOVE",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "dBC",
         "from": "B",
         "to": "C",
         "label": "10",
         "side": "BELOW",
         "style": "BAR",
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "dAB",
+        "ownerSegment": "ab",
+        "text": "8",
         "factRole": "GIVEN"
       }
     ]
@@ -208,7 +207,10 @@
     {
       "id": "q4-2",
       "condition": "두 변의 길이",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": [
+        "planeMarks.expressionLabels[0]",
+        "planeMarks.dimensions[0]"
+      ]
     },
     {
       "id": "q4-3",

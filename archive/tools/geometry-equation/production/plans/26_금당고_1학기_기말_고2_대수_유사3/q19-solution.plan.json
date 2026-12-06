@@ -254,39 +254,10 @@
     }
   ],
   "coordinateCanvas": {
-    "width": 565,
-    "height": 420
+    "width": 720,
+    "height": 600
   },
   "planeMarks": {
-    "dimensions": [
-      {
-        "id": "dAB",
-        "from": "A",
-        "to": "B",
-        "label": "6",
-        "side": "ABOVE",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "dBC",
-        "from": "B",
-        "to": "C",
-        "label": "4",
-        "side": "BELOW",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "dCD",
-        "from": "C",
-        "to": "D",
-        "label": "8",
-        "side": "ABOVE",
-        "style": "BAR",
-        "factRole": "DERIVED_INTERMEDIATE"
-      }
-    ],
     "angles": [
       {
         "id": "v1",
@@ -314,6 +285,26 @@
         "factRole": "DERIVED_INTERMEDIATE",
         "equalGroup": 1
       }
+    ],
+    "expressionLabels": [
+      {
+        "id": "dAB",
+        "ownerSegment": "sAB",
+        "text": "6",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC",
+        "ownerSegment": "sBC",
+        "text": "4",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dCD",
+        "ownerSegment": "sCD",
+        "text": "8",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
     ]
   },
   "displayCircles": [
@@ -330,7 +321,7 @@
     {
       "id": "q19-2",
       "condition": "두 삼각형에 사인법칙을 적용해 구한 CD와 주어진 길이",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": "planeMarks.expressionLabels"
     }
   ],
   "newVisualInformation": [

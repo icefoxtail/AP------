@@ -1,69 +1,51 @@
 {
-  "capability": "trigonometric-spike-v1",
-  "graphPlan": {
-    "family": "trigonometric",
-    "function": "COS",
-    "ratePi": "1",
-    "coefficients": [
-      "1",
-      "0"
-    ],
-    "phasePi": "0",
-    "sourceDomain": {
-      "kind": "INTERVAL",
-      "range": [
-        "0",
-        "4"
-      ],
-      "states": [
-        "CLOSED",
-        "CLOSED"
-      ]
-    },
-    "referenceLines": [
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
       {
-        "id": "h",
-        "y": "1/2",
-        "intersectionCount": 4
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "1/3",
+            "hideName": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "B",
+            "value": "5/3",
+            "hideName": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "C",
+            "value": "7/3",
+            "hideName": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "D",
+            "value": "11/3",
+            "hideName": true,
+            "style": "FILLED"
+          }
+        ]
       }
-    ],
-    "axisTickValues": {
-      "x": [
-        "1/3",
-        "5/3",
-        "7/3",
-        "11/3"
-      ],
-      "y": [
-        "-1",
-        "1/2",
-        "1"
-      ]
-    }
+    ]
   },
-  "caption": "두 주기에서 교점의 가로 위치가 2씩 이동하며 홀수 번째와 짝수 번째가 같은 순서로 되풀이된다.",
-  "accessibilityDescription": "처음 두 주기에서 코사인 곡선은 높이 2분의 1인 가로선과 각각 두 번 만난다. 교점 가로좌표는 3분의 1, 3분의 5, 3분의 7, 3분의 11이다.",
-  "sourceQuote": "에서 $\\cos \\pi x = \\frac{1}{2}$의 해는",
+  "numberLineCaption": {
+    "text": "처음 네 교점의 x좌표"
+  },
+  "caption": "처음 네 교점의 x좌표",
+  "accessibilityDescription": "코사인 곡선과 가로선의 처음 네 교점은 x=1/3, 5/3, 7/3, 11/3이다. 뒤의 교점도 2씩 옮긴 같은 패턴으로 계속된다. 수직선은 함수의 정의역을 제한하지 않는다.",
   "sourceConditions": [
-    {
-      "id": "function",
-      "condition": "코사인 곡선의 각속도 π",
-      "mappedTo": "graphPlan.ratePi"
-    },
-    {
-      "id": "line",
-      "condition": "가로선 y=1/2",
-      "mappedTo": "graphPlan.referenceLines[0].y"
-    },
-    {
-      "id": "window",
-      "condition": "x≥0인 정의역의 처음 두 주기만 제시",
-      "mappedTo": "graphPlan.sourceDomain.range"
-    },
     {
       "id": "crossings",
       "condition": "처음 두 주기의 교점 가로좌표",
-      "mappedTo": "graphPlan.axisTickValues.x"
+      "mappedTo": "numberLine.rows[0].points",
+      "sourceQuote": "에서 $\\cos \\pi x = \\frac{1}{2}$의 해는"
     }
   ],
   "newVisualInformation": [

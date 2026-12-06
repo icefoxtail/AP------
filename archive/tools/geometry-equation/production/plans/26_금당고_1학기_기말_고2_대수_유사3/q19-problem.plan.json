@@ -254,30 +254,10 @@
     }
   ],
   "coordinateCanvas": {
-    "width": 565,
-    "height": 420
+    "width": 720,
+    "height": 600
   },
   "planeMarks": {
-    "dimensions": [
-      {
-        "id": "dAB",
-        "from": "A",
-        "to": "B",
-        "label": "6",
-        "side": "ABOVE",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "dBC",
-        "from": "B",
-        "to": "C",
-        "label": "4",
-        "side": "BELOW",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      }
-    ],
     "angles": [
       {
         "id": "aC",
@@ -291,6 +271,20 @@
         "labelKind": "NAME",
         "factRole": "GIVEN"
       }
+    ],
+    "expressionLabels": [
+      {
+        "id": "dAB",
+        "ownerSegment": "sAB",
+        "text": "6",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC",
+        "ownerSegment": "sBC",
+        "text": "4",
+        "factRole": "GIVEN"
+      }
     ]
   },
   "displayCircles": [
@@ -302,7 +296,7 @@
     {
       "id": "q19-1",
       "condition": "주어진 AB=6, BC=4",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": "planeMarks.expressionLabels"
     },
     {
       "id": "q19-2",

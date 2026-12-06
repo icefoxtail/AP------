@@ -22,11 +22,7 @@
           "8"
         ],
         "color": "BLUE",
-        "label": {
-          "hidden": true,
-          "reason": "ANSWER",
-          "name": "f"
-        }
+        "hideLabel": true
       },
       {
         "id": "l",
@@ -40,11 +36,7 @@
           "9"
         ],
         "color": "WARM",
-        "label": {
-          "hidden": true,
-          "reason": "ANSWER",
-          "name": "l"
-        }
+        "hideLabel": true
       }
     ],
     "axisTickValues": {
@@ -56,27 +48,32 @@
         {
           "id": "A",
           "x": "0",
-          "y": "0"
+          "y": "0",
+          "coordinates": false
         },
         {
           "id": "B",
           "x": "8",
-          "y": "0"
+          "y": "0",
+          "coordinates": false
         },
         {
           "id": "C",
           "x": "0",
-          "y": "18"
+          "y": "18",
+          "coordinates": false
         },
         {
           "id": "D",
           "x": "9",
-          "y": "0"
+          "y": "0",
+          "coordinates": false
         },
         {
           "id": "E",
           "x": "6",
-          "y": "6"
+          "y": "6",
+          "coordinates": false
         }
       ],
       "segments": [
@@ -86,6 +83,10 @@
           "to": "C"
         }
       ]
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/2"
     }
   },
   "sourceQuote": "조형물이 지면과 만나는 두 지점을 각각",

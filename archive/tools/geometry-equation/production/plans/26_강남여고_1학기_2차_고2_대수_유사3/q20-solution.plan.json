@@ -1,34 +1,38 @@
 {
-  "capability": "trigonometric-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "trigonometric",
-    "function": "SIN",
-    "ratePi": "1",
-    "coefficients": [
-      "1",
-      "0"
+    "family": "multi-curve",
+    "viewport": [
+      -0.4,
+      4,
+      -1.25,
+      1.3
     ],
-    "phasePi": "0",
-    "sourceDomain": {
-      "kind": "INTERVAL",
-      "range": [
-        "0",
-        "4"
-      ],
-      "states": [
-        "CLOSED",
-        "CLOSED"
-      ]
-    },
-    "hideIntervalEndLabels": [
-      "START",
-      "END"
-    ],
-    "referenceLines": [
+    "curves": [
       {
-        "id": "h",
-        "y": "sqrt(2)/2",
-        "intersectionCount": 4
+        "id": "sine",
+        "kind": "EXPRESSION",
+        "expression": "sin(pi*x)",
+        "domain": [
+          "0",
+          "4"
+        ],
+        "domainStates": [
+          "NONE",
+          "NONE"
+        ],
+        "label": "y=sin(pi*x)"
+      },
+      {
+        "id": "level",
+        "kind": "EXPRESSION",
+        "expression": "sqrt(2)/2",
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=sqrt(2)/2",
+        "style": "DASHED"
       }
     ],
     "axisTickValues": {
@@ -38,38 +42,68 @@
         "9/4",
         "11/4"
       ],
-      "y": []
+      "y": [
+        "1"
+      ]
     },
-    "displaySize": "full"
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1/4",
+          "y": "sqrt(2)/2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3/4",
+          "y": "sqrt(2)/2",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "9/4",
+          "y": "sqrt(2)/2",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "11/4",
+          "y": "sqrt(2)/2",
+          "unnamed": true
+        }
+      ]
+    }
   },
-  "caption": "사인함수의 두 교점과 반복",
-  "accessibilityDescription": "첫 두 주기에서 각각 두 교점을 표시하여 다음 주기로 갈 때 두 x좌표에 같은 수를 더하는 구조를 나타낸다.",
+  "caption": "x가 0 이상인 사인 곡선의 두 주기를 그린 그림",
+  "accessibilityDescription": "사인 곡선은 x가 0에서 시작해 오른쪽으로 계속된다. 표시 범위의 오른쪽은 정의역의 끝이 아니다. 처음 두 주기를 그려 교점의 반복을 확인한다.",
+  "sourceQuote": "$y = \\sin\\pi x$의 주기는 $2$이고, $[0, 2)$",
   "sourceConditions": [
     {
-      "id": "curve",
-      "condition": "sin πx의 주기 2를 설명하기 위한 첫 두 주기",
+      "id": "sine",
+      "condition": "x가 0 이상인 사인 곡선의 일부분",
       "mappedTo": [
-        "graphPlan.ratePi",
-        "graphPlan.sourceDomain"
+        "graphPlan.curves[0].expression",
+        "graphPlan.curves[0].domainStates"
       ]
     },
     {
       "id": "level",
-      "condition": "수평선 y=√2/2와 만남",
+      "condition": "발문에 주어진 수평선",
       "mappedTo": [
-        "graphPlan.referenceLines[0]"
+        "graphPlan.curves[1].expression"
       ]
     },
     {
       "id": "pattern",
-      "condition": "첫 두 주기의 각 교점 x좌표",
+      "condition": "첫 두 주기의 교점의 x좌표",
       "mappedTo": [
-        "graphPlan.axisTickValues.x"
+        "graphPlan.axisTickValues.x",
+        "graphPlan.overlays.points"
       ]
     }
   ],
   "newVisualInformation": [
-    "첫 두 주기에서 각각 두 교점을 표시하여 다음 주기로 갈 때 두 x좌표에 같은 수를 더하는 구조를 나타낸다."
-  ],
-  "sourceQuote": "$y = \\sin\\pi x$의 주기는 $2$이고, $[0, 2)$"
+    "두 주기의 교점과 같은 간격의 반복을 보인다."
+  ]
 }
