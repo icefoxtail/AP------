@@ -44,6 +44,17 @@ test('사본과 원본이 다르면 지금 원본 내용으로, 구성·순서·
   assert.equal(questions[0].content, '1번 옛 발문', '입력 사본은 바뀌지 않는다');
 });
 
+test('현재 보기 열 수를 전달하고 원본에서 제거된 값은 지우되 입력 사본을 보존한다', async () => {
+  const questions = [issued(1), issued(2, { choiceColumns: 2 })];
+  const before = structuredClone(questions);
+  const bank = bankOf();
+  bank[0].choiceColumns = 1;
+  const out = await Current.overlay(questions, { fetchQuestionList: loader({ [FILE]: bank }) });
+  assert.equal(out.questions[0].choiceColumns, 1);
+  assert.equal(Object.hasOwn(out.questions[1], 'choiceColumns'), false);
+  assert.deepEqual(questions, before);
+});
+
 test('원본과 같으면 같은 배열을 그대로 돌려준다', async () => {
   const bank = bankOf();
   const same = [{ ...bank[0], sourceArchiveFile: FILE, sourceOrdinal: 1, questionUid: 'qid_v1_' + 'a'.repeat(64) }];
