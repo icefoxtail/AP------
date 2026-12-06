@@ -145,6 +145,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/기하_160_정사영의길이_고2_유형은행1/q04-problem.svg",
+    "imageAlt": "45도를 이루는 두 평면 중 한쪽 평면의 정사각형 ABCD와 다른 쪽 평면 위의 정사영 A′B′C′D′를 보여 준다.",
+    "imageCaption": "두 평면 사이 정사각형의 정사영",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_160_정사영의길이_고2_유형은행1/q04-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -163,7 +168,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 평면 $\\alpha$ 위의 한 변의 길이가 $6$인 정사각형 $\\mathrm{ABCD}$의 평면 $\\beta$ 위로의 정사영을 사각형 $\\mathrm{A'B'C'D'}$이라 하자. 두 평면 $\\alpha, \\beta$가 이루는 각의 크기는 $45^\\circ$이고 선분 $\\mathrm{BC}$가 평면 $\\beta$와 평행할 때, 사각형 $\\mathrm{A'B'C'D'}$의 둘레의 길이는? [그림: 두 평면 $\\alpha$와 $\\beta$가 교선을 공유하며 $45^\\circ$의 각을 이루고 있다. 평면 $\\alpha$ 위에 한 변의 길이가 $6$인 정사각형 $\\mathrm{ABCD}$가 놓여 있고 선분 $\\mathrm{BC}$는 두 평면의 교선과 평행하다. 정사각형 $\\mathrm{ABCD}$의 평면 $\\beta$ 위로의 정사영인 직사각형 $\\mathrm{A'B'C'D'}$가 평면 $\\beta$ 위에 표시되어 있다.]",
+    "content": "그림과 같이 평면 $\\alpha$ 위의 한 변의 길이가 $6$인 정사각형 $\\mathrm{ABCD}$의 평면 $\\beta$ 위로의 정사영을 사각형 $\\mathrm{A'B'C'D'}$이라 하자. 두 평면 $\\alpha, \\beta$가 이루는 각의 크기는 $45^\\circ$이고 선분 $\\mathrm{BC}$가 평면 $\\beta$와 평행할 때, 사각형 $\\mathrm{A'B'C'D'}$의 둘레의 길이는?",
     "choices": [
       "$6+3\\sqrt{2}$",
       "$12+3\\sqrt{2}$",

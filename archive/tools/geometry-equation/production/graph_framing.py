@@ -4412,7 +4412,12 @@ def _overlay_features(plan):
             if entry['onCircle'] not in circle_exact or not _overlay_on_circle(circle_exact[entry['onCircle']],x,y):_overlay_fail('OVERLAY_POINT_NOT_ON_CIRCLE',ident)
         xmin,xmax,ymin,ymax=plan['viewport'];xf,yf=_overlay_number(x),_overlay_number(y)
         if not (xmin<xf<xmax and ymin<yf<ymax):_overlay_fail('OVERLAY_POINT_OUTSIDE_VIEWPORT',ident)
-        row={'id':ident,'x':xf,'y':yf,'xExact':pp_surd_text(x),'yExact':pp_surd_text(y)}
+        # Preserve a computed logarithmic ordinate exactly; printed coordinates have a separate, stricter grammar.
+        try:y_exact=pp_surd_text(y)
+        except ValueError:
+            if 'curveX' not in entry or plan.get('family')!='logarithmic-affine' or y.is_real is not True or y.is_finite is not True:raise
+            y_exact=S.sstr(y)
+        row={'id':ident,'x':xf,'y':yf,'xExact':pp_surd_text(x),'yExact':y_exact}
         # coordinates:true writes the point's coordinates beside it (A(-6,-3), or (x,y) for an unnamed point): integers or fractions (3/2, -1/3; E31), which the observer reads back.
         if 'coordinates' in entry:
             if not isinstance(entry['coordinates'],bool):_overlay_fail('OVERLAY_COORDINATES_INVALID',ident)
@@ -5397,7 +5402,7 @@ def _equalize_exp_log_for_circles(plan,framed,anchors):
     """A circle on an exponential or logarithmic graph (G6b): the family window is widened to one scale on both axes (the window only grows, so the
     drawn interval and every curve value stay inside) and the circle is refused only when that single scale leaves it unreadable."""
     raw=plan.get('overlays')
-    if plan.get('family') not in ('exponential-affine','logarithmic-affine') or not isinstance(raw,dict) or not raw.get('circles'):return framed
+    if plan.get('family') not in ('exponential-affine','logarithmic-affine') or not isinstance(raw,dict) or not any(raw.get(key) for key in ('circles','rightAngles','angles','equalAngles')):return framed
     graph=framed['graphPlan'];window=graph['viewport']
     viewport,height,scale=equal_unit_frame([(window[0],window[2]),(window[1],window[3])]+[(x,y) for x,y in anchors],plot_height_limit(graph))
     rows,_=_overlay_circle_rows(raw)

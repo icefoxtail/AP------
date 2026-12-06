@@ -393,6 +393,11 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "image": "assets/images/기하_163_정사영의넓이1_고2_유형은행1/q09-problem-manual.svg",
+    "imageAlt": "α, β, γ는 공통 교선을 공유하며 단면에서 β가 α와 γ 사이에 놓이고 β와 γ의 각은 30도이다. 아래에는 α 위 영역과 β, γ 위의 정사영을 나란히 표시한다. α 영역의 넓이는 24이고 γ 정사영의 넓이는 12이다.",
+    "imageCaption": "α, β, γ 순서의 세 반평면과 세 도형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_163_정사영의넓이1_고2_유형은행1/q09-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -411,7 +416,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 한 직선을 공유하는 세 반평면 $\\alpha, \\beta, \\gamma$가 있다. 반평면 $\\alpha$ 위에 넓이가 $24$인 도형 $A$가 있고 도형 $A$의 반평면 $\\gamma$ 위로의 정사영의 넓이는 $12$이다. 두 반평면 $\\beta, \\gamma$가 이루는 각의 크기가 $30^\\circ$일 때, 도형 $A$의 반평면 $\\beta$ 위로의 정사영의 넓이는?\n[그림: 하나의 교선을 공유하며 부채꼴 모양으로 펼쳐진 세 반평면 $\\alpha, \\beta, \\gamma$가 순서대로 놓여 있다. 반평면 $\\alpha$ 위에 넓이 24인 도형 $A$가 있고, 반평면 $\\beta, \\gamma$ 위에 각각 도형 $A$의 정사영이 나타나 있다. 두 반평면 $\\beta$와 $\\gamma$가 이루는 각의 크기는 $30^\\circ$이다.]",
+    "content": "그림과 같이 한 직선을 공유하는 세 반평면 $\\alpha, \\beta, \\gamma$가 있다. 반평면 $\\alpha$ 위에 넓이가 $24$인 도형 $A$가 있고 도형 $A$의 반평면 $\\gamma$ 위로의 정사영의 넓이는 $12$이다. 두 반평면 $\\beta, \\gamma$가 이루는 각의 크기가 $30^\\circ$이고 반평면 $\\beta$가 $\\alpha$와 $\\gamma$ 사이에 놓여 있을 때, 도형 $A$의 반평면 $\\beta$ 위로의 정사영의 넓이는?",
     "choices": [
       "$6\\sqrt{3}$",
       "$8\\sqrt{3}$",

@@ -141,6 +141,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/기하_110_OP=mOA+nOB를만족시키는점P가나_고2_유형은행1/q04-problem.svg",
+    "imageAlt": "정삼각형 AOB의 두 변 OA와 OB에 길이 2√3이 표시되어 있으며, 두 변이 이루는 각은 60도이다.",
+    "imageCaption": "한 변 2√3인 정삼각형 AOB의 60°",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_110_OP=mOA+nOB를만족시키는점P가나_고2_유형은행1/q04-problem.plan.json",
     "category": "벡터의 성분",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -159,7 +164,7 @@ window.questionBank = [
       "벡터의 성분"
     ],
     "wide": false,
-    "content": "한 변의 길이가 $2\\sqrt{3}$인 정삼각형 $\\mathrm{AOB}$에 대하여 $\\vec{\\mathrm{OP}}=m\\vec{\\mathrm{OA}}+n\\vec{\\mathrm{OB}}, 0 \\le m \\le 1, 0 \\le n \\le 1$을 만족하는 점 $\\mathrm{P}$가 나타내는 도형의 넓이는? [그림: 점 $\\mathrm{O}$에서 시작하는 두 변 $\\mathrm{OA, OB}$의 길이가 모두 $2\\sqrt{3}$이고 끼인각이 $60^\\circ$인 정삼각형 $\\mathrm{AOB}$]",
+    "content": "한 변의 길이가 $2\\sqrt{3}$인 정삼각형 $\\mathrm{AOB}$에 대하여 $\\vec{\\mathrm{OP}}=m\\vec{\\mathrm{OA}}+n\\vec{\\mathrm{OB}}, 0 \\le m \\le 1, 0 \\le n \\le 1$을 만족하는 점 $\\mathrm{P}$가 나타내는 도형의 넓이는?",
     "choices": [
       "$4\\sqrt{3}$",
       "$5\\sqrt{3}$",

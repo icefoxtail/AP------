@@ -1,0 +1,283 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "The shared-edge orientations are representable, but the engine has no filled planar region or exact orthogonal projected-region overlay.",
+  "neededCapability": "SPACE_PLANAR_REGION_PROJECTION_OVERLAY",
+  "spec": {
+    "missing": "Add finite region boundaries/fills in alpha and the exact projections to beta and gamma; observe shared edge, half-plane order, dihedral angles and projected areas.",
+    "currentEngineDraft": {
+      "capability": "solid-figure-v1",
+      "space": {
+        "segments": [
+          {
+            "from": "U",
+            "style": "AUTO",
+            "to": "V",
+            "role": "REF"
+          },
+          {
+            "from": "U",
+            "style": "AUTO",
+            "to": "X",
+            "role": "REF"
+          },
+          {
+            "from": "X",
+            "style": "AUTO",
+            "to": "W",
+            "role": "REF"
+          },
+          {
+            "from": "W",
+            "style": "AUTO",
+            "to": "V",
+            "role": "REF"
+          },
+          {
+            "from": "U",
+            "style": "DASHED",
+            "to": "K",
+            "role": "REF"
+          },
+          {
+            "from": "K",
+            "style": "DASHED",
+            "to": "J",
+            "role": "REF"
+          },
+          {
+            "from": "J",
+            "style": "DASHED",
+            "to": "V",
+            "role": "REF"
+          },
+          {
+            "from": "U",
+            "style": "DASHED",
+            "to": "M",
+            "role": "REF"
+          },
+          {
+            "from": "M",
+            "style": "DASHED",
+            "to": "L",
+            "role": "REF"
+          },
+          {
+            "from": "L",
+            "style": "DASHED",
+            "to": "V",
+            "role": "REF"
+          }
+        ],
+        "planes": [
+          {
+            "id": "gamma",
+            "extent": {
+              "u": [
+                7,
+                0,
+                0
+              ],
+              "v": [
+                0,
+                6,
+                0
+              ],
+              "center": "U"
+            },
+            "name": "\\gamma",
+            "through": [
+              "U",
+              "V",
+              "N"
+            ]
+          },
+          {
+            "id": "beta",
+            "extent": {
+              "u": [
+                7,
+                0,
+                0
+              ],
+              "v": [
+                0,
+                "3*sqrt(3)",
+                3
+              ],
+              "center": "U"
+            },
+            "name": "\\beta",
+            "through": [
+              "U",
+              "V",
+              "R"
+            ]
+          },
+          {
+            "id": "alpha",
+            "extent": {
+              "u": [
+                7,
+                0,
+                0
+              ],
+              "v": [
+                0,
+                3,
+                "3*sqrt(3)"
+              ],
+              "center": "U"
+            },
+            "name": "\\alpha",
+            "through": [
+              "U",
+              "V",
+              "S"
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "id": "l",
+            "name": "l",
+            "through": [
+              "U",
+              "V"
+            ]
+          }
+        ],
+        "points": [
+          {
+            "id": "U",
+            "hideDot": true,
+            "hideName": true,
+            "at": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "V",
+            "hideDot": true,
+            "hideName": true,
+            "at": [
+              6,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "W",
+            "hideDot": true,
+            "hideName": true,
+            "at": [
+              6,
+              2,
+              "2*sqrt(3)"
+            ]
+          },
+          {
+            "id": "X",
+            "hideDot": true,
+            "hideName": true,
+            "at": [
+              0,
+              2,
+              "2*sqrt(3)"
+            ]
+          },
+          {
+            "id": "J",
+            "hideDot": true,
+            "hideName": true,
+            "at": [
+              6,
+              2,
+              0
+            ]
+          },
+          {
+            "id": "K",
+            "hideDot": true,
+            "hideName": true,
+            "at": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "id": "L",
+            "hideDot": true,
+            "hideName": true,
+            "at": [
+              6,
+              3,
+              "sqrt(3)"
+            ]
+          },
+          {
+            "id": "M",
+            "hideDot": true,
+            "hideName": true,
+            "at": [
+              0,
+              3,
+              "sqrt(3)"
+            ]
+          },
+          {
+            "id": "N",
+            "hideDot": true,
+            "hideName": true,
+            "at": [
+              0,
+              4,
+              0
+            ]
+          },
+          {
+            "id": "R",
+            "hideDot": true,
+            "hideName": true,
+            "at": [
+              0,
+              "2*sqrt(3)",
+              2
+            ]
+          },
+          {
+            "id": "S",
+            "hideDot": true,
+            "hideName": true,
+            "at": [
+              0,
+              2,
+              "2*sqrt(3)"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "caption": "세 반평면과 도형의 두 정사영",
+  "accessibilityDescription": "Three half-planes α, β, γ share a line, with β between α and γ. The diagram shows A on α and its projections to β and γ; the angle between β and γ is 30°.",
+  "sourceConditions": [
+    "All three half-planes share l",
+    "Region area in alpha is 24",
+    "Projection to gamma has area 12",
+    "beta-gamma angle is 30 degrees",
+    "Order is alpha,beta,gamma"
+  ],
+  "newVisualInformation": [
+    "Area fills are required and remain pending; representative rectangle dimensions are not source data."
+  ],
+  "sourceQuote": "하나의 교선을 공유하며 부채꼴 모양으로 펼쳐진 세 반평면",
+  "manualFallback": {
+    "trace": "typebank-geometry-20261206",
+    "technique": "PRODUCTION_MATHJAX_AND_NOTO_OUTLINES_WITH_SOLID_STYLES",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs"
+  }
+}

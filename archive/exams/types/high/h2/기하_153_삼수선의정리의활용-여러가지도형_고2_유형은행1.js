@@ -146,6 +146,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1/q04-problem-manual.svg",
+    "imageAlt": "점 A는 평면 α 밖에 있고 H는 A에서 α에 내린 수선의 발이다. 왼쪽에는 H를 중심으로 한 고리와 그 안의 PQ가 있고, 오른쪽에는 AP=7, PQ=5, ∠APQ=90°인 삼각형 및 AH<7인 수선 배치가 있다.",
+    "imageCaption": "평면 α에서 선분 PQ가 그리는 고리 영역",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1/q04-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -164,7 +169,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 평면 $\\alpha$ 위에 있지 않은 한 점 $\\mathrm{A}$에 대하여 $\\overline{\\mathrm{AP}}=7, \\overline{\\mathrm{PQ}}=5, \\angle\\mathrm{APQ}=90^\\circ$인 삼각형 $\\mathrm{APQ}$가 되도록 평면 $\\alpha$ 위에 두 점 $\\mathrm{P, Q}$를 잡을 때, 선분 $\\mathrm{PQ}$가 그리는 도형의 넓이는?\n(단, 점 $\\mathrm{A}$에서 평면 $\\alpha$까지의 거리는 $7$보다 작다.)\n[그림: 평면 $\\alpha$ 위에 있지 않은 한 점 $\\mathrm{A}$에서 평면 $\\alpha$에 내린 수선의 발 $\\mathrm{H}$가 있다. 평면 $\\alpha$ 위에 두 점 $\\mathrm{P, Q}$가 있어 $\\overline{\\mathrm{AP}}=7, \\overline{\\mathrm{PQ}}=5, \\angle\\mathrm{APQ}=90^\\circ$를 만족한다. 선분 $\\mathrm{PQ}$가 회전하며 평면 $\\alpha$ 위에서 그리는 동심원 환형 영역을 나타낸다.]",
+    "content": "그림과 같이 평면 $\\alpha$ 위에 있지 않은 한 점 $\\mathrm{A}$에 대하여 $\\overline{\\mathrm{AP}}=7, \\overline{\\mathrm{PQ}}=5, \\angle\\mathrm{APQ}=90^\\circ$인 삼각형 $\\mathrm{APQ}$가 되도록 평면 $\\alpha$ 위에 두 점 $\\mathrm{P, Q}$를 잡을 때, 선분 $\\mathrm{PQ}$가 그리는 도형의 넓이는?\n(단, 점 $\\mathrm{A}$에서 평면 $\\alpha$까지의 거리는 $7$보다 작다.)",
     "choices": [
       "$25\\pi$",
       "$27\\pi$",
@@ -238,6 +243,11 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "image": "assets/images/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1/q06-problem-manual.svg",
+    "imageAlt": "높이 5, 지름 4인 원기둥에서 아래 밑면 지름 AB와 위 밑면 지름 CD의 방향이 60도 차이 난다. 위쪽 점 C를 아래쪽 A와 B에 연결해 삼각형 CAB를 보인다.",
+    "imageCaption": "원기둥의 두 밑면 지름과 삼각형 CAB",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1/q06-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -256,7 +266,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 밑면의 지름의 길이가 $4$이고 높이가 $5$인 원기둥의 두 밑면에 각각 지름 $\\mathrm{AB, CD}$가 있다. 두 직선 $\\mathrm{AB}$와 $\\mathrm{CD}$가 이루는 각의 크기가 $60^\\circ$일 때, 삼각형 $\\mathrm{CAB}$의 넓이는?\n[그림: 밑면의 지름이 $4$, 높이가 $5$인 원기둥의 아래 밑면 지름이 $\\mathrm{AB}$, 위 밑면 지름이 $\\mathrm{CD}$이다. 두 직선 $\\mathrm{AB}$와 $\\mathrm{CD}$가 이루는 각의 크기는 $60^\\circ$이다. 점 $\\mathrm{C}$와 아래 밑면의 두 점 $\\mathrm{A, B}$를 연결하여 삼각형 $\\mathrm{CAB}$를 형성한다.]",
+    "content": "그림과 같이 밑면의 지름의 길이가 $4$이고 높이가 $5$인 원기둥의 두 밑면에 각각 지름 $\\mathrm{AB, CD}$가 있다. 두 직선 $\\mathrm{AB}$와 $\\mathrm{CD}$가 이루는 각의 크기가 $60^\\circ$일 때, 삼각형 $\\mathrm{CAB}$의 넓이는?",
     "choices": [
       "$\\sqrt{7}$",
       "$2\\sqrt{7}$",

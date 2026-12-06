@@ -1,0 +1,240 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "The source requires an annular sweep on plane α, while solid-figure-v1 space plans have no circular swept-region field. A representative 3D right-triangle plan is saved; the required annulus remains pending.",
+  "neededCapability": "SPACE_ANNULUS_SWEEP_REGION",
+  "spec": {
+    "currentEngineDraft": {
+      "newVisualInformation": [
+        "h=3 is a representative placement only; the source leaves h unspecified.",
+        "The annular sweep needs a supported circular-region feature before final rendering."
+      ],
+      "solidCaption": {
+        "text": "평면 α와 직각삼각형 APQ"
+      },
+      "sourceQuote": "[그림: 평면 α 위에 있지 않은 점 A에서 평면 α에 내린 수선의 발 H와, AP=7, PQ=5, ∠APQ=90°인 P,Q 및 선분 PQ가 평면 α 위에서 그리는 동심원 환형 영역]",
+      "accessibilityDescription": "평면 α 위의 P와 Q, 평면 밖의 A, 수선의 발 H 및 AP와 PQ가 직각인 관계를 나타낸 그림.",
+      "sourceConditions": [
+        {
+          "mappedTo": [
+            "space.points[0]",
+            "space.points[1]",
+            "space.planes[0]",
+            "space.lines[0]"
+          ],
+          "condition": "A는 α 위에 있지 않고 H는 A의 α 위 수선의 발",
+          "id": "c1"
+        },
+        {
+          "mappedTo": [
+            "dims[0]"
+          ],
+          "condition": "AP=7",
+          "id": "c2"
+        },
+        {
+          "mappedTo": [
+            "dims[1]"
+          ],
+          "condition": "PQ=5",
+          "id": "c3"
+        },
+        {
+          "mappedTo": [
+            "marks.rightAngles[0]"
+          ],
+          "condition": "∠APQ=90°",
+          "id": "c4"
+        },
+        {
+          "mappedTo": [
+            "space.points"
+          ],
+          "condition": "h<7; h=3 is used only as a representative spatial placement",
+          "id": "c5"
+        },
+        {
+          "mappedTo": "ENGINE_CAPABILITY_PENDING:SPACE_ANNULUS_SWEEP_REGION",
+          "condition": "PQ rotates in α and sweeps an annulus",
+          "id": "c6"
+        }
+      ],
+      "space": {
+        "planes": [
+          {
+            "through": [
+              "H",
+              "P",
+              "Q"
+            ],
+            "name": "\\alpha",
+            "id": "alpha",
+            "extent": {
+              "u": [
+                8,
+                0,
+                0
+              ],
+              "v": [
+                0,
+                8,
+                0
+              ],
+              "center": "H"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "through": [
+              "A",
+              "H"
+            ],
+            "name": "l",
+            "id": "ah"
+          }
+        ],
+        "points": [
+          {
+            "at": [
+              0,
+              0,
+              3
+            ],
+            "id": "A"
+          },
+          {
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "id": "H"
+          },
+          {
+            "at": [
+              "2*sqrt(10)",
+              0,
+              0
+            ],
+            "id": "P"
+          },
+          {
+            "at": [
+              "2*sqrt(10)",
+              5,
+              0
+            ],
+            "id": "Q"
+          }
+        ],
+        "segments": [
+          {
+            "role": "REF",
+            "to": "P",
+            "from": "A",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "Q",
+            "from": "P",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "H",
+            "from": "A",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "P",
+            "from": "H",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "Q",
+            "from": "H",
+            "style": "AUTO"
+          }
+        ]
+      },
+      "marks": {
+        "rightAngles": [
+          {
+            "refs": [
+              "A",
+              "Q"
+            ],
+            "at": "P"
+          }
+        ]
+      },
+      "caption": "평면 α 위의 H, P, Q와 점 A에서 내린 수선 및 직각삼각형 APQ",
+      "capability": "solid-figure-v1",
+      "dims": [
+        {
+          "label": "7",
+          "to": "P",
+          "from": "A"
+        },
+        {
+          "label": "5",
+          "to": "Q",
+          "from": "P"
+        }
+      ]
+    },
+    "missing": "Add the exact circular annulus sweep on alpha for rotating segment PQ; derive inner/outer radii from a source-unspecified h and PQ=5, and observe tangency plus the full sweep."
+  },
+  "caption": "평면 α에서 선분 PQ가 그리는 고리 영역",
+  "accessibilityDescription": "왼쪽은 평면 α 위에서 본 자취로, H와 동심원 고리 및 그 안의 PQ를 보인다. 오른쪽에는 AP=7, PQ=5, ∠APQ=90°인 조건 삼각형과 A에서 α에 내린 수선 AH를 두 보조 도식으로 나타낸다.",
+  "sourceConditions": [
+    {
+      "mappedTo": [
+        "space.points[0]",
+        "space.points[1]",
+        "space.planes[0]",
+        "space.segments[2]"
+      ],
+      "condition": "A는 α 위에 있지 않고 H는 A의 α 위 수선의 발",
+      "id": "c1"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "AP=7",
+      "id": "c2"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "PQ=5",
+      "id": "c3"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "∠APQ=90°",
+      "id": "c4"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "h<7; h=3 is used only as a representative spatial placement",
+      "id": "c5"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "PQ rotates in α and sweeps an annulus",
+      "id": "c6"
+    }
+  ],
+  "newVisualInformation": [
+    "h=3 is a representative placement only; the source leaves h unspecified.",
+    "The annular sweep needs a supported circular-region feature before final rendering."
+  ],
+  "sourceQuote": "평면 $\\alpha$ 위에 있지 않은 한 점 $\\mathrm{A}$에서",
+  "manualFallback": {
+    "trace": "typebank-geometry-20261206",
+    "technique": "PRODUCTION_MATHJAX_AND_NOTO_OUTLINES_WITH_SOLID_STYLES",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs"
+  }
+}

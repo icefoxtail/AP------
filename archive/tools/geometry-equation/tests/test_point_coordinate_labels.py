@@ -11,7 +11,9 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'production'))
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from graph_framing import fit_overview
-from graph_observer import audit,_ov_int_codes
+from graph_observer import audit,_ov_int_codes,_ov_curve_value,overlays_audit
+from graph_framing import _overlay_exact,_overlay_curve_exact
+import sympy as S
 
 FIXTURES=Path(__file__).resolve().parent/'e31-fixtures'
 
@@ -25,6 +27,38 @@ def refused(plan):
     return None
 
 class Framing(unittest.TestCase):
+    def test_log_value_does_not_expand_the_input_grammar_or_domain(self):
+        for bad in ('ln(2)','0.5','1/0','__import__(1)'):
+            with self.assertRaises(ValueError):_overlay_exact(bad,'P')
+        plan={'family':'logarithmic-affine','coefficients':['1','6','1','0']}
+        with self.assertRaises(ValueError):_overlay_curve_exact(plan,S.Rational(-1,6))
+        with self.assertRaises(ValueError):_ov_curve_value(plan,S.Rational(-1,6))
+    def test_observer_recomputes_log_point_and_rejects_a_moved_svg_dot(self):
+        plan={'family':'logarithmic-affine','coefficients':['1','6','1','0'],
+              'domain':[-0.1,1], 'viewport':[-0.3,1.2,-0.7,2.4],
+              'overlays':{'points':[{'id':'P','curveX':'1/2'}]}}
+        transform={'originX':100,'originY':200,'sx':100,'sy':100,'displayScale':1}
+        y=200-100*float(S.log(4))
+        svg=lambda py:f'<svg xmlns="http://www.w3.org/2000/svg"><circle id="P" cx="150" cy="{py}" r="3" fill="#111"/></svg>'
+        self.assertEqual(overlays_audit(plan,svg(y),transform)['status'],'PASS')
+        result=overlays_audit(plan,svg(y+10),transform)
+        self.assertEqual(result['status'],'FAIL')
+        self.assertIn('OVERLAY_POINT_MISMATCH:P',result['errors'])
+    def test_log_curve_point_keeps_exact_value_and_right_angle(self):
+        plan={'family':'logarithmic-affine','coefficients':['1','6','1','0'],
+              'sourceDomain':{'kind':'NATURAL_LOG_AFFINE'},'domain':[-0.1,1],
+              'viewport':[-0.3,1.2,-0.7,2.4],'axisTickValues':{'x':[],'y':[]},
+              'overlays':{'points':[{'id':'O','x':'0','y':'0'}, {'id':'H','x':'1/2','y':'0'}, {'id':'P','curveX':'1/2'}],
+                          'segments':[{'id':'PH','from':'H','to':'P'}],
+                          'rightAngles':[{'id':'r','at':'H','from':['O','P']}]}}
+        result=fit_overview(copy.deepcopy(plan))['graphPlan']['overlaysFeatures']
+        p=next(row for row in result['points'] if row['id']=='P')
+        self.assertEqual(p['yExact'],'log(4)')
+        self.assertAlmostEqual(p['y'],float(S.log(4)))
+        self.assertEqual(_ov_curve_value(plan,S.Rational(1,2)),S.log(4))
+        self.assertEqual(len(result['angleMarks']),1)
+        plan['overlays']['points'][-1]['coordinates']=True
+        self.assertIn('COORDINATE_SURD_FORM_UNSUPPORTED',refused(plan))
     def test_fractions_are_written_as_numerator_over_denominator_text(self):
         rows={row['id']:row for row in fit_overview(copy.deepcopy(BASE))['graphPlan']['overlaysFeatures']['points']}
         self.assertEqual(rows['P']['coordinates'],['5/6','1/6']);self.assertEqual(rows['X']['coordinates'],['3/4','0']);self.assertEqual(rows['Y']['coordinates'],['0','-3/2']);self.assertEqual(rows['Z']['coordinates'],['0','1'])
