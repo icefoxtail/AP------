@@ -9,6 +9,27 @@
     },
     "nodes": [
       {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
         "id": "U",
         "op": "SOURCE_POINT",
         "inputs": [],
@@ -242,7 +263,7 @@
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "좌표 교환을 만드는 y=x 대칭",
+      "condition": "점 $(u,v)$는 $(v-1, u+1)$로 옮겨진다.",
       "mappedTo": [
         "mathPlan.nodes[3]",
         "mathPlan.nodes[4]",
@@ -251,7 +272,7 @@
     },
     {
       "id": "c2",
-      "condition": "중심과 두 끝점의 (−1,1) 평행이동",
+      "condition": "중심 $(-2,-3) \\to (-3-1, -2+1)=(-4,-1)$",
       "mappedTo": [
         "mathPlan.nodes[6]",
         "mathPlan.nodes[7]",
@@ -261,7 +282,7 @@
     },
     {
       "id": "c3",
-      "condition": "변환 후 왼쪽 아래 원호와 두 선분",
+      "condition": "왼쪽 아래 $\\dfrac{1}{4}$원호",
       "mappedTo": [
         "planeMarks.arcs[0]",
         "displaySegments"

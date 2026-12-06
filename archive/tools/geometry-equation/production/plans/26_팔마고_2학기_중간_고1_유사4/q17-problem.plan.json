@@ -10,20 +10,9 @@
     "nodes": [
       {
         "id": "O",
-        "op": "SOURCE_POINT",
+        "op": "NORMALIZATION_ORIGIN",
         "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
+        "args": {},
         "outputType": "POINT",
         "factRole": "GIVEN"
       },
@@ -152,6 +141,19 @@
         "args": {},
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "FrameX",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
       }
     ]
   },
@@ -226,5 +228,9 @@
   ],
   "newVisualInformation": [
     "현을 경계로 서로 뒤집힌 두 호를 구별한다."
-  ]
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  }
 }

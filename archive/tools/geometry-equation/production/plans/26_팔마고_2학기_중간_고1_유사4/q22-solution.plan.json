@@ -57,7 +57,7 @@
     }
   ],
   "caption": "두 경계의 평행선은 원에 접하고 중간의 평행선은 원을 두 곳에서 자른다.",
-  "accessibilityDescription": "밑변을 포함하는 직선과 평행한 선들의 간격으로 가능한 높이를 읽는다. 가장 가까운 경우와 먼 경우는 접점 한 개씩, 중간은 두 점씩이다.",
+  "accessibilityDescription": "직선 l은 밑변을 포함한다. 평행한 두 접선 m과 p는 각각 접점 한 개, 중간 예 n은 원을 두 점에서 자른다.",
   "sourceQuote": "접점이 각각 $1$개씩 존재하고, $11\\le S\\le",
   "sourceConditions": [
     {
@@ -68,7 +68,10 @@
     {
       "id": "c2",
       "condition": "가까운 쪽과 먼 쪽의 접선",
-      "mappedTo": "lines[1]"
+      "mappedTo": [
+        "lines[1]",
+        "lines[3]"
+      ]
     },
     {
       "id": "c3",
@@ -77,6 +80,6 @@
     }
   ],
   "newVisualInformation": [
-    "넓이의 최솟값·최댓값에서만 각각 한 점임을 기하적으로 비교한다."
+    "직선 l은 밑변을 포함한다. 평행한 두 접선 m과 p는 각각 접점 한 개, 중간 예 n은 원을 두 점에서 자른다."
   ]
 }

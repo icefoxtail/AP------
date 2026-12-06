@@ -167,8 +167,8 @@
       "form": "SLOPE_INTERCEPT"
     }
   ],
-  "caption": "A를 대칭이동한 점 S와 B를 직선으로 연결하면 P에서 두 거리의 합이 최소이다.",
-  "accessibilityDescription": "A를 대칭이동한 점 S와 B를 직선으로 연결하면 P에서 두 거리의 합이 최소이다.",
+  "caption": "A를 대칭이동한 점 A′와 B를 직선으로 연결하면 P에서 두 거리의 합이 최소이다.",
+  "accessibilityDescription": "A를 대칭이동한 점 A′와 B를 직선으로 연결하면 P에서 두 거리의 합이 최소이다.",
   "sourceQuote": "점 $A(2,5)$를 직선 $y=x$에 대하여 대칭이동한 점",
   "sourceConditions": [
     {
@@ -182,15 +182,19 @@
     },
     {
       "id": "c1",
-      "condition": "반사점 S와 등호를 만드는 P",
+      "condition": "반사점 A′와 등호를 만드는 P",
       "mappedTo": [
         "mathPlan.nodes.2",
         "mathPlan.nodes.3",
-        "displaySegments"
+        "displaySegments",
+        "pointNames.S"
       ]
     }
   ],
   "newVisualInformation": [
     "A를 대칭이동한 점 S와 B를 직선으로 연결하면 P에서 두 거리의 합이 최소이다."
-  ]
+  ],
+  "pointNames": {
+    "S": "A'"
+  }
 }

@@ -6,24 +6,12 @@
       "label": "첫 선택",
       "children": [
         {
-          "label": "황금 문",
-          "p": "1/4",
-          "children": [
-            {
-              "label": "바꾸면 실패",
-              "p": "1"
-            }
-          ]
+          "label": "황금 문: 교체 실패",
+          "p": "1/4"
         },
         {
-          "label": "돌멩이 문",
-          "p": "3/4",
-          "children": [
-            {
-              "label": "바꾸면 성공",
-              "p": "1"
-            }
-          ]
+          "label": "돌멩이 문: 교체 성공",
+          "p": "3/4"
         }
       ]
     }
@@ -39,7 +27,7 @@
     {
       "id": "q23-2",
       "condition": "돌멩이 문을 열어 준 다음 바꾼 결과",
-      "mappedTo": "chart.root.children[1].children"
+      "mappedTo": "chart.root.children[1].label"
     }
   ],
   "newVisualInformation": [

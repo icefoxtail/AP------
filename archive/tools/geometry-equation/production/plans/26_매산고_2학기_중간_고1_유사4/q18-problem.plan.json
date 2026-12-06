@@ -9,6 +9,27 @@
     },
     "nodes": [
       {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
         "id": "M",
         "op": "SOURCE_POINT",
         "inputs": [],
@@ -139,7 +160,7 @@
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "원래 중심과 원호 양 끝점",
+      "condition": "중심이 $(-2,-3)$이고 반지름의 길이가 $1$",
       "mappedTo": [
         "mathPlan.nodes[0]",
         "mathPlan.nodes[1]",
@@ -149,7 +170,7 @@
     },
     {
       "id": "c2",
-      "condition": "원래 왼쪽 아래 4분원호",
+      "condition": "왼쪽 아래 $\\dfrac{1}{4}$원호",
       "mappedTo": [
         "mathPlan.nodes[3]",
         "planeMarks.arcs[0]"
@@ -157,7 +178,7 @@
     },
     {
       "id": "c3",
-      "condition": "원래 두 선분",
+      "condition": "두 선분 $(-3,-3)-(-2,-3)$, $(-2,-3)-(-2,-4)$",
       "mappedTo": "displaySegments"
     }
   ],

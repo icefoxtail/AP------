@@ -194,7 +194,7 @@
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "현 AB와 중점 M",
+      "condition": "선분 $AB$의 중점 $M(5,2)$",
       "mappedTo": [
         "mathPlan.nodes[0]",
         "mathPlan.nodes[1]",
@@ -203,7 +203,7 @@
     },
     {
       "id": "c2",
-      "condition": "수직이등분선 위의 두 중심",
+      "condition": "수직이등분선의 기울기는 $\\dfrac{2}{3}$",
       "mappedTo": [
         "mathPlan.nodes[3]",
         "mathPlan.nodes[4]",
@@ -212,7 +212,7 @@
     },
     {
       "id": "c3",
-      "condition": "중심각 90도에서 계산한 같은 반지름",
+      "condition": "$2R^2=\\overline{AB}^2=52",
       "mappedTo": [
         "mathPlan.nodes[5]",
         "mathPlan.nodes[6]"
@@ -221,5 +221,9 @@
   ],
   "newVisualInformation": [
     "두 가능한 원이 동일한 현을 공유하지만 중심은 그 반대쪽에 있음을 보인다."
-  ]
+  ],
+  "pointNames": {
+    "K": "O_1",
+    "L": "O_2"
+  }
 }
