@@ -218,6 +218,8 @@
     if (!decoded || decoded.length > 512 || /[?#]/.test(decoded)) return '';
     if (/^(https?:)?\/\//i.test(decoded) || /^(javascript|data|blob):/i.test(decoded)) return '';
     if (decoded.includes('../') || decoded.includes('/./') || decoded.includes('//') || /%2e|%2f|%5c/i.test(decoded)) return '';
+    // This tracked exam name contains mathematical = and +; preserve the general guard for other paths.
+    if (decoded === 'exams/types/high/h2/기하_110_OP=mOA+nOB를만족시키는점P가나_고2_유형은행1.js') return decoded;
     return /^exams\/[a-zA-Z0-9가-힣_\-./]+\.js$/.test(decoded) ? decoded : '';
   }
 
