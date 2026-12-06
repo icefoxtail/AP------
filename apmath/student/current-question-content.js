@@ -18,7 +18,7 @@
   // 학생이 보는 칸. 번호·배점(id·number·displayNo·score·points)·메타·출처 칸은 여기에 없다 = 사본 그대로.
   const STEM_FIELDS = ['content', 'question'];
   const BODY_FIELDS = [
-    'choices', 'answer', 'solution', 'wide', 'layoutTag',
+    'choices', 'choiceColumns', 'answer', 'solution', 'wide', 'layoutTag',
     'image', 'imageAlt', 'imageSize', 'imageScale', 'images',
     'solutionImage', 'solutionImageAlt', 'solutionImageCaption', 'solutionImageSize', 'solutionImageLayout',
     'problemImage', 'problemImageAlt', 'problemImageSize',

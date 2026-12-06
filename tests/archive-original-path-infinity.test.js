@@ -20,6 +20,17 @@ test('real infinity-named exam path opens after URL query decoding', () => {
   assert.equal(normalize('archive/' + source), source);
 });
 
+test('the real vector exam filename opens without broadening the plus-sign guard', () => {
+  const source = 'exams/types/high/h2/기하_110_OP=mOA+nOB를만족시키는점P가나_고2_유형은행1.js';
+  assert.ok(fs.existsSync(path.join(root, 'archive', source)));
+  assert.equal(normalize(source), source);
+  assert.equal(normalize(new URLSearchParams(new URLSearchParams({ data: source }).toString()).get('data')), source);
+  assert.equal(normalize(encodeURIComponent(source)), source);
+  assert.equal(normalize('archive/' + source), source);
+  assert.equal(normalize(source.replace('기하_110_', '기하_111_')), '');
+  assert.equal(normalize(source + '?x=1'), '');
+});
+
 test('path traversal, external URLs, delimiters and invalid encoding remain blocked', () => {
   for (const bad of ['exams/../x.js', 'exams/%2e%2e/x.js', 'exams/%252e%252e/x.js',
     'exams/a%2f..%2fx.js', 'exams/a%252f..%252fx.js', 'exams\\x.js', 'exams/%5cx.js',

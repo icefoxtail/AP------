@@ -133,6 +133,17 @@ test('only plain exams/<name>.js paths on the same origin are downloaded and run
   assert.equal(called, 1);
 });
 
+test('the tracked vector filename is fetched from its original same-origin source', async () => {
+  const source = 'exams/types/high/h2/기하_110_OP=mOA+nOB를만족시키는점P가나_고2_유형은행1.js';
+  const requests = [];
+  const fetchImpl = async url => { requests.push(url); return { ok: true, text: async () => 'window.questionBank=[{id:4}];' }; };
+  const list = await view.fetchQuestionList(source, { fetchImpl, baseUrl: 'https://school.test/AP------/apmath/student/index.html' });
+  assert.equal(list[0].id, 4);
+  assert.equal(decodeURIComponent(new URL(requests[0]).pathname), '/AP------/archive/' + source);
+  assert.equal(view.safeExamPath(source.replace('기하_110_', '기하_111_')), '');
+  assert.equal(view.safeExamPath(source + '?x=1'), '');
+});
+
 test('a difficulty tag at the very start or end of the stem is hidden on the card; points, [보기] and inner brackets stay', () => {
   for (const tag of ['하', '중', '상', '최상']) {
     assert.equal(view.stripDifficultyTag(`[${tag}] 다음 값은?`), '다음 값은?', `leading [${tag}]`);
