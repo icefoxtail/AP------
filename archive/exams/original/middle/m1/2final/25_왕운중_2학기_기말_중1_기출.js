@@ -893,6 +893,9 @@ window.questionBank = [
   },
     {
       "id": 18,
+      "imageSize": "full",
+      "imageCaption": "1분 동안의 줄넘기 횟수에 대한 도수분포다각형",
+      "imageAlt": "줄넘기 횟수 구간 35부터 60까지 다섯 계급의 도수가 차례로 4명, 6명, 7명, 5명, 3명인 도수분포다각형이다.",
       "level": "하",
       "category": "통계",
       "originalCategory": "통계",
@@ -920,7 +923,7 @@ window.questionBank = [
       ],
       "answer": "④",
       "solution": "도수분포다각형에서 $50$회 이상인 계급의 도수를 더한다.\n그래프에서 $50$회 이상에 해당하는 도수는 $5$명과 $3$명이다.\n따라서 $5+3=8$명이므로 정답은 ④이다.",
-      "image": "assets/images/25_왕운중_2학기_기말_중1_기출/q18.png",
+      "image": "assets/images/25_왕운중_2학기_기말_중1_기출/q18-problem-reconstructed.svg",
       "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
       "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_FREQUENCY_AUDIT",
       "crossConceptKeys": [],

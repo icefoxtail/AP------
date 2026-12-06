@@ -40,6 +40,9 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "imageSize": "full",
+    "imageCaption": "네 점 A, B, C, D",
+    "imageAlt": "서로 떨어진 네 점 A, B, C, D가 표시되어 있다.",
     "level": "중",
     "category": "직선과 반직선",
     "originalCategory": "기본도형",
@@ -63,7 +66,7 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "한 점을 시작점으로 잡으면\n나머지 $3$개 점을 향하는 반직선을 만들 수 있다.\n\n시작점은 $4$개이므로\n$4\\times3=12$\n\n따라서 서로 다른 반직선은 $12$개이고\n정답은 ⑤이다.",
-    "image": "assets/images/24_연향중_2학기_중간_중1_기출/q2.png",
+    "image": "assets/images/24_연향중_2학기_중간_중1_기출/q2-problem-reconstructed.svg",
     "subUnitKey": "M1-05-BASIC_FIGURE",
     "subUnit": "점·선·면과 각",
     "subUnitConfidence": "rule_inferred",

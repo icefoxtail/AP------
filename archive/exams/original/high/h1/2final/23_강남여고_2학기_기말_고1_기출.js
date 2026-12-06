@@ -366,6 +366,8 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "imageCaption": "구간별로 직선이 이어진 함수 f의 그래프",
+    "imageAlt": "원점을 지나 x가 2, 3, 4, 5일 때 각각 y가 1, 2, 5, 4인 꺾은선 그래프이다.",
     "level": "중",
     "category": "합성함수의 그래프",
     "originalCategory": "함수",
@@ -382,8 +384,8 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "집합 $\\{x\\mid0\\le x\\le5\\}$에서 정의된 함수 $y=f(x)$의 그래프가 그림과 같을 때, $(f\\circ f)(a)=1$을 만족시키는 상수 $a$의 값은?",
-    "image": "assets/images/23_강남여고_2학기_기말_고1_기출/q12.png",
-    "imageSize": "large",
+    "image": "assets/images/23_강남여고_2학기_기말_고1_기출/q12-problem-reconstructed.svg",
+    "imageSize": "full",
     "choices": [
       "$1$",
       "$2$",

@@ -1020,6 +1020,9 @@ window.questionBank = [
   },
     {
       "id": 19,
+      "imageSize": "full",
+      "imageCaption": "원기둥 모양 케이스 안에 꼭 맞게 들어간 공 세 개",
+      "imageAlt": "원기둥 모양의 케이스 안에 같은 크기의 공 세 개가 위아래로 이어져 들어 있다.",
       "level": "중",
       "category": "입체도형의 성질",
       "originalCategory": "입체도형의 성질",
@@ -1033,7 +1036,7 @@ window.questionBank = [
         "도형"
       ],
       "wide": false,
-      "image": "assets/images/23_왕운중_2학기_기말_중1_기출/q19.png",
+      "image": "assets/images/23_왕운중_2학기_기말_중1_기출/q19-problem-reconstructed.svg",
       "content": "그림과 같이 테니스 공 $3$개가 꼭 맞게 들어가는 원기둥 모양의 케이스가 있다. 이 케이스의 부피가 $1296\\pi\\rm\\,cm^3$일 때, 테니스공 한 개의 부피는? [5점]",
       "choices": [
         "$284\\pi\\rm\\,cm^3$",

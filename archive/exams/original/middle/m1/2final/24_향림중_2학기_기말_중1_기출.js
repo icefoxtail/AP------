@@ -347,6 +347,9 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "imageSize": "full",
+    "imageCaption": "원 O의 부채꼴 AOB와 COD",
+    "imageAlt": "원 O에서 두 반지름 OA와 OB가 이루는 각이 15도이고, 반지름 OC와 OD가 다른 부채꼴을 이룬다.",
     "level": "중",
     "category": "평면도형의 성질",
     "originalCategory": "평면도형의 성질",
@@ -379,7 +382,7 @@ window.questionBank = [
     "subUnit": "평면도형의 측정",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
-    "image": "assets/images/24_향림중_2학기_기말_중1_기출/q8.png",
+    "image": "assets/images/24_향림중_2학기_기말_중1_기출/q8-problem-reconstructed.svg",
     "curriculum": "2015",
     "conceptClusterKey": "M1-06-PLANE_FIGURE_MEASURE",
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",

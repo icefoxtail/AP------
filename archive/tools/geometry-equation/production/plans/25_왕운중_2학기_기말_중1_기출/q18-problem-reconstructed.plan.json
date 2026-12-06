@@ -1,0 +1,41 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "35",
+      "40",
+      "45",
+      "50",
+      "55",
+      "60"
+    ],
+    "series": [
+      {
+        "name": "반",
+        "frequencies": [
+          4,
+          6,
+          7,
+          5,
+          3
+        ]
+      }
+    ],
+    "xTitle": "횟수(회)",
+    "yTitle": "도수(명)",
+    "grid": true
+  },
+  "caption": "1분 동안의 줄넘기 횟수에 대한 도수분포다각형",
+  "accessibilityDescription": "줄넘기 횟수 구간 35부터 60까지 다섯 계급의 도수가 차례로 4명, 6명, 7명, 5명, 3명인 도수분포다각형이다.",
+  "sourceConditions": [
+    {
+      "id": "data",
+      "condition": "35~40, 40~45, 45~50, 50~55, 55~60의 도수가 순서대로 4,6,7,5,3이다.",
+      "mappedTo": "chart"
+    }
+  ],
+  "newVisualInformation": [
+    "원본 그래프의 도수와 계급 경계를 표시한다."
+  ]
+}
