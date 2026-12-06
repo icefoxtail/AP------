@@ -1,0 +1,63 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "y=f(t)"
+      }
+    ],
+    "viewport": [
+      0.8,
+      6.4,
+      -4,
+      14
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-3"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    }
+  },
+  "sourceQuote": "t\\ge 2$에서 $t=2$, 즉",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "t\\ge 2$에서 $t=2$, 즉",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "치환 변수의 정의역이 꼭짓점에서 시작한다.",
+  "newVisualInformation": [
+    "가로축을 t로 읽으면 제한된 오른쪽 가지에서 시작점이 최소이다."
+  ]
+}

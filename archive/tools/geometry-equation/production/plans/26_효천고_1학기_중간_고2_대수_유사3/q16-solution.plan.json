@@ -1,0 +1,114 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "4"
+      ]
+    },
+    "viewport": [
+      -3,
+      4,
+      -1,
+      12
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "-1",
+          "1",
+          "8"
+        ],
+        "domain": [
+          "-3",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=8-2^x",
+        "domainStates": [
+          "NONE",
+          "CLOSED"
+        ]
+      },
+      {
+        "id": "right",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "2",
+          "7/2"
+        ],
+        "color": "WARM",
+        "label": "y=2^x"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "asym",
+          "slope": "0",
+          "intercept": "8",
+          "label": "y=8",
+          "style": "DASHED"
+        },
+        {
+          "id": "lo",
+          "slope": "0",
+          "intercept": "6",
+          "label": "y=6",
+          "style": "DASHED"
+        },
+        {
+          "id": "hi",
+          "slope": "0",
+          "intercept": "10",
+          "label": "y=10",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "D",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$t = 2^{f(x)}$ ($t > 0$)이라 치환하면",
+  "caption": "왼쪽 가지는 높이 8에 도달하지 않고 (2,4)에서 오른쪽 가지와 이어진다. n=6의 예에서 y=6은 두 가지에서, y=10은 오른쪽에서만 만나 모두 세 교점이다.",
+  "accessibilityDescription": "왼쪽 가지는 높이 8에 도달하지 않고 (2,4)에서 오른쪽 가지와 이어진다. n=6의 예에서 y=6은 두 가지에서, y=10은 오른쪽에서만 만나 모두 세 교점이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x=2에서 이어지는 두 지수식과 경계",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "점근선 및 예제 높이 6,10",
+      "mappedTo": "graphPlan.overlays.lines"
+    },
+    {
+      "id": "c3",
+      "condition": "함숫값 4의 유일점",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "최소 높이와 왼쪽 점근선 때문에 수평선의 교점 개수가 바뀌는 모습을 나타낸다."
+  ]
+}

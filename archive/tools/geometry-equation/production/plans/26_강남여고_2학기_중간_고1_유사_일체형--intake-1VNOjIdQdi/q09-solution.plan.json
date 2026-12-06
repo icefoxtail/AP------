@@ -1,0 +1,108 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      6,
+      -6,
+      6
+    ],
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "1/3",
+          "5/12"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "m",
+        "kind": "LINE",
+        "coefficients": [
+          "5/2",
+          "5/12"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "color": "WARM"
+      },
+      {
+        "id": "n",
+        "kind": "LINE",
+        "coefficients": [
+          "-11/6",
+          "5/12"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1/3"
+        },
+        {
+          "id": "L",
+          "x": "-10/13",
+          "y": "85/39"
+        },
+        {
+          "id": "R",
+          "x": "10/13",
+          "y": "-59/39"
+        }
+      ],
+      "segments": [
+        {
+          "id": "al",
+          "from": "A",
+          "to": "L",
+          "dashed": true
+        },
+        {
+          "id": "ar",
+          "from": "A",
+          "to": "R",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "기준선 양쪽에서 수직거리가 2",
+  "accessibilityDescription": "기준 직선의 양쪽에 같은 거리 2인 평행선이 하나씩 있다. 가운데 직선 위 A에서 양쪽으로 그은 선분은 서로 같은 길이다.",
+  "sourceConditions": [
+    {
+      "id": "q9-1",
+      "condition": "기준 직선과 k=30,−22 양쪽 평행선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q9-2",
+      "condition": "기준점 양쪽으로 그은 동일한 수직거리",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "기준 직선의 양쪽에 같은 거리 2인 평행선이 하나씩 있다. 가운데 직선 위 A에서 양쪽으로 그은 선분은 서로 같은 길이다."
+  ],
+  "sourceQuote": "평행한 두 직선 $5x-12y+4=0$과 $5x-12y+k=0"
+}

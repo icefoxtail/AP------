@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.25,
+      6.5,
+      -0.07,
+      1.1
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "31/5"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "base": "3/4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        4,
+        5
+      ],
+      "y": [
+        "1/4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "81/256",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "243/1024",
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "limit",
+          "slope": "0",
+          "intercept": "1/4",
+          "style": "DASHED"
+        }
+      ],
+      "segments": []
+    },
+    "axisTitles": {
+      "x": "5시간 단위",
+      "y": "남은 비율"
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 4
+    }
+  },
+  "sourceQuote": "최소 $25$시간 후부터이므로",
+  "caption": "지수 감소 곡선과 남은 비율 1/4",
+  "accessibilityDescription": "가로축 4와 5는 각각 20시간, 25시간이다. 실제 감소 곡선은 20시간에 처음의 1/4보다 높고, 25시간에는 1/4보다 낮다. 문제에서 지정한 로그 근사 계산으로 최소 자연수 시간이 25가 된다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "지수 감소 곡선과 남은 비율 1/4",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "비율이 감소하는 방향과 목표선을 아래로 통과하는 위치를 보여 준다. 실제 곡선에서 25시간 값을 정확히 1/4로 그리지 않는다."
+  ]
+}

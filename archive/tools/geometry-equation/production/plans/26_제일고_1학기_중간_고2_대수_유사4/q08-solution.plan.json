@@ -1,0 +1,71 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "1",
+          "-1",
+          "2"
+        ],
+        "domain": [
+          "9/8",
+          "9"
+        ],
+        "color": "BLUE",
+        "label": "f",
+        "base": "1/2"
+      }
+    ],
+    "viewport": [
+      0,
+      10,
+      -2,
+      6
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "asym",
+          "x": "1"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "1"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "f(x)\\text{는 감소함수이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f(x)\\text{는 감소함수이므로",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "caption": "밑이 0과 1 사이인 로그함수는 감소한다.",
+  "newVisualInformation": [
+    "대표 사례로 x가 오른쪽으로 커질 때 곡선의 높이가 내려감을 보인다."
+  ]
+}

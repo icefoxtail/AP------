@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.3,
+      5,
+      -5.2,
+      7.6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "-4"
+        ],
+        "domain": [
+          "-2",
+          "67/20"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "base": "2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "4",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "-4",
+          "coordinates": false
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "lines": [
+        {
+          "id": "l",
+          "slope": "0",
+          "intercept": "-4",
+          "style": "DASHED"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "OC",
+          "from": "O",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$\\overline{AB}=\\overline{BC}$이고",
+  "caption": "지수곡선과 점근선 사이의 삼각형 AOC",
+  "accessibilityDescription": "곡선 위 A에서 내려오는 수직선이 x축에서 B, 아래쪽 점근선에서 C를 만난다. A, O, C를 이은 대표 개형이며 가로 수치나 밑 a는 표시하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "지수곡선과 점근선 사이의 삼각형 AOC",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "곡선·원점·점근선·수직선이 만드는 삼각형의 위치 관계를 복원하되 정답 좌표와 밑은 숨긴다."
+  ]
+}

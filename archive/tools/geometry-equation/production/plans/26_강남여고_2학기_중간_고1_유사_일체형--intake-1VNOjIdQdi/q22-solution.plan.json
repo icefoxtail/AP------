@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -5,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2/4"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-2",
+          "2",
+          "-1/4"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=-(x-4)^2/4+2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": [
+        "1",
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "2",
+          "y": "1"
+        }
+      ]
+    }
+  },
+  "caption": "대칭·이동한 포물선과 공통점 하나",
+  "accessibilityDescription": "두 포물선은 x=2, y=1에서 딱 한 점에서 만난다. 원래 포물선은 위로 열리고 옮긴 포물선은 아래로 열린다.",
+  "sourceConditions": [
+    {
+      "id": "q22-1",
+      "condition": "a=1/4로 정해지는 두 포물선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q22-2",
+      "condition": "하나뿐인 공통점 (2,1)",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선은 x=2, y=1에서 딱 한 점에서 만난다. 원래 포물선은 위로 열리고 옮긴 포물선은 아래로 열린다."
+  ],
+  "sourceQuote": "포물선 $y=ax^2$을 $x$축에 대하여 대칭이동하면 $y="
+}

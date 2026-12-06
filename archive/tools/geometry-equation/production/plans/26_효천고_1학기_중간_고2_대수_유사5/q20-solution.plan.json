@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      1,
+      8.4,
+      -3.5,
+      3.2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "2",
+          "-3",
+          "0"
+        ],
+        "domain": [
+          "153/100",
+          "8"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "base": "3"
+      },
+      {
+        "id": "R",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "11/10",
+          "8"
+        ],
+        "label": "y=2",
+        "color": "WARM",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3/2",
+        6
+      ],
+      "y": [
+        2
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "6",
+          "y": "2",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "asym",
+          "x": "3/2",
+          "style": "DASHED"
+        }
+      ],
+      "segments": []
+    }
+  },
+  "sourceQuote": "$\\dfrac{3}{2}<x<6$이다.",
+  "caption": "로그곡선에서 정의역과 엄격한 위쪽 경계",
+  "accessibilityDescription": "증가하는 로그곡선은 수직 점근선 x=3/2의 오른쪽에서만 정의된다. 수평선 y=2와는 x=6에서 만나고, 두 경계 사이에서만 원래 곡선이 y=2보다 낮다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "로그곡선에서 정의역과 엄격한 위쪽 경계",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "하한은 로그의 정의역이고 상한은 비교선과의 교점이라는 서로 다른 역할을 보인다."
+  ]
+}

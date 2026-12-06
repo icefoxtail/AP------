@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -14,
+      0.5,
+      -1,
+      14
+    ],
+    "curves": [
+      {
+        "id": "r",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-16",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-14",
+          "-1"
+        ],
+        "color": "BLUE",
+        "label": "y=-16/x"
+      },
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "14",
+          "1"
+        ],
+        "domain": [
+          "-14",
+          "0"
+        ],
+        "color": "WARM",
+        "label": "y=x+14"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "m",
+          "x": "-7",
+          "label": "x=-7",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "-7-sqrt(33)",
+          "y": "7-sqrt(33)"
+        },
+        {
+          "id": "B",
+          "x": "-7+sqrt(33)",
+          "y": "7+sqrt(33)"
+        }
+      ],
+      "guides": [
+        {
+          "id": "a",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "b",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "진수 조건은 $x < 0$이고 $x > -10a$, 즉 $",
+  "caption": "a=7/5일 때 로그를 취하기 전의 두 진수 y=−16/x와 y=x+14를 그렸다. 두 교점의 x좌표는 원래 두 로그곡선 교점의 x좌표와 같고 그 평균은 −7이다. 세로 좌표는 로그를 취하기 전의 값이다.",
+  "accessibilityDescription": "a=7/5일 때 로그를 취하기 전의 두 진수 y=−16/x와 y=x+14를 그렸다. 두 교점의 x좌표는 원래 두 로그곡선 교점의 x좌표와 같고 그 평균은 −7이다. 세로 좌표는 로그를 취하기 전의 값이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a=7/5의 두 실제 진수",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "두 교점 x와 x중점",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.lines[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "로그의 일대일성으로 얻은 이차방정식의 두 음근과 그 중간 위치를 진수 그래프에서 보여 준다."
+  ]
+}

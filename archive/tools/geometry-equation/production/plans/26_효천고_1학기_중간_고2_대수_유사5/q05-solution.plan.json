@@ -1,0 +1,148 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "-15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "H",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "OP",
+      "refs": [
+        "O",
+        "P"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "OH",
+      "refs": [
+        "O",
+        "H"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "HP",
+      "refs": [
+        "H",
+        "P"
+      ],
+      "dashed": true
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rh",
+      "refs": [
+        "O",
+        "H",
+        "P"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lOH",
+        "ownerSegment": "OH",
+        "text": "8"
+      },
+      {
+        "id": "lHP",
+        "ownerSegment": "HP",
+        "text": "15"
+      },
+      {
+        "id": "lOP",
+        "ownerSegment": "OP",
+        "text": "17"
+      }
+    ]
+  },
+  "sourceQuote": "\\tan\\theta &= \\frac{\\sin\\theta}",
+  "caption": "제4사분면의 8–15–17 직각삼각형",
+  "accessibilityDescription": "양의 가로 방향으로 8, 아래로 15만큼 떨어진 점 P와 원점을 잇는다. 세로변의 길이는 15이지만 세로좌표 방향은 음수이다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "제4사분면의 8–15–17 직각삼각형",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "rightAngles",
+        "planeMarks.expressionLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 길이는 양수이고 탄젠트가 음수인 이유는 세로방향이 아래쪽이기 때문임을 보여 준다."
+  ]
+}

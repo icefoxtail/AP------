@@ -1,0 +1,111 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      8,
+      -3,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "2^(x/3)-2",
+        "domain": [
+          "-1",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "y=a^x-2"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "a",
+          "slope": "0",
+          "intercept": "-2",
+          "label": "y=-2",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "6",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "-2",
+          "coordinates": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ob",
+          "from": "O",
+          "to": "B",
+          "dashed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "aoc",
+          "points": [
+            "A",
+            "O",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 $\\overline{\\text{OB}} = 6$이고",
+  "caption": "A, B, C는 x=6인 한 수직선에서 AB=BC=2를 만족한다. 삼각형 AOC의 세로 밑변은 AC=4, 그에 대한 가로 높이는 OB=6이다.",
+  "accessibilityDescription": "A, B, C는 x=6인 한 수직선에서 AB=BC=2를 만족한다. 삼각형 AOC의 세로 밑변은 AC=4, 그에 대한 가로 높이는 OB=6이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "조건을 만족하는 지수함수의 실제 식",
+      "mappedTo": "graphPlan.curves[0].expression"
+    },
+    {
+      "id": "c2",
+      "condition": "수평 점근선",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "AB=BC 및 삼각형의 밑변·높이",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가로가 아닌 세로 AC를 밑변으로 보면 OB가 높이가 되는 이유를 나타낸다."
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "-4",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "-1/16"
+        ],
+        "color": "BLUE",
+        "label": "f(-x)",
+        "base": "2"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "4",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/16",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "f(x)",
+        "base": "2"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=4"
+      }
+    ],
+    "viewport": [
+      -5.5,
+      5.5,
+      -2.5,
+      5.5
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1/4",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "1/4",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "-4",
+          "y": "4"
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "4"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "trap",
+          "points": [
+            "A",
+            "B",
+            "D",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        4
+      ]
+    }
+  },
+  "sourceQuote": "곡선 $y=f(x)$와 직선 $y=4$의",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "곡선 $y=f(x)$와 직선 $y=4$의",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "caption": "두 로그 가지와 두 수평선에서 만나는 네 점",
+  "newVisualInformation": [
+    "교점과 사각형 배치만 표시하고 가로 위치나 길이는 쓰지 않는다."
+  ],
+  "accessibilityDescription": "로그곡선은 세로축 양쪽에 한 가지씩 있으며, 가로축의 두 교점과 높이 4의 두 교점을 연결한 사각형을 표시한다."
+}

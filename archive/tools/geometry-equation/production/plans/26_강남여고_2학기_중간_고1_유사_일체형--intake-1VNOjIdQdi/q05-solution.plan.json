@@ -1,0 +1,182 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "O",
+          "T"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "T",
+    "U",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "sTP",
+      "refs": [
+        "T",
+        "P"
+      ]
+    },
+    {
+      "id": "sPU",
+      "refs": [
+        "P",
+        "U"
+      ]
+    },
+    {
+      "id": "rad1",
+      "refs": [
+        "O",
+        "T"
+      ]
+    },
+    {
+      "id": "rad2",
+      "refs": [
+        "O",
+        "U"
+      ]
+    }
+  ],
+  "planeMarks": {},
+  "coordinateCanvas": {
+    "width": 630,
+    "height": 470
+  },
+  "displayCircles": [
+    "c"
+  ],
+  "rightAngles": [
+    {
+      "id": "r1",
+      "refs": [
+        "O",
+        "T",
+        "P"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+      "id": "r2",
+      "refs": [
+        "O",
+        "U",
+        "P"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "caption": "외부 한 점을 지나는 두 접선",
+  "accessibilityDescription": "두 접선은 (−3,1)을 지나고 각 접점에서 반지름과 수직이다. 하강하는 접선의 기울기가 −2이다.",
+  "sourceConditions": [
+    {
+      "id": "q5-1",
+      "condition": "원 중심에서 접점으로 향하는 두 반지름",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "q5-2",
+      "condition": "점 (−3,1)에서 만나는 두 접선",
+      "mappedTo": "mathPlan.nodes[3]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 접선은 (−3,1)을 지나고 각 접점에서 반지름과 수직이다. 하강하는 접선의 기울기가 −2이다."
+  ],
+  "sourceQuote": "원 $x^2+y^2=5$의 중심은 $(0,0)$, 반지름은 $"
+}

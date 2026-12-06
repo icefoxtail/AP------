@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=(x-2)^2+3"
+      }
+    ],
+    "viewport": [
+      -0.6,
+      4.7,
+      -1,
+      9
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "7"
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "3"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "7"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        3,
+        7
+      ]
+    }
+  },
+  "sourceQuote": "이므로 $3\\le f(x)\\le 7$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이므로 $3\\le f(x)\\le 7$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "두 로그에 입력되는 이차함수의 높이 범위",
+  "newVisualInformation": [
+    "증가 로그의 최댓값과 감소 로그의 최솟값이 동일한 입력 7에서 생긴다."
+  ]
+}

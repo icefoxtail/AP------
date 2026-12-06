@@ -1,0 +1,92 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "elements": [
+      {
+        "text": "4",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "8",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "12",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "16",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "20",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "1",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "2",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "5",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "10",
+        "in": [
+          "B"
+        ]
+      }
+    ],
+    "shade": "(A∪B)-(A∩B)",
+    "showUniverse": false
+  },
+  "caption": "정확히 한 집합에 포함되는 원소",
+  "accessibilityDescription": "두 집합의 공통 원소 4와 20을 제외한 양쪽 영역에 모두 7개의 원소가 있다.",
+  "sourceConditions": [
+    {
+      "id": "q21-1",
+      "condition": "공통 원소 4,20과 그 밖의 각 원소",
+      "mappedTo": "diagram.elements"
+    },
+    {
+      "id": "q21-2",
+      "condition": "합집합에서 교집합을 뺀 양쪽 영역",
+      "mappedTo": "diagram.shade"
+    }
+  ],
+  "newVisualInformation": [
+    "두 집합의 공통 원소 4와 20을 제외한 양쪽 영역에 모두 7개의 원소가 있다."
+  ],
+  "sourceQuote": "$A=\\{4, 8, 12, 16, 20\\}$이므로 $n(A)="
+}

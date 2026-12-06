@@ -1,0 +1,119 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "n",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "10",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true,
+        "label": "진수가 음수"
+      },
+      {
+        "kind": "POINTS",
+        "label": "진수가 0",
+        "points": [
+          {
+            "id": "P0",
+            "value": "2",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P1",
+            "value": "10",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "홀수",
+        "points": [
+          {
+            "id": "P0",
+            "value": "3",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P1",
+            "value": "5",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P2",
+            "value": "7",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P3",
+            "value": "9",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P4",
+            "value": "11",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "진수가 음인 짝수",
+        "points": [
+          {
+            "id": "P0",
+            "value": "4",
+            "hideName": true,
+            "showValue": true,
+            "style": "HOLLOW"
+          },
+          {
+            "id": "P1",
+            "value": "6",
+            "hideName": true,
+            "showValue": true,
+            "style": "HOLLOW"
+          },
+          {
+            "id": "P2",
+            "value": "8",
+            "hideName": true,
+            "showValue": true,
+            "style": "HOLLOW"
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이면 } A(n)<0\\text{이고",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "두 근 2와 10 사이에서 진수의 부호가 음수이다.",
+  "newVisualInformation": [
+    "홀수는 부호에 상관없이 한 개이고, 사이의 짝수 4,6,8은 실근이 없음을 표시한다."
+  ]
+}

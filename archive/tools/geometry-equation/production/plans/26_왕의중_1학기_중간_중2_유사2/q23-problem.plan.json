@@ -1,0 +1,92 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 4,
+        "depth": 1
+      },
+      "height": 12,
+      "names": "........"
+    },
+    {
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 3,
+        "depth": 2
+      },
+      "height": 18,
+      "names": "....."
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "s1#b0",
+        "s1#b1"
+      ],
+      "label": "4a"
+    },
+    {
+      "edge": [
+        "s1#b1",
+        "s1#b2"
+      ],
+      "label": "b"
+    },
+    {
+      "edge": [
+        "s1#b1",
+        "s1#t1"
+      ],
+      "label": "8a+4b"
+    },
+    {
+      "edge": [
+        "s2#b0",
+        "s2#b1"
+      ],
+      "label": "3a"
+    },
+    {
+      "edge": [
+        "s2#b1",
+        "s2#b2"
+      ],
+      "label": "2b"
+    }
+  ],
+  "solidCaption": {
+    "text": "직육면체와 사각뿔"
+  },
+  "caption": "직육면체와 사각뿔의 주어진 밑면 길이, 직육면체의 높이를 나타낸 모식도이다.",
+  "accessibilityDescription": "직육면체와 사각뿔의 주어진 밑면 길이, 직육면체의 높이를 나타낸 모식도이다.",
+  "sourceQuote": "[서답형 3] 밑면의 가로의 길이가 $4a$, 세로의 길이가",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "원래 직육면체의 세 치수",
+      "mappedTo": [
+        "solids.0",
+        "dims.0",
+        "dims.1",
+        "dims.2"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "사각뿔 밑면의 두 치수",
+      "mappedTo": [
+        "solids.1",
+        "dims.3",
+        "dims.4"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직육면체와 사각뿔의 주어진 밑면 길이, 직육면체의 높이를 나타낸 모식도이다."
+  ]
+}

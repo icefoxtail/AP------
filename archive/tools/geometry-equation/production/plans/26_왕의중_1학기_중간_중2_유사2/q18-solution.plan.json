@@ -1,0 +1,55 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "color": "WARM"
+      }
+    ]
+  },
+  "caption": "두 해집합의 오른쪽 반직선이 같으려면 닫힌 시작점이 모두 −4여야 한다.",
+  "accessibilityDescription": "두 해집합의 오른쪽 반직선이 같으려면 닫힌 시작점이 모두 −4여야 한다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "첫째 부등식의 닫힌 시작점",
+      "mappedTo": [
+        "numberLine.rows.0.pieces.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "둘째 부등식과 일치하는 닫힌 시작점",
+      "mappedTo": [
+        "numberLine.rows.1.pieces.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 해집합의 오른쪽 반직선이 같으려면 닫힌 시작점이 모두 −4여야 한다."
+  ]
+}

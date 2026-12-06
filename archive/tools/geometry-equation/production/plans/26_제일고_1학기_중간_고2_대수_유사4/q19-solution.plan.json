@@ -1,0 +1,60 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "ratePi": "1/3",
+    "coefficients": [
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "11/2",
+        "11"
+      ],
+      "states": [
+        "OPEN",
+        "CLOSED"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "n11",
+        "slope": "-2/11",
+        "intercept": "1",
+        "intersectionCount": 3,
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        6,
+        9
+      ],
+      "y": [
+        -1
+      ]
+    },
+    "displaySize": "full"
+  },
+  "sourceQuote": "교점이 $3$개인 것은 $11,18,19",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "교점이 $3$개인 것은 $11,18,19",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "caption": "n=11의 제4사분면 교점 하나와 두 개",
+  "newVisualInformation": [
+    "x>11/2인 구간에서 첫 음의 가지에 하나, 다음 음의 가지에 둘이 생기는 대표 사례이다."
+  ]
+}
