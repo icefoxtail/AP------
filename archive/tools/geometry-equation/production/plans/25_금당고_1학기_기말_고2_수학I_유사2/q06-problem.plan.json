@@ -1,0 +1,165 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "8"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "B",
+    "A"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aC",
+        "refs": [
+          "A",
+          "C",
+          "B"
+        ],
+        "value": 30,
+        "label": "30"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "ac",
+        "ownerSegment": "sCA",
+        "text": "16",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bc",
+        "ownerSegment": "sBC",
+        "text": "7",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 390
+  },
+  "sourceQuote": "그림과 같이 $\\triangle\\mathrm{ABC}$에서 $\\o",
+  "caption": "두 변 AC=16, BC=7과 ∠C=30°",
+  "accessibilityDescription": "삼각형 ABC에 변 AC 16, 변 BC 7, 두 변 사이의 C각 30도만 표시한다. 꼭짓점 B가 둔각인 원문 길이 비를 유지한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 변과 끼인각의 정확한 실현",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.expressionLabels",
+        "planeMarks.angles",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "높이 보조선이나 넓이는 표시하지 않음"
+  ]
+}

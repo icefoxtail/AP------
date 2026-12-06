@@ -1,0 +1,119 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.4,
+      4.4,
+      -1.35,
+      1.45
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "cos(pi*x/2)",
+        "label": "y=t(x)",
+        "color": "BLUE",
+        "domain": [
+          "0",
+          "4"
+        ]
+      },
+      {
+        "id": "d",
+        "kind": "LINE",
+        "coefficients": [
+          "-1/2",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=-1/2",
+        "color": "WARM",
+        "style": "DASHED"
+      },
+      {
+        "id": "u",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=1",
+        "color": "VIOLET",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "y": [
+        -1,
+        "-1/2",
+        1
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0",
+          "unnamed": true,
+          "color": "BLUE"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "-1",
+          "unnamed": true,
+          "marker": "OPEN",
+          "color": "WARM"
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "0",
+          "unnamed": true,
+          "color": "BLUE"
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "1",
+          "unnamed": true,
+          "marker": "OPEN",
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "자연수 $k$에 대하여 $\\cos\\dfrac{k\\pi}{2}$는 ",
+  "caption": "한 주기 정수점에서 열린 높이 범위에 드는 것은 홀수뿐",
+  "accessibilityDescription": "코사인 cos(πx/2)의 한 주기에서 자연수 1,2,3,4의 높이는 각각 0,−1,0,1이다. 하한 −1/2와 상한 1을 제외하므로 채운 두 점만 조건을 만족하고, 이후 같은 주기가 반복된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 주기 정수점에서 열린 높이 범위에 드는 것은 홀수뿐",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x=4에서 y=1인 경계가 제외된다는 점을 빈 원으로 표시"
+  ]
+}

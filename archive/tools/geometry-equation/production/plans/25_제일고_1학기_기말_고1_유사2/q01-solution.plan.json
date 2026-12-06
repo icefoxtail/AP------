@@ -1,0 +1,118 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "첫째 차가 0 미만"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "-6",
+                "-2"
+              ]
+            }
+          ],
+          "breakpoints": [],
+          "sourceDomain": {
+            "kind": "INTERVAL",
+            "range": [
+              "-5",
+              "2"
+            ],
+            "states": [
+              "CLOSED",
+              "CLOSED"
+            ]
+          },
+          "requiredPoints": [],
+          "axisTickValues": {
+            "x": [
+              "-3"
+            ],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "R",
+                "x": "-3",
+                "y": "0",
+                "coordinates": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "양쪽 조건의 공통 범위"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "variable": "x",
+          "rows": [
+            {
+              "kind": "SET",
+              "label": "첫째",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "-3",
+                    "state": "OPEN"
+                  },
+                  "hi": null
+                }
+              ],
+              "hideSetLabel": true
+            },
+            {
+              "kind": "SET",
+              "label": "둘째",
+              "pieces": [
+                {
+                  "lo": null,
+                  "hi": {
+                    "value": "3",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "hideSetLabel": true
+            },
+            {
+              "kind": "RESULT",
+              "label": "공통 범위",
+              "hideSetLabel": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "주어진 연립부등식을 두 개의 부등식으로 나누어 각각 푼다.",
+  "caption": "첫째 조건은 −3보다 큰 수, 둘째 조건은 3 이하인 수다. 두 조건에 공통인 범위에서 가장 작은 정수는 −2이다.",
+  "accessibilityDescription": "첫째 조건은 −3보다 큰 수, 둘째 조건은 3 이하인 수다. 두 조건에 공통인 범위에서 가장 작은 정수는 −2이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 부등식에서 왼쪽과 가운데 식의 차 및 영점",
+      "mappedTo": "panels[0].plan.graphPlan.pieces[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "두 부등식의 열린·닫힌 경계와 교집합",
+      "mappedTo": "panels[1].plan.numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "−3은 해에서 제외하고 3은 포함하므로 정수의 최솟값은 경계값과 다르다."
+  ]
+}

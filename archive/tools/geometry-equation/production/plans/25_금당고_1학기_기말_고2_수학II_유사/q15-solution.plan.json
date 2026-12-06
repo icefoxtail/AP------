@@ -1,0 +1,99 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "2",
+          "0"
+        ]
+      },
+      {
+        "coefficients": [
+          "6",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "coefficients": [
+          "30",
+          "-3",
+          "0"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "3",
+        "y": "6"
+      },
+      {
+        "x": "8",
+        "y": "6"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "10"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 3,
+        "y": 6
+      },
+      {
+        "id": "C",
+        "x": 8,
+        "y": 6
+      },
+      {
+        "id": "D",
+        "x": 10,
+        "y": 0
+      }
+    ]
+  },
+  "sourceQuote": "멈추는 시각은 $t=10$이다. 이동 거리는 $\\int_8^{1",
+  "sourceConditions": [
+    {
+      "id": "velocity",
+      "condition": "가속·등속·감속 구간의 속도식",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "cut",
+      "condition": "가속이 바뀌는 시각 3과 8",
+      "mappedTo": "graphPlan.breakpoints"
+    },
+    {
+      "id": "stop",
+      "condition": "속도가 다시 0이 되는 시각 10",
+      "mappedTo": "graphPlan.sourceDomain"
+    }
+  ],
+  "caption": "속도 그래프 아래에 처음 삼각형, 가운데 직사각형, 마지막 삼각형이 놓인다.",
+  "accessibilityDescription": "시각 0부터 3분까지 속도가 6으로 증가하고 8분까지 유지된다. 이후 줄어들어 10분에 멈춘다. 세 부분에서 가로축과 속도 그래프 사이의 넓이를 더하면 이동 거리이다.",
+  "newVisualInformation": [
+    "가속도 자체가 아니라 속도의 정적분에서 세 덩어리의 길이를 구별한다."
+  ]
+}

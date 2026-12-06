@@ -1,0 +1,46 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "faces": 6,
+    "cell": "SUM",
+    "highlightGroups": [
+      {
+        "highlight": {
+          "expr": "a+b",
+          "in": [
+            5
+          ]
+        },
+        "tone": 1
+      },
+      {
+        "highlight": {
+          "expr": "a+b",
+          "in": [
+            10
+          ]
+        },
+        "tone": 2
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "눈의 합이 $5$ 또는 $10$인 경우를 각각 ",
+      "mappedTo": [
+        "chart.faces",
+        "chart.highlightGroups",
+        "chart.cell"
+      ]
+    }
+  ],
+  "caption": "두 주사위 합이 5인 네 칸과 10인 세 칸을 농도로 구별한다.",
+  "accessibilityDescription": "두 주사위 합이 5인 네 칸과 10인 세 칸을 농도로 구별한다.",
+  "newVisualInformation": [
+    "서로 다른 두 6면 주사위의 표본공간 36칸.",
+    "a+b=5에서 4칸, a+b=10에서 3칸.",
+    "각 칸에는 눈의 합."
+  ]
+}

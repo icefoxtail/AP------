@@ -1,0 +1,354 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "inner",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "outer",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "I0",
+    "I1",
+    "I2",
+    "I3",
+    "U0",
+    "U1",
+    "U2",
+    "U3"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "inner",
+    "outer"
+  ],
+  "displaySegments": [
+    {
+      "id": "rad0",
+      "refs": [
+        "I0",
+        "U0"
+      ]
+    },
+    {
+      "id": "rad1",
+      "refs": [
+        "I1",
+        "U1"
+      ]
+    },
+    {
+      "id": "rad2",
+      "refs": [
+        "I2",
+        "U2"
+      ]
+    },
+    {
+      "id": "rad3",
+      "refs": [
+        "I3",
+        "U3"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "O",
+    "I0",
+    "I1",
+    "I2",
+    "I3",
+    "U0",
+    "U1",
+    "U2",
+    "U3"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "labelA",
+        "at": [
+          0,
+          0
+        ],
+        "anchor": "CENTER",
+        "text": "A",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "labelB",
+        "at": [
+          2.5,
+          2.5
+        ],
+        "anchor": "CENTER",
+        "text": "B",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "labelC",
+        "at": [
+          2.5,
+          -2.5
+        ],
+        "anchor": "CENTER",
+        "text": "C",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "labelD",
+        "at": [
+          -2.5,
+          -2.5
+        ],
+        "anchor": "CENTER",
+        "text": "D",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "labelE",
+        "at": [
+          -2.5,
+          2.5
+        ],
+        "anchor": "CENTER",
+        "text": "E",
+        "labelKind": "MATH"
+      }
+    ]
+  },
+  "figureRole": "problem",
+  "sourceQuote": "중앙의 원형 영역 $A$를 $4$개의 부채꼴 영역 $B, C, D, E",
+  "caption": "중앙은 원형 영역 A이고, 그 바깥쪽의 네 영역은 위쪽 오른편부터 시계 방향으로 B, C, D, E이다.",
+  "accessibilityDescription": "중앙은 원형 영역 A이고, 그 바깥쪽의 네 영역은 위쪽 오른편부터 시계 방향으로 B, C, D, E이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "동심원 안쪽의 중앙 A와 바깥 원",
+      "mappedTo": [
+        "displayCircles",
+        "planeMarks.textLabels[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "시계 방향으로 접하는 네 영역 이름과 경계",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.textLabels[1]",
+        "planeMarks.textLabels[2]",
+        "planeMarks.textLabels[3]",
+        "planeMarks.textLabels[4]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "중앙의 네 인접 관계와 바깥의 순환 인접 관계만 보여 주고 색 배정은 하지 않는다."
+  ]
+}

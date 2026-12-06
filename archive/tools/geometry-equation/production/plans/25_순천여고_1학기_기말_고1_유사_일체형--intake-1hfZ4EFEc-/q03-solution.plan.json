@@ -1,0 +1,61 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "하한",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "상한",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "교집합"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "공통 범위 확인"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이므로 $-2\\le a\\le4$이다. 정답은 ①",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "caption": "판별식의 인수 두 개가 만든 닫힌 매개변수 구간.",
+  "accessibilityDescription": "판별식의 인수 두 개가 만든 닫힌 매개변수 구간.",
+  "newVisualInformation": [
+    "(a−4)(a+2)≤0의 왼쪽 끝 −2 포함.",
+    "오른쪽 끝 4 포함.",
+    "공통 범위 [−2,4]."
+  ]
+}

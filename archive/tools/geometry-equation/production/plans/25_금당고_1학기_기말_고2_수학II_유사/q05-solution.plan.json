@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-4",
+          "5",
+          "-1"
+        ],
+        "domain": [
+          "1/2",
+          "9/2"
+        ],
+        "label": "y=-x^2+5x-4",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      0.35,
+      4.65,
+      -2.5,
+      2.8
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "4"
+      ],
+      "y": []
+    },
+    "overlays": {},
+    "regions": [
+      {
+        "id": "area",
+        "between": [
+          "f",
+          "axis"
+        ],
+        "from": "1",
+        "to": "4",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "sourceQuote": "구간 $[1,4]$에서 $-x^2+5x-4\\ge 0$이므로 구하",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "주어진 이차식의 포물선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "area",
+      "condition": "두 x절편 사이의 넓이",
+      "mappedTo": "graphPlan.regions[0]"
+    }
+  ],
+  "caption": "가로좌표 1부터 4까지 포물선과 가로축 사이를 색칠했다.",
+  "accessibilityDescription": "포물선과 가로축이 가로좌표 1과 4에서 만나고, 그 사이에서는 곡선이 가로축 아래로 내려가지 않는다.",
+  "newVisualInformation": [
+    "적분 구간과 곡선이 가로축 위에 있는 관계를 표시한다."
+  ]
+}

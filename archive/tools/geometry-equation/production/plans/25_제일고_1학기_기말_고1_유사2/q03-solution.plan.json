@@ -1,0 +1,117 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.35,
+      1.45,
+      -3.9,
+      11.8
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1"
+      ],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "under",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "-2",
+          "-1"
+        ],
+        "domain": [
+          "-305/100",
+          "120/100"
+        ],
+        "color": "VIOLET",
+        "label": "a=1"
+      },
+      {
+        "id": "flat",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-305/100",
+          "120/100"
+        ],
+        "color": "GREEN",
+        "label": "a=2"
+      },
+      {
+        "id": "good",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "4",
+          "2"
+        ],
+        "domain": [
+          "-305/100",
+          "120/100"
+        ],
+        "color": "BLUE",
+        "label": "a=4"
+      },
+      {
+        "id": "boundary",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "8",
+          "4"
+        ],
+        "domain": [
+          "-270/100",
+          "75/100"
+        ],
+        "color": "WARM",
+        "label": "a=6"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "K",
+          "x": "-1",
+          "y": "0"
+        }
+      ],
+      "lines": [
+        {
+          "id": "axis",
+          "x": "-1",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "최고차항의 계수가 $0$인 경우와 $0$이 아닌 경우로 나누어 생각한다",
+  "caption": "a=2일 때는 포물선이 아닌 양의 상수이다. a=4의 포물선은 x축 위에, a=6의 포물선은 x축과 접한다.",
+  "accessibilityDescription": "a=2일 때는 포물선이 아닌 양의 상수이다. a=4의 포물선은 x축 위에, a=6의 포물선은 x축과 접한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "계수가 음수·0·양수인 네 사례",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "엄격한 부등식에서 제외할 a=6의 접점",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.lines[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이차항이 사라지는 a=2를 판별식으로 판단하는 다른 경우와 나누어 읽는다."
+  ]
+}

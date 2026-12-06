@@ -1,0 +1,128 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "-3"
+        ],
+        "domain": [
+          "-4",
+          "-2"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "m",
+        "kind": "LINE",
+        "coefficients": [
+          "14",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "r",
+        "kind": "LINE",
+        "coefficients": [
+          "-10",
+          "3"
+        ],
+        "domain": [
+          "6",
+          "9"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "t",
+        "kind": "LINE",
+        "coefficients": [
+          "11",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "9"
+        ],
+        "label": "y=11",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -5,
+      10,
+      -1,
+      24
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        3,
+        6,
+        7
+      ],
+      "y": [
+        11
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "11",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "7",
+          "y": "11",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "a",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "b",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "합치면 $3\\le x\\le7$이므로 $M=7, ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "합치면 $3\\le x\\le7$이므로 $M=7, ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "caption": "세 일차 조각을 기준선 y=11과 비교하여 x=3,7 사이가 조건을 만족함을 읽는다.",
+  "accessibilityDescription": "세 일차 조각을 기준선 y=11과 비교하여 x=3,7 사이가 조건을 만족함을 읽는다.",
+  "newVisualInformation": [
+    "x≤−2에서 10−3x, −2≤x≤6에서 14−x, x≥6에서 3x−10; 기준 높이 11.",
+    "(3,11),(7,11), 두 끝점 모두 포함.",
+    "x축으로 정사영해 3과 7을 구별."
+  ]
+}

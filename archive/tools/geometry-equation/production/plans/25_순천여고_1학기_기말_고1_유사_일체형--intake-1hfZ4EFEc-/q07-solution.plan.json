@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-9",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "4"
+        ],
+        "label": "y=x^2-9",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "3",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "4"
+        ],
+        "label": "y=x^2+3x",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -6,
+      5,
+      -11,
+      9
+    ],
+    "axisTickValues": {
+      "x": [
+        -3,
+        3
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "공통근을 $\\alpha$라 하고 두 식을 빼면 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "공통근을 $\\alpha$라 하고 두 식을 빼면 ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "두 이차식의 공통 x절편 하나와 서로 다른 나머지 두 x절편의 간격을 보여 준다.",
+  "accessibilityDescription": "두 이차식의 공통 x절편 하나와 서로 다른 나머지 두 x절편의 간격을 보여 준다.",
+  "newVisualInformation": [
+    "a=0,b=−3에서 y=x²−9와 y=x²+3x.",
+    "공통 −3, 나머지 0과 3."
+  ]
+}

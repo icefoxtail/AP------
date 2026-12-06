@@ -1,0 +1,142 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "5",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "-5",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "0"
+      },
+      {
+        "x": "2",
+        "y": "3"
+      },
+      {
+        "x": "5",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-4",
+        "8"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-3",
+        "y": "2"
+      },
+      {
+        "id": "B",
+        "x": "1",
+        "y": "2"
+      },
+      {
+        "id": "C",
+        "x": "3",
+        "y": "2"
+      },
+      {
+        "id": "D",
+        "x": "7",
+        "y": "2"
+      },
+      {
+        "id": "U",
+        "x": "-1",
+        "y": "0"
+      },
+      {
+        "id": "V",
+        "x": "2",
+        "y": "3"
+      },
+      {
+        "id": "W",
+        "x": "5",
+        "y": "0"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "1",
+        "2",
+        "3",
+        "7"
+      ],
+      "y": [
+        "2"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "y",
+          "slope": "0",
+          "intercept": "2",
+          "style": "DASHED",
+          "label": "y=2"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "바깥쪽 절댓값을 먼저 풀면 $-2\\le |x-2|-3\\le 2$이므로",
+  "caption": "높이 2 이하인 부분은 왼쪽 −3에서 1까지와 오른쪽 3에서 7까지이다. 중앙 x=2는 높이 3이라 포함되지 않는다.",
+  "accessibilityDescription": "높이 2 이하인 부분은 왼쪽 −3에서 1까지와 오른쪽 3에서 7까지이다. 중앙 x=2는 높이 3이라 포함되지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "겹절댓값이 나타내는 네 선분과 세 꺾이는 점",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "수평선 y=2과 네 경계 교점",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽과 오른쪽 해 구간 사이에서 가운데 정수 2가 빠지는 이유를 보인다."
+  ]
+}

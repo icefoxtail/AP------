@@ -1,0 +1,52 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "4의 출현 횟수",
+      "children": [
+        {
+          "label": "네 번 1가지"
+        },
+        {
+          "label": "세 번 8가지"
+        },
+        {
+          "label": "두 번 28가지",
+          "children": [
+            {
+              "label": "한 칸 건너 8"
+            },
+            {
+              "label": "양 끝 4"
+            },
+            {
+              "label": "끝에서 붙음 12"
+            },
+            {
+              "label": "가운데에서 붙음 4"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "4의 개수와 두 번 나올 때의 위치",
+  "accessibilityDescription": "4가 네 번인 경우 1, 세 번인 경우 8이다. 두 번이면 한 칸 건너 8, 양 끝 4, 한쪽 끝에서 연속 12, 가운데 연속 4로 나뉜다.",
+  "newVisualInformation": [
+    "4가 네 번인 경우 1, 세 번인 경우 8이다. 두 번이면 한 칸 건너 8, 양 끝 4, 한쪽 끝에서 연속 12, 가운데 연속 4로 나뉜다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q17-1",
+      "condition": "4의 출현 횟수별 경우",
+      "mappedTo": "chart.root.children"
+    },
+    {
+      "id": "q17-2",
+      "condition": "4가 두 번일 때 위치를 나눈 네 경우",
+      "mappedTo": "chart.root.children[2].children"
+    }
+  ],
+  "sourceQuote": "숫자 4의 개수에 따라 나누면\n\n- 4가 4번: $(4,4,4"
+}

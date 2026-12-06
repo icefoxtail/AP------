@@ -1,0 +1,868 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "B와 D의 색이 같을 때"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "I0",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "I1",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "I2",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "I3",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "U0",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "U1",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "U2",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "U3",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "inner",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "2"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "outer",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "5"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "I0",
+          "I1",
+          "I2",
+          "I3",
+          "U0",
+          "U1",
+          "U2",
+          "U3"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "inner",
+          "outer"
+        ],
+        "displaySegments": [
+          {
+            "id": "rad0",
+            "refs": [
+              "I0",
+              "U0"
+            ]
+          },
+          {
+            "id": "rad1",
+            "refs": [
+              "I1",
+              "U1"
+            ]
+          },
+          {
+            "id": "rad2",
+            "refs": [
+              "I2",
+              "U2"
+            ]
+          },
+          {
+            "id": "rad3",
+            "refs": [
+              "I3",
+              "U3"
+            ]
+          }
+        ],
+        "hiddenPointNames": [
+          "O",
+          "I0",
+          "I1",
+          "I2",
+          "I3",
+          "U0",
+          "U1",
+          "U2",
+          "U3"
+        ],
+        "hiddenPointStyle": "NONE",
+        "planeMarks": {
+          "textLabels": [
+            {
+              "id": "labelA",
+              "at": [
+                0,
+                0
+              ],
+              "anchor": "CENTER",
+              "text": "A",
+              "labelKind": "MATH"
+            },
+            {
+              "id": "labelB",
+              "at": [
+                2.5,
+                2.5
+              ],
+              "anchor": "CENTER",
+              "text": "B",
+              "labelKind": "MATH"
+            },
+            {
+              "id": "labelC",
+              "at": [
+                2.5,
+                -2.5
+              ],
+              "anchor": "CENTER",
+              "text": "C",
+              "labelKind": "MATH"
+            },
+            {
+              "id": "labelD",
+              "at": [
+                -2.5,
+                -2.5
+              ],
+              "anchor": "CENTER",
+              "text": "D",
+              "labelKind": "MATH"
+            },
+            {
+              "id": "labelE",
+              "at": [
+                -2.5,
+                2.5
+              ],
+              "anchor": "CENTER",
+              "text": "E",
+              "labelKind": "MATH"
+            }
+          ],
+          "regions": [
+            {
+              "id": "center",
+              "fill": "MEDIUM",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "I0",
+                    "steps": [
+                      {
+                        "to": "I0",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bandB",
+              "fill": "BLUE",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "U0",
+                    "steps": [
+                      {
+                        "to": "U1",
+                        "arc": {
+                          "center": "O",
+                          "side": "CW"
+                        }
+                      },
+                      {
+                        "to": "I1"
+                      },
+                      {
+                        "to": "I0",
+                        "arc": {
+                          "center": "O",
+                          "side": "CCW"
+                        }
+                      },
+                      {
+                        "to": "U0"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bandD",
+              "fill": "BLUE",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "U2",
+                    "steps": [
+                      {
+                        "to": "U3",
+                        "arc": {
+                          "center": "O",
+                          "side": "CW"
+                        }
+                      },
+                      {
+                        "to": "I3"
+                      },
+                      {
+                        "to": "I2",
+                        "arc": {
+                          "center": "O",
+                          "side": "CCW"
+                        }
+                      },
+                      {
+                        "to": "U2"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "B와 D의 색이 다를 때"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "I0",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "I1",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "I2",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "I3",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "U0",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "U1",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "U2",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "U3",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "inner",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "2"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "outer",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "5"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "I0",
+          "I1",
+          "I2",
+          "I3",
+          "U0",
+          "U1",
+          "U2",
+          "U3"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "inner",
+          "outer"
+        ],
+        "displaySegments": [
+          {
+            "id": "rad0",
+            "refs": [
+              "I0",
+              "U0"
+            ]
+          },
+          {
+            "id": "rad1",
+            "refs": [
+              "I1",
+              "U1"
+            ]
+          },
+          {
+            "id": "rad2",
+            "refs": [
+              "I2",
+              "U2"
+            ]
+          },
+          {
+            "id": "rad3",
+            "refs": [
+              "I3",
+              "U3"
+            ]
+          }
+        ],
+        "hiddenPointNames": [
+          "O",
+          "I0",
+          "I1",
+          "I2",
+          "I3",
+          "U0",
+          "U1",
+          "U2",
+          "U3"
+        ],
+        "hiddenPointStyle": "NONE",
+        "planeMarks": {
+          "textLabels": [
+            {
+              "id": "labelA",
+              "at": [
+                0,
+                0
+              ],
+              "anchor": "CENTER",
+              "text": "A",
+              "labelKind": "MATH"
+            },
+            {
+              "id": "labelB",
+              "at": [
+                2.5,
+                2.5
+              ],
+              "anchor": "CENTER",
+              "text": "B",
+              "labelKind": "MATH"
+            },
+            {
+              "id": "labelC",
+              "at": [
+                2.5,
+                -2.5
+              ],
+              "anchor": "CENTER",
+              "text": "C",
+              "labelKind": "MATH"
+            },
+            {
+              "id": "labelD",
+              "at": [
+                -2.5,
+                -2.5
+              ],
+              "anchor": "CENTER",
+              "text": "D",
+              "labelKind": "MATH"
+            },
+            {
+              "id": "labelE",
+              "at": [
+                -2.5,
+                2.5
+              ],
+              "anchor": "CENTER",
+              "text": "E",
+              "labelKind": "MATH"
+            }
+          ],
+          "regions": [
+            {
+              "id": "center",
+              "fill": "MEDIUM",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "I0",
+                    "steps": [
+                      {
+                        "to": "I0",
+                        "arc": {
+                          "center": "O",
+                          "side": "FULL"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bandB",
+              "fill": "BLUE",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "U0",
+                    "steps": [
+                      {
+                        "to": "U1",
+                        "arc": {
+                          "center": "O",
+                          "side": "CW"
+                        }
+                      },
+                      {
+                        "to": "I1"
+                      },
+                      {
+                        "to": "I0",
+                        "arc": {
+                          "center": "O",
+                          "side": "CCW"
+                        }
+                      },
+                      {
+                        "to": "U0"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bandD",
+              "fill": "WARM",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "U2",
+                    "steps": [
+                      {
+                        "to": "U3",
+                        "arc": {
+                          "center": "O",
+                          "side": "CW"
+                        }
+                      },
+                      {
+                        "to": "I3"
+                      },
+                      {
+                        "to": "I2",
+                        "arc": {
+                          "center": "O",
+                          "side": "CCW"
+                        }
+                      },
+                      {
+                        "to": "U2"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "모든 영역과 인접한 중앙 영역 $A$에 칠할 색을 고르는 방법은 $5$",
+  "caption": "두 경우 모두 중앙 A는 회색으로 먼저 정했다. 왼쪽은 B와 D가 같은 파랑이며, 오른쪽은 B가 파랑, D가 주황이다. C와 E는 각각 맞닿은 영역에 쓰인 색을 피한다.",
+  "accessibilityDescription": "두 경우 모두 중앙 A는 회색으로 먼저 정했다. 왼쪽은 B와 D가 같은 파랑이며, 오른쪽은 B가 파랑, D가 주황이다. C와 E는 각각 맞닿은 영역에 쓰인 색을 피한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 패널의 같은 중앙색과 같은/다른 B,D 색",
+      "mappedTo": [
+        "panels[0].plan.planeMarks.regions",
+        "panels[1].plan.planeMarks.regions"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "색을 선택할 C,E의 위치 및 인접 경계",
+      "mappedTo": [
+        "panels[0].plan.displaySegments",
+        "panels[1].plan.displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "마주 보는 B와 D를 먼저 고르면 C와 E는 각각 금지색이 2가지 또는 3가지가 된다."
+  ]
+}

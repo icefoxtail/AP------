@@ -1,0 +1,115 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "-x^3/9+2*x^2/3",
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      },
+      {
+        "id": "top",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "style": "SOLID",
+        "label": "y=3"
+      }
+    ],
+    "viewport": [
+      -0.22,
+      3.32,
+      -0.21,
+      3.36
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "right",
+          "x": "3",
+          "label": "x=3"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "3",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "complement",
+        "between": [
+          "f",
+          "top"
+        ],
+        "from": "0",
+        "to": "3",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "sourceQuote": "역함수 그래프의 대칭성에 의해  \n$$\\int_0^3 g(x)\\",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "주어진 함수의 정확한 구간과 곡선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "line",
+      "condition": "대칭의 기준인 y=x",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "square",
+      "condition": "정사각형의 윗변과 오른쪽 변",
+      "mappedTo": "graphPlan.curves[2]"
+    },
+    {
+      "id": "comp",
+      "condition": "역함수 아래와 대칭인 정사각형의 나머지",
+      "mappedTo": "graphPlan.regions[0]"
+    }
+  ],
+  "caption": "표시한 영역을 y=x에 대하여 반사하면 역함수 아래의 영역이 된다.",
+  "accessibilityDescription": "한 변이 3인 정사각형에서 f는 대각선 아래에 있다. f 위쪽의 색칠한 부분을 대각선에 대하여 뒤집으면 역함수 아래의 영역과 포개진다.",
+  "newVisualInformation": [
+    "역함수를 근사해 새 곡선으로 그리지 않고, 정확한 여집합의 넓이로 계산하는 관계를 보인다."
+  ]
+}

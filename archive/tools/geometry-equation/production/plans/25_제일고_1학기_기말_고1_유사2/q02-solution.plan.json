@@ -1,0 +1,133 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "둘째 부등식의 이차식"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "-3",
+            "-2",
+            "1"
+          ],
+          "domain": [
+            -3.4,
+            5.4
+          ],
+          "viewport": [
+            -3.8,
+            5.7,
+            -5.5,
+            15
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-1",
+                "y": "0",
+                "coordinates": true
+              },
+              {
+                "id": "B",
+                "x": "3",
+                "y": "0",
+                "coordinates": true
+              }
+            ]
+          },
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": 1,
+              "y": -4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "닫힌 범위와 열린 범위"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "variable": "x",
+          "rows": [
+            {
+              "kind": "SET",
+              "label": "절댓값",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "-1",
+                    "state": "CLOSED"
+                  },
+                  "hi": {
+                    "value": "5",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "hideSetLabel": true
+            },
+            {
+              "kind": "SET",
+              "label": "이차식",
+              "pieces": [
+                {
+                  "lo": null,
+                  "hi": {
+                    "value": "-1",
+                    "state": "OPEN"
+                  }
+                },
+                {
+                  "lo": {
+                    "value": "3",
+                    "state": "OPEN"
+                  },
+                  "hi": null
+                }
+              ],
+              "hideSetLabel": true
+            },
+            {
+              "kind": "RESULT",
+              "label": "공통 범위",
+              "hideSetLabel": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "첫 번째 부등식 $|x-2|\\le 3$에서 $-3\\le x-2\\le 3",
+  "caption": "절댓값 조건은 −1에서 5까지를 포함한다. 둘째 조건은 두 근 바깥이므로 공통 정수는 4와 5뿐이다.",
+  "accessibilityDescription": "절댓값 조건은 −1에서 5까지를 포함한다. 둘째 조건은 두 근 바깥이므로 공통 정수는 4와 5뿐이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부호를 바꾼 이차식과 두 영점",
+      "mappedTo": "panels[0].plan.graphPlan.overlays.points"
+    },
+    {
+      "id": "c2",
+      "condition": "절댓값과 이차 부등식의 열린·닫힌 구간",
+      "mappedTo": "panels[1].plan.numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 경계 −1은 첫 조건에만 들어가고 오른쪽의 5는 두 조건에 모두 들어가는 이유를 보인다."
+  ]
+}

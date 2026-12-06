@@ -1,0 +1,158 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "첫째 부등식의 두 근"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "4",
+            "-5",
+            "1"
+          ],
+          "domain": [
+            -2.8,
+            7.8
+          ],
+          "viewport": [
+            -3.1,
+            8.1,
+            -4,
+            24
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "1",
+                "y": "0",
+                "coordinates": true
+              },
+              {
+                "id": "B",
+                "x": "4",
+                "y": "0",
+                "coordinates": true
+              }
+            ]
+          },
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": 2.5,
+              "y": -2.25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "각 a에서의 공통 범위"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "variable": "x",
+          "rows": [
+            {
+              "kind": "SET",
+              "label": "첫째",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "1",
+                    "state": "CLOSED"
+                  },
+                  "hi": {
+                    "value": "4",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "hideSetLabel": true
+            },
+            {
+              "kind": "SET",
+              "label": "a=1",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "1",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "3",
+                    "state": "OPEN"
+                  }
+                }
+              ],
+              "hideSetLabel": true
+            },
+            {
+              "kind": "SET",
+              "label": "a=2",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "2",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "4",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "hideSetLabel": true
+            },
+            {
+              "kind": "SET",
+              "label": "a=3",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "3",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "4",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "hideSetLabel": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "첫 번째 부등식 $(x-1)(x-4)\\le 0$의 해는 $1\\le x\\",
+  "caption": "첫째 부등식은 1에서 4까지이다. a가 1, 2, 3일 때, 각각의 공통 범위에 들어가는 정수는 2 하나, 3과 4, 4 하나이다. a가 4 이상이면 없다.",
+  "accessibilityDescription": "첫째 부등식은 1에서 4까지이다. a가 1, 2, 3일 때, 각각의 공통 범위에 들어가는 정수는 2 하나, 3과 4, 4 하나이다. a가 4 이상이면 없다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째 이차식의 영점과 포함 구간",
+      "mappedTo": "panels[0].plan.graphPlan.overlays.points"
+    },
+    {
+      "id": "c2",
+      "condition": "a의 세 경우에서 첫째 범위와 겹치는 범위",
+      "mappedTo": "panels[1].plan.numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "a가 2일 때의 닫힌 끝 4를 빠뜨리지 않고 a가 1과 3일 때만 정수 하나가 남음을 비교한다."
+  ]
+}

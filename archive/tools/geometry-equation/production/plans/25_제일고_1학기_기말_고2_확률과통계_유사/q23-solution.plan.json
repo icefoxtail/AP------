@@ -1,0 +1,99 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 4,
+        "y": 4
+      }
+    ],
+    "diagonal": true,
+    "pointGroups": [
+      {
+        "points": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "color": "BLUE",
+        "label": "앞 합 더 큼"
+      }
+    ],
+    "xRange": [
+      "0",
+      "5"
+    ],
+    "yRange": [
+      "0",
+      "5"
+    ],
+    "grid": true,
+    "xTitle": "앞 두 번의 합",
+    "yTitle": "뒤 두 번의 합"
+  },
+  "caption": "앞의 두 눈 합과 뒤의 두 눈 합 비교",
+  "accessibilityDescription": "대각선 위아래는 합이 큰 쪽만 바뀌고 대각선은 동점이다. 가로 합이 더 큰 세 점의 가중치는 차례로 2/16, 1/16, 2/16이다. 점 개수가 곧 확률은 아니다.",
+  "newVisualInformation": [
+    "대각선 위아래는 합이 큰 쪽만 바뀌고 대각선은 동점이다. 가로 합이 더 큰 세 점의 가중치는 차례로 2/16, 1/16, 2/16이다. 점 개수가 곧 확률은 아니다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q23-1",
+      "condition": "가능한 합의 모든 조합",
+      "mappedTo": "chart.points"
+    },
+    {
+      "id": "q23-2",
+      "condition": "두 합이 같은 대각선",
+      "mappedTo": "chart.diagonal"
+    },
+    {
+      "id": "q23-3",
+      "condition": "앞 두 번의 합이 더 큰 조합",
+      "mappedTo": "chart.pointGroups[0]"
+    }
+  ],
+  "sourceQuote": "$P(X=Y) = \\left(\\frac{1}{4}\\right)"
+}

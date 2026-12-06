@@ -1,0 +1,68 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "일차 조건",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "3",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "이차 조건",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "2",
+              "state": "CLOSED"
+            }
+          },
+          {
+            "lo": {
+              "value": "4",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "교집합"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "공통 범위 확인"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 범위의 공통부분은 $x\\le2$이므로 실수 ",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "caption": "일차 반직선과 이차 부등식의 두 반직선을 같은 수직선에 겹친다.",
+  "accessibilityDescription": "일차 반직선과 이차 부등식의 두 반직선을 같은 수직선에 겹친다.",
+  "newVisualInformation": [
+    "일차 조건 x<3.",
+    "이차 조건 x≤2 또는 x≥4.",
+    "공통 범위 x≤2에서 끝점 2가 포함."
+  ]
+}
