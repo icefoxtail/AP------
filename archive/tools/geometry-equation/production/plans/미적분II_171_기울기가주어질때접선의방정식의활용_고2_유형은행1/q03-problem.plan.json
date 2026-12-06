@@ -1,25 +1,63 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "ENGINE_CAPABILITY_PENDING: TAN_SINGLE_BRANCH_AT_POLE: 원문의 0<x<π/2 한 가지와 경계점 x=π/2의 점근선을 정확히 자르는 삼각 그래프 구간을 렌더 엔진이 거절함",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "한 극점의 왼쪽에만 있는 탄젠트 가지와 x=π/2 점근선을 정확하게 그리고, π/6인 표본 점과 삼각형을 같은 좌표축에 올려야 한다.",
+  "neededCapability": "TANGENT_SINGLE_BRANCH_EXACT_PI_POINT",
+  "caption": "탄젠트 곡선 위의 점과 삼각형 ABP",
+  "accessibilityDescription": "제1사분면의 y=tan x 그래프와 x=π/2의 수직 점근선, A(0,−3), B(3/2,0), 곡선 위 예시점 P(π/6,1/√3) 및 삼각형 ABP를 나타낸다.",
+  "spec": {
+    "curve": "tan(x)",
+    "domain": {
+      "ends": [
+        "0",
+        "pi/2"
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "asymptote": {
+      "x": "pi/2",
+      "style": "DASHED"
+    },
+    "points": {
+      "A": [
+        "0",
+        "-3"
+      ],
+      "B": [
+        "3/2",
+        "0"
+      ],
+      "P": [
+        "pi/6",
+        "1/sqrt(3)"
+      ]
+    },
+    "segments": [
+      "AB",
+      "BP",
+      "PA"
+    ],
+    "labels": {
+      "P": "P",
+      "showPValue": false
+    }
+  },
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "0<x<π/2의 y=tan x와 x=π/2 점근선",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: TAN_SINGLE_BRANCH_AT_POLE: 원문의 0<x<π/2 한 가지와 경계점 x=π/2의 점근선을 정확히 자르는 삼각 그래프 구간을 렌더 엔진이 거절함"
+      "condition": "문제에서 요구하는 실제 함수나 원호와 대응 점을 그린다.",
+      "mappedTo": "spec.curve;spec.curves;spec.arc;spec.points"
     },
     {
       "id": "c2",
-      "condition": "A=(0,-3), B=(3/2,0), 직선 AB",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: TAN_SINGLE_BRANCH_AT_POLE: 원문의 0<x<π/2 한 가지와 경계점 x=π/2의 점근선을 정확히 자르는 삼각 그래프 구간을 렌더 엔진이 거절함"
-    },
-    {
-      "id": "c3",
-      "condition": "P=(π/6,1/√3) 및 삼각형 ABP",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: TAN_SINGLE_BRANCH_AT_POLE: 원문의 0<x<π/2 한 가지와 경계점 x=π/2의 점근선을 정확히 자르는 삼각 그래프 구간을 렌더 엔진이 거절함"
+      "condition": "제1사분면 탄젠트 곡선 위의 P와 좌표축 위의 A, B가 삼각형을 이룬다. 곡선은 오른쪽의 점근선에 가까워진다.",
+      "mappedTo": "spec.segments;spec.rightAngle;spec.tangents"
     }
   ],
   "newVisualInformation": [
-    "원문을 다른 함수의 개형·선분으로 바꾸지 않았다. TAN_SINGLE_BRANCH_AT_POLE: 원문의 0<x<π/2 한 가지와 경계점 x=π/2의 점근선을 정확히 자르는 삼각 그래프 구간을 렌더 엔진이 거절함"
+    "제1사분면 탄젠트 곡선 위의 P와 좌표축 위의 A, B가 삼각형을 이룬다. 곡선은 오른쪽의 점근선에 가까워진다."
   ],
-  "sourceQuote": "[그림: 제1사분면에 $y=\\tan x$와 점근선 $x=\\pi/2$를 그린다. $A(0,-3)$, $B(\\frac32,0)$, 곡선 위의 예시점 $P(\\frac\\pi6,\\frac1{\\sqrt3})$을 표시해 삼각형을 그린다.]"
+  "sourceQuote": "제1사분면에 $y=\\tan x$와 점근선 $x=\\pi/2$를 그린다."
 }
