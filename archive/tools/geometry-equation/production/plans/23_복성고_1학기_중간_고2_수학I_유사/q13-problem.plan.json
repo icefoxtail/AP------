@@ -72,36 +72,26 @@
     ],
     "axisTickValues": {
       "x": [],
-      "y": [
-        "1",
-        "9"
-      ]
+      "y": []
     }
   },
-  "caption": "두 지수곡선과 높이가 1, 9인 두 수평선이 둘러싸는 영역의 경계만 보여 준다. 넓이·곡선 사이 간격·결과 값은 쓰지 않는다.",
-  "accessibilityDescription": "증가하는 두 지수곡선 사이를 y=1, y=9 수평선이 가로지르는 닫힌 영역의 경계가 나타난다. 영역은 칠하지 않았다.",
+  "caption": "두 지수곡선과 수평선 y=1, y=9로 둘러싸인 부분",
+  "accessibilityDescription": "두 증가하는 곡선 y=3의 x승과 y=27 곱하기 3의 x승을 수평선 y=1과 y=9가 가로지른다.",
   "sourceConditions": [
     {
       "id": "q13p-f",
       "condition": "y=3^x",
-      "mappedTo": [
-        "graphPlan.curves[0]"
-      ]
+      "mappedTo": "graphPlan.curves[0]"
     },
     {
       "id": "q13p-g",
       "condition": "y=27×3^x",
-      "mappedTo": [
-        "graphPlan.curves[1]"
-      ]
+      "mappedTo": "graphPlan.curves[1]"
     },
     {
       "id": "q13p-h",
       "condition": "y=1, y=9",
-      "mappedTo": [
-        "graphPlan.curves[2]",
-        "graphPlan.curves[3]"
-      ]
+      "mappedTo": "graphPlan.curves[2],graphPlan.curves[3]"
     }
   ],
   "newVisualInformation": [
