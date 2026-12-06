@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "27",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-17/5",
+          "17/5"
+        ],
+        "color": "BLUE",
+        "label": "y=27-3*x^2"
+      }
+    ],
+    "viewport": [
+      -4,
+      4,
+      -8,
+      30
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "27",
+          "unnamed": true
+        },
+        {
+          "id": "P",
+          "x": "2",
+          "y": "15",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "sPH",
+          "from": "P",
+          "to": "H",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/4"
+    }
+  },
+  "sourceQuote": "이므로\n$f(2) = -3(2 + 3)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이므로\n$f(2) = -3(2 + 3)",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "두 x축 교점과 y축 교점을 지나는 포물선",
+  "newVisualInformation": [
+    "x=2에서 수직으로 올려 함수값을 읽는다."
+  ],
+  "assetPath": "assets/images/26_왕운중_1학기_기말_중3_유사3/q15-solution.svg"
+}

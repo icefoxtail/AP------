@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "k=5",
+        "color": "BLUE"
+      },
+      {
+        "id": "b",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "k=6",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      6.5,
+      -3,
+      10
+    ],
+    "axisTickValues": {
+      "x": [
+        3
+      ],
+      "y": [
+        -2
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "-2",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "segments": []
+    }
+  },
+  "sourceQuote": "자연수 $k$의 최댓값은 $5$",
+  "caption": "두 교점에서 접점 하나로 바뀌는 경계",
+  "accessibilityDescription": "k=5일 때 꼭짓점이 x축 아래라 포물선은 축과 두 점에서 만난다. k=6일 때 꼭짓점이 축 위에 놓여 접점 하나만 생긴다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 교점에서 접점 하나로 바뀌는 경계",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "판별식의 엄격한 부등호가 k=6에서 왜 등호로 바뀌는지 포물선 두 개로 비교한다."
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_중간_고1_유사3/q04-solution.svg"
+}

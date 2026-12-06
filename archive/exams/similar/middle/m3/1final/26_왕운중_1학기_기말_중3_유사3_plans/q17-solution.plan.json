@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/200"
+        ],
+        "domain": [
+          "0",
+          "130"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2/200"
+      }
+    ],
+    "viewport": [
+      -7,
+      140,
+      -4,
+      87
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "20",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "40",
+          "y": "8"
+        },
+        {
+          "id": "C",
+          "x": "120",
+          "y": "72"
+        }
+      ],
+      "guides": [
+        {
+          "id": "c1",
+          "from": "C",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        20,
+        40,
+        120
+      ],
+      "y": [
+        72
+      ]
+    }
+  },
+  "sourceQuote": "즉 $y = \\dfrac{1}{200}x^2$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "즉 $y = \\dfrac{1}{200}x^2$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "caption": "정해진 거리를 높이로 읽어 대응하는 속력을 찾는다.",
+  "newVisualInformation": [
+    "표의 두 점이 있는 이차곡선에서 높이 72와 대응하는 x를 연결한다."
+  ],
+  "assetPath": "assets/images/26_왕운중_1학기_기말_중3_유사3/q17-solution.svg"
+}

@@ -1,0 +1,38 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "9",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이 범위에 속하는 정수 $x$는",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "두 끝을 빼고 그 사이의 정수를 센다.",
+  "newVisualInformation": [
+    "-3과 9는 열린 점이고 그 사이의 정수만 포함된다."
+  ],
+  "assetPath": "assets/images/26_순천여고_1학기_기말_고1_유사3/q05-solution.svg"
+}

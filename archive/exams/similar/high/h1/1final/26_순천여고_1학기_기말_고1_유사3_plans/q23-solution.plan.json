@@ -1,0 +1,122 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      12,
+      -1,
+      20
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "4",
+          "-1/2"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "y=-1/2*x^2+4*x"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "18",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "9"
+        ],
+        "color": "WARM",
+        "label": "y=18-2*x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "18"
+        },
+        {
+          "id": "D",
+          "x": "9",
+          "y": "0"
+        },
+        {
+          "id": "E",
+          "x": "6",
+          "y": "6"
+        },
+        {
+          "id": "F",
+          "x": "6",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "lamp",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "height",
+          "from": "E",
+          "to": "F",
+          "dashed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "triangle",
+          "points": [
+            "B",
+            "D",
+            "E"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "그림자의 끝 $D$의 $x$좌표는",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "그림자의 끝 $D$의 $x$좌표는",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "조명에서 그은 접선의 접점과 그림자 끝을 이용해 삼각형의 밑변과 높이를 읽는다.",
+  "newVisualInformation": [
+    "좌표와 두 식을 사용해 접점을 찾고 밑변과 높이를 비교한다."
+  ],
+  "assetPath": "assets/images/26_순천여고_1학기_기말_고1_유사3/q23-solution.svg"
+}

@@ -1,0 +1,77 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      10.6,
+      -8,
+      2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "1",
+          "2",
+          "-3"
+        ],
+        "domain": [
+          "-199/100",
+          "10"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "base": "3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        7
+      ],
+      "y": [
+        -1
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "7",
+          "y": "-1",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "asym",
+          "x": "-2",
+          "style": "DASHED"
+        }
+      ],
+      "segments": []
+    }
+  },
+  "sourceQuote": "점근선은 직선 $x=-a$이므로",
+  "caption": "로그곡선의 점근선과 대입한 점",
+  "accessibilityDescription": "점근선 x=−2의 오른쪽에 로그곡선이 있고, 그 위에 점 (7,−1)이 있다. 가로 위치는 점근선에서 정하고 세로 이동은 점으로 정한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "로그곡선의 점근선과 대입한 점",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "좌우 이동을 정하는 점근선과 상하 이동을 정하는 점의 역할을 공간적으로 구분한다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사5/q09-solution.svg"
+}

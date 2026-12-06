@@ -1,0 +1,68 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "4",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "10",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "a=1",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "6",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "a=8",
+        "pieces": [
+          {
+            "lo": {
+              "value": "8",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "27",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ],
+    "variable": "x"
+  },
+  "caption": "a=1에서는 왼쪽에서 정수 4,5,6이, a=8에서는 오른쪽에서 8,9,10이 겹친다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$[4, 10]$과 $[a, 3a+3]$의 교집합에 정수가",
+      "mappedTo": "numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "첫째 구간 안에 세 정수가 남는 양쪽 사례를 비교한다."
+  ],
+  "accessibilityDescription": "a=1에서는 왼쪽에서 정수 4,5,6이, a=8에서는 오른쪽에서 8,9,10이 겹친다.",
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고1_유사2/q12-solution.svg"
+}

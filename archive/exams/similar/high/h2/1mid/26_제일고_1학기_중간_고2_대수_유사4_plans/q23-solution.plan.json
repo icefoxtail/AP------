@@ -1,0 +1,126 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "14",
+          "1"
+        ],
+        "domain": {
+          "from": "-25",
+          "to": "-2",
+          "fromState": "NONE",
+          "toState": "OPEN"
+        },
+        "color": "BLUE",
+        "label": "y=x+14"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "4",
+          "-1",
+          "-4"
+        ],
+        "domain": [
+          "-2",
+          "0"
+        ],
+        "color": "WARM",
+        "base": "2",
+        "hideLabel": true
+      },
+      {
+        "id": "h",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "-4",
+          "-1",
+          "4"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "WARM",
+        "base": "2",
+        "hideLabel": true
+      },
+      {
+        "id": "n2",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-25",
+          "10"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "hideLabel": true
+      },
+      {
+        "id": "n4",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-25",
+          "10"
+        ],
+        "color": "VIOLET",
+        "style": "DASHED",
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -25.8,
+      10.8,
+      -12,
+      13
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "12"
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "$(0,4)$에서 $2$번, $0$과 $[4,12]$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$(0,4)$에서 $2$번, $0$과 $[4,12]$",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "아래 점선 y=2에서는 3개, 위 점선 y=4에서는 2개의 교점이 생긴다. 오른쪽 가지는 y=4에 가까워질 뿐 닿지 않는다.",
+  "newVisualInformation": [
+    "대표적인 높이 2와 경계 높이 4에서 오른쪽 두 가지의 교점 수가 달라짐을 확인한다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_대수_유사4/q23-solution.svg"
+}

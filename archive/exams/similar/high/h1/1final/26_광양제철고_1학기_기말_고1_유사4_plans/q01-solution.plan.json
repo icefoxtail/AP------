@@ -1,0 +1,50 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-1",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "공통 범위는 $-3<x\\le -1$이므로",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "두 부등식의 공통 범위와 그 안의 정수",
+  "newVisualInformation": [
+    "열린 끝과 닫힌 끝의 차이 및 정수 -2, -1을 보인다."
+  ],
+  "assetPath": "assets/images/26_광양제철고_1학기_기말_고1_유사4/q01-solution.svg"
+}

@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -12.5,
+      20.5,
+      -160,
+      515
+    ],
+    "curves": [
+      {
+        "id": "p",
+        "kind": "EXPRESSION",
+        "domain": [
+          "-12",
+          "20"
+        ],
+        "domainStates": [
+          "NONE",
+          "NONE"
+        ],
+        "label": "y=-2(x-5)^2+450",
+        "expression": "-2*(x-5)^2+450"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "200"
+      ]
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "이익(천 원)"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "5",
+          "y": "450",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "1/20"
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "가격 조정값 x는 정수. 일부 구간의 이익과 최대점 (5,450)",
+  "accessibilityDescription": "이익 단위는 천 원이다. x는 천 원 단위 가격 조정 횟수인 정수이다. 그래프는 일부 구간에서 연속 곡선으로 모양을 보여 주며, x가 −10인 지점은 이익이 0일 뿐 정의역의 시작점이 아니다. x가 5일 때 이익은 천 원 단위로 450이다.",
+  "sourceQuote": "가격을 $1000x$원 올렸을 때 한 켤레당 이익은 $(10",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "독립 검산한 이차함수의 계수",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTitles",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "풀이에서 확인하는 필수점",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "천 원 단위 이익과 정의역",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이익이 양수가 아닌 가격 조정도 있음을 숨기지 않고, 연속 보조 곡선에서 정수 x=5가 최대점을 이룸을 표시한다."
+  ],
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고1_유사3/q20-solution.svg"
+}

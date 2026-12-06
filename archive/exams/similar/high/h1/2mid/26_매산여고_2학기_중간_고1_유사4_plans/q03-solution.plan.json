@@ -1,0 +1,121 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "P",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "AP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "PB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    }
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateLabels": [
+    "A",
+    "P",
+    "B"
+  ],
+  "coordinatePlacement": "PANEL",
+  "sourceQuote": "내분점 공식에 의하여 $\\dfra",
+  "caption": "내분점 P와 두 끝점 좌표",
+  "accessibilityDescription": "P가 A와 B를 잇는 직선 위에서 A에서 2, B에서 1의 비로 떨어져 있다. P와 두 끝점의 좌표를 붙인다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "내분점 P와 두 끝점 좌표",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "coordinateLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "내분점이 A보다 B에 가까운 위치에 있어 좌표 평균에서 B의 가중치가 더 크다는 방향을 확인한다."
+  ],
+  "assetPath": "assets/images/26_매산여고_2학기_중간_고1_유사4/q03-solution.svg"
+}

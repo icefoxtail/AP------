@@ -1,0 +1,98 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "9",
+    "bSquared": "12",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "5",
+      "sign": "POS"
+    },
+    {
+      "id": "A",
+      "kind": "LINE_LINE",
+      "lines": [
+        "t",
+        "a1"
+      ],
+      "coordinates": true
+    },
+    {
+      "id": "B",
+      "kind": "LINE_LINE",
+      "lines": [
+        "t",
+        "a2"
+      ],
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "a1",
+      "role": "ASYMPTOTE",
+      "sign": 1,
+      "dashed": true
+    },
+    {
+      "id": "a2",
+      "role": "ASYMPTOTE",
+      "sign": -1,
+      "dashed": true
+    },
+    {
+      "id": "t",
+      "tangent": true,
+      "at": "P",
+      "label": "l"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "tri",
+      "points": [
+        "O",
+        "A",
+        "B"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "caption": "한 가지 비대칭 접점 예에서 두 점근선과 접선이 만드는 삼각형을 표시한다.",
+  "accessibilityDescription": "점 P의 접선은 두 점근선을 A와 B에서 만난다. 세 직선으로 둘러싸인 삼각형은 OAB이다. 그림은 접점 선택의 한 예이다.",
+  "sourceQuote": "접선과 점근선 $y=\\dfrac{b}{a}x$, $y=",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 점근선",
+      "mappedTo": "lines"
+    },
+    {
+      "id": "c2",
+      "condition": "접선과 점근선의 교점",
+      "mappedTo": "points[2]"
+    },
+    {
+      "id": "c3",
+      "condition": "넓이를 구하는 삼각형",
+      "mappedTo": "polygons[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 교점의 x좌표를 사용한 넓이 계산의 대상이 어느 삼각형인지 나타낸다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q13-solution.svg"
+}

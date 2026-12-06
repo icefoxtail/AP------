@@ -1,0 +1,36 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "1,2 시작: 48개"
+        },
+        {
+          "label": "30,31: 12개"
+        },
+        {
+          "label": "320,321: 4개"
+        },
+        {
+          "label": "32401: 1개"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$32410$보다 작은 다섯 자리 수의 개수를 앞자리부터",
+  "caption": "처음 다른 자리를 기준으로 1·2 시작, 30·31 시작, 320·321 시작, 32401 네 묶음으로 나눈다.",
+  "accessibilityDescription": "처음 다른 자리를 기준으로 1·2 시작, 30·31 시작, 320·321 시작, 32401 네 묶음으로 나눈다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "네 갈래의 앞설 수 개수",
+      "mappedTo": "chart.root.children"
+    }
+  ],
+  "newVisualInformation": [
+    "오름차순 앞에 오는 수의 네 묶음이 겹치지 않음을 보여 준다."
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고1_유사2/q19-solution.svg"
+}

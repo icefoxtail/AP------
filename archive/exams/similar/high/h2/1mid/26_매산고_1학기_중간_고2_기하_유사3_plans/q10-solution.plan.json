@@ -1,0 +1,85 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "O",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "A",
+        "at": [
+          0,
+          0,
+          2
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "B",
+        "at": [
+          2,
+          0,
+          0
+        ],
+        "hideName": true,
+        "hideDot": true
+      },
+      {
+        "id": "C",
+        "at": [
+          0,
+          2,
+          0
+        ],
+        "hideName": true,
+        "hideDot": true
+      }
+    ],
+    "lines": [
+      {
+        "id": "l",
+        "name": "l",
+        "through": [
+          "O",
+          "A"
+        ]
+      },
+      {
+        "id": "m",
+        "name": "m",
+        "through": [
+          "O",
+          "B"
+        ]
+      },
+      {
+        "id": "n",
+        "name": "n",
+        "through": [
+          "O",
+          "C"
+        ]
+      }
+    ]
+  },
+  "caption": "서로 수직인 세 방향이 한 점에서 만나 ㄷ의 반례가 된다.",
+  "accessibilityDescription": "직선 l에 직선 m과 직선 n이 모두 수직이다. m과 n도 한 점에서 만나며 서로 평행하지 않다.",
+  "sourceQuote": "정육면체의 한 꼭짓점에서 만나는 세 모서리는 한 직선 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 꼭짓점에서 만나는 세 모서리의 방향",
+      "mappedTo": "space.lines"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 직선에 수직인 두 직선이 서로 평행일 필요는 없음을 보인다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q10-solution.svg"
+}

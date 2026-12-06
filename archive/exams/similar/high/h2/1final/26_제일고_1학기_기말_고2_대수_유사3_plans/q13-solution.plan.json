@@ -1,0 +1,166 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lenAC",
+        "ownerSegment": "sAC",
+        "text": "5k"
+      },
+      {
+        "id": "lenBC",
+        "ownerSegment": "sBC",
+        "text": "3k"
+      },
+      {
+        "id": "lenAB",
+        "ownerSegment": "sAB",
+        "text": "7k"
+      }
+    ],
+    "angles": [
+      {
+        "id": "angleC",
+        "refs": [
+          "A",
+          "C",
+          "B"
+        ],
+        "value": 120,
+        "label": "120",
+        "style": "ARC",
+        "arcs": 1,
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "caption": "사인비로 정해지는 세 변의 비와 넓이에 쓰는 끼인각",
+  "accessibilityDescription": "C에서 만나는 두 변 BC와 AC는 3k, 5k이고, C의 맞은편 AB는 7k이다. 끼인각 C는 120도이다. 도형은 k=2의 크기로 실현했다.",
+  "sourceQuote": "이므로 $a = 3k$, $b = 5k$, $c = 7k$",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "사인비로 정해지는 세 변의 비와 넓이에 쓰는 끼인각",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.expressionLabels",
+        "planeMarks.angles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "변 7k의 맞은편 둔각 C와 넓이 공식에 쓰이는 변 3k, 5k를 함께 식별한다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_기말_고2_대수_유사3/q13-solution.svg"
+}

@@ -1,0 +1,72 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-4",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-6",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "0",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 부등식의 공통부분"
+  },
+  "caption": "두 부등식의 공통부분",
+  "accessibilityDescription": "두 열린 해집합의 교집합 −6과 −4 사이에서 정수 −5만 남는다.",
+  "sourceConditions": [
+    {
+      "id": "q19-1",
+      "condition": "f(x)>0인 구간",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "그래프에서 $f(x)>0$인 범위는 $x<-4$ 또는 $x>0"
+    },
+    {
+      "id": "q19-2",
+      "condition": "f(x)<g(x)인 구간",
+      "mappedTo": "numberLine.rows[1].pieces"
+    },
+    {
+      "id": "q19-3",
+      "condition": "교집합 중 정수",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 열린 해집합의 교집합 −6과 −4 사이에서 정수 −5만 남는다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고1_유사3/q19-solution.svg"
+}

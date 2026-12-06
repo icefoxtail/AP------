@@ -1,0 +1,223 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-20"
+            },
+            {
+              "kind": "integer",
+              "value": "-15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "-15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-20"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "25"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "O"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "DA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "displayCircles": [
+    "circ"
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "height",
+        "from": "B",
+        "to": "C",
+        "label": "30",
+        "style": "CURVE"
+      },
+      {
+        "id": "diam",
+        "from": "A",
+        "to": "C",
+        "label": "50",
+        "side": "ABOVE",
+        "style": "INLINE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "width",
+        "ownerSegment": "AB",
+        "text": "40"
+      }
+    ]
+  },
+  "caption": "내접 직사각형의 대각선은 원의 지름 50이다. 가로 40, 세로 30과 함께 직각삼각형을 이룬다.",
+  "accessibilityDescription": "원의 중심을 통과하는 직사각형의 대각선과 가로, 세로를 함께 보여 준다.",
+  "sourceQuote": "원에 내접하는 직사각형의 대각선의 길이가 원의",
+  "sourceConditions": [
+    {
+      "id": "circle",
+      "condition": "지름이 50인 원",
+      "mappedTo": "mathPlan.nodes[5].args.radius"
+    },
+    {
+      "id": "rectangle",
+      "condition": "가로와 세로 40, 30",
+      "mappedTo": [
+        "planeMarks.expressionLabels[0]",
+        "planeMarks.dimensions[0]"
+      ]
+    },
+    {
+      "id": "diagonal",
+      "condition": "중심을 지나는 대각선",
+      "mappedTo": "displaySegments[4]"
+    }
+  ],
+  "newVisualInformation": [
+    "지름에 해당하는 대각선과 가로·세로가 직각삼각형을 이룬다는 관계."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고1_유사2/q18-solution.svg"
+}

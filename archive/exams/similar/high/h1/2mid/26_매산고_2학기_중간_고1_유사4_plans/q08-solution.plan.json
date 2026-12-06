@@ -1,0 +1,87 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-4",
+      "0",
+      "1"
+    ],
+    "domain": [
+      -4,
+      4
+    ],
+    "viewport": [
+      -4,
+      4,
+      -6,
+      16
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0,
+        "y": -4
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "l",
+          "slope": "4",
+          "intercept": "-8",
+          "label": "l"
+        },
+        {
+          "id": "p",
+          "slope": "4",
+          "intercept": "1",
+          "label": "y=4x+1"
+        }
+      ],
+      "points": [
+        {
+          "id": "T",
+          "curveX": "2"
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "5"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "교점이 하나로 겹쳐야 하므로",
+  "caption": "포물선은 T에서 직선 l과 한 점에서 접한다. 점 P를 지나는 별도 직선은 l과 평행하다.",
+  "accessibilityDescription": "포물선은 T에서 직선 l과 한 점에서 접한다. 점 P를 지나는 별도 직선은 l과 평행하다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$x^2-4=m(x-2)",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "교점이 하나로 겹쳐야 하므로",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "$(1,5)$를 지나므로 $y-5=4(x-1)",
+      "mappedTo": [
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.lines[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기울기는 같지만 접선과 찾는 직선의 절편은 다름을 구분한다."
+  ],
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사4/q08-solution.svg"
+}

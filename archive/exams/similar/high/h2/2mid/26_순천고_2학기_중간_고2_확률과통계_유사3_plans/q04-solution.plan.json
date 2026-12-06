@@ -1,0 +1,30 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "shade": "A∩B",
+    "showUniverse": false
+  },
+  "caption": "합집합에서 한 번만 세야 할 공통부분",
+  "accessibilityDescription": "표본공간 S 안의 두 사건 A와 B가 겹치는 부분을 표시했다. 두 사건의 확률을 더할 때 이 영역이 두 번 들어가므로 한 번 빼야 한다.",
+  "sourceConditions": [
+    {
+      "id": "q4-1",
+      "condition": "합집합을 더할 때 중복 집계하는 교집합",
+      "mappedTo": "diagram.shade"
+    }
+  ],
+  "newVisualInformation": [
+    "표본공간 S 안의 두 사건 A와 B가 겹치는 부분을 표시했다. 두 사건의 확률을 더할 때 이 영역이 두 번 들어가므로 한 번 빼야 한다."
+  ],
+  "sourceQuote": "① $P(S)=1$, $P(\\varnothing)=0$이므로 ",
+  "assetPath": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사3/q04-solution.svg"
+}

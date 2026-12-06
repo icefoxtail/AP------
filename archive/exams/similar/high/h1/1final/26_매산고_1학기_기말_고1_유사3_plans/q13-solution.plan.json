@@ -1,0 +1,61 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "대표값에서 절댓값 부등식의 정수해",
+  "accessibilityDescription": "허용 구간의 대표값 a=11/2에서 중심 1을 기준으로 정수점이 대칭으로 놓인다.",
+  "sourceConditions": [
+    {
+      "id": "range",
+      "condition": "해의 범위는 1−a≤x≤1+a",
+      "mappedTo": [
+        "numberLine.rows[0].pieces"
+      ]
+    },
+    {
+      "id": "sample",
+      "condition": "허용 범위 5≤a<6에 속하는 대표값",
+      "mappedTo": [
+        "numberLine.parameter",
+        "numberLine.rows[0].integerPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "허용 구간의 대표값 a=11/2에서 중심 1을 기준으로 정수점이 대칭으로 놓인다."
+  ],
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "대표 해",
+        "pieces": [
+          {
+            "lo": {
+              "param": {
+                "mul": "-1",
+                "add": "1"
+              },
+              "state": "CLOSED"
+            },
+            "hi": {
+              "param": {
+                "mul": "1",
+                "add": "1"
+              },
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ],
+    "parameter": {
+      "name": "a",
+      "value": "11/2"
+    }
+  },
+  "numberLineCaption": {
+    "text": "대표값에서 절댓값 부등식의 정수해"
+  },
+  "assetPath": "assets/images/26_매산고_1학기_기말_고1_유사3/q13-solution.svg"
+}

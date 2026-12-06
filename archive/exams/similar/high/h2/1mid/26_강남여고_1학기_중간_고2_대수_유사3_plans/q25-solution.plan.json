@@ -1,0 +1,73 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "u",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "범위 1",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "6",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "범위 2",
+        "pieces": [
+          {
+            "lo": {
+              "value": "6",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "9",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "범위 3",
+        "pieces": [
+          {
+            "lo": {
+              "value": "22",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "24",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "u=12x/π에서 공통인 세 구간"
+  },
+  "caption": "공통 해의 세 범위 (u=12x/π)",
+  "accessibilityDescription": "가로축 u=12x/π에서 공통 해는 0 이상 6 미만, 6 초과 9 미만, 22 초과 24 미만이다. 0만 포함되고 다른 끝점은 모두 제외된다.",
+  "sourceConditions": [
+    {
+      "id": "q25-1",
+      "condition": "공통 해에 포함되는 세 분리 구간",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "두 범위의 공통부분을 구하면"
+    }
+  ],
+  "newVisualInformation": [
+    "가로축 u=12x/π에서 공통 해는 0 이상 6 미만, 6 초과 9 미만, 22 초과 24 미만이다. 0만 포함되고 다른 끝점은 모두 제외된다."
+  ],
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고2_대수_유사3/q25-solution.svg"
+}

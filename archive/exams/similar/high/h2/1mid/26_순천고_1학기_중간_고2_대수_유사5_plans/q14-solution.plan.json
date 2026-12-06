@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "comb",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "-1/2"
+        ],
+        "domain": [
+          "0",
+          "12"
+        ],
+        "label": "10-t/2",
+        "color": "BLUE"
+      },
+      {
+        "id": "ev",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "1/2"
+        ],
+        "domain": [
+          "0",
+          "12"
+        ],
+        "label": "2+t/2",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -1,
+      13,
+      -1,
+      12
+    ],
+    "axisTickValues": {
+      "x": [
+        "8",
+        "9"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "8",
+          "y": "6",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "지수"
+    }
+  },
+  "caption": "대수 비교에 쓰는 두 지수는 8년 후에 같고, 9년 후에는 전기차 쪽 지수가 더 높다.",
+  "accessibilityDescription": "가로축은 시간이다. 세로좌표는 자동차 대수가 아니라 밑 3의 지수이다. 감소하는 지수와 증가하는 지수가 t=8에 만난다.",
+  "sourceQuote": "총 전기차의 수가 총 내연기관차의 수보다 많아지려면 $N_",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "내연기관차 수의 밑3 지수 10−t/2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "전기차 수의 밑3 지수 2+t/2",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "c3",
+      "condition": "같아지는 시점",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "같아지는 자연수 8은 제외하고 처음 엄격히 많은 자연수 9를 선택한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사5/q14-solution.svg"
+}

@@ -1,0 +1,176 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "-5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "13"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "H",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOH",
+      "refs": [
+        "O",
+        "H"
+      ]
+    },
+    {
+      "id": "sHP",
+      "refs": [
+        "H",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 550
+  },
+  "displayCircles": [
+    "k"
+  ],
+  "rightAngles": [
+    {
+      "id": "perp",
+      "refs": [
+        "O",
+        "H",
+        "P"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "h",
+        "ownerSegment": "sOH",
+        "text": "12"
+      },
+      {
+        "id": "v",
+        "ownerSegment": "sHP",
+        "text": "5"
+      },
+      {
+        "id": "r",
+        "ownerSegment": "sOP",
+        "text": "13"
+      }
+    ]
+  },
+  "sourceQuote": "는 제$4$사분면이므로 $\\cos\\theta > 0$이다.",
+  "caption": "반지름 13인 원의 제4사분면에서 P의 가로 성분은 +12, 세로 성분은 −5이다. 동경 기울기는 −5/12이다.",
+  "accessibilityDescription": "반지름 13인 원의 제4사분면에서 P의 가로 성분은 +12, 세로 성분은 −5이다. 동경 기울기는 −5/12이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "제4사분면의 P와 반지름 13",
+      "mappedTo": "mathPlan.nodes"
+    },
+    {
+      "id": "c2",
+      "condition": "수평·수직 성분 길이",
+      "mappedTo": [
+        "planeMarks.expressionLabels",
+        "rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "5-12-13 직각삼각형에서 길이와 좌표의 부호를 구별한다."
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사3/q05-solution.svg"
+}

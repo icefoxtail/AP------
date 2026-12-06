@@ -1,0 +1,64 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "18",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "9",
+        "y": "81"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickValues": {
+      "x": [
+        9
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "r",
+      "y": "S"
+    },
+    "domain": [
+      0,
+      18
+    ],
+    "viewport": [
+      -1,
+      19,
+      -6,
+      92
+    ]
+  },
+  "sourceQuote": "$r=9$일 때 넓이 $S$는 최대",
+  "caption": "반지름에 따른 넓이의 최대점",
+  "accessibilityDescription": "가로축은 반지름 r, 세로축은 넓이 S이다. 넓이 다항식은 r=9에서 최댓값 81을 갖는다. 이때 중심각은 2라디안으로 가능한 부채꼴이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "반지름에 따른 넓이의 최대점",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "둘레에서 호의 길이를 소거해 얻은 이차식의 꼭짓점이 실제 가능한 부채꼴에 해당함을 보여 준다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사5/q12-solution.svg"
+}

@@ -1,0 +1,99 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "-1",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "넷째 식",
+        "hideSetLabel": true,
+        "color": "VIOLET"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "0",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "셋째 식",
+        "hideSetLabel": true,
+        "color": "ROSE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "첫째 식",
+        "hideSetLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "둘째 식",
+        "hideSetLabel": true,
+        "color": "WARM"
+      }
+    ],
+    "axisVariable": false
+  },
+  "numberLineCaption": {
+    "text": "네 로그 값의 서로 다른 구간"
+  },
+  "caption": "네 로그 값이 포함되는 서로 다른 열린 구간",
+  "accessibilityDescription": "왼쪽부터 넷째 식은 −2와 −1 사이, 셋째 식은 −1과 0 사이, 첫째 식은 0과 1 사이, 둘째 식은 1과 2 사이이다. 각 구간의 양 끝은 포함하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "네 로그 값이 포함되는 서로 다른 열린 구간",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정확한 값을 몰라도 네 열린 구간이 겹치지 않아 바로 대소를 정할 수 있음을 보인다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사5/q22-solution.svg"
+}

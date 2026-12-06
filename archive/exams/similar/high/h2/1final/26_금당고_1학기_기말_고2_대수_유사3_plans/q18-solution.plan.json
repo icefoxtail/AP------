@@ -1,0 +1,44 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "n",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "9",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "14",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "높이 차가 4보다 크고 8보다 작은 n"
+  },
+  "caption": "높이 차가 4보다 크고 8보다 작은 n",
+  "accessibilityDescription": "n=9에서 높이 차가 4이고 n=14에서 높이 차가 8이므로 양끝을 제외한다. 허용되는 자연수 n은 10, 11, 12, 13이다.",
+  "sourceConditions": [
+    {
+      "id": "q18-n",
+      "condition": "높이 차 조건을 만족하는 n의 열린 경계와 허용 정수",
+      "mappedTo": [
+        "numberLine.rows[0].pieces",
+        "numberLine.rows[0].integerPoints"
+      ],
+      "sourceQuote": "$t = \\frac{\\pi}{10}(x + 1)$이라 두면 $"
+    }
+  ],
+  "newVisualInformation": [
+    "n=9와 n=14를 제외한 열린 범위에 자연수 10부터 13까지가 놓인다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_기말_고2_대수_유사3/q18-solution.svg"
+}

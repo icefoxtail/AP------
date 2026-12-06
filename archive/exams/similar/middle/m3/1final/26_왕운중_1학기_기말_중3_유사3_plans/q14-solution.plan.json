@@ -1,0 +1,69 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "6",
+          "6",
+          "3/2"
+        ],
+        "domain": [
+          "-87/20",
+          "13/20"
+        ],
+        "color": "BLUE",
+        "label": "y=3/2*(x+2)^2"
+      }
+    ],
+    "viewport": [
+      -5,
+      1.5,
+      -1,
+      9
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "6",
+          "unnamed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        -2
+      ],
+      "y": [
+        6
+      ]
+    }
+  },
+  "sourceQuote": "평행이동한 그래프의 식을",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행이동한 그래프의 식을",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "꼭짓점과 y축 위의 한 점을 지나는 포물선",
+  "newVisualInformation": [
+    "가로 이동량을 꼭짓점에서 읽고 y절편을 식에 대입한다."
+  ],
+  "assetPath": "assets/images/26_왕운중_1학기_기말_중3_유사3/q14-solution.svg"
+}

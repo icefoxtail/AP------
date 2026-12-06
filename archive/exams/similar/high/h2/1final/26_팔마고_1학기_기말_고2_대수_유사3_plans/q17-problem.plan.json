@@ -1,0 +1,485 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-6",
+              "denominator": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "mul",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        },
+                        {
+                          "kind": "expression",
+                          "op": "sqrt",
+                          "args": [
+                            {
+                              "kind": "integer",
+                              "value": "3"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "6",
+              "denominator": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "mul",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        },
+                        {
+                          "kind": "expression",
+                          "op": "sqrt",
+                          "args": [
+                            {
+                              "kind": "integer",
+                              "value": "3"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "6",
+              "denominator": "4"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "mul",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        },
+                        {
+                          "kind": "expression",
+                          "op": "sqrt",
+                          "args": [
+                            {
+                              "kind": "integer",
+                              "value": "3"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "6",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "O",
+    "P",
+    "C",
+    "Q",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "ao",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "od",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "db",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "ap",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "pc",
+      "refs": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "ac",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "pq",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "qb",
+      "refs": [
+        "Q",
+        "B"
+      ]
+    },
+    {
+      "id": "po",
+      "refs": [
+        "P",
+        "O"
+      ]
+    },
+    {
+      "id": "oq",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    },
+    {
+      "id": "qc",
+      "refs": [
+        "Q",
+        "C"
+      ]
+    },
+    {
+      "id": "qd",
+      "refs": [
+        "Q",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 590,
+    "height": 385
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aA",
+        "refs": [
+          "C",
+          "A",
+          "B"
+        ],
+        "value": 30,
+        "label": "30",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "upper",
+        "circle": "circ",
+        "center": "O",
+        "from": "B",
+        "to": "A",
+        "side": "CCW",
+        "factRole": "GIVEN"
+      }
+    ],
+    "regions": [
+      {
+        "id": "regionS",
+        "fill": "LIGHT",
+        "label": "S",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "Q",
+              "D",
+              "B"
+            ]
+          }
+        ],
+        "labelPlacement": "AUTO_LEADER"
+      },
+      {
+        "id": "regionT",
+        "fill": "LIGHT",
+        "label": "T",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "P",
+              "Q",
+              "C"
+            ]
+          }
+        ],
+        "labelPlacement": "AUTO_LEADER"
+      }
+    ],
+    "pathLabels": [
+      {
+        "id": "abLength",
+        "points": [
+          "A",
+          "O",
+          "D",
+          "B"
+        ],
+        "label": "12",
+        "value": "12",
+        "side": "RIGHT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "지름 AB가 12인 반원에서 두 평행선과 두 교점으로 영역 S와 T를 표시한다.",
+  "accessibilityDescription": "지름 12인 반원의 호 위에 C와 P가 있다. AP와 OC, QD와 PO는 각각 평행이다. Q는 OC와 BP의 교점이고 D는 OB 위에 있다. 색칠한 두 삼각형은 QDB와 PQC이며 각 CAB는 30도이다.",
+  "sourceQuote": "그림과 같이 길이가 $12$인 선분",
+  "sourceConditions": [
+    {
+      "id": "dia",
+      "condition": "지름 AB=12인 반원",
+      "mappedTo": "planeMarks.pathLabels[0]"
+    },
+    {
+      "id": "angle",
+      "condition": "각 CAB=30도",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "ap",
+      "condition": "AP와 OC 평행",
+      "mappedTo": "mathPlan.nodes"
+    },
+    {
+      "id": "qd",
+      "condition": "QD와 PO 평행",
+      "mappedTo": "mathPlan.nodes"
+    },
+    {
+      "id": "areas",
+      "condition": "넓이 S인 QDB와 T인 PQC",
+      "mappedTo": "planeMarks.regions"
+    }
+  ],
+  "newVisualInformation": [
+    "복합 교점의 상대적 배치와 넓이를 물은 두 영역을 식의 S, T와 대응한다."
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고2_대수_유사3/q17-problem.svg"
+}

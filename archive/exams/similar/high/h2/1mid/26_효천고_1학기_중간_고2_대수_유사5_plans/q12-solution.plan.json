@@ -1,0 +1,118 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.3,
+      5,
+      -5.2,
+      7.6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "3/4",
+          "-4"
+        ],
+        "domain": [
+          "-2",
+          "87/20"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "base": "2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        4
+      ],
+      "y": [
+        -4,
+        4
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "-4",
+          "coordinates": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "lines": [
+        {
+          "id": "l",
+          "slope": "0",
+          "intercept": "-4",
+          "style": "DASHED"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "OC",
+          "from": "O",
+          "to": "C"
+        },
+        {
+          "id": "OB",
+          "from": "O",
+          "to": "B",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "삼각형 $AOC$의 밑변을 $\\overline{AC}=8$",
+  "caption": "수직 밑변 AC와 수평 높이 OB",
+  "accessibilityDescription": "A는 (4,4), B는 (4,0), C는 (4,−4)에 있다. 삼각형의 수직 밑변 AC 길이는 8이고, O에서 이 밑변까지 수평 높이 OB의 길이는 4이다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "수직 밑변 AC와 수평 높이 OB",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세로 밑변을 택하면 가로선이 높이가 된다는 풀이의 공간 전환을 보인다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사5/q12-solution.svg"
+}

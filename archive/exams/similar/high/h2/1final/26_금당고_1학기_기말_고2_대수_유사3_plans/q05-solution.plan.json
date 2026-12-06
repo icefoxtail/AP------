@@ -1,0 +1,40 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3/4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "5/4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ],
+    "variable": "t"
+  },
+  "numberLineCaption": {
+    "text": "t=x/π로 바꾼 해의 범위"
+  },
+  "caption": "t=x/π로 바꾼 해의 범위",
+  "accessibilityDescription": "t=x/π라 두면 t는 3/4와 5/4 사이이며 두 끝은 포함되지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q5-1",
+      "condition": "x를 π로 나눈 변수에서 경계와 내부 구간",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "$0 \\le x < 2\\pi$에서 $\\cos x = -\\fra"
+    }
+  ],
+  "newVisualInformation": [
+    "x를 π로 나눈 값이 3/4와 5/4인 두 경계를 포함하지 않고 그 사이가 해가 되는 수직선."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_기말_고2_대수_유사3/q05-solution.svg"
+}

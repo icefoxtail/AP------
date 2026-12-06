@@ -1,0 +1,123 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "phasePi": "0",
+    "axisTickValues": {
+      "x": [
+        "1",
+        "5",
+        "13",
+        "17"
+      ],
+      "y": [
+        "4",
+        "8"
+      ]
+    },
+    "function": "SIN",
+    "ratePi": "1/6",
+    "coefficients": [
+      "8",
+      "0"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "18"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "4",
+        "intersectionCount": 4,
+        "color": "WARM"
+      }
+    ],
+    "displaySize": "full",
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "1"
+        },
+        {
+          "id": "B",
+          "curveX": "5"
+        },
+        {
+          "id": "C",
+          "curveX": "13"
+        },
+        {
+          "id": "D",
+          "curveX": "17"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "BOC",
+          "points": [
+            "B",
+            "O",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AD",
+          "from": "A",
+          "to": "D",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 $\\mathrm{A}(1, 4)$, $\\mathrm",
+  "caption": "A, B, C, D의 x좌표는 1,5,13,17이다. BC=8, AD=16이고 삼각형 BOC에서 직선 y=4까지의 높이는 4이다.",
+  "accessibilityDescription": "A, B, C, D의 x좌표는 1,5,13,17이다. BC=8, AD=16이고 삼각형 BOC에서 직선 y=4까지의 높이는 4이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "사인 함수식",
+      "mappedTo": [
+        "graphPlan.ratePi",
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "구간과 y=4",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines[0].y"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "교점 순서와 삼각형·선분",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정확한 교점 좌표에서 AD와 BC의 길이를 각각 읽는다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사4/q15-solution.svg"
+}

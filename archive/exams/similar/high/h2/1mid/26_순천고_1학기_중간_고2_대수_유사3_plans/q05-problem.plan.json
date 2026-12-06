@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      1,
+      17,
+      -2,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "301/100",
+          "16"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "7",
+          "y": "2",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "asym",
+          "x": "3",
+          "style": "DASHED",
+          "label": "x=3"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "수직 점근선 x=3과 주어진 점 (7,2)를 표시한 로그 그래프이다.",
+  "accessibilityDescription": "수직 점근선 x=3과 주어진 점 (7,2)를 표시한 로그 그래프이다.",
+  "sourceQuote": "다음 그림은 함수 $y=\\log_4(x+a)+b$의 그래프이",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "주어진 점과 수직 점근선",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.lines.0",
+        "graphPlan.curves.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수직 점근선 x=3과 주어진 점 (7,2)를 표시한 로그 그래프이다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사3/q05-problem.svg"
+}

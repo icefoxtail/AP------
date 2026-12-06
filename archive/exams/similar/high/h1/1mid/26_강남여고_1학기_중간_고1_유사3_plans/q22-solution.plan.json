@@ -1,0 +1,72 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=(x-2)^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "16",
+          "-8",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "label": "y=(x-4)^2"
+      }
+    ],
+    "viewport": [
+      -1.5,
+      7.5,
+      -1,
+      12
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": []
+    }
+  },
+  "caption": "매개변수가 달라져도 완전제곱 포물선의 꼭짓점은 x축 위에 있다.",
+  "accessibilityDescription": "해를 넣고 매개변수 0과 2를 비교하면 이동한 두 포물선이 각각 x축에 접한다.",
+  "sourceQuote": "실수 $k$의 값에 관계없이 성립하므로",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "a=2,b=4를 넣고 k=0과 k=2를 비교",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "각 접점의 위치",
+      "mappedTo": [
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해를 넣고 매개변수 0과 2를 비교하면 이동한 두 포물선이 각각 x축에 접한다."
+  ],
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고1_유사3/q22-solution.svg"
+}

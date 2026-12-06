@@ -1,0 +1,267 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "20"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "20"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "14"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "20"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "sCF",
+      "refs": [
+        "C",
+        "F"
+      ]
+    },
+    {
+      "id": "sFD",
+      "refs": [
+        "F",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sAF",
+      "refs": [
+        "A",
+        "F"
+      ]
+    }
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lAB",
+        "ownerSegment": "sAB",
+        "text": "20"
+      },
+      {
+        "id": "lBE",
+        "ownerSegment": "sBE",
+        "text": "14"
+      },
+      {
+        "id": "lFD",
+        "ownerSegment": "sFD",
+        "text": "x"
+      }
+    ],
+    "regions": [
+      {
+        "id": "region",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "E",
+              "C",
+              "F"
+            ]
+          }
+        ],
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 520
+  },
+  "caption": "정사각형에서 점 E와 변 CD 위의 움직이는 점 F를 연결한 사각형이다.",
+  "accessibilityDescription": "정사각형에서 점 E와 변 CD 위의 움직이는 점 F를 연결한 사각형이다.",
+  "sourceQuote": "[서답형 4] 한 변의 길이가 $20\\text{ cm}$인 ",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "정사각형의 한 변 20과 길이 BE=14",
+      "mappedTo": [
+        "planeMarks.expressionLabels.0",
+        "planeMarks.expressionLabels.1",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "F는 고정 숫자가 아닌 DF=x인 동점",
+      "mappedTo": [
+        "planeMarks.expressionLabels.2",
+        "mathPlan.nodes.5"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "넓이를 비교하는 사각형 AECF",
+      "mappedTo": [
+        "planeMarks.regions.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정사각형에서 점 E와 변 CD 위의 움직이는 점 F를 연결한 사각형이다."
+  ],
+  "assetPath": "assets/images/26_왕의중_1학기_중간_중2_유사2/q24-problem.svg"
+}

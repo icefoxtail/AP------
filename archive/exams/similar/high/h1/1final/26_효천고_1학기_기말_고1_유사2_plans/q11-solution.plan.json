@@ -1,0 +1,63 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "1",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "a=1",
+        "color": "BLUE",
+        "integerPoints": true
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "1",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "a=2",
+        "color": "WARM",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 경계 예시"
+  },
+  "caption": "경계 a=1과 a=2에서 달라지는 정수점",
+  "accessibilityDescription": "a=1의 교집합은 닫힌 구간 [−1,1]로 정수점이 −1, 0, 1이다. a=2의 교집합은 닫힌 구간 [−2,1]로 정수점 −2가 추가된다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "a=1과 a=2의 경계에서 교집합의 정수점",
+      "mappedTo": [
+        "numberLine.rows"
+      ],
+      "sourceQuote": "정수 $x$는 $-1, 0, 1$의"
+    }
+  ],
+  "newVisualInformation": [
+    "a=1의 닫힌 구간과 a=2의 닫힌 구간에서 달라지는 정수점 −2를 비교한다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_기말_고1_유사2/q11-solution.svg"
+}

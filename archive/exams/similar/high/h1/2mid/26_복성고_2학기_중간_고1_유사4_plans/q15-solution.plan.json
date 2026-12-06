@@ -1,0 +1,37 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A",
+        "count": "70",
+        "countUnit": "명"
+      },
+      {
+        "id": "B",
+        "count": "110",
+        "countUnit": "명"
+      }
+    ],
+    "shade": "A∩B",
+    "showUniverse": false
+  },
+  "caption": "구례를 A, 여수를 B로 두면 두 집합의 인원 합에서 겹치는 인원을 한 번 뺀 값이 전체 선택 인원이다.",
+  "accessibilityDescription": "구례를 A, 여수를 B로 두면 두 집합의 인원 합에서 겹치는 인원을 한 번 뺀 값이 전체 선택 인원이다.",
+  "sourceQuote": "모두 선택한 학생 수를 $x$라 하면 $25\\le x\\le ",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "두 선택 인원과 교집합",
+      "mappedTo": [
+        "diagram.sets",
+        "diagram.shade"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "구례를 A, 여수를 B로 두면 두 집합의 인원 합에서 겹치는 인원을 한 번 뺀 값이 전체 선택 인원이다."
+  ],
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사4/q15-solution.svg"
+}

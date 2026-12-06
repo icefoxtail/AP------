@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.5,
+      3.5,
+      -19,
+      19
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-15",
+          "-16",
+          "-4"
+        ],
+        "domain": [
+          "-4",
+          "0"
+        ],
+        "color": "BLUE",
+        "label": "f"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-8",
+          "4"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "color": "WARM",
+        "label": "g"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "F",
+          "x": "-2",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "G",
+          "x": "1",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "L",
+          "x": "-3",
+          "y": "-3",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "-1",
+          "y": "-3",
+          "unnamed": true
+        },
+        {
+          "id": "U",
+          "x": "0",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "5",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "fwidth",
+          "from": "L",
+          "to": "R",
+          "dashed": true
+        },
+        {
+          "id": "gwidth",
+          "from": "U",
+          "to": "V",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "이차항 계수는 각각 $-4$와 $4$",
+  "caption": "꼭짓점에서 같은 높이 차일 때 폭 비교",
+  "accessibilityDescription": "아래로 열린 첫째 포물선은 꼭짓점보다 4 낮은 곳에서 가로폭이 2이고, 위로 열린 둘째 포물선은 꼭짓점보다 4 높은 곳에서 가로폭이 2이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "꼭짓점에서 같은 높이 차일 때 폭 비교",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 그래프의 꼭짓점에서 같은 세로 거리인 단면을 잡아 같아지는 폭을 대조한다."
+  ],
+  "assetPath": "assets/images/26_팔마중_1학기_기말_중3_유사2/q14-solution.svg"
+}

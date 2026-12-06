@@ -1,0 +1,79 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 3
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 1
+      }
+    ],
+    "xRange": [
+      0,
+      4
+    ],
+    "yRange": [
+      0,
+      7
+    ],
+    "xStep": 1,
+    "yStep": 1,
+    "refLines": [
+      {
+        "kind": "LINE",
+        "a": 2,
+        "b": 1,
+        "c": 7,
+        "label": "2x+y=7",
+        "style": "DASHED"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$2x<7$에서 $x$는 $1, 2, 3$만 가능하다.",
+      "mappedTo": [
+        "chart.points",
+        "chart.refLines"
+      ]
+    }
+  ],
+  "caption": "첫째 사분면에서 직선 위 또는 아래에 놓인 자연수 순서쌍",
+  "newVisualInformation": [
+    "좌표점이 x별로 다섯 개, 세 개, 한 개 모인다."
+  ],
+  "assetPath": "assets/images/26_순천여고_1학기_기말_고1_유사2/q03-solution.svg"
+}

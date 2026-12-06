@@ -1,0 +1,56 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "4",
+      "-6",
+      "1"
+    ],
+    "domain": [
+      -1,
+      7
+    ],
+    "viewport": [
+      -1,
+      7,
+      -6,
+      6
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 3,
+        "y": -5
+      }
+    ],
+    "axisTitles": {
+      "x": "x",
+      "y": "차(k가 2)"
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "k=2일 때 차의 이차식 y=x^2-6x+4의 그래프가 x축과 서로 다른 두 점에서 만난다.",
+  "accessibilityDescription": "k=2일 때 두 식을 빼 얻은 이차식의 그래프이다. x축과 서로 다른 두 점에서 만난다.",
+  "sourceQuote": "서로 다른 두 점에서 만나므로 판별식 $D>0$이어야 한다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "독립 검산한 이차함수의 계수",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "풀이에서 확인하는 필수점",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "k=2일 때 차의 이차식 y=x^2-6x+4의 그래프가 x축과 서로 다른 두 점에서 만난다."
+  ],
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고1_유사3/q05-solution.svg"
+}

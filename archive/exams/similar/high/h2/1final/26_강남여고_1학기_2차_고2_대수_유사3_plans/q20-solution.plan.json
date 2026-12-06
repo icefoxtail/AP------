@@ -1,0 +1,110 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.4,
+      4,
+      -1.25,
+      1.3
+    ],
+    "curves": [
+      {
+        "id": "sine",
+        "kind": "EXPRESSION",
+        "expression": "sin(pi*x)",
+        "domain": [
+          "0",
+          "4"
+        ],
+        "domainStates": [
+          "NONE",
+          "NONE"
+        ],
+        "label": "y=sin(pi*x)"
+      },
+      {
+        "id": "level",
+        "kind": "EXPRESSION",
+        "expression": "sqrt(2)/2",
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=sqrt(2)/2",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1/4",
+        "3/4",
+        "9/4",
+        "11/4"
+      ],
+      "y": [
+        "1"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1/4",
+          "y": "sqrt(2)/2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3/4",
+          "y": "sqrt(2)/2",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "9/4",
+          "y": "sqrt(2)/2",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "11/4",
+          "y": "sqrt(2)/2",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "x가 0 이상인 사인 곡선의 두 주기를 그린 그림",
+  "accessibilityDescription": "사인 곡선은 x가 0에서 시작해 오른쪽으로 계속된다. 표시 범위의 오른쪽은 정의역의 끝이 아니다. 처음 두 주기를 그려 교점의 반복을 확인한다.",
+  "sourceQuote": "$y = \\sin\\pi x$의 주기는 $2$이고, $[0, 2)$",
+  "sourceConditions": [
+    {
+      "id": "sine",
+      "condition": "x가 0 이상인 사인 곡선의 일부분",
+      "mappedTo": [
+        "graphPlan.curves[0].expression",
+        "graphPlan.curves[0].domainStates"
+      ]
+    },
+    {
+      "id": "level",
+      "condition": "발문에 주어진 수평선",
+      "mappedTo": [
+        "graphPlan.curves[1].expression"
+      ]
+    },
+    {
+      "id": "pattern",
+      "condition": "첫 두 주기의 교점의 x좌표",
+      "mappedTo": [
+        "graphPlan.axisTickValues.x",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 주기의 교점과 같은 간격의 반복을 보인다."
+  ],
+  "assetPath": "assets/images/26_강남여고_1학기_2차_고2_대수_유사3/q20-solution.svg"
+}

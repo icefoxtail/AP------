@@ -1,0 +1,108 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "절댓값과 높이 7"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "pieces": [
+            {
+              "coefficients": [
+                "3",
+                "-2"
+              ]
+            },
+            {
+              "coefficients": [
+                "-3",
+                "2"
+              ]
+            }
+          ],
+          "breakpoints": [
+            {
+              "x": "3/2",
+              "y": "0"
+            }
+          ],
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": "3/2",
+              "y": 0
+            }
+          ],
+          "referenceLines": [
+            {
+              "id": "k",
+              "y": "7",
+              "intersectionX": [
+                "-2",
+                "5"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "수직선에서 비교"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "rows": [
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "-2",
+                    "state": "CLOSED"
+                  },
+                  "hi": {
+                    "value": "5",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "label": "해의 범위",
+              "hideSetLabel": true,
+              "integerPoints": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "만족시키는 정수 $x$는 $-2,-1,0,1,2,3,4,5",
+  "caption": "높이 7 이하인 두 교점 사이에서 두 끝점을 포함하여 정수 8개를 센다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세로 높이와 두 교점",
+      "mappedTo": "panels[0].plan.graphPlan.referenceLines[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "닫힌 해집합과 정수",
+      "mappedTo": "panels[1].plan.numberLine.rows[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "절댓값 그래프가 7 이하인 구간과 그 안의 정수점을 연결한다."
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고1_유사3/q06-solution.svg"
+}

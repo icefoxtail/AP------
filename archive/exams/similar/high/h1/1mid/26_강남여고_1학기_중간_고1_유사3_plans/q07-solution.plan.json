@@ -1,0 +1,72 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-2",
+          "1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "referenceLines": [
+      {
+        "id": "l",
+        "slope": "2",
+        "intercept": "-1",
+        "intersectionX": [
+          "2-sqrt(3)",
+          "2+sqrt(3)"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "P",
+        "x": "2-sqrt(3)",
+        "y": "3-2*sqrt(3)"
+      },
+      {
+        "id": "Q",
+        "x": "2+sqrt(3)",
+        "y": "3+2*sqrt(3)"
+      },
+      {
+        "id": "V",
+        "x": "1",
+        "y": "-1",
+        "marker": "NONE"
+      }
+    ]
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "두 교점의 x좌표가 2-√3, 2+√3일 때 직선 y=2x-1을 얻는다.",
+  "accessibilityDescription": "두 교점의 x좌표가 2-√3, 2+√3일 때 직선 y=2x-1을 얻는다.",
+  "sourceQuote": "$x^2-2x=ax+b$에서 $x^2-(a+2)x-b=0$\n",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "주어진 포물선",
+      "mappedTo": [
+        "graphPlan.pieces.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "직선과 포물선의 두 교점",
+      "mappedTo": [
+        "graphPlan.referenceLines.0",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 교점의 x좌표가 2-√3, 2+√3일 때 직선 y=2x-1을 얻는다."
+  ],
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고1_유사3/q07-solution.svg"
+}

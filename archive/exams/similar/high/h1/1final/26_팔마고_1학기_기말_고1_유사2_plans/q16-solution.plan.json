@@ -1,0 +1,56 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "A,C 탑승",
+          "children": [
+            {
+              "label": "A 어른 1명"
+            },
+            {
+              "label": "A 어른 2명"
+            }
+          ]
+        },
+        {
+          "label": "B,C 탑승",
+          "children": [
+            {
+              "label": "B 어른 1명"
+            },
+            {
+              "label": "B 어른 2명"
+            }
+          ]
+        },
+        {
+          "label": "세 곳 탑승",
+          "children": [
+            {
+              "label": "A 어린이 0명"
+            },
+            {
+              "label": "A 어린이 1명"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sourceQuote": "어른이 탄 놀이기구의 남은 좌석 합이 $3$ 이상이어야 한다.",
+  "caption": "먼저 어른이 타는 기구 조합을 나눈다. 두 기구만 쓰면 해당 기구의 어른 수, 세 기구를 모두 쓰면 A에 타는 어린이 수로 나눈다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "어른이 타는 기구 조합에 따라 해설에서 다른 변수를 기준으로 세는 분기",
+      "mappedTo": "chart.root.children"
+    }
+  ],
+  "newVisualInformation": [
+    "어른이 타는 기구 조합에 따라 해설에서 다른 변수를 기준으로 세는 분기"
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고1_유사2/q16-solution.svg"
+}

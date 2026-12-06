@@ -1,0 +1,84 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -10.8,
+      0.7,
+      -19.5,
+      10
+    ],
+    "curves": [
+      {
+        "id": "Q",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "10",
+          "1"
+        ],
+        "domain": [
+          "-10",
+          "0"
+        ],
+        "label": "y=x^2+10x+8",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -5
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-5-sqrt(17)",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "-5+sqrt(17)",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "V",
+          "x": "-5",
+          "y": "-17",
+          "coordinates": false
+        }
+      ],
+      "lines": [
+        {
+          "id": "axis",
+          "x": "-5",
+          "style": "DASHED"
+        }
+      ],
+      "segments": []
+    }
+  },
+  "sourceQuote": "선분 $AB$의 중점의 좌표는",
+  "caption": "교점의 x좌표를 모은 이차방정식",
+  "accessibilityDescription": "두 로그곡선의 교점 x좌표는 이차방정식 x²+10x+8=0의 두 근이다. 그림에서 두 영점의 가운데가 −5이므로 원래 두 교점 사이 중점의 x좌표도 −5이다. 이것은 원래 로그곡선이 아닌 치환 이후의 이차함수 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "교점의 x좌표를 모은 이차방정식",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "좌표가 복잡한 두 로그교점의 x평균을 직접 계산하지 않고 보조 이차곡선의 대칭축에서 읽는 이유를 보여 준다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사5/q15-solution.svg"
+}

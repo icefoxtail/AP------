@@ -1,0 +1,111 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      18,
+      -3,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "4",
+        "coefficients": [
+          "4",
+          "1",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "1",
+          "16"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "4",
+        "coefficients": [
+          "2",
+          "1/4",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "color": "WARM"
+      },
+      {
+        "id": "sym",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "18"
+        ],
+        "color": "GREEN",
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "16",
+          "y": "6",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "6",
+          "y": "16",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "역함수에서 x와 y를 서로 바꾸기",
+  "accessibilityDescription": "y=x에 대한 대칭으로 (2,4)는 (4,2)로, (6,16)은 (16,6)으로 대응한다.",
+  "sourceConditions": [
+    {
+      "id": "q12-1",
+      "condition": "원함수 및 역함수와 대칭선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q12-2",
+      "condition": "g의 두 입력·출력을 바꿔 f에서 쓰는 좌표쌍",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "y=x에 대한 대칭으로 (2,4)는 (4,2)로, (6,16)은 (16,6)으로 대응한다."
+  ],
+  "sourceQuote": "역함수의 성질에 의해 $g(2)=4 \\iff f(4)=2$, ",
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_대수_유사3/q12-solution.svg"
+}

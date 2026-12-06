@@ -1,0 +1,213 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "math": "m=0",
+        "text": "가운데 조각에서 접함"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "1",
+                "-2",
+                "1"
+              ]
+            },
+            {
+              "coefficients": [
+                "1",
+                "2",
+                "-1"
+              ]
+            },
+            {
+              "coefficients": [
+                "1",
+                "-2",
+                "1"
+              ]
+            }
+          ],
+          "breakpoints": [
+            {
+              "x": "0",
+              "y": "1"
+            },
+            {
+              "x": "2",
+              "y": "1"
+            }
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": "0",
+              "y": "1",
+              "marker": "NONE"
+            },
+            {
+              "id": "B",
+              "x": "2",
+              "y": "1",
+              "marker": "NONE"
+            },
+            {
+              "id": "V",
+              "x": "1",
+              "y": "2",
+              "marker": "NONE"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              2
+            ],
+            "y": []
+          },
+          "functionName": "h",
+          "coordinateBand": {
+            "hide": [
+              "A",
+              "B",
+              "V"
+            ]
+          },
+          "referenceLines": [
+            {
+              "id": "horiz",
+              "y": "2",
+              "intersectionX": [
+                "1-sqrt(2)",
+                "1",
+                "1+sqrt(2)"
+              ],
+              "hideLabel": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "math": "m=-1/2",
+        "text": "오른쪽 경계점을 지남"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "1",
+                "-2",
+                "1"
+              ]
+            },
+            {
+              "coefficients": [
+                "1",
+                "2",
+                "-1"
+              ]
+            },
+            {
+              "coefficients": [
+                "1",
+                "-2",
+                "1"
+              ]
+            }
+          ],
+          "breakpoints": [
+            {
+              "x": "0",
+              "y": "1"
+            },
+            {
+              "x": "2",
+              "y": "1"
+            }
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": "0",
+              "y": "1",
+              "marker": "NONE"
+            },
+            {
+              "id": "B",
+              "x": "2",
+              "y": "1",
+              "marker": "NONE"
+            },
+            {
+              "id": "V",
+              "x": "1",
+              "y": "2",
+              "marker": "NONE"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              2
+            ],
+            "y": []
+          },
+          "functionName": "h",
+          "coordinateBand": {
+            "hide": [
+              "A",
+              "B",
+              "V"
+            ]
+          },
+          "referenceLines": [
+            {
+              "id": "slope",
+              "slope": "-1/2",
+              "intercept": "2",
+              "intersectionX": [
+                "-1/2",
+                "1/2",
+                "2"
+              ],
+              "hideLabel": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "$m$은 $0, -\\dfrac{1}{2}$",
+  "caption": "교점 3개가 되는 접선과 경계 통과",
+  "accessibilityDescription": "첫 그림은 수평선이 가운데 호의 꼭대기에 접하며 양쪽에서 한 번씩 만난다. 둘째 그림은 경사진 직선이 오른쪽 x=2 경계에서 한 번, 가운데와 왼쪽에서 각각 한 번 만난다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "교점 3개가 되는 접선과 경계 통과",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.pieces",
+        "panels.0.plan.graphPlan.referenceLines",
+        "panels.1.plan.graphPlan.breakpoints",
+        "panels.1.plan.graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가운데 접점 중복과 경계점 중복을 각각 배제해야 하는 두 경우를 패널로 분리한다."
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_중간_고1_유사3/q22-solution.svg"
+}

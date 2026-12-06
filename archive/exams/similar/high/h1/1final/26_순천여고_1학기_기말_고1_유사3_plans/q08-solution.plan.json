@@ -1,0 +1,92 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "2",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "1/2",
+              "state": "CLOSED"
+            }
+          },
+          {
+            "lo": {
+              "value": "2",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "공통 정수해",
+        "points": [
+          {
+            "id": "P0",
+            "value": "-3",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P1",
+            "value": "-2",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P2",
+            "value": "-1",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P3",
+            "value": "0",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P4",
+            "value": "2",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 부등식의 공통 정수해는",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "두 범위가 겹치는 구간과 따로 남는 끝점",
+  "newVisualInformation": [
+    "첫째 범위와 둘째 범위의 공통 정수 중 2는 따로 떨어져 있다."
+  ],
+  "assetPath": "assets/images/26_순천여고_1학기_기말_고1_유사3/q08-solution.svg"
+}

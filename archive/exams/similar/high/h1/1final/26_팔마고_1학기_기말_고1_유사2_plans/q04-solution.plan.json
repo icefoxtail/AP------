@@ -1,0 +1,75 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "3",
+      "4",
+      "-1"
+    ],
+    "domain": [
+      1,
+      5
+    ],
+    "viewport": [
+      -1,
+      6,
+      -4,
+      9
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": 6
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": 7
+      },
+      {
+        "id": "B",
+        "x": 5,
+        "y": -2
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        1,
+        5
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "대칭축에서 가장 먼 $x=5$일 때 최솟값은 $-(5-2)",
+  "caption": "구간 안 꼭짓점의 높이가 7, 대칭축에서 더 먼 오른쪽 끝점의 높이가 −2이다.",
+  "accessibilityDescription": "구간 안 꼭짓점의 높이가 7, 대칭축에서 더 먼 오른쪽 끝점의 높이가 −2이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "제한 구간과 포물선",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 끝점과 꼭짓점",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "newVisualInformation": [
+    "최대점이 내부에, 최소점이 한쪽 끝에 놓이는 서로 다른 이유를 비교한다."
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고1_유사2/q04-solution.svg"
+}

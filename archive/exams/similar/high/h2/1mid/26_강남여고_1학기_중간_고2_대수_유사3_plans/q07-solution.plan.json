@@ -1,0 +1,50 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "TAN",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "ALL_REALS_WITH_TAN_POLES"
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "domain": [
+      -1,
+      1
+    ],
+    "viewport": [
+      -2,
+      2,
+      -5,
+      5
+    ]
+  },
+  "caption": "탄젠트가 정의되지 않는 x",
+  "accessibilityDescription": "탄젠트의 가지는 x=−π/2, π/2에서 끊어진다. 이 값들은 정의역에 포함되지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q7-1",
+      "condition": "탄젠트식",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q7-2",
+      "condition": "탄젠트의 정의역에서 제외하는 좌우 점근선",
+      "mappedTo": "graphPlan.sourceDomain"
+    }
+  ],
+  "newVisualInformation": [
+    "탄젠트의 가지는 x=−π/2, π/2에서 끊어진다. 이 값들은 정의역에 포함되지 않는다."
+  ],
+  "sourceQuote": "\\text{③ } & y=\\tan x \\text{의 정의역은 ",
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고2_대수_유사3/q07-solution.svg"
+}

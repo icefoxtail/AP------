@@ -1,0 +1,125 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      5,
+      -10,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2-3*x+8"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-3",
+          "3",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=-x^2+3*x-3"
+      },
+      {
+        "id": "m",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "GREEN",
+        "label": "y=x+1"
+      },
+      {
+        "id": "lo",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "VIOLET",
+        "label": "y=x-2",
+        "style": "DASHED"
+      },
+      {
+        "id": "hi",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "ROSE",
+        "label": "y=x+4",
+        "style": "DASHED"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "-1"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "6"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 $-2<k<4$이므로 정수 $k$는 $-1, 0,",
+  "caption": "점선 y=x−2와 y=x+4는 각각 한 포물선에 접하는 경계이다. 그 사이의 한 예 y=x+1은 두 포물선 모두와 만나지 않는다.",
+  "accessibilityDescription": "점선 y=x−2와 y=x+4는 각각 한 포물선에 접하는 경계이다. 그 사이의 한 예 y=x+1은 두 포물선 모두와 만나지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 포물선의 정확 계수",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "경계의 접점 (1,−1)·(2,6)",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "가능한 직선은 두 평행한 경계 사이에 있고 경계에서는 접한다."
+  ],
+  "assetPath": "assets/images/26_복성고_1학기_중간_고1_유사3/q07-solution.svg"
+}

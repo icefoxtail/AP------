@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.7,
+      2.7,
+      -23,
+      25
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-4"
+        ],
+        "domain": [
+          "-23/10",
+          "23/10"
+        ],
+        "color": "BLUE",
+        "label": "y=-4x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-23/10",
+          "23/10"
+        ],
+        "color": "WARM",
+        "label": "y=4x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        2
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-2",
+          "y": "-16",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "-2",
+          "y": "16",
+          "coordinates": true
+        }
+      ],
+      "segments": []
+    }
+  },
+  "sourceQuote": "$x$축 대칭이면 $y = 4x^2$",
+  "caption": "부호가 다른 두 포물선의 x축 대칭",
+  "accessibilityDescription": "두 포물선 y=−4x²와 y=4x²는 x축 대칭이며 점 (−2,−16)과 (−2,16)이 서로 대응한다. 비교 대상 계수의 폭 판정은 해설에서 설명한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "y=−4x²와 y=4x²의 x축 대칭과 대응점",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "서로 대응하는 두 점으로 x축 대칭을 확인한다."
+  ],
+  "assetPath": "assets/images/26_팔마중_1학기_기말_중3_유사2/q10-solution.svg"
+}

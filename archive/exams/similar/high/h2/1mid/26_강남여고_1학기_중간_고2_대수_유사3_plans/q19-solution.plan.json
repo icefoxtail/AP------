@@ -1,0 +1,306 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "12",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "16",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "outer",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "inner",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "O",
+          "P"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "A",
+    "Q",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "op",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "ap",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "oq",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    },
+    {
+      "id": "qb",
+      "refs": [
+        "Q",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "R",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "loop": {
+              "start": "A",
+              "steps": [
+                {
+                  "to": "B",
+                  "arc": {
+                    "center": "O",
+                    "side": "CCW"
+                  }
+                },
+                {
+                  "to": "Q"
+                },
+                {
+                  "to": "P",
+                  "arc": {
+                    "center": "O",
+                    "side": "CW"
+                  }
+                },
+                {
+                  "to": "A"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "arcs": [
+      {
+        "id": "out",
+        "circle": "outer",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CCW",
+        "highlight": false
+      },
+      {
+        "id": "in",
+        "circle": "inner",
+        "center": "O",
+        "from": "P",
+        "to": "Q",
+        "side": "CCW",
+        "highlight": false
+      }
+    ],
+    "angles": [
+      {
+        "id": "ang",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "value": 53.13010235415598,
+        "label": "θ",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [],
+    "callouts": [
+      {
+        "id": "rad",
+        "kind": "SEGMENT",
+        "path": [
+          "O",
+          "P",
+          "A"
+        ],
+        "at": "RIGHT",
+        "scale": 0.83,
+        "gap": 1,
+        "orientation": "HORIZONTAL",
+        "link": "NONE",
+        "dimensions": [
+          {
+            "id": "in",
+            "from": "O",
+            "to": "P",
+            "label": "4r/5",
+            "side": "BELOW",
+            "style": "BAR",
+            "offset": "AUTO"
+          },
+          {
+            "id": "out",
+            "from": "P",
+            "to": "A",
+            "label": "r/5",
+            "side": "BELOW",
+            "style": "BAR",
+            "offset": "AUTO"
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 440
+  },
+  "caption": "큰 부채꼴에서 작은 부채꼴을 뺀 부분",
+  "accessibilityDescription": "같은 중심각의 두 부채꼴에서 안쪽 반지름은 4r/5이고 두 짧은 양 옆의 길이는 각각 r/5이다. 곡선 두 호와 두 짧은 변을 모두 둘레에 넣는다.",
+  "sourceConditions": [
+    {
+      "id": "q19-1",
+      "condition": "같은 중심을 두 호가 공유하는 관계",
+      "mappedTo": "planeMarks.arcs"
+    },
+    {
+      "id": "q19-2",
+      "condition": "그림에서 비교하는 반지름 또는 반지름 조각",
+      "mappedTo": "planeMarks.callouts"
+    },
+    {
+      "id": "q19-3",
+      "condition": "두 동심 호와 두 선분 사이의 영역",
+      "mappedTo": "planeMarks.regions"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 중심각의 두 부채꼴에서 안쪽 반지름은 4r/5이고 두 짧은 양 옆의 길이는 각각 r/5이다. 곡선 두 호와 두 짧은 변을 모두 둘레에 넣는다."
+  ],
+  "sourceQuote": "$\\overline{OP}=\\overline{OQ}=\\dfra",
+  "displayCircles": [],
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고2_대수_유사3/q19-solution.svg"
+}

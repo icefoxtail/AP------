@@ -1,0 +1,149 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lCA",
+        "ownerSegment": "sCA",
+        "text": "6"
+      },
+      {
+        "id": "lCB",
+        "ownerSegment": "sCB",
+        "text": "8"
+      }
+    ]
+  },
+  "caption": "역 피타고라스 정리로 얻은 직각과 서로 수직인 두 변을 표시한다.",
+  "accessibilityDescription": "빗변이 AB이므로 C에서 만나는 길이 6과 8의 두 변이 밑변과 높이가 된다.",
+  "sourceQuote": "즉 삼각형 $ABC$는 빗변의 길이가 $c$인 직각삼각형이",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "c가 빗변인 직각삼각형",
+      "mappedTo": [
+        "rightAngles.0",
+        "displaySegments.2"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "밑변과 높이",
+      "mappedTo": [
+        "planeMarks.expressionLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "빗변이 AB이므로 C에서 만나는 길이 6과 8의 두 변이 밑변과 높이가 된다."
+  ],
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고1_유사3/q24-solution.svg"
+}

@@ -1,0 +1,67 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "4",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "9",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 부등식의 공통 해"
+  },
+  "caption": "두 열린 반직선에서 겹치는 공통 해",
+  "accessibilityDescription": "첫째 줄은 4보다 큰 수, 둘째 줄은 9보다 작은 수를 표시한다. 셋째 줄은 두 범위가 겹치는 4와 9 사이이고, 4와 9는 포함하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "양수 $3$으로 나누면 $x>4$이다.",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "second",
+      "condition": "양수 $2$로 나누면 $x<9$이다.",
+      "mappedTo": [
+        "numberLine.rows.1.pieces"
+      ]
+    },
+    {
+      "id": "result",
+      "condition": "두 조건을 동시에 만족하는 범위는 $4<x<9$이다.",
+      "mappedTo": [
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "위 두 줄의 열린 반직선과 공통 범위가 같은 눈금에 표시된다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_기말_고1_유사3/q02-solution.svg"
+}

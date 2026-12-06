@@ -1,0 +1,71 @@
+{
+  "capability": "polynomial-spike-v1",
+  "sourceQuote": "두 교점의 $x$좌표가 $0, 4$이고 $f(x)$의 최고차항",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-10",
+      "-15",
+      "5"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2,
+      4
+    ],
+    "viewport": [
+      -3,
+      5,
+      -26,
+      48
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -2,
+        "y": 40
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": 10
+      },
+      {
+        "id": "V",
+        "x": 1.5,
+        "y": -21.25
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        4
+      ],
+      "y": [
+        10,
+        40
+      ]
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "구간 양 끝점에서의 높이",
+  "accessibilityDescription": "포물선의 꼭짓점을 사이에 둔 두 끝점 중 왼쪽 끝점의 높이가 더 크다.",
+  "sourceConditions": [
+    {
+      "id": "q11-1",
+      "condition": "a=5인 이차함수",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q11-2",
+      "condition": "닫힌 구간 양 끝점과 대칭축의 관계",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점을 사이에 둔 두 끝점 중 왼쪽 끝점의 높이가 더 크다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고1_유사3/q11-solution.svg"
+}

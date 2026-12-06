@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.6,
+      4.6,
+      -0.4,
+      3.65
+    ],
+    "curves": [
+      {
+        "id": "v",
+        "kind": "ABSOLUTE_VALUE",
+        "coefficients": [
+          "-2",
+          "1",
+          "1/2",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ]
+      },
+      {
+        "id": "h2",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "label": "y=2"
+      },
+      {
+        "id": "h3",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "style": "DASHED",
+        "label": "y=3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "1"
+      ]
+    }
+  },
+  "caption": "곱 ab가 8인 경계에서 V자 곡선은 높이 2에 닿고 높이 3에는 닿지 않는다.",
+  "accessibilityDescription": "곱 ab가 8인 경계에서 V자 곡선은 높이 2에 닿고 높이 3에는 닿지 않는다.",
+  "sourceQuote": "V자형 함수이며 치역은  ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "ab=8일 때 f(x)/b의 V자 그래프",
+      "mappedTo": [
+        "graphPlan.curves.0"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "높이 2는 포함하고 높이 3은 제외하는 경계",
+      "mappedTo": [
+        "graphPlan.curves.1",
+        "graphPlan.curves.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "곱 ab가 8인 경계에서 V자 곡선은 높이 2에 닿고 높이 3에는 닿지 않는다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_기말_고2_대수_유사4/q21-solution.svg"
+}

@@ -1,0 +1,95 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "1",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-1",
+        "y": "-1/2",
+        "marker": "NONE"
+      },
+      {
+        "id": "W",
+        "x": "-3",
+        "y": "9/2",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-4",
+        "-3",
+        "-2"
+      ],
+      "y": []
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "intersectionX": [
+          "-4",
+          "0"
+        ],
+        "pieces": [
+          {
+            "coefficients": [
+              "0",
+              "-3",
+              "-1/2"
+            ]
+          }
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "S",
+        "upper": "g",
+        "lower": "f",
+        "from": "-4",
+        "to": "-2",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "f가 양수이고 f가 g보다 작은 부분을 함께 보면 x는 −4와 −2 사이이다. 이 사이의 정수는 −3이다.",
+  "accessibilityDescription": "두 포물선의 개형에서 아래쪽 곡선 f도 가로축 위에 있는 왼쪽 부분을 옅게 표시한다. −4와 −2 사이의 정수는 −3이다.",
+  "sourceQuote": "두 조건의 공통부분인 $-4<x<-2$",
+  "sourceConditions": [
+    {
+      "id": "a",
+      "condition": "f(x)>0의 왼쪽 양수 구간",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "b",
+      "condition": "f(x)<g(x)의 왼쪽 경계에 있는 교점",
+      "mappedTo": "graphPlan.referenceCurves[0].intersectionX"
+    },
+    {
+      "id": "c",
+      "condition": "두 조건이 겹치는 x의 구간",
+      "mappedTo": "graphPlan.regions[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 조건을 동시에 만족하는 구간을 두 곡선 사이의 음영으로 읽는다. 끝점은 엄격 부등식의 경계라 제외된다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고1_유사2/q19-solution.svg"
+}

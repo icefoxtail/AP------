@@ -1,0 +1,146 @@
+{
+  "capability": "solid-figure-v1",
+  "space": {
+    "points": [
+      {
+        "id": "O",
+        "at": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "A",
+        "at": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "planes": [
+      {
+        "id": "alpha",
+        "name": "\\alpha",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "point": "O",
+        "extent": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "u": [
+            2,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "id": "beta",
+        "name": "\\beta",
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "point": "O",
+        "fill": "WARM",
+        "extent": {
+          "center": [
+            0,
+            0,
+            1
+          ],
+          "u": [
+            2,
+            0,
+            0
+          ],
+          "v": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    ],
+    "lines": [
+      {
+        "id": "l",
+        "name": "l",
+        "through": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "m",
+        "name": "m",
+        "through": [
+          "C",
+          "D"
+        ]
+      }
+    ]
+  },
+  "caption": "한 수직선은 평면 β에 포함되고 다른 수직선은 평면 β 밖에서 평행한 경우를 나타낸다.",
+  "accessibilityDescription": "수평인 알파와 세로인 베타가 서로 직각이다. 알파에 수직인 두 직선 중 l은 베타 안에 있고, 비교용 m은 베타 밖에서 베타와 평행하다.",
+  "sourceQuote": "조건이 필요한 이유: 두 평면 $\\alpha, \\bet",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수직인 두 평면의 위치",
+      "mappedTo": "space.planes"
+    },
+    {
+      "id": "c2",
+      "condition": "평면에 포함되는 반례 직선",
+      "mappedTo": "space.lines[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "밖에서 평행한 비교 사례",
+      "mappedTo": "space.lines[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "직선의 방향이 같아도 포함과 평행은 서로 다른 조건임을 보인다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q19-solution.svg"
+}

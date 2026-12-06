@@ -1,0 +1,109 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "8",
+      "0",
+      "-1/2"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        -4,
+        4
+      ]
+    },
+    "domain": [
+      -4,
+      4
+    ],
+    "viewport": [
+      -5,
+      5,
+      -1,
+      10
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0,
+        "y": 8
+      },
+      {
+        "id": "L",
+        "x": -4,
+        "y": 0
+      },
+      {
+        "id": "R",
+        "x": 4,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "B",
+          "axis": "x",
+          "value": "2"
+        },
+        {
+          "id": "A",
+          "axis": "x",
+          "value": "-2"
+        },
+        {
+          "id": "C",
+          "curveX": "2",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "curveX": "-2",
+          "coordinates": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "rect",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "caption": "둘레가 가장 큰 경우에 네 꼭짓점이 만드는 직사각형의 가로와 세로를 읽는다.",
+  "accessibilityDescription": "포물선은 밑변 양끝 (-4,0), (4,0)과 꼭짓점 (0,8)을 지난다. 최적인 직사각형의 윗변 꼭짓점은 (-2,6), (2,6)이다.",
+  "sourceQuote": "윗변의 오른쪽 꼭짓점은 $\\left(t, -\\frac{1}",
+  "sourceConditions": [
+    {
+      "id": "parabola",
+      "condition": "폭 8, 높이 8의 열린 포물선 영역",
+      "mappedTo": "graphPlan.requiredPoints"
+    },
+    {
+      "id": "upper",
+      "condition": "t=2인 때의 직사각형 위 꼭짓점",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "rect",
+      "condition": "가로4 세로6인 최적 직사각형",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선 위 양쪽 꼭짓점과 밑변 투영에서 가로 4와 세로 6을 읽는다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고1_유사3/q14-solution.svg"
+}

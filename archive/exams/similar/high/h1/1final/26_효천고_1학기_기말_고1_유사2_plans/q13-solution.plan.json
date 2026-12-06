@@ -1,0 +1,68 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-10",
+      "-8",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2,
+      6
+    ],
+    "viewport": [
+      -3,
+      7,
+      -22,
+      18
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": -18
+      },
+      {
+        "id": "B",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "id": "C",
+        "x": 6,
+        "y": 14
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "sourceQuote": "$h(x)=2(x+1)(x-5)$",
+  "caption": "차함수 h의 두 영점과 함수값",
+  "accessibilityDescription": "차함수 h가 x=−1과 5에서 x축을 만나고, x=2에서 −18, x=6에서 14의 높이를 갖는다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "차함수 h의 두 영점과 함수값",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "차함수의 음수 구간과 계수를 고정하는 위치 2, 요구 위치 6을 한 그래프 위에서 구분한다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_기말_고1_유사2/q13-solution.svg"
+}

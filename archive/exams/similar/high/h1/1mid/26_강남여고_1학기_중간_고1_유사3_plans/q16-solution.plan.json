@@ -1,0 +1,79 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "7",
+      "-4",
+      "1"
+    ],
+    "domain": [
+      -2,
+      6
+    ],
+    "viewport": [
+      -2,
+      6,
+      0,
+      12
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "id": "P",
+        "x": 1,
+        "y": 4
+      },
+      {
+        "id": "Q",
+        "x": 3,
+        "y": 4
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": 4,
+        "intersectionX": [
+          "1",
+          "3"
+        ]
+      }
+    ]
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "f(x)=(x-2)^2+3의 꼭짓점 (2,3)과 y=4의 교점 x=1, 3에서 구간 경계를 판정한다.",
+  "accessibilityDescription": "f(x)=(x-2)^2+3의 꼭짓점 (2,3)과 y=4의 교점 x=1, 3에서 구간 경계를 판정한다.",
+  "sourceQuote": "$f(x)=(x-2)^2+3$이므로 꼭짓점은 $(2,3)$이",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "독립 검산한 이차함수의 계수",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "풀이에서 확인하는 필수점",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "최솟값 4와 만나는 두 경계",
+      "mappedTo": [
+        "graphPlan.referenceLines.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "f(x)=(x-2)^2+3의 꼭짓점 (2,3)과 y=4의 교점 x=1, 3에서 구간 경계를 판정한다."
+  ],
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고1_유사3/q16-solution.svg"
+}

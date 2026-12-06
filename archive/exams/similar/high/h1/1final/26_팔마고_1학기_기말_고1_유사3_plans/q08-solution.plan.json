@@ -1,0 +1,63 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-5",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "첫째 식과 둘째 식의 공통 정수해",
+  "accessibilityDescription": "첫째 식은 x가 −5보다 작거나 −2보다 크다. 둘째 식은 x가 −3 이상 4 이하이다. 공통 정수해는 −1, 0, 1, 2, 3, 4이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 식의 두 근 경계 −5, −2",
+      "mappedTo": "numberLine.rows[0].pieces"
+    },
+    {
+      "id": "c2",
+      "condition": "두 해집합과 공통 정수",
+      "mappedTo": "numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "위아래 두 해집합과 열린 −2, 닫힌 4인 공통 범위에 속하는 정수점을 표시한다."
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고1_유사3/q08-solution.svg"
+}

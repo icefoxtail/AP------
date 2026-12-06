@@ -1,0 +1,90 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "20",
+      "8",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        -2,
+        10
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "domain": [
+      -2,
+      10
+    ],
+    "viewport": [
+      -3,
+      11,
+      -3,
+      41
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": 27
+      },
+      {
+        "id": "B",
+        "x": 7,
+        "y": 27
+      },
+      {
+        "id": "V",
+        "x": 4,
+        "y": 36
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "27",
+          "label": "y=27"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        -2,
+        10
+      ],
+      "y": []
+    }
+  },
+  "caption": "두 로그의 진수 조건을 적용한 뒤, 곱의 그래프가 높이 27보다 높지 않은 곳을 읽는다.",
+  "accessibilityDescription": "포물선은 가로좌표 1과 7에서 높이 27의 직선과 만난다. 로그 정의역은 -2와 10 사이이고 양끝은 제외한다.",
+  "sourceQuote": "진수 조건에서 $10-x>0$이고 $x+2>0$이므로 $-",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "곱 (10−x)(x+2)의 그래프",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "곱을 비교하는 높이 27",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "두 등호점",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "newVisualInformation": [
+    "정의역 안에서 가운데가 아닌 양쪽 구간이 해임을 구별한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사5/q10-solution.svg"
+}

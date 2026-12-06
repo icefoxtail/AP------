@@ -1,0 +1,68 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "1.5",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT"
+      }
+    ],
+    "variable": "t"
+  },
+  "numberLineCaption": {
+    "text": "식품 A의 무게 t (100g 단위)"
+  },
+  "caption": "식품 A의 무게 t (100g 단위)",
+  "accessibilityDescription": "t는 식품 A의 무게를 100g 단위로 나타낸 값이다. 물리적 범위 0≤t≤4에서 열량은 t≤1.5, 단백질은 t≥1을 요구하여 1≤t≤1.5, 즉 100g 이상 150g 이하가 공통 범위이다.",
+  "sourceConditions": [
+    {
+      "id": "q9-1",
+      "condition": "열량과 무게의 범위",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "식품 A의 무게를 $x\\text{g}$이라 하면 B의 무게는 "
+    },
+    {
+      "id": "q9-2",
+      "condition": "단백질과 무게의 범위",
+      "mappedTo": "numberLine.rows[1].pieces"
+    },
+    {
+      "id": "q9-3",
+      "condition": "두 조건의 교집합",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "t는 식품 A의 무게를 100g 단위로 나타낸 값이다. 물리적 범위 0≤t≤4에서 열량은 t≤1.5, 단백질은 t≥1을 요구하여 1≤t≤1.5, 즉 100g 이상 150g 이하가 공통 범위이다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고1_유사3/q09-solution.svg"
+}

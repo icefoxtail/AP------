@@ -1,0 +1,91 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 1,
+        "y": 20
+      },
+      {
+        "x": 2,
+        "y": 37
+      },
+      {
+        "x": 3,
+        "y": 51
+      },
+      {
+        "x": 4,
+        "y": 62
+      },
+      {
+        "x": 5,
+        "y": 70
+      },
+      {
+        "x": 6,
+        "y": 75
+      },
+      {
+        "x": 7,
+        "y": 77
+      },
+      {
+        "x": 8,
+        "y": 76
+      },
+      {
+        "x": 9,
+        "y": 72
+      },
+      {
+        "x": 10,
+        "y": 65
+      },
+      {
+        "x": 11,
+        "y": 55
+      }
+    ],
+    "xRange": [
+      0,
+      12
+    ],
+    "yRange": [
+      0,
+      90
+    ],
+    "xStep": 1,
+    "yStep": 10,
+    "xTitle": "n",
+    "yTitle": "S",
+    "pointGroups": [
+      {
+        "points": [
+          [
+            7,
+            77
+          ]
+        ],
+        "color": "WARM",
+        "label": "최대"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a_7 = 2 > 0$, $a_8 = -1 < 0",
+      "mappedTo": [
+        "chart.points",
+        "chart.pointGroups"
+      ]
+    }
+  ],
+  "caption": "항이 양수에서 음수로 바뀌면 부분합이 증가에서 감소로 돌아선다.",
+  "newVisualInformation": [
+    "자연수 n마다 점 하나를 찍어 n=7의 이산 최댓값을 읽는다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사3/q21-solution.svg"
+}

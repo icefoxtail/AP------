@@ -1,0 +1,71 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "8",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      },
+      {
+        "kind": "SET",
+        "label": "n=6인 사례",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          },
+          {
+            "lo": {
+              "value": "6",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "제외되는 정수",
+        "points": [
+          {
+            "id": "P0",
+            "value": "5",
+            "hideName": true,
+            "showValue": true,
+            "style": "HOLLOW"
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "열린구간 $n-2<x<n$에 속하는 정수는",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "n=6을 예로 들면 정수 5만 제외된다.",
+  "newVisualInformation": [
+    "원래 여섯 정수와 두 번째 부등식이 제거하는 정수 하나를 비교한다."
+  ],
+  "assetPath": "assets/images/26_순천여고_1학기_기말_고1_유사3/q22-solution.svg"
+}

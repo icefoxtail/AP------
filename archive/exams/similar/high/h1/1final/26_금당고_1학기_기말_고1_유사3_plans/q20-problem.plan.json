@@ -1,0 +1,71 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      8,
+      -2,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "6",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-3/4",
+          "11/2"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2-4*x+6"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-14",
+          "10",
+          "-1"
+        ],
+        "domain": [
+          "3/2",
+          "31/4"
+        ],
+        "color": "WARM",
+        "label": "y=-x^2+10*x-14"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/5"
+    }
+  },
+  "sourceQuote": "연립부등식 $-x^2+10x-14<k<x^2-4x+6$",
+  "caption": "문제에 주어진 두 포물선의 중앙 부분이다. 세로 눈금을 줄였으며 비교 높이는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 곡선 y=x²−4x+6",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 곡선 y=−x²+10x−14",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    }
+  ],
+  "newVisualInformation": [
+    "문제에 주어진 두 곡선의 방향과 위치만 비교한다."
+  ],
+  "accessibilityDescription": "두 포물선 y=x²−4x+6과 y=−x²+10x−14의 중앙 부분이다. 비교 수평선과 해의 경계점은 표시하지 않는다.",
+  "assetPath": "assets/images/26_금당고_1학기_기말_고1_유사3/q20-problem.svg"
+}

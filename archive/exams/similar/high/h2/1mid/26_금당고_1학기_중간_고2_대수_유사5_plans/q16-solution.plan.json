@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.65,
+      10.55,
+      -0.55,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "0",
+          "1"
+        ],
+        "amplitude": "1",
+        "domain": [
+          "0",
+          "10"
+        ],
+        "label": "y=sqrt(x)",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        8
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "marker": "OPEN"
+        },
+        {
+          "id": "P",
+          "x": "8",
+          "y": "2*sqrt(2)",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "8",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "lines": [],
+      "segments": [
+        {
+          "id": "OP",
+          "from": "O",
+          "to": "P"
+        },
+        {
+          "id": "PH",
+          "from": "P",
+          "to": "H",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "직선 $OP$의 기울기가",
+  "caption": "곡선 위의 점과 원점에서 그은 동경",
+  "accessibilityDescription": "원점 O를 열린 점으로 표시하여 x>0인 곡선에 포함되지 않음을 나타낸다. P에서 내려 그은 수선과 O를 연결한 동경이 보인다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "곡선 위의 점과 원점에서 그은 동경",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "tanθ가 곡선 접선의 기울기가 아니라 원점을 지나 P로 가는 선분의 기울기임을 보여 준다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사5/q16-solution.svg"
+}

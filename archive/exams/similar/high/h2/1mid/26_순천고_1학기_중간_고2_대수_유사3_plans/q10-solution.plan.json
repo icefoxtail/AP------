@@ -1,0 +1,75 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "8",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "0",
+              "state": "CLOSED"
+            }
+          },
+          {
+            "lo": {
+              "value": "6",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "진수의 정의역과 로그부등식에서 얻은 두 범위의 교집합을 수직선으로 확인한다.",
+  "accessibilityDescription": "진수의 정의역과 로그부등식에서 얻은 두 범위의 교집합을 수직선으로 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "진수가 양수인 범위",
+      "mappedTo": [
+        "numberLine.rows.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "정리 후 얻는 두 범위",
+      "mappedTo": [
+        "numberLine.rows.1"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "정수 해",
+      "mappedTo": [
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "진수의 정의역과 로그부등식에서 얻은 두 범위의 교집합을 수직선으로 확인한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사3/q10-solution.svg"
+}

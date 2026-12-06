@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.6,
+      19.2,
+      -6.6,
+      6.7
+    ],
+    "curves": [
+      {
+        "id": "sine",
+        "kind": "EXPRESSION",
+        "expression": "5*sin(pi*(x+1)/12)",
+        "domain": [
+          "0",
+          "19"
+        ],
+        "domainStates": [
+          "NONE",
+          "NONE"
+        ],
+        "label": "y=5sin(pi*(x+1)/12)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "5",
+        "17"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "M",
+          "x": "5",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "Z",
+          "x": "11",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "N",
+          "x": "17",
+          "y": "-5",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "x가 0 이상인 그래프의 일부: 최고점, 영점, 첫 최저점",
+  "accessibilityDescription": "x가 0부터인 그래프의 일부이다. x가 5일 때 높이 5, 11일 때 0, 17일 때 높이 −5이다. x=17보다 오른쪽에서도 함수는 계속된다.",
+  "sourceQuote": "함수 $y = 5\\sin\\left\\{\\frac{\\pi}{12}",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "구간 최댓값과 최솟값이 바뀌는 지점",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "진폭 5와 x 방향 이동",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.phasePi"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "첫 최고점, 영점, 최저점을 표시하되 x=17을 정의역의 끝처럼 표시하지 않는다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_기말_고2_대수_유사4/q18-solution.svg"
+}

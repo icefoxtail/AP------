@@ -1,0 +1,68 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-3",
+          "1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "3/2",
+        "y": "11/4"
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "t",
+        "slope": "1",
+        "intercept": "1",
+        "intersectionX": [
+          "2"
+        ]
+      },
+      {
+        "id": "c",
+        "slope": "1",
+        "intercept": "2",
+        "intersectionX": [
+          "1",
+          "3"
+        ]
+      }
+    ]
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "접선 y=x+1보다 위쪽에 있을 때(k>1) 서로 다른 두 점에서 만난다.",
+  "accessibilityDescription": "접선 y=x+1보다 위쪽에 있을 때(k>1) 서로 다른 두 점에서 만난다.",
+  "sourceQuote": "$x^2-3x+5=x+k\\implies x^2-4x+5-k",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "구간과 꼭짓점을 결정하는 이차함수",
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "풀이에서 비교하는 점",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접선 y=x+1보다 위쪽에 있을 때(k>1) 서로 다른 두 점에서 만난다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고1_유사3/q09-solution.svg"
+}

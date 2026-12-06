@@ -1,0 +1,78 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "p",
+      "kind": "PARABOLA",
+      "vertex": [
+        "0",
+        "0"
+      ],
+      "p": "2",
+      "axis": "X"
+    },
+    {
+      "id": "e",
+      "kind": "ELLIPSE",
+      "center": [
+        "-2",
+        "3"
+      ],
+      "aSquared": "9",
+      "bSquared": "5",
+      "major": "X"
+    }
+  ],
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "curve": "p",
+      "x": "8",
+      "branch": "POS",
+      "coordinates": true
+    },
+    {
+      "id": "C",
+      "kind": "CENTER",
+      "curve": "e"
+    }
+  ],
+  "lines": [
+    {
+      "id": "t",
+      "tangent": true,
+      "at": "P",
+      "curve": "p",
+      "label": "l"
+    }
+  ],
+  "caption": "포물선의 접선이 타원의 중심을 지나 두 부분의 넓이가 같다.",
+  "accessibilityDescription": "포물선의 접점은 (8,8)이고 직선은 타원의 중심 (-2,3)을 지난다.",
+  "sourceQuote": "타원의 넓이를 이등분하려면 타원의 중심 $(-2, 3)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 두 이차곡선",
+      "mappedTo": "conics"
+    },
+    {
+      "id": "c2",
+      "condition": "타원의 중심",
+      "mappedTo": "points[2]"
+    },
+    {
+      "id": "c3",
+      "condition": "포물선의 접선",
+      "mappedTo": "lines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 직선이 포물선에는 접하고 타원의 중심을 통과함을 동시에 보인다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q11-solution.svg"
+}

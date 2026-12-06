@@ -1,0 +1,298 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "J",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "O"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "9",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "12",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "O",
+          "J"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "P",
+          "M"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "O",
+    "J",
+    "P",
+    "M",
+    "Q",
+    "X",
+    "Y"
+  ],
+  "displaySegments": [
+    {
+      "id": "OP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "PJ",
+      "refs": [
+        "P",
+        "J"
+      ]
+    },
+    {
+      "id": "JQ",
+      "refs": [
+        "J",
+        "Q"
+      ]
+    },
+    {
+      "id": "QO",
+      "refs": [
+        "Q",
+        "O"
+      ]
+    },
+    {
+      "id": "PQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "OJ",
+      "refs": [
+        "O",
+        "J"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 500
+  },
+  "pointNames": {
+    "J": "A'"
+  },
+  "hiddenPointNames": [
+    "X",
+    "Y"
+  ],
+  "unmarkedPointNames": [
+    "X",
+    "Y"
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "quarter",
+        "circle": "circle",
+        "center": "O",
+        "from": "X",
+        "to": "Y",
+        "side": "CCW"
+      }
+    ],
+    "regions": [
+      {
+        "id": "tri",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "J",
+              "Q",
+              "P"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "호 위 한 점의 예에서 OPA′Q가 평행사변형이 되어 같은 밑변 관계를 읽는다.",
+  "accessibilityDescription": "P는 제1사분면의 호 위에 있는 한 예이다. PQ와 OA′의 중점이 같아 OPA′Q가 평행사변형이 된다. 음영 삼각형은 A′QP이다.",
+  "sourceQuote": "평행사변형이므로 $\\triangle A'QP=\\tria",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "P가 움직이는 사분원호",
+      "mappedTo": "planeMarks.arcs[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "같은 중점으로 정해지는 Q",
+      "mappedTo": "mathPlan.nodes[5]"
+    },
+    {
+      "id": "c3",
+      "condition": "넓이를 비교할 삼각형",
+      "mappedTo": "planeMarks.regions[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "중점·길이의 불변량이 평행사변형에서 나온다는 사실을 한 그림으로 보여 준다."
+  ],
+  "assetPath": "assets/images/26_팔마고_2학기_중간_고1_유사4/q18-solution.svg"
+}

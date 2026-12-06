@@ -1,0 +1,74 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "4",
+      "-2",
+      "1"
+    ],
+    "domain": [
+      0,
+      4
+    ],
+    "viewport": [
+      -1,
+      5,
+      0,
+      14
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        4
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 4
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": 12
+      },
+      {
+        "id": "V",
+        "x": 1,
+        "y": 3
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        4
+      ],
+      "y": [
+        3,
+        12
+      ]
+    }
+  },
+  "caption": "두 합성함수에 넣는 가장 큰 f 값",
+  "accessibilityDescription": "f의 최댓값은 x=4에서 12이다. 두 로그 중 증가하는 함수에서 최대를, 감소하는 함수에서 최소를 주는 입력이 모두 12이다.",
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "0≤x≤4의 안쪽 꼭짓점과 양 끝",
+      "mappedTo": "graphPlan.requiredPoints"
+    },
+    {
+      "id": "q14-2",
+      "condition": "f 값이 로그함수의 입력이 되는 관계",
+      "mappedTo": "graphPlan.coefficients"
+    }
+  ],
+  "newVisualInformation": [
+    "f의 최댓값은 x=4에서 12이다. 두 로그 중 증가하는 함수에서 최대를, 감소하는 함수에서 최소를 주는 입력이 모두 12이다."
+  ],
+  "sourceQuote": "$0 \\le x \\le 4$에서 $f(x) = (x-1)^2 ",
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_대수_유사3/q14-solution.svg"
+}

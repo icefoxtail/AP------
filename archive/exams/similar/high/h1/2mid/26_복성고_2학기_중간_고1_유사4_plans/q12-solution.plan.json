@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      12,
+      -5,
+      17
+    ],
+    "curves": [
+      {
+        "id": "p",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "44",
+          "-12",
+          "1"
+        ],
+        "domain": [
+          "31/10",
+          "89/10"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "k",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "11"
+        ],
+        "label": "y=2x-5",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "circles": [
+        {
+          "id": "C",
+          "center": [
+            "0",
+            "0"
+          ],
+          "radiusSquared": "5"
+        }
+      ],
+      "points": [
+        {
+          "id": "S",
+          "x": "2",
+          "y": "-1",
+          "onCircle": "C",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "7",
+          "y": "9",
+          "coordinates": true
+        }
+      ],
+      "lines": [],
+      "segments": []
+    }
+  },
+  "caption": "직선 y=2x−5가 원의 제4사분면 점과 포물선 위의 점에서 각각 한 번 접한다.",
+  "accessibilityDescription": "직선 y=2x−5가 원의 제4사분면 점과 포물선 위의 점에서 각각 한 번 접한다.",
+  "sourceQuote": "기울기가 $2$인 접선을 $2x-y+d=0$이라 하면 $\\d",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "공통 접선과 포물선의 접점",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1",
+        "graphPlan.overlays.points.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "원과 제4사분면 접점",
+      "mappedTo": [
+        "graphPlan.overlays.circles.0",
+        "graphPlan.overlays.points.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직선 y=2x−5가 원의 제4사분면 점과 포물선 위의 점에서 각각 한 번 접한다."
+  ],
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사4/q12-solution.svg"
+}

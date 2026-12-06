@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "-4",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "-1/16"
+        ],
+        "color": "BLUE",
+        "label": "f(-x)",
+        "base": "2"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "4",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/16",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "f(x)",
+        "base": "2"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=4"
+      }
+    ],
+    "viewport": [
+      -5.5,
+      5.5,
+      -2.5,
+      5.5
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1/4",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "1/4",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "-4",
+          "y": "4"
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "4"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "trap",
+          "points": [
+            "A",
+            "B",
+            "D",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        -4,
+        4
+      ],
+      "y": []
+    }
+  },
+  "sourceQuote": "두 점 $C,D$ 사이의 거리는",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 점 $C,D$ 사이의 거리는",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "caption": "등변사다리꼴의 두 밑변과 높이",
+  "newVisualInformation": [
+    "높이가 4인 사다리꼴의 위쪽 밑변과 아래쪽 밑변을 비교한다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_대수_유사4/q18-solution.svg"
+}

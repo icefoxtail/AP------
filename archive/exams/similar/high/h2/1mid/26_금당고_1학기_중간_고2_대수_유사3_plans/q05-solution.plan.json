@@ -1,0 +1,50 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "1",
+      "4",
+      "-2"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "-3",
+        "-1"
+      ]
+    },
+    "displayWindowPi": [
+      "-1/16",
+      "9/16"
+    ]
+  },
+  "sourceQuote": "모든 실수 $x$에 대하여 $-1\\le \\sin 4x\\le",
+  "caption": "그림은 정의역 전체 중 일부이다. 치역은 −3≤y≤−1이다.",
+  "accessibilityDescription": "한 주기에서 가장 높은 y값은 −1, 가장 낮은 y값은 −3이며 두 경계 모두 실제 곡선에서 얻어진다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세로 평행이동을 포함한 사인 계수",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "한 주기의 위아래 높이",
+      "mappedTo": [
+        "graphPlan.axisTickValues.y",
+        "graphPlan.keyPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "사인파 전체가 x축 아래로 내려가며 치역의 두 경계를 볼 수 있다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사3/q05-solution.svg"
+}

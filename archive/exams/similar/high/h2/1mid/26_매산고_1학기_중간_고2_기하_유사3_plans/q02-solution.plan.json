@@ -1,0 +1,48 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 6,
+        "depth": 6
+      },
+      "height": 6,
+      "names": "ABCDEFGH"
+    }
+  ],
+  "segments": [
+    {
+      "from": "A",
+      "to": "B",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "C",
+      "to": "G",
+      "role": "ACCENT",
+      "style": "AUTO"
+    }
+  ],
+  "caption": "정육면체에서 AB와 CG를 굵게 표시해 두 직선의 위치를 비교한다.",
+  "accessibilityDescription": "AB는 가로 모서리이고 CG는 반대쪽의 수직 모서리이다. 두 직선은 교차도 평행도 하지 않는다.",
+  "sourceQuote": "꼬인 위치에 있으므로 하나의 평면을 결정하지 않는다.\n",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정육면체",
+      "mappedTo": "solids[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "꼬인 위치의 두 모서리",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "한 평면에 들어갈 수 없는 두 모서리를 실제 위치에서 비교한다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q02-solution.svg"
+}

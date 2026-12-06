@@ -1,0 +1,78 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "7",
+    "bSquared": "12",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "-7/2",
+      "y": "-3"
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "7/2",
+      "y": "3"
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "1",
+      "y": "6",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "t1",
+      "slope": "2",
+      "intercept": "4",
+      "tangent": true,
+      "label": "l_1"
+    },
+    {
+      "id": "t2",
+      "slope": "2",
+      "intercept": "-4",
+      "tangent": true,
+      "label": "l_2"
+    }
+  ],
+  "caption": "같은 기울기의 두 접선 중 절편이 양수인 위쪽 직선이 P를 지난다.",
+  "accessibilityDescription": "두 접선의 기울기는 모두 2이다. 위쪽 접선의 절편은 4이고 점 P의 좌표는 (1,6)이다.",
+  "sourceQuote": "절편이 양수인 직선은 $y=2x+4$이다.\n이 직선이 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "기준 쌍곡선",
+      "mappedTo": "conic"
+    },
+    {
+      "id": "c2",
+      "condition": "서로 평행한 두 접선",
+      "mappedTo": "lines"
+    },
+    {
+      "id": "c3",
+      "condition": "양의 절편 접선에 놓인 P",
+      "mappedTo": "points[3]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 접선의 평행성과 주어진 높이를 갖는 점의 위치를 함께 읽는다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q05-solution.svg"
+}

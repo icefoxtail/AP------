@@ -1,0 +1,117 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "caption": "대표값 a=2에서 두 식의 높이 비교",
+  "accessibilityDescription": "왼쪽은 음수 부분을 0으로 눌러 평평해진 그래프이다. 비교 직선은 대표값 a=2인 경우이며, 두 교점 사이에서 부등식이 성립한다.",
+  "sourceConditions": [
+    {
+      "id": "positive",
+      "condition": "f(x)가 음수인 구간의 좌변은 0, 그 밖은 f(x)",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
+    },
+    {
+      "id": "a2",
+      "condition": "허용 범위의 하한 a=2에서 비교 직선과 두 교점",
+      "mappedTo": [
+        "graphPlan.referenceLines",
+        "graphPlan.requiredPoints",
+        "graphPlan.sampleNote"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽은 음수 부분을 0으로 눌러 평평해진 그래프이며, 직선과의 양쪽 교점 사이에서 부등식이 성립한다."
+  ],
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "domain": [
+      -3,
+      8
+    ],
+    "viewport": [
+      -3,
+      8,
+      -5,
+      35
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "-5",
+          "-4",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "0"
+        ]
+      },
+      {
+        "coefficients": [
+          "-5",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "0"
+      },
+      {
+        "x": "5",
+        "y": "0"
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "r",
+        "slope": "2",
+        "intercept": "2",
+        "intersectionX": [
+          "-1",
+          "7"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": "-1",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "5",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "K",
+        "x": "7",
+        "y": "16",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        5,
+        7
+      ],
+      "y": []
+    },
+    "sampleNote": "a=2"
+  },
+  "coordinatePlacement": "PANEL",
+  "sourceQuote": "즉 $2\\le a<3$이다.",
+  "assetPath": "assets/images/26_매산고_1학기_기말_고1_유사3/q14-solution.svg"
+}

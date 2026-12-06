@@ -1,0 +1,38 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "12",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "15",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$12\\le t\\le 15$이고 최소 학생 수는",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "가능한 텐트 수의 양쪽 끝",
+  "newVisualInformation": [
+    "학생 수의 최솟값과 최댓값을 만드는 유효 정수의 양 끝을 표시한다."
+  ],
+  "assetPath": "assets/images/26_광양제철고_1학기_기말_고1_유사4/q07-solution.svg"
+}

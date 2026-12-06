@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-17/5",
+          "17/5"
+        ],
+        "color": "BLUE",
+        "label": "y=2x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-17/5",
+          "17/5"
+        ],
+        "color": "WARM",
+        "label": "y=-2x^2"
+      }
+    ],
+    "viewport": [
+      -4,
+      4,
+      -22,
+      22
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "18"
+        },
+        {
+          "id": "B",
+          "x": "-3",
+          "y": "-18"
+        }
+      ],
+      "segments": [
+        {
+          "id": "sAB",
+          "from": "A",
+          "to": "B",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        -3
+      ],
+      "y": []
+    }
+  },
+  "sourceQuote": "이므로 $b = -2$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이므로 $b = -2$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "x축으로 접으면 두 포물선이 겹친다.",
+  "newVisualInformation": [
+    "x=-3인 두 점을 같은 수직선에 두어 높이의 부호만 달라짐을 보인다."
+  ],
+  "assetPath": "assets/images/26_왕운중_1학기_기말_중3_유사3/q13-solution.svg"
+}

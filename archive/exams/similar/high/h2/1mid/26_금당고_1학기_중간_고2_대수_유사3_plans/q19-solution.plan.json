@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -3,
+      7,
+      -4,
+      39
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "5^abs(abs(x-2)-2)",
+        "domain": [
+          "-5/2",
+          "13/2"
+        ],
+        "color": "BLUE",
+        "label": "y=g(x)"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "25",
+          "label": "y=25",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "25",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "25",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "25",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "이때 $g(x)=25 \\iff |f(x)|=2 \\iff |",
+  "caption": "a=5 및 가능한 k 중 하나인 k=2에서, 수평선 y=25가 가운데 극대점 (2,25)와 양쪽 바깥 가지 (−2,25), (6,25)를 지난다.",
+  "accessibilityDescription": "a=5 및 가능한 k 중 하나인 k=2에서, 수평선 y=25가 가운데 극대점 (2,25)와 양쪽 바깥 가지 (−2,25), (6,25)를 지난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "k=2인 실제 접힌 지수식",
+      "mappedTo": "graphPlan.curves[0].expression"
+    },
+    {
+      "id": "c2",
+      "condition": "비교 높이의 세 교점",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "교점이 세 개가 되려면 수평선이 가운데 봉우리 높이와 일치해야 한다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사3/q19-solution.svg"
+}

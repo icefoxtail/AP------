@@ -1,0 +1,104 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "ratePi": "1/5",
+    "coefficients": [
+      "6",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "15"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h3",
+        "y": "3",
+        "intersectionCount": 4,
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "3",
+        "6"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "5/6"
+        },
+        {
+          "id": "B",
+          "curveX": "25/6"
+        },
+        {
+          "id": "C",
+          "curveX": "65/6"
+        },
+        {
+          "id": "D",
+          "curveX": "85/6"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "BOC",
+          "points": [
+            "B",
+            "O",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AD",
+          "from": "A",
+          "to": "D",
+          "dashed": true
+        }
+      ]
+    },
+    "displaySize": "full"
+  },
+  "sourceQuote": "그래프와 직선 $y = 3$이 만나는 네 점을",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "그래프와 직선 $y = 3$이 만나는 네 점을",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "caption": "사인곡선과 수평선 위의 네 교점",
+  "newVisualInformation": [
+    "네 교점과 삼각형 BOC, 선분 AD의 관계를 복원한다."
+  ],
+  "accessibilityDescription": "구간의 사인곡선과 높이 3의 수평선이 네 번 만나며 교점 이름은 왼쪽부터 A, B, C, D이다. 원점 O와 함께 삼각형 BOC 및 선분 AD가 표시된다.",
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사3/q15-problem.svg"
+}

@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      6,
+      -7,
+      7
+    ],
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "7/5",
+          "2/5"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "2x-5y+7=0"
+      },
+      {
+        "id": "m",
+        "kind": "LINE",
+        "coefficients": [
+          "-7/5",
+          "2/5"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "2x-5y-7=0"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": [
+        "-5",
+        "5"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "-5"
+        },
+        {
+          "id": "Q",
+          "x": "-2",
+          "y": "5"
+        }
+      ],
+      "segments": [
+        {
+          "id": "pair",
+          "from": "P",
+          "to": "Q",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "원점에서 대칭인 직선과 두 점",
+  "accessibilityDescription": "주어진 두 점 (2,−5)와 (−2,5)의 중점은 원점이다. 옮긴 직선은 기울기가 같고 y절편 부호가 반대이다.",
+  "sourceConditions": [
+    {
+      "id": "q6-1",
+      "condition": "원점 대칭 앞뒤의 두 직선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q6-2",
+      "condition": "주어진 한 쌍의 점과 중점 O",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 두 점 (2,−5)와 (−2,5)의 중점은 원점이다. 옮긴 직선은 기울기가 같고 y절편 부호가 반대이다."
+  ],
+  "sourceQuote": "주어진 대칭이동은 $(x,y)$를 $(-x,-y)$로 옮기는 ",
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고1_유사4/q06-solution.svg"
+}

@@ -1,0 +1,71 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "3"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "one",
+        "y": "1",
+        "intersectionCount": 2,
+        "color": "WARM",
+        "endCrossing": true
+      },
+      {
+        "id": "half",
+        "y": "-1/2",
+        "intersectionCount": 3,
+        "color": "BLUE"
+      }
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "2/3",
+        "4/3",
+        "2",
+        "8/3"
+      ],
+      "y": [
+        1,
+        -1
+      ]
+    },
+    "displaySize": "full"
+  },
+  "sourceQuote": "또는 $\\cos x \\le -\\dfrac{1}{2}$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "또는 $\\cos x \\le -\\dfrac{1}{2}$",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "caption": "코사인이 높이 1에 닿는 점과 -1/2 이하에 놓이는 구간",
+  "newVisualInformation": [
+    "높이 1이 되는 고립해 두 곳과 높이 -1/2 이하의 연결 구간을 구분한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사3/q22-solution.svg"
+}

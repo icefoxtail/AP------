@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "a",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-2",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "m=0",
+        "color": "WARM"
+      },
+      {
+        "id": "b",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "m=1"
+      },
+      {
+        "id": "c",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "m=2",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -2,
+      6,
+      -4,
+      7
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "이차함수의 그래프가 $x$축과 만나지 않으므로 이차방정식 $x",
+  "sourceConditions": [
+    {
+      "id": "q10-1",
+      "condition": "원래 식에 m=0,1,2를 대입한 세 포물선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q10-2",
+      "condition": "두 교점, 한 접점, 교점 없음의 세 사례",
+      "mappedTo": "graphPlan.viewport"
+    }
+  ],
+  "caption": "m이 0, 1, 2일 때 꼭짓점의 높이는 각각 −3, 0, 3이다.",
+  "accessibilityDescription": "원래 식에 m=0, 1, 2를 대입한 세 포물선이다. 꼭짓점이 각각 x축 아래에 있거나 x축에 닿거나 x축 위에 있으므로 교점 수는 차례로 두 점, 한 점, 영 점이다.",
+  "newVisualInformation": [
+    "가로로 옮겨 꼭짓점을 세로축에 놓았다. m이 0, 1, 2일 때 높이가 각각 −3, 0, 3이어서 x축과 두 번 만나거나, 한 번 닿거나, 만나지 않는다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고1_유사3/q10-solution.svg"
+}

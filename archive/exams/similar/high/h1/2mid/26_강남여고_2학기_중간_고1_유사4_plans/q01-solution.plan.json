@@ -1,0 +1,136 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "P",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "ap",
+        "from": "A",
+        "to": "P",
+        "label": "3k",
+        "side": "ABOVE",
+        "style": "BAR",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "pb",
+        "from": "P",
+        "to": "B",
+        "label": "k",
+        "side": "ABOVE",
+        "style": "BAR",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 630,
+    "height": 470
+  },
+  "caption": "3 대 1인 두 선분 길이의 비",
+  "accessibilityDescription": "A에서 P까지 길이와 P에서 B까지 길이의 비는 3 대 1이다. 내분공식으로 P의 좌표는 (3,−4)이다.",
+  "sourceConditions": [
+    {
+      "id": "q1-1",
+      "condition": "점 P의 3:1 내분 위치",
+      "mappedTo": "mathPlan.nodes[2]"
+    },
+    {
+      "id": "q1-2",
+      "condition": "같은 단위의 비 3:1",
+      "mappedTo": "planeMarks.dimensions"
+    }
+  ],
+  "newVisualInformation": [
+    "A에서 P까지 길이와 P에서 B까지 길이의 비는 3 대 1이다. 내분공식으로 P의 좌표는 (3,−4)이다."
+  ],
+  "sourceQuote": "내분점 공식에 의하여 $a=\\dfrac{1\\cdot(-3)+3",
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고1_유사4/q01-solution.svg"
+}

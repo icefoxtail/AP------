@@ -1,0 +1,69 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "m=-3",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "3",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "n=1",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "5",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "n=2",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "5",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ],
+    "variable": "x"
+  },
+  "caption": "m=−3에서 양의 후보는 x≤3을 만족해야 한다. n=1에서는 2와 3이 남고 n=2에서는 3만 남는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "(ii) $m\\in\\{-1, -2, -3\\}$일 때: $\\",
+      "mappedTo": "numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "마지막까지 포함되는 3과 열린 시작 경계 2를 대조한다."
+  ],
+  "accessibilityDescription": "m=−3에서 양의 후보는 x≤3을 만족해야 한다. n=1에서는 2와 3이 남고 n=2에서는 3만 남는다.",
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고1_유사2/q17-solution.svg"
+}

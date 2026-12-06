@@ -1,0 +1,76 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "4",
+    "bSquared": "5",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "T",
+      "kind": "ON_CONIC",
+      "x": "-8/sqrt(11)",
+      "sign": "NEG"
+    },
+    {
+      "id": "P",
+      "kind": "LINE_CONIC",
+      "line": "notT",
+      "which": 1
+    }
+  ],
+  "lines": [
+    {
+      "id": "s1",
+      "role": "ASYMPTOTE",
+      "sign": 1,
+      "dashed": true
+    },
+    {
+      "id": "notT",
+      "slope": "sqrt(5)/2",
+      "intercept": "1",
+      "label": "l"
+    },
+    {
+      "id": "t",
+      "slope": "2",
+      "intercept": "sqrt(11)",
+      "tangent": true,
+      "label": "t"
+    }
+  ],
+  "caption": "점근선과 평행한 직선의 한 번 교차와 실제 접선을 대비한다.",
+  "accessibilityDescription": "직선 l은 점근선과 평행하며 곡선을 가로지른다. 직선 t는 다른 위치의 곡선에 접한다.",
+  "sourceQuote": "점근선과 평행한 직선은 쌍곡선과 한 점에서만 만나므로 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "비교 기준의 점근선",
+      "mappedTo": "lines[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "점근선과 평행한 비접선",
+      "mappedTo": "lines[1]"
+    },
+    {
+      "id": "c3",
+      "condition": "실제 접선 예",
+      "mappedTo": "lines[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "교점 한 개가 항상 접함을 의미하지는 않는다는 점을 시각적으로 비교한다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q09-solution.svg"
+}

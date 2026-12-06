@@ -1,0 +1,264 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "axis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "A",
+          "axis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "path",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "axis",
+          "path"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "axis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ps",
+        "op": "INTERSECTION",
+        "inputs": [
+          "path",
+          "circ"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "ps"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "C",
+            "V"
+          ],
+          "sign": 1
+        }
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "C",
+    "D",
+    "Q",
+    "P"
+  ],
+  "displayLines": [
+    "axis"
+  ],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "Q"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "D",
+        "Q"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "Q",
+        "P"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "P",
+        "C"
+      ]
+    }
+  ],
+  "coordinateLabels": [
+    "A",
+    "C",
+    "D",
+    "Q"
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 390
+  },
+  "lineLabels": [
+    {
+      "nodeId": "axis",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "pointNames": {
+    "D": "A'"
+  },
+  "coordinatePlacement": "PANEL",
+  "figureRole": "solution",
+  "sourceQuote": "선분 $A'C$가 $y=x$와 점",
+  "caption": "A를 y=x에 대칭시킨 A′와 원의 중심 C를 이으면, 그 선분 위에 차례로 Q와 A′에 가장 가까운 원 위의 점 P가 있다.",
+  "accessibilityDescription": "A를 y=x에 대칭시킨 A′와 원의 중심 C를 이으면, 그 선분 위에 차례로 Q와 A′에 가장 가까운 원 위의 점 P가 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$C(7,3)$, 반지름은 $1$",
+      "mappedTo": [
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[6]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "$\\overline{AQ}=\\overline{A'Q}$",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "displaySegments[0]",
+        "displaySegments[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "선분 $A'C$가 $y=x$와 점",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[9]",
+        "displaySegments[2]",
+        "displaySegments[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "반사된 꺾은 경로가 직선이 될 때의 점 순서를 보인다."
+  ],
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사4/q12-solution.svg"
+}

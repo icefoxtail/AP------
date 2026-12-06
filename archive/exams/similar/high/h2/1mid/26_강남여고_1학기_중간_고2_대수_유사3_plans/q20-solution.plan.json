@@ -1,0 +1,198 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "L",
+    "P",
+    "X"
+  ],
+  "displaySegments": [
+    {
+      "id": "l",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "run",
+      "refs": [
+        "L",
+        "O"
+      ]
+    },
+    {
+      "id": "rise",
+      "refs": [
+        "L",
+        "P"
+      ]
+    },
+    {
+      "id": "axis",
+      "refs": [
+        "O",
+        "X"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "ang",
+        "refs": [
+          "X",
+          "O",
+          "P"
+        ],
+        "value": 158.19859051364818,
+        "label": "θ",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dx",
+        "from": "L",
+        "to": "O",
+        "label": "5",
+        "side": "BELOW",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dy",
+        "from": "L",
+        "to": "P",
+        "label": "2",
+        "side": "LEFT",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 610,
+    "height": 440
+  },
+  "rightAngles": [
+    {
+      "id": "right",
+      "refs": [
+        "P",
+        "L",
+        "O"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "hiddenPointNames": [
+    "X"
+  ],
+  "caption": "기울기와 제2사분면의 삼각비",
+  "accessibilityDescription": "양의 x 방향을 기준으로 동경은 제2사분면을 향한다. 기준 직각삼각형의 가로 길이는 5, 세로 길이는 2이다.",
+  "sourceConditions": [
+    {
+      "id": "q20-1",
+      "condition": "주어진 기울기의 왼쪽 이동 5와 상승 2",
+      "mappedTo": "planeMarks.dimensions"
+    },
+    {
+      "id": "q20-2",
+      "condition": "양의 x방향과 이루는 둔각",
+      "mappedTo": "planeMarks.angles"
+    }
+  ],
+  "newVisualInformation": [
+    "양의 x 방향을 기준으로 동경은 제2사분면을 향한다. 기준 직각삼각형의 가로 길이는 5, 세로 길이는 2이다."
+  ],
+  "sourceQuote": "직선 $l$의 기울기가 $-\\dfrac{2}{5}$이고 $\\d",
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고2_대수_유사3/q20-solution.svg"
+}

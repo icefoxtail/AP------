@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.65,
+      6.3,
+      -1,
+      7.6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-6",
+          "7",
+          "-1"
+        ],
+        "domain": [
+          "4/5",
+          "27/5"
+        ],
+        "color": "GREEN",
+        "label": "y=-x^2+7x-6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        3
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "4"
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "6"
+        },
+        {
+          "id": "H",
+          "x": "3",
+          "y": "2",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "color": "BLUE"
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CH",
+          "from": "C",
+          "to": "H",
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "삼각형 $ABC$의 넓이는",
+  "sourceConditions": [
+    "두 점 $A(1,0)$, $B(5,4)$",
+    "삼각형 $ABC$"
+  ],
+  "caption": "넓이가 최대일 때의 삼각형과 포물선",
+  "accessibilityDescription": "점 C가 x좌표 3에 있을 때 삼각형을 그렸다. 주황색 세로선은 같은 x에서 포물선과 파란색 선분의 y좌표 차를 나타낸다.",
+  "newVisualInformation": [
+    "두 그래프의 세로 차이를 주황색 세로선으로 표시했다."
+  ],
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고1_유사4/q24-solution.svg"
+}

@@ -1,0 +1,91 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 6,
+      "rows": 4
+    },
+    "points": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        6,
+        4
+      ],
+      "C": [
+        0,
+        4
+      ]
+    },
+    "from": "A",
+    "to": "B",
+    "counts": false,
+    "highlightPath": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ]
+    ]
+  },
+  "caption": "C를 지나는 경로는 왼쪽과 위쪽 둘레 하나",
+  "accessibilityDescription": "A에서 C까지 위로 네 칸 직진한 뒤 B까지 오른쪽으로 여섯 칸 직진하는 한 경로를 강조했다. 이 경로는 전체에서 뺀다.",
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "C를 거치는 유일한 제외 경로",
+      "mappedTo": "lattice.highlightPath"
+    },
+    {
+      "id": "q14-2",
+      "condition": "6×4 도로망과 세 꼭짓점",
+      "mappedTo": "lattice.points"
+    }
+  ],
+  "newVisualInformation": [
+    "A에서 C까지 위로 네 칸 직진한 뒤 B까지 오른쪽으로 여섯 칸 직진하는 한 경로를 강조했다. 이 경로는 전체에서 뺀다."
+  ],
+  "sourceQuote": "$A$에서 $B$까지 최단 거리로 가는 전체 경우의 수는 오른",
+  "assetPath": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사3/q14-solution.svg"
+}

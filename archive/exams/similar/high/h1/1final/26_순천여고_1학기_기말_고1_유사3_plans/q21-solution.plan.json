@@ -1,0 +1,47 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "0",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "3",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 구하는 범위는 $-3<a<0$",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "가운데 0을 제외한 열린 두 구간",
+  "newVisualInformation": [
+    "판별식에서 얻은 구간의 안쪽에서 중복근을 만드는 0을 제외한다."
+  ],
+  "assetPath": "assets/images/26_순천여고_1학기_기말_고1_유사3/q21-solution.svg"
+}

@@ -1,0 +1,78 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "16",
+    "bSquared": "12",
+    "major": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "2",
+      "branch": "POS",
+      "coordinates": true
+    },
+    {
+      "id": "Q",
+      "kind": "POINT",
+      "x": "8",
+      "y": "0",
+      "coordinates": true
+    },
+    {
+      "id": "R",
+      "kind": "POINT",
+      "x": "1/2",
+      "y": "0",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "l",
+      "tangent": true,
+      "at": "P",
+      "label": "l"
+    },
+    {
+      "id": "n",
+      "slope": "2",
+      "intercept": "-1",
+      "label": "n"
+    }
+  ],
+  "caption": "접선과 법선은 같은 점 P를 지나며 x축과는 다른 점에서 만난다.",
+  "accessibilityDescription": "타원 위 P에서 두 직선이 직각을 이룬다. 접선의 x절편은 8, 법선의 x절편은 1/2이다.",
+  "sourceQuote": "접선 $l$의 기울기가 $-\\dfrac{1}{2}$이므",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "타원의 접점",
+      "mappedTo": "points[1]"
+    },
+    {
+      "id": "c2",
+      "condition": "접선과 법선",
+      "mappedTo": "lines"
+    },
+    {
+      "id": "c3",
+      "condition": "서로 다른 두 x절편",
+      "mappedTo": "points[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "Q와 R을 같은 종류의 절편으로 혼동하지 않도록 두 직선과 연결한다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q20-solution.svg"
+}

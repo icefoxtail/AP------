@@ -1,0 +1,116 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0.55,
+      9.45,
+      -3,
+      2.3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "2",
+          "-10",
+          "0"
+        ],
+        "domain": [
+          "501/100",
+          "9"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE",
+        "base": "5"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "-2",
+          "10",
+          "0"
+        ],
+        "domain": [
+          "1",
+          "499/100"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM",
+        "base": "5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        1
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "15/2",
+          "y": "1",
+          "coordinates": false
+        },
+        {
+          "id": "Q",
+          "x": "5/2",
+          "y": "1",
+          "coordinates": false
+        },
+        {
+          "id": "R",
+          "x": "5",
+          "y": "1",
+          "coordinates": false
+        }
+      ],
+      "lines": [
+        {
+          "id": "l",
+          "x": "5",
+          "style": "DASHED",
+          "label": "x=5"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        },
+        {
+          "id": "RQ",
+          "from": "R",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$x_2=10-x_1$이다.",
+  "caption": "공통 점근선 x=5를 기준으로 좌우 대칭인 두 로그 곡선",
+  "accessibilityDescription": "수직 점근선 x=5의 양쪽에 로그곡선이 놓이고, 예시 높이 y=1에서 P와 Q는 R에서 같은 거리만큼 떨어진다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "공통 점근선을 기준으로 한 수평 대칭",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 높이의 두 점이 x=5에서 등거리이므로 둘의 가로좌표 합이 10임을 보여 준다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사5/q18-solution.svg"
+}

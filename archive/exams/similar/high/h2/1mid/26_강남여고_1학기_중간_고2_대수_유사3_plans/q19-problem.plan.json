@@ -1,0 +1,270 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "12",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "16",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "outer",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "inner",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "O",
+          "P"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "A",
+    "Q",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "op",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "ap",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "oq",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    },
+    {
+      "id": "qb",
+      "refs": [
+        "Q",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "R",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "loop": {
+              "start": "A",
+              "steps": [
+                {
+                  "to": "B",
+                  "arc": {
+                    "center": "O",
+                    "side": "CCW"
+                  }
+                },
+                {
+                  "to": "Q"
+                },
+                {
+                  "to": "P",
+                  "arc": {
+                    "center": "O",
+                    "side": "CW"
+                  }
+                },
+                {
+                  "to": "A"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "arcs": [
+      {
+        "id": "out",
+        "circle": "outer",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CCW",
+        "highlight": false
+      },
+      {
+        "id": "in",
+        "circle": "inner",
+        "center": "O",
+        "from": "P",
+        "to": "Q",
+        "side": "CCW",
+        "highlight": false
+      }
+    ],
+    "angles": [
+      {
+        "id": "ang",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "value": 53.13010235415598,
+        "label": "θ",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": []
+  },
+  "coordinateCanvas": {
+    "width": 610,
+    "height": 440
+  },
+  "caption": "두 동심 호 사이 영역의 개형",
+  "accessibilityDescription": "중심 O인 바깥 호 AB와 안쪽 호 PQ 사이가 칠해져 있다. OA 위에 P, OB 위에 Q가 놓이며 OP와 PA의 비는 4 대 1이다. 중심각은 θ이고 OA의 길이는 r이다.",
+  "sourceConditions": [
+    {
+      "id": "q19-1",
+      "condition": "같은 중심을 두 호가 공유하는 관계",
+      "mappedTo": "planeMarks.arcs"
+    },
+    {
+      "id": "q19-2",
+      "condition": "OA 위에 P, OB 위에 Q가 놓이는 두 반지름",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "q19-3",
+      "condition": "두 동심 호와 두 선분 사이의 영역",
+      "mappedTo": "planeMarks.regions"
+    }
+  ],
+  "newVisualInformation": [
+    "중심 O인 바깥 호 AB와 안쪽 호 PQ 사이가 칠해져 있다. OA 위에 P, OB 위에 Q가 놓이며 OP와 PA의 비는 4 대 1이다. 중심각은 θ이고 OA의 길이는 r이다."
+  ],
+  "sourceQuote": "그림과 같이 중심이 $O$이고 반지름의 길이가 $r$, 중심각",
+  "displayCircles": [],
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고2_대수_유사3/q19-problem.svg"
+}

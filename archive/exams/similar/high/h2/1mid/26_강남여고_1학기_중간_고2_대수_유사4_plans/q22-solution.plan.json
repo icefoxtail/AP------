@@ -1,0 +1,70 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "u",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "3",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "6",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "7",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "10",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "11",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "를 나타내는 동경이 존재할 수 있는 사분면",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "u=2θ/π이다. 12씩 반복되는 열린 구간 (2,3), (6,7), (10,11)은 θ/3의 제1, 제3, 제4사분면에 대응한다.",
+  "newVisualInformation": [
+    "정규화한 구간 (1/3,1/2), (1,7/6), (5/3,11/6)을 분리하여 제1·3·4사분면을 읽는다."
+  ],
+  "numberLineCaption": {
+    "text": "u=2θ/π, 0≤u<12에서 열린 세 구간"
+  },
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고2_대수_유사4/q22-solution.svg"
+}

@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6.4,
+      2.3,
+      -6,
+      17
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "5"
+        ],
+        "domain": [
+          "-17/10",
+          "17/10"
+        ],
+        "color": "BLUE",
+        "label": "y=5x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "77",
+          "40",
+          "5"
+        ],
+        "domain": [
+          "-57/10",
+          "-23/10"
+        ],
+        "color": "WARM",
+        "label": "y=5(x+4)^2-3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -4
+      ],
+      "y": [
+        -3
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "-4",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "-4",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "horizontal",
+          "from": "O",
+          "to": "H",
+          "dashed": true
+        },
+        {
+          "id": "vertical",
+          "from": "H",
+          "to": "V",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$m = -4$, $n = -3$",
+  "caption": "두 꼭짓점의 수평·수직 이동",
+  "accessibilityDescription": "두 포물선의 폭과 방향은 같다. 원래 꼭짓점에서 왼쪽으로 4, 아래로 3 이동하면 새 꼭짓점에 닿는다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 꼭짓점의 수평·수직 이동",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이동을 꼭짓점의 가로·세로 두 변위로 분리해 부호를 확인한다."
+  ],
+  "assetPath": "assets/images/26_팔마중_1학기_기말_중3_유사2/q15-solution.svg"
+}
