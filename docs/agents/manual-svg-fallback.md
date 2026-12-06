@@ -28,7 +28,9 @@
 
 엔진 대조본을 찾을 때는 `data-geometry-style-version`/`data-geometry-preset` 또는 `data-graph-style-version` 등 **실제 엔진 출력 메타데이터**도 기록한다. 수동 SVG에 엔진 메타데이터를 복사하여 엔진 산출물인 것처럼 표시하지 않는다. 기존 정본 원본 이미지의 선명도가 더 좋으면 그 이미지를 유지한다.
 
-문제 그림은 엔진의 [`problem-mono.mjs`](../../archive/tools/geometry-equation/production/problem-mono.mjs)로 흑백을 적용한다. 동일한 크기로 축소한 두 그림에서 주선·보조선·숨은선·점·각 표식과 분수선을 직접 대조한다.
+문제 그림의 기본 흑백은 엔진의 [`problem-mono.mjs`](../../archive/tools/geometry-equation/production/problem-mono.mjs)를 적용한다. 한 좌표축 위의 곡선과 경계를 비교할 때 색이 필요하면 AUTHOR_GUIDE의 `keepProblemColor` 기준과 엔진 팔레트에 맞춰 서로 구분한다. 직접 붙인 식 라벨이나 실선·점선을 함께 사용해 흑백 인쇄에서도 관계가 읽히게 한다. 동일한 크기로 축소한 두 그림에서 주선·보조선·숨은선·점·각 표식과 분수선을 직접 대조한다.
+
+그래프의 좌표 라벨은 점 가까이에서 곡선과 겹치지 않는 빈자리로 배치한다. 오른쪽·위쪽을 살피고, 라벨이 점에서 떨어지거나 다른 곡선에 붙어 읽히면 해당 점에서 짧은 지시선을 긋는다.
 
 ## 3. 도형·수치·가독성 검수
 
