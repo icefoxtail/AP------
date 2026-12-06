@@ -164,3 +164,31 @@ Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
 ## 고2 미적분II 유형은행 274 유형 4번 문제 그림
 
 [문항](../../archive/exams/types/high/h2/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1/q04-problem-manual.svg)에 곡선 아래의 영역 A, B와 원문의 두 수직 경계를 표시했다. 원문의 넓이 조건으로 경계 위치를 검산했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1/q04-problem.plan.json)과 추적 표시 `calc-symbolic-cuts-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 203 유형 8번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_203_최대최소의활용부피_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_203_최대최소의활용부피_고2_유형은행1/q08-problem-manual.svg)에 색과 선 모양으로 두 곡선을 구분하고 원점에서 접선을 그어 예각을 표시했다. 공용 수식 윤곽을 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_203_최대최소의활용부피_고2_유형은행1/q08-problem.plan.json)과 추적 표시 `ap-typebank-87-calc-203-q08`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 203 유형 12번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_203_최대최소의활용부피_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_203_최대최소의활용부피_고2_유형은행1/q12-problem-manual.svg)에 함수와 역함수를 색과 선 모양으로 구분하고, 같은 단위의 축에 대칭선과 공통접점을 표시했다. 공용 수식 윤곽을 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_203_최대최소의활용부피_고2_유형은행1/q12-problem.plan.json)과 추적 표시 `ap-typebank-87-calc-203-q12`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 273 유형 1번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q01-problem-manual.svg)에 코사인 곡선과 같은 넓이를 만드는 수평선의 두 영역을 색과 이름으로 구분했다. 원문의 수학 조건을 계산으로 대조했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q01-problem.plan.json)과 추적 표시 `calc-273-q01-solution-position-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 277 유형 2번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_277_역함수를직접구하지않고넓이구하기_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_277_역함수를직접구하지않고넓이구하기_고2_유형은행1/q02-problem-manual.svg)에 곡선의 끝점과 축으로 내린 수선, 원문 좌표를 표시했다. 곡선은 파란 실선, 두 보조선은 회색 점선으로 구분했다. 원문의 수학 조건을 계산으로 대조했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_277_역함수를직접구하지않고넓이구하기_고2_유형은행1/q02-problem.plan.json)과 추적 표시 `ap-typebank-87-calc-277-q02`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 271 유형 6번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_271_곡선과접선으로둘러싸인도형의넓이_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_271_곡선과접선으로둘러싸인도형의넓이_고2_유형은행1/q06-problem-manual.svg)에 곡선과 원점에서 그은 접선을 색과 선 모양으로 구분하고 P 앞쪽의 영역을 표시했다. 원문의 수학 조건을 계산으로 대조했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_271_곡선과접선으로둘러싸인도형의넓이_고2_유형은행1/q06-problem.plan.json)과 추적 표시 `ap-typebank-87-calc-271-q06`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 기하 유형은행 156 유형 3번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/기하_156_삼수선의정리의활용-실생활활용_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/기하_156_삼수선의정리의활용-실생활활용_고2_유형은행1/q03-problem-manual.svg)에 지면 위의 원과 수직인 게양대, 주어진 두 길이와 각을 표시했다. 각 라벨은 각 표식과 짧은 지시선으로 연결했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/기하_156_삼수선의정리의활용-실생활활용_고2_유형은행1/q03-problem.plan.json)과 추적 표시 `geo156-q03-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 281 유형 11번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q11-problem-manual.svg)에 밑면 위 P와 Q를 두 끝점으로 하는 수직 반원 단면을 표시했다. 지름의 문자식을 선분과 짧은 지시선으로 연결했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q11-problem.plan.json)과 추적 표시 `calc281-q11-attached-slice-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.

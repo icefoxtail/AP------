@@ -198,6 +198,11 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "image": "assets/images/미적분II_271_곡선과접선으로둘러싸인도형의넓이_고2_유형은행1/q06-problem-manual.svg",
+    "imageAlt": "파란 곡선은 원점과 x축의 π를 지난다. 원점을 지나는 주황 점선이 곡선 위의 P에서 접하며, 원점부터 P까지 두 그래프 사이의 영역이 칠해져 있다.",
+    "imageCaption": "원점에서 그은 접선과 곡선 사이의 영역",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_271_곡선과접선으로둘러싸인도형의넓이_고2_유형은행1/q06-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -211,7 +216,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "구간 $[0, \\pi]$에서 정의된 함수 $f(x)=2x\\sin x$가 있다. $0 < x < \\pi$에서 함수 $y=f(x)$의 그래프 위의 점 $\\mathrm{P}$에서의 접선 $l$이 원점을 지날 때, 접선 $l$과 함수 $y=f(x)$의 그래프로 둘러싸인 부분의 넓이를 $S$라 하자. $\\pi^2 - 4S$의 값은? [그림: 좌표평면에 구간 $[0, \\pi]$에서 위로 볼록한 곡선 $y=2x\\sin x$가 원점 $\\mathrm{O}(0,0)$과 점 $(\\pi, 0)$을 지나고, 제1사분면 위의 점 $\\mathrm{P}(\\frac{\\pi}{2}, \\pi)$에서의 접선 $l: y=2x$가 원점과 점 $\\mathrm{P}$를 지나며, 접선 $l$과 곡선 $y=2x\\sin x$로 둘러싸인 영역에 빗금이 칠해져 있다.]",
+    "content": "구간 $[0, \\pi]$에서 정의된 함수 $f(x)=2x\\sin x$가 있다. $0 < x < \\pi$에서 함수 $y=f(x)$의 그래프 위의 점 $\\mathrm{P}$에서의 접선 $l$이 원점을 지날 때, 접선 $l$과 함수 $y=f(x)$의 그래프로 둘러싸인 부분의 넓이를 $S$라 하자. $\\pi^2 - 4S$의 값은?",
     "choices": [
       "4",
       "6",

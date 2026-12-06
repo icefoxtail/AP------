@@ -1,0 +1,234 @@
+{
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "The point/segment geometry and given angle can be drawn, but solid-figure-v1 space has no free circle primitive to show the ground circle with diameter AB.",
+  "neededCapability": "SPACE_CIRCLE",
+  "spec": {
+    "currentEngineDraft": {
+      "newVisualInformation": [
+        "C=(16,12,0) is a representative point on the diameter-AB circle; AP is left unlabeled.",
+        "The ground circle boundary needs a space-circle feature before the figure is complete."
+      ],
+      "solidCaption": {
+        "text": "지면과 수직인 국기 게양대"
+      },
+      "sourceQuote": "[그림: 지면의 A에 수직인 게양대 PA; AB=25 m를 지름으로 하는 원 위 C, BC=15 m, P와 B 및 P와 C를 연결하고 ∠PBC=60°]",
+      "accessibilityDescription": "지면에서 AB=25 m인 원의 지름 AB, 원 위의 C와 BC=15 m, A 위의 수직 게양대 꼭대기 P 및 ∠PBC=60°를 나타낸 그림.",
+      "sourceConditions": [
+        {
+          "mappedTo": [
+            "space.lines[0]",
+            "space.planes[0]"
+          ],
+          "condition": "PA is perpendicular to the ground at A",
+          "id": "c1"
+        },
+        {
+          "mappedTo": [
+            "dims[0]",
+            "ENGINE_CAPABILITY_PENDING:SPACE_CIRCLE"
+          ],
+          "condition": "AB=25 m is the diameter of a ground circle through C",
+          "id": "c2"
+        },
+        {
+          "mappedTo": "dims[1]",
+          "condition": "BC=15 m",
+          "id": "c3"
+        },
+        {
+          "mappedTo": "marks.angles[0]",
+          "condition": "∠PBC=60°",
+          "id": "c4"
+        },
+        {
+          "mappedTo": "space.segments",
+          "condition": "Segments AB, BC, AC, PA, PB, PC",
+          "id": "c5"
+        }
+      ],
+      "space": {
+        "planes": [
+          {
+            "through": [
+              "A",
+              "B",
+              "C"
+            ],
+            "name": "\\alpha",
+            "id": "ground",
+            "extent": {
+              "u": [
+                28,
+                0,
+                0
+              ],
+              "v": [
+                0,
+                18,
+                0
+              ],
+              "center": "A"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "through": [
+              "A",
+              "P"
+            ],
+            "name": "",
+            "id": "pole"
+          }
+        ],
+        "points": [
+          {
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "id": "A"
+          },
+          {
+            "at": [
+              25,
+              0,
+              0
+            ],
+            "id": "B"
+          },
+          {
+            "at": [
+              16,
+              12,
+              0
+            ],
+            "id": "C"
+          },
+          {
+            "at": [
+              0,
+              0,
+              "5*sqrt(11)"
+            ],
+            "id": "P"
+          }
+        ],
+        "segments": [
+          {
+            "role": "REF",
+            "to": "B",
+            "from": "A",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "C",
+            "from": "B",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "C",
+            "from": "A",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "A",
+            "from": "P",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "B",
+            "from": "P",
+            "style": "AUTO"
+          },
+          {
+            "role": "REF",
+            "to": "C",
+            "from": "P",
+            "style": "AUTO"
+          }
+        ]
+      },
+      "marks": {
+        "angles": [
+          {
+            "arcs": 1,
+            "label": "60^\\circ",
+            "refs": [
+              "P",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      },
+      "caption": "지면 위 삼각형 ABC와 A에 선 국기 게양대 PA",
+      "capability": "solid-figure-v1",
+      "dims": [
+        {
+          "label": "25 m",
+          "edge": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "label": "15 m",
+          "edge": [
+            "B",
+            "C"
+          ]
+        }
+      ]
+    },
+    "missing": "Add the ground circle with diameter AB in the same plane as A,B,C and pole PA; observe C on that circle and PA perpendicular to the ground."
+  },
+  "caption": "지면 위 원과 게양대 PA의 공간 배치 모식도",
+  "accessibilityDescription": "지면 위의 A와 B를 잇는 지름 AB=25 m인 원과 원주 위의 점 C, BC=15 m, 그리고 A에서 지면에 수직으로 선 게양대 PA를 나타낸다. P와 B, P와 C가 연결되고 B에서 각 PBC는 60도이다. 그림은 실제 비율을 나타내지 않는 배치 모식도이다.",
+  "sourceConditions": [
+    {
+      "mappedTo": [
+        "space.segments[3]",
+        "space.planes[0]"
+      ],
+      "condition": "PA is perpendicular to the ground at A",
+      "id": "c1"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "AB=25 m is the diameter of a ground circle through C",
+      "id": "c2"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "BC=15 m",
+      "id": "c3"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "∠PBC=60°",
+      "id": "c4"
+    },
+    {
+      "mappedTo": "spec.existingCapabilityDraft;spec.requiredGeometry",
+      "condition": "Segments AB, BC, AC, PA, PB, PC",
+      "id": "c5"
+    }
+  ],
+  "newVisualInformation": [
+    "C=(16,12,0) is a representative point on the diameter-AB circle; AP is left unlabeled.",
+    "The ground circle boundary needs a space-circle feature before the figure is complete."
+  ],
+  "sourceQuote": "점 $\\mathrm{A}$에 지면과 수직인 선분",
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "geo156-q03-20261206",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  }
+}

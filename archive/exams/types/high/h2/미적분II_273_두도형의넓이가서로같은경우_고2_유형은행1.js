@@ -3,6 +3,11 @@ window.examTitle = "미적분II_273_두도형의넓이가서로같은경우_고2
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q01-problem-manual.svg",
+    "imageAlt": "파란 코사인 곡선이 수평선 y=k와 만난다. x=0부터 교점까지 왼쪽이 A이고, 교점에서 x=1까지 오른쪽이 B이다.",
+    "imageCaption": "코사인 곡선과 수평선 양쪽의 영역",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q01-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -16,7 +21,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "그림과 같이 곡선 $y=\\cos\\frac{\\pi}{3}x$와 직선 $y=k$ 및 두 직선 $x=0, x=1$로 둘러싸인 두 도형을 각각 $A, B$라 하자. 두 도형 $A, B$의 넓이가 서로 같을 때, 상수 $k$의 값은? (단, $\\frac{1}{2} < k < 1$) [그림: 좌표평면에 곡선 $y=\\cos\\frac{\\pi}{3}x$가 제1사분면에서 $(0,1)$부터 $(1,\\frac{1}{2})$까지 감소하는 형태로 그려져 있고, 직선 $y=k$ ($1/2 < k < 1$)가 곡선과 만난다. $x=0$과 교점 사이에서 곡선 위쪽과 직선 $y=k$ 아래쪽 영역이 $A$, 교점과 $x=1$ 사이에서 직선 $y=k$ 위쪽과 곡선 아래쪽 영역이 $B$로 표시되어 있다.]",
+    "content": "그림과 같이 곡선 $y=\\cos\\frac{\\pi}{3}x$와 직선 $y=k$ 및 두 직선 $x=0, x=1$로 둘러싸인 두 도형을 각각 $A, B$라 하자. 두 도형 $A, B$의 넓이가 서로 같을 때, 상수 $k$의 값은? (단, $\\frac{1}{2} < k < 1$)",
     "choices": [
       "$\\frac{\\sqrt{3}}{\\pi}$",
       "$\\frac{5\\sqrt{3}}{4\\pi}$",

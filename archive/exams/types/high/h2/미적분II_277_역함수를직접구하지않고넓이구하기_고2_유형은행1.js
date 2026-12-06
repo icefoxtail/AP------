@@ -46,6 +46,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/미적분II_277_역함수를직접구하지않고넓이구하기_고2_유형은행1/q02-problem-manual.svg",
+    "imageAlt": "곡선이 원점에서 시작해 오른쪽 위 점에서 끝난다. 끝점에서 x축과 y축에 내린 두 수선의 발에서 각각 2와 2e²를 읽을 수 있다.",
+    "imageCaption": "지수함수 그래프의 끝점과 두 수선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_277_역함수를직접구하지않고넓이구하기_고2_유형은행1/q02-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -59,7 +64,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "그림은 함수 $f(x)=xe^x$ $(0 \\le x \\le 2)$의 그래프이다. 함수 $f(x)$의 역함수를 $g(x)$라 할 때, $\\int_0^{2e^2} g(x)\\,dx$의 값은? [그림: 좌표평면의 제1사분면에 함수 $f(x)=xe^x$ ($0 \\le x \\le 2$)의 그래프가 원점 $(0,0)$에서 시작하여 점 $(2, 2e^2)$까지 아래로 볼록하게 증가하는 곡선으로 그려져 있다. 점 $(2, 2e^2)$에서 $x$축에 내린 수선의 발에 $2$, $y$축에 내린 수선의 발에 $2e^2$이 표시되어 있다.]",
+    "content": "그림은 함수 $f(x)=xe^x$ $(0 \\le x \\le 2)$의 그래프이다. 함수 $f(x)$의 역함수를 $g(x)$라 할 때, $\\int_0^{2e^2} g(x)\\,dx$의 값은?",
     "choices": [
       "$2e^2 - 2$",
       "$2e^2 - 1$",

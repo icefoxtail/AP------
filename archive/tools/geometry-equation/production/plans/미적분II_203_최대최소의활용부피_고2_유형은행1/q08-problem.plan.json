@@ -1,26 +1,60 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "ENGINE_CAPABILITY_PENDING: EXP_LOG_TWO_TANGENTS: 자연지수 2e^x와 자연로그 2ln x의 같은 축 복합 그래프, 원점을 지나는 접선 기울기 2e와 2/e, 두 직선 각 표식 지원 필요",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "ENGINE_CAPABILITY_PENDING: 두 지수·로그 곡선은 식으로 나타낼 수 있지만 접점 좌표에 e가 포함된 두 접선 및 그 사이의 각 표식을 exact하게 만들 수 없다.",
+  "neededCapability": "EXACT_E_TRANSCENDENTAL_TANGENCY_AND_GRAPH_ANGLE_MARK",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "y=2e^x와 y=2ln x",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXP_LOG_TWO_TANGENTS: 자연지수 2e^x와 자연로그 2ln x의 같은 축 복합 그래프, 원점을 지나는 접선 기울기 2e와 2/e, 두 직선 각 표식 지원 필요"
+      "condition": "curves y=2e^x and y=2ln x",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXP_LOG_TWO_TANGENTS"
     },
     {
       "id": "c2",
-      "condition": "원점 접선 (1,2e), (e,2)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXP_LOG_TWO_TANGENTS: 자연지수 2e^x와 자연로그 2ln x의 같은 축 복합 그래프, 원점을 지나는 접선 기울기 2e와 2/e, 두 직선 각 표식 지원 필요"
+      "condition": "tangent lines from origin, touching at x=1 and x=e",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXP_LOG_TWO_TANGENTS"
     },
     {
       "id": "c3",
-      "condition": "두 접선 사이의 예각 θ",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXP_LOG_TWO_TANGENTS: 자연지수 2e^x와 자연로그 2ln x의 같은 축 복합 그래프, 원점을 지나는 접선 기울기 2e와 2/e, 두 직선 각 표식 지원 필요"
+      "condition": "acute angle θ between the two tangents",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXP_LOG_TWO_TANGENTS"
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: EXP_LOG_TWO_TANGENTS: 자연지수 2e^x와 자연로그 2ln x의 같은 축 복합 그래프, 원점을 지나는 접선 기울기 2e와 2/e, 두 직선 각 표식 지원 필요",
-    "미지원 도형을 임의의 근사 그림으로 대체하지 않는다."
+    "ENGINE_CAPABILITY_PENDING: 두 지수·로그 곡선은 식으로 나타낼 수 있지만 접점 좌표에 e가 포함된 두 접선 및 그 사이의 각 표식을 exact하게 만들 수 없다.",
+    "이 파일은 capability backlog와 exact 수학 명세이며, SVG 실행 plan이 아니다. 근사 좌표나 선택된 매개변수 값으로 원문 그림을 대신하지 않는다."
   ],
-  "sourceQuote": "[그림: 두 곡선과 원점을 지나며 각각 $(1,2e)$, $(e,2)$에서 접하는 직선을 표시한다.]"
+  "sourceQuote": "두 곡선과 원점을 지나며 각각 $(1,2e)$, $(e,2)$에서",
+  "spec": {
+    "curves": [
+      "y=2*exp(x)",
+      "y=2*ln(x)"
+    ],
+    "tangencies": [
+      {
+        "point": [
+          "1",
+          "2e"
+        ],
+        "line": "y=2e*x"
+      },
+      {
+        "point": [
+          "e",
+          "2"
+        ],
+        "line": "y=(2/e)*x"
+      }
+    ],
+    "angle": "acute angle between slopes 2e and 2/e",
+    "requiredMark": "angle between two tangent rays at origin; do not label with computed tanθ"
+  },
+  "caption": "지수곡선과 로그곡선에 그은 두 접선",
+  "accessibilityDescription": "파란 지수곡선과 주황 로그곡선에 원점에서 접선을 그었다. 두 접선이 만나는 원점에 예각 θ가 표시되어 있다.",
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "ap-typebank-87-calc-203-q08",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  },
+  "keepProblemColor": true
 }

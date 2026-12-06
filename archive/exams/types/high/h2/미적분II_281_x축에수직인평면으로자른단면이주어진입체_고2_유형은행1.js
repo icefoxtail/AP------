@@ -399,6 +399,11 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "image": "assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q11-problem-manual.svg",
+    "imageAlt": "정의역 0≤x≤π에서 f(x)=2√(x sin x)와 x축 사이 밑면을 나타냈다. 표시된 한 수직 단면은 그 위치의 P와 Q를 지름 끝점으로 하는 반원이며, 지름 길이는 2√(x sin x)이다.",
+    "imageCaption": "밑면 곡선과 x축에 수직인 반원 단면",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q11-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -412,7 +417,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "곡선 $f(x) = 2\\sqrt{x\\sin x}$ ($0 \\le x \\le \\pi$)와 $x$축으로 둘러싸인 부분을 밑면으로 하는 입체도형이 있다. 두 점 $P(x, 0)$, $Q(x, f(x))$를 지나고 $x$축에 수직인 평면으로 이 입체도형을 자른 단면은 선분 $PQ$를 지름으로 하는 반원일 때, 이 입체도형의 부피는?\n[그림: $0 \\le x \\le \\pi$에서 곡선 $f(x)=2\\sqrt{x\\sin x}$와 $x$축으로 둘러싸인 밑면과, $P(x,0)$와 $Q(x,f(x))$를 지름의 양 끝점으로 하는 반원이 $x$축에 수직으로 세워진 입체도형]",
+    "content": "곡선 $f(x) = 2\\sqrt{x\\sin x}$ ($0 \\le x \\le \\pi$)와 $x$축으로 둘러싸인 부분을 밑면으로 하는 입체도형이 있다. 두 점 $P(x, 0)$, $Q(x, f(x))$를 지나고 $x$축에 수직인 평면으로 이 입체도형을 자른 단면은 선분 $PQ$를 지름으로 하는 반원일 때, 이 입체도형의 부피는?",
     "choices": [
       "$\\frac{\\pi^2}{16}$",
       "$\\frac{\\pi^2}{8}$",
