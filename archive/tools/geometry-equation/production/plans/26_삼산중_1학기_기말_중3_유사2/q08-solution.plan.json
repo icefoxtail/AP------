@@ -1,0 +1,58 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "down",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-3x^2"
+      },
+      {
+        "id": "up",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=3x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "위아래 반대방향의 두 포물선 y=±3x²는 폭이 같다.",
+  "accessibilityDescription": "계수 절댓값이 3으로 같아 폭이 같고 방향만 반대임을 보여 준다.",
+  "sourceQuote": "이차함수 $y=-3x^2$의 그래프와 **폭이 같고 열리는 방향만",
+  "newVisualInformation": [
+    "계수 절댓값이 3으로 같아 폭이 같고 방향만 반대임을 보여 준다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원 그래프 y=-3x²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "폭 동일 반대 방향 y=3x²",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    }
+  ]
+}

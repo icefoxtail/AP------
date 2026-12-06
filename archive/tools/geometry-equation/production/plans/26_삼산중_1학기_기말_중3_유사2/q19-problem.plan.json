@@ -1,0 +1,161 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "8",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "8",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "-4",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "2",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AO",
+          "from": "A",
+          "to": "O"
+        },
+        {
+          "id": "BO",
+          "from": "B",
+          "to": "O"
+        },
+        {
+          "id": "BD",
+          "from": "B",
+          "to": "D"
+        },
+        {
+          "id": "DC",
+          "from": "D",
+          "to": "C"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "O"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "lines": []
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ],
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "두 포물선과 삼각형 ABO, 세로 관계 B−D−C를 문제 그림으로 표시한다.",
+  "accessibilityDescription": "A,B가 위 포물선, C가 아래 포물선에 있고 △ABO와 BD:DC가 드러난다.",
+  "newVisualInformation": [
+    "A,B가 위 포물선, C가 아래 포물선에 있고 △ABO와 BD:DC가 드러난다.",
+    "실제 엔진 점·선·곡선 소비 필드로 현행 발문 관계를 표현한다."
+  ],
+  "sourceQuote": "두 이차함수 $y=ax^2$와 $y=bx^2$가 있고 $a>0$,",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "상향 이차함수 a=2",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "하향 이차함수 b=-1",
+      "mappedTo": "graphPlan.referenceCurves[0].coefficients"
+    },
+    {
+      "id": "c3",
+      "condition": "A=(-2,8)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c4",
+      "condition": "C=(2,-4)",
+      "mappedTo": "graphPlan.overlays.points[3]"
+    },
+    {
+      "id": "c5",
+      "condition": "수직선 x=2에서 BD=8",
+      "mappedTo": "graphPlan.overlays.segments[3]"
+    },
+    {
+      "id": "c6",
+      "condition": "삼각형 ABO의 넓이 16",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    }
+  ]
+}
