@@ -15,7 +15,7 @@
           "-2",
           "9"
         ],
-        "label": "y=x^2-7p-8",
+        "label": "y=p^2-7p-8",
         "color": "BLUE"
       },
       {
@@ -30,7 +30,7 @@
           "-2",
           "9"
         ],
-        "label": "y=x^2-4p-5",
+        "label": "y=p^2-4p-5",
         "color": "WARM"
       }
     ],
@@ -41,12 +41,37 @@
       10
     ],
     "axisTickValues": {
-      "x": [
-        "-1",
-        "5",
-        "8"
-      ],
+      "x": [],
       "y": []
+    },
+    "axisTitles": {
+      "x": "p"
+    },
+    "axisScale": {
+      "x": 2,
+      "y": 1
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "M",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "8",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
     }
   },
   "sourceQuote": "두 조건의 공통 범위는 $-1<p<5$이므로 정수 $p$는 $0",
@@ -64,7 +89,7 @@
     {
       "id": "ends",
       "condition": "두 음수 구간의 경계",
-      "mappedTo": "graphPlan.axisTickValues.x"
+      "mappedTo": "graphPlan.overlays.points"
     }
   ],
   "caption": "두 곡선이 모두 가로축 아래인 곳이 근의 합과 곱 조건을 동시에 만족한다.",

@@ -1,20 +1,78 @@
 {
-  "capability": "piecewise-polynomial-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "piecewise-polynomial",
-    "pieces": [
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -1,
+      28
+    ],
+    "axisScale": {
+      "x": "4",
+      "y": "1"
+    },
+    "curves": [
       {
+        "id": "v",
+        "kind": "Y_OF_X",
         "coefficients": [
           "4",
           "0",
           "1"
-        ]
+        ],
+        "domain": [
+          "-1",
+          "24/5"
+        ],
+        "label": "y=x^2+4",
+        "color": "VIOLET"
+      },
+      {
+        "id": "lower",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "4"
+        ],
+        "domain": [
+          "0",
+          "24/5"
+        ],
+        "label": "y=4x",
+        "color": "BLUE",
+        "style": "SOLID"
+      },
+      {
+        "id": "mid",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "9/2"
+        ],
+        "domain": [
+          "0",
+          "24/5"
+        ],
+        "color": "GREEN",
+        "hideLabel": true,
+        "style": "DASHED"
+      },
+      {
+        "id": "upper",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "5"
+        ],
+        "domain": [
+          "0",
+          "24/5"
+        ],
+        "label": "y=5x",
+        "color": "WARM"
       }
     ],
-    "breakpoints": [],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
-    },
     "axisTickValues": {
       "x": [
         "1",
@@ -23,68 +81,77 @@
       ],
       "y": []
     },
-    "formula": "x^2+4",
-    "requiredPoints": [
-      {
-        "id": "V",
-        "x": 0,
-        "y": 4
-      }
-    ],
-    "referenceLines": [
-      {
-        "id": "lower",
-        "slope": "4",
-        "intercept": "0",
-        "intersectionX": [
-          "2"
-        ]
-      },
-      {
-        "id": "mid",
-        "slope": "9/2",
-        "intercept": "0",
-        "intersectionX": [
-          "(9-sqrt(17))/4",
-          "(9+sqrt(17))/4"
-        ]
-      },
-      {
-        "id": "upper",
-        "slope": "5",
-        "intercept": "0",
-        "intersectionX": [
-          "1",
-          "4"
-        ]
-      }
-    ]
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "2",
+          "y": "8",
+          "unnamed": true
+        },
+        {
+          "id": "M",
+          "x": "(9-sqrt(17))/4",
+          "y": "9*(9-sqrt(17))/8",
+          "unnamed": true
+        },
+        {
+          "id": "N",
+          "x": "(9+sqrt(17))/4",
+          "y": "9*(9+sqrt(17))/8",
+          "unnamed": true
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "20",
+          "unnamed": true
+        }
+      ]
+    }
   },
   "sourceQuote": "서로 다른 두 실근을 가져야 한다. (1) 판별식 $D=m^2-",
   "sourceConditions": [
     {
       "id": "para",
       "condition": "인수분해 후 이차항과 상수항을 좌변으로 모은 포물선",
-      "mappedTo": "graphPlan.pieces[0]"
+      "mappedTo": "graphPlan.curves[0]"
     },
     {
       "id": "lo",
       "condition": "기울기 4에서 접하는 경계",
-      "mappedTo": "graphPlan.referenceLines[0]"
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[0]"
+      ]
     },
     {
       "id": "inside",
       "condition": "기울기가 4와 5 사이인 예의 두 교점",
-      "mappedTo": "graphPlan.referenceLines[1]"
+      "mappedTo": [
+        "graphPlan.curves[2]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]"
+      ]
     },
     {
       "id": "hi",
       "condition": "기울기 5에서 x가 1과 4인 교점",
-      "mappedTo": "graphPlan.referenceLines[2]"
+      "mappedTo": [
+        "graphPlan.curves[3]",
+        "graphPlan.overlays.points[3]",
+        "graphPlan.overlays.points[4]"
+      ]
     }
   ],
-  "caption": "기울기 4인 직선은 접하고, 기울기 5인 직선은 가로좌표 1과 4에서 만난다. 그 사이의 예를 비교한다.",
-  "accessibilityDescription": "포물선 y=x²+4와 원점을 지나는 세 직선을 비교했다. 기울기 4일 때는 가로좌표 2 한 점에서 접하고, 9/2일 때는 1과 4 사이 두 점에서, 5일 때는 구간의 양끝에서 만난다.",
+  "caption": "보라 포물선과 세 직선: 파랑 m=4, 초록 점선 m=9/2, 주황 m=5.",
+  "accessibilityDescription": "보라 포물선과 파란 기울기 4 직선은 x=2에서 접한다. 초록 점선은 기울기 9/2로 1과 4 사이에서 두 번 만나며, 주황 기울기 5 직선은 x=1,4에서 만난다.",
   "newVisualInformation": [
     "서로 다른 두 실근과 열린 구간 조건이 m의 두 경계를 각각 제외하는 이유를 보인다."
   ]

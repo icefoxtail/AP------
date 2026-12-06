@@ -21,7 +21,8 @@
           "-6",
           "0"
         ],
-        "color": "BLUE"
+        "color": "BLUE",
+        "hideLabel": true
       },
       {
         "id": "right",
@@ -35,13 +36,14 @@
           "0",
           "15/2"
         ],
-        "color": "BLUE"
+        "color": "BLUE",
+        "label": "y=f(x)-x"
       },
       {
         "id": "sample",
         "kind": "LINE",
         "coefficients": [
-          "-1",
+          "1",
           "0"
         ],
         "domain": [
@@ -49,7 +51,7 @@
           "15/2"
         ],
         "color": "GREEN",
-        "label": "y=-1"
+        "label": "y=1"
       },
       {
         "id": "low",
@@ -90,29 +92,33 @@
       "points": [
         {
           "id": "A",
-          "x": "-3",
-          "y": "-1"
+          "x": "-4",
+          "y": "1",
+          "unnamed": true
         },
         {
           "id": "B",
-          "x": "-2",
-          "y": "-1"
+          "x": "-1",
+          "y": "1",
+          "unnamed": true
         },
         {
           "id": "C",
-          "x": "1",
-          "y": "-1"
+          "x": "(7-sqrt(33))/2",
+          "y": "1",
+          "unnamed": true
         },
         {
           "id": "D",
-          "x": "6",
-          "y": "-1"
+          "x": "(7+sqrt(33))/2",
+          "y": "1",
+          "unnamed": true
         }
       ]
     }
   },
   "caption": "교점 네 개가 생기는 기준선 높이",
-  "accessibilityDescription": "식을 y=x²−6|x|+5−x와 높이 k의 교점 문제로 바꿨다. k=−1에서는 양쪽에 교점이 두 개씩 있다. 낮은 경계 −5/4에서는 왼쪽이 한 점에서 접하고, 높은 경계 5에서는 두 갈래가 x=0에서 만난다.",
+  "accessibilityDescription": "y=f(x)-x의 왼쪽 최솟값은 -5/4, 두 가지가 만나는 높이는 5이다. 두 높이 사이의 예 y=1에서는 네 교점이 보인다.",
   "sourceConditions": [
     {
       "id": "c1",
