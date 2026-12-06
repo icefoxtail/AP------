@@ -144,6 +144,21 @@ test('the tracked vector filename is fetched from its original same-origin sourc
   assert.equal(view.safeExamPath(source + '?x=1'), '');
 });
 
+test('the two exact calculus filenames fetch their same-origin sources only', async () => {
+  for (const source of [
+    'exams/types/high/h2/미적분II_173_함수y=eˣy=lnx의접선의방정식_고2_유형은행1.js',
+    'exams/types/high/h2/미적분II_193_함수fx=xe⁻ˣ의그래프개형_고2_유형은행1.js',
+  ]) {
+    const requests = [];
+    const fetchImpl = async url => { requests.push(url); return { ok: true, text: async () => 'window.questionBank=[{id:1}];' }; };
+    const list = await view.fetchQuestionList(source, { fetchImpl, baseUrl: 'https://school.test/AP------/apmath/student/index.html' });
+    assert.equal(list[0].id, 1);
+    assert.equal(decodeURIComponent(new URL(requests[0]).pathname), '/AP------/archive/' + source);
+    assert.equal(view.safeExamPath(source.replace('고2_', '고3_')), '');
+    assert.equal(view.safeExamPath(source + '?x=1'), '');
+  }
+});
+
 test('a difficulty tag at the very start or end of the stem is hidden on the card; points, [보기] and inner brackets stay', () => {
   for (const tag of ['하', '중', '상', '최상']) {
     assert.equal(view.stripDifficultyTag(`[${tag}] 다음 값은?`), '다음 값은?', `leading [${tag}]`);

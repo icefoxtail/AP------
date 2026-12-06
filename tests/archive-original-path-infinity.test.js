@@ -31,6 +31,20 @@ test('the real vector exam filename opens without broadening the plus-sign guard
   assert.equal(normalize(source + '?x=1'), '');
 });
 
+test('the two exact calculus filenames open without allowing altered paths', () => {
+  for (const source of [
+    'exams/types/high/h2/미적분II_173_함수y=eˣy=lnx의접선의방정식_고2_유형은행1.js',
+    'exams/types/high/h2/미적분II_193_함수fx=xe⁻ˣ의그래프개형_고2_유형은행1.js',
+  ]) {
+    assert.ok(fs.existsSync(path.join(root, 'archive', source)));
+    assert.equal(normalize(source), source);
+    assert.equal(normalize(new URLSearchParams(new URLSearchParams({ data: source }).toString()).get('data')), source);
+    assert.equal(normalize(encodeURIComponent(source)), source);
+    assert.equal(normalize(source.replace('고2_', '고3_')), '');
+    assert.equal(normalize(source + '?x=1'), '');
+  }
+});
+
 test('path traversal, external URLs, delimiters and invalid encoding remain blocked', () => {
   for (const bad of ['exams/../x.js', 'exams/%2e%2e/x.js', 'exams/%252e%252e/x.js',
     'exams/a%2f..%2fx.js', 'exams/a%252f..%252fx.js', 'exams\\x.js', 'exams/%5cx.js',
