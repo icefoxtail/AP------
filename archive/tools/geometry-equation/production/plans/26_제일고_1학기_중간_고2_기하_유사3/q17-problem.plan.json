@@ -55,11 +55,6 @@
       "to": "Q"
     },
     {
-      "id": "pf",
-      "from": "P",
-      "to": "F"
-    },
-    {
       "id": "qf",
       "from": "Q",
       "to": "F"
@@ -89,8 +84,13 @@
     },
     {
       "id": "c3",
-      "condition": "삼각형 PQF의 변",
-      "mappedTo": "segments"
+      "condition": "삼각형 PQF의 꼭짓점과 변 PQ, QF",
+      "mappedTo": [
+        "points[1]",
+        "points[2]",
+        "points[3]",
+        "segments"
+      ]
     }
   ],
   "newVisualInformation": [

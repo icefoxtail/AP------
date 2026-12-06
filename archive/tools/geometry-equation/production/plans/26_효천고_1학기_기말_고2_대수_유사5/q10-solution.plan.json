@@ -28,7 +28,7 @@
     ],
     "viewport": [
       -0.15,
-      1.95,
+      2.4,
       -4.5,
       4.5
     ],
@@ -42,13 +42,15 @@
           "id": "l",
           "x": "3/4",
           "style": "DASHED",
-          "label": "x=3pi/4"
+          "label": "3/4",
+          "labelAt": 0.55
         },
         {
           "id": "m",
           "x": "7/4",
           "style": "DASHED",
-          "label": "x=7pi/4"
+          "label": "7/4",
+          "labelAt": 0.60
         }
       ],
       "points": [
@@ -62,9 +64,17 @@
           "id": "Q",
           "x": "1/2",
           "y": "2",
-          "unnamed": true
+          "coordinates": true
         }
       ]
+    },
+    "axisTitles": {
+      "x": "x(파이)",
+      "y": "y"
+    },
+    "axisScale": {
+      "x": 3,
+      "y": 1
     }
   },
   "sourceQuote": "그래프에서 이웃한 두 점근선이 $x=\\dfrac{3}{4}\\pi",
@@ -86,7 +96,7 @@
     }
   ],
   "caption": "점근선 간격이 주기를 정한다. (π/4, 0)은 가로 이동, (π/2, 2)는 세로배율을 읽는 점이다.",
-  "accessibilityDescription": "두 이웃한 점근선의 거리, 주어진 영점 및 높이 2인 점을 서로 다른 표식으로 비교한다.",
+  "accessibilityDescription": "두 이웃한 점근선의 거리, 주어진 영점 및 높이 2인 점을 서로 다른 표식으로 비교한다. 가로축 단위는 x/π이다.",
   "newVisualInformation": [
     "두 점근선과 주어진 두 점의 위치를 함께 읽는다."
   ]

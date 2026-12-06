@@ -293,21 +293,13 @@
     }
   ],
   "coordinateCanvas": {
-    "width": 600,
-    "height": 480
+    "width": 720,
+    "height": 520
   },
   "pointNames": {
     "F": "A'"
   },
   "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "known",
-        "ownerSegment": "AB",
-        "text": "21",
-        "factRole": "GIVEN"
-      }
-    ],
     "regions": [
       {
         "id": "piece",
@@ -325,7 +317,7 @@
       }
     ]
   },
-  "caption": "대각선 BD를 따라 접었을 때 A의 이동과 E의 위치를 표시한다.",
+  "caption": "AB=21. 대각선 BD를 따라 접으면 A는 A′으로 옮겨진다.",
   "accessibilityDescription": "평행사변형의 AB는 21이다. BD를 따라 접은 A의 상과 B를 이은 선이 DC 위 E를 지나며, 삼각형 EBC에 음영을 넣었다.",
   "sourceQuote": "점 A가 점 A'으로 옮겨지고, 선분 A'B와 변 DC가 점 E",
   "sourceConditions": [
@@ -347,10 +339,21 @@
     {
       "id": "length",
       "condition": "발문에 주어진 AB",
-      "mappedTo": "planeMarks.expressionLabels[0]"
+      "mappedTo": "caption"
     }
   ],
   "newVisualInformation": [
     "접은 뒤 생긴 삼각형과 넓이 기준 삼각형의 위치를 구별한다."
-  ]
+  ],
+  "labelHints": {
+    "A-name": {
+      "prefer": "above-left",
+      "nudge": [
+        -5,
+        -5
+      ]
+    }
+  },
+  "displayCircles": [],
+  "displayLines": []
 }

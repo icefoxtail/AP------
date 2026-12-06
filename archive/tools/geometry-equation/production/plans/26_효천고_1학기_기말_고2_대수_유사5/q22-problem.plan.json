@@ -237,10 +237,26 @@
     }
   ],
   "coordinateCanvas": {
-    "width": 600,
-    "height": 480
+    "width": 420,
+    "height": 400
   },
   "planeMarks": {
+    "regions": [
+      {
+        "id": "target",
+        "fill": "LIGHT",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    ],
     "expressionLabels": [
       {
         "id": "bcLen",
@@ -260,25 +276,9 @@
         "text": "8",
         "factRole": "GIVEN"
       }
-    ],
-    "regions": [
-      {
-        "id": "target",
-        "fill": "LIGHT",
-        "factRole": "GIVEN",
-        "shapes": [
-          {
-            "polygon": [
-              "O",
-              "B",
-              "C"
-            ]
-          }
-        ]
-      }
     ]
   },
-  "caption": "두 대각선의 교점 O와 삼각형 OBC의 위치를 표시한다.",
+  "caption": "BC=6, CD=4, BD=8. 두 대각선은 O에서 만난다.",
   "accessibilityDescription": "평행사변형에서 BC는 6, CD는 4, BD는 8이다. 대각선은 O에서 만나고 삼각형 OBC가 음영이다.",
   "sourceQuote": "두 대각선 AC와 BD의 교점을 O라 하자. 삼각형 OBC의 외",
   "sourceConditions": [
@@ -300,5 +300,7 @@
   ],
   "newVisualInformation": [
     "큰 평행사변형에서 외접원의 대상인 작은 삼각형을 구별한다."
-  ]
+  ],
+  "displayCircles": [],
+  "displayLines": []
 }

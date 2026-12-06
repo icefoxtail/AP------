@@ -4,7 +4,7 @@
   "panels": [
     {
       "caption": {
-        "text": "좌우 기울기가 같은 예"
+        "text": "ㄱ 실선, ㄴ 점선: 각각 좌우 같음"
       },
       "plan": {
         "capability": "multi-curve-figure-v1",
@@ -21,12 +21,14 @@
               "id": "G",
               "kind": "EXPRESSION",
               "expression": "(x-1)*abs(x-1)",
-              "label": "y=u(x)",
               "color": "BLUE",
               "domain": [
                 "0",
                 "2"
-              ]
+              ],
+              "hideLabel": true,
+              "style": "SOLID",
+              "weight": "BOLD"
             },
             {
               "id": "N",
@@ -35,12 +37,13 @@
                 "1",
                 "1"
               ],
-              "label": "y=v(x)",
               "color": "WARM",
               "domain": [
                 "0",
                 "2"
-              ]
+              ],
+              "hideLabel": true,
+              "style": "DASHED"
             }
           ],
           "axisTickValues": {
@@ -77,7 +80,7 @@
     },
     {
       "caption": {
-        "text": "좌우 기울기가 다른 예"
+        "text": "ㄷ 실선, ㄹ 점선: 각각 좌우 다름"
       },
       "plan": {
         "capability": "multi-curve-figure-v1",
@@ -94,23 +97,26 @@
               "id": "D",
               "kind": "EXPRESSION",
               "expression": "abs(x-1)+x",
-              "label": "y=p(x)",
               "color": "BLUE",
               "domain": [
                 "0",
                 "2"
-              ]
+              ],
+              "hideLabel": true,
+              "style": "SOLID",
+              "weight": "BOLD"
             },
             {
               "id": "L",
               "kind": "EXPRESSION",
               "expression": "(x^2-x+abs(x^2+x-2))/2",
-              "label": "y=q(x)",
               "color": "WARM",
               "domain": [
                 "0",
                 "2"
-              ]
+              ],
+              "hideLabel": true,
+              "style": "DASHED"
             }
           ],
           "axisTickValues": {

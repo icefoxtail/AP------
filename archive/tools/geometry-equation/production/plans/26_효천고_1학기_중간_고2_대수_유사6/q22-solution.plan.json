@@ -1,11 +1,25 @@
 {
   "capability": "number-line-figure-v1",
   "numberLine": {
-    "variable": "t",
+    "variable": "u",
     "rows": [
       {
         "kind": "SET",
-        "label": "첫째 로그",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
         "pieces": [
           {
             "lo": {
@@ -21,11 +35,10 @@
       },
       {
         "kind": "SET",
-        "label": "둘째 로그",
         "pieces": [
           {
             "lo": {
-              "value": "1/2",
+              "value": "0",
               "state": "OPEN"
             },
             "hi": {
@@ -37,31 +50,14 @@
       },
       {
         "kind": "SET",
-        "label": "셋째 로그",
         "pieces": [
           {
             "lo": {
-              "value": "0",
+              "value": "-2",
               "state": "OPEN"
             },
             "hi": {
-              "value": "1/2",
-              "state": "OPEN"
-            }
-          }
-        ]
-      },
-      {
-        "kind": "SET",
-        "label": "넷째 로그",
-        "pieces": [
-          {
-            "lo": {
               "value": "-1",
-              "state": "OPEN"
-            },
-            "hi": {
-              "value": "-1/2",
               "state": "OPEN"
             }
           }
@@ -70,10 +66,10 @@
     ]
   },
   "numberLineCaption": {
-    "text": "네 로그값이 속하는 서로 겹치지 않는 범위"
+    "text": "로그값의 2배, 위에서부터 발문 순서"
   },
-  "caption": "네 로그값이 속하는 서로 겹치지 않는 범위",
-  "accessibilityDescription": "첫째 로그는 1과 2 사이, 둘째는 1/2과 1 사이, 셋째는 0과 1/2 사이, 넷째는 −1과 −1/2 사이이다. 왼쪽으로 갈수록 작다.",
+  "caption": "가로축 u는 각 로그값의 2배이다. 위에서부터 발문 순서대로 그렸다.",
+  "accessibilityDescription": "위에서부터 네 로그값의 2배 u가 속하는 열린 구간은 (2,4), (1,2), (0,1), (−2,−1)이다. 두 배를 해도 네 로그값의 순서는 같다.",
   "sourceConditions": [
     {
       "id": "q22-1",
@@ -83,6 +79,6 @@
     }
   ],
   "newVisualInformation": [
-    "첫째 로그는 1과 2 사이, 둘째는 1/2과 1 사이, 셋째는 0과 1/2 사이, 넷째는 −1과 −1/2 사이이다. 왼쪽으로 갈수록 작다."
+    "로그값의 2배를 같은 수직선 간격에 놓아 크기 순서를 비교한다."
   ]
 }

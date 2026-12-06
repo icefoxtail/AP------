@@ -8,8 +8,8 @@
         "kind": "EXPRESSION",
         "expression": "2*tan(pi*x+3*pi/4)",
         "domain": [
-          "-1/8",
-          "5/8"
+          "-3/20",
+          "17/25"
         ],
         "color": "BLUE",
         "hideLabel": true
@@ -19,8 +19,19 @@
         "kind": "EXPRESSION",
         "expression": "2*tan(pi*x+3*pi/4)",
         "domain": [
-          "7/8",
-          "13/8"
+          "41/50",
+          "42/25"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "h",
+        "kind": "EXPRESSION",
+        "expression": "2*tan(pi*x+3*pi/4)",
+        "domain": [
+          "91/50",
+          "39/20"
         ],
         "color": "BLUE",
         "hideLabel": true
@@ -34,7 +45,9 @@
     ],
     "axisTickValues": {
       "x": [],
-      "y": []
+      "y": [
+        "2"
+      ]
     },
     "overlays": {
       "lines": [
@@ -42,13 +55,15 @@
           "id": "l",
           "x": "3/4",
           "style": "DASHED",
-          "label": "x=3pi/4"
+          "label": "L",
+          "labelAt": 0.55
         },
         {
           "id": "m",
           "x": "7/4",
           "style": "DASHED",
-          "label": "x=7pi/4"
+          "label": "M",
+          "labelAt": 0.6
         }
       ],
       "points": [
@@ -65,6 +80,14 @@
           "unnamed": true
         }
       ]
+    },
+    "axisTitles": {
+      "x": "x(파이 단위)",
+      "y": "y"
+    },
+    "axisScale": {
+      "x": "4",
+      "y": "1"
     }
   },
   "sourceQuote": "서로 이웃한 두 점근선이다.]",
@@ -85,8 +108,8 @@
       "mappedTo": "graphPlan.overlays.points"
     }
   ],
-  "caption": "가로축을 지나는 점은 (π/4, 0), 그 오른쪽 점은 (π/2, 2)이다. 세로 점선은 주어진 두 점근선이다.",
-  "accessibilityDescription": "탄젠트 그래프에서 가로축을 지나는 주어진 점과 높이 2인 주어진 점을 표시했다. 두 세로 점선은 이웃한 점근선이다.",
+  "caption": "가로축 단위는 π이다. 점선 L, M은 각각 x=3π/4, x=7π/4.",
+  "accessibilityDescription": "가로축은 π 단위이다. 왼쪽 점선 L은 x=3π/4, 오른쪽 점선 M은 x=7π/4이고 두 점은 주어진 영점 및 함수값이다.",
   "newVisualInformation": [
     "두 점근선과 주어진 두 점의 위치를 함께 읽는다."
   ]

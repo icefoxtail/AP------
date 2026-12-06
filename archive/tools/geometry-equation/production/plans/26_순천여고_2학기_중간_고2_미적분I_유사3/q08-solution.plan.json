@@ -1,63 +1,53 @@
 {
-  "capability": "piecewise-polynomial-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "piecewise-polynomial",
-    "pieces": [
+    "family": "multi-curve",
+    "curves": [
       {
-        "coefficients": [
-          "4",
-          "0",
-          "-3",
-          "1"
-        ]
-      }
-    ],
-    "breakpoints": [],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
-    },
-    "functionName": "f",
-    "referenceLines": [
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3-3*x^2+4",
+        "domain": [
+          "-2",
+          "7/2"
+        ],
+        "color": "BLUE",
+        "label": "y=x^3-3x^2+4"
+      },
       {
         "id": "t",
-        "slope": "9",
-        "intercept": "9",
-        "intersectionX": [
-          "-1",
-          "5"
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "9"
         ],
-        "hideLabel": false
-      }
-    ],
-    "requiredPoints": [
-      {
-        "id": "A",
-        "x": "-1",
-        "y": "0"
-      },
-      {
-        "id": "M",
-        "x": "0",
-        "y": "4"
-      },
-      {
-        "id": "N",
-        "x": "2",
-        "y": "0"
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=9x+9"
       }
     ],
     "viewport": [
-      -2,
-      5,
-      -6,
-      10
+      -2.3,
+      3.65,
+      -14,
+      14
     ],
     "axisTickValues": {
-      "x": [
-        -1,
-        2
-      ],
+      "x": [],
       "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0"
+        }
+      ]
     }
   },
   "sourceQuote": "점 $A(-1,0)$에서의 접선의 방정식",
@@ -66,9 +56,8 @@
       "id": "c1",
       "condition": "점 $A(-1,0)$에서의 접선의 방정식",
       "mappedTo": [
-        "graphPlan.pieces",
-        "graphPlan.referenceLines",
-        "graphPlan.requiredPoints"
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
       ]
     }
   ],
