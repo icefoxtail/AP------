@@ -1,0 +1,282 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "증가 로그 개형"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f1",
+              "kind": "ABSOLUTE_VALUE",
+              "coefficients": [
+                "-6",
+                "1",
+                "-2",
+                "3"
+              ],
+              "domain": [
+                "5",
+                "7"
+              ],
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "f2",
+              "kind": "ABSOLUTE_VALUE",
+              "coefficients": [
+                "-6",
+                "1",
+                "-2",
+                "5"
+              ],
+              "domain": [
+                "4",
+                "8"
+              ],
+              "hideLabel": true,
+              "color": "GREEN"
+            },
+            {
+              "id": "f3",
+              "kind": "ABSOLUTE_VALUE",
+              "coefficients": [
+                "-6",
+                "1",
+                "-2",
+                "7"
+              ],
+              "domain": [
+                "3",
+                "9"
+              ],
+              "hideLabel": true,
+              "color": "WARM"
+            },
+            {
+              "id": "f4",
+              "kind": "ABSOLUTE_VALUE",
+              "coefficients": [
+                "-6",
+                "1",
+                "-2",
+                "9"
+              ],
+              "domain": [
+                "2",
+                "10"
+              ],
+              "hideLabel": true,
+              "color": "VIOLET"
+            },
+            {
+              "id": "g",
+              "kind": "LOGARITHMIC",
+              "base": "3",
+              "coefficients": [
+                "1",
+                "1",
+                "-3",
+                "4"
+              ],
+              "domain": [
+                "301/100",
+                "10"
+              ],
+              "hideLabel": true,
+              "weight": "BOLD"
+            }
+          ],
+          "viewport": [
+            1.5,
+            10.5,
+            -1.5,
+            11
+          ],
+          "axisTickValues": {
+            "x": [
+              "6"
+            ],
+            "y": [
+              "1",
+              "3",
+              "5",
+              "7",
+              "9"
+            ]
+          },
+          "overlays": {
+            "lines": [
+              {
+                "id": "asymg",
+                "x": "3",
+                "style": "DASHED"
+              }
+            ],
+            "points": [
+              {
+                "id": "G",
+                "x": "6",
+                "y": "5",
+                "unnamed": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "감소 로그 개형"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "f1",
+              "kind": "ABSOLUTE_VALUE",
+              "coefficients": [
+                "-6",
+                "1",
+                "-2",
+                "3"
+              ],
+              "domain": [
+                "5",
+                "7"
+              ],
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "f2",
+              "kind": "ABSOLUTE_VALUE",
+              "coefficients": [
+                "-6",
+                "1",
+                "-2",
+                "5"
+              ],
+              "domain": [
+                "4",
+                "8"
+              ],
+              "hideLabel": true,
+              "color": "GREEN"
+            },
+            {
+              "id": "f3",
+              "kind": "ABSOLUTE_VALUE",
+              "coefficients": [
+                "-6",
+                "1",
+                "-2",
+                "7"
+              ],
+              "domain": [
+                "3",
+                "9"
+              ],
+              "hideLabel": true,
+              "color": "WARM"
+            },
+            {
+              "id": "f4",
+              "kind": "ABSOLUTE_VALUE",
+              "coefficients": [
+                "-6",
+                "1",
+                "-2",
+                "9"
+              ],
+              "domain": [
+                "2",
+                "10"
+              ],
+              "hideLabel": true,
+              "color": "VIOLET"
+            },
+            {
+              "id": "h",
+              "kind": "LOGARITHMIC",
+              "base": "1/2",
+              "coefficients": [
+                "1",
+                "1",
+                "-4",
+                "1"
+              ],
+              "domain": [
+                "401/100",
+                "10"
+              ],
+              "hideLabel": true,
+              "weight": "BOLD"
+            }
+          ],
+          "viewport": [
+            1.5,
+            10.5,
+            -1.5,
+            11
+          ],
+          "axisTickValues": {
+            "x": [
+              "6"
+            ],
+            "y": [
+              "1",
+              "3",
+              "5",
+              "7",
+              "9"
+            ]
+          },
+          "overlays": {
+            "lines": [
+              {
+                "id": "asymh",
+                "x": "4",
+                "style": "DASHED"
+              }
+            ],
+            "points": [
+              {
+                "id": "H",
+                "x": "5",
+                "y": "1",
+                "unnamed": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "caption": "네 절댓값 그래프에 두 로그함수를 겹쳐 개형을 비교한다. 점근선 바로 옆 교점 수는 해설의 부호로 확인한다.",
+  "accessibilityDescription": "위 패널은 g, 아래 패널은 h의 개형이다. 점근선 바로 옆의 교점은 이 축척에서 구별하기 어렵다. 해설로 확인한 g 교점 수는 0,1,3,1개이며 h는 각각 한 개다.",
+  "sourceQuote": "교점부터 센다. $n=1$이면 $f_1\\le3<g(5)$로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정의역을 그대로 자른 네 절댓값 그래프와 g",
+      "mappedTo": "panels[0].plan.graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "h와 네 절댓값 그래프의 만남",
+      "mappedTo": "panels[1].plan.graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "증가 로그함수에서 한 가지에 두 만남이 생길 수 있는 경우와 감소 로그함수 비교를 분리한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사5/q20-solution.svg"
+}

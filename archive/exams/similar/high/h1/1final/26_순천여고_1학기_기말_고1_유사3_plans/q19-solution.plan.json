@@ -1,0 +1,61 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      3.5,
+      -2,
+      33
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "8",
+          "1/2"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=m^2/2+8*m+2"
+      }
+    ],
+    "axisTitles": {
+      "x": "m",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "2"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "는 증가하므로 $m=0$일 때 최솟값",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "는 증가하므로 $m=0$일 때 최솟값",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "허용되는 m의 왼쪽 경계에서 가장 낮다.",
+  "newVisualInformation": [
+    "그림은 m≥0인 증가 가지의 일부만 보여 준다."
+  ],
+  "assetPath": "assets/images/26_순천여고_1학기_기말_고1_유사3/q19-solution.svg"
+}

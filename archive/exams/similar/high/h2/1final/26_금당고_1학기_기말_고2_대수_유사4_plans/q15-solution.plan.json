@@ -1,0 +1,183 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "outputType": "POINT",
+        "factRole": "GIVEN",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "-10",
+                  "denominator": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "rational",
+              "numerator": "10",
+              "denominator": "2"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "B",
+    "A"
+  ],
+  "displaySegments": [
+    {
+      "id": "sCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 500
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aBCA",
+        "refs": [
+          "B",
+          "C",
+          "A"
+        ],
+        "value": 150,
+        "label": "150",
+        "style": "ARC"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lCB",
+        "ownerSegment": "sCB",
+        "text": "10"
+      },
+      {
+        "id": "lCA",
+        "ownerSegment": "sCA",
+        "text": "10"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eq",
+        "count": 1,
+        "segments": [
+          "sCB",
+          "sCA"
+        ]
+      }
+    ]
+  },
+  "caption": "두 변이 같은 경우에 산술·기하평균의 등호가 성립한다.",
+  "accessibilityDescription": "두 변이 같은 경우에 산술·기하평균의 등호가 성립한다.",
+  "sourceQuote": "삼각형 $\\mathrm{ABC}$의 넓이가 $25$이고 두 변",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "각 C가 150°인 두 변",
+      "mappedTo": [
+        "planeMarks.angles",
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "등호가 성립하는 두 변의 길이",
+      "mappedTo": [
+        "planeMarks.equalLengths"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 변이 같은 경우에 산술·기하평균의 등호가 성립한다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_기말_고2_대수_유사4/q15-solution.svg"
+}

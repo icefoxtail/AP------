@@ -1,0 +1,92 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "0",
+          "-3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2.4,
+      2.4
+    ],
+    "viewport": [
+      -2.8,
+      2.8,
+      -15,
+      7.5
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "5",
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": "-2",
+        "y": "-7",
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": "2",
+        "y": "-7",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        5
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        }
+      ],
+      "segments": []
+    },
+    "coordinateBand": {
+      "hide": [
+        "V",
+        "L",
+        "R"
+      ]
+    }
+  },
+  "sourceQuote": "꼭짓점이 $(0, 5)$가 되도록",
+  "caption": "꼭짓점이 (0,5)인 포물선",
+  "accessibilityDescription": "y축 위의 꼭짓점 (0,5)를 지나는 아래로 열린 포물선이다. 이동한 그래프의 식은 적지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "꼭짓점이 (0,5)인 포물선",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "발문이 가리키는 이동 후 그래프만 표시하며 구할 계수·식·결과는 표시하지 않는다."
+  ],
+  "assetPath": "assets/images/26_팔마중_1학기_기말_중3_유사2/q13-problem.svg"
+}

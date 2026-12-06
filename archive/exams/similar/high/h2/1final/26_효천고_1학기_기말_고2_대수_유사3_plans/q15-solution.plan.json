@@ -1,0 +1,215 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "18"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-24"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cy",
+        "op": "CIRCLE_THROUGH_3",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "BD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "DC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "AD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 480
+  },
+  "rightAngles": [
+    {
+      "id": "r",
+      "refs": [
+        "A",
+        "D",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "legpair",
+        "count": 1,
+        "segments": [
+          "AB",
+          "AC"
+        ]
+      },
+      {
+        "id": "basepair",
+        "count": 2,
+        "segments": [
+          "BD",
+          "DC"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "hyp",
+        "ownerSegment": "AB",
+        "text": "5k",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "half",
+        "ownerSegment": "BD",
+        "text": "4k",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "high",
+        "ownerSegment": "AD",
+        "text": "3k",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "이등변삼각형의 중선 AD가 높이이므로 빗변 5k와 밑변 4k로 높이 3k를 얻는다.",
+  "accessibilityDescription": "D가 밑변의 중점이라 AD가 수직임을 표시한다. 왼쪽 직각삼각형의 세 변은 3k, 4k, 5k이다.",
+  "sourceQuote": "이등변삼각형 $\\mathrm{ABC}$의 밑변 $\\",
+  "sourceConditions": [
+    {
+      "id": "equal",
+      "condition": "이등변과 밑변 이등분",
+      "mappedTo": "planeMarks.equalLengths"
+    },
+    {
+      "id": "perp",
+      "condition": "AD가 밑변에 수직",
+      "mappedTo": "rightAngles[0]"
+    },
+    {
+      "id": "ratio",
+      "condition": "ABD의 3:4:5 관계",
+      "mappedTo": "planeMarks.expressionLabels"
+    }
+  ],
+  "newVisualInformation": [
+    "사인법칙에 넣을 sin B를 직각삼각형의 세 변 비로 읽는다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_기말_고2_대수_유사3/q15-solution.svg"
+}

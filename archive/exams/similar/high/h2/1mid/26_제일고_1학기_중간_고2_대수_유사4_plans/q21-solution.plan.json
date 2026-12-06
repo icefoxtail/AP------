@@ -1,0 +1,64 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "1/2",
+        "intersectionCount": 2,
+        "color": "WARM"
+      }
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1/3",
+        "5/3"
+      ],
+      "y": [
+        1
+      ]
+    },
+    "displaySize": "full",
+    "axisTitles": {
+      "x": "각도"
+    }
+  },
+  "sourceQuote": "\\frac{1}{2} < \\cos\\theta < 1",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "\\frac{1}{2} < \\cos\\theta < 1",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "caption": "코사인 높이 1/2보다 크고 1보다 작은 양끝 구간",
+  "newVisualInformation": [
+    "열린 정의역에서 양끝의 두 구간을 가려내고 탄젠트 범위와 연결한다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_대수_유사4/q21-solution.svg"
+}

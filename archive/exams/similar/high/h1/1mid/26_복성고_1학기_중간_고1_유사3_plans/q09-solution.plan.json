@@ -1,0 +1,75 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "9",
+      "6",
+      "-3"
+    ],
+    "domain": [
+      -1,
+      3
+    ],
+    "viewport": [
+      -2,
+      4,
+      -1,
+      14
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 1,
+        "y": 12
+      },
+      {
+        "id": "B",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        -1,
+        3
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "한편 $h(x)=-3(x-1)^2+12$이고 꼭짓점의 $x",
+  "caption": "두 곡선 사이 거리를 나타내는 h는 교점 x=−1,3에서 0이고, 그 사이 꼭짓점 (1,12)에서 최대이다.",
+  "accessibilityDescription": "두 곡선 사이 거리를 나타내는 h는 교점 x=−1,3에서 0이고, 그 사이 꼭짓점 (1,12)에서 최대이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "h(x)의 계수",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "두 영점과 최대 위치",
+      "mappedTo": [
+        "graphPlan.requiredPoints",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원래 두 곡선의 교점이 차 함수의 두 영점에 해당한다."
+  ],
+  "assetPath": "assets/images/26_복성고_1학기_중간_고1_유사3/q09-solution.svg"
+}

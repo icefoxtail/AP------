@@ -1,0 +1,48 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "2*sin(3*x-1)",
+        "domain": [
+          "0",
+          "9/2"
+        ],
+        "color": "BLUE",
+        "label": "y=2*sin(3*x-1)"
+      }
+    ],
+    "viewport": [
+      -0.3,
+      4.8,
+      -2.5,
+      2.5
+    ],
+    "overlays": {},
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        -2,
+        2
+      ]
+    }
+  },
+  "sourceQuote": "의 주기는 } \\frac{2\\pi}{3}",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "의 주기는 } \\frac{2\\pi}{3}",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "caption": "가로로 이동한 뒤에도 한 주기의 길이는 바뀌지 않는다.",
+  "newVisualInformation": [
+    "같은 위상으로 되돌아가는 길이는 2π/3으로 보기의 π/3과 다르다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_대수_유사4/q13-solution.svg"
+}

@@ -1,0 +1,59 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "4",
+      "2",
+      "1"
+    ],
+    "phasePi": "-1/3",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1/6",
+        "2/3"
+      ],
+      "y": [
+        "-3",
+        "5"
+      ]
+    },
+    "displaySize": "full",
+    "displayWindowPi": [
+      "-1/12",
+      "13/12"
+    ],
+    "displayGuides": {
+      "x": [
+        "1/6",
+        "2/3"
+      ],
+      "y": [
+        "-3",
+        "5"
+      ]
+    }
+  },
+  "sourceQuote": "a &= 4 \\cdot 1 + 1 = 5",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a &= 4 \\cdot 1 + 1 = 5",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "caption": "한 주기씩 되풀이되는 꼭대기와 바닥",
+  "newVisualInformation": [
+    "높이 5와 -3 사이를 오가고 꼭대기 사이의 가로 간격은 π이다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사3/q05-solution.svg"
+}

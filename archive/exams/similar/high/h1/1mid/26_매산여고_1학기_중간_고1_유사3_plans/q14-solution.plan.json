@@ -1,0 +1,90 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "6",
+          "-2",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "7",
+          "0"
+        ]
+      },
+      {
+        "coefficients": [
+          "3",
+          "4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "7"
+      },
+      {
+        "x": "2",
+        "y": "7"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -4,
+      5
+    ],
+    "viewport": [
+      -4.5,
+      5.5,
+      -3,
+      9
+    ],
+    "axisTitles": {
+      "x": "t",
+      "y": "g(t)"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        7
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": -1,
+        "y": 7
+      },
+      {
+        "id": "R",
+        "x": 2,
+        "y": 7
+      }
+    ]
+  },
+  "sourceQuote": "꼭짓점 $x=2$가 구간 $[t, t+3]$에 포함",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점 $x=2$가 구간 $[t, t+3]$에 포함",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "이동 구간이 꼭짓점을 포함할 때 g(t)는 높이 7로 일정하다.",
+  "newVisualInformation": [
+    "두 끝 t=-1,2와 전체 평탄 부분을 구분한다."
+  ],
+  "assetPath": "assets/images/26_매산여고_1학기_중간_고1_유사3/q14-solution.svg"
+}

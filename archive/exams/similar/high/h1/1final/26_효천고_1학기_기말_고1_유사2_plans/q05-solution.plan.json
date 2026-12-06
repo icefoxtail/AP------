@@ -1,0 +1,44 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "부등식의 해와 정수점"
+  },
+  "caption": "닫힌 교점 사이 정수 7개",
+  "accessibilityDescription": "두 끝점 −1과 5는 포함된다. −1부터 5까지 정수점 일곱 개를 한 눈금에 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "닫힌 교점 사이 정수 7개",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.0.integerPoints"
+      ],
+      "sourceQuote": "$-1\\le x\\le 5$"
+    }
+  ],
+  "newVisualInformation": [
+    "그래프 비교 결과를 양끝 포함 및 정수점 열로 바꾼다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_기말_고1_유사2/q05-solution.svg"
+}

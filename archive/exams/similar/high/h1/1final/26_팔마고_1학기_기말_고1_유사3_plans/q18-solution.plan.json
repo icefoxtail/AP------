@@ -1,0 +1,89 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "4",
+          "1",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "4",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "0",
+          "5",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "0",
+        "y": "4"
+      },
+      {
+        "x": "2",
+        "y": "6"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 4
+      },
+      {
+        "id": "B",
+        "x": 2,
+        "y": 6
+      },
+      {
+        "id": "V",
+        "x": "5/2",
+        "y": "25/4"
+      }
+    ],
+    "axisTitles": {
+      "x": "p",
+      "y": "s"
+    }
+  },
+  "sourceQuote": "$p\\ge2$이면 $p+q=-p^2+5p=-\\left(p-",
+  "caption": "세 조각을 합쳐 비교하면 p=5/2인 오른쪽 조각의 꼭짓점에서 p+q=25/4로 가장 높다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 구간의 p+q",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "c2",
+      "condition": "p의 두 경계",
+      "mappedTo": "graphPlan.breakpoints"
+    },
+    {
+      "id": "c3",
+      "condition": "오른쪽 조각의 꼭짓점",
+      "mappedTo": "graphPlan.requiredPoints[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "조각별 높이를 같은 좌표축에서 비교하면 어느 구간이 전역 최댓값을 주는지 보인다."
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고1_유사3/q18-solution.svg"
+}

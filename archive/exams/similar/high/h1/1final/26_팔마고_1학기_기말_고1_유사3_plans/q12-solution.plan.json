@@ -1,0 +1,67 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "9",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "8",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "27",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT"
+      }
+    ]
+  },
+  "caption": "a=8인 경우의 두 범위와 공통 정수 8, 9",
+  "accessibilityDescription": "a가 8인 경우다. 첫째 식 3 이상 9 이하, 둘째 식 8 이상 27 이하에서 공통 범위가 닫힌 구간 8부터 9까지다. 공통 정수는 8과 9이다.",
+  "sourceConditions": [
+    {
+      "id": "fixed",
+      "condition": "첫째 식 3≤x≤9",
+      "mappedTo": "numberLine.rows[0].pieces"
+    },
+    {
+      "id": "representative",
+      "condition": "a=8일 때 둘째 범위 8≤x≤27",
+      "mappedTo": "numberLine.rows[1].pieces"
+    },
+    {
+      "id": "common",
+      "condition": "닫힌 구간의 공통 정수 8과 9",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "닫힌 두 경계 자체가 공통 정수므로 8과 9를 두 번 겹쳐 쓰지 않는다."
+  ],
+  "numberLineCaption": {
+    "math": "a=8",
+    "text": "인 경우"
+  },
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고1_유사3/q12-solution.svg"
+}

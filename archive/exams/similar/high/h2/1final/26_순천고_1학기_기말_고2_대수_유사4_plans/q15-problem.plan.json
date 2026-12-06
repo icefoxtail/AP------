@@ -1,0 +1,118 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "phasePi": "0",
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "4",
+        "8"
+      ]
+    },
+    "function": "SIN",
+    "ratePi": "1/6",
+    "coefficients": [
+      "8",
+      "0"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "18"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "4",
+        "intersectionCount": 4,
+        "color": "WARM"
+      }
+    ],
+    "displaySize": "full",
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "1"
+        },
+        {
+          "id": "B",
+          "curveX": "5"
+        },
+        {
+          "id": "C",
+          "curveX": "13"
+        },
+        {
+          "id": "D",
+          "curveX": "17"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "BOC",
+          "points": [
+            "B",
+            "O",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AD",
+          "from": "A",
+          "to": "D",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "다음 그림과 같이 $0 \\le x < 18$에서 함수 $y",
+  "caption": "주어진 구간에서 사인 곡선과 y=4가 만나는 점 A, B, C, D를 왼쪽부터 표시하고 삼각형 BOC와 선분 AD를 표시했다.",
+  "accessibilityDescription": "사인 곡선과 수평선의 네 교점은 왼쪽부터 A, B, C, D이다. 원점 O와 B, C를 이어 삼각형을 표시했다. 교점의 좌표는 쓰지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "사인 함수식",
+      "mappedTo": [
+        "graphPlan.ratePi",
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "구간과 y=4",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines[0].y"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "교점 순서와 삼각형·선분",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 두 그래프 사이의 네 교점 이름과 삼각형 및 선분의 배치만 제시한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사4/q15-problem.svg"
+}

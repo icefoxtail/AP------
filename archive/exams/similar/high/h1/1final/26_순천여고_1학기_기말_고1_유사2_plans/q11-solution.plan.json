@@ -1,0 +1,102 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "8",
+          "7"
+        ]
+      },
+      {
+        "coefficients": [
+          "4",
+          "3",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "8",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-2",
+        "y": "-6"
+      },
+      {
+        "x": "2",
+        "y": "6"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3,
+      10
+    ],
+    "viewport": [
+      -3.7,
+      10.7,
+      -15,
+      9
+    ],
+    "axisTitles": {
+      "x": "a",
+      "y": "최솟값"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": -2,
+        "y": -6
+      },
+      {
+        "id": "V",
+        "x": 1.5,
+        "y": 6.25
+      },
+      {
+        "id": "R",
+        "x": 2,
+        "y": 6
+      },
+      {
+        "id": "P",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "Q",
+        "x": 8,
+        "y": 0
+      }
+    ]
+  },
+  "sourceQuote": "에서 $-1\\le a\\le 8$이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "에서 $-1\\le a\\le 8$이므로",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "매개변수 a에 따라 세 식으로 나타난 최솟값",
+  "newVisualInformation": [
+    "a=-2와 a=2에서 식이 바뀌고, 최솟값이 음수가 아닌 구간은 -1부터 8까지다."
+  ],
+  "assetPath": "assets/images/26_순천여고_1학기_기말_고1_유사2/q11-solution.svg"
+}

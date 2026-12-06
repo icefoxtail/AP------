@@ -1,0 +1,85 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 6,
+        "depth": 6
+      },
+      "height": 6,
+      "names": "ABCDV",
+      "points": [
+        {
+          "id": "O",
+          "at": {
+            "base": "center"
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "V",
+      "to": "O",
+      "role": "REF",
+      "style": "DASHED"
+    },
+    {
+      "from": "O",
+      "to": "A",
+      "role": "REF",
+      "style": "DASHED"
+    },
+    {
+      "from": "V",
+      "to": "A",
+      "role": "ACCENT",
+      "style": "AUTO"
+    }
+  ],
+  "dims": [
+    {
+      "edge": "AB"
+    }
+  ],
+  "marks": {
+    "angles": [
+      {
+        "refs": [
+          "V",
+          "A",
+          "O"
+        ],
+        "arcs": 1,
+        "label": "\\theta"
+      }
+    ]
+  },
+  "caption": "정사각형 밑면의 모서리와 V에서 내린 수선의 발 O를 표시한다.",
+  "accessibilityDescription": "밑면은 한 변 6인 정사각형이다. V에서 밑면에 내린 수선의 발이 O이며, 선분 VA와 AO 사이의 각이 세타이다.",
+  "sourceQuote": "밑면 $ABCD$가 한 변의 길이가 $6$인 정사각형인",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 변이 6인 정사각형",
+      "mappedTo": "solids[0].base.width"
+    },
+    {
+      "id": "c2",
+      "condition": "수선의 발 O",
+      "mappedTo": "solids[0].points[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "문제의 각 세타",
+      "mappedTo": "marks.angles[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "옆모서리와 밑면 사이의 각이 어느 꼭짓점에서 읽히는지 보여 준다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q08-problem.svg"
+}

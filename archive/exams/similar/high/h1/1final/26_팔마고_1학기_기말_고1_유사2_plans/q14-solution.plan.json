@@ -1,0 +1,84 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "2",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "k=0",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "3",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "k=1",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "k=4",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "7",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ],
+    "variable": "x"
+  },
+  "caption": "k=0,1에서는 고정 구간의 네 정수가 모두 겹치고, k=4에는 정수 2만 겹친다. 세 경우 모두 합이 2이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$k=0$: $\\{-1, 0, 1, 2\\}$, $p=2$",
+      "mappedTo": "numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "고정 범위에 이동 창을 얹어 같은 합이 나오는 서로 다른 공통점 구성을 비교한다."
+  ],
+  "accessibilityDescription": "k=0,1에서는 고정 구간의 네 정수가 모두 겹치고, k=4에는 정수 2만 겹친다. 세 경우 모두 합이 2이다.",
+  "assetPath": "assets/images/26_팔마고_1학기_기말_고1_유사2/q14-solution.svg"
+}

@@ -1,0 +1,68 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "24",
+          "4*sqrt(6)",
+          "-18"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "1"
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "sqrt(6)/9",
+        "y": "76/3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "r",
+      "y": "L"
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/20"
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "sourceQuote": "$t=\\dfrac{2}{3}$은",
+  "caption": "직사각형의 둘레 함수와 꼭짓점",
+  "accessibilityDescription": "A의 x좌표 t는 0과 √6 사이이다. 이를 가로축 r=t/√6, 즉 0<r<1로 표시했다. 꼭짓점 r=√6/9는 t=2/3에 해당하고 둘레 L은 여기서 최대이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "직사각형의 둘레 함수와 꼭짓점",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.sourceDomain",
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가로축을 r=t/√6로 바꿔 열린 범위와 최대점을 모두 정확하게 나타낸다."
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_중간_고1_유사3/q09-solution.svg"
+}

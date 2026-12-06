@@ -1,0 +1,128 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      19,
+      -2,
+      19
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "17/4"
+        ],
+        "color": "BLUE",
+        "label": "y=2^x"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/4",
+          "18"
+        ],
+        "color": "WARM",
+        "label": "y=log(x)/log(2)"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "16"
+        },
+        {
+          "id": "B",
+          "x": "16",
+          "y": "4"
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "4"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ac",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "ab",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "bc",
+          "from": "B",
+          "to": "C"
+        }
+      ],
+      "lines": [
+        {
+          "id": "l",
+          "slope": "-1",
+          "intercept": "20",
+          "style": "DASHED",
+          "label": "l"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "그림과 같이 기울기가 $-1$인 직선이 두 곡선 $y =",
+  "caption": "두 곡선과 기울기 −1인 직선 l을 그렸다. 직선 l 위에 A와 B가 있고, B와 같은 높이에 있는 지수곡선 위의 점은 C이다.",
+  "accessibilityDescription": "지수곡선 위 A와 로그곡선 위 B를 잇는 직선 l, 그리고 B와 같은 높이의 지수곡선 위 C가 있다. A, B, C의 수치 좌표는 쓰지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 역함수 y=2^x와 y=log₂x",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "기울기 −1인 직선 l과 A,B",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "B와 같은 높이의 C, 삼각형 ABC",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A,B가 각각 속한 곡선 및 C를 정하는 수평 조건을 좌표 수치 없이 나타낸다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사3/q23-problem.svg"
+}

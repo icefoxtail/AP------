@@ -1,0 +1,79 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "1",
+    "bSquared": "3",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "-1",
+      "y": "2",
+      "coordinates": true
+    },
+    {
+      "id": "V",
+      "kind": "VERTEX",
+      "side": -1,
+      "coordinates": true
+    },
+    {
+      "id": "T",
+      "kind": "POINT",
+      "x": "7",
+      "y": "-12",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "v",
+      "x": "-1",
+      "tangent": true,
+      "label": "x=-1",
+      "dashed": true
+    },
+    {
+      "id": "m",
+      "slope": "-7/4",
+      "intercept": "1/4",
+      "tangent": true,
+      "dashed": true
+    }
+  ],
+  "caption": "두 접선 중 원래 점을 지나고 y축과 평행한 접선을 따로 표시한다.",
+  "accessibilityDescription": "왼쪽 꼭짓점에서 접하는 직선은 x=-1이다. 다른 접선은 오른쪽 아래 가지에 접한다. 두 직선은 P(-1,2)에서 지난다. 실선은 쌍곡선, 두 점선은 서로 다른 접선이다.",
+  "sourceQuote": "기울기가 없는(즉 $y$축에 평행한) 직선 $x=-1$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "쌍곡선의 왼쪽 꼭짓점",
+      "mappedTo": "points[2]"
+    },
+    {
+      "id": "c2",
+      "condition": "기울기가 없는 접선",
+      "mappedTo": "lines[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "기울기가 있는 접선",
+      "mappedTo": "lines[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "기울기 m을 놓는 계산만으로는 세로 접선이 누락되는 이유를 보여 준다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q16-solution.svg"
+}

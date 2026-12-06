@@ -1,0 +1,65 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "0",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT"
+      }
+    ],
+    "variable": "a"
+  },
+  "numberLineCaption": {
+    "text": "매개변수 a의 공통 범위"
+  },
+  "caption": "매개변수 a의 공통 범위",
+  "accessibilityDescription": "요구 구간을 포함하는 조건과 추가 구간을 막는 조건의 공통부분을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "q13-1",
+      "condition": "요구 구간을 포함시키는 a의 범위",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "첫째 부등식 $(x+a)(x-6)<0$의 해가 $(4, 6)$"
+    },
+    {
+      "id": "q13-2",
+      "condition": "추가 해를 막는 a의 범위",
+      "mappedTo": "numberLine.rows[1].pieces"
+    },
+    {
+      "id": "q13-3",
+      "condition": "a의 공통 범위",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "요구 구간을 포함하는 조건과 추가 구간을 막는 조건의 공통부분을 나타낸다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고1_유사3/q13-solution.svg"
+}

@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-7",
+          "11",
+          "-2"
+        ],
+        "domain": [
+          "1/4",
+          "19/4"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "1/4",
+          "19/4"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -1,
+      6,
+      -8,
+      12
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "4"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "5",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "aGuide",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "bGuide",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "교점의 $x$좌표는 $1, 4$이다.",
+  "sourceConditions": [
+    {
+      "id": "q15-1",
+      "condition": "아래로 열리는 f와 직선 g의 예시 배치",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q15-2",
+      "condition": "교점의 주어진 x좌표 1과 4만 눈금으로 표시",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    },
+    {
+      "id": "q15-3",
+      "condition": "교점에서 x축으로 내린 보조선",
+      "mappedTo": "graphPlan.overlays.guides"
+    }
+  ],
+  "caption": "포물선과 직선이 만나는 위치",
+  "accessibilityDescription": "아래로 열린 포물선 y=f(x)와 직선 y=g(x)가 만나는 두 점에서 x축으로 내린 보조선이 1과 4에 닿는다. 그 외 수치는 표시하지 않는 개형이다.",
+  "newVisualInformation": [
+    "아래로 열린 포물선 y=f(x)와 직선 y=g(x)가 만나는 두 점에서 x축으로 내린 보조선이 1과 4에 닿는다. 그 외 수치는 표시하지 않는 개형이다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고1_유사3/q15-problem.svg"
+}

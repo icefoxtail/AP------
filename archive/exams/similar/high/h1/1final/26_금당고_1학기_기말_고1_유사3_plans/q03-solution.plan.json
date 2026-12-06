@@ -1,0 +1,115 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "높이 3 이상인 부분"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "5",
+                "-2"
+              ]
+            },
+            {
+              "coefficients": [
+                "-5",
+                "2"
+              ]
+            }
+          ],
+          "breakpoints": [
+            {
+              "x": "5/2",
+              "y": "0"
+            }
+          ],
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": "5/2",
+              "y": "0"
+            }
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "referenceLines": [
+            {
+              "id": "k",
+              "y": "3",
+              "intersectionX": [
+                "1",
+                "4"
+              ]
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "해가 놓이는 범위"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "rows": [
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": null,
+                  "hi": {
+                    "value": "1",
+                    "state": "CLOSED"
+                  }
+                },
+                {
+                  "lo": {
+                    "value": "4",
+                    "state": "CLOSED"
+                  },
+                  "hi": null
+                }
+              ],
+              "label": "해의 범위",
+              "hideSetLabel": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "따라서 전체 해는 $x\\le 1$ 또는 $x\\ge 4$이다",
+  "caption": "1과 4를 포함하는 두 바깥 반직선이다.",
+  "newVisualInformation": [
+    "절댓값이 기준 이상인 두 방향의 해와 닫힌 끝"
+  ],
+  "sourceConditions": [
+    {
+      "id": "graph",
+      "condition": "높이 3 이상인 부분",
+      "mappedTo": [
+        "panels[0].plan.graphPlan"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "해집합의 열린 또는 닫힌 경계를 표시한다.",
+      "mappedTo": [
+        "panels[1].plan.numberLine.rows"
+      ]
+    }
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_기말_고1_유사3/q03-solution.svg"
+}

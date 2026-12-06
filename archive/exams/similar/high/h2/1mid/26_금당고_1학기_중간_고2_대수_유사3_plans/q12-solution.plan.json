@@ -1,0 +1,73 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      10,
+      -2,
+      28
+    ],
+    "axisTitles": {
+      "x": "반지름 r",
+      "y": "넓이 S"
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "10",
+          "-1"
+        ],
+        "domain": [
+          "3",
+          "9"
+        ],
+        "color": "BLUE",
+        "label": "S=r(10-r)"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "5",
+          "y": "25",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "v",
+          "from": "V",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 $r=5$일 때 넓이 $S$가 최대이고, 이때 $l",
+  "caption": "허용되는 반지름 안에서 S=r(10−r)의 포물선 일부를 그리면 꼭짓점 (5,25)가 보인다. 이 점에서 부채꼴의 넓이가 최대이다.",
+  "accessibilityDescription": "허용되는 반지름 안에서 S=r(10−r)의 포물선 일부를 그리면 꼭짓점 (5,25)가 보인다. 이 점에서 부채꼴의 넓이가 최대이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부채꼴 넓이의 이차식",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "r=5에서 최대인 꼭짓점",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "반지름을 바꿀 때 넓이가 최대로 되는 값 r=5를 그래프에서 읽는다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사3/q12-solution.svg"
+}

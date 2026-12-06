@@ -1,0 +1,144 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "0",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "0",
+        "y": "0"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -5.5,
+      11.4
+    ],
+    "viewport": [
+      -6,
+      12,
+      -34,
+      86
+    ],
+    "requiredPoints": [
+      {
+        "id": "T",
+        "x": -4,
+        "y": -16
+      },
+      {
+        "id": "O",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": -4,
+        "marker": "NONE"
+      },
+      {
+        "id": "C",
+        "x": -2,
+        "y": 0,
+        "marker": "NONE"
+      },
+      {
+        "id": "B",
+        "x": 2,
+        "y": 0,
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "16",
+              "8"
+            ]
+          },
+          {
+            "coefficients": [
+              "0"
+            ]
+          },
+          {
+            "coefficients": [
+              "-16",
+              "8"
+            ]
+          }
+        ],
+        "breakpoints": [
+          {
+            "x": "-2",
+            "y": "0"
+          },
+          {
+            "x": "2",
+            "y": "0"
+          }
+        ],
+        "sourceDomain": {
+          "kind": "ALL_REALS"
+        },
+        "intersectionX": [
+          "-4",
+          "0",
+          "6+2*sqrt(5)"
+        ]
+      }
+    ],
+    "sampleNote": "a=8"
+  },
+  "caption": "a=8일 때 왼쪽은 접점 하나, 가운데는 원점 하나, 오른쪽은 교점 하나이다.",
+  "accessibilityDescription": "음의 쪽에서 x=-4인 접점이 생긴다. 가운데에서는 두 그래프가 원점을 공유하고, x=2 오른쪽에서는 직선과 포물선이 한 번 교차한다.",
+  "sourceQuote": "세 점에서 만나려면 $x<-2$에서 교점이 정확히 $1$개",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "0에서 식이 바뀌는 두 이차식",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "g",
+      "condition": "양쪽 직선과 가운데 상수식의 연결",
+      "mappedTo": "graphPlan.referenceCurves[0].pieces"
+    },
+    {
+      "id": "three",
+      "condition": "a=8의 세 교점",
+      "mappedTo": "graphPlan.referenceCurves[0].intersectionX"
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 접점과 오른쪽 교차점을 구별하고 세 구간에서 하나씩 세도록 한다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고1_유사3/q17-solution.svg"
+}

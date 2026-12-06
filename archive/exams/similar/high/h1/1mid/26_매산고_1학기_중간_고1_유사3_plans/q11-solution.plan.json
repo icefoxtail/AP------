@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "6",
+          "8",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "1"
+        ],
+        "label": "y=x^2+8x+6",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "6",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=x^2-4x+6",
+        "color": "WARM"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "2"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=2x-3"
+      }
+    ],
+    "viewport": [
+      -6,
+      6,
+      -12,
+      14
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "3"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "-3",
+          "y": "-9"
+        },
+        {
+          "id": "U",
+          "x": "3",
+          "y": "3"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$x^2+kx+6=2x-3$에서 $x^2+(k-2)x+9=0$",
+  "sourceConditions": [
+    {
+      "id": "q11-1",
+      "condition": "k=8 및 k=−4일 때의 포물선과 주어진 직선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q11-2",
+      "condition": "두 접점 (−3,−9), (3,3)",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "같은 직선에 접하는 두 포물선",
+  "accessibilityDescription": "직선 y=2x−3은 k=8일 때 (−3,−9)에서, k=−4일 때 (3,3)에서 포물선에 접한다.",
+  "newVisualInformation": [
+    "직선 y=2x−3은 k=8일 때 (−3,−9)에서, k=−4일 때 (3,3)에서 포물선에 접한다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고1_유사3/q11-solution.svg"
+}

@@ -1,0 +1,135 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "12"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-3",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "seg0",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "seg1",
+      "refs": [
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 530
+  },
+  "coordinateLabels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "caption": "축 위의 절편 A와 B 사이의 선분을 C가 3 대 1로 나눈다.",
+  "accessibilityDescription": "축 위의 절편 A와 B 사이의 선분을 C가 3 대 1로 나눈다.",
+  "sourceQuote": "$f(x)=-(3x+1)^2$이므로 $x$축과 만나는 점은 ",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "두 절편의 좌표",
+      "mappedTo": [
+        "mathPlan.nodes.0",
+        "mathPlan.nodes.1",
+        "coordinateLabels"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "3:1 내분점 C",
+      "mappedTo": [
+        "mathPlan.nodes.2",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "축 위의 절편 A와 B 사이의 선분을 C가 3 대 1로 나눈다."
+  ],
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사4/q07-solution.svg"
+}

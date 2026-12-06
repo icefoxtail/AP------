@@ -1,0 +1,142 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.9,
+      5.7,
+      -1.25,
+      6.2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-3/4",
+          "129/100"
+        ],
+        "label": "y=4^x",
+        "color": "BLUE",
+        "base": "4"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/4",
+          "11/2"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM",
+        "base": "4"
+      },
+      {
+        "id": "I",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "11/2"
+        ],
+        "label": "y=x",
+        "color": "GREEN",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        4
+      ],
+      "y": [
+        4
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "1",
+          "y": "1",
+          "coordinates": false
+        }
+      ],
+      "lines": [],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        },
+        {
+          "id": "AH",
+          "from": "A",
+          "to": "H",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$A(1,4)$, $B(4,1)$, $C(0,1)$",
+  "caption": "수평 밑변 BC와 높이 AH",
+  "accessibilityDescription": "A=(1,4)와 B=(4,1)은 y=x를 기준으로 서로 대칭이다. B와 C=(0,1)가 만드는 수평 밑변에서 A까지 내려 그은 높이 AH는 3이다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "수평 밑변 BC와 높이 AH",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수평 밑변 BC와 수직 높이 AH를 명시한다. 유사2의 수직 밑변 AC 그림과 구별한다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사5/q23-solution.svg"
+}

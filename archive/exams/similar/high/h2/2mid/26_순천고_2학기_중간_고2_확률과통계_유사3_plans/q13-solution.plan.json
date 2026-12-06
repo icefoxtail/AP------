@@ -1,0 +1,36 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "D",
+        "count": "27"
+      },
+      {
+        "id": "T",
+        "count": "64"
+      }
+    ],
+    "shade": "D∩T"
+  },
+  "caption": "2와 3의 배수를 피하는 두 경우",
+  "accessibilityDescription": "D는 2의 배수 없는 함수 27개, T는 3의 배수 없는 함수 64개이다. 공통 8개를 한 번 빼면 83개이다.",
+  "sourceConditions": [
+    {
+      "id": "q13-1",
+      "condition": "2의 배수를 안 쓰는 D와 3의 배수를 안 쓰는 T",
+      "mappedTo": "diagram.sets"
+    },
+    {
+      "id": "q13-2",
+      "condition": "두 조건 모두에 속해 한 번 빼는 사건",
+      "mappedTo": "diagram.shade"
+    }
+  ],
+  "newVisualInformation": [
+    "D는 2의 배수 없는 함수 27개, T는 3의 배수 없는 함수 64개이다. 공통 8개를 한 번 빼면 83개이다."
+  ],
+  "sourceQuote": "$A$에서 $B$로의 전체 함수의 개수는 $6^3=216$이다",
+  "assetPath": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사3/q13-solution.svg"
+}

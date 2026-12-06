@@ -1,0 +1,71 @@
+{
+  "capability": "polynomial-spike-v1",
+  "sourceQuote": "$f(x)=x^2-6x+5=(x-3)^2-4$라 하면 $f(0",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "5",
+      "-6",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      0,
+      7
+    ],
+    "viewport": [
+      -1,
+      8,
+      -7,
+      15
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 5
+      },
+      {
+        "id": "V",
+        "x": 3,
+        "y": -4
+      },
+      {
+        "id": "B",
+        "x": 6,
+        "y": 5
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        3,
+        6
+      ],
+      "y": [
+        -4,
+        5
+      ]
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "구간 끝과 꼭짓점의 비교",
+  "accessibilityDescription": "꼭짓점의 가로 좌표 3과 왼쪽 끝점과 높이가 같은 가로 좌표 6을 기준으로 구간 최댓값과 최솟값이 달라진다.",
+  "sourceConditions": [
+    {
+      "id": "q16-1",
+      "condition": "이차함수 식",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q16-2",
+      "condition": "꼭짓점과 같은 높이의 두 점",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점의 가로 좌표 3과 왼쪽 끝점과 높이가 같은 가로 좌표 6을 기준으로 구간 최댓값과 최솟값이 달라진다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고1_유사3/q16-solution.svg"
+}

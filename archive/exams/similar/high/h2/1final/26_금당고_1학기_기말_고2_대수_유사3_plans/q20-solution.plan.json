@@ -1,0 +1,55 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "param": {
+                "mul": "1",
+                "add": "0"
+              },
+              "state": "OPEN"
+            },
+            "hi": {
+              "param": {
+                "mul": "3",
+                "add": "12"
+              },
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ],
+    "variable": "t",
+    "parameter": {
+      "name": "k",
+      "value": "6"
+    }
+  },
+  "numberLineCaption": {
+    "text": "치역의 열린 양 끝"
+  },
+  "caption": "치역의 열린 양 끝",
+  "accessibilityDescription": "치역의 두 경계는 포함하지 않으므로 첫 정수와 마지막 정수는 각 경계보다 한 칸 안쪽이다.",
+  "sourceConditions": [
+    {
+      "id": "q20-1",
+      "condition": "치역의 두 열린 경계 k와 3k+12",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "$f(x) = \\frac{k(x + 1) + (2k + 12)"
+    },
+    {
+      "id": "q20-2",
+      "condition": "해설에서 구한 k=6인 값",
+      "mappedTo": "numberLine.parameter"
+    }
+  ],
+  "newVisualInformation": [
+    "치역의 두 경계는 포함하지 않으므로 첫 정수와 마지막 정수는 각 경계보다 한 칸 안쪽이다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_기말_고2_대수_유사3/q20-solution.svg"
+}

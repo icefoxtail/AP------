@@ -1,0 +1,44 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "TAN",
+    "coefficients": [
+      "1",
+      "4",
+      "-2"
+    ],
+    "phasePi": "-1/2",
+    "sourceDomain": {
+      "kind": "ALL_REALS_WITH_TAN_POLES"
+    },
+    "displaySize": "full",
+    "domain": [
+      0,
+      1
+    ],
+    "viewport": [
+      -1,
+      2,
+      -8,
+      8
+    ]
+  },
+  "sourceQuote": "x = \\dfrac{\\pi}{4}$는 점근선",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x = \\dfrac{\\pi}{4}$는 점근선",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "caption": "두 탄젠트 가지를 가르는 점근선",
+  "newVisualInformation": [
+    "x=π/4는 점근선이고, 높이 -2인 곡선 위의 점은 첫 가지 중앙 x=π/8에 있다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사3/q12-solution.svg"
+}

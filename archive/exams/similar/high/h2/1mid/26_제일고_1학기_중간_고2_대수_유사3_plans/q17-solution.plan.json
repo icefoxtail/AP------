@@ -1,0 +1,50 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "-3",
+      "2",
+      "1"
+    ],
+    "phasePi": "-1/3",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1/6",
+        "5/12"
+      ],
+      "y": [
+        "-2",
+        "1"
+      ]
+    },
+    "displayWindowPi": [
+      "-1/12",
+      "13/12"
+    ]
+  },
+  "caption": "중심선에서 최솟점까지는 1/4주기",
+  "accessibilityDescription": "감소하며 중심선을 지나는 x=π/6에서 오른쪽 첫 최솟점 x=5π/12까지 가로 거리는 π/4, 세로 차는 3이다.",
+  "sourceConditions": [
+    {
+      "id": "q17-1",
+      "condition": "결정된 진폭·주기·위상",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q17-2",
+      "condition": "중심선에서 첫 최솟값까지의 두 x좌표",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    }
+  ],
+  "newVisualInformation": [
+    "감소하며 중심선을 지나는 x=π/6에서 오른쪽 첫 최솟점 x=5π/12까지 가로 거리는 π/4, 세로 차는 3이다."
+  ],
+  "sourceQuote": "$y=1$에서 최솟값 $-2$까지의 거리가 $3$이고 $a<0",
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_대수_유사3/q17-solution.svg"
+}

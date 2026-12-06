@@ -1,0 +1,91 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "밑 조건",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "4",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "진수 조건",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "7",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "공통 정수",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "7",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "밑과 진수 조건의 공통 정수"
+  },
+  "caption": "밑과 진수 조건의 공통 정수",
+  "accessibilityDescription": "밑 조건 x>3에서 4를 제외하며, 진수 조건은 1과 7 사이이다. 공통의 정수 점은 5와 6이다.",
+  "sourceConditions": [
+    {
+      "id": "q5-1",
+      "condition": "수직선에 표시하는 조건 및 범위",
+      "mappedTo": "numberLine.rows",
+      "sourceQuote": "$\\begin{aligned} \\text{밑 조건: } & x"
+    }
+  ],
+  "newVisualInformation": [
+    "밑 조건 x>3에서 4를 제외하며, 진수 조건은 1과 7 사이이다. 공통의 정수 점은 5와 6이다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_대수_유사3/q05-solution.svg"
+}

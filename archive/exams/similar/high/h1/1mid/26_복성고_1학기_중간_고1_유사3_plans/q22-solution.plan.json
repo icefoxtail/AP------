@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      8,
+      -3,
+      40
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "12",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "1"
+        ],
+        "color": "BLUE",
+        "style": "DASHED"
+      },
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "12",
+          "-1"
+        ],
+        "domain": [
+          "1",
+          "4"
+        ],
+        "color": "BLUE",
+        "weight": "BOLD"
+      },
+      {
+        "id": "right",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "12",
+          "-1"
+        ],
+        "domain": [
+          "4",
+          "8"
+        ],
+        "color": "BLUE",
+        "style": "DASHED"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "11",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "32",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "6",
+          "y": "36",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gA",
+          "from": "A",
+          "axis": "x"
+        },
+        {
+          "id": "gB",
+          "from": "B",
+          "axis": "x"
+        },
+        {
+          "id": "gV",
+          "from": "V",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 $a=2$이고 최솟값은 $f(1)=-1+6(2)=1",
+  "caption": "굵은 실선 1≤x≤4에서 (1,11)은 최소, (4,32)는 최대이다. 점선 부분의 꼭짓점 (6,36)은 범위 밖이다.",
+  "accessibilityDescription": "굵은 실선 1≤x≤4에서 (1,11)은 최소, (4,32)는 최대이다. 점선 부분의 꼭짓점 (6,36)은 범위 밖이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "실제 함수식",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "두 끝과 구간 밖 꼭짓점",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "전체 포물선의 꼭짓점과 제한 구간의 최대점을 구별한다."
+  ],
+  "assetPath": "assets/images/26_복성고_1학기_중간_고1_유사3/q22-solution.svg"
+}

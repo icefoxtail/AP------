@@ -1,0 +1,72 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "shift",
+        "kind": "LOGARITHMIC",
+        "base": "5",
+        "coefficients": [
+          "1",
+          "1",
+          "-4",
+          "2"
+        ],
+        "domain": [
+          "401/100",
+          "12"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      12.5,
+      -2,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "asym",
+          "x": "4",
+          "style": "DASHED",
+          "label": "x=4"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "9",
+          "y": "3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "로그 곡선의 수직 점근선 x=4와 주어진 점 (9,3)을 나타낸다.",
+  "accessibilityDescription": "로그 곡선은 x=4 오른쪽에 그려져 있다. 점 (9,3)이 표시되어 있다.",
+  "sourceQuote": "다음 그림은 함수 $y=\\log_5(x+a)+b$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 수직 점근선 x=4",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 점 (9,3)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 단서를 좌표평면에서 서로 구별해 읽는다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사5/q05-problem.svg"
+}

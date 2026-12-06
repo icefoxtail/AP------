@@ -1,0 +1,193 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "given",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-5"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "norm",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "O",
+          "given"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "26"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "meet",
+        "op": "INTERSECTION",
+        "inputs": [
+          "norm",
+          "k"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "meet"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "V"
+          ],
+          "sign": -1
+        }
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "V"
+  ],
+  "displaySegments": [
+    {
+      "id": "OP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 480
+  },
+  "displayLines": [
+    "given",
+    "norm"
+  ],
+  "displayCircles": [
+    "k"
+  ],
+  "coordinateLabels": [
+    "P"
+  ],
+  "caption": "두 직선의 교차 방향과 제4사분면에 놓인 P를 확인한다.",
+  "accessibilityDescription": "원점을 지나는 두 수직선과 원을 그렸다. 제4사분면의 교점 P의 가로좌표는 1, 세로좌표는 -5이다.",
+  "sourceQuote": "제$4$사분면 위의 점이므로 $x > 0, y < ",
+  "sourceConditions": [
+    {
+      "id": "lines",
+      "condition": "기울기 1/5인 직선과 원점을 지나는 수직선",
+      "mappedTo": "displayLines"
+    },
+    {
+      "id": "choose",
+      "condition": "제4사분면 쪽 교점",
+      "mappedTo": "mathPlan.nodes[6]"
+    },
+    {
+      "id": "coordinates",
+      "condition": "교점의 좌표와 부호",
+      "mappedTo": "coordinateLabels[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "가로좌표는 양수이고 세로좌표는 음수인 사분면 조건을 보인다."
+  ],
+  "hiddenPointNames": [
+    "V"
+  ],
+  "hiddenPointStyle": "NONE",
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "assetPath": "assets/images/26_효천고_1학기_기말_고2_대수_유사3/q09-solution.svg"
+}

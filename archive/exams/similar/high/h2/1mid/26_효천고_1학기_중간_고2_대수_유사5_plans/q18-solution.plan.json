@@ -1,0 +1,123 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "H",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "OP",
+      "refs": [
+        "O",
+        "P"
+      ],
+      "dashed": false
+    },
+    {
+      "id": "OH",
+      "refs": [
+        "O",
+        "H"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "HP",
+      "refs": [
+        "H",
+        "P"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateLabels": [
+    "P"
+  ],
+  "coordinatePlacement": "PANEL",
+  "sourceQuote": "두 조건을 동시에 만족시키는",
+  "caption": "세로좌표도 가로좌표도 음수인 동경",
+  "accessibilityDescription": "제3사분면에 예시 점 (−3,−2)을 잡으면 세로좌표가 음수이고, 원점부터의 기울기는 두 음수의 비이므로 양수이다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "세로좌표도 가로좌표도 음수인 동경",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "coordinateLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "sinθ의 세로 부호와 tanθ의 기울기 부호가 동시에 맞는 사분면을 보여 준다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사5/q18-solution.svg"
+}

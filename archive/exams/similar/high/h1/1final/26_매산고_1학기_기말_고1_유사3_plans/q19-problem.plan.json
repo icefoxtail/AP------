@@ -1,0 +1,84 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "8",
+          "2",
+          "-1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3,
+      5
+    ],
+    "viewport": [
+      -3,
+      5,
+      -8,
+      11
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 1,
+        "y": 9,
+        "marker": "NONE"
+      },
+      {
+        "id": "L",
+        "x": -2,
+        "y": 0,
+        "marker": "NONE"
+      },
+      {
+        "id": "R",
+        "x": 4,
+        "y": 0,
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        4
+      ],
+      "y": []
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "위로 볼록한 포물선의 개형",
+  "accessibilityDescription": "두 x절편 −2와 4 및 볼록 방향만 나타낸 개형이다. 세로 눈금은 나타내지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "roots",
+      "condition": "x축과 두 점 (−2,0),(4,0)에서 만난다.",
+      "mappedTo": [
+        "graphPlan.axisTickValues.x",
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints[1]",
+        "graphPlan.requiredPoints[2]"
+      ]
+    },
+    {
+      "id": "shape",
+      "condition": "위로 볼록한 개형. 표시용 정규화는 두 근과 볼록 방향만 보존하고 실제 높이는 주어지지 않음.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTickValues.y",
+        "graphPlan.requiredPoints[0].marker"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "문제에 주어진 두 x절편과 볼록 방향만 한눈에 확인한다."
+  ],
+  "sourceQuote": "<서술형 1> 위로 볼록한 이차함수 $y=f(x)$의 그래프가 그",
+  "assetPath": "assets/images/26_매산고_1학기_기말_고1_유사3/q19-problem.svg"
+}

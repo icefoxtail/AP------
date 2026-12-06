@@ -1,0 +1,238 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "guide",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "M",
+          "O"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "both",
+        "op": "INTERSECTION",
+        "inputs": [
+          "circle",
+          "guide"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "both"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "B"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "S",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "both"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "B"
+          ],
+          "sign": -1
+        }
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "B",
+    "M",
+    "T",
+    "S"
+  ],
+  "displaySegments": [
+    {
+      "id": "seg0",
+      "refs": [
+        "O",
+        "T"
+      ]
+    },
+    {
+      "id": "seg1",
+      "refs": [
+        "O",
+        "S"
+      ]
+    },
+    {
+      "id": "seg2",
+      "refs": [
+        "B",
+        "T"
+      ]
+    },
+    {
+      "id": "seg3",
+      "refs": [
+        "B",
+        "S"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 530
+  },
+  "hiddenPointNames": [
+    "M"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateLabels": [
+    "B"
+  ],
+  "rightAngles": [
+    {
+      "id": "rT",
+      "refs": [
+        "O",
+        "T",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+      "id": "rS",
+      "refs": [
+        "O",
+        "S",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "caption": "중심이 B인 원에 원점에서 그은 두 접선이 원을 향하는 직선 기울기의 양끝을 정한다.",
+  "accessibilityDescription": "중심이 B인 원에 원점에서 그은 두 접선이 원을 향하는 직선 기울기의 양끝을 정한다.",
+  "sourceQuote": "$\\overline{AB}=\\sqrt{6^2+(-8)^2}=",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "점 C의 자취인 중심 B의 원",
+      "mappedTo": [
+        "displayCircles.0",
+        "mathPlan.nodes.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "기울기 범위를 정하는 두 접점과 접선",
+      "mappedTo": [
+        "mathPlan.nodes.6",
+        "mathPlan.nodes.7",
+        "rightAngles",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "중심이 B인 원에 원점에서 그은 두 접선이 원을 향하는 직선 기울기의 양끝을 정한다."
+  ],
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사4/q19-solution.svg"
+}

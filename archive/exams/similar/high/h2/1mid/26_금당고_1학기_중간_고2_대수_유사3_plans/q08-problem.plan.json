@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "27"
+      ]
+    },
+    "viewport": [
+      -1.2,
+      3.8,
+      -2,
+      36
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "13/4"
+        ],
+        "color": "BLUE",
+        "label": "y=3^x"
+      }
+    ],
+    "axisTickLabels": {
+      "x": {
+        "3": "a"
+      },
+      "y": {
+        "9": "b"
+      }
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "27"
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "9"
+        }
+      ],
+      "guides": [
+        {
+          "id": "pAxes",
+          "from": "P",
+          "axis": "BOTH"
+        },
+        {
+          "id": "qAxes",
+          "from": "Q",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 3,
+      "y": 1
+    }
+  },
+  "sourceQuote": "함수 $y=3^x$의 그래프가 오른쪽 그림과 같을 때, 이",
+  "caption": "함수 y=3^x의 그래프 위의 두 점 P, Q와 각 좌표축에 내린 점선이다. 문제에서 주어진 좌표만 숫자로 표시했다.",
+  "accessibilityDescription": "증가하는 그래프 y=3^x 위의 P(a,27), Q(2,b)에서 각 좌표축에 점선을 내렸다. a와 b의 수치는 표시하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 지수함수와 밑",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "두 점의 주어진 눈금 및 미지 좌표 기호",
+      "mappedTo": [
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTickLabels",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 숫자 좌표와 미지인 문자 좌표를 실제 곡선 위의 점과 연결한다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사3/q08-problem.svg"
+}

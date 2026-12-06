@@ -1,0 +1,58 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-5",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "-4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "C",
+            "value": "-5",
+            "hideName": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "D",
+            "value": "-4",
+            "hideName": true,
+            "style": "HOLLOW"
+          }
+        ]
+      }
+    ],
+    "variable": "t"
+  },
+  "numberLineCaption": {
+    "text": "하한 t=(a+3)/3의 범위"
+  },
+  "caption": "하한 t=(a+3)/3의 범위",
+  "accessibilityDescription": "t=(a+3)/3은 정수해 x의 움직이는 하한이다. −5는 포함되지만, t가 −4이면 정수해 −4가 빠지므로 포함되지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q10-1",
+      "condition": "가장 작은 정수해가 −4인 하한의 범위",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "가장 작은 정수해는 $-4$이다."
+    }
+  ],
+  "newVisualInformation": [
+    "t=(a+3)/3은 정수해 x의 움직이는 하한이다. −5는 포함되지만, t가 −4이면 정수해 −4가 빠지므로 포함되지 않는다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고1_유사3/q10-solution.svg"
+}

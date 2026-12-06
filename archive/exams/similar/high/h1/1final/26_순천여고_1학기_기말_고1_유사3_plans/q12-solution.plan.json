@@ -1,0 +1,71 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      5.5,
+      -9,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=2*(t-2)^2-7"
+      }
+    ],
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1"
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-7"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "11"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "꼭짓점 $t=2$일 때 최솟값",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "꼭짓점 $t=2$일 때 최솟값",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "절댓값을 치환한 구간의 끝점과 꼭짓점",
+  "newVisualInformation": [
+    "가로축은 t=|x|로 읽고 양 끝과 꼭짓점의 높이를 비교한다."
+  ],
+  "assetPath": "assets/images/26_순천여고_1학기_기말_고1_유사3/q12-solution.svg"
+}

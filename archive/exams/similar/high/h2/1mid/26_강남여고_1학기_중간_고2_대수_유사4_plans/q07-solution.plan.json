@@ -1,0 +1,49 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "TAN",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "ALL_REALS_WITH_TAN_POLES"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "displaySize": "full",
+    "domain": [
+      -4,
+      4
+    ],
+    "viewport": [
+      -5,
+      5,
+      -5,
+      5
+    ]
+  },
+  "sourceQuote": "치역은 실수 전체의 집합이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "치역은 실수 전체의 집합이므로",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "caption": "탄젠트의 가지는 점근선 가까이에서 끝없이 위아래로 뻗는다.",
+  "newVisualInformation": [
+    "치역을 -1과 1 사이로 제한할 수 없는 이유를 보인다."
+  ],
+  "accessibilityDescription": "탄젠트의 한 가지가 양쪽 세로 점근선 근처에서 제한 없이 위아래로 뻗으므로 치역은 실수 전체이다.",
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고2_대수_유사4/q07-solution.svg"
+}

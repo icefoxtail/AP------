@@ -1,0 +1,55 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "1/3",
+            "hideName": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "B",
+            "value": "5/3",
+            "hideName": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "C",
+            "value": "7/3",
+            "hideName": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "D",
+            "value": "11/3",
+            "hideName": true,
+            "style": "FILLED"
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "처음 네 교점의 x좌표"
+  },
+  "caption": "처음 네 교점의 x좌표",
+  "accessibilityDescription": "코사인 곡선과 가로선의 처음 네 교점은 x=1/3, 5/3, 7/3, 11/3이다. 뒤의 교점도 2씩 옮긴 같은 패턴으로 계속된다. 수직선은 함수의 정의역을 제한하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "crossings",
+      "condition": "처음 두 주기의 교점 가로좌표",
+      "mappedTo": "numberLine.rows[0].points",
+      "sourceQuote": "에서 $\\cos \\pi x = \\frac{1}{2}$의 해는"
+    }
+  ],
+  "newVisualInformation": [
+    "각 주기의 교점이 두 개씩이며 두 번째 쌍은 첫 번째 쌍에서 2만큼 이동한다."
+  ],
+  "assetPath": "assets/images/26_강남여고_1학기_2차_고2_대수_유사5/q20-solution.svg"
+}

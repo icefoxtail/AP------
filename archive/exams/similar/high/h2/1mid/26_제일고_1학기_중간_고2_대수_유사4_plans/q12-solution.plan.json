@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "2",
+          "1/4",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "1",
+          "14"
+        ],
+        "color": "BLUE",
+        "label": "f",
+        "base": "3"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "4",
+          "1/2",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "color": "WARM",
+        "label": "g",
+        "base": "3",
+        "shiftX": "4"
+      }
+    ],
+    "viewport": [
+      -1,
+      15,
+      -1,
+      15
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "12",
+          "y": "6"
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "12"
+        }
+      ],
+      "lines": [
+        {
+          "id": "bisector",
+          "slope": "1",
+          "intercept": "0",
+          "label": "y=x",
+          "style": "DASHED"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 1
+    }
+  },
+  "sourceQuote": "g(6)=12 \\implies f(12)=6",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "g(6)=12 \\implies f(12)=6",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "역함수에서는 점의 가로와 세로 좌표가 뒤바뀐다.",
+  "newVisualInformation": [
+    "f의 점 (12,6)과 g의 점 (6,12), 공통점 (4,4)를 대각선 양쪽에서 비교한다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_대수_유사4/q12-solution.svg"
+}

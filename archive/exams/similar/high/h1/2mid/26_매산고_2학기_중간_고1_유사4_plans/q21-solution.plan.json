@@ -1,0 +1,230 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "K",
+          "M"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "K"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "26"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c2",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "L"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "26"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "M",
+    "K",
+    "L"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "c1",
+    "c2"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "K",
+        "L"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "A",
+        "K"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "A",
+        "L"
+      ]
+    }
+  ],
+  "coordinateLabels": [
+    "K",
+    "L",
+    "M"
+  ],
+  "coordinatePlacement": "PANEL",
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 390
+  },
+  "figureRole": "solution",
+  "sourceQuote": "선분 $AB$의 중점 $M(5,2)$",
+  "caption": "같은 현 AB를 갖는 두 원의 중심 K, L은 현의 수직이등분선 위에서 중점 M을 사이에 두고 대칭이다.",
+  "accessibilityDescription": "같은 현 AB를 갖는 두 원의 중심 K, L은 현의 수직이등분선 위에서 중점 M을 사이에 두고 대칭이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "선분 $AB$의 중점 $M(5,2)$",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "수직이등분선의 기울기는 $\\dfrac{2}{3}$",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "displaySegments[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "$2R^2=\\overline{AB}^2=52",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 가능한 원이 동일한 현을 공유하지만 중심은 그 반대쪽에 있음을 보인다."
+  ],
+  "pointNames": {
+    "K": "O_1",
+    "L": "O_2"
+  },
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사4/q21-solution.svg"
+}

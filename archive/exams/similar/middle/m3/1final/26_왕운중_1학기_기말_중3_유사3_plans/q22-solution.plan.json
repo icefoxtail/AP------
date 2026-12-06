@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "15",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "-4/5",
+          "47/10"
+        ],
+        "color": "BLUE",
+        "label": "y=2*x^2-8*x+15"
+      }
+    ],
+    "viewport": [
+      -1.5,
+      5.1,
+      -1,
+      26
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "7"
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "15"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "H",
+          "x": "0",
+          "y": "7"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "abo",
+          "points": [
+            "A",
+            "B",
+            "O"
+          ],
+          "fill": "NONE"
+        }
+      ],
+      "segments": [
+        {
+          "id": "sAH",
+          "from": "A",
+          "to": "H",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": [
+        15
+      ]
+    }
+  },
+  "sourceQuote": "선분 $\\mathrm{OB}$를 밑변으로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "선분 $\\mathrm{OB}$를 밑변으로",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "caption": "세로 밑변 OB와 그에 수직인 높이",
+  "newVisualInformation": [
+    "수평으로 내린 높이와 세로 밑변을 구분한다."
+  ],
+  "assetPath": "assets/images/26_왕운중_1학기_기말_중3_유사3/q22-solution.svg"
+}

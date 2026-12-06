@@ -1,0 +1,71 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MEMBERSHIP_TABLE",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      },
+      {
+        "id": "C"
+      }
+    ],
+    "elements": [
+      {
+        "text": "000",
+        "in": []
+      },
+      {
+        "text": "010",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "100",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "101",
+        "in": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "text": "110",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "111",
+        "in": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ]
+  },
+  "caption": "원소 하나의 세 집합 소속 조합",
+  "accessibilityDescription": "세 자리 숫자는 A, B, C 순서로 소속이면 1이다. 000은 A와 B 둘 다에 없고, 나머지 다섯 행은 A 또는 B에 속한다. C에 속하는데 A에 없는 조합은 없다.",
+  "sourceConditions": [
+    {
+      "id": "q18-1",
+      "condition": "한 원소에 대해 가능한 A,B,C의 소속 구성 여섯 가지",
+      "mappedTo": "diagram.elements"
+    }
+  ],
+  "newVisualInformation": [
+    "세 자리 숫자는 A, B, C 순서로 소속이면 1이다. 000은 A와 B 둘 다에 없고, 나머지 다섯 행은 A 또는 B에 속한다. C에 속하는데 A에 없는 조합은 없다."
+  ],
+  "sourceQuote": "전체 순서 있는 세 부분집합의 쌍 $(A,B,C)$의 개수는 ",
+  "assetPath": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사3/q18-solution.svg"
+}

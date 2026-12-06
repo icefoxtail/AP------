@@ -1,0 +1,62 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "5",
+      "4",
+      "-1"
+    ],
+    "domain": [
+      -2,
+      6
+    ],
+    "viewport": [
+      -2,
+      6,
+      -3,
+      11
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": 9
+      }
+    ]
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "차의 함수 h(x)=-(x+1)(x-5)는 x=2에서 최댓값 9를 갖는다.",
+  "accessibilityDescription": "차의 함수 h(x)=-(x+1)(x-5)는 x=2에서 최댓값 9를 갖는다.",
+  "sourceQuote": "$h(x)=f(x)-g(x)$는 최고차항의 계수가 $-1$인",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "독립 검산한 이차함수의 계수",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "풀이에서 확인하는 필수점",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "차의 함수 h(x)=-(x+1)(x-5)는 x=2에서 최댓값 9를 갖는다."
+  ],
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고1_유사3/q17-solution.svg"
+}

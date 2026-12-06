@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -1,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "5",
+        "coefficients": [
+          "4",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "3/4",
+          "7"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "5"
+      ],
+      "y": [
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "4"
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "4"
+        }
+      ],
+      "segments": [
+        {
+          "id": "ac",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "cb",
+          "from": "C",
+          "to": "B"
+        },
+        {
+          "id": "bd",
+          "from": "B",
+          "to": "D"
+        },
+        {
+          "id": "da",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "두 평행한 밑변과 빗변",
+  "accessibilityDescription": "사다리꼴은 A(1,0), C(5,0), B(5,4), D(0,4)를 차례로 잇는다. 평행한 두 밑변은 길이 4, 5이고 높이는 4이다.",
+  "sourceConditions": [
+    {
+      "id": "q17-1",
+      "condition": "a^4=5일 때 y=log_a x=4log_5 x",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "q17-2",
+      "condition": "A,B,C,D 및 평행한 밑변을 가지는 사다리꼴",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "사다리꼴은 A(1,0), C(5,0), B(5,4), D(0,4)를 차례로 잇는다. 평행한 두 밑변은 길이 4, 5이고 높이는 4이다."
+  ],
+  "sourceQuote": "곡선 $y=\\log_a x$가 $x$축과 만나는 점은 $A(1",
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고2_대수_유사3/q17-solution.svg"
+}

@@ -1,0 +1,126 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "G"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "G",
+    "M"
+  ],
+  "displaySegments": [
+    {
+      "id": "AG",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "GM",
+      "refs": [
+        "G",
+        "M"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 500
+  },
+  "coordinateLabels": [
+    "A",
+    "G",
+    "M"
+  ],
+  "caption": "중선 AM에서 A, G, M이 이 순서로 있고 AG:GM=2:1이다.",
+  "accessibilityDescription": "점 A는 (2,6), G는 (6,2), M은 (8,0)이다. G는 두 점 A,M 사이에서 A에 더 멀다.",
+  "sourceQuote": "무게중심 $G$는 중선 $AM$을 꼭짓점 $A$로부터 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 꼭짓점과 무게중심",
+      "mappedTo": "mathPlan.nodes[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "중선의 거리 비가 고정한 M",
+      "mappedTo": "mathPlan.nodes[2]"
+    },
+    {
+      "id": "c3",
+      "condition": "중선의 두 부분",
+      "mappedTo": "displaySegments"
+    }
+  ],
+  "newVisualInformation": [
+    "무게중심을 중점으로 오해하지 않고 2:1 위치를 읽는다."
+  ],
+  "assetPath": "assets/images/26_팔마고_2학기_중간_고1_유사4/q09-solution.svg"
+}

@@ -1,0 +1,53 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "phasePi": "-1/2",
+    "function": "TAN",
+    "coefficients": [
+      "1",
+      "5",
+      "4"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS_WITH_TAN_POLES"
+    },
+    "domain": [
+      0,
+      1
+    ],
+    "viewport": [
+      -1,
+      2,
+      -8,
+      8
+    ]
+  },
+  "sourceQuote": "- 치역은 실수 전체의 집합이고 최댓값과 최솟값은 존재하지",
+  "caption": "두 가지가 간격 π/5로 반복된다. x=0, π/5, 2π/5는 점근선이고, (π/10,4)는 첫 번째 가지 위의 점이다.",
+  "accessibilityDescription": "두 가지가 간격 π/5로 반복된다. x=0, π/5, 2π/5는 점근선이고, (π/10,4)는 첫 번째 가지 위의 점이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "탄젠트 식",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.phasePi"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 가지와 점근선 표시 범위",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "c3",
+      "condition": "기준점의 가로·세로 값에 눈금 표시",
+      "mappedTo": "graphPlan.axisTickValues"
+    }
+  ],
+  "newVisualInformation": [
+    "주기와 점근선, 기준점의 위치를 함께 확인한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사4/q12-solution.svg"
+}

@@ -1,0 +1,66 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "phasePi": "0",
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "5"
+      ]
+    },
+    "function": "SIN",
+    "absolute": true,
+    "coefficients": [
+      "5",
+      "2",
+      "0"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "1"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "l",
+        "slope": "5",
+        "perPi": true,
+        "intercept": "0",
+        "intersectionCount": 4,
+        "color": "BLUE",
+        "endCrossing": true
+      }
+    ],
+    "axisTickPi": true,
+    "keyPoints": false
+  },
+  "sourceQuote": "각 호에서 곡선의 함숫값과 직선의 함숫값의 차는 호의 내부",
+  "caption": "n=1일 때 원점과 첫 호 내부에 각각 한 교점, 다음 호 내부에 교점 두 개가 있다. 다른 n도 원점을 포함한 첫 호와 나머지 호를 같은 방식으로 센다.",
+  "accessibilityDescription": "n=1일 때 원점과 첫 호 내부에 각각 한 교점, 다음 호 내부에 교점 두 개가 있다. 다른 n도 원점을 포함한 첫 호와 나머지 호를 같은 방식으로 센다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "절댓값 사인 곡선",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.absolute"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "n=1에서 직선 및 교점 수",
+      "mappedTo": "graphPlan.referenceLines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "반복되는 각 호에서 교점 수가 달라지는 첫 호와 나머지 호를 구분한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_기말_고2_대수_유사4/q17-solution.svg"
+}

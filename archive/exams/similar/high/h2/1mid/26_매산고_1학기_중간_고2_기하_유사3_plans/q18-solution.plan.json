@@ -1,0 +1,130 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 6,
+        "depth": 6
+      },
+      "height": 6,
+      "names": "ABCDEFGH",
+      "points": [
+        {
+          "id": "P",
+          "at": {
+            "midpoint": [
+              "A",
+              "E"
+            ]
+          }
+        },
+        {
+          "id": "Q",
+          "at": {
+            "divide": [
+              "B",
+              "C"
+            ],
+            "ratio": "1:2"
+          }
+        },
+        {
+          "id": "T",
+          "at": {
+            "footOnLine": {
+              "from": "P",
+              "line": [
+                "D",
+                "Q"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "D",
+      "to": "P",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "P",
+      "to": "Q",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "Q",
+      "to": "D",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "P",
+      "to": "T",
+      "role": "ACCENT",
+      "style": "DASHED"
+    },
+    {
+      "from": "T",
+      "to": "Q",
+      "role": "REF",
+      "style": "AUTO"
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "D",
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "T",
+        "refs": [
+          "P",
+          "Q"
+        ]
+      }
+    ]
+  },
+  "dims": [
+    {
+      "from": "D",
+      "to": "Q"
+    }
+  ],
+  "caption": "공간 삼각형의 밑변 DQ와 P에서 내린 수선 PT를 구별한다.",
+  "accessibilityDescription": "D와 Q가 잇는 선 위에 수선의 발 T가 있다. PT는 삼각형 DPQ의 높이이다. 밑변 DQ의 길이는 2√13이고 높이 PT는 21/√13이다.",
+  "sourceQuote": "정육면체 $ABCD-EFGH$에서 직각삼각형들을 이용해",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수선의 발 T",
+      "mappedTo": "solids[0].points[2]"
+    },
+    {
+      "id": "c2",
+      "condition": "밑변 DQ의 길이",
+      "mappedTo": "dims"
+    },
+    {
+      "id": "c3",
+      "condition": "높이 PT와 밑변 DQ의 직각",
+      "mappedTo": "marks.rightAngles[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "큐브의 수직 모서리와 삼각형의 실제 높이가 다름을 보여 준다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q18-solution.svg"
+}

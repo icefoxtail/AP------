@@ -1,0 +1,77 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-1",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "12",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "hideSetLabel": true
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "12",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "hideSetLabel": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "경계 사례 t=12: 공통해 없음"
+  },
+  "caption": "경계 사례 t=12에서 위 수직선은 첫째 해집합 x<−1 또는 x>12, 아래 수직선은 둘째 해집합 1<x<12이다. 열린 끝점 12는 어느 쪽에도 포함되지 않아 공통해가 없다.",
+  "accessibilityDescription": "경계 사례 t=12에서 위는 x<−1 또는 x>12, 아래는 1<x<12이다. 끝점 −1, 1, 12는 모두 열려 있다. 12는 양쪽에 포함되지 않으므로 공통해가 없다.",
+  "newVisualInformation": [
+    "둘째 구간의 오른쪽 끝이 12인 경계에서 열린 끝점끼리 닿아 공통해가 없다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "upper",
+      "condition": "첫째 해집합은 x<−1 또는 x>12",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "lower",
+      "condition": "t=12인 예의 둘째 해집합은 1<x<12",
+      "mappedTo": [
+        "numberLine.rows.1.pieces"
+      ]
+    },
+    {
+      "id": "shared-open-boundary",
+      "condition": "끝점 $12$를 포함하지 않으므로 공통해가 없다.) 따라서",
+      "mappedTo": [
+        "numberLine.rows.0.pieces.1.lo",
+        "numberLine.rows.1.pieces.0.hi"
+      ]
+    }
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_기말_고1_유사3/q14-solution.svg"
+}

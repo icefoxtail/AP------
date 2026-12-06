@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.8,
+      3.55,
+      -4,
+      85
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-3/2",
+          "159/50"
+        ],
+        "label": "y=4^x",
+        "color": "BLUE",
+        "base": "4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": [
+        64
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "64"
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "16"
+        }
+      ],
+      "lines": [],
+      "segments": [],
+      "guides": [
+        {
+          "id": "gp",
+          "from": "P",
+          "axis": "BOTH"
+        },
+        {
+          "id": "gq",
+          "from": "Q",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisTickLabels": {
+      "x": {
+        "3": "a"
+      },
+      "y": {
+        "16": "b"
+      }
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/12"
+    }
+  },
+  "pointNames": {
+    "P": "P",
+    "Q": "Q"
+  },
+  "sourceQuote": "그래프가 오른쪽 그림과 같을 때",
+  "caption": "y=4ˣ 위의 P(a,64)와 Q(2,b)",
+  "accessibilityDescription": "증가하는 지수함수 위에 P와 Q가 표시되어 있고 축까지 점선이 이어진다. P는 세로 64와 가로 a, Q는 가로 2와 세로 b로 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "y=4ˣ 위의 P(a,64)와 Q(2,b)",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTickLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "오른쪽 그림을 복원하고 미지 축 눈금에는 문자만 놓아 3 또는 16을 수치로 공개하지 않는다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사5/q08-problem.svg"
+}

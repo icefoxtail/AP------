@@ -1,0 +1,87 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "1",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          -1,
+          1
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "1",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          3,
+          5
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": -4
+      },
+      {
+        "id": "C",
+        "x": 1,
+        "y": 4
+      },
+      {
+        "id": "D",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "id": "B",
+        "x": 5,
+        "y": -4
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "functionName": "f"
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "구간 [-1, 1]과 [3, 5]에서 최댓값 4, 최솟값 -4를 갖는다.",
+  "accessibilityDescription": "구간 [-1, 1]과 [3, 5]에서 최댓값 4, 최솟값 -4를 갖는다.",
+  "sourceQuote": "꼭짓점 $x=2$가 구간 $[k, k+2]$에 포함되면 최",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "구간과 꼭짓점을 결정하는 이차함수",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "풀이에서 비교하는 점",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "구간 [-1, 1]과 [3, 5]에서 최댓값 4, 최솟값 -4를 갖는다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고1_유사3/q17-solution.svg"
+}

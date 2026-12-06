@@ -1,0 +1,187 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "line",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-11"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "P",
+          "line"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "H",
+    "T"
+  ],
+  "displaySegments": [
+    {
+      "id": "seg0",
+      "refs": [
+        "P",
+        "H"
+      ]
+    },
+    {
+      "id": "seg1",
+      "refs": [
+        "H",
+        "T"
+      ]
+    }
+  ],
+  "displayLines": [
+    "line"
+  ],
+  "displayCircles": [],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 530
+  },
+  "coordinateLabels": [
+    "P",
+    "H"
+  ],
+  "hiddenPointNames": [
+    "T"
+  ],
+  "hiddenPointStyle": "NONE",
+  "lineLabels": [
+    {
+      "nodeId": "line",
+      "form": "GENERAL"
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rH",
+      "refs": [
+        "P",
+        "H",
+        "T"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "caption": "수선 PH가 직선에 직각이고 H가 직선 위에 있다는 두 조건을 함께 나타낸다.",
+  "accessibilityDescription": "수선 PH가 직선에 직각이고 H가 직선 위에 있다는 두 조건을 함께 나타낸다.",
+  "sourceQuote": "1-(1). 직선 $PH$의 기울기는 $\\dfrac{y_1-",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "주어진 점과 해설에서 찾은 직선",
+      "mappedTo": [
+        "mathPlan.nodes.1",
+        "displayLines.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "직교하는 수선과 수선의 발",
+      "mappedTo": [
+        "mathPlan.nodes.3",
+        "rightAngles.0",
+        "coordinateLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수선 PH가 직선에 직각이고 H가 직선 위에 있다는 두 조건을 함께 나타낸다."
+  ],
+  "assetPath": "assets/images/26_복성고_2학기_중간_고1_유사4/q20-solution.svg"
+}

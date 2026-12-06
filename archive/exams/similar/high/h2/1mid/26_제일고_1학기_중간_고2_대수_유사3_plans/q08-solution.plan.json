@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      9,
+      -4,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "9/4",
+          "9"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "1/2",
+        "coefficients": [
+          "1",
+          "1",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "9/4",
+          "9"
+        ],
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "1",
+          "9"
+        ],
+        "color": "GREEN",
+        "label": "y=2",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "3"
+      ],
+      "y": [
+        "1",
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "1"
+        },
+        {
+          "id": "A",
+          "x": "4",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "5/2",
+          "y": "2"
+        }
+      ]
+    }
+  },
+  "caption": "각 로그 곡선의 수평선 교점은 하나",
+  "accessibilityDescription": "a=2, b=1의 예에서 밑 2인 곡선은 증가하고 밑 1/2인 곡선은 감소한다. 높이 2는 각각의 곡선과 딱 한 점에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "q8-1",
+      "condition": "a=2,b=1에서 서로 다른 두 밑의 대표 로그 개형",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q8-2",
+      "condition": "각 로그 곡선이 한 수평선과 한 번만 만남",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "a=2, b=1의 예에서 밑 2인 곡선은 증가하고 밑 1/2인 곡선은 감소한다. 높이 2는 각각의 곡선과 딱 한 점에서 만난다."
+  ],
+  "sourceQuote": "$\\begin{aligned} \\text{① } & x-a>0",
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_대수_유사3/q08-solution.svg"
+}

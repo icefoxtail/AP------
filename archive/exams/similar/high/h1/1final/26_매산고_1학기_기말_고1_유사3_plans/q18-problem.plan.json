@@ -1,0 +1,559 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "교실 책상 아홉 자리",
+  "accessibilityDescription": "책상 아홉 자리를 3행 3열로 그려 가로와 세로로 이웃한 칸을 확인할 수 있게 한다.",
+  "sourceConditions": [
+    {
+      "id": "grid",
+      "condition": "3×3 책상 배치와 가로·세로 인접",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.textLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "책상 아홉 자리를 3행 3열로 그려 가로와 세로로 이웃한 칸을 확인할 수 있게 한다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P00",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P01",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P02",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P03",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P10",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P11",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P12",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P13",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P20",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P21",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P22",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P23",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P30",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P31",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P32",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P33",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P20",
+    "P21",
+    "P22",
+    "P23",
+    "P30",
+    "P31",
+    "P32",
+    "P33"
+  ],
+  "displaySegments": [
+    {
+      "id": "H00",
+      "refs": [
+        "P00",
+        "P01"
+      ]
+    },
+    {
+      "id": "V00",
+      "refs": [
+        "P00",
+        "P10"
+      ]
+    },
+    {
+      "id": "H01",
+      "refs": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "id": "V01",
+      "refs": [
+        "P01",
+        "P11"
+      ]
+    },
+    {
+      "id": "H02",
+      "refs": [
+        "P02",
+        "P03"
+      ]
+    },
+    {
+      "id": "V02",
+      "refs": [
+        "P02",
+        "P12"
+      ]
+    },
+    {
+      "id": "V03",
+      "refs": [
+        "P03",
+        "P13"
+      ]
+    },
+    {
+      "id": "H10",
+      "refs": [
+        "P10",
+        "P11"
+      ]
+    },
+    {
+      "id": "V10",
+      "refs": [
+        "P10",
+        "P20"
+      ]
+    },
+    {
+      "id": "H11",
+      "refs": [
+        "P11",
+        "P12"
+      ]
+    },
+    {
+      "id": "V11",
+      "refs": [
+        "P11",
+        "P21"
+      ]
+    },
+    {
+      "id": "H12",
+      "refs": [
+        "P12",
+        "P13"
+      ]
+    },
+    {
+      "id": "V12",
+      "refs": [
+        "P12",
+        "P22"
+      ]
+    },
+    {
+      "id": "V13",
+      "refs": [
+        "P13",
+        "P23"
+      ]
+    },
+    {
+      "id": "H20",
+      "refs": [
+        "P20",
+        "P21"
+      ]
+    },
+    {
+      "id": "V20",
+      "refs": [
+        "P20",
+        "P30"
+      ]
+    },
+    {
+      "id": "H21",
+      "refs": [
+        "P21",
+        "P22"
+      ]
+    },
+    {
+      "id": "V21",
+      "refs": [
+        "P21",
+        "P31"
+      ]
+    },
+    {
+      "id": "H22",
+      "refs": [
+        "P22",
+        "P23"
+      ]
+    },
+    {
+      "id": "V22",
+      "refs": [
+        "P22",
+        "P32"
+      ]
+    },
+    {
+      "id": "V23",
+      "refs": [
+        "P23",
+        "P33"
+      ]
+    },
+    {
+      "id": "H30",
+      "refs": [
+        "P30",
+        "P31"
+      ]
+    },
+    {
+      "id": "H31",
+      "refs": [
+        "P31",
+        "P32"
+      ]
+    },
+    {
+      "id": "H32",
+      "refs": [
+        "P32",
+        "P33"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 440
+  },
+  "hiddenPointNames": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P20",
+    "P21",
+    "P22",
+    "P23",
+    "P30",
+    "P31",
+    "P32",
+    "P33"
+  ],
+  "hiddenPointStyle": "NONE",
+  "sourceQuote": "<단답형 3> 가로 $3$줄, 세로 $3$줄의 $3\\times 3",
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "layout",
+        "at": [
+          3,
+          7
+        ],
+        "text": "책상 배치",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "assetPath": "assets/images/26_매산고_1학기_기말_고1_유사3/q18-problem.svg"
+}

@@ -1,0 +1,50 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "TAN",
+    "coefficients": [
+      "-3",
+      "1/4",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "ALL_REALS_WITH_TAN_POLES"
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "domain": [
+      -4,
+      4
+    ],
+    "viewport": [
+      -7,
+      7,
+      -7,
+      7
+    ]
+  },
+  "caption": "탄젠트에서 4π 간격으로 반복되는 가지",
+  "accessibilityDescription": "y=−3tan(x/4)는 감소하는 탄젠트 가지가 4π마다 반복된다. 중앙 가지의 양끝은 수직 점근선 x=−2π, x=2π이며 함수값은 위아래로 제한되지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q15-1",
+      "condition": "x 앞 계수 1/4인 탄젠트와 세로방향 반전",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q15-2",
+      "condition": "표시된 주기와 점근선 위치",
+      "mappedTo": "graphPlan.sourceDomain"
+    }
+  ],
+  "newVisualInformation": [
+    "y=−3tan(x/4)는 감소하는 탄젠트 가지가 4π마다 반복된다. 중앙 가지의 양끝은 수직 점근선 x=−2π, x=2π이며 함수값은 위아래로 제한되지 않는다."
+  ],
+  "sourceQuote": "$\\begin{aligned} \\text{ㄱ. } & \\tex",
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고2_대수_유사3/q15-solution.svg"
+}

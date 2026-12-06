@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      6,
+      -6,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3/4",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "3/4",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "19/4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "3/4",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "-17/4",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gV",
+          "from": "V",
+          "axis": "x"
+        },
+        {
+          "id": "gB",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "그러므로 $f(x)=-(x-2)^2+\\dfrac{19}{4",
+  "caption": "꼭짓점 x=2가 두 구간에 모두 포함되어 최대는 같다. x=0과 x=4의 높이가 서로 같으며, x=5에서는 −17/4이다.",
+  "accessibilityDescription": "꼭짓점 x=2가 두 구간에 모두 포함되어 최대는 같다. x=0과 x=4의 높이가 서로 같으며, x=5에서는 −17/4이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "p=2,q=19/4인 포물선",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "두 구간 경계와 최종 대입점",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최솟값이 두 대칭 끝에서 같고, 최종 x=5는 두 조건 구간 바깥임을 구분한다."
+  ],
+  "assetPath": "assets/images/26_복성고_1학기_중간_고1_유사3/q23-solution.svg"
+}

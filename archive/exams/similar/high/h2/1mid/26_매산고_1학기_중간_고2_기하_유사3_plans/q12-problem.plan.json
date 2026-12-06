@@ -1,0 +1,89 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "REGULAR_POLYHEDRON",
+      "faces": 4,
+      "side": 12,
+      "names": "BCDA",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "midpoint": [
+              "A",
+              "C"
+            ]
+          }
+        },
+        {
+          "id": "N",
+          "at": {
+            "midpoint": [
+              "A",
+              "D"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "B",
+      "to": "M",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "M",
+      "to": "N",
+      "role": "ACCENT",
+      "style": "AUTO"
+    },
+    {
+      "from": "N",
+      "to": "B",
+      "role": "ACCENT",
+      "style": "AUTO"
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "B",
+        "M",
+        "N"
+      ]
+    }
+  ],
+  "dims": [
+    {
+      "edge": "CD"
+    }
+  ],
+  "caption": "정사면체에서 중점 M,N과 원래 삼각형 BMN을 표시한다.",
+  "accessibilityDescription": "정사면체의 모서리는 12이다. AC의 중점 M과 AD의 중점 N을 B에 이어 정사영할 삼각형을 표시한다.",
+  "sourceQuote": "두 모서리 $AC$, $AD$의 중점을 각각 $M$, ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정사면체의 모서리 12",
+      "mappedTo": "solids[0].side"
+    },
+    {
+      "id": "c2",
+      "condition": "M과 N의 중점 위치",
+      "mappedTo": "solids[0].points"
+    },
+    {
+      "id": "c3",
+      "condition": "정사영 대상 삼각형",
+      "mappedTo": "highlights[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "정사영 전 원래 삼각형이 어느 점들로 구성되는지 보여 준다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q12-problem.svg"
+}

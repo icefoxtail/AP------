@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -0.4,
+      3,
+      -6,
+      17
+    ],
+    "axisTitles": {
+      "x": "v",
+      "y": "w"
+    },
+    "curves": [
+      {
+        "id": "a",
+        "kind": "EXPRESSION",
+        "expression": "4*x^2-8*x+8",
+        "domain": [
+          "1/20",
+          "11/4"
+        ],
+        "color": "BLUE",
+        "label": "w=4*v^2-8*v+8"
+      },
+      {
+        "id": "b",
+        "kind": "EXPRESSION",
+        "expression": "4*x^2-8*x+4",
+        "domain": [
+          "1/20",
+          "11/4"
+        ],
+        "color": "WARM",
+        "label": "w=4*v^2-8*v+4"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "hi",
+          "slope": "0",
+          "intercept": "5",
+          "label": "w=5",
+          "style": "DASHED"
+        },
+        {
+          "id": "lo",
+          "slope": "0",
+          "intercept": "-5",
+          "label": "w=-5",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "1/2",
+          "y": "5"
+        },
+        {
+          "id": "B",
+          "x": "3/2",
+          "y": "5"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$h(u)$는 $u=\\dfrac{1}{8}$에서 최솟값 $",
+  "caption": "가로축 v=8u, 세로축 w=64h(u)로 바꾸었다. k=3일 때 w=5는 v>0에서 두 점을 만나고, k=4의 예는 한 점만 만난다. 두 경우 모두 w=−5에 도달하지 않는다.",
+  "accessibilityDescription": "k=3,4인 예에서 양의 부분만 그린 두 포물선을 높이 5 및 −5와 대조한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "배율을 바꾼 k=3과 k=4의 포물선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "±5 비교선과 k=3의 두 양의 교점",
+      "mappedTo": [
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "절댓값 방정식의 두 기준선, 양의 정의역 및 상수항 변화 때문에 남는 근 수를 대조한다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사3/q21-solution.svg"
+}

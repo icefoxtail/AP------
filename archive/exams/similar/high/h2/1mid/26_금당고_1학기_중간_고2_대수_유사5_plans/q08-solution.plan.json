@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.8,
+      3.55,
+      -4,
+      85
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-3/2",
+          "159/50"
+        ],
+        "label": "y=4^x",
+        "color": "BLUE",
+        "base": "4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        3
+      ],
+      "y": [
+        16,
+        64
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "64",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "16",
+          "coordinates": true
+        }
+      ],
+      "lines": [],
+      "segments": [],
+      "guides": [
+        {
+          "id": "gp",
+          "from": "P",
+          "axis": "BOTH"
+        },
+        {
+          "id": "gq",
+          "from": "Q",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/12"
+    }
+  },
+  "pointNames": {
+    "P": "P",
+    "Q": "Q"
+  },
+  "sourceQuote": "점 $P(a,64)$가 곡선",
+  "caption": "서로 다른 방향으로 읽는 두 점의 좌표",
+  "accessibilityDescription": "세로값 64를 아는 P는 가로 3을 읽고, 가로값 2를 아는 Q는 세로 16을 읽는다. 두 점에서 좌표축까지 내린 점선을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "서로 다른 방향으로 읽는 두 점의 좌표",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 점의 보조선을 숫자 눈금으로 바꿔 역으로 읽는 x좌표와 직접 읽는 y좌표를 나란히 비교한다."
+  ],
+  "assetPath": "assets/images/26_금당고_1학기_중간_고2_대수_유사5/q08-solution.svg"
+}

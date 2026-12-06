@@ -1,0 +1,72 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "17",
+          "2",
+          "-1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-2",
+        "4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "1",
+        "y": "18"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "1",
+        "4"
+      ],
+      "y": [
+        "9",
+        "18"
+      ]
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "진수 t"
+    }
+  },
+  "caption": "밑이 1보다 작으므로 진수가 가장 작은 두 끝점에서 로그의 최댓값이 나온다.",
+  "accessibilityDescription": "밑이 1보다 작으므로 진수가 가장 작은 두 끝점에서 로그의 최댓값이 나온다.",
+  "sourceQuote": "진수 $t = -x^2+2x+17 = -(x-1)^2+18$",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "진수의 이차함수",
+      "mappedTo": [
+        "graphPlan.pieces.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "닫힌 정의역과 최솟값 9",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "밑이 1보다 작으므로 진수가 가장 작은 두 끝점에서 로그의 최댓값이 나온다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사3/q22-solution.svg"
+}

@@ -1,0 +1,71 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "1",
+          "1",
+          "-1",
+          "2"
+        ],
+        "domain": [
+          "9/8",
+          "9"
+        ],
+        "color": "BLUE",
+        "label": "f",
+        "base": "1/2"
+      }
+    ],
+    "viewport": [
+      0,
+      10,
+      -2,
+      6
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "asym",
+          "x": "1"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "1"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "그림은 $a=1$, $c=\\frac12$인 예이다.",
+  "sourceConditions": [
+    {
+      "id": "explicitExample",
+      "condition": "그림은 $a=1$, $c=\\frac12$인 예이다.",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.overlays.lines.0.x"
+      ]
+    }
+  ],
+  "caption": "밑이 0과 1 사이인 로그함수의 예 (a=1, c=1/2, b=2)",
+  "newVisualInformation": [
+    "대표 사례로 x가 오른쪽으로 커질 때 곡선의 높이가 내려감을 보인다."
+  ],
+  "assetPath": "assets/images/26_제일고_1학기_중간_고2_대수_유사4/q08-solution.svg"
+}

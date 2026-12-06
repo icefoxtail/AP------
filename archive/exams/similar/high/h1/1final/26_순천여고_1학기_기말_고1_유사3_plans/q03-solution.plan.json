@@ -1,0 +1,67 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 3
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 1
+      }
+    ],
+    "xRange": [
+      0,
+      4
+    ],
+    "yRange": [
+      0,
+      4
+    ],
+    "xStep": 1,
+    "yStep": 1,
+    "refLines": [
+      {
+        "kind": "LINE",
+        "a": 1,
+        "b": 1,
+        "c": 4,
+        "label": "x+y=4",
+        "style": "DASHED"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$x, y$는 자연수이므로 $1$ 이상이다.",
+      "mappedTo": [
+        "chart.points",
+        "chart.refLines"
+      ]
+    }
+  ],
+  "caption": "첫째 사분면에서 x+y=4 위 또는 아래에 놓인 순서쌍",
+  "newVisualInformation": [
+    "자연수 좌표점이 x별로 3개, 2개, 1개 모인다."
+  ],
+  "assetPath": "assets/images/26_순천여고_1학기_기말_고1_유사3/q03-solution.svg"
+}

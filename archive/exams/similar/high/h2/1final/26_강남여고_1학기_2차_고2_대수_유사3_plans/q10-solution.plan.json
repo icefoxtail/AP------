@@ -1,0 +1,433 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "사인법칙을 쓰는 삼각형"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "3"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "6"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "U",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "A",
+                "B"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "45"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "V",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "B",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "75"
+                },
+                "turn": "CW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "u",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "A",
+                "U"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "v",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "B",
+                "V"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "LINE_INTERSECTION",
+              "inputs": [
+                "u",
+                "v"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "angA",
+              "refs": [
+                "B",
+                "A",
+                "C"
+              ],
+              "value": 45,
+              "label": "45",
+              "labelKind": "DEGREE",
+              "arcs": 1,
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "angB",
+              "refs": [
+                "C",
+                "B",
+                "A"
+              ],
+              "value": 75,
+              "label": "75",
+              "labelKind": "DEGREE",
+              "arcs": 1,
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "angC",
+              "refs": [
+                "A",
+                "C",
+                "B"
+              ],
+              "value": 60,
+              "label": "60",
+              "labelKind": "DEGREE",
+              "arcs": 1,
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "lenAB",
+              "ownerSegment": "sAB",
+              "text": "3sqrt(6)",
+              "factRole": "GIVEN"
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "lenBC",
+              "from": "B",
+              "to": "C",
+              "label": "6",
+              "style": "CURVE",
+              "side": "RIGHT",
+              "value": 6
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 560,
+          "height": 440
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "코사인법칙을 쓰는 삼각형"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "D"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "7"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "F",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "D",
+                "E"
+              ],
+              "args": {
+                "length": {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "45"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "D",
+          "E",
+          "F"
+        ],
+        "displaySegments": [
+          {
+            "id": "sDE",
+            "refs": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "id": "sEF",
+            "refs": [
+              "E",
+              "F"
+            ]
+          },
+          {
+            "id": "sFD",
+            "refs": [
+              "F",
+              "D"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "angD",
+              "refs": [
+                "E",
+                "D",
+                "F"
+              ],
+              "value": 45,
+              "label": "45",
+              "labelKind": "DEGREE",
+              "arcs": 1,
+              "factRole": "GIVEN"
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "lenDE",
+              "ownerSegment": "sDE",
+              "text": "7",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "lenEF",
+              "ownerSegment": "sEF",
+              "text": "5",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "lenFD",
+              "ownerSegment": "sFD",
+              "text": "3sqrt(2)",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        }
+      }
+    }
+  ],
+  "caption": "두 삼각형에서 구하는 변의 위치",
+  "accessibilityDescription": "왼쪽은 변과 마주 보는 각을 짝짓고, 오른쪽은 두 변 사이의 각과 그 맞은편 변을 대응한다.",
+  "sourceConditions": [
+    {
+      "id": "sin",
+      "condition": "ABC에서 각 C=60°와 구하는 변 BC의 위치",
+      "mappedTo": [
+        "panels[0].plan.planeMarks",
+        "panels[0].plan.displaySegments"
+      ]
+    },
+    {
+      "id": "cos",
+      "condition": "DEF에서 각 D=45°와 대변 EF=5 및 구한 DE",
+      "mappedTo": [
+        "panels[1].plan.planeMarks",
+        "panels[1].plan.displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽은 변과 마주 보는 각을 짝짓고, 오른쪽은 두 변 사이의 각과 그 맞은편 변을 대응한다."
+  ],
+  "sourceQuote": "삼각형 $\\mathrm{ABC}$에서 $\\angle\\mathrm{",
+  "assetPath": "assets/images/26_강남여고_1학기_2차_고2_대수_유사3/q10-solution.svg"
+}

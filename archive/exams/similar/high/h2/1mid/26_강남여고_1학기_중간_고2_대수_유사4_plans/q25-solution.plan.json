@@ -1,0 +1,70 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "u",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "15",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "18",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "18",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "24",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "㉠과 ㉡의 공통 범위를 구하면",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "u=12x/π이다. 공통 해는 [0,2), (15,18), (18,24)이고, 18은 포함되지 않는다.",
+  "newVisualInformation": [
+    "사인 상한과 코사인 비교의 공통 부분을 그린 뒤 sin x=-1인 3/2를 제외한다."
+  ],
+  "numberLineCaption": {
+    "text": "u=12x/π로 표시한 공통 해"
+  },
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고2_대수_유사4/q25-solution.svg"
+}

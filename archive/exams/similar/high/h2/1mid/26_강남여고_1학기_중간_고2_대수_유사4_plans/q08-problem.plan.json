@@ -1,0 +1,112 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "7/2"
+        ],
+        "color": "BLUE",
+        "label": "y=2^x",
+        "base": "2"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "16",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "-1/2"
+        ],
+        "color": "WARM",
+        "label": "y=16*2^x",
+        "base": "2"
+      }
+    ],
+    "viewport": [
+      -5.5,
+      4.2,
+      -0.5,
+      9
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-4",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "8",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "-1",
+          "y": "8",
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "low",
+          "label": "y=1",
+          "ownership": "NEAREST",
+          "slope": "0",
+          "intercept": "1"
+        },
+        {
+          "id": "high",
+          "label": "y=8",
+          "ownership": "NEAREST",
+          "slope": "0",
+          "intercept": "8"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "그래프와 두 직선 $y=1$, $y=8$로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "그래프와 두 직선 $y=1$, $y=8$로",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "두 지수곡선과 두 수평선 사이의 띠",
+  "newVisualInformation": [
+    "주어진 경계만 그리고 가로 길이나 넓이를 표시하지 않는다."
+  ],
+  "accessibilityDescription": "두 지수곡선은 수평으로 어긋나 있으며 높이 1과 높이 8의 수평선이 두 곡선 사이의 부분을 닫는다.",
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고2_대수_유사4/q08-problem.svg"
+}

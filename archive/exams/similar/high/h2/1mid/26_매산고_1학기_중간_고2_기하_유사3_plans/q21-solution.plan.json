@@ -1,0 +1,108 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "center": [
+      "0",
+      "0"
+    ],
+    "aSquared": "9",
+    "bSquared": "16",
+    "transverse": "X"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "x": "39/5",
+      "sign": "POS"
+    },
+    {
+      "id": "Q",
+      "kind": "LINE_CONIC",
+      "line": "sec",
+      "which": 1
+    }
+  ],
+  "lines": [
+    {
+      "id": "sec",
+      "through": [
+        "F'",
+        "P"
+      ],
+      "hidden": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "pf",
+      "from": "P",
+      "to": "F"
+    },
+    {
+      "id": "ff",
+      "from": "F'",
+      "to": "F"
+    },
+    {
+      "id": "pfp",
+      "from": "F'",
+      "to": "P"
+    },
+    {
+      "id": "qf",
+      "from": "Q",
+      "to": "F"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "tri",
+      "points": [
+        "P",
+        "Q",
+        "F"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "caption": "두 등변 조건 중 PF=F′F인 경우의 왼쪽 교점 Q를 표시한다.",
+  "accessibilityDescription": "c=5인 해의 그림이다. Q는 F′와 P 사이의 왼쪽 가지에 있고, 둘레를 계산하는 삼각형은 PQF이다. c=8인 경우는 별도로 계산한다. PF와 F′F가 10이고 PF′는 16인 배치이다.",
+  "sourceQuote": "선분 $F'P$의 내부에 있고 $\\overline{QF",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "오른쪽 가지의 P와 왼쪽 가지의 Q",
+      "mappedTo": "points"
+    },
+    {
+      "id": "c2",
+      "condition": "F′, Q, P가 놓인 직선",
+      "mappedTo": "lines[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "둘레 32의 대상인 삼각형",
+      "mappedTo": "polygons[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 가지의 거리 차를 쓸 때 Q가 선분 내부에 놓이는 이유를 예시로 설명한다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q21-solution.svg"
+}

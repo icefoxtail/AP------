@@ -1,0 +1,158 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "viewport": [
+      -1,
+      19,
+      -2,
+      19
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "17/4"
+        ],
+        "color": "BLUE",
+        "label": "y=2^x"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/4",
+          "18"
+        ],
+        "color": "WARM",
+        "label": "y=log(x)/log(2)"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "16",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "H",
+          "x": "4",
+          "y": "4",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "ac",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "ab",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "bc",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "ah",
+          "from": "A",
+          "to": "H",
+          "dashed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "l",
+          "slope": "-1",
+          "intercept": "20",
+          "style": "DASHED",
+          "label": "l"
+        },
+        {
+          "id": "sym",
+          "slope": "1",
+          "intercept": "0",
+          "style": "DASHED",
+          "label": "y=x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "두 함수 $y = 2^x$과 $y = \\log_2 x$는",
+  "caption": "역함수의 대칭축 y=x에 대해 A,B가 대칭이다. BC의 길이는 14이며, A에서 BC에 내린 수직 높이는 12이다. A, B, C의 실제 좌표에서 이 관계를 확인한다.",
+  "accessibilityDescription": "역함수의 대칭축 y=x에 대해 A,B가 대칭이다. BC의 길이는 14이며, A에서 BC에 내린 수직 높이는 12이다. A, B, C의 실제 좌표에서 이 관계를 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 역함수 y=2^x와 y=log₂x",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "기울기 −1인 직선 l과 A,B",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "B와 같은 높이의 C, 삼각형 ABC",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "대칭축과 수직 높이",
+      "mappedTo": [
+        "graphPlan.overlays.lines[1]",
+        "graphPlan.overlays.segments[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AB의 수평·수직 차이와 삼각형의 높이, 그리고 BC의 길이 관계를 구별한다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사3/q23-solution.svg"
+}

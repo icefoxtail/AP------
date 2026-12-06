@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      13,
+      0,
+      11
+    ],
+    "curves": [
+      {
+        "id": "vLeft",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "-1"
+        ],
+        "domain": {
+          "from": "0",
+          "to": "6",
+          "fromState": "OPEN"
+        },
+        "label": "F(t)"
+      },
+      {
+        "id": "vRight",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "6",
+          "13"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "low",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "label": "y=3",
+        "style": "DASHED"
+      },
+      {
+        "id": "high",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "0"
+        ],
+        "label": "y=8",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "6",
+        "11"
+      ],
+      "y": [
+        "3",
+        "8",
+        "9"
+      ]
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "F(t)"
+    }
+  },
+  "caption": "치환한 t가 양수일 때 a=6, b=3인 예는 높이 3과 8에서 각각 한 점과 두 점을 갖는다.",
+  "accessibilityDescription": "a=6, b=3인 예에서 가로축 t=(1/2)^x가 양수이다. F(t)=|t−6|+3이고, 높이 3에는 한 점, 8에는 두 점이 있다.",
+  "sourceQuote": "$f(x)>0$이므로 방정식 $f(x)+\\dfrac{24}{",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "t>0에서의 절댓값 그래프",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "방정식의 두 높이 3, 8",
+      "mappedTo": [
+        "graphPlan.curves.2",
+        "graphPlan.curves.3"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "치환한 t가 양수일 때 a=6, b=3인 예는 높이 3과 8에서 각각 한 점과 두 점을 갖는다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사3/q24-solution.svg"
+}

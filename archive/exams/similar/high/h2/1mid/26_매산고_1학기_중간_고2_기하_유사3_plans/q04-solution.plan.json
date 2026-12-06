@@ -1,0 +1,99 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 5,
+        "depth": 4
+      },
+      "height": 3,
+      "names": "EFGHABCD"
+    }
+  ],
+  "segments": [
+    {
+      "from": "C",
+      "to": "G",
+      "role": "ACCENT",
+      "style": "AUTO"
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "fill": "LIGHT"
+    },
+    {
+      "polygon": [
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "fill": "WARM"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "C",
+        "refs": [
+          "G",
+          "B"
+        ]
+      },
+      {
+        "at": "C",
+        "refs": [
+          "G",
+          "D"
+        ]
+      },
+      {
+        "at": "G",
+        "refs": [
+          "C",
+          "F"
+        ]
+      },
+      {
+        "at": "G",
+        "refs": [
+          "C",
+          "H"
+        ]
+      }
+    ]
+  },
+  "caption": "CG와 수직인 두 면을 서로 다르게 강조한다.",
+  "accessibilityDescription": "CG는 위아래로 연결된다. 면 ABCD의 BC와 CD, 면 EFGH의 FG와 GH가 CG와 직각이다.",
+  "sourceQuote": "윗면 $ABCD$의 두 직선 $BC$, $CD$에 각각",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수직 확인의 기준인 CG",
+      "mappedTo": "segments[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "위아래 면",
+      "mappedTo": "highlights"
+    },
+    {
+      "id": "c3",
+      "condition": "각 면에서 서로 만나는 두 모서리와 수직",
+      "mappedTo": "marks.rightAngles"
+    }
+  ],
+  "newVisualInformation": [
+    "한 평면에 속한 두 교차 직선과의 수직을 두 면에서 각각 확인한다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q04-solution.svg"
+}

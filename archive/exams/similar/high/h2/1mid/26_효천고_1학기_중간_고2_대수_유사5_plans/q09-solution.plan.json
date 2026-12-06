@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.25,
+      6.5,
+      -0.07,
+      1.1
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "31/5"
+        ],
+        "label": "y=(3/4)^n",
+        "color": "BLUE",
+        "base": "3/4",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        4,
+        5
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "81/256",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "243/1024",
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "limit",
+          "slope": "0",
+          "intercept": "1/4",
+          "style": "DASHED"
+        }
+      ],
+      "segments": []
+    },
+    "axisTitles": {
+      "x": "5시간 횟수 n",
+      "y": "남은 비율"
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 4
+    }
+  },
+  "sourceQuote": "최소 $25$시간 후부터이므로",
+  "caption": "지수 감소 곡선과 남은 비율 1/4",
+  "accessibilityDescription": "가로축 n은 5시간 경과 횟수다. 20시간(n=4)과 25시간(n=5)의 비율을 1/4과 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "지수 감소 곡선과 남은 비율 1/4",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "비율이 감소하는 방향과 목표선을 아래로 통과하는 위치를 보여 준다. 실제 곡선에서 25시간 값을 정확히 1/4로 그리지 않는다."
+  ],
+  "assetPath": "assets/images/26_효천고_1학기_중간_고2_대수_유사5/q09-solution.svg"
+}

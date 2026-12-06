@@ -1,0 +1,102 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "14",
+          "6",
+          "-3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "1",
+        "y": "17"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "functionName": "f",
+    "referenceLines": [
+      {
+        "id": "Y5",
+        "y": "5",
+        "intersectionX": [
+          "-1",
+          "3"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-2",
+          "y": "-10",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "2",
+          "y": "14",
+          "coordinates": false
+        },
+        {
+          "id": "T",
+          "x": "4",
+          "y": "-10",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "5",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "Lval",
+          "from": "L",
+          "to": "T",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "축의 방정식이 $x=1$이고",
+  "caption": "제한 구간의 최솟값과 좌우 대칭",
+  "accessibilityDescription": "y=5와의 교점은 x=−1,3이며 그 중점 x=1이 대칭축이다. 제한 구간에서 축에서 더 먼 왼쪽 끝 x=−2와 축의 반대쪽에 있는 x=4의 높이는 같다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "제한 구간의 최솟값과 좌우 대칭",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.referenceLines",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최솟값을 주는 구간 끝점과 묻는 x=4의 값이 대칭으로 연결됨을 보인다."
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_중간_고1_유사3/q15-solution.svg"
+}

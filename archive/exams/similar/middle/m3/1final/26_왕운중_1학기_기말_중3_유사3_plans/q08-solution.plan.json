@@ -1,0 +1,37 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-9",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 $-9 \\le k < 5$이다.",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "왼쪽 경계는 포함하고 오른쪽 경계는 뺀다.",
+  "newVisualInformation": [
+    "k=-9에서는 작은 근만 제외되고 k=5에서는 큰 근도 제외됨을 구분한다."
+  ],
+  "assetPath": "assets/images/26_왕운중_1학기_기말_중3_유사3/q08-solution.svg"
+}

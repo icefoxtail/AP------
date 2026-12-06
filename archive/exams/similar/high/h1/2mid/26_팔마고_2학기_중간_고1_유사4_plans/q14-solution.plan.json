@@ -1,0 +1,83 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "CIRCLE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "rSquared": "4"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "2",
+      "y": "4",
+      "coordinates": true
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "2",
+      "y": "0",
+      "coordinates": true
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "-10/3",
+      "y": "0",
+      "coordinates": true
+    },
+    {
+      "id": "T",
+      "kind": "POINT",
+      "x": "-6/5",
+      "y": "8/5"
+    }
+  ],
+  "lines": [
+    {
+      "id": "v",
+      "x": "2",
+      "tangent": true,
+      "label": "x=2"
+    },
+    {
+      "id": "t",
+      "slope": "3/4",
+      "intercept": "5/2",
+      "label": "l",
+      "tangent": true
+    }
+  ],
+  "caption": "기울기가 없는 세로 접선과 다른 접선을 모두 그려 각 x절편을 읽는다.",
+  "accessibilityDescription": "점 (2,4)를 지나는 한 접선은 x=2이고, 다른 접선은 x축의 -10/3에서 만난다.",
+  "sourceQuote": "점 $(2,4)$에서 원 $x^2+y^2=4$에 그은 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 접선이 공통으로 지나는 점",
+      "mappedTo": "points[1]"
+    },
+    {
+      "id": "c2",
+      "condition": "두 x절편",
+      "mappedTo": "points[2]"
+    },
+    {
+      "id": "c3",
+      "condition": "세로 접선과 기울어진 접선",
+      "mappedTo": "lines"
+    }
+  ],
+  "newVisualInformation": [
+    "기울기를 문자로 두면 세로 접선이 빠지는 이유를 시각적으로 드러낸다."
+  ],
+  "assetPath": "assets/images/26_팔마고_2학기_중간_고1_유사4/q14-solution.svg"
+}

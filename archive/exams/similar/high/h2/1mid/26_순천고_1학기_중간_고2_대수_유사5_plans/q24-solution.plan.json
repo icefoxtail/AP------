@@ -1,0 +1,205 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "u=(1/2)^x: 첫째 경우"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "left",
+              "kind": "LINE",
+              "coefficients": [
+                "7",
+                "-1"
+              ],
+              "domain": {
+                "from": "0",
+                "to": "4",
+                "fromState": "OPEN",
+                "toState": "NONE"
+              },
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "right",
+              "kind": "LINE",
+              "coefficients": [
+                "-1",
+                "1"
+              ],
+              "domain": [
+                "4",
+                "11"
+              ],
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "c1",
+              "kind": "LINE",
+              "coefficients": [
+                "3",
+                "0"
+              ],
+              "domain": [
+                "0",
+                "11"
+              ],
+              "label": "y=3",
+              "color": "GREEN"
+            },
+            {
+              "id": "c2",
+              "kind": "LINE",
+              "coefficients": [
+                "6",
+                "0"
+              ],
+              "domain": [
+                "0",
+                "11"
+              ],
+              "label": "y=6",
+              "color": "WARM"
+            }
+          ],
+          "viewport": [
+            -1,
+            12,
+            -1,
+            11
+          ],
+          "axisTickValues": {
+            "x": [
+              "4"
+            ],
+            "y": []
+          },
+          "overlays": {},
+          "axisTitles": {
+            "x": "u",
+            "y": "y"
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "u=(1/2)^x: 둘째 경계"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "left",
+              "kind": "LINE",
+              "coefficients": [
+                "6",
+                "-1"
+              ],
+              "domain": {
+                "from": "0",
+                "to": "5",
+                "fromState": "OPEN",
+                "toState": "NONE"
+              },
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "right",
+              "kind": "LINE",
+              "coefficients": [
+                "-4",
+                "1"
+              ],
+              "domain": [
+                "5",
+                "11"
+              ],
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "c1",
+              "kind": "LINE",
+              "coefficients": [
+                "3",
+                "0"
+              ],
+              "domain": [
+                "0",
+                "11"
+              ],
+              "label": "y=3",
+              "color": "GREEN"
+            },
+            {
+              "id": "c2",
+              "kind": "LINE",
+              "coefficients": [
+                "6",
+                "0"
+              ],
+              "domain": [
+                "0",
+                "11"
+              ],
+              "label": "y=6",
+              "color": "WARM"
+            }
+          ],
+          "viewport": [
+            -1,
+            12,
+            -1,
+            11
+          ],
+          "axisTickValues": {
+            "x": [
+              "5"
+            ],
+            "y": []
+          },
+          "overlays": {},
+          "axisTitles": {
+            "x": "u",
+            "y": "y"
+          }
+        }
+      }
+    }
+  ],
+  "caption": "치환한 변수의 값이 양수일 때 높이 3, 6과 만나는 점을 두 사례에서 비교한다.",
+  "accessibilityDescription": "가로축은 양수 u=(1/2)^x이다. 위는 a=4,b=3으로 높이 3에서 한 번, 6에서 두 번 만난다. 아래는 a=5,b=1로 높이 3에서 두 번 만나고, 높이 6에서는 u=0은 제외되고 오른쪽 u=10에서만 만난다.",
+  "sourceQuote": "$t=f(x)>0$이라 두면 $t+\\dfrac{18}{t}",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 경우의 예시: b=3",
+      "mappedTo": "panels[0].plan.graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 경계 예시: a+b=6, u=0 제외",
+      "mappedTo": "panels[1].plan.graphPlan.curves[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "두 비교 높이",
+      "mappedTo": "panels[1].plan.graphPlan.curves[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "최솟값과 유한하지 않은 x에 해당하는 u=0 경계의 차이를 보여 준다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사5/q24-solution.svg"
+}

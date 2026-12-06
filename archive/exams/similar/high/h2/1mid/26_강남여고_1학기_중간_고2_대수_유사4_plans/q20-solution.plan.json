@@ -1,0 +1,218 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "V",
+    "P",
+    "H",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sVP",
+      "refs": [
+        "V",
+        "P"
+      ]
+    },
+    {
+      "id": "sHP",
+      "refs": [
+        "H",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sHV",
+      "refs": [
+        "H",
+        "V"
+      ]
+    },
+    {
+      "id": "sVD",
+      "refs": [
+        "V",
+        "D"
+      ]
+    }
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "rightAngles": [
+    {
+      "id": "rightH",
+      "refs": [
+        "V",
+        "H",
+        "P"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "D"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "obt",
+        "refs": [
+          "D",
+          "V",
+          "P"
+        ],
+        "value": 146.3099,
+        "label": "θ",
+        "labelKind": "MATH"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "labHP",
+        "ownerSegment": "sHP",
+        "text": "2"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "hv",
+        "from": "H",
+        "to": "V",
+        "label": "3",
+        "style": "ARROW",
+        "side": "BELOW",
+        "offset": "AUTO",
+        "value": 3
+      }
+    ]
+  },
+  "sourceQuote": "직선 $l$의 기울기가 $-\\dfrac{2}{3}$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선 $l$의 기울기가 $-\\dfrac{2}{3}$",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "caption": "양의 x방향과 이 직선이 이루는 둔각",
+  "newVisualInformation": [
+    "왼쪽으로 3, 위로 2인 기준삼각형에서 성분의 부호를 읽는다."
+  ],
+  "accessibilityDescription": "수직선분 HP의 길이는 2이고, 원점을 가로지르는 수평선분 HV 전체의 길이는 3이다. 직선과 x축의 양의 방향 사이의 둔각을 θ로 표시한다.",
+  "assetPath": "assets/images/26_강남여고_1학기_중간_고2_대수_유사4/q20-solution.svg"
+}

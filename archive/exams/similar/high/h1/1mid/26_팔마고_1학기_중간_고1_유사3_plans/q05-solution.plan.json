@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=(x-1)^2",
+        "color": "BLUE"
+      },
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "2"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=2x-3",
+        "color": "WARM"
+      },
+      {
+        "id": "M",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "-6"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=-6x-3",
+        "color": "GREEN"
+      }
+    ],
+    "viewport": [
+      -3.4,
+      4.4,
+      -5,
+      15
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        2
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "0",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "2",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "U",
+          "x": "-2",
+          "y": "9",
+          "coordinates": true
+        }
+      ],
+      "segments": []
+    }
+  },
+  "sourceQuote": "$m=2$ 또는 $m=-6$",
+  "caption": "같은 점을 지나 서로 다른 곳에서 닿는 두 접선",
+  "accessibilityDescription": "두 접선 y=2x−3과 y=−6x−3은 (0,−3)을 공통으로 지나고 포물선에 각각 (2,1), (−2,9)에서 접한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "같은 점을 지나 서로 다른 곳에서 닿는 두 접선",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기울기마다 교점방정식의 중근이 서로 다른 접점에 대응함을 보인다."
+  ],
+  "assetPath": "assets/images/26_팔마고_1학기_중간_고1_유사3/q05-solution.svg"
+}

@@ -1,0 +1,189 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "M",
+    "A",
+    "B"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "M",
+        "B"
+      ]
+    }
+  ],
+  "coordinateLabels": [
+    "M",
+    "A",
+    "B"
+  ],
+  "coordinatePlacement": "PANEL",
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 390
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "qArc",
+        "circle": "c",
+        "center": "M",
+        "from": "A",
+        "to": "B",
+        "side": "MINOR",
+        "highlight": false
+      }
+    ]
+  },
+  "figureRole": "problem",
+  "sourceQuote": "방정식 $f(x,y)=0$이 나타내는 도형",
+  "caption": "원래 도형은 중심에서 왼쪽과 아래쪽으로 이어지는 두 선분, 그리고 두 끝점을 잇는 짧은 원호이다.",
+  "accessibilityDescription": "원래 도형은 중심에서 왼쪽과 아래쪽으로 이어지는 두 선분, 그리고 두 끝점을 잇는 짧은 원호이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "중심이 $(-2,-3)$이고 반지름의 길이가 $1$",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "coordinateLabels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "왼쪽 아래 $\\dfrac{1}{4}$원호",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "planeMarks.arcs[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "두 선분 $(-3,-3)-(-2,-3)$, $(-2,-3)-(-2,-4)$",
+      "mappedTo": "displaySegments"
+    }
+  ],
+  "newVisualInformation": [
+    "출발 도형의 정확한 모양만 정리하고 변환된 그림의 좌표는 넣지 않는다."
+  ],
+  "assetPath": "assets/images/26_매산고_2학기_중간_고1_유사4/q18-problem.svg"
+}

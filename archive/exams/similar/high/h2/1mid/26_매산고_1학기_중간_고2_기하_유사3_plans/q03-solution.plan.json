@@ -1,0 +1,73 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "center": [
+      "2",
+      "-3"
+    ],
+    "aSquared": "4",
+    "bSquared": "1",
+    "major": "Y"
+  },
+  "points": [
+    {
+      "id": "C",
+      "kind": "CENTER"
+    },
+    {
+      "id": "A",
+      "kind": "VERTEX",
+      "side": 1
+    },
+    {
+      "id": "B",
+      "kind": "VERTEX",
+      "side": -1
+    },
+    {
+      "id": "D",
+      "kind": "POINT",
+      "x": "1",
+      "y": "-3"
+    },
+    {
+      "id": "E",
+      "kind": "POINT",
+      "x": "3",
+      "y": "-3"
+    }
+  ],
+  "lines": [],
+  "segments": [
+    {
+      "id": "major",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "minor",
+      "from": "D",
+      "to": "E"
+    }
+  ],
+  "caption": "중심을 통과하는 장축은 세로이고 단축은 가로이다.",
+  "accessibilityDescription": "중심은 (2,-3)이다. 장축은 세로로 길이 4이고, 단축은 가로로 길이 2이다.",
+  "sourceQuote": "따라서 중심이 $(2, -3)$이고 $y$축에 평행한 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "중심의 위치",
+      "mappedTo": "points[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "수직 장축과 수평 단축",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "장축과 단축을 방향과 함께 구별한다."
+  ],
+  "assetPath": "assets/images/26_매산고_1학기_중간_고2_기하_유사3/q03-solution.svg"
+}

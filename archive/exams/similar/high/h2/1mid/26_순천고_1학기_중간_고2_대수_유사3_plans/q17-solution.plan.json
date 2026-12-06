@@ -1,0 +1,157 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "A",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 510
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "a",
+        "ownerSegment": "sCA",
+        "text": "12"
+      },
+      {
+        "id": "b",
+        "ownerSegment": "sCB",
+        "text": "9"
+      },
+      {
+        "id": "c",
+        "ownerSegment": "sAB",
+        "text": "15"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "caption": "부채꼴 넓이의 합 관계에서 얻은 직각삼각형의 세 변을 표시한다.",
+  "accessibilityDescription": "부채꼴 넓이의 합 관계에서 얻은 직각삼각형의 세 변을 표시한다.",
+  "sourceQuote": "$\\overline{AC}=b$, $\\overline{BC}",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "세 반지름에 해당하는 삼각형의 변",
+      "mappedTo": [
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "넓이 관계가 뜻하는 직각",
+      "mappedTo": [
+        "rightAngles.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "부채꼴 넓이의 합 관계에서 얻은 직각삼각형의 세 변을 표시한다."
+  ],
+  "assetPath": "assets/images/26_순천고_1학기_중간_고2_대수_유사3/q17-solution.svg"
+}

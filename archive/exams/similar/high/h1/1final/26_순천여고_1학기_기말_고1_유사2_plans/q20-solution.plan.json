@@ -1,0 +1,57 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "5/2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "P0",
+            "value": "2",
+            "hideName": true,
+            "showValue": true,
+            "style": "HOLLOW"
+          },
+          {
+            "id": "P1",
+            "value": "3",
+            "hideName": true,
+            "showValue": true,
+            "style": "HOLLOW"
+          }
+        ],
+        "band": false
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "공통범위는 $2<k<\\dfrac{5}{2}$",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "caption": "열린 구간이 연속한 두 정수 사이에 놓인다.",
+  "newVisualInformation": [
+    "2는 열린 끝이고 다음 정수 3은 구간 오른쪽 밖에 있다."
+  ],
+  "assetPath": "assets/images/26_순천여고_1학기_기말_고1_유사2/q20-solution.svg"
+}

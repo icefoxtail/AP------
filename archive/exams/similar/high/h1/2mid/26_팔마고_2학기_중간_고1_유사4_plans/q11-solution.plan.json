@@ -1,0 +1,64 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "바깥 세 부분의 합집합"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "shade": "A^c∪B^c"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "여집합을 취한 뒤"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "shade": "A∩B"
+        }
+      }
+    }
+  ],
+  "caption": "먼저 색칠한 세 영역의 여집합을 취하면 두 원이 겹친 부분만 남는다.",
+  "accessibilityDescription": "왼쪽은 A와 B가 겹치는 부분을 빼고 색칠한다. 오른쪽은 그 반대로 두 집합에 모두 속하는 부분만 색칠한다.",
+  "sourceQuote": "드모르간 법칙에 의하여 $(A^C\\cup B^C)^C=",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "먼저 얻는 여집합의 합집합",
+      "mappedTo": "panels[0].plan.diagram.shade"
+    },
+    {
+      "id": "c2",
+      "condition": "드모르간 법칙 뒤 교집합",
+      "mappedTo": "panels[1].plan.diagram.shade"
+    }
+  ],
+  "newVisualInformation": [
+    "원래 기출 그림의 중간 색칠과 이 문제에서 최종으로 남는 A∩B를 구별한다."
+  ],
+  "assetPath": "assets/images/26_팔마고_2학기_중간_고1_유사4/q11-solution.svg"
+}

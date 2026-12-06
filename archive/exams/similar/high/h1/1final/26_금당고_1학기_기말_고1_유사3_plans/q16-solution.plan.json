@@ -1,0 +1,224 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "CD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "BD",
+      "refs": [
+        "B",
+        "D"
+      ],
+      "dashed": true
+    }
+  ],
+  "sourceQuote": "실수 계수 사차방정식의 두 허근 $\\alpha=3+2i$,",
+  "caption": "t=0일 때를 그린 예시이다. 위쪽 두 근은 허수부가 같고, 각각 실수축 아래의 켤레근과 세로로 짝을 이룬다.",
+  "sourceConditions": [
+    {
+      "id": "roots",
+      "condition": "α=3+2i, β=t+2i와 두 켤레근을 허용된 t=0으로 예시",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.textLabels"
+      ]
+    },
+    {
+      "id": "real",
+      "condition": "α와 그 켤레근의 실수부 3",
+      "mappedTo": [
+        "axisTickValues.x",
+        "displaySegments.2.refs"
+      ]
+    },
+    {
+      "id": "conjugates",
+      "condition": "두 근이 허수부를 공유하며 각각 실수축 대칭의 켤레와 짝지음",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.textLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 켤레쌍 사이의 실수축 대칭을 한 예로 비교한다."
+  ],
+  "accessibilityDescription": "예시 t=0에서 α=3+2i, β=2i이고, 실수축 아래에 각각 켤레근 3−2i, −2i가 있다. 최솟값을 만드는 경우를 그린 것이 아니다.",
+  "axisTickValues": {
+    "x": [
+      3
+    ],
+    "y": []
+  },
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "case",
+        "at": [
+          1.5,
+          1
+        ],
+        "text": "t=0 예시",
+        "anchor": "CENTER",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "alpha",
+        "at": "A",
+        "text": "α 근",
+        "anchor": "E",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "beta",
+        "at": "B",
+        "text": "β 근",
+        "anchor": "W",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "conjAlpha",
+        "at": "C",
+        "text": "α의 켤레",
+        "anchor": "E",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "conjBeta",
+        "at": "D",
+        "text": "β의 켤레",
+        "anchor": "W",
+        "labelKind": "TEXT",
+        "labelWeight": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "assetPath": "assets/images/26_금당고_1학기_기말_고1_유사3/q16-solution.svg"
+}

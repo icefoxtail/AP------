@@ -1,0 +1,43 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "B"
+      },
+      {
+        "id": "C",
+        "count": "16"
+      }
+    ],
+    "elements": [
+      {
+        "text": "4",
+        "in": [
+          "B"
+        ]
+      }
+    ],
+    "shade": "B-C",
+    "countStyle": "n"
+  },
+  "sourceQuote": "$C$와 $B-C$의 서로소인 합",
+  "caption": "B와 C의 합집합을 두 영역으로 분해",
+  "accessibilityDescription": "B에서 C와 겹치지 않는 영역 B−C는 4개이고 C 전체는 16개이다. 두 영역은 서로 겹치지 않으며 모으면 B∪C가 된다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "B와 C의 합집합을 두 영역으로 분해",
+      "mappedTo": [
+        "diagram.sets",
+        "diagram.elements",
+        "diagram.shade"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "식에 나타난 B−C가 오직 B 쪽 겹치지 않는 영역이라 C 전체와 더할 수 있음을 보인다."
+  ],
+  "assetPath": "assets/images/26_매산여고_2학기_중간_고1_유사4/q13-solution.svg"
+}

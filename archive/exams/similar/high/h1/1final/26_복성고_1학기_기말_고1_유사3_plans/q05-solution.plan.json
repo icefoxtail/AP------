@@ -1,0 +1,50 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "hideSetLabel": true,
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3/2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "7/2",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "조건을 만족하는 정수"
+  },
+  "caption": "닫힌 해의 범위와 그 안에 들어 있는 정수 다섯 개",
+  "accessibilityDescription": "닫힌 범위는 마이너스 이분의 삼에서 이분의 칠까지이다. 그 안 정수는 마이너스 일, 영, 일, 이, 삼이다.",
+  "sourceConditions": [
+    {
+      "id": "interval",
+      "condition": "해는 $-\\dfrac{3}{2}\\le x\\le \\dfrac{7}{2}$이다.",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "integers",
+      "condition": "이 범위에 속하는 정수 $x$는 $-1, 0, 1, 2, 3$의 $5$개이다.",
+      "mappedTo": [
+        "numberLine.rows.0.integerPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "닫힌 두 끝점과 범위 안의 정수 다섯 개를 구분하여 표시한다."
+  ],
+  "assetPath": "assets/images/26_복성고_1학기_기말_고1_유사3/q05-solution.svg"
+}

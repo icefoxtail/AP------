@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "24",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "1/10",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "h(t)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-96",
+          "15",
+          "-1"
+        ],
+        "domain": [
+          "8",
+          "13"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "5"
+        ],
+        "domain": [
+          "0",
+          "13"
+        ],
+        "color": "WARM",
+        "label": "y=5*t"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-5"
+        ],
+        "domain": [
+          "0",
+          "13"
+        ],
+        "color": "GREEN",
+        "label": "y=-5*t"
+      }
+    ],
+    "viewport": [
+      -0.8,
+      13.8,
+      -77,
+      73
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "15"
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "-40"
+        },
+        {
+          "id": "C",
+          "x": "12",
+          "y": "-60"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        3,
+        8,
+        12
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "비교값"
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/8"
+    }
+  },
+  "sourceQuote": "g(t)=2 \\iff |2t-f(t)+13|<5t",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "g(t)=2 \\iff |2t-f(t)+13|<5t",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "caption": "파란 곡선은 h(t)=2t−f(t)+13이다. h(t)가 두 경계선 y=±5t 사이에 있을 때만 교점이 2개이며, t=3,8,12에서는 접한다.",
+  "newVisualInformation": [
+    "t=3,8,12에서 경계와 만난다. 엄격 부등호 때문에 8도 빠져 열린 두 구간으로 나뉜다."
+  ],
+  "assetPath": "assets/images/26_금당고_2학기_중간_고1_유사4/q20-solution.svg"
+}
