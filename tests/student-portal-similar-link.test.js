@@ -101,10 +101,9 @@ test('load never throws: network error, HTTP error and bad JSON all mean "no ent
   assert.deepEqual(loaded.k, [{ file: 'similar/z.js', count: 3 }]);
 });
 
-test('portal wiring: entry only where the card already offers review, loaded with the list, no catalog download', () => {
+test('portal wiring: entry only where the card already offers review, no catalog download', () => {
   assert.match(html, /<script src="\.\/similar-link\.js\?v=[^"]+"><\/script>/);
   assert.match(html, /showReview \? renderSimilarEntry\(exam\) : ''/);
-  assert.match(html, /await Promise\.all\(\[loadOmrExams\(true\), loadSimilarLinks\(\)\]\)/);
   assert.doesNotMatch(html, /archive2-catalog/);
   // The entry code must not reach any server write path.
   const fn = html.slice(html.indexOf('async function loadSimilarLinks'), html.indexOf('function getOmrExams'));
@@ -172,4 +171,38 @@ test('real catalog: the shipped map equals the school-screen pairing, every link
   assert.deepEqual(problems, []);
   // A phone must not pay for this: stay far below one catalog shard.
   assert.ok(entry.bytes < 200 * 1024, `map is ${entry.bytes} bytes`);
+});
+
+// Execute the actual list function; delayed supplemental requests must not hold the exam list.
+const vm = require('node:vm');
+function deferredList(){let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no});return {promise,resolve,reject};}
+const flushList=()=>new Promise(resolve=>setImmediate(resolve));
+function listHarness(){
+  const start=html.indexOf('    async function renderOmrExams('),end=html.indexOf('\n    function renderOmrExamCard(',start);
+  assert.ok(start>=0&&end>start,'production list function must exist');
+  const gate=deferredList(),similarFirst=deferredList(),typeFirst=deferredList();let similarCalls=0,typeCalls=0,current='student-A',generation=1;const sequences={};
+  const action={innerHTML:''},similar={innerHTML:''},card={dataset:{assignmentId:'a1'},querySelector:s=>s==='[data-omr-self-study]'?action:s==='[data-omr-similar]'?similar:null};
+  const root={innerHTML:'',querySelectorAll:()=>[card]},elements={app:{innerHTML:''},'omr-supplement-status':{textContent:'',hidden:true},'omr-retry-similar':{hidden:true},'omr-retry-type':{hidden:true}};
+  const exam={assignment_id:'a1'},window={location:{href:'https://student.test/'},fetch:async()=>{},StudentSimilarLink:{MAP_PATH:'map',normalizeMap:x=>x.map},StudentFetch:{request:()=>++similarCalls===1?similarFirst.promise:Promise.resolve({version:1,map:{restored:true}})},StudentSelfStudyType:{loadIndex:()=>++typeCalls===1?typeFirst.promise:Promise.resolve({restored:true})}};
+  const c={window,URL,URLSearchParams,console,Promise,homeData:null,session:{student_id:current,name:'학생'},previewParams:new URLSearchParams(),isTeacherPreview:false,exactOmrAssignmentId:'',similarLinksMap:null,typeIndexData:null,
+    enterStudentView:()=>({generation}),beginStudentRequest:kind=>({kind,studentId:current,seq:sequences[kind]=(sequences[kind]||0)+1}),isStudentRequestCurrent:r=>r.studentId===current&&r.seq===sequences[r.kind],isStudentViewCurrent:v=>v.generation===generation,
+    setTopStudent(){},renderPreviewNotice:()=>'',escapeHtml:String,ensureSelfStudyAggregate(){},loadOmrExams:()=>gate.promise,getVisibleOmrExams:()=>[exam],getOmrExams:()=>[exam],findOmrExam:()=>exam,renderOmrExamBrowser:()=>'<article>시험 A</article>',renderSelfStudyActions:()=>c.typeIndexData?'same-type-ready':'',renderSimilarEntry:()=>c.similarLinksMap?'similar-ready':'',isOmrReviewAvailable:()=>true,getSelfStudyWrongCount:()=>1,canOfferSelfStudySimilar:()=>!!(c.similarLinksMap||c.typeIndexData),
+    document:{querySelector:()=>root,getElementById:id=>elements[id]},$:id=>elements[id],toast(){},studentErrorMessage:e=>e.message};
+  vm.createContext(c);vm.runInContext(html.slice(start,end),c);return {c,gate,similarFirst,typeFirst,root,elements,action,similar,switchStudent(){current='student-B';generation++;c.session={student_id:current};}};
+}
+
+test('exam list paints before both supplement requests, then retries failed similar/type independently',async()=>{
+ const h=listHarness(),pending=h.c.renderOmrExams();assert.equal(h.root.innerHTML,'');h.gate.resolve();await pending;
+ assert.match(h.root.innerHTML,/시험 A/,'the required exam paints while supplements are unresolved');
+ h.similarFirst.reject(Error('503'));h.typeFirst.reject(Error('503'));await flushList();
+ assert.equal(h.elements['omr-retry-similar'].hidden,false);assert.equal(h.elements['omr-retry-type'].hidden,false);
+ assert.match(h.elements['omr-supplement-status'].textContent,/유사 시험지 연결.*같은 유형/);
+ await h.elements['omr-retry-similar'].onclick();assert.equal(h.similar.innerHTML,'similar-ready');assert.equal(h.elements['omr-retry-similar'].hidden,true);
+ await h.elements['omr-retry-type'].onclick();assert.equal(h.action.innerHTML,'same-type-ready');assert.equal(h.elements['omr-retry-type'].hidden,true);
+ assert.match(h.root.innerHTML,/시험 A/);
+});
+
+test('late supplementary results cannot update a different student or screen',async()=>{
+ const h=listHarness(),pending=h.c.renderOmrExams();h.gate.resolve();await pending;h.switchStudent();h.root.innerHTML='학생 B 화면';h.similarFirst.resolve({version:1,map:{bad:true}});h.typeFirst.resolve({bad:true});await flushList();
+ assert.equal(h.root.innerHTML,'학생 B 화면');assert.equal(h.c.similarLinksMap,null);assert.equal(h.c.typeIndexData,null);
 });

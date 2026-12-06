@@ -59,7 +59,7 @@ function harness() {
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
       id, innerHTML: '', textContent: '', disabled: false, isConnected: true,
-      focus() {}, querySelector() { return null; },
+      focus() {}, querySelector() { return null; }, querySelectorAll() { return []; },
       classList: { add() {}, remove() {}, toggle() {} }
     });
     return elements.get(id);
@@ -90,10 +90,10 @@ function harness() {
     pendingOmrSubmissionIds: new Set(),
     studentHistoryReady: true, studentHistoryRestoring: false,
     clinicLearningController: null, homeData: null,
-    omrDraft: null, omrResultAssignmentId: '', wrongClinicDraft: null,
+    omrDraft: null, omrResultAssignmentId: '', wrongClinicDraft: null, similarLinksMap: null, typeIndexData: null,
     materialWrongData: null, materialWrongDraft: null, materialWrongTargetId: '',
     $: element,
-    document: { body: { dataset: {} }, querySelector: selector => selector === '.omr-browser' ? element('omr-browser') : null },
+    document: { body: { dataset: {} }, getElementById: element, querySelector: selector => selector === '.omr-browser' ? element('omr-browser') : null },
     window: {
       history, location: { href: 'https://student.example/apmath/student/', replace: url => calls.replacements.push(url) },
       scrollTo() {}, addEventListener() {},
@@ -113,6 +113,7 @@ function harness() {
     drawWrongClinicReview: packet => calls.draws.push({ type: 'clinic', id: packet.packet_key }),
     renderOmrReviewActions: () => '', renderOmrPdfAction: () => '', renderSelfStudyActions: () => '', ensureSelfStudyAggregate: () => {},
     getVisibleOmrExams: () => Array.from(exams.values()),
+    getSelfStudyWrongCount: () => 0, canOfferSelfStudySimilar: () => false,
     renderOmrExamBrowser: () => '<div>exam browser</div>',
     loadOmrExams: async () => {},
     loadSimilarLinks: async () => {},
@@ -139,6 +140,66 @@ function harness() {
     }
   };
 }
+
+test('시험 목록은 보조 색인 지연·오류에 막히지 않고 실패한 자료만 재시도한다', async () => {
+  const h = harness(), type = deferred();
+  let examCalls = 0, similarCalls = 0, typeCalls = 0;
+  h.context.loadOmrExams = async () => { examCalls++; };
+  h.context.window.fetch = async () => ({});
+  h.context.window.StudentFetch = { request: async () => { if (++similarCalls === 1) throw Error('503'); return { version:1, map:{} }; } };
+  h.context.window.StudentSimilarLink = { MAP_PATH:'map.json', normalizeMap: doc => doc.map };
+  h.context.window.StudentSelfStudyType = { loadIndex: () => { typeCalls++; return type.promise; } };
+  await h.context.renderOmrExams();
+  assert.match(h.element('omr-browser').innerHTML, /exam browser/);
+  assert.equal(examCalls, 1); assert.equal(typeCalls, 1);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(h.element('omr-retry-similar').hidden, false);
+  assert.match(h.element('omr-supplement-status').textContent, /불러오지 못했습니다/);
+  await h.element('omr-retry-similar').onclick();
+  assert.equal(examCalls, 1); assert.equal(similarCalls, 2); assert.equal(typeCalls, 1);
+  assert.equal(h.element('omr-retry-similar').hidden, true);
+  h.switchStudent(); h.element('app').innerHTML = 'student B screen';
+  type.resolve({ shards: [], files: new Map() });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(h.context.typeIndexData, null, 'late type result must not enter the next student view');
+  assert.equal(h.element('app').innerHTML, 'student B screen');
+});
+
+test('유형 색인 실패는 없음과 구별하고 유형만 다시 받는다', async () => {
+  const h = harness(); let examCalls=0, similarCalls=0, typeCalls=0;
+  h.context.loadOmrExams=async()=>{examCalls++}; h.context.window.fetch=async()=>({});
+  h.context.window.StudentFetch={request:async()=>{similarCalls++;return {version:1,map:{}}}};
+  h.context.window.StudentSimilarLink={MAP_PATH:'map.json',normalizeMap:doc=>doc.map};
+  h.context.window.StudentSelfStudyType={loadIndex:async()=>++typeCalls===1?null:{shards:[],files:new Map()}};
+  await h.context.renderOmrExams(); await new Promise(resolve=>setImmediate(resolve));
+  assert.match(h.element('omr-browser').innerHTML,/exam browser/);
+  assert.equal(h.element('omr-retry-type').hidden,false);
+  assert.match(h.element('omr-supplement-status').textContent,/같은 유형 자료를 불러오지 못했습니다/);
+  await h.element('omr-retry-type').onclick();
+  assert.equal(h.element('omr-retry-type').hidden,true);
+  assert.equal(examCalls,1);assert.equal(similarCalls,1);assert.equal(typeCalls,2);
+});
+
+test('떠난 화면의 늦은 유사 자료는 새 화면에 기록되지 않는다', async () => {
+  const h=harness(),similar=deferred();h.context.loadOmrExams=async()=>{};
+  h.context.window.fetch=async()=>({});h.context.window.StudentFetch={request:()=>similar.promise};
+  h.context.window.StudentSimilarLink={MAP_PATH:'map.json',normalizeMap:doc=>doc.map};
+  h.context.window.StudentSelfStudyType={loadIndex:async()=>({shards:[],files:new Map()})};
+  await h.context.renderOmrExams();h.context.renderHome();h.element('app').innerHTML='new view';
+  similar.resolve({version:1,map:{x:['fixture']}});await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(h.context.similarLinksMap,null);assert.equal(h.element('app').innerHTML,'new view');
+});
+
+test('자료를 정상 확인했지만 후보가 없으면 조회 실패와 다른 안내를 보인다', async () => {
+  const h=harness();h.context.loadOmrExams=async()=>{};h.context.getSelfStudyWrongCount=()=>1;
+  h.context.canOfferSelfStudySimilar=()=>false;h.context.window.fetch=async()=>({});
+  h.context.window.StudentFetch={request:async()=>({version:1,map:{}})};
+  h.context.window.StudentSimilarLink={MAP_PATH:'map.json',normalizeMap:doc=>doc.map};
+  h.context.window.StudentSelfStudyType={loadIndex:async()=>({shards:[],files:new Map()})};
+  await h.context.renderOmrExams();await new Promise(resolve=>setImmediate(resolve));
+  assert.match(h.element('omr-supplement-status').textContent,/이용 가능한 유사 문항이 없습니다/);
+  assert.equal(h.element('omr-retry-type').hidden,true);assert.equal(h.element('omr-retry-similar').hidden,true);
+});
 
 test('late material list and detail responses cannot cross an authenticated student change', async () => {
   const h = harness();
