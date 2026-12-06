@@ -3,6 +3,11 @@ window.examTitle = "미적분II_190_함수의그래프_고2_유형은행1";
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/미적분II_190_함수의그래프_고2_유형은행1/q01-problem-manual.svg",
+    "imageAlt": "보기 ①부터 ⑤까지의 그래프. ① x=2에 수직 점근선이 있고 왼쪽 가지가 원점에서 x축에 닿는다. ② y축 대칭이며 원점에서 가장 낮고 양쪽에서 높이 1에 가까워진다. ③ y축 오른쪽에서 감소하다가 증가한다. ④ 두 끝점이 빈 점으로 표시되고 증가, 감소, 증가 순으로 움직인다. ⑤ x=1에서 x축을 지나며 오른쪽으로 갈수록 x축에 아래쪽에서 가까워진다.",
+    "imageCaption": "보기별 함수 그래프",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_190_함수의그래프_고2_유형은행1/q01-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -16,13 +21,13 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "다섯 함수와 그림의 짝 중 그래프의 개형이 잘못된 것은?\n[그림: 보기 순서대로 $y=x^2/(x-2)$, $y=1-e^{-2x^2}$, $y=2x-\\ln x$, $y=x+3\\sin x$ ($0<x<2\\pi$, 양끝 빈 점), $y=-\\ln x/x$를 각각 좌표평면에 그린다.]",
+    "content": "①부터 ⑤까지 각 함수와 같은 번호의 그래프를 비교했을 때, 개형이 일치하지 않는 것은?",
     "choices": [
-      "$x^2/(x-2)$",
+      "$\\frac{x^2}{x-2}$",
       "$e^{-2x^2}$",
       "$2x-\\ln x$",
       "$x+3\\sin x$",
-      "$-\\ln x/x$"
+      "$-\\frac{\\ln x}{x}$"
     ],
     "answer": "②",
     "solution": "그림의 ②는 $y=1-e^{-2x^2}$의 개형인데, 보기의 함수는 $y=e^{-2x^2}$이다.\n$e^{-2x^2}$에 $x=0$을 대입하면 $y$절편은 $e^0=1$이지만 그림의 $y$절편은 $1-e^0=0$이다.\n지수함수의 극한에 의해 $x\\to\\pm\\infty$에서 $e^{-2x^2}\\to0$이지만 그림은 $y\\to1$이다.\n①은 $x^2/(x-2)=x+2+4/(x-2)$로 나누어지고 $x\\to2$일 때 분모 $\\to0$, 분자 $\\to4$이므로 $x=2$가 수직점근선이어서 그림과 같다.\n③은 $y'=2-1/x$이므로 $x=1/2$에서 극소, ④는 $y'=1+3\\cos x$이므로 $\\cos x=-1/3$인 두 점에서 극값을 갖는다.\n⑤는 $y'=(\\ln x-1)/x^2$이므로 $x=e$에서 극소이고 $\\lim_{x\\to0^+}y=\\infty$, $\\lim_{x\\to\\infty}y=0$이어서 그림과 맞다.\n따라서 정답은 ②이다.",
@@ -45,6 +50,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/미적분II_190_함수의그래프_고2_유형은행1/q02-problem-manual.svg",
+    "imageAlt": "보기 ①부터 ⑤까지의 그래프. ① 왼쪽에서 x축 아래에 있고 한 번 낮아진 뒤 원점을 지나 증가한다. ② x>0에서 그렸고 원점은 빈 점이다. 원점 아래로 내려갔다가 x=1에서 x축을 지난다. ③ 왼쪽에서 x축 위로 올라갔다가 내려와 원점에서 x축에 닿은 뒤 다시 증가한다. ④ x축 아래쪽에서 한 번 낮아진 뒤 x=2에서 x축을 지나 증가한다. ⑤ 원점을 지나 위로 올라갔다가 오른쪽으로 갈수록 x축에 위쪽에서 가까워진다.",
+    "imageCaption": "보기별 함수 그래프",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_190_함수의그래프_고2_유형은행1/q02-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -58,7 +68,7 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "다섯 함수와 그림의 짝 중 그래프의 개형이 잘못된 것은?\n[그림: 보기 순서대로 $y=xe^{2x}$, $y=2x\\ln x$, $y=x^2e^{2x}$, $y=(x-2)e^x$, $y=xe^{-2x}$를 각각 그린다. 두 번째는 원점에 빈 점을 표시한다.]",
+    "content": "①부터 ⑤까지 각 함수와 같은 번호의 그래프를 비교했을 때, 개형이 일치하지 않는 것은?",
     "choices": [
       "$xe^{2x}$",
       "$2x\\ln x$",

@@ -1,36 +1,126 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_MIXED_COMPOSITE: e^(-2x²), 2x-ln x, x+3sin x, -(ln x)/x를 각각 정확히 그린 5개 보기 패널 미지원",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "보기 순서대로 별도의 다섯 좌표축에 함께 표시하고 하나의 SVG로 조판하는 기능이 필요하다.",
+  "neededCapability": "FIVE_INDEPENDENT_EXPRESSION_CHOICE_PANELS",
+  "spec": {
+    "panelOrder": [
+      "①",
+      "②",
+      "③",
+      "④",
+      "⑤"
+    ],
+    "hideEquationsOnStudentFigure": true,
+    "panelDefinitions": [
+      {
+        "num": "①",
+        "function": "x^2/(x-2)",
+        "defined": "x != 2",
+        "asymptotes": [
+          {
+            "kind": "VERTICAL",
+            "x": "2"
+          },
+          {
+            "kind": "OBLIQUE",
+            "equation": "y=x+2"
+          }
+        ]
+      },
+      {
+        "num": "②",
+        "function": "1-exp(-2*x^2)",
+        "defined": "all reals",
+        "verticalIntercept": "0",
+        "horizontalLimits": "1"
+      },
+      {
+        "num": "③",
+        "function": "2*x-ln(x)",
+        "defined": "x>0",
+        "extrema": [
+          {
+            "kind": "MIN",
+            "x": "1/2",
+            "numericLabel": false
+          }
+        ]
+      },
+      {
+        "num": "④",
+        "function": "x+3*sin(x)",
+        "domain": [
+          "0",
+          "2*pi"
+        ],
+        "endpointMarkers": [
+          {
+            "endpoint": [
+              "0",
+              "0"
+            ],
+            "state": "OPEN"
+          },
+          {
+            "endpoint": [
+              "2*pi",
+              "2*pi"
+            ],
+            "state": "OPEN"
+          }
+        ]
+      },
+      {
+        "num": "⑤",
+        "function": "-ln(x)/x",
+        "defined": "x>0",
+        "crossing": [
+          "1",
+          "0"
+        ],
+        "horizontalLimit": "0",
+        "extrema": [
+          {
+            "kind": "MIN",
+            "x": "e",
+            "numericLabel": false
+          }
+        ]
+      }
+    ],
+    "validation": [
+      "다섯 개 독립 좌표축",
+      "보기 순서",
+      "열린 두 끝점",
+      "비교할 함수식은 학생 그림에 덧붙이지 않음"
+    ]
+  },
+  "caption": "보기별 함수 그래프",
+  "accessibilityDescription": "보기 ①부터 ⑤까지의 그래프. ① x=2에 수직 점근선이 있고 왼쪽 가지가 원점에서 x축에 닿는다. ② y축 대칭이며 원점에서 가장 낮고 양쪽에서 높이 1에 가까워진다. ③ y축 오른쪽에서 감소하다가 증가한다. ④ 두 끝점이 빈 점으로 표시되고 증가, 감소, 증가 순으로 움직인다. ⑤ x=1에서 x축을 지나며 오른쪽으로 갈수록 x축에 아래쪽에서 가까워진다.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "보기별 개형 y=x²/(x-2)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_MIXED_COMPOSITE: e^(-2x²), 2x-ln x, x+3sin x, -(ln x)/x를 각각 정확히 그린 5개 보기 패널 미지원"
+      "condition": "보기별 별도 좌표축 다섯 개",
+      "mappedTo": "spec"
     },
     {
       "id": "c2",
-      "condition": "보기별 개형 y=1-e^(-2x²)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_MIXED_COMPOSITE: e^(-2x²), 2x-ln x, x+3sin x, -(ln x)/x를 각각 정확히 그린 5개 보기 패널 미지원"
+      "condition": "④의 양 끝 빈 점",
+      "mappedTo": "spec"
     },
     {
       "id": "c3",
-      "condition": "보기별 개형 y=2x-ln x",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_MIXED_COMPOSITE: e^(-2x²), 2x-ln x, x+3sin x, -(ln x)/x를 각각 정확히 그린 5개 보기 패널 미지원"
-    },
-    {
-      "id": "c4",
-      "condition": "보기별 개형 y=x+3sin x (0<x<2π, 양끝 빈 점)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_MIXED_COMPOSITE: e^(-2x²), 2x-ln x, x+3sin x, -(ln x)/x를 각각 정확히 그린 5개 보기 패널 미지원"
-    },
-    {
-      "id": "c5",
-      "condition": "보기별 개형 y=-ln x/x",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_MIXED_COMPOSITE: e^(-2x²), 2x-ln x, x+3sin x, -(ln x)/x를 각각 정확히 그린 5개 보기 패널 미지원"
+      "condition": "보기와 그림을 비교할 수 있게 개형만 보임",
+      "mappedTo": "spec"
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: FIVE_PANEL_MIXED_COMPOSITE: e^(-2x²), 2x-ln x, x+3sin x, -(ln x)/x를 각각 정확히 그린 5개 보기 패널 미지원",
-    "원문 원본 JS 불변. 임의의 수치 대체로 미지원 기하조건을 채우지 않는다."
+    "보기의 번호에 대응하는 다섯 그래프가 각자의 좌표축에 놓여 있다."
   ],
-  "sourceQuote": "[그림: 보기 순서대로 $y=x^2/(x-2)$, $y=1-e^{-2x^2}$, $y=2x-\\ln x$, $y=x+3\\sin x$ ($0<x<2\\pi$, 양끝 빈 점), $y=-\\ln x/x$를 각각 좌표평면에 그린다.]"
+  "sourceQuote": "보기 순서대로 $y=x^2/(x-2)$, $y=1-e^{-2x^2}$,",
+  "manualFallback": {
+    "trace": "calc190-choice-graphs-20261206",
+    "technique": "PRODUCTION_MATHJAX_AND_NOTO_OUTLINES_WITH_GRAPH_STYLES",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs"
+  }
 }

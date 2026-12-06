@@ -98,3 +98,9 @@ Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
 [문항](../../archive/exams/types/high/h2/미적분II_266_곡선과y축으로둘러싸인도형의넓이_고2_유형은행1.js)의 [로그 그래프](../../archive/assets/images/미적분II_266_곡선과y축으로둘러싸인도형의넓이_고2_유형은행1/q04-problem-manual.svg)에 두 절편의 좌표와 높이 1에서 3까지의 음영 영역을 표시했다. 파란 실선과 검정 점선으로 곡선·경계를 구분하고, 절편 좌표는 짧은 지시선으로 점과 연결했다. 엔진의 MathJax 윤곽과 그래프 선 스타일을 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_266_곡선과y축으로둘러싸인도형의넓이_고2_유형은행1/q04-problem.plan.json)의 추적 표시는 `calc266-q04-manual-review-20261206`이며 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다.
 
 Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
+
+## 고2 미적분II 유형은행 190 유형 1·2번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_190_함수의그래프_고2_유형은행1.js)의 [1번](../../archive/assets/images/미적분II_190_함수의그래프_고2_유형은행1/q01-problem-manual.svg)과 [2번](../../archive/assets/images/미적분II_190_함수의그래프_고2_유형은행1/q02-problem-manual.svg)에 각각 다섯 그래프를 같은 번호의 보기와 연결했다. 공식 MathJax와 고정 한글 윤곽 조판을 쓰고, 1번의 보기 분수 두 개를 세로 조판했다. 기존 엔진의 그래프 선과 점근선 스타일을 적용했다. PC와 폭 390px의 문제·정답·해설을 확인했다.
+
+독립된 다섯 축과 열린 끝점을 한 그림에 결합하는 엔진 기능은 [1번 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_190_함수의그래프_고2_유형은행1/q01-problem.plan.json)과 [2번 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_190_함수의그래프_고2_유형은행1/q02-problem.plan.json)에 남겼다. 추적 표시는 `calc190-choice-graphs-20261206`이며 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다.
