@@ -620,6 +620,11 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "image": "assets/images/26_제일고_1학기_기말_고2_대수_유사2/q16-problem-reviewed.svg",
+    "imageAlt": "BC를 지름으로 하는 위쪽 반원과 삼각형 ABC가 겹치고, D는 AC와 반원의 교점, E는 작은 호 CD 위에서 CE와 DE가 같은 점이다.",
+    "imageCaption": "AC=BC=10인 삼각형과 지름 BC의 반원, 그 교점 D 및 호 CD를 이등분하는 E",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사2/q16-problem-reviewed.plan.json",
     "category": "사인법칙과 코사인법칙 핵심 개념",
     "standardCourse": "대수",
     "curriculum": "2022",
