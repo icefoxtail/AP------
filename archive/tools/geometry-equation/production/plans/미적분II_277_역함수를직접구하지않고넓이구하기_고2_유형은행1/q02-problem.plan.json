@@ -1,22 +1,81 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "PRODUCT_EXPONENTIAL_FUNCTION_GRAPH: y=xe^x, 0≤x≤2 및 초월 종점 (2,2e²) 좌표 보조선 미지원",
-  "caption": "277/q02: 엔진 미지원 — PRODUCT_EXPONENTIAL_FUNCTION_GRAPH: y=xe^x, 0≤x≤2 및 초월 종점 (2,2e²) 좌표 보조선 미지원",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "neededCapability": "MULTI_CURVE_OVERLAY_POINT_TRANSCENDENTAL_Y_AND_GUIDE",
+  "spec": {
+    "requiredGeometry": "The exact curve y=x*exp(x) on [0,2] is now supported. The source additionally requires exact point (2,2e^2), its vertical/horizontal projections to the axes, and labels 2 and 2e^2. A point/guide with y=2e^2 is still rejected by current multi-curve overlay coordinate parsing. Keep the endpoint as exact expression data; do not approximate 2e^2.",
+    "verifiedConditions": [
+      "Exact EXPRESSION curve y=x*exp(x), 0≤x≤2",
+      "x=2 vertical guide is representable",
+      "Exact endpoint (2,2e²), horizontal guide, and y-coordinate label need transcendental overlay support"
+    ],
+    "mathCheck": "f(0)=0 and f(2)=2e². f′(x)=e^x(x+1)>0 on [0,2], so the curve increases. The endpoint value is shown only as a source condition, not a requested answer.",
+    "currentEngineDraft": {
+      "capability": "multi-curve-figure-v1",
+      "graphPlan": {
+        "family": "multi-curve",
+        "viewport": [
+          -1,
+          3,
+          -1,
+          18
+        ],
+        "axisTickValues": {
+          "x": [
+            "0",
+            "2"
+          ],
+          "y": []
+        },
+        "curves": [
+          {
+            "id": "f",
+            "kind": "EXPRESSION",
+            "expression": "x*exp(x)",
+            "domain": [
+              "0",
+              "2"
+            ],
+            "label": "y=x*exp(x)",
+            "color": "BLUE"
+          }
+        ],
+        "overlays": {
+          "lines": [
+            {
+              "id": "x2",
+              "x": "2",
+              "label": "x=2"
+            }
+          ]
+        }
+      },
+      "caption": "0≤x≤2에서 y=xe^x가 증가하는 그래프와 x=2 경계.",
+      "accessibilityDescription": "정확한 지수함수 곡선 y=xe^x를 나타낸 좌표평면."
+    }
+  },
+  "caption": "지수함수 그래프의 끝점과 두 수선",
+  "accessibilityDescription": "곡선이 원점에서 시작해 오른쪽 위 점에서 끝난다. 끝점에서 x축과 y축에 내린 두 수선의 발에서 각각 2와 2e²를 읽을 수 있다.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "함수 y=xe^x, 0≤x≤2",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: PRODUCT_EXPONENTIAL_FUNCTION_GRAPH"
+      "condition": "y=xe^x on [0,2], exact endpoint (2,2e²)",
+      "mappedTo": "supportedGraphDraft.graphPlan.curves[f]; endpoint y-coordinate label pending"
     },
     {
       "id": "c2",
-      "condition": "끝점 (2,2e²)과 축 발 좌표",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: TRANSCENDENTAL_ENDPOINT_AND_GUIDES"
+      "condition": "x-axis and y-axis projections and labels 2, 2e²",
+      "mappedTo": "supportedGraphDraft.graphPlan.overlays.lines[x2]; ENGINE_CAPABILITY_PENDING: MULTI_CURVE_OVERLAY_POINT_TRANSCENDENTAL_Y_AND_GUIDE"
     }
   ],
   "newVisualInformation": [
-    "원문의 수학적 형상을 근사·대체하지 않고 미지원 기능을 지정하였다."
+    "The function and domain endpoint remain exact; the transcendental endpoint annotation is not replaced with a decimal."
   ],
-  "sourceQuote": "[그림: 좌표평면의 제1사분면에 함수 $f(x)=xe^x$ ($0 \\le x \\le 2$)의 그래프가 원점 $(0,0)$에서 시작하여 점 $(2, 2e^2)$까지 아래로 볼록하게 증가하는 곡선으로 그려져 있다. 점 $(2, 2e^2)$에서 $x$축에 내린 수선의 발에 $2$, $y$축에 내린 수선의 발에 $2e^2$이 표시되어 있다.]",
-  "accessibilityDescription": "277/q02: 실제 엔진에서 지원하지 않는 도형을 임의로 그리지 않았다."
+  "sourceQuote": "좌표평면의 제1사분면에 함수 $f(x)=xe^x$ ($0 \\le x",
+  "reason": "The old whole-curve capability gap is resolved by EXPRESSION; only the endpoint point and y=2e² projection/coordinate label remain unsupported.",
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "ap-typebank-87-calc-277-q02",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  }
 }

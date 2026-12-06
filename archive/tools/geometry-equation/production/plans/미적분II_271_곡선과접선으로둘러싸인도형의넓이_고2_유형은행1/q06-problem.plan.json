@@ -1,18 +1,102 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "ENGINE_CAPABILITY_PENDING: PRODUCT_TRIG_CURVE_TANGENT_REGION: y=2x sin x의 곱함수 곡선, 그 접선 y=2x와 x=0~π/2 사이의 정확한 빗금 영역이 현재 기본 곡선 패밀리에 없음",
-  "caption": "원문 그림의 정확한 작도는 엔진 기능 지원 전까지 보류한다.",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "neededCapability": "MULTI_CURVE_OVERLAY_POINT_TRANSCENDENTAL_Y",
+  "spec": {
+    "requiredGeometry": "EXPRESSIONS now represent y=2*x*sin(x) on [0,pi] and the exact region between it and y=2*x on [0,pi/2]. The source additionally requires P=(pi/2,pi) as a named point, and the curve endpoint (pi,0) with its exact pi abscissa. Current exact multi-curve overlay point support cannot label the transcendental y=pi point; do not replace pi with a decimal or infer an answer.",
+    "verifiedConditions": [
+      "Exact expression y=2x sin x over [0,π]",
+      "Exact tangent y=2x and shaded region on [0,π/2]",
+      "Point P=(π/2,π) and exact (π,0) coordinate annotation are pending; no decimal substitution"
+    ],
+    "mathCheck": "f′(x)=2sin x+2x cos x, so f′(π/2)=2 and f(π/2)=π; y=2x is tangent there. On [0,π/2], 2x≥2x sin x. No area or requested numeric result is displayed.",
+    "currentEngineDraft": {
+      "capability": "multi-curve-figure-v1",
+      "graphPlan": {
+        "family": "multi-curve",
+        "viewport": [
+          -1,
+          4,
+          -1,
+          8
+        ],
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        },
+        "curves": [
+          {
+            "id": "f",
+            "kind": "EXPRESSION",
+            "expression": "2*x*sin(x)",
+            "domain": [
+              "0",
+              "pi"
+            ],
+            "label": "y=2*x*sin(x)",
+            "color": "BLUE"
+          },
+          {
+            "id": "l",
+            "kind": "LINE",
+            "coefficients": [
+              "0",
+              "2"
+            ],
+            "label": "y=2*x",
+            "color": "WARM"
+          }
+        ],
+        "overlays": {
+          "points": [
+            {
+              "id": "O",
+              "x": "0",
+              "y": "0",
+              "coordinates": true
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "S",
+            "between": [
+              "l",
+              "f"
+            ],
+            "from": "0",
+            "to": "pi/2",
+            "fill": "LIGHT"
+          }
+        ]
+      },
+      "caption": "y=2x sin x와 접선 y=2x 및 두 그래프 사이의 넓이 영역.",
+      "accessibilityDescription": "y=2x sin x와 y=2x가 만나는 원점과 접점, 두 그래프 사이 영역을 나타낸 좌표평면."
+    }
+  },
+  "caption": "원점에서 그은 접선과 곡선 사이의 영역",
+  "accessibilityDescription": "파란 곡선은 원점과 x축의 π를 지난다. 원점을 지나는 주황 점선이 곡선 위의 P에서 접하며, 원점부터 P까지 두 그래프 사이의 영역이 칠해져 있다.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "원문 그림 전체의 수학적 선·곡선·치수·음영 및 관계",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: PRODUCT_TRIG_CURVE_TANGENT_REGION: y=2x sin x의 곱함수 곡선, 그 접선 y=2x와 x=0~π/2 사이의 정확한 빗금 영역이 현재 기본 곡선 패밀리에 없음"
+      "condition": "0≤x≤π에서 y=2x sin x, O(0,0), (π,0)",
+      "mappedTo": "supportedGraphDraft.graphPlan.curves[f]; exact pi-coordinate endpoint label pending"
+    },
+    {
+      "id": "c2",
+      "condition": "P(π/2,π), tangent l:y=2x through O and P",
+      "mappedTo": "supportedGraphDraft.graphPlan.curves[l]; supportedGraphDraft.graphPlan.regions[S]; exact point P label pending"
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: PRODUCT_TRIG_CURVE_TANGENT_REGION: y=2x sin x의 곱함수 곡선, 그 접선 y=2x와 x=0~π/2 사이의 정확한 빗금 영역이 현재 기본 곡선 패밀리에 없음",
-    "상태 전용 기록이며 SVG 실행 plan이 아니다. 원문 대신 다른 곡선·도형을 그리지 않는다."
+    "The exact function and tangent enclose the source region on [0,π/2]; no derived area value is drawn."
   ],
-  "sourceQuote": "[그림: 좌표평면에 구간 $[0, \\pi]$에서 위로 볼록한 곡선 $y=2x\\sin x$가 원점 $\\mathrm{O}(0,0)$과 점 $(\\pi, 0)$을 지나고, 제1사분면 위의 점 $\\mathrm{P}(\\frac{\\pi}{2}, \\pi)$에서의 접선 $l: y=2x$가 원점과 점 $\\mathrm{P}$를 지나며, 접선 $l$과 곡선 $y=2x\\sin x$로 둘러싸인 영역에 빗금이 칠해져 있다.]",
-  "accessibilityDescription": "원문 그림의 정확한 작도는 엔진 기능 지원 전까지 보류한다."
+  "sourceQuote": "좌표평면에 구간 $[0, \\pi]$에서 위로 볼록한 곡선",
+  "reason": "The current expression curve and exact region are supported; exact point P needs a transcendental y-coordinate overlay that the current graph contract does not accept.",
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "ap-typebank-87-calc-271-q06",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  },
+  "keepProblemColor": true
 }

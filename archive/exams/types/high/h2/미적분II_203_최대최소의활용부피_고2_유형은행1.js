@@ -293,6 +293,11 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "image": "assets/images/미적분II_203_최대최소의활용부피_고2_유형은행1/q08-problem-manual.svg",
+    "imageAlt": "파란 지수곡선과 주황 로그곡선에 원점에서 접선을 그었다. 두 접선이 만나는 원점에 예각 θ가 표시되어 있다.",
+    "imageCaption": "지수곡선과 로그곡선에 그은 두 접선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_203_최대최소의활용부피_고2_유형은행1/q08-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -306,13 +311,13 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "원점에서 $y=2e^x$와 $y=2\\ln x$에 각각 그은 두 접선이 이루는 예각을 $\\theta$라 한다. $\\tan\\theta$는? [그림: 두 곡선과 원점을 지나며 각각 $(1,2e)$, $(e,2)$에서 접하는 직선을 표시한다.]",
+    "content": "원점에서 $y=2e^x$와 $y=2\\ln x$에 각각 그은 두 접선이 이루는 예각을 $\\theta$라 한다. $\\tan\\theta$는?",
     "choices": [
-      "$2(e-e^{-1})/9$",
-      "$2(e-e^{-1})/8$",
-      "$2(e-e^{-1})/7$",
-      "$2(e-e^{-1})/5$",
-      "$2(e-e^{-1})/4$"
+      "$\\frac{2(e-e^{-1})}{9}$",
+      "$\\frac{2(e-e^{-1})}{8}$",
+      "$\\frac{2(e-e^{-1})}{7}$",
+      "$\\frac{2(e-e^{-1})}{5}$",
+      "$\\frac{2(e-e^{-1})}{4}$"
     ],
     "answer": "④",
     "solution": "$y=2e^x$의 도함수는 $y'=2e^x$이므로 $x=u$에서 접선은 $y-2e^u=2e^u(x-u)$, 즉 $y=2e^u(1+x-u)$이다.\n이 직선이 원점을 지나므로 $0=2e^u(1-u)$이고 $e^u>0$이므로 $u=1$이다.\n따라서 이 접선의 기울기는 $m_1=2e^1=2e$이다.\n$y=2\\ln x$의 도함수는 $y'=\\dfrac2x$이므로 $x=v$에서 접선은 $y-2\\ln v=\\dfrac2v(x-v)$이다.\n원점을 지나므로 $0=2\\ln v-2$, 즉 $\\ln v=1$에서 $v=e$이다.\n따라서 이 접선의 기울기는 $m_2=\\dfrac2e$이다.\n탄젠트의 차 공식 $\\tan\\theta=\\left|\\dfrac{m_1-m_2}{1+m_1m_2}\\right|$에 대입하면 $\\tan\\theta=\\dfrac{2e-\\frac2e}{1+2e\\cdot\\frac2e}$이다.\n분모는 $1+4=5$이고 분자는 $2e-\\dfrac2e=2\\left(e-\\dfrac1e\\right)$이므로 $\\tan\\theta=\\dfrac{2(e-e^{-1})}{5}$이다.\n따라서 정답은 ④이다.",
@@ -453,6 +458,11 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "image": "assets/images/미적분II_203_최대최소의활용부피_고2_유형은행1/q12-problem-manual.svg",
+    "imageAlt": "파란 지수함수와 주황 로그함수는 점선인 직선 y=x를 사이에 두고 대칭이다. 두 곡선이 이 직선 위의 같은 점에서 접한다.",
+    "imageCaption": "서로 접하는 함수와 역함수",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_203_최대최소의활용부피_고2_유형은행1/q12-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -466,13 +476,13 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "$k>0$일 때 함수 $f(x)=2e^{kx}$의 그래프와 그 역함수의 그래프가 서로 접한다. 접점의 $x$좌표는? [그림: $y=2e^{kx}$와 $y=\\ln(x/2)/k$를 $y=x$에 대칭으로 그려 공통 접점을 표시한다.]",
+    "content": "$k>0$일 때 함수 $f(x)=2e^{kx}$의 그래프와 그 역함수의 그래프가 서로 접한다. 접점의 $x$좌표는?",
     "choices": [
-      "$e/2$",
+      "$\\frac{e}{2}$",
       "$e$",
-      "$3e/2$",
+      "$\\frac{3e}{2}$",
       "$2e$",
-      "$5e/2$"
+      "$\\frac{5e}{2}$"
     ],
     "answer": "④",
     "solution": "$f(x)=2e^{kx}$는 $k>0$일 때 증가하므로 그 역함수 $f^{-1}(x)=\\dfrac1k\\ln\\dfrac x2$도 증가한다.\n공통접점을 $(a,b)$라 하면 $b=f(a)$이고 $a=f^{-1}(b)=f(b)$이다.\n$f$가 증가하므로 $a<b$이면 $f(a)<f(b)$에서 $b<a$가 되어 모순이고, $a>b$이면 $f(a)>f(b)$에서 $b>a$가 되어 모순이다.\n따라서 $a=b$이고 접점은 직선 $y=x$ 위에 있다.\n역함수의 미분법으로 $(f^{-1})'(a)=\\dfrac{1}{f'(a)}$이다.\n접점에서 두 접선이 일치하므로 $f'(a)=\\dfrac{1}{f'(a)}$이고 $f'(a)>0$이므로 $f'(a)=1$이다.\n$f'(x)=2ke^{kx}$이므로 $2ke^{ka}=1$이다.\n한편 $f(a)=a$에서 $2e^{ka}=a$이므로 $2ke^{ka}=k\\cdot a=1$, 즉 $ka=1$이다.\n이를 $2e^{ka}=a$에 대입하면 $a=2e^1=2e$이다.\n접점은 $(2e,2e)$이고 이때 $k=\\dfrac{1}{2e}$이다.\n따라서 정답은 ④이다.",
