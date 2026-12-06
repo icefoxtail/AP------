@@ -1,61 +1,55 @@
 {
-  "capability": "polynomial-spike-v1",
-  "graphPlan": {
-    "family": "polynomial",
-    "coefficients": [
-      "7",
-      "-2",
-      "2"
-    ],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
-    },
-    "domain": [
-      0,
-      2.2
-    ],
-    "viewport": [
-      -0.2,
-      2.5,
-      5.8,
-      13.5
-    ],
-    "requiredPoints": [
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
       {
-        "id": "V",
-        "x": 0.5,
-        "y": 6.5
+        "kind": "SET",
+        "label": "허용 범위",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "최소 위치",
+        "band": false,
+        "points": [
+          {
+            "id": "M",
+            "value": "1/2",
+            "hideName": true,
+            "style": "FILLED"
+          }
+        ]
       }
-    ],
-    "axisTickValues": {
-      "x": [],
-      "y": []
-    },
-    "axisVariable": "t",
-    "functionName": "k",
-    "exactCoordinates": {
-      "V": [
-        "1/2",
-        "13/2"
-      ]
-    }
+    ]
   },
-  "caption": "양수 매개변수 t에 대한 k의 그래프에서 꼭짓점이 허용 범위 안에 있다.",
-  "accessibilityDescription": "가로축은 양수 t이다. 위로 열린 그래프의 꼭짓점에서 t는 1/2, k는 13/2이다.",
-  "sourceQuote": "일 때 $k$의 최솟값은 $\\frac{13}{2}$이다.",
+  "numberLineCaption": {
+    "text": "k의 최솟값 13/2"
+  },
+  "caption": "양수인 t의 범위와 그 안에 있는 꼭짓점의 위치.",
+  "accessibilityDescription": "첫째 줄은 t=0을 제외하는 오른쪽 반직선이다. 둘째 줄은 그 범위 안의 t=1/2이고 k의 최솟값은 13/2이다.",
   "sourceConditions": [
     {
-      "id": "formula",
-      "condition": "k=2t²−2t+7",
-      "mappedTo": "graphPlan.coefficients"
+      "id": "range",
+      "condition": "t는 양수",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "일 때 $k$의 최솟값은 $\\frac{13}{2}$이다."
     },
     {
       "id": "min",
-      "condition": "양의 t에서 꼭짓점",
-      "mappedTo": "graphPlan.requiredPoints[0]"
+      "condition": "t=1/2의 최솟값 위치",
+      "mappedTo": "numberLine.rows[1].points[0]"
     }
   ],
   "newVisualInformation": [
-    "부호 제약으로 꼭짓점을 버리는 상황이 아님을 드러낸다."
+    "0은 포함하지 않으며, 가장 작은 k를 주는 t=1/2는 범위 안이다."
   ]
 }

@@ -37,16 +37,17 @@
         "5/3"
       ]
     },
-    "overlays": {
-      "lines": [
-        {
-          "id": "line",
-          "slope": "2",
-          "intercept": "-1",
-          "label": "y=2x-1"
-        }
-      ]
-    }
+    "lines": [
+      {
+        "id": "line",
+        "slope": "2",
+        "intercept": "-1",
+        "through": [
+          "T"
+        ],
+        "tangentAt": "T"
+      }
+    ]
   },
   "caption": "판별식이 0일 때 두 그래프는 한 점에서 접하고 포물선은 그 외에 직선 위쪽에 있다.",
   "accessibilityDescription": "위로 열린 포물선과 직선 y=2x−1이 하나의 접점을 공유한다.",
@@ -60,7 +61,7 @@
     {
       "id": "line",
       "condition": "주어진 직선과 한 점 접촉",
-      "mappedTo": "graphPlan.overlays.lines[0]"
+      "mappedTo": "graphPlan.lines[0]"
     },
     {
       "id": "point",

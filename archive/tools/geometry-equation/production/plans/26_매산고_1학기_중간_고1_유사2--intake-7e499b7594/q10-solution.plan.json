@@ -7,76 +7,73 @@
         "id": "a",
         "kind": "Y_OF_X",
         "coefficients": [
-          "-3",
-          "0",
+          "-2",
+          "-2",
           "1"
         ],
         "domain": [
           "-2",
-          "2"
+          "4"
         ],
-        "label": "y=x^2-3",
+        "label": "m=0",
         "color": "WARM"
       },
       {
         "id": "b",
         "kind": "Y_OF_X",
         "coefficients": [
-          "0",
-          "0",
+          "4",
+          "-4",
           "1"
         ],
         "domain": [
-          "-2",
-          "2"
+          "-1",
+          "5"
         ],
-        "label": "y=x^2"
+        "label": "m=1"
       },
       {
         "id": "c",
         "kind": "Y_OF_X",
         "coefficients": [
-          "3",
-          "0",
+          "12",
+          "-6",
           "1"
         ],
         "domain": [
-          "-2",
-          "2"
+          "0",
+          "6"
         ],
-        "label": "y=x^2+3",
+        "label": "m=2",
         "color": "BLUE"
       }
     ],
     "viewport": [
-      -3,
-      3,
+      -2,
+      6,
       -4,
-      8
+      7
     ],
     "axisTickValues": {
       "x": [],
-      "y": [
-        "-3",
-        "3"
-      ]
+      "y": []
     }
   },
   "sourceQuote": "이차함수의 그래프가 $x$축과 만나지 않으므로 이차방정식 $x",
   "sourceConditions": [
     {
       "id": "q10-1",
-      "condition": "꼭짓점을 가로로 모아 비교한 m=0,1,2의 세 높이",
+      "condition": "원래 식에 m=0,1,2를 대입한 세 포물선",
       "mappedTo": "graphPlan.curves"
     },
     {
       "id": "q10-2",
-      "condition": "꼭짓점이 x축 아래, 위, 정확히 위에 닿는 경우",
-      "mappedTo": "graphPlan.axisTickValues.y"
+      "condition": "두 교점, 한 접점, 교점 없음의 세 사례",
+      "mappedTo": "graphPlan.viewport"
     }
   ],
-  "caption": "꼭짓점의 높이로 비교하는 세 경우",
-  "accessibilityDescription": "가로로 옮겨 꼭짓점을 세로축에 놓았다. m이 0, 1, 2일 때 높이가 각각 −3, 0, 3이어서 x축과 두 번 만나거나, 한 번 닿거나, 만나지 않는다.",
+  "caption": "m이 0, 1, 2일 때 꼭짓점의 높이는 각각 −3, 0, 3이다.",
+  "accessibilityDescription": "원래 식에 m=0, 1, 2를 대입한 세 포물선이다. 꼭짓점이 각각 x축 아래에 있거나 x축에 닿거나 x축 위에 있으므로 교점 수는 차례로 두 점, 한 점, 영 점이다.",
   "newVisualInformation": [
     "가로로 옮겨 꼭짓점을 세로축에 놓았다. m이 0, 1, 2일 때 높이가 각각 −3, 0, 3이어서 x축과 두 번 만나거나, 한 번 닿거나, 만나지 않는다."
   ]
