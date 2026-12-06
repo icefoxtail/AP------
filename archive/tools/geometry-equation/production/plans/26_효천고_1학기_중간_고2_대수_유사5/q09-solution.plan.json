@@ -21,9 +21,10 @@
           "0",
           "31/5"
         ],
-        "label": "y=f(x)",
+        "label": "y=(3/4)^n",
         "color": "BLUE",
-        "base": "3/4"
+        "base": "3/4",
+        "hideLabel": true
       }
     ],
     "axisTickValues": {
@@ -31,9 +32,7 @@
         4,
         5
       ],
-      "y": [
-        "1/4"
-      ]
+      "y": []
     },
     "overlays": {
       "points": [
@@ -61,7 +60,7 @@
       "segments": []
     },
     "axisTitles": {
-      "x": "5시간 단위",
+      "x": "5시간 횟수 n",
       "y": "남은 비율"
     },
     "axisScale": {
@@ -71,7 +70,7 @@
   },
   "sourceQuote": "최소 $25$시간 후부터이므로",
   "caption": "지수 감소 곡선과 남은 비율 1/4",
-  "accessibilityDescription": "가로축 4와 5는 각각 20시간, 25시간이다. 실제 감소 곡선은 20시간에 처음의 1/4보다 높고, 25시간에는 1/4보다 낮다. 문제에서 지정한 로그 근사 계산으로 최소 자연수 시간이 25가 된다.",
+  "accessibilityDescription": "가로축 n은 5시간 경과 횟수다. 20시간(n=4)과 25시간(n=5)의 비율을 1/4과 비교한다.",
   "sourceConditions": [
     {
       "id": "g",

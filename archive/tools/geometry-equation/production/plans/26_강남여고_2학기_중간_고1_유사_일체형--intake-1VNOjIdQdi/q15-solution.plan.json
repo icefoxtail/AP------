@@ -9,7 +9,7 @@
     },
     "nodes": [
       {
-        "id": "A",
+        "id": "O1",
         "op": "SOURCE_POINT",
         "inputs": [],
         "args": {
@@ -28,7 +28,7 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "B",
+        "id": "O2",
         "op": "SOURCE_POINT",
         "inputs": [],
         "args": {
@@ -134,7 +134,7 @@
         "id": "c1",
         "op": "CIRCLE_THROUGH_POINT",
         "inputs": [
-          "A",
+          "O1",
           "P"
         ],
         "args": {},
@@ -145,7 +145,7 @@
         "id": "c2",
         "op": "CIRCLE_THROUGH_POINT",
         "inputs": [
-          "B",
+          "O2",
           "Q"
         ],
         "args": {},
@@ -155,8 +155,8 @@
     ]
   },
   "displayPoints": [
-    "A",
-    "B",
+    "O1",
+    "O2",
     "P",
     "Q",
     "R",
@@ -167,13 +167,13 @@
       "id": "sRA",
       "refs": [
         "R",
-        "A"
+        "O1"
       ]
     },
     {
       "id": "sAP",
       "refs": [
-        "A",
+        "O1",
         "P"
       ]
     },
@@ -188,13 +188,13 @@
       "id": "sQB",
       "refs": [
         "Q",
-        "B"
+        "O2"
       ]
     },
     {
       "id": "sBS",
       "refs": [
-        "B",
+        "O2",
         "S"
       ]
     }
@@ -218,7 +218,7 @@
     },
     {
       "id": "q15-2",
-      "condition": "안쪽 접선분과 바깥쪽 극단을 포함하는 여섯 점의 차례",
+      "condition": "중심선 위 안쪽 두 점과 바깥쪽 두 점의 순서",
       "mappedTo": "displaySegments"
     }
   ],

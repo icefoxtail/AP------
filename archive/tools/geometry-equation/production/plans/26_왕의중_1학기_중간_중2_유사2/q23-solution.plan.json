@@ -2,16 +2,6 @@
   "capability": "solid-figure-v1",
   "solids": [
     {
-      "kind": "PRISM",
-      "base": {
-        "kind": "RECT",
-        "width": 4,
-        "depth": 1
-      },
-      "height": 12,
-      "names": "........"
-    },
-    {
       "kind": "PYRAMID",
       "base": {
         "kind": "RECT",
@@ -28,75 +18,44 @@
         "s1#b0",
         "s1#b1"
       ],
-      "label": "4a"
+      "label": "3a"
     },
     {
       "edge": [
         "s1#b1",
         "s1#b2"
       ],
-      "label": "b"
-    },
-    {
-      "edge": [
-        "s1#b1",
-        "s1#t1"
-      ],
-      "label": "8a+4b"
-    },
-    {
-      "edge": [
-        "s2#b0",
-        "s2#b1"
-      ],
-      "label": "3a"
-    },
-    {
-      "edge": [
-        "s2#b1",
-        "s2#b2"
-      ],
       "label": "2b"
     },
     {
-      "solid": "s2",
       "height": true,
       "label": "h",
       "direct": true,
-      "foot": true
+      "foot": true,
+      "solid": "s1"
     }
   ],
   "solidCaption": {
-    "text": "직육면체와 사각뿔"
+    "text": "사각뿔의 수직 높이"
   },
   "caption": "사각뿔 높이 h는 꼭짓점에서 직사각형 밑면으로 내린 수직 길이이다.",
   "accessibilityDescription": "사각뿔 높이 h는 꼭짓점에서 직사각형 밑면으로 내린 수직 길이이다.",
   "sourceQuote": "사각뿔 모양의 그릇의 높이를 $h$라 하면 밑넓이가 $3a",
   "sourceConditions": [
     {
-      "id": "c0",
-      "condition": "원래 직육면체의 세 치수",
-      "mappedTo": [
-        "solids.0",
-        "dims.0",
-        "dims.1",
-        "dims.2"
-      ]
-    },
-    {
       "id": "c1",
       "condition": "사각뿔 밑면의 두 치수",
       "mappedTo": [
-        "solids.1",
-        "dims.3",
-        "dims.4"
+        "solids.0",
+        "dims.0",
+        "dims.1"
       ]
     },
     {
       "id": "c2",
       "condition": "사각뿔 부피에서 사용하는 수직 높이",
       "mappedTo": [
-        "dims.5"
+        "dims.2"
       ]
     }
   ],

@@ -701,7 +701,7 @@ window.questionBank = [
       "$x_1\\ne x_2$이면 $f(x_1)\\ne f(x_2)$이다."
     ],
     "answer": "②",
-    "solution": "$\\begin{aligned}\\text{① } &\\text{진수 } x-a>0\\text{이므로 정의역은 } \\{x\\mid x>a\\text{인 실수}\\}\\text{이고 치역은 실수 전체이다. (참)} \\\\\\text{② } &0<c<1\\text{일 때 } f(x)\\text{는 감소함수이므로 } x\\text{가 증가하면 } f(x)\\text{는 감소한다. (거짓)} \\\\\\text{③ } &g(x)=c^{x-b}+a\\text{는 } f(x)\\text{의 역함수이므로 } (g\\circ f)(x)=x\\text{이다. (참)} \\\\\\text{④ } &\\text{점근선의 방정식은 } x=a\\text{이다. (참)} \\\\\\text{⑤ } &\\text{로그함수는 일대일대응이므로 } x_1\\ne x_2\\text{이면 } f(x_1)\\ne f(x_2)\\text{이다. (참)}\\end{aligned}$\n따라서 틀린 것은 ②이다.",
+    "solution": "1번: 진수 조건은 $x-a>0$이다. 정의역은 $x>a$, 치역은 실수 전체이다.\n2번: $0<c<1$일 때 $f(x)$는 감소한다. 증가한다는 설명은 틀렸다.\n그림은 $a=1$, $c=\\frac12$인 예이다.\n3번: $g(x)=c^{x-b}+a$는 $f(x)$의 역함수이므로 $(g\\circ f)(x)=x$이다.\n4번: 점근선의 방정식은 $x=a$이다.\n5번: 로그함수는 일대일대응이므로 $x_1\\ne x_2$이면 $f(x_1)\\ne f(x_2)$이다.\n따라서 틀린 것은 ②이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "로그함수의 성질 판별 개념 문항으로 도형이 불필요하다."
@@ -1071,7 +1071,7 @@ window.questionBank = [
       "$\\log_3\\dfrac{11}{4}$"
     ],
     "answer": "④",
-    "solution": "$g$가 $f$의 역함수이므로 $g(4)=4 \\implies f(4)=4$, $g(6)=12 \\implies f(12)=6$이다.\n$\\begin{aligned}k\\log_3 4 + p &= 4 \\quad \\cdots \\text{㉠} \\\\k\\log_3 12 + p &= 6 \\quad \\cdots \\text{㉡}\\end{aligned}$\n㉡$-$㉠을 하면 $k(\\log_3 12 - \\log_3 4) = k\\log_3 3 = k = 2$이다.\n이를 ㉠에 대입하면 $p=4-2\\log_3 4$이므로\n$\\begin{aligned}\\frac{p}{k} &= \\frac{4-2\\log_3 4}{2} = 2 - \\log_3 4 = \\log_3 9 - \\log_3 4 = \\log_3\\frac{9}{4}\\end{aligned}$\n따라서 구하는 값은 ④이다.",
+    "solution": "$g$가 $f$의 역함수이므로 $g(4)=4 \\implies f(4)=4$이다.\n같은 방법으로 $g(6)=12 \\implies f(12)=6$이다.\n$$k\\log_3 4+p=4 \\quad \\cdots \\text{㉠}$$\n$$k\\log_3 12+p=6 \\quad \\cdots \\text{㉡}$$\n㉡에서 ㉠을 빼고 로그의 성질을 적용한다.\n$$k\\log_3\\frac{12}{4}=2 \\implies k=2$$\n이를 ㉠에 대입하면 $p=4-2\\log_3 4$이다.\n$$\\frac{p}{k}=2-\\log_3 4$$\n$$2-\\log_3 4=\\log_3\\frac94$$\n따라서 구하는 값은 ④이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "역함수 함숫값 조건으로 미정계수를 구하는 문항으로 도형이 불필요하다."
@@ -1649,7 +1649,7 @@ window.questionBank = [
       "$19$"
     ],
     "answer": "③",
-    "solution": "$f(x)=\\log_2|4x|=0$에서 $|4x|=1 \\implies x=\\pm\\dfrac{1}{4}$이므로 두 점 $A,B$ 사이의 거리는 $\\overline{AB}=\\dfrac{1}{4}-\\left(-\\dfrac{1}{4}\\right)=\\dfrac{1}{2}$이다.\n$f(x)=\\log_2|4x|=4$에서 $|4x|=16 \\implies x=\\pm 4$이므로 두 점 $C,D$ 사이의 거리는 $\\overline{CD}=4-(-4)=8$이다.\n사각형 $ACDB$는 윗변의 길이가 $\\dfrac{1}{2}$, 아랫변의 길이가 $8$, 높이가 $4$인 등변사다리꼴이므로 넓이는\n$\\begin{aligned}\\frac{1}{2}\\times\\left(\\frac{1}{2}+8\\right)\\times 4 &= 2\\times\\frac{17}{2} = 17\\end{aligned}$\n따라서 구하는 넓이는 ③이다.",
+    "solution": "$f(x)=\\log_2|4x|=0$에서 $|4x|=1 \\implies x=\\pm\\dfrac{1}{4}$이므로 두 점 $A,B$ 사이의 거리는 $\\overline{AB}=\\dfrac{1}{4}-\\left(-\\dfrac{1}{4}\\right)=\\dfrac{1}{2}$이다.\n$f(x)=\\log_2|4x|=4$에서 $|4x|=16 \\implies x=\\pm 4$이므로 두 점 $C,D$ 사이의 거리는 $\\overline{CD}=4-(-4)=8$이다.\n사각형 $ACDB$는 아랫변의 길이가 $\\dfrac{1}{2}$, 윗변의 길이가 $8$, 높이가 $4$인 등변사다리꼴이므로 넓이는\n$\\begin{aligned}\\frac{1}{2}\\times\\left(\\frac{1}{2}+8\\right)\\times 4 &= 2\\times\\frac{17}{2} = 17\\end{aligned}$\n따라서 구하는 넓이는 ③이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "절댓값 로그함수 교점으로 이루어진 사다리꼴 넓이 문항으로 발문에 도형이 없다."

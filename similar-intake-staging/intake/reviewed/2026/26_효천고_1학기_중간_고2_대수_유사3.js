@@ -426,7 +426,7 @@ window.questionBank = [
       "$\\dfrac{13}{12}$"
     ],
     "answer": "②",
-    "solution": "$\\dfrac{3\\pi}{2}<\\theta<2\\pi$는 제$4$사분면이므로 $\\cos\\theta > 0$이다. $\\begin{aligned} \\cos\\theta &= \\sqrt{1 - \\sin^2\\theta} = \\sqrt{1 - \\left(-\\frac{5}{13}\\right)^2} = \\frac{12}{13} \\\\ \\tan\\theta &= \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{-\\frac{5}{13}}{\\frac{12}{13}} = -\\frac{5}{12} \\end{aligned}$ 따라서 정답은 ②이다.",
+    "solution": "$\\dfrac{3\\pi}{2}<\\theta<2\\pi$는 제$4$사분면이므로 $\\cos\\theta > 0$이다.\n$$\\cos\\theta=\\sqrt{1-\\sin^2\\theta}=\\frac{12}{13}$$\n따라서 $\\sin\\theta=-\\dfrac{5}{13}$을 대입하면\n$$\\tan\\theta=\\frac{\\sin\\theta}{\\cos\\theta}=-\\frac{5}{12}$$\n정답은 ②이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."
@@ -804,7 +804,7 @@ window.questionBank = [
       "H22-A-02-EXPONENTIAL_FUNCTION",
       "H22-A-02-EXPONENTIAL_FUNCTION"
     ],
-    "content": "어느 정수 필터를 거치면 물속의 불순물 양은 $2$시간마다 $20\\%$씩 감소한다고 한다. 이 필터를 가동한 후 물속의 불순물 양이 처음의 $\\dfrac{1}{5}$ 이하가 되는 것은 $x$시간 후부터이다. 이때 $x$의 값은? (단, $\\log 2 = 0.3$으로 계산한다.)",
+    "content": "어느 정수 필터를 거치면 물속의 불순물 양은 $2$시간마다 $20\\%$씩 감소한다고 한다. 물속의 불순물 양은 시간에 따라 연속적으로 지수 감소한다고 가정한다. 이 필터를 가동한 후 물속의 불순물 양이 처음의 $\\dfrac{1}{5}$ 이하가 되는 것은 $x$시간 후부터이다. 주어진 근삿값 $\\log 2 = 0.3$을 사용하여 계산한 $x$의 값은?",
     "choices": [
       "$10$",
       "$11$",
@@ -813,7 +813,7 @@ window.questionBank = [
       "$14$"
     ],
     "answer": "⑤",
-    "solution": "처음 불순물 양을 $A$라 하면 $x$시간 후 남아 있는 양은 $A(0.8)^{\\frac{x}{2}}$이므로 $$A(0.8)^{\\frac{x}{2}} \\le \\frac{1}{5}A \\implies \\left(\\frac{8}{10}\\right)^{\\frac{x}{2}} \\le \\frac{2}{10}$$ 양변에 상용로그를 취하면 $\\begin{aligned} \\frac{x}{2}(3\\log 2 - 1) &\\le \\log 2 - 1 \\\\ \\frac{x}{2}(0.9 - 1) &\\le 0.3 - 1 \\\\ -0.05x &\\le -0.7 \\implies x \\ge 14 \\end{aligned}$ 따라서 $14$시간 후부터이므로 정답은 ⑤이다.",
+    "solution": "처음 불순물 양을 $A$라 하자. 연속적인 지수 감소로 모델링하면 $x$시간 후의 양은 $A(0.8)^{\\frac{x}{2}}$이다.\n처음 양의 $\\frac15$ 이하가 되려면 다음을 만족해야 한다.\n$$\\left(\\frac8{10}\\right)^{\\frac{x}{2}}\\le\\frac2{10}$$\n양변에 상용로그를 취한다.\n$$\\frac{x}{2}(3\\log 2-1)\\le\\log 2-1$$\n문제에서 준 근삿값 $\\log 2=0.3$을 대입한다.\n$$-0.05x\\le-0.7$$\n음수로 나누면 부등호가 바뀐다.\n$$x\\ge14$$\n따라서 주어진 근삿값으로 계산하면 $14$시간 후부터이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "수식·대수 조건으로 구성된 문항으로 발문 그림이 불필요함."

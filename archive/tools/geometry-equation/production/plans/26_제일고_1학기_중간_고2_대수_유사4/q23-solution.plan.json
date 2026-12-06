@@ -10,16 +10,14 @@
           "14",
           "1"
         ],
-        "domain": [
-          "-25",
-          "-2"
-        ],
+        "domain": {
+          "from": "-25",
+          "to": "-2",
+          "fromState": "NONE",
+          "toState": "OPEN"
+        },
         "color": "BLUE",
-        "label": "y=x+14",
-        "domainStates": [
-          "CLOSED",
-          "OPEN"
-        ]
+        "label": "y=x+14"
       },
       {
         "id": "g",
@@ -34,8 +32,8 @@
           "0"
         ],
         "color": "WARM",
-        "label": "g",
-        "base": "2"
+        "base": "2",
+        "hideLabel": true
       },
       {
         "id": "h",
@@ -47,11 +45,41 @@
         ],
         "domain": [
           "0",
-          "10"
+          "4"
         ],
         "color": "WARM",
-        "label": "h",
-        "base": "2"
+        "base": "2",
+        "hideLabel": true
+      },
+      {
+        "id": "n2",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-25",
+          "10"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "hideLabel": true
+      },
+      {
+        "id": "n4",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-25",
+          "10"
+        ],
+        "color": "VIOLET",
+        "style": "DASHED",
+        "hideLabel": true
       }
     ],
     "viewport": [
@@ -61,18 +89,6 @@
       13
     ],
     "overlays": {
-      "lines": [
-        {
-          "id": "n2",
-          "slope": "0",
-          "intercept": "2"
-        },
-        {
-          "id": "n4",
-          "slope": "0",
-          "intercept": "4"
-        }
-      ],
       "points": [
         {
           "id": "A",
@@ -98,12 +114,11 @@
       "condition": "$(0,4)$에서 $2$번, $0$과 $[4,12]$",
       "mappedTo": [
         "graphPlan.curves",
-        "graphPlan.overlays.lines",
         "graphPlan.overlays.points"
       ]
     }
   ],
-  "caption": "수평선 높이에 따라 조각 그래프를 만나는 수가 달라진다.",
+  "caption": "아래 점선 y=2에서는 3개, 위 점선 y=4에서는 2개의 교점이 생긴다. 오른쪽 가지는 y=4에 가까워질 뿐 닿지 않는다.",
   "newVisualInformation": [
     "대표적인 높이 2와 경계 높이 4에서 오른쪽 두 가지의 교점 수가 달라짐을 확인한다."
   ]

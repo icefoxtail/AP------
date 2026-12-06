@@ -36,20 +36,6 @@
         "label": "g",
         "base": "3",
         "shiftX": "4"
-      },
-      {
-        "id": "h",
-        "kind": "LINE",
-        "coefficients": [
-          "0",
-          "1"
-        ],
-        "domain": [
-          "0",
-          "14"
-        ],
-        "color": "GREEN",
-        "label": "y=x"
       }
     ],
     "viewport": [
@@ -63,7 +49,9 @@
         {
           "id": "A",
           "x": "4",
-          "y": "4"
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
         },
         {
           "id": "B",
@@ -74,6 +62,15 @@
           "id": "C",
           "x": "6",
           "y": "12"
+        }
+      ],
+      "lines": [
+        {
+          "id": "bisector",
+          "slope": "1",
+          "intercept": "0",
+          "label": "y=x",
+          "style": "DASHED"
         }
       ]
     },

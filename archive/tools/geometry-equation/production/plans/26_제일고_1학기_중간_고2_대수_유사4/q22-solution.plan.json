@@ -17,12 +17,11 @@
             }
           }
         ],
-        "integerPoints": true,
-        "label": "진수가 음수"
+        "label": "음수"
       },
       {
         "kind": "POINTS",
-        "label": "진수가 0",
+        "label": "0일 때",
         "points": [
           {
             "id": "P0",
@@ -36,7 +35,8 @@
             "hideName": true,
             "showValue": true
           }
-        ]
+        ],
+        "band": false
       },
       {
         "kind": "POINTS",
@@ -72,41 +72,40 @@
             "hideName": true,
             "showValue": true
           }
-        ]
+        ],
+        "band": false
       },
       {
         "kind": "POINTS",
-        "label": "진수가 음인 짝수",
+        "label": "실근0개",
         "points": [
           {
             "id": "P0",
             "value": "4",
             "hideName": true,
-            "showValue": true,
-            "style": "HOLLOW"
+            "showValue": true
           },
           {
             "id": "P1",
             "value": "6",
             "hideName": true,
-            "showValue": true,
-            "style": "HOLLOW"
+            "showValue": true
           },
           {
             "id": "P2",
             "value": "8",
             "hideName": true,
-            "showValue": true,
-            "style": "HOLLOW"
+            "showValue": true
           }
-        ]
+        ],
+        "band": false
       }
     ]
   },
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "이면 } A(n)<0\\text{이고",
+      "condition": "(n-2)(n-10)",
       "mappedTo": [
         "numberLine.rows"
       ]
@@ -115,5 +114,8 @@
   "caption": "두 근 2와 10 사이에서 진수의 부호가 음수이다.",
   "newVisualInformation": [
     "홀수는 부호에 상관없이 한 개이고, 사이의 짝수 4,6,8은 실근이 없음을 표시한다."
-  ]
+  ],
+  "numberLineCaption": {
+    "text": "근호 안의 수와 n제곱근의 개수"
+  }
 }
