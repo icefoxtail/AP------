@@ -1,0 +1,131 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "sourceQuote": "서답형 3.(단답형) 두 이차함수 $y=f(x)$, $y=g(",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "4",
+          "1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "domain": [
+      -8,
+      2
+    ],
+    "viewport": [
+      -9,
+      3,
+      -7,
+      28
+    ],
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "0",
+              "-8",
+              "-1"
+            ]
+          }
+        ],
+        "intersectionX": [
+          "-6",
+          "0"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -6,
+        -4
+      ],
+      "y": [
+        12
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-6",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "curveX": "-4",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "curveX": "0",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "GA",
+          "from": "A",
+          "axis": "x"
+        }
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -2,
+        "y": -4,
+        "marker": "NONE"
+      },
+      {
+        "id": "W",
+        "x": -4,
+        "y": 16,
+        "marker": "NONE"
+      }
+    ],
+    "coordinateBand": {
+      "hide": [
+        "V",
+        "W"
+      ]
+    }
+  },
+  "caption": "두 포물선의 그래프",
+  "accessibilityDescription": "위로 열린 f의 x절편은 −4와 0이고, 아래로 열린 g는 f와 (−6,12) 및 (0,0)에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "q19-1",
+      "condition": "아래로 볼록하며 주어진 두 x절편을 지나는 f",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "q19-2",
+      "condition": "위로 볼록하며 주어진 두 공통점을 지나는 g",
+      "mappedTo": "graphPlan.referenceCurves[0]"
+    },
+    {
+      "id": "q19-3",
+      "condition": "주어진 교점과 절편만 표시",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "위로 열린 f의 x절편은 −4와 0이고, 아래로 열린 g는 f와 (−6,12) 및 (0,0)에서 만난다."
+  ],
+  "hiddenPointNames": [
+    "V",
+    "W"
+  ],
+  "coordinatePlacement": "PANEL"
+}

@@ -1,0 +1,121 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "첫째 식의 그래프"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "-12",
+            "-11",
+            "1"
+          ],
+          "domain": [
+            -3,
+            14
+          ],
+          "viewport": [
+            -3,
+            14,
+            -49,
+            40
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": -1,
+              "y": 0
+            },
+            {
+              "id": "B",
+              "x": 12,
+              "y": 0
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "경계 사례의 두 해집합"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "rows": [
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": null,
+                  "hi": {
+                    "value": "-1",
+                    "state": "OPEN"
+                  }
+                },
+                {
+                  "lo": {
+                    "value": "12",
+                    "state": "OPEN"
+                  },
+                  "hi": null
+                }
+              ],
+              "label": "첫째",
+              "hideSetLabel": true
+            },
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "1",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "12",
+                    "state": "OPEN"
+                  }
+                }
+              ],
+              "label": "둘째 경계",
+              "hideSetLabel": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "끝점 $12$를 포함하지 않으므로 공통해가 없다.) 따라서",
+  "caption": "경계 사례 t=12에서 첫째 해집합 x<−1 또는 x>12와 둘째 해집합 1<x<12는 겹치지 않는다.",
+  "newVisualInformation": [
+    "둘째 구간의 오른쪽 끝이 12인 경계에서 열린 끝점끼리 닿아 공통해가 없다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "graph",
+      "condition": "첫째 식의 그래프",
+      "mappedTo": [
+        "panels[0].plan.graphPlan"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "해집합의 열린 또는 닫힌 경계를 표시한다.",
+      "mappedTo": [
+        "panels[1].plan.numberLine.rows"
+      ]
+    }
+  ]
+}

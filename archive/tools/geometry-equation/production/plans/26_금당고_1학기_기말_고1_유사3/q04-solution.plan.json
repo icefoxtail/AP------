@@ -1,0 +1,99 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "포물선과 x축"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "-12",
+            "-1",
+            "1"
+          ],
+          "domain": [
+            -5,
+            6
+          ],
+          "viewport": [
+            -5,
+            6,
+            -14,
+            23
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": -3,
+              "y": 0
+            },
+            {
+              "id": "B",
+              "x": 4,
+              "y": 0
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "해가 놓이는 범위"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "rows": [
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "-3",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "4",
+                    "state": "OPEN"
+                  }
+                }
+              ],
+              "hideSetLabel": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "좌변을 인수분해하면 $(x+3)(x-4)<0$이다. $x=",
+  "caption": "그래프가 x축 아래인 구간은 −3<x<4이다.",
+  "newVisualInformation": [
+    "위로 열린 이차함수의 x축 아래 부분과 열린 수직선 범위를 대응한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "graph",
+      "condition": "포물선과 x축",
+      "mappedTo": [
+        "panels[0].plan.graphPlan"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "해집합의 열린 또는 닫힌 경계를 표시한다.",
+      "mappedTo": [
+        "panels[1].plan.numberLine.rows"
+      ]
+    }
+  ]
+}

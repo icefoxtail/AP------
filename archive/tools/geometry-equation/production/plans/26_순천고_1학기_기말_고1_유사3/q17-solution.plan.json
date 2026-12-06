@@ -1,0 +1,59 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-5",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "6",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "-2",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "3",
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "절댓값의 기준점과 해의 범위"
+  },
+  "caption": "절댓값의 기준점과 해의 범위",
+  "accessibilityDescription": "수직선에 부호가 바뀌는 −2와 3, 양 끝을 포함하는 해의 범위 −5에서 6을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "q17-1",
+      "condition": "부등식을 만족하는 닫힌 구간",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "절댓값 안이 $0$이 되는 $x=-2, 3$을 기준으로 구간을"
+    },
+    {
+      "id": "q17-2",
+      "condition": "절댓값 내부의 부호가 바뀌는 두 점",
+      "mappedTo": "numberLine.rows[1].points"
+    }
+  ],
+  "newVisualInformation": [
+    "수직선에 부호가 바뀌는 −2와 3, 양 끝을 포함하는 해의 범위 −5에서 6을 나타낸다."
+  ]
+}

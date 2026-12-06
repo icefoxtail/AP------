@@ -1,0 +1,79 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "1",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-1",
+        "y": "-1/2",
+        "marker": "NONE"
+      },
+      {
+        "id": "W",
+        "x": "-3",
+        "y": "9/2",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-4",
+        "-2"
+      ],
+      "y": []
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": [
+          "0",
+          "-3",
+          "-1/2"
+        ],
+        "intersectionX": [
+          "-4",
+          "0"
+        ]
+      }
+    ]
+  },
+  "caption": "두 포물선의 개형",
+  "accessibilityDescription": "아래로 볼록한 포물선과 위로 볼록한 포물선이 서로 만난다. 가로축에 발문에서 주어진 위치가 표시된다.",
+  "sourceQuote": "아래로 볼록한 포물선 $y=f(x)$는",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "f 아래로 볼록, x절편 −2와 0",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "g",
+      "condition": "g 위로 볼록, −4와 0에서 만나고 그 사이에 위쪽",
+      "mappedTo": "graphPlan.referenceCurves[0]"
+    },
+    {
+      "id": "axis",
+      "condition": "문제에 주어진 교점·절편 x 위치",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    }
+  ],
+  "newVisualInformation": [
+    "동일 조건을 만족하는 포물선의 개형만 나타낸다. 개별 계수와 꼭짓점 좌표는 학생에게 표시하지 않는다."
+  ]
+}

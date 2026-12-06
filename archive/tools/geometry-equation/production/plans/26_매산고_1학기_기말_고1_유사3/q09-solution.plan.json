@@ -1,0 +1,85 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "caption": "닫힌구간에서 포물선의 양 끝 비교",
+  "accessibilityDescription": "포물선의 꼭짓점과 주어진 양 끝을 표시하여 오른쪽 끝값이 더 큼을 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "비교식 g(x)=2x²−4x+5",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    },
+    {
+      "id": "ends",
+      "condition": "정의역은 닫힌구간 −1≤x≤4",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점과 주어진 양 끝을 표시하여 오른쪽 끝값이 더 큼을 비교한다."
+  ],
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "domain": [
+      -1,
+      4
+    ],
+    "viewport": [
+      -1,
+      4,
+      0,
+      24
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        -1,
+        4
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": -1,
+        "y": 11
+      },
+      {
+        "id": "R",
+        "x": 4,
+        "y": 21
+      },
+      {
+        "id": "V",
+        "x": 1,
+        "y": 3
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1,
+        4
+      ],
+      "y": [
+        3,
+        11,
+        21
+      ]
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-4",
+          "2"
+        ]
+      }
+    ]
+  },
+  "coordinatePlacement": "PANEL",
+  "sourceQuote": "주어진 부등식을 정리하면 $2x^2-4x+5\\le k$이다. $g"
+}

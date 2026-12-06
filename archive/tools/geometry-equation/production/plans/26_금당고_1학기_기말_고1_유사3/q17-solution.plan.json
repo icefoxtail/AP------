@@ -1,0 +1,42 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SLOTS",
+    "slots": [
+      {
+        "title": "처음3회",
+        "count": "176"
+      },
+      {
+        "title": "넷째",
+        "count": "7"
+      },
+      {
+        "title": "다섯째",
+        "count": "6"
+      }
+    ]
+  },
+  "sourceQuote": "$4$회째에는 비어 있는 $7$개 바구니 중 하나가 나와야",
+  "caption": "3회 직후 공이 든 바구니가 하나인 경우를 모아 세고, 이어 4회와 5회에 빈 바구니를 고른다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "8+168로 센 첫 세 회",
+      "mappedTo": "chart.slots[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "4회째 빈 바구니 7개",
+      "mappedTo": "chart.slots[1]"
+    },
+    {
+      "id": "c3",
+      "condition": "5회째 빈 바구니 6개",
+      "mappedTo": "chart.slots[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "첫 세 회를 한 블록으로 묶어 처음 목표에 이르는 두 번의 증가를 연결한다."
+  ]
+}

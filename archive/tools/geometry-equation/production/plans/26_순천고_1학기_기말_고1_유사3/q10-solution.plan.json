@@ -1,0 +1,56 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-5",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "-4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "C",
+            "value": "-5",
+            "hideName": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "D",
+            "value": "-4",
+            "hideName": true,
+            "style": "HOLLOW"
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "하한의 위치"
+  },
+  "caption": "하한의 위치",
+  "accessibilityDescription": "−5는 허용되지만 하한이 −4이면 정수 −4가 빠진다.",
+  "sourceConditions": [
+    {
+      "id": "q10-1",
+      "condition": "가장 작은 정수해가 −4인 하한의 범위",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "첫째 부등식 $4x+5>6x$에서 $2x<5 \\implies "
+    }
+  ],
+  "newVisualInformation": [
+    "−5는 허용되지만 하한이 −4이면 정수 −4가 빠진다."
+  ]
+}

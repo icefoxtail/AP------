@@ -1,0 +1,66 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "150",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "100",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "400",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "섭취량의 공통 범위"
+  },
+  "caption": "섭취량의 공통 범위",
+  "accessibilityDescription": "열량으로 얻은 150의 상한과 단백질로 얻은 100의 하한을 같은 수직선에서 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "q9-1",
+      "condition": "열량과 무게의 범위",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "식품 A의 무게를 $x\\text{g}$이라 하면 B의 무게는 "
+    },
+    {
+      "id": "q9-2",
+      "condition": "단백질과 무게의 범위",
+      "mappedTo": "numberLine.rows[1].pieces"
+    },
+    {
+      "id": "q9-3",
+      "condition": "두 조건의 교집합",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "열량으로 얻은 150의 상한과 단백질로 얻은 100의 하한을 같은 수직선에서 비교한다."
+  ]
+}

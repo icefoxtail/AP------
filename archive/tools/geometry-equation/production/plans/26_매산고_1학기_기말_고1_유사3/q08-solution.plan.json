@@ -1,0 +1,70 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "마지막 날을 포함하는 날짜의 범위",
+  "accessibilityDescription": "마지막 날을 빼면 부족하고 포함하면 충분하다는 조건을 따로 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "lower",
+      "condition": "9개씩 먹는 기간의 용량 조건에서 x≥25",
+      "mappedTo": [
+        "numberLine.rows[0].pieces"
+      ]
+    },
+    {
+      "id": "upper",
+      "condition": "마지막 날 전에는 다 먹지 못하므로 x<34",
+      "mappedTo": [
+        "numberLine.rows[1].pieces"
+      ]
+    },
+    {
+      "id": "overlap",
+      "condition": "두 조건을 만족하는 정수 일수",
+      "mappedTo": [
+        "numberLine.rows[2].integerPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "마지막 날을 빼면 부족하고 포함하면 충분하다는 조건을 따로 비교한다."
+  ],
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "최소 일수",
+        "pieces": [
+          {
+            "lo": {
+              "value": "25",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "최대 일수",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "34",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 정수",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "마지막 날을 포함하는 날짜의 범위"
+  }
+}

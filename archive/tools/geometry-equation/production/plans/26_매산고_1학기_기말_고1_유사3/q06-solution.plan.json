@@ -1,0 +1,70 @@
+{
+  "capability": "number-line-figure-v1",
+  "caption": "두 부등식의 공통 범위",
+  "accessibilityDescription": "열린 2와 닫힌 8 사이에서 두 조건을 함께 만족하는 정수점을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "첫째 부등식의 해 x≤8",
+      "mappedTo": [
+        "numberLine.rows[0].pieces"
+      ]
+    },
+    {
+      "id": "second",
+      "condition": "둘째 부등식의 해 x>2",
+      "mappedTo": [
+        "numberLine.rows[1].pieces"
+      ]
+    },
+    {
+      "id": "overlap",
+      "condition": "공통 범위의 정수점",
+      "mappedTo": [
+        "numberLine.rows[2].integerPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "열린 2와 닫힌 8 사이에서 두 조건을 함께 만족하는 정수점을 표시한다."
+  ],
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "첫째",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "8",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "둘째",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 정수",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 부등식의 공통 범위"
+  }
+}

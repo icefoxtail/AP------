@@ -1,0 +1,124 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "첫째와 둘째의 좌변 정리"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "-12",
+                "3"
+              ]
+            }
+          ],
+          "referenceCurves": [
+            {
+              "id": "g",
+              "pieces": [
+                {
+                  "coefficients": [
+                    "-18",
+                    "2"
+                  ]
+                }
+              ],
+              "name": "g",
+              "intersectionX": [
+                "-6"
+              ]
+            }
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": 4,
+              "y": 0
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              9
+            ],
+            "y": []
+          },
+          "functionName": "f"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "해가 놓이는 범위"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "rows": [
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "4",
+                    "state": "OPEN"
+                  },
+                  "hi": null
+                }
+              ],
+              "label": "첫째",
+              "hideSetLabel": true
+            },
+            {
+              "kind": "SET",
+              "pieces": [
+                {
+                  "lo": null,
+                  "hi": {
+                    "value": "9",
+                    "state": "OPEN"
+                  }
+                }
+              ],
+              "label": "둘째",
+              "hideSetLabel": true
+            },
+            {
+              "kind": "RESULT",
+              "label": "공통",
+              "hideSetLabel": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "두 조건을 동시에 만족하는 범위는 $4<x<9$이다. 정답",
+  "caption": "첫째는 f(x)=3x−12>0, 둘째는 g(x)=2x−18<0과 같다. 그래프와 수직선을 비교하면 공통 해는 4<x<9이다.",
+  "newVisualInformation": [
+    "서로 반대 방향으로 열린 해집합과 공통 범위"
+  ],
+  "sourceConditions": [
+    {
+      "id": "graph",
+      "condition": "첫째와 둘째의 좌변 정리",
+      "mappedTo": [
+        "panels[0].plan.graphPlan"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "해집합의 열린 또는 닫힌 경계를 표시한다.",
+      "mappedTo": [
+        "panels[1].plan.numberLine.rows"
+      ]
+    }
+  ]
+}

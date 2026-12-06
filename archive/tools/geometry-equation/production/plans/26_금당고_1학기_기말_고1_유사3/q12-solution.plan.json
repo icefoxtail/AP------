@@ -1,0 +1,45 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "A",
+      "children": [
+        {
+          "label": "B",
+          "children": [
+            {
+              "label": "C 4가지"
+            },
+            {
+              "label": "D→C 24가지"
+            }
+          ]
+        },
+        {
+          "label": "D",
+          "children": [
+            {
+              "label": "C 6가지"
+            },
+            {
+              "label": "B→C 4가지"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sourceQuote": "같은 지역을 중복 방문하지 않고 $C$에 도착하는 경로는",
+  "caption": "A 다음에 B 또는 D를 지나는지로 나눈다. 끝의 수는 해당 방문 순서에 속하는 도로 선택의 수이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 방문 지역에 따라 네 중복 없는 방문 순서와 4, 24, 6, 4가지로 나뉜다.",
+      "mappedTo": "chart.root.children"
+    }
+  ],
+  "newVisualInformation": [
+    "첫 방문 지역에 따라 네 중복 없는 방문 순서와 4, 24, 6, 4가지로 나뉜다."
+  ]
+}

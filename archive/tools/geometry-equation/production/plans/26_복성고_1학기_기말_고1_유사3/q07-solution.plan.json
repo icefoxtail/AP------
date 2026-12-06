@@ -1,0 +1,65 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "label": "첫째 부등식"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "1/2",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "둘째 부등식"
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위"
+      }
+    ]
+  },
+  "caption": "두 일차부등식이 동시에 성립하는 범위다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째 부등식에서 x는 −4 이상",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 부등식에서 x는 1/2 이하",
+      "mappedTo": [
+        "numberLine.rows.1.pieces"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "두 조건의 공통 범위",
+      "mappedTo": [
+        "numberLine.rows.2.kind"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 일차부등식이 동시에 성립하는 범위다."
+  ]
+}

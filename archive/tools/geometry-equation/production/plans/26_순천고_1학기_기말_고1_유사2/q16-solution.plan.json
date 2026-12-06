@@ -1,0 +1,84 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "4"
+      ],
+      "y": [
+        "1",
+        "2",
+        "5",
+        "6"
+      ]
+    },
+    "functionName": "f",
+    "formula": "x^2-4x+5",
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "curveX": "0",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "curveX": "1",
+          "coordinates": true
+        },
+        {
+          "id": "S",
+          "curveX": "2+sqrt(5)",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "왼쪽의 x=1에서는 끝점 두 높이가 5와 2이고, 오른쪽의 x=2+√5에서는 꼭짓점과 오른쪽 끝점의 높이가 1과 6이다.",
+  "accessibilityDescription": "위로 열린 포물선 위에 왼쪽 끝점, 두 가지 오른쪽 끝점과 꼭짓점을 표시해 두 경우의 높이를 비교한다.",
+  "sourceQuote": "대칭축은 $x=2$이다.",
+  "sourceConditions": [
+    {
+      "id": "vertex",
+      "condition": "대칭축 x=2와 꼭짓점 높이 1",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "f",
+      "condition": "이차함수 y=x²−4x+5",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "cases",
+      "condition": "x=0, x=1과 x=2+√5에서의 함수값",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 가지의 끝점과 오른쪽 가지의 끝점을 같은 꼭짓점 높이와 대조한다."
+  ]
+}

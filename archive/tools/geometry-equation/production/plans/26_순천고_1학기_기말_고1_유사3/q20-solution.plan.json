@@ -1,0 +1,73 @@
+{
+  "capability": "polynomial-spike-v1",
+  "sourceQuote": "가격을 $10$원씩 올린 횟수를 정수 $x$라 하면 판매량은 ",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "60000",
+      "5000",
+      "-100"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        60
+      ]
+    },
+    "domain": [
+      0,
+      60
+    ],
+    "viewport": [
+      -5,
+      65,
+      -10000,
+      140000
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 25,
+        "y": 122500
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "y": [
+        20000,
+        40000,
+        60000,
+        80000,
+        100000,
+        120000
+      ]
+    },
+    "applicationAxes": true
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "하루 이익이 최대가 되는 지점",
+  "accessibilityDescription": "가격 인상 횟수 25에서 하루 이익의 포물선이 허용 구간 안의 최고점에 이른다.",
+  "sourceConditions": [
+    {
+      "id": "q20-1",
+      "condition": "하루 이익의 이차식",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "q20-2",
+      "condition": "허용 구간의 이익 최대점",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "newVisualInformation": [
+    "가격 인상 횟수 25에서 하루 이익의 포물선이 허용 구간 안의 최고점에 이른다."
+  ]
+}
