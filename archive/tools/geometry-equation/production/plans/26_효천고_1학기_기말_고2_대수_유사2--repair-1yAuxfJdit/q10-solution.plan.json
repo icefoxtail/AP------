@@ -10,28 +10,28 @@
     ],
     "phasePi": "-1",
     "sourceDomain": {
-      "kind": "INTERVAL_PI",
-      "rangePi": [
-        "1/4",
-        "7/4"
-      ],
-      "states": [
-        "CLOSED",
-        "CLOSED"
-      ]
+      "kind": "ALL_REALS_WITH_TAN_POLES"
     },
     "axisTickPi": true,
     "axisTickValues": {
       "x": [
-        "1/2",
         "3/4",
-        "1",
-        "3/2"
+        "1"
       ],
       "y": [
         "-2"
       ]
-    }
+    },
+    "domain": [
+      1.6,
+      4.7
+    ],
+    "viewport": [
+      0,
+      6,
+      -6,
+      6
+    ]
   },
   "caption": "두 점근선과 가운데 영점에서 찾는 주기와 위치",
   "accessibilityDescription": "π/2와 3π/2 사이가 한 주기이다. 중간의 x=π에서 0을 지나고 x=3π/4의 높이는 −2이다.",
@@ -44,7 +44,10 @@
     {
       "id": "q10-2",
       "condition": "이웃한 두 점근선과 가운데 영점",
-      "mappedTo": "graphPlan.axisTickValues.x"
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.axisTickValues.x"
+      ]
     },
     {
       "id": "q10-3",

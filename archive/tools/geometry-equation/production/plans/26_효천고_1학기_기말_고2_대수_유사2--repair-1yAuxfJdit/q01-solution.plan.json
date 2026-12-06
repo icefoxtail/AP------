@@ -126,19 +126,16 @@
         "from": "A",
         "to": "B",
         "side": "CCW",
-        "highlight": false,
+        "highlight": true,
         "label": "6pi",
         "labelKind": "MATH"
       }
     ],
-    "dimensions": [
+    "expressionLabels": [
       {
         "id": "r",
-        "from": "O",
-        "to": "A",
-        "label": "9",
-        "side": "BELOW",
-        "style": "BAR",
+        "ownerSegment": "oa",
+        "text": "9",
         "factRole": "GIVEN"
       }
     ]
@@ -158,7 +155,7 @@
     {
       "id": "q1-2",
       "condition": "반지름 길이 9",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": "planeMarks.expressionLabels[0]"
     }
   ],
   "newVisualInformation": [

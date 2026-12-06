@@ -32,7 +32,8 @@
         "coefficients": [
           "-16",
           "9"
-        ]
+        ],
+        "style": "SOLID"
       },
       {
         "id": "q",
@@ -46,12 +47,13 @@
         "coefficients": [
           "16",
           "9"
-        ]
+        ],
+        "style": "DASHED"
       },
       {
         "id": "r",
         "kind": "LINE",
-        "label": "l",
+        "label": "x+9y=3",
         "domain": [
           "-3",
           "3"
@@ -65,10 +67,7 @@
       }
     ],
     "axisTickValues": {
-      "x": [
-        -2,
-        2
-      ],
+      "x": [],
       "y": []
     },
     "overlays": {
@@ -76,12 +75,14 @@
         {
           "id": "A",
           "x": "-2",
-          "y": "-2"
+          "y": "-2",
+          "coordinates": true
         },
         {
           "id": "B",
           "x": "2",
-          "y": "2"
+          "y": "2",
+          "coordinates": true
         }
       ]
     }

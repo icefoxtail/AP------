@@ -167,26 +167,6 @@
     }
   ],
   "planeMarks": {
-    "dimensions": [
-      {
-        "id": "bc",
-        "from": "B",
-        "to": "C",
-        "label": "sqrt(17)",
-        "side": "ABOVE",
-        "style": "BAR",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "cd",
-        "from": "D",
-        "to": "C",
-        "label": "sqrt(17)",
-        "side": "BELOW",
-        "style": "BAR",
-        "factRole": "DERIVED_INTERMEDIATE"
-      }
-    ],
     "angles": [
       {
         "id": "a1",
@@ -211,6 +191,16 @@
         "label": "θ",
         "labelKind": "MATH",
         "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "equal",
+        "count": 1,
+        "segments": [
+          "sBC",
+          "sCD"
+        ]
       }
     ]
   },
@@ -240,7 +230,7 @@
     {
       "id": "q14-3",
       "condition": "같은 원주각이 보는 같은 두 현",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": "planeMarks.equalLengths[0]"
     }
   ],
   "newVisualInformation": [

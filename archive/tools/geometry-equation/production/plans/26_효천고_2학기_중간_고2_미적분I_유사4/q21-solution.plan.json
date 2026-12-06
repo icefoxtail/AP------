@@ -4,7 +4,7 @@
     "family": "multi-curve",
     "viewport": [
       -0.22,
-      2.25,
+      2.7,
       -0.45,
       3.5
     ],
@@ -37,7 +37,7 @@
       {
         "id": "t",
         "kind": "LINE",
-        "label": "y=t(x)",
+        "label": "y=x-11/16",
         "domain": [
           "1/5",
           "2"
@@ -46,12 +46,12 @@
         "coefficients": [
           "-11/16",
           "1"
-        ]
+        ],
+        "style": "DASHED"
       }
     ],
     "axisTickValues": {
       "x": [
-        "3/2",
         2
       ],
       "y": []
@@ -71,7 +71,8 @@
         {
           "id": "C",
           "x": "3/2",
-          "y": "13/16"
+          "y": "13/16",
+          "coordinates": true
         }
       ],
       "guides": [

@@ -181,14 +181,13 @@
         "side": "BELOW",
         "style": "BAR",
         "factRole": "GIVEN"
-      },
+      }
+    ],
+    "expressionLabels": [
       {
         "id": "ah",
-        "from": "A",
-        "to": "H",
-        "label": "5",
-        "side": "RIGHT",
-        "style": "BAR",
+        "ownerSegment": "alt",
+        "text": "5",
         "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
@@ -214,7 +213,10 @@
     {
       "id": "q3-1",
       "condition": "주어진 두 변 길이와 계산한 높이",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": [
+        "planeMarks.dimensions",
+        "planeMarks.expressionLabels"
+      ]
     },
     {
       "id": "q3-2",

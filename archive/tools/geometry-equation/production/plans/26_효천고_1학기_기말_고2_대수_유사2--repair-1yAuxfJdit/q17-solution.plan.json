@@ -246,42 +246,34 @@
     }
   ],
   "planeMarks": {
-    "dimensions": [
+    "expressionLabels": [
       {
         "id": "ce",
-        "from": "E",
-        "to": "C",
-        "label": "16",
-        "side": "BELOW",
-        "style": "BAR",
+        "ownerSegment": "sCE",
+        "text": "16",
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "de",
-        "from": "D",
-        "to": "E",
-        "label": "20",
-        "side": "BELOW",
-        "style": "BAR",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "eb",
-        "from": "E",
-        "to": "B",
-        "label": "20",
-        "side": "RIGHT",
-        "style": "BAR",
+        "ownerSegment": "sED",
+        "text": "20",
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "bd",
-        "from": "D",
-        "to": "B",
-        "label": "25",
-        "side": "LEFT",
-        "style": "BAR",
+        "ownerSegment": "crease",
+        "text": "25",
         "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eq",
+        "count": 1,
+        "segments": [
+          "sED",
+          "sBE"
+        ]
       }
     ]
   },
@@ -308,11 +300,16 @@
     {
       "id": "q17-3",
       "condition": "넓이·등비조건으로 얻은 주요 길이들",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": [
+        "planeMarks.expressionLabels",
+        "planeMarks.equalLengths[0]"
+      ]
     }
   ],
   "newVisualInformation": [
     "E에서 D까지 길이와 E에서 B까지 길이는 모두 20이다. C에서 E까지 16과 이 길이로 대각선 BD=25가 정해진다."
   ],
-  "sourceQuote": "평행선 $\\mathrm{AB}, \\mathrm{DC}$ 사이의"
+  "sourceQuote": "평행선 $\\mathrm{AB}, \\mathrm{DC}$ 사이의",
+  "displayCircles": [],
+  "displayLines": []
 }

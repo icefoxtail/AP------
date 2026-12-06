@@ -334,8 +334,8 @@
     }
   ],
   "coordinateCanvas": {
-    "width": 560,
-    "height": 450
+    "width": 540,
+    "height": 430
   },
   "planeMarks": {
     "arcs": [
@@ -357,16 +357,15 @@
           "B"
         ],
         "value": 30,
-        "label": "30",
         "arcs": 1,
         "style": "ARC",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "noLabel": true
       }
     ],
     "regions": [
       {
         "id": "areaS",
-        "label": "S",
         "fill": "LIGHT",
         "factRole": "GIVEN",
         "shapes": [
@@ -377,12 +376,10 @@
               "B"
             ]
           }
-        ],
-        "labelPlacement": "AUTO_LEADER"
+        ]
       },
       {
         "id": "areaT",
-        "label": "T",
         "fill": "LIGHT",
         "factRole": "GIVEN",
         "shapes": [
@@ -393,8 +390,7 @@
               "C"
             ]
           }
-        ],
-        "labelPlacement": "AUTO_LEADER"
+        ]
       }
     ],
     "pathLabels": [
@@ -463,5 +459,7 @@
   ],
   "newVisualInformation": [
     "교점의 배치 및 두 영역을 한 그림에서 구별한다."
-  ]
+  ],
+  "displayLines": [],
+  "displayCircles": []
 }

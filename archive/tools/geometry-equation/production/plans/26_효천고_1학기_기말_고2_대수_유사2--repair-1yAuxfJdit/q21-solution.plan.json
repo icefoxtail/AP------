@@ -108,7 +108,7 @@
         "from": "A",
         "to": "B",
         "side": "CCW",
-        "highlight": false,
+        "highlight": true,
         "label": "5θ",
         "labelKind": "MATH"
       }
@@ -127,14 +127,11 @@
         "factRole": "DERIVED_INTERMEDIATE"
       }
     ],
-    "dimensions": [
+    "expressionLabels": [
       {
         "id": "r",
-        "from": "O",
-        "to": "A",
-        "label": "5",
-        "side": "BELOW",
-        "style": "BAR",
+        "ownerSegment": "oa",
+        "text": "5",
         "factRole": "GIVEN"
       }
     ]
@@ -144,12 +141,15 @@
     "height": 455
   },
   "caption": "호까지 포함해야 하는 부채꼴 둘레",
-  "accessibilityDescription": "부채꼴의 둘레는 반지름 두 개와 길이 5θ인 호로 이루어진다. 각 θ는 수치 크기를 재는 그림이 아니라 기호 관계를 나타낸 개형이다.",
+  "accessibilityDescription": "부채꼴의 둘레는 반지름 두 개와 길이 5θ인 호로 이루어진다. 각 θ는 수치 크기를 재는 그림이 아니라 기호 관계를 나타낸 개형이다. 중심각은 기호 θ로 그린 개략도이다.",
   "sourceConditions": [
     {
       "id": "q21-1",
       "condition": "둘레에 포함되는 호의 길이 표기와 반지름 5",
-      "mappedTo": "planeMarks.arcs"
+      "mappedTo": [
+        "planeMarks.arcs",
+        "planeMarks.expressionLabels[0]"
+      ]
     },
     {
       "id": "q21-2",

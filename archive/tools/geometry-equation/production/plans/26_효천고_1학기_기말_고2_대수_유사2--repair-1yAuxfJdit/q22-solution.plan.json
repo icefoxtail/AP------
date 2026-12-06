@@ -268,26 +268,6 @@
     }
   ],
   "planeMarks": {
-    "dimensions": [
-      {
-        "id": "od",
-        "from": "D",
-        "to": "O",
-        "label": "4",
-        "side": "LEFT",
-        "style": "BAR",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "oc",
-        "from": "O",
-        "to": "C",
-        "label": "sqrt(21)",
-        "side": "RIGHT",
-        "style": "BAR",
-        "factRole": "DERIVED_INTERMEDIATE"
-      }
-    ],
     "angles": [
       {
         "id": "d",
@@ -299,6 +279,20 @@
         "value": 60,
         "label": "60",
         "labelKind": "DEGREE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "od",
+        "ownerSegment": "sOD",
+        "text": "4",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "oc",
+        "ownerSegment": "sOC",
+        "text": "sqrt(21)",
         "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
@@ -324,7 +318,7 @@
     {
       "id": "q22-2",
       "condition": "OD와 OC의 계산 길이",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": "planeMarks.expressionLabels"
     },
     {
       "id": "q22-3",
@@ -335,5 +329,6 @@
   "newVisualInformation": [
     "대각선 반쪽 OD=4, 각 CDO=60도이다. OC=√21은 그 각의 대변이므로 사인법칙으로 외접원의 반지름을 구한다."
   ],
-  "sourceQuote": "평행사변형의 두 대각선은 서로 다른 것을 이등분하므로 $\\ov"
+  "sourceQuote": "평행사변형의 두 대각선은 서로 다른 것을 이등분하므로 $\\ov",
+  "displayLines": []
 }

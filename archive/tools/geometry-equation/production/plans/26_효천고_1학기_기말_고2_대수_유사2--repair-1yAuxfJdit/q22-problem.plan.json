@@ -219,39 +219,38 @@
     }
   ],
   "planeMarks": {
-    "dimensions": [
+    "expressionLabels": [
       {
         "id": "bc",
-        "from": "B",
-        "to": "C",
-        "label": "7",
-        "side": "RIGHT",
-        "style": "BAR",
+        "ownerSegment": "sBC",
+        "text": "7",
         "factRole": "GIVEN"
       },
       {
         "id": "cd",
-        "from": "D",
-        "to": "C",
-        "label": "5",
-        "side": "BELOW",
-        "style": "BAR",
+        "ownerSegment": "sCD",
+        "text": "5",
         "factRole": "GIVEN"
-      },
+      }
+    ],
+    "pathLabels": [
       {
         "id": "bd",
-        "from": "B",
-        "to": "D",
+        "points": [
+          "B",
+          "O",
+          "D"
+        ],
         "label": "8",
-        "side": "LEFT",
-        "style": "BAR",
+        "value": "8",
+        "side": "RIGHT",
         "factRole": "GIVEN"
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 650,
-    "height": 455
+    "width": 460,
+    "height": 440
   },
   "caption": "평행사변형과 대각선의 교점",
   "accessibilityDescription": "평행사변형의 두 대각선이 O에서 만난다. 주어진 변 7, 5와 대각선 8만 적으며 외접원의 값은 표시하지 않는다.",
@@ -264,7 +263,10 @@
     {
       "id": "q22-2",
       "condition": "주어진 BC,CD,BD 길이만 표시",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": [
+        "planeMarks.expressionLabels",
+        "planeMarks.pathLabels"
+      ]
     }
   ],
   "newVisualInformation": [

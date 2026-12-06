@@ -3,29 +3,26 @@
   "graphPlan": {
     "family": "multi-curve",
     "viewport": [
-      -2.65,
+      -3.7,
       2.7,
-      -13,
+      -15,
       25
     ],
     "curves": [
       {
         "id": "g",
         "kind": "EXPRESSION",
-        "label": "y=g(x)",
         "domain": [
           "-5/2",
           "5/2"
         ],
         "color": "BLUE",
-        "expression": "4*(x-1)^2*(x+2)"
+        "expression": "4*(x-1)^2*(x+2)",
+        "hideLabel": true
       }
     ],
     "axisTickValues": {
-      "x": [
-        -2,
-        1
-      ],
+      "x": [],
       "y": []
     },
     "overlays": {
@@ -33,14 +30,25 @@
         {
           "id": "A",
           "x": "-2",
-          "y": "0"
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
         },
         {
           "id": "B",
           "x": "1",
-          "y": "0"
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
         }
       ]
+    },
+    "axisTitles": {
+      "y": "도함수 값"
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/6"
     }
   },
   "sourceQuote": "$(x-1)^2$을 인수로 가지며",

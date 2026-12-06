@@ -1,30 +1,38 @@
 {
-  "capability": "trigonometric-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "trigonometric",
-    "function": "SIN",
-    "coefficients": [
-      "1",
-      "3",
-      "0"
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "abs(sin(3*pi*x))",
+        "domain": [
+          "-1/9",
+          "7/9"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
     ],
-    "phasePi": "0",
-    "sourceDomain": {
-      "kind": "INTERVAL_PI",
-      "rangePi": [
-        "0",
-        "2/3"
-      ],
-      "states": [
-        "CLOSED",
-        "CLOSED"
-      ]
+    "viewport": [
+      -0.2,
+      0.96,
+      -0.12,
+      1.2
+    ],
+    "axisTitles": {
+      "x": "x(파이)",
+      "y": "y"
     },
-    "axisTickPi": true,
-    "absolute": true,
+    "axisScale": {
+      "x": 2,
+      "y": 1
+    },
     "axisTickValues": {
       "x": [
-        "1/3"
+        "1/3",
+        "2/3"
       ],
       "y": [
         "1"
@@ -32,12 +40,12 @@
     }
   },
   "caption": "절댓값을 취하면 반주기마다 같은 모양",
-  "accessibilityDescription": "0에서 2π/3까지 절댓값 사인 함수의 같은 봉우리가 두 번 되풀이된다. 봉우리 사이 간격은 π/3이다.",
+  "accessibilityDescription": "0에서 2π/3까지 절댓값 사인 함수의 같은 봉우리가 두 번 되풀이된다. 봉우리 사이 간격은 π/3이다. 양쪽에서 계속되는 그래프의 일부이며, 가로축은 파이 단위다.",
   "sourceConditions": [
     {
       "id": "q2-1",
       "condition": "정답 보기의 절댓값 사인 함수",
-      "mappedTo": "graphPlan.absolute"
+      "mappedTo": "graphPlan.curves[0].expression"
     },
     {
       "id": "q2-2",

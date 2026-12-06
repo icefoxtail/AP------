@@ -89,32 +89,12 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "O",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "rational",
-              "numerator": "5",
-              "denominator": "2"
-            },
-            {
-              "kind": "rational",
-              "numerator": "-5",
-              "denominator": "8"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "c",
-        "op": "CIRCLE_THROUGH_POINT",
+        "op": "CIRCLE_THROUGH_3",
         "inputs": [
-          "O",
-          "A"
+          "A",
+          "B",
+          "C"
         ],
         "args": {},
         "outputType": "CIRCLE",
@@ -126,8 +106,7 @@
     "A",
     "B",
     "C",
-    "D",
-    "O"
+    "D"
   ],
   "displaySegments": [
     {
@@ -167,35 +146,6 @@
     }
   ],
   "planeMarks": {
-    "dimensions": [
-      {
-        "id": "ab",
-        "from": "A",
-        "to": "B",
-        "label": "2",
-        "side": "ABOVE",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "dAC",
-        "from": "A",
-        "to": "C",
-        "label": "5",
-        "side": "ABOVE",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "ad",
-        "from": "A",
-        "to": "D",
-        "label": "4",
-        "side": "BELOW",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      }
-    ],
     "angles": [
       {
         "id": "a1",
@@ -205,9 +155,11 @@
           "C"
         ],
         "value": 53.13010235415598,
-        "label": "θ",
-        "labelKind": "MATH",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC"
       },
       {
         "id": "a2",
@@ -217,21 +169,40 @@
           "D"
         ],
         "value": 53.13010235415598,
-        "label": "θ",
-        "labelKind": "MATH",
+        "factRole": "GIVEN",
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "dimab",
+        "ownerSegment": "sAB",
+        "text": "2",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dimac",
+        "ownerSegment": "ac",
+        "text": "5",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dimad",
+        "ownerSegment": "sDA",
+        "text": "4",
         "factRole": "GIVEN"
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 650,
-    "height": 455
+    "width": 410,
+    "height": 420
   },
   "displayCircles": [
     "c"
-  ],
-  "hiddenPointNames": [
-    "O"
   ],
   "caption": "원에 내접한 사각형과 두 같은 각",
   "accessibilityDescription": "원 위에 A,B,C,D가 있고 대각선 AC가 두 같은 각 BAC와 CAD를 나눈다. AB=2, AC=5, AD=4만 표시하고 현의 계산값과 반지름은 숨긴다.",
@@ -249,7 +220,7 @@
     {
       "id": "q14-3",
       "condition": "주어진 세 선분의 길이",
-      "mappedTo": "planeMarks.dimensions"
+      "mappedTo": "planeMarks.expressionLabels"
     }
   ],
   "newVisualInformation": [
