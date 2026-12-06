@@ -197,7 +197,7 @@ window.questionBank = [
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "image": "assets/images/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1/q04-problem-three-tangent-spheres.svg",
+    "image": "assets/images/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1/q04-problem-three-tangent-spheres-v2.svg",
     "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1/q04-problem.plan.json",
     "imageAlt": "중심이 A, B, C인 세 구가 서로 외접하고 평면 α에 접한다. 구의 반지름은 차례로 8, 18, r이다.",
     "imageCaption": "중심이 A, B, C인 세 구가 서로 외접하고 평면 α에 접한다. 구의 반지름은 차례로 8, 18, r이다.",

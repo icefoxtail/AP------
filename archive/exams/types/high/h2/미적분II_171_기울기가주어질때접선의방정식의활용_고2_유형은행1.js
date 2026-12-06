@@ -86,6 +86,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/미적분II_171_기울기가주어질때접선의방정식의활용_고2_유형은행1/q03-problem-manual.svg",
+    "imageAlt": "제1사분면의 y=tan x 그래프와 x=π/2의 수직 점근선, A(0,−3), B(3/2,0), 곡선 위 예시점 P(π/6,1/√3) 및 삼각형 ABP를 나타낸다.",
+    "imageCaption": "탄젠트 곡선 위의 점과 삼각형 ABP",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_171_기울기가주어질때접선의방정식의활용_고2_유형은행1/q03-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -99,7 +104,7 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "$0<x<\\frac\\pi2$에서 $P=(x,\\tan x)$이고 $A=(0,-3), B=(\\frac32,0)$이다. 삼각형 $ABP$의 최소 넓이는? [그림: 제1사분면에 $y=\\tan x$와 점근선 $x=\\pi/2$를 그린다. $A(0,-3)$, $B(\\frac32,0)$, 곡선 위의 예시점 $P(\\frac\\pi6,\\frac1{\\sqrt3})$을 표시해 삼각형을 그린다.]",
+    "content": "$0<x<\\frac\\pi2$에서 $P=(x,\\tan x)$이고 $A=(0,-3), B=(\\frac32,0)$이다. 삼각형 $ABP$의 최소 넓이는?",
     "choices": [
       "$1-\\frac\\pi8$",
       "$\\frac32-\\frac\\pi8$",

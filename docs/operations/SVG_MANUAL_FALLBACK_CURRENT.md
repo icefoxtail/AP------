@@ -73,4 +73,10 @@
 
 ## 고2 기하 유형은행 196번 유형, 4번 문제 그림
 
-[문항](../../archive/exams/types/high/h2/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1.js)의 [세 구 그림](../../archive/assets/images/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1/q04-problem-three-tangent-spheres.svg)은 중심 A, B, C와 평면 α, 반지름 8, 18, r을 표시한다. 세 구의 외접과 평면 접촉은 작도 좌표로 대조했다. 대표 작도에 쓰인 미지 반지름의 숫자는 표시하지 않는다. 엔진에서 이 배치를 지원하기 전까지 수동 SVG를 사용한다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1/q04-problem.plan.json)
+[문항](../../archive/exams/types/high/h2/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1.js)의 [세 구 그림](../../archive/assets/images/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1/q04-problem-three-tangent-spheres-v2.svg)은 중심 A, B, C와 평면 α, 반지름 8, 18, r을 표시한다. 세 구의 외접과 평면 접촉은 작도 좌표로 대조했다. 세 구의 배치에 모식도 표기를 붙이고 C의 반지름을 문자로 표시했다. 엔진에서 이 배치를 지원하기 전까지 수동 SVG를 사용한다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/기하_196_삼각형의무게중심의입체도형활용_고2_유형은행1/q04-problem.plan.json)
+
+공식 입체 엔진의 원호·숨은선·치수선 규칙과 MathJax 글리프를 사용했다. 문제용 흑백 규칙을 적용하고 실제 시험 화면과 휴대폰 표시를 확인했다.
+
+## 고2 미적분II 유형은행 171 유형 3번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_171_기울기가주어질때접선의방정식의활용_고2_유형은행1.js)의 [수동 SVG](../../archive/assets/images/미적분II_171_기울기가주어질때접선의방정식의활용_고2_유형은행1/q03-problem-manual.svg)에 탄젠트 곡선의 한 가지와 점근선, 예시점 P 및 삼각형 ABP를 표시했다. 엔진 조판기로 점근선과 예시점의 두 분수 라벨을 세로 조판했다. 엔진 그래프와 학생 화면의 선과 라벨을 대조했다. 엔진 교체는 대기 중이다. manual-calc-exact-20261206 [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_171_기울기가주어질때접선의방정식의활용_고2_유형은행1/q03-problem.plan.json)
