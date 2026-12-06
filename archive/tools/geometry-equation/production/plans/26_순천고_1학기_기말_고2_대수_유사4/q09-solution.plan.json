@@ -1,0 +1,185 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "M"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sBM",
+      "refs": [
+        "B",
+        "M"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 560
+  },
+  "rightAngles": [
+    {
+      "id": "rM",
+      "refs": [
+        "C",
+        "M",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "segments": [
+          "sAB",
+          "sBC"
+        ],
+        "count": 1,
+        "id": "eq"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "cl",
+        "ownerSegment": "sAB",
+        "text": "c",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "al",
+        "ownerSegment": "sBC",
+        "text": "a",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bl",
+        "ownerSegment": "sCA",
+        "text": "b",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "sourceQuote": "$a > 0$, $c > 0$이므로 $a = c$인 이등변",
+  "caption": "a=BC와 c=AB가 같으므로 꼭짓점 B가 밑변 AC의 수직이등분선 위에 놓인다. 그림은 그 조건을 만족하는 개형 예이다.",
+  "accessibilityDescription": "a=BC와 c=AB가 같으므로 꼭짓점 B가 밑변 AC의 수직이등분선 위에 놓인다. 그림은 그 조건을 만족하는 개형 예이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a=BC=c=AB",
+      "mappedTo": [
+        "planeMarks.equalLengths",
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "B에서 밑변 중점으로 내린 대칭선",
+      "mappedTo": "displaySegments[3]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 등변의 정확한 이름과 대칭축을 확인한다."
+  ]
+}

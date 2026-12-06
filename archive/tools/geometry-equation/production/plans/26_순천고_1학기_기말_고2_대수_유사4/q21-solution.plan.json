@@ -1,0 +1,106 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 1,
+        "y": 15
+      },
+      {
+        "x": 2,
+        "y": 28
+      },
+      {
+        "x": 3,
+        "y": 39
+      },
+      {
+        "x": 4,
+        "y": 48
+      },
+      {
+        "x": 5,
+        "y": 55
+      },
+      {
+        "x": 6,
+        "y": 60
+      },
+      {
+        "x": 7,
+        "y": 63
+      },
+      {
+        "x": 8,
+        "y": 64
+      },
+      {
+        "x": 9,
+        "y": 63
+      },
+      {
+        "x": 10,
+        "y": 60
+      },
+      {
+        "x": 11,
+        "y": 55
+      },
+      {
+        "x": 12,
+        "y": 48
+      },
+      {
+        "x": 13,
+        "y": 39
+      },
+      {
+        "x": 14,
+        "y": 28
+      }
+    ],
+    "xRange": [
+      0,
+      14
+    ],
+    "yRange": [
+      0,
+      64
+    ],
+    "xStep": 2,
+    "yStep": 8,
+    "xTitle": "항 번호",
+    "yTitle": "부분합",
+    "pointGroups": [
+      {
+        "points": [
+          [
+            8,
+            64
+          ]
+        ],
+        "color": "WARM",
+        "label": "최대"
+      }
+    ]
+  },
+  "sourceQuote": "$a_n > 0$인 범위를 구하면 $17 - 2n > 0",
+  "caption": "Sₙ=16n−n²인 자연수 점들을 일부 표시했다. n=8까지는 증가하고 그 뒤에는 감소하여 n=8에서 최대이다.",
+  "accessibilityDescription": "Sₙ=16n−n²인 자연수 점들을 일부 표시했다. n=8까지는 증가하고 그 뒤에는 감소하여 n=8에서 최대이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부분합 16n−n²의 이산 점",
+      "mappedTo": "chart.points"
+    },
+    {
+      "id": "c2",
+      "condition": "n=8의 정점",
+      "mappedTo": "chart.pointGroups[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "연속 곡선을 잇지 않고 자연수 점을 표시해 부분합의 최대 위치를 확인한다."
+  ]
+}

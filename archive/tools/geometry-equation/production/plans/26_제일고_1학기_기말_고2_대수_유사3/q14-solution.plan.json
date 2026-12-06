@@ -1,0 +1,110 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "세 길이가 이 순서대로",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "0",
+          "1"
+        ],
+        "amplitude": "5",
+        "domain": [
+          0,
+          6
+        ],
+        "label": "y=5sqrt(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "SQRT",
+        "radicand": [
+          "0",
+          "1"
+        ],
+        "amplitude": "1",
+        "domain": [
+          0,
+          6
+        ],
+        "label": "y=sqrt(x)",
+        "color": "GREEN"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      6,
+      -0.5,
+      14
+    ],
+    "axisTickValues": {
+      "x": [
+        5
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "x5",
+          "x": "5",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "5",
+          "y": "5*sqrt(5)"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "sqrt(5)"
+        },
+        {
+          "id": "C",
+          "axis": "x",
+          "value": "5"
+        }
+      ],
+      "segments": [
+        {
+          "id": "OC",
+          "to": "C",
+          "from": "O"
+        },
+        {
+          "id": "AC",
+          "to": "C",
+          "from": "A"
+        }
+      ]
+    }
+  },
+  "caption": "두 제곱근 곡선과 x=5에서의 세 거리",
+  "accessibilityDescription": "원점 O에서 오른쪽으로 5인 C를 지나 수직선을 그리면 낮은 곡선의 B와 높은 곡선의 A를 만난다. BC는 √5, AC는 5√5이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 제곱근 곡선과 x=5에서의 세 거리",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "BC와 AC는 같은 수직선 위의 길이이고 OC만 수평임을 대조한다."
+  ]
+}

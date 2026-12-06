@@ -1,0 +1,53 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "4",
+      "2",
+      "1"
+    ],
+    "phasePi": "-1/3",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "1/6",
+        "13/6"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "2/3",
+        "7/6"
+      ],
+      "y": [
+        -3,
+        5
+      ]
+    },
+    "displaySize": "full"
+  },
+  "sourceQuote": "a &= 4 \\cdot 1 + 1 = 5",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a &= 4 \\cdot 1 + 1 = 5",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "caption": "한 주기씩 되풀이되는 꼭대기와 바닥",
+  "newVisualInformation": [
+    "높이 5와 -3 사이를 오가고 꼭대기 사이의 가로 간격은 π이다."
+  ]
+}

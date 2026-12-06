@@ -1,0 +1,107 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "ratePi": "1/5",
+    "coefficients": [
+      "6",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "15"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h3",
+        "y": "3",
+        "intersectionCount": 4,
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "5/6",
+        "25/6",
+        "65/6",
+        "85/6"
+      ],
+      "y": [
+        "3",
+        "6"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "5/6"
+        },
+        {
+          "id": "B",
+          "curveX": "25/6"
+        },
+        {
+          "id": "C",
+          "curveX": "65/6"
+        },
+        {
+          "id": "D",
+          "curveX": "85/6"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "BOC",
+          "points": [
+            "B",
+            "O",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AD",
+          "from": "A",
+          "to": "D",
+          "dashed": true
+        }
+      ]
+    },
+    "displaySize": "full"
+  },
+  "sourceQuote": "따라서 $\\mathrm{A}\\left(",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 $\\mathrm{A}\\left(",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain",
+        "graphPlan.referenceLines",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "caption": "교점의 가로 눈금으로 밑변 BC와 선분 AD의 길이를 비교한다.",
+  "newVisualInformation": [
+    "네 교점의 정확한 눈금과 높이 3을 보인다."
+  ]
+}

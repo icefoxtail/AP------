@@ -1,0 +1,52 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "TAN",
+    "coefficients": [
+      "1",
+      "4",
+      "-2"
+    ],
+    "phasePi": "-1/2",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "1/2"
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1/8",
+        "1/4",
+        "3/8"
+      ],
+      "y": [
+        -2
+      ]
+    },
+    "displaySize": "full"
+  },
+  "sourceQuote": "x = \\dfrac{\\pi}{4}$는 점근선",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x = \\dfrac{\\pi}{4}$는 점근선",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    }
+  ],
+  "caption": "두 탄젠트 가지를 가르는 점근선",
+  "newVisualInformation": [
+    "x=π/4는 점근선이고, 높이 -2인 곡선 위의 점은 첫 가지 중앙 x=π/8에 있다."
+  ]
+}

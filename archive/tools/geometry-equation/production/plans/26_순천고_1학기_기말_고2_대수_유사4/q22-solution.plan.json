@@ -1,0 +1,65 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "phasePi": "0",
+    "axisTickValues": {
+      "x": [
+        "2/3",
+        "4/3",
+        "8/3"
+      ],
+      "y": [
+        "1"
+      ]
+    },
+    "function": "COS",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "3"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "k",
+        "y": "-1/2",
+        "intersectionCount": 3,
+        "color": "WARM"
+      }
+    ],
+    "axisTickPi": true,
+    "displaySize": "full"
+  },
+  "sourceQuote": "따라서 $y = \\cos x$의 그래프가 $y = -\\fr",
+  "caption": "0≤x≤3π에서 코사인 그래프가 높이 −1/2 이상인 구간은 0≤x≤2π/3 또는 4π/3≤x≤8π/3이다. 세 교점은 포함한다.",
+  "accessibilityDescription": "0≤x≤3π에서 코사인 그래프가 높이 −1/2 이상인 구간은 0≤x≤2π/3 또는 4π/3≤x≤8π/3이다. 세 교점은 포함한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "코사인 식 및 닫힌 정의역",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "경계 높이 및 세 교점",
+      "mappedTo": "graphPlan.referenceLines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "수평선 위에 놓이는 두 구간과 닫힌 끝을 확인한다."
+  ]
+}
