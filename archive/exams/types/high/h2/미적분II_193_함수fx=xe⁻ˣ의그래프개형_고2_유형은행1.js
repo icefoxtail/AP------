@@ -83,6 +83,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/미적분II_193_함수fx=xe⁻ˣ의그래프개형_고2_유형은행1/q03-problem-manual.svg",
+    "imageAlt": "파란 지수곡선 위의 점 P에서 두 축으로 선을 내려 발 Q와 R을 표시했다. 원점 O와 세 점이 직사각형을 이룬다.",
+    "imageCaption": "지수곡선 위의 점으로 만든 직사각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_193_함수fx=xe⁻ˣ의그래프개형_고2_유형은행1/q03-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -96,13 +101,13 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "제1사분면의 곡선 $y=6e^{-3x}$ 위 점 P에서 두 좌표축에 내린 수선의 발을 각각 Q, R이라 할 때 직사각형 OQPR의 최대 넓이는? [그림: $y=6e^{-3x}$와 P$(t,6e^{-3t})$, Q$(t,0)$, R$(0,6e^{-3t})$, O$(0,0)$을 표시하고 직사각형을 그린다.]",
+    "content": "제1사분면의 곡선 $y=6e^{-3x}$ 위 점 P에서 두 좌표축에 내린 수선의 발을 각각 Q, R이라 할 때 직사각형 OQPR의 최대 넓이는?",
     "choices": [
-      "$1/(2e)$",
-      "$1/e$",
-      "$4/(3e)$",
-      "$5/(3e)$",
-      "$2/e$"
+      "$\\frac{1}{2e}$",
+      "$\\frac{1}{e}$",
+      "$\\frac{4}{3e}$",
+      "$\\frac{5}{3e}$",
+      "$\\frac{2}{e}$"
     ],
     "answer": "⑤",
     "solution": "P의 좌표를 $(t,6e^{-3t})$ $(t>0)$라 하면 Q$(t,0)$, R$(0,6e^{-3t})$이므로 직사각형 OQPR의 넓이는 $A(t)=t(6e^{-3t})=6te^{-3t}$이다.\n곱과 합성함수의 미분법으로 $A'(t)=6e^{-3t}+6t(-3e^{-3t})=6(1-3t)e^{-3t}$이다.\n$A'(t)=0$에서 $t=1/3$이고, $0<t<1/3$에서 $A'(t)>0$, $t>1/3$에서 $A'(t)<0$이다.\n따라서 $t=1/3$에서 넓이가 최대이다.\n최댓값은 $A(1/3)=6(1/3)e^{-3(1/3)}=2e^{-1}=2/e$이다.\n따라서 정답은 ⑤이다.",

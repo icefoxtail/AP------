@@ -1,27 +1,84 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "EXP_DIV_SQRT_COMPLEX_FUNCTION: e^x/sqrt(2e^x+1)의 정확한 곡선과 수평 이등분선 미지원",
-  "caption": "274/q03: 엔진 미지원 — EXP_DIV_SQRT_COMPLEX_FUNCTION: e^x/sqrt(2e^x+1)의 정확한 곡선과 수평 이등분선 미지원",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "neededCapability": "SYMBOLIC_HORIZONTAL_BISECTION_LINE",
+  "spec": {
+    "requiredGeometry": "The exact expression y=exp(x)/sqrt(2*exp(x)+1) and x-domain/area endpoints ln(24), ln(40) are supported and must remain exact. The remaining feature is the unknown horizontal line y=1/ln(a), positioned so it bisects the total curvilinear region. Needed: symbolic horizontal level and its exact/verified placement derived from area bisection, without exposing a or the resulting line height.",
+    "verifiedConditions": [
+      "Exact EXPRESSION curve on [ln(24),ln(40)]",
+      "Exact full region under curve and above x-axis",
+      "Symbolic horizontal cut y=1/ln(a) must bisect that area; no level is guessed"
+    ],
+    "mathCheck": "For t=e^x>0, d/dx[t/√(2t+1)]=t(t+1)/(2t+1)^(3/2)>0. The curve is increasing on the stated interval. No line height is calculated or displayed.",
+    "currentEngineDraft": {
+      "capability": "multi-curve-figure-v1",
+      "graphPlan": {
+        "family": "multi-curve",
+        "viewport": [
+          2,
+          5,
+          0,
+          6
+        ],
+        "axisTickValues": {
+          "x": [],
+          "y": []
+        },
+        "curves": [
+          {
+            "id": "f",
+            "kind": "EXPRESSION",
+            "expression": "exp(x)/sqrt(2*exp(x)+1)",
+            "domain": [
+              "ln(24)",
+              "ln(40)"
+            ],
+            "label": "y=exp(x)/sqrt(2*exp(x)+1)",
+            "color": "BLUE"
+          }
+        ],
+        "regions": [
+          {
+            "id": "whole",
+            "under": "f",
+            "from": "ln(24)",
+            "to": "ln(40)",
+            "fill": "LIGHT"
+          }
+        ]
+      },
+      "caption": "x=ln24부터 ln40까지 y=e^x/√(2e^x+1) 아래의 영역.",
+      "accessibilityDescription": "정확한 로그 끝점을 가진 증가함수와 그 아래의 영역."
+    }
+  },
+  "caption": "수평선이 가르는 넓이",
+  "accessibilityDescription": "왼쪽 경계는 x=ln 24이고 오른쪽 경계는 x=ln 40이다. 주어진 수평선이 곡선 아래 영역을 위와 아래로 나눈다.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "y=e^x/sqrt(2e^x+1)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXP_DIV_SQRT_COMPLEX_FUNCTION"
+      "condition": "y=e^x/√(2e^x+1)",
+      "mappedTo": "supportedGraphDraft.graphPlan.curves[f]"
     },
     {
       "id": "c2",
-      "condition": "x=ln24와 x=ln40",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: TRANSCENDENTAL_VERTICAL_BOUNDARIES"
+      "condition": "x=ln24 and x=ln40 exact vertical region endpoints",
+      "mappedTo": "supportedGraphDraft.graphPlan.curves[f].domain;supportedGraphDraft.graphPlan.regions[whole]"
     },
     {
       "id": "c3",
-      "condition": "미지 y=1/ln a, 전체 넓이 이등분",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: SYMBOLIC_HORIZONTAL_BISECTION"
+      "condition": "unknown y=1/ln(a) horizontal line that bisects the region",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: SYMBOLIC_HORIZONTAL_BISECTION_LINE"
     }
   ],
   "newVisualInformation": [
-    "원문의 수학적 형상을 근사·대체하지 않고 미지원 기능을 지정하였다."
+    "The full source area is represented with exact logarithmic region endpoints; the unknown cut is omitted until supported."
   ],
-  "sourceQuote": "[그림: 좌표평면의 제1사분면에 증가하는 곡선 $y=\\frac{e^x}{\\sqrt{2e^x+1}}$이 있고, 두 수직선 $x=\\ln 24$, $x=\\ln 40$과 $x$축으로 둘러싸인 띠 모양의 영역이 있다. 이 영역을 가로지르는 수평선 $y=\\frac{1}{\\ln a}$가 곡선의 아래쪽에서 두 수직선 $x=\\ln 24$, $x=\\ln 40$ 사이를 지나며 직사각형 형태의 아랫부분을 만들고 있다.]",
-  "accessibilityDescription": "274/q03: 실제 엔진에서 지원하지 않는 도형을 임의로 그리지 않았다."
+  "sourceQuote": "좌표평면의 제1사분면에 증가하는 곡선",
+  "reason": "The prior curve-family objection is resolved by exact multi-curve EXPRESSION domains and region endpoints; only the unknown area-bisecting horizontal level remains unsupported.",
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "calc-symbolic-cuts-20261206",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  },
+  "keepProblemColor": true
 }

@@ -151,6 +151,11 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/미적분II_173_함수y=eˣy=lnx의접선의방정식_고2_유형은행1/q05-problem-manual.svg",
+    "imageAlt": "파란 지수곡선 위 접점 A와 주황 로그곡선 위 접점 B가 원점 O와 연결되어 있다. 두 곡선은 회색 점선 y=x를 사이에 두고 서로 대칭이다.",
+    "imageCaption": "두 역함수와 원점에서 그은 접선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_173_함수y=eˣy=lnx의접선의방정식_고2_유형은행1/q05-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -164,7 +169,7 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "원점 $O$에서 서로 역함수 관계인 곡선 $y=2e^x$와 $y=\\ln(x/2)$에 각각 접선을 그어 접점을 $A,B$라 할 때, $\\triangle OAB$의 넓이는? [그림: 두 곡선과 대칭축 $y=x$를 그리고 $A(1,2e), B(2e,1)$을 원점과 이어 삼각형을 표시한다.]",
+    "content": "원점 $O$에서 서로 역함수 관계인 곡선 $y=2e^x$와 $y=\\ln\\left(\\frac{x}{2}\\right)$에 각각 접선을 그어 접점을 $A,B$라 할 때, $\\triangle OAB$의 넓이는?",
     "choices": [
       "$\\frac{4e^2-5}2$",
       "$\\frac{4e^2-3}2$",
@@ -173,7 +178,7 @@ window.questionBank = [
       "$\\frac{4e^2+3}2$"
     ],
     "answer": "③",
-    "solution": "$y=2e^x$ 위의 접점을 $(t,2e^t)$라 하면 지수함수의 미분법에서 기울기는 $2e^t$이다.\n접선은 $y-2e^t=2e^t(x-t)$, 즉 $y=2e^t x+2e^t(1-t)$이다.\n원점을 지나므로 $0=2e^t(1-t)$이고 $2e^t>0$에서 $t=1$이다.\n따라서 $A=(1,2e)$이고, 접선은 $y=2ex$이다.\n$y=2e^x$와 $y=\\ln(x/2)$는 서로 역함수이므로 그래프는 직선 $y=x$에 대하여 대칭이다.\n접선 $y=2ex$를 $y=x$에 대하여 대칭이동하면 $x=2ey$, 즉 $y=\\frac{x}{2e}$이다.\n점 $A(1,2e)$의 대칭점은 $B(2e,1)$이고, 이 점은 $y=\\ln(x/2)$ 위에 있다.\n삼각형 $OAB$의 넓이는 두 벡터의 행렬식(신발끈 공식)으로\n$$\\frac12\\left|1\\cdot1-(2e)(2e)\\right|=\\frac12|1-4e^2|$$\n이다.\n$e>1$이므로 $4e^2>1$이고, 넓이는 $\\frac{4e^2-1}{2}$이다.\n따라서 정답은 ③이다.",
+    "solution": "$y=2e^x$ 위의 접점을 $(t,2e^t)$라 하면 지수함수의 미분법에서 기울기는 $2e^t$이다.\n접선은 $y-2e^t=2e^t(x-t)$, 즉 $y=2e^t x+2e^t(1-t)$이다.\n원점을 지나므로 $0=2e^t(1-t)$이고 $2e^t>0$에서 $t=1$이다.\n따라서 $A=(1,2e)$이고, 접선은 $y=2ex$이다.\n$y=2e^x$와 $y=\\ln\\left(\\frac{x}{2}\\right)$는 서로 역함수이므로 그래프는 직선 $y=x$에 대하여 대칭이다.\n접선 $y=2ex$를 $y=x$에 대하여 대칭이동하면 $x=2ey$, 즉 $y=\\frac{x}{2e}$이다.\n점 $A(1,2e)$의 대칭점은 $B(2e,1)$이고, 이 점은 $y=\\ln\\left(\\frac{x}{2}\\right)$ 위에 있다.\n삼각형 $OAB$의 넓이는 두 벡터의 행렬식(신발끈 공식)으로\n$$\\frac12\\left|1\\cdot1-(2e)(2e)\\right|=\\frac12|1-4e^2|$$\n이다.\n$e>1$이므로 $4e^2>1$이고, 넓이는 $\\frac{4e^2-1}{2}$이다.\n따라서 정답은 ③이다.",
     "difficultyBucket": 4,
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B45",

@@ -308,6 +308,11 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "image": "assets/images/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q08-problem-manual.svg",
+    "imageAlt": "곡선과 직선 사이에서 y축에 닿는 왼쪽 영역이 A이고 오른쪽 영역이 B이다. 두 그래프는 오른쪽에서 x축의 π 위치에 닿는다.",
+    "imageCaption": "아치 모양의 곡선과 직선 사이의 두 영역",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q08-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -321,7 +326,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "그림과 같이 곡선 $y=2x\\sin x$ ($0 \\le x \\le \\pi$)와 점 $(\\pi, 0)$을 지나고 기울기가 음수인 직선 $l$이 있다. 곡선 $y=2x\\sin x$와 $y$축 및 직선 $l$로 둘러싸인 영역을 $A$, 곡선 $y=2x\\sin x$와 직선 $l$로 둘러싸인 영역을 $B$라 하자. 두 영역 $A, B$의 넓이가 같을 때, 직선 $l$의 기울기는? [그림: 좌표평면에 $0 \\le x \\le \\pi$에서 곡선 $y=2x\\sin x$가 아치 모양으로 그려져 있고, 점 $(\\pi, 0)$을 지나는 기울기가 음수인 직선 $l$이 곡선과 교점을 가지며 $y$축의 양의 부분을 지난다. $y$축, 직선 $l$, 곡선으로 둘러싸인 영역이 $A$, 곡선과 직선 $l$로 둘러싸인 영역이 $B$로 표시되어 있다.]",
+    "content": "그림과 같이 곡선 $y=2x\\sin x$ ($0 \\le x \\le \\pi$)와 점 $(\\pi, 0)$을 지나고 기울기가 음수인 직선 $l$이 있다. 곡선 $y=2x\\sin x$와 $y$축 및 직선 $l$로 둘러싸인 영역을 $A$, 곡선 $y=2x\\sin x$와 직선 $l$로 둘러싸인 영역을 $B$라 하자. 두 영역 $A, B$의 넓이가 같을 때, 직선 $l$의 기울기는?",
     "choices": [
       "$-\\frac{5}{\\pi}$",
       "$-\\frac{4}{\\pi}$",

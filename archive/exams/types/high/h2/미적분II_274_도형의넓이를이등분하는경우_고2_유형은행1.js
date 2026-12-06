@@ -84,6 +84,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1/q03-problem-manual.svg",
+    "imageAlt": "왼쪽 경계는 x=ln 24이고 오른쪽 경계는 x=ln 40이다. 주어진 수평선이 곡선 아래 영역을 위와 아래로 나눈다.",
+    "imageCaption": "수평선이 가르는 넓이",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1/q03-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -97,7 +102,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "곡선 $y=\\frac{e^x}{\\sqrt{2e^x+1}}$과 $x$축 및 두 직선 $x=\\ln 24$, $x=\\ln 40$으로 둘러싸인 도형의 넓이를 직선 $y=\\frac{1}{\\ln a}$이 이등분할 때, 양수 $a$의 값은? [그림: 좌표평면의 제1사분면에 증가하는 곡선 $y=\\frac{e^x}{\\sqrt{2e^x+1}}$이 있고, 두 수직선 $x=\\ln 24$, $x=\\ln 40$과 $x$축으로 둘러싸인 띠 모양의 영역이 있다. 이 영역을 가로지르는 수평선 $y=\\frac{1}{\\ln a}$가 곡선의 아래쪽에서 두 수직선 $x=\\ln 24$, $x=\\ln 40$ 사이를 지나며 직사각형 형태의 아랫부분을 만들고 있다.]",
+    "content": "곡선 $y=\\frac{e^x}{\\sqrt{2e^x+1}}$과 $x$축 및 두 직선 $x=\\ln 24$, $x=\\ln 40$으로 둘러싸인 도형의 넓이를 직선 $y=\\frac{1}{\\ln a}$이 이등분할 때, 양수 $a$의 값은?",
     "choices": [
       "$\\frac{4}{3}$",
       "$\\frac{5}{3}$",
@@ -125,6 +130,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1/q04-problem-manual.svg",
+    "imageAlt": "곡선과 x축 사이 영역이 수직선 x=k로 나뉜다. 왼쪽은 A, 오른쪽은 B로 표시했다.",
+    "imageCaption": "미지의 수직선 양쪽 두 영역",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_274_도형의넓이를이등분하는경우_고2_유형은행1/q04-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -138,7 +148,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "오른쪽 그림과 같이 곡선 $y=\\frac{\\ln x}{x}$와 $x$축 및 두 직선 $x=k$, $x=e^{2\\sqrt{2}}$로 둘러싸인 두 부분 $A$와 $B$의 넓이가 서로 같도록 하는 실수 $k$의 값은? (단, $1 < k < e^{2\\sqrt{2}}$) [그림: 좌표평면의 제1사분면에서 곡선 $y=\\frac{\\ln x}{x}$가 점 $(1,0)$에서 $x$축과 만나며 증가하다가 감소하는 형태로 그려져 있다. $x=1$부터 $x=k$까지 곡선과 $x$축 사이의 영역을 $A$, $x=k$부터 $x=e^{2\\sqrt{2}}$까지 곡선과 $x$축 사이의 영역을 $B$라 표시하고, 수직선 $x=k$와 $x=e^{2\\sqrt{2}}$가 그어져 있다.]",
+    "content": "그림과 같이 곡선 $y=\\frac{\\ln x}{x}$와 $x$축 및 두 직선 $x=k$, $x=e^{2\\sqrt{2}}$로 둘러싸인 두 부분 $A$와 $B$의 넓이가 서로 같도록 하는 실수 $k$의 값은? (단, $1 < k < e^{2\\sqrt{2}}$)",
     "choices": [
       "e",
       "$e\\sqrt{e}$",
