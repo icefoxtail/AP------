@@ -1,0 +1,68 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "hideSetLabel": true,
+        "label": "첫째 범위",
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "hideSetLabel": true,
+        "label": "둘째 범위",
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위",
+        "hideSetLabel": true
+      }
+    ]
+  },
+  "caption": "매개변수의 열린 두 범위를 겹쳐 −1과 4 사이만 남김",
+  "accessibilityDescription": "첫째 범위는 −4보다 크고 4보다 작다. 그 범위에서 절댓값 부등식은 a>−1이므로 마지막 줄은 두 경계가 빈 점인 −1부터 4까지이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "전칭 조건의 열린 범위",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "그 범위에서 얻은 a>−1와 엔진 교집합",
+      "mappedTo": [
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2.kind"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a=−1과 a=4는 모두 제외"
+  ]
+}

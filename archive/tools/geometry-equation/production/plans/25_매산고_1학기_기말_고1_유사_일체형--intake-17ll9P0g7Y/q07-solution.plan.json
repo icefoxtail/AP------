@@ -1,0 +1,62 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "하한",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "9/2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "상한",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "13/2",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "자연수 a",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "정수의 공통 범위"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "그러므로 모든 자연수 $a$의 곱은 $5\\tim",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "caption": "a에 관한 두 경계와 그 사이에 드는 자연수를 비교한다.",
+  "accessibilityDescription": "a에 관한 두 경계와 그 사이에 드는 자연수를 비교한다.",
+  "newVisualInformation": [
+    "9<2a, 즉 a>9/2.",
+    "2a≤13, 즉 a≤13/2.",
+    "공통 자연수 5,6."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-2",
+        "4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2",
+        "4"
+      ],
+      "y": [
+        "1",
+        "17"
+      ]
+    }
+  },
+  "caption": "주어진 매개변수 구간에서 가장 낮은 값은 꼭짓점, 가장 높은 값은 왼쪽 끝점에서 얻는다.",
+  "accessibilityDescription": "주어진 매개변수 구간에서 가장 낮은 값은 꼭짓점, 가장 높은 값은 왼쪽 끝점에서 얻는다.",
+  "sourceQuote": "$2xy=(x+y)^2-(x^2+y^2)=4a^2-(4a+1",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "매개변수에 대한 이차함수와 유효 구간",
+      "mappedTo": [
+        "graphPlan.pieces.0",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "최댓값 17과 최솟값 1",
+      "mappedTo": [
+        "graphPlan.requiredPoints.0",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 매개변수 구간에서 가장 낮은 값은 꼭짓점, 가장 높은 값은 왼쪽 끝점에서 얻는다."
+  ]
+}

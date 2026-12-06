@@ -1,0 +1,33 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "짝수 자리 선택",
+      "children": [
+        {
+          "label": "짝·홀·짝·홀"
+        },
+        {
+          "label": "짝·홀·홀·짝"
+        },
+        {
+          "label": "홀·짝·홀·짝"
+        }
+      ]
+    }
+  },
+  "caption": "짝수가 서로 닿지 않는 세 자리 꼴",
+  "accessibilityDescription": "홀수 두 개를 먼저 배치하면 양 끝과 가운데에 빈자리 세 곳이 생긴다. 두 짝수를 서로 다른 곳에 놓는 세 위치 조합을 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "q12-1",
+      "condition": "홀수 둘 사이 및 양 끝에서 고른 자리 조합 세 가지",
+      "mappedTo": "chart.root.children"
+    }
+  ],
+  "newVisualInformation": [
+    "홀수 두 개를 먼저 배치하면 양 끝과 가운데에 빈자리 세 곳이 생긴다. 두 짝수를 서로 다른 곳에 놓는 세 위치 조합을 표시했다."
+  ],
+  "sourceQuote": "양 끝과 사이의 $3$개 빈자리 중 $2$곳에 짝수 $2$개를"
+}

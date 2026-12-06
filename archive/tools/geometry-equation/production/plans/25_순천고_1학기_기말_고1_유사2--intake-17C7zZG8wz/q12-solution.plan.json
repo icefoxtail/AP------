@@ -1,0 +1,74 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -1.6,
+      4.5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-2/3",
+          "0",
+          "2/3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "f(x)"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "label": "y=2",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickLabels": {
+      "x": {
+        "1": "r",
+        "2": "s",
+        "-2": "p",
+        "-1": "q"
+      }
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "2"
+      ]
+    }
+  },
+  "caption": "대표 포물선에서 두 구간 p에서 s, q에서 r은 같은 중심에 대해 좌우로 대칭이다.",
+  "accessibilityDescription": "대표 포물선에서 두 구간 p에서 s, q에서 r은 같은 중심에 대해 좌우로 대칭이다.",
+  "sourceQuote": "ㄱ. $y=f(x)$는 아래로 볼록하므로 직선 $y=2$보다",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "아래로 볼록하며 두 높이에서 만나는 대표 포물선",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "두 수평선의 교점 순서를 보여 주는 문자 눈금",
+      "mappedTo": [
+        "graphPlan.axisTickLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대표 포물선에서 두 구간 p에서 s, q에서 r은 같은 중심에 대해 좌우로 대칭이다."
+  ]
+}

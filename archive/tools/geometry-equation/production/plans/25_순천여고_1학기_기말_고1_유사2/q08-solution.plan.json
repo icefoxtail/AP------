@@ -1,0 +1,78 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "-9/2",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2-9/2*x+4"
+      }
+    ],
+    "viewport": [
+      -1,
+      6,
+      -2,
+      9
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        4
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "1/2"
+        },
+        {
+          "id": "B",
+          "x": "9/4",
+          "y": "-17/16"
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "2"
+        }
+      ]
+    }
+  },
+  "caption": "m=1.5일 때 1과 4 사이의 두 근",
+  "accessibilityDescription": "삼차식에서 x+1을 나눈 이차함수의 예이다. x=1과 x=4에서 양수이고 그 사이 꼭짓점에서 음수라 두 교점이 열린 구간에 있다.",
+  "sourceConditions": [
+    {
+      "id": "q8-1",
+      "condition": "m=1.5를 넣은 정확한 이차함수",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "q8-2",
+      "condition": "x=1,4 양수 및 꼭짓점 음수",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "q8-3",
+      "condition": "요구된 열린 구간의 x 경계",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    }
+  ],
+  "newVisualInformation": [
+    "삼차식에서 x+1을 나눈 이차함수의 예이다. x=1과 x=4에서 양수이고 그 사이 꼭짓점에서 음수라 두 교점이 열린 구간에 있다."
+  ],
+  "sourceQuote": "이차방정식 $g(x)=x^2-(m+3)x+4=0$이 $1<x<"
+}

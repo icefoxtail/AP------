@@ -1,0 +1,74 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "0",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "두 조건의 공통 구간에서 −2, −1, 4, 5가 남는다.",
+  "accessibilityDescription": "두 조건의 공통 구간에서 −2, −1, 4, 5가 남는다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "0보다 큰 조건",
+      "mappedTo": [
+        "numberLine.rows.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "10 이하인 조건",
+      "mappedTo": [
+        "numberLine.rows.1"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "공통 범위의 정수",
+      "mappedTo": [
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 조건의 공통 구간에서 −2, −1, 4, 5가 남는다."
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-2",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "hideSetLabel": true,
+        "label": "첫째 부등식",
+        "color": "VIOLET"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2/3",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "hideSetLabel": true,
+        "label": "최소 매개값",
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "6",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "hideSetLabel": true,
+        "label": "최대 매개값",
+        "color": "WARM"
+      },
+      {
+        "kind": "POINTS",
+        "label": "각 공통 정수",
+        "points": [
+          {
+            "id": "A",
+            "value": "-3",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "B",
+            "value": "5",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "최소와 최대 매개값에서 남는 정수를 두 구간과 대조",
+  "accessibilityDescription": "첫째 부등식은 −2보다 작거나 3보다 큰 범위다. a=−1의 둘째 해는 −4와 2/3 사이로, 첫째 범위와 함께 만족하는 정수는 −3뿐이다. a=9의 둘째 해는 4와 6 사이의 열린구간이라 5만 된다. 두 경우를 동시에 교집합하는 것이 아니다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째 부등식의 두 열린 구간",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "a=−1 및 a=9에서 둘째 해의 정확한 끝점",
+      "mappedTo": [
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2.pieces"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "각각 비교하여 남기는 −3과 5",
+      "mappedTo": [
+        "numberLine.rows.3.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최댓값 a=9에서 경계 정수 4,6이 모두 제외됨"
+  ]
+}

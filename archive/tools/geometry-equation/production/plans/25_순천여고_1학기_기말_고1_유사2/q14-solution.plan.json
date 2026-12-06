@@ -1,0 +1,73 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "원래 좌석",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "2",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "6",
+            "hideName": true
+          },
+          {
+            "id": "C",
+            "value": "11",
+            "hideName": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "줄인 좌석",
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "2",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "4",
+            "hideName": true
+          },
+          {
+            "id": "C",
+            "value": "7",
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "필수 빈 좌석 네 칸을 뺀 한 예"
+  },
+  "caption": "필수 빈 좌석 네 칸을 뺀 한 예",
+  "accessibilityDescription": "예를 들어 원래 좌석 2, 6, 11에 앉으면 뒤의 두 사람 앞에서 필수 빈 좌석 두 칸씩을 제외해 2, 4, 7이 된다. 두 번째 번호에서 2, 세 번째에서 4를 빼는 대응이다.",
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "원래 11석에서 유효한 세 좌석의 예",
+      "mappedTo": "numberLine.rows[0].points",
+      "sourceQuote": "$11-4=7$개의 자리 중에서 $3$명이 앉을 $3$곳을 고"
+    },
+    {
+      "id": "q14-2",
+      "condition": "필수 칸 압축 후 7석을 기준으로 바뀐 번호",
+      "mappedTo": "numberLine.rows[1].points"
+    }
+  ],
+  "newVisualInformation": [
+    "예를 들어 원래 좌석 2, 6, 11에 앉으면 뒤의 두 사람 앞에서 필수 빈 좌석 두 칸씩을 제외해 2, 4, 7이 된다. 두 번째 번호에서 2, 세 번째에서 4를 빼는 대응이다."
+  ]
+}

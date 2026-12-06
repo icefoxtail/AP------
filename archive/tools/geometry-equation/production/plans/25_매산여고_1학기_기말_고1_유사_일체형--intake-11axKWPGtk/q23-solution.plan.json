@@ -1,0 +1,588 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "남자가 뒷줄 왼쪽"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "F",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "G",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sEF",
+            "refs": [
+              "E",
+              "F"
+            ]
+          },
+          {
+            "id": "sFG",
+            "refs": [
+              "F",
+              "G"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "textLabels": [
+            {
+              "id": "lA",
+              "at": [
+                -2,
+                6.77
+              ],
+              "text": "여",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "lB",
+              "at": [
+                2,
+                6.77
+              ],
+              "text": "빈",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "lC",
+              "at": [
+                -2,
+                3.77
+              ],
+              "text": "남",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "lD",
+              "at": [
+                2,
+                3.77
+              ],
+              "text": "남",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "lE",
+              "at": [
+                -2,
+                0.77
+              ],
+              "text": "남",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "lF",
+              "at": [
+                0,
+                0.77
+              ],
+              "text": "빈",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "lG",
+              "at": [
+                2,
+                0.77
+              ],
+              "text": "여",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "driver",
+              "at": [
+                -2,
+                8
+              ],
+              "text": "운전석",
+              "labelKind": "TEXT"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "여자가 뒷줄 왼쪽"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "F",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "G",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sEF",
+            "refs": [
+              "E",
+              "F"
+            ]
+          },
+          {
+            "id": "sFG",
+            "refs": [
+              "F",
+              "G"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "textLabels": [
+            {
+              "id": "lA",
+              "at": [
+                -2,
+                6.77
+              ],
+              "text": "여",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "lB",
+              "at": [
+                2,
+                6.77
+              ],
+              "text": "빈",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "lC",
+              "at": [
+                -2,
+                3.77
+              ],
+              "text": "남",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "lD",
+              "at": [
+                2,
+                3.77
+              ],
+              "text": "남",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "lE",
+              "at": [
+                -2,
+                0.77
+              ],
+              "text": "여",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "lF",
+              "at": [
+                0,
+                0.77
+              ],
+              "text": "빈",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "lG",
+              "at": [
+                2,
+                0.77
+              ],
+              "text": "남",
+              "labelKind": "TEXT"
+            },
+            {
+              "id": "driver",
+              "at": [
+                -2,
+                8
+              ],
+              "text": "운전석",
+              "labelKind": "TEXT"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        }
+      }
+    }
+  ],
+  "sourceQuote": "또는 가운데 남자 $2$명+뒷줄 양 끝",
+  "caption": "뒷줄의 서로 다른 성별은 가운데가 비어야 양끝에 앉을 수 있음",
+  "accessibilityDescription": "운전석만 여자가 앉은 네 번째 분기에서, 가운데 줄에 남자 두 명이 앉는 경우만 그렸다. 남은 남녀는 가운데 빈 자리를 사이에 두고 뒷줄 양 끝에서 서로 순서를 바꿀 수 있다. 두 그림은 좌석의 성별 모형으로, 개인별 자리 배정은 별도다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 뒷줄 배열 남·빈·여와 운전석 및 가운데 줄 상태",
+      "mappedTo": [
+        "panels.0.plan.planeMarks.textLabels",
+        "panels.0.plan.displaySegments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 배열 여·빈·남으로 바뀐 양 끝",
+      "mappedTo": [
+        "panels.1.plan.planeMarks.textLabels",
+        "panels.1.plan.displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "뒤에 빈 자리를 두는 배치만 남녀 혼합을 허용",
+    "두 패널은 풀이 전체가 아니라 분기 하나의 뒷줄 2가지"
+  ]
+}

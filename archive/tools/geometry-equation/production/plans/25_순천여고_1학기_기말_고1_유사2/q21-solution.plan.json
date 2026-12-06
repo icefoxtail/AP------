@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "lo",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2"
+      },
+      {
+        "id": "hi",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "color": "WARM",
+        "label": "y=(x-3)^2"
+      }
+    ],
+    "viewport": [
+      -1,
+      4,
+      -1,
+      11
+    ],
+    "axisTickValues": {
+      "x": [
+        3
+      ],
+      "y": []
+    }
+  },
+  "caption": "열린 구간의 양쪽 경계 예시",
+  "accessibilityDescription": "a=0과 a=3에서 각각 x²와 (x−3)²이다. 두 곡선은 x=0 또는 x=3에서만 축에 닿으며, 그 두 x값은 원래 범위에서 빠져 있다. 경계 a는 둘 다 허용된다.",
+  "sourceConditions": [
+    {
+      "id": "q21-1",
+      "condition": "매개변수 아래·위 경계에서의 두 이차함수",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q21-2",
+      "condition": "x의 양쪽 경계를 드러내는 3 눈금과 표시 구간",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    }
+  ],
+  "newVisualInformation": [
+    "a=0과 a=3에서 각각 x²와 (x−3)²이다. 두 곡선은 x=0 또는 x=3에서만 축에 닿으며, 그 두 x값은 원래 범위에서 빠져 있다. 경계 a는 둘 다 허용된다."
+  ],
+  "sourceQuote": "대칭축 $x=a$의 위치에 따라 경우를 나눈다.\n(i) $a\\"
+}

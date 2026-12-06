@@ -1,0 +1,133 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "판별식이 0 이하인 범위"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "-15",
+            "2",
+            "1"
+          ],
+          "domain": [
+            -5.7,
+            3.65
+          ],
+          "viewport": [
+            -6,
+            4,
+            -18,
+            9
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-5",
+                "y": "0",
+                "coordinates": true
+              },
+              {
+                "id": "B",
+                "x": "3",
+                "y": "0",
+                "coordinates": true
+              }
+            ]
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": -1,
+              "y": -16
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "두 범위의 교집합"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "variable": "a",
+          "rows": [
+            {
+              "kind": "SET",
+              "label": "판별식",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "-5",
+                    "state": "CLOSED"
+                  },
+                  "hi": {
+                    "value": "3",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "hideSetLabel": true
+            },
+            {
+              "kind": "SET",
+              "label": "절댓값식",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "-4/3",
+                    "state": "OPEN"
+                  },
+                  "hi": null
+                }
+              ],
+              "hideSetLabel": true
+            },
+            {
+              "kind": "RESULT",
+              "label": "공통 범위",
+              "hideSetLabel": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "모든 실수 $x$에 대하여 $x^2-(a+1)x+4\\ge 0$이 성립하",
+  "caption": "판별식이 0 이하가 되는 범위는 −5에서 3까지이다. 그 범위 안에서 정리한 절댓값 부등식은 −4/3보다 큰 부분이므로 두 범위의 공통 부분을 취한다.",
+  "accessibilityDescription": "판별식이 0 이하가 되는 범위는 −5에서 3까지이다. 그 범위 안에서 정리한 절댓값 부등식은 −4/3보다 큰 부분이므로 두 범위의 공통 부분을 취한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a에 대한 판별식과 두 영점",
+      "mappedTo": [
+        "panels[0].plan.graphPlan.coefficients",
+        "panels[0].plan.graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "닫힌 판별식 구간과 열린 절댓값 부등식 경계",
+      "mappedTo": [
+        "panels[1].plan.numberLine.rows[0]",
+        "panels[1].plan.numberLine.rows[1]",
+        "panels[1].plan.numberLine.rows[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 경계의 열린 점과 오른쪽 경계의 닫힌 점이 서로 다른 조건에서 나옴을 설명한다."
+  ]
+}

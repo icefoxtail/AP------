@@ -1,0 +1,115 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "선택이 같은 경우"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "showUniverse": false,
+          "elements": [
+            {
+              "text": "수학1",
+              "in": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "text": "수학2",
+              "in": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "text": "과학1",
+              "in": [
+                "A",
+                "B"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "선택이 다른 경우"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "showUniverse": false,
+          "elements": [
+            {
+              "text": "수학1",
+              "in": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "text": "수학2",
+              "in": [
+                "A"
+              ]
+            },
+            {
+              "text": "수학3",
+              "in": [
+                "B"
+              ]
+            },
+            {
+              "text": "과학1",
+              "in": [
+                "A",
+                "B"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "한 학생이 조건 (가)를 만족시키도록 $3$개의 체험을 선택하는 경우의",
+  "caption": "각 학생이 선택하는 수가 같은 세 개이므로, 선택이 다르면 A만 고른 체험이 반드시 생긴다. 왼쪽처럼 모두 공통인 경우만 조건 (나)를 만족하지 않는다.",
+  "accessibilityDescription": "각 학생이 선택하는 수가 같은 세 개이므로, 선택이 다르면 A만 고른 체험이 반드시 생긴다. 왼쪽처럼 모두 공통인 경우만 조건 (나)를 만족하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "각각 세 체험을 고르고 공통만 갖는 경우",
+      "mappedTo": "panels[0].plan.diagram.elements"
+    },
+    {
+      "id": "c2",
+      "condition": "공통 체험과 A만 고른 체험이 함께 있는 예",
+      "mappedTo": "panels[1].plan.diagram.elements"
+    }
+  ],
+  "newVisualInformation": [
+    "선택이 같을 때의 한 경우만 제외한다는 집합 관계를 구체적인 체험 사례로 확인한다."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -7,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-3",
+          "2",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "g(x)",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickLabels": {
+      "x": {
+        "1": "c",
+        "3": "d",
+        "-3": "a",
+        "-1": "b"
+      }
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-sqrt(3)",
+          "y": "-2*sqrt(3)",
+          "coordinates": false
+        },
+        {
+          "id": "Q",
+          "x": "sqrt(3)",
+          "y": "2*sqrt(3)",
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선의 교점과 서로 다른 x절편을 비교하여 위아래 관계 및 각 함수 부호를 구별한다.",
+  "accessibilityDescription": "두 포물선의 교점과 서로 다른 x절편을 비교하여 위아래 관계 및 각 함수 부호를 구별한다.",
+  "sourceQuote": "ㄱ. $p<x<q$에서 $g(x)>f(x)$이고 $x=p, ",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "주어진 네 절편의 순서를 유지하는 두 함수의 예",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickLabels"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "사이에서 g가 더 높아지는 두 실제 교점",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선의 교점과 서로 다른 x절편을 비교하여 위아래 관계 및 각 함수 부호를 구별한다."
+  ]
+}

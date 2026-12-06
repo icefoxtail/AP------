@@ -1,0 +1,120 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-8",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "1/2",
+          "11/2"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "level",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=-3",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -0.25,
+      6.25,
+      -5.5,
+      2.3
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "p",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "q",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "r",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "s",
+          "x": "5",
+          "y": "0"
+        },
+        {
+          "id": "P1",
+          "x": "1",
+          "y": "-3",
+          "unnamed": true
+        },
+        {
+          "id": "S1",
+          "x": "5",
+          "y": "-3",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "pLine",
+          "from": "P1",
+          "axis": "x",
+          "dashed": true
+        },
+        {
+          "id": "sLine",
+          "from": "S1",
+          "axis": "x",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "직선 $y=-3$과 두 점 $(p,-3)$, $(s,-3)$에서",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "위로 볼록인 y=f(x)",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "line",
+      "condition": "주어지는 높이 −3",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "four",
+      "condition": "교점 가로좌표 p,q,r,s 배치",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "caption": "위로 볼록한 포물선과 주어진 두 높이의 교점을 표시한다.",
+  "accessibilityDescription": "가로축과의 교점 가로좌표는 q와 r, 높이 -3의 가로선과의 교점 가로좌표는 p와 s이다. 수치 없는 문자와 교점만 표시했다.",
+  "newVisualInformation": [
+    "주어진 네 교점의 상대 위치를 같은 축에서 읽는다."
+  ]
+}

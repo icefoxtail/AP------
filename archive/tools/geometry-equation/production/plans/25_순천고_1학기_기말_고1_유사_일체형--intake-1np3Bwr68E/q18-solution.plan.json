@@ -1,0 +1,72 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-2",
+          "2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-4",
+        "3"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "formula": "x^2+2x-2",
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": -4,
+        "y": 6
+      },
+      {
+        "id": "V",
+        "x": -1,
+        "y": -3
+      },
+      {
+        "id": "R",
+        "x": 3,
+        "y": 13
+      }
+    ]
+  },
+  "sourceQuote": "최솟값 $-3$, $a=3$일 때 최댓값 $13$을 갖는다. 따",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "a에 관한 목표 이차함수",
+      "mappedTo": "graphPlan.pieces[0]"
+    },
+    {
+      "id": "domain",
+      "condition": "실근이 존재하는 닫힌 매개변수 구간",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "extreme",
+      "condition": "최솟점과 양끝 후보",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "caption": "가로축에 매개변수 a를 놓으면, 꼭짓점에서 최솟값을 갖고 오른쪽 끝에서 최댓값을 갖는다.",
+  "accessibilityDescription": "실근 조건에 맞는 구간 -4부터 3까지만 그렸다. 왼쪽 끝 높이는 6, 꼭짓점 높이는 -3, 오른쪽 끝 높이는 13이다.",
+  "newVisualInformation": [
+    "꼭짓점과 양쪽 끝을 구별해 범위의 위·아래 경계가 어디에서 오는지 보인다."
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "4",
+          "4",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "4",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "0",
+        "y": "4"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "viewport": [
+      -5,
+      6,
+      -2,
+      10
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        2
+      ],
+      "y": [
+        4
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": "-2",
+        "y": "0"
+      },
+      {
+        "id": "R",
+        "x": "2",
+        "y": "0"
+      },
+      {
+        "id": "A",
+        "x": "0",
+        "y": "4"
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "lo",
+        "slope": "1",
+        "intercept": "7/4",
+        "intersectionX": [
+          "-3/2",
+          "1/2",
+          "9/2"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "mid",
+        "slope": "1",
+        "intercept": "11/4",
+        "intersectionX": [
+          "-5/2",
+          "-1/2",
+          "5/2-sqrt(5)",
+          "5/2+sqrt(5)"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "hi",
+        "slope": "1",
+        "intercept": "4",
+        "intersectionX": [
+          "-3",
+          "0",
+          "5"
+        ],
+        "hideLabel": true
+      }
+    ]
+  },
+  "sourceQuote": "따라서 서로 다른 실근이 $4$개가 되는 범위는",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 서로 다른 실근이 $4$개가 되는 범위는",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.referenceLines",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "왼쪽 가지의 접점에서 교점이 늘고 y축의 꺾임점을 지날 때 다시 하나로 합쳐진다.",
+  "accessibilityDescription": "왼쪽 가지의 접점에서 교점이 늘고 y축의 꺾임점을 지날 때 다시 하나로 합쳐진다.",
+  "newVisualInformation": [
+    "왼쪽 (x+2)²와 오른쪽 (x−2)²를 (0,4)에서 이음.",
+    "k=7/4 접선은 세 교점, 11/4의 대표 직선은 네 교점, k=4에서는 x=0에서 합쳐져 세 점.",
+    "두 꼭짓점 (±2,0), 가지 연결점 (0,4)."
+  ]
+}

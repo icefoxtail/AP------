@@ -1,0 +1,259 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "B",
+        "F"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "C",
+        "F"
+      ]
+    },
+    {
+      "id": "s6",
+      "refs": [
+        "D",
+        "F"
+      ]
+    },
+    {
+      "id": "s7",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "s8",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s9",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "s10",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "s11",
+      "refs": [
+        "E",
+        "B"
+      ]
+    }
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "coordinateCanvas": {
+    "width": 670,
+    "height": 510
+  },
+  "caption": "영역은 글자 점으로 표시한다. 선으로 직접 연결된 두 글자는 서로 인접한 영역이다.",
+  "accessibilityDescription": "영역은 글자 점으로 표시한다. 선으로 직접 연결된 두 글자는 서로 인접한 영역이다.",
+  "sourceQuote": "영역 $A$와 $F$는 서로 인접하지 않지만 각각 $B,",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "A와 F가 각 B,C,D,E와 인접하고 서로는 인접하지 않음",
+      "mappedTo": [
+        "displaySegments.0",
+        "displaySegments.1",
+        "displaySegments.2",
+        "displaySegments.3",
+        "displaySegments.4",
+        "displaySegments.5",
+        "displaySegments.6",
+        "displaySegments.7"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "네 가운데 영역의 고리 BC,CD,DE,EB",
+      "mappedTo": [
+        "displaySegments.8",
+        "displaySegments.9",
+        "displaySegments.10",
+        "displaySegments.11"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "영역은 글자 점으로 표시한다. 선으로 직접 연결된 두 글자는 서로 인접한 영역이다."
+  ]
+}

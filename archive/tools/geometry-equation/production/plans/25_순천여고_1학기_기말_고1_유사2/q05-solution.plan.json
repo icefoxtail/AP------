@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "left",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-3"
+        ],
+        "domain": [
+          "-4",
+          "-1"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "middle",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "right",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "3"
+        ],
+        "domain": [
+          "4",
+          "5"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "limit",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=10"
+      }
+    ],
+    "viewport": [
+      -5,
+      6,
+      -1,
+      17
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        4
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-8/3",
+          "y": "10"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "10"
+        }
+      ]
+    }
+  },
+  "caption": "절댓값 합과 기준 높이 10",
+  "accessibilityDescription": "절댓값 합은 x=−1과 x=4에서 기울기가 바뀐다. 높이 10을 넘지 않는 구간은 두 교점 x=−8/3, x=4 사이이다.",
+  "sourceConditions": [
+    {
+      "id": "q5-1",
+      "condition": "부호에 따라 달라지는 세 조각",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q5-2",
+      "condition": "해의 두 끝 교점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "절댓값 합은 x=−1과 x=4에서 기울기가 바뀐다. 높이 10을 넘지 않는 구간은 두 교점 x=−8/3, x=4 사이이다."
+  ],
+  "sourceQuote": "절댓값 안이 $0$이 되는 $x=-1$, $x=4$를 기준으로"
+}

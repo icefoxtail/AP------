@@ -1,0 +1,50 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "64/25",
+      "-16/5",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "viewport": [
+      -1,
+      4,
+      -1,
+      6
+    ],
+    "axisTickValues": {
+      "x": [
+        "8/5"
+      ],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "T",
+        "x": 1.6,
+        "y": 0
+      }
+    ]
+  },
+  "sourceQuote": "연립방정식이 오직 한 쌍의 해를 갖는다. 판별식",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "연립방정식이 오직 한 쌍의 해를 갖는다. 판별식",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "중근 조건에서 두 해가 같은 값으로 모이는 접점을 보여 준다.",
+  "accessibilityDescription": "중근 조건에서 두 해가 같은 값으로 모이는 접점을 보여 준다.",
+  "newVisualInformation": [
+    "k=16/25에서 t²−(16/5)t+64/25=(t−8/5)².",
+    "꼭짓점 (8/5,0), 두 변수 x=y=8/5."
+  ]
+}

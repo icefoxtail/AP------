@@ -1,0 +1,164 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "a=-3에서 열린 구간"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -5.55,
+            0.5,
+            -7.25,
+            13.5
+          ],
+          "axisTickValues": {
+            "x": [
+              "-4",
+              "-3",
+              "-2"
+            ],
+            "y": []
+          },
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "4",
+                "9",
+                "2"
+              ],
+              "domain": [
+                "-530/100",
+                "15/100"
+              ],
+              "color": "BLUE",
+              "label": "q(x)"
+            }
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "U",
+                "x": "-4",
+                "y": "0",
+                "coordinates": true
+              },
+              {
+                "id": "V",
+                "x": "-1/2",
+                "y": "0",
+                "coordinates": true
+              }
+            ],
+            "lines": [
+              {
+                "id": "cut",
+                "x": "-2",
+                "style": "DASHED"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "a=8에서 열린 구간"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            2.2,
+            8.32,
+            -3.85,
+            18.5
+          ],
+          "axisTickValues": {
+            "x": [
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "y": []
+          },
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "70",
+                "-24",
+                "2"
+              ],
+              "domain": [
+                "260/100",
+                "808/100"
+              ],
+              "color": "WARM",
+              "label": "q(x)"
+            }
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "U",
+                "x": "5",
+                "y": "0",
+                "coordinates": true
+              },
+              {
+                "id": "V",
+                "x": "7",
+                "y": "0",
+                "coordinates": true
+              }
+            ],
+            "lines": [
+              {
+                "id": "cut",
+                "x": "3",
+                "style": "DASHED"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "첫째 부등식은 $(x+2)(x-3)>0$이므로 $x<-2$ 또는 $x>",
+  "caption": "왼쪽은 a=−3에서 x<−2도 만족하는 정수 −3 하나만 남는다. 오른쪽은 a=8에서 5와 7이 열린 끝점이므로 정수 6만 남는다.",
+  "accessibilityDescription": "왼쪽은 a=−3에서 x<−2도 만족하는 정수 −3 하나만 남는다. 오른쪽은 a=8에서 5와 7이 열린 끝점이므로 정수 6만 남는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a=−3인 이차식의 두 근과 x<−2 경계",
+      "mappedTo": [
+        "panels[0].plan.graphPlan.curves",
+        "panels[0].plan.graphPlan.overlays.points",
+        "panels[0].plan.graphPlan.overlays.lines[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "a=8인 이차식의 두 근과 정수 눈금",
+      "mappedTo": [
+        "panels[1].plan.graphPlan.curves",
+        "panels[1].plan.graphPlan.overlays.points",
+        "panels[1].plan.graphPlan.axisTickValues.x"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "실제로 최솟값·최댓값이 되는 두 a에서 열린 경계 때문에 정수 한 개만 남음을 확인한다."
+  ]
+}

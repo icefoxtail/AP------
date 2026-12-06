@@ -1,0 +1,99 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "x",
+    "domain": [
+      -8,
+      8
+    ],
+    "viewport": [
+      -8.7,
+      8.7,
+      -8.7,
+      8.7
+    ],
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [
+        -5,
+        5
+      ],
+      "y": [
+        -5,
+        5
+      ]
+    },
+    "overlays": {
+      "circles": [
+        {
+          "id": "C",
+          "center": [
+            "0",
+            "0"
+          ],
+          "radiusSquared": "50"
+        }
+      ],
+      "lines": [
+        {
+          "id": "m",
+          "slope": "-2/3",
+          "intercept": "0",
+          "label": "2x+3y=0",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "5",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-5",
+          "y": "-5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$2x=-3y$ 또는 $x=y$이다.",
+  "caption": "한 원과 두 직선 중 정수 격자점 교점만 선택",
+  "accessibilityDescription": "원 x²+y²=50과 두 직선 y=x, 2x+3y=0을 나타낸다. 점선과 원의 교점에도 실수 좌표는 있지만 정수 좌표는 아니며, 표시된 정수 교점 두 곳은 (5,5)와 (−5,−5)이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원의 반지름 제곱 50과 두 인수의 직선",
+      "mappedTo": [
+        "graphPlan.overlays.circles",
+        "graphPlan.overlays.lines",
+        "graphPlan.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "정수 교점 두 좌표와 해당 축 눈금",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "실수 교점 모두가 정수해는 아님"
+  ]
+}

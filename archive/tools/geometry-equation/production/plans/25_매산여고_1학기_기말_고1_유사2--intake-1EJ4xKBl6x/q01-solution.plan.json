@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.45,
+      7.5,
+      -14,
+      10.5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-6",
+          "-5",
+          "1"
+        ],
+        "domain": [
+          "-212/100",
+          "712/100"
+        ],
+        "color": "BLUE",
+        "label": "y=(x+1)(x-6)",
+        "emphasis": [
+          {
+            "from": "-1",
+            "to": "6",
+            "color": "WARM",
+            "fromState": "CLOSED",
+            "toState": "CLOSED"
+          }
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "해가 $-1\\le x\\le 6$이고 최고차항 계수가 $1$인 이차부등식",
+  "caption": "포물선이 x축에 닿거나 그 아래에 있는 부분만 진하게 표시했다. x=−1과 6이 두 근이고 두 끝도 해에 포함된다.",
+  "accessibilityDescription": "포물선이 x축에 닿거나 그 아래에 있는 부분만 진하게 표시했다. x=−1과 6이 두 근이고 두 끝도 해에 포함된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최고차항 계수 1의 이차함수와 인수식",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "두 근과 양끝이 닫힌 해 구간",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.curves[0].emphasis[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "부등호 ≤가 두 근 사이의 아래쪽 부분과 양끝을 포함한다는 것을 읽는다."
+  ]
+}

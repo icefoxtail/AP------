@@ -1,0 +1,82 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능한 범위",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "9/2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "정수 k",
+        "band": false,
+        "within": 1,
+        "points": [
+          {
+            "id": "K0",
+            "value": "1",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "K1",
+            "value": "2",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "K2",
+            "value": "3",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "K3",
+            "value": "4",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "K4",
+            "value": "5",
+            "hideName": true,
+            "showValue": false
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "정수의 공통 범위"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이므로 정수 $k$는 $2, 3, 4$이고 최댓",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.within"
+      ]
+    }
+  ],
+  "caption": "퇴화하는 k=2를 포함하고 접하는 k=9/2는 제외한다.",
+  "accessibilityDescription": "퇴화하는 k=2를 포함하고 접하는 k=9/2는 제외한다.",
+  "newVisualInformation": [
+    "k=2 또는 2<k<9/2이므로 [2,9/2).",
+    "정수 2,3,4만 포함."
+  ]
+}
