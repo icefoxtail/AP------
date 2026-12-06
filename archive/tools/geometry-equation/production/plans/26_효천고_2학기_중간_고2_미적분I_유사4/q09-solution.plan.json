@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.65,
+      4.55,
+      -5.1,
+      6.2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "label": "y=f(x)",
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "-3",
+          "-2",
+          "1"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1,
+        4
+      ],
+      "y": [
+        -4,
+        5
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0"
+        },
+        {
+          "id": "V",
+          "x": "1",
+          "y": "-4"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "5"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gV",
+          "from": "V",
+          "axis": "x"
+        },
+        {
+          "id": "gB",
+          "from": "B",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "꼭짓점의 $x$좌표 $1$이 닫힌구간",
+  "caption": "극한으로 얻은 포물선에서 두 끝점과 꼭짓점을 비교",
+  "accessibilityDescription": "포물선은 x가 −1부터 4까지인 부분만 보인다. (1,−4)는 최솟값, 오른쪽 끝점 (4,5)는 최댓값이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "극한으로 얻은 포물선에서 두 끝점과 꼭짓점을 비교",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "폐구간에 있는 세 비교 위치"
+  ]
+}

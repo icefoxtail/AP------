@@ -1,0 +1,64 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "5",
+      "0"
+    ],
+    "ratePi": "1/3",
+    "phasePi": "0",
+    "absolute": true,
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "12"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "y": [
+        "2",
+        "5"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "2",
+        "intersectionCount": 8,
+        "color": "WARM"
+      }
+    ],
+    "displaySize": "full"
+  },
+  "caption": "네 주기에 두 번씩 만나는 높이 2",
+  "accessibilityDescription": "0에서 12까지 길이 3인 네 주기에서 높이 2의 직선과 각각 두 번 만난다.",
+  "sourceConditions": [
+    {
+      "id": "q12-1",
+      "condition": "절댓값 코사인의 네 주기",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "q12-2",
+      "condition": "함숫값 2인 교점 8개",
+      "mappedTo": "graphPlan.referenceLines"
+    }
+  ],
+  "newVisualInformation": [
+    "0에서 12까지 길이 3인 네 주기에서 높이 2의 직선과 각각 두 번 만난다."
+  ],
+  "sourceQuote": "$|5\\cos(\\pi x/3)|$의 주기는 $3$이다. $0\\"
+}

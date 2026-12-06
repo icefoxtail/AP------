@@ -1,0 +1,205 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "l",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-3"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "xaxis",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "n",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "P",
+          "l"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "n",
+          "xaxis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "P",
+    "Q"
+  ],
+  "displayLines": [
+    "l",
+    "n"
+  ],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "ap",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "pq",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "aq",
+      "refs": [
+        "A",
+        "Q"
+      ]
+    }
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "l",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "coordinateLabels": [
+    "A"
+  ],
+  "coordinatePlacement": "PANEL",
+  "rightAngles": [
+    {
+      "id": "rp",
+      "refs": [
+        "A",
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 478,
+    "height": 384
+  },
+  "figureRole": "problem",
+  "sourceQuote": "다음 그림과 같이 직선 $y=\\dfrac{1}{3}x+2$ 위의 두 점",
+  "caption": "직선 위의 A와 P를 표시했다. P에서 직각을 이루는 직선이 x축과 Q에서 만나며, A와 Q를 선분으로 이었다.",
+  "accessibilityDescription": "직선 위의 A와 P를 표시했다. P에서 직각을 이루는 직선이 x축과 Q에서 만나며, A와 Q를 선분으로 이었다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A(0,2), 제1사분면의 P 및 두 점을 잇는 직선",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "displayLines[0]",
+        "lineLabels[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "P에서의 수직선, x축 교점 Q, 선분 AQ",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "displaySegments[2]",
+        "rightAngles[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "지정된 기울기와 교점 배치를 복원하고 P, Q의 계산값이나 극한값은 표시하지 않는다."
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.95,
+      5.95,
+      -24,
+      24
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "label": "y=f(x)",
+        "domain": [
+          "-15/4",
+          "23/4"
+        ],
+        "color": "BLUE",
+        "expression": "(x-1)^3-12*(x-1)"
+      },
+      {
+        "id": "p",
+        "kind": "LINE",
+        "label": "y=16",
+        "domain": [
+          "-15/4",
+          "23/4"
+        ],
+        "color": "WARM",
+        "coefficients": [
+          "16",
+          "0"
+        ]
+      },
+      {
+        "id": "n",
+        "kind": "LINE",
+        "label": "y=-16",
+        "domain": [
+          "-15/4",
+          "23/4"
+        ],
+        "color": "GREEN",
+        "coefficients": [
+          "-16",
+          "0"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -3,
+        -1,
+        1,
+        3,
+        5
+      ],
+      "y": [
+        -16,
+        16
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "-16"
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "16"
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "-16"
+        },
+        {
+          "id": "D",
+          "x": "5",
+          "y": "16"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "극댓값이 $16$, 극솟값이 $-16$이어야 한다.",
+  "caption": "높이 ±16에서 각각 한 접점과 한 교점이 생겨 총 네 해",
+  "accessibilityDescription": "점 (1,0)에 대하여 대칭인 삼차함수에서 y=16이 x=−1,5, y=−16이 x=−3,3에서 만난다. x=−1과 3은 극점이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "높이 ±16에서 각각 한 접점과 한 교점이 생겨 총 네 해",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수평선 두 개가 모두 극값 높이일 때 교점 총 4개"
+  ]
+}

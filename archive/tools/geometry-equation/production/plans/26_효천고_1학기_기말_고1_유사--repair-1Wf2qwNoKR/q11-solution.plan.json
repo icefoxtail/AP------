@@ -1,0 +1,61 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "-2",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "WARM"
+      }
+    ]
+  },
+  "caption": "a=2일 때 서로 다른 두 열린 구간은 −2에서 만나지 않고 교집합이 없다.",
+  "accessibilityDescription": "a=2일 때 서로 다른 두 열린 구간은 −2에서 만나지 않고 교집합이 없다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "첫째 부등식의 열린 해구간",
+      "mappedTo": [
+        "numberLine.rows.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "둘째 부등식의 열린 해구간",
+      "mappedTo": [
+        "numberLine.rows.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a=2일 때 서로 다른 두 열린 구간은 −2에서 만나지 않고 교집합이 없다."
+  ]
+}

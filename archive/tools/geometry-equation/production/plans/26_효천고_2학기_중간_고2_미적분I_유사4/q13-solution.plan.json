@@ -1,0 +1,168 @@
+{
+  "capability": "composite-panels-v1",
+  "layout": "STACKED",
+  "panels": [
+    {
+      "caption": {
+        "text": "u: 합의 0 근방"
+      },
+      "plan": {
+        "capability": "piecewise-discontinuous-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-discontinuous",
+          "xWindow": [
+            -0.85,
+            0.85
+          ],
+          "pieces": [
+            {
+              "coefficients": [
+                "1"
+              ],
+              "domain": [
+                null,
+                0
+              ],
+              "end": "OPEN"
+            },
+            {
+              "coefficients": [
+                "1"
+              ],
+              "domain": [
+                0,
+                null
+              ],
+              "start": "OPEN"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": [
+              -2,
+              1
+            ]
+          },
+          "functionName": "u",
+          "jumpValues": [
+            {
+              "x": "0",
+              "y": "-2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "v: 곱과 x=1의 접합"
+      },
+      "plan": {
+        "capability": "piecewise-discontinuous-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-discontinuous",
+          "xWindow": [
+            -2.3,
+            2.3
+          ],
+          "pieces": [
+            {
+              "coefficients": [
+                "3",
+                "4",
+                "1"
+              ],
+              "domain": [
+                -2,
+                -1
+              ],
+              "start": "OPEN",
+              "end": "OPEN"
+            },
+            {
+              "coefficients": [
+                "-2",
+                "-3",
+                "-1"
+              ],
+              "domain": [
+                -1,
+                0
+              ],
+              "start": "CLOSED",
+              "end": "OPEN"
+            },
+            {
+              "coefficients": [
+                "-2",
+                "3",
+                "-1"
+              ],
+              "domain": [
+                0,
+                1
+              ],
+              "start": "OPEN",
+              "end": "OPEN"
+            },
+            {
+              "coefficients": [
+                "3",
+                "-4",
+                "1"
+              ],
+              "domain": [
+                1,
+                2
+              ],
+              "start": "CLOSED",
+              "end": "OPEN"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              -1,
+              1
+            ],
+            "y": [
+              -2,
+              1
+            ]
+          },
+          "functionName": "v",
+          "jumpValues": [
+            {
+              "x": "0",
+              "y": "1"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "극한값과 함숫값이 서로 다르므로",
+  "caption": "합과 곱이 각각 경계에서 연속인지 별도로 확인",
+  "accessibilityDescription": "합 u=f(x)+f(−x)는 0을 제외한 근방에서 1이지만 u(0)=−2이다. 곱 v=f(x)f(−x)는 짝함수이다. 1의 양쪽에서 0으로 가까워지며 v(1)=0이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "합의 양쪽 극한 1과 실제값 −2",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.pieces",
+        "panels.0.plan.graphPlan.jumpValues"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "곱의 왼쪽 (2−x)(x−1), 오른쪽 (1−x)(3−x) 및 경계 포함 상태",
+      "mappedTo": [
+        "panels.1.plan.graphPlan.pieces",
+        "panels.1.plan.graphPlan.axisTickValues",
+        "panels.1.plan.graphPlan.jumpValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "한 그래프의 반사 입력이 합과 곱에서 다른 연속성을 만듦"
+  ]
+}

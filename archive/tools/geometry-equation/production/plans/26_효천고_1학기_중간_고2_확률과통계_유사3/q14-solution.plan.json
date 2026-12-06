@@ -1,0 +1,62 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "A에 속한 B 부분"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "shade": "A∩B"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "A 밖의 B 부분"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "shade": "A^c∩B"
+        }
+      }
+    }
+  ],
+  "sourceQuote": "$P(A^c\\cap B)=P(B)-P(A\\cap B)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "$P(A^c\\cap B)=P(B)-P(A\\cap B)",
+      "mappedTo": [
+        "panels.0.plan.diagram.shade",
+        "panels.1.plan.diagram.shade"
+      ]
+    }
+  ],
+  "caption": "조건부확률의 분자에 놓이는 B의 두 조각을 나눠 비교한다.",
+  "accessibilityDescription": "조건부확률의 분자에 놓이는 B의 두 조각을 나눠 비교한다.",
+  "newVisualInformation": [
+    "P(B|A)의 분자 A∩B.",
+    "P(B|Aᶜ)의 분자 Aᶜ∩B; 첫 패널과 합치면 전체 B."
+  ]
+}

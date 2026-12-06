@@ -1,0 +1,38 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "두 교점은 제외하고 그 사이에 있는 정수만 센다.",
+  "accessibilityDescription": "두 교점은 제외하고 그 사이에 있는 정수만 센다.",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "엄격부등식을 만족하는 범위와 정수",
+      "mappedTo": [
+        "numberLine.rows.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 교점은 제외하고 그 사이에 있는 정수만 센다."
+  ]
+}

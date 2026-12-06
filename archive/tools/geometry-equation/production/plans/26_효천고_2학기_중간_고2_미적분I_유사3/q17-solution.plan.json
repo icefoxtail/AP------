@@ -1,0 +1,173 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "xWindow": [
+      -2,
+      2
+    ],
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "-1"
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "0"
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "-1",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "1"
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "1",
+          "2"
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "-1",
+        "1",
+        "2"
+      ],
+      "y": [
+        "-2",
+        "-1",
+        "1",
+        "2"
+      ]
+    },
+    "layout": "STACKED",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "-1",
+              "-1"
+            ],
+            "domain": [
+              "-2",
+              "-1"
+            ],
+            "start": "OPEN",
+            "end": "OPEN"
+          },
+          {
+            "coefficients": [
+              "2",
+              "1"
+            ],
+            "domain": [
+              "-1",
+              "0"
+            ],
+            "start": "CLOSED",
+            "end": "OPEN"
+          },
+          {
+            "coefficients": [
+              "-1",
+              "1"
+            ],
+            "domain": [
+              "0",
+              "1"
+            ],
+            "start": "CLOSED",
+            "end": "CLOSED"
+          },
+          {
+            "coefficients": [
+              "0",
+              "-1"
+            ],
+            "domain": [
+              "1",
+              "2"
+            ],
+            "start": "OPEN",
+            "end": "OPEN"
+          }
+        ],
+        "requiredPoints": [],
+        "axisTickValues": {
+          "x": [
+            "-2",
+            "-1",
+            "1",
+            "2"
+          ],
+          "y": [
+            "-2",
+            "-1",
+            "1",
+            "2"
+          ]
+        }
+      }
+    ],
+    "requiredPoints": []
+  },
+  "figureRole": "solution",
+  "sourceQuote": "ㄱ. $0\\lt x\\lt1$인 구간에서 함수 $y=f(x)$의 그래프는",
+  "caption": "위는 주어진 함수, 아래는 좌표를 바꾼 역함수이다. 역함수에서 x=1의 왼쪽 극한은 0이고 오른쪽 극한은 −1이다.",
+  "accessibilityDescription": "위는 주어진 함수, 아래는 좌표를 바꾼 역함수이다. 역함수에서 x=1의 왼쪽 극한은 0이고 오른쪽 극한은 −1이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "처음 그래프의 네 조각",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "c2",
+      "condition": "일대일 대응을 뒤집은 네 조각과 끝점",
+      "mappedTo": "graphPlan.referenceCurves[0].pieces"
+    },
+    {
+      "id": "c3",
+      "condition": "역함수에서 1로 접근하는 두 조각",
+      "mappedTo": [
+        "graphPlan.referenceCurves[0].pieces[2]",
+        "graphPlan.referenceCurves[0].pieces[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원함수의 함숫값 접근 방향과 역함수의 입력 접근 방향을 다른 두 패널에서 확인한다."
+  ]
+}

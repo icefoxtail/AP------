@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      3,
+      -3,
+      55
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "L",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-360/100",
+          "265/100"
+        ],
+        "color": "BLUE",
+        "label": "L(x)=4*x^2+1"
+      },
+      {
+        "id": "R",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "19",
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "-360/100",
+          "265/100"
+        ],
+        "color": "WARM",
+        "label": "R(x)=x^2-3*x+19"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "37",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "17",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$x\\ne a$인 모든 실수 $x$에서 함수 $f(x)$는 다항함수이므",
+  "caption": "x축을 매개변수 a로 읽으면 두 곡선의 높이는 경계 x=a에서의 각각의 좌·우극한이다. 두 높이가 같아지는 a는 −3과 2이다.",
+  "accessibilityDescription": "x축을 매개변수 a로 읽으면 두 곡선의 높이는 경계 x=a에서의 각각의 좌·우극한이다. 두 높이가 같아지는 a는 −3과 2이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "매개변수 a에서 두 극한의 식",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "연속일 때 두 높이가 일치하는 교점",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "원래 두 조각을 한 그림에 무리하게 겹치지 않고, 움직이는 접합 위치에서 두 극한이 일치하는 경우만 읽는다."
+  ]
+}

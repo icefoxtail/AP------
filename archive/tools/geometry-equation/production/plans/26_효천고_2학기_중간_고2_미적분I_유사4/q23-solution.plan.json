@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0.28,
+      1.68,
+      1.4,
+      13.2
+    ],
+    "curves": [
+      {
+        "id": "p",
+        "kind": "EXPRESSION",
+        "label": "y=u(x)",
+        "domain": [
+          "3/10",
+          "1"
+        ],
+        "color": "BLUE",
+        "expression": "x^3+4*x+2"
+      },
+      {
+        "id": "q",
+        "kind": "Y_OF_X",
+        "label": "y=v(x)",
+        "domain": [
+          "1",
+          "5/3"
+        ],
+        "color": "GREEN",
+        "coefficients": [
+          "2",
+          "3",
+          "2"
+        ]
+      },
+      {
+        "id": "t",
+        "kind": "LINE",
+        "label": "y=7x",
+        "domain": [
+          "3/10",
+          "5/3"
+        ],
+        "color": "WARM",
+        "coefficients": [
+          "0",
+          "7"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1
+      ],
+      "y": [
+        7
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "1",
+          "y": "7"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gT",
+          "from": "T",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "좌미분계수와 우미분계수가 같아야 한다.",
+  "caption": "같은 접합점과 같은 기울기가 필요한 두 조건",
+  "accessibilityDescription": "해에서 x=1 왼쪽 삼차 조각과 오른쪽 이차 조각이 (1,7)에서 만나고 둘 다 y=7x에 접한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "같은 접합점과 같은 기울기가 필요한 두 조건",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "함숫값 연속과 좌우 기울기 일치가 별개의 조건"
+  ]
+}

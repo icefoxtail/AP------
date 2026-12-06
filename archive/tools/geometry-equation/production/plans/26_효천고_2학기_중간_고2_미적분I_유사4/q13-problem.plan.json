@@ -1,0 +1,96 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "xWindow": [
+      -2.45,
+      2.45
+    ],
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "1"
+        ],
+        "domain": [
+          -2,
+          -1
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "-1",
+          "-1"
+        ],
+        "domain": [
+          -1,
+          0
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "2",
+          "-1"
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "1",
+          "-1"
+        ],
+        "domain": [
+          1,
+          2
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "y": [
+        -1,
+        1,
+        2
+      ]
+    },
+    "functionName": "f"
+  },
+  "sourceQuote": "$(-2,1)$(빈 원)과 $(-1,2)$(빈 원)을",
+  "caption": "열린 정의역과 네 조각 및 각 끝점 상태",
+  "accessibilityDescription": "x가 −2와 2 사이인 네 선분을 잇지 않고 원문의 각 열린 점과 채운 점을 구분한다. x=−1, 0, 1에서 같은 x에 서로 다른 두 높이가 있으며 그중 실제 함수값만 채운다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "네 선분의 원문 좌표와 열림·닫힘",
+      "mappedTo": [
+        "graphPlan.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "정의역 끝점과 점프 경계 읽는 눈금",
+      "mappedTo": [
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원문 그래프 데이터만 복원, 합성이나 곱은 P에 표시하지 않음"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.4,
+      3.4,
+      -0.3,
+      4.55
+    ],
+    "curves": [
+      {
+        "id": "v",
+        "kind": "EXPRESSION",
+        "label": "y=p(x)",
+        "domain": [
+          "-1/4",
+          "13/4"
+        ],
+        "color": "BLUE",
+        "expression": "abs(2*x-3)+1"
+      },
+      {
+        "id": "L",
+        "kind": "LINE",
+        "label": "t=1/2",
+        "domain": [
+          "0",
+          "3"
+        ],
+        "color": "GREEN",
+        "coefficients": [
+          "1/2",
+          "0"
+        ],
+        "style": "DASHED"
+      },
+      {
+        "id": "M",
+        "kind": "LINE",
+        "label": "t=1",
+        "domain": [
+          "0",
+          "3"
+        ],
+        "color": "WARM",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "style": "DASHED"
+      },
+      {
+        "id": "H",
+        "kind": "LINE",
+        "label": "t=2",
+        "domain": [
+          "0",
+          "3"
+        ],
+        "color": "VIOLET",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        1
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3/2",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "2",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "직선 $y=t$와의 교점의 개수 $f(t)$는",
+  "caption": "V자 그래프를 수평선 높이로 절단한 세 경우",
+  "accessibilityDescription": "대표 수평선 t=1/2, 1, 2에서 교점은 각각 0개, 1개, 2개이다. t=1은 V자의 꼭짓점을 통과한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "V자 그래프를 수평선 높이로 절단한 세 경우",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "t=1에서 개수 함수가 불연속이라 곱의 다른 인자가 0이어야 함"
+  ]
+}

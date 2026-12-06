@@ -1,0 +1,67 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "xWindow": [
+      -1,
+      4
+    ],
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "0",
+          "1"
+        ],
+        "domain": [
+          null,
+          2
+        ],
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "-5",
+          "3"
+        ],
+        "domain": [
+          2,
+          null
+        ],
+        "start": "CLOSED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": [
+        1
+      ]
+    },
+    "functionName": "f",
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "-3"
+      }
+    ]
+  },
+  "sourceQuote": "극한값이 존재하려면 좌극한과 우극한이 같아야 하므로",
+  "caption": "왼쪽 포물선과 오른쪽 직선이 같은 높이에서 연결",
+  "accessibilityDescription": "해에서 두 구간이 x=2의 높이 1에서 이어진다. 왼쪽 끝점은 열린 쪽, 오른쪽 점은 실제 함수값이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "왼쪽 포물선과 오른쪽 직선이 같은 높이에서 연결",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 접합점 높이 1과 양쪽 식의 다른 모양"
+  ]
+}

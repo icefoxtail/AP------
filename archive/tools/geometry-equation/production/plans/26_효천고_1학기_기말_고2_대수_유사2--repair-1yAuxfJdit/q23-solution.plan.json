@@ -1,0 +1,30 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "a₂=10",
+      "children": [
+        {
+          "label": "30을 3으로 나눔"
+        },
+        {
+          "label": "8에 2를 더함"
+        }
+      ]
+    }
+  },
+  "caption": "10이 되는 직전 항을 역으로 찾기",
+  "accessibilityDescription": "직전 항이 3의 배수이면 30을 3으로 나누고, 그렇지 않으면 8에 2를 더한다. 두 가지의 합은 38이다.",
+  "sourceConditions": [
+    {
+      "id": "q23-1",
+      "condition": "역으로 가능한 a₁ 두 가지와 적용 규칙",
+      "mappedTo": "chart.root.children"
+    }
+  ],
+  "newVisualInformation": [
+    "직전 항이 3의 배수이면 30을 3으로 나누고, 그렇지 않으면 8에 2를 더한다. 두 가지의 합은 38이다."
+  ],
+  "sourceQuote": "$a_2$의 값에 따라 $a_3$을 나누어 구한다.\n\n- (ⅰ"
+}

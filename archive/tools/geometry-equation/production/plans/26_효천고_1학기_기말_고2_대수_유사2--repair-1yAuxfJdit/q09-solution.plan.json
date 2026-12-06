@@ -1,0 +1,212 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "O",
+          "P"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "U",
+    "H",
+    "Q"
+  ],
+  "displaySegments": [
+    {
+      "id": "sQO",
+      "refs": [
+        "Q",
+        "O"
+      ]
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "l",
+      "refs": [
+        "O",
+        "U"
+      ]
+    },
+    {
+      "id": "proj",
+      "refs": [
+        "P",
+        "H"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "ox",
+      "refs": [
+        "O",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {},
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 455
+  },
+  "displayCircles": [
+    "c"
+  ],
+  "hiddenPointNames": [
+    "U",
+    "H",
+    "Q"
+  ],
+  "rightAngles": [
+    {
+      "id": "orth",
+      "refs": [
+        "P",
+        "O",
+        "U"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "caption": "원과 수직인 두 직선의 제4사분면 교점",
+  "accessibilityDescription": "기울기 1/4인 직선에 수직인 동경이 원과 제4사분면의 점 P(1,−4)에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "q9-1",
+      "condition": "주어진 원과 동경 OP",
+      "mappedTo": "displayCircles"
+    },
+    {
+      "id": "q9-2",
+      "condition": "기울기 1/4인 직선과 수직인 OP",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "q9-3",
+      "condition": "제4사분면 P의 성분",
+      "mappedTo": "displaySegments[3]"
+    }
+  ],
+  "newVisualInformation": [
+    "기울기 1/4인 직선에 수직인 동경이 원과 제4사분면의 점 P(1,−4)에서 만난다."
+  ],
+  "sourceQuote": "직선 $y = \\dfrac{1}{4}x$와 수직이고 원점을 지"
+}

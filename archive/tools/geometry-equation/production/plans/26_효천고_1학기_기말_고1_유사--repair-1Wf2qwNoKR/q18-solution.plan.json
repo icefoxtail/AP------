@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -10,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1",
+          "-2",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "2"
+        ],
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "label": "g(x)"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-4"
+        ],
+        "label": "y=-4x",
+        "style": "DASHED"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "W",
+          "x": "1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "-4",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "-1",
+          "y": "4",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1"
+      ],
+      "y": []
+    }
+  },
+  "caption": "두 포물선 꼭짓점은 x축 위에 있고, 직선 y=−4x는 각각 한 점에서 접한다.",
+  "accessibilityDescription": "두 포물선 꼭짓점은 x축 위에 있고, 직선 y=−4x는 각각 한 점에서 접한다.",
+  "sourceQuote": "모든 실수 $x$에 대해 $f(x)\\le0\\le g(x)$이",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "두 포물선과 공통 접선",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "꼭짓점 두 개와 접점 두 개",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선 꼭짓점은 x축 위에 있고, 직선 y=−4x는 각각 한 점에서 접한다."
+  ]
+}

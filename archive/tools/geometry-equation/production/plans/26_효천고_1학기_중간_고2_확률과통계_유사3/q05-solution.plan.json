@@ -1,0 +1,65 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "흰",
+          "p": "4/9",
+          "children": [
+            {
+              "label": "흰",
+              "p": "3/8"
+            },
+            {
+              "label": "검",
+              "p": "5/8"
+            }
+          ]
+        },
+        {
+          "label": "검",
+          "p": "5/9",
+          "children": [
+            {
+              "label": "흰",
+              "p": "4/8"
+            },
+            {
+              "label": "검",
+              "p": "4/8"
+            }
+          ]
+        }
+      ]
+    },
+    "highlightPaths": [
+      [
+        "흰",
+        "검"
+      ],
+      [
+        "검",
+        "흰"
+      ]
+    ],
+    "showPathProbability": true
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "색이 서로 다른 경우는 두 가지이다.",
+      "mappedTo": [
+        "chart.root.children",
+        "chart.highlightPaths"
+      ]
+    }
+  ],
+  "caption": "비복원추출에서 서로 다른 색으로 이어지는 두 경로를 강조한다.",
+  "accessibilityDescription": "비복원추출에서 서로 다른 색으로 이어지는 두 경로를 강조한다.",
+  "newVisualInformation": [
+    "첫 가지 흰 4/9, 검 5/9. 흰 다음 흰 3/8·검 5/8, 검 다음 흰·검 각 4/8.",
+    "흰→검과 검→흰만 강조해 서로 배반인 두 경로를 분리."
+  ]
+}

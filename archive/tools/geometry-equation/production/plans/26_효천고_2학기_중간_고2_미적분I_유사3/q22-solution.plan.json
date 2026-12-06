@@ -1,0 +1,94 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.72,
+      3.95,
+      -6,
+      7
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "-x*(x-2)*(x-3)",
+        "domain": [
+          "-55/100",
+          "375/100"
+        ],
+        "color": "BLUE",
+        "label": "g(x)"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "ta",
+          "slope": "-6",
+          "intercept": "0",
+          "label": "a"
+        },
+        {
+          "id": "tb",
+          "slope": "2",
+          "intercept": "-4",
+          "label": "b"
+        },
+        {
+          "id": "tc",
+          "slope": "-3",
+          "intercept": "9",
+          "label": "c",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$g(x)=f(x)-2x^2+x$라 두면 $g(x)$는 삼차함수이다.",
+  "caption": "g의 영점 중 0과 2에서는 접선의 기울기가 각각 조건을 만족한다. 또 다른 영점 3에서는 기울기가 −3이라서 조건에서 제외된다.",
+  "accessibilityDescription": "g의 영점 중 0과 2에서는 접선의 기울기가 각각 조건을 만족한다. 또 다른 영점 3에서는 기울기가 −3이라서 조건에서 제외된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "g의 세 영점과 삼차식",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "각 영점에서의 서로 다른 접선 기울기",
+      "mappedTo": "graphPlan.overlays.lines"
+    }
+  ],
+  "newVisualInformation": [
+    "영점인 것과 그 영점에서 기울기 조건까지 충족하는 것을 분리한다."
+  ]
+}
