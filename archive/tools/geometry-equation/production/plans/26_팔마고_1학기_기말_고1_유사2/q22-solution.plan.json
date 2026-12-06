@@ -1,0 +1,528 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-3"
+                },
+                {
+                  "kind": "integer",
+                  "value": "4"
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "11"
+                },
+                {
+                  "kind": "integer",
+                  "value": "4"
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "F",
+          "G"
+        ],
+        "args": {
+          "length": {
+            "kind": "expression",
+            "op": "div",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "7"
+              },
+              {
+                "kind": "integer",
+                "value": "2"
+              }
+            ]
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lEF",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "E",
+          "F"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lEG",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "E",
+          "G"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lEF",
+          "lAD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "I",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lEF",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "J",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lEG",
+          "lAD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "MIDPOINT",
+        "inputs": [
+          "H",
+          "J"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "F",
+    "B",
+    "C",
+    "G",
+    "A",
+    "D",
+    "E",
+    "H",
+    "I",
+    "J",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "sFB",
+      "refs": [
+        "F",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCG",
+      "refs": [
+        "C",
+        "G"
+      ]
+    },
+    {
+      "id": "sAI",
+      "refs": [
+        "A",
+        "I"
+      ]
+    },
+    {
+      "id": "sIB",
+      "refs": [
+        "I",
+        "B"
+      ]
+    },
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "id": "sHJ",
+      "refs": [
+        "H",
+        "J"
+      ]
+    },
+    {
+      "id": "sJD",
+      "refs": [
+        "J",
+        "D"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sFI",
+      "refs": [
+        "F",
+        "I"
+      ]
+    },
+    {
+      "id": "sIH",
+      "refs": [
+        "I",
+        "H"
+      ]
+    },
+    {
+      "id": "sHE",
+      "refs": [
+        "H",
+        "E"
+      ]
+    },
+    {
+      "id": "sEJ",
+      "refs": [
+        "E",
+        "J"
+      ]
+    },
+    {
+      "id": "sJG",
+      "refs": [
+        "J",
+        "G"
+      ]
+    },
+    {
+      "id": "sEP",
+      "refs": [
+        "E",
+        "P"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eq",
+        "count": 1,
+        "segments": [
+          "sFB",
+          "sCG"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "ab",
+        "ownerSegment": "sCD",
+        "text": "2"
+      },
+      {
+        "id": "u",
+        "ownerSegment": "sAH",
+        "text": "u"
+      },
+      {
+        "id": "ai",
+        "ownerSegment": "sAI",
+        "text": "sqrt(3)*u"
+      },
+      {
+        "id": "hj",
+        "ownerSegment": "sHJ",
+        "text": "2-2u"
+      },
+      {
+        "id": "h",
+        "ownerSegment": "sEP",
+        "text": "h"
+      }
+    ],
+    "angles": [
+      {
+        "id": "aF",
+        "refs": [
+          "E",
+          "F",
+          "G"
+        ],
+        "value": 60,
+        "label": "60",
+        "arcs": 1
+      }
+    ],
+    "regions": [
+      {
+        "id": "r1",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "E",
+              "H",
+              "J"
+            ]
+          },
+          {
+            "polygon": [
+              "A",
+              "I",
+              "H"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "D",
+        "A",
+        "I"
+      ]
+    },
+    {
+      "id": "rP",
+      "refs": [
+        "E",
+        "P",
+        "H"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "P"
+  ],
+  "hiddenPointStyle": "NONE",
+  "sourceQuote": "$u=\\dfrac{2}{\\sqrt{3}}-t$라 놓으면 $",
+  "caption": "허용되는 한 배치에서 AH=u이고 AI=√3u이다. EHJ의 밑변은 2−2u이고 높이는 h=√3(1−u)이다. 그림의 배치는 최솟값을 주는 배치가 아니다.",
+  "accessibilityDescription": "허용되는 한 배치에서 AH=u이고 AI=√3u이다. EHJ의 밑변은 2−2u이고 높이는 h=√3(1−u)이다. 그림의 배치는 최솟값을 주는 배치가 아니다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "한 변 2인 정사각형과 기초선 연장",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "EFG 및 AD, AB와 만나는 점",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[11]",
+        "mathPlan.nodes[12]",
+        "mathPlan.nodes[13]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "같은 길이 BF=CG",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "두 넓이의 밑변·높이와 수선",
+      "mappedTo": [
+        "planeMarks.expressionLabels",
+        "planeMarks.regions",
+        "displaySegments[14]",
+        "rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "작은 직각삼각형과 정삼각형의 밑변과 높이를 별도로 대응시킨다."
+  ]
+}

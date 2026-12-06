@@ -1,0 +1,55 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-10",
+      "-3",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -4,
+      7
+    ],
+    "viewport": [
+      -4.4,
+      7.4,
+      -15,
+      13
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -2,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 5,
+        "y": 0
+      }
+    ]
+  },
+  "sourceQuote": "의 두 근이 $-2, 5$이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "의 두 근이 $-2, 5$이므로",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "caption": "포물선의 두 x절편과 방정식의 두 근",
+  "newVisualInformation": [
+    "근과 계수의 관계를 쓰는 두 값을 교점으로 확인한다."
+  ]
+}

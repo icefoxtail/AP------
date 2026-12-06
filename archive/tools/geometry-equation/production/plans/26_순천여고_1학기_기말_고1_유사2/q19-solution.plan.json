@@ -1,0 +1,60 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      3.5,
+      -1,
+      25
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "6",
+          "1/2"
+        ],
+        "domain": [
+          "1/2",
+          "3"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTitles": {
+      "x": "m",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1/2",
+          "y": "25/8"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "이 이차식은 $m=\\dfrac{1}{2}$일 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이 이차식은 $m=\\dfrac{1}{2}$일 때",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "허용 구간의 왼쪽 끝에서 가장 낮다.",
+  "newVisualInformation": [
+    "m≥1/2인 증가 가지의 일부와 닫힌 경계점을 보인다."
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      4,
+      -1,
+      15
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "-3"
+        ],
+        "domain": [
+          "-6",
+          "-2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "middle",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "1"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "right",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "3"
+        ],
+        "domain": [
+          "1",
+          "4"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "0"
+        ],
+        "domain": [
+          "-6",
+          "4"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=9"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -4,
+        -2,
+        1,
+        2
+      ],
+      "y": [
+        9
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "9",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "6",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "2",
+          "y": "9",
+          "unnamed": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "sourceQuote": "절댓값 기호 안이 $0$이 되는",
+  "caption": "두 절댓값의 합과 높이 9",
+  "accessibilityDescription": "세 직선 조각은 x=−2와 1에서 이어지고 높이 9인 점선과 x=−4, 2에서 교차한다. 높이가 9보다 작은 구간은 −4와 2 사이이며 끝점들은 제외한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 절댓값의 합과 높이 9",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "부호가 바뀌는 두 자리와 실제 부등식 경계가 되는 두 교점을 구별한다."
+  ]
+}

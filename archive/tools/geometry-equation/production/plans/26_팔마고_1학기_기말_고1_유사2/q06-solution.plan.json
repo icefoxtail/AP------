@@ -1,0 +1,108 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "높이 9보다 낮은 부분"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "pieces": [
+            {
+              "coefficients": [
+                "-3",
+                "-2"
+              ]
+            },
+            {
+              "coefficients": [
+                "3",
+                "2"
+              ]
+            }
+          ],
+          "breakpoints": [
+            {
+              "x": "-3/2",
+              "y": "0"
+            }
+          ],
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": "-3/2",
+              "y": "0"
+            }
+          ],
+          "referenceLines": [
+            {
+              "id": "k",
+              "y": "9",
+              "intersectionX": [
+                "-6",
+                "3"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "수직선에서 비교"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "rows": [
+            {
+              "kind": "SET",
+              "label": "열린 범위",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "-6",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "3",
+                    "state": "OPEN"
+                  }
+                }
+              ],
+              "hideSetLabel": true,
+              "integerPoints": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "이를 만족시키는 정수 $x$는 $-5, -4, -3, -2",
+  "caption": "높이 9와 만나는 x=−6,3을 제외하고 수직선에서 −5부터 2까지의 정수만 센다.",
+  "accessibilityDescription": "높이 9와 만나는 x=−6,3을 제외하고 수직선에서 −5부터 2까지의 정수만 센다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "높이 9보다 낮은 부분",
+      "mappedTo": "panels[0].plan.graphPlan"
+    },
+    {
+      "id": "c2",
+      "condition": "경계값과 해 집합 표시",
+      "mappedTo": "panels[1].plan.numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "절댓값 그래프의 두 경계와 열린 정수해의 관계"
+  ]
+}

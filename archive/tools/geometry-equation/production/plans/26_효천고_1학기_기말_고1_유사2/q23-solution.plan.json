@@ -1,0 +1,78 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "D",
+            "value": "3",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "E",
+            "value": "4",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "F",
+            "value": "5",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "G",
+            "value": "6",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "H",
+            "value": "7",
+            "style": "HOLLOW",
+            "hideName": true
+          }
+        ],
+        "label": "정수해 네 개"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "6",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "7",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "상한의 범위",
+        "color": "WARM"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "상한이 놓일 수 있는 범위"
+  },
+  "caption": "마지막 포함 정수 6과 최초 제외 정수 7",
+  "accessibilityDescription": "정수해 3,4,5,6을 채운 점으로, 들어가지 말아야 할 7을 빈 점으로 그린다. 엄격 상한 x<(a+1)/2이므로 그 상한 자체는 6 초과, 7 이하이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "마지막 포함 정수 6과 최초 제외 정수 7",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해 x의 포함 여부와 상한에 허용되는 끝값의 열린·닫힌 방향이 다른 이유를 대조한다."
+  ]
+}

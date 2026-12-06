@@ -1,0 +1,115 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "A",
+            "value": "0",
+            "style": "FILLED",
+            "name": "출발"
+          },
+          {
+            "id": "B",
+            "value": "1",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "C",
+            "value": "2",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "D",
+            "value": "3",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "E",
+            "value": "4",
+            "style": "CROSS",
+            "hideName": true
+          },
+          {
+            "id": "F",
+            "value": "5",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "G",
+            "value": "6",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "H",
+            "value": "7",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "I",
+            "value": "8",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "J",
+            "value": "9",
+            "style": "FILLED",
+            "name": "도착"
+          }
+        ],
+        "spans": [
+          {
+            "to": "D",
+            "label": "앞구간",
+            "style": "BRACE",
+            "side": "BELOW",
+            "from": "A"
+          },
+          {
+            "to": "F",
+            "label": "필수도약",
+            "style": "ARROW",
+            "side": "ABOVE",
+            "from": "D"
+          },
+          {
+            "to": "J",
+            "label": "뒤구간",
+            "style": "BRACE",
+            "side": "BELOW",
+            "from": "F"
+          }
+        ]
+      }
+    ],
+    "axisVariable": false
+  },
+  "numberLineCaption": {
+    "text": "금지 돌을 넘는 경로"
+  },
+  "caption": "금지 돌을 피하는 유일한 가운데 도약",
+  "accessibilityDescription": "0에서 3까지와 5에서 9까지의 두 구간을 나누어 세고, 3에서 5로 가는 화살표가 금지 점 4를 건넌다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "금지 돌을 피하는 유일한 가운데 도약",
+      "mappedTo": [
+        "numberLine.rows.0.points",
+        "numberLine.rows.0.spans"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "경우의 수 곱셈에서 앞부분, 필수 한 번의 이동, 뒷부분을 나누는 이유를 보여 준다."
+  ]
+}

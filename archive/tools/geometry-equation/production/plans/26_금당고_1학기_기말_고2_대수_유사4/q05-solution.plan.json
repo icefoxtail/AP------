@@ -1,0 +1,65 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "-1/2",
+        "intersectionCount": 2
+      }
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "7/6",
+        "11/6"
+      ],
+      "y": [
+        "-1/2"
+      ]
+    }
+  },
+  "caption": "사인 곡선이 기준선 아래에 있는 두 교점 사이를 읽는다.",
+  "accessibilityDescription": "사인 곡선이 기준선 아래에 있는 두 교점 사이를 읽는다.",
+  "sourceQuote": "$0 \\le x < 2\\pi$에서 방정식 $\\sin x = -",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "사인 곡선과 범위",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "높이 -1/2를 갖는 두 교점",
+      "mappedTo": [
+        "graphPlan.referenceLines.0",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "사인 곡선이 기준선 아래에 있는 두 교점 사이를 읽는다."
+  ]
+}

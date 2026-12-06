@@ -1,0 +1,60 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "ratePi": "1/12",
+    "coefficients": [
+      "5",
+      "0"
+    ],
+    "phasePi": "1/12",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "17"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "keyPoints": true,
+    "axisTickValues": {
+      "x": [
+        "5",
+        "11",
+        "17"
+      ],
+      "y": [
+        "-5",
+        "5"
+      ]
+    }
+  },
+  "caption": "사인 곡선에서 최고점, 영점, 최저점의 x를 차례로 비교한다.",
+  "accessibilityDescription": "사인 곡선에서 최고점, 영점, 최저점의 x를 차례로 비교한다.",
+  "sourceQuote": "함수 $y = 5\\sin\\left\\{\\frac{\\pi}{12}",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "구간 최댓값과 최솟값이 바뀌는 지점",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.axisTickValues"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "진폭 5와 x 방향 이동",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.phasePi"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "사인 곡선에서 최고점, 영점, 최저점의 x를 차례로 비교한다."
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "W",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "U",
+    "A",
+    "V",
+    "B",
+    "W",
+    "C",
+    "X"
+  ],
+  "displaySegments": [
+    {
+      "id": "sUA",
+      "refs": [
+        "U",
+        "A"
+      ]
+    },
+    {
+      "id": "sAV",
+      "refs": [
+        "A",
+        "V"
+      ]
+    },
+    {
+      "id": "sVB",
+      "refs": [
+        "V",
+        "B"
+      ]
+    },
+    {
+      "id": "sBW",
+      "refs": [
+        "B",
+        "W"
+      ]
+    },
+    {
+      "id": "sWC",
+      "refs": [
+        "W",
+        "C"
+      ]
+    },
+    {
+      "id": "sCX",
+      "refs": [
+        "C",
+        "X"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 350
+  },
+  "pointNames": {
+    "A": "D",
+    "B": "E",
+    "C": "F",
+    "U": "G_1",
+    "V": "G_2",
+    "W": "G_3",
+    "X": "G_4"
+  },
+  "sourceQuote": "먼저 세운 $3$명의 양 끝과 사이사이의 $4$자리 중에서",
+  "caption": "D, E, F를 먼저 세운 한 예다. 두 끝과 사람 사이에 생긴 네 자리 G₁~G₄ 중 서로 다른 두 자리에 AB 묶음과 학생 C를 넣는다.",
+  "accessibilityDescription": "D, E, F를 먼저 세운 한 예다. 두 끝과 사람 사이에 생긴 네 자리 G₁~G₄ 중 서로 다른 두 자리에 AB 묶음과 학생 C를 넣는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "먼저 나열할 세 사람 및 사이의 네 자리",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "pointNames",
+        "displayPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 사람과 네 삽입 자리의 번갈아 놓인 순서를 보여 준다."
+  ]
+}

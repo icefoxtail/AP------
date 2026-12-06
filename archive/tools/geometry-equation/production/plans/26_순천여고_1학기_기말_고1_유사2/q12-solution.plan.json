@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.6,
+      4.5,
+      -5,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1"
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-3"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "1"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "일 때 최솟값 $m=-3$이고",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "일 때 최솟값 $m=-3$이고",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "치환 구간의 양 끝은 같은 높이, 꼭짓점은 그보다 낮다.",
+  "newVisualInformation": [
+    "t=0과 t=4의 높이가 모두 1이며 꼭짓점은 t=2이다."
+  ]
+}

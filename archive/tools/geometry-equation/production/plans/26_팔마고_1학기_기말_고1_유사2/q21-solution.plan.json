@@ -1,0 +1,78 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        0,
+        1400
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "-800",
+          "10",
+          "-1/100"
+        ]
+      }
+    ],
+    "domain": [
+      0,
+      1400
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 500,
+        "y": 1700
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "k",
+        "y": "1300",
+        "intersectionX": [
+          "300",
+          "700"
+        ]
+      }
+    ],
+    "axisTitles": {
+      "x": "판매 수량(개)",
+      "y": "총이익(만 원)"
+    }
+  },
+  "sourceQuote": "따라서 $x$의 값의 범위는 $300\\le x\\le 700",
+  "caption": "총이익이 1300만 원에 닿는 두 판매량은 300개와 700개로, 그 사이에서 조건을 만족한다.",
+  "accessibilityDescription": "총이익이 1300만 원에 닿는 두 판매량은 300개와 700개로, 그 사이에서 조건을 만족한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "총이익식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 판매량 구간",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "c3",
+      "condition": "기준 이익과 교점",
+      "mappedTo": "graphPlan.referenceLines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "판매량과 이익의 두 단위를 구별하며 이익 하한에 따른 공통 범위를 보여 준다."
+  ]
+}

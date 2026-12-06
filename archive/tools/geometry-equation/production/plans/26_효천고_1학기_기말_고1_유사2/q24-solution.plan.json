@@ -1,0 +1,72 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "6",
+      "4",
+      "-2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      5
+    ],
+    "viewport": [
+      -2,
+      6,
+      -27,
+      11
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "L",
+        "x": 0,
+        "y": 6
+      },
+      {
+        "id": "V",
+        "x": 1,
+        "y": 8
+      },
+      {
+        "id": "B",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "id": "R",
+        "x": 5,
+        "y": -24
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "coordinatePlacement": "PANEL",
+  "sourceQuote": "가장 먼 끝점은 $x=5$",
+  "caption": "차함수 h의 꼭짓점과 구간 양 끝 비교",
+  "accessibilityDescription": "h의 꼭짓점은 (1,8), 두 영점은 −1과 3이다. 비교할 구간 양끝 (0,6)과 (5,−24) 가운데 오른쪽 끝값이 더 작다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "차함수 h의 꼭짓점과 구간 양 끝 비교",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "제한 구간의 양 끝이 꼭짓점에서 얼마나 떨어져 있는지와 최소값을 직접 대조한다."
+  ]
+}

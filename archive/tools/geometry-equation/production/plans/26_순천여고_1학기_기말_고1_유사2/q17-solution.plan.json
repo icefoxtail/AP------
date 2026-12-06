@@ -1,0 +1,35 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "faces": 6,
+    "cell": "NONE",
+    "highlight": {
+      "any": [
+        {
+          "expr": "a-b",
+          "cmp": ">=",
+          "value": 4
+        },
+        {
+          "expr": "a-b",
+          "cmp": "<=",
+          "value": -4
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "|a-b|\\ge 4$이다.",
+      "mappedTo": [
+        "chart.highlight"
+      ]
+    }
+  ],
+  "caption": "두 주사위 눈의 차가 4 이상인 칸",
+  "newVisualInformation": [
+    "대각선에서 먼 두 모서리의 세 칸씩을 강조한다."
+  ]
+}

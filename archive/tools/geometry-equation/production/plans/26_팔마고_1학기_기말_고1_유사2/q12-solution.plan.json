@@ -1,0 +1,144 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "첫째 식의 고정 범위"
+      },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "pieces": [
+            {
+              "coefficients": [
+                "7",
+                "-1"
+              ]
+            },
+            {
+              "coefficients": [
+                "-7",
+                "1"
+              ]
+            }
+          ],
+          "breakpoints": [
+            {
+              "x": "7",
+              "y": "0"
+            }
+          ],
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": "7",
+              "y": "0"
+            }
+          ],
+          "referenceLines": [
+            {
+              "id": "k",
+              "y": "3",
+              "intersectionX": [
+                "4",
+                "10"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "수직선에서 비교"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "rows": [
+            {
+              "kind": "SET",
+              "label": "첫째",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "4",
+                    "state": "CLOSED"
+                  },
+                  "hi": {
+                    "value": "10",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "hideSetLabel": true,
+              "integerPoints": true
+            },
+            {
+              "kind": "SET",
+              "label": "a=1",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "1",
+                    "state": "CLOSED"
+                  },
+                  "hi": {
+                    "value": "6",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "hideSetLabel": true,
+              "integerPoints": true
+            },
+            {
+              "kind": "SET",
+              "label": "a=8",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "8",
+                    "state": "CLOSED"
+                  },
+                  "hi": {
+                    "value": "27",
+                    "state": "CLOSED"
+                  }
+                }
+              ],
+              "hideSetLabel": true,
+              "integerPoints": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "$[4, 10]$과 $[a, 3a+3]$의 교집합에 정수가",
+  "caption": "a=1에서는 왼쪽에서 정수 4,5,6이, a=8에서는 오른쪽에서 8,9,10이 겹친다.",
+  "accessibilityDescription": "a=1에서는 왼쪽에서 정수 4,5,6이, a=8에서는 오른쪽에서 8,9,10이 겹친다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째 식의 고정 범위",
+      "mappedTo": "panels[0].plan.graphPlan"
+    },
+    {
+      "id": "c2",
+      "condition": "경계값과 해 집합 표시",
+      "mappedTo": "panels[1].plan.numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "첫째 구간 안에 세 정수가 남는 양쪽 사례를 비교한다."
+  ]
+}

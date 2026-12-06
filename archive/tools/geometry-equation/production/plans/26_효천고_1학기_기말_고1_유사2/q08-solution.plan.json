@@ -1,0 +1,113 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -6,
+      9
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "1"
+        ],
+        "color": "BLUE",
+        "label": "m=(a-2)^2-5"
+      },
+      {
+        "id": "right",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "1",
+          "4"
+        ],
+        "color": "WARM",
+        "label": "m=a^2-5"
+      },
+      {
+        "id": "target",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "label": "m=4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1,
+        3
+      ],
+      "y": [
+        4
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-1",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "-4",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "3",
+          "y": "4",
+          "unnamed": true
+        }
+      ],
+      "lines": []
+    },
+    "axisTitles": {
+      "x": "a",
+      "y": "m"
+    }
+  },
+  "sourceQuote": "대칭축 $x=a$로부터 더 먼 끝점",
+  "caption": "끝점에 따라 달라지는 최댓값 m과 기준 m=4",
+  "accessibilityDescription": "매개변수 a가 1 이하일 때 오른쪽 끝점, 1 이상일 때 왼쪽 끝점이 최대를 정한다. 두 최대값 식을 이은 그래프와 높이 4의 교점은 a=−1, 3이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "끝점에 따라 달라지는 최댓값 m과 기준 m=4",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원래 f의 그래프가 아니라 끝점 선택으로 만들어지는 최댓값 m(a)의 두 조각과 기준선 교차를 확인한다."
+  ]
+}

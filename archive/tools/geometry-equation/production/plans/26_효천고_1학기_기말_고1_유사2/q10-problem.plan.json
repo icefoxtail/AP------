@@ -1,0 +1,91 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "A",
+            "value": "0",
+            "style": "FILLED",
+            "name": "출발"
+          },
+          {
+            "id": "B",
+            "value": "1",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "C",
+            "value": "2",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "D",
+            "value": "3",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "E",
+            "value": "4",
+            "style": "CROSS",
+            "hideName": true
+          },
+          {
+            "id": "F",
+            "value": "5",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "G",
+            "value": "6",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "H",
+            "value": "7",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "I",
+            "value": "8",
+            "style": "FILLED",
+            "hideName": true
+          },
+          {
+            "id": "J",
+            "value": "9",
+            "style": "FILLED",
+            "name": "도착"
+          }
+        ]
+      }
+    ],
+    "axisVariable": false
+  },
+  "numberLineCaption": {
+    "text": "징검다리 위치"
+  },
+  "caption": "징검다리를 나타내는 수직선",
+  "accessibilityDescription": "출발 0과 도착 9 사이의 각 위치가 한 칸 간격이다. 출발로부터 4칸인 점만 금지 표식으로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "징검다리를 나타내는 수직선",
+      "mappedTo": [
+        "numberLine.rows.0.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "한 칸 간격과 금지 점을 확인한다. 선택해야 할 도약이나 경로 수는 표시하지 않는다."
+  ]
+}
