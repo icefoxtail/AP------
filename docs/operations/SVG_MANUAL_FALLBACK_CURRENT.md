@@ -188,3 +188,7 @@ Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
 ## 고2 기하 유형은행 156 유형 3번 문제 그림
 
 [문항](../../archive/exams/types/high/h2/기하_156_삼수선의정리의활용-실생활활용_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/기하_156_삼수선의정리의활용-실생활활용_고2_유형은행1/q03-problem-manual.svg)에 지면 위의 원과 수직인 게양대, 주어진 두 길이와 각을 표시했다. 각 라벨은 각 표식과 짧은 지시선으로 연결했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/기하_156_삼수선의정리의활용-실생활활용_고2_유형은행1/q03-problem.plan.json)과 추적 표시 `geo156-q03-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 281 유형 11번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q11-problem-manual.svg)에 밑면 위 P와 Q를 두 끝점으로 하는 수직 반원 단면을 표시했다. 지름의 문자식을 선분과 짧은 지시선으로 연결했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q11-problem.plan.json)과 추적 표시 `calc281-q11-attached-slice-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.

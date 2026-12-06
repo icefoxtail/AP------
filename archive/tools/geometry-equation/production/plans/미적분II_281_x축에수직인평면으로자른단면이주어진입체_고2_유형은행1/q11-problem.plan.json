@@ -1,22 +1,88 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "SEMICIRCLE_CROSS_SECTION_OVER_SQRT_X_SIN_X: P(x,0), Q(x,f(x))를 지름 양끝으로 하는 3D 반원 단면을(를) 충족하는 정확한 SVG 엔진 capability 없음",
-  "caption": "281/q11 엔진 기능 대기 — 밑면 f(x)=2√(xsin x), 0≤x≤π",
-  "accessibilityDescription": "281/q11의 원래 곡선·3차원 도형을 현행 엔진에서 정확히 그리지 못해 임의 대체 도식을 사용하지 않았다.",
-  "sourceQuote": "[그림: $0 \\le x \\le \\pi$에서 곡선 $f(x)=2\\sqrt{x\\sin x}$와 $x$축으로 둘러싸인 밑면과, $P(x,0)$와 $Q(x,f(x))$를 지름의 양 끝점으로 하는 반원이 $x$축에 수직으로 세워진 입체도형]",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "가변 단면으로 이어지는 3차원 경계와 한 표본 단면을 같은 좌표계에서 표현하는 기능이 필요하다. 현재 입체 엔진은 평면 모서리와 정해진 회전체 단면을 지원한다.",
+  "neededCapability": "VARIABLE_CROSS_SECTION_SOLID",
+  "spec": {
+    "axis": "X",
+    "interval": [
+      "0",
+      "pi"
+    ],
+    "basePlane": "z=0",
+    "width": {
+      "symbol": "s",
+      "expression": "2*sqrt(x*sin(x))"
+    },
+    "section": {
+      "plane": "X=x",
+      "kind": "SEMICIRCLE",
+      "center": [
+        "x",
+        "s/2",
+        "0"
+      ],
+      "radius": "s/2",
+      "arc": [
+        "x",
+        "s*(1-cos(t))/2",
+        "s*sin(t)/2"
+      ],
+      "arcParameter": [
+        "0",
+        "pi"
+      ],
+      "pointNames": {
+        "axis": "P",
+        "curve": "Q"
+      },
+      "highlightAt": "2*pi/3",
+      "collapseZeroWidthEnd": true
+    },
+    "projection": {
+      "piecewiseLinearSurrogate": false,
+      "surface": "CONNECT_CORRESPONDING_SECTION_BOUNDARIES",
+      "hiddenBoundary": "DASHED",
+      "profileVisible": true,
+      "openRim": false
+    },
+    "visible": {
+      "axis": "x",
+      "height": null,
+      "domainEnds": [
+        "0",
+        "pi"
+      ],
+      "sectionSide": "2*sqrt(x*sin(x))",
+      "derivedModelValues": false
+    }
+  },
+  "caption": "밑면 곡선과 x축에 수직인 반원 단면",
+  "accessibilityDescription": "정의역 0≤x≤π에서 f(x)=2√(x sin x)와 x축 사이 밑면을 나타냈다. 표시된 한 수직 단면은 그 위치의 P와 Q를 지름 끝점으로 하는 반원이며, 지름 길이는 2√(x sin x)이다.",
+  "sourceQuote": " $0 \\le x \\le \\pi$에서 곡선",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "밑면 f(x)=2√(xsin x), 0≤x≤π",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: SEMICIRCLE_CROSS_SECTION_OVER_SQRT_X_SIN_X"
+      "condition": "그림의 변화 범위는 0부터 pi까지이다.",
+      "mappedTo": "spec.interval"
     },
     {
       "id": "c2",
-      "condition": "P(x,0), Q(x,f(x))를 지름 양끝으로 하는 3D 반원 단면",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: SEMICIRCLE_CROSS_SECTION_OVER_SQRT_X_SIN_X"
+      "condition": "단면은 반원이며 크기는 2*sqrt(x*sin(x))로 결정된다.",
+      "mappedTo": "spec.section;spec.width"
+    },
+    {
+      "id": "c3",
+      "condition": "각 단면은 x축에 수직이고 지정한 변 또는 지름이 밑면에 놓인다.",
+      "mappedTo": "spec.section.plane;spec.section"
     }
   ],
   "newVisualInformation": [
-    "출처의 주어진 수치·조건만 기록하였다. 비슷한 직육면체나 다른 그래프를 실사용 그림으로 포장하지 않는다."
-  ]
+    "곡선과 x축 사이의 밑면 위에 반원 단면이 서 있다. 축 위의 점 P와 곡선 위의 점 Q를 이은 선분은 단면 반원의 지름이다. 단면이 놓인 평면은 x축에 수직이다."
+  ],
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "calc281-q11-attached-slice-20261206",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  }
 }
