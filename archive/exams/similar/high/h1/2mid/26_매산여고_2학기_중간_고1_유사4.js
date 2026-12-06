@@ -546,7 +546,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사_plans/q12-problem.plan.json",
+    "problemPlanRef": "archive/exams/similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사4_plans/q12-problem.plan.json",
     "solutionImage": "assets/images/26_매산여고_2학기_중간_고1_유사4/q12-solution.svg",
     "solutionImageAlt": "원래 중심 O에서 접힌 원의 중심 O′까지 이은 선과 현 AB가 M에서 직각으로 만난다. 직각삼각형 OMA의 빗변은 10이고 OM은 √29이다.",
     "solutionImageCaption": "접기 전후의 중심과 접힌 현의 수직이등분",
@@ -918,7 +918,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "problemPlanRef": "archive/exams/similar/high/h1/2mid/26_매산여고_2학기_중간_고1_유사4_plans/q20-problem.plan.json",
     "solutionImage": "assets/images/26_매산여고_2학기_중간_고1_유사4/q20-solution.svg",
     "image": "assets/images/26_매산여고_2학기_중간_고1_유사4/q20-problem.svg",
     "imageAlt": "원점 O, y축 위의 B, 제1사분면의 A를 이었다. A를 y=x에 대칭한 C가 y=3x 위에 있고 AB는 y=x에서 D, y=3x에서 E와 만난다. 점의 좌표와 각도 표시는 없다."

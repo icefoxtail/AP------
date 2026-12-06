@@ -1016,7 +1016,7 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/2026/26_순천여고_1학기_기말_고1_유사_plans/q23-problem.plan.json",
+    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_순천여고_1학기_기말_고1_유사3_plans/q23-problem.plan.json",
     "image": "assets/images/26_순천여고_1학기_기말_고1_유사3/q23-problem.svg",
     "imageAlt": "폭 8미터, 높이 8미터인 조형물이 A와 B에서 지면에 닿는다. A 위 18미터 높이의 조명 C에서 나온 빛은 조형물의 E에 접하고 지면의 D에서 만난다.",
     "solutionImage": "assets/images/26_순천여고_1학기_기말_고1_유사3/q23-solution.svg",

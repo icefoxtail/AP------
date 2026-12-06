@@ -532,7 +532,7 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/2026/26_금당고_1학기_기말_고1_유사_plans/q12-problem.plan.json",
+    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사3_plans/q12-problem.plan.json",
     "image": "assets/images/26_금당고_1학기_기말_고1_유사3/q12-problem.svg",
     "solutionImage": "assets/images/26_금당고_1학기_기말_고1_유사3/q12-solution.svg",
     "solutionImageCaption": "A 다음에 B 또는 D를 지나는지로 나눈다. 끝의 수는 해당 방문 순서에 속하는 도로 선택의 수이다."

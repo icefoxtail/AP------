@@ -1,0 +1,157 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "bis",
+      "refs": [
+        "B",
+        "D"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {},
+  "coordinateCanvas": {
+    "width": 630,
+    "height": 470
+  },
+  "caption": "각 B의 이등분선이 변 AC와 만남",
+  "accessibilityDescription": "삼각형의 꼭짓점 A, B, C와 각 B의 이등분선이 AC와 만나는 D를 나타냈다. D의 좌표와 지름 길이는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q11-1",
+      "condition": "삼각형 및 각의 이등분선이 만나는 D",
+      "mappedTo": "displaySegments[4]"
+    },
+    {
+      "id": "q11-2",
+      "condition": "D의 수치 좌표를 붙이지 않는 점 배치",
+      "mappedTo": "displayPoints"
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형의 꼭짓점 A, B, C와 각 B의 이등분선이 AC와 만나는 D를 나타냈다. D의 좌표와 지름 길이는 표시하지 않는다."
+  ],
+  "sourceQuote": "세 점 $A(5, 6)$, $B(2, 2)$, $C(8, -6",
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고1_유사4/q11-problem.svg"
+}

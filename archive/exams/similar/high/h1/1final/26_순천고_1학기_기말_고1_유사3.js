@@ -831,7 +831,7 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/2026/26_순천고_1학기_기말_고1_유사_plans/q19-problem.plan.json",
+    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_순천고_1학기_기말_고1_유사3_plans/q19-problem.plan.json",
     "image": "assets/images/26_순천고_1학기_기말_고1_유사3/q19-problem.svg",
     "imageAlt": "위로 열린 f의 x절편은 −4와 0이고, 아래로 열린 g는 f와 (−6,12) 및 (0,0)에서 만난다.",
     "solutionImage": "assets/images/26_순천고_1학기_기말_고1_유사3/q19-solution.svg",

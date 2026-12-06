@@ -1,0 +1,207 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "old",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "A",
+          "R"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "new",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "O",
+          "T"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "O",
+    "R",
+    "T",
+    "P",
+    "Q"
+  ],
+  "displaySegments": [
+    {
+      "id": "ctr",
+      "refs": [
+        "A",
+        "O"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "mv",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {},
+  "coordinateCanvas": {
+    "width": 630,
+    "height": 470
+  },
+  "displayCircles": [
+    "old",
+    "new"
+  ],
+  "hiddenPointNames": [
+    "R",
+    "T"
+  ],
+  "caption": "중심도 점도 왼쪽 3, 위쪽 2로 이동",
+  "accessibilityDescription": "중심 (3,−2)는 원점으로, 점 (5,−1)은 (2,1)로 같은 양만큼 옮겨진다.",
+  "sourceConditions": [
+    {
+      "id": "q7-1",
+      "condition": "옮기기 전후의 원과 중심",
+      "mappedTo": "displayCircles"
+    },
+    {
+      "id": "q7-2",
+      "condition": "중심과 점에 공통으로 적용한 이동",
+      "mappedTo": "displaySegments"
+    }
+  ],
+  "newVisualInformation": [
+    "중심 (3,−2)는 원점으로, 점 (5,−1)은 (2,1)로 같은 양만큼 옮겨진다."
+  ],
+  "sourceQuote": "원의 중심을 구하면 $x^2+y^2-6x+4y+4=(x-3)^",
+  "assetPath": "assets/images/26_강남여고_2학기_중간_고1_유사4/q07-solution.svg"
+}

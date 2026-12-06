@@ -801,7 +801,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사_plans/q18-problem.plan.json",
+    "problemPlanRef": "archive/exams/similar/high/h1/2mid/26_매산고_2학기_중간_고1_유사4_plans/q18-problem.plan.json",
     "image": "assets/images/26_매산고_2학기_중간_고1_유사4/q18-problem.svg",
     "imageAlt": "원래 도형은 중심에서 왼쪽과 아래쪽으로 이어지는 두 선분, 그리고 두 끝점을 잇는 짧은 원호이다.",
     "solutionImage": "assets/images/26_매산고_2학기_중간_고1_유사4/q18-solution.svg",

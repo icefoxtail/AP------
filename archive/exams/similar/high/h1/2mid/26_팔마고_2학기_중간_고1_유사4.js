@@ -769,7 +769,7 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사_plans/q17-problem.plan.json",
+    "problemPlanRef": "archive/exams/similar/high/h1/2mid/26_팔마고_2학기_중간_고1_유사4_plans/q17-problem.plan.json",
     "image": "assets/images/26_팔마고_2학기_중간_고1_유사4/q17-problem.svg",
     "imageAlt": "P와 Q를 잇는 접는 선의 양쪽에 원래 호와 접힌 호가 있다. 접힌 호는 x축 위의 점 (2,0)에 접한다. 현의 길이나 새 원의 중심은 표시하지 않는다.",
     "solutionImage": "assets/images/26_팔마고_2학기_중간_고1_유사4/q17-solution.svg",

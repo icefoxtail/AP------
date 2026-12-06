@@ -786,7 +786,7 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 18,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/2026/26_매산고_1학기_기말_고1_유사_plans/q18-problem.plan.json",
+    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사3_plans/q18-problem.plan.json",
     "image": "assets/images/26_매산고_1학기_기말_고1_유사3/q18-problem.svg",
     "imageAlt": "책상 아홉 자리를 3행 3열로 그려 가로와 세로로 이웃한 칸을 확인할 수 있게 한다.",
     "solutionImage": "assets/images/26_매산고_1학기_기말_고1_유사3/q18-solution.svg",
@@ -831,7 +831,7 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/2026/26_매산고_1학기_기말_고1_유사_plans/q19-problem.plan.json",
+    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사3_plans/q19-problem.plan.json",
     "image": "assets/images/26_매산고_1학기_기말_고1_유사3/q19-problem.svg",
     "imageAlt": "두 x절편 −2와 4 및 볼록 방향만 나타낸 개형이다. 세로 눈금은 나타내지 않는다."
   },
