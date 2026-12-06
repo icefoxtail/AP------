@@ -1,22 +1,93 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "FOLDED_PERPENDICULAR_PLANES_WITH_VARIABLE_RIGHT_TRIANGLE: 둘째 직교 평면에 R(x,0,x), P(x,0,0), 직각 PQR 단면의 이동을(를) 충족하는 정확한 SVG 엔진 capability 없음",
-  "caption": "281/q12 엔진 기능 대기 — 첫 평면 y=2sin x의 Q(x,2sin x,0)",
-  "accessibilityDescription": "281/q12의 원래 곡선·3차원 도형을 현행 엔진에서 정확히 그리지 못해 임의 대체 도식을 사용하지 않았다.",
-  "sourceQuote": "[그림: $x$축을 공유하며 서로 수직으로 만나는 두 평면에서, 한 평면에는 곡선 $y=2\\sin x$ 위의 점 $Q(x, 2\\sin x, 0)$가 있고 다른 평면에는 직선 위의 점 $R(x, 0, x)$가 있으며, 선분 $PQ$와 $PR$이 직교하여 만들어진 직각삼각형 $PQR$이 $x=0$부터 $x=\\pi$까지 움직이며 형성하는 입체도형]",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "서로 수직인 두 평면 위에서 사인곡선 경계와 직선 경계를 따라 이동하는 3차원 단면이 필요하다.",
+  "neededCapability": "VARIABLE_CROSS_SECTION_SOLID",
+  "spec": {
+    "axis": "X",
+    "interval": [
+      "0",
+      "pi"
+    ],
+    "basePlanes": [
+      "z=0",
+      "y=0"
+    ],
+    "sample": "pi/3",
+    "section": {
+      "plane": "X=x",
+      "vertices": {
+        "P": [
+          "x",
+          "0",
+          "0"
+        ],
+        "Q": [
+          "x",
+          "2*sin(x)",
+          "0"
+        ],
+        "R": [
+          "x",
+          "0",
+          "x"
+        ]
+      },
+      "rightAngle": {
+        "at": "P",
+        "refs": [
+          "Q",
+          "R"
+        ]
+      }
+    },
+    "edges": [
+      "P–Q",
+      "P–R",
+      "Q–R"
+    ],
+    "projection": {
+      "hinge": "x축",
+      "nativeCurves": true,
+      "hiddenBoundary": "DASHED"
+    },
+    "visible": {
+      "axis": "x",
+      "end": "pi",
+      "movingPointNames": [
+        "P",
+        "Q",
+        "R"
+      ],
+      "showNumericSample": false
+    }
+  },
+  "caption": "접힌 두 평면에서 움직이는 직각삼각형 단면",
+  "accessibilityDescription": "x축을 접는 선으로 하는 서로 수직인 두 평면에 반쪽 사인곡선과 접힌 직선이 놓인다. x축 위 P, 곡선 위 Q, 직선 위 R이 같은 단면의 꼭짓점이다. 단면의 직각을 끼는 두 변은 각각 2 sin x와 x이다.",
+  "sourceQuote": " $x$축을 공유하며 서로 수직으로 만나는 두",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "첫 평면 y=2sin x의 Q(x,2sin x,0)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: FOLDED_PERPENDICULAR_PLANES_WITH_VARIABLE_RIGHT_TRIANGLE"
+      "condition": "두 평면은 x축에서 만나며 서로 수직이다.",
+      "mappedTo": "spec.basePlanes;spec.projection.hinge"
     },
     {
       "id": "c2",
-      "condition": "둘째 직교 평면에 R(x,0,x), P(x,0,0), 직각 PQR 단면의 이동",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: FOLDED_PERPENDICULAR_PLANES_WITH_VARIABLE_RIGHT_TRIANGLE"
+      "condition": "PQ와 PR은 x축에 수직이고 각 길이는 2 sin x와 x이다.",
+      "mappedTo": "spec.section.vertices"
+    },
+    {
+      "id": "c3",
+      "condition": "삼각형 PQR의 직각은 P에 있으며 0≤x≤π에서 움직인다.",
+      "mappedTo": "spec.section.rightAngle;spec.interval"
     }
   ],
   "newVisualInformation": [
-    "출처의 주어진 수치·조건만 기록하였다. 비슷한 직육면체나 다른 그래프를 실사용 그림으로 포장하지 않는다."
-  ]
+    "x축을 함께 쓰는 두 평면은 서로 수직이다. 한쪽 평면의 곡선 위에 Q, 다른 평면의 직선 위에 R이 있다. 두 점과 축 위의 P를 이어 직각삼각형을 만들었다."
+  ],
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "ap-typebank-87-calc-281-q12",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  }
 }

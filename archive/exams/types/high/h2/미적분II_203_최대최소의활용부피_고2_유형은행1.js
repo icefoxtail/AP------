@@ -39,6 +39,11 @@ window.questionBank = [
   },
   {
     "id": 2,
+    "image": "assets/images/미적분II_203_최대최소의활용부피_고2_유형은행1/q02-problem-manual.svg",
+    "imageAlt": "열린 윗면의 직육면체 모식도이다. 밑면의 서로 이웃한 두 모서리에 x, 세로 모서리에 h를 표시했다. 비율은 그림을 위한 모식도이다.",
+    "imageCaption": "뚜껑 없는 정사각형 밑면 상자",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_203_최대최소의활용부피_고2_유형은행1/q02-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -52,7 +57,7 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "부피가 $108\\,\\mathrm{cm}^3$이고 밑면이 정사각형인 뚜껑 없는 상자를 만든다. 재료의 넓이가 최소일 때 밑면 한 변의 길이는? [그림: 열린 윗면을 가진 직육면체를 그리고 밑면의 두 모서리에 $x$, 세로 모서리에 $h$를 표시한다.]",
+    "content": "부피가 $108\\,\\mathrm{cm}^3$이고 밑면이 정사각형인 뚜껑 없는 상자를 만든다. 재료의 넓이가 최소일 때 밑면 한 변의 길이는?",
     "choices": [
       "4 cm",
       "5 cm",
@@ -244,6 +249,11 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "image": "assets/images/미적분II_203_최대최소의활용부피_고2_유형은행1/q07-problem-manual.svg",
+    "imageAlt": "곡선 위의 한 점에서 주어진 직선으로 내린 수선을 확대한 그림이다. 수선과 직선이 만나는 곳에 직각 표시가 있다.",
+    "imageCaption": "지수곡선에서 직선에 내린 수선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_203_최대최소의활용부피_고2_유형은행1/q07-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -257,13 +267,13 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "곡선 $y=e^{3x}+2$ 위의 점과 직선 $y=3ex-1$ 사이의 최소 거리는? [그림: 두 그래프와 $x=1/3$인 곡선 위의 점에서 직선으로 내린 수선을 표시한다.]",
+    "content": "곡선 $y=e^{3x}+2$ 위의 점과 직선 $y=3ex-1$ 사이의 최소 거리는?",
     "choices": [
-      "$1/\\sqrt{9e^2+1}$",
-      "$2/\\sqrt{9e^2+1}$",
-      "$3/\\sqrt{9e^2+1}$",
-      "$4/\\sqrt{9e^2+1}$",
-      "$5/\\sqrt{9e^2+1}$"
+      "$\\frac{1}{\\sqrt{9e^2+1}}$",
+      "$\\frac{2}{\\sqrt{9e^2+1}}$",
+      "$\\frac{3}{\\sqrt{9e^2+1}}$",
+      "$\\frac{4}{\\sqrt{9e^2+1}}$",
+      "$\\frac{5}{\\sqrt{9e^2+1}}$"
     ],
     "answer": "③",
     "solution": "곡선 위의 점을 $(x,e^{3x}+2)$라 하면 직선 $3ex-y-1=0$까지의 거리는 점과 직선 사이의 거리 공식으로 $d(x)=\\dfrac{|3ex-(e^{3x}+2)-1|}{\\sqrt{(3e)^2+(-1)^2}}=\\dfrac{|e^{3x}-3ex+3|}{\\sqrt{9e^2+1}}$이다.\n분자 안의 식을 $g(x)=e^{3x}-3ex+3$이라 하면 합성함수의 미분법으로 $g'(x)=3e^{3x}-3e$이다.\n$g'(x)=0$이면 $e^{3x}=e$, 즉 $3x=1$에서 $x=\\dfrac13$이다.\n$x<\\dfrac13$이면 $g'(x)<0$, $x>\\dfrac13$이면 $g'(x)>0$이므로 $g$는 $x=\\dfrac13$에서 최소이다.\n$g\\left(\\dfrac13\\right)=e-3e\\cdot\\dfrac13+3=e-e+3=3>0$이므로 $|g(x)|$의 최솟값도 $3$이다.\n따라서 최소 거리는 $\\dfrac{3}{\\sqrt{9e^2+1}}$이다.\n따라서 정답은 ③이다.",

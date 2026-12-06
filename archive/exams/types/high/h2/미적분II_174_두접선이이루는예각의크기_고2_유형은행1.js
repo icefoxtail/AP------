@@ -123,6 +123,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/미적분II_174_두접선이이루는예각의크기_고2_유형은행1/q04-problem-manual.svg",
+    "imageAlt": "파란 지수곡선 위의 A와 B에서 그은 두 접선이 교차한다. A에서의 접선은 주황 점선, B에서의 접선은 검정 점선이며 AB는 검정 실선이다.",
+    "imageCaption": "지수곡선의 두 접선과 두 접점을 잇는 선분",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_174_두접선이이루는예각의크기_고2_유형은행1/q04-problem.plan.json",
     "category": "도함수의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -136,7 +141,7 @@ window.questionBank = [
       "도함수의 활용"
     ],
     "wide": false,
-    "content": "곡선 $y=e^x$ 위의 두 점 $A(t,e^t)$, $B(-t,e^{-t})$에서의 접선이 이루는 예각을 $\\theta$라 하자. $t>0$이고 $\\tan\\theta=\\frac34$일 때, 직선 $AB$의 기울기는? [그림: 지수곡선 위에 $A(t,e^t)$와 $B(-t,e^{-t})$를 표시한다. 두 점에서 기울기가 각각 $e^t$, $e^{-t}$인 접선을 긋고, 두 점을 선분으로 잇는다.]",
+    "content": "곡선 $y=e^x$ 위의 두 점 $A(t,e^t)$, $B(-t,e^{-t})$에서의 접선이 이루는 예각을 $\\theta$라 하자. $t>0$이고 $\\tan\\theta=\\frac34$일 때, 직선 $AB$의 기울기는?",
     "choices": [
       "$\\frac1{4\\ln2}$",
       "$\\frac1{2\\ln2}$",

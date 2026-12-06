@@ -1,22 +1,91 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "LOGARITHMIC_SQUARE_CROSS_SECTION_VESSEL: 높이 e²-1의 곡면 사각뿔형 용기 및 sqrt(ln(x+1))의 단면 미지원",
-  "caption": "279/q06: 엔진 미지원 — LOGARITHMIC_SQUARE_CROSS_SECTION_VESSEL: 높이 e²-1의 곡면 사각뿔형 용기 및 sqrt(ln(x+1))의 단면 미지원",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "가변 단면으로 이어지는 3차원 경계와 한 표본 단면을 같은 좌표계에서 표현하는 기능이 필요하다. 현재 입체 엔진은 평면 모서리와 정해진 회전체 단면을 지원한다.",
+  "neededCapability": "VARIABLE_CROSS_SECTION_SOLID",
+  "spec": {
+    "axis": "Z",
+    "interval": [
+      "0",
+      "e^2-1"
+    ],
+    "basePlane": "z=0",
+    "width": {
+      "symbol": "s",
+      "expression": "sqrt(ln(x+1))"
+    },
+    "section": {
+      "plane": "z=x",
+      "kind": "SQUARE",
+      "vertices": [
+        [
+          "-s/2",
+          "-s/2",
+          "x"
+        ],
+        [
+          "s/2",
+          "-s/2",
+          "x"
+        ],
+        [
+          "s/2",
+          "s/2",
+          "x"
+        ],
+        [
+          "-s/2",
+          "s/2",
+          "x"
+        ]
+      ],
+      "highlightAt": "1",
+      "collapseZeroWidthEnd": true
+    },
+    "projection": {
+      "piecewiseLinearSurrogate": false,
+      "surface": "CONNECT_CORRESPONDING_SECTION_BOUNDARIES",
+      "hiddenBoundary": "DASHED",
+      "profileVisible": true,
+      "openRim": true
+    },
+    "visible": {
+      "axis": "높이 x",
+      "height": "e^2-1",
+      "domainEnds": [
+        "0",
+        "e^2-1"
+      ],
+      "sectionSide": "sqrt(ln(x+1))",
+      "derivedModelValues": false
+    }
+  },
+  "caption": "깊이 x의 정사각형 수면과 그릇 전체 높이",
+  "accessibilityDescription": "깊이 x인 곳의 수면과 전체 높이를 따로 표시한 그릇 모식도이다. 수면은 한 변이 ln(x+1)의 제곱근인 정사각형이고, 그릇 전체 높이는 e²−1이다.",
+  "sourceQuote": " 거꾸로 세운 사각뿔 형태의 곡면 그릇.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "전체 높이 e²-1인 곡면 그릇",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: TRANSCENDENTAL_HEIGHT_CURVED_SQUARE_VESSEL"
+      "condition": "그림의 변화 범위는 0부터 e^2-1까지이다.",
+      "mappedTo": "spec.interval"
     },
     {
       "id": "c2",
-      "condition": "물깊이 x의 정사각형 변 sqrt(ln(x+1))",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: LOGARITHMIC_VARIABLE_SQUARE_CROSS_SECTION"
+      "condition": "단면은 정사각형이며 크기는 sqrt(ln(x+1))로 결정된다.",
+      "mappedTo": "spec.section;spec.width"
+    },
+    {
+      "id": "c3",
+      "condition": "각 단면은 밑면과 평행하다.",
+      "mappedTo": "spec.section.plane;spec.section"
     }
   ],
   "newVisualInformation": [
-    "원문의 수학적 형상을 근사·대체하지 않고 미지원 기능을 지정하였다."
+    "높이 e^2-1인 그릇를 밑면에 평행한 평면으로 잘랐다. 높이 x에서 정사각형 단면이 보인다."
   ],
-  "sourceQuote": "[그림: 거꾸로 세운 사각뿔 형태의 곡면 그릇. 그릇의 전체 높이는 $e^2 - 1$이고, 바닥으로부터 깊이(높이)가 $x$인 지점의 수면은 한 변의 길이가 $\\sqrt{\\ln(x+1)}$인 정사각형 단면으로 표시되어 있다.]",
-  "accessibilityDescription": "279/q06: 실제 엔진에서 지원하지 않는 도형을 임의로 그리지 않았다."
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "ap-typebank-87-calc-279-q06",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  }
 }

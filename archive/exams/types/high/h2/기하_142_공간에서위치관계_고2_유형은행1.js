@@ -286,6 +286,11 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "image": "assets/images/기하_142_공간에서위치관계_고2_유형은행1/q07-problem-manual.svg",
+    "imageAlt": "사면체 ABCD의 면 ABC 안에 무게중심 P가, 면 ACD 안에 무게중심 Q가 표시되어 있다. 뒤쪽 모서리 BD는 점선이다.",
+    "imageCaption": "사면체 ABCD와 두 면의 무게중심",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_142_공간에서위치관계_고2_유형은행1/q07-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -304,7 +309,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "오른쪽 그림과 같이 사면체 $ABCD$의 면 $ABC$, $ACD$의 무게중심을 각각 $P$, $Q$라 하자. 다음 [보기] 중 두 직선이 꼬인 위치에 있는 것만을 있는 대로 고른 것은? [그림: 사면체 $ABCD$에서 면 $ABC$의 무게중심 $P$, 면 $ACD$의 무게중심 $Q$]\n\n<보기>\nㄱ. 직선 $CD$와 직선 $BP$\nㄴ. 직선 $BP$와 직선 $AC$\nㄷ. 직선 $PQ$와 직선 $BD$",
+    "content": "그림과 같이 사면체 $ABCD$의 면 $ABC$, $ACD$의 무게중심을 각각 $P$, $Q$라 하자. 다음 [보기] 중 두 직선이 꼬인 위치에 있는 것만을 있는 대로 고른 것은?\n<보기>\nㄱ. 직선 $CD$와 직선 $BP$\nㄴ. 직선 $BP$와 직선 $AC$\nㄷ. 직선 $PQ$와 직선 $BD$",
     "choices": [
       "ㄱ",
       "ㄴ",

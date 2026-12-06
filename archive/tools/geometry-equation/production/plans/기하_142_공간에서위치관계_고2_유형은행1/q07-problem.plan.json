@@ -1,68 +1,163 @@
 {
-  "capability": "solid-figure-v1",
-  "solids": [
-    {
-      "id": "s1",
-      "kind": "REGULAR_POLYHEDRON",
-      "faces": 4,
-      "side": 4,
-      "names": "BCDA",
-      "points": [
-        {
-          "id": "P",
-          "at": {
-            "centroid": [
-              "A",
-              "B",
-              "C"
-            ]
-          }
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "공식 엔진의 서로 다른 두 배치에서 두 면의 무게중심 라벨이 꼭짓점과 겹쳐 정적 검사에 걸린다.",
+  "neededCapability": "SOLID_CENTROID_POINT_NAME_LAYOUT_WITH_EXPLICIT_LEADERS",
+  "spec": {
+    "manualException": "geo-layout-fallback-20261206",
+    "manualSvgCandidate": "geo-142-q07-problem.svg",
+    "requiredGeometry": {
+      "model3d": {
+        "A": [
+          0,
+          0,
+          3
+        ],
+        "B": [
+          -2,
+          -1,
+          0
+        ],
+        "C": [
+          2,
+          -0.5,
+          0
+        ],
+        "D": [
+          0.5,
+          2,
+          0
+        ]
+      },
+      "centroids3d": {
+        "P": [
+          0,
+          -0.5,
+          1
+        ],
+        "Q": [
+          0.8333333333333334,
+          0.5,
+          1
+        ]
+      },
+      "determinant": -32.25,
+      "volume": 5.375,
+      "screenVertices": {
+        "A": [
+          232.33,
+          54.27
+        ],
+        "B": [
+          401.07,
+          226.55
+        ],
+        "C": [
+          157.99,
+          345.73
+        ],
+        "D": [
+          78.93,
+          226.55
+        ]
+      },
+      "screenCentroids": {
+        "P": [
+          263.796667,
+          208.85
+        ],
+        "Q": [
+          156.416667,
+          208.85
+        ]
+      },
+      "projection": "Uniform 1.18 scale of the initial affine schematic around its center; centroids are exact averages of projected source vertices.",
+      "visibleEdges": [
+        "AB",
+        "BC",
+        "CA",
+        "AD",
+        "CD"
+      ],
+      "hiddenEdge": "BD",
+      "drawnExtraLines": [],
+      "leaderGeometry": {
+        "P": {
+          "from": [
+            263.796667,
+            208.85
+          ],
+          "to": [
+            278,
+            195.6162
+          ],
+          "stroke": "#555",
+          "strokeWidth": 0.9
         },
-        {
-          "id": "Q",
-          "at": {
-            "centroid": [
-              "A",
-              "C",
-              "D"
-            ]
-          }
+        "Q": {
+          "from": [
+            156.416667,
+            208.85
+          ],
+          "to": [
+            154.9274,
+            200.2172
+          ],
+          "stroke": "#555",
+          "strokeWidth": 0.9
         }
-      ]
-    }
-  ],
-  "caption": "사면체 ABCD의 면 ABC 무게중심 P와 면 ACD 무게중심 Q",
-  "accessibilityDescription": "사면체 ABCD의 면 ABC 무게중심 P와 면 ACD 무게중심 Q. 서로 다른 두 면 위의 무게중심 P와 Q. 원문에 없는 중선·PQ선은 추가하지 않음.",
-  "sourceConditions": [
-    {
-      "id": "c1",
-      "condition": "사면체 ABCD의 네 꼭짓점과 모서리",
-      "mappedTo": [
-        "solids[0].kind",
-        "solids[0].names"
-      ]
+      },
+      "labelBoxes": {
+        "A": {
+          "x": 224.33,
+          "y": 24.27000000000001,
+          "width": 16.049999999999997,
+          "height": 15.3224
+        },
+        "B": {
+          "x": 409.07,
+          "y": 210.55,
+          "width": 16.2426,
+          "height": 14.6162
+        },
+        "C": {
+          "x": 149.99,
+          "y": 354.73,
+          "width": 16.264,
+          "height": 15.557799999999999
+        },
+        "D": {
+          "x": 48.93000000000001,
+          "y": 216.55,
+          "width": 17.719199999999997,
+          "height": 14.6162
+        },
+        "P": {
+          "x": 278,
+          "y": 181,
+          "width": 16.0714,
+          "height": 14.6162
+        },
+        "Q": {
+          "x": 138,
+          "y": 181,
+          "width": 16.9274,
+          "height": 19.2172
+        }
+      }
     },
-    {
-      "id": "c2",
-      "condition": "P는 삼각형 ABC의 무게중심",
-      "mappedTo": [
-        "solids[0].points[0]"
-      ]
-    },
-    {
-      "id": "c3",
-      "condition": "Q는 삼각형 ACD의 무게중심",
-      "mappedTo": [
-        "solids[0].points[1]"
-      ]
-    }
-  ],
-  "newVisualInformation": [
-    "서로 다른 두 면 위의 무게중심 P와 Q",
-    "원문에 없는 중선·PQ선은 추가하지 않음"
-  ],
-  "solidCaption": {
-    "text": "사면체"
+    "mustNotShow": [
+      "choice-specific BP, AC, PQ, BD construction lines beyond tetrahedron edge BD",
+      "special parallelism or symmetry marks",
+      "answer, answer choice, or solution inference"
+    ]
   },
-  "sourceQuote": "[그림: 사면체 $ABCD$에서 면 $ABC$의 무게중심 $P$, 면 $ACD$의 무게중심 $Q$]"
+  "sourceQuote": "오른쪽 그림과 같이 사면체 $ABCD$의 면 $ABC$, $ACD$의 무게중심을 각각 $P$, $Q$라 하자. 다음 [보기] 중 두 직선이 꼬인 위치에 있는 것만을 있는 대로 고른 것은? [그림: 사면체 $ABCD$에서 면 $ABC$의 무게중심 $P$, 면 $ACD$의 무게중심 $Q$]\n\n<보기>\nㄱ. 직선 $CD$와 직선 $BP$\nㄴ. 직선 $BP$와 직선 $AC$\nㄷ. 직선 $PQ$와 직선 $BD$",
+  "caption": "사면체 ABCD와 두 면의 무게중심",
+  "accessibilityDescription": "사면체 ABCD의 면 ABC 안에 무게중심 P가, 면 ACD 안에 무게중심 Q가 표시되어 있다. 뒤쪽 모서리 BD는 점선이다.",
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "geo-layout-fallback-20261206",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  }
 }

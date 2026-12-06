@@ -1,50 +1,61 @@
 {
-  "capability": "exponential-affine-spike-v1",
-  "graphPlan": {
-    "family": "exponential-affine",
-    "coefficients": [
-      "1",
-      "3",
-      "2"
-    ],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
-    },
-    "domain": [
-      -0.2,
-      0.8
-    ],
-    "viewport": [
-      -0.5,
-      1.2,
-      -0.5,
-      14
-    ],
-    "axisTickValues": {
-      "x": [],
-      "y": []
-    },
-    "axisTitles": {
-      "x": "x",
-      "y": "y"
-    }
-  },
-  "caption": "y=e^(3x)+2의 곡선; 직선과 수선 발은 엔진 확장 대상",
-  "accessibilityDescription": "y=e^(3x)+2의 곡선; 직선과 수선 발은 엔진 확장 대상",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "ENGINE_CAPABILITY_PENDING: 곡선 y=e^(3x)+2는 exact 그래프 capability가 있지만, y=3ex−1과 x=1/3의 곡선점·직선 수선발을 exact하게 같이 놓는 transcendental overlay를 지원하지 않는다.",
+  "neededCapability": "EXACT_TRANSCENDENTAL_POINT_AND_PERPENDICULAR_FOOT_ON_EXPRESSION_CURVES",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "곡선 y=e^(3x)+2",
-      "mappedTo": "graphPlan.coefficients"
+      "condition": "curve y=e^(3x)+2",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXP_TANGENT_DISTANCE_E"
     },
     {
       "id": "c2",
-      "condition": "직선 y=3ex-1과 곡선 x=1/3점에서의 수선",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXP_TANGENT_DISTANCE_E: 기울기에 자연상수 e를 포함한 직선과 정확한 수선 발의 오버레이"
+      "condition": "line y=3e*x−1",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXP_TANGENT_DISTANCE_E"
+    },
+    {
+      "id": "c3",
+      "condition": "point P on curve at x=1/3",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXP_TANGENT_DISTANCE_E"
+    },
+    {
+      "id": "c4",
+      "condition": "perpendicular segment from P to the line; foot must lie on the given line",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: EXP_TANGENT_DISTANCE_E"
     }
   ],
   "newVisualInformation": [
-    "곡선만 원문 계수와 정확히 일치."
+    "ENGINE_CAPABILITY_PENDING: 곡선 y=e^(3x)+2는 exact 그래프 capability가 있지만, y=3ex−1과 x=1/3의 곡선점·직선 수선발을 exact하게 같이 놓는 transcendental overlay를 지원하지 않는다.",
+    "이 파일은 capability backlog와 exact 수학 명세이며, SVG 실행 plan이 아니다. 근사 좌표나 선택된 매개변수 값으로 원문 그림을 대신하지 않는다."
   ],
-  "sourceQuote": "[그림: 두 그래프와 $x=1/3$인 곡선 위의 점에서 직선으로 내린 수선을 표시한다.]"
+  "sourceQuote": "두 그래프와 $x=1/3$인 곡선 위의 점에서 직선으로 내린 수선을",
+  "spec": {
+    "curve": "y=exp(3*x)+2",
+    "line": "y=3*e*x-1",
+    "pointP": [
+      "1/3",
+      "e+2"
+    ],
+    "lineForm": "3*e*x-y-1=0",
+    "foot": {
+      "formula": "P − F(P)/(A²+B²)*(A,B)",
+      "A": "3e",
+      "B": "−1",
+      "FofP": "−3",
+      "exactCoordinates": [
+        "1/3+9e/(9e²+1)",
+        "e+2−3/(9e²+1)"
+      ]
+    },
+    "distance": "3/sqrt(9*e^2+1)"
+  },
+  "caption": "지수곡선에서 직선에 내린 수선",
+  "accessibilityDescription": "곡선 위의 한 점에서 주어진 직선으로 내린 수선을 확대한 그림이다. 수선과 직선이 만나는 곳에 직각 표시가 있다.",
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "ap-typebank-87-calc-203-q07",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  },
+  "keepProblemColor": true
 }

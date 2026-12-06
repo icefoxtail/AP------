@@ -202,6 +202,11 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "image": "assets/images/미적분II_279_밑면과평행한평면으로자른단면의한변의길이_고2_유형은행1/q06-problem-manual.svg",
+    "imageAlt": "깊이 x인 곳의 수면과 전체 높이를 따로 표시한 그릇 모식도이다. 수면은 한 변이 ln(x+1)의 제곱근인 정사각형이고, 그릇 전체 높이는 e²−1이다.",
+    "imageCaption": "깊이 x의 정사각형 수면과 그릇 전체 높이",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_279_밑면과평행한평면으로자른단면의한변의길이_고2_유형은행1/q06-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -215,7 +220,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "오른쪽 그림과 같이 높이가 $e^2 - 1$인 그릇이 있다. 그릇에 담긴 물의 깊이가 $x$일 때, 수면은 한 변의 길이가 $\\sqrt{\\ln(x+1)}$인 정사각형이다. 이 그릇의 부피는? [그림: 거꾸로 세운 사각뿔 형태의 곡면 그릇. 그릇의 전체 높이는 $e^2 - 1$이고, 바닥으로부터 깊이(높이)가 $x$인 지점의 수면은 한 변의 길이가 $\\sqrt{\\ln(x+1)}$인 정사각형 단면으로 표시되어 있다.]",
+    "content": "그림과 같이 높이가 $e^2 - 1$인 그릇이 있다. 그릇에 담긴 물의 깊이가 $x$일 때, 수면은 한 변의 길이가 $\\sqrt{\\ln(x+1)}$인 정사각형이다. 이 그릇의 부피는?",
     "choices": [
       "$e^2 - 2$",
       "$e^2 - 1$",
