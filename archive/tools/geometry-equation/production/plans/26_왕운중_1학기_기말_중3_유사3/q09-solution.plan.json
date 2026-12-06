@@ -4,20 +4,34 @@
     "variable": "x",
     "rows": [
       {
-        "kind": "SET",
-        "pieces": [
+        "kind": "POINTS",
+        "band": false,
+        "points": [
           {
-            "lo": {
-              "value": "(2-sqrt(43))/3",
-              "state": "OPEN"
-            },
-            "hi": {
-              "value": "(2+sqrt(43))/3",
-              "state": "OPEN"
-            }
+            "id": "M",
+            "value": "-1",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "O",
+            "value": "0",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "P",
+            "value": "1",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "Q",
+            "value": "2",
+            "hideName": true,
+            "showValue": true
           }
-        ],
-        "integerPoints": true
+        ]
       }
     ]
   },
@@ -30,8 +44,9 @@
       ]
     }
   ],
-  "caption": "두 근 사이에 포함되는 정수",
+  "caption": "두 근 사이에는 정수 −1, 0, 1, 2만 있다.",
   "newVisualInformation": [
     "두 실근과 그 사이의 네 정수의 위치를 함께 표시한다."
-  ]
+  ],
+  "accessibilityDescription": "두 근 사이에는 정수 −1, 0, 1, 2만 있다."
 }

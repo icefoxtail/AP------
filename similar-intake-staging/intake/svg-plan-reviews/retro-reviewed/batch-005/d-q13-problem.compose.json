@@ -1,0 +1,84 @@
+{
+  "sourcePath": "archive/exams/similar/middle/retro-b05-first-cd-proof/26_팔마중_1학기_기말_중3_유사3.js",
+  "questionId": 13,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "-5",
+                "0",
+                "3"
+              ]
+            }
+          ],
+          "breakpoints": [],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": 0,
+              "y": -5,
+              "marker": "NONE"
+            },
+            {
+              "id": "P1",
+              "x": -2,
+              "y": 7,
+              "marker": "NONE"
+            },
+            {
+              "id": "P2",
+              "x": 2,
+              "y": 7,
+              "marker": "NONE"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": [
+              "-5"
+            ]
+          },
+          "coordinateBand": {
+            "hide": [
+              "V",
+              "P1",
+              "P2"
+            ]
+          }
+        },
+        "caption": "꼭짓점이 (0,−5)인 포물선",
+        "sourceConditions": [
+          {
+            "id": "move",
+            "condition": "y축 방향으로 옮긴 포물선의 꼭짓점이 (0,−5)이다.",
+            "mappedTo": [
+              "graphPlan.pieces",
+              "graphPlan.requiredPoints",
+              "graphPlan.axisTickValues"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "원점과 꼭짓점의 높이만 표시한다."
+        ],
+        "accessibilityDescription": "위로 열린 포물선의 꼭짓점이 y축 위 (0,−5)에 있다.",
+        "sourceQuote": "이차함수 $y = 3x^2$의 그래프를 $y$축의 방향으로 평행이동한 것이다."
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 24.3,
+        "displayScale": 0.45454545454545453,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

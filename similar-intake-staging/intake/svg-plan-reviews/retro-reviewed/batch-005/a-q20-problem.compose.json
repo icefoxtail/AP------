@@ -1,0 +1,225 @@
+{
+  "sourcePath": "archive/exams/similar/middle/retro-proof-b05-first-ab/26_왕운중_1학기_기말_중3_유사3.js",
+  "questionId": 20,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "composite-panels-v1",
+        "panels": [
+          {
+            "caption": {
+              "text": "이동 전"
+            },
+            "plan": {
+              "capability": "multi-curve-figure-v1",
+              "graphPlan": {
+                "family": "multi-curve",
+                "curves": [
+                  {
+                    "id": "f",
+                    "kind": "Y_OF_X",
+                    "coefficients": [
+                      "-3",
+                      "-2",
+                      "1"
+                    ],
+                    "domain": [
+                      "-1",
+                      "4"
+                    ],
+                    "color": "BLUE",
+                    "label": "y=x^2-2*x-3"
+                  },
+                  {
+                    "id": "g",
+                    "kind": "Y_OF_X",
+                    "coefficients": [
+                      "12",
+                      "-8",
+                      "1"
+                    ],
+                    "domain": [
+                      "17/10",
+                      "63/10"
+                    ],
+                    "color": "GREEN",
+                    "label": "y=x^2-8*x+12"
+                  }
+                ],
+                "viewport": [
+                  -1.8,
+                  12.7,
+                  -5.2,
+                  5.8
+                ],
+                "overlays": {
+                  "points": [
+                    {
+                      "id": "P",
+                      "x": "1",
+                      "y": "-4",
+                      "coordinates": false
+                    },
+                    {
+                      "id": "Q",
+                      "x": "4",
+                      "y": "-4",
+                      "coordinates": false
+                    },
+                    {
+                      "id": "H",
+                      "x": "1",
+                      "y": "0",
+                      "unnamed": true,
+                      "coordinates": false
+                    },
+                    {
+                      "id": "K",
+                      "x": "4",
+                      "y": "0",
+                      "unnamed": true,
+                      "coordinates": false
+                    }
+                  ],
+                  "polygons": [
+                    {
+                      "id": "box",
+                      "points": [
+                        "P",
+                        "Q",
+                        "K",
+                        "H"
+                      ],
+                      "fill": "LIGHT"
+                    }
+                  ]
+                },
+                "axisTickValues": {
+                  "x": [],
+                  "y": []
+                }
+              }
+            }
+          },
+          {
+            "caption": {
+              "text": "오른쪽으로 이동한 뒤"
+            },
+            "plan": {
+              "capability": "multi-curve-figure-v1",
+              "graphPlan": {
+                "family": "multi-curve",
+                "curves": [
+                  {
+                    "id": "f",
+                    "kind": "Y_OF_X",
+                    "coefficients": [
+                      "-3",
+                      "-2",
+                      "1"
+                    ],
+                    "domain": [
+                      "-1",
+                      "4"
+                    ],
+                    "color": "BLUE",
+                    "label": "y=x^2-2*x-3"
+                  },
+                  {
+                    "id": "g",
+                    "kind": "Y_OF_X",
+                    "coefficients": [
+                      "96",
+                      "-20",
+                      "1"
+                    ],
+                    "domain": [
+                      "77/10",
+                      "123/10"
+                    ],
+                    "color": "GREEN",
+                    "hideLabel": true
+                  }
+                ],
+                "viewport": [
+                  -1.8,
+                  12.7,
+                  -5.2,
+                  5.8
+                ],
+                "overlays": {
+                  "points": [
+                    {
+                      "id": "P",
+                      "x": "1",
+                      "y": "-4",
+                      "coordinates": false
+                    },
+                    {
+                      "id": "R",
+                      "x": "10",
+                      "y": "-4",
+                      "coordinates": false
+                    },
+                    {
+                      "id": "H",
+                      "x": "1",
+                      "y": "0",
+                      "unnamed": true,
+                      "coordinates": false
+                    },
+                    {
+                      "id": "K",
+                      "x": "10",
+                      "y": "0",
+                      "unnamed": true,
+                      "coordinates": false
+                    }
+                  ],
+                  "polygons": [
+                    {
+                      "id": "box",
+                      "points": [
+                        "P",
+                        "R",
+                        "K",
+                        "H"
+                      ],
+                      "fill": "LIGHT"
+                    }
+                  ]
+                },
+                "axisTickValues": {
+                  "x": [],
+                  "y": []
+                }
+              }
+            }
+          }
+        ],
+        "sourceQuote": "두 꼭짓점 $\\mathrm{P, R}$과 $x$축으로",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "두 꼭짓점 $\\mathrm{P, R}$과 $x$축으로",
+            "mappedTo": [
+              "panels.0.plan.graphPlan",
+              "panels.1.plan.graphPlan"
+            ]
+          }
+        ],
+        "caption": "두 직사각형의 높이는 같고 이동 후 가로가 길어진다.",
+        "newVisualInformation": [
+          "그림 (1)과 (2)의 직사각형 관계를 보이되 이동량은 표시하지 않는다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 19,
+        "displayScale": 0.72,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

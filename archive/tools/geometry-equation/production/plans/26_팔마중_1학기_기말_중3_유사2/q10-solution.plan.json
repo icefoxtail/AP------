@@ -38,21 +38,6 @@
         ],
         "color": "WARM",
         "label": "y=4x^2"
-      },
-      {
-        "id": "k",
-        "kind": "Y_OF_X",
-        "coefficients": [
-          "0",
-          "0",
-          "9/2"
-        ],
-        "domain": [
-          "-23/10",
-          "23/10"
-        ],
-        "color": "GREEN",
-        "label": "y=(9/2)x^2"
       }
     ],
     "axisTickValues": {
@@ -60,10 +45,7 @@
         -2,
         2
       ],
-      "y": [
-        -16,
-        16
-      ]
+      "y": []
     },
     "overlays": {
       "points": [
@@ -77,19 +59,19 @@
           "id": "Q",
           "x": "-2",
           "y": "16",
-          "unnamed": true
+          "coordinates": true
         }
       ],
       "segments": []
     }
   },
   "sourceQuote": "$x$축 대칭이면 $y = 4x^2$",
-  "caption": "포물선 폭과 x축에 대한 대칭",
-  "accessibilityDescription": "아래로 열린 −4x²는 위로 열린 4x²와 x축에 대해 대칭이다. 양의 이차항 계수 9/2인 포물선은 4x²보다 폭이 좁다.",
+  "caption": "부호가 다른 두 포물선의 x축 대칭",
+  "accessibilityDescription": "두 포물선 y=−4x²와 y=4x²는 x축 대칭이며 점 (−2,−16)과 (−2,16)이 서로 대응한다. 비교 대상 계수의 폭 판정은 해설에서 설명한다.",
   "sourceConditions": [
     {
       "id": "given",
-      "condition": "포물선 폭과 x축에 대한 대칭",
+      "condition": "y=−4x²와 y=4x²의 x축 대칭과 대응점",
       "mappedTo": [
         "graphPlan.curves",
         "graphPlan.overlays.points",
@@ -98,6 +80,6 @@
     }
   ],
   "newVisualInformation": [
-    "부호를 바꾸면 x축 대칭이지만 폭은 유지되고, 더 큰 계수 절댓값이 폭을 좁힌다는 두 판단을 따로 보여 준다."
+    "서로 대응하는 두 점으로 x축 대칭을 확인한다."
   ]
 }

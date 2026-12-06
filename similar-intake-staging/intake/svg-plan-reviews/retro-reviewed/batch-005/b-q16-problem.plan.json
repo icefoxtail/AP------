@@ -1,0 +1,126 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-2",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "1/2",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=1/2"
+      }
+    ],
+    "viewport": [
+      -4,
+      6,
+      -1.1,
+      4.7
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1-sqrt(14)/2",
+          "y": "1/2",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "-1+sqrt(14)/2",
+          "y": "1/2",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3-sqrt(14)/2",
+          "y": "1/2",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "3+sqrt(14)/2",
+          "y": "1/2",
+          "coordinates": false
+        }
+      ],
+      "callouts": [
+        {
+          "id": "callB",
+          "point": "B",
+          "text": "B",
+          "direction": "NW",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "callC",
+          "point": "C",
+          "text": "C",
+          "direction": "SE",
+          "labelKind": "MATH"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/2"
+    }
+  },
+  "sourceQuote": "이차함수 $y = -x^2 - 2x + 3$의 그래프와 만나는 두 점을 각각",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이차함수 $y = -x^2 - 2x + 3$의 그래프와 만나는 두 점을 각각",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.callouts"
+      ]
+    }
+  ],
+  "caption": "두 포물선과 수평선 위 네 점 A, B, C, D",
+  "newVisualInformation": [
+    "두 포물선과 같은 높이인 네 점의 이름만 표시한다."
+  ],
+  "accessibilityDescription": "직선 y=1/2 위에서 왼쪽부터 A, B, C, D이다. 가까운 B와 C의 표기는 각 점과 안내선으로 연결되어 있다."
+}

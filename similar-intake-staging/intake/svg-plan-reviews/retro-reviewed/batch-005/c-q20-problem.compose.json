@@ -1,0 +1,121 @@
+{
+  "sourcePath": "archive/exams/similar/high/retro-b05-first-cd-proof/26_팔마중_1학기_기말_중3_유사2.js",
+  "questionId": 20,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            {
+              "coefficients": [
+                "-10",
+                "-3",
+                "1"
+              ]
+            }
+          ],
+          "breakpoints": [],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "domain": [
+            -3,
+            6
+          ],
+          "viewport": [
+            -3.4,
+            6.4,
+            -14.6,
+            8
+          ],
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": "3/2",
+              "y": "-49/4",
+              "marker": "NONE"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": [
+              -10
+            ]
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-2",
+                "y": "0",
+                "coordinates": false
+              },
+              {
+                "id": "B",
+                "x": "5",
+                "y": "0",
+                "coordinates": true
+              },
+              {
+                "id": "C",
+                "x": "3/2",
+                "y": "-49/4",
+                "coordinates": false
+              }
+            ],
+            "segments": [
+              {
+                "id": "AB",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "id": "BC",
+                "from": "B",
+                "to": "C"
+              },
+              {
+                "id": "CA",
+                "from": "C",
+                "to": "A"
+              }
+            ]
+          },
+          "coordinateBand": {
+            "hide": [
+              "V"
+            ]
+          }
+        },
+        "sourceQuote": "$x$축과 두 점 $\\mathrm{A, B}$에서 만나고",
+        "caption": "x절편과 꼭짓점을 이은 삼각형",
+        "accessibilityDescription": "포물선과 x축의 교점을 A와 B, 꼭짓점을 C로 두고 삼각형을 이었다. 발문에서 제시한 (5,0)과 y절편 −10만 수치로 표시한다.",
+        "sourceConditions": [
+          {
+            "id": "given",
+            "condition": "x절편과 꼭짓점을 이은 삼각형",
+            "mappedTo": [
+              "graphPlan.pieces",
+              "graphPlan.requiredPoints",
+              "graphPlan.overlays.points",
+              "graphPlan.overlays.segments",
+              "graphPlan.axisTickValues"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "삼각형의 꼭짓점 배치와 주어진 절편만 복원한다. 다른 근, C 좌표, 높이 및 넓이는 표시하지 않는다."
+        ]
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 26,
+        "displayScale": 0.4375,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

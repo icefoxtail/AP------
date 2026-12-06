@@ -1,0 +1,229 @@
+{
+  "sourcePath": "archive/exams/similar/middle/retro-proof-b05-first-ab/26_왕운중_1학기_기말_중3_유사3.js",
+  "questionId": 23,
+  "figures": [
+    {
+      "slot": "image",
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "sqrt",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "20"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "k",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "C"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "4"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "lBC",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "B",
+                "C"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "hits",
+              "op": "INTERSECTION",
+              "inputs": [
+                "lBC",
+                "k"
+              ],
+              "args": {},
+              "outputType": "POINT_SET",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SELECT_POINT",
+              "inputs": [
+                "hits"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "GIVEN",
+              "branch": {
+                "kind": "SIDE_OF_ORIENTED_LINE",
+                "refs": [
+                  "A",
+                  "C"
+                ],
+                "sign": -1
+              }
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "E"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sBE",
+            "refs": [
+              "B",
+              "E"
+            ]
+          },
+          {
+            "id": "sEC",
+            "refs": [
+              "E",
+              "C"
+            ]
+          }
+        ],
+        "displayCircles": [
+          "k"
+        ],
+        "rightAngles": [
+          {
+            "id": "ra",
+            "refs": [
+              "B",
+              "A",
+              "C"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "dAB",
+              "from": "A",
+              "to": "B",
+              "label": "sqrt(20)",
+              "side": "BELOW",
+              "style": "BAR"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 600,
+          "height": 500
+        },
+        "sourceQuote": "점 $\\mathrm{C}$를 중심으로 하고 반지름",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "점 $\\mathrm{C}$를 중심으로 하고 반지름",
+            "mappedTo": [
+              "displayCircles",
+              "displaySegments",
+              "mathPlan.nodes",
+              "planeMarks.dimensions"
+            ]
+          }
+        ],
+        "caption": "직각삼각형과 중심 C의 원을 이용한 작도",
+        "newVisualInformation": [
+          "문제에서 주어진 두 변과 원의 위치만 나타내며 빈칸의 길이는 적지 않는다."
+        ],
+        "accessibilityDescription": "A에서 직각으로 만나는 두 변 위의 점 B, C가 있다. C가 원의 중심이고, 선분 BC와 원이 만나는 점을 E로 표시한다."
+      },
+      "typography": {
+        "schemaVersion": "REQUESTED_PROFILE_TYPOGRAPHY_v1",
+        "baseFontPx": 15,
+        "displayScale": 1,
+        "fontFloorCssPx": 11
+      }
+    }
+  ]
+}

@@ -39,7 +39,7 @@ window.questionBank = [
       "이차방정식의 뜻",
       "보기 판별"
     ],
-    "content": "다음 &lt;보기&gt;에서 $x$에 대한 이차방정식이 **아닌** 것만을 있는 대로 고른 것은? [3점]<br><div class='note-box'><div style='text-align:center;font-weight:600;margin-bottom:4px;'>&lt;보기&gt;</div>ㄱ. $x(x+4) = 2x^2 - 3$<br>ㄴ. $(x+2)^2 = x^2 + 4x + 5$<br>ㄷ. $3x^2 - 5x + 1$<br>ㄹ. $(x-1)(x+1) = 7$</div>",
+    "content": "다음 &lt;보기&gt;에서 $x$에 대한 이차방정식이 <strong>아닌</strong> 것만을 있는 대로 고른 것은? [3점]<br><div class='note-box'><div style='text-align:center;font-weight:600;margin-bottom:4px;'>&lt;보기&gt;</div>ㄱ. $x(x+4) = 2x^2 - 3$<br>ㄴ. $(x+2)^2 = x^2 + 4x + 5$<br>ㄷ. $3x^2 - 5x + 1$<br>ㄹ. $(x-1)(x+1) = 7$</div>",
     "choices": [
       "ㄱ, ㄴ",
       "ㄴ, ㄷ",
@@ -1024,7 +1024,7 @@ window.questionBank = [
       "이차함수 성질",
       "증가와 감소"
     ],
-    "content": "다음 중에서 이차함수 $y = -3x^2$의 그래프에 대한 설명으로 **옳지 않은** 것은? [4점]",
+    "content": "다음 중에서 이차함수 $y = -3x^2$의 그래프에 대한 설명으로 <strong>옳지 않은</strong> 것은? [4점]",
     "choices": [
       "위로 볼록한 포물선이다.",
       "꼭짓점의 좌표는 $(0, 0)$이다.",
@@ -1033,7 +1033,7 @@ window.questionBank = [
       "점 $(-1, -3)$을 지난다."
     ],
     "answer": "④",
-    "solution": "이차함수 $y = -3x^2$은 $a = -3 < 0$이므로 위로 볼록하고 꼭짓점이 $(0, 0)$, 축이 $y$축($x = 0$)이다.\n따라서 $x > 0$일 때 $x$의 값이 증가하면 $y$의 값은 **감소**하므로 ①은 옳지 않다.",
+    "solution": "이차함수 $y = -3x^2$은 $a = -3 < 0$이므로 위로 볼록하고 꼭짓점이 $(0, 0)$, 축이 $y$축($x = 0$)이다.\n따라서 $x > 0$일 때 $x$의 값이 증가하면 $y$의 값은 <strong>감소</strong>하므로 ④은 옳지 않다.",
     "questionPlan": {
       "mode": "NONE"
     },
@@ -1605,7 +1605,7 @@ window.questionBank = [
       "$\\dfrac{3}{2}$"
     ],
     "answer": "⑤",
-    "solution": "두 점 $\\mathrm{A, B}$의 $x$좌표를 $t$ $(t > 0)$라 하면 $\\overline{\\mathrm{AH}} = t^2$, $\\overline{\\mathrm{BH}} = at^2$, $\\overline{\\mathrm{AB}} = (1 - a)t^2$이다.\n$\\overline{\\mathrm{AB}} = 3\\overline{\\mathrm{BH}}$이므로 $(1 - a)t^2 = 3at^2 \\implies 1 - a = 3a \\implies a = \\dfrac{1}{4}$이다.\n점 $\\mathrm{C}$의 $x$좌표를 $u$ $(u > 0)$라 하면 $\\overline{\\mathrm{ED}} = \\dfrac{1}{4}u^2 = \\dfrac{1}{2}$이므로 $u^2 = 2$이다.\n따라서 $\\overline{\\mathrm{CE}} = u^2 = 2$이고, 구하는 선분 $\\overline{\\mathrm{CD}}$의 길이는\n$\\overline{\\mathrm{CD}} = \\overline{\\mathrm{CE}} - \\overline{\\mathrm{ED}} = 2 - \\dfrac{1}{2} = \\dfrac{3}{2}$이다.",
+    "solution": "두 점 $\\mathrm{A, B}$의 $x$좌표를 $t$ $(t > 0)$라 하면 $\\overline{\\mathrm{AH}} = t^2$, $\\overline{\\mathrm{BH}} = at^2$, $\\overline{\\mathrm{AB}} = (1 - a)t^2$이다.\n$\\overline{\\mathrm{AB}} = 3\\overline{\\mathrm{BH}}$이므로 $(1 - a)t^2 = 3at^2 \\implies 1 - a = 3a \\implies a = \\dfrac{1}{4}$이다.\n점 $\\mathrm{C}$의 $x$좌표를 $u$라 하면 $\\overline{\\mathrm{ED}} = \\dfrac{1}{4}u^2 = \\dfrac{1}{2}$이므로 $u^2 = 2$이다.\n따라서 $\\overline{\\mathrm{CE}} = u^2 = 2$이고, 구하는 선분 $\\overline{\\mathrm{CD}}$의 길이는\n$\\overline{\\mathrm{CD}} = \\overline{\\mathrm{CE}} - \\overline{\\mathrm{ED}} = 2 - \\dfrac{1}{2} = \\dfrac{3}{2}$이다.",
     "questionPlan": {
       "mode": "ENGINE_CAPABILITY_PENDING",
       "diagramType": "two_parabolas_vertical_segments_ratio",
