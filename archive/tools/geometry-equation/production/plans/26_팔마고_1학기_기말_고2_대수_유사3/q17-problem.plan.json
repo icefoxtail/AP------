@@ -48,17 +48,213 @@
       },
       {
         "id": "O",
-        "op": "MIDPOINT",
-        "inputs": [
-          "A",
-          "B"
-        ],
-        "args": {},
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
         "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "GIVEN"
       },
       {
-        "id": "k",
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-6",
+              "denominator": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "mul",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        },
+                        {
+                          "kind": "expression",
+                          "op": "sqrt",
+                          "args": [
+                            {
+                              "kind": "integer",
+                              "value": "3"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "6",
+              "denominator": "2"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "mul",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        },
+                        {
+                          "kind": "expression",
+                          "op": "sqrt",
+                          "args": [
+                            {
+                              "kind": "integer",
+                              "value": "3"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "6",
+              "denominator": "4"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "mul",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        },
+                        {
+                          "kind": "expression",
+                          "op": "sqrt",
+                          "args": [
+                            {
+                              "kind": "integer",
+                              "value": "3"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "6",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
         "op": "CIRCLE_CENTER_RADIUS",
         "inputs": [
           "O"
@@ -71,184 +267,6 @@
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aRay",
-        "op": "POLAR_POINT",
-        "inputs": [
-          "A",
-          "B"
-        ],
-        "args": {
-          "length": {
-            "kind": "integer",
-            "value": "1"
-          },
-          "angleDeg": {
-            "kind": "integer",
-            "value": "30"
-          },
-          "turn": "CCW"
-        },
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aC",
-        "op": "LINE_THROUGH",
-        "inputs": [
-          "A",
-          "aRay"
-        ],
-        "args": {},
-        "outputType": "LINE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "hitC",
-        "op": "INTERSECTION",
-        "inputs": [
-          "aC",
-          "k"
-        ],
-        "args": {},
-        "outputType": "POINT_SET",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "C",
-        "op": "SELECT_POINT",
-        "inputs": [
-          "hitC"
-        ],
-        "args": {},
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE",
-        "branch": {
-          "kind": "SIDE_OF_ORIENTED_LINE",
-          "refs": [
-            "A",
-            "B"
-          ],
-          "sign": 1
-        }
-      },
-      {
-        "id": "oC",
-        "op": "LINE_THROUGH",
-        "inputs": [
-          "O",
-          "C"
-        ],
-        "args": {},
-        "outputType": "LINE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aP",
-        "op": "PARALLEL_THROUGH",
-        "inputs": [
-          "A",
-          "oC"
-        ],
-        "args": {},
-        "outputType": "LINE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "hitP",
-        "op": "INTERSECTION",
-        "inputs": [
-          "aP",
-          "k"
-        ],
-        "args": {},
-        "outputType": "POINT_SET",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "P",
-        "op": "SELECT_POINT",
-        "inputs": [
-          "hitP"
-        ],
-        "args": {},
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE",
-        "branch": {
-          "kind": "SIDE_OF_ORIENTED_LINE",
-          "refs": [
-            "A",
-            "B"
-          ],
-          "sign": 1
-        }
-      },
-      {
-        "id": "bP",
-        "op": "LINE_THROUGH",
-        "inputs": [
-          "B",
-          "P"
-        ],
-        "args": {},
-        "outputType": "LINE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "Q",
-        "op": "LINE_INTERSECTION",
-        "inputs": [
-          "oC",
-          "bP"
-        ],
-        "args": {},
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "pO",
-        "op": "LINE_THROUGH",
-        "inputs": [
-          "P",
-          "O"
-        ],
-        "args": {},
-        "outputType": "LINE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "qD",
-        "op": "PARALLEL_THROUGH",
-        "inputs": [
-          "Q",
-          "pO"
-        ],
-        "args": {},
-        "outputType": "LINE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "aB",
-        "op": "LINE_THROUGH",
-        "inputs": [
-          "A",
-          "B"
-        ],
-        "args": {},
-        "outputType": "LINE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "D",
-        "op": "LINE_INTERSECTION",
-        "inputs": [
-          "qD",
-          "aB"
-        ],
-        "args": {},
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -256,101 +274,105 @@
     "A",
     "B",
     "O",
-    "C",
     "P",
+    "C",
     "Q",
     "D"
   ],
   "displaySegments": [
     {
-      "id": "AO",
+      "id": "ao",
       "refs": [
         "A",
         "O"
       ]
     },
     {
-      "id": "OD",
+      "id": "od",
       "refs": [
         "O",
         "D"
       ]
     },
     {
-      "id": "DB",
+      "id": "db",
       "refs": [
         "D",
         "B"
       ]
     },
     {
-      "id": "AC",
-      "refs": [
-        "A",
-        "C"
-      ]
-    },
-    {
-      "id": "AP",
+      "id": "ap",
       "refs": [
         "A",
         "P"
       ]
     },
     {
-      "id": "OC",
+      "id": "pc",
       "refs": [
-        "O",
+        "P",
         "C"
       ]
     },
     {
-      "id": "BP",
+      "id": "ac",
       "refs": [
-        "B",
-        "P"
+        "A",
+        "C"
       ]
     },
     {
-      "id": "PO",
+      "id": "pq",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "qb",
+      "refs": [
+        "Q",
+        "B"
+      ]
+    },
+    {
+      "id": "po",
       "refs": [
         "P",
         "O"
       ]
     },
     {
-      "id": "QD",
+      "id": "oq",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    },
+    {
+      "id": "qc",
+      "refs": [
+        "Q",
+        "C"
+      ]
+    },
+    {
+      "id": "qd",
       "refs": [
         "Q",
         "D"
       ]
-    },
-    {
-      "id": "PC",
-      "refs": [
-        "P",
-        "C"
-      ]
     }
   ],
   "coordinateCanvas": {
-    "width": 560,
-    "height": 450
+    "width": 590,
+    "height": 385
   },
   "planeMarks": {
-    "arcs": [
-      {
-        "id": "upper",
-        "circle": "k",
-        "center": "O",
-        "from": "B",
-        "to": "A",
-        "side": "CCW"
-      }
-    ],
     "angles": [
       {
-        "id": "angleA",
+        "id": "aA",
         "refs": [
           "C",
           "A",
@@ -363,11 +385,22 @@
         "factRole": "GIVEN"
       }
     ],
+    "arcs": [
+      {
+        "id": "upper",
+        "circle": "circ",
+        "center": "O",
+        "from": "B",
+        "to": "A",
+        "side": "CCW",
+        "factRole": "GIVEN"
+      }
+    ],
     "regions": [
       {
-        "id": "areaS",
-        "label": "S",
+        "id": "regionS",
         "fill": "LIGHT",
+        "label": "S",
         "factRole": "GIVEN",
         "shapes": [
           {
@@ -381,9 +414,9 @@
         "labelPlacement": "AUTO_LEADER"
       },
       {
-        "id": "areaT",
-        "label": "T",
+        "id": "regionT",
         "fill": "LIGHT",
+        "label": "T",
         "factRole": "GIVEN",
         "shapes": [
           {
@@ -399,7 +432,7 @@
     ],
     "pathLabels": [
       {
-        "id": "diam",
+        "id": "abLength",
         "points": [
           "A",
           "O",
@@ -410,24 +443,6 @@
         "value": "12",
         "side": "RIGHT",
         "factRole": "GIVEN"
-      }
-    ],
-    "parallels": [
-      {
-        "id": "pairAP",
-        "count": 1,
-        "segments": [
-          "AP",
-          "OC"
-        ]
-      },
-      {
-        "id": "pairQD",
-        "count": 2,
-        "segments": [
-          "QD",
-          "PO"
-        ]
       }
     ]
   },
@@ -448,12 +463,12 @@
     {
       "id": "ap",
       "condition": "AP와 OC 평행",
-      "mappedTo": "mathPlan.nodes[9]"
+      "mappedTo": "mathPlan.nodes"
     },
     {
       "id": "qd",
       "condition": "QD와 PO 평행",
-      "mappedTo": "mathPlan.nodes[15]"
+      "mappedTo": "mathPlan.nodes"
     },
     {
       "id": "areas",
@@ -463,5 +478,7 @@
   ],
   "newVisualInformation": [
     "복합 교점의 상대적 배치와 넓이를 물은 두 영역을 식의 S, T와 대응한다."
-  ]
+  ],
+  "displayCircles": [],
+  "displayLines": []
 }

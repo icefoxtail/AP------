@@ -3,15 +3,6 @@
   "graphPlan": {
     "family": "trigonometric",
     "phasePi": "-1/2",
-    "axisTickValues": {
-      "x": [
-        "1/10",
-        "3/10"
-      ],
-      "y": [
-        "4"
-      ]
-    },
     "function": "TAN",
     "coefficients": [
       "1",
@@ -19,17 +10,18 @@
       "4"
     ],
     "sourceDomain": {
-      "kind": "INTERVAL_PI",
-      "rangePi": [
-        "0",
-        "2/5"
-      ],
-      "states": [
-        "OPEN",
-        "OPEN"
-      ]
+      "kind": "ALL_REALS_WITH_TAN_POLES"
     },
-    "axisTickPi": true
+    "domain": [
+      0,
+      1
+    ],
+    "viewport": [
+      -1,
+      2,
+      -8,
+      8
+    ]
   },
   "sourceQuote": "- 치역은 실수 전체의 집합이고 최댓값과 최솟값은 존재하지",
   "caption": "두 가지가 간격 π/5로 반복된다. x=0, π/5, 2π/5는 점근선이고, (π/10,4)는 첫 번째 가지 위의 점이다.",

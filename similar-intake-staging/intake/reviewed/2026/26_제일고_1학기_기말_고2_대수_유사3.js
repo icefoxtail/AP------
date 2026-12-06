@@ -583,7 +583,7 @@ window.questionBank = [
       "수열의 기본"
     ],
     "wide": false,
-    "content": "두 함수 $y = 5\\sqrt{x}$, $y = \\sqrt{x}$의 그래프와 직선 $x = k$ ($k > 0$)가 만나는 점을 각각 $\\mathrm{A}$, $\\mathrm{B}$라 하고, 직선 $x = k$가 $x$축과 만나는 점을 $\\mathrm{C}$라 하자. $\\overline{\\mathrm{BC}}$, $\\overline{\\mathrm{OC}}$, $\\overline{\\mathrm{AC}}$가 이 순서대로 등비수열을 이룰 때, 양수 $k$의 값은? (단, $\\mathrm{O}$는 원점이다.)",
+    "content": "두 함수 $y = 5\\sqrt{x}$, $y = \\sqrt{x}$의 그래프와 직선 $x = k$ ($k > 0$)가 만나는 점을 각각 $\\mathrm{A}$, $\\mathrm{B}$라 하고, 직선 $x = k$가 $x$축과 만나는 점을 $\\mathrm{C}$라 하자.  \n$\\overline{\\mathrm{BC}}$, $\\overline{\\mathrm{OC}}$, $\\overline{\\mathrm{AC}}$가 이 순서대로 등비수열을 이룰 때, 양수 $k$의 값은? (단, $\\mathrm{O}$는 원점이다.)",
     "choices": [
       "$5$",
       "$\\dfrac{9}{2}$",
