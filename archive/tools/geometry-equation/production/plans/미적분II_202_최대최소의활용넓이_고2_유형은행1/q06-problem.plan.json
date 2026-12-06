@@ -1,26 +1,91 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "ENGINE_CAPABILITY_PENDING: PIECEWISE_NATURAL_EXP_PAIR: 같은 축에서 x<0의 2e^(4x), x>0의 2e^(-4x)와 x=±t 직사각형 정확 작도 미지원",
+  "capability": "multi-curve-figure-v1",
+  "caption": "두 지수곡선 위에 꼭짓점을 둔 직사각형",
+  "accessibilityDescription": "서로 같은 높이의 곡선 위 두 점을 직사각형의 위쪽 꼭짓점으로 삼았다. 아래쪽 두 꼭짓점은 x축 위에 있다.",
+  "sourceQuote": "$x=-t,t$에서 같은 높이 $2e^{-4t}$에 꼭짓점을 표시하고",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.85,
+      0.85,
+      -0.45,
+      2.48
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "l",
+        "kind": "EXPRESSION",
+        "expression": "2*exp(4*x)",
+        "domain": [
+          "-3/4",
+          "0"
+        ],
+        "label": "y=2*exp(4*x)"
+      },
+      {
+        "id": "r",
+        "kind": "EXPRESSION",
+        "expression": "2*exp(-4*x)",
+        "domain": [
+          "0",
+          "3/4"
+        ],
+        "label": "y=2*exp(-4*x)"
+      },
+      {
+        "id": "top",
+        "kind": "EXPRESSION",
+        "expression": "2*exp(-1/2)",
+        "domain": [
+          "-1/8",
+          "1/8"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "regions": [
+      {
+        "id": "rectangle",
+        "under": "top",
+        "from": "-1/8",
+        "to": "1/8",
+        "fill": "LIGHT"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "H",
+          "x": "0",
+          "y": "2",
+          "unnamed": true,
+          "marker": "OPEN"
+        }
+      ]
+    }
+  },
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "x<0에서 y=2e^(4x)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: PIECEWISE_NATURAL_EXP_PAIR: 같은 축에서 x<0의 2e^(4x), x>0의 2e^(-4x)와 x=±t 직사각형 정확 작도 미지원"
+      "condition": "x<0에서 y=2e^(4x), x>0에서 y=2e^(−4x)",
+      "mappedTo": "graphPlan.curves"
     },
     {
       "id": "c2",
-      "condition": "x>0에서 y=2e^(-4x)",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: PIECEWISE_NATURAL_EXP_PAIR: 같은 축에서 x<0의 2e^(4x), x>0의 2e^(-4x)와 x=±t 직사각형 정확 작도 미지원"
+      "condition": "같은 높이의 두 곡선점과 x축 위의 두 점으로 이루어진 직사각형",
+      "mappedTo": "graphPlan.curves[top];graphPlan.regions"
     },
     {
       "id": "c3",
-      "condition": "x=-t,t에서 같은 높이 2e^(-4t)의 직사각형",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: PIECEWISE_NATURAL_EXP_PAIR: 같은 축에서 x<0의 2e^(4x), x>0의 2e^(-4x)와 x=±t 직사각형 정확 작도 미지원"
+      "condition": "x=0은 두 가지의 정의역에서 제외된다.",
+      "mappedTo": "graphPlan.overlays.points[0]"
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: PIECEWISE_NATURAL_EXP_PAIR: 같은 축에서 x<0의 2e^(4x), x>0의 2e^(-4x)와 x=±t 직사각형 정확 작도 미지원",
-    "원문 원본 JS 불변. 임의의 수치 대체로 미지원 기하조건을 채우지 않는다."
-  ],
-  "sourceQuote": "[그림: $x=-t,t$에서 같은 높이 $2e^{-4t}$에 꼭짓점을 표시하고 $x$축까지 수직선을 내린다.]"
+    "서로 같은 높이의 곡선 위 두 점을 직사각형의 위쪽 꼭짓점으로 삼았다. 아래쪽 두 꼭짓점은 x축 위에 있다."
+  ]
 }

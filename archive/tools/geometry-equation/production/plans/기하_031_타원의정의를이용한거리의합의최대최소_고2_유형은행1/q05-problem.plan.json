@@ -1,0 +1,117 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "e",
+      "kind": "ELLIPSE",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "16",
+      "bSquared": "12",
+      "major": "X"
+    },
+    {
+      "id": "c",
+      "label": "C",
+      "kind": "CIRCLE",
+      "center": [
+        "2",
+        "0"
+      ],
+      "rSquared": "16"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "curve": "e",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "curve": "e",
+      "side": -1
+    },
+    {
+      "id": "P",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "c",
+        "e"
+      ],
+      "which": 2
+    },
+    {
+      "id": "Q",
+      "kind": "ON_CONIC",
+      "curve": "c",
+      "y": "4",
+      "branch": "POS"
+    }
+  ],
+  "segments": [
+    {
+      "id": "sFFp",
+      "from": "F",
+      "to": "F'"
+    },
+    {
+      "id": "sPFp",
+      "from": "P",
+      "to": "F'"
+    },
+    {
+      "id": "sFQ",
+      "from": "F",
+      "to": "Q"
+    },
+    {
+      "id": "sPQ",
+      "from": "P",
+      "to": "Q"
+    }
+  ],
+  "caption": "타원과 중심 F인 원 C의 교점 P, 원 위의 점 Q",
+  "accessibilityDescription": "가로 장축이 있는 타원과 오른쪽 초점 F를 중심으로 하는 원 C가 표시된다. 위쪽 y축 교점 P와 원 위의 점 Q, 두 초점 및 선분 PF′, FQ, PQ가 그려져 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "타원 x²/16+y²/12=1의 두 초점은 F=(2,0), F′=(-2,0)이고, 원 C는 중심 F, 반지름 FF′=4이다.",
+      "mappedTo": [
+        "e",
+        "c",
+        "F",
+        "F'",
+        "sFFp"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 교점 중 y좌표가 양수인 P를 그린다.",
+      "mappedTo": [
+        "P",
+        "c",
+        "e"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "원 위 한 점 Q를 두고 FQ, PQ, PF′를 그린다.",
+      "mappedTo": [
+        "Q",
+        "sFQ",
+        "sPQ",
+        "sPFp"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 초점·타원·중심 F, 반지름 4인 원 C",
+    "위쪽 교점 P와 원 위 대표점 Q의 선분 관계"
+  ],
+  "sourceQuote": "그림과 같이 타원 $\\frac{x^2}{16} + \\frac{y^2}"
+}

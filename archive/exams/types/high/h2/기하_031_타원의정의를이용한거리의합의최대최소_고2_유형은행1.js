@@ -189,6 +189,11 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/기하_031_타원의정의를이용한거리의합의최대최소_고2_유형은행1/q05-problem.svg",
+    "imageAlt": "가로 장축이 있는 타원과 오른쪽 초점 F를 중심으로 하는 원 C가 표시된다. 위쪽 y축 교점 P와 원 위의 점 Q, 두 초점 및 선분 PF′, FQ, PQ가 그려져 있다.",
+    "imageCaption": "타원과 중심 F인 원 C의 교점 P, 원 위의 점 Q",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_031_타원의정의를이용한거리의합의최대최소_고2_유형은행1/q05-problem.plan.json",
     "category": "이차곡선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -207,7 +212,7 @@ window.questionBank = [
       "이차곡선 핵심 개념"
     ],
     "wide": false,
-    "content": "오른쪽 그림과 같이 타원 $\\frac{x^2}{16} + \\frac{y^2}{12} = 1$의 두 초점 $\\mathrm{F, F'}$에 대하여 점 $\\mathrm{F}$를 중심으로 하고 점 $\\mathrm{F'}$을 지나는 원을 $C$라 하자. 원 $C$와 타원 $\\frac{x^2}{16} + \\frac{y^2}{12} = 1$이 제 2사분면에서 만나는 점을 $\\mathrm{P}$라 할 때, 원 $C$ 위를 움직이는 점 $\\mathrm{Q}$에 대하여 $\\overline{\\mathrm{FQ}} + \\overline{\\mathrm{PQ}} + \\overline{\\mathrm{PF'}}$의 최댓값은? (단, 점 $\\mathrm{F}$의 $x$좌표는 0보다 크다.)\n[그림: 타원 $\\frac{x^2}{16} + \\frac{y^2}{12} = 1$과 초점 $\\mathrm{F}(2, 0)$을 중심으로 하고 다른 초점 $\\mathrm{F'}(-2, 0)$을 지나는 원 $C$가 그려져 있고, 제 2사분면의 교점 $\\mathrm{P}$와 원 위의 점 $\\mathrm{Q}$를 잇는 선분이 표시되어 있음]",
+    "content": "그림과 같이 타원 $\\frac{x^2}{16} + \\frac{y^2}{12} = 1$의 두 초점 $\\mathrm{F, F'}$에 대하여 점 $\\mathrm{F}$를 중심으로 하고 점 $\\mathrm{F'}$을 지나는 원을 $C$라 하자. 원 $C$와 타원 $\\frac{x^2}{16} + \\frac{y^2}{12} = 1$의 교점 중 $y$좌표가 양수인 점을 $\\mathrm{P}$라 할 때, 원 $C$ 위를 움직이는 점 $\\mathrm{Q}$에 대하여 $\\overline{\\mathrm{FQ}} + \\overline{\\mathrm{PQ}} + \\overline{\\mathrm{PF'}}$의 최댓값은? (단, 점 $\\mathrm{F}$의 $x$좌표는 0보다 크다.)",
     "choices": [
       "10",
       "12",
@@ -216,7 +221,7 @@ window.questionBank = [
       "18"
     ],
     "answer": "④",
-    "solution": "타원의 기본 상수 및 초점 구하기: 타원 $\\frac{x^2}{16} + \\frac{y^2}{12} = 1$에서 $a^2 = 16 \\implies a = 4, 2a = 8$이고 $b^2 = 12$이다.\n초점 좌표 및 원 $C$의 반지름 계산: $c = \\sqrt{16 - 12} = 2$이므로 $\\mathrm{F}(2, 0), \\mathrm{F'}(-2, 0)$이다. 원 $C$의 반지름은 $R = \\overline{\\mathrm{FF'}} = 2 - (-2) = 4$이다.\n선분 $\\mathrm{FQ}$의 길이 파악: 점 $\\mathrm{Q}$가 원 $C$ 위의 점이므로 원의 정의에 의해 $\\overline{\\mathrm{FQ}} = R = 4$이다.\n점 $\\mathrm{P}$에서의 거리 계산: 점 $\\mathrm{P}$는 원 $C$ 위의 점이므로 $\\overline{\\mathrm{PF}} = R = 4$이고, 타원 위의 점이므로 타원의 정의에 의해 $\\overline{\\mathrm{PF}} + \\overline{\\mathrm{PF'}} = 2a = 8$이다.\n선분 $\\mathrm{PF'}$의 길이 도출: $\\overline{\\mathrm{PF'}} = 8 - \\overline{\\mathrm{PF}} = 8 - 4 = 4$이다.\n목표 식의 대입 및 단순화: $\\overline{\\mathrm{FQ}} + \\overline{\\mathrm{PQ}} + \\overline{\\mathrm{PF'}} = 4 + \\overline{\\mathrm{PQ}} + 4 = 8 + \\overline{\\mathrm{PQ}}$\n원 위의 두 점 사이 거리의 최댓값: 점 $\\mathrm{P}$와 $\\mathrm{Q}$는 모두 원 $C$ 위의 점이므로 두 점 사이의 거리 $\\overline{\\mathrm{PQ}}$의 최댓값은 원의 지름인 $2R = 2 \\times 4 = 8$이다.\n최종 최댓값 계산: $8 + \\overline{\\mathrm{PQ}} \\le 8 + 8 = 16$\n등호 성립 조건: 등호는 점 $\\mathrm{Q}$가 점 $\\mathrm{P}$와 원의 중심 $\\mathrm{F}$를 잇는 선분의 연장선 위에 있을 때, 즉 점 $\\mathrm{P}$와 중심 $\\mathrm{F}$에 대해 대칭인 위치에 점 $\\mathrm{Q}$가 놓일 때 성립한다.\n따라서 정답은 ④이다.",
+    "solution": "두 초점은 $\\mathrm{F}(2,0)$, $\\mathrm{F}'(-2,0)$이다. 원 $C$의 반지름은 $\\overline{\\mathrm{FF}' }=4$이다.\n타원 식에 원의 식 $x^2+y^2-4x=12$를 대입하면 $x(x-16)=0$이다. 타원에서는 $|x|\\le4$이므로 $x=0$이고, $y>0$인 교점은 $\\mathrm{P}(0,2\\sqrt3)$이다.\n$\\mathrm{P},\\mathrm{Q}$는 원 위에 있으므로 $\\overline{\\mathrm{PF}}=\\overline{\\mathrm{FQ}}=4$이다. 타원의 정의에서 $\\overline{\\mathrm{PF}}+\\overline{\\mathrm{PF}'}=8$이므로 $\\overline{\\mathrm{PF}'}=4$이다.\n따라서 구하는 식은 $8+\\overline{\\mathrm{PQ}}$이다. $\\mathrm{Q}$가 원에서 $\\mathrm{P}$와 마주 보는 지점일 때 $\\overline{\\mathrm{PQ}}$가 지름 $8$과 같으므로 최댓값은 $16$이다.",
     "difficultyBucket": 4,
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B34",

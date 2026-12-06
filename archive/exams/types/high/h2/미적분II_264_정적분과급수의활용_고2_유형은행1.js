@@ -89,6 +89,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/미적분II_264_정적분과급수의활용_고2_유형은행1/q03-problem.svg",
+    "imageAlt": "지름의 끝점 A와 B 사이의 반원 호 위에 점을 같은 간격으로 두었다. 호 위의 한 점과 A, B를 이은 삼각형을 칠했다.",
+    "imageCaption": "반원 호를 같은 길이로 나눈 점과 삼각형",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_264_정적분과급수의활용_고2_유형은행1/q03-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -102,7 +107,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "다음 그림과 같이 두 점 $\\mathrm{A}(-2, 0)$, $\\mathrm{B}(2, 0)$을 지름의 양 끝 점으로 하는 반원 $x^2+y^2=4$ ($y \\ge 0$)가 있다. 호 $\\mathrm{AB}$를 $n$등분하는 점을 $\\mathrm{A}$에서 가까운 점부터 차례대로 $\\mathrm{P}_1, \\mathrm{P}_2, \\cdots, \\mathrm{P}_{n-1}$이라 하자. 삼각형 $\\mathrm{ABP}_k$ ($k=1, 2, \\cdots, n-1$)의 넓이를 $S_k$라 할 때,\n$$\\lim_{n\\to\\infty} \\frac{1}{n} \\sum_{k=1}^{n-1} S_k$$\n의 값은?\n[그림: 좌표평면 위에 두 점 $\\mathrm{A}(-2, 0)$, $\\mathrm{B}(2, 0)$을 지름의 양 끝 점으로 하는 반원 $x^2+y^2=4$ ($y \\ge 0$)가 있다. 호 $\\mathrm{AB}$ 위에 점 $\\mathrm{A}$로부터 차례로 $n$등분점 $\\mathrm{P}_1, \\mathrm{P}_2, \\cdots, \\mathrm{P}_{n-1}$이 있고, 삼각형 $\\mathrm{ABP}_k$가 색칠되어 있다.]",
+    "content": "다음 그림과 같이 두 점 $\\mathrm{A}(-2, 0)$, $\\mathrm{B}(2, 0)$을 지름의 양 끝 점으로 하는 반원 $x^2+y^2=4$ ($y \\ge 0$)가 있다. 호 $\\mathrm{AB}$를 $n$등분하는 점을 $\\mathrm{A}$에서 가까운 점부터 차례대로 $\\mathrm{P}_1, \\mathrm{P}_2, \\cdots, \\mathrm{P}_{n-1}$이라 하자. 삼각형 $\\mathrm{ABP}_k$ ($k=1, 2, \\cdots, n-1$)의 넓이를 $S_k$라 할 때,\n$$\\lim_{n\\to\\infty} \\frac{1}{n} \\sum_{k=1}^{n-1} S_k$$\n의 값은?",
     "choices": [
       "$\\frac{2}{\\pi}$",
       "$\\frac{3}{\\pi}$",

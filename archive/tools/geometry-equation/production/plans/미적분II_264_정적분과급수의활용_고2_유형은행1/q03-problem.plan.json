@@ -1,18 +1,295 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "ENGINE_CAPABILITY_PENDING: SEMICIRCLE_EQUAL_ARC_DIVISION: 반원의 윗호만 그리기, n등분 호점 Pk와 ABPk 색칠 삼각형을 한 작도에 결합하는 정확한 범위 기능 없음",
-  "caption": "원문 그림의 정확한 작도는 엔진 기능 지원 전까지 보류한다.",
+  "capability": "construction-spike-v1",
+  "caption": "반원 호를 같은 길이로 나눈 점과 삼각형",
+  "accessibilityDescription": "지름의 끝점 A와 B 사이의 반원 호 위에 점을 같은 간격으로 두었다. 호 위의 한 점과 A, B를 이은 삼각형을 칠했다.",
+  "sourceQuote": "좌표평면 위에 두 점 $\\mathrm{A}(-2, 0)$,",
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 460
+  },
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "K1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "30"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K3",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K4",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K5",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "150"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "AP",
+      "refs": [
+        "A",
+        "K3"
+      ]
+    },
+    {
+      "id": "BP",
+      "refs": [
+        "B",
+        "K3"
+      ]
+    }
+  ],
+  "pointNames": {
+    "K1": "P_1",
+    "K2": "P_2"
+  },
+  "hiddenPointNames": [
+    "K3",
+    "K4",
+    "K5"
+  ],
+  "axisTickValues": {
+    "x": [
+      -2,
+      2
+    ],
+    "y": []
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "half",
+        "circle": "k",
+        "center": "O",
+        "from": "B",
+        "to": "A",
+        "side": "CCW"
+      }
+    ],
+    "regions": [
+      {
+        "id": "sampleTriangle",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "K3"
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "원문 그림 전체의 수학적 선·곡선·치수·음영 및 관계",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: SEMICIRCLE_EQUAL_ARC_DIVISION: 반원의 윗호만 그리기, n등분 호점 Pk와 ABPk 색칠 삼각형을 한 작도에 결합하는 정확한 범위 기능 없음"
+      "condition": "A(−2,0), B(2,0)를 지름의 양 끝으로 하는 반원의 위쪽 호",
+      "mappedTo": "mathPlan.nodes;planeMarks.arcs"
+    },
+    {
+      "id": "c2",
+      "condition": "호 AB의 같은 간격 분할을 한 예로 나타낸다. 실제 n이나 k의 값을 붙이지 않는다.",
+      "mappedTo": "mathPlan.nodes[K1..K5];pointNames"
+    },
+    {
+      "id": "c3",
+      "condition": "호 위에서 고른 한 점과 A, B로 만든 삼각형을 표시한다.",
+      "mappedTo": "displaySegments;planeMarks.regions"
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: SEMICIRCLE_EQUAL_ARC_DIVISION: 반원의 윗호만 그리기, n등분 호점 Pk와 ABPk 색칠 삼각형을 한 작도에 결합하는 정확한 범위 기능 없음",
-    "상태 전용 기록이며 SVG 실행 plan이 아니다. 원문 대신 다른 곡선·도형을 그리지 않는다."
-  ],
-  "sourceQuote": "[그림: 좌표평면 위에 두 점 $\\mathrm{A}(-2, 0)$, $\\mathrm{B}(2, 0)$을 지름의 양 끝 점으로 하는 반원 $x^2+y^2=4$ ($y \\ge 0$)가 있다. 호 $\\mathrm{AB}$ 위에 점 $\\mathrm{A}$로부터 차례로 $n$등분점 $\\mathrm{P}_1, \\mathrm{P}_2, \\cdots, \\mathrm{P}_{n-1}$이 있고, 삼각형 $\\mathrm{ABP}_k$가 색칠되어 있다.]",
-  "accessibilityDescription": "원문 그림의 정확한 작도는 엔진 기능 지원 전까지 보류한다."
+    "반원 호를 같은 간격으로 나눈 한 예와 선택된 삼각형을 보여 준다."
+  ]
 }

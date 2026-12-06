@@ -1,0 +1,85 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "e",
+      "kind": "ELLIPSE",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "4-2*sqrt(3)",
+      "bSquared": "2*sqrt(3)-3",
+      "major": "X"
+    },
+    {
+      "id": "k",
+      "kind": "CIRCLE",
+      "center": [
+        "1-sqrt(3)",
+        "0"
+      ],
+      "rSquared": "1"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "curve": "e",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "curve": "e",
+      "side": -1
+    },
+    {
+      "id": "A",
+      "kind": "VERTEX",
+      "curve": "e",
+      "side": -1
+    },
+    {
+      "id": "B",
+      "kind": "ON_CONIC",
+      "curve": "e",
+      "x": "0",
+      "branch": "POS"
+    },
+    {
+      "id": "C",
+      "kind": "ON_CONIC",
+      "curve": "e",
+      "x": "0",
+      "branch": "NEG"
+    }
+  ],
+  "segments": [
+    {
+      "id": "AF",
+      "from": "A",
+      "to": "F",
+      "label": "1"
+    }
+  ],
+  "caption": "타원의 세 점을 지나는 원",
+  "accessibilityDescription": "타원의 왼쪽 꼭짓점 A를 중심으로 하는 원이 타원의 위·아래 꼭짓점 B, C와 오른쪽 초점 F를 지난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원 중심은 타원의 왼쪽 꼭짓점 A",
+      "mappedTo": "conics[1].center;points[A]"
+    },
+    {
+      "id": "c2",
+      "condition": "반지름은 1이고 원은 B, C, F를 지난다.",
+      "mappedTo": "conics[1];points[B,C,F];segments[AF]"
+    }
+  ],
+  "newVisualInformation": [
+    "타원의 왼쪽 꼭짓점 A를 중심으로 하는 원이 타원의 위·아래 꼭짓점 B, C와 오른쪽 초점 F를 지난다."
+  ],
+  "sourceQuote": "좌표평면 위에 두 초점이 $\\mathrm{F, F'}$인 타원의 꼭짓점"
+}

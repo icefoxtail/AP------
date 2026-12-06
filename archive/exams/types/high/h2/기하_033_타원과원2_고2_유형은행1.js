@@ -348,6 +348,11 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "image": "assets/images/기하_033_타원과원2_고2_유형은행1/q08-problem.svg",
+    "imageAlt": "타원의 왼쪽 꼭짓점 A를 중심으로 하는 원이 타원의 위·아래 꼭짓점 B, C와 오른쪽 초점 F를 지난다.",
+    "imageCaption": "타원의 세 점을 지나는 원",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_033_타원과원2_고2_유형은행1/q08-problem.plan.json",
     "category": "이차곡선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -366,7 +371,7 @@ window.questionBank = [
       "이차곡선 핵심 개념"
     ],
     "wide": false,
-    "content": "두 초점이 $\\mathrm{F, F'}$이고 장축의 길이가 $2a$인 타원이 있다. 이 타원의 한 꼭짓점을 중심으로 하고 반지름의 길이가 $1$인 원이 이 타원의 서로 다른 두 꼭짓점과 한 초점을 지날 때, 타원의 장축의 길이는?\n\n[그림: 좌표평면 위에 두 초점이 $\\mathrm{F, F'}$인 타원의 꼭짓점 $(-a, 0)$을 중심으로 하고 반지름이 1인 원이 타원의 꼭짓점 $(0, b), (0, -b)$와 오른쪽 초점 $\\mathrm{F}$를 동시에 지나는 모습이 그려져 있다.]",
+    "content": "두 초점이 $\\mathrm{F, F'}$이고 장축의 길이가 $2a$인 타원이 있다. 이 타원의 한 꼭짓점을 중심으로 하고 반지름의 길이가 $1$인 원이 이 타원의 서로 다른 두 꼭짓점과 한 초점을 지날 때, 타원의 장축의 길이는?",
     "choices": [
       "$\\sqrt{2}$",
       "$2\\sqrt{3}-2$",

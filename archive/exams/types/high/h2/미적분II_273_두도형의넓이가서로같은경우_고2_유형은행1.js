@@ -86,6 +86,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q03-problem.svg",
+    "imageAlt": "곡선 y=√(x+4)가 수평선 y=2와 만난다. 직선 x=-4에서 교점까지의 왼쪽 부분과 교점에서 직선 x=k까지의 오른쪽 부분을 칠했다.",
+    "imageCaption": "무리함수 곡선과 수평선 양쪽의 영역",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q03-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -99,7 +104,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "그림과 같이 곡선 $y=\\sqrt{x+4}$와 두 직선 $x=-4, y=2$로 둘러싸인 부분의 넓이와 곡선 $y=\\sqrt{x+4}$와 두 직선 $x=k, y=2$로 둘러싸인 부분의 넓이가 서로 같을 때, 상수 $k$의 값은? (단, $k>0$) [그림: 좌표평면에 곡선 $y=\\sqrt{x+4}$가 시작점 $(-4,0)$부터 제1사분면으로 뻗어가고, 직선 $y=2$와 점 $(0,2)$에서 만난다. $-4 \\le x \\le 0$에서 곡선과 두 직선 $x=-4, y=2$로 둘러싸인 영역이 빗금쳐져 있고, $0 \\le x \\le k$에서 곡선과 두 직선 $x=k, y=2$로 둘러싸인 영역이 색칠되어 있다.]",
+    "content": "그림과 같이 곡선 $y=\\sqrt{x+4}$와 두 직선 $x=-4, y=2$로 둘러싸인 부분의 넓이와 곡선 $y=\\sqrt{x+4}$와 두 직선 $x=k, y=2$로 둘러싸인 부분의 넓이가 서로 같을 때, 상수 $k$의 값은? (단, $k>0$)",
     "choices": [
       "$1$",
       "$2$",

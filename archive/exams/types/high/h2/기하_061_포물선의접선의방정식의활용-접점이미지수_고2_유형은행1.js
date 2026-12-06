@@ -145,6 +145,11 @@ window.questionBank = [
   },
   {
     "id": 4,
+    "image": "assets/images/기하_061_포물선의접선의방정식의활용-접점이미지수_고2_유형은행1/q04-problem.svg",
+    "imageAlt": "가로로 긴 타원과 오른쪽으로 열린 포물선이 제1사분면의 점 P에서 만난다. 타원의 오른쪽 초점 F는 (9/5,0)이고 왼쪽 초점 F′는 포물선 P에서의 접선 위에 있다. 선분 PF에는 주어진 길이 5가 적혀 있다.",
+    "imageCaption": "타원과 포물선의 교점에서 그은 접선",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_061_포물선의접선의방정식의활용-접점이미지수_고2_유형은행1/q04-problem.plan.json",
     "category": "이차곡선의 접선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -163,7 +168,7 @@ window.questionBank = [
       "이차곡선의 접선 핵심 개념"
     ],
     "wide": false,
-    "content": "좌표평면에서 두 점 $F\\left(\\frac{9}{5}, 0\\right), F'(-c, 0)$ ($c > 0$)을 초점으로 하는 타원과 포물선 $y^2 = \\frac{36}{5}x$가 제1사분면에서 만나는 점을 $P$라 하자. $\\overline{PF} = 5$이고 포물선 $y^2 = \\frac{36}{5}x$ 위의 점 $P$에서의 접선이 점 $F'$을 지날 때, 타원의 단축의 길이는?\n[그림: 좌표평면에 초점이 $F(\\frac{9}{5}, 0)$, $F'(-\frac{16}{5}, 0)$인 타원과 포물선 $y^2=\\frac{36}{5}x$가 제1사분면의 점 $P(\\frac{16}{5}, \\frac{24}{5})$에서 만나고, $P$에서의 접선이 $F'$을 지나는 모습이 표시되어 있다.]",
+    "content": "좌표평면에서 두 점 $F\\left(\\frac{9}{5}, 0\\right), F'(-c, 0)$ ($c > 0$)을 초점으로 하는 타원과 포물선 $y^2 = \\frac{36}{5}x$가 제1사분면에서 만나는 점을 $P$라 하자. $\\overline{PF} = 5$이고 포물선 $y^2 = \\frac{36}{5}x$ 위의 점 $P$에서의 접선이 점 $F'$을 지날 때, 타원의 단축의 길이는?",
     "choices": [
       "12",
       "13",

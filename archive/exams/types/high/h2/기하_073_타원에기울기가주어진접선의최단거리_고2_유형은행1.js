@@ -3,6 +3,11 @@ window.examTitle = "기하_073_타원에기울기가주어진접선의최단거�
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/기하_073_타원에기울기가주어진접선의최단거리_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "원점 중심의 가로로 긴 타원 위쪽을 오른쪽으로 올라가는 직선 y=x+4가 비껴 지난다. 직선과 타원은 만나지 않으며, 타원에서 이 직선까지의 최대·최소 거리를 비교하는 문제 그림이다.",
+    "imageCaption": "타원 x²/3+y²=1과 위쪽의 교차하지 않는 직선 y=x+4",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_073_타원에기울기가주어진접선의최단거리_고2_유형은행1/q01-problem.plan.json",
     "category": "이차곡선의 접선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -21,7 +26,7 @@ window.questionBank = [
       "이차곡선의 접선 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 타원 $\\frac{x^2}{3} + y^2 = 1$ 위의 점과 직선 $y = x + 4$ 사이의 거리의 최댓값을 $M$, 최솟값을 $m$이라 할 때, $Mm$의 값은? [그림: 좌표평면 위에 타원 \\frac{x^2}{3} + y^2 = 1과 타원의 위쪽에 타원과 만나지 않는 직선 y = x + 4가 그려져 있다.]",
+    "content": "그림과 같이 타원 $\\frac{x^2}{3} + y^2 = 1$ 위의 점과 직선 $y = x + 4$ 사이의 거리의 최댓값을 $M$, 최솟값을 $m$이라 할 때, $Mm$의 값은?",
     "choices": [
       "6",
       "$4\\sqrt{3}$",
