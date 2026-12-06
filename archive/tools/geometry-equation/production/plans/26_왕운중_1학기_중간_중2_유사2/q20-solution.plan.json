@@ -16,12 +16,6 @@
         ],
         "hideSetLabel": true,
         "color": "BLUE",
-        "integerPoints": {
-          "range": [
-            "-5",
-            "-3"
-          ]
-        },
         "label": "가의 범위"
       },
       {
@@ -37,12 +31,6 @@
         ],
         "hideSetLabel": true,
         "color": "WARM",
-        "integerPoints": {
-          "range": [
-            "7",
-            "9"
-          ]
-        },
         "label": "나의 범위"
       },
       {
@@ -63,7 +51,8 @@
             "showValue": true
           }
         ],
-        "label": "각 첫 정수"
+        "label": "각 첫 정수",
+        "band": false
       }
     ]
   },
@@ -75,7 +64,7 @@
       "condition": "가의 열린 경계 −5와 정수점",
       "mappedTo": [
         "numberLine.rows.0.pieces",
-        "numberLine.rows.0.integerPoints"
+        "numberLine.rows.2.points.0"
       ]
     },
     {
@@ -83,7 +72,7 @@
       "condition": "나의 열린 경계 7과 정수점",
       "mappedTo": [
         "numberLine.rows.1.pieces",
-        "numberLine.rows.1.integerPoints"
+        "numberLine.rows.2.points.1"
       ]
     },
     {
@@ -96,5 +85,8 @@
   ],
   "newVisualInformation": [
     "각각의 허용 집합에서 최소 하나씩, 교집합 아님"
-  ]
+  ],
+  "numberLineCaption": {
+    "text": "각 부등식의 첫 정수를 따로 고른다"
+  }
 }

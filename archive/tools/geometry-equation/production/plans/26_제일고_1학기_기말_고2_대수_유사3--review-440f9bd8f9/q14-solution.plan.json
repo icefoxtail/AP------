@@ -41,32 +41,30 @@
       }
     ],
     "axisTickValues": {
-      "x": [
-        4
-      ],
-      "y": [
-        16,
-        64
-      ]
+      "x": [],
+      "y": []
     },
     "overlays": {
       "lines": [
         {
           "id": "cut",
           "x": "4",
-          "style": "DASHED"
+          "style": "DASHED",
+          "labelAt": 0.95
         }
       ],
       "points": [
         {
           "id": "A",
           "x": "4",
-          "y": "64"
+          "y": "64",
+          "coordinates": true
         },
         {
           "id": "B",
           "x": "4",
-          "y": "16"
+          "y": "16",
+          "coordinates": true
         },
         {
           "id": "C",
@@ -86,6 +84,10 @@
           "to": "C"
         }
       ]
+    },
+    "axisScale": {
+      "x": 5,
+      "y": 1
     }
   },
   "caption": "등비수열 조건을 만족시키는 세 길이",
