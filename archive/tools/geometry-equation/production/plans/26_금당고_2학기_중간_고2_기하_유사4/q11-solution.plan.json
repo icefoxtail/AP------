@@ -1,0 +1,115 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "p": "2",
+    "axis": "X",
+    "vertex": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "VERTEX"
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS"
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "9/8",
+      "y": "3"
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "87/16",
+      "y": "sqrt(174)/2"
+    },
+    {
+      "id": "C",
+      "kind": "POINT",
+      "x": "87/16",
+      "y": "-sqrt(174)/2"
+    },
+    {
+      "id": "G",
+      "kind": "POINT",
+      "x": "4",
+      "y": "1"
+    },
+    {
+      "id": "H",
+      "kind": "POINT",
+      "x": "-2",
+      "y": "3"
+    }
+  ],
+  "segments": [
+    {
+      "id": "ab",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "bc",
+      "from": "B",
+      "to": "C"
+    },
+    {
+      "id": "ca",
+      "from": "C",
+      "to": "A"
+    },
+    {
+      "id": "af",
+      "from": "A",
+      "to": "F"
+    },
+    {
+      "id": "bf",
+      "from": "B",
+      "to": "F"
+    },
+    {
+      "id": "cf",
+      "from": "C",
+      "to": "F"
+    },
+    {
+      "id": "ah",
+      "from": "A",
+      "to": "H",
+      "dashed": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "dl",
+      "role": "DIRECTRIX",
+      "dashed": true
+    }
+  ],
+  "caption": "준선까지 거리로 바꾼 세 초점거리",
+  "accessibilityDescription": "A에서 F까지의 거리는 A에서 준선 x=−2에 수직으로 내린 길이와 같다. B와 C도 같은 원리로 x좌표에 p를 더해 계산한다.",
+  "sourceConditions": [
+    {
+      "id": "q11-1",
+      "condition": "오른쪽으로 열린 포물선 위 세 점과 주어진 무게중심",
+      "mappedTo": "points"
+    },
+    {
+      "id": "q11-2",
+      "condition": "초점거리와 준선에 내린 수선의 비교",
+      "mappedTo": "lines"
+    }
+  ],
+  "newVisualInformation": [
+    "A에서 F까지의 거리는 A에서 준선 x=−2에 수직으로 내린 길이와 같다. B와 C도 같은 원리로 x좌표에 p를 더해 계산한다."
+  ],
+  "sourceQuote": "포물선 $y^2=4px$의 초점은 $F(p, 0)$, 준선은 "
+}

@@ -1,0 +1,94 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-3",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-1",
+        "y": "2",
+        "marker": "NONE"
+      },
+      {
+        "id": "B",
+        "x": "1",
+        "y": "-2",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "functionName": "f",
+    "domain": [
+      -2.15,
+      2.2
+    ],
+    "viewport": [
+      -2.35,
+      2.4,
+      -4.3,
+      4.4
+    ],
+    "coordinateBand": {
+      "hide": [
+        "A",
+        "B"
+      ]
+    },
+    "axisTickLabels": {
+      "x": {
+        "-1": "a",
+        "1": "b",
+        "2": "c"
+      }
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "O": "O"
+  },
+  "sourceQuote": "실수 전체의 집합에서 미분가능한 함수",
+  "caption": "극대와 극소를 거쳐 원점을 지나는 그래프",
+  "accessibilityDescription": "왼쪽에서 증가하던 곡선은 a에서 x축 위의 극댓값을 갖는다. 가운데에서 원점을 지나 감소하고 b에서 축 아래의 극솟값을 갖는다. c는 b 오른쪽에서 f(c)>0인 위치이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "극대와 극소를 거쳐 원점을 지나는 그래프",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTickValues",
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTickLabels",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 개형에 a,b,c의 기호 눈금만 표시하며 실제 계수, 좌표 수치, 접선의 부호 또는 정답 비교식은 표시하지 않는다."
+  ]
+}

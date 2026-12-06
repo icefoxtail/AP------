@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.6,
+      6.6,
+      0,
+      4.2
+    ],
+    "curves": [
+      {
+        "id": "v",
+        "kind": "ABSOLUTE_VALUE",
+        "coefficients": [
+          "-3",
+          "1",
+          "1/2",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "F(x)"
+      },
+      {
+        "id": "h0",
+        "kind": "LINE",
+        "coefficients": [
+          "3/2",
+          "0"
+        ],
+        "label": "y=3/2",
+        "style": "DASHED"
+      },
+      {
+        "id": "h1",
+        "kind": "LINE",
+        "coefficients": [
+          "5/2",
+          "0"
+        ],
+        "label": "y=5/2",
+        "style": "DASHED"
+      },
+      {
+        "id": "h2",
+        "kind": "LINE",
+        "coefficients": [
+          "7/2",
+          "0"
+        ],
+        "label": "y=7/2",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "6"
+      ],
+      "y": [
+        "1"
+      ]
+    }
+  },
+  "caption": "ab가 4인 경계 예에서 두 수평선은 V자와 두 번씩 만나고 세 번째 수평선은 만나지 않는다.",
+  "accessibilityDescription": "ab가 4인 경계 예에서 두 수평선은 V자와 두 번씩 만나고 세 번째 수평선은 만나지 않는다.",
+  "sourceQuote": "교점이 정확히 $4$개이려면",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "f(x)를 b로 나눈 V자 함수",
+      "mappedTo": [
+        "graphPlan.curves.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "가능한 세 반정수 높이",
+      "mappedTo": [
+        "graphPlan.curves.1",
+        "graphPlan.curves.2",
+        "graphPlan.curves.3"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "ab가 4인 경계 예에서 두 수평선은 V자와 두 번씩 만나고 세 번째 수평선은 만나지 않는다."
+  ]
+}

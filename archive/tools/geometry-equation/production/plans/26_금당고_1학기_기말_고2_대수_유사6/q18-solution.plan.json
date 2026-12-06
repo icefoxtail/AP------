@@ -1,0 +1,58 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "ratePi": "1/8",
+    "coefficients": [
+      "4",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "8"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "keyPoints": true,
+    "axisTickValues": {
+      "x": [
+        "4",
+        "8"
+      ],
+      "y": [
+        "-4",
+        "4"
+      ]
+    }
+  },
+  "caption": "오른쪽 끝점이 4를 지나고 8에 닿기 전까지 최솟값이 0과 −4 사이이다.",
+  "accessibilityDescription": "오른쪽 끝점이 4를 지나고 8에 닿기 전까지 최솟값이 0과 −4 사이이다.",
+  "sourceQuote": "코사인함수 안의 각을 $t$라 두면\n$t=\\dfrac{\\pi",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "코사인 함수의 처음 반주기",
+      "mappedTo": [
+        "graphPlan.ratePi",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "최솟값을 우단에서 결정하는 기준",
+      "mappedTo": [
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "오른쪽 끝점이 4를 지나고 8에 닿기 전까지 최솟값이 0과 −4 사이이다."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "0",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2.8,
+      -0.025
+    ],
+    "viewport": [
+      -3.2,
+      1,
+      -0.7,
+      8.5
+    ],
+    "requiredPoints": [
+      {
+        "id": "P",
+        "x": -2,
+        "y": 4
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "ray",
+          "slope": "-2",
+          "intercept": "0",
+          "label": "y=-2x"
+        }
+      ],
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "caption": "제2사분면의 동경과 포물선 왼쪽 가지가 만나는 점 P를 표시한다.",
+  "accessibilityDescription": "원점에서 제2사분면으로 기울기 -2인 방향을 그리면 왼쪽 포물선과 (-2,4)에서 만난다.",
+  "sourceQuote": "$\\cos^{2}\\theta=1-\\sin^{2}\\thet",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x<0인 포물선 가지",
+      "mappedTo": "graphPlan.domain"
+    },
+    {
+      "id": "c2",
+      "condition": "탄젠트가 나타내는 방향",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "두 조건의 교점 P",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "삼각함수의 부호와 좌표 조건을 동경의 방향과 포물선 교점으로 연결한다."
+  ]
+}

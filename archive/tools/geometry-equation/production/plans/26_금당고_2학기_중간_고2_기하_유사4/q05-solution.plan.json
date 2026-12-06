@@ -1,0 +1,51 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "aSquared": "10",
+    "bSquared": "6",
+    "major": "Y",
+    "center": [
+      "-1",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1
+    },
+    {
+      "id": "G",
+      "kind": "FOCUS",
+      "side": -1
+    }
+  ],
+  "segments": [
+    {
+      "id": "fg",
+      "from": "F",
+      "to": "G",
+      "dashed": true
+    }
+  ],
+  "caption": "세로 장축 위에서 양의 y 쪽 초점",
+  "accessibilityDescription": "두 초점은 (−1,2)와 (−1,−2)이고, 여기서 고르는 것은 위쪽 초점이다.",
+  "sourceConditions": [
+    {
+      "id": "q5-1",
+      "condition": "이동한 중심과 y축에 평행한 장축",
+      "mappedTo": "conic"
+    },
+    {
+      "id": "q5-2",
+      "condition": "선택하는 양의 y 쪽과 음의 y 쪽 초점",
+      "mappedTo": "points"
+    }
+  ],
+  "newVisualInformation": [
+    "두 초점은 (−1,2)와 (−1,−2)이고, 여기서 고르는 것은 위쪽 초점이다."
+  ],
+  "sourceQuote": "주어진 식을 완전제곱식으로 변형하면\n$5(x^2+2x)+3y^"
+}

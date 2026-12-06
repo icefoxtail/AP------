@@ -1,0 +1,58 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "4",
+      "1",
+      "1"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "-1/6",
+        "5/6"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1/2"
+      ],
+      "y": [
+        "-1",
+        "5"
+      ]
+    }
+  },
+  "caption": "안쪽 함수의 치역에서 바깥 사인함수의 왼쪽 끝점과 봉우리를 비교한다.",
+  "accessibilityDescription": "안쪽 함수의 치역에서 바깥 사인함수의 왼쪽 끝점과 봉우리를 비교한다.",
+  "sourceQuote": "먼저 안쪽 함수 $g(x)$의 치역을 구한다.\n$-1\\le\\",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "안쪽 치역을 바깥 함수 정의 구간으로 제한",
+      "mappedTo": [
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "바깥 함수의 최댓값과 최솟값",
+      "mappedTo": [
+        "graphPlan.keyPoints",
+        "graphPlan.coefficients"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "안쪽 함수의 치역에서 바깥 사인함수의 왼쪽 끝점과 봉우리를 비교한다."
+  ]
+}

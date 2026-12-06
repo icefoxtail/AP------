@@ -1,0 +1,334 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "38"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "oa",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "oa"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ray",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "tan",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "A",
+          "oa"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "ray",
+          "tan"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cir",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "Y",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s6",
+      "refs": [
+        "O",
+        "Y"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [
+    "Y"
+  ],
+  "hiddenPointStyle": "NONE",
+  "rightAngles": [
+    {
+      "id": "right0",
+      "refs": [
+        "C",
+        "D",
+        "O"
+      ]
+    },
+    {
+      "id": "right1",
+      "refs": [
+        "B",
+        "A",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angle0",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "label": "38"
+      },
+      {
+        "id": "angle1",
+        "refs": [
+          "O",
+          "C",
+          "D"
+        ],
+        "label": "52"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "length0",
+        "ownerSegment": "s0",
+        "text": "0.79"
+      },
+      {
+        "id": "length1",
+        "ownerSegment": "s4",
+        "text": "0.62"
+      },
+      {
+        "id": "length2",
+        "ownerSegment": "s5",
+        "text": "0.78"
+      },
+      {
+        "id": "length3",
+        "ownerSegment": "s6",
+        "text": "1"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "quarter",
+        "circle": "cir",
+        "center": "O",
+        "from": "A",
+        "to": "Y",
+        "side": "MINOR",
+        "highlight": false
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "반지름의 길이가 $1$인 사분원에서 $\\overline{\\mathrm{",
+  "caption": "OCD에서 나머지 예각은 52도이다. OAB는 같은 반직선에서 생기는 별도의 직각삼각형이다.",
+  "accessibilityDescription": "OCD에서 나머지 예각은 52도이다. OAB는 같은 반직선에서 생기는 별도의 직각삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "사분원과 단위 반지름",
+      "mappedTo": [
+        "planeMarks.arcs",
+        "mathPlan.nodes[9]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "각 38도와 두 수선",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "rightAngles"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "세 근삿값",
+      "mappedTo": "planeMarks.expressionLabels"
+    },
+    {
+      "id": "c4",
+      "condition": "각 OCD=52도",
+      "mappedTo": "planeMarks.angles[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "OCD에서 나머지 예각은 52도이다. OAB는 같은 반직선에서 생기는 별도의 직각삼각형이다."
+  ]
+}

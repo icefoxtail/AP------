@@ -1,0 +1,210 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ap",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "15",
+              "denominator": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Cp",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "36",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "Ap",
+    "Cp"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "B",
+        "Ap"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "B",
+        "Cp"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "Ap",
+        "Cp"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "pointNames": {
+    "Ap": "A'",
+    "Cp": "C'"
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "length0",
+        "ownerSegment": "s3",
+        "text": "1.25AB"
+      },
+      {
+        "id": "length1",
+        "ownerSegment": "s4",
+        "text": "0.72BC"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "삼각형 $\\mathrm{ABC}$의 넓이는 $S = \\dfrac{1}{",
+  "caption": "같은 끼인각에서 A′B는 AB의 1.25배, BC′는 BC의 0.72배이다.",
+  "accessibilityDescription": "같은 끼인각에서 A′B는 AB의 1.25배, BC′는 BC의 0.72배이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "B를 공유하는 두 변의 변화",
+      "mappedTo": [
+        "displaySegments[0]",
+        "displaySegments[1]",
+        "displaySegments[3]",
+        "displaySegments[4]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "A′와 C′의 이름",
+      "mappedTo": "pointNames"
+    },
+    {
+      "id": "c3",
+      "condition": "두 길이 배율",
+      "mappedTo": "planeMarks.expressionLabels"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 끼인각에서 A′B는 AB의 1.25배, BC′는 BC의 0.72배이다."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-2",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "도함수 음수",
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "도함수 양수",
+        "color": "WARM"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "도함수의 부호 구간"
+  },
+  "caption": "축 접촉과 부호 변화 구별",
+  "accessibilityDescription": "−2 주변은 양쪽 모두 f′<0이다. 2에서는 왼쪽의 음수가 오른쪽의 양수로 바뀐다. 따라서 2에서만 부호가 바뀐다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "축 접촉과 부호 변화 구별",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 종류의 열린 경계점이라도 양쪽 부호가 같은 −2와 서로 다른 2를 구분한다."
+  ]
+}

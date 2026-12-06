@@ -1,0 +1,54 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "aSquared": "16",
+    "bSquared": "12",
+    "major": "X",
+    "center": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "2",
+      "y": "3",
+      "coordinates": true
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "8",
+      "y": "0",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "tan",
+      "at": "P",
+      "tangent": true
+    }
+  ],
+  "caption": "접점 P와 x절편 8",
+  "accessibilityDescription": "타원 위 제1사분면의 P(2,3)에서 그은 접선이 x축의 (8,0)을 지난다.",
+  "sourceConditions": [
+    {
+      "id": "q7-1",
+      "condition": "주어진 타원과 결정된 접점",
+      "mappedTo": "conic"
+    },
+    {
+      "id": "q7-2",
+      "condition": "P에서의 접선 및 x절편",
+      "mappedTo": "lines"
+    }
+  ],
+  "newVisualInformation": [
+    "타원 위 제1사분면의 P(2,3)에서 그은 접선이 x축의 (8,0)을 지난다."
+  ],
+  "sourceQuote": "점 $P$의 좌표를 $(x_1, y_1)$ $(x_1>0,\\,"
+}

@@ -1,0 +1,101 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "aSquared": "18",
+    "bSquared": "8",
+    "major": "Y",
+    "center": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "4",
+      "y": "0"
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "2",
+      "y": "3"
+    },
+    {
+      "id": "Q",
+      "kind": "POINT",
+      "x": "2",
+      "y": "-3"
+    },
+    {
+      "id": "R",
+      "kind": "POINT",
+      "x": "0",
+      "y": "6"
+    },
+    {
+      "id": "S",
+      "kind": "POINT",
+      "x": "0",
+      "y": "-6"
+    }
+  ],
+  "lines": [
+    {
+      "id": "u",
+      "at": "P",
+      "tangent": true
+    },
+    {
+      "id": "v",
+      "at": "Q",
+      "tangent": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "op",
+      "from": "O",
+      "to": "P"
+    },
+    {
+      "id": "pa",
+      "from": "P",
+      "to": "A"
+    },
+    {
+      "id": "aq",
+      "from": "A",
+      "to": "Q"
+    },
+    {
+      "id": "qo",
+      "from": "Q",
+      "to": "O"
+    }
+  ],
+  "caption": "타원의 두 접선과 마름모 OPAQ",
+  "accessibilityDescription": "x축 위 A에서 타원에 두 접선을 그었다. 접점 P와 Q, y축의 교점 R과 S, 마름모 OPAQ를 표시하되 그 수치 좌표와 넓이값은 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q20-1",
+      "condition": "A에서 타원에 그은 두 접선과 y축 교점",
+      "mappedTo": "lines"
+    },
+    {
+      "id": "q20-2",
+      "condition": "마름모의 네 변과 접점, 절편",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "x축 위 A에서 타원에 두 접선을 그었다. 접점 P와 Q, y축의 교점 R과 S, 마름모 OPAQ를 표시하되 그 수치 좌표와 넓이값은 표시하지 않는다."
+  ],
+  "sourceQuote": "[서술형 2] $k>2\\sqrt{2}$인 실수 $k$에 대하여"
+}

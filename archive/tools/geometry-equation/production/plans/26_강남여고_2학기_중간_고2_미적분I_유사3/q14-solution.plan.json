@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.4,
+      1.6,
+      -9,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3+2*x+1",
+        "domain": [
+          "-11/5",
+          "7/5"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "3",
+          "-1"
+        ],
+        "domain": [
+          "-11/5",
+          "7/5"
+        ],
+        "label": "y=g(x)",
+        "color": "WARM"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "5"
+        ],
+        "domain": [
+          "-11/5",
+          "7/5"
+        ],
+        "label": "y=5x+3",
+        "color": "GREEN",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-1",
+          "y": "-2",
+          "coordinates": true
+        }
+      ],
+      "segments": [],
+      "lines": []
+    }
+  },
+  "sourceQuote": "$x=-1$에서 공통인 접선을 가지므로",
+  "caption": "두 곡선의 공통점과 공통접선",
+  "accessibilityDescription": "삼차곡선과 이차곡선이 점 (−1,−2)에서 만나며, 그 점에서 두 곡선에 접하는 직선은 y=5x+3 하나이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 곡선의 공통점과 공통접선",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "함숫값뿐 아니라 점을 지나는 한 접선의 기울기도 같다는 두 조건을 함께 보여 준다."
+  ]
+}

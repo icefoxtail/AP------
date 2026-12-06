@@ -1,0 +1,191 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ap",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "15",
+              "denominator": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Cp",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "36",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "Ap",
+    "Cp"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "B",
+        "Ap"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "B",
+        "Cp"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "Ap",
+        "Cp"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "pointNames": {
+    "Ap": "A'",
+    "Cp": "C'"
+  },
+  "figureRole": "problem",
+  "sourceQuote": "12. 그림과 같이 넓이가 $S$인 삼각형 $\\mathrm{ABC}$에",
+  "caption": "같은 각 B를 유지할 때 A′는 A보다 멀어지고 C′는 C보다 가까워진다. 길이를 재기 위한 그림은 아니다.",
+  "accessibilityDescription": "같은 각 B를 유지할 때 A′는 A보다 멀어지고 C′는 C보다 가까워진다. 길이를 재기 위한 그림은 아니다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "B를 공유하는 두 변의 변화",
+      "mappedTo": [
+        "displaySegments[0]",
+        "displaySegments[1]",
+        "displaySegments[3]",
+        "displaySegments[4]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "A′와 C′의 이름",
+      "mappedTo": "pointNames"
+    }
+  ],
+  "newVisualInformation": [
+    "길어지는 변과 짧아지는 변만 보이고 감소율 숫자는 숨긴다."
+  ]
+}

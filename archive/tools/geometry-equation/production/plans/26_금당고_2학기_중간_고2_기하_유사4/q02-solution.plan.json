@@ -1,0 +1,51 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "HYPERBOLA",
+    "aSquared": "18",
+    "bSquared": "9",
+    "center": [
+      "0",
+      "0"
+    ],
+    "transverse": "Y"
+  },
+  "points": [
+    {
+      "id": "A",
+      "kind": "VERTEX",
+      "side": 1
+    },
+    {
+      "id": "B",
+      "kind": "VERTEX",
+      "side": -1
+    }
+  ],
+  "segments": [
+    {
+      "id": "ab",
+      "from": "A",
+      "to": "B",
+      "dashed": true
+    }
+  ],
+  "caption": "세로로 열린 쌍곡선의 주축",
+  "accessibilityDescription": "쌍곡선은 위아래 방향으로 열리고, 꼭짓점은 y축의 −3√2와 3√2에 놓인다.",
+  "sourceConditions": [
+    {
+      "id": "q2-1",
+      "condition": "원래 식을 부호 바꿔 얻는 세로 주축 쌍곡선",
+      "mappedTo": "conic"
+    },
+    {
+      "id": "q2-2",
+      "condition": "두 꼭짓점을 연결하는 주축 길이",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "쌍곡선은 위아래 방향으로 열리고, 꼭짓점은 y축의 −3√2와 3√2에 놓인다."
+  ],
+  "sourceQuote": "쌍곡선 $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{"
+}

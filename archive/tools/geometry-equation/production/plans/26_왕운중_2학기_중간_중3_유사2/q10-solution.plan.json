@@ -1,0 +1,215 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ab",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O",
+          "ab"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "O",
+        "H"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 380
+  },
+  "rightAngles": [
+    {
+      "id": "right0",
+      "refs": [
+        "O",
+        "H",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angle0",
+        "refs": [
+          "B",
+          "A",
+          "O"
+        ],
+        "label": "α"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "length0",
+        "ownerSegment": "s3",
+        "text": "24/5"
+      },
+      {
+        "id": "length1",
+        "ownerSegment": "s0",
+        "text": "6"
+      },
+      {
+        "id": "length2",
+        "ownerSegment": "s1",
+        "text": "8"
+      },
+      {
+        "id": "length3",
+        "ownerSegment": "s2",
+        "text": "10"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "직각삼각형 $\\mathrm{OAB}$에서 $\\sin\\alpha = \\d",
+  "caption": "밑변을 OA로 잡으면 높이 OB이고, 밑변을 AB로 잡으면 높이 OH이다.",
+  "accessibilityDescription": "밑변을 OA로 잡으면 높이 OB이고, 밑변을 AB로 잡으면 높이 OH이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "양의 두 절편과 수선의 발",
+      "mappedTo": [
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[4]",
+        "rightAngles"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "각 α와 OH=24/5",
+      "mappedTo": [
+        "planeMarks.angles",
+        "planeMarks.expressionLabels[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "두 넓이 계산이 쓰는 변과 수선",
+      "mappedTo": "planeMarks.expressionLabels"
+    }
+  ],
+  "newVisualInformation": [
+    "밑변을 OA로 잡으면 높이 OB이고, 밑변을 AB로 잡으면 높이 OH이다."
+  ]
+}

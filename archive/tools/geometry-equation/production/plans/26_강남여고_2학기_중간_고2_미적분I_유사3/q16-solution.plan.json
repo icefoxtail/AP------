@@ -1,0 +1,207 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "math": "t=1"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -0.22,
+            2.9,
+            -0.35,
+            1.5
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "1",
+                "0",
+                "-1/4"
+              ],
+              "domain": [
+                "0",
+                "14/5"
+              ],
+              "label": "y=f(x)",
+              "color": "BLUE"
+            },
+            {
+              "id": "l",
+              "kind": "LINE",
+              "coefficients": [
+                "5/4",
+                "-1/2"
+              ],
+              "domain": [
+                "0",
+                "14/5"
+              ],
+              "label": "l",
+              "color": "WARM"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              2
+            ],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "P",
+                "x": "1",
+                "y": "3/4",
+                "coordinates": true
+              },
+              {
+                "id": "H",
+                "x": "1",
+                "y": "0",
+                "coordinates": false
+              },
+              {
+                "id": "A",
+                "x": "2",
+                "y": "0",
+                "coordinates": false
+              },
+              {
+                "id": "B",
+                "x": "5/2",
+                "y": "0",
+                "coordinates": false
+              }
+            ],
+            "segments": [
+              {
+                "id": "PH",
+                "from": "P",
+                "to": "H",
+                "dashed": true
+              }
+            ],
+            "lines": []
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "math": "t=4/3"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -0.22,
+            2.9,
+            -0.35,
+            1.5
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "Y_OF_X",
+              "coefficients": [
+                "1",
+                "0",
+                "-1/4"
+              ],
+              "domain": [
+                "0",
+                "14/5"
+              ],
+              "label": "y=f(x)",
+              "color": "BLUE"
+            },
+            {
+              "id": "l",
+              "kind": "LINE",
+              "coefficients": [
+                "13/9",
+                "-2/3"
+              ],
+              "domain": [
+                "0",
+                "14/5"
+              ],
+              "label": "l",
+              "color": "WARM"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              2
+            ],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "P",
+                "x": "4/3",
+                "y": "5/9",
+                "coordinates": true
+              },
+              {
+                "id": "H",
+                "x": "4/3",
+                "y": "0",
+                "coordinates": false
+              },
+              {
+                "id": "A",
+                "x": "2",
+                "y": "0",
+                "coordinates": false
+              },
+              {
+                "id": "B",
+                "x": "13/6",
+                "y": "0",
+                "coordinates": false
+              }
+            ],
+            "segments": [
+              {
+                "id": "PH",
+                "from": "P",
+                "to": "H",
+                "dashed": true
+              }
+            ],
+            "lines": []
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "$\\overline{AB}=\\dfrac{(2-t)^2}{2t}$",
+  "caption": "P가 포물선 위에서 A에 가까워지는 두 예",
+  "accessibilityDescription": "t=1일 때와 t=4/3일 때를 비교한다. P와 H가 오른쪽 A에 가까워지면서 수선 PH가 줄고, 접선의 x절편 B도 반대쪽에서 A에 더 빠르게 가까워진다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "P가 포물선 위에서 A에 가까워지는 두 예",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.curves",
+        "panels.0.plan.graphPlan.overlays.points",
+        "panels.0.plan.graphPlan.overlays.segments",
+        "panels.1.plan.graphPlan.curves",
+        "panels.1.plan.graphPlan.overlays.points",
+        "panels.1.plan.graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 축 범위에서 두 예를 비교해 AB가 2−t의 제곱에 따라 더 빨리 줄어드는 모습을 보인다."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0.45,
+      2.45,
+      -6.5,
+      7.3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3+2*x-7",
+        "domain": [
+          "3/5",
+          "23/10"
+        ],
+        "label": "y=f(x)",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "-4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "5",
+          "coordinates": true
+        }
+      ],
+      "segments": [],
+      "lines": []
+    }
+  },
+  "sourceQuote": "$f(1)$과 $f(2)$의 부호가 서로",
+  "caption": "증가함수와 열린 구간에서의 x축 교차",
+  "accessibilityDescription": "예시 k=−7일 때 f(1)은 음수, f(2)는 양수라 증가곡선이 열린 구간 (1,2)에서 x축을 한 번 가로지른다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "증가함수와 열린 구간에서의 x축 교차",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "사잇값 정리의 끝점 부호와 단조성으로 생기는 유일한 교차를 허용되는 k 하나에서 시각화한다."
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "4",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "oa",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "B",
+          "oa"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cir",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "Y",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [
+    "Y"
+  ],
+  "hiddenPointStyle": "NONE",
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 470,
+    "height": 380
+  },
+  "rightAngles": [
+    {
+      "id": "right0",
+      "refs": [
+        "O",
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angle0",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "label": "a"
+      },
+      {
+        "id": "angle1",
+        "refs": [
+          "O",
+          "B",
+          "C"
+        ],
+        "label": "b"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "length0",
+        "ownerSegment": "s0",
+        "text": "1"
+      },
+      {
+        "id": "length1",
+        "ownerSegment": "s1",
+        "text": "sin(b)"
+      },
+      {
+        "id": "length2",
+        "ownerSegment": "s2",
+        "text": "cos(b)"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "quarter",
+        "circle": "cir",
+        "center": "O",
+        "from": "A",
+        "to": "Y",
+        "side": "MINOR",
+        "highlight": false
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "반지름의 길이가 $1$이므로 $\\overline{\\mathrm{OB}}",
+  "caption": "각 b의 맞은편 OC는 sin b, 이웃한 BC는 cos b이고, 빗변 OB는 1이다.",
+  "accessibilityDescription": "각 b의 맞은편 OC는 sin b, 이웃한 BC는 cos b이고, 빗변 OB는 1이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "단위 사분원과 빗변",
+      "mappedTo": [
+        "planeMarks.arcs",
+        "planeMarks.expressionLabels[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "각 b 기준의 두 직각변",
+      "mappedTo": [
+        "planeMarks.angles[1]",
+        "planeMarks.expressionLabels[1]",
+        "planeMarks.expressionLabels[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기준각을 꼭짓점 B로 잡았을 때 수평 길이가 sin으로 표현된다."
+  ]
+}

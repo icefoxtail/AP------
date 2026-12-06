@@ -1,0 +1,82 @@
+{
+  "capability": "exponential-affine-spike-v1",
+  "graphPlan": {
+    "family": "exponential-affine",
+    "base": "1/2",
+    "coefficients": [
+      "2",
+      "1",
+      "0"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2.7,
+      5.5
+    ],
+    "viewport": [
+      -3,
+      6,
+      -1,
+      12
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "4"
+      ],
+      "y": [
+        "1/8",
+        "8"
+      ]
+    },
+    "hideLabels": [
+      "formula"
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "-2",
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "curveX": "4",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "p",
+          "from": "P",
+          "axis": "BOTH"
+        },
+        {
+          "id": "q",
+          "from": "Q",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "caption": "두 점에 대입해 얻은 세로좌표 8과 가로좌표 4를 표시한다.",
+  "accessibilityDescription": "왼쪽 점의 좌표는 (-2,8)이고 오른쪽 점의 좌표는 (4,1/8)이다. 점선은 각 좌표축에 두 좌표를 대응한다.",
+  "sourceQuote": "그래프가 점 $(-2, a)$를 지나므로 식에 대입하면\n",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 실제 좌표",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "c2",
+      "condition": "좌표축으로의 투영",
+      "mappedTo": "graphPlan.overlays.guides"
+    }
+  ],
+  "newVisualInformation": [
+    "식에 넣는 x와 얻는 y, 또는 반대로 찾는 x를 분리한다."
+  ]
+}

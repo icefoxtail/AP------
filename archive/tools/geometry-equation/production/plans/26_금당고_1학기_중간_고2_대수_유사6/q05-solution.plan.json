@@ -1,0 +1,65 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "5",
+      "3",
+      "3"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2/3"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "mid",
+        "y": "3",
+        "intersectionCount": 2
+      }
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1/3"
+      ],
+      "y": [
+        "-2",
+        "3",
+        "8"
+      ]
+    }
+  },
+  "caption": "치역의 양끝 사이에 중심선을 표시한 코사인 함수의 한 주기이다.",
+  "accessibilityDescription": "곡선의 최고 높이는 8, 최저 높이는 -2이다. 그 중간의 높이 3을 가로선으로 표시했다.",
+  "sourceQuote": "모든 실수 $x$에 대하여 코사인함수의 값의 범위는\n$-",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "치역의 양끝",
+      "mappedTo": "graphPlan.axisTickValues.y"
+    },
+    {
+      "id": "c2",
+      "condition": "중간 높이",
+      "mappedTo": "graphPlan.referenceLines[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "중심선에서 떨어진 진폭",
+      "mappedTo": "graphPlan.coefficients[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "치역의 양끝에서 진폭과 세로 이동량을 각각 읽는다."
+  ]
+}

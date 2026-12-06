@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -8,
+      8
+    ],
+    "curves": [
+      {
+        "id": "a",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3/2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "b",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-3/2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "4"
+      ],
+      "y": [
+        "-6",
+        "6"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "v",
+          "x": "4"
+        }
+      ],
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "4",
+          "y": "6"
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "-6"
+        }
+      ],
+      "segments": [
+        {
+          "id": "oq",
+          "from": "O",
+          "to": "Q"
+        },
+        {
+          "id": "qp",
+          "from": "Q",
+          "to": "P"
+        },
+        {
+          "id": "po",
+          "from": "P",
+          "to": "O"
+        }
+      ]
+    }
+  },
+  "caption": "점근선 두 개와 세로 밑변",
+  "accessibilityDescription": "두 점근선이 원점에서 만나고 x=4와 만나는 두 점은 (4,6), (4,−6)이다. 세로 밑변은 12이고 높이는 4이다.",
+  "sourceConditions": [
+    {
+      "id": "q6-1",
+      "condition": "a=2일 때 두 점근선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q6-2",
+      "condition": "x=4에서 생기는 높이 4와 세로 밑변 12",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "두 점근선이 원점에서 만나고 x=4와 만나는 두 점은 (4,6), (4,−6)이다. 세로 밑변은 12이고 높이는 4이다."
+  ],
+  "sourceQuote": "쌍곡선 $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{"
+}

@@ -1,0 +1,63 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "p": "2",
+    "axis": "X",
+    "vertex": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "-2",
+      "y": "3",
+      "coordinates": true
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "1/2",
+      "y": "-2"
+    },
+    {
+      "id": "Q",
+      "kind": "POINT",
+      "x": "8",
+      "y": "8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "t1",
+      "at": "P",
+      "tangent": true
+    },
+    {
+      "id": "t2",
+      "at": "Q",
+      "tangent": true
+    }
+  ],
+  "caption": "외부점을 지나는 두 접선",
+  "accessibilityDescription": "포물선 바깥의 점 (−2,3)에서 그은 두 접선의 접점은 (1/2,−2)와 (8,8)이다.",
+  "sourceConditions": [
+    {
+      "id": "q10-1",
+      "condition": "오른쪽으로 열린 포물선",
+      "mappedTo": "conic"
+    },
+    {
+      "id": "q10-2",
+      "condition": "외부점 (−2,3)에서 두 접선",
+      "mappedTo": "lines"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선 바깥의 점 (−2,3)에서 그은 두 접선의 접점은 (1/2,−2)와 (8,8)이다."
+  ],
+  "sourceQuote": "포물선 $y^2=8x=4\\cdot 2x$에서 $p=2$이므로 "
+}

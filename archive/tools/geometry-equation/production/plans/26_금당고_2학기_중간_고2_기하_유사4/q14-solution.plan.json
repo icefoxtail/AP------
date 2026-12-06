@@ -1,0 +1,79 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "p": "1",
+    "axis": "X",
+    "vertex": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "4",
+      "y": "4",
+      "coordinates": true
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "1",
+      "y": "0",
+      "coordinates": true
+    },
+    {
+      "id": "Q",
+      "kind": "LINE_CONIC",
+      "line": "l",
+      "which": 1
+    },
+    {
+      "id": "R",
+      "kind": "LINE_CONIC",
+      "line": "l",
+      "which": 2
+    }
+  ],
+  "lines": [
+    {
+      "id": "tp",
+      "at": "P",
+      "tangent": true
+    },
+    {
+      "id": "l",
+      "slope": "-2",
+      "intercept": "2",
+      "label": "y=-2x+2"
+    }
+  ],
+  "segments": [
+    {
+      "id": "qr",
+      "from": "Q",
+      "to": "R",
+      "label": "5"
+    }
+  ],
+  "caption": "두 교점 사이의 현 QR",
+  "accessibilityDescription": "포물선을 직선 y=−2x+2가 가로질러 두 교점 Q와 R을 만들고, 그 거리는 5이다.",
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "P에서의 접선과 A를 지나는 수직인 직선",
+      "mappedTo": "lines"
+    },
+    {
+      "id": "q14-2",
+      "condition": "직선 l과 포물선의 두 교점",
+      "mappedTo": "points"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선을 직선 y=−2x+2가 가로질러 두 교점 Q와 R을 만들고, 그 거리는 5이다."
+  ],
+  "sourceQuote": "포물선 $y^2=4x$ 위의 점 $P(4, 4)$에서의 접선의"
+}

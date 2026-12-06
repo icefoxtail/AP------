@@ -1,0 +1,71 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "p": "1",
+    "axis": "X",
+    "vertex": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "4",
+      "y": "4",
+      "coordinates": true
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "1",
+      "y": "0",
+      "coordinates": true
+    },
+    {
+      "id": "Q",
+      "kind": "LINE_CONIC",
+      "line": "l",
+      "which": 1
+    },
+    {
+      "id": "R",
+      "kind": "LINE_CONIC",
+      "line": "l",
+      "which": 2
+    }
+  ],
+  "lines": [
+    {
+      "id": "tp",
+      "at": "P",
+      "tangent": true
+    },
+    {
+      "id": "l",
+      "slope": "-2",
+      "intercept": "2",
+      "label": "l"
+    }
+  ],
+  "caption": "접선에 수직인 직선이 자르는 현",
+  "accessibilityDescription": "P에서의 접선과 A를 지나는 직선 l이 수직이다. 직선 l과 포물선의 두 교점을 Q와 R로 표시하며 길이는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "P에서의 접선과 A를 지나는 수직인 직선",
+      "mappedTo": "lines"
+    },
+    {
+      "id": "q14-2",
+      "condition": "직선 l과 포물선의 두 교점",
+      "mappedTo": "points"
+    }
+  ],
+  "newVisualInformation": [
+    "P에서의 접선과 A를 지나는 직선 l이 수직이다. 직선 l과 포물선의 두 교점을 Q와 R로 표시하며 길이는 표시하지 않는다."
+  ],
+  "sourceQuote": "다음 그림과 같이 포물선 $y^2=4x$ 위의 점 $P(4, "
+}

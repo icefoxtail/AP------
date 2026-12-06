@@ -1,0 +1,153 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "xWindow": [
+      -2,
+      3
+    ],
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "-1"
+        ],
+        "domain": [
+          null,
+          0
+        ],
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          1,
+          null
+        ],
+        "start": "OPEN"
+      }
+    ],
+    "jumpValues": [
+      {
+        "x": "0",
+        "y": "0"
+      },
+      {
+        "x": "1",
+        "y": "1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1,
+        2
+      ],
+      "y": [
+        -1,
+        1,
+        2
+      ]
+    },
+    "functionName": "f",
+    "layout": "STACKED",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "1",
+              "1"
+            ],
+            "domain": [
+              null,
+              0
+            ],
+            "end": "OPEN"
+          },
+          {
+            "coefficients": [
+              "-1",
+              "1"
+            ],
+            "domain": [
+              0,
+              1
+            ],
+            "start": "OPEN",
+            "end": "OPEN"
+          },
+          {
+            "coefficients": [
+              "1",
+              "1"
+            ],
+            "domain": [
+              1,
+              null
+            ],
+            "start": "OPEN"
+          }
+        ],
+        "jumpValues": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "x": "1",
+            "y": "1"
+          }
+        ],
+        "axisTickValues": {
+          "x": [
+            -1,
+            1,
+            2
+          ],
+          "y": [
+            -1,
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    ]
+  },
+  "sourceQuote": "두 함수 $y=f(x)$, $y=g(x)$의 그래프",
+  "caption": "같은 x축 눈금으로 나란히 읽는 두 함수",
+  "accessibilityDescription": "위는 f, 아래는 g이다. x=0과 x=1에서 좌우 조각의 열린 점과 별도로 정의된 닫힌 점을 그대로 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "같은 x축 눈금으로 나란히 읽는 두 함수",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.jumpValues",
+        "graphPlan.referenceCurves",
+        "graphPlan.layout"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 위치에서 두 함수 가지가 서로 다른 열린 높이로 겹쳐 보이지 않도록 같은 x창으로 위아래에 놓는다. 보기의 극한 결과는 표시하지 않는다."
+  ]
+}

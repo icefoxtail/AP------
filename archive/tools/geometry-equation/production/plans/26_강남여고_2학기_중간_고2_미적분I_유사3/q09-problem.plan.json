@@ -1,0 +1,100 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-2",
+          "-1",
+          "1/2",
+          "1/4"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-2",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "B",
+        "x": "2",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "V",
+        "x": "2/3",
+        "y": "-64/27",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        2
+      ],
+      "y": []
+    },
+    "domain": [
+      -3.7,
+      4.2
+    ],
+    "viewport": [
+      -4,
+      4.45,
+      -3.8,
+      6.7
+    ],
+    "coordinateBand": {
+      "hide": [
+        "A",
+        "B",
+        "V"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "D",
+          "curveX": "3",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "L",
+          "point": "D",
+          "text": "y=f′(x)",
+          "direction": "NW",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "그래프가 다음 그림과 같을 때",
+  "caption": "도함수의 x축 접촉과 통과",
+  "accessibilityDescription": "도함수 그래프는 x=−2에서 축에 닿고 되돌아가며, x=2에서 축을 아래에서 위로 지난다. 표시되지 않은 곡선 높이는 대표 모양이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "도함수의 x축 접촉과 통과",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTickValues",
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays.callouts"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "발문이 준 도함수의 x절편과 부호에 해당하는 개형만 그리며 f 자체의 증가·감소와 극값을 표시하지 않는다."
+  ]
+}

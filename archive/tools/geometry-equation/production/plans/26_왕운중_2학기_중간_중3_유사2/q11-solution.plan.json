@@ -1,0 +1,221 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bc",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "bc"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "H",
+        "C"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "H",
+        "A"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "rightAngles": [
+    {
+      "id": "right0",
+      "refs": [
+        "A",
+        "H",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angle0",
+        "refs": [
+          "A",
+          "C",
+          "B"
+        ],
+        "label": "120"
+      },
+      {
+        "id": "angle1",
+        "refs": [
+          "A",
+          "C",
+          "H"
+        ],
+        "label": "60"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "length0",
+        "ownerSegment": "s0",
+        "text": "8"
+      },
+      {
+        "id": "length1",
+        "ownerSegment": "s1",
+        "text": "12"
+      },
+      {
+        "id": "length2",
+        "ownerSegment": "s3",
+        "text": "4"
+      },
+      {
+        "id": "length3",
+        "ownerSegment": "s4",
+        "text": "4sqrt(3)"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "점 $\\mathrm{A}$에서 직선 $\\mathrm{BC}$의 연장선에",
+  "caption": "A에서 내린 수선은 BC의 연장선 위 H에 닿는다. BH는 BC와 CH의 합이다.",
+  "accessibilityDescription": "A에서 내린 수선은 BC의 연장선 위 H에 닿는다. BH는 BC와 CH의 합이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 길이와 끼인각 120도",
+      "mappedTo": [
+        "planeMarks.expressionLabels",
+        "planeMarks.angles"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "수선과 보각, CH 및 AH",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "rightAngles",
+        "planeMarks.angles[1]",
+        "planeMarks.expressionLabels[2]",
+        "planeMarks.expressionLabels[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A에서 내린 수선은 BC의 연장선 위 H에 닿는다. BH는 BC와 CH의 합이다."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "kind": "ELLIPSE",
+      "aSquared": "24",
+      "bSquared": "12",
+      "major": "Y",
+      "center": [
+        "0",
+        "0"
+      ],
+      "id": "c1"
+    },
+    {
+      "kind": "PARABOLA",
+      "p": "2",
+      "axis": "X",
+      "vertex": [
+        "0",
+        "0"
+      ],
+      "id": "c2"
+    }
+  ],
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "c1",
+        "c2"
+      ],
+      "which": 2,
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "te",
+      "at": "P",
+      "tangent": true,
+      "curve": "c1"
+    },
+    {
+      "id": "tp",
+      "at": "P",
+      "tangent": true,
+      "curve": "c2"
+    }
+  ],
+  "caption": "두 접선의 기울기 1과 −1",
+  "accessibilityDescription": "P(2,4)에서 포물선의 접선은 상승하고 타원의 접선은 하강하며 두 기울기는 1과 −1이다.",
+  "sourceConditions": [
+    {
+      "id": "q13-1",
+      "condition": "제1사분면 P(2,4)에서 만나는 두 곡선",
+      "mappedTo": "points"
+    },
+    {
+      "id": "q13-2",
+      "condition": "P의 서로 수직인 두 접선",
+      "mappedTo": "lines"
+    }
+  ],
+  "newVisualInformation": [
+    "P(2,4)에서 포물선의 접선은 상승하고 타원의 접선은 하강하며 두 기울기는 1과 −1이다."
+  ],
+  "sourceQuote": "포물선 $y^2=8x$ 위의 점 $P(2, 4)$에서의 접선의"
+}

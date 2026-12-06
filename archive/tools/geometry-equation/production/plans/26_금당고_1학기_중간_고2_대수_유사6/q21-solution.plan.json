@@ -1,0 +1,81 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "1/4",
+          "-1",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -0.05,
+      0.67
+    ],
+    "viewport": [
+      -0.06,
+      0.7,
+      -0.27,
+      0.55
+    ],
+    "requiredPoints": [
+      {
+        "id": "M",
+        "x": "1/4",
+        "y": "1/8"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1/4"
+      ],
+      "y": []
+    },
+    "functionName": "q",
+    "referenceLines": [
+      {
+        "id": "high",
+        "y": "3/16",
+        "intersectionX": [
+          "1/4-sqrt(2)/8",
+          "1/4+sqrt(2)/8"
+        ]
+      },
+      {
+        "id": "low",
+        "y": "-3/16",
+        "intersectionX": []
+      }
+    ]
+  },
+  "caption": "치환한 양수 변수에서 k=2일 때 양의 높이 3/16과만 두 점에서 만난다.",
+  "accessibilityDescription": "가로축은 u=2의 t제곱이다. u가 양수인 쪽에서 포물선의 최솟값은 1/8이고, 높이 3/16과 두 점에서 만난다. 높이 -3/16과는 만나지 않는다.",
+  "sourceQuote": "서로 다른 두 양수 해 $u$를 갖도록 하는 자연수 $k",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "k=2에서의 치환 이차식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "제시된 거리의 양·음 두 높이",
+      "mappedTo": "graphPlan.referenceLines"
+    },
+    {
+      "id": "c3",
+      "condition": "포물선의 최저점",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "절댓값을 두 수준으로 나눈 뒤 왜 양의 두 근만 곱해야 하는지 보여 준다."
+  ]
+}

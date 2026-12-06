@@ -1,0 +1,209 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "G"
+  ],
+  "displaySegments": [
+    {
+      "id": "s0",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s1",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "G",
+        "D"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "rightAngles": [
+    {
+      "id": "right0",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "length0",
+        "ownerSegment": "s0",
+        "text": "16"
+      },
+      {
+        "id": "length1",
+        "ownerSegment": "s1",
+        "text": "20"
+      },
+      {
+        "id": "length2",
+        "ownerSegment": "s3",
+        "text": "20/3"
+      },
+      {
+        "id": "length3",
+        "ownerSegment": "s4",
+        "text": "10/3"
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "직각삼각형 $\\mathrm{ABC}$에서 $\\cos B = \\dfrac",
+  "caption": "빗변 BC는 20이다. 중선 AD 위에서 AG와 GD는 2 대 1로 나뉜다.",
+  "accessibilityDescription": "빗변 BC는 20이다. 중선 AD 위에서 AG와 GD는 2 대 1로 나뉜다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB=16과 A의 직각",
+      "mappedTo": [
+        "planeMarks.expressionLabels[0]",
+        "rightAngles"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "중점 D와 무게중심 G",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "displaySegments[3]",
+        "displaySegments[4]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "계산된 빗변과 중선 길이",
+      "mappedTo": [
+        "planeMarks.expressionLabels[1]",
+        "planeMarks.expressionLabels[2]",
+        "planeMarks.expressionLabels[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "빗변 BC는 20이다. 중선 AD 위에서 AG와 GD는 2 대 1로 나뉜다."
+  ]
+}

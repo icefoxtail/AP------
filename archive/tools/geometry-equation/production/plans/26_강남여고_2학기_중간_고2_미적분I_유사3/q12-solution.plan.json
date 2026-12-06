@@ -1,0 +1,104 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-3",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": "-1",
+        "y": "2",
+        "marker": "NONE"
+      },
+      {
+        "id": "B",
+        "x": "1",
+        "y": "-2",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "functionName": "f",
+    "domain": [
+      -2.15,
+      2.2
+    ],
+    "viewport": [
+      -2.35,
+      2.4,
+      -4.3,
+      4.4
+    ],
+    "coordinateBand": {
+      "hide": [
+        "A",
+        "B"
+      ]
+    },
+    "axisTickLabels": {
+      "x": {
+        "-1": "a",
+        "1": "b",
+        "2": "c"
+      }
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "1",
+          "y": "-2",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "sec",
+          "from": "L",
+          "to": "R",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$\\dfrac{f(b)-f(a)}{b-a}<0$",
+  "caption": "극대점과 극소점을 연결한 할선",
+  "accessibilityDescription": "a에서 함숫값은 양수이고 b에서는 음수이다. 극대점에서 극소점으로 오른쪽으로 이동하는 할선은 아래로 내려간다. f′(0) 또는 f′(c)가 반드시 0이 아닌지는 가정하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "극대점과 극소점을 연결한 할선",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTickLabels",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "물음에서 비교하는 것은 개별 점의 미분계수가 아니라 서로 다른 두 점을 잇는 할선의 기울기임을 보여 준다."
+  ]
+}

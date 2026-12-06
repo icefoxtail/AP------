@@ -1,0 +1,51 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "aSquared": "25",
+    "bSquared": "9",
+    "major": "Y",
+    "center": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "A",
+      "kind": "VERTEX",
+      "side": 1
+    },
+    {
+      "id": "B",
+      "kind": "VERTEX",
+      "side": -1
+    }
+  ],
+  "segments": [
+    {
+      "id": "ab",
+      "from": "A",
+      "to": "B",
+      "label": "10"
+    }
+  ],
+  "caption": "가로축보다 긴 세로 장축",
+  "accessibilityDescription": "가로 지름은 6이고 세로 장축은 10이다. 세로 반지름은 5이다.",
+  "sourceConditions": [
+    {
+      "id": "q1-1",
+      "condition": "장축이 세로가 되는 타원",
+      "mappedTo": "conic"
+    },
+    {
+      "id": "q1-2",
+      "condition": "장축의 길이 10",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "가로 지름은 6이고 세로 장축은 10이다. 세로 반지름은 5이다."
+  ],
+  "sourceQuote": "타원 $\\dfrac{x^2}{9}+\\dfrac{y^2}{k}="
+}

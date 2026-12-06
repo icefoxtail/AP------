@@ -1,0 +1,180 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "B",
+    "A"
+  ],
+  "displaySegments": [
+    {
+      "id": "sCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 500
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aBCA",
+        "refs": [
+          "B",
+          "C",
+          "A"
+        ],
+        "value": 60,
+        "label": "60",
+        "style": "ARC"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "labCB",
+        "ownerSegment": "sCB",
+        "text": "6"
+      },
+      {
+        "id": "labCA",
+        "ownerSegment": "sCA",
+        "text": "6"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eq",
+        "count": 1,
+        "segments": [
+          "sCB",
+          "sCA"
+        ]
+      }
+    ]
+  },
+  "caption": "두 변이 같은 경우 곱이 최대가 되어 삼각형 넓이의 등호가 성립한다.",
+  "accessibilityDescription": "두 변이 같은 경우 곱이 최대가 되어 삼각형 넓이의 등호가 성립한다.",
+  "sourceQuote": "두 변의 길이 $a$, $b$는 모두 양수이고 $a+b=12",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "주어진 끼인각과 두 변",
+      "mappedTo": [
+        "planeMarks.angles.0",
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "두 변의 길이가 같은 경우",
+      "mappedTo": [
+        "planeMarks.equalLengths.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 변이 같은 경우 곱이 최대가 되어 삼각형 넓이의 등호가 성립한다."
+  ]
+}

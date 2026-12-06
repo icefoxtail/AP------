@@ -1,0 +1,62 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "xWindow": [
+      -1,
+      5
+    ],
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          null,
+          2
+        ],
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "2",
+          "1"
+        ],
+        "domain": [
+          2,
+          null
+        ],
+        "start": "CLOSED"
+      }
+    ],
+    "jumpValues": [],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": [
+        -2,
+        4
+      ]
+    },
+    "functionName": "f"
+  },
+  "sourceQuote": "함수 $y=f(x)$의 그래프가 다음 그림과",
+  "caption": "x=2에서 열린 점과 닫힌 점을 갖는 두 반직선",
+  "accessibilityDescription": "원점을 지나는 왼쪽 반직선은 x=2, 높이 −2의 빈 점으로 접근한다. 오른쪽 위로 가는 반직선은 x=2, 높이 4의 채운 점에서 시작한다. 오른쪽 반직선의 기울기는 대표값이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "x=2에서 열린 점과 닫힌 점을 갖는 두 반직선",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTickValues",
+        "graphPlan.jumpValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정해진 좌극한·우극한과 함숫값만 재현하고 절댓값이나 곱의 연속 조건은 그림에서 풀지 않는다."
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "ELLIPSE",
+    "aSquared": "18",
+    "bSquared": "8",
+    "major": "Y",
+    "center": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "4",
+      "y": "0",
+      "coordinates": true
+    },
+    {
+      "id": "P",
+      "kind": "POINT",
+      "x": "2",
+      "y": "3",
+      "coordinates": true
+    },
+    {
+      "id": "Q",
+      "kind": "POINT",
+      "x": "2",
+      "y": "-3",
+      "coordinates": true
+    },
+    {
+      "id": "R",
+      "kind": "POINT",
+      "x": "0",
+      "y": "6",
+      "coordinates": true
+    },
+    {
+      "id": "S",
+      "kind": "POINT",
+      "x": "0",
+      "y": "-6",
+      "coordinates": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "u",
+      "at": "P",
+      "tangent": true
+    },
+    {
+      "id": "v",
+      "at": "Q",
+      "tangent": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "op",
+      "from": "O",
+      "to": "P"
+    },
+    {
+      "id": "pa",
+      "from": "P",
+      "to": "A"
+    },
+    {
+      "id": "aq",
+      "from": "A",
+      "to": "Q"
+    },
+    {
+      "id": "qo",
+      "from": "Q",
+      "to": "O"
+    },
+    {
+      "id": "oa",
+      "from": "O",
+      "to": "A",
+      "label": "4",
+      "dashed": true
+    },
+    {
+      "id": "pq",
+      "from": "P",
+      "to": "Q",
+      "dashed": true
+    },
+    {
+      "id": "rs",
+      "from": "R",
+      "to": "S",
+      "label": "12"
+    }
+  ],
+  "polygons": [
+    {
+      "id": "S1",
+      "points": [
+        "A",
+        "R",
+        "S"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "caption": "두 접선과 y축 사이의 삼각형 ARS",
+  "accessibilityDescription": "두 y절편은 (0,6)과 (0,−6)이다. 삼각형에서 세로 밑변 RS는 12, 높이 OA는 4이다.",
+  "sourceConditions": [
+    {
+      "id": "q20-1",
+      "condition": "A에서 타원에 그은 두 접선과 y축 교점",
+      "mappedTo": "lines"
+    },
+    {
+      "id": "q20-2",
+      "condition": "마름모의 네 변과 접점, 절편",
+      "mappedTo": "segments"
+    },
+    {
+      "id": "q20-3",
+      "condition": "밑변 RS와 높이 OA가 정해지는 삼각형",
+      "mappedTo": "polygons"
+    }
+  ],
+  "newVisualInformation": [
+    "두 y절편은 (0,6)과 (0,−6)이다. 삼각형에서 세로 밑변 RS는 12, 높이 OA는 4이다."
+  ],
+  "sourceQuote": "점 $P$의 좌표를 $(x_1, y_1)$ $(x_1>0,\\,"
+}

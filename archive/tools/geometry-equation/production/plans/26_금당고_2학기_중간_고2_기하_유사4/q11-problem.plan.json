@@ -1,0 +1,82 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "p": "2",
+    "axis": "X",
+    "vertex": [
+      "0",
+      "0"
+    ]
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "VERTEX"
+    },
+    {
+      "id": "F",
+      "kind": "FOCUS"
+    },
+    {
+      "id": "A",
+      "kind": "POINT",
+      "x": "9/8",
+      "y": "3"
+    },
+    {
+      "id": "B",
+      "kind": "POINT",
+      "x": "87/16",
+      "y": "sqrt(174)/2"
+    },
+    {
+      "id": "C",
+      "kind": "POINT",
+      "x": "87/16",
+      "y": "-sqrt(174)/2"
+    },
+    {
+      "id": "G",
+      "kind": "POINT",
+      "x": "4",
+      "y": "1",
+      "coordinates": true
+    }
+  ],
+  "segments": [
+    {
+      "id": "ab",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "bc",
+      "from": "B",
+      "to": "C"
+    },
+    {
+      "id": "ca",
+      "from": "C",
+      "to": "A"
+    }
+  ],
+  "caption": "포물선에 내접한 삼각형과 무게중심",
+  "accessibilityDescription": "오른쪽으로 열린 포물선 위의 A, B, C와 초점 F, 주어진 무게중심 G(4,1)를 나타낸 한 배치이다. 초점의 수치 좌표나 준선은 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q11-1",
+      "condition": "오른쪽으로 열린 포물선 위 세 점과 주어진 무게중심",
+      "mappedTo": "points"
+    },
+    {
+      "id": "q11-2",
+      "condition": "세 점의 삼각형 윤곽선",
+      "mappedTo": "segments"
+    }
+  ],
+  "newVisualInformation": [
+    "오른쪽으로 열린 포물선 위의 A, B, C와 초점 F, 주어진 무게중심 G(4,1)를 나타낸 한 배치이다. 초점의 수치 좌표나 준선은 표시하지 않는다."
+  ],
+  "sourceQuote": "오른쪽 그림과 같이 포물선 $y^2=4px$ $(p>0)$의 "
+}

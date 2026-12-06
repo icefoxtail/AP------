@@ -1,0 +1,120 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "4",
+          "-12",
+          "0"
+        ],
+        "domain": [
+          "301/100",
+          "6"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "-2",
+          "6",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "299/100"
+        ],
+        "hideLabel": true,
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      6.5,
+      -3,
+      4
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "15/4",
+          "y": "1"
+        },
+        {
+          "id": "R",
+          "x": "3",
+          "y": "1"
+        },
+        {
+          "id": "Q",
+          "x": "3/2",
+          "y": "1"
+        }
+      ],
+      "lines": [
+        {
+          "id": "asym",
+          "x": "3",
+          "style": "DASHED",
+          "label": "x=3"
+        },
+        {
+          "id": "level",
+          "slope": "0",
+          "intercept": "1",
+          "label": "y=1"
+        }
+      ],
+      "segments": [
+        {
+          "id": "pr",
+          "from": "P",
+          "to": "R"
+        },
+        {
+          "id": "rq",
+          "from": "R",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "caption": "수평선 하나를 예로 들어 공통 점근선이 P와 Q 사이를 1대 2로 나누는 위치를 보인다.",
+  "accessibilityDescription": "y=1에서 점근선 x=3을 기준으로 P는 오른쪽, Q는 왼쪽이다. R은 그 사이에서 P에 더 가깝고, PR:RQ는 1:2이다.",
+  "sourceQuote": "내분하므로 점 $Q$는 직선 $x=3$을 기준으로 점 $",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "공통 점근선 양쪽의 두 로그 곡선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "한 높이에서의 P,R,Q",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "c3",
+      "condition": "내분하는 두 수평 부분",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 높이에서의 가로 거리 비가 왜 두 함수의 역관계 계수에 작용하는지 보여 준다."
+  ]
+}
