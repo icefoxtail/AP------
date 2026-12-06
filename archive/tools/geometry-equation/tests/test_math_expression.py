@@ -10,6 +10,10 @@ class MathTests(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertEqual(serialize(parse(source)),tex)
                 self.assertNotIn('\\\\',serialize(parse(source)))
+    def test_fraction_in_exponent_keeps_script_style(self):
+        self.assertEqual(serialize(parse('y=2^(x/3)')), r'y=2^{{\frac{x}{3}}}')
+        self.assertEqual(serialize(parse('x/3')), r'{\displaystyle\frac{x}{3}}')
+
     def test_exponent_display_scope(self):
         markup=serialize(parse('x^2-3x+4'),'svg')
         root=ET.fromstring('<text>'+markup+'</text>')

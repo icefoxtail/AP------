@@ -257,8 +257,8 @@ def serialize(node,mode='tex'):
     if _leftover_integer_brackets(tidy):tidy=node
     return _render(tidy,mode)
 
-def _render(node,mode):
-    def s(v):return _render(v,mode)
+def _render(node,mode,in_exponent=False):
+    def s(v):return _render(v,mode,in_exponent)
     def escape(v):return html.escape(v) if mode=='svg' else v
     k=node.kind; a=node.args
     if k=='number':return node.value
@@ -352,7 +352,7 @@ def _render(node,mode):
                 inner=right.args[0]
                 if inner.kind=='unary':inner=inner.args[0]
                 if inner.kind!='number':right=right.args[0]
-            if mode=='tex':return operand(left)+'^{'+s(right)+'}'
+            if mode=='tex':return operand(left)+'^{'+_render(right,mode,True)+'}'
             if mode=='svg':return operand(left)+'<tspan baseline-shift="super" font-size="70%">'+s(right)+'</tspan>'
             return operand(left)+'^('+s(right)+')'
         if op=='/':
@@ -364,7 +364,7 @@ def _render(node,mode):
                 # A bracketed numerator, as in (-3+sqrt(53))/2, is written without its brackets above the fraction bar.
                 if num.kind=='group':num=num.args[0]
                 if right.kind=='group':right=right.args[0]
-                return sign+'{\\displaystyle\\frac{'+s(num)+'}{'+s(right)+'}}'
+                return sign+'{'+('' if in_exponent else '\\displaystyle')+'\\frac{'+s(num)+'}{'+s(right)+'}}'
             return (s(left) if left.kind in {'number','symbol','group','call','prime','subscript','unary'} else '('+s(left)+')')+'/'+(s(right) if right.kind in {'number','symbol','group','call','prime','subscript'} else '('+s(right)+')')
         mapped={'implicit':'','*':'\\cdot ' if mode=='tex' else '·','-':'-' if mode=='tex' else '−', '<=':'\\le ' if mode=='tex' else '≤','>=':'\\ge ' if mode=='tex' else '≥','!=':'\\ne ' if mode=='tex' else '≠',
                 **({'≈':r'\approx ','≅':r'\cong ','∽':r'\sim ','≡':r'\equiv ','⊥':r'\perp ','∥':r'\parallel ','±':r'\pm ','×':r'\times ','÷':r'\div '} if mode=='tex' else {})}
@@ -375,7 +375,7 @@ def _render(node,mode):
             # A numerator of 1 is not written: (1/2)√34 reads √34 over 2.
             top=s(right) if magnitude.kind=='number' and magnitude.value=='1' else s(magnitude)+s(right)
             if mode!='tex':return (('−' if sign else '')+top+'/'+s(denominator)) if magnitude.kind=='number' and magnitude.value=='1' else '('+s(numerator)+s(right)+')/'+s(denominator)
-            return sign+'{\\displaystyle\\frac{'+top+'}{'+s(denominator)+'}}'
+            return sign+'{'+('' if in_exponent else '\\displaystyle')+'\\frac{'+top+'}{'+s(denominator)+'}}'
         rt=operand(right,True)
         if op=='*' and rt and not rt[0].isdigit() and rt[0] not in '.-−':
             # Implicit product (3x, 2√5, 3(x+1)): no multiplication dot after a number, a group, or (tex only) a stacked fraction.
