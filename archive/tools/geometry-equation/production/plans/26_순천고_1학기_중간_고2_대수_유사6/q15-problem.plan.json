@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.4,
+      5.1,
+      -0.4,
+      5.1
+    ],
+    "curves": [
+      {
+        "id": "e",
+        "kind": "EXPONENTIAL",
+        "base": "4",
+        "shiftX": "1",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "f(x)"
+      },
+      {
+        "id": "l",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "g(x)",
+        "style": "DASHED"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "4",
+          "y": "4",
+          "coordinates": false
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "4",
+          "coordinates": false
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "2",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        },
+        {
+          "id": "QR",
+          "from": "Q",
+          "to": "R"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "주어진 두 곡선과 대각선, 점 P의 왼쪽 Q 및 아래쪽 R을 연결한 삼각형이다.",
+  "accessibilityDescription": "주어진 두 곡선과 대각선, 점 P의 왼쪽 Q 및 아래쪽 R을 연결한 삼각형이다.",
+  "sourceQuote": "다음 그림과 같이 직선 $y=x$ 위의 한 점 $P$를 지나",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "지수함수, 로그함수와 y=x",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "수평·수직 선분으로 이룬 삼각형",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 두 곡선과 대각선, 점 P의 왼쪽 Q 및 아래쪽 R을 연결한 삼각형이다."
+  ]
+}

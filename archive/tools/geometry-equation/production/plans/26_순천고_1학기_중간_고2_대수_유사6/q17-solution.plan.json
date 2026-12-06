@@ -1,0 +1,150 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "A",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 520
+  },
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "dCA",
+        "ownerSegment": "sCA",
+        "text": "8"
+      },
+      {
+        "id": "dCB",
+        "ownerSegment": "sCB",
+        "text": "6"
+      },
+      {
+        "id": "dAB",
+        "ownerSegment": "sAB",
+        "text": "10"
+      }
+    ]
+  },
+  "caption": "세 부채꼴의 반지름인 삼각형의 세 변을 보여 준다. 같은 중심각을 곱하면 세 호의 길이의 합이 된다.",
+  "accessibilityDescription": "세 부채꼴의 반지름인 삼각형의 세 변을 보여 준다. 같은 중심각을 곱하면 세 호의 길이의 합이 된다.",
+  "sourceQuote": "세 변의 길이를 $a=\\overline{BC}$, $b=\\o",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "세 반지름과 풀이에서 얻은 직각",
+      "mappedTo": [
+        "planeMarks.expressionLabels",
+        "rightAngles.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 부채꼴의 반지름인 삼각형의 세 변을 보여 준다. 같은 중심각을 곱하면 세 호의 길이의 합이 된다."
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "ex",
+        "kind": "EXPONENTIAL",
+        "base": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "8/5"
+        ],
+        "color": "BLUE",
+        "label": "y=4^x"
+      },
+      {
+        "id": "lo",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "-2",
+          "0"
+        ],
+        "domain": [
+          "201/100",
+          "26/5"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "eq",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "26/5"
+        ],
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "viewport": [
+      -0.45,
+      5.65,
+      -1.35,
+      5.8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "4",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "1",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "1",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "pq",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "pr",
+          "from": "P",
+          "to": "R"
+        },
+        {
+          "id": "qr",
+          "from": "Q",
+          "to": "R"
+        }
+      ]
+    }
+  },
+  "caption": "두 직각변을 계산된 좌표로 비교해 삼각형 넓이를 읽는다.",
+  "accessibilityDescription": "P=(4,4), Q=(1,4), R=(4,1)이다. P에서 만나는 수평변과 수직변의 길이는 각각 3이다.",
+  "sourceQuote": "점 $P$가 직선 $y=x$ 위에 있으므로 좌표를 $P",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "풀이로 구한 세 점 좌표",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "c2",
+      "condition": "서로 같은 두 직각변",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "두 등변이 직각을 이루므로 넓이 계산에서 3과 3을 쓰는 이유를 보여 준다."
+  ]
+}

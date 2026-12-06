@@ -1,0 +1,84 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "5"
+        ],
+        "domain": [
+          "-3/10",
+          "1"
+        ],
+        "color": "BLUE",
+        "label": "f"
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "x^3+7*x",
+        "domain": [
+          "1",
+          "2"
+        ],
+        "color": "GREEN",
+        "label": "g"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "10"
+        ],
+        "domain": [
+          "7/20",
+          "33/20"
+        ],
+        "color": "WARM",
+        "label": "y=10*x-2"
+      }
+    ],
+    "viewport": [
+      -0.7,
+      2.3,
+      -1,
+      23
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "8"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        1
+      ],
+      "y": []
+    }
+  },
+  "sourceQuote": "좌미분계수와 우미분계수가 같아야",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "좌미분계수와 우미분계수가 같아야",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "두 조각은 같은 점에서 만나고 같은 접선을 갖는다.",
+  "newVisualInformation": [
+    "x=1에서 높이 8이 같고 기울기 10이 일치한다."
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "역함수와 만나는 고정점"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -2.1,
+            2.75,
+            -10,
+            14
+          ],
+          "axisTickValues": {
+            "x": [
+              "-1"
+            ],
+            "y": []
+          },
+          "curves": [
+            {
+              "id": "m",
+              "kind": "EXPRESSION",
+              "expression": "(-4)+(0)*x^1+(-1)*x^2+(1)*x^3",
+              "domain": [
+                "-2",
+                "260/100"
+              ],
+              "color": "WARM",
+              "label": "a=-1"
+            },
+            {
+              "id": "z",
+              "kind": "EXPRESSION",
+              "expression": "(-2)+(0)*x^1+(0)*x^2+(1)*x^3",
+              "domain": [
+                "-2",
+                "260/100"
+              ],
+              "color": "GREEN",
+              "label": "a=0"
+            },
+            {
+              "id": "p",
+              "kind": "EXPRESSION",
+              "expression": "(0)+(0)*x^1+(1)*x^2+(1)*x^3",
+              "domain": [
+                "-2",
+                "260/100"
+              ],
+              "color": "BLUE",
+              "label": "a=1"
+            }
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-1",
+                "y": "0"
+              },
+              {
+                "id": "B",
+                "x": "0",
+                "y": "0"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "세 접점의 t 조건"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -2,
+            8.4,
+            -9,
+            5
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "curves": [
+            {
+              "id": "t",
+              "kind": "EXPRESSION",
+              "expression": "(0)+(-1/2)*x^1+(-7/10)*x^2+(1/10)*x^3",
+              "domain": [
+                "-180/100",
+                "815/100"
+              ],
+              "color": "BLUE",
+              "label": "y=x*(x^2-7*x-5)/10"
+            }
+          ],
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "(7-sqrt(69))/2",
+                "y": "0"
+              },
+              {
+                "id": "O",
+                "x": "0",
+                "y": "0"
+              },
+              {
+                "id": "B",
+                "x": "(7+sqrt(69))/2",
+                "y": "0"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "figureRole": "solution",
+  "sourceQuote": "삼차함수 $f(x)$가 역함수를 가지려면 실수 전체의 집합에서 일대일대",
+  "caption": "첫 패널에서 a=1일 때만 f(x)−x가 x축과 서로 다른 두 점에서 만난다. 둘째 패널은 P를 지나는 접선 조건의 삼차식과 같은 영점을 갖도록 세로 배율만 줄였다.",
+  "accessibilityDescription": "첫 패널에서 a=1일 때만 f(x)−x가 x축과 서로 다른 두 점에서 만난다. 둘째 패널은 P를 지나는 접선 조건의 삼차식과 같은 영점을 갖도록 세로 배율만 줄였다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 정수 a에서 f(x)−x의 서로 다른 실근 수",
+      "mappedTo": [
+        "panels[0].plan.graphPlan.curves",
+        "panels[0].plan.graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "양의 상수로 나누어도 변하지 않는 세 접점 매개변수의 근",
+      "mappedTo": [
+        "panels[1].plan.graphPlan.curves[0]",
+        "panels[1].plan.graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원래 교점의 x값과 접점 매개변수 t의 실근을 서로 다른 좌표계에서 구분한다."
+  ]
+}

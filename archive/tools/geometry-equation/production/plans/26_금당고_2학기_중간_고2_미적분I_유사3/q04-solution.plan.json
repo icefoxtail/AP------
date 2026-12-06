@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "6",
+          "0"
+        ],
+        "denominator": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=6/(x-1)"
+      }
+    ],
+    "viewport": [
+      0.8,
+      4.8,
+      -0.5,
+      7.2
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "6"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "2"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        2,
+        4
+      ],
+      "y": []
+    }
+  },
+  "sourceQuote": "최댓값은 $x=2$에서",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최댓값은 $x=2$에서",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "닫힌 구간에서 감소하는 함수의 양 끝값",
+  "newVisualInformation": [
+    "정해진 a=6의 경우 큰 끝값은 왼쪽, 작은 끝값은 오른쪽이다."
+  ]
+}

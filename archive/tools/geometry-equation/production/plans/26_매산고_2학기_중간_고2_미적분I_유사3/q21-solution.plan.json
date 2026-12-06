@@ -1,0 +1,192 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                },
+                {
+                  "kind": "integer",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "unit",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ac",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B"
+  ],
+  "displayLines": [
+    "ac"
+  ],
+  "displayCircles": [
+    "unit"
+  ],
+  "displaySegments": [
+    {
+      "id": "radA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "radB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    }
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": [
+      "1/2"
+    ]
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$G(x)=2g(x)$라 하면 주어진 두 항등식은",
+  "caption": "가로를 G(x)=2g(x), 세로를 3f(x)로 놓으면 모든 점이 단위원 위에 있다. x=1에서는 세로가 1/2이므로 가로 부호와 관계없이 제곱은 같다.",
+  "accessibilityDescription": "가로를 G(x)=2g(x), 세로를 3f(x)로 놓으면 모든 점이 단위원 위에 있다. x=1에서는 세로가 1/2이므로 가로 부호와 관계없이 제곱은 같다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "불변량 G²+9f²=1",
+      "mappedTo": "displayCircles[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "x=1에서 세로 좌표 3f(1)=1/2",
+      "mappedTo": [
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "displayLines[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "좌우 부호를 특정할 필요 없이 가로좌표의 제곱이 같음을 단위원에서 확인한다."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 5,
+      "rows": 4
+    },
+    "points": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        5,
+        4
+      ],
+      "C": [
+        2,
+        2
+      ]
+    },
+    "from": "A",
+    "to": "B",
+    "counts": false,
+    "hideTargetCount": true
+  },
+  "caption": "도로망과 A, C, B의 위치",
+  "accessibilityDescription": "가로 다섯 칸, 세로 네 칸이다. 왼쪽 아래 A, 오른쪽 위 B와 A에서 오른쪽으로 두 칸 위로 두 칸인 C만 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "q14-1",
+      "condition": "가로 5칸·세로 4칸",
+      "mappedTo": "lattice.grid"
+    },
+    {
+      "id": "q14-2",
+      "condition": "C가 A에서 오른쪽과 위로 각각 두 칸인 교차점",
+      "mappedTo": "lattice.points"
+    }
+  ],
+  "newVisualInformation": [
+    "가로 다섯 칸, 세로 네 칸이다. 왼쪽 아래 A, 오른쪽 위 B와 A에서 오른쪽으로 두 칸 위로 두 칸인 C만 표시한다."
+  ],
+  "sourceQuote": "다음 그림과 같이 가로, 세로 한 칸의 크기가 모두 같은 도로"
+}

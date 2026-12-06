@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.8,
+      0.65,
+      -2,
+      17
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "2"
+      ]
+    },
+    "curves": [
+      {
+        "id": "low",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9",
+          "12",
+          "4"
+        ],
+        "domain": [
+          "-360/100",
+          "40/100"
+        ],
+        "color": "WARM",
+        "label": "c=9"
+      },
+      {
+        "id": "edge",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "11",
+          "12",
+          "4"
+        ],
+        "domain": [
+          "-360/100",
+          "40/100"
+        ],
+        "color": "GREEN",
+        "label": "c=11"
+      },
+      {
+        "id": "ok",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "12",
+          "4"
+        ],
+        "domain": [
+          "-360/100",
+          "40/100"
+        ],
+        "color": "BLUE",
+        "label": "c=12"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "y2",
+          "slope": "0",
+          "intercept": "2",
+          "label": "y=2",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "sourceQuote": "$f(x)=ax^2+bx+c$ ($a,\\ b,\\ c$는 정수)라 하자.",
+  "caption": "c=11에서는 꼭짓점이 y=2에 닿으므로 분모 영점이 남는다. c=12에서는 곡선 전체가 y=2 위에 있다.",
+  "accessibilityDescription": "c=11에서는 꼭짓점이 y=2에 닿으므로 분모 영점이 남는다. c=12에서는 곡선 전체가 y=2 위에 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "계수가 확정된 포물선의 수직 이동 c=9,11,12",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "c2",
+      "condition": "분모가 0이 되는 높이 y=2",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "교차, 접촉, 교점 없음으로 연속 조건의 경계를 구분한다."
+  ]
+}

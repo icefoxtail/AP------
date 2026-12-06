@@ -1,0 +1,42 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 3,
+      "rows": 5
+    },
+    "points": {},
+    "counts": false,
+    "cellPair": {
+      "cells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "relation": "DIAGONAL"
+    }
+  },
+  "caption": "대각선에서 한 꼭짓점만 만나는 두 칸",
+  "accessibilityDescription": "두 칸이 대각선 방향에 놓여 한 꼭짓점만 공유하는 예를 칠했다. 변을 공유하는 쌍과 이 경우가 모두 꼭짓점에서 만나는 경우에 속한다.",
+  "sourceConditions": [
+    {
+      "id": "q16-1",
+      "condition": "대각선으로 한 꼭짓점에서만 만나는 예",
+      "mappedTo": "lattice.cellPair"
+    },
+    {
+      "id": "q16-2",
+      "condition": "15칸을 가로 3·세로 5로 배열",
+      "mappedTo": "lattice.grid"
+    }
+  ],
+  "newVisualInformation": [
+    "두 칸이 대각선 방향에 놓여 한 꼭짓점만 공유하는 예를 칠했다. 변을 공유하는 쌍과 이 경우가 모두 꼭짓점에서 만나는 경우에 속한다."
+  ],
+  "sourceQuote": "서로 다른 정사각형 $2$개를 택하는 전체 경우의 수는\n${}"
+}

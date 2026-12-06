@@ -1,0 +1,73 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "9",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          null,
+          -2
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "3",
+          "-1"
+        ],
+        "domain": [
+          -2,
+          1
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "0",
+          "1",
+          "1"
+        ],
+        "domain": [
+          1,
+          null
+        ],
+        "start": "CLOSED",
+        "end": "CLOSED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        1
+      ],
+      "y": []
+    },
+    "functionName": "f",
+    "xWindow": [
+      -4,
+      4
+    ]
+  },
+  "sourceQuote": "함수 $f(x)$가 $x=1$에서 연속이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "함수 $f(x)$가 $x=1$에서 연속이므로",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "caption": "세 식이 두 경계에서 같은 높이로 이어진다.",
+  "newVisualInformation": [
+    "x=-2에서 5, x=1에서 2이므로 극한과 실제 함수값이 이어진다."
+  ]
+}

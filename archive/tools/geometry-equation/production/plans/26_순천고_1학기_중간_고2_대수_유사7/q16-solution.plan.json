@@ -1,0 +1,115 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "왼쪽 경계 k=-6"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "0",
+            "1",
+            "1/12"
+          ],
+          "sourceDomain": {
+            "kind": "INTERVAL",
+            "range": [
+              "0",
+              "1"
+            ],
+            "states": [
+              "OPEN",
+              "OPEN"
+            ]
+          },
+          "domain": [
+            0,
+            1
+          ],
+          "viewport": [
+            -0.15,
+            1.15,
+            -0.2,
+            1.55
+          ],
+          "requiredPoints": [],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "axisVariable": "t"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "오른쪽 경계 k=3"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "9",
+            "-6",
+            "1"
+          ],
+          "sourceDomain": {
+            "kind": "INTERVAL",
+            "range": [
+              "0",
+              "5"
+            ],
+            "states": [
+              "OPEN",
+              "OPEN"
+            ]
+          },
+          "domain": [
+            0,
+            5
+          ],
+          "viewport": [
+            -0.4,
+            5.4,
+            -0.7,
+            10
+          ],
+          "requiredPoints": [
+            {
+              "id": "V",
+              "x": 3,
+              "y": 0
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "axisVariable": "t"
+        }
+      }
+    }
+  ],
+  "caption": "치환변수가 양수라는 조건 때문에 두 경곗값의 포함 여부가 달라진다.",
+  "accessibilityDescription": "왼쪽 경곗값에서는 t=0에서만 값이 0이며 t는 양수이므로 포함된다. 오른쪽 경곗값에서는 t=3에서 값이 0이므로 제외한다. 양수 구간의 일부만 그렸다. 왼쪽은 높이를 12로 나누어 부호만 비교한다.",
+  "sourceQuote": "$t=2^{x}$이라 두면 모든 실수 $x$에 대하여 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "k=-6이면 0이 되는 곳은 제외한 왼쪽 끝뿐",
+      "mappedTo": "panels[0].plan.graphPlan.sourceDomain"
+    },
+    {
+      "id": "c2",
+      "condition": "k=3이면 내부 꼭짓점이 0",
+      "mappedTo": "panels[1].plan.graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 엄격 부등호라도 정의역에 경계가 들어 있는지에 따라 매개변수 포함 여부가 달라진다."
+  ]
+}

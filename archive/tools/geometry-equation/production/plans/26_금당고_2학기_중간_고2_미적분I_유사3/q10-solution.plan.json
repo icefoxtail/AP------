@@ -1,0 +1,58 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "y=x-4"
+      }
+    ],
+    "viewport": [
+      -4.5,
+      3.5,
+      -9,
+      1.5
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "-5"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        -1
+      ],
+      "y": []
+    }
+  },
+  "sourceQuote": "함수 $f(x)$가 $x=-1$에서 연속이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "함수 $f(x)$가 $x=-1$에서 연속이므로",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "연속이므로 빈 점으로 남기지 않고 같은 높이를 채운다.",
+  "newVisualInformation": [
+    "약분으로 얻은 직선의 x=-1 위치에서 함수값은 극한값 −5와 같다."
+  ]
+}

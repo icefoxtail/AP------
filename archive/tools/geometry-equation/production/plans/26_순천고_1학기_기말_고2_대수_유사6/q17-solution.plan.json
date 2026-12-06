@@ -1,0 +1,157 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "u 전체 구간"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -0.04,
+            1.04,
+            -0.08,
+            1.13
+          ],
+          "curves": [
+            {
+              "id": "wave",
+              "kind": "EXPRESSION",
+              "expression": "abs(cos(3*pi*x))",
+              "domain": [
+                "0",
+                "1"
+              ],
+              "label": "y=h(u)",
+              "color": "BLUE"
+            },
+            {
+              "id": "l",
+              "kind": "LINE",
+              "coefficients": [
+                "0",
+                "1"
+              ],
+              "domain": [
+                "0",
+                "1"
+              ],
+              "label": "y=u",
+              "color": "WARM"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              1
+            ],
+            "y": [
+              1
+            ]
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "T",
+                "x": "1",
+                "y": "1",
+                "coordinates": true
+              }
+            ],
+            "segments": []
+          },
+          "axisTitles": {
+            "x": "u",
+            "y": "y"
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "마지막 봉우리 확대"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            0.958,
+            1.003,
+            0.946,
+            1.012
+          ],
+          "curves": [
+            {
+              "id": "wave",
+              "kind": "EXPRESSION",
+              "expression": "abs(cos(3*pi*x))",
+              "domain": [
+                "24/25",
+                "1"
+              ],
+              "label": "y=h(u)",
+              "color": "BLUE"
+            },
+            {
+              "id": "l",
+              "kind": "LINE",
+              "coefficients": [
+                "0",
+                "1"
+              ],
+              "domain": [
+                "24/25",
+                "1"
+              ],
+              "label": "y=u",
+              "color": "WARM"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              1
+            ],
+            "y": [
+              1
+            ]
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "T",
+                "x": "1",
+                "y": "1",
+                "coordinates": true
+              }
+            ],
+            "segments": []
+          },
+          "axisTitles": {
+            "x": "u",
+            "y": "y"
+          }
+        }
+      }
+    }
+  ],
+  "sourceQuote": "이 구간 안쪽에서 한 번 더 만나고",
+  "caption": "마지막 봉우리에서 내부 교점과 끝 교점이 모두 생기는 이유",
+  "accessibilityDescription": "n=1을 예로 u=x/π로 바꾸었다. 오른쪽 끝 u=1에서 두 곡선은 만나지만 인근 왼쪽에서 곡선이 직선보다 높다. 마지막 봉우리에서는 안쪽 교점과 끝점의 교점이 별개이다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "마지막 봉우리에서 내부 교점과 끝 교점이 모두 생기는 이유",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.curves",
+        "panels.0.plan.graphPlan.overlays.points",
+        "panels.1.plan.graphPlan.viewport",
+        "panels.1.plan.graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "전체 봉우리의 교차 패턴과 끝점 바로 왼쪽의 교차를 다른 배율에서 각각 구별한다."
+  ]
+}

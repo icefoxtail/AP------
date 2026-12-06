@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1/4",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2+1"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "4"
+        ],
+        "domain": [
+          "-1/4",
+          "4"
+        ],
+        "color": "GREEN",
+        "label": "y=4*x-3"
+      }
+    ],
+    "viewport": [
+      -0.6,
+      4.5,
+      -5,
+      18
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "5"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": [
+        5
+      ]
+    }
+  },
+  "sourceQuote": "양쪽 식의 극한값을 구한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "양쪽 식의 극한값을 구한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "위아래 두 경계가 x=2에서 같은 높이로 모인다.",
+  "newVisualInformation": [
+    "위쪽 포물선과 아래쪽 직선이 점 (2,5)에 닿아, 사이 함수의 극한도 5이다."
+  ]
+}

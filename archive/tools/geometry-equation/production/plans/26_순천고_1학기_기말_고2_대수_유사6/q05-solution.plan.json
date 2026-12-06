@@ -1,0 +1,65 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "3",
+      "6",
+      "2"
+    ],
+    "phasePi": "-1/4",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "3/4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "1/8",
+        "11/24"
+      ],
+      "y": [
+        -1,
+        2,
+        5
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "top",
+        "y": "5",
+        "intersectionCount": 2
+      },
+      {
+        "id": "low",
+        "y": "-1",
+        "intersectionCount": 2
+      }
+    ],
+    "axisTickPi": true
+  },
+  "sourceQuote": "최댓값과 최솟값은 각각 $a+c$, $-a+c$이다.",
+  "caption": "사인함수의 진폭과 중심선 및 한 주기",
+  "accessibilityDescription": "곡선은 높이 −1과 5 사이에서 진동한다. 가운데 높이는 2이며 인접한 두 최고점의 가로 간격은 π/3이다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "사인함수의 진폭과 중심선 및 한 주기",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.axisTickValues",
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 끝 높이의 평균이 중심선이고 인접 최고점의 간격이 주기라는 점을 보여 준다."
+  ]
+}

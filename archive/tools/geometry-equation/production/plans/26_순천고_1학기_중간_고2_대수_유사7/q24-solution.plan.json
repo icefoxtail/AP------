@@ -1,0 +1,192 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "첫째 경우의 예시"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "left",
+              "kind": "LINE",
+              "coefficients": [
+                "9",
+                "-1"
+              ],
+              "domain": {
+                "from": "0",
+                "to": "5",
+                "fromState": "OPEN",
+                "toState": "NONE"
+              },
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "right",
+              "kind": "LINE",
+              "coefficients": [
+                "-1",
+                "1"
+              ],
+              "domain": [
+                "5",
+                "11"
+              ],
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "h4",
+              "kind": "LINE",
+              "coefficients": [
+                "4",
+                "0"
+              ],
+              "domain": [
+                "0",
+                "11"
+              ],
+              "label": "y=4",
+              "color": "GREEN"
+            },
+            {
+              "id": "h8",
+              "kind": "LINE",
+              "coefficients": [
+                "8",
+                "0"
+              ],
+              "domain": [
+                "0",
+                "11"
+              ],
+              "label": "y=8",
+              "color": "WARM"
+            }
+          ],
+          "viewport": [
+            -1,
+            12,
+            -1,
+            11
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {}
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "둘째 경우의 경계 예시"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "curves": [
+            {
+              "id": "left",
+              "kind": "LINE",
+              "coefficients": [
+                "8",
+                "-1"
+              ],
+              "domain": {
+                "from": "0",
+                "to": "5",
+                "fromState": "OPEN",
+                "toState": "NONE"
+              },
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "right",
+              "kind": "LINE",
+              "coefficients": [
+                "-2",
+                "1"
+              ],
+              "domain": [
+                "5",
+                "11"
+              ],
+              "hideLabel": true,
+              "color": "BLUE"
+            },
+            {
+              "id": "h4",
+              "kind": "LINE",
+              "coefficients": [
+                "4",
+                "0"
+              ],
+              "domain": [
+                "0",
+                "11"
+              ],
+              "label": "y=4",
+              "color": "GREEN"
+            },
+            {
+              "id": "h8",
+              "kind": "LINE",
+              "coefficients": [
+                "8",
+                "0"
+              ],
+              "domain": [
+                "0",
+                "11"
+              ],
+              "label": "y=8",
+              "color": "WARM"
+            }
+          ],
+          "viewport": [
+            -1,
+            12,
+            -1,
+            11
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {}
+        }
+      }
+    }
+  ],
+  "caption": "치환한 양수 변수의 두 예에서 높이 4와 8의 교점을 읽는다.",
+  "accessibilityDescription": "가로축은 3의 x제곱이다. 위 예는 b=4에서 한 번과 두 번을 얻는다. 아래 예는 a+b=8에서 높이 8의 왼쪽 끝이 뚫려 있어 그 점은 세지 않는다.",
+  "sourceQuote": "실근을 가져야 한다.\n$4<a+1\\le 8$\n$3<a\\",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "b=4인 예의 꺾인 그래프",
+      "mappedTo": "panels[0].plan.graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "a+b=8인 예의 정의역 열린 끝",
+      "mappedTo": "panels[1].plan.graphPlan.curves[0].domain"
+    },
+    {
+      "id": "c3",
+      "condition": "방정식에서 얻은 두 높이",
+      "mappedTo": "panels[1].plan.graphPlan.curves[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "최솟값에서 생긴 한 교점과 열린 끝이 빠져 한 교점만 남는 경우를 비교한다."
+  ]
+}

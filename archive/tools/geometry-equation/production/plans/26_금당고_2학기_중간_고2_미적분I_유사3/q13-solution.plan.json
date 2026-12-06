@@ -1,0 +1,91 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "-1/2"
+        ],
+        "domain": [
+          -2,
+          0
+        ],
+        "start": "CLOSED",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "2",
+          "-1"
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "-3",
+          "2"
+        ],
+        "domain": [
+          1,
+          2
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      }
+    ],
+    "jumpValues": [
+      {
+        "x": "0",
+        "y": "0"
+      }
+    ],
+    "functionName": "f",
+    "axisTickValues": {
+      "x": [
+        -2,
+        1,
+        2
+      ],
+      "y": [
+        -1,
+        1,
+        2
+      ]
+    },
+    "limitArrows": [
+      {
+        "at": "0",
+        "side": "RIGHT",
+        "toY": "2"
+      },
+      {
+        "at": "1",
+        "side": "LEFT",
+        "toY": "1"
+      }
+    ]
+  },
+  "sourceQuote": "따라서 $\\dfrac{t+2}{t-1}\\to1-",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 $\\dfrac{t+2}{t-1}\\to1-",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.limitArrows",
+        "graphPlan.jumpValues"
+      ]
+    }
+  ],
+  "caption": "0에서는 오른쪽, 1에서는 왼쪽 선분을 읽는다.",
+  "newVisualInformation": [
+    "합성함수 안쪽의 접근 방향을 곡선 화살표로 표시한다."
+  ]
+}

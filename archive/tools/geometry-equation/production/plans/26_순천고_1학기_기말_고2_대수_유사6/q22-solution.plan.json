@@ -1,0 +1,66 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "3"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "1/2",
+        "7/6",
+        "11/6",
+        "5/2"
+      ],
+      "y": [
+        "-1/2",
+        1
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "lo",
+        "y": "-1/2",
+        "intersectionCount": 2
+      },
+      {
+        "id": "hi",
+        "y": "1",
+        "intersectionCount": 2
+      }
+    ],
+    "axisTickPi": true
+  },
+  "sourceQuote": "$\\sin x\\le -\\dfrac{1}{2}$ 또는 $\\sin x=1$",
+  "caption": "사인 그래프에서 닫힌 구간과 고립 해를 구별",
+  "accessibilityDescription": "y=−1/2 이하인 부분은 x가 7π/6부터 11π/6까지의 닫힌 구간이다. y=1을 만나는 것은 π/2와 5π/2 두 점뿐이다.",
+  "sourceConditions": [
+    {
+      "id": "g",
+      "condition": "사인 그래프에서 닫힌 구간과 고립 해를 구별",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.axisTickValues",
+        "graphPlan.referenceLines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "낮은 기준선 아래의 연속한 해 구간과 높은 기준선에 접하는 고립 해 두 개를 그림에서 구분한다."
+  ]
+}

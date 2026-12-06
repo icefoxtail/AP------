@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=g(x)"
+      },
+      {
+        "id": "h",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "color": "GREEN",
+        "label": "y=g(x)-2"
+      }
+    ],
+    "viewport": [
+      -2.5,
+      4.5,
+      -1.5,
+      12
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "0"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        1
+      ],
+      "y": []
+    }
+  },
+  "sourceQuote": "(x-1)^2+2\\ge2>0$이므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "(x-1)^2+2\\ge2>0$이므로",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "g는 x축과 만나지 않지만 g에서 2를 빼면 한 점에서 만난다.",
+  "newVisualInformation": [
+    "③ 분모 g의 꼭짓점은 x축 위쪽이고 ④의 분모 g−2의 꼭짓점은 x축에 닿는다."
+  ]
+}

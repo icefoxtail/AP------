@@ -1,0 +1,69 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "21",
+          "4",
+          "-1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-2",
+        "5"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "25"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2",
+        "5"
+      ],
+      "y": [
+        "9",
+        "16",
+        "25"
+      ]
+    }
+  },
+  "caption": "진수의 값은 왼쪽 끝에서 9, 오른쪽 끝에서 16, 가운데 꼭짓점에서 25이다.",
+  "accessibilityDescription": "진수의 값은 왼쪽 끝에서 9, 오른쪽 끝에서 16, 가운데 꼭짓점에서 25이다.",
+  "sourceQuote": "진수를 $t=-x^2+4x+21$이라 두고 완전제곱식으로 정",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "로그의 진수를 나타내는 포물선과 제한 구간",
+      "mappedTo": [
+        "graphPlan.pieces.0",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "두 끝점과 꼭짓점에서의 높이",
+      "mappedTo": [
+        "graphPlan.requiredPoints.0",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "진수의 값은 왼쪽 끝에서 9, 오른쪽 끝에서 16, 가운데 꼭짓점에서 25이다."
+  ]
+}
