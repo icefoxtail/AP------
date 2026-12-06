@@ -1,0 +1,262 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN",
+        "outputType": "POINT"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "11"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    }
+                  ]
+                },
+                {
+                  "kind": "integer",
+                  "value": "4"
+                }
+              ]
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE",
+        "outputType": "POINT"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "div",
+                  "args": [
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "11"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "integer",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE",
+        "outputType": "POINT"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "GIVEN",
+        "outputType": "POINT"
+      },
+      {
+        "id": "unit",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "factRole": "DERIVED_INTERMEDIATE",
+        "outputType": "CIRCLE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "H",
+    "A"
+  ],
+  "displaySegments": [
+    {
+      "id": "op",
+      "refs": [
+        "O",
+        "P"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "ph",
+      "refs": [
+        "P",
+        "H"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "oa",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "oh",
+      "refs": [
+        "O",
+        "H"
+      ]
+    }
+  ],
+  "displayCircles": [
+    "unit"
+  ],
+  "displayLines": [],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "theta",
+        "refs": [
+          "A",
+          "O",
+          "P"
+        ],
+        "label": "θ",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 470
+  },
+  "coordinateLabels": [
+    "P"
+  ],
+  "rightAngles": [
+    {
+      "id": "right",
+      "refs": [
+        "P",
+        "H",
+        "O"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "caption": "제2사분면에서는 코사인이 음수",
+  "accessibilityDescription": "반지름 1 위의 제2사분면 점 P의 수직좌표는 √5/4이고 수평좌표는 −√11/4이다. 수평 쪽이 원점보다 왼쪽에 있음을 본다.",
+  "newVisualInformation": [
+    "반지름 1 위의 제2사분면 점 P의 수직좌표는 √5/4이고 수평좌표는 −√11/4이다. 수평 쪽이 원점보다 왼쪽에 있음을 본다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q12-1",
+      "condition": "단위원의 점과 수직 투영",
+      "mappedTo": "mathPlan.nodes"
+    },
+    {
+      "id": "q12-2",
+      "condition": "사인과 코사인의 실제 두 성분",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "q12-3",
+      "condition": "구한 음의 수평좌표",
+      "mappedTo": "coordinateLabels"
+    }
+  ],
+  "sourceQuote": "제$2$사분면이므로 $\\cos\\theta < 0$이다. $$\\"
+}

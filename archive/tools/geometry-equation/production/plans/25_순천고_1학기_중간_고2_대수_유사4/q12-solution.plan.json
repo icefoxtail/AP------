@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "0"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      },
+      {
+        "id": "r",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -3,
+      5,
+      -1,
+      9
+    ],
+    "axisTickValues": {
+      "x": [
+        -2,
+        4
+      ],
+      "y": [
+        4,
+        8
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "6",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "8",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "따라서 함수 $y = |t| + 4$ ($-2 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "따라서 함수 $y = |t| + 4$ ($-2 ",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "로그를 치환한 t값의 증가·감소 구간, 양 끝, 꼭짓점을 분리한다.",
+  "accessibilityDescription": "로그를 치환한 t값의 증가·감소 구간, 양 끝, 꼭짓점을 분리한다.",
+  "newVisualInformation": [
+    "−2≤t≤0에서 4−t, 0≤t≤4에서 4+t.",
+    "왼쪽 끝 (−2,6), 꼭짓점 (0,4), 오른쪽 끝 (4,8)."
+  ]
+}

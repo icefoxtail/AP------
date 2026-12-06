@@ -1,0 +1,117 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1/5",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1/5",
+          "3"
+        ],
+        "label": "y=(1/5)*2^x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "-1",
+          "0"
+        ],
+        "domain": [
+          "-1/5",
+          "3"
+        ],
+        "label": "y=2^(-x)",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "-1",
+          "1",
+          "6"
+        ],
+        "domain": [
+          "-1/5",
+          "3"
+        ],
+        "label": "y=6-2^x",
+        "color": "GREEN"
+      }
+    ],
+    "viewport": [
+      -0.25,
+      3.1,
+      -1.15,
+      6.2
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "290241011861/250000000000",
+          "y": "sqrt(5)/5"
+        },
+        {
+          "id": "Q",
+          "x": "290241011861/125000000000",
+          "y": "1"
+        }
+      ],
+      "lines": [
+        {
+          "id": "k",
+          "x": "290241011861/250000000000",
+          "style": "DASHED",
+          "label": "x=k"
+        },
+        {
+          "id": "double",
+          "x": "290241011861/125000000000",
+          "style": "DASHED",
+          "label": "x=2*k"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "점 $\\mathrm{Q}$의 $x$좌표는 $2k$이다.\n1) 점",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "주어진 밑 2의 세 지수함수; 교점 가로좌표는 내부 배치만 10⁻¹² 이내의 근삿값",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "pairs",
+      "condition": "P와 Q가 만나는 곡선의 구분",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "ratio",
+      "condition": "두 교점의 가로좌표 k와 2k",
+      "mappedTo": "graphPlan.overlays.lines"
+    }
+  ],
+  "caption": "P의 가로좌표를 k라 하면 Q의 가로좌표는 2k이다. 각각에서 두 함수값을 비교한다.",
+  "accessibilityDescription": "세로 보조선은 두 교점의 가로좌표 k와 2k를 나타낸다. P에서는 t 곱하기 2의 k제곱과 2의 마이너스 k제곱이, Q에서는 t 곱하기 2의 2k제곱과 6에서 2의 2k제곱을 뺀 값이 같다.",
+  "newVisualInformation": [
+    "두 점마다 사용해야 하는 서로 다른 함수 짝을 구별한다."
+  ]
+}

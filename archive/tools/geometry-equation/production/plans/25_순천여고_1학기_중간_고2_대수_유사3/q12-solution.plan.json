@@ -1,0 +1,169 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "U"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "U",
+    "T"
+  ],
+  "hiddenPointNames": [
+    "U",
+    "T"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayCircles": [
+    "c"
+  ],
+  "displaySegments": [
+    {
+      "id": "ou",
+      "refs": [
+        "O",
+        "U"
+      ]
+    },
+    {
+      "id": "ot",
+      "refs": [
+        "O",
+        "T"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "angle",
+        "at": [
+          -2,
+          4
+        ],
+        "text": "2π/3",
+        "labelKind": "TEXT",
+        "anchor": "CENTER"
+      },
+      {
+        "id": "same",
+        "at": [
+          -2,
+          -4
+        ],
+        "text": "같은 동경: θ, 7θ",
+        "labelKind": "TEXT",
+        "anchor": "CENTER"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 530,
+    "height": 430
+  },
+  "sourceQuote": "\\theta = \\dfrac{2}{3}\\pi$",
+  "caption": "θ=2π/3과 7θ=14π/3은 두 바퀴 차이로 제2사분면의 동경이 같다.",
+  "accessibilityDescription": "양의 x축에서 반시계 방향 120도인 동경에 θ와 7θ가 함께 놓인다. 두 각의 차이는 4π이다.",
+  "sourceConditions": [
+    {
+      "id": "ray",
+      "condition": "2π/3=120°의 제2사분면 동경",
+      "mappedTo": [
+        "mathPlan.nodes[2].args.angleDeg",
+        "displaySegments[1]",
+        "planeMarks.textLabels[0]"
+      ]
+    },
+    {
+      "id": "same",
+      "condition": "7θ는 같은 동경",
+      "mappedTo": [
+        "planeMarks.textLabels[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "θ=2π/3과 7θ=14π/3은 두 바퀴 차이로 제2사분면의 동경이 같다."
+  ]
+}

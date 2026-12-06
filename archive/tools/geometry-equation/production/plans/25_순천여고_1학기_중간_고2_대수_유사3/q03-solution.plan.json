@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      0,
+      15
+    ],
+    "curves": [
+      {
+        "id": "original",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "-1",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "base": "4",
+        "color": "VIOLET",
+        "label": "f(x)"
+      },
+      {
+        "id": "ref",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "3"
+        ],
+        "domain": [
+          "-3",
+          "2"
+        ],
+        "base": "4",
+        "color": "BLUE",
+        "label": "g(x)"
+      },
+      {
+        "id": "shifted",
+        "kind": "EXPONENTIAL",
+        "coefficients": [
+          "1",
+          "1",
+          "8"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "base": "4",
+        "shiftX": "2",
+        "color": "WARM",
+        "label": "h(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "3",
+        "8"
+      ]
+    }
+  },
+  "sourceQuote": "a = 2$, $3 + b = 8 \\implies b = 5",
+  "caption": "처음 감소하는 곡선 f를 y축에 대칭하여 g를 얻고, 오른쪽 2·위로 5만큼 이동해 h를 얻는다.",
+  "accessibilityDescription": "보라색 감소 지수곡선과 그 y축 대칭인 파란 곡선의 점근선은 y=3이다. 주황 곡선은 오른쪽 2, 위로 5 이동해 점근선 y=8을 갖는다.",
+  "sourceConditions": [
+    {
+      "id": "reflection",
+      "condition": "4^{-x}+3의 y축 대칭은 4^x+3",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "translate",
+      "condition": "x방향 +2, y방향 +5",
+      "mappedTo": [
+        "graphPlan.curves[2].shiftX",
+        "graphPlan.curves[2].coefficients",
+        "graphPlan.axisTickValues.y"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "처음 감소하는 곡선 f를 y축에 대칭하여 g를 얻고, 오른쪽 2·위로 5만큼 이동해 h를 얻는다."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "12",
+      "-1"
+    ],
+    "domain": [
+      3,
+      11
+    ],
+    "viewport": [
+      0,
+      13,
+      0,
+      40
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 6,
+        "y": 36
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickValues": {
+      "x": [
+        6
+      ],
+      "y": [
+        36
+      ]
+    },
+    "axisTitles": {
+      "x": "r",
+      "y": "S"
+    }
+  },
+  "sourceQuote": "r = 6$일 때 넓이의 최댓값은 $a = 36",
+  "caption": "둘레가 24이면 S=−r²+12r이고, 가능한 반지름 r=6에서 꼭짓점의 넓이 36을 얻는다.",
+  "accessibilityDescription": "가능한 반지름 중 대표 구간 3≤r≤11에서 넓이 그래프를 그렸다. 이 이차식의 전역 꼭짓점은 (6,36)이고, 이때 호의 길이는 12, 중심각은 2라디안이다.",
+  "sourceConditions": [
+    {
+      "id": "area",
+      "condition": "둘레 제약 아래 넓이 S=−r²+12r",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "max",
+      "condition": "최대 넓이 36을 주는 반지름 6",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]"
+      ]
+    },
+    {
+      "id": "window",
+      "condition": "그림은 가능한 반지름의 일부인 3≤r≤11을 시각화",
+      "mappedTo": [
+        "graphPlan.domain"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최적 반지름이 가능한 범위 안에 있고 넓이를 최대로 함을 꼭짓점으로 확인한다."
+  ]
+}

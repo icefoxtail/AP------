@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      1,
+      5,
+      -0.2,
+      1.2
+    ],
+    "curves": [
+      {
+        "id": "fall1",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "1",
+          "2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "rise1",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "3"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "fall2",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "3",
+          "4"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "rise2",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "4",
+          "5"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "log",
+        "kind": "LOGARITHMIC",
+        "base": "110",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "y": [
+        "1"
+      ]
+    }
+  },
+  "caption": "대표 구간 [1,5]에서 밑 110인 로그곡선과 삼각파를 비교한다. 끝점 110까지는 주기별로 교점을 센다.",
+  "accessibilityDescription": "삼각파는 2마다 반복하고 0과 1 사이를 오르내린다. 로그곡선이 0과 1 사이인 동안 주기마다 상승·하강 가지와 각각 한 번씩 만난다.",
+  "sourceQuote": "$y = f(x)$는 주기가 $2$이고",
+  "sourceConditions": [
+    {
+      "id": "pieces",
+      "condition": "대표 구간 [1,5]에서 4개의 기울기 ±1인 조각",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.curves[2]",
+        "graphPlan.curves[3]"
+      ]
+    },
+    {
+      "id": "base",
+      "condition": "해설에서 n=22라 밑 5n=110",
+      "mappedTo": [
+        "graphPlan.curves[4].base"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대표 구간 [1,5]에서 밑 110인 로그곡선과 삼각파를 비교한다. 끝점 110까지는 주기별로 교점을 센다."
+  ]
+}

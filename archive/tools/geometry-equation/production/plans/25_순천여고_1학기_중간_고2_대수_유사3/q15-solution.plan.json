@@ -1,0 +1,117 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "로그를 t로 치환한 판별식",
+        "math": "t^2-t-2"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "-2",
+            "-1",
+            "1"
+          ],
+          "domain": [
+            -3,
+            4
+          ],
+          "viewport": [
+            -3,
+            4,
+            -4,
+            10
+          ],
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": -1,
+              "y": 0
+            },
+            {
+              "id": "B",
+              "x": 2,
+              "y": 0
+            }
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "axisTickValues": {
+            "x": [
+              -1,
+              2
+            ],
+            "y": []
+          },
+          "axisTitles": {
+            "x": "t",
+            "y": "y"
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "원래 변수 k의 범위"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "variable": "k",
+          "rows": [
+            {
+              "kind": "SET",
+              "label": "가능한 k",
+              "pieces": [
+                {
+                  "lo": {
+                    "value": "0",
+                    "state": "OPEN"
+                  },
+                  "hi": {
+                    "value": "1/5",
+                    "state": "CLOSED"
+                  }
+                },
+                {
+                  "lo": {
+                    "value": "25",
+                    "state": "CLOSED"
+                  },
+                  "hi": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "\\log_5 k \\le -1 \\quad\\text{또는}",
+  "caption": "t=log₅k에 대한 판별식은 두 근 바깥에서 0 이상이다. k로 돌리면 0<k≤1/5 또는 k≥25이다.",
+  "accessibilityDescription": "윗 패널의 포물선은 −1과 2에서 x축을 지난다. 아랫 패널은 k의 범위에서 0을 제외하고 1/5와 25를 포함한다.",
+  "sourceConditions": [
+    {
+      "id": "disc",
+      "condition": "판별식의 4분의 1은 t²−t−2",
+      "mappedTo": [
+        "panels[0].plan.graphPlan.coefficients",
+        "panels[0].plan.graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "inversion",
+      "condition": "로그 밑 5의 단조성과 양의 정의역을 반영한 k 구간",
+      "mappedTo": [
+        "panels[1].plan.numberLine.rows[0].pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "t=log₅k에 대한 판별식은 두 근 바깥에서 0 이상이다. k로 돌리면 0<k≤1/5 또는 k≥25이다."
+  ]
+}

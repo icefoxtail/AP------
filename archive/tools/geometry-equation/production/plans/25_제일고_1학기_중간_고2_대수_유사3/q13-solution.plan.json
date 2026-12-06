@@ -1,0 +1,129 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "fa",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "3/10",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "fb",
+        "kind": "LOGARITHMIC",
+        "base": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "3/10",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "g(x)"
+      },
+      {
+        "id": "one",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "style": "DASHED",
+        "label": "y=1"
+      }
+    ],
+    "viewport": [
+      -0.22,
+      6.2,
+      -1.6,
+      2.95
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "I",
+          "x": "2",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "J",
+          "x": "4",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "a",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "b",
+          "x": "4",
+          "y": "0"
+        }
+      ],
+      "guides": [
+        {
+          "id": "ga",
+          "from": "I",
+          "axis": "x",
+          "dashed": true
+        },
+        {
+          "id": "gb",
+          "from": "J",
+          "axis": "x",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "수평선 $y = 1$과의 교점 $x = a$, $x = b$를 ",
+  "sourceConditions": [
+    {
+      "id": "two",
+      "condition": "두 증가 로그함수와 x>1에서의 상대 높이",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "level",
+      "condition": "풀이에서 비교하는 수평선 y=1",
+      "mappedTo": "graphPlan.curves[2]"
+    },
+    {
+      "id": "projections",
+      "condition": "같은 높이에서 두 밑의 가로축 순서",
+      "mappedTo": "graphPlan.overlays.guides"
+    }
+  ],
+  "caption": "같은 높이 1에 먼저 도달하는 로그함수의 밑이 작다.",
+  "accessibilityDescription": "높이 1의 가로선이 밑 a인 파란 곡선, 밑 b인 주황 곡선을 차례로 지난다. 두 교점에서 발을 내리면 a가 왼쪽, b가 오른쪽임을 읽을 수 있다.",
+  "newVisualInformation": [
+    "지수함수 보기의 모양을 그리기 전에, 주어진 두 로그 곡선의 상대 위치를 읽는다."
+  ]
+}

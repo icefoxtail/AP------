@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "exp",
+        "kind": "EXPONENTIAL",
+        "base": "4",
+        "shiftX": "0",
+        "coefficients": [
+          "1",
+          "-1",
+          "3"
+        ],
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "color": "BLUE",
+        "label": "y=4^(-x)+3"
+      },
+      {
+        "id": "log",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "3",
+          "5",
+          "4"
+        ],
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -2,
+      2,
+      2,
+      8
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1
+      ],
+      "y": [
+        7
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "7",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "7",
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "caption": "반대쪽 끝에서 같은 최댓값을 갖는 두 함수",
+  "accessibilityDescription": "감소하는 지수함수는 왼쪽 끝 x=−1에서, 증가하는 로그함수는 오른쪽 끝 x=1에서 높이 7이 가장 크다.",
+  "newVisualInformation": [
+    "감소하는 지수함수는 왼쪽 끝 x=−1에서, 증가하는 로그함수는 오른쪽 끝 x=1에서 높이 7이 가장 크다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q10-1",
+      "condition": "같은 닫힌 구간의 지수·로그 그래프",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q10-2",
+      "condition": "두 끝점에서 확인하는 같은 최댓값",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "sourceQuote": "감소함수이므로 $x = -1$일 때 최댓값 $a = 4^1 +"
+}

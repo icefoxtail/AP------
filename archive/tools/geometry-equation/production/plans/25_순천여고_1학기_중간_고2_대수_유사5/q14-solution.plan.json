@@ -1,0 +1,84 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1.75,
+      1.75,
+      -0.6,
+      9.1
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "label": "y=f(x)",
+        "domain": [
+          "-8/5",
+          "8/5"
+        ],
+        "color": "BLUE",
+        "expression": "abs(5^abs(x)-5)"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "label": "y=4",
+        "domain": [
+          "-8/5",
+          "8/5"
+        ],
+        "color": "WARM",
+        "coefficients": [
+          "4",
+          "0"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1
+      ],
+      "y": [
+        4
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "C",
+          "x": "0",
+          "y": "4"
+        },
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$k = 4$: $3$개 ($x = 0$ 및 $|x| > 1$인 두 ",
+  "caption": "가운데 꼭짓점의 높이에서만 교점 세 개",
+  "accessibilityDescription": "짝함수 f는 x=±1에서 0이고 x=0에서 4이다. y=4를 그으면 가운데 (0,4)에서 한 번, 바깥 가지에서 왼쪽 및 오른쪽 한 번씩 만나 세 교점이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "가운데 꼭짓점의 높이에서만 교점 세 개",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수평선이 가운데의 두 교점을 하나로 합치는 높이"
+  ]
+}

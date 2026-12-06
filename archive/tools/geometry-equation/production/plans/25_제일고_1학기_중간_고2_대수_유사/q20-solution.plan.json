@@ -1,0 +1,132 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -20,
+      21
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1/4",
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "7"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "-4",
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "7"
+        ],
+        "label": "g(x)",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "1",
+          "style": "DASHED",
+          "label": "y=1"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "6",
+          "y": "17",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "-2",
+          "y": "-15",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "-3",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C",
+          "dashed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "poly",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "A와 B는 위쪽 지수곡선, C와 D는 아래쪽 지수곡선에 놓인다. 네 점의 좌표와 평행사변형의 대각선 AC를 표시한다.",
+  "accessibilityDescription": "A와 B는 위쪽 지수곡선, C와 D는 아래쪽 지수곡선에 놓인다. 네 점의 좌표와 평행사변형의 대각선 AC를 표시한다.",
+  "sourceQuote": "조건 (나)에 의하여 $$\\frac{x_A + x_B + x_",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "주어진 두 지수곡선과 공통 점근선",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.lines.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "구한 네 꼭짓점·평행사변형·대각선",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons.0",
+        "graphPlan.overlays.segments.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "A와 B는 위쪽 지수곡선, C와 D는 아래쪽 지수곡선에 놓인다. 네 점의 좌표와 평행사변형의 대각선 AC를 표시한다."
+  ]
+}

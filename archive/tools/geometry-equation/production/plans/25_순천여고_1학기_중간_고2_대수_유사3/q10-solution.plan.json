@@ -1,0 +1,72 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      8,
+      -4,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "coefficients": [
+          "3",
+          "1",
+          "2",
+          "2"
+        ],
+        "domain": [
+          "-199/100",
+          "8"
+        ],
+        "base": "10",
+        "color": "BLUE",
+        "label": "f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2"
+      ],
+      "y": [
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-1",
+          "y": "2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "\\text{점근선의 방정식은 }x=-2",
+  "caption": "증가 로그곡선은 (−1,2)를 지나고 수직점근선은 x=−2이다.",
+  "accessibilityDescription": "x가 −2보다 큰 영역에 그린 로그곡선은 (−1,2)를 거쳐 우상향한다. x>0에서 y>0이므로 제4사분면을 지나지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "상용로그의 밑·축 이동과 수직점근선 x=−2",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.axisTickValues.x[0]"
+      ]
+    },
+    {
+      "id": "point",
+      "condition": "점 (−1,2)",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "증가 로그곡선은 (−1,2)를 지나고 수직점근선은 x=−2이다."
+  ]
+}

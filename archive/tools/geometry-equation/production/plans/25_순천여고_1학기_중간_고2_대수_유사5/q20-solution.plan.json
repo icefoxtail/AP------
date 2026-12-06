@@ -1,0 +1,141 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4.25,
+      2.25,
+      -0.5,
+      6.45
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "label": "y=f(x)",
+        "domain": [
+          "-4",
+          "7/4"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "4",
+          "1",
+          "0"
+        ],
+        "base": "4"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "label": "y=g(x)",
+        "domain": [
+          "-4",
+          "7/4"
+        ],
+        "color": "WARM",
+        "coefficients": [
+          "2",
+          "1",
+          "0"
+        ],
+        "base": "2"
+      },
+      {
+        "id": "u",
+        "kind": "LINE",
+        "label": "y=4",
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "color": "GREEN",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "style": "DASHED"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "label": "y=k",
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "color": "VIOLET",
+        "coefficients": [
+          "1/4",
+          "0"
+        ],
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -3,
+        -2,
+        1
+      ],
+      "y": [
+        "1/4",
+        4
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "4"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "4"
+        },
+        {
+          "id": "C",
+          "x": "-2",
+          "y": "1/4"
+        },
+        {
+          "id": "D",
+          "x": "-3",
+          "y": "1/4"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "Q",
+          "points": [
+            "A",
+            "D",
+            "C",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "평행사변형이므로 대각선 $\\mathrm{AC}$와 $\\mathrm{B",
+  "caption": "두 수평 현이 같은 길이로 만든 평행사변형",
+  "accessibilityDescription": "해에서는 a=2이고 k=1/4이다. 위쪽 A(0,4), B(1,4)와 아래쪽 D(−3,1/4), C(−2,1/4)가 폭 1인 두 평행한 밑변을 만든다. 두 높이 차 15/4가 곧 넓이의 마지막 인자다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 수평 현이 같은 길이로 만든 평행사변형",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "ADCB의 수평 밑변 1과 높이 15/4를 분리"
+  ]
+}

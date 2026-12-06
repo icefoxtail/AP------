@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "h",
+        "kind": "RATIONAL",
+        "numerator": [
+          "16",
+          "0",
+          "1"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "12"
+        ],
+        "label": "y=x+16/x",
+        "color": "BLUE"
+      }
+    ],
+    "viewport": [
+      -1,
+      13,
+      -1,
+      15
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        4
+      ],
+      "y": [
+        8,
+        10
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "10",
+          "coordinates": true
+        },
+        {
+          "id": "M",
+          "x": "4",
+          "y": "8",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "b",
+          "slope": "0",
+          "intercept": "8",
+          "label": "y=8",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "등호는 $t = 4$일 때 성립)이므로\n   방",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "등호는 $t = 4$일 때 성립)이므로\n   방",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "caption": "치환 조건 t≥2에서 t+16/t가 8에 닿고 오른쪽 가지에서 8 이상의 모든 값을 갖는다.",
+  "accessibilityDescription": "치환 조건 t≥2에서 t+16/t가 8에 닿고 오른쪽 가지에서 8 이상의 모든 값을 갖는다.",
+  "newVisualInformation": [
+    "t≥2의 k=t+16/t. 보이는 창 밖으로도 함수는 연속 증가하고 무한히 커짐.",
+    "왼쪽 경계 (2,10), 최솟값 (4,8).",
+    "실근 존재 경계 k=8."
+  ]
+}

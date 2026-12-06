@@ -1,0 +1,84 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "wave",
+        "kind": "EXPRESSION",
+        "expression": "-cos(2*pi*x)",
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "top",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "WARM",
+        "label": "y=1",
+        "style": "DASHED"
+      },
+      {
+        "id": "bottom",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "GREEN",
+        "label": "y=-1",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      4.5,
+      -1.6,
+      1.6
+    ],
+    "axisTickValues": {
+      "x": [
+        4
+      ],
+      "y": []
+    }
+  },
+  "caption": "양 끝에서 낮은 높이로 돌아오는 파형의 개형",
+  "accessibilityDescription": "구간 0부터 4에서 위아래로 반복되는 곡선의 정성적 예이다. 그린 물결의 수는 문제에서 실제로 몇 번 반복되는지 뜻하지 않는다.",
+  "newVisualInformation": [
+    "구간 0부터 4에서 위아래로 반복되는 곡선의 정성적 예이다. 그린 물결의 수는 문제에서 실제로 몇 번 반복되는지 뜻하지 않는다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q21-1",
+      "condition": "원래 x 범위 안의 코사인 반복 개형",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "q21-2",
+      "condition": "최고·최저인 두 높이",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q21-3",
+      "condition": "식이나 실제 a값을 자동으로 쓰지 않음",
+      "mappedTo": "graphPlan.curves[0].hideLabel"
+    }
+  ],
+  "sourceQuote": "즉, $b = a - 1$이다.\n\n\n[그림]\n\n\n$0 \\le "
+}

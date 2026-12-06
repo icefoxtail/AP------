@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      10,
+      -11,
+      22
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "-8",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "10"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1",
+        "7",
+        "9"
+      ],
+      "y": [
+        "16"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "16",
+          "style": "DASHED",
+          "label": "y=16"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "9",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "7",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "포물선의 높이가 양수이며 16 이하인 구간의 경계는 −1, 1, 7, 9이다. 1과 7은 높이 0이므로 제외된다.",
+  "accessibilityDescription": "포물선의 높이가 양수이며 16 이하인 구간의 경계는 −1, 1, 7, 9이다. 1과 7은 높이 0이므로 제외된다.",
+  "sourceQuote": "이차함수 $f(x)$는 $(1, 0)$, $(7, 0)$을 지",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "로그 밑과 부등식을 높이 16으로 바꾼 기준",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.overlays.lines.0"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "두 열린 경계와 두 포함 경계",
+      "mappedTo": [
+        "graphPlan.axisTickValues.x",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 높이가 양수이며 16 이하인 구간의 경계는 −1, 1, 7, 9이다. 1과 7은 높이 0이므로 제외된다."
+  ]
+}

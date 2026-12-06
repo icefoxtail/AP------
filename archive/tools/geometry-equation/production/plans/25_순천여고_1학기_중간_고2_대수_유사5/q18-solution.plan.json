@@ -1,0 +1,145 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0.65,
+      6.35,
+      -0.17,
+      1.23
+    ],
+    "curves": [
+      {
+        "id": "s1",
+        "kind": "LINE",
+        "label": "y=f(x)",
+        "domain": [
+          "1",
+          "2"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "2",
+          "-1"
+        ]
+      },
+      {
+        "id": "s2",
+        "kind": "LINE",
+        "label": "y=f(x)",
+        "domain": [
+          "2",
+          "3"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "s3",
+        "kind": "LINE",
+        "label": "y=f(x)",
+        "domain": [
+          "3",
+          "4"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "s4",
+        "kind": "LINE",
+        "label": "y=f(x)",
+        "domain": [
+          "4",
+          "5"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "-4",
+          "1"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "s5",
+        "kind": "LINE",
+        "label": "y=f(x)",
+        "domain": [
+          "5",
+          "6"
+        ],
+        "color": "BLUE",
+        "coefficients": [
+          "6",
+          "-1"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "l",
+        "kind": "LOGARITHMIC",
+        "label": "y=g(x)",
+        "domain": [
+          "1",
+          "6"
+        ],
+        "color": "WARM",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "base": "44"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "y": [
+        1
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "각 구간 $[2m,\\ 2m+2]$ ($m$은 정수)마다 $(2m, 0",
+  "caption": "주기의 내려가는 한 구간과 뒤 이은 두 짝에서 교점 수 비교",
+  "accessibilityDescription": "밑이 44인 로그와 f의 초기 구간만 확대했다. 첫 [1,2]에서는 내리막에 교점 하나, [2,4] 및 [4,6]에서는 오르막과 내리막에 각각 하나씩 보인다. 실제 논증은 x=44 이전 모든 같은 모양의 구간에 반복한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주기의 내려가는 한 구간과 뒤 이은 두 짝에서 교점 수 비교",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "짧은 첫 구간의 1개와 이후 한 주기당 2개의 구조만 시각화"
+  ]
+}

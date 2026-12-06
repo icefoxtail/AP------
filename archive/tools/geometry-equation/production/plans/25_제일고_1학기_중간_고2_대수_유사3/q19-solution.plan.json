@@ -1,0 +1,75 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "12",
+          "-8",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "6",
+        "7",
+        "8"
+      ],
+      "y": []
+    },
+    "formula": "x^2-8x+12",
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 4,
+        "y": -4
+      },
+      {
+        "id": "I",
+        "x": 0,
+        "y": 12
+      }
+    ],
+    "referenceLines": [
+      {
+        "id": "upper",
+        "y": "16",
+        "intersectionX": [
+          "4-2*sqrt(5)",
+          "4+2*sqrt(5)"
+        ]
+      }
+    ]
+  },
+  "sourceQuote": "진수 조건 $x < 2$ 또는 $x > 6$과 연립하면 만족하는",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "세 점으로 정한 이차함수",
+      "mappedTo": "graphPlan.pieces[0]"
+    },
+    {
+      "id": "upper",
+      "condition": "로그부등식의 상한 높이 16",
+      "mappedTo": "graphPlan.referenceLines[0]"
+    },
+    {
+      "id": "integers",
+      "condition": "가로축 위이면서 높이 16 이하인 정수 위치",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    }
+  ],
+  "caption": "가로축보다 높고 높이 16의 가로선 이하인 부분을 찾는다.",
+  "accessibilityDescription": "가로절편 2와 6은 진수가 0이어서 제외한다. 높이 16 이하인 범위와 겹치는 정수는 0, 1, 7, 8이다.",
+  "newVisualInformation": [
+    "가로축의 엄격한 양수 조건과 위쪽의 포함 경계를 구별한다."
+  ]
+}

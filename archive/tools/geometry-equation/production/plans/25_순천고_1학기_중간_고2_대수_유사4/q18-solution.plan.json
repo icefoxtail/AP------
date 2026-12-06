@@ -1,0 +1,73 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "집합 A",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "5",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true,
+        "hideSetLabel": true
+      },
+      {
+        "kind": "SET",
+        "label": "집합 B",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "8",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true,
+        "hideSetLabel": true
+      },
+      {
+        "kind": "RESULT",
+        "label": "교집합",
+        "integerPoints": true,
+        "hideSetLabel": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "범위와 경계 비교"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "모든 원소의 합은 $2 + 3 + 4 + 5 =",
+      "mappedTo": [
+        "numberLine.rows.0",
+        "numberLine.rows.1",
+        "numberLine.rows.2"
+      ]
+    }
+  ],
+  "caption": "두 집합의 정수점을 겹쳐 공통 원소를 찾는다.",
+  "accessibilityDescription": "두 집합의 정수점을 겹쳐 공통 원소를 찾는다.",
+  "newVisualInformation": [
+    "A 정수 1~5.",
+    "B 정수 2~8.",
+    "두 집합 공통 정수 2~5."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "-1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "2/9"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "ratePi": "18",
+    "axisTickValues": {
+      "x": [
+        "1/18",
+        "1/9",
+        "1/6"
+      ],
+      "y": [
+        "-1",
+        "1"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "mid",
+        "y": "1/2",
+        "intersectionCount": 4,
+        "color": "WARM"
+      },
+      {
+        "id": "hi",
+        "y": "1",
+        "intersectionCount": 2,
+        "color": "GREEN"
+      }
+    ]
+  },
+  "caption": "처음 두 주기에서 세 높이를 비교",
+  "accessibilityDescription": "실제 a=18에서 처음 두 주기만 그렸다. 아래쪽 높이 −1에서는 구간의 양 끝도 교점이다. 중간 높이는 주기당 두 점, 높이 1은 주기당 한 점이다.",
+  "newVisualInformation": [
+    "실제 a=18에서 처음 두 주기만 그렸다. 아래쪽 높이 −1에서는 구간의 양 끝도 교점이다. 중간 높이는 주기당 두 점, 높이 1은 주기당 한 점이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q21-1",
+      "condition": "확정한 a=18의 파형과 처음 두 주기",
+      "mappedTo": "graphPlan.ratePi"
+    },
+    {
+      "id": "q21-2",
+      "condition": "중간·최고 높이 두 직선에서 교점 수, 최저 높이는 축 눈금으로 별도 표시",
+      "mappedTo": "graphPlan.referenceLines"
+    }
+  ],
+  "sourceQuote": "교점의 $x$좌표의 합을 $c$의 값에 따라 나누어 살펴보자."
+}

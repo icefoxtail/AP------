@@ -1,0 +1,108 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.3,
+      10.6,
+      -2.25,
+      2.3
+    ],
+    "curves": [
+      {
+        "id": "l",
+        "kind": "EXPRESSION",
+        "label": "y=u(x)",
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "BLUE",
+        "expression": "2^((4-x)/3)-2"
+      },
+      {
+        "id": "r",
+        "kind": "LOGARITHMIC",
+        "label": "y=v(x)",
+        "domain": [
+          "4",
+          "10"
+        ],
+        "color": "WARM",
+        "coefficients": [
+          "1",
+          "1",
+          "-2",
+          "-2"
+        ],
+        "base": "2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        4,
+        6,
+        10
+      ],
+      "y": [
+        -1,
+        1
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "B",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "6",
+          "y": "0"
+        },
+        {
+          "id": "J",
+          "x": "4",
+          "y": "-1"
+        },
+        {
+          "id": "T",
+          "x": "10",
+          "y": "1"
+        }
+      ],
+      "guides": [
+        {
+          "id": "j",
+          "from": "J",
+          "axis": "x"
+        },
+        {
+          "id": "t",
+          "from": "T",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$\\mathrm{A}(6,\\ 0)$이다.\n2) $x < 4$일 때: ",
+  "caption": "서로 다른 두 조각의 x절편 간격과 경계에서의 연결",
+  "accessibilityDescription": "왼쪽 지수 가지의 x절편은 1이고 오른쪽 로그 가지의 x절편은 6이다. 두 조각은 x=4, 높이 −1에서 연결된다. 검증점 (10,1)은 a=2에서 f(10)=a/2이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "서로 다른 두 조각의 x절편 간격과 경계에서의 연결",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "공통 경계와 두 절편 사이 거리를 분리해 읽음"
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      3.4,
+      13.55,
+      -0.6,
+      2.85
+    ],
+    "curves": [
+      {
+        "id": "r",
+        "kind": "LINE",
+        "label": "y=1",
+        "domain": [
+          "4",
+          "13"
+        ],
+        "color": "VIOLET",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "y": [
+        1,
+        2
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P4",
+          "x": "4",
+          "y": "1",
+          "unnamed": true,
+          "color": "BLUE"
+        },
+        {
+          "id": "P5",
+          "x": "5",
+          "y": "1",
+          "unnamed": true,
+          "color": "BLUE"
+        },
+        {
+          "id": "P6",
+          "x": "6",
+          "y": "0",
+          "unnamed": true,
+          "color": "BLUE"
+        },
+        {
+          "id": "P7",
+          "x": "7",
+          "y": "1",
+          "unnamed": true,
+          "color": "BLUE"
+        },
+        {
+          "id": "P8",
+          "x": "8",
+          "y": "0",
+          "unnamed": true,
+          "color": "BLUE"
+        },
+        {
+          "id": "P9",
+          "x": "9",
+          "y": "1",
+          "unnamed": true,
+          "color": "GREEN"
+        },
+        {
+          "id": "P10",
+          "x": "10",
+          "y": "2",
+          "unnamed": true,
+          "color": "WARM"
+        },
+        {
+          "id": "P11",
+          "x": "11",
+          "y": "1",
+          "unnamed": true,
+          "color": "GREEN"
+        },
+        {
+          "id": "P12",
+          "x": "12",
+          "y": "2",
+          "unnamed": true,
+          "color": "WARM"
+        },
+        {
+          "id": "P13",
+          "x": "13",
+          "y": "1",
+          "unnamed": true,
+          "color": "BLUE"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "n",
+      "y": "y"
+    }
+  },
+  "sourceQuote": "$2f(n) = f(n+1)$이 성립하려면 $f(n) = 1$이고 $",
+  "caption": "정수점의 개수가 다음 n에서 두 배가 되는지 비교",
+  "accessibilityDescription": "점의 높이는 f(n), 즉 실수 n제곱근의 개수이다. 점끼리는 연결하지 않았다. 9→10 및 11→12에서만 1에서 2로 올라간다. 높이 0인 n=6,8의 다음 값은 1이라 연속한 0이 아니다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정수점의 개수가 다음 n에서 두 배가 되는지 비교",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이산 함수 비교는 점만 표시하며 두 배가 되는 이웃쌍을 구별"
+  ]
+}

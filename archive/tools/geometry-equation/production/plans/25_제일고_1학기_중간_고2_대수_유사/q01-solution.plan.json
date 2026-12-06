@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -4,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/16",
+          "5"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "1/2",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/16",
+          "5"
+        ],
+        "label": "g(x)",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "대표 밑 2와 1/2인 로그함수는 모두 (1,0)을 지나며 y축에 가까워진다. 증가와 감소의 방향은 서로 다르다.",
+  "accessibilityDescription": "대표 밑 2와 1/2인 로그함수는 모두 (1,0)을 지나며 y축에 가까워진다. 증가와 감소의 방향은 서로 다르다.",
+  "sourceQuote": "로그함수 $y = \\log_a x$ ($a>0, a\\neq 1",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "밑에 따른 증가/감소와 양의 x 정의역",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "공통 점 (1,0)과 y축",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대표 밑 2와 1/2인 로그함수는 모두 (1,0)을 지나며 y축에 가까워진다. 증가와 감소의 방향은 서로 다르다."
+  ]
+}

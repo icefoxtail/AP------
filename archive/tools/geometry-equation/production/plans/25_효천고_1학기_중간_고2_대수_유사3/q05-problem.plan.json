@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "3",
+        "shiftX": "1",
+        "coefficients": [
+          "1",
+          "1",
+          "4"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=4",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -5,
+      3,
+      2,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "0",
+          "y": "13/3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "주어진 높이와 증가하는 그래프",
+  "accessibilityDescription": "증가하는 곡선이 점 (0,13/3)을 지나고 수평 점근선 y=4에 접근한다. 선택지의 식이나 밑은 적지 않았다.",
+  "newVisualInformation": [
+    "증가하는 곡선이 점 (0,13/3)을 지나고 수평 점근선 y=4에 접근한다. 선택지의 식이나 밑은 적지 않았다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q5-1",
+      "condition": "주어진 수평 점근선",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "q5-2",
+      "condition": "문제에서 준 통과점",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "q5-3",
+      "condition": "답을 포함하는 완성식 자동 라벨 숨김",
+      "mappedTo": "graphPlan.curves[0].hideLabel"
+    }
+  ],
+  "sourceQuote": "점근선이 직선 $y = 4$이고 점 $\\left(0,\\ \\df"
+}

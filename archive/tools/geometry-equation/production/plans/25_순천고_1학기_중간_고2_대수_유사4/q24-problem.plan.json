@@ -1,0 +1,110 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "9",
+        "shiftX": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "21/4"
+        ],
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "f"
+        },
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "9",
+        "coefficients": [
+          "1",
+          "1",
+          "-4",
+          "0"
+        ],
+        "domain": [
+          "17/4",
+          "15"
+        ],
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "g"
+        },
+        "color": "WARM"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "14",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "15"
+        ],
+        "label": "y=-x+14",
+        "color": "GREEN"
+      }
+    ],
+    "viewport": [
+      -2,
+      16,
+      -3,
+      17
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "5",
+          "y": "9"
+        },
+        {
+          "id": "B",
+          "x": "13",
+          "y": "1"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "14"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "아래 그림과 같이 두 함수 $y = a^{x-4",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "아래 그림과 같이 두 함수 $y = a^{x-4",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "caption": "증가하는 지수·로그 곡선이 내리막 직선을 만나고 교점 A, B 및 y축 교점 C가 표시된다.",
+  "accessibilityDescription": "증가하는 지수·로그 곡선이 내리막 직선을 만나고 교점 A, B 및 y축 교점 C가 표시된다.",
+  "newVisualInformation": [
+    "두 곡선은 이름 f,g만, 발문의 직선 식만 표시. 밑·계수 수치와 점근선 라벨은 숨긴다.",
+    "주어진 A,B,C의 이름만. 해설의 M 및 좌표 표시는 없다."
+  ]
+}

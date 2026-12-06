@@ -1,0 +1,110 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      1.25,
+      -1,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "5",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "5/4"
+        ],
+        "label": "f(x)",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "5",
+        "coefficients": [
+          "1",
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "5/4"
+        ],
+        "label": "g(x)",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1/2",
+        "1"
+      ],
+      "y": [
+        "1",
+        "5"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "5",
+          "style": "DASHED",
+          "label": "y=5"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "1/2",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "수직 이동들을 없애고 같은 높이 1과 5를 비교하면, 두 지수곡선의 가로 변화량은 각각 1과 1/2이다.",
+  "accessibilityDescription": "수직 이동들을 없애고 같은 높이 1과 5를 비교하면, 두 지수곡선의 가로 변화량은 각각 1과 1/2이다.",
+  "sourceQuote": "$\\begin{aligned} \\text{① } & y=5^{",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "이동을 걷어낸 5^x와 5^(2x)",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "같은 두 높이에 대응하는 x 간격 비교",
+      "mappedTo": [
+        "graphPlan.overlays.lines.0",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수직 이동들을 없애고 같은 높이 1과 5를 비교하면, 두 지수곡선의 가로 변화량은 각각 1과 1/2이다."
+  ]
+}

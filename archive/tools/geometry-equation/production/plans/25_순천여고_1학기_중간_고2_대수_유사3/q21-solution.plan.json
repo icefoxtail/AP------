@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.6,
+      4,
+      -10,
+      -4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-8",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "g(t)"
+      }
+    ],
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [
+        "1",
+        "3"
+      ],
+      "y": [
+        "-9",
+        "-5"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-8",
+          "marker": "OPEN",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "1",
+          "y": "-9",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "-5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "축 $t = 1$로부터 가장 먼 경계 $t = 3$",
+  "caption": "치환 t=3^x로 얻은 포물선의 범위는 0<t≤3이다. t=1에서 최소 −9, t=3에서 최대 −5이다.",
+  "accessibilityDescription": "왼쪽 끝 (0,−8)은 제외되고 오른쪽 끝 (3,−5)은 포함된다. 꼭짓점은 (1,−9)이다.",
+  "sourceConditions": [
+    {
+      "id": "sub",
+      "condition": "치환 후 정의역 0<t≤3",
+      "mappedTo": [
+        "graphPlan.curves[0].domain",
+        "graphPlan.overlays.points[0].marker"
+      ]
+    },
+    {
+      "id": "vertex",
+      "condition": "포물선의 꼭짓점 (1,−9)",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "ends",
+      "condition": "(0,−8) 미포함, (3,−5) 포함",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "치환 t=3^x로 얻은 포물선의 범위는 0<t≤3이다. t=1에서 최소 −9, t=3에서 최대 −5이다."
+  ]
+}

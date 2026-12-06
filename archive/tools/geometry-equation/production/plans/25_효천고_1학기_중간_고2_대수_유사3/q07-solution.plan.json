@@ -1,0 +1,120 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "orig",
+        "kind": "EXPONENTIAL",
+        "base": "5",
+        "shiftX": "0",
+        "coefficients": [
+          "1",
+          "1",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "6/5"
+        ],
+        "color": "BLUE",
+        "label": "y=5^x"
+      },
+      {
+        "id": "reflected",
+        "kind": "EXPONENTIAL",
+        "base": "5",
+        "shiftX": "0",
+        "coefficients": [
+          "1",
+          "-1",
+          "0"
+        ],
+        "domain": [
+          "-6/5",
+          "2"
+        ],
+        "color": "GREEN",
+        "label": "y=5^(-x)"
+      },
+      {
+        "id": "moved",
+        "kind": "EXPONENTIAL",
+        "base": "5",
+        "shiftX": "0",
+        "coefficients": [
+          "1",
+          "-1",
+          "-4"
+        ],
+        "domain": [
+          "-6/5",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=5^(-x)-4"
+      },
+      {
+        "id": "asy",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "color": "VIOLET",
+        "label": "y=-4",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -3,
+      4,
+      -6,
+      9
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        -3
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-3",
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "caption": "y축 대칭 후 아래로 이동한 지수함수",
+  "accessibilityDescription": "원래 증가곡선은 y축 대칭 후 감소곡선이 된다. 거기서 아래로 네 칸 옮기면 y절편 1이 −3으로 이동하고 점근선은 y=−4가 된다.",
+  "newVisualInformation": [
+    "원래 증가곡선은 y축 대칭 후 감소곡선이 된다. 거기서 아래로 네 칸 옮기면 y절편 1이 −3으로 이동하고 점근선은 y=−4가 된다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q7-1",
+      "condition": "원함수·대칭한 함수·평행이동한 함수",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "q7-2",
+      "condition": "두 y절편의 위치",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "sourceQuote": "주어진 함수 $y = 5^{-x} - 4$는 $y = 5^x$"
+}

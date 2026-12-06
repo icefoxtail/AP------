@@ -1,0 +1,142 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "2"
+        ],
+        "shiftX": "4",
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=2^(x-4)+2"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "-1",
+          "-1",
+          "2"
+        ],
+        "shiftX": "4",
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=2-2^(4-x)",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      -0.16,
+      8.15,
+      -14.5,
+      16.5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "7",
+          "y": "10",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "-6",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "1",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        },
+        {
+          "id": "BD",
+          "from": "B",
+          "to": "D",
+          "dashed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "area",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "네 점의 좌표는 $\\mathrm{A}(7,\\ 10)$, $\\ma",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "주어진 두 점대칭 지수곡선",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "points",
+      "condition": "무게중심 및 평행사변형으로 구한 네 꼭짓점",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "region",
+      "condition": "대각선 BD가 나누는 평행사변형",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    }
+  ],
+  "caption": "두 지수곡선 위의 네 점과 세로 대각선 BD를 표시했다.",
+  "accessibilityDescription": "B와 D의 가로좌표는 모두 4이고, A와 C는 그 대각선의 양쪽에 가로로 각각 3만큼 떨어져 있다. 두 삼각형을 더하여 같은 넓이를 구할 수 있다.",
+  "newVisualInformation": [
+    "연립해서 정한 꼭짓점을 실제 도형에 대응하고 넓이의 방향을 확인한다."
+  ]
+}
