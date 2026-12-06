@@ -1,0 +1,54 @@
+{
+  "capability": "composite-panels-v1",
+  "chain": "number-line-figure-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "식에서 얻은 경계를 −1과 비교"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "variable": "x",
+          "rows": [
+            {
+              "kind": "SET",
+              "label": "주어진 해",
+              "pieces": [
+                {
+                  "lo": null,
+                  "hi": {
+                    "value": "-1",
+                    "state": "CLOSED"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "수직선에 나타낸 일차부등식의 해가 $x \\le -1$",
+  "caption": "음수로 나누면 해의 방향이 왼쪽으로 바뀐다. 닫힌 경계 −1은 (b+4)/(3+a)와 같다.",
+  "accessibilityDescription": "수직선의 −1에는 닫힌 점이 있고 왼쪽만 칠했다. 이 점을 일차부등식을 풀어 얻은 경계 (b+4)/(3+a)와 같다고 놓는다.",
+  "sourceConditions": [
+    {
+      "id": "direction",
+      "condition": "≤에 대응하는 왼쪽 반직선, −1 닫힘",
+      "mappedTo": [
+        "panels[0].plan.numberLine.rows[0].pieces[0]"
+      ]
+    },
+    {
+      "id": "comparison",
+      "condition": "기호로 얻은 경계를 −1과 비교",
+      "mappedTo": [
+        "panels[0].caption.text"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "음수로 나누면 해의 방향이 왼쪽으로 바뀐다. 닫힌 경계 −1은 (b+4)/(3+a)와 같다."
+  ]
+}

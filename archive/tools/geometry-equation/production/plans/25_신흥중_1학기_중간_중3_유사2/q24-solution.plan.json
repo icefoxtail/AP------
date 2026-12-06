@@ -1,0 +1,56 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "label": "ac=6, bd=5",
+      "children": [
+        {
+          "label": "a=1, c=6",
+          "children": [
+            {
+              "label": "b=1, d=5 → 11"
+            },
+            {
+              "label": "b=5, d=1 → 31"
+            }
+          ]
+        },
+        {
+          "label": "a=2, c=3",
+          "children": [
+            {
+              "label": "b=1, d=5 → 13"
+            },
+            {
+              "label": "b=5, d=1 → 17"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "두 인수의 계수를 정한 뒤 두 상수 배치 비교",
+  "accessibilityDescription": "인수 전체 순서를 바꾼 경우는 중복이어서 두 묶음만 비교한다. a,c가 1,6이면 A는 11·31이고, 2,3이면 13·17이다.",
+  "newVisualInformation": [
+    "인수 전체 순서를 바꾼 경우는 중복이어서 두 묶음만 비교한다. a,c가 1,6이면 A는 11·31이고, 2,3이면 13·17이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q24-1",
+      "condition": "인수 교환을 제외한 두 a,c 조합",
+      "mappedTo": "chart.root.children"
+    },
+    {
+      "id": "q24-2",
+      "condition": "a=1,c=6일 때 b,d의 두 배치",
+      "mappedTo": "chart.root.children[0].children"
+    },
+    {
+      "id": "q24-3",
+      "condition": "a=2,c=3일 때 b,d의 두 배치",
+      "mappedTo": "chart.root.children[1].children"
+    }
+  ],
+  "sourceQuote": "두 식의 순서를 바꾸어도 $ad + bc$의 집합은 같으므로 "
+}

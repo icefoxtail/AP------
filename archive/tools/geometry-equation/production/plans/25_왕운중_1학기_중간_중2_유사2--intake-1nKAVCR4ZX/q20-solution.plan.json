@@ -1,0 +1,94 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "0",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "경계값 범위",
+        "hideSetLabel": true
+      },
+      {
+        "kind": "POINTS",
+        "label": "항상 선택",
+        "points": [
+          {
+            "id": "C",
+            "value": "0",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "D",
+            "value": "1",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "E",
+            "value": "2",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "항상 제외",
+        "points": [
+          {
+            "id": "A",
+            "value": "-2",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "B",
+            "value": "-1",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "x>t에서 큰 세 후보만 남는 경계값 t의 범위",
+  "accessibilityDescription": "t=1−n이라 둔다. 경계값 t는 −1에서 포함되지만 0에 닿으면 x=0이 제외되므로 0에서는 열린다. 이 범위의 어느 t에서도 x=0,1,2만 t보다 크고 −2,−1은 제외된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "경계값 t의 닫힌 왼끝 −1과 열린 오른끝 0",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "세 포함 후보와 두 제외 후보",
+      "mappedTo": [
+        "numberLine.rows.1.points",
+        "numberLine.rows.2.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "임계값 t가 움직이지만 선택되는 x 세 개는 바뀌지 않음"
+  ]
+}

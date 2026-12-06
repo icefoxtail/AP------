@@ -1,0 +1,81 @@
+{
+  "capability": "composite-panels-v1",
+  "chain": "number-line-figure-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "4 제외, 가장 큰 자연수 3"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "variable": "x",
+          "rows": [
+            {
+              "kind": "SET",
+              "label": "부등식의 해",
+              "pieces": [
+                {
+                  "lo": null,
+                  "hi": {
+                    "value": "4",
+                    "state": "OPEN"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "POINTS",
+              "label": "자연수 해",
+              "points": [
+                {
+                  "id": "N0",
+                  "value": "1",
+                  "style": "FILLED",
+                  "showValue": true,
+                  "hideName": true
+                },
+                {
+                  "id": "N1",
+                  "value": "2",
+                  "style": "FILLED",
+                  "showValue": true,
+                  "hideName": true
+                },
+                {
+                  "id": "N2",
+                  "value": "3",
+                  "style": "FILLED",
+                  "showValue": true,
+                  "hideName": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceQuote": "만족시키는 자연수 $x$는 $1, 2, 3$이므로",
+  "caption": "4에는 열린 점을 찍는다. 범위 안의 자연수는 1, 2, 3이므로 가장 큰 수는 3이다.",
+  "accessibilityDescription": "첫째 줄은 4를 제외한 왼쪽 범위이며, 둘째 줄에는 자연수 1, 2, 3만을 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "bound",
+      "condition": "x<4인 열린 해집합",
+      "mappedTo": [
+        "panels[0].plan.numberLine.rows[0].pieces[0]"
+      ]
+    },
+    {
+      "id": "ints",
+      "condition": "범위 안 자연수 1 2 3",
+      "mappedTo": [
+        "panels[0].plan.numberLine.rows[1].points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "4에는 열린 점을 찍는다. 범위 안의 자연수는 1, 2, 3이므로 가장 큰 수는 3이다."
+  ]
+}

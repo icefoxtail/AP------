@@ -1,0 +1,80 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "예산 조건",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "9/2",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "hideSetLabel": true
+      },
+      {
+        "kind": "POINTS",
+        "label": "구매 권수",
+        "band": false,
+        "within": 1,
+        "points": [
+          {
+            "id": "P0",
+            "value": "1",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "P1",
+            "value": "2",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "P2",
+            "value": "3",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "P3",
+            "value": "4",
+            "hideName": true,
+            "showValue": false
+          },
+          {
+            "id": "P4",
+            "value": "5",
+            "hideName": true,
+            "showValue": false
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "열린 경계 확인"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최대 $4$권까지 살 수 있다. 즉, $A = ",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.1.within"
+      ]
+    }
+  ],
+  "caption": "4.5보다 작은 자연수 중 구매할 수 있는 가장 큰 권수를 찾는다.",
+  "accessibilityDescription": "4.5보다 작은 자연수 중 구매할 수 있는 가장 큰 권수를 찾는다.",
+  "newVisualInformation": [
+    "예산 부등식 b<9/2, 열린 경계.",
+    "권수 1~4는 가능, 5는 불가."
+  ]
+}

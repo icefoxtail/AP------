@@ -1,0 +1,36 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "2",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "부등식의 해",
+        "hideSetLabel": true
+      }
+    ]
+  },
+  "caption": "2를 포함하고 왼쪽으로 이어지는 해의 수직선",
+  "accessibilityDescription": "x≤2의 해를 그렸다. 수직선의 2에는 빈 원이 아니라 채운 점을 놓고, 2보다 작은 모든 x를 포함하도록 왼쪽으로 화살표를 뻗는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문이 채점하는 수직선의 2 포함과 왼쪽 방향",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해의 그래픽 표현으로 채운 원과 왼쪽 반직선을 모두 제공"
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "J",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "axis",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "L",
+          "R"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "inter",
+        "op": "INTERSECTION",
+        "inputs": [
+          "axis",
+          "circle"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "inter"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "A",
+            "V"
+          ],
+          "sign": -1
+        }
+      },
+      {
+        "id": "Q",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "inter"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "A",
+            "V"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "hyp",
+        "op": "SEGMENT_LENGTH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "SCALAR",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "P",
+    "Q",
+    "L",
+    "R",
+    "V",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "M"
+  ],
+  "hiddenPointNames": [
+    "L",
+    "R",
+    "V",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "M"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "axisLine",
+      "refs": [
+        "L",
+        "R"
+      ]
+    },
+    {
+      "id": "gL",
+      "refs": [
+        "A",
+        "V"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "gZero",
+      "refs": [
+        "I",
+        "J"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "gOne",
+      "refs": [
+        "K",
+        "M"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "gTop",
+      "refs": [
+        "V",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "gMiddle",
+      "refs": [
+        "G",
+        "H"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 610,
+    "height": 490
+  },
+  "rightAngles": [
+    {
+      "id": "rB",
+      "refs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "base",
+        "ownerSegment": "AB",
+        "text": "3",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "height",
+        "ownerSegment": "BC",
+        "text": "2",
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "givenA",
+        "at": [
+          -1,
+          -0.6
+        ],
+        "text": "-1",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "leftValue",
+        "at": [
+          -4.6,
+          -0.82
+        ],
+        "text": "Q = −1 − √13",
+        "labelKind": "TEXT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "rightValue",
+        "at": [
+          2.63,
+          -0.82
+        ],
+        "text": "P = −1 + √13",
+        "labelKind": "TEXT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "facts": [
+      {
+        "kind": "ON_CIRCLE",
+        "circle": "circle",
+        "points": [
+          "C",
+          "P",
+          "Q"
+        ]
+      }
+    ]
+  },
+  "scalarLabels": [
+    {
+      "nodeId": "hyp",
+      "ownerSegment": "AC",
+      "prefix": ""
+    }
+  ],
+  "sourceQuote": "점 $A(-1)$을 중심으로 반지름 $\\sqrt{13}$인 원을",
+  "sourceConditions": [
+    {
+      "id": "grid",
+      "condition": "삼각형 뒤에 단위 1의 모눈",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "triangle",
+      "condition": "AB=3, BC=2이며 B가 직각",
+      "mappedTo": "planeMarks.expressionLabels"
+    },
+    {
+      "id": "center",
+      "condition": "A가 -1인 원의 중심",
+      "mappedTo": "planeMarks.textLabels[0]"
+    },
+    {
+      "id": "cross",
+      "condition": "원의 수직선 교점은 오른쪽 P, 왼쪽 Q",
+      "mappedTo": "planeMarks.facts[0]"
+    },
+    {
+      "id": "radius",
+      "condition": "빗변이자 원의 정확한 반지름",
+      "mappedTo": "scalarLabels[0]"
+    },
+    {
+      "id": "roots",
+      "condition": "수직선 위 P와 Q의 좌표",
+      "mappedTo": "planeMarks.textLabels"
+    }
+  ],
+  "caption": "중심 A에서 수직선의 두 교점까지 거리는 빗변 AC와 같다.",
+  "accessibilityDescription": "빗변과 같은 반지름은 루트13이다. A의 좌표 -1에서 오른쪽 P까지 루트13을 더하고 왼쪽 Q까지 루트13을 뺀다.",
+  "newVisualInformation": [
+    "빗변이 원의 반지름이며 두 교점이 중심의 반대쪽에 놓임을 보여 준다."
+  ]
+}

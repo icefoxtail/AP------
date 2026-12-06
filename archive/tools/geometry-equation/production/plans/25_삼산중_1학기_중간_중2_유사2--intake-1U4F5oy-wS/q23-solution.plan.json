@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "mine",
+        "kind": "LINE",
+        "coefficients": [
+          "135",
+          "7/5"
+        ],
+        "domain": [
+          "19",
+          "24"
+        ],
+        "label": "y=135+7x/5",
+        "color": "BLUE"
+      },
+      {
+        "id": "theirs",
+        "kind": "LINE",
+        "coefficients": [
+          "30",
+          "31/5"
+        ],
+        "domain": [
+          "19",
+          "24"
+        ],
+        "label": "y=30+31x/5",
+        "color": "WARM"
+      }
+    ],
+    "viewport": [
+      18,
+      25,
+      145,
+      182
+    ],
+    "axisTickValues": {
+      "x": [
+        21,
+        22
+      ],
+      "y": [
+        160,
+        170
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "175/8",
+          "y": "1325/8",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "b",
+          "x": "175/8",
+          "style": "DASHED",
+          "label": "x=175/8"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "자급제 알뜰 요금제가 더 저렴해야 하므로 일차부",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "자급제 알뜰 요금제가 더 저렴해야 하므로 일차부",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "caption": "두 요금제의 총비용(만원)이 같아지는 시점과 21개월·22개월의 차이를 비교한다.",
+  "accessibilityDescription": "두 요금제의 총비용(만원)이 같아지는 시점과 21개월·22개월의 차이를 비교한다.",
+  "newVisualInformation": [
+    "y=135+1.4x는 자급제, y=30+6.2x는 일반약정의 총비용(만원).",
+    "정확한 교점 x=175/8, 비용 1325/8만원. 두 직선의 낮은 쪽이 이 점에서 바뀜.",
+    "경계 양쪽 자연수 21과 22개월 비교."
+  ]
+}

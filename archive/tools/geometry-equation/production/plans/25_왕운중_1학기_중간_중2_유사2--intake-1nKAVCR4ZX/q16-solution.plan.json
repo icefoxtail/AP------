@@ -1,0 +1,98 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-1",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "부등식의 해",
+        "hideSetLabel": true
+      },
+      {
+        "kind": "POINTS",
+        "label": "주어진 해",
+        "points": [
+          {
+            "id": "A",
+            "value": "-3",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "B",
+            "value": "-2",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "C",
+            "value": "-1",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "해가 아님",
+        "points": [
+          {
+            "id": "D",
+            "value": "0",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "E",
+            "value": "1",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "F",
+            "value": "2",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "닫힌 경계를 포함해 여섯 후보 중 왼쪽의 세 값만 선택",
+  "accessibilityDescription": "x≤−1인 왼쪽 범위에서 경계 −1은 채운 점이다. 실제 주어진 값에서 −3,−2,−1만 해이고 0,1,2는 범위 밖이라 제외한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부등식 전체 해가 왼쪽이고 −1을 포함",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "발문의 유한 후보를 포함·제외로 분리",
+      "mappedTo": [
+        "numberLine.rows.1.points",
+        "numberLine.rows.2.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "실수 해집합과 합을 계산할 주어진 후보를 구별"
+  ]
+}

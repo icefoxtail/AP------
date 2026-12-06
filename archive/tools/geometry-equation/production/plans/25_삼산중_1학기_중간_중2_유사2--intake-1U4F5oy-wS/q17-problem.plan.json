@@ -1,0 +1,40 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "주어진 범위",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-3",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "hideSetLabel": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "열린 경계 확인"
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "경계점 $-3$에 빈 동그라미를 표시하고 왼쪽으",
+      "mappedTo": [
+        "numberLine.rows.0.pieces"
+      ]
+    }
+  ],
+  "caption": "주어진 수직선에는 -3의 빈 동그라미와 왼쪽 반직선만 표시한다.",
+  "accessibilityDescription": "주어진 수직선에는 -3의 빈 동그라미와 왼쪽 반직선만 표시한다.",
+  "newVisualInformation": [
+    "문제에 명시된 x<−3. 상수 a와 해설에서 구할 식은 표시하지 않는다."
+  ]
+}

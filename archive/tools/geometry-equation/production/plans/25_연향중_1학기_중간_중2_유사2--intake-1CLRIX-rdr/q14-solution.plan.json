@@ -1,0 +1,83 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원기둥 A",
+        "math": "r^2h"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 3,
+            "height": 3
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom",
+            "label": "r"
+          },
+          {
+            "height": true,
+            "label": "h"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "원기둥 B",
+        "math": "(2r/3)^2(3h)"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 2,
+            "height": 9
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom",
+            "label": "\\frac{2r}{3}"
+          },
+          {
+            "height": true,
+            "label": "3h"
+          }
+        ]
+      }
+    }
+  ],
+  "sourceQuote": "길이는 $\\dfrac{2}{3}r$,",
+  "caption": "원기둥 B의 반지름은 A의 2/3배, 높이는 3배이다. 반지름 비를 제곱한 뒤 높이 비를 곱하면 B의 부피가 A의 4/3배다.",
+  "accessibilityDescription": "왼쪽 원기둥 A에 반지름 r과 높이 h, 오른쪽 B에 반지름 2r/3과 높이 3h를 표시했다. 그림 아래 두 식은 부피를 원주율로 나눈 값이다.",
+  "sourceConditions": [
+    {
+      "id": "a",
+      "condition": "A의 반지름 r과 높이 h, 부피/π가 r²h",
+      "mappedTo": [
+        "panels[0].plan.dims[0]",
+        "panels[0].plan.dims[1]",
+        "panels[0].caption.math"
+      ]
+    },
+    {
+      "id": "b",
+      "condition": "B의 반지름 2r/3과 높이 3h, 부피/π를 비교",
+      "mappedTo": [
+        "panels[1].plan.dims[0]",
+        "panels[1].plan.dims[1]",
+        "panels[1].caption.math"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 원기둥을 나란히 보면서 반지름 비는 제곱되고 높이 비는 그대로 곱해짐을 구별한다."
+  ]
+}

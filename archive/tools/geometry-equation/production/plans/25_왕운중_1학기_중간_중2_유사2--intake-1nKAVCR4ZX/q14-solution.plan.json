@@ -1,0 +1,49 @@
+{
+  "capability": "solid-figure-v1",
+  "solidCaption": {
+    "text": "원뿔의 높이와 밑면"
+  },
+  "solids": [
+    {
+      "kind": "CONE",
+      "radius": 3,
+      "height": 6,
+      "baseFill": {
+        "fill": "LIGHT",
+        "face": "BOTTOM",
+        "label": "S"
+      }
+    }
+  ],
+  "dims": [
+    {
+      "height": true,
+      "label": "h",
+      "side": "LEFT"
+    }
+  ],
+  "sourceQuote": "원뿔의 높이를 $h$라 하면, $($원뿔의 부피$) = \\dfrac",
+  "caption": "입체의 밑면과 꼭짓점에서의 수직 높이를 구별",
+  "accessibilityDescription": "원뿔의 밑넓이는 S=6xy²이고 주어진 부피는 18x³y⁴이다. 그림의 세로 높이 h는 밑면에 수직인 거리로, 옆면 모선의 길이와 다르다. 원뿔의 크기는 모식도이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 밑넓이에 대응하는 색칠된 밑면",
+      "mappedTo": [
+        "solids.0.baseFill"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "모선이 아닌 위아래의 실제 수직 높이 h",
+      "mappedTo": [
+        "dims.0.height",
+        "dims.0.label",
+        "dims.0.side"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "밑넓이와 높이의 곱의 삼분의 일이 부피"
+  ]
+}

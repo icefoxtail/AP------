@@ -1,0 +1,89 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "n",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "기준값",
+        "points": [
+          {
+            "id": "C",
+            "value": "100",
+            "style": "TICK",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "통과 후보",
+        "points": [
+          {
+            "id": "A",
+            "value": "63",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "B",
+            "value": "126",
+            "style": "FILLED",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "정수 조건 탈락",
+        "points": [
+          {
+            "id": "D",
+            "value": "84",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          },
+          {
+            "id": "E",
+            "value": "105",
+            "style": "CROSS",
+            "hideName": true,
+            "showValue": true
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "100 근처의 21의 배수 중 정수 조건에 어긋나는 후보 제외",
+  "accessibilityDescription": "가까운 네 후보 63,84,105,126 중 84는 12로, 105는 35로 나누었을 때 정수라 제외한다. 남는 63과 126의 거리는 각각 37과 26이므로 126이 더 가깝다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "100을 비교 기준으로 표시",
+      "mappedTo": [
+        "numberLine.rows.0.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "남는 양쪽 후보 63과 126",
+      "mappedTo": [
+        "numberLine.rows.1.points"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "더 가깝더라도 제외해야 할 84와 105",
+      "mappedTo": [
+        "numberLine.rows.2.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "21의 배수 조건만으로 충분하지 않고 두 분수 모두 정수 아님 조건을 적용"
+  ]
+}
