@@ -101,6 +101,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/기하_156_삼수선의정리의활용-실생활활용_고2_유형은행1/q03-problem-manual.svg",
+    "imageAlt": "지면 위의 A와 B를 잇는 지름 AB=25 m인 원과 원주 위의 점 C, BC=15 m, 그리고 A에서 지면에 수직으로 선 게양대 PA를 나타낸다. P와 B, P와 C가 연결되고 B에서 각 PBC는 60도이다. 그림은 실제 비율을 나타내지 않는 배치 모식도이다.",
+    "imageCaption": "지면 위 원과 게양대 PA의 공간 배치 모식도",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_156_삼수선의정리의활용-실생활활용_고2_유형은행1/q03-problem.plan.json",
     "category": "공간도형 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -119,7 +124,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "지면 위의 점 $\\mathrm{A}$에 국기 게양대 $\\mathrm{PA}$가 지면과 수직으로 서 있다. 지면에서 점 $\\mathrm{A}$로부터 $25\\,\\mathrm{m}$ 떨어진 지점에 점 $\\mathrm{B}$를 잡고 선분 $\\mathrm{AB}$를 지름으로 하는 원을 그렸더니, 원 위의 한 점 $\\mathrm{C}$와 게양대의 꼭대기 점 $\\mathrm{P}$에 대하여 $\\overline{\\mathrm{BC}} = 15\\,\\mathrm{m}$, $\\angle\\mathrm{PBC} = 60^\\circ$이다. 이때 국기 게양대의 높이 $\\overline{\\mathrm{PA}}$는? (단, 단위는 $\\mathrm{m}$이다.) [그림: 점 $\\mathrm{A}$에 지면과 수직인 선분 $\\mathrm{PA}$가 세워져 있다. 지면 위에서 선분 $\\mathrm{AB}$를 지름으로 하는 원이 있고, 원 위의 점 $\\mathrm{C}$에 대하여 $\\overline{\\mathrm{AB}}=25$, $\\overline{\\mathrm{BC}}=15$이다. 점 $\\mathrm{P}$와 $\\mathrm{B}$, 점 $\\mathrm{P}$와 $\\mathrm{C}$가 연결되어 있으며 $\\angle\\mathrm{PBC}=60^\\circ$이다.]",
+    "content": "지면 위의 점 $\\mathrm{A}$에 국기 게양대 $\\mathrm{PA}$가 지면과 수직으로 서 있다. 지면에서 점 $\\mathrm{A}$로부터 $25\\,\\mathrm{m}$ 떨어진 지점에 점 $\\mathrm{B}$를 잡고 선분 $\\mathrm{AB}$를 지름으로 하는 원을 그렸더니, 원 위의 한 점 $\\mathrm{C}$와 게양대의 꼭대기 점 $\\mathrm{P}$에 대하여 $\\overline{\\mathrm{BC}} = 15\\,\\mathrm{m}$, $\\angle\\mathrm{PBC} = 60^\\circ$이다. 이때 국기 게양대의 높이 $\\overline{\\mathrm{PA}}$는? (단, 단위는 $\\mathrm{m}$이다.)",
     "choices": [
       "$2\\sqrt{11}$",
       "$3\\sqrt{11}$",
