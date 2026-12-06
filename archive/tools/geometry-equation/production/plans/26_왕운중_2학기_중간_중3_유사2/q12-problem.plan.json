@@ -92,9 +92,8 @@
         "args": {
           "coordinates": [
             {
-              "kind": "rational",
-              "numerator": "36",
-              "denominator": "5"
+              "kind": "integer",
+              "value": "6"
             },
             {
               "kind": "integer",
@@ -155,7 +154,8 @@
       "refs": [
         "Ap",
         "Cp"
-      ]
+      ],
+      "dashed": true
     }
   ],
   "displayLines": [],
@@ -166,7 +166,7 @@
   },
   "figureRole": "problem",
   "sourceQuote": "12. 그림과 같이 넓이가 $S$인 삼각형 $\\mathrm{ABC}$에",
-  "caption": "같은 각 B를 유지할 때 A′는 A보다 멀어지고 C′는 C보다 가까워진다. 길이를 재기 위한 그림은 아니다.",
+  "caption": "길이를 재는 그림이 아니다. A′는 A보다 멀고 C′는 C보다 가깝다. 정답의 실제 비율을 쓰지 않았다.",
   "accessibilityDescription": "같은 각 B를 유지할 때 A′는 A보다 멀어지고 C′는 C보다 가까워진다. 길이를 재기 위한 그림은 아니다.",
   "sourceConditions": [
     {
@@ -187,5 +187,20 @@
   ],
   "newVisualInformation": [
     "길어지는 변과 짧아지는 변만 보이고 감소율 숫자는 숨긴다."
-  ]
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "notScale",
+        "at": [
+          4,
+          -1.25
+        ],
+        "text": "축척 없는 예시",
+        "labelKind": "TEXT",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      }
+    ]
+  }
 }

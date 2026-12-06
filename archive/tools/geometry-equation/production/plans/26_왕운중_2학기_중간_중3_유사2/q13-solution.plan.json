@@ -241,24 +241,39 @@
     ],
     "expressionLabels": [
       {
-        "id": "length0",
-        "ownerSegment": "s0",
-        "text": "10"
-      },
-      {
         "id": "length1",
         "ownerSegment": "s1",
         "text": "10"
       },
       {
-        "id": "length2",
-        "ownerSegment": "s3",
-        "text": "0.5"
-      },
-      {
         "id": "length3",
         "ownerSegment": "s6",
         "text": "8"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "groundGap",
+        "at": [
+          8,
+          6.5
+        ],
+        "text": "C와 지면 사이 0.5m",
+        "labelKind": "TEXT",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "wholeAC",
+        "from": "A",
+        "to": "C",
+        "label": "10",
+        "unit": "m",
+        "side": "LEFT",
+        "style": "ARROW",
+        "offset": 1
       }
     ]
   },
@@ -271,8 +286,8 @@
       "id": "c1",
       "condition": "길이 10 m 두 선과 각 37도",
       "mappedTo": [
+        "planeMarks.dimensions[0]",
         "planeMarks.expressionLabels[0]",
-        "planeMarks.expressionLabels[1]",
         "planeMarks.angles"
       ]
     },
@@ -280,18 +295,23 @@
       "id": "c2",
       "condition": "기둥 끝과 지면 사이 0.5 m, H의 수평선",
       "mappedTo": [
-        "planeMarks.expressionLabels[2]",
-        "displaySegments[2]",
+        "planeMarks.textLabels[0]",
+        "displaySegments[3]",
+        "displaySegments[4]",
         "rightAngles"
       ]
     },
     {
       "id": "c3",
       "condition": "연직 AH=8 m",
-      "mappedTo": "planeMarks.expressionLabels[3]"
+      "mappedTo": "planeMarks.expressionLabels[1]"
     }
   ],
   "newVisualInformation": [
     "A에서 H까지 연직 거리 8 m를 A의 지면 기준 높이에서 빼야 한다."
-  ]
+  ],
+  "coordinateCanvas": {
+    "width": 530,
+    "height": 440
+  }
 }

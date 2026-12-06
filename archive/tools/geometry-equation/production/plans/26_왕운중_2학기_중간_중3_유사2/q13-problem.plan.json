@@ -234,19 +234,34 @@
     ],
     "expressionLabels": [
       {
-        "id": "length0",
-        "ownerSegment": "s0",
-        "text": "10"
-      },
-      {
         "id": "length1",
         "ownerSegment": "s1",
         "text": "10"
-      },
+      }
+    ],
+    "textLabels": [
       {
-        "id": "length2",
-        "ownerSegment": "s3",
-        "text": "0.5"
+        "id": "groundGap",
+        "at": [
+          8,
+          6.5
+        ],
+        "text": "C와 지면 사이 0.5m",
+        "labelKind": "TEXT",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "wholeAC",
+        "from": "A",
+        "to": "C",
+        "label": "10",
+        "unit": "m",
+        "side": "LEFT",
+        "style": "ARROW",
+        "offset": 1
       }
     ]
   },
@@ -259,8 +274,8 @@
       "id": "c1",
       "condition": "길이 10 m 두 선과 각 37도",
       "mappedTo": [
+        "planeMarks.dimensions[0]",
         "planeMarks.expressionLabels[0]",
-        "planeMarks.expressionLabels[1]",
         "planeMarks.angles"
       ]
     },
@@ -268,13 +283,18 @@
       "id": "c2",
       "condition": "기둥 끝과 지면 사이 0.5 m, H의 수평선",
       "mappedTo": [
-        "planeMarks.expressionLabels[2]",
-        "displaySegments[2]",
+        "planeMarks.textLabels[0]",
+        "displaySegments[3]",
+        "displaySegments[4]",
         "rightAngles"
       ]
     }
   ],
   "newVisualInformation": [
     "기둥 끝과 지면을 별개의 높이로 보인다."
-  ]
+  ],
+  "coordinateCanvas": {
+    "width": 530,
+    "height": 440
+  }
 }

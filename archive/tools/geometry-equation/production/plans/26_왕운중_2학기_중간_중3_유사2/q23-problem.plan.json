@@ -244,14 +244,22 @@
     ],
     "expressionLabels": [
       {
-        "id": "length0",
-        "ownerSegment": "s1",
-        "text": "1.5"
-      },
-      {
         "id": "length1",
         "ownerSegment": "s0",
         "text": "18"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "eye",
+        "at": [
+          5,
+          -2
+        ],
+        "text": "눈높이 1.5 m",
+        "labelKind": "TEXT",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
       }
     ]
   },
@@ -263,7 +271,10 @@
     {
       "id": "c1",
       "condition": "눈높이와 수평거리",
-      "mappedTo": "planeMarks.expressionLabels"
+      "mappedTo": [
+        "planeMarks.expressionLabels",
+        "planeMarks.textLabels"
+      ]
     },
     {
       "id": "c2",

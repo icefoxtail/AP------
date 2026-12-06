@@ -169,16 +169,24 @@
         "label": "α"
       }
     ],
-    "expressionLabels": [
+    "dimensions": [
       {
-        "id": "length0",
-        "ownerSegment": "s0",
-        "text": "25"
+        "id": "dimAB",
+        "from": "A",
+        "to": "B",
+        "label": "25",
+        "side": "RIGHT",
+        "style": "ARROW",
+        "offset": 1
       },
       {
-        "id": "length1",
-        "ownerSegment": "s1",
-        "text": "7"
+        "id": "dimBC",
+        "from": "B",
+        "to": "C",
+        "label": "7",
+        "side": "BELOW",
+        "style": "ARROW",
+        "offset": 1
       }
     ]
   },
@@ -190,7 +198,7 @@
     {
       "id": "c1",
       "condition": "AB=25, BC=7",
-      "mappedTo": "planeMarks.expressionLabels"
+      "mappedTo": "planeMarks.dimensions"
     },
     {
       "id": "c2",
@@ -209,5 +217,9 @@
   ],
   "newVisualInformation": [
     "두 직각과 α의 꼭짓점을 복원하고 AC 길이는 표시하지 않는다."
-  ]
+  ],
+  "coordinateCanvas": {
+    "width": 500,
+    "height": 460
+  }
 }

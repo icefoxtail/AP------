@@ -4,7 +4,7 @@
     "family": "multi-curve",
     "viewport": [
       -2.4,
-      1.6,
+      3.3,
       -9,
       8
     ],
@@ -15,25 +15,22 @@
         "expression": "x^3+2*x+1",
         "domain": [
           "-11/5",
-          "7/5"
+          "8/5"
         ],
         "label": "y=f(x)",
         "color": "BLUE"
       },
       {
         "id": "g",
-        "kind": "Y_OF_X",
-        "coefficients": [
-          "2",
-          "3",
-          "-1"
-        ],
+        "kind": "EXPRESSION",
         "domain": [
           "-11/5",
-          "7/5"
+          "3"
         ],
         "label": "y=g(x)",
-        "color": "WARM"
+        "color": "WARM",
+        "expression": "-x^2+3*x+2",
+        "weight": "BOLD"
       },
       {
         "id": "l",
@@ -68,6 +65,10 @@
       ],
       "segments": [],
       "lines": []
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/2"
     }
   },
   "sourceQuote": "$x=-1$에서 공통인 접선을 가지므로",

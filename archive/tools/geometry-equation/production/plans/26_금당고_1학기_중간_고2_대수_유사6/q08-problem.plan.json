@@ -31,7 +31,6 @@
         "4"
       ],
       "y": [
-        "1/8",
         "8"
       ]
     },
@@ -56,6 +55,12 @@
           "x": "4",
           "y": "1/8",
           "unnamed": true
+        },
+        {
+          "id": "J",
+          "x": "0",
+          "y": "1/8",
+          "unnamed": true
         }
       ],
       "guides": [
@@ -68,6 +73,14 @@
           "id": "q",
           "from": "Q",
           "axis": "BOTH"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "givenY",
+          "point": "J",
+          "text": "1/8",
+          "direction": "NW"
         }
       ]
     }
@@ -92,7 +105,10 @@
     {
       "id": "c3",
       "condition": "축에서 수치 대신 a와 b를 쓰는 위치",
-      "mappedTo": "graphPlan.axisTickLabels"
+      "mappedTo": [
+        "graphPlan.axisTickLabels",
+        "graphPlan.overlays.callouts"
+      ]
     }
   ],
   "newVisualInformation": [

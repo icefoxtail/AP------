@@ -10,23 +10,8 @@
     ],
     "phasePi": "0",
     "sourceDomain": {
-      "kind": "INTERVAL_PI",
-      "rangePi": [
-        "0",
-        "2/3"
-      ],
-      "states": [
-        "CLOSED",
-        "CLOSED"
-      ]
+      "kind": "ALL_REALS"
     },
-    "referenceLines": [
-      {
-        "id": "mid",
-        "y": "3",
-        "intersectionCount": 2
-      }
-    ],
     "axisTickPi": true,
     "axisTickValues": {
       "x": [
@@ -37,10 +22,14 @@
         "3",
         "8"
       ]
-    }
+    },
+    "displayWindowPi": [
+      "-1/12",
+      "3/4"
+    ]
   },
-  "caption": "치역의 양끝 사이에 중심선을 표시한 코사인 함수의 한 주기이다.",
-  "accessibilityDescription": "곡선의 최고 높이는 8, 최저 높이는 -2이다. 그 중간의 높이 3을 가로선으로 표시했다.",
+  "caption": "코사인 그래프의 일부에서 최고 8, 최저 -2와 가운데 높이 3을 읽는다.",
+  "accessibilityDescription": "정의역이 모든 실수인 코사인 그래프의 일부이다. 최댓값 8과 최솟값 -2의 중간 높이는 3이다.",
   "sourceQuote": "모든 실수 $x$에 대하여 코사인함수의 값의 범위는\n$-",
   "sourceConditions": [
     {
@@ -51,7 +40,7 @@
     {
       "id": "c2",
       "condition": "중간 높이",
-      "mappedTo": "graphPlan.referenceLines[0]"
+      "mappedTo": "graphPlan.axisTickValues.y[1]"
     },
     {
       "id": "c3",

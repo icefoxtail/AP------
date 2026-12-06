@@ -1,78 +1,124 @@
 {
-  "capability": "piecewise-polynomial-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "piecewise-polynomial",
-    "pieces": [
-      {
-        "coefficients": [
-          "1/4",
-          "-1",
-          "2"
-        ]
-      }
-    ],
-    "breakpoints": [],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
-    },
-    "domain": [
-      -0.05,
-      0.67
-    ],
+    "family": "multi-curve",
     "viewport": [
       -0.06,
       0.7,
       -0.27,
       0.55
     ],
-    "requiredPoints": [
-      {
-        "id": "M",
-        "x": "1/4",
-        "y": "1/8"
-      }
-    ],
+    "axisTitles": {
+      "x": "u",
+      "y": "y"
+    },
     "axisTickValues": {
-      "x": [
-        "1/4"
-      ],
+      "x": [],
       "y": []
     },
-    "functionName": "q",
-    "referenceLines": [
+    "curves": [
       {
-        "id": "high",
-        "y": "3/16",
-        "intersectionX": [
-          "1/4-sqrt(2)/8",
-          "1/4+sqrt(2)/8"
+        "id": "q",
+        "kind": "Y_OF_X",
+        "domain": [
+          "0",
+          "7/10"
+        ],
+        "label": "y=2*u^2-u+1/4",
+        "color": "BLUE",
+        "coefficients": [
+          "1/4",
+          "-1",
+          "2"
         ]
       },
       {
-        "id": "low",
-        "y": "-3/16",
-        "intersectionX": []
+        "id": "positive",
+        "kind": "LINE",
+        "coefficients": [
+          "3/16",
+          "0"
+        ],
+        "domain": [
+          "-3/50",
+          "7/10"
+        ],
+        "label": "y=3/16",
+        "style": "DASHED",
+        "color": "WARM"
+      },
+      {
+        "id": "negative",
+        "kind": "LINE",
+        "coefficients": [
+          "-3/16",
+          "0"
+        ],
+        "domain": [
+          "-3/50",
+          "7/10"
+        ],
+        "label": "y=-3/16",
+        "style": "DASHED",
+        "color": "GREEN"
       }
-    ]
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1/4-sqrt(2)/8",
+          "y": "3/16",
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "1/4+sqrt(2)/8",
+          "y": "3/16",
+          "unnamed": true
+        },
+        {
+          "id": "M",
+          "x": "1/4",
+          "y": "1/8",
+          "coordinates": true
+        },
+        {
+          "id": "U",
+          "x": "0",
+          "y": "1/4",
+          "marker": "OPEN",
+          "unnamed": true,
+          "color": "BLUE"
+        }
+      ]
+    }
   },
   "caption": "치환한 양수 변수에서 k=2일 때 양의 높이 3/16과만 두 점에서 만난다.",
-  "accessibilityDescription": "가로축은 u=2의 t제곱이다. u가 양수인 쪽에서 포물선의 최솟값은 1/8이고, 높이 3/16과 두 점에서 만난다. 높이 -3/16과는 만나지 않는다.",
+  "accessibilityDescription": "가로축은 u=2의 t제곱이고 u=0은 포함되지 않는다. 높이 3/16과는 두 점에서 만나며 높이 -3/16과는 만나지 않는다. 꼭짓점은 (1/4,1/8)이다.",
   "sourceQuote": "서로 다른 두 양수 해 $u$를 갖도록 하는 자연수 $k",
   "sourceConditions": [
     {
       "id": "c1",
       "condition": "k=2에서의 치환 이차식",
-      "mappedTo": "graphPlan.pieces[0].coefficients"
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.curves[0].domain",
+        "graphPlan.overlays.points[3]"
+      ]
     },
     {
       "id": "c2",
       "condition": "제시된 거리의 양·음 두 높이",
-      "mappedTo": "graphPlan.referenceLines"
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.curves[2]"
+      ]
     },
     {
       "id": "c3",
       "condition": "포물선의 최저점",
-      "mappedTo": "graphPlan.requiredPoints[0]"
+      "mappedTo": "graphPlan.overlays.points[2]"
     }
   ],
   "newVisualInformation": [

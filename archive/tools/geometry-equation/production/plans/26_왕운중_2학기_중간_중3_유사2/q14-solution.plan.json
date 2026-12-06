@@ -260,31 +260,24 @@
         "label": "x"
       }
     ],
-    "expressionLabels": [
+    "dimensions": [
       {
-        "id": "length0",
-        "ownerSegment": "s0",
-        "text": "8"
+        "id": "dimAB",
+        "from": "B",
+        "to": "A",
+        "label": "8",
+        "side": "LEFT",
+        "style": "ARROW",
+        "offset": 1
       },
       {
-        "id": "length1",
-        "ownerSegment": "s6",
-        "text": "17"
-      },
-      {
-        "id": "length2",
-        "ownerSegment": "s7",
-        "text": "15"
-      },
-      {
-        "id": "length3",
-        "ownerSegment": "s8",
-        "text": "8"
-      },
-      {
-        "id": "length4",
-        "ownerSegment": "s9",
-        "text": "2"
+        "id": "dimAP",
+        "from": "A",
+        "to": "P",
+        "label": "17",
+        "side": "BELOW",
+        "style": "ARROW",
+        "offset": 1
       }
     ]
   },
@@ -298,7 +291,7 @@
       "condition": "직사각형, AB=8 및 AP=17",
       "mappedTo": [
         "displaySegments",
-        "planeMarks.expressionLabels"
+        "planeMarks.dimensions"
       ]
     },
     {

@@ -276,7 +276,7 @@
           "K"
         ],
         "value": 5,
-        "label": "5"
+        "noLabel": true
       },
       {
         "id": "b",
@@ -286,24 +286,26 @@
           "C"
         ],
         "value": 85,
-        "label": "85"
+        "noLabel": true
       }
     ],
     "expressionLabels": [
       {
-        "id": "labAB",
-        "ownerSegment": "sAB",
-        "text": "55"
-      },
-      {
         "id": "labCD",
         "ownerSegment": "sCD",
         "text": "h"
-      },
+      }
+    ],
+    "dimensions": [
       {
-        "id": "labBD",
-        "ownerSegment": "sBD",
-        "text": "h/12"
+        "id": "dimAB",
+        "from": "A",
+        "to": "B",
+        "label": "55",
+        "unit": "m",
+        "side": "BELOW",
+        "style": "ARROW",
+        "offset": 1
       }
     ]
   },
@@ -323,5 +325,6 @@
   "caption": "같은 높이 h를 갖는 두 직각삼각형",
   "newVisualInformation": [
     "실제 각으로 작도하되 문제 지정 근사 tan85°=12가 주는 h/12를 식 라벨로 쓴다."
-  ]
+  ],
+  "displayLines": []
 }

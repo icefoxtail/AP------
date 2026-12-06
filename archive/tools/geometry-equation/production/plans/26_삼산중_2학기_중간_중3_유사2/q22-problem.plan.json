@@ -230,7 +230,7 @@
     }
   ],
   "coordinateCanvas": {
-    "width": 620,
+    "width": 650,
     "height": 510
   },
   "hiddenPointNames": [
@@ -260,14 +260,32 @@
           "K"
         ],
         "value": 5,
-        "label": "5"
+        "noLabel": true
       }
     ],
-    "expressionLabels": [
+    "dimensions": [
       {
-        "id": "labAB",
-        "ownerSegment": "sAB",
-        "text": "55"
+        "id": "dimAB",
+        "from": "A",
+        "to": "B",
+        "label": "55",
+        "unit": "m",
+        "side": "BELOW",
+        "style": "ARROW",
+        "offset": 1
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "tilt",
+        "at": [
+          27,
+          49
+        ],
+        "text": "연직선에서 5도 기울어짐",
+        "labelKind": "TEXT",
+        "anchor": "CENTER",
+        "factRole": "GIVEN"
       }
     ]
   },
@@ -288,5 +306,6 @@
   "newVisualInformation": [
     "수직선과 탑 사이 5도, 시선과 지면 사이 45도 및 55m만 표시한다."
   ],
-  "accessibilityDescription": "A에서 멀어지는 방향으로 기운 탑. 수직선과 탑 사이 5도, 시선과 지면 사이 45도 및 55m만 표시한다."
+  "accessibilityDescription": "A에서 멀어지는 방향으로 기운 탑. 수직선과 탑 사이 5도, 시선과 지면 사이 45도 및 55m만 표시한다.",
+  "displayLines": []
 }

@@ -175,24 +175,36 @@
           "A",
           "C"
         ],
-        "label": "α"
+        "noLabel": true
       }
     ],
-    "expressionLabels": [
+    "dimensions": [
       {
-        "id": "length0",
-        "ownerSegment": "s0",
-        "text": "25"
+        "id": "dimAB",
+        "from": "A",
+        "to": "B",
+        "label": "25",
+        "side": "RIGHT",
+        "style": "ARROW",
+        "offset": 1
       },
       {
-        "id": "length1",
-        "ownerSegment": "s1",
-        "text": "7"
+        "id": "dimBC",
+        "from": "B",
+        "to": "C",
+        "label": "7",
+        "side": "BELOW",
+        "style": "ARROW",
+        "offset": 1
       },
       {
-        "id": "length2",
-        "ownerSegment": "s2",
-        "text": "24"
+        "id": "dimAC",
+        "from": "A",
+        "to": "C",
+        "label": "24",
+        "side": "LEFT",
+        "style": "ARROW",
+        "offset": 1
       }
     ]
   },
@@ -204,7 +216,7 @@
     {
       "id": "c1",
       "condition": "AB=25, BC=7",
-      "mappedTo": "planeMarks.expressionLabels"
+      "mappedTo": "planeMarks.dimensions"
     },
     {
       "id": "c2",
@@ -225,11 +237,15 @@
       "condition": "각 A=α, AC=24",
       "mappedTo": [
         "planeMarks.angles[1]",
-        "planeMarks.expressionLabels[2]"
+        "planeMarks.dimensions[2]"
       ]
     }
   ],
   "newVisualInformation": [
     "B를 공유하는 두 직각삼각형에서 α는 각 A와 같다. AC의 길이는 24이다."
-  ]
+  ],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 465
+  }
 }

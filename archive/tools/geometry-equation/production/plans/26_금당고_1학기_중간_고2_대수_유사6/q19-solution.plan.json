@@ -79,7 +79,6 @@
       ],
       "y": []
     },
-    "functionName": "h",
     "referenceLines": [
       {
         "id": "a",
@@ -100,7 +99,12 @@
           "5"
         ]
       }
-    ]
+    ],
+    "axisTitles": {
+      "x": "x-k",
+      "y": "y"
+    },
+    "curveColor": "BLUE"
   },
   "caption": "가로축을 x−k로 본 두 겹 절댓값의 그래프에서 높이 3은 세 점, 높이 2는 네 점에서 만난다.",
   "accessibilityDescription": "그래프 가운데 봉우리는 높이 3이고 양옆의 두 골은 높이 0이다. 높은 가로선은 가운데 봉우리와 양쪽 바깥에서, 낮은 가로선은 두 골의 양쪽에서 만난다.",
@@ -120,6 +124,11 @@
       "id": "c3",
       "condition": "g(2) 조건의 높이",
       "mappedTo": "graphPlan.referenceLines[1]"
+    },
+    {
+      "id": "c-axis",
+      "condition": "가로축의 좌표는 원래 x가 아니라 x-k이다",
+      "mappedTo": "graphPlan.axisTitles.x"
     }
   ],
   "newVisualInformation": [

@@ -1,153 +1,153 @@
 {
-  "capability": "piecewise-discontinuous-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "piecewise-discontinuous",
-    "xWindow": [
+    "family": "multi-curve",
+    "viewport": [
       -2,
-      3
+      2.95,
+      -1.85,
+      4.05
     ],
-    "pieces": [
+    "curves": [
       {
+        "id": "f0",
+        "kind": "LINE",
         "coefficients": [
           "-1",
           "-1"
         ],
-        "domain": [
-          null,
-          0
-        ],
-        "end": "OPEN"
+        "domain": {
+          "from": "-17/10",
+          "to": "0",
+          "toState": "OPEN"
+        },
+        "color": "BLUE",
+        "style": "SOLID",
+        "label": "y=f(x)"
       },
       {
+        "id": "f1",
+        "kind": "LINE",
         "coefficients": [
           "1",
           "1"
         ],
-        "domain": [
-          0,
-          1
-        ],
-        "start": "OPEN",
-        "end": "OPEN"
+        "domain": {
+          "from": "0",
+          "to": "1",
+          "fromState": "OPEN",
+          "toState": "OPEN"
+        },
+        "color": "BLUE",
+        "style": "SOLID",
+        "hideLabel": true
       },
       {
+        "id": "f2",
+        "kind": "LINE",
         "coefficients": [
           "-1",
           "1"
         ],
-        "domain": [
-          1,
-          null
-        ],
-        "start": "OPEN"
-      }
-    ],
-    "jumpValues": [
-      {
-        "x": "0",
-        "y": "0"
+        "domain": {
+          "from": "1",
+          "to": "27/10",
+          "fromState": "OPEN"
+        },
+        "color": "BLUE",
+        "style": "SOLID",
+        "hideLabel": true
       },
       {
-        "x": "1",
-        "y": "1"
+        "id": "g3",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": {
+          "from": "-17/10",
+          "to": "0"
+        },
+        "color": "WARM",
+        "style": "DASHED",
+        "hideLabel": true
+      },
+      {
+        "id": "g4",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "1"
+        ],
+        "domain": {
+          "from": "0",
+          "to": "1"
+        },
+        "color": "WARM",
+        "style": "DASHED",
+        "hideLabel": true
+      },
+      {
+        "id": "g5",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": {
+          "from": "1",
+          "to": "27/10"
+        },
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=g(x)"
       }
     ],
     "axisTickValues": {
       "x": [
-        -1,
         1,
         2
       ],
       "y": [
-        -1,
-        1,
-        2
+        2,
+        3
       ]
     },
-    "functionName": "f",
-    "layout": "STACKED",
-    "referenceCurves": [
-      {
-        "id": "g",
-        "name": "g",
-        "pieces": [
-          {
-            "coefficients": [
-              "1",
-              "1"
-            ],
-            "domain": [
-              null,
-              0
-            ],
-            "end": "OPEN"
-          },
-          {
-            "coefficients": [
-              "-1",
-              "1"
-            ],
-            "domain": [
-              0,
-              1
-            ],
-            "start": "OPEN",
-            "end": "OPEN"
-          },
-          {
-            "coefficients": [
-              "1",
-              "1"
-            ],
-            "domain": [
-              1,
-              null
-            ],
-            "start": "OPEN"
-          }
-        ],
-        "jumpValues": [
-          {
-            "x": "0",
-            "y": "0"
-          },
-          {
-            "x": "1",
-            "y": "1"
-          }
-        ],
-        "axisTickValues": {
-          "x": [
-            -1,
-            1,
-            2
-          ],
-          "y": [
-            -1,
-            1,
-            2,
-            3
-          ]
+    "overlays": {
+      "points": [
+        {
+          "id": "D0",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "D1",
+          "x": "1",
+          "y": "1",
+          "unnamed": true
         }
-      }
-    ]
+      ],
+      "lines": [],
+      "segments": []
+    }
   },
   "sourceQuote": "두 함수 $y=f(x)$, $y=g(x)$의 그래프",
-  "caption": "같은 x축 눈금으로 나란히 읽는 두 함수",
-  "accessibilityDescription": "위는 f, 아래는 g이다. x=0과 x=1에서 좌우 조각의 열린 점과 별도로 정의된 닫힌 점을 그대로 표시했다.",
+  "caption": "실선 f와 점선 g의 그래프",
+  "accessibilityDescription": "실선은 f, 점선은 g이다. x=0과 x=1에서 두 함수의 열린 끝점들이 같은 두 위치에 있으며 빈 원으로 나타낸다. f(0)=g(0)=0과 f(1)=g(1)=1은 채운 점으로 표시한다.",
   "sourceConditions": [
     {
       "id": "given",
       "condition": "같은 x축 눈금으로 나란히 읽는 두 함수",
       "mappedTo": [
-        "graphPlan.pieces",
-        "graphPlan.jumpValues",
-        "graphPlan.referenceCurves",
-        "graphPlan.layout"
+        "graphPlan.curves",
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
       ]
     }
   ],
   "newVisualInformation": [
-    "같은 위치에서 두 함수 가지가 서로 다른 열린 높이로 겹쳐 보이지 않도록 같은 x창으로 위아래에 놓는다. 보기의 극한 결과는 표시하지 않는다."
+    "두 함수의 주어진 좌우 가지와 열린 끝점 및 닫힌 점을 한 좌표평면에서 구분한다."
   ]
 }
