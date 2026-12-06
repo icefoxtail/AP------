@@ -437,6 +437,11 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "image": "assets/images/기하_123_평면벡터의내적-성분표시형_고2_유형은행1/q11-problem-manual.svg",
+    "imageAlt": "점 P는 (0,5), Q는 (0,−5)에 있고, x축의 1부터 10까지에 점 A₁부터 A₁₀이 있다. P와 Q에서 예시점 A₇까지 각각 선분을 이었다.",
+    "imageCaption": "좌표평면의 점 P, Q와 x축 위의 열 점",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/기하_123_평면벡터의내적-성분표시형_고2_유형은행1/q11-problem.plan.json",
     "category": "벡터의 내적",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -455,7 +460,7 @@ window.questionBank = [
       "벡터의 내적"
     ],
     "wide": false,
-    "content": "그림과 같이 좌표평면 위에 두 점 $\\mathrm{P}(0, 5), \\mathrm{Q}(0, -5)$와 10개의 점 $\\mathrm{A}_k(k, 0)$ ($k = 1, 2, 3, \\dots, 10$)이 있다. 이때\n$$\\sum_{k=1}^{10} (\\vec{\\mathrm{PA}_k} \\cdot \\vec{\\mathrm{QA}_k})$$\n의 값은?\n[그림: 좌표평면 위에 두 점 $\\mathrm{P}(0, 5)$, $\\mathrm{Q}(0, -5)$와 $x$축 양의 부분에 10개의 점 $\\mathrm{A}_1(1, 0), \\mathrm{A}_2(2, 0), \\dots, \\mathrm{A}_{10}(10, 0)$이 있고, 점 $\\mathrm{P}$와 $\\mathrm{Q}$에서 임의의 점 $\\mathrm{A}_k$로 선분 $\\mathrm{PA}_k$, $\\mathrm{QA}_k$가 이어져 있다.]",
+    "content": "그림과 같이 좌표평면 위에 두 점 $\\mathrm{P}(0, 5), \\mathrm{Q}(0, -5)$와 10개의 점 $\\mathrm{A}_k(k, 0)$ ($k = 1, 2, 3, \\dots, 10$)이 있다. 이때\n$$\\sum_{k=1}^{10} (\\vec{\\mathrm{PA}_k} \\cdot \\vec{\\mathrm{QA}_k})$$\n의 값은?",
     "choices": [
       "105",
       "115",

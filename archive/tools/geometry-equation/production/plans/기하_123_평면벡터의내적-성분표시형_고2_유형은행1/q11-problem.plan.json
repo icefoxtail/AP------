@@ -1,355 +1,91 @@
 {
-  "capability": "construction-spike-v1",
-  "mathPlan": {
-    "schemaVersion": "construction-spike-v1",
-    "realization": {
-      "recipeId": "SOURCE_COORDINATE_AXES_v1",
-      "unit": "source-coordinate",
-      "reflectionEquivalent": false
-    },
-    "nodes": [
-      {
-        "id": "O",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "P",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "5"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "Q",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "-5"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "A1",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "1"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "A2",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "2"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "A3",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "3"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "A4",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "4"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "A5",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "5"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "A6",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "6"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "A7",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "7"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "A8",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "8"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "A9",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "9"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "A10",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "10"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      }
-    ]
-  },
-  "displayPoints": [
-    "O",
-    "P",
-    "Q",
-    "A1",
-    "A2",
-    "A3",
-    "A4",
-    "A5",
-    "A6",
-    "A7",
-    "A8",
-    "A9",
-    "A10"
-  ],
-  "displaySegments": [
-    {
-      "id": "sPA4",
-      "refs": [
-        "P",
-        "A4"
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "열 개의 점과 아래첨자 수식 라벨을 선분·축에서 분리해 놓는 기능이 필요하다.",
+  "neededCapability": "COORDINATE_GRAPH_POINT_SUBSCRIPT_LABELS",
+  "spec": {
+    "coordinateScale": "equal on x and y",
+    "xRange": [
+      -7.5,
+      12.5
+    ],
+    "yRange": [
+      -5.8,
+      5.8
+    ],
+    "points": {
+      "P": [
+        0,
+        5
+      ],
+      "Q": [
+        0,
+        -5
+      ],
+      "A": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ]
       ]
     },
-    {
-      "id": "sQA4",
-      "refs": [
+    "segments": [
+      [
+        "P",
+        "A7"
+      ],
+      [
         "Q",
-        "A4"
+        "A7"
       ]
-    }
-  ],
-  "coordinateCanvas": {
-    "width": 720,
-    "height": 420
+    ],
+    "representativeK": 7,
+    "pointLabels": "A_1, A_2, A_7, A_10 are individually typeset; callout defines all A_k coordinates.",
+    "sourceCallout": "A_k=(k,0), k=1,...,10",
+    "answerOrDerivedValuesShown": false
   },
-  "caption": "P(0,5), Q(0,−5), x축 양의 점 A₁부터 A₁₀ 및 대표 A₄를 향한 연결선",
-  "accessibilityDescription": "원점 위와 아래에 P,Q가 놓이고 양의 x축의 정수 1부터 10까지 열 점이 A1부터 A10 순서로 있다. 대표 A4와 P,Q를 각각 연결한다. 내적의 합은 표시하지 않는다. A10은 아래첨자 10 대신 일반 문자로만 표시되는 엔진 제약이 남아 있다.",
-  "sourceConditions": [
-    {
-      "id": "c1",
-      "condition": "P(0,5)와 Q(0,-5)를 정확한 좌표에 표시",
-      "mappedTo": [
-        "P",
-        "Q"
-      ]
-    },
-    {
-      "id": "c2",
-      "condition": "A_k=(k,0), k=1..10을 빠짐없이 정수 순서에 표시",
-      "mappedTo": [
-        "A1",
-        "A2",
-        "A3",
-        "A4",
-        "A5",
-        "A6",
-        "A7",
-        "A8",
-        "A9",
-        "A10"
-      ]
-    },
-    {
-      "id": "c3",
-      "condition": "임의의 k를 뜻하는 대표 A4에 PA4, QA4를 연결하고 합의 값은 숨긴다",
-      "mappedTo": [
-        "sPA4",
-        "sQA4"
-      ]
-    }
-  ],
-  "newVisualInformation": [
-    "10개의 정확한 정수 x축 표식",
-    "P,Q에서 대표 A_k로 가는 두 연결선",
-    "ENGINE_CAPABILITY_PENDING: A_{10} 아래첨자 0을 현재 pointNames 문법이 거절하므로 A10의 원문 표기가 정확하지 않다"
-  ],
-  "sourceQuote": "그림과 같이 좌표평면 위에 두 점 $\\mathrm{P}(0",
-  "pointNames": {
-    "A1": "A_1",
-    "A2": "A_2",
-    "A3": "A_3",
-    "A4": "A_4",
-    "A5": "A_5",
-    "A6": "A_6",
-    "A7": "A_7",
-    "A8": "A_8",
-    "A9": "A_9"
-  },
-  "coordinateLabels": [
-    "P",
-    "Q",
-    "A1",
-    "A10"
-  ],
-  "coordinatePlacement": "PANEL"
+  "sourceQuote": "그림과 같이 좌표평면 위에 두 점 $\\mathrm{P}(0, 5), \\mathrm{Q}(0, -5)$와 10개의 점 $\\mathrm{A}_k(k, 0)$ ($k = 1, 2, 3, \\dots, 10$)이 있다. 이때\n$$\\sum_{k=1}^{10} (\\vec{\\mathrm{PA}_k} \\cdot \\vec{\\mathrm{QA}_k})$$\n의 값은?\n[그림: 좌표평면 위에 두 점 $\\mathrm{P}(0, 5)$, $\\mathrm{Q}(0, -5)$와 $x$축 양의 부분에 10개의 점 $\\mathrm{A}_1(1, 0), \\mathrm{A}_2(2, 0), \\dots, \\mathrm{A}_{10}(10, 0)$이 있고, 점 $\\mathrm{P}$와 $\\mathrm{Q}$에서 임의의 점 $\\mathrm{A}_k$로 선분 $\\mathrm{PA}_k$, $\\mathrm{QA}_k$가 이어져 있다.]",
+  "caption": "좌표평면의 점 P, Q와 x축 위의 열 점",
+  "accessibilityDescription": "점 P는 (0,5), Q는 (0,−5)에 있고, x축의 1부터 10까지에 점 A₁부터 A₁₀이 있다. P와 Q에서 예시점 A₇까지 각각 선분을 이었다.",
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "geo-123-q11-source-exact-20261206",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  }
 }

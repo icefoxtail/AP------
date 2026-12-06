@@ -438,6 +438,11 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "image": "assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q12-problem-manual.svg",
+    "imageAlt": "x축을 접는 선으로 하는 서로 수직인 두 평면에 반쪽 사인곡선과 접힌 직선이 놓인다. x축 위 P, 곡선 위 Q, 직선 위 R이 같은 단면의 꼭짓점이다. 단면의 직각을 끼는 두 변은 각각 2 sin x와 x이다.",
+    "imageCaption": "접힌 두 평면에서 움직이는 직각삼각형 단면",
+    "imageSize": "full",
+    "imagePlanRef": "archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q12-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
@@ -451,7 +456,7 @@ window.questionBank = [
       "정적분의 활용"
     ],
     "wide": false,
-    "content": "좌표평면 위의 점 $P(x, 0)$ ($0 \\le x \\le \\pi$)을 지나면서 $x$축과 수직인 직선이 곡선 $y = 2\\sin x$와 만나는 점을 $Q$, 직선 $y = -x$와 만나는 점을 $R$이라 하자. $x$축을 접는 선으로 하여 좌표평면의 위쪽과 아래쪽 두 평면이 서로 수직이 되도록 접고 점 $P$가 원점에서 점 $(\\pi, 0)$까지 움직일 때, 삼각형 $PQR$에 의하여 만들어지는 입체도형의 부피는?\n[그림: $x$축을 공유하며 서로 수직으로 만나는 두 평면에서, 한 평면에는 곡선 $y=2\\sin x$ 위의 점 $Q(x, 2\\sin x, 0)$가 있고 다른 평면에는 직선 위의 점 $R(x, 0, x)$가 있으며, 선분 $PQ$와 $PR$이 직교하여 만들어진 직각삼각형 $PQR$이 $x=0$부터 $x=\\pi$까지 움직이며 형성하는 입체도형]",
+    "content": "좌표평면 위의 점 $P(x, 0)$ ($0 \\le x \\le \\pi$)을 지나면서 $x$축과 수직인 직선이 곡선 $y = 2\\sin x$와 만나는 점을 $Q$, 직선 $y = -x$와 만나는 점을 $R$이라 하자. $x$축을 접는 선으로 하여 좌표평면의 위쪽과 아래쪽 두 평면이 서로 수직이 되도록 접고 점 $P$가 원점에서 점 $(\\pi, 0)$까지 움직일 때, 삼각형 $PQR$에 의하여 만들어지는 입체도형의 부피는?",
     "choices": [
       "$\\frac{\\pi}{2}$",
       "$\\pi$",

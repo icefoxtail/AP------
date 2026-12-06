@@ -116,3 +116,31 @@ Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
 ## 고2 기하 유형은행 153 유형 6번 문제 그림
 
 [문항](../../archive/exams/types/high/h2/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1/q06-problem-manual.svg)에 두 밑면의 지름과 삼각형을 표시하고, 위에서 본 두 지름으로 주어진 60°를 표시했다. 입체 엔진의 선과 고정 수식·한글 글리프를 사용했다. PC 및 폭 390px 학생 화면을 확인했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/기하_153_삼수선의정리의활용-여러가지도형_고2_유형은행1/q06-problem.plan.json)과 추적 표시 `typebank-geometry-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다.
+
+## 고2 기하 유형은행 142 유형 7번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/기하_142_공간에서위치관계_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/기하_142_공간에서위치관계_고2_유형은행1/q07-problem-manual.svg)에 사면체의 실제 두 면 무게중심과 숨은 모서리를 표현했다. P, Q의 이름은 중심에서 시작하는 짧은 지시선으로 연결했다. 같은 계열 엔진의 선과 고정 MathJax·한글 윤곽을 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/기하_142_공간에서위치관계_고2_유형은행1/q07-problem.plan.json)과 추적 표시 `geo-layout-fallback-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 281 유형 12번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q12-problem-manual.svg)에 x축에 수직인 이동 단면과 접기 전 두 경계에 대응하는 곡선·직선을 표시했다. 단면의 두 변을 문자식으로 나타냈다. 같은 계열 엔진의 선과 고정 MathJax·한글 윤곽을 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_281_x축에수직인평면으로자른단면이주어진입체_고2_유형은행1/q12-problem.plan.json)과 추적 표시 `ap-typebank-87-calc-281-q12`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 203 유형 2번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_203_최대최소의활용부피_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_203_최대최소의활용부피_고2_유형은행1/q02-problem-manual.svg)에 열린 윗면과 밑면의 두 변, 높이를 표시했다. 입체 엔진의 투영·선 스타일과 고정 수식 글리프를 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_203_최대최소의활용부피_고2_유형은행1/q02-problem.plan.json)과 추적 표시 `calc203-q02-open-top-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 203 유형 7번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_203_최대최소의활용부피_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_203_최대최소의활용부피_고2_유형은행1/q07-problem-manual.svg)에 지수곡선과 직선, 수선의 발을 표시했다. 파란 실선과 주황 점선, 공용 수식 윤곽을 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_203_최대최소의활용부피_고2_유형은행1/q07-problem.plan.json)과 추적 표시 `ap-typebank-87-calc-203-q07`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 기하 유형은행 123 유형 11번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/기하_123_평면벡터의내적-성분표시형_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/기하_123_평면벡터의내적-성분표시형_고2_유형은행1/q11-problem-manual.svg)에 두 좌표점과 x축 위의 열 점을 동일한 단위로 그리고, 예시점 A₇에 두 선분을 연결했다. 점 이름의 아래첨자는 MathJax 윤곽 조판을 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/기하_123_평면벡터의내적-성분표시형_고2_유형은행1/q11-problem.plan.json)과 추적 표시 `geo-123-q11-source-exact-20261206`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 174 유형 4번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_174_두접선이이루는예각의크기_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_174_두접선이이루는예각의크기_고2_유형은행1/q04-problem-manual.svg)에 두 접선을 주황 점선과 검정 점선으로 구분하고 검정 실선으로 A와 B를 이었다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_174_두접선이이루는예각의크기_고2_유형은행1/q04-problem.plan.json)과 추적 표시 `ap-typebank-87-calc-174-q04`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.
+
+## 고2 미적분II 유형은행 279 유형 6번 문제 그림
+
+[문항](../../archive/exams/types/high/h2/미적분II_279_밑면과평행한평면으로자른단면의한변의길이_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_279_밑면과평행한평면으로자른단면의한변의길이_고2_유형은행1/q06-problem-manual.svg)에 수면까지의 깊이와 전체 높이를 서로 다른 치수선으로 표시했다. 수면의 한 변은 원문의 문자식으로 나타냈다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_279_밑면과평행한평면으로자른단면의한변의길이_고2_유형은행1/q06-problem.plan.json)과 추적 표시 `ap-typebank-87-calc-279-q06`의 상태는 `MANUAL_ACTIVE_ENGINE_PENDING`이다. PC 및 폭 390px 학생 화면에서 표시를 확인했다.

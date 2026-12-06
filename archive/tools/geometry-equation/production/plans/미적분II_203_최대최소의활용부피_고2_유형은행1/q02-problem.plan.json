@@ -1,26 +1,50 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "ENGINE_CAPABILITY_PENDING: OPEN_TOP_RECTANGULAR_PRISM: 현재 solid-figure-v1의 직육면체는 윗면이 닫혀 보이며 열린 상자 개구를 정확히 표시할 수 없음",
+  "status": "ENGINE_CAPABILITY_PENDING",
+  "reason": "ENGINE_CAPABILITY_PENDING: 현 solid-figure-v1 직육면체가 윗면이 닫힌 상자로 보이며, 뚜껑 없는 사각기둥을 정확히 표시하지 못한다.",
+  "neededCapability": "OPEN_TOP_SQUARE_PRISM_WITH_SYMBOLIC_DIMENSION_LABELS",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "밑면이 정사각형인 열린 직육면체",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: OPEN_TOP_RECTANGULAR_PRISM: 현재 solid-figure-v1의 직육면체는 윗면이 닫혀 보이며 열린 상자 개구를 정확히 표시할 수 없음"
+      "condition": "square base side x",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: OPEN_TOP_RECTANGULAR_PRISM"
     },
     {
       "id": "c2",
-      "condition": "밑변 x 두 개, 세로 h",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: OPEN_TOP_RECTANGULAR_PRISM: 현재 solid-figure-v1의 직육면체는 윗면이 닫혀 보이며 열린 상자 개구를 정확히 표시할 수 없음"
+      "condition": "height h",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: OPEN_TOP_RECTANGULAR_PRISM"
     },
     {
       "id": "c3",
-      "condition": "부피 108cm³",
-      "mappedTo": "ENGINE_CAPABILITY_PENDING: OPEN_TOP_RECTANGULAR_PRISM: 현재 solid-figure-v1의 직육면체는 윗면이 닫혀 보이며 열린 상자 개구를 정확히 표시할 수 없음"
+      "condition": "top face absent/open",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: OPEN_TOP_RECTANGULAR_PRISM"
+    },
+    {
+      "id": "c4",
+      "condition": "volume constraint x²h=108",
+      "mappedTo": "ENGINE_CAPABILITY_PENDING: OPEN_TOP_RECTANGULAR_PRISM"
     }
   ],
   "newVisualInformation": [
-    "ENGINE_CAPABILITY_PENDING: OPEN_TOP_RECTANGULAR_PRISM: 현재 solid-figure-v1의 직육면체는 윗면이 닫혀 보이며 열린 상자 개구를 정확히 표시할 수 없음",
-    "미지원 도형을 임의의 근사 그림으로 대체하지 않는다."
+    "ENGINE_CAPABILITY_PENDING: 현 solid-figure-v1 직육면체가 윗면이 닫힌 상자로 보이며, 뚜껑 없는 사각기둥을 정확히 표시하지 못한다.",
+    "이 파일은 capability backlog와 exact 수학 명세이며, SVG 실행 plan이 아니다. 근사 좌표나 선택된 매개변수 값으로 원문 그림을 대신하지 않는다."
   ],
-  "sourceQuote": "[그림: 열린 윗면을 가진 직육면체를 그리고 밑면의 두 모서리에 $x$, 세로 모서리에 $h$를 표시한다.]"
+  "sourceQuote": "열린 윗면을 가진 직육면체를 그리고 밑면의 두 모서리에 $x$, 세로",
+  "spec": {
+    "solid": "square-based rectangular prism",
+    "dimensions": {
+      "baseSide": "x",
+      "height": "h"
+    },
+    "top": "open: four side faces and one square base only",
+    "constraint": "x^2*h=108",
+    "surfaceArea": "x^2+4*x*h"
+  },
+  "caption": "뚜껑 없는 정사각형 밑면 상자",
+  "accessibilityDescription": "열린 윗면의 직육면체 모식도이다. 밑면의 서로 이웃한 두 모서리에 x, 세로 모서리에 h를 표시했다. 비율은 그림을 위한 모식도이다.",
+  "figureRole": "problem",
+  "manualFallback": {
+    "trace": "calc203-q02-open-top-20261206",
+    "typography": "archive/tools/geometry-equation/production/typography.mjs",
+    "technique": "PRODUCTION_OUTLINE_LABELS_AND_MATCHED_ENGINE_STROKES"
+  }
 }
