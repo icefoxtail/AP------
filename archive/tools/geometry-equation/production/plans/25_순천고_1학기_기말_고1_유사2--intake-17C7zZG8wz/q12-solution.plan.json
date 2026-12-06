@@ -21,7 +21,8 @@
           "-3",
           "3"
         ],
-        "label": "f(x)"
+        "label": "y=f(x)",
+        "color": "BLUE"
       },
       {
         "id": "h",
@@ -31,21 +32,36 @@
           "0"
         ],
         "label": "y=2",
-        "style": "DASHED"
+        "style": "DASHED",
+        "color": "WARM"
       }
     ],
-    "axisTickLabels": {
-      "x": {
-        "1": "r",
-        "2": "s",
-        "-2": "p",
-        "-1": "q"
-      }
-    },
     "axisTickValues": {
       "x": [],
-      "y": [
-        "2"
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "p",
+          "x": "-2",
+          "y": "2"
+        },
+        {
+          "id": "q",
+          "x": "-1",
+          "y": "0"
+        },
+        {
+          "id": "r",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "s",
+          "x": "2",
+          "y": "2"
+        }
       ]
     }
   },
@@ -62,9 +78,9 @@
     },
     {
       "id": "c1",
-      "condition": "두 수평선의 교점 순서를 보여 주는 문자 눈금",
+      "condition": "두 높이의 교점을 p,q,r,s로 직접 표시",
       "mappedTo": [
-        "graphPlan.axisTickLabels"
+        "graphPlan.overlays.points"
       ]
     }
   ],

@@ -21,7 +21,8 @@
           "-4",
           "4"
         ],
-        "label": "f(x)"
+        "label": "y=f(x)",
+        "color": "BLUE"
       },
       {
         "id": "g",
@@ -35,18 +36,11 @@
           "-4",
           "4"
         ],
-        "label": "g(x)",
-        "style": "DASHED"
+        "label": "y=g(x)",
+        "style": "DASHED",
+        "color": "WARM"
       }
     ],
-    "axisTickLabels": {
-      "x": {
-        "1": "c",
-        "3": "d",
-        "-3": "a",
-        "-1": "b"
-      }
-    },
     "axisTickValues": {
       "x": [],
       "y": []
@@ -54,18 +48,46 @@
     "overlays": {
       "points": [
         {
-          "id": "P",
+          "id": "p",
           "x": "-sqrt(3)",
           "y": "-2*sqrt(3)",
           "coordinates": false
         },
         {
-          "id": "Q",
+          "id": "q",
           "x": "sqrt(3)",
           "y": "2*sqrt(3)",
           "coordinates": false
+        },
+        {
+          "id": "a",
+          "x": "-3",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "b",
+          "x": "-1",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "c",
+          "x": "1",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "d",
+          "x": "3",
+          "y": "0",
+          "coordinates": false
         }
       ]
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/3"
     }
   },
   "caption": "두 포물선의 교점과 서로 다른 x절편을 비교하여 위아래 관계 및 각 함수 부호를 구별한다.",
@@ -74,10 +96,10 @@
   "sourceConditions": [
     {
       "id": "c0",
-      "condition": "주어진 네 절편의 순서를 유지하는 두 함수의 예",
+      "condition": "네 x절편 a,b,c,d를 직접 표시하고 순서를 유지",
       "mappedTo": [
         "graphPlan.curves",
-        "graphPlan.axisTickLabels"
+        "graphPlan.overlays.points"
       ]
     },
     {
