@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      8,
+      -5,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "1/2",
+        "coefficients": [
+          "1",
+          "1",
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-3999/1000",
+          "8"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-3999/1000",
+          "8"
+        ]
+      },
+      {
+        "id": "h",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "-2",
+          "0"
+        ],
+        "domain": [
+          "2001/1000",
+          "8"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "asymptote",
+          "x": "2",
+          "label": "x=2",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "0",
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "caption": "세 로그곡선과 h의 점근선 x=2, f와 g의 교점 A를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "f(x)=log_(1/2)(x+4), g(x)=log_4(x+4), h(x)=log_2(x-2).",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "A",
+      "condition": "f와 g의 교점 A의 x좌표는 -3이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "asymptote",
+      "condition": "h의 점근선 x=k에서 f와 g를 만나는 점을 D, E라 하고 DE=3/2 log_2 6이다.",
+      "mappedTo": [
+        "graphPlan.overlays.lines",
+        "graphPlan.curves"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 로그곡선과 점근선의 교차 위치를 비교한다."
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      12,
+      -4,
+      14
+    ],
+    "curves": [
+      {
+        "id": "gLeft",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "-1",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-8",
+          "1999/1000"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "-2",
+          "-1"
+        ],
+        "domain": [
+          "2001/1000",
+          "12"
+        ]
+      },
+      {
+        "id": "inverse",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "2",
+          "1",
+          "2"
+        ],
+        "domain": [
+          "-8",
+          "3"
+        ]
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "12",
+          "-1"
+        ],
+        "domain": [
+          "-8",
+          "12"
+        ],
+        "label": "y=-x+12"
+      },
+      {
+        "label": "y=2",
+        "domain": [
+          "-8",
+          "12"
+        ],
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "kind": "LINE",
+        "id": "level"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-6",
+          "y": "2",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "10",
+          "y": "2",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "10",
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "caption": "g의 두 로그 가지, f의 역함수, 기울기 -1인 직선과 A, B, C를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "logs",
+      "condition": "f(x)=log_2(x-2)-1, g(x)=log_2|x-2|-1.",
+      "mappedTo": [
+        "graphPlan.curves.gLeft",
+        "graphPlan.curves.f"
+      ]
+    },
+    {
+      "id": "AB",
+      "condition": "y=g(x)와 y=2의 교점은 A(-6,2), B(10,2)이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "B를 지나고 기울기가 -1인 직선은 y=-x+12이다.",
+      "mappedTo": [
+        "graphPlan.curves.line",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "inverse",
+      "condition": "f의 역함수는 y=2^(x+1)+2이고 C=(2,10)이다.",
+      "mappedTo": [
+        "graphPlan.curves.inverse",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "condition": "g(x)=2의 교점은 A와 B이다.",
+      "mappedTo": [
+        "graphPlan.curves.level",
+        "graphPlan.overlays.points"
+      ],
+      "id": "level"
+    }
+  ],
+  "newVisualInformation": [
+    "두 로그 가지와 역함수 그래프, B에서 그은 직선의 교차 구조를 보인다."
+  ]
+}
