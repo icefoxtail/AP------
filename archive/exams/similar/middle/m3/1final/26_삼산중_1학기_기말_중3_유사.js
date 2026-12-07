@@ -850,7 +850,8 @@ window.questionBank = [
   },
   {
     "id": 19,
-    "image": "assets/images/26_삼산중_1학기_기말_중3_유사/q19-problem.svg",
+    "image": "assets/images/26_삼산중_1학기_기말_중3_유사/q19_question-v2.svg",
+    "imageSize": "tall",
     "category": "이차함수의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",

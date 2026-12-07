@@ -706,7 +706,7 @@ window.questionBank = [
   },
   {
     "id": 16,
-    "image": "assets/images/26_왕운중_1학기_기말_중3_유사/q16-problem.svg",
+    "image": "assets/images/26_왕운중_1학기_기말_중3_유사/q16_question-v2.svg",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",
