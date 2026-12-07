@@ -1,0 +1,61 @@
+{
+  "capability": "logarithmic-affine-spike-v1",
+  "graphPlan": {
+    "family": "logarithmic-affine",
+    "base": "5",
+    "coefficients": [
+      "1",
+      "1",
+      "5",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "NATURAL_LOG_AFFINE"
+    },
+    "domain": [
+      -4.99,
+      5
+    ],
+    "viewport": [
+      -6,
+      6,
+      -6,
+      6
+    ],
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "수직 점근선 x=-5 오른쪽에서 y절편이 3인 증가 로그 곡선이다.",
+  "sourceConditions": [
+    {
+      "id": "asymptote",
+      "condition": "로그함수의 수직 점근선은 x=-5이다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "point",
+      "condition": "그래프는 y절편이 3인 점 (0, 3)을 지난다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.domain",
+        "graphPlan.viewport"
+      ]
+    },
+    {
+      "id": "increasing",
+      "condition": "밑 5인 로그함수는 증가한다.",
+      "mappedTo": [
+        "graphPlan.base"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x=-5 오른쪽에서 증가하는 로그 곡선의 개형과 수직 점근선을 보인다."
+  ]
+}
