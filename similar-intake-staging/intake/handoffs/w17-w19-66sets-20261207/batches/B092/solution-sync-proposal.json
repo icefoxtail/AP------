@@ -1,0 +1,116 @@
+{
+  "batch": "B092",
+  "rank": 552,
+  "qid": 5,
+  "baseGitBlob": "1b670a62426b353d5262962c4a182ed7748b665d",
+  "status": "PROPOSED_ONLY_NOT_APPLIED",
+  "requiresUserDecision": true,
+  "reason": "result-template/patch-fields.json의 solutionScope는 선택지 번호 참조만 허용. 새 보기35,36에는 정수해 판정의 수치계산도 바뀌어 별도 승인 필요.",
+  "proposal": {
+    "rank": 552,
+    "qid": 5,
+    "baseGitBlob": "1b670a62426b353d5262962c4a182ed7748b665d",
+    "before": {
+      "choices": [
+        "$24$",
+        "$11$",
+        "$20$",
+        "$27$",
+        "$32$"
+      ],
+      "answer": "①",
+      "solution": "완전제곱식으로 변형하면 $(x + 6)^2 = 36 - m$이므로 $x = -6 \\pm \\sqrt{36 - m}$이다.\n해가 정수가 되려면 $36 - m$이 $0$ 이상의 제곱수이어야 한다.\n② $m = 11 \\implies 36 - 11 = 25 = 5^2$\n③ $m = 20 \\implies 36 - 20 = 16 = 4^2$\n④ $m = 27 \\implies 36 - 27 = 9 = 3^2$\n⑤ $m = 32 \\implies 36 - 32 = 4 = 2^2$\n반면 ① $m = 24$일 때는 $36 - 24 = 12$로 제곱수가 아니므로 정수가 아닌 해를 갖는다."
+    },
+    "after": {
+      "choices": [
+        "$24$",
+        "$27$",
+        "$32$",
+        "$35$",
+        "$36$"
+      ],
+      "answer": "①",
+      "solution": "완전제곱식으로 변형하면 $(x + 6)^2 = 36 - m$이므로 $x = -6 \\pm \\sqrt{36 - m}$이다.\n해가 정수가 되려면 $36 - m$이 $0$ 이상의 제곱수이어야 한다.\n② $m = 27 \\implies 36 - 27 = 9 = 3^2$\n③ $m = 32 \\implies 36 - 32 = 4 = 2^2$\n④ $m = 35 \\implies 36 - 35 = 1 = 1^2$\n⑤ $m = 36 \\implies 36 - 36 = 0 = 0^2$\n반면 ① $m = 24$일 때는 $36 - 24 = 12$로 제곱수가 아니므로 정수가 아닌 해를 갖는다."
+    },
+    "correctValue": "$24$",
+    "changedDistractorReason": {
+      "policy": "PASSED_ANSWER_SEQUENCE_PRESERVED",
+      "newDistractors": [
+        {
+          "value": "$35$",
+          "numericValue": 35,
+          "errorCalculation": "36-35=1=1^2; x=-6±1=-5,-7",
+          "misconception": "1을 제곱수에서 빠뜨려 정수해가 없는 값으로 오선택",
+          "correctCalculation": "24만36-24=12가제곱수가아님;35는정수해인오답"
+        },
+        {
+          "value": "$36$",
+          "numericValue": 36,
+          "errorCalculation": "36-36=0=0^2; x=-6 (중근)",
+          "misconception": "중근을 정수해에서 제외하여 오선택",
+          "correctCalculation": "24만36-24=12가제곱수가아님;36은정수중근인오답"
+        }
+      ],
+      "retainedDistractors": [
+        {
+          "value": "$27$",
+          "beforePosition": 4,
+          "afterPosition": 2,
+          "reason": "기존 수학검수 판본의 오답 값을 승계; 정답 자리 유지에 필요한 순서 정리"
+        },
+        {
+          "value": "$32$",
+          "beforePosition": 5,
+          "afterPosition": 3,
+          "reason": "기존 수학검수 판본의 오답 값을 승계; 정답 자리 유지에 필요한 순서 정리"
+        }
+      ],
+      "correctCalculation": "24만36-24=12가제곱수가아님;35는정수해인오답"
+    },
+    "validation": {
+      "correctValuePreserved": true,
+      "order": "OK",
+      "duplicates": false,
+      "shapeWarnings": [],
+      "directNumericOrder": {
+        "values": [
+          24,
+          27,
+          32,
+          35,
+          36
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      }
+    },
+    "reviewer": "choice_review19",
+    "nonNumericOrderEvidence": null
+  },
+  "minimalSolutionChanges": [
+    {
+      "before": "② $m = 11 \\implies 36 - 11 = 25 = 5^2$",
+      "after": "② $m = 27 \\implies 36 - 27 = 9 = 3^2$"
+    },
+    {
+      "before": "③ $m = 20 \\implies 36 - 20 = 16 = 4^2$",
+      "after": "③ $m = 32 \\implies 36 - 32 = 4 = 2^2$"
+    },
+    {
+      "before": "④ $m = 27 \\implies 36 - 27 = 9 = 3^2$",
+      "after": "④ $m = 35 \\implies 36 - 35 = 1 = 1^2$"
+    },
+    {
+      "before": "⑤ $m = 32 \\implies 36 - 32 = 4 = 2^2$",
+      "after": "⑤ $m = 36 \\implies 36 - 36 = 0 = 0^2$"
+    }
+  ],
+  "unchangedSolutionParts": "완전제곱식·정수해조건·기존정답m24의비제곱수판정문장 모두 바이트동일",
+  "independentMathematicalVerification": {
+    "newChoice35": "36-35=1; roots -5,-7 are integers",
+    "newChoice36": "36-36=0; double root -6 is integer",
+    "correctValue24": "36-24=12 is not a square; original choice string and answer① preserved"
+  },
+  "proposalPatchCompactSHA256": "1543eed802c96ecbc27a26b818eb17e61b1e03e3405ae5cb5704446f47b941b2"
+}

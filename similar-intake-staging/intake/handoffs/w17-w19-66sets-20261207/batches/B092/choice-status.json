@@ -1,0 +1,94 @@
+{
+  "batch": "B092",
+  "status": "COMPLETE_WITH_HOLD",
+  "patches": 25,
+  "todos": [
+    {
+      "rank": 550,
+      "qid": 8,
+      "target": 3,
+      "correct": "$4$개",
+      "reason": "HOLD_USER_DECISION_DOMAIN_ORDER_CONFLICT"
+    },
+    {
+      "rank": 552,
+      "qid": 5,
+      "target": 1,
+      "correct": "$24$",
+      "reason": "HOLD_USER_DECISION_SOLUTION_SCOPE",
+      "proposal": "solution-sync-proposal.json"
+    }
+  ],
+  "unappliedProposals": [
+    "constraint-proposal.json",
+    "solution-sync-proposal.json"
+  ],
+  "remainingMachineDefects": [
+    {
+      "rank": 550,
+      "qid": 8,
+      "status": "A",
+      "values": [
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      "dup": false,
+      "answerIssue": null,
+      "ansIdx": [
+        2
+      ],
+      "direction": "asc",
+      "perm": [
+        0,
+        1,
+        3,
+        2,
+        4
+      ],
+      "newAnswer": "④",
+      "newChoices": [
+        "$1$개",
+        "$2$개",
+        "$3$개",
+        "$4$개",
+        "$5$개"
+      ]
+    },
+    {
+      "rank": 552,
+      "qid": 5,
+      "status": "A",
+      "values": [
+        24,
+        11,
+        20,
+        27,
+        32
+      ],
+      "dup": false,
+      "answerIssue": null,
+      "ansIdx": [
+        0
+      ],
+      "direction": "asc",
+      "perm": [
+        1,
+        2,
+        0,
+        3,
+        4
+      ],
+      "newAnswer": "③",
+      "newChoices": [
+        "$11$",
+        "$20$",
+        "$24$",
+        "$27$",
+        "$32$"
+      ]
+    }
+  ]
+}

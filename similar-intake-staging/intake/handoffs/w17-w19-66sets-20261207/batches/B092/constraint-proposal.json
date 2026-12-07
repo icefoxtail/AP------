@@ -1,0 +1,133 @@
+{
+  "rank": 550,
+  "qid": 8,
+  "baseGitBlob": "e17d664e5a660bfa8ff2c2e81048c28a9a67227e",
+  "status": "HOLD_USER_DECISION",
+  "currentAnswer": "③",
+  "fixedCorrectValue": "$4$개",
+  "domain": "integer [0,5]",
+  "impossibility": "정답4를③에놓으면 두 방향 모두4보다큰 서로다른정수오답2개가필요하나 유효값은5하나",
+  "allowedPositions": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "minimalMoveCount": 1,
+  "alternatives": [
+    {
+      "before": {
+        "answer": "③",
+        "choices": [
+          "$1$개",
+          "$2$개",
+          "$4$개",
+          "$3$개",
+          "$5$개"
+        ]
+      },
+      "after": {
+        "answer": "②",
+        "choices": [
+          "$5$개",
+          "$4$개",
+          "$3$개",
+          "$2$개",
+          "$1$개"
+        ]
+      },
+      "changeCount": 1,
+      "correctValuePreserved": true,
+      "order": {
+        "status": "OK",
+        "values": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          1
+        ]
+      },
+      "distribution": {
+        "objective": 20,
+        "counts": [
+          4,
+          5,
+          3,
+          4,
+          4
+        ],
+        "longestRun": 2,
+        "periodic": null,
+        "cyclic": null,
+        "skewed": false,
+        "reasons": [],
+        "single": 20,
+        "multi": 0,
+        "sequence": "3 4 1 2 1 5 5 2 1 4 3 2 5 3 4 1 2 2 4 5"
+      }
+    },
+    {
+      "before": {
+        "answer": "③",
+        "choices": [
+          "$1$개",
+          "$2$개",
+          "$4$개",
+          "$3$개",
+          "$5$개"
+        ]
+      },
+      "after": {
+        "answer": "④",
+        "choices": [
+          "$1$개",
+          "$2$개",
+          "$3$개",
+          "$4$개",
+          "$5$개"
+        ]
+      },
+      "changeCount": 1,
+      "correctValuePreserved": true,
+      "order": {
+        "status": "OK",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          3
+        ]
+      },
+      "distribution": {
+        "objective": 20,
+        "counts": [
+          4,
+          4,
+          3,
+          5,
+          4
+        ],
+        "longestRun": 2,
+        "periodic": null,
+        "cyclic": null,
+        "skewed": false,
+        "reasons": [],
+        "single": 20,
+        "multi": 0,
+        "sequence": "3 4 1 2 1 5 5 4 1 4 3 2 5 3 4 1 2 2 4 5"
+      }
+    }
+  ]
+}

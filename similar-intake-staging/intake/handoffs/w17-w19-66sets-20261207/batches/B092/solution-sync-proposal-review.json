@@ -1,0 +1,71 @@
+{
+  "rank": 552,
+  "qid": 5,
+  "baseGitBlob": "1b670a62426b353d5262962c4a182ed7748b665d",
+  "status": "MATH_VERIFIED_PROPOSED_ONLY_NOT_APPLIED",
+  "authorization": "PENDING_USER_DECISION",
+  "solutionScopeStatus": "OUTSIDE_POSITION_REFERENCE_ONLY_BASE_SCOPE",
+  "proposalFile": "work/choices/B092/solution-sync-proposal.json",
+  "proposalFileSHA256": "6cb30a420ce3e9afaf30c16a47fa4b3b71e1e4e60b70a83aa8fcbc02998061db",
+  "proposalPatchCompactSHA256": "1543eed802c96ecbc27a26b818eb17e61b1e03e3405ae5cb5704446f47b941b2",
+  "onlyChanges": [
+    {
+      "before": "② $m = 11 \\implies 36 - 11 = 25 = 5^2$",
+      "after": "② $m = 27 \\implies 36 - 27 = 9 = 3^2$"
+    },
+    {
+      "before": "③ $m = 20 \\implies 36 - 20 = 16 = 4^2$",
+      "after": "③ $m = 32 \\implies 36 - 32 = 4 = 2^2$"
+    },
+    {
+      "before": "④ $m = 27 \\implies 36 - 27 = 9 = 3^2$",
+      "after": "④ $m = 35 \\implies 36 - 35 = 1 = 1^2$"
+    },
+    {
+      "before": "⑤ $m = 32 \\implies 36 - 32 = 4 = 2^2$",
+      "after": "⑤ $m = 36 \\implies 36 - 36 = 0 = 0^2$"
+    }
+  ],
+  "unchangedPreambleAndCorrectChoiceParagraph": true,
+  "values": [
+    {
+      "m": 27,
+      "36-m": 9,
+      "roots": [
+        -3,
+        -9
+      ]
+    },
+    {
+      "m": 32,
+      "36-m": 4,
+      "roots": [
+        -4,
+        -8
+      ]
+    },
+    {
+      "m": 35,
+      "36-m": 1,
+      "roots": [
+        -5,
+        -7
+      ]
+    },
+    {
+      "m": 36,
+      "36-m": 0,
+      "roots": [
+        -6,
+        -6
+      ]
+    }
+  ],
+  "correctValue": {
+    "m": 24,
+    "36-m": 12,
+    "integerRoots": false,
+    "answer": "①"
+  },
+  "absentFromBasePatches": true
+}
