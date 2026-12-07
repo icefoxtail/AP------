@@ -1,0 +1,3467 @@
+{
+  "batch": "B091",
+  "reviewer": "choice_review",
+  "reviewType": "INDEPENDENT_FROM_CHOICE_AUTHOR",
+  "patchFile": "work/choices/B091/choice-patches.jsonl",
+  "patchFileSHA256": "02ab3b8416429cb073cd1ed9249d7bb2409ffe540501e8fab113c2a66b8cba06",
+  "scope": {
+    "sourceIdentity": "EVERY_SOURCE_FILE",
+    "allObjectiveRows": "OFFICIAL_ORDER_DUPLICATE_DISTRIBUTION_SHAPE_RECHECK",
+    "patchRows": "ALL_PATCH_IDENTITIES_BEFORE_VALUES_CORRECT_VALUE_ANSWER_POLICY_SOLUTION_REFERENCE_AND_NEW_VALUE_DOCUMENTATION",
+    "baseMathematics": "EXACT_BLOB_PRIOR_REVIEW_INHERITED; not a new proof of every unchanged question"
+  },
+  "machineStatus": "PASS",
+  "defects": [],
+  "examReviews": [
+    {
+      "rank": 541,
+      "baseGitBlob": "37fc43a039afb4a4c4b1aa3f6d585f99a8597076",
+      "sourceSha256": "ab44bbb0a5a89f8f1b8e810fe7c629bfbb22e0dc33b422bb3b1a5571f9f33a0d",
+      "sourceIdentity": "PASS",
+      "baseMathematicalReview": "INHERITED_EXACT_BLOB_MATH_REVIEW",
+      "objectiveQids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "patchedQids": [
+        4
+      ],
+      "beforeDistribution": {
+        "objective": 18,
+        "counts": [
+          3,
+          4,
+          4,
+          4,
+          3
+        ],
+        "longestRun": 2,
+        "periodic": {
+          "pattern": "521",
+          "period": 3,
+          "start": 0,
+          "length": 6,
+          "repeats": 2
+        },
+        "cyclic": null,
+        "skewed": true,
+        "reasons": [
+          "정답 번호가 521 순서로 2번 되풀이됨(1번째부터 6문항)"
+        ],
+        "single": 18,
+        "multi": 0,
+        "sequence": "5 2 1 5 2 1 2 1 2 4 3 5 3 4 3 4 4 3"
+      },
+      "afterDistribution": {
+        "objective": 18,
+        "counts": [
+          3,
+          4,
+          5,
+          4,
+          2
+        ],
+        "longestRun": 2,
+        "periodic": null,
+        "cyclic": null,
+        "skewed": false,
+        "reasons": [],
+        "single": 18,
+        "multi": 0,
+        "sequence": "5 2 1 3 2 1 2 1 2 4 3 5 3 4 3 4 4 3"
+      },
+      "minimumAnswerChange": {
+        "proofFile": "work/choices19/minimal-answer-evidence/r541.json",
+        "proofFileSHA256": "f925517e0e487c5f1d4784eeda74d3f300b730b9030ef200f97157f493c4a5a3",
+        "provenMinimum": 1,
+        "actualMoves": [
+          4
+        ],
+        "actualMoveCount": 1,
+        "sequenceMatches": true
+      },
+      "remainingOrderDefects": [],
+      "allObjectiveShapeWarnings": [],
+      "unresolved": []
+    },
+    {
+      "rank": 542,
+      "baseGitBlob": "171090b6011bbc94a1cea8b9fa72eb3a2311d392",
+      "sourceSha256": "bc443ccb57d38f77867a4fb745f3adc4eaa665c90c3eb17a34a348c64898f14c",
+      "sourceIdentity": "PASS",
+      "baseMathematicalReview": "INHERITED_EXACT_BLOB_MATH_REVIEW",
+      "objectiveQids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "patchedQids": [
+        9,
+        11,
+        17
+      ],
+      "beforeDistribution": {
+        "objective": 18,
+        "counts": [
+          4,
+          4,
+          3,
+          3,
+          4
+        ],
+        "longestRun": 1,
+        "periodic": null,
+        "cyclic": null,
+        "skewed": false,
+        "reasons": [],
+        "single": 18,
+        "multi": 0,
+        "sequence": "4 1 5 2 3 1 4 2 5 3 1 5 2 4 1 3 5 2"
+      },
+      "afterDistribution": {
+        "objective": 18,
+        "counts": [
+          4,
+          4,
+          3,
+          3,
+          4
+        ],
+        "longestRun": 1,
+        "periodic": null,
+        "cyclic": null,
+        "skewed": false,
+        "reasons": [],
+        "single": 18,
+        "multi": 0,
+        "sequence": "4 1 5 2 3 1 4 2 5 3 1 5 2 4 1 3 5 2"
+      },
+      "minimumAnswerChange": null,
+      "remainingOrderDefects": [
+        {
+          "qid": 10,
+          "status": "B",
+          "values": [
+            0.7071067811865476,
+            1,
+            1.4142135623730951,
+            2.121320343559643,
+            2
+          ],
+          "dup": false,
+          "answerIssue": null,
+          "ansIdx": [
+            2
+          ],
+          "direction": "asc",
+          "perm": [
+            0,
+            1,
+            2,
+            4,
+            3
+          ],
+          "newAnswer": "③",
+          "newChoices": [
+            "$\\dfrac{\\sqrt{2}}{2}$",
+            "$1$",
+            "$\\sqrt{2}$",
+            "$2$",
+            "$\\dfrac{3\\sqrt{2}}{2}$"
+          ]
+        }
+      ],
+      "allObjectiveShapeWarnings": [],
+      "unresolved": [
+        {
+          "qid": 10,
+          "status": "HOLD_USER_DECISION",
+          "reason": "sinA+cosA의상한sqrt2초과보기제외와기존③보존/서로다른단조5보기동시충족불가.정답⑤제안은r542-q10-proposal.json에미적용저장"
+        }
+      ]
+    },
+    {
+      "rank": 543,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "sourceSha256": "56b0ecc004b5ad1d8cc97358d24b2ad1149d1cc40d505889ac28f86520a2bbce",
+      "sourceIdentity": "PASS",
+      "baseMathematicalReview": "INHERITED_EXACT_BLOB_MATH_REVIEW",
+      "objectiveQids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "patchedQids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "beforeDistribution": {
+        "objective": 18,
+        "counts": [
+          4,
+          3,
+          4,
+          4,
+          3
+        ],
+        "longestRun": 1,
+        "periodic": {
+          "pattern": "53142",
+          "period": 5,
+          "start": 8,
+          "length": 10,
+          "repeats": 2
+        },
+        "cyclic": null,
+        "skewed": true,
+        "reasons": [
+          "정답 번호가 53142 순서로 2번 되풀이됨(9번째부터 10문항)"
+        ],
+        "single": 18,
+        "multi": 0,
+        "sequence": "1 4 2 5 3 1 4 3 5 3 1 4 2 5 3 1 4 2"
+      },
+      "afterDistribution": {
+        "objective": 18,
+        "counts": [
+          4,
+          3,
+          4,
+          5,
+          2
+        ],
+        "longestRun": 1,
+        "periodic": null,
+        "cyclic": null,
+        "skewed": false,
+        "reasons": [],
+        "single": 18,
+        "multi": 0,
+        "sequence": "1 4 2 5 3 1 4 3 5 3 1 4 2 4 3 1 4 2"
+      },
+      "minimumAnswerChange": {
+        "proofFile": "work/choices19/minimal-answer-evidence/r543.json",
+        "proofFileSHA256": "0bb5dc6f9354145bcae493676043c58d03874803cb866fcfc158f0ca9eeb61f6",
+        "provenMinimum": 1,
+        "actualMoves": [
+          14
+        ],
+        "actualMoveCount": 1,
+        "sequenceMatches": true
+      },
+      "remainingOrderDefects": [],
+      "allObjectiveShapeWarnings": [],
+      "unresolved": []
+    },
+    {
+      "rank": 544,
+      "baseGitBlob": "aad9f3825accb17d1c857b19d536cea44b8e23e1",
+      "sourceSha256": "e52f95bf748b838da8070f138dc14cfbe9d57479d19b6bc6b180a2cbfd78868a",
+      "sourceIdentity": "PASS",
+      "baseMathematicalReview": "INHERITED_EXACT_BLOB_MATH_REVIEW",
+      "objectiveQids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "patchedQids": [
+        2
+      ],
+      "beforeDistribution": {
+        "objective": 20,
+        "counts": [
+          4,
+          4,
+          4,
+          4,
+          3
+        ],
+        "longestRun": 2,
+        "periodic": null,
+        "cyclic": null,
+        "skewed": false,
+        "reasons": [],
+        "single": 19,
+        "multi": 1,
+        "sequence": "5 1 5 3 2 2 3 4 3 5 3+4 3 4 4 2 1 2 1 1 4"
+      },
+      "afterDistribution": {
+        "objective": 20,
+        "counts": [
+          4,
+          4,
+          4,
+          4,
+          3
+        ],
+        "longestRun": 2,
+        "periodic": null,
+        "cyclic": null,
+        "skewed": false,
+        "reasons": [],
+        "single": 19,
+        "multi": 1,
+        "sequence": "5 1 5 3 2 2 3 4 3 5 3+4 3 4 4 2 1 2 1 1 4"
+      },
+      "minimumAnswerChange": null,
+      "remainingOrderDefects": [],
+      "allObjectiveShapeWarnings": [],
+      "unresolved": []
+    },
+    {
+      "rank": 545,
+      "baseGitBlob": "59ddedf1f033e5ff61960248000474145dc0f40f",
+      "sourceSha256": "dea62fb84ed608b253cd88c8cf664f23605beeb5a33b07ac51392a69d1f9ff31",
+      "sourceIdentity": "PASS",
+      "baseMathematicalReview": "INHERITED_EXACT_BLOB_MATH_REVIEW",
+      "objectiveQids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "patchedQids": [
+        15
+      ],
+      "beforeDistribution": {
+        "objective": 18,
+        "counts": [
+          4,
+          3,
+          4,
+          4,
+          3
+        ],
+        "longestRun": 2,
+        "periodic": null,
+        "cyclic": null,
+        "skewed": false,
+        "reasons": [],
+        "single": 18,
+        "multi": 0,
+        "sequence": "4 2 1 5 4 1 3 3 2 1 4 5 2 4 3 5 1 3"
+      },
+      "afterDistribution": {
+        "objective": 18,
+        "counts": [
+          4,
+          3,
+          4,
+          4,
+          3
+        ],
+        "longestRun": 2,
+        "periodic": null,
+        "cyclic": null,
+        "skewed": false,
+        "reasons": [],
+        "single": 18,
+        "multi": 0,
+        "sequence": "4 2 1 5 4 1 3 3 2 1 4 5 2 4 3 5 1 3"
+      },
+      "minimumAnswerChange": null,
+      "remainingOrderDefects": [],
+      "allObjectiveShapeWarnings": [],
+      "unresolved": []
+    },
+    {
+      "rank": 546,
+      "baseGitBlob": "b5ea5ed03aa69af329ce0161e8b70560dd16d79b",
+      "sourceSha256": "5c3ea557f7fad22f6c42cf56725283490977f098d98a8e5ffb130af4d5d9ad44",
+      "sourceIdentity": "PASS",
+      "baseMathematicalReview": "INHERITED_EXACT_BLOB_MATH_REVIEW",
+      "objectiveQids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "patchedQids": [],
+      "beforeDistribution": {
+        "objective": 18,
+        "counts": [
+          4,
+          4,
+          4,
+          3,
+          3
+        ],
+        "longestRun": 1,
+        "periodic": null,
+        "cyclic": null,
+        "skewed": false,
+        "reasons": [],
+        "single": 18,
+        "multi": 0,
+        "sequence": "3 5 1 2 4 3 1 5 2 4 1 5 3 2 4 1 2 3"
+      },
+      "afterDistribution": {
+        "objective": 18,
+        "counts": [
+          4,
+          4,
+          4,
+          3,
+          3
+        ],
+        "longestRun": 1,
+        "periodic": null,
+        "cyclic": null,
+        "skewed": false,
+        "reasons": [],
+        "single": 18,
+        "multi": 0,
+        "sequence": "3 5 1 2 4 3 1 5 2 4 1 5 3 2 4 1 2 3"
+      },
+      "minimumAnswerChange": null,
+      "remainingOrderDefects": [],
+      "allObjectiveShapeWarnings": [],
+      "unresolved": []
+    }
+  ],
+  "rowReviews": [
+    {
+      "rank": 541,
+      "qid": 4,
+      "baseGitBlob": "37fc43a039afb4a4c4b1aa3f6d585f99a8597076",
+      "patchSHA256": "cca2bd171b28a45feefefe838cdb9a20047e9ce245a92e78fd5692fb16930244",
+      "patchAfterSHA256": "5c6508d77f3fde71f2bd6f4fbbaf075aa01540c9c3cba2781188f607c4418c8f",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "⑤",
+            "after": "③"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "SOLUTION_CHOICE_REFERENCE_SYNC",
+          "status": "PASS",
+          "details": [
+            {
+              "before": "⑤",
+              "after": "③",
+              "expected": "③"
+            }
+          ]
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "⑤",
+        "after": "③",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "⑤",
+        "matchesOfficialProposal": false
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          17.5,
+          24.748737341529164,
+          30.31088913245535,
+          35,
+          49.49747468305833
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          2
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          17.5,
+          24.748737341529164,
+          30.31088913245535,
+          35,
+          49.49747468305833
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "POSITION_ONLY",
+        "references": [
+          {
+            "before": "⑤",
+            "after": "③",
+            "expected": "③"
+          }
+        ]
+      },
+      "newDistractors": [],
+      "directArithmeticReview": {
+        "status": "NO_NEW_DISTRACTORS",
+        "baseCorrectness": "INHERITED_EXACT_BLOB_MATH_REVIEW",
+        "contentReview": "원문 정답 보기 문자열과 변경 후 정답 보기, 순서 및 solution번호 참조를 직접 대조함."
+      }
+    },
+    {
+      "rank": 542,
+      "qid": 9,
+      "baseGitBlob": "171090b6011bbc94a1cea8b9fa72eb3a2311d392",
+      "patchSHA256": "78168c959c8c7b64c480dee4aa001886200932a52bf1c07cc819dc75d3c4a302",
+      "patchAfterSHA256": "548724958f51a31c8234cbf509831453003f1c91b0e9b72f5db9f4d2a47b3a9d",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": true,
+            "before": "⑤",
+            "after": "⑤"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$3\\sqrt{6}$",
+            "declared": 7.348469228349534,
+            "parsed": 7.348469228349534,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$3\\sqrt{6}$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "⑤",
+        "after": "⑤",
+        "sourceArrayPassed": true,
+        "officialProposalTarget": "⑤",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          6.928203230275509,
+          7.348469228349534,
+          8.660254037844386,
+          9.797958971132712,
+          10.392304845413264
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          4
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          6.928203230275509,
+          7.348469228349534,
+          8.660254037844386,
+          9.797958971132712,
+          10.392304845413264
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$3\\sqrt{6}$",
+          "declaredValue": 7.348469228349534,
+          "officialParserValue": 7.348469228349534,
+          "arithmeticPath": "6sqrt(6)*cos(60deg)=3sqrt(6)",
+          "correctCalculation": "6sqrt(6)*cos(45deg)=6sqrt(3)"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 542,
+        "qid": 9,
+        "baseGitBlob": "171090b6011bbc94a1cea8b9fa72eb3a2311d392",
+        "patchSHA256": "78168c959c8c7b64c480dee4aa001886200932a52bf1c07cc819dc75d3c4a302",
+        "correctStep": "AC=6sqrt6; CO=AC*sin45=6sqrt3",
+        "rangeReview": "신규3sqrt6는 AC*cos60으로 잘못 각을 대입한 길이. 양수이며 AC보다 작음.",
+        "newDistractorCalculations": [
+          {
+            "value": "$3\\sqrt{6}$",
+            "independentExpression": "6*sqrt(6)*s.Rational(1,2)",
+            "exactResult": "3*sqrt(6)",
+            "numericResult": 7.3484692283495345,
+            "declaredNumericValue": 7.348469228349534,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 542,
+      "qid": 11,
+      "baseGitBlob": "171090b6011bbc94a1cea8b9fa72eb3a2311d392",
+      "patchSHA256": "4c1df742cb38a7ef1096050aa1d6d283ebb40b1d0f29035f5dc76f0b4e895057",
+      "patchAfterSHA256": "1d799292f2a6d0b689ece6563b9deb2e2e232c2571f0f114aac4978b9a722210",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": true,
+            "before": "①",
+            "after": "①"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "①",
+        "after": "①",
+        "sourceArrayPassed": true,
+        "officialProposalTarget": "①",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          8,
+          8.485281374238571,
+          8.94427190999916,
+          9,
+          10
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          0
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          8,
+          8.485281374238571,
+          8.94427190999916,
+          9,
+          10
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [],
+      "directArithmeticReview": {
+        "status": "NO_NEW_DISTRACTORS",
+        "baseCorrectness": "INHERITED_EXACT_BLOB_MATH_REVIEW",
+        "contentReview": "원문 정답 보기 문자열과 변경 후 정답 보기, 순서 및 solution번호 참조를 직접 대조함."
+      }
+    },
+    {
+      "rank": 542,
+      "qid": 17,
+      "baseGitBlob": "171090b6011bbc94a1cea8b9fa72eb3a2311d392",
+      "patchSHA256": "845c2887c7efbd9ef92c76eb2b7da742a5f226d072fb4561b2addb520a1bb0d9",
+      "patchAfterSHA256": "c5089df75be3b15dc00f98b4a6f637c3c9d23d296e38498ef76d14e8d6d09e37",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": true,
+            "before": "⑤",
+            "after": "⑤"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$4\\sqrt{5}$",
+            "declared": 8.94427190999916,
+            "parsed": 8.94427190999916,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$4\\sqrt{5}$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "⑤",
+        "after": "⑤",
+        "sourceArrayPassed": true,
+        "officialProposalTarget": "⑤",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          7,
+          8,
+          8.888194417315589,
+          8.94427190999916,
+          9
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          4
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          7,
+          8,
+          8.888194417315589,
+          8.94427190999916,
+          9
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$4\\sqrt{5}$",
+          "declaredValue": 8.94427190999916,
+          "officialParserValue": 8.94427190999916,
+          "arithmeticPath": "sqrt(3)+sum[n=1..77](sqrt(n+3)-sqrt(n+2))=sqrt(80)",
+          "correctCalculation": "a79=sqrt(81)=9"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 542,
+        "qid": 17,
+        "baseGitBlob": "171090b6011bbc94a1cea8b9fa72eb3a2311d392",
+        "patchSHA256": "845c2887c7efbd9ef92c76eb2b7da742a5f226d072fb4561b2addb520a1bb0d9",
+        "correctStep": "a79²=81; a79=9",
+        "rangeReview": "실수값 문항; 새 값은 원문 수치의 명시된 오계산으로 얻고 정답값과 다름.",
+        "newDistractorCalculations": [
+          {
+            "value": "$4\\sqrt{5}$",
+            "independentExpression": "sqrt(80)",
+            "exactResult": "4*sqrt(5)",
+            "numericResult": 8.94427190999916,
+            "declaredNumericValue": 8.94427190999916,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 1,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "a81f88a6dcfac6ab16562a07fd7ae4e274a78d5eb1c06deb8e36c75f4863da2b",
+      "patchAfterSHA256": "639b32f00847527c28ad7753f5cd3f181380c82007e43959f834af78197520ea",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "①",
+            "after": "①"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$16$",
+            "declared": 16,
+            "parsed": 16,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$16$"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$25$",
+            "declared": 25,
+            "parsed": 25,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$25$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "①",
+        "after": "①",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "②",
+        "matchesOfficialProposal": false
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          7,
+          8,
+          9,
+          16,
+          25
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          0
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          7,
+          8,
+          9,
+          16,
+          25
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$16$",
+          "declaredValue": 16,
+          "officialParserValue": 16,
+          "arithmeticPath": "2^4=16",
+          "correctCalculation": "x=2^4-9=7"
+        },
+        {
+          "value": "$25$",
+          "declaredValue": 25,
+          "officialParserValue": 25,
+          "arithmeticPath": "2^4+9=16+9=25",
+          "correctCalculation": "x=2^4-9=7"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 1,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "a81f88a6dcfac6ab16562a07fd7ae4e274a78d5eb1c06deb8e36c75f4863da2b",
+        "correctStep": "x+9=16; x=7",
+        "rangeReview": "실수값 문항; 새 값은 원문 수치의 명시된 오계산으로 얻고 정답값과 다름.",
+        "newDistractorCalculations": [
+          {
+            "value": "$16$",
+            "independentExpression": "2**4",
+            "exactResult": "16",
+            "numericResult": 16.0,
+            "declaredNumericValue": 16,
+            "status": "PASS"
+          },
+          {
+            "value": "$25$",
+            "independentExpression": "2**4+9",
+            "exactResult": "25",
+            "numericResult": 25.0,
+            "declaredNumericValue": 25,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 2,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "dedf6ce18b83d8d4c66c07b9072cec0128acdae8b66d9fa864972abe8909734a",
+      "patchAfterSHA256": "aa3c74909c9b7d648799b266211c0f8980b2c6f7c221f4ede425f62b5b80a1e9",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "④",
+            "after": "④"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$2$",
+            "declared": 2,
+            "parsed": 2,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$2$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "④",
+        "after": "④",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "④",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          3
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$2$",
+          "declaredValue": 2,
+          "officialParserValue": 2,
+          "arithmeticPath": "양의 정수해 1,2의 2개",
+          "correctCalculation": "-3<x<3의 정수 -2,-1,0,1,2의5개"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 2,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "dedf6ce18b83d8d4c66c07b9072cec0128acdae8b66d9fa864972abe8909734a",
+        "correctStep": "정수해 -2,-1,0,1,2의5개",
+        "rangeReview": "자연수만 세어2. 명시된 정수 범위에서 가능한 개수0..5 안.",
+        "newDistractorCalculations": [
+          {
+            "value": "$2$",
+            "independentExpression": "len([1,2])",
+            "exactResult": "2",
+            "numericResult": 2.0,
+            "declaredNumericValue": 2,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 3,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "e885632cc30edf64cf9c126191cc1289dcc49c445955bf8a8d987b6547306f68",
+      "patchAfterSHA256": "ab71bc7e63e0321f56c8925946bf9e1af197503d86a27a0cca35928763da4e84",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "②",
+            "after": "②"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$12$",
+            "declared": 12,
+            "parsed": 12,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$12$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "②",
+        "after": "②",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "②",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          12,
+          32,
+          36,
+          38,
+          40
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          1
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          12,
+          32,
+          36,
+          38,
+          40
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$12$",
+          "declaredValue": 12,
+          "officialParserValue": 12,
+          "arithmeticPath": "4+8=12",
+          "correctCalculation": "4<x<8; ab=4*8=32"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 3,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "e885632cc30edf64cf9c126191cc1289dcc49c445955bf8a8d987b6547306f68",
+        "correctStep": "4<x<8; ab=32",
+        "rangeReview": "실수값 문항; 새 값은 원문 수치의 명시된 오계산으로 얻고 정답값과 다름.",
+        "newDistractorCalculations": [
+          {
+            "value": "$12$",
+            "independentExpression": "4+8",
+            "exactResult": "12",
+            "numericResult": 12.0,
+            "declaredNumericValue": 12,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 4,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "b1a8894a4cdce6f314b229e4976dff772179160675910e8e8c8606026fdd9dd2",
+      "patchAfterSHA256": "6f8d968b1ddccd61a6a9e9d598a50f06a62f7a60cdc2ec228d15dd4540916b35",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "⑤",
+            "after": "⑤"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$10\\sqrt{3}$",
+            "declared": 17.32050807568877,
+            "parsed": 17.32050807568877,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$10\\sqrt{3}$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "⑤",
+        "after": "⑤",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "①",
+        "matchesOfficialProposal": false
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          17.32050807568877,
+          20,
+          25.980762113533157,
+          28.284271247461902,
+          34.64101615137754
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          4
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          17.32050807568877,
+          20,
+          25.980762113533157,
+          28.284271247461902,
+          34.64101615137754
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$10\\sqrt{3}$",
+          "declaredValue": 17.32050807568877,
+          "officialParserValue": 17.32050807568877,
+          "arithmeticPath": "(1/2)*(1/2)*8*10*sin(pi/3)=10sqrt(3)",
+          "correctCalculation": "(1/2)*8*10*sin(pi/3)=20sqrt(3)"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 4,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "b1a8894a4cdce6f314b229e4976dff772179160675910e8e8c8606026fdd9dd2",
+        "correctStep": "S=(8*10/2)*sin60=20sqrt3",
+        "rangeReview": "0<S<=40; 신규10sqrt3는 양수이고 범위 안.",
+        "newDistractorCalculations": [
+          {
+            "value": "$10\\sqrt{3}$",
+            "independentExpression": "8*10*(sqrt(3)/2)/4",
+            "exactResult": "10*sqrt(3)",
+            "numericResult": 17.320508075688775,
+            "declaredNumericValue": 17.32050807568877,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 5,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "11814f1cecf37650c249d5ba5269bd0e54d133867575a3eb3d7c7dde96522b88",
+      "patchAfterSHA256": "8472ac766057b054f984a489e8e42faaf2cb3f0500f80d3599475cd952b603b2",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "③",
+            "after": "③"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$\\frac{16\\sqrt{2}}{3}$",
+            "declared": 7.542472332656508,
+            "parsed": 7.542472332656508,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$\\frac{16\\sqrt{2}}{3}$"
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$\\frac{2\\sqrt{80+32\\sqrt{3}}}{3}$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "NOT_NUMERIC"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "③",
+        "after": "③",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "②",
+        "matchesOfficialProposal": false
+      },
+      "officialOrder": {
+        "status": "NOT_NUMERIC",
+        "reason": "NOT_A_NUMBER"
+      },
+      "directNumericOrder": {
+        "values": [
+          3.5276684147527875,
+          4.409585518440985,
+          7.055336829505575,
+          7.542472332656508,
+          7.7581677631370916
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$\\frac{16\\sqrt{2}}{3}$",
+          "declaredValue": 7.542472332656508,
+          "officialParserValue": 7.542472332656508,
+          "arithmeticPath": "(2/3)*sqrt(8^2+2*4^2-2*8*4*cos120deg)=16sqrt(2)/3",
+          "correctCalculation": "(2/3)*sqrt(64+16+32)=8sqrt(7)/3"
+        },
+        {
+          "value": "$\\frac{2\\sqrt{80+32\\sqrt{3}}}{3}$",
+          "declaredValue": 7.7581677631370916,
+          "officialParserValue": null,
+          "arithmeticPath": "cos120deg를-sin120deg=-sqrt3/2로오인하면BD=(2/3)*sqrt(80+32sqrt3)",
+          "correctCalculation": "cos120deg=-1/2; BD=(2/3)*sqrt112=8sqrt7/3"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 5,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "11814f1cecf37650c249d5ba5269bd0e54d133867575a3eb3d7c7dde96522b88",
+        "correctStep": "BC²=112; BD=(2/3)BC=8sqrt7/3",
+        "rangeReview": "AB8,AC4이면 BC<12 및 BD<8. 이전 신규8을 배제. 수정 신규16sqrt2/3≈7.542와(2/3)sqrt(80+32sqrt3)≈7.758은 정답≈7.055보다 크고8 미만. 두번째는 cos120을 -sin120으로 오인한 값.",
+        "newDistractorCalculations": [
+          {
+            "value": "$\\frac{16\\sqrt{2}}{3}$",
+            "independentExpression": "s.Rational(2,3)*sqrt(8**2+2*4**2-2*8*4*(-s.Rational(1,2)))",
+            "exactResult": "16*sqrt(2)/3",
+            "numericResult": 7.542472332656507,
+            "declaredNumericValue": 7.542472332656508,
+            "status": "PASS"
+          },
+          {
+            "value": "$\\frac{2\\sqrt{80+32\\sqrt{3}}}{3}$",
+            "independentExpression": "s.Rational(2,3)*sqrt(8**2+4**2-2*8*4*(-sqrt(3)/2))",
+            "exactResult": "2*sqrt(32*sqrt(3) + 80)/3",
+            "numericResult": 7.7581677631370916,
+            "declaredNumericValue": 7.7581677631370916,
+            "status": "PASS"
+          }
+        ]
+      },
+      "specialReview": {
+        "status": "PASS_AFTER_CORRECTION",
+        "kind": "NEW_LENGTH_BOUND",
+        "reason": "초기 새8은 BD<8 엄격상한등호라 독립QA에서 제거요청. 현재16sqrt2/3는 원문AC²항을이중가산해 얻음, 정답8sqrt7/3보다 크고8보다 작음."
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 6,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "3a5787e475d22c1184c4df6b7f4435d5a94052d257c7bccf70f01af9359a53d9",
+      "patchAfterSHA256": "68e1eb4a51ac660fb9032d196a74cd56c492267b53676eef0c0c915108c53dd5",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "①",
+            "after": "①"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$12\\,\\mathrm{km}^2$",
+            "declared": 12,
+            "parsed": 12,
+            "parserUnit": "km^2",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$12\\,\\mathrm{km}^2$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "①",
+        "after": "①",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "①",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          24,
+          22,
+          20,
+          18,
+          12
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          0
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          24,
+          22,
+          20,
+          18,
+          12
+        ],
+        "direction": "DESC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$12\\,\\mathrm{km}^2$",
+          "declaredValue": 12,
+          "officialParserValue": 12,
+          "arithmeticPath": "(1/2)*(1/2)*5*12*0.8=12",
+          "correctCalculation": "sin53=0.8; (1/2)*5*12*0.8=24"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 6,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "3a5787e475d22c1184c4df6b7f4435d5a94052d257c7bccf70f01af9359a53d9",
+        "correctStep": "sin53=.8; 삼각형 면적(1/2)*5*12*.8=24km²",
+        "rangeReview": "새12는 넓이의1/2를 다시 적용. 양수.",
+        "newDistractorCalculations": [
+          {
+            "value": "$12\\,\\mathrm{km}^2$",
+            "independentExpression": "s.Rational(1,4)*5*12*s.Rational(4,5)",
+            "exactResult": "12",
+            "numericResult": 12.0,
+            "declaredNumericValue": 12,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 8,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "d8bc13d9a46d43d4ab56ed15b31199de453e187534d02d3f44d5dd04bb830d1b",
+      "patchAfterSHA256": "89b2fc9caef09d1e1a9c9366cd155c765c56100490cc252dfa84c03d7ac31a65",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "③",
+            "after": "③"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "③",
+        "after": "③",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "③",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          2
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [],
+      "directArithmeticReview": {
+        "status": "NO_NEW_DISTRACTORS",
+        "baseCorrectness": "INHERITED_EXACT_BLOB_MATH_REVIEW",
+        "contentReview": "원문 정답 보기 문자열과 변경 후 정답 보기, 순서 및 solution번호 참조를 직접 대조함."
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 9,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "aa208384604f20d66f2c2f8d434fbc76ca72a5cadea567b51e26e642b2ba436e",
+      "patchAfterSHA256": "a6e8628a31873757ae2debe2c0f7196827b8d14025cabca87127090195e54ba3",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "⑤",
+            "after": "⑤"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$2\\sqrt{6}$",
+            "declared": 4.898979485566356,
+            "parsed": 4.898979485566356,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$2\\sqrt{6}$"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$4\\sqrt{2}$",
+            "declared": 5.656854249492381,
+            "parsed": 5.656854249492381,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$4\\sqrt{2}$"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$8$",
+            "declared": 8,
+            "parsed": 8,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$8$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "⑤",
+        "after": "⑤",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "⑤",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          4.898979485566356,
+          5.656854249492381,
+          6.928203230275509,
+          8,
+          9.797958971132712
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          4
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          4.898979485566356,
+          5.656854249492381,
+          6.928203230275509,
+          8,
+          9.797958971132712
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$2\\sqrt{6}$",
+          "declaredValue": 4.898979485566356,
+          "officialParserValue": 4.898979485566356,
+          "arithmeticPath": "(1/2)*8sqrt2*sin60deg=2sqrt6",
+          "correctCalculation": "CO=8sqrt2*sin60deg=4sqrt6"
+        },
+        {
+          "value": "$4\\sqrt{2}$",
+          "declaredValue": 5.656854249492381,
+          "officialParserValue": 5.656854249492381,
+          "arithmeticPath": "8sqrt2*cos60deg=4sqrt2",
+          "correctCalculation": "CO=8sqrt2*sin60deg=4sqrt6"
+        },
+        {
+          "value": "$8$",
+          "declaredValue": 8,
+          "officialParserValue": 8,
+          "arithmeticPath": "8sqrt2*sqrt(1-cos60deg)=8sqrt2*sqrt(1/2)=8",
+          "correctCalculation": "CO=8sqrt2*sin60deg=4sqrt6"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 9,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "aa208384604f20d66f2c2f8d434fbc76ca72a5cadea567b51e26e642b2ba436e",
+        "correctStep": "AC=8sqrt2; CO=AC*sin60=4sqrt6",
+        "rangeReview": "기존 AC 이상의 세 값을 제거. 새2sqrt6는1/2를추가,4sqrt2는cos60로각혼동,8은sin60=sqrt(1-cos²60)에서제곱누락. 최종[2sqrt6,4sqrt2,4sqrt3,8,4sqrt6] 모두0<CO<AC이고오름차순.",
+        "newDistractorCalculations": [
+          {
+            "value": "$2\\sqrt{6}$",
+            "independentExpression": "s.Rational(1,2)*8*sqrt(2)*sqrt(3)/2",
+            "exactResult": "2*sqrt(6)",
+            "numericResult": 4.898979485566356,
+            "declaredNumericValue": 4.898979485566356,
+            "status": "PASS"
+          },
+          {
+            "value": "$4\\sqrt{2}$",
+            "independentExpression": "8*sqrt(2)*s.Rational(1,2)",
+            "exactResult": "4*sqrt(2)",
+            "numericResult": 5.656854249492381,
+            "declaredNumericValue": 5.656854249492381,
+            "status": "PASS"
+          },
+          {
+            "value": "$8$",
+            "independentExpression": "8*sqrt(2)*sqrt(1-s.Rational(1,2))",
+            "exactResult": "8",
+            "numericResult": 8.0,
+            "declaredNumericValue": 8,
+            "status": "PASS"
+          }
+        ]
+      },
+      "specialReview": {
+        "status": "PASS_AFTER_CORRECTION",
+        "kind": "LENGTH_BOUND_AND_EXACT_ORDER",
+        "exactValues": [
+          "2sqrt6",
+          "4sqrt2",
+          "4sqrt3",
+          "8",
+          "4sqrt6"
+        ],
+        "numericValues": [
+          4.898979485566356,
+          5.656854249492381,
+          6.928203230275509,
+          8.0,
+          9.797958971132712
+        ],
+        "upperBound": 11.313708498984761,
+        "reason": "이전승계값6sqrt6,8sqrt3,8sqrt2와 새4+4sqrt3 대신 가능한 짧은 길이들로 개선. 최종 다섯 값은 양수·엄격 오름차순·AC미만. correct⑤=4sqrt6 그대로."
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 10,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "dc7f876b08df6187cdab1a8b4d185881f151a4f029b27bb9226a46e4e74af6df",
+      "patchAfterSHA256": "bdef8d112a3e5fd87c93db05b346a19a7c2f4ac8385c33bd58859fb3b355cc44",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "③",
+            "after": "③"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$\\sqrt{\\frac{\\sqrt{2}}{2}}$",
+            "declared": 0.8408964152537146,
+            "parsed": 0.8408964152537146,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$\\sqrt{\\frac{\\sqrt{2}}{2}}$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "③",
+        "after": "③",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "③",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          0.25,
+          0.3535533905932738,
+          0.7071067811865476,
+          0.8408964152537146,
+          0.8660254037844386
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          2
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          0.25,
+          0.3535533905932738,
+          0.7071067811865476,
+          0.8408964152537146,
+          0.8660254037844386
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$\\sqrt{\\frac{\\sqrt{2}}{2}}$",
+          "declaredValue": 0.8408964152537146,
+          "officialParserValue": 0.8408964152537146,
+          "arithmeticPath": "2cos^2A=sqrt(2)로 놓으면 cosA=sqrt(sqrt(2)/2)",
+          "correctCalculation": "2cosA=sqrt(2); cosA=sqrt(2)/2"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 10,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "dc7f876b08df6187cdab1a8b4d185881f151a4f029b27bb9226a46e4e74af6df",
+        "correctStep": "cosA=sin45=sqrt2/2",
+        "rangeReview": "신규sqrt(sqrt2/2)≈0.8409는 -1..1 안; cos²관계 오인으로 산출.",
+        "newDistractorCalculations": [
+          {
+            "value": "$\\sqrt{\\frac{\\sqrt{2}}{2}}$",
+            "independentExpression": "sqrt(sqrt(2)/2)",
+            "exactResult": "2**(3/4)/2",
+            "numericResult": 0.8408964152537145,
+            "declaredNumericValue": 0.8408964152537146,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 11,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "02873c14d5424a981e8613cfadf7b08a9a3509410e485621f8156ab256025e0c",
+      "patchAfterSHA256": "abd31e3f757efb2e266cd3ea5e8b28ee46343d12388d241a7448dd461e1a94d6",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "①",
+            "after": "①"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$\\sqrt{46}$",
+            "declared": 6.782329983125268,
+            "parsed": 6.782329983125268,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$\\sqrt{46}$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "①",
+        "after": "①",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "③",
+        "matchesOfficialProposal": false
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          6.708203932499369,
+          6.782329983125268,
+          6.928203230275509,
+          7,
+          7.0710678118654755
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          0
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          6.708203932499369,
+          6.782329983125268,
+          6.928203230275509,
+          7,
+          7.0710678118654755
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$\\sqrt{46}$",
+          "declaredValue": 6.782329983125268,
+          "officialParserValue": 6.782329983125268,
+          "arithmeticPath": "sqrt(4^2+5^2-2*5*5*(-1/10))=sqrt46",
+          "correctCalculation": "sqrt(4^2+5^2-2*4*5*(-1/10))=3sqrt5"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 11,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "02873c14d5424a981e8613cfadf7b08a9a3509410e485621f8156ab256025e0c",
+        "correctStep": "AC²=4²+5²+2*4*5*(1/10)=45; AC=3sqrt5",
+        "rangeReview": "두 변4,5로1<AC<9. 신규sqrt46≈6.782는 범위 안. 코사인법칙 교차항에서4*5를5*5로 잘못 곱함.",
+        "newDistractorCalculations": [
+          {
+            "value": "$\\sqrt{46}$",
+            "independentExpression": "sqrt(4**2+5**2-2*5*5*(-s.Rational(1,10)))",
+            "exactResult": "sqrt(46)",
+            "numericResult": 6.782329983125268,
+            "declaredNumericValue": 6.782329983125268,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 13,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "c67f3ec60acac9651dfbaf2533c9554eeec3b897bacc9285a66d276506cb8d2d",
+      "patchAfterSHA256": "3878f92f0e6783a1612d03827235637baa6cde4502a67a0d78ddeae819302df5",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "②",
+            "after": "②"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "②",
+        "after": "②",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "④",
+        "matchesOfficialProposal": false
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          124,
+          121,
+          120,
+          118,
+          115
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          1
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          124,
+          121,
+          120,
+          118,
+          115
+        ],
+        "direction": "DESC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [],
+      "directArithmeticReview": {
+        "status": "NO_NEW_DISTRACTORS",
+        "baseCorrectness": "INHERITED_EXACT_BLOB_MATH_REVIEW",
+        "contentReview": "원문 정답 보기 문자열과 변경 후 정답 보기, 순서 및 solution번호 참조를 직접 대조함."
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 14,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "e429849e35e666bac5a1b254a9c8ebf3e6b9b061f66d33fb81049cc7f0f25139",
+      "patchAfterSHA256": "99e93da604923b54fc3f1c98e156d2d724d43bce5a53440cc5b38398be5deb95",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "⑤",
+            "after": "④"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "SOLUTION_CHOICE_REFERENCE_SYNC",
+          "status": "PASS",
+          "details": [
+            {
+              "before": "⑤",
+              "after": "④",
+              "expected": "④"
+            }
+          ]
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "⑤",
+        "after": "④",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "④",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          1200,
+          1150,
+          1100,
+          1050,
+          1000
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          3
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          1200,
+          1150,
+          1100,
+          1050,
+          1000
+        ],
+        "direction": "DESC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "POSITION_ONLY",
+        "references": [
+          {
+            "before": "⑤",
+            "after": "④",
+            "expected": "④"
+          }
+        ]
+      },
+      "newDistractors": [],
+      "directArithmeticReview": {
+        "status": "NO_NEW_DISTRACTORS",
+        "baseCorrectness": "INHERITED_EXACT_BLOB_MATH_REVIEW",
+        "contentReview": "원문 정답 보기 문자열과 변경 후 정답 보기, 순서 및 solution번호 참조를 직접 대조함."
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 15,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "36541dce72e3967113c088638442ab1365f7d0ae59f3e1cd8cd52aee2718ecfe",
+      "patchAfterSHA256": "fedbb49b8ab70a4cc0eff2e7c6954ae885709a38c2d530ac8b25cf103f3c4c54",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "③",
+            "after": "③"
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$26$만 $4$천 $6$백 원"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$32$만 원",
+            "declared": 320000,
+            "parsed": 320000,
+            "parserUnit": "만원",
+            "parserScale": 10000
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$32$만 원"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "NOT_NUMERIC"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "③",
+        "after": "③",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "①",
+        "matchesOfficialProposal": false
+      },
+      "officialOrder": {
+        "status": "NOT_NUMERIC",
+        "reason": "NOT_A_NUMBER"
+      },
+      "directNumericOrder": {
+        "values": [
+          230000,
+          240000,
+          252000,
+          264600,
+          320000
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "원·만·천·백을 섞은 화폐 보기이므로 공식 parser는 NOT_NUMERIC이나 실제 원화 값은 230000<240000<252000<264600<320000이다. 원래 정답 ③과 원문 해설의 정답 값·번호를 보존하며 수치 오름차순으로 교정한다."
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$26$만 $4$천 $6$백 원",
+          "declaredValue": 264600,
+          "officialParserValue": null,
+          "arithmeticPath": "20000*1.05^2*(1.6-1)/0.05=20000*1.1025*12=264600",
+          "correctCalculation": "20000*1.05*(1.6-1)/0.05=252000"
+        },
+        {
+          "value": "$32$만 원",
+          "declaredValue": 320000,
+          "officialParserValue": 320000,
+          "arithmeticPath": "(20000*10)*1.05^10=200000*1.6=320000",
+          "correctCalculation": "20000*1.05*(1.6-1)/0.05=252000"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 15,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "36541dce72e3967113c088638442ab1365f7d0ae59f3e1cd8cd52aee2718ecfe",
+        "correctStep": "연금미래가치20000*1.05*(1.6-1)/.05=252000",
+        "rangeReview": "새264600은1년추가복리,320000은10회원금을첫해일괄적립으로오인. 양수금액, 단위원으로환산하여230000<240000<252000<264600<320000 검증.",
+        "newDistractorCalculations": [
+          {
+            "value": "$26$만 $4$천 $6$백 원",
+            "independentExpression": "20000*s.Rational(105,100)**2*12",
+            "exactResult": "264600",
+            "numericResult": 264600.0,
+            "declaredNumericValue": 264600,
+            "status": "PASS"
+          },
+          {
+            "value": "$32$만 원",
+            "independentExpression": "20000*10*s.Rational(16,10)",
+            "exactResult": "320000",
+            "numericResult": 320000.0,
+            "declaredNumericValue": 320000,
+            "status": "PASS"
+          }
+        ]
+      },
+      "specialReview": {
+        "status": "PASS",
+        "kind": "MIXED_CURRENCY_ORDER",
+        "independentlyConvertedWon": [
+          230000,
+          240000,
+          252000,
+          264600,
+          320000
+        ],
+        "reason": "각보기의만/천/백단위를원으로직접환산해엄격오름차순. 원래정답③/문구252000보존. 신규264600=20000*1.05²*12,320000=20000*10*1.6. 원문해설유지."
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 16,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "cd3d5edad2b665f0ccc955cf1551fb22ec18394371dc51f627e90968679d5f61",
+      "patchAfterSHA256": "e8513c8c536cfa19f2add1bf3fd805122bb19ddbfd68c6a77c22b1fcdaeca5de",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "①",
+            "after": "①"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$157$",
+            "declared": 157,
+            "parsed": 157,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$157$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "①",
+        "after": "①",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "①",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          160,
+          158,
+          157,
+          156,
+          154
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          0
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          160,
+          158,
+          157,
+          156,
+          154
+        ],
+        "direction": "DESC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$157$",
+          "declaredValue": 157,
+          "officialParserValue": 157,
+          "arithmeticPath": "4+81+64+8=157",
+          "correctCalculation": "4+81+64+3+8=160"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 16,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "cd3d5edad2b665f0ccc955cf1551fb22ec18394371dc51f627e90968679d5f61",
+        "correctStep": "m0=4,a=81,b=64,f1=3,g1=8; 합160",
+        "rangeReview": "실수값 문항; 새 값은 원문 수치의 명시된 오계산으로 얻고 정답값과 다름.",
+        "newDistractorCalculations": [
+          {
+            "value": "$157$",
+            "independentExpression": "4+81+64+8",
+            "exactResult": "157",
+            "numericResult": 157.0,
+            "declaredNumericValue": 157,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 17,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "2f622e80930f360f66d646b713222fa2483add7f77666c3f1aee9bc87ab92415",
+      "patchAfterSHA256": "8277595ff85f6741c83f9bebbda425463dbb744fb33fc90e414cb9bfcf0e35f8",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "④",
+            "after": "④"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$\\sqrt{119}$",
+            "declared": 10.908712114635714,
+            "parsed": 10.908712114635714,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$\\sqrt{119}$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "④",
+        "after": "④",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "④",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          9,
+          10,
+          10.908712114635714,
+          11,
+          13
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          3
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          9,
+          10,
+          10.908712114635714,
+          11,
+          13
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$\\sqrt{119}$",
+          "declaredValue": 10.908712114635714,
+          "officialParserValue": 10.908712114635714,
+          "arithmeticPath": "a_n=sqrt(n)로 오인하여 a119=sqrt(119)",
+          "correctCalculation": "a_n=sqrt(n+2); a119=sqrt(121)=11"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 17,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "2f622e80930f360f66d646b713222fa2483add7f77666c3f1aee9bc87ab92415",
+        "correctStep": "a119²=121; a119=11",
+        "rangeReview": "sqrt119는 양수. 망원합의 마지막 지표를 빠뜨린 값.",
+        "newDistractorCalculations": [
+          {
+            "value": "$\\sqrt{119}$",
+            "independentExpression": "sqrt(119)",
+            "exactResult": "sqrt(119)",
+            "numericResult": 10.908712114635714,
+            "declaredNumericValue": 10.908712114635714,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 543,
+      "qid": 18,
+      "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+      "patchSHA256": "d90c729287bd3ffecf97f333ecf64aeafdd52904e147be49a1b68734d98b67a3",
+      "patchAfterSHA256": "734a09721b367109b159e17301bc8590aae435ed55168b08514472f3cbb8b004",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": false,
+            "before": "②",
+            "after": "②"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$25$",
+            "declared": 25,
+            "parsed": 25,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$25$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "②",
+        "after": "②",
+        "sourceArrayPassed": false,
+        "officialProposalTarget": "③",
+        "matchesOfficialProposal": false
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          50,
+          49,
+          48,
+          47,
+          25
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          1
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          50,
+          49,
+          48,
+          47,
+          25
+        ],
+        "direction": "DESC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$25$",
+          "declaredValue": 25,
+          "officialParserValue": 25,
+          "arithmeticPath": "p=25",
+          "correctCalculation": "합24/25=q/p; p+q=25+24=49"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 543,
+        "qid": 18,
+        "baseGitBlob": "abf6b3180611e38aa1d84c624734de4ffe05044e",
+        "patchSHA256": "d90c729287bd3ffecf97f333ecf64aeafdd52904e147be49a1b68734d98b67a3",
+        "correctStep": "망원합24/25; p+q=49",
+        "rangeReview": "새25는분모p만답함.",
+        "newDistractorCalculations": [
+          {
+            "value": "$25$",
+            "independentExpression": "25",
+            "exactResult": "25",
+            "numericResult": 25.0,
+            "declaredNumericValue": 25,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 544,
+      "qid": 2,
+      "baseGitBlob": "aad9f3825accb17d1c857b19d536cea44b8e23e1",
+      "patchSHA256": "189228a2f9e398353555772df79a20a0a425a7313f9c1919068c0edc78fd6ff3",
+      "patchAfterSHA256": "5a25d2592e6ae0e4ba71227ba5ea743f5441aaa8df3eb0b4ba11b47806decac8",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": true,
+            "before": "①",
+            "after": "①"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$7$",
+            "declared": 7,
+            "parsed": 7,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$7$"
+          }
+        },
+        {
+          "name": "NEW_NUMERIC_VALUE_MATCH",
+          "status": "PASS",
+          "details": {
+            "value": "$10$",
+            "declared": 10,
+            "parsed": 10,
+            "parserUnit": "",
+            "parserScale": 1
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$10$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "OK"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "①",
+        "after": "①",
+        "sourceArrayPassed": true,
+        "officialProposalTarget": "①",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "OK",
+        "values": [
+          2,
+          4,
+          6,
+          7,
+          10
+        ],
+        "dup": false,
+        "answerIssue": null,
+        "ansIdx": [
+          0
+        ]
+      },
+      "directNumericOrder": {
+        "values": [
+          2,
+          4,
+          6,
+          7,
+          10
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$7$",
+          "declaredValue": 7,
+          "officialParserValue": 7,
+          "arithmeticPath": "1+2+4=7",
+          "correctCalculation": "P(1)=1+2-5+4=2"
+        },
+        {
+          "value": "$10$",
+          "declaredValue": 10,
+          "officialParserValue": 10,
+          "arithmeticPath": "P(-1)=-1+2+5+4=10",
+          "correctCalculation": "P(1)=1+2-5+4=2"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 544,
+        "qid": 2,
+        "baseGitBlob": "aad9f3825accb17d1c857b19d536cea44b8e23e1",
+        "patchSHA256": "189228a2f9e398353555772df79a20a0a425a7313f9c1919068c0edc78fd6ff3",
+        "correctStep": "P(x)=x³+2x²-5x+4; P(1)=1+2-5+4=2",
+        "rangeReview": "실수값 문항; 새 값은 원문 수치의 명시된 오계산으로 얻고 정답값과 다름.",
+        "newDistractorCalculations": [
+          {
+            "value": "$7$",
+            "independentExpression": "1**3+2*1**2+4",
+            "exactResult": "7",
+            "numericResult": 7.0,
+            "declaredNumericValue": 7,
+            "status": "PASS"
+          },
+          {
+            "value": "$10$",
+            "independentExpression": "(-1)**3+2*(-1)**2-5*(-1)+4",
+            "exactResult": "10",
+            "numericResult": 10.0,
+            "declaredNumericValue": 10,
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 545,
+      "qid": 15,
+      "baseGitBlob": "59ddedf1f033e5ff61960248000474145dc0f40f",
+      "patchSHA256": "6d1a8b174d75d49d95707c8ebf1528f64f8a860b981a26c1f83bea6c13dfe4d7",
+      "patchAfterSHA256": "c17a3c3a821b7e96cba8f40cdf37d2ff5928257698bd9344bf6899e96cf32aab",
+      "checks": [
+        {
+          "name": "PATCH_BASE_GIT_BLOB",
+          "status": "PASS"
+        },
+        {
+          "name": "BEFORE_MATCHES_EXACT_SOURCE",
+          "status": "PASS"
+        },
+        {
+          "name": "ALLOWED_AFTER_FIELDS",
+          "status": "PASS"
+        },
+        {
+          "name": "UNCHANGED_CORRECT_CHOICE_VALUE",
+          "status": "PASS"
+        },
+        {
+          "name": "PASSED_ARRAY_ANSWER_POSITION_PRESERVED",
+          "status": "PASS",
+          "details": {
+            "sourceArrayPassed": true,
+            "before": "③",
+            "after": "③"
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$5+\\frac{5\\sqrt{26}}{26}$"
+          }
+        },
+        {
+          "name": "NEW_DISTRACTOR_IS_NEW_WRONG_OPTION",
+          "status": "PASS",
+          "details": {
+            "value": "$5+\\frac{5\\sqrt{26}}{13}$"
+          }
+        },
+        {
+          "name": "ALL_NEW_DISTRACTORS_DOCUMENTED",
+          "status": "PASS"
+        },
+        {
+          "name": "NO_OFFICIAL_ORDER_DEFECT",
+          "status": "PASS",
+          "details": "NOT_NUMERIC"
+        },
+        {
+          "name": "NO_OFFICIAL_DUPLICATES",
+          "status": "PASS"
+        }
+      ],
+      "answer": {
+        "before": "③",
+        "after": "③",
+        "sourceArrayPassed": true,
+        "officialProposalTarget": "③",
+        "matchesOfficialProposal": true
+      },
+      "officialOrder": {
+        "status": "NOT_NUMERIC",
+        "reason": "NOT_A_NUMBER"
+      },
+      "directNumericOrder": {
+        "values": [
+          -5,
+          0,
+          5,
+          5.98058067569092,
+          6.961161351381841
+        ],
+        "direction": "ASC",
+        "strict": true,
+        "evidence": "각 보기의 정확한 식으로 계산한 수치를 비교; +가 포함된 수식은 공식 parser에서 NOT_NUMERIC이므로 이 직접 비교를 병기"
+      },
+      "shapeWarnings": [],
+      "solutionReview": {
+        "status": "UNCHANGED"
+      },
+      "newDistractors": [
+        {
+          "value": "$5+\\frac{5\\sqrt{26}}{26}$",
+          "declaredValue": 5.98058067569092,
+          "officialParserValue": null,
+          "arithmeticPath": "tan(theta)+sin(theta)=5+5/sqrt(26)",
+          "correctCalculation": "tan(pi+theta)+cos(pi/2-theta)+sin(-theta)=5+sin(theta)-sin(theta)=5"
+        },
+        {
+          "value": "$5+\\frac{5\\sqrt{26}}{13}$",
+          "declaredValue": 6.961161351381841,
+          "officialParserValue": null,
+          "arithmeticPath": "tan(theta)+2sin(theta)=5+10/sqrt(26)",
+          "correctCalculation": "tan(pi+theta)+cos(pi/2-theta)+sin(-theta)=5+sin(theta)-sin(theta)=5"
+        }
+      ],
+      "directArithmeticReview": {
+        "rank": 545,
+        "qid": 15,
+        "baseGitBlob": "59ddedf1f033e5ff61960248000474145dc0f40f",
+        "patchSHA256": "6d1a8b174d75d49d95707c8ebf1528f64f8a860b981a26c1f83bea6c13dfe4d7",
+        "correctStep": "tanθ=5; sinθ+sin(-θ)=0; 값5",
+        "rangeReview": "theta의 두 사인항에서 하나를 누락하거나 부호를 잘못 처리. 새 덧셈근호 수치는 약5.98058,6.96116.",
+        "newDistractorCalculations": [
+          {
+            "value": "$5+\\frac{5\\sqrt{26}}{26}$",
+            "independentExpression": "5+5/sqrt(26)",
+            "exactResult": "5*sqrt(26)/26 + 5",
+            "numericResult": 5.98058067569092,
+            "declaredNumericValue": 5.98058067569092,
+            "status": "PASS"
+          },
+          {
+            "value": "$5+\\frac{5\\sqrt{26}}{13}$",
+            "independentExpression": "5+10/sqrt(26)",
+            "exactResult": "5*sqrt(26)/13 + 5",
+            "numericResult": 6.961161351381841,
+            "declaredNumericValue": 6.961161351381841,
+            "status": "PASS"
+          }
+        ]
+      },
+      "specialReview": {
+        "status": "PASS",
+        "kind": "PARSER_FALLBACK_EXACT_ORDER",
+        "exactValues": [
+          "-5",
+          "0",
+          "5",
+          "5+5sqrt26/26",
+          "5+5sqrt26/13"
+        ],
+        "numericValues": [
+          -5,
+          0,
+          5,
+          5.98058067569092,
+          6.961161351381841
+        ],
+        "proof": "양수a=5/sqrt26에 대해 -5<0<5<5+a<5+2a. 직선기울기5,각0<theta<pi/2로 sinθ=5/sqrt26."
+      }
+    }
+  ],
+  "reviewStatus": "COMPLETE_WITH_HOLD",
+  "independentStatus": "PASS_WITH_DOCUMENTED_HOLD",
+  "summary": {
+    "examCount": 6,
+    "objectiveCount": 110,
+    "patchCount": 22,
+    "newDistractorCount": 24,
+    "directArithmeticStatus": "PASS",
+    "shapeWarningCountAfter": 0,
+    "unresolved": [
+      {
+        "rank": 542,
+        "qid": 10,
+        "status": "HOLD_USER_DECISION",
+        "reason": "sinA+cosA의상한sqrt2초과보기제외와기존③보존/서로다른단조5보기동시충족불가.정답⑤제안은r542-q10-proposal.json에미적용저장"
+      }
+    ]
+  },
+  "reviewBoundary": {
+    "unchangedQuestionProofs": "NOT_RUN_NEW_PROOF; exact-blob previous math approval inherited",
+    "newDistractorCalculations": "RUN_EVERY_NEW_DISTRACTOR",
+    "finiteDomainAndGeometricRangeReview": "RUN_EVERY_NEW_DISTRACTOR_WHERE_APPLICABLE",
+    "unchangedDistractorGeneralReconstruction": "NOT_RUN; inherited except explicitly recorded correction requests",
+    "sourceTextModification": "NOT_RUN_NOT_AUTHORIZED",
+    "remoteBranchCommit": "NOT_RUN_PARENT_AGENT_OWNS"
+  },
+  "refreshInstruction": "선택지 patch 파일이 바뀌면 patchFileSHA256 및 각 patchSHA256가 달라지므로 이 판정자료는 해당 snapshot에만 적용. 기계검사/계산자료를 재실행하고 새오답·solution의미변경은 직접재검토할 것."
+}

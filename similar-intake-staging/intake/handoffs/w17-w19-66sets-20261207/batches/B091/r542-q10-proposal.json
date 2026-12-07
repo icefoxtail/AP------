@@ -1,0 +1,99 @@
+{
+  "rank": 542,
+  "qid": 10,
+  "baseGitBlob": "171090b6011bbc94a1cea8b9fa72eb3a2311d392",
+  "status": "PROPOSED_ONLY_NOT_APPLIED",
+  "requiresException": "PASSED_ANSWER_SEQUENCE_POSITION_PRESERVATION",
+  "ruleSource": "reference/docs/agents/similar-choices.md 규칙5: 불가능한 오답 값 금지",
+  "constraintProof": "모든 삼각형 각A에 대해 sinA+cosA≤√2이다. 정답√2가 현재③이므로 엄격한 숫자 크기순5보기에서 정답뒤의2개(오름) 또는앞의2개(내림)가반드시√2초과한다. 기존오답2와3√2/2도이상한을넘는다. 유효한서로다른5보기와③보존은양립불가.",
+  "before": {
+    "choices": [
+      "$\\dfrac{\\sqrt{2}}{2}$",
+      "$1$",
+      "$\\sqrt{2}$",
+      "$\\dfrac{3\\sqrt{2}}{2}$",
+      "$2$"
+    ],
+    "answer": "③"
+  },
+  "after": {
+    "choices": [
+      "$0$",
+      "$\\dfrac{\\sqrt{2}}{2}$",
+      "$1$",
+      "$\\dfrac{\\sqrt{6}}{2}$",
+      "$\\sqrt{2}$"
+    ],
+    "answer": "⑤"
+  },
+  "correctValue": "$\\sqrt{2}$",
+  "changedDistractorReason": {
+    "policy": "USER_EXCEPTION_PROPOSED_ONLY",
+    "newDistractors": [
+      {
+        "value": "$0$",
+        "numericValue": 0,
+        "errorCalculation": "sin45°−cos45°=√2/2−√2/2=0",
+        "misconception": "요구한합대신차계산",
+        "correctCalculation": "sin45°+cos45°=√2"
+      },
+      {
+        "value": "$\\dfrac{\\sqrt{6}}{2}$",
+        "numericValue": 1.224744871391589,
+        "errorCalculation": "(sinA+cosA)^2을 sin²A+cos²A+sinAcosA로오전개하여 √(1+1/2)=√6/2",
+        "misconception": "제곱전개의교차항계수2누락",
+        "correctCalculation": "√(1+2·1/2)=√2"
+      }
+    ],
+    "retainedDistractors": [
+      {
+        "value": "$\\dfrac{\\sqrt{2}}{2}$",
+        "reason": "기존검수오답승계"
+      },
+      {
+        "value": "$1$",
+        "reason": "기존검수오답승계"
+      }
+    ],
+    "correctCalculation": "코사인법칙에서cosA=√2/2,0<A<π이므로A=45°;sinA+cosA=√2"
+  },
+  "validation": {
+    "correctValuePreserved": true,
+    "order": {
+      "status": "OK",
+      "values": [
+        0,
+        0.7071067811865476,
+        1,
+        1.224744871391589,
+        1.4142135623730951
+      ],
+      "dup": false,
+      "answerIssue": null,
+      "ansIdx": [
+        4
+      ]
+    },
+    "distribution": {
+      "objective": 18,
+      "counts": [
+        4,
+        4,
+        2,
+        3,
+        5
+      ],
+      "longestRun": 2,
+      "periodic": null,
+      "cyclic": null,
+      "skewed": false,
+      "reasons": [],
+      "single": 18,
+      "multi": 0,
+      "sequence": "4 1 5 2 3 1 4 2 5 5 1 5 2 4 1 3 5 2"
+    },
+    "shapeWarnings": [],
+    "solutionChange": "NOT_REQUIRED: 원문 해설에 정답 번호 언급 없음"
+  },
+  "reviewer": "root direct mathematical constraint and official-function review"
+}

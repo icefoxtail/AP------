@@ -1,0 +1,95 @@
+{
+  "rank": 542,
+  "qid": 10,
+  "baseGitBlob": "171090b6011bbc94a1cea8b9fa72eb3a2311d392",
+  "status": "MATH_VERIFIED_PROPOSED_ONLY_NOT_APPLIED",
+  "authorization": "PENDING_USER_DECISION",
+  "proposalFile": "work/choices/B091/r542-q10-proposal.json",
+  "proposalFileSHA256": "1c95941a756d6e76cb540d7926b35d52bc96e56c495ef9f1f1d72ae96e6a0677",
+  "sourceOrder": {
+    "status": "B",
+    "values": [
+      0.7071067811865476,
+      1,
+      1.4142135623730951,
+      2.121320343559643,
+      2
+    ],
+    "dup": false,
+    "answerIssue": null,
+    "ansIdx": [
+      2
+    ],
+    "direction": "asc",
+    "perm": [
+      0,
+      1,
+      2,
+      4,
+      3
+    ],
+    "newAnswer": "③",
+    "newChoices": [
+      "$\\dfrac{\\sqrt{2}}{2}$",
+      "$1$",
+      "$\\sqrt{2}$",
+      "$2$",
+      "$\\dfrac{3\\sqrt{2}}{2}$"
+    ]
+  },
+  "boundProof": "(sin A+cos A)^2=1+sin(2A)≤2. 올바른값sqrt2가최댓값이므로서로다른5개수치보기의중간③에둘수없다. 원래통과배열번호보존의예외가필요.",
+  "newDistractors": [
+    {
+      "value": "0",
+      "independentExpression": "sin(pi/4)-cos(pi/4)",
+      "result": 0
+    },
+    {
+      "value": "sqrt6/2",
+      "independentExpression": "sqrt(sin(pi/4)^2+cos(pi/4)^2+sin(pi/4)*cos(pi/4))",
+      "result": 1.224744871391589
+    }
+  ],
+  "correctValueBefore": "$\\sqrt{2}$",
+  "correctValuePreserved": true,
+  "answerMove": {
+    "before": "③",
+    "after": "⑤"
+  },
+  "afterOrder": {
+    "status": "OK",
+    "values": [
+      0,
+      0.7071067811865476,
+      1,
+      1.224744871391589,
+      1.4142135623730951
+    ],
+    "dup": false,
+    "answerIssue": null,
+    "ansIdx": [
+      4
+    ]
+  },
+  "afterDistribution": {
+    "objective": 18,
+    "counts": [
+      4,
+      4,
+      2,
+      3,
+      5
+    ],
+    "longestRun": 2,
+    "periodic": null,
+    "cyclic": null,
+    "skewed": false,
+    "reasons": [],
+    "single": 18,
+    "multi": 0,
+    "sequence": "4 1 5 2 3 1 4 2 5 5 1 5 2 4 1 3 5 2"
+  },
+  "shapeWarnings": [],
+  "sourceAndSolution": "UNCHANGED",
+  "basePatchAbsent": true
+}

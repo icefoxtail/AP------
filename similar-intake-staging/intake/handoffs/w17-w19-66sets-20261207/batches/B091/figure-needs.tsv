@@ -1,0 +1,7 @@
+rank	qid	base_git_blob	P_or_S	required_visible_relations	required_labels	student_effect
+541	5	37fc43a039afb4a4c4b1aa3f6d585f99a8597076	P	삼각형ABC에 AB=10,AC=6; D는BC 위이고 AD가 각A를60°씩 이등분. BD값은표시금지.	A,B,C,D,10,6,60°,60°	REQUIRED_REFERENCED_STIMULUS: 오른쪽 그림의 실물 없음.
+541	9	37fc43a039afb4a4c4b1aa3f6d585f99a8597076	P	삼각형ABC에 AB=14,각CAB=105°,각ABC=45°. 삼각형AOC의 각CAO=60°,각AOC=90°와 공통변AC가 동시에 성립. CO값표시금지.	A,B,C,O,14,105°,45°,60°,직각표시	REQUIRED_REFERENCED_STIMULUS: 발문이 그림에서 점·각 관계를 직접 참조하나 실물 없음.
+541	11	37fc43a039afb4a4c4b1aa3f6d585f99a8597076	P	원에 내접하는 사각형ABCD와 대각선AC; AD=4,CD=7,cosB=2/7 조건. AC=9라벨은금지.	A,B,C,D,4,7,각B	REQUIRED_REFERENCED_STIMULUS: 원주위 꼭짓점 순서와 공통대각선을 보여줄 그림 없음.
+542	4	171090b6011bbc94a1cea8b9fa72eb3a2311d392	P	기존 inline SVG 두 대각선의 좌표상 예각은 약76.14°이나 표시값π/4와 다르다. 대각선AC=8, 교차각π/4,넓이20√2를 만족하는 도형으로 렌더 검토. 구할BD길이는표시금지.	A,B,C,D,AC=8,π/4	EXISTING_ASSET_REVIEW: 정적 좌표 대조로 표시각과 실제각 불일치 확인. 실제 화면 렌더 NOT_RUN.
+542	6	171090b6011bbc94a1cea8b9fa72eb3a2311d392	P	기존 inline SVG는 CA/CB≈0.795,각ACB≈40.36°인데 표시조건은6/15,53°. CA=6,CB=15,각ACB=53°를 만족하도록 실제 삼각형 관계를 맞춘다.	A,B,C,6km,15km,53°	EXISTING_ASSET_REVIEW: 정적 좌표의 변비와 표시수치 불일치. 면적36은P에표시금지; 실제화면렌더NOT_RUN.
+542	9	171090b6011bbc94a1cea8b9fa72eb3a2311d392	P	AB=12,각CAB=75°,각ABC=60°,O는BC위,각CAO=45°를 동시에 만족하는 삼각형. 기존 SVG AO는BC에 수직이 아니나 주어진각들에서 AO⊥BC가 성립한다.	A,B,C,O,12,75°,60°,45°	EXISTING_ASSET_REVIEW: 제공각조건에서 도출되는 AO와BC의 관계가 기존좌표와 불일치. CO값과 새90°표시는 S에서만 사용.
