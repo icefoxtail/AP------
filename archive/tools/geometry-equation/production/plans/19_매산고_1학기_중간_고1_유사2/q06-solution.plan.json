@@ -1,0 +1,92 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "5",
+      "4",
+      "-1"
+    ],
+    "domain": [
+      -1,
+      4
+    ],
+    "viewport": [
+      -2,
+      5,
+      -1,
+      10
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-1",
+        "4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": 9
+      },
+      {
+        "id": "B",
+        "x": 4,
+        "y": 5
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "꼭짓점과 구간 양 끝의 함숫값",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "$f(x)=-x^2+4x+5=-(x-2)^2+9$",
+      "sourceQuote": "$f(x)=-x^2+4x+5=-(x-2)^2+9$",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "$-1\\le x\\le 4$",
+      "sourceQuote": "$-1\\le x\\le 4$",
+      "mappedTo": [
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "$f(2)=9$",
+      "sourceQuote": "$f(2)=9$",
+      "mappedTo": [
+        "graphPlan.requiredPoints.1"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "$f(-1)=-1-4+5=0$, $f(4)=-16+16+5=5$",
+      "sourceQuote": "$f(-1)=-1-4+5=0$, $f(4)=-16+16+5=5$",
+      "mappedTo": [
+        "graphPlan.requiredPoints.0",
+        "graphPlan.requiredPoints.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "닫힌 구간에서 포물선의 꼭짓점과 양 끝점을 비교한다."
+  ]
+}

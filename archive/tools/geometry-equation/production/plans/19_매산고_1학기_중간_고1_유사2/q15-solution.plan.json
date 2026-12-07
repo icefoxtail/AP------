@@ -1,0 +1,99 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "2",
+      "2",
+      "-2"
+    ],
+    "domain": [
+      -1,
+      2
+    ],
+    "viewport": [
+      -2,
+      3,
+      -3,
+      4
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "-1",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": -2
+      },
+      {
+        "id": "V",
+        "x": 0.5,
+        "y": 2.5
+      },
+      {
+        "id": "B",
+        "x": 2,
+        "y": -2
+      }
+    ],
+    "exactCoordinates": {
+      "V": [
+        "1/2",
+        "5/2"
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "구간 양 끝 높이가 같은 포물선",
+  "sourceConditions": [
+    {
+      "id": "c0",
+      "condition": "$g(x)=-2x^2+2x+2=-2\\left(x-\\dfrac{1}{2}\\right)^2+\\dfrac{5}{2}$",
+      "sourceQuote": "$g(x)=-2x^2+2x+2=-2\\left(x-\\dfrac{1}{2}\\right)^2+\\dfrac{5}{2}$",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c1",
+      "condition": "$-1\\le x\\le 2$",
+      "sourceQuote": "$-1\\le x\\le 2$",
+      "mappedTo": [
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "$g\\left(\\dfrac{1}{2}\\right)=\\dfrac{5}{2}$",
+      "sourceQuote": "$g\\left(\\dfrac{1}{2}\\right)=\\dfrac{5}{2}$",
+      "mappedTo": [
+        "graphPlan.requiredPoints.1",
+        "graphPlan.exactCoordinates"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "$g(-1)=-2-2+2=-2$, $g(2)=-8+4+2=-2$",
+      "sourceQuote": "$g(-1)=-2-2+2=-2$, $g(2)=-8+4+2=-2$",
+      "mappedTo": [
+        "graphPlan.requiredPoints.0",
+        "graphPlan.requiredPoints.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "함수 g의 꼭짓점과 높이가 같은 양 끝점을 비교한다."
+  ]
+}

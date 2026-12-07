@@ -1,0 +1,51 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "X",
+        "mean": "12",
+        "sd": "2",
+        "label": "X"
+      }
+    ],
+    "ticks": [
+      "9",
+      "12",
+      "15"
+    ],
+    "shades": [
+      {
+        "from": "9",
+        "to": "15",
+        "tone": 1
+      }
+    ],
+    "symmetry": [
+      {
+        "curve": "X",
+        "pair": [
+          "9",
+          "15"
+        ]
+      }
+    ]
+  },
+  "caption": "길이 6인 구간의 중심이 평균 12일 때 구간 확률이 가장 크다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "길이 6인 구간의 중심이 평균 12일 때 구간 확률이 가장 크다.",
+      "sourceQuote": "정규분포 곡선은 평균 $12$에 대하여 대칭인 종 모양이므로 길이가 일정한 구간의 확률은 구간의 중심이 평균 $12$와 같을 때 최대이다.  ",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "길이 6인 구간의 중심이 평균 12일 때 구간 확률이 가장 크다."
+  ]
+}

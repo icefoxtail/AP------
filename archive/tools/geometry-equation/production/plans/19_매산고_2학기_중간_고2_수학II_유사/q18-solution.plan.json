@@ -1,0 +1,93 @@
+{
+  "capability": "piecewise-discontinuous-spike-v1",
+  "sourceQuote": "$t=-2, 0, 2$의 $3$개입니다.",
+  "graphPlan": {
+    "family": "piecewise-discontinuous",
+    "functionName": "g",
+    "axisVariable": "t",
+    "pieces": [
+      {
+        "coefficients": [
+          "1"
+        ],
+        "domain": [
+          null,
+          -2
+        ],
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "4"
+        ],
+        "domain": [
+          -2,
+          0
+        ],
+        "start": "OPEN",
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "2"
+        ],
+        "domain": [
+          0,
+          2
+        ],
+        "start": "OPEN",
+        "end": "CLOSED"
+      },
+      {
+        "coefficients": [
+          "1"
+        ],
+        "domain": [
+          2,
+          null
+        ],
+        "start": "OPEN"
+      }
+    ],
+    "jumpValues": [
+      {
+        "x": "-2",
+        "y": "2"
+      },
+      {
+        "x": "0",
+        "y": "3"
+      }
+    ],
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  },
+  "caption": "직선의 높이 t에 따른 교점 수 g(t). 빈 점은 포함되지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "높이에 따라 바뀌는 교점 수의 구간별 값",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "c2",
+      "condition": "두 경계의 고립값 g(-2)=2, g(0)=3",
+      "mappedTo": "graphPlan.jumpValues"
+    }
+  ],
+  "newVisualInformation": [
+    "교점 수는 세 높이에서만 끊어진다."
+  ],
+  "accessibilityDescription": "직선의 높이 t에 따른 교점 수 g(t). 빈 점은 포함되지 않는다."
+}

@@ -1,0 +1,91 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "2",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "1",
+        "y": "1"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "O",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "A",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "id": "B",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": [
+        "1"
+      ]
+    },
+    "functionName": "f",
+    "regions": [
+      {
+        "id": "S1",
+        "upper": "f",
+        "lower": "axis",
+        "from": "0",
+        "to": "2",
+        "fill": "LIGHT",
+        "label": "S"
+      }
+    ]
+  },
+  "caption": "확률밀도함수와 가로축으로 둘러싸인 삼각형 안쪽이 넓이 S이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "확률밀도함수와 가로축으로 둘러싸인 삼각형 안쪽이 넓이 S이다.",
+      "sourceQuote": "<보기 1>의 함수 $y=f(x)$의 그래프와 $x$축으로 둘러싸인 도형은 밑변의 길이가 $2$, 높이가 $1$인 삼각형이므로  ",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.sourceDomain",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "확률밀도함수와 가로축으로 둘러싸인 삼각형 안쪽이 넓이 S이다."
+  ]
+}
