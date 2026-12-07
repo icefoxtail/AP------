@@ -1,4 +1,4 @@
-window.examTitle = "24_매산중_2학기_중간_중1_유사";
+window.examTitle = "24_매산중_2학기_중간_중1_유사2";
 window.examDisplayTitle = "24년 매산중 중1 2학기 중간 유사문제";
 
 window.questionBank = [
