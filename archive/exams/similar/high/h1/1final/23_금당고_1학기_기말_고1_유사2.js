@@ -225,10 +225,10 @@ window.questionBank = [
     ],
     "content": "두 점 $(1, -1)$, $(3, 3)$을 지나는 직선의 방정식이 $y=mx+n$일 때, $m+n$의 값은? [3.8점]",
     "choices": [
+      "$-5$",
+      "$-4$",
       "$-3$",
       "$-2$",
-      "$1$",
-      "$2$",
       "$-1$"
     ],
     "answer": "⑤",
@@ -318,9 +318,9 @@ window.questionBank = [
     "choices": [
       "$8$",
       "$12$",
-      "$10$",
       "$14$",
-      "$16$"
+      "$16$",
+      "$18$"
     ],
     "answer": "②",
     "solution": "(i) $|x-2|\\ge 1$에서 $x-2\\le -1$ 또는 $x-2\\ge 1$이므로 $x\\le 1$ 또는 $x\\ge 3$이다.\n(ii) $|x-2|<4$에서 $-4<x-2<4$이므로 $-2<x<6$이다.\n공통부분은 $-2<x\\le 1$ 또는 $3\\le x<6$이므로 정수 $x$는 $-1, 0, 1, 3, 4, 5$이다.\n따라서 구하는 합은 $(-1)+0+1+3+4+5=12$이다.",
@@ -506,7 +506,7 @@ window.questionBank = [
     "choices": [
       "$17$",
       "$19$",
-      "$23$",
+      "$20$",
       "$21$",
       "$25$"
     ],
@@ -604,7 +604,7 @@ window.questionBank = [
     "choices": [
       "$-2$",
       "$-1$",
-      "$2$",
+      "$0$",
       "$1$",
       "$3$"
     ],
@@ -695,9 +695,9 @@ window.questionBank = [
     "choices": [
       "$-4$",
       "$-2$",
-      "$-3$",
       "$-1$",
-      "$0$"
+      "$0$",
+      "$1$"
     ],
     "answer": "②",
     "solution": "두 변 $AB, AC$의 길이를 구하면\n$\\overline{AB}=\\sqrt{(-2-1)^2+(0-4)^2}=\\sqrt{9+16}=5$,\n$\\overline{AC}=\\sqrt{(6-1)^2+(-8-4)^2}=\\sqrt{25+144}=13$이다.\n삼각형의 내각의 이등분선 정리에 의하여 $\\overline{BD}:\\overline{DC}=\\overline{AB}:\\overline{AC}=5:13$이므로 점 $D$는 변 $BC$를 $5:13$으로 내분하는 점이다.\n따라서 $a=\\dfrac{5\\cdot 6+13\\cdot (-2)}{5+13}=\\dfrac{4}{18}=\\dfrac{2}{9}$, $b=\\dfrac{5\\cdot (-8)+13\\cdot 0}{5+13}=-\\dfrac{40}{18}=-\\dfrac{20}{9}$이다.\n그러므로 $a+b=\\dfrac{2}{9}-\\dfrac{20}{9}=-\\dfrac{18}{9}=-2$이다.",
@@ -793,7 +793,7 @@ window.questionBank = [
       "$52$",
       "$56$",
       "$60$",
-      "$64$",
+      "$63$",
       "$65$"
     ],
     "answer": "⑤",
@@ -1176,10 +1176,10 @@ window.questionBank = [
     "content": "삼각형 $ABC$에서 변 $BC$의 중점을 $M$, 선분 $AM$을 $2:1$로 내분하는 점을 $N$($\\overline{AN}:\\overline{NM}=2:1$), 선분 $MC$를 $3:1$로 외분하는 점을 $P$라 하자. 삼각형 $ABC$의 넓이가 삼각형 $NCP$의 넓이의 $k$배일 때, 상수 $k$의 값은? [4.4점]",
     "choices": [
       "$12$",
-      "$6$",
-      "$8$",
       "$10$",
-      "$16$"
+      "$8$",
+      "$6$",
+      "$4$"
     ],
     "answer": "①",
     "solution": "$M$이 변 $BC$의 중점이므로 $\\triangle AMC=\\dfrac{1}{2}\\triangle ABC$이다.\n점 $N$은 선분 $AM$을 $2:1$로 내분하므로 $\\overline{NM}=\\dfrac{1}{3}\\overline{AM}$이고, 따라서 $\\triangle NMC=\\dfrac{1}{3}\\triangle AMC=\\dfrac{1}{6}\\triangle ABC$이다.\n한편 점 $P$는 선분 $MC$를 $3:1$로 외분하는 점이므로 $\\overline{MP}:\\overline{CP}=3:1$, 즉 $\\overline{MC}:\\overline{CP}=2:1$이다.\n따라서 $\\triangle NCP=\\dfrac{1}{2}\\triangle NMC=\\dfrac{1}{2}\\times \\dfrac{1}{6}\\triangle ABC=\\dfrac{1}{12}\\triangle ABC$이다.\n그러므로 $\\triangle ABC=12\\triangle NCP$이므로 $k=12$이다.",
@@ -1267,10 +1267,10 @@ window.questionBank = [
     "content": "$-1 \\le x \\le 2$에서 부등식 $2x+2a \\le x^2 \\le 4x+b$가 항상 성립할 때, 상수 $a, b$에 대하여 $b-2a$의 최솟값은? [4.4점]",
     "choices": [
       "$6$",
-      "$4$",
       "$5$",
-      "$7$",
-      "$8$"
+      "$4$",
+      "$3$",
+      "$2$"
     ],
     "answer": "①",
     "solution": "$-1\\le x\\le 2$에서 $2a\\le x^2-2x$와 $x^2-4x\\le b$가 항상 성립해야 한다.\n(i) $f(x)=x^2-2x=(x-1)^2-1$은 $-1\\le x\\le 2$에서 $x=1$일 때 최솟값 $-1$을 가지므로 $2a\\le -1$이다.\n(ii) $g(x)=x^2-4x=(x-2)^2-4$는 $-1\\le x\\le 2$에서 $x=-1$일 때 최댓값 $(-1)^2-4(-1)=5$를 가지므로 $b\\ge 5$이다.\n따라서 $b-2a\\ge 5-(-1)=6$이므로 $b-2a$의 최솟값은 $6$이다.",
@@ -1462,10 +1462,10 @@ window.questionBank = [
     ],
     "content": "두 이차함수 $f(x), g(x)$가 다음 조건을 만족시킨다.<br><div class='note-box'>(가) 방정식 $f(x)=0$은 $x=0$을 중근으로 갖는다.<br>(나) 함수 $y=f(x)$의 그래프가 함수 $y=-g(x)$의 그래프보다 위쪽에 있도록 하는 $x$의 범위는 $x \\lt 1$이다.<br>(다) 모든 실수 $x$에 대하여 $f(x)-g(x) \\ge f(-1)-g(-1)$이다.</div>부등식 $g(x) \\gt 0$을 만족시키는 정수 $x$의 개수는? [4.6점]",
     "choices": [
-      "$1$",
-      "$3$",
-      "$7$",
       "$9$",
+      "$8$",
+      "$7$",
+      "$6$",
       "$5$"
     ],
     "answer": "⑤",
