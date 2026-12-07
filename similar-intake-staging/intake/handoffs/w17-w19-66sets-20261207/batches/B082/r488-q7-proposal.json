@@ -1,0 +1,82 @@
+{
+  "rank": 488,
+  "qid": 7,
+  "baseGitBlob": "d45e2507e4a65905c23c355e2979ab801533f82a",
+  "status": "PROPOSED_ONLY_NOT_APPLIED",
+  "requiresException": "PASSED_ANSWER_SEQUENCE_POSITION_PRESERVATION",
+  "constraintProof": "응답은 Y={0,1,2,3,4}의 나머지이다. 정답4는 이 집합의 최댓값이라 엄격한 크기순에서 첫째(내림) 또는 다섯째(오름)에만 놓일 수 있다. 정답④보존+다른4개유효한나머지+숫자크기순은 동시 불가능.",
+  "before": {
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": "④"
+  },
+  "after": {
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "⑤"
+  },
+  "correctValue": "4",
+  "changedDistractorReason": "기존 보기0~4 완전보존, 크기순을 만들기 위해 정답④→⑤ 1문항만 이동. 해설에 보기번호 언급이 없으므로 solution변경없음.",
+  "beforeDistribution": {
+    "objective": 18,
+    "counts": [
+      4,
+      4,
+      3,
+      3,
+      4
+    ],
+    "longestRun": 1,
+    "periodic": null,
+    "cyclic": null,
+    "skewed": false,
+    "reasons": [],
+    "single": 18,
+    "multi": 0,
+    "sequence": "2 5 1 3 4 2 4 1 5 3 1 2 5 4 3 1 5 2"
+  },
+  "afterDistribution": {
+    "objective": 18,
+    "counts": [
+      4,
+      4,
+      3,
+      2,
+      5
+    ],
+    "longestRun": 1,
+    "periodic": null,
+    "cyclic": null,
+    "skewed": false,
+    "reasons": [],
+    "single": 18,
+    "multi": 0,
+    "sequence": "2 5 1 3 4 2 5 1 5 3 1 2 5 4 3 1 5 2"
+  },
+  "afterOrder": {
+    "status": "OK",
+    "values": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "dup": false,
+    "answerIssue": null,
+    "ansIdx": [
+      4
+    ]
+  },
+  "afterShapeWarnings": []
+}
