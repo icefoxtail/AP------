@@ -1,0 +1,171 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.6,
+      9.2,
+      -5.7,
+      5.7
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "y": [
+        -4,
+        4
+      ]
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "v(t)"
+    },
+    "curves": [
+      {
+        "id": "A",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "2"
+        ],
+        "domain": [
+          "1",
+          "2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "B",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-2"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "C",
+        "kind": "LINE",
+        "coefficients": [
+          "16/3",
+          "-4/3"
+        ],
+        "domain": [
+          "4",
+          "7"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "D",
+        "kind": "LINE",
+        "coefficients": [
+          "-18",
+          "2"
+        ],
+        "domain": [
+          "7",
+          "8"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "E",
+          "x": "7",
+          "y": "-4",
+          "unnamed": true
+        },
+        {
+          "id": "F",
+          "x": "8",
+          "y": "-2",
+          "unnamed": true
+        },
+        {
+          "id": "G",
+          "x": "8",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "P",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        },
+        {
+          "id": "Q",
+          "points": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ],
+          "fill": "WARM"
+        }
+      ]
+    }
+  },
+  "caption": "파랑 위쪽은 넓이 7. 두 색은 t=4에서 갈린다. 주황 아래쪽 넓이는 변위와 이동 거리를 합하면 사라진다.",
+  "accessibilityDescription": "파랑 위쪽은 넓이 7. 두 색은 t=4에서 갈린다. 주황 아래쪽 넓이는 변위와 이동 거리를 합하면 사라진다.",
+  "sourceQuote": "시각 $4$부터 $8$까지 축 아래 넓이를 $B$라 하면 변위와 이동 거리의 합에서 $-B$와 $+B$가 상쇄된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "파랑 위쪽은 넓이 7. 두 색은 t=4에서 갈린다. 주황 아래쪽 넓이는 변위와 이동 거리를 합하면 사라진다.",
+      "sourceQuote": "시각 $4$부터 $8$까지 축 아래 넓이를 $B$라 하면 변위와 이동 거리의 합에서 $-B$와 $+B$가 상쇄된다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "파랑 위쪽은 넓이 7. 두 색은 t=4에서 갈린다. 주황 아래쪽 넓이는 변위와 이동 거리를 합하면 사라진다."
+  ]
+}

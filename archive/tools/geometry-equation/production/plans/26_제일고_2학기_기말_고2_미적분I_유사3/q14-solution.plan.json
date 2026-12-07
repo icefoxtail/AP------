@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.15,
+      2.65,
+      -39,
+      12
+    ],
+    "axisTickValues": {
+      "x": [
+        1
+      ],
+      "y": [
+        -32
+      ]
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "y"
+    },
+    "curves": [
+      {
+        "id": "h",
+        "kind": "EXPRESSION",
+        "expression": "3*x^4+4*x^3-12*x^2",
+        "domain": [
+          "-31/10",
+          "5/2"
+        ],
+        "color": "BLUE",
+        "label": "y=h(x)"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "0"
+        ],
+        "domain": [
+          "-14/5",
+          "11/5"
+        ],
+        "color": "WARM",
+        "label": "k=-5"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "-32"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "-5"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": "3",
+      "y": "1/2"
+    }
+  },
+  "caption": "주황색 k=−5에서는 오른쪽 극소점 B에 접한다. k=0은 x축과 같으며 원점에서 접한다.",
+  "accessibilityDescription": "주황색 k=−5에서는 오른쪽 극소점 B에 접한다. k=0은 x축과 같으며 원점에서 접한다.",
+  "sourceQuote": "$-5<k<0$에서는 네 점이고, $k=0$에서는 가운데 두 교점이 극대점 하나로 합쳐져 세 점이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주황색 k=−5에서는 오른쪽 극소점 B에 접한다. k=0은 x축과 같으며 원점에서 접한다.",
+      "sourceQuote": "$-5<k<0$에서는 네 점이고, $k=0$에서는 가운데 두 교점이 극대점 하나로 합쳐져 세 점이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주황색 k=−5에서는 오른쪽 극소점 B에 접한다. k=0은 x축과 같으며 원점에서 접한다."
+  ]
+}

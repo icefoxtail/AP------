@@ -1,0 +1,130 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      10,
+      -3.15,
+      3.15
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        4,
+        7,
+        9
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "v(t)"
+    },
+    "curves": [
+      {
+        "id": "A",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "B",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "C",
+        "kind": "LINE",
+        "coefficients": [
+          "8/3",
+          "-2/3"
+        ],
+        "domain": [
+          "4",
+          "7"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "D",
+        "kind": "LINE",
+        "coefficients": [
+          "-9",
+          "1"
+        ],
+        "domain": [
+          "7",
+          "9"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "H",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "color": "BLUE",
+        "label": "-b",
+        "style": "DASHED"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    },
+    "axisTickLabels": {
+      "y": {
+        "2": "b"
+      }
+    }
+  },
+  "caption": "속도 v(t)는 시각 0, 2, 4, 7, 9에서 차례로 0, b, 0, −b, 0이며 각 부분은 선분이다.",
+  "accessibilityDescription": "속도 v(t)는 시각 0, 2, 4, 7, 9에서 차례로 0, b, 0, −b, 0이며 각 부분은 선분이다.",
+  "sourceQuote": "속도 $v(t)$의 그래프가 아래 그림과 같다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "속도 v(t)는 시각 0, 2, 4, 7, 9에서 차례로 0, b, 0, −b, 0이며 각 부분은 선분이다.",
+      "sourceQuote": "속도 $v(t)$의 그래프가 아래 그림과 같다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "속도 v(t)는 시각 0, 2, 4, 7, 9에서 차례로 0, b, 0, −b, 0이며 각 부분은 선분이다."
+  ],
+  "figureRole": "problem"
+}

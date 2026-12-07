@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.66,
+      0.11,
+      -0.64,
+      0.13
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1/2"
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "a"
+    },
+    "curves": [
+      {
+        "id": "p",
+        "kind": "EXPRESSION",
+        "expression": "2*x-4*x^3",
+        "domain": [
+          "-1/2",
+          "0"
+        ],
+        "color": "BLUE",
+        "label": "a=2x-4x^3"
+      },
+      {
+        "id": "q",
+        "kind": "EXPRESSION",
+        "expression": "4*x^3",
+        "domain": [
+          "-1/2",
+          "0"
+        ],
+        "color": "WARM",
+        "label": "a=4x^3"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-sqrt(6)/6",
+          "y": "-2*sqrt(6)/9"
+        },
+        {
+          "id": "B",
+          "x": "-1/2",
+          "y": "-1/2"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "caption": "음수 쪽 구간에서 파란 곡선의 최솟값 A와 원점 O는 수평선과 한 점에서만 만난다. 두 곡선의 공유점은 한 번만 센다.",
+  "accessibilityDescription": "음수 쪽 구간에서 파란 곡선의 최솟값 A와 원점 O는 수평선과 한 점에서만 만난다. 두 곡선의 공유점은 한 번만 센다.",
+  "sourceQuote": "이 왼쪽 구간에 정확히 한 점이 생기는 때는 $a=A$ 또는 $a=0$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "음수 쪽 구간에서 파란 곡선의 최솟값 A와 원점 O는 수평선과 한 점에서만 만난다. 두 곡선의 공유점은 한 번만 센다.",
+      "sourceQuote": "이 왼쪽 구간에 정확히 한 점이 생기는 때는 $a=A$ 또는 $a=0$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "음수 쪽 구간에서 파란 곡선의 최솟값 A와 원점 O는 수평선과 한 점에서만 만난다. 두 곡선의 공유점은 한 번만 센다."
+  ]
+}

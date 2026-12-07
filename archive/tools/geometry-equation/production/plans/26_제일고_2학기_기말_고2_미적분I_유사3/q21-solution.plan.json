@@ -1,0 +1,67 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "8",
+      "4",
+      "-2",
+      "-1"
+    ],
+    "viewport": [
+      -3.3,
+      2.9,
+      -14,
+      17
+    ],
+    "domain": [
+      -3.2,
+      2.9
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "axisTickValues": {
+      "x": [
+        -2,
+        2
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "도함수"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "caption": "도함수는 −2에서 축에 닿고 2에서만 x축을 통과한다. 원래 함수의 극댓값은 2에서 생긴다.",
+  "accessibilityDescription": "도함수는 −2에서 축에 닿고 2에서만 x축을 통과한다. 원래 함수의 극댓값은 2에서 생긴다.",
+  "sourceQuote": "실제로 이 $g'$는 $2$에서만 양에서 음으로 바뀐다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "도함수는 −2에서 축에 닿고 2에서만 x축을 통과한다. 원래 함수의 극댓값은 2에서 생긴다.",
+      "sourceQuote": "실제로 이 $g'$는 $2$에서만 양에서 음으로 바뀐다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "도함수는 −2에서 축에 닿고 2에서만 x축을 통과한다. 원래 함수의 극댓값은 2에서 생긴다."
+  ]
+}
