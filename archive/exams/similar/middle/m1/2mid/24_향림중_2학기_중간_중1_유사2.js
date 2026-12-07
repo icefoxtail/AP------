@@ -304,16 +304,16 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "다음 그림과 같이 한 직선 위에 세 점 $A, B, C$가 순서대로 놓여 있다. 점 $M$은 선분 $AB$의 중점이고, 점 $N$은 선분 $BC$의 중점이다. $\\overline{AM}=12,\\mathrm{cm}$이고 $3\\overline{AB}=4\\overline{BC}$일 때, 선분 $MN$의 길이는? [4점]",
+    "content": "다음 그림과 같이 한 직선 위에 세 점 $A, B, C$가 순서대로 놓여 있다. 점 $M$은 선분 $AB$의 중점이고, 점 $N$은 선분 $BC$의 중점이다. $\\overline{AM}=12\\,\\mathrm{cm}$이고 $3\\overline{AB}=4\\overline{BC}$일 때, 선분 $MN$의 길이는? [4점]",
     "choices": [
-      "$15,\\mathrm{cm}$",
-      "$18,\\mathrm{cm}$",
-      "$20,\\mathrm{cm}$",
-      "$21,\\mathrm{cm}$",
-      "$24,\\mathrm{cm}$"
+      "$15\\,\\mathrm{cm}$",
+      "$18\\,\\mathrm{cm}$",
+      "$20\\,\\mathrm{cm}$",
+      "$21\\,\\mathrm{cm}$",
+      "$24\\,\\mathrm{cm}$"
     ],
     "answer": "④",
-    "solution": "선분의 중점 성질과 주어진 비례식을 이용하여 각 선분의 길이를 구한다.\n\n점 $M$이 선분 $AB$의 중점이고 $\\overline{AM} = 12,\\mathrm{cm}$이므로 $\\begin{aligned} \\overline{AB} &= 2 \\times \\overline{AM} \\\\ &= 2 \\times 12 \\\\ &= 24,\\mathrm{cm} \\\\ \\overline{MB} &= 12,\\mathrm{cm} \\end{aligned}$\n\n조건 $3\\overline{AB} = 4\\overline{BC}$에 대입하면 $\\begin{aligned} 3 \\times 24 &= 4\\overline{BC} \\\\ 72 &= 4\\overline{BC} \\\\ \\overline{BC} &= 18,\\mathrm{cm} \\end{aligned}$\n\n점 $N$이 선분 $BC$의 중점이므로 $\\begin{aligned} \\overline{BN} &= \\dfrac{1}{2}\\overline{BC} \\\\ &= \\dfrac{1}{2} \\times 18 \\\\ &= 9,\\mathrm{cm} \\end{aligned}$\n\n따라서 선분 $MN$의 길이는 $\\begin{aligned} \\overline{MN} &= \\overline{MB} + \\overline{BN} \\\\ &= 12 + 9 \\\\ &= 21,\\mathrm{cm} \\end{aligned}$\n\n따라서 정답은 ④이다.",
+    "solution": "선분의 중점 성질과 주어진 비례식을 이용하여 각 선분의 길이를 구한다.\n\n점 $M$이 선분 $AB$의 중점이고 $\\overline{AM} = 12\\,\\mathrm{cm}$이므로 $\\begin{aligned} \\overline{AB} &= 2 \\times \\overline{AM} \\\\ &= 2 \\times 12 \\\\ &= 24\\,\\mathrm{cm} \\\\ \\overline{MB} &= 12\\,\\mathrm{cm} \\end{aligned}$\n\n조건 $3\\overline{AB} = 4\\overline{BC}$에 대입하면 $\\begin{aligned} 3 \\times 24 &= 4\\overline{BC} \\\\ 72 &= 4\\overline{BC} \\\\ \\overline{BC} &= 18\\,\\mathrm{cm} \\end{aligned}$\n\n점 $N$이 선분 $BC$의 중점이므로 $\\begin{aligned} \\overline{BN} &= \\dfrac{1}{2}\\overline{BC} \\\\ &= \\dfrac{1}{2} \\times 18 \\\\ &= 9\\,\\mathrm{cm} \\end{aligned}$\n\n따라서 선분 $MN$의 길이는 $\\begin{aligned} \\overline{MN} &= \\overline{MB} + \\overline{BN} \\\\ &= 12 + 9 \\\\ &= 21\\,\\mathrm{cm} \\end{aligned}$\n\n따라서 정답은 ④이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -446,16 +446,16 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "사다리꼴 $ABCD$에서 점 $D$에서 대각선 $AC$에 내린 수선의 발을 $E$라 한다. 점 $E$는 선분 $AC$ 위에 있고, $\\overline{DE}=3,\\mathrm{cm}$이다. 이때 점 $D$와 선분 $AC$ 사이의 거리는? [4점]",
+    "content": "사다리꼴 $ABCD$에서 점 $D$에서 대각선 $AC$에 내린 수선의 발을 $E$라 한다. 점 $E$는 선분 $AC$ 위에 있고, $\\overline{DE}=3\\,\\mathrm{cm}$이다. 이때 점 $D$와 선분 $AC$ 사이의 거리는? [4점]",
     "choices": [
-      "$2,\\mathrm{cm}$",
-      "$3,\\mathrm{cm}$",
-      "$4,\\mathrm{cm}$",
-      "$5,\\mathrm{cm}$",
-      "$6,\\mathrm{cm}$"
+      "$2\\,\\mathrm{cm}$",
+      "$3\\,\\mathrm{cm}$",
+      "$4\\,\\mathrm{cm}$",
+      "$5\\,\\mathrm{cm}$",
+      "$6\\,\\mathrm{cm}$"
     ],
     "answer": "②",
-    "solution": "점 $E$는 선분 $AC$ 위에 있고 $\\overline{DE}\\perp\\overline{AC}$이다. 따라서 점 $D$에서 선분 $AC$까지의 거리는 $\\overline{DE}=3\\,\\mathrm{cm}$이며, 정답은 ②이다.",
+    "solution": "점 $E$는 선분 $AC$ 위에 있고 $\\overline{DE}\\perp\\overline{AC}$이다. 따라서 점 $D$에서 선분 $AC$까지의 거리는 $\\overline{DE}=3\\\\,\\mathrm{cm}$이며, 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -996,7 +996,7 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "길이가 각각 $3,\\mathrm{cm}, 5,\\mathrm{cm}, 7,\\mathrm{cm}, 8,\\mathrm{cm}, 10,\\mathrm{cm}$인 $5$개의 선분이 있다. 이 중에서 서로 다른 $3$개의 선분을 택하여 삼각형을 만들려고 할 때, 만들 수 있는 서로 다른 삼각형은 모두 몇 개인지 구하고 그 과정을 서술하시오. [6점]",
+    "content": "길이가 각각 $3\\,\\mathrm{cm}, 5\\,\\mathrm{cm}, 7\\,\\mathrm{cm}, 8\\,\\mathrm{cm}, 10\\,\\mathrm{cm}$인 $5$개의 선분이 있다. 이 중에서 서로 다른 $3$개의 선분을 택하여 삼각형을 만들려고 할 때, 만들 수 있는 서로 다른 삼각형은 모두 몇 개인지 구하고 그 과정을 서술하시오. [6점]",
     "choices": [],
     "answer": "$7$개",
     "solution": "삼각형의 세 변의 길이를 $(a, b, c)$ ($a < b < c$)라 할 때, 삼각형이 성립하기 위한 필요충분조건은 가장 긴 변의 길이가 나머지 두 변의 길이의 합보다 작아야 한다. ($c < a + b$)\n\n$5$개의 선분 중 서로 다른 $3$개를 택하는 전체 경우의 수는 $\\begin{aligned} \\dfrac{5 \\times 4 \\times 3}{3 \\times 2 \\times 1} &= 10\\text{가지} \\end{aligned}$\n\n가장 긴 변 $c$의 값을 기준으로 분류하여 조사한다. $\\begin{aligned} \\text{1. } c = 10\\text{인 경우:} & \\\\ & (3, 5, 10) \\implies 3 + 5 = 8 \\le 10 \\quad (\\text{불가}) \\\\ & (3, 7, 10) \\implies 3 + 7 = 10 \\le 10 \\quad (\\text{불가}) \\\\ & (3, 8, 10) \\implies 3 + 8 = 11 > 10 \\quad (\\text{가능}) \\\\ & (5, 7, 10) \\implies 5 + 7 = 12 > 10 \\quad (\\text{가능}) \\\\ & (5, 8, 10) \\implies 5 + 8 = 13 > 10 \\quad (\\text{가능}) \\\\ & (7, 8, 10) \\implies 7 + 8 = 15 > 10 \\quad (\\text{가능}) \\\\ & \\implies 4\\text{개} \\\\ \\text{2. } c = 8\\text{인 경우:} & \\\\ & (3, 5, 8) \\implies 3 + 5 = 8 \\le 8 \\quad (\\text{불가}) \\\\ & (3, 7, 8) \\implies 3 + 7 = 10 > 8 \\quad (\\text{가능}) \\\\ & (5, 7, 8) \\implies 5 + 7 = 12 > 8 \\quad (\\text{가능}) \\\\ & \\implies 2\\text{개} \\\\ \\text{3. } c = 7\\text{인 경우:} & \\\\ & (3, 5, 7) \\implies 3 + 5 = 8 > 7 \\quad (\\text{가능}) \\\\ & \\implies 1\\text{개} \\end{aligned}$\n\n따라서 만들 수 있는 서로 다른 삼각형의 개수는 $\\begin{aligned} 4 + 2 + 1 &= 7\\text{개} \\end{aligned}$\n\n답: $7$개",

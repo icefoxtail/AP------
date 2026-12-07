@@ -176,7 +176,7 @@ window.questionBank = [
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
-    "problemTypeKey": "",
+    "problemTypeKey": "PT_M3_QUADRATIC_EQUATION",
     "templateKey": "",
     "crossConceptKeys": [],
     "conditionKeys": [],

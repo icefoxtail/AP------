@@ -36,7 +36,7 @@ window.questionBank = [
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
-    "problemTypeKey": "",
+    "problemTypeKey": "PT_M3_QUADRATIC_EQUATION",
     "templateKey": "",
     "crossConceptKeys": [],
     "conditionKeys": [],

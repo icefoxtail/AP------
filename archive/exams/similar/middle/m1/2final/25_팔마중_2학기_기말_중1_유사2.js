@@ -908,11 +908,11 @@ window.questionBank = [
     "wide": false,
     "content": "두 집단 A, B의 전체 도수의 비가 $4 : 3$이고, 어떤 계급의 도수의 비가 $5 : 2$일 때, 이 계급에서 두 집단 A, B의 상대도수의 비를 가장 간단한 자연수의 비로 나타낸 것은? [5점]",
     "choices": [
-      "$8 : 5$",
       "$10 : 9$",
+      "$8 : 5$",
       "$12 : 7$",
       "$15 : 8$",
-      "$14 : 9$"
+      "$16 : 7$"
     ],
     "answer": "④",
     "solution": "상대도수는 $\\dfrac{\\text{계급의 도수}}{\\text{도수의 총합}}$이다.\n\n1단계: 집단 A, B의 도수의 총합을 각각 $4k, 3k$ ($k > 0$)라 하고, 해당 계급의 도수를 각각 $5m, 2m$ ($m > 0$)이라 하자.\n\n2단계: 이 계급에서 두 집단 A, B의 상대도수의 비는  \n$$\\begin{aligned}  \n\\dfrac{5m}{4k} : \\dfrac{2m}{3k} &= \\dfrac{5}{4} : \\dfrac{2}{3}  \n\\end{aligned}$$\n\n3단계: 양변에 분모의 최소공배수인 $12$를 곱하여 가장 간단한 자연수의 비로 정리하면  \n$$\\begin{aligned}  \n\\left(\\dfrac{5}{4} \\times 12\\right) : \\left(\\dfrac{2}{3} \\times 12\\right) &= 15 : 8  \n\\end{aligned}$$  \n따라서 정답은 ④이다.",

@@ -181,7 +181,7 @@ window.questionBank = [
     },
     "hold": "",
     "problemTypeKey": "PT_M3_SQUARE_ROOT_PROPERTY",
-    "templateKey": "",
+    "templateKey": "TPL_M3_ROOT_PROPERTY_ROOT_VALUE",
     "subUnit": "제곱근과 실수",
     "standardUnit": "실수와 그 계산",
     "standardUnitOrder": 1,
@@ -404,14 +404,14 @@ window.questionBank = [
     ],
     "content": "다음 중 순환하지 않는 무한소수인 것은?",
     "choices": [
-      "$0.75$",
       "$-\\sqrt{49}$",
+      "$0.75$",
       "$\\sqrt{18}$",
-      "$2.\\dot{3}$",
-      "$-\\sqrt{\\frac{9}{64}}$"
+      "$4.\\dot{3}$",
+      "$\\sqrt{\\frac{81}{4}}$"
     ],
     "answer": "③",
-    "solution": "① $0.75$는 유한소수이므로 유리수이다.\n② $-\\sqrt{49} = -7$은 정수이므로 유리수이다.\n③ $\\sqrt{18} = 3\\sqrt{2}$는 무리수이므로 순환하지 않는 무한소수이다.\n④ $2.\\dot{3}$은 순환소수이므로 유리수이다.\n⑤ $-\\sqrt{\\frac{9}{64}} = -\\frac{3}{8}$은 유리수이다.",
+    "solution": "① $-\\sqrt{49}=-7$은 정수이므로 유리수이다.\n② $0.75$는 유한소수이므로 유리수이다.\n③ $\\sqrt{18}=3\\sqrt2$는 무리수이므로 순환하지 않는 무한소수이다.\n④ $4.\\dot3$은 순환소수이므로 유리수이다.\n⑤ $\\sqrt{\\frac{81}{4}}=\\frac92$는 유리수이다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "무리수 찾기 문항으로 시각자료가 불필요하다."
@@ -498,13 +498,13 @@ window.questionBank = [
     "content": "다음 중 $\\sqrt{7}$과 $\\sqrt{10}$ 사이에 있는 무리수는?",
     "choices": [
       "$\\frac{\\sqrt{7} + \\sqrt{10}}{2}$",
-      "$\\sqrt{10} - \\sqrt{7}$",
-      "$\\sqrt{7} + \\sqrt{10}$",
       "$2\\sqrt{10} - \\sqrt{7}$",
-      "$\\frac{\\sqrt{10} - \\sqrt{7}}{2}$"
+      "$\\sqrt{7} + \\sqrt{10}$",
+      "$\\frac{\\sqrt{7} + 3\\sqrt{10}}{2}$",
+      "$2\\sqrt{10}$"
     ],
     "answer": "①",
-    "solution": "$\\sqrt{7} < \\sqrt{10}$이므로 두 수의 평균 $\\frac{\\sqrt{7} + \\sqrt{10}}{2}$은 항상 $\\sqrt{7}$과 $\\sqrt{10}$ 사이에 있는 무리수이다.\n(②, ⑤는 $\\sqrt{7}$보다 작고, ③, ④는 $\\sqrt{10}$보다 크다.)",
+    "solution": "$\\sqrt7<\\sqrt{10}$이므로 두 수의 평균 $\\frac{\\sqrt7+\\sqrt{10}}2$는 두 수 사이에 있다.\n이 값은 무리수이고, 나머지 ②~⑤는 모두 $\\sqrt{10}$보다 크므로 조건을 만족하지 않는다.",
     "questionPlan": {
       "status": "EXEMPT",
       "reason": "두 수 사이의 무리수 판별 문항으로 시각자료가 불필요하다."
@@ -593,9 +593,9 @@ window.questionBank = [
     "choices": [
       "$-2 + \\sqrt{2}$",
       "$-1 + \\sqrt{2}$",
+      "$2 - \\sqrt{2}$",
       "$\\sqrt{2}$",
-      "$-2 - \\sqrt{2}$",
-      "$2 - \\sqrt{2}$"
+      "$2 + \\sqrt{2}$"
     ],
     "answer": "①",
     "solution": "한 변의 길이가 $1$인 정사각형 $ABCD$의 대각선의 길이는 $\\overline{AC} = \\sqrt{1^2 + 1^2} = \\sqrt{2}$이다.\n점 $A$가 나타내는 수가 $-2$이고 점 $P$는 $A$에서 오른쪽으로 $\\sqrt{2}$만큼 이동한 점이므로\n점 $P$에 대응하는 수는 $-2 + \\sqrt{2}$이다.",

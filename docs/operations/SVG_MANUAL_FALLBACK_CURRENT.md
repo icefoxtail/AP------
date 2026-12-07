@@ -196,3 +196,20 @@ Chrome에서 PC와 폭 390px 문제·정답·해설을 확인했다.
 ## 고2 미적분II 유형은행 273 유형 4번 문제 그림
 
 [문항](../../archive/exams/types/high/h2/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1.js)의 [문제 그림](../../archive/assets/images/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q04-problem-manual.svg)에 지수곡선과 직선, 교점 좌우의 영역 A와 B를 표시했다. 두 곡선의 원래 식과 유일한 교점의 위치로 경계를 산출했고, 식과 영역 이름에 공식 조판 글리프를 사용했다. [대응 플랜](../../archive/tools/geometry-equation/production/plans/미적분II_273_두도형의넓이가서로같은경우_고2_유형은행1/q04-problem.plan.json)과 추적 표시 ap-typebank25-calc-273-q04-equal-area-20261207의 상태는 MANUAL_ACTIVE_ENGINE_PENDING이다.
+
+## GPT-PRO 유사시험지 2026-12-07 — 해설 3축
+
+검수본 `56d163c5b02c826633dee20d0941c564c9e229b7`을 승계한 해설 전용 그림이다. 문제 화면에는 표시하지 않는다. 공식 렌더의 기능 제약을 확인한 뒤 현행 엔진 SVG 스타일과 공용 수식 윤곽을 사용했다.
+
+| 시험지 | 축 | 문항 JS | 실제 SVG | 대응 plan | 상태 |
+| --- | --- | --- | --- | --- | --- |
+| 23_한영고_1학기_중간_고2_수학I_유사 | Q19-S | [JS](../../archive/exams/similar/high/h2/1mid/23_한영고_1학기_중간_고2_수학I_유사.js) | [SVG](../../archive/assets/images/23_한영고_1학기_중간_고2_수학I_유사/q19-solution.svg) | [plan](../../archive/tools/geometry-equation/production/plans/23_한영고_1학기_중간_고2_수학I_유사/q19-solution.plan.json) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 23_한영고_1학기_중간_고2_수학I_유사2 | Q19-S | [JS](../../archive/exams/similar/high/h2/1mid/23_한영고_1학기_중간_고2_수학I_유사2.js) | [SVG](../../archive/assets/images/23_한영고_1학기_중간_고2_수학I_유사2/q19-solution.svg) | [plan](../../archive/tools/geometry-equation/production/plans/23_한영고_1학기_중간_고2_수학I_유사2/q19-solution.plan.json) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 22_팔마고_1학기_중간_고2_수학I_유사2 | Q22-S | [JS](../../archive/exams/similar/high/h2/1mid/22_팔마고_1학기_중간_고2_수학I_유사2.js) | [SVG](../../archive/assets/images/22_팔마고_1학기_중간_고2_수학I_유사2/q22-solution.svg) | [plan](../../archive/tools/geometry-equation/production/plans/22_팔마고_1학기_중간_고2_수학I_유사2/q22-solution.plan.json) | `MANUAL_ACTIVE_ENGINE_PENDING` |
+
+- 225 Q19: 두 주기의 탄젠트 곡선과 수평선 `y=1`, 교점과 열린·닫힌 경계를 갖는 세 해 구간을 함께 표시한다. 공식 전체 구간 렌더는 `NON_CANONICAL_NUMBER`에서 멈췄다.
+- 226 Q19: 두 주기의 탄젠트 곡선과 `y=√3`, 포함되는 교점과 제외되는 점근선의 두 해 구간을 표시한다. 같은 기능 제약을 공유한다.
+- 317 Q22: 두 로그 곡선과 `y=4`의 교점 A·B, 같은 x 좌표의 C·D를 연결한다. x축을 비선형으로 압축했음을 학생 화면에 명시했다. 공식 로그 쌍은 상징적 밑·큰 좌표 범위를 표현하는 계약이 없어 `EXP_LOG_PAIR_PLAN_INVALID`로 기록했다.
+- 모든 plan은 `ENGINE_CAPABILITY_PENDING`과 `neededCapability`를 유지한다. SVG 마커는 `data-manual-exception="gpt-pro-high2-20261207"`다. 공식 스타일 증거는 `ARCHIVE_BOUND` SVG의 축·곡선·보조선 규격 및 27.2px 수식 윤곽이다.
+- 실제 `archive/engine.html`의 390px 시험지/해설 화면 6회와 높이 240·280px 제한 화면을 확인했다. 작성 에이전트와 부모 에이전트가 세 해설 그림을 직접 보아 수식·점·경계·범례와 문제/해설 분리를 확인했다. 엔진 기능 PASS나 운영 등록을 의미하지 않는다.
+- 원본 SVG SHA256, 정확한 수학 spec, 실패 결과, 스타일 증거, 실제 화면·판정 원장은 최종 인계 증거 묶음의 `audit/high2/manual-svg-entries.json`에 보존한다. 원격 학생 배포와 main 병합은 이 작업 범위에 포함하지 않는다.

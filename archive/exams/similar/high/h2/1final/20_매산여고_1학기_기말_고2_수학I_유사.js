@@ -13,8 +13,6 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "subUnitKey": "H15-M1-08-SEQUENCE_TERM",
     "subUnit": "수열의 일반항",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-08-SEQUENCE_TERM",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -42,8 +40,7 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "sourceQid": 1,
-    "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q01-problem.plan.json"
+    "variationType": "NUMERIC"
   },
   {
     "id": 2,
@@ -56,8 +53,6 @@ window.questionBank = [
     "standardUnitOrder": 10,
     "subUnitKey": "H15-M1-10-SEQUENCE_SUM",
     "subUnit": "수열의 합",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-10-SEQUENCE_SUM",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -86,7 +81,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q02-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-058"
   },
   {
@@ -100,8 +94,6 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "subUnitKey": "H15-M1-08-ARITHMETIC_SEQUENCE",
     "subUnit": "등차수열",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-08-ARITHMETIC_SEQUENCE",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -130,7 +122,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q03-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-049"
   },
   {
@@ -144,8 +135,6 @@ window.questionBank = [
     "standardUnitOrder": 9,
     "subUnitKey": "H15-M1-09-GEOMETRIC_SEQUENCE",
     "subUnit": "등비수열",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-09-GEOMETRIC_SEQUENCE",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -174,7 +163,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q04-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-052"
   },
   {
@@ -188,8 +176,6 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "subUnitKey": "H15-M1-08-ARITHMETIC_SEQUENCE",
     "subUnit": "등차수열",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-08-ARITHMETIC_SEQUENCE",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -218,7 +204,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q05-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-049"
   },
   {
@@ -232,8 +217,6 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "subUnitKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
     "subUnit": "삼각함수의 그래프",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -262,7 +245,6 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q06-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-040"
   },
   {
@@ -276,8 +258,6 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "subUnitKey": "H15-M1-08-ARITHMETIC_SEQUENCE",
     "subUnit": "등차수열",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-08-ARITHMETIC_SEQUENCE",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -306,7 +286,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q07-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-050"
   },
   {
@@ -320,8 +299,6 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnitKey": "H15-M1-05-TRIGONOMETRIC_RELATION",
     "subUnit": "삼각함수의 관계",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-05-TRIGONOMETRIC_RELATION",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -349,7 +326,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 8,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q08-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-044"
   },
   {
@@ -363,8 +339,6 @@ window.questionBank = [
     "standardUnitOrder": 9,
     "subUnitKey": "H15-M1-09-GEOMETRIC_SEQUENCE",
     "subUnit": "등비수열",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-09-GEOMETRIC_SEQUENCE",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -393,7 +367,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q09-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-054"
   },
   {
@@ -407,8 +380,6 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnitKey": "H15-M1-05-TRIGONOMETRIC_RELATION",
     "subUnit": "삼각함수의 관계",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-05-TRIGONOMETRIC_RELATION",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -436,7 +407,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q10-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-048"
   },
   {
@@ -450,8 +420,6 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "subUnitKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
     "subUnit": "삼각함수의 그래프",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -482,7 +450,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q11-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-042"
   },
   {
@@ -496,8 +463,6 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnitKey": "H15-M1-05-TRIGONOMETRIC_RELATION",
     "subUnit": "삼각함수의 관계",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-05-TRIGONOMETRIC_RELATION",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -525,7 +490,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 12,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q12-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-044"
   },
   {
@@ -539,8 +503,6 @@ window.questionBank = [
     "standardUnitOrder": 10,
     "subUnitKey": "H15-M1-10-SEQUENCE_SUM",
     "subUnit": "수열의 합",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-10-SEQUENCE_SUM",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -571,7 +533,6 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q13-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-059"
   },
   {
@@ -585,8 +546,6 @@ window.questionBank = [
     "standardUnitOrder": 10,
     "subUnitKey": "H15-M1-10-SEQUENCE_SUM",
     "subUnit": "수열의 합",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-10-SEQUENCE_SUM",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -615,7 +574,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q14-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-057"
   },
   {
@@ -629,8 +587,6 @@ window.questionBank = [
     "standardUnitOrder": 7,
     "subUnitKey": "H15-M1-07-TRIGONOMETRIC_EQUATION",
     "subUnit": "삼각방정식",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-07-TRIGONOMETRIC_EQUATION",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -659,7 +615,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q15-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-035"
   },
   {
@@ -673,8 +628,6 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "subUnitKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
     "subUnit": "삼각함수의 그래프",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-06-TRIGONOMETRIC_GRAPH",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -703,7 +656,6 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "sourceQid": 16,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q16-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-039"
   },
   {
@@ -717,8 +669,6 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "subUnitKey": "H15-M1-08-SEQUENCE_TERM",
     "subUnit": "수열의 일반항",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-08-SEQUENCE_TERM",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -747,7 +697,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 17,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q17-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-056"
   },
   {
@@ -761,8 +710,6 @@ window.questionBank = [
     "standardUnitOrder": 10,
     "subUnitKey": "H15-M1-10-SEQUENCE_SUM",
     "subUnit": "수열의 합",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-10-SEQUENCE_SUM",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -793,7 +740,6 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q18-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-057"
   },
   {
@@ -807,8 +753,6 @@ window.questionBank = [
     "standardUnitOrder": 9,
     "subUnitKey": "H15-M1-09-GEOMETRIC_SEQUENCE",
     "subUnit": "등비수열",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-09-GEOMETRIC_SEQUENCE",
     "questionType": "단답형",
     "layoutTag": "grid",
@@ -831,7 +775,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 19,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q19-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-054"
   },
   {
@@ -845,8 +788,6 @@ window.questionBank = [
     "standardUnitOrder": 8,
     "subUnitKey": "H15-M1-08-ARITHMETIC_SEQUENCE",
     "subUnit": "등차수열",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-08-ARITHMETIC_SEQUENCE",
     "questionType": "단답형",
     "layoutTag": "grid",
@@ -869,7 +810,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q20-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-051"
   },
   {
@@ -883,8 +823,6 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnitKey": "H15-M1-05-TRIGONOMETRIC_RELATION",
     "subUnit": "삼각함수의 관계",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-05-TRIGONOMETRIC_RELATION",
     "questionType": "서술형",
     "layoutTag": "grid",
@@ -906,7 +844,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q21-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-048"
   },
   {
@@ -920,8 +857,6 @@ window.questionBank = [
     "standardUnitOrder": 10,
     "subUnitKey": "H15-M1-10-SEQUENCE_SUM",
     "subUnit": "수열의 합",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-10-SEQUENCE_SUM",
     "questionType": "서술형",
     "layoutTag": "grid",
@@ -944,7 +879,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q22-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-062"
   },
   {
@@ -958,8 +892,6 @@ window.questionBank = [
     "standardUnitOrder": 10,
     "subUnitKey": "H15-M1-10-SEQUENCE_SUM",
     "subUnit": "수열의 합",
-    "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate",
     "conceptClusterKey": "H15-M1-10-SEQUENCE_SUM",
     "questionType": "서술형",
     "layoutTag": "grid",
@@ -982,7 +914,6 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/20_매산여고_1학기_기말_고2_수학I_유사2_plans/q23-problem.plan.json",
     "rpmPrimaryRecordId": "H2-M1-RPM-060"
   }
 ];

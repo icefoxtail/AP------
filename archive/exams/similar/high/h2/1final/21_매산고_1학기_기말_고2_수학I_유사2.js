@@ -34,42 +34,12 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "$\\tan\\dfrac{5}{3}\\pi = \\tan\\left(2\\pi - \\dfrac{\\pi}{3}\\right) = -\\tan\\dfrac{\\pi}{3} = -\\sqrt{3}$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "특수각 탄젠트 값 계산 기초 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "주기성과 부호 판별로 $-\\tan\\frac{\\pi}{3}$을 계산한다."
-    },
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$\\tan(2\\pi - \\frac{\\pi}{3}) = -\\sqrt{3}$을 구하는 단계",
-    "primaryMethod": "삼각함수의 성질을 이용해 제$4$사분면 특수각의 탄젠트 값을 구한다.",
-    "decisiveStep": "$\\tan(2\\pi - \\frac{\\pi}{3}) = -\\sqrt{3}$을 구하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각함수의 뜻",
-      "l4": "특수각의 삼각함수"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "삼각함수"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "삼각함수의성질"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-034",
     "problemTypeKey": "PT_TRIGONOMETRIC_RELATION",
     "templateKey": "TPL_TRIGONOMETRIC_SYMMETRIC_EXPRESSION_EVALUATION",
@@ -109,42 +79,12 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "등차수열 $\\{a_n\\}$의 공차를 $d$라 하면 $(a_2 + a_5) - (a_1 + a_4) = (a_2 - a_1) + (a_5 - a_4) = 2d = 24 - 14 = 10$이므로 $d = 5$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "등차수열 공차 구하기 기초 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "두 식의 차 $(a_2+a_5)-(a_1+a_4)=2d$를 이용한다."
-    },
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$2d = 10$에서 $d = 5$를 구하는 단계",
-    "primaryMethod": "두 식의 차가 $2d$임을 이용해 공차를 바로 구한다.",
-    "decisiveStep": "$2d = 10$에서 $d = 5$를 구하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등차수열",
-      "l4": "공차"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "등차수열"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "등차수열"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-049",
     "problemTypeKey": "PT_H22A_06_ARITHMETIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_ARITHMETIC_SEQUENCE_115",
@@ -184,43 +124,12 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "사인법칙에 의하여 $\\dfrac{\\overline{\\mathrm{BC}}}{\\sin A} = 2R$이므로\n$$\\sin A = \\dfrac{12}{2 \\times 9} = \\dfrac{12}{18} = \\dfrac{2}{3}$$",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "사인법칙 직접 적용 기초 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "사인법칙 $\\sin A = \\frac{a}{2R}$에 대입한다."
-    },
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$\\sin A = \\frac{12}{18} = \\frac{2}{3}$를 계산하는 단계",
-    "primaryMethod": "사인법칙 $\\frac{\\overline{\\mathrm{BC}}}{\\sin A} = 2R$을 적용한다.",
-    "decisiveStep": "$\\sin A = \\frac{12}{18} = \\frac{2}{3}$를 계산하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수의 활용",
-      "l3": "사인법칙",
-      "l4": "외접원과 사인값"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "원",
-        "삼각형"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "사인법칙"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-043",
     "problemTypeKey": "PT_H22A_05_SINE_LAW",
     "templateKey": "TPL_H22A_05_SINE_LAW_109",
@@ -260,44 +169,12 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "$\\tan x = \\dfrac{1}{\\sqrt{3}}$이고 $\\pi \\le x \\le \\dfrac{3}{2}\\pi$이므로 $x = \\pi + \\dfrac{\\pi}{6} = \\dfrac{7}{6}\\pi$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "제한된 범위의 탄젠트 방정식 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "제$3$사분면에서 $\\tan x = \\frac{1}{\\sqrt{3}}$인 각을 구한다."
-    },
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$x = \\pi + \\frac{\\pi}{6} = \\frac{7}{6}\\pi$를 구하는 단계",
-    "primaryMethod": "주어진 사분면 범위에서 $\\tan x = \\frac{1}{\\sqrt{3}}$의 해를 구한다.",
-    "decisiveStep": "$x = \\pi + \\frac{\\pi}{6} = \\frac{7}{6}\\pi$를 구하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각방정식",
-      "l4": "특수각 해"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "방정식"
-      ],
-      "goal": [
-        "해"
-      ],
-      "method": [
-        "삼각방정식"
-      ],
-      "condition": [
-        "범위"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-035",
     "problemTypeKey": "PT_TRIGONOMETRIC_EQUATION",
     "templateKey": "TPL_TRIGONOMETRIC_EQUATION_BASIC_ROOTS",
@@ -337,44 +214,12 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "공차를 $d$라 하면 $a_7 - a_2 = 5d = -3 - 17 = -20 \\implies d = -4$이고, $a_1 = 17 - (-4) = 21$이다.\n첫째항부터 제$m$항까지의 합은\n$$S_m = \\dfrac{m\\{2(21) + (m - 1)(-4)\\}}{2} = m(23 - 2m) = -39$$\n$2m^2 - 23m - 39 = (2m + 3)(m - 13) = 0$이고 $m$은 자연수이므로 $m = 13$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "등차수열 일반항과 합 방정식 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$a_1=21, d=-4$를 구한 뒤 이차방정식 $S_m = -39$를 푼다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$(2m + 3)(m - 13) = 0$에서 $m = 13$을 구하는 단계",
-    "primaryMethod": "$a_1, d$를 구해 합 공식에 대입하고 자연수 해 $m$을 찾는다.",
-    "decisiveStep": "$(2m + 3)(m - 13) = 0$에서 $m = 13$을 구하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등차수열의 합",
-      "l4": "항수 구하기"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "등차수열"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "등차수열"
-      ],
-      "condition": [
-        "자연수"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-051",
     "problemTypeKey": "PT_H22A_06_ARITHMETIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_ARITHMETIC_SEQUENCE_117",
@@ -414,46 +259,12 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "등차중항에 의해 $x + y = 2 \\times 7 = 14$이고, 등비중항에 의해 $xy = 6^2 = 36$이다.\n따라서 $x^2 + y^2 = (x + y)^2 - 2xy = 14^2 - 2(36) = 196 - 72 = 124$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "등차중항·등비중항과 곱셈공식 변형 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$x+y=14$, $xy=36$을 곱셈공식 변형에 대입한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$(x+y)^2 - 2xy = 196 - 72 = 124$를 계산하는 단계",
-    "primaryMethod": "등차중항으로 $x+y$, 등비중항으로 $xy$를 구해 $x^2+y^2$을 계산한다.",
-    "decisiveStep": "$(x+y)^2 - 2xy = 196 - 72 = 124$를 계산하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등차중항과 등비중항",
-      "l4": "곱셈공식 변형"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "등차수열",
-        "등비수열"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "등차중항",
-        "등비중항"
-      ],
-      "condition": [
-        "실수"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-050",
     "problemTypeKey": "PT_H22A_06_ARITHMETIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_ARITHMETIC_SEQUENCE_116",
@@ -493,44 +304,12 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "$\\cos x < -\\dfrac{1}{2}$ ($0 \\le x < 2\\pi$)의 해는 $\\dfrac{2}{3}\\pi < x < \\dfrac{4}{3}\\pi$이다.\n따라서 $\\alpha = \\dfrac{2}{3}\\pi$, $\\beta = \\dfrac{4}{3}\\pi$이고 $\\alpha + \\beta = 2\\pi$이므로\n$$\\cos\\left(\\dfrac{\\alpha + \\beta}{3}\\right) = \\cos\\dfrac{2}{3}\\pi = -\\dfrac{1}{2}$$",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "기본 삼각부등식 해 구하기 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$\\cos x < -\\frac{1}{2}$의 해 구간 $(\\frac{2\\pi}{3}, \\frac{4\\pi}{3})$을 구해 대입한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$\\alpha + \\beta = 2\\pi$에서 $\\cos\\frac{2\\pi}{3} = -\\frac{1}{2}$을 구하는 단계",
-    "primaryMethod": "단위원 또는 그래프로 $\\cos x < -\\frac{1}{2}$의 해를 구한 뒤 대입한다.",
-    "decisiveStep": "$\\alpha + \\beta = 2\\pi$에서 $\\cos\\frac{2\\pi}{3} = -\\frac{1}{2}$을 구하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각부등식",
-      "l4": "특수각 부등식"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "부등식"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "삼각부등식"
-      ],
-      "condition": [
-        "범위"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-035",
     "problemTypeKey": "PT_TRIGONOMETRIC_INEQUALITY",
     "templateKey": "TPL_TRIGONOMETRIC_INEQUALITY_INTERVAL_SOLVE",
@@ -570,42 +349,12 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "$a_1 = S_1 = 2(1)^2 + 1 - 3 = 0$이고, $S_4 = 2(16) + 4 - 3 = 33$, $S_3 = 2(9) + 3 - 3 = 18$이므로\n$a_4 = S_4 - S_3 = 33 - 18 = 15$이다.\n따라서 $a_1 + a_4 + S_4 = 0 + 15 + 33 = 48$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "$S_n$과 $a_n$의 관계 계산 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$a_1=S_1$, $a_4=S_4-S_3$, $S_4$를 각각 구해 합산한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$a_1 = 0$, $a_4 = 15$, $S_4 = 33$을 구해 합하는 단계",
-    "primaryMethod": "상수항이 $0$이 아닌 $S_n$에서 $a_1 = S_1$임에 주의해 계산한다.",
-    "decisiveStep": "$a_1 = 0$, $a_4 = 15$, $S_4 = 33$을 구해 합하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "수열의 합",
-      "l3": "수열의 합과 일반항",
-      "l4": "일반항 구하기"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "수열의합"
-      ],
-      "goal": [
-        "합"
-      ],
-      "method": [
-        "수열의합"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-062",
     "problemTypeKey": "",
     "templateKey": "",
@@ -645,45 +394,12 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "$t = \\dfrac{1}{x}$이라 하면 주어진 방정식에서 $-t^3 + kt^2 - 26t + 24 = 0$, 즉 $t^3 - kt^2 + 26t - 24 = 0$의 세 근이 $\\dfrac{1}{\\alpha}, \\dfrac{1}{\\beta}, \\dfrac{1}{\\gamma}$이다.\n세 근을 $p - d, p, p + d$라 하면 근과 계수의 관계에 의해\n· $(p - d) + p + (p + d) = 3p = k$\n· $(p - d)p + p(p + d) + (p - d)(p + d) = 3p^2 - d^2 = 26$\n· $(p - d)p(p + d) = p(p^2 - d^2) = 24$\n$p^2 - d^2 = 26 - 2p^2$을 세 번째 식에 대입하면 $p(26 - 2p^2) = 24 \\implies p^3 - 13p + 12 = 0$이다.\n$(p-1)(p-3)(p+4)=0$이다. $p=1$이면 $d^2=3-26<0$이라 실근 조건에 어긋나고, $p=-4$이면 $k=3p=-12<0$이라 제외된다. $p=3$이면 $d^2=1$이어 세 역수가 $2,3,4$이므로 $k=9$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "삼차방정식의 역수근과 등차수열 결합 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$t=1/x$로 역수근 방정식을 세운 뒤 등차수열 세 근의 근과 계수의 관계를 푼다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "역수근이 $2, 3, 4$임을 구해 $k = 2 + 3 + 4 = 9$를 확정하는 단계",
-    "primaryMethod": "역수근의 방정식 $t^3 - kt^2 + 26t - 24 = 0$을 세워 등차수열 세 근을 구한다.",
-    "decisiveStep": "역수근이 $2, 3, 4$임을 구해 $k = 2 + 3 + 4 = 9$를 확정하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등차수열",
-      "l4": "삼차방정식의 세 근"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "방정식",
-        "등차수열"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "등차수열"
-      ],
-      "condition": [
-        "실근"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-050",
     "problemTypeKey": "PT_H22A_06_ARITHMETIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_ARITHMETIC_SEQUENCE_116",
@@ -723,43 +439,12 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "각 변환에 의해 $\\sin\\left(\\dfrac{3}{2}\\pi - 2\\pi x\\right) = -\\cos(2\\pi x)$이므로 $y = 2|\\cos(2\\pi x)| + 1$이다.\n$0 \\le |\\cos(2\\pi x)| \\le 1$이므로 최댓값 $M = 2(1) + 1 = 3$, 최솟값 $m = 2(0) + 1 = 1$이다.\n또한 절댓값 함수의 주기는 $n = \\dfrac{\\pi}{2\\pi} = \\dfrac{1}{2}$이다.\n따라서 $M + m + n = 3 + 1 + \\dfrac{1}{2} = \\dfrac{9}{2}$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "절댓값 삼각함수의 최대·최소·주기 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "각 변환으로 $2|\\cos(2\\pi x)|+1$로 정리한 뒤 $M, m, n$을 구한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "주기 $n = \\frac{\\pi}{2\\pi} = \\frac{1}{2}$임을 구해 $M+m+n = \\frac{9}{2}$를 계산하는 단계",
-    "primaryMethod": "각 변환으로 식을 단순화한 뒤 절댓값 코사인함수의 치역 $[0, 1]$과 주기를 적용한다.",
-    "decisiveStep": "주기 $n = \\frac{\\pi}{2\\pi} = \\frac{1}{2}$임을 구해 $M+m+n = \\frac{9}{2}$를 계산하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각함수의 그래프",
-      "l4": "절댓값 삼각함수"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "함수"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "삼각함수",
-        "그래프"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-040",
     "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
     "templateKey": "TPL_TRIG_ABSOLUTE_PERIOD_COMBINATION",
@@ -799,45 +484,12 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "$\\cos\\left(x - \\dfrac{\\pi}{2}\\right) = \\sin x$, $\\cos(x + \\pi) = -\\cos x$이므로 주어진 부등식은\n$\\sin^2 x + 6\\cos x + a \\le 0 \\iff (1 - \\cos^2 x) + 6\\cos x + a \\le 0$\n$a \\le \\cos^2 x - 6\\cos x - 1 = (\\cos x - 3)^2 - 10$이다.\n$-1 \\le \\cos x \\le 1$에서 $(\\cos x - 3)^2 - 10$의 최솟값은 $\\cos x = 1$일 때 $(1 - 3)^2 - 10 = -6$이다.\n따라서 모든 실수 $x$에 대해 성립하려면 $a \\le -6$이어야 하므로 $k = -6$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "삼각부등식 절대부등식 조건 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "각 변환과 $\\sin^2 x=1-\\cos^2 x$로 $\\cos x$ 이차함수의 최솟값을 구한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$t = \\cos x \\in [-1, 1]$에서 $(t-3)^2 - 10$의 최솟값이 $t=1$일 때 $-6$임을 찾는 단계",
-    "primaryMethod": "$a \\le f(\\cos x)$ 꼴로 정리한 뒤 $[-1, 1]$ 구간에서 $f(t)$의 최솟값을 구한다.",
-    "decisiveStep": "$t = \\cos x \\in [-1, 1]$에서 $(t-3)^2 - 10$의 최솟값이 $t=1$일 때 $-6$임을 찾는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각부등식",
-      "l4": "이차함수로 치환된 부등식"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "부등식"
-      ],
-      "goal": [
-        "최댓값"
-      ],
-      "method": [
-        "삼각부등식",
-        "최댓값"
-      ],
-      "condition": [
-        "실수"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-035",
     "problemTypeKey": "",
     "templateKey": "",
@@ -877,42 +529,12 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "등비수열 $\\{a_n\\}$의 첫째항을 $a_1$, 공비를 $r$이라 하면($r \\neq 1$일 때, $r=1$이면 $a_1^2 = \\frac{A_8}{C_8}$ 동일)\n$A_8 = \\dfrac{a_1(r^8 - 1)}{r - 1}$, $C_8 = \\dfrac{\\frac{1}{a_1}(1 - r^{-8})}{1 - r^{-1}} = \\dfrac{1}{a_1 r^7} \\cdot \\dfrac{r^8 - 1}{r - 1} = \\dfrac{A_8}{a_1^2 r^7} = \\dfrac{A_8}{a_1 a_8}$이다.\n따라서 $a_1 a_8 = \\dfrac{A_8}{C_8} = \\dfrac{32}{8} = 4$이다.\n등비수열의 대칭성에 의해 $B_8 = (a_1 a_8)(a_2 a_7)(a_3 a_6)(a_4 a_5) = (a_1 a_8)^4 = 4^4 = 256$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "등비수열의 합, 역수합, 곱의 관계 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$A_8/C_8 = a_1 a_8$ 관계와 $B_8 = (a_1 a_8)^4$을 연결한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$a_1 a_8 = \\frac{A_8}{C_8} = 4$에서 $B_8 = 4^4 = 256$을 구하는 단계",
-    "primaryMethod": "$C_8 = \\frac{A_8}{a_1 a_8}$임을 유도하고 $B_8 = (a_1 a_8)^4$에 대입한다.",
-    "decisiveStep": "$a_1 a_8 = \\frac{A_8}{C_8} = 4$에서 $B_8 = 4^4 = 256$을 구하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등비수열의 합",
-      "l4": "합과 곱의 관계"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "등비수열"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "등비수열"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-054",
     "problemTypeKey": "PT_H22A_06_GEOMETRIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_GEOMETRIC_SEQUENCE_120",
@@ -952,42 +574,12 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "등비수열의 $4$항씩 묶은 합을 $T_1 = S_4 = 3$, $T_2 = S_8 - S_4 = 51 - 3 = 48$, $T_3 = S_{12} - S_8$이라 하자.\n$T_1, T_2, T_3$은 공비가 $r^4 = \\dfrac{48}{3} = 16$인 등비수열이므로\n$T_3 = 48 \\times 16 = 768$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "등비수열 부분합의 등비성 이용 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$4$개씩 묶은 합이 등비수열을 이룸을 이용한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$T_3 = 48 \\times 16 = 768$을 계산하는 단계",
-    "primaryMethod": "$S_4 = 3$, $S_8 - S_4 = 48$로부터 공비 $r^4 = 16$을 구해 다음 구간 합을 계산한다.",
-    "decisiveStep": "$T_3 = 48 \\times 16 = 768$을 계산하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등비수열의 합",
-      "l4": "부분합의 성질"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "등비수열"
-      ],
-      "goal": [
-        "합"
-      ],
-      "method": [
-        "등비수열"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-054",
     "problemTypeKey": "PT_H22A_06_GEOMETRIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_GEOMETRIC_SEQUENCE_120",
@@ -1027,47 +619,12 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "변 $\\mathrm{BC}$를 $x$축 위에 두고 $\\mathrm{B}(0, 0)$, $\\mathrm{C}(8, 0)$, $\\mathrm{D}(0, -8)$이라 하자.\n점 $\\mathrm{A}(u,h)$ ($h>0$)에 대하여 $u^2+h^2=25$, $(u-8)^2+h^2=49$이다. 두 번째 식에서 첫 번째 식을 빼면 $64-16u=24$여서 $u=\\dfrac52$이다. 이를 첫 번째 식에 대입하면 $h=\\dfrac{3\\sqrt{19}}{2}$이다.\n삼각형 $\\mathrm{ADC}$의 넓이는 $\\triangle\\mathrm{ABC} + \\triangle\\mathrm{BCD} - \\triangle\\mathrm{ABD}$이므로\n$$S = \\dfrac{1}{2}(8)\\left(\\dfrac{3\\sqrt{19}}{2}\\right) + \\dfrac{1}{2}(8)(8) - \\dfrac{1}{2}(8)\\left(\\dfrac{5}{2}\\right) = 6\\sqrt{19} + 32 - 10 = 22 + 6\\sqrt{19}$$\n따라서 $a = 22$, $b = 6$이므로 $a + b = 28$이다.",
-    "questionPlan": {
-      "capability": "svg-inline-v1",
-      "status": "ATTACHED",
-      "reason": "삼각형 ABC와 변 BC에 붙여진 정사각형 BDEC, 그리고 색칠된 삼각형 ADC를 제시한다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "넓이 분할 $[\\mathrm{ADC}] = [\\mathrm{ABC}] + [\\mathrm{BCD}] - [\\mathrm{ABD}]$를 이용한다."
-    },
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$\\triangle\\mathrm{ABC}$의 높이와 정사영 길이를 구해 $22 + 6\\sqrt{19}$를 도출하는 단계",
-    "primaryMethod": "$\\triangle\\mathrm{ADC}$의 넓이를 $\\triangle\\mathrm{ABC} + \\triangle\\mathrm{BCD} - \\triangle\\mathrm{ABD}$로 분해한다.",
-    "decisiveStep": "$\\triangle\\mathrm{ABC}$의 높이와 정사영 길이를 구해 $22 + 6\\sqrt{19}$를 도출하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수의 활용",
-      "l3": "삼각형의 넓이",
-      "l4": "도형 분할과 넓이"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "삼각형",
-        "정사각형"
-      ],
-      "goal": [
-        "넓이"
-      ],
-      "method": [
-        "코사인법칙",
-        "넓이"
-      ],
-      "condition": [
-        "유리수"
-      ]
-    },
-    "hold": "",
     "problemTypeKey": "",
     "templateKey": "",
     "standardUnit": "삼각함수의 뜻과 값",
@@ -1106,45 +663,12 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "$x>n\\pi$이면 직선 $y=x/(n\\pi)$의 값이 $1$보다 크므로 해가 없다. $0<x\\le n\\pi$에서 $\\sin 2x$가 양수인 구간은 $(k\\pi,k\\pi+\\pi/2)$ ($k=0,1,\\ldots,n-1$)이다.\n\n각 구간에서 $\\sin 2x-x/(n\\pi)$는 엄밀히 위로 볼록하고, 구간의 가운데에서는 양수이다. 첫 구간은 왼쪽 끝 $x=0$에서 차가 $0$이고 오른쪽 끝에서는 음수여서 양의 해가 하나이다. 나머지 구간은 양쪽 끝에서 음수이므로 각각 해가 두 개이다.\n\n따라서 $a_n=1+2(n-1)=2n-1$이고, $S_{10}=\\sum_{n=1}^{10}(2n-1)=100$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "직선과 사인함수 교점 개수 수열 합 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "해설에 구간별 교점 수의 엄밀한 설명이 완비되어 있으며 a_n=2n−1, S_10=100이다."
-    },
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "첫 구간에서 x=0을 제외하여 a_n=2n−1을 구한 뒤 첫 10항의 합 100을 계산한다.",
-    "primaryMethod": "첫 양의 사인 구간은 원점의 근을 제외하여 한 개, 나머지 n−1개 구간은 각 두 개의 양의 실근을 세고 합한다.",
-    "decisiveStep": "a_n=1+2(n−1)=2n−1에서 S_10=100을 얻는다. 원문 수학검수로 교정된 정답과 해설을 승계한다.",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각함수의 그래프",
-      "l4": "방정식의 실근 개수와 수열"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "item4slot": {
-      "given": [
-        "방정식"
-      ],
-      "goal": [
-        "합"
-      ],
-      "method": [
-        "삼각함수",
-        "수열의합"
-      ],
-      "condition": [
-        "자연수"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-041",
     "problemTypeKey": "PT_FUNCTION_GRAPH_INTERSECTION",
     "templateKey": "TPL_PERIODIC_SYMMETRY_INTERSECTION",
@@ -1178,42 +702,12 @@ window.questionBank = [
     "choices": [],
     "answer": "$\\dfrac{19}{35}$",
     "solution": "코사인법칙에 의하여\n$$\\cos C = \\dfrac{a^2 + b^2 - c^2}{2ab} = \\dfrac{7^2 + 5^2 - 6^2}{2 \\cdot 7 \\cdot 5} = \\dfrac{49 + 25 - 36}{70} = \\dfrac{38}{70} = \\dfrac{19}{35}$$",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "세 변이 주어진 삼각형 코사인법칙 단답형 문항이다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "코사인법칙 변형 공식에 $a, b, c$를 대입한다."
-    },
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$\\frac{38}{70} = \\frac{19}{35}$로 약분하는 단계",
-    "primaryMethod": "코사인법칙 $\\cos C = \\frac{a^2+b^2-c^2}{2ab}$를 그대로 적용한다.",
-    "decisiveStep": "$\\frac{38}{70} = \\frac{19}{35}$로 약분하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수의 활용",
-      "l3": "코사인법칙",
-      "l4": "각의 코사인"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "삼각형"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "코사인법칙"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-045",
     "problemTypeKey": "PT_H22A_05_COSINE_LAW",
     "templateKey": "TPL_H22A_05_COSINE_LAW_111",
@@ -1247,44 +741,12 @@ window.questionBank = [
     "choices": [],
     "answer": "$\\dfrac{40}{3}\\pi$",
     "solution": "코사인법칙에 의해 $\\cos B = \\dfrac{5^2 + 8^2 - 7^2}{2 \\cdot 5 \\cdot 8} = \\dfrac{40}{80} = \\dfrac{1}{2}$이므로 $B = 60^\\circ$이다.\n외접원의 반지름 $R$은 사인법칙에 의해 $2R = \\dfrac{7}{\\sin 60^\\circ} = \\dfrac{14}{\\sqrt{3}} \\implies R = \\dfrac{7}{\\sqrt{3}}$이다.\n삼각형의 넓이는 $S = \\dfrac{1}{2} \\cdot 5 \\cdot 8\\sin 60^\\circ = 10\\sqrt{3}$이고, 내접원의 반지름 $r$에 대하여 $\\dfrac{1}{2}r(5 + 7 + 8) = 10r = 10\\sqrt{3}$이므로 $r = \\sqrt{3}$이다.\n따라서 외접원과 내접원 사이의 넓이는\n$$\\pi R^2 - \\pi r^2 = \\pi\\left(\\dfrac{49}{3} - 3\\right) = \\dfrac{40}{3}\\pi$$",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "삼각형의 외접원·내접원 반지름과 넓이 차 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "코사인법칙으로 $\\angle B = 60^\\circ$를 구한 뒤 $R$과 $r$을 각각 계산한다."
-    },
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$R^2 = \\frac{49}{3}$, $r^2 = 3$을 구해 $\\pi(R^2 - r^2)$을 계산하는 단계",
-    "primaryMethod": "세 변으로 한 각($60^\\circ$)을 구하고 사인법칙과 내접원 넓이 공식으로 $R, r$을 구한다.",
-    "decisiveStep": "$R^2 = \\frac{49}{3}$, $r^2 = 3$을 구해 $\\pi(R^2 - r^2)$을 계산하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수의 활용",
-      "l3": "사인법칙과 코사인법칙",
-      "l4": "외접원과 내접원"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "삼각형"
-      ],
-      "goal": [
-        "넓이"
-      ],
-      "method": [
-        "코사인법칙",
-        "사인법칙",
-        "삼각형넓이공식"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-048",
     "problemTypeKey": "PT_H22A_05_TRIANGLE_AREA",
     "templateKey": "TPL_H22A_05_TRIANGLE_AREA_114",
@@ -1318,48 +780,14 @@ window.questionBank = [
     "choices": [],
     "answer": "$7$",
     "solution": "조건 (나)에서 $a$는 자연수이므로 $\\tan(\\pi a + b) = \\tan b = \\dfrac{\\sqrt{3}}{3}$이다.\n$0 < b < \\pi$이므로 $b = \\dfrac{\\pi}{6}$이다.\n이때 $0 < \\dfrac{\\pi}{6} < 1$이므로 $\\log_8 b < 0$이다.\n조건 (가)의 양변에 밑이 $8$인 로그를 취하면 $(\\log_8 a)(\\log_8 b) > \\log_8 b$이고, 음수 $\\log_8 b$로 나누면\n$\\log_8 a < 1 \\implies a < 8$이다.\n따라서 자연수 $a$는 $1, 2, 3, 4, 5, 6, 7$의 $7$개이고 각각에 대해 $b = \\dfrac{\\pi}{6}$가 유일하므로 순서쌍의 개수는 $7$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "로그부등식과 탄젠트 방정식 결합 단답형 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "(나)로 $b=\\frac{\\pi}{6} < 1$을 구한 뒤 (가)에 로그를 취해 부등호 방향에 주의한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$\\log_8 b < 0$으로 나눌 때 부등호 방향이 반대로 바뀌어 $a < 8$이 되는 단계",
-    "primaryMethod": "$b = \\frac{\\pi}{6} < 1$이므로 $\\log_8 b < 0$임을 파악해 부등호 방향을 바꾼다.",
-    "decisiveStep": "$\\log_8 b < 0$으로 나눌 때 부등호 방향이 반대로 바뀌어 $a < 8$이 되는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각방정식",
-      "l4": "로그부등식과의 결합"
-    },
     "crossConceptKeys": [
       "CC_TRIGONOMETRIC_EQUATION"
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "item4slot": {
-      "given": [
-        "방정식",
-        "부등식"
-      ],
-      "goal": [
-        "개수"
-      ],
-      "method": [
-        "삼각방정식",
-        "로그"
-      ],
-      "condition": [
-        "자연수"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-017",
     "problemTypeKey": "PT_EXPONENTIAL_INEQUALITY",
     "templateKey": "TPL_VARIABLE_EXPONENT_LOG_INEQUALITY",
@@ -1393,46 +821,12 @@ window.questionBank = [
     "choices": [],
     "answer": "정의역: $0 \\le x \\le \\dfrac{\\pi}{3}$ 또는 $\\dfrac{5\\pi}{3} \\le x < 2\\pi$, $\\dfrac{M}{m} = \\sqrt{2}$",
     "solution": "$(f \\circ g)(x) = \\sqrt{\\cos x - \\dfrac{1}{2}} + \\sqrt{1 - \\cos x}$가 실수가 되려면 $\\cos x - \\dfrac{1}{2} \\ge 0$이고 $1 - \\cos x \\ge 0$이어야 하므로 $\\dfrac{1}{2} \\le \\cos x \\le 1$이다.\n$0 \\le x < 2\\pi$에서 이를 만족하는 $x$의 범위는 $0 \\le x \\le \\dfrac{\\pi}{3}$ 또는 $\\dfrac{5\\pi}{3} \\le x < 2\\pi$이다.\n이제 $t = \\cos x$ ($\\dfrac{1}{2} \\le t \\le 1$)라 두고 $y = \\sqrt{t - \\dfrac{1}{2}} + \\sqrt{1 - t}$ ($y > 0$)를 제곱하면\n$$y^2 = \\left(t - \\dfrac{1}{2}\\right) + (1 - t) + 2\\sqrt{\\left(t - \\dfrac{1}{2}\\right)(1 - t)} = \\dfrac{1}{2} + 2\\sqrt{-\\left(t - \\dfrac{3}{4}\\right)^2 + \\dfrac{1}{16}}$$\n· $t = \\dfrac{3}{4}$일 때 $y^2$의 최댓값은 $\\dfrac{1}{2} + 2 \\cdot \\dfrac{1}{4} = 1 \\implies M = 1$\n· $t = \\dfrac{1}{2}$ 또는 $t = 1$일 때 $y^2$의 최솟값은 $\\dfrac{1}{2} \\implies m = \\dfrac{\\sqrt{2}}{2}$\n따라서 $\\dfrac{M}{m} = \\dfrac{1}{\\frac{\\sqrt{2}}{2}} = \\sqrt{2}$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "삼각부등식 정의역과 무리식 최대·최소 서술형 문항이다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "근호 안 조건으로 정의역을 구하고 제곱해 이차함수로 최대·최소를 구한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$y^2 = \\frac{1}{2} + 2\\sqrt{-(t-\\frac{3}{4})^2 + \\frac{1}{16}}$에서 $M=1, m=\\frac{\\sqrt{2}}{2}$를 구하는 단계",
-    "primaryMethod": "합성함수의 정의역을 삼각부등식으로 구한 뒤 $y^2$의 최대·최소를 이차함수로 구한다.",
-    "decisiveStep": "$y^2 = \\frac{1}{2} + 2\\sqrt{-(t-\\frac{3}{4})^2 + \\frac{1}{16}}$에서 $M=1, m=\\frac{\\sqrt{2}}{2}$를 구하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각부등식",
-      "l4": "무리함수와의 결합"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "함수"
-      ],
-      "goal": [
-        "범위",
-        "값"
-      ],
-      "method": [
-        "삼각부등식",
-        "최댓값"
-      ],
-      "condition": [
-        "실수"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-042",
     "problemTypeKey": "",
     "templateKey": "",
@@ -1466,45 +860,12 @@ window.questionBank = [
     "choices": [],
     "answer": "$2047276$",
     "solution": "조건 (다)에서 임의의 자연수 $n$에 대하여 $f(k) = n$을 만족하는 자연수 $k = f(f(n+2) - 2)$가 존재하므로 $f$는 치역이 자연수 전체인 함수(전사함수)이다.\n따라서 임의의 자연수 $m$에 대하여 $m = f(x)$인 자연수 $x$가 존재하고, 조건 (나)에 의해\n$(f \\circ f)(m) = (f \\circ f \\circ f)(x) = f(x) = m$이므로 모든 자연수 $m$에 대하여 $(f \\circ f)(m) = m$이다.\n이를 조건 (다)에 적용하면 $(f \\circ f)(f(n+2) - 2) = f(n+2) - 2 = n$, 즉 $f(n+2) = n + 2$이다.\n조건 (가)에서 $f(1) = 1$, $f(2) = 2$이므로 모든 자연수 $n$에 대하여 $f(n) = n$이다.\n따라서\n$$\\sum_{n=1}^{2023} f(n) = \\sum_{n=1}^{2023} n = \\dfrac{2023 \\times 2024}{2} = 2047276$$",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "함수 조건과 수열의 합 서술형 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "(다)로 전사성을 보이고 (나)와 결합해 $f(f(m))=m$, 즉 $f(n)=n$을 유도한다."
-    },
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$(f \\circ f)(m) = m$을 (다)에 적용해 $f(n+2) = n+2$를 도출하는 단계",
-    "primaryMethod": "전사성과 $(f \\circ f \\circ f)=f$로부터 $f \\circ f = \\mathrm{id}$를 이끌어 $f(n)=n$을 증명한다.",
-    "decisiveStep": "$(f \\circ f)(m) = m$을 (다)에 적용해 $f(n+2) = n+2$를 도출하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "수열의 합",
-      "l3": "여러 가지 수열의 합",
-      "l4": "자연수의 합과 함수"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "item4slot": {
-      "given": [
-        "함수"
-      ],
-      "goal": [
-        "합"
-      ],
-      "method": [
-        "수학적귀납법",
-        "거듭제곱합"
-      ],
-      "condition": [
-        "자연수"
-      ]
-    },
-    "hold": "",
     "problemTypeKey": "",
     "templateKey": "",
     "standardUnit": "수열의 합",

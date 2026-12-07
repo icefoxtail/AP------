@@ -34,44 +34,12 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "$\\cos x = \\dfrac{\\sqrt{3}}{2}$ ($0 \\le x < 2\\pi$)의 실근은 $x = \\dfrac{\\pi}{6}$ 또는 $x = \\dfrac{11\\pi}{6}$이다.\n따라서 모든 실근의 합은 $\\dfrac{\\pi}{6} + \\dfrac{11\\pi}{6} = 2\\pi$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "기본 삼각방정식 풀이 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "특수각 코사인 방정식의 두 근을 구해 합한다."
-    },
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "두 근 $\\frac{\\pi}{6}, \\frac{11\\pi}{6}$의 합이 $2\\pi$임을 구하는 단계",
-    "primaryMethod": "$\\cos x = \\frac{\\sqrt{3}}{2}$의 두 실근을 구하거나 $x=\\pi$ 대칭성을 이용한다.",
-    "decisiveStep": "두 근 $\\frac{\\pi}{6}, \\frac{11\\pi}{6}$의 합이 $2\\pi$임을 구하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각방정식",
-      "l4": "특수각 해"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "방정식"
-      ],
-      "goal": [
-        "합"
-      ],
-      "method": [
-        "삼각방정식"
-      ],
-      "condition": [
-        "범위"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-035",
     "problemTypeKey": "PT_TRIGONOMETRIC_EQUATION",
     "templateKey": "TPL_TRIGONOMETRIC_EQUATION_BASIC_ROOTS",
@@ -111,44 +79,12 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "$x = 0, 1, 2, 3, 4, 5, 6$을 각각 대입하면\n· $x = 0, 3, 6$: $\\tan\\dfrac{\\pi}{3}x = 0 < \\sqrt{3}$\n· $x = 1, 4$: $\\tan\\dfrac{\\pi}{3} = \\tan\\dfrac{4\\pi}{3} = \\sqrt{3} \\ge \\sqrt{3}$\n· $x = 2, 5$: $\\tan\\dfrac{2\\pi}{3} = \\tan\\dfrac{5\\pi}{3} = -\\sqrt{3} < \\sqrt{3}$\n따라서 조건을 만족시키는 정수 $x$는 $1, 4$의 $2$개이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "정수 대입으로 탄젠트 부등식 해 개수를 구하는 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "정수 $0 \\sim 6$을 직접 대입해 함숫값을 판별한다."
-    },
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$x = 1, 4$일 때만 $\\tan\\frac{\\pi}{3}x = \\sqrt{3}$이 성립함을 확인하는 단계",
-    "primaryMethod": "구간 내 정수 $x = 0, 1, \\dots, 6$의 탄젠트 값을 계산해 $\\sqrt{3}$ 이상인 것을 고른다.",
-    "decisiveStep": "$x = 1, 4$일 때만 $\\tan\\frac{\\pi}{3}x = \\sqrt{3}$이 성립함을 확인하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각부등식",
-      "l4": "정수 해의 개수"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "부등식"
-      ],
-      "goal": [
-        "개수"
-      ],
-      "method": [
-        "삼각부등식"
-      ],
-      "condition": [
-        "정수"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-035",
     "problemTypeKey": "PT_TRIGONOMETRIC_INEQUALITY",
     "templateKey": "TPL_TRIGONOMETRIC_INEQUALITY_INTERVAL_SOLVE",
@@ -188,42 +124,12 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "$\\cos\\left(\\pi - \\dfrac{\\pi}{6}\\right) = -\\cos\\dfrac{\\pi}{6} = -\\dfrac{\\sqrt{3}}{2}$, $\\sin\\left(\\dfrac{\\pi}{2} + \\dfrac{\\pi}{3}\\right) = \\cos\\dfrac{\\pi}{3} = \\dfrac{1}{2}$이다.\n따라서 합은 $-\\dfrac{\\sqrt{3}}{2} + \\dfrac{1}{2} = \\dfrac{1 - \\sqrt{3}}{2}$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "삼각함수 각 변환 기초 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "각 변환 공식으로 특수각 값으로 바꾼 뒤 더한다."
-    },
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$-\\frac{\\sqrt{3}}{2} + \\frac{1}{2}$을 계산하는 단계",
-    "primaryMethod": "각 변환 $\\cos(\\pi-\\theta)=-\\cos\\theta$, $\\sin(\\frac{\\pi}{2}+\\theta)=\\cos\\theta$를 적용한다.",
-    "decisiveStep": "$-\\frac{\\sqrt{3}}{2} + \\frac{1}{2}$을 계산하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각함수의 성질",
-      "l4": "각 변환"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "삼각함수"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "삼각함수의성질"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-034",
     "problemTypeKey": "PT_TRIGONOMETRIC_RELATION",
     "templateKey": "TPL_TRIGONOMETRIC_SYMMETRIC_EXPRESSION_EVALUATION",
@@ -263,43 +169,12 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "삼각형의 내각 $C$에 대하여 $\\sin C > 0$이므로 $\\sin C = \\sqrt{1 - \\cos^2 C} = \\sqrt{1 - \\dfrac{16}{25}} = \\dfrac{3}{5}$이다.\n따라서 삼각형 $\\mathrm{ABC}$의 넓이는 $\\dfrac{1}{2}ab\\sin C = \\dfrac{1}{2} \\times 8 \\times 5 \\times \\dfrac{3}{5} = 12$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "코사인값이 주어진 삼각형 넓이 계산 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$\\sin C = \\sqrt{1-\\cos^2 C}$를 구한 뒤 넓이 공식에 대입한다."
-    },
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$\\sin C = \\frac{3}{5}$을 구해 $\\frac{1}{2} \\times 8 \\times 5 \\times \\frac{3}{5} = 12$를 계산하는 단계",
-    "primaryMethod": "$\\sin^2 C + \\cos^2 C = 1$로 $\\sin C = \\frac{3}{5}$을 구한 뒤 넓이 공식을 적용한다.",
-    "decisiveStep": "$\\sin C = \\frac{3}{5}$을 구해 $\\frac{1}{2} \\times 8 \\times 5 \\times \\frac{3}{5} = 12$를 계산하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수의 활용",
-      "l3": "삼각형의 넓이",
-      "l4": "두 변과 끼인각"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "삼각형"
-      ],
-      "goal": [
-        "넓이"
-      ],
-      "method": [
-        "삼각형넓이공식",
-        "삼각함수의상호관계"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-047",
     "problemTypeKey": "PT_H22A_05_TRIANGLE_AREA",
     "templateKey": "TPL_H22A_05_TRIANGLE_AREA_113",
@@ -339,42 +214,12 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "등차중항의 성질에 의해 $2a_5 = a_3 + a_7 = 28$이므로 $a_5 = 14$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "등차중항 직접 적용 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$a_3 + a_7 = 2a_5$를 이용해 한 단계로 구한다."
-    },
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$2a_5 = 28$에서 $a_5 = 14$를 구하는 단계",
-    "primaryMethod": "등차수열의 대칭항 합 성질 $a_3 + a_7 = 2a_5$를 이용한다.",
-    "decisiveStep": "$2a_5 = 28$에서 $a_5 = 14$를 구하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등차수열",
-      "l4": "등차중항"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "등차수열"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "등차중항"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-050",
     "problemTypeKey": "PT_H22A_06_ARITHMETIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_ARITHMETIC_SEQUENCE_116",
@@ -414,42 +259,12 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "$a_1 = S_1 = 2^2 - 3 = 1$이고, $a_4 = S_4 - S_3 = (2^5 - 3) - (2^4 - 3) = 29 - 13 = 16$이다.\n따라서 $a_1 + a_4 = 1 + 16 = 17$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "$S_n$과 $a_n$의 관계 계산 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$a_1=S_1$과 $a_4=S_4-S_3$을 각각 계산해 더한다."
-    },
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$a_1 = 1$, $a_4 = 16$을 구해 합하는 단계",
-    "primaryMethod": "$a_1 = S_1$과 $a_4 = S_4 - S_3$의 정의를 그대로 적용한다.",
-    "decisiveStep": "$a_1 = 1$, $a_4 = 16$을 구해 합하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "수열의 합",
-      "l3": "수열의 합과 일반항",
-      "l4": "일반항 구하기"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "수열의합"
-      ],
-      "goal": [
-        "합"
-      ],
-      "method": [
-        "수열의합"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-062",
     "problemTypeKey": "",
     "templateKey": "",
@@ -489,44 +304,12 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "등비수열의 공비를 $r$이라 하면 $2r^4 = 162 \\implies r^4 = 81$이므로 실수 $r$은 $r = 3$ 또는 $r = -3$이다.\n· $r = 3$일 때: $x_1 = 6, x_2 = 18, x_3 = 54$이므로 $x_1 + x_2 + x_3 = 78$\n· $r = -3$일 때: $x_1 = -6, x_2 = 18, x_3 = -54$이므로 $x_1 + x_2 + x_3 = -42$\n따라서 최솟값은 $-42$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "실수 공비 부호 판별 등비수열 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$r^4 = 81$의 두 실근 $r = \\pm 3$ 중 합이 최소인 $r=-3$을 선택한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$r = -3$일 때 $-6 + 18 - 54 = -42$를 계산하는 단계",
-    "primaryMethod": "짝수 거듭제곱 $r^4 = 81$에서 음의 공비 $r = -3$을 고려해 최솟값을 구한다.",
-    "decisiveStep": "$r = -3$일 때 $-6 + 18 - 54 = -42$를 계산하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등비수열",
-      "l4": "두 수 사이에 항 넣기"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "등비수열"
-      ],
-      "goal": [
-        "최솟값"
-      ],
-      "method": [
-        "등비수열"
-      ],
-      "condition": [
-        "실수"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-052",
     "problemTypeKey": "PT_H22A_06_GEOMETRIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_GEOMETRIC_SEQUENCE_118",
@@ -566,44 +349,12 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "$S_{11} - S_5 = a_6 + a_7 + a_8 + a_9 + a_{10} + a_{11} = 3(a_8 + a_9) = 0$이므로 $a_8 + a_9 = 0$이다.\n첫째항이 $14 > 0$이고 항의 합이 다시 감소하므로 $a_8 > 0$, $a_9 < 0$이다.\n따라서 첫째항부터 양수인 제$8$항까지의 합 $S_8$이 최대이므로 $n = 8$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "등차수열 합의 대칭성과 최댓값 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$S_5=S_{11}$로부터 $a_8+a_9=0$임을 이끌어 $n=8$을 구한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$a_8 + a_9 = 0$에서 제$8$항까지 양수임을 확인하는 단계",
-    "primaryMethod": "$S_{11} - S_5 = 0$을 대칭항 합으로 바꾸어 $a_8 > 0, a_9 < 0$을 판별한다.",
-    "decisiveStep": "$a_8 + a_9 = 0$에서 제$8$항까지 양수임을 확인하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등차수열의 합",
-      "l4": "합의 최대·최소"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "등차수열"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "등차수열"
-      ],
-      "condition": [
-        "자연수"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-051",
     "problemTypeKey": "PT_H22A_06_ARITHMETIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_ARITHMETIC_SEQUENCE_117",
@@ -643,42 +394,12 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "$\\dfrac{2}{(k+1)(k+2)} = 2\\left(\\dfrac{1}{k+1} - \\dfrac{1}{k+2}\\right)$이므로\n$$\\sum_{k=1}^{9} \\dfrac{2}{(k+1)(k+2)} = 2\\left(\\dfrac{1}{2} - \\dfrac{1}{11}\\right) = 2 \\cdot \\dfrac{9}{22} = \\dfrac{9}{11}$$",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "부분분수 소거합 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "상수 $2$를 묶어내고 부분분수 소거를 적용한다."
-    },
     "difficultyBucket": 1,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$2(\\frac{1}{2} - \\frac{1}{11}) = \\frac{9}{11}$을 계산하는 단계",
-    "primaryMethod": "부분분수 분해 후 $k=1$부터 $9$까지 대입해 소거한다.",
-    "decisiveStep": "$2(\\frac{1}{2} - \\frac{1}{11}) = \\frac{9}{11}$을 계산하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "수열의 합",
-      "l3": "여러 가지 수열의 합",
-      "l4": "부분분수"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "수열"
-      ],
-      "goal": [
-        "합"
-      ],
-      "method": [
-        "부분분수"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-060",
     "problemTypeKey": "PT_H22A_07_SEQUENCE_SUM",
     "templateKey": "TPL_H22A_07_SEQUENCE_SUM_126",
@@ -718,44 +439,12 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "이차방정식이 중근을 가지므로 판별식 $\\dfrac{D}{4} = a\\sin^2 A - b\\sin^2 B = 0$이다.\n삼각형 $\\mathrm{ABC}$의 외접원의 반지름을 $R$이라 하면 사인법칙에 의해 $\\sin A = \\dfrac{a}{2R}$, $\\sin B = \\dfrac{b}{2R}$이다.\n이를 대입하면\n$$a\\left(\\dfrac{a}{2R}\\right)^2 - b\\left(\\dfrac{b}{2R}\\right)^2 = 0 \\implies a^3 - b^3 = 0 \\implies (a - b)(a^2 + ab + b^2) = 0$$\n$a > 0, b > 0$이므로 $a = b$인 이등변삼각형이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "이차방정식 판별식과 사인법칙 결합 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "중근 조건 $D/4=0$에 사인법칙 $\\sin A = \\frac{a}{2R}$을 대입한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$a^3 = b^3$에서 양수 조건으로 $a = b$를 확정하는 단계",
-    "primaryMethod": "판별식 $D/4 = a\\sin^2 A - b\\sin^2 B = 0$에 사인법칙을 대입해 변의 관계식으로 바꾼다.",
-    "decisiveStep": "$a^3 = b^3$에서 양수 조건으로 $a = b$를 확정하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수의 활용",
-      "l3": "사인법칙",
-      "l4": "삼각형의 모양 결정"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "삼각형",
-        "방정식"
-      ],
-      "goal": [
-        "성질"
-      ],
-      "method": [
-        "판별식",
-        "사인법칙"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-044",
     "problemTypeKey": "PT_H22A_05_SINE_LAW",
     "templateKey": "TPL_H22A_05_SINE_LAW_SHAPE",
@@ -795,42 +484,12 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "$b_n = a_{2n-1} + a_{2n}$이라 하면 수열 $\\{b_n\\}$은 첫째항 $b_1 = 5$, 공차 $13 - 5 = 8$인 등차수열이다.\n따라서 $a_{17} + a_{18} = b_9 = 5 + 8 \\times 8 = 69$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "두 항씩 묶은 등차수열 계산 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "두 항의 합이 공차 $4d = 8$인 등차수열임을 이용한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$b_9 = 5 + 8 \\times 8 = 69$를 계산하는 단계",
-    "primaryMethod": "이웃한 두 항의 합 $b_n = a_{2n-1} + a_{2n}$이 등차수열을 이룸을 이용한다.",
-    "decisiveStep": "$b_9 = 5 + 8 \\times 8 = 69$를 계산하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등차수열",
-      "l4": "등차수열의 성질"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "등차수열"
-      ],
-      "goal": [
-        "합"
-      ],
-      "method": [
-        "등차수열"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-049",
     "problemTypeKey": "PT_H22A_06_ARITHMETIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_ARITHMETIC_SEQUENCE_115",
@@ -870,42 +529,12 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "$n$일째에 걸은 거리는 첫째항 $20$, 공비 $1 - 0.1 = 0.9$인 등비수열이다.\n$20$일 동안 걸은 총 거리는\n$$\\dfrac{20(1 - 0.9^{20})}{1 - 0.9} = \\dfrac{20(1 - 0.12)}{0.1} = 200 \\times 0.88 = 176\\,(\\mathrm{km})$$",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "등비수열의 합 실생활 문장제이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "공비 $0.9$인 등비수열의 합 공식에 $0.9^{20}=0.12$를 대입한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$200 \\times (1 - 0.12) = 176$을 계산하는 단계",
-    "primaryMethod": "전날보다 $10\\%$ 줄어든 거리가 공비 $0.9$인 등비수열임을 파악한다.",
-    "decisiveStep": "$200 \\times (1 - 0.12) = 176$을 계산하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등비수열의 합",
-      "l4": "실생활 활용"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "등비수열"
-      ],
-      "goal": [
-        "합"
-      ],
-      "method": [
-        "등비수열"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-054",
     "problemTypeKey": "PT_H22A_06_GEOMETRIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_GEOMETRIC_SEQUENCE_120",
@@ -945,44 +574,12 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "사각형 $\\mathrm{ABCD}$가 원에 내접하므로 $B + D = \\pi$, 즉 $\\cos D = -\\cos B$이다.\n$\\triangle\\mathrm{ABC}$와 $\\triangle\\mathrm{ADC}$에 코사인법칙을 적용하면\n$\\overline{\\mathrm{AC}}^2 = 2^2 + 4^2 - 2 \\cdot 2 \\cdot 4\\cos B = 20 - 16\\cos B$\n$\\overline{\\mathrm{AC}}^2 = 4^2 + 6^2 - 2 \\cdot 4 \\cdot 6\\cos D = 52 + 48\\cos B$\n두 식을 같다고 두면 $64\\cos B = -32 \\implies \\cos B = -\\dfrac{1}{2}$이고, $0 < B < \\pi$이므로 $\\sin B = \\sin D = \\dfrac{\\sqrt{3}}{2}$이다.\n따라서 사각형 $\\mathrm{ABCD}$의 넓이는\n$$\\dfrac{1}{2} \\cdot 2 \\cdot 4\\sin B + \\dfrac{1}{2} \\cdot 4 \\cdot 6\\sin D = 4 \\cdot \\dfrac{\\sqrt{3}}{2} + 12 \\cdot \\dfrac{\\sqrt{3}}{2} = 8\\sqrt{3}$$",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "원에 내접하는 사각형의 대각선 분할 및 코사인법칙 문항이므로 텍스트로 충분하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "대각선 $\\overline{\\mathrm{AC}}^2$에 코사인법칙을 두 번 적용해 $\\cos B$를 구한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$20 - 16\\cos B = 52 + 48\\cos B$에서 $\\cos B = -\\frac{1}{2}$을 구하는 단계",
-    "primaryMethod": "내접사각형 대각 성질 $\\cos D = -\\cos B$로 $\\overline{\\mathrm{AC}}^2$을 연립해 $\\cos B$를 구한다.",
-    "decisiveStep": "$20 - 16\\cos B = 52 + 48\\cos B$에서 $\\cos B = -\\frac{1}{2}$을 구하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수의 활용",
-      "l3": "코사인법칙",
-      "l4": "원에 내접하는 사각형의 넓이"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "원",
-        "사각형"
-      ],
-      "goal": [
-        "넓이"
-      ],
-      "method": [
-        "코사인법칙",
-        "삼각형넓이공식"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-048",
     "problemTypeKey": "PT_H22A_05_TRIANGLE_AREA",
     "templateKey": "TPL_H22A_05_TRIANGLE_AREA_114",
@@ -1022,43 +619,12 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "$\\overline{\\mathrm{AB}} = c$, $\\overline{\\mathrm{BC}} = a$라 하면 넓이 조건에서 $\\dfrac{1}{2}ac\\sin 30^\\circ = \\dfrac{1}{4}ac = 16 \\implies ac = 64$이다.\n코사인법칙에 의해 $\\overline{\\mathrm{AC}}^2 = a^2 + c^2 - 2ac\\cos 30^\\circ = a^2 + c^2 - 64\\sqrt{3}$이다.\n산술평균과 기하평균의 관계에 의해 $a^2 + c^2 \\ge 2ac = 128$이고 등호는 $a = c$일 때 성립한다.\n따라서 $a = c = 8$일 때 $\\overline{\\mathrm{AC}}$가 최소이므로 $\\overline{\\mathrm{AB}} + \\overline{\\mathrm{BC}} = 8 + 8 = 16$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "삼각형 넓이 조건과 코사인법칙, 산술·기하평균 결합 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "넓이로 $ac=64$를 구한 뒤 코사인법칙 식에 산술·기하평균을 적용한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$a^2 + c^2 \\ge 2ac$의 등호 조건 $a = c = 8$을 찾는 단계",
-    "primaryMethod": "코사인법칙 식 $a^2 + c^2 - 64\\sqrt{3}$의 최솟값 조건이 $a = c$임을 산술·기하평균으로 판별한다.",
-    "decisiveStep": "$a^2 + c^2 \\ge 2ac$의 등호 조건 $a = c = 8$을 찾는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수의 활용",
-      "l3": "코사인법칙",
-      "l4": "최솟값과 산술기하"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "삼각형"
-      ],
-      "goal": [
-        "합"
-      ],
-      "method": [
-        "코사인법칙",
-        "산술기하평균"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-045",
     "problemTypeKey": "PT_H22A_05_COSINE_LAW",
     "templateKey": "TPL_H22A_05_COSINE_LAW_111",
@@ -1098,44 +664,12 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "조건 (가), (나)를 더하면 등차수열의 대칭성에 의해\n$$(a_1 + a_2 + a_3 + a_4 + a_5) + (a_{n-4} + a_{n-3} + a_{n-2} + a_{n-1} + a_n) = 5(a_1 + a_n) = 35 + 165 = 200$$\n이므로 $a_1 + a_n = 40$이다.\n조건 (다)에서 $\\dfrac{n(a_1 + a_n)}{2} = \\dfrac{40n}{2} = 20n = 400$이므로 $n = 20$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "등차수열 대칭성과 합 공식 결합 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "(가)+(나)로 $a_1+a_n=40$을 구한 뒤 전체 합에 대입한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$5(a_1 + a_n) = 200$에서 $a_1 + a_n = 40$을 구해 $20n = 400$을 푸는 단계",
-    "primaryMethod": "처음 $5$항과 마지막 $5$항의 합이 $5(a_1+a_n)$임을 이용해 $a_1+a_n$을 구한다.",
-    "decisiveStep": "$5(a_1 + a_n) = 200$에서 $a_1 + a_n = 40$을 구해 $20n = 400$을 푸는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등차수열의 합",
-      "l4": "대칭성과 항수"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "등차수열"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "등차수열"
-      ],
-      "condition": [
-        "자연수"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-051",
     "problemTypeKey": "PT_H22A_06_ARITHMETIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_ARITHMETIC_SEQUENCE_117",
@@ -1175,47 +709,14 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "$2\\sin\\dfrac{1}{3}(x - \\pi) = \\sqrt{3} \\iff \\sin\\dfrac{1}{3}(x - \\pi) = \\dfrac{\\sqrt{3}}{2}$이다.\n$0 \\le x \\le 8\\pi$에서 $-\\dfrac{\\pi}{3} \\le \\dfrac{1}{3}(x - \\pi) \\le \\dfrac{7\\pi}{3}$이므로 만족하는 각은 $\\dfrac{\\pi}{3}, \\dfrac{2\\pi}{3}, \\dfrac{7\\pi}{3}$이다.\n따라서 교점의 $x$좌표는 $x = 2\\pi, 3\\pi, 8\\pi$이고, 선분 $\\mathrm{AB}$의 길이의 최댓값은 $8\\pi - 2\\pi = 6\\pi$이다.\n점 $\\mathrm{P}$에서 직선 $y = \\sqrt{3}$까지의 거리의 최댓값은 곡선의 최솟값 $y = -2$일 때 $\\sqrt{3} - (-2) = 2 + \\sqrt{3}$이다.\n따라서 삼각형 $\\mathrm{PAB}$의 넓이의 최댓값은 $\\dfrac{1}{2} \\times 6\\pi \\times (2 + \\sqrt{3}) = 3(2 + \\sqrt{3})\\pi$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "사인함수 그래프와 직선의 교점 삼각형 최대 넓이 문항이므로 텍스트로 충분하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "최대 밑변 $\\overline{\\mathrm{AB}}$와 최솟값 $y=-2$에서의 최대 높이를 곱한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "교점 $x = 2\\pi, 3\\pi, 8\\pi$에서 최대 밑변 $6\\pi$와 최대 높이 $2+\\sqrt{3}$을 구하는 단계",
-    "primaryMethod": "주어진 범위의 양 끝 교점을 잡아 밑변을 최대화하고 곡선의 최솟값으로 높이를 최대화한다.",
-    "decisiveStep": "교점 $x = 2\\pi, 3\\pi, 8\\pi$에서 최대 밑변 $6\\pi$와 최대 높이 $2+\\sqrt{3}$을 구하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각함수의 그래프",
-      "l4": "교점과 도형의 넓이"
-    },
     "crossConceptKeys": [
       "CC_TRIGONOMETRIC_EQUATION"
     ],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "item4slot": {
-      "given": [
-        "함수"
-      ],
-      "goal": [
-        "최댓값"
-      ],
-      "method": [
-        "삼각함수",
-        "삼각방정식"
-      ],
-      "condition": [
-        "범위"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-041",
     "problemTypeKey": "PT_FUNCTION_GRAPH_GEOMETRY",
     "templateKey": "TPL_FUNCTION_GRAPH_GEOMETRY_DERIVATION",
@@ -1255,46 +756,12 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "$\\triangle\\mathrm{AOP}$에서 내각의 합이 $\\pi$이므로 $\\angle\\mathrm{AOP} = \\pi - \\dfrac{\\theta}{2} - \\dfrac{\\theta}{2} = \\pi - \\theta$, 즉 $f(\\theta) = \\pi - \\theta$이다.\n또한 $\\overline{\\mathrm{OA}} = \\overline{\\mathrm{OP}} = 2$이므로 $\\triangle\\mathrm{AOP}$에 코사인법칙을 적용하면\n$\\overline{\\mathrm{PA}}^2 = 2^2 + 2^2 - 2 \\cdot 2 \\cdot 2\\cos(\\pi - \\theta) = 8(1 + \\cos\\theta)$, 즉 $g(\\theta) = 8(1 + \\cos\\theta)$이다.\n따라서 $f\\left(\\dfrac{\\pi}{3}\\right) = \\dfrac{2\\pi}{3}$, $g\\left(\\dfrac{\\pi}{3}\\right) = 8\\left(1 + \\dfrac{1}{2}\\right) = 12$이므로\n$$f\\left(\\dfrac{\\pi}{3}\\right) \\cdot g\\left(\\dfrac{\\pi}{3}\\right) = \\dfrac{2\\pi}{3} \\times 12 = 8\\pi$$",
-    "questionPlan": {
-      "capability": "svg-inline-v1",
-      "status": "ATTACHED",
-      "reason": "반지름 2인 원 위의 점 A, P, Q와 이등변삼각형 APQ의 각 θ를 제시한다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "이등변삼각형 대칭성으로 $\\angle\\mathrm{AOP}=\\pi-\\theta$를 구하고 코사인법칙을 적용한다."
-    },
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$\\cos(\\pi - \\theta) = -\\cos\\theta$를 이용해 $g(\\theta) = 8(1+\\cos\\theta)$를 구하는 단계",
-    "primaryMethod": "반지름과 현의 대칭성으로 $\\angle\\mathrm{AOP} = \\pi - \\theta$를 유도한 뒤 코사인법칙을 적용한다.",
-    "decisiveStep": "$\\cos(\\pi - \\theta) = -\\cos\\theta$를 이용해 $g(\\theta) = 8(1+\\cos\\theta)$를 구하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수의 활용",
-      "l3": "코사인법칙",
-      "l4": "원 위의 이등변삼각형"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "원",
-        "이등변삼각형"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "코사인법칙"
-      ],
-      "condition": [
-        "범위"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-045",
     "problemTypeKey": "PT_H22A_05_COSINE_LAW",
     "templateKey": "TPL_H22A_05_COSINE_LAW_111",
@@ -1334,42 +801,12 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "매달 말에 지급하는 금액을 $A$원이라 하면, $12$개월 말 기준 일시금의 원리합계와 분할금의 원리합계가 같아야 하므로\n$$2400000 \\times 1.005^{12} = A \\cdot \\dfrac{1.005^{12} - 1}{1.005 - 1}$$\n$1.005^{12} = 1.06$을 대입하면\n$$2400000 \\times 1.06 = A \\cdot \\dfrac{0.06}{0.005} = 12A$$\n따라서 $A = 200000 \\times 1.06 = 212,000$원이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "할부 상환 원리합계 계산 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$12$개월 말 시점에서 원금의 원리합계와 상환금 합을 같다고 둔다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$2400000 \\times 1.06 = 12A$에서 $A = 212,000$을 구하는 단계",
-    "primaryMethod": "일시금 $240$만 원의 $12$개월 후 원리합계와 기말불 적립액의 합을 등치시킨다.",
-    "decisiveStep": "$2400000 \\times 1.06 = 12A$에서 $A = 212,000$을 구하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "등차수열과 등비수열",
-      "l3": "등비수열의 활용",
-      "l4": "상환과 원리합계"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "등비수열"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "등비수열"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-054",
     "problemTypeKey": "PT_H22A_06_GEOMETRIC_SEQUENCE",
     "templateKey": "TPL_H22A_06_GEOMETRIC_SEQUENCE_120",
@@ -1409,45 +846,12 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "$\\sin x = t$라 하면 $0 \\le x \\le \\pi$에서 $0 \\le t \\le 1$이다.\n이때 $0 \\le t < 1$인 각 $t$에 대하여 $\\sin x = t$를 만족하는 $x$는 $[0, \\pi]$에서 각각 $2$개씩 존재하고($t=0$일 때 $0, \\pi$), $t = 1$일 때는 $x = \\frac{\\pi}{2}$로 $1$개만 존재한다.\n따라서 주어진 방정식의 서로 다른 실근이 $4$개이려면 이차방정식\n$$-4t^2 + 2t + 2 = k$$\n가 $0 \\le t < 1$ 범위에서 서로 다른 두 실근을 가져야 한다.\n$f(t) = -4t^2 + 2t + 2 = -4\\left(t - \\dfrac{1}{4}\\right)^2 + \\dfrac{9}{4}$에서 $f(0) = 2$, $f\\left(\\dfrac{1}{4}\\right) = \\dfrac{9}{4}$, $f(1) = 0$이므로,\n그래프와 직선 $y = k$가 $0 \\le t < 1$에서 두 번 만나는 범위는 $2 \\le k < \\dfrac{9}{4}$이다.\n즉 $a = 2$, $b = \\dfrac{9}{4}$이므로 $a + 8b = 2 + 18 = 20$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "치환된 이차함수와 삼각방정식 실근 개수 결합 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$t=\\sin x$ 치환 후 $0 \\le t < 1$에서 서로 다른 두 실근을 갖도록 $k$ 범위를 잡는다."
-    },
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$f(0)=2$와 꼭짓점 $\\frac{9}{4}$ 사이에서 $2 \\le k < \\frac{9}{4}$를 도출하는 단계",
-    "primaryMethod": "$[0, \\pi]$에서 $t=0$도 $x=0, \\pi$의 $2$개 실근에 대응됨을 반영해 $0 \\le t < 1$ 구간을 잡는다.",
-    "decisiveStep": "$f(0)=2$와 꼭짓점 $\\frac{9}{4}$ 사이에서 $2 \\le k < \\frac{9}{4}$를 도출하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수",
-      "l3": "삼각방정식",
-      "l4": "이차함수로 치환된 삼각방정식"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "방정식"
-      ],
-      "goal": [
-        "값"
-      ],
-      "method": [
-        "삼각방정식",
-        "그래프"
-      ],
-      "condition": [
-        "범위"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-036",
     "problemTypeKey": "PT_TRIGONOMETRIC_EQUATION",
     "templateKey": "TPL_TRIGONOMETRIC_EQUATION_COUNT",
@@ -1487,46 +891,12 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "평행사변형에서 $\\angle A + \\angle B = \\pi$이므로 $\\angle\\mathrm{PAB} + \\angle\\mathrm{PBA} = \\dfrac{\\pi}{2}$이고, 따라서 $\\angle\\mathrm{APB} = \\dfrac{\\pi}{2}$이다. 같은 이유로 사각형 $\\mathrm{PQRS}$는 직사각형이다.\n$\\angle A = \\alpha$라 하면 평행사변형 넓이 $3 \\cdot 5\\sin\\alpha = 12$에서 $\\sin\\alpha = \\dfrac{4}{5}$이다.\n직각삼각형 $\\mathrm{ABP}$에서 $\\overline{\\mathrm{AP}} = 3\\cos\\dfrac{\\alpha}{2}$, $\\overline{\\mathrm{BP}} = 3\\sin\\dfrac{\\alpha}{2}$이고,\n직각삼각형 $\\mathrm{ADQ}$와 $\\mathrm{BCS}$에서 각각 $\\overline{\\mathrm{AQ}} = 5\\cos\\dfrac{\\alpha}{2}$, $\\overline{\\mathrm{BS}} = 5\\sin\\dfrac{\\alpha}{2}$이다.\n따라서 $\\overline{\\mathrm{PQ}} = \\overline{\\mathrm{AQ}} - \\overline{\\mathrm{AP}} = 2\\cos\\dfrac{\\alpha}{2}$, $\\overline{\\mathrm{PS}} = \\overline{\\mathrm{BS}} - \\overline{\\mathrm{BP}} = 2\\sin\\dfrac{\\alpha}{2}$이므로\n직사각형 $\\mathrm{PQRS}$의 넓이는\n$$\\overline{\\mathrm{PQ}} \\cdot \\overline{\\mathrm{PS}} = 4\\sin\\dfrac{\\alpha}{2}\\cos\\dfrac{\\alpha}{2} = 2\\sin\\alpha = 2 \\cdot \\dfrac{4}{5} = \\dfrac{8}{5}$$\n그러므로 $p = 5, q = 8$이고 $p + q = 13$이다.",
-    "questionPlan": {
-      "capability": "svg-inline-v1",
-      "status": "ATTACHED",
-      "reason": "평행사변형 ABCD 내부의 네 각의 이등분선 교점 P, Q, R, S가 만드는 직사각형을 제시한다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "두 직각삼각형의 변 차로 $\\overline{\\mathrm{PQ}}, \\overline{\\mathrm{PS}}$를 구해 넓이 $2\\sin\\alpha$를 계산한다."
-    },
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "반각 공식 없이도 직각삼각형의 넓이 합·차 또는 $2\\sin\\frac{\\alpha}{2}\\cos\\frac{\\alpha}{2}=\\sin\\alpha$ 구조로 $\\frac{8}{5}$을 도출하는 단계",
-    "primaryMethod": "각의 이등분선으로 직각삼각형들을 찾고, 변의 길이 차 $(5-3)$로 직사각형 변을 표현한다.",
-    "decisiveStep": "반각 공식 없이도 직각삼각형의 넓이 합·차 또는 $2\\sin\\frac{\\alpha}{2}\\cos\\frac{\\alpha}{2}=\\sin\\alpha$ 구조로 $\\frac{8}{5}$을 도출하는 단계",
-    "rpm": {
-      "majorUnit": "삼각함수",
-      "midUnit": "삼각함수의 활용",
-      "l3": "삼각형의 넓이",
-      "l4": "평행사변형과 각의 이등분선"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "평행사변형"
-      ],
-      "goal": [
-        "넓이"
-      ],
-      "method": [
-        "삼각형넓이공식",
-        "삼각비"
-      ],
-      "condition": [
-        "서로소"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-048",
     "problemTypeKey": "PT_H22A_05_TRIANGLE_AREA",
     "templateKey": "TPL_H22A_05_TRIANGLE_AREA_114",
@@ -1560,43 +930,12 @@ window.questionBank = [
     "choices": [],
     "answer": "$\\dfrac{2}{13}$",
     "solution": "등차수열 $\\{a_n\\}$의 일반항은 $a_n = 2 + (n - 1) \\cdot 3 = 3n - 1$이다.\n부분분수 분해를 이용하면\n$$\\dfrac{1}{a_n a_{n+1}} = \\dfrac{1}{(3n - 1)(3n + 2)} = \\dfrac{1}{3}\\left(\\dfrac{1}{3n - 1} - \\dfrac{1}{3n + 2}\\right)$$\n이므로 $n = 1$부터 $8$까지 합하면\n$$\\sum_{n=1}^{8} \\dfrac{1}{a_n a_{n+1}} = \\dfrac{1}{3}\\left\\{\\left(\\dfrac{1}{2} - \\dfrac{1}{5}\\right) + \\left(\\dfrac{1}{5} - \\dfrac{1}{8}\\right) + \\cdots + \\left(\\dfrac{1}{23} - \\dfrac{1}{26}\\right)\\right\\} = \\dfrac{1}{3}\\left(\\dfrac{1}{2} - \\dfrac{1}{26}\\right) = \\dfrac{1}{3} \\cdot \\dfrac{12}{26} = \\dfrac{2}{13}$$",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "등차수열 일반항과 부분분수 소거합 서술형 문항이므로 그림이 불필요하다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "일반항 $a_n=3n-1$을 구한 뒤 부분분수 분해로 소거한다."
-    },
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$\\frac{1}{3}(\\frac{1}{2} - \\frac{1}{26}) = \\frac{2}{13}$을 도출하는 단계",
-    "primaryMethod": "일반항 $a_n = 3n - 1$을 구해 부분분수 소거합을 계산한다.",
-    "decisiveStep": "$\\frac{1}{3}(\\frac{1}{2} - \\frac{1}{26}) = \\frac{2}{13}$을 도출하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "수열의 합",
-      "l3": "여러 가지 수열의 합",
-      "l4": "부분분수 분해"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
-    "item4slot": {
-      "given": [
-        "등차수열"
-      ],
-      "goal": [
-        "합"
-      ],
-      "method": [
-        "부분분수",
-        "등차수열"
-      ],
-      "condition": []
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-060",
     "problemTypeKey": "PT_H22A_07_SEQUENCE_SUM",
     "templateKey": "TPL_H22A_07_SEQUENCE_SUM_126",
@@ -1630,46 +969,12 @@ window.questionBank = [
     "choices": [],
     "answer": "$125$",
     "solution": "삼각형 $\\mathrm{P}_n\\mathrm{Q}_n\\mathrm{R}_n$의 둘레 및 내부의 정수점은 $-n \\le x \\le n$, $0 \\le y \\le n - |x|$를 만족시킨다.\n$1 \\le n \\le 8$에 대하여 $x$의 부호별로 $y \\ge f(x)$인 정수 $y$의 개수를 세면 다음과 같다.\n[1] $x < 0$일 때: $2x^2 \\le y \\le n + x$\n· $x = -1$: $2 \\le y \\le n - 1$이므로 $n \\ge 3$일 때 $n - 2$개 ($n=3\\sim 8$ 합: $1+2+3+4+5+6 = 21$)\n· $x = -2$: $8 \\le y \\le n - 2$이므로 $n \\le 8$에서 해가 없다. ($x \\le -2$ 모두 없음)\n[2] $x = 0$일 때: $0 \\le y \\le n$이므로 각 $n$마다 $n + 1$개 ($n=1\\sim 8$ 합: $2+3+\\cdots+9 = 44$)\n[3] $x > 0$일 때: $\\sqrt{x} \\le y \\le n - x$\n· $x = 1$: $1 \\le y \\le n - 1 \\implies n - 1$개 ($n=2\\sim 8$ 합: $1+2+\\cdots+7 = 28$)\n· $x = 2$: $2 \\le y \\le n - 2 \\implies n - 3$개 ($n=4\\sim 8$ 합: $1+2+3+4+5 = 15$)\n· $x = 3$: $2 \\le y \\le n - 3 \\implies n - 4$개 ($n=5\\sim 8$ 합: $1+2+3+4 = 10$)\n· $x = 4$: $2 \\le y \\le n - 4 \\implies n - 5$개 ($n=6\\sim 8$ 합: $1+2+3 = 6$)\n· $x = 5$: $3 \\le y \\le n - 5 \\implies n - 7$개 ($n=8$일 때 $1$개)\n· $x \\ge 6$: $\\lceil\\sqrt{x}\\rceil = 3 > 8 - 6 = 2$이므로 없다.\n따라서 $\\displaystyle\\sum_{n=1}^{8} A_n = 21 + 44 + (28 + 15 + 10 + 6 + 1) = 125$이다.",
-    "questionPlan": {
-      "status": "EXEMPT",
-      "reason": "삼각형 영역 내 격자점 개수 합산 서술형 문항이다."
-    },
-    "solutionPlan": {
-      "status": "EXEMPT",
-      "reason": "$x<0$, $x=0$, $x>0$으로 나누어 정수 $x$별 $y$의 개수를 합산한다."
-    },
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "difficultyReason": "$x<0$, $x=0$, $x>0$ 각 정수 $x$에 대해 유효한 $n$의 범위를 빠짐없이 합산하는 단계",
-    "primaryMethod": "$x$좌표를 고정하고 부등식 $f(x) \\le y \\le n - |x|$를 만족하는 정수 $y$의 개수를 합산한다.",
-    "decisiveStep": "$x<0$, $x=0$, $x>0$ 각 정수 $x$에 대해 유효한 $n$의 범위를 빠짐없이 합산하는 단계",
-    "rpm": {
-      "majorUnit": "수열",
-      "midUnit": "수열의 합",
-      "l3": "여러 가지 수열의 합",
-      "l4": "격자점의 개수"
-    },
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
-    "item4slot": {
-      "given": [
-        "함수",
-        "삼각형"
-      ],
-      "goal": [
-        "합"
-      ],
-      "method": [
-        "경우분류",
-        "수열의합"
-      ],
-      "condition": [
-        "정수"
-      ]
-    },
-    "hold": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-057",
     "problemTypeKey": "",
     "templateKey": "",

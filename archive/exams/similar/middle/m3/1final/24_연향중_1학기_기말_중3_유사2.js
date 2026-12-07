@@ -88,7 +88,7 @@ window.questionBank = [
       "scenarioNote": ""
     },
     "hold": "",
-    "problemTypeKey": "",
+    "problemTypeKey": "PT_M3_QUADRATIC_EQUATION",
     "templateKey": "",
     "subUnit": "이차방정식",
     "standardUnit": "이차방정식",

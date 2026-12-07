@@ -404,10 +404,10 @@ window.questionBank = [
     "content": "$5 - \\sqrt{3}$의 정수 부분을 $a$, 소수 부분을 $b$라 할 때, $a + 2b$의 값은? [3점]",
     "choices": [
       "$7 - 2\\sqrt{3}$",
-      "$5 - 2\\sqrt{3}$",
+      "$8 - 2\\sqrt{3}$",
       "$7 - \\sqrt{3}$",
-      "$6 - 2\\sqrt{3}$",
-      "$8 - 2\\sqrt{3}$"
+      "$8 - \\sqrt{3}$",
+      "$9 - \\sqrt{3}$"
     ],
     "answer": "①",
     "solution": "$1 < \\sqrt{3} < 2$이므로 $-2 < -\\sqrt{3} < -1$이고, 각 변에 $5$를 더하면\n$3 < 5 - \\sqrt{3} < 4$이다.\n따라서 정수 부분은 $a = 3$, 소수 부분은 $b = (5 - \\sqrt{3}) - 3 = 2 - \\sqrt{3}$이다.\n그러므로 $a + 2b = 3 + 2(2 - \\sqrt{3}) = 7 - 2\\sqrt{3}$이다.",
@@ -467,7 +467,7 @@ window.questionBank = [
     },
     "hold": "",
     "problemTypeKey": "PT_M3_REAL_NUMBER_COMPARISON",
-    "templateKey": "",
+    "templateKey": "TPL_M3_INTEGER_DECIMAL_PART_EVALUATION",
     "subUnit": "실수와 무리수의 대소 비교",
     "standardUnit": "실수와 그 계산",
     "standardUnitOrder": 1,
@@ -879,10 +879,10 @@ window.questionBank = [
     "content": "다음 그림과 같이 수직선 위에 가로의 길이가 $2$, 세로의 길이가 $1$인 직사각형 $ABCD$가 있다. 꼭짓점 $A$는 $-1$에, 꼭짓점 $B$는 $1$에 대응하고, $\\overline{AC} = \\overline{AP}$, $\\overline{BD} = \\overline{BQ}$가 되도록 수직선 위에 두 점 $P$, $Q$를 잡을 때, 선분 $PQ$의 길이는? (단, 점 $P$는 $A$의 오른쪽에, 점 $Q$는 $B$의 왼쪽에 있다.) [4점]",
     "choices": [
       "$\\sqrt{5} - 1$",
-      "$2\\sqrt{5}$",
-      "$2\\sqrt{5} + 2$",
+      "$2$",
+      "$\\sqrt{5}$",
       "$2\\sqrt{5} - 2$",
-      "$4 - 2\\sqrt{5}$"
+      "$2\\sqrt{5}$"
     ],
     "answer": "④",
     "solution": "직사각형 $ABCD$에서 대각선의 길이는 $\\overline{AC} = \\overline{BD} = \\sqrt{2^2 + 1^2} = \\sqrt{5}$이다.\n점 $P$는 $-1$에서 오른쪽으로 $\\sqrt{5}$만큼 이동한 점이므로 대응하는 수는 $-1 + \\sqrt{5}$이다.\n점 $Q$는 $1$에서 왼쪽으로 $\\sqrt{5}$만큼 이동한 점이므로 대응하는 수는 $1 - \\sqrt{5}$이다.\n$-1 + \\sqrt{5} > 0 > 1 - \\sqrt{5}$이므로\n$\\overline{PQ} = (-1 + \\sqrt{5}) - (1 - \\sqrt{5}) = 2\\sqrt{5} - 2$이다.",

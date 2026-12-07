@@ -120,16 +120,16 @@ window.questionBank = [
       "평면도형의 측정"
     ],
     "wide": false,
-    "content": "다음 그림과 같이 $\\overline{AD} \\parallel \\overline{BC}$이고 넓이가 $30,\\mathrm{cm}^2$인 사다리꼴 $ABCD$가 있다. $\\overline{AD}=4,\\mathrm{cm}$, $\\overline{BC}=8,\\mathrm{cm}$일 때, 꼭짓점 $D$와 직선 $BC$ 사이의 거리는? [4점]",
+    "content": "다음 그림과 같이 $\\overline{AD} \\parallel \\overline{BC}$이고 넓이가 $30\\,\\mathrm{cm}^2$인 사다리꼴 $ABCD$가 있다. $\\overline{AD}=4\\,\\mathrm{cm}$, $\\overline{BC}=8\\,\\mathrm{cm}$일 때, 꼭짓점 $D$와 직선 $BC$ 사이의 거리는? [4점]",
     "choices": [
-      "$3,\\mathrm{cm}$",
-      "$4,\\mathrm{cm}$",
-      "$5,\\mathrm{cm}$",
-      "$6,\\mathrm{cm}$",
-      "$7,\\mathrm{cm}$"
+      "$3\\,\\mathrm{cm}$",
+      "$4\\,\\mathrm{cm}$",
+      "$5\\,\\mathrm{cm}$",
+      "$6\\,\\mathrm{cm}$",
+      "$7\\,\\mathrm{cm}$"
     ],
     "answer": "③",
-    "solution": "점과 직선 사이의 거리는 그 점에서 직선에 내린 수선의 길이이므로, 점 $D$와 변 $BC$ 사이의 거리는 사다리꼴의 높이 $h,\\mathrm{cm}$와 같다.\n\n사다리꼴의 넓이 공식에 의하여 $\\begin{aligned} \\dfrac{(\\overline{AD} + \\overline{BC}) \\times h}{2} &= 30 \\\\ \\dfrac{(4 + 8) \\times h}{2} &= 30 \\\\ 6h &= 30 \\\\ h &= 5,\\mathrm{cm} \\end{aligned}$\n\n따라서 점 $D$와 변 $BC$ 사이의 거리는 $5,\\mathrm{cm}$이다.\n\n따라서 정답은 ③이다.",
+    "solution": "점과 직선 사이의 거리는 그 점에서 직선에 내린 수선의 길이이므로, 점 $D$와 변 $BC$ 사이의 거리는 사다리꼴의 높이 $h\\,\\mathrm{cm}$와 같다.\n\n사다리꼴의 넓이 공식에 의하여 $\\begin{aligned} \\dfrac{(\\overline{AD} + \\overline{BC}) \\times h}{2} &= 30 \\\\ \\dfrac{(4 + 8) \\times h}{2} &= 30 \\\\ 6h &= 30 \\\\ h &= 5\\,\\mathrm{cm} \\end{aligned}$\n\n따라서 점 $D$와 변 $BC$ 사이의 거리는 $5\\,\\mathrm{cm}$이다.\n\n따라서 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
@@ -176,10 +176,10 @@ window.questionBank = [
       "$\\overline{CD} = \\dfrac{1}{4}\\overline{AB}$",
       "$\\overline{EC} : \\overline{CD} = 1 : 2$",
       "$\\overline{AD} = \\dfrac{3}{5}\\overline{AB}$",
-      "$\\overline{AB} = 16,\\mathrm{cm}$일 때, $\\overline{EC} = 2,\\mathrm{cm}$이다."
+      "$\\overline{AB} = 16\\,\\mathrm{cm}$일 때, $\\overline{EC} = 2\\,\\mathrm{cm}$이다."
     ],
     "answer": "④",
-    "solution": "선분 $AB$의 전체 길이를 $L$이라 하고 각 부분 선분의 길이를 $L$로 나타낸다.\n\n$\\begin{aligned} \\text{점 } C\\text{는 } \\overline{AB}\\text{의 중점이므로: } & \\overline{AC} = \\overline{CB} = \\dfrac{1}{2}L \\\\ \\text{점 } D\\text{는 } \\overline{CB}\\text{의 중점이므로: } & \\overline{CD} = \\overline{DB} = \\dfrac{1}{4}L \\\\ \\text{선분 } AD\\text{의 길이는: } & \\overline{AD} = \\overline{AC} + \\overline{CD} = \\dfrac{1}{2}L + \\dfrac{1}{4}L = \\dfrac{3}{4}L \\\\ \\text{점 } E\\text{는 } \\overline{AD}\\text{의 중점이므로: } & \\overline{AE} = \\overline{ED} = \\dfrac{3}{8}L \\\\ \\text{선분 } EC\\text{의 길이는: } & \\overline{EC} = \\overline{AC} - \\overline{AE} = \\dfrac{1}{2}L - \\dfrac{3}{8}L = \\dfrac{1}{8}L \\end{aligned}$\n\n보기를 판정하면 다음과 같다. $\\begin{aligned} \\text{① } & \\overline{AE} = \\overline{ED} = \\dfrac{3}{8}L\\text{ (참)} \\\\ \\text{② } & \\overline{CD} = \\dfrac{1}{4}L = \\dfrac{1}{4}\\overline{AB}\\text{ (참)} \\\\ \\text{③ } & \\overline{EC} : \\overline{CD} = \\dfrac{1}{8}L : \\dfrac{1}{4}L = 1 : 2\\text{ (참)} \\\\ \\text{④ } & \\overline{AD} = \\dfrac{3}{4}\\overline{AB}\\text{이므로 } \\dfrac{3}{5}\\overline{AB}\\text{는 옳지 않다. (거짓)} \\\\ \\text{⑤ } & \\overline{AB} = 16,\\mathrm{cm}\\text{이면 } \\overline{EC} = \\dfrac{1}{8} \\times 16 = 2,\\mathrm{cm}\\text{ (참)} \\end{aligned}$\n\n따라서 옳지 않은 것은 ④이다.",
+    "solution": "선분 $AB$의 전체 길이를 $L$이라 하고 각 부분 선분의 길이를 $L$로 나타낸다.\n\n$\\begin{aligned} \\text{점 } C\\text{는 } \\overline{AB}\\text{의 중점이므로: } & \\overline{AC} = \\overline{CB} = \\dfrac{1}{2}L \\\\ \\text{점 } D\\text{는 } \\overline{CB}\\text{의 중점이므로: } & \\overline{CD} = \\overline{DB} = \\dfrac{1}{4}L \\\\ \\text{선분 } AD\\text{의 길이는: } & \\overline{AD} = \\overline{AC} + \\overline{CD} = \\dfrac{1}{2}L + \\dfrac{1}{4}L = \\dfrac{3}{4}L \\\\ \\text{점 } E\\text{는 } \\overline{AD}\\text{의 중점이므로: } & \\overline{AE} = \\overline{ED} = \\dfrac{3}{8}L \\\\ \\text{선분 } EC\\text{의 길이는: } & \\overline{EC} = \\overline{AC} - \\overline{AE} = \\dfrac{1}{2}L - \\dfrac{3}{8}L = \\dfrac{1}{8}L \\end{aligned}$\n\n보기를 판정하면 다음과 같다. $\\begin{aligned} \\text{① } & \\overline{AE} = \\overline{ED} = \\dfrac{3}{8}L\\text{ (참)} \\\\ \\text{② } & \\overline{CD} = \\dfrac{1}{4}L = \\dfrac{1}{4}\\overline{AB}\\text{ (참)} \\\\ \\text{③ } & \\overline{EC} : \\overline{CD} = \\dfrac{1}{8}L : \\dfrac{1}{4}L = 1 : 2\\text{ (참)} \\\\ \\text{④ } & \\overline{AD} = \\dfrac{3}{4}\\overline{AB}\\text{이므로 } \\dfrac{3}{5}\\overline{AB}\\text{는 옳지 않다. (거짓)} \\\\ \\text{⑤ } & \\overline{AB} = 16\\,\\mathrm{cm}\\text{이면 } \\overline{EC} = \\dfrac{1}{8} \\times 16 = 2\\,\\mathrm{cm}\\text{ (참)} \\end{aligned}$\n\n따라서 옳지 않은 것은 ④이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -411,10 +411,10 @@ window.questionBank = [
     "content": "다음 중 삼각형 $ABC$가 오직 하나로만 결정되는 조건은? [4점]",
     "choices": [
       "$\\angle A = 50^\\circ, \\angle B = 60^\\circ, \\angle C = 70^\\circ$",
-      "$\\overline{AB} = 3,\\mathrm{cm}, \\overline{BC} = 4,\\mathrm{cm}, \\overline{CA} = 8,\\mathrm{cm}$",
+      "$\\overline{AB} = 3\\,\\mathrm{cm}, \\overline{BC} = 4\\,\\mathrm{cm}, \\overline{CA} = 8\\,\\mathrm{cm}$",
       "$\\overline{AC}$의 대각의 크기가 $100^\\circ$이고 $\\angle A = 40^\\circ$",
-      "$\\overline{AB} = 5,\\mathrm{cm}, \\overline{BC} = 4,\\mathrm{cm}, \\angle A = 45^\\circ$",
-      "$\\angle B$의 대변의 길이가 $6,\\mathrm{cm}$이고 $\\angle A = 40^\\circ, \\angle C = 60^\\circ$"
+      "$\\overline{AB} = 5\\,\\mathrm{cm}, \\overline{BC} = 4\\,\\mathrm{cm}, \\angle A = 45^\\circ$",
+      "$\\angle B$의 대변의 길이가 $6\\,\\mathrm{cm}$이고 $\\angle A = 40^\\circ, \\angle C = 60^\\circ$"
     ],
     "answer": "⑤",
     "solution": "① 세 각만 주어지면 닮은 삼각형을 여러 크기로 만들 수 있다. ② $3+4<8$이므로 삼각형을 만들 수 없다. ③ 변의 길이는 주어지지 않았다. ④ 점 $B$에서 반직선 $AC$에 내린 수선의 길이는 $\\dfrac{5\\sqrt{2}}{2}$이고, $\\dfrac{5\\sqrt{2}}{2}<4<5$이므로 중심이 $B$이고 반지름이 $4$인 원은 반직선 $AC$와 두 점에서 만난다. ⑤ 한 변과 두 각이 주어지면 나머지 한 각도 정해지므로 삼각형은 하나로 결정된다. 따라서 정답은 ⑤이다.",
@@ -546,7 +546,7 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "둘레의 길이가 $36,\\mathrm{cm}$이고, 세 변의 길이가 각각 $a,\\mathrm{cm}, a,\\mathrm{cm}, b,\\mathrm{cm}$인 이등변삼각형이 있다. $b$의 값이 두 자리 자연수일 때, 만들 수 있는 서로 다른 삼각형의 개수는? (단, $a, b$는 서로 다른 자연수이다.) [5점]",
+    "content": "둘레의 길이가 $36\\,\\mathrm{cm}$이고, 세 변의 길이가 각각 $a\\,\\mathrm{cm}, a\\,\\mathrm{cm}, b\\,\\mathrm{cm}$인 이등변삼각형이 있다. $b$의 값이 두 자리 자연수일 때, 만들 수 있는 서로 다른 삼각형의 개수는? (단, $a, b$는 서로 다른 자연수이다.) [5점]",
     "choices": [
       "$1$개",
       "$2$개",
@@ -555,7 +555,7 @@ window.questionBank = [
       "$5$개"
     ],
     "answer": "③",
-    "solution": "둘레의 길이와 삼각부등식 성질을 만족하는 자연수 순서쌍 $(a, b)$를 구한다.\n\n둘레의 길이가 $36,\\mathrm{cm}$이므로 $\\begin{aligned} 2a + b &= 36 \\\\ 2a &= 36 - b \\end{aligned}$\n\n삼각형이 성립하기 위해서는 가장 긴 변이 나머지 두 변의 합보다 작아야 하므로 $\\begin{aligned} b &< a + a \\\\ b &< 2a \\\\ b &< 36 - b \\\\ 2b &< 36 \\\\ b &< 18 \\end{aligned}$\n\n$a = \\dfrac{36 - b}{2}$가 자연수이어야 하므로 $b$는 짝수이어야 하고, $b$는 두 자리 자연수이므로 가능한 값은 $\\begin{aligned} b \\in {10, 12, 14, 16} \\end{aligned}$\n\n각 경우의 $a$를 구하고 $a \\ne b$ 조건을 검증한다. $\\begin{aligned} b = 10 \\implies a = 13 \\quad (a \\ne b, \\text{가능}) \\\\ b = 12 \\implies a = 12 \\quad (a = b\\text{이므로 제외}) \\\\ b = 14 \\implies a = 11 \\quad (a \\ne b, \\text{가능}) \\\\ b = 16 \\implies a = 10 \\quad (a \\ne b, \\text{가능}) \\end{aligned}$\n\n따라서 가능한 삼각형의 개수는 $3$개이다.\n\n따라서 정답은 ③이다.",
+    "solution": "둘레의 길이와 삼각부등식 성질을 만족하는 자연수 순서쌍 $(a, b)$를 구한다.\n\n둘레의 길이가 $36\\,\\mathrm{cm}$이므로 $\\begin{aligned} 2a + b &= 36 \\\\ 2a &= 36 - b \\end{aligned}$\n\n삼각형이 성립하기 위해서는 가장 긴 변이 나머지 두 변의 합보다 작아야 하므로 $\\begin{aligned} b &< a + a \\\\ b &< 2a \\\\ b &< 36 - b \\\\ 2b &< 36 \\\\ b &< 18 \\end{aligned}$\n\n$a = \\dfrac{36 - b}{2}$가 자연수이어야 하므로 $b$는 짝수이어야 하고, $b$는 두 자리 자연수이므로 가능한 값은 $\\begin{aligned} b \\in {10, 12, 14, 16} \\end{aligned}$\n\n각 경우의 $a$를 구하고 $a \\ne b$ 조건을 검증한다. $\\begin{aligned} b = 10 \\implies a = 13 \\quad (a \\ne b, \\text{가능}) \\\\ b = 12 \\implies a = 12 \\quad (a = b\\text{이므로 제외}) \\\\ b = 14 \\implies a = 11 \\quad (a \\ne b, \\text{가능}) \\\\ b = 16 \\implies a = 10 \\quad (a \\ne b, \\text{가능}) \\end{aligned}$\n\n따라서 가능한 삼각형의 개수는 $3$개이다.\n\n따라서 정답은 ③이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 4,
@@ -595,7 +595,7 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "서로 다른 여섯 개의 삼각형 중에서 한 변의 길이가 $5,\\mathrm{cm}$이고 그 양 끝 각이 각각 $55^\\circ, 65^\\circ$인 삼각형과 길이가 $5\\,\\mathrm{cm}$인 변에 마주 보는 각이 $60^\\circ$이고 다른 한 각이 $55^\\circ$인 삼각형이 있다. 이 두 삼각형이 서로 합동임을 바르게 나타낸 것은? [4점]",
+    "content": "서로 다른 여섯 개의 삼각형 중에서 한 변의 길이가 $5\\,\\mathrm{cm}$이고 그 양 끝 각이 각각 $55^\\circ, 65^\\circ$인 삼각형과 길이가 $5\\\\,\\mathrm{cm}$인 변에 마주 보는 각이 $60^\\circ$이고 다른 한 각이 $55^\\circ$인 삼각형이 있다. 이 두 삼각형이 서로 합동임을 바르게 나타낸 것은? [4점]",
     "choices": [
       "합동이며, ASA 합동이다.",
       "합동이며, SAS 합동이다.",
@@ -604,7 +604,7 @@ window.questionBank = [
       "합동 여부를 알 수 없다."
     ],
     "answer": "①",
-    "solution": "삼각형의 세 내각의 크기의 합은 $180^\\circ$임을 이용하여 숨은 각을 구한다.\n\n$\\begin{aligned} \\text{첫 번째 삼각형의 세 각: } & 55^\\circ, 65^\\circ, 180^\\circ - (55^\\circ + 65^\\circ) = 60^\\circ \\\\ \\text{두 번째 삼각형의 세 각: } & 55^\\circ, 60^\\circ, 180^\\circ - (55^\\circ + 60^\\circ) = 65^\\circ \\end{aligned}$\n\n따라서 두 번째 삼각형에서도 길이가 $5,\\mathrm{cm}$인 변의 양 끝 각은 $55^\\circ$와 $65^\\circ$이다. 한 변의 길이가 같고 그 양 끝 각의 크기가 각각 같으므로 $\\begin{aligned} \\text{두 삼각형은 서로 합동이며, 합동 조건은 ASA 합동이다.} \\end{aligned}$\n\n따라서 정답은 ①이다.",
+    "solution": "삼각형의 세 내각의 크기의 합은 $180^\\circ$임을 이용하여 숨은 각을 구한다.\n\n$\\begin{aligned} \\text{첫 번째 삼각형의 세 각: } & 55^\\circ, 65^\\circ, 180^\\circ - (55^\\circ + 65^\\circ) = 60^\\circ \\\\ \\text{두 번째 삼각형의 세 각: } & 55^\\circ, 60^\\circ, 180^\\circ - (55^\\circ + 60^\\circ) = 65^\\circ \\end{aligned}$\n\n따라서 두 번째 삼각형에서도 길이가 $5\\,\\mathrm{cm}$인 변의 양 끝 각은 $55^\\circ$와 $65^\\circ$이다. 한 변의 길이가 같고 그 양 끝 각의 크기가 각각 같으므로 $\\begin{aligned} \\text{두 삼각형은 서로 합동이며, 합동 조건은 ASA 합동이다.} \\end{aligned}$\n\n따라서 정답은 ①이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -641,16 +641,16 @@ window.questionBank = [
       "다각형과 원"
     ],
     "wide": false,
-    "content": "사각형 $ABCD$의 두 대각선 $AC$와 $BD$가 점 $O$에서 서로를 수직이등분하고 있다. $\\overline{AO}=3,\\mathrm{cm}, \\overline{BO}=4,\\mathrm{cm}$일 때, 다음 설명 중 옳지 않은 것은? [4점]",
+    "content": "사각형 $ABCD$의 두 대각선 $AC$와 $BD$가 점 $O$에서 서로를 수직이등분하고 있다. $\\overline{AO}=3\\,\\mathrm{cm}, \\overline{BO}=4\\,\\mathrm{cm}$일 때, 다음 설명 중 옳지 않은 것은? [4점]",
     "choices": [
-      "$\\overline{AB} = 5,\\mathrm{cm}$이다.",
-      "$\\triangle BCD$의 넓이는 $12,\\mathrm{cm}^2$이다.",
+      "$\\overline{AB} = 5\\,\\mathrm{cm}$이다.",
+      "$\\triangle BCD$의 넓이는 $12\\,\\mathrm{cm}^2$이다.",
       "$\\overline{AB} \\parallel \\overline{CD}$이다.",
       "사각형 $ABCD$의 네 변의 길이는 모두 같다.",
       "$\\triangle OBC \\equiv \\triangle OAD$이다."
     ],
     "answer": "⑤",
-    "solution": "두 대각선이 서로를 수직이등분하므로 사각형 $ABCD$는 마름모이다.\n\n$\\begin{aligned} \\text{1. } & \\overline{AO} = \\overline{OC} = 3,\\mathrm{cm}, \\overline{BO} = \\overline{OD} = 4,\\mathrm{cm}, \\angle AOB = 90^\\circ \\\\ & \\text{직각삼각형 } OAB\\text{에서 } \\overline{AB} = \\sqrt{3^2 + 4^2} = 5,\\mathrm{cm}\\text{ (참)} \\\\ \\text{2. } & \\triangle BCD\\text{의 밑변 } \\overline{BD} = 8,\\mathrm{cm}, \\text{높이 } \\overline{OC} = 3,\\mathrm{cm}\\text{이므로} \\\\ & \\text{넓이} = \\dfrac{1}{2} \\times 8 \\times 3 = 12,\\mathrm{cm}^2\\text{ (참)} \\\\ \\text{3. } & \\text{마름모는 평행사변형이므로 마주 보는 두 변은 평행하다. } (\\overline{AB} \\parallel \\overline{CD})\\text{ (참)} \\\\ \\text{4. } & \\text{마름모의 네 변의 길이는 } 5,\\mathrm{cm}\\text{로 모두 같다. (참)} \\\\ \\text{5. } & \\triangle OBC\\text{와 합동인 삼각형은 대응점 순서대로 } \\triangle ODA\\text{이어야 한다. } (\\triangle OBC \\equiv \\triangle ODA) \\\\ & \\triangle OBC \\equiv \\triangle OAD\\text{로 표기하면 } \\overline{OB} = \\overline{OA}\\text{가 되어 거짓이다. (거짓)} \\end{aligned}$\n\n따라서 옳지 않은 것은 ⑤이다.",
+    "solution": "두 대각선이 서로를 수직이등분하므로 사각형 $ABCD$는 마름모이다.\n\n$\\begin{aligned} \\text{1. } & \\overline{AO} = \\overline{OC} = 3\\,\\mathrm{cm}, \\overline{BO} = \\overline{OD} = 4\\,\\mathrm{cm}, \\angle AOB = 90^\\circ \\\\ & \\text{직각삼각형 } OAB\\text{에서 } \\overline{AB} = \\sqrt{3^2 + 4^2} = 5\\,\\mathrm{cm}\\text{ (참)} \\\\ \\text{2. } & \\triangle BCD\\text{의 밑변 } \\overline{BD} = 8\\,\\mathrm{cm}, \\text{높이 } \\overline{OC} = 3\\,\\mathrm{cm}\\text{이므로} \\\\ & \\text{넓이} = \\dfrac{1}{2} \\times 8 \\times 3 = 12\\,\\mathrm{cm}^2\\text{ (참)} \\\\ \\text{3. } & \\text{마름모는 평행사변형이므로 마주 보는 두 변은 평행하다. } (\\overline{AB} \\parallel \\overline{CD})\\text{ (참)} \\\\ \\text{4. } & \\text{마름모의 네 변의 길이는 } 5\\,\\mathrm{cm}\\text{로 모두 같다. (참)} \\\\ \\text{5. } & \\triangle OBC\\text{와 합동인 삼각형은 대응점 순서대로 } \\triangle ODA\\text{이어야 한다. } (\\triangle OBC \\equiv \\triangle ODA) \\\\ & \\triangle OBC \\equiv \\triangle OAD\\text{로 표기하면 } \\overline{OB} = \\overline{OA}\\text{가 되어 거짓이다. (거짓)} \\end{aligned}$\n\n따라서 옳지 않은 것은 ⑤이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
@@ -733,16 +733,16 @@ window.questionBank = [
       "자료의 해석"
     ],
     "wide": false,
-    "content": "※ (16~17) 다음은 어느 학급 학생 $25$명의 신발 크기를 조사하여 나타낸 줄기와 잎 그림이다. 물음에 답하시오.\n\n줄기: $20, 21, 22, 23, 24, 25$ ($20|0$은 $200\\,\\mathrm{mm}$)  \n<div class=\"question-table-wrap\"><table class=\"question-table\"><thead><tr><th>줄기</th><th>잎</th></tr></thead><tbody><tr><td>$20$</td><td>$0,\\ 0,\\ 5,\\ 5$</td></tr><tr><td>$21$</td><td>$0,\\ 0,\\ 0,\\ 5,\\ 5,\\ 5$</td></tr><tr><td>$22$</td><td>$0,\\ 0,\\ 5,\\ 5,\\ 5$</td></tr><tr><td>$23$</td><td>$0,\\ 0,\\ 0,\\ 5,\\ 5$</td></tr><tr><td>$24$</td><td>$0,\\ 5,\\ 5,\\ 5$</td></tr><tr><td>$25$</td><td>$0$</td></tr></tbody></table></div>\n\n신발 크기가 큰 쪽에서부터 $8$번째인 학생의 신발 크기는? [3점]",
+    "content": "※ (16~17) 다음은 어느 학급 학생 $25$명의 신발 크기를 조사하여 나타낸 줄기와 잎 그림이다. 물음에 답하시오.\n\n줄기: $20, 21, 22, 23, 24, 25$ ($20|0$은 $200\\\\,\\mathrm{mm}$)  \n<div class=\"question-table-wrap\"><table class=\"question-table\"><thead><tr><th>줄기</th><th>잎</th></tr></thead><tbody><tr><td>$20$</td><td>$0,\\ 0,\\ 5,\\ 5$</td></tr><tr><td>$21$</td><td>$0,\\ 0,\\ 0,\\ 5,\\ 5,\\ 5$</td></tr><tr><td>$22$</td><td>$0,\\ 0,\\ 5,\\ 5,\\ 5$</td></tr><tr><td>$23$</td><td>$0,\\ 0,\\ 0,\\ 5,\\ 5$</td></tr><tr><td>$24$</td><td>$0,\\ 5,\\ 5,\\ 5$</td></tr><tr><td>$25$</td><td>$0$</td></tr></tbody></table></div>\n\n신발 크기가 큰 쪽에서부터 $8$번째인 학생의 신발 크기는? [3점]",
     "choices": [
-      "$220,\\mathrm{mm}$",
-      "$225,\\mathrm{mm}$",
-      "$230,\\mathrm{mm}$",
-      "$235,\\mathrm{mm}$",
-      "$240,\\mathrm{mm}$"
+      "$220\\,\\mathrm{mm}$",
+      "$225\\,\\mathrm{mm}$",
+      "$230\\,\\mathrm{mm}$",
+      "$235\\,\\mathrm{mm}$",
+      "$240\\,\\mathrm{mm}$"
     ],
     "answer": "③",
-    "solution": "줄기와 잎 그림에서 가장 큰 값부터 역순으로 세어 $8$번째 변량을 찾는다.\n\n$\\begin{aligned} 250,\\mathrm{mm}: & \\quad 1\\text{명 (누적 } 1\\text{명)} \\\\ 245,\\mathrm{mm}: & \\quad 3\\text{명 (누적 } 4\\text{명)} \\\\ 240,\\mathrm{mm}: & \\quad 1\\text{명 (누적 } 5\\text{명)} \\\\ 235,\\mathrm{mm}: & \\quad 2\\text{명 (누적 } 7\\text{명)} \\\\ 230,\\mathrm{mm}: & \\quad 3\\text{명 (누적 } 10\\text{명)} \\end{aligned}$\n\n상위 $7$명 다음의 $8$번째 학생은 $230,\\mathrm{mm}$의 첫 번째 잎에 해당한다. 따라서 신발 크기가 $8$번째로 큰 학생의 신발 크기는 $230,\\mathrm{mm}$이다.\n\n따라서 정답은 ③이다.",
+    "solution": "줄기와 잎 그림에서 가장 큰 값부터 역순으로 세어 $8$번째 변량을 찾는다.\n\n$\\begin{aligned} 250\\,\\mathrm{mm}: & \\quad 1\\text{명 (누적 } 1\\text{명)} \\\\ 245\\,\\mathrm{mm}: & \\quad 3\\text{명 (누적 } 4\\text{명)} \\\\ 240\\,\\mathrm{mm}: & \\quad 1\\text{명 (누적 } 5\\text{명)} \\\\ 235\\,\\mathrm{mm}: & \\quad 2\\text{명 (누적 } 7\\text{명)} \\\\ 230\\,\\mathrm{mm}: & \\quad 3\\text{명 (누적 } 10\\text{명)} \\end{aligned}$\n\n상위 $7$명 다음의 $8$번째 학생은 $230\\,\\mathrm{mm}$의 첫 번째 잎에 해당한다. 따라서 신발 크기가 $8$번째로 큰 학생의 신발 크기는 $230\\,\\mathrm{mm}$이다.\n\n따라서 정답은 ③이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 2,
@@ -779,7 +779,7 @@ window.questionBank = [
       "자료의 해석"
     ],
     "wide": false,
-    "content": "위 16번의 자료에서 신발 크기가 $220,\\mathrm{mm}$ 이상 $240,\\mathrm{mm}$ 미만인 학생은 전체의 몇 $\\%$인가? [3점]",
+    "content": "위 16번의 자료에서 신발 크기가 $220\\,\\mathrm{mm}$ 이상 $240\\,\\mathrm{mm}$ 미만인 학생은 전체의 몇 $\\%$인가? [3점]",
     "choices": [
       "$35\\%$",
       "$40\\%$",
@@ -788,7 +788,7 @@ window.questionBank = [
       "$55\\%$"
     ],
     "answer": "②",
-    "solution": "주어진 구간에 속하는 학생 수를 세어 전체에 대한 백분율을 계산한다.\n\n$220,\\mathrm{mm}$ 이상 $240,\\mathrm{mm}$ 미만에 속하는 잎의 개수를 세면 $\\begin{aligned} \\text{줄기 } 22: & \\quad 0, 0, 5, 5, 5 \\implies 5\\text{명} \\\\ \\text{줄기 } 23: & \\quad 0, 0, 0, 5, 5 \\implies 5\\text{명} \\\\ \\text{해당 구간의 총 학생 수} &= 5 + 5 = 10\\text{명} \\end{aligned}$\n\n전체 학생 수가 $25$명이므로 백분율을 구하면 $\\begin{aligned} \\dfrac{10}{25} \\times 100 &= 40\\% \\end{aligned}$\n\n따라서 정답은 ②이다.",
+    "solution": "주어진 구간에 속하는 학생 수를 세어 전체에 대한 백분율을 계산한다.\n\n$220\\,\\mathrm{mm}$ 이상 $240\\,\\mathrm{mm}$ 미만에 속하는 잎의 개수를 세면 $\\begin{aligned} \\text{줄기 } 22: & \\quad 0, 0, 5, 5, 5 \\implies 5\\text{명} \\\\ \\text{줄기 } 23: & \\quad 0, 0, 0, 5, 5 \\implies 5\\text{명} \\\\ \\text{해당 구간의 총 학생 수} &= 5 + 5 = 10\\text{명} \\end{aligned}$\n\n전체 학생 수가 $25$명이므로 백분율을 구하면 $\\begin{aligned} \\dfrac{10}{25} \\times 100 &= 40\\% \\end{aligned}$\n\n따라서 정답은 ②이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 2,
@@ -1043,10 +1043,10 @@ window.questionBank = [
       "점·선·면과 각"
     ],
     "wide": false,
-    "content": "세 점 $B,C,D$가 이 순서로 한 직선 위에 있고, $\\angle ABC=\\angle BDE=90^\\circ$이다. 직각삼각형 $ABC$와 직각삼각형 $BDE$에 대하여 $\\overline{AC}=\\overline{BE}$이고 $\\overline{AB}=7,\\mathrm{cm}, \\overline{ED}=4,\\mathrm{cm}$이다. $\\angle BED=56^\\circ, \\angle BAC=34^\\circ$일 때, 삼각형의 합동을 이용하여 선분 $CD$의 길이를 구하고 그 풀이 과정을 서술하시오. [7점]",
+    "content": "세 점 $B,C,D$가 이 순서로 한 직선 위에 있고, $\\angle ABC=\\angle BDE=90^\\circ$이다. 직각삼각형 $ABC$와 직각삼각형 $BDE$에 대하여 $\\overline{AC}=\\overline{BE}$이고 $\\overline{AB}=7\\,\\mathrm{cm}, \\overline{ED}=4\\,\\mathrm{cm}$이다. $\\angle BED=56^\\circ, \\angle BAC=34^\\circ$일 때, 삼각형의 합동을 이용하여 선분 $CD$의 길이를 구하고 그 풀이 과정을 서술하시오. [7점]",
     "choices": [],
-    "answer": "$3,\\mathrm{cm}$",
-    "solution": "$\\triangle ABC$와 $\\triangle BDE$에서 각의 크기를 계산한다.\n\n$\\triangle ABC$에서 $\\angle ABC = 90^\\circ, \\angle BAC = 34^\\circ$이므로 $\\begin{aligned} \\angle ACB &= 180^\\circ - 90^\\circ - 34^\\circ \\\\ &= 56^\\circ \\end{aligned}$\n\n$\\triangle BDE$에서 $\\angle BDE = 90^\\circ, \\angle BED = 56^\\circ$이므로 $\\begin{aligned} \\angle DBE &= 180^\\circ - 90^\\circ - 56^\\circ \\\\ &= 34^\\circ \\end{aligned}$\n\n따라서 $\\triangle ACB$와 $\\triangle BED$에서 $\\begin{aligned} \\angle BAC &= \\angle DBE = 34^\\circ \\\\ \\angle ACB &= \\angle BED = 56^\\circ \\\\ \\overline{AC} &= \\overline{BE} \\quad (\\text{주어진 조건}) \\end{aligned}$ 이므로 한 변의 길이가 같고 그 양 끝 각의 크기가 각각 같다. $\\begin{aligned} \\therefore \\triangle ACB \\equiv \\triangle BED \\quad (\\text{ASA 합동}) \\end{aligned}$\n\n합동인 두 삼각형에서 대응변의 길이는 서로 같으므로 $\\begin{aligned} \\overline{BD} &= \\overline{AB} = 7,\\mathrm{cm} \\\\ \\overline{BC} &= \\overline{DE} = 4,\\mathrm{cm} \\end{aligned}$\n\n따라서 선분 $CD$의 길이는 $\\begin{aligned} \\overline{CD} &= \\overline{BD} - \\overline{BC} \\\\ &= 7 - 4 \\\\ &= 3,\\mathrm{cm} \\end{aligned}$\n\n답: $3,\\mathrm{cm}$",
+    "answer": "$3\\,\\mathrm{cm}$",
+    "solution": "$\\triangle ABC$와 $\\triangle BDE$에서 각의 크기를 계산한다.\n\n$\\triangle ABC$에서 $\\angle ABC = 90^\\circ, \\angle BAC = 34^\\circ$이므로 $\\begin{aligned} \\angle ACB &= 180^\\circ - 90^\\circ - 34^\\circ \\\\ &= 56^\\circ \\end{aligned}$\n\n$\\triangle BDE$에서 $\\angle BDE = 90^\\circ, \\angle BED = 56^\\circ$이므로 $\\begin{aligned} \\angle DBE &= 180^\\circ - 90^\\circ - 56^\\circ \\\\ &= 34^\\circ \\end{aligned}$\n\n따라서 $\\triangle ACB$와 $\\triangle BED$에서 $\\begin{aligned} \\angle BAC &= \\angle DBE = 34^\\circ \\\\ \\angle ACB &= \\angle BED = 56^\\circ \\\\ \\overline{AC} &= \\overline{BE} \\quad (\\text{주어진 조건}) \\end{aligned}$ 이므로 한 변의 길이가 같고 그 양 끝 각의 크기가 각각 같다. $\\begin{aligned} \\therefore \\triangle ACB \\equiv \\triangle BED \\quad (\\text{ASA 합동}) \\end{aligned}$\n\n합동인 두 삼각형에서 대응변의 길이는 서로 같으므로 $\\begin{aligned} \\overline{BD} &= \\overline{AB} = 7\\,\\mathrm{cm} \\\\ \\overline{BC} &= \\overline{DE} = 4\\,\\mathrm{cm} \\end{aligned}$\n\n따라서 선분 $CD$의 길이는 $\\begin{aligned} \\overline{CD} &= \\overline{BD} - \\overline{BC} \\\\ &= 7 - 4 \\\\ &= 3\\,\\mathrm{cm} \\end{aligned}$\n\n답: $3\\,\\mathrm{cm}$",
     "score": 7,
     "points": 7,
     "difficultyBucket": 3,
