@@ -1,0 +1,76 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      6,
+      -10,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-9",
+          "0",
+          "1/3"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3*sqrt(3)",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "3*sqrt(3)",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-9"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "t",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    },
+    "plotHeightLimit": 280
+  },
+  "caption": "수준별 4-②",
+  "accessibilityDescription": "수준별 4-②: 포물선의 두 가로축 교점 A와 B, 꼭짓점 C로 이루어진 삼각형.",
+  "sourceQuote": "아래 그림은 이차함수 $y = \\dfrac{1}{3}x^2 - n$",
+  "sourceConditions": [
+    {
+      "id": "subpart",
+      "condition": "4-②에서 주어진 포물선의 두 교점과 꼭짓점; 요청 범위만 형상으로 표현",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": []
+}
