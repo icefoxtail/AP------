@@ -1,0 +1,71 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "g′는 왼쪽 점 A(x=−1)에서는 축을 지나 음에서 양으로 바뀌지만, 오른쪽 점 B(x=1)에서는 축에 접하고 양수로 돌아간다.",
+  "accessibilityDescription": "g′는 왼쪽 점 A(x=−1)에서는 축을 지나 음에서 양으로 바뀌지만, 오른쪽 점 B(x=1)에서는 축에 접하고 양수로 돌아간다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "d",
+        "kind": "EXPRESSION",
+        "expression": "2*(x-1)^2*(x+1)",
+        "domain": [
+          "-2",
+          "11/5"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -2.3,
+      2.35,
+      -18,
+      11
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "도함수"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "0"
+        }
+      ],
+      "polygons": []
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/4"
+    }
+  },
+  "sourceQuote": "따라서 $1$은 중근이고 $-1$은 단근이어서 $g'(x)=k(x-1)^2(x+1)$이다.",
+  "sourceConditions": [
+    {
+      "id": "math",
+      "condition": "g′는 왼쪽 점 A(x=−1)에서는 축을 지나 음에서 양으로 바뀌지만, 오른쪽 점 B(x=1)에서는 축에 접하고 양수로 돌아간다.",
+      "sourceQuote": "따라서 $1$은 중근이고 $-1$은 단근이어서 $g'(x)=k(x-1)^2(x+1)$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "단근과 중근에서 도함수 부호 변화가 다른 모습을 확인한다."
+  ]
+}

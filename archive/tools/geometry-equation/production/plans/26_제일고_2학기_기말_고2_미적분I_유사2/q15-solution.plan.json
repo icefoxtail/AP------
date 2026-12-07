@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "파란 m=−2는 처음 두 구간에서, 주황 m=4는 뒤의 두 구간에서 가로축을 지난다.",
+  "accessibilityDescription": "파란 m=−2는 처음 두 구간에서, 주황 m=4는 뒤의 두 구간에서 가로축을 지난다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "l",
+        "kind": "EXPRESSION",
+        "expression": "x^3-15/2*x^2+12*x-2",
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "m=-2"
+      },
+      {
+        "id": "h",
+        "kind": "EXPRESSION",
+        "expression": "x^3-15/2*x^2+12*x+4",
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "m=4"
+      }
+    ],
+    "viewport": [
+      -0.5,
+      5.65,
+      -11,
+      11
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        4,
+        5
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "v(t)"
+    },
+    "overlays": {
+      "points": [],
+      "polygons": []
+    },
+    "axisScale": {
+      "x": "1",
+      "y": "1/4"
+    }
+  },
+  "sourceQuote": "$v'(t)=3(t-1)(t-4)$이므로 $v$는 $(0,1)$에서 증가, $(1,4)$에서 감소, $(4,5)$에서 증가한다.",
+  "sourceConditions": [
+    {
+      "id": "math",
+      "condition": "파란 m=−2는 처음 두 구간에서, 주황 m=4는 뒤의 두 구간에서 가로축을 지난다.",
+      "sourceQuote": "$v'(t)=3(t-1)(t-4)$이므로 $v$는 $(0,1)$에서 증가, $(1,4)$에서 감소, $(4,5)$에서 증가한다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가능한 두 범위에서 하나씩 뽑아 전환이 일어나는 열린구간 조합을 비교한다."
+  ]
+}

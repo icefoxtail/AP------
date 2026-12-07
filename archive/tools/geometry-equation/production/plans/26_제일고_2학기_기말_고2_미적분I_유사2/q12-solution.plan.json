@@ -1,0 +1,157 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "대칭선 y=x 아래에서 B부터 A까지는 직선 두 개, A부터 C(2, 2)까지는 직선과 원함수로 넓이를 구한다.",
+  "accessibilityDescription": "대칭선 y=x 아래에서 B부터 A까지는 직선 두 개, A부터 C(2, 2)까지는 직선과 원함수로 넓이를 구한다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3-6",
+        "domain": [
+          "-33/20",
+          "47/20"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "gm",
+        "kind": "EXPRESSION",
+        "expression": "-((-x-6)^(1/3))",
+        "domain": [
+          "-44/5",
+          "-6"
+        ],
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "gp",
+        "kind": "EXPRESSION",
+        "expression": "(x+6)^(1/3)",
+        "domain": [
+          "-6",
+          "14/5"
+        ],
+        "color": "WARM",
+        "label": "y=g(x)"
+      },
+      {
+        "id": "d",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-43/5",
+          "27/10"
+        ],
+        "color": "BLUE",
+        "label": "y=x",
+        "style": "DASHED"
+      },
+      {
+        "id": "s",
+        "kind": "LINE",
+        "coefficients": [
+          "-8",
+          "-1"
+        ],
+        "domain": [
+          "-42/5",
+          "1"
+        ],
+        "color": "GREEN",
+        "label": "x+y=-8"
+      }
+    ],
+    "viewport": [
+      -8.9,
+      3,
+      -8.9,
+      3
+    ],
+    "axisTickValues": {
+      "x": [
+        -4,
+        -1
+      ],
+      "y": [
+        -7,
+        -4
+      ]
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "y"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "-7"
+        },
+        {
+          "id": "B",
+          "x": "-4",
+          "y": "-4"
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "2"
+        },
+        {
+          "id": "D",
+          "x": "-7",
+          "y": "-1"
+        }
+      ],
+      "polygons": []
+    },
+    "regions": [
+      {
+        "id": "R1",
+        "between": [
+          "d",
+          "s"
+        ],
+        "from": "-4",
+        "to": "-1",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "R2",
+        "between": [
+          "d",
+          "f"
+        ],
+        "from": "-1",
+        "to": "2",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "sourceQuote": "영역이 $y=x$에 대칭이므로 $S=\\dfrac{99}{2}$이고 $2S=99$이다.",
+  "sourceConditions": [
+    {
+      "id": "math",
+      "condition": "대칭선 y=x 아래에서 B부터 A까지는 직선 두 개, A부터 C(2, 2)까지는 직선과 원함수로 넓이를 구한다.",
+      "sourceQuote": "영역이 $y=x$에 대칭이므로 $S=\\dfrac{99}{2}$이고 $2S=99$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles",
+        "graphPlan.overlays.points",
+        "graphPlan.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대칭선 아래 영역을 적분 경계가 바뀌는 x=−1에서 나눈다."
+  ]
+}

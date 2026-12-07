@@ -1,0 +1,169 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "시각 1부터 10까지를 나타냈다. 파란 위쪽 넓이 7과 주황 아래쪽 넓이 12를 더한다.",
+  "accessibilityDescription": "시각 1부터 10까지를 나타냈다. 파란 위쪽 넓이 7과 주황 아래쪽 넓이 12를 더한다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "AB",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "2"
+        ],
+        "domain": [
+          "1",
+          "2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "BC",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-2"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "CD",
+        "kind": "LINE",
+        "coefficients": [
+          "16/3",
+          "-4/3"
+        ],
+        "domain": [
+          "4",
+          "7"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "DE",
+        "kind": "LINE",
+        "coefficients": [
+          "-40/3",
+          "4/3"
+        ],
+        "domain": [
+          "7",
+          "10"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "viewport": [
+      -0.4,
+      11,
+      -5.5,
+      5.5
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        2,
+        7,
+        10
+      ],
+      "y": [
+        -4,
+        4
+      ]
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "v(t)"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "E",
+          "x": "1",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true,
+          "labelDirection": "NW"
+        },
+        {
+          "id": "D",
+          "x": "7",
+          "y": "-4",
+          "unnamed": true
+        },
+        {
+          "id": "F",
+          "x": "10",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "upper",
+          "points": [
+            "E",
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        },
+        {
+          "id": "lower",
+          "points": [
+            "C",
+            "D",
+            "F"
+          ],
+          "fill": "WARM"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "$0$부터 $10$까지 이동 거리는 $2a+3a=20$이다.",
+  "sourceConditions": [
+    {
+      "id": "math",
+      "condition": "시각 1부터 10까지를 나타냈다. 파란 위쪽 넓이 7과 주황 아래쪽 넓이 12를 더한다.",
+      "sourceQuote": "$0$부터 $10$까지 이동 거리는 $2a+3a=20$이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "잘린 왼쪽 삼각형을 제외하고 축 위와 아래의 실제 포함 영역만 표시한다."
+  ]
+}

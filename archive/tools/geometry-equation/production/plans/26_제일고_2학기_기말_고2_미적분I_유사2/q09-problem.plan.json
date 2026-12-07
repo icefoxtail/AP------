@@ -1,0 +1,143 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "주어진 네 선분을 연결한 속도 그래프. 높이 a와 -a는 기호로만 표시한다.",
+  "accessibilityDescription": "주어진 네 선분을 연결한 속도 그래프. 높이 a와 -a는 기호로만 표시한다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "AB",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "BC",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "CD",
+        "kind": "LINE",
+        "coefficients": [
+          "8/3",
+          "-2/3"
+        ],
+        "domain": [
+          "4",
+          "7"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "DE",
+        "kind": "LINE",
+        "coefficients": [
+          "-20/3",
+          "2/3"
+        ],
+        "domain": [
+          "7",
+          "10"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "H1",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "a",
+        "style": "DASHED"
+      },
+      {
+        "id": "H2",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "color": "BLUE",
+        "label": "-a",
+        "style": "DASHED"
+      }
+    ],
+    "viewport": [
+      -1,
+      11,
+      -3.3,
+      3.3
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        4,
+        7,
+        10
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "v(t)"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "polygons": []
+    }
+  },
+  "sourceQuote": "속도 $v(t)$의 그래프가 다음 그림과 같다.",
+  "sourceConditions": [
+    {
+      "id": "math",
+      "condition": "주어진 네 선분을 연결한 속도 그래프. 높이 a와 -a는 기호로만 표시한다.",
+      "sourceQuote": "속도 $v(t)$의 그래프가 다음 그림과 같다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "속도 그래프의 주어진 꼭짓점, 시각 눈금, 기호 높이를 표시한다."
+  ],
+  "figureRole": "problem"
+}
