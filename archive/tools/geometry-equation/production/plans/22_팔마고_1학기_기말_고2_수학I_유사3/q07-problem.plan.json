@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      5.5,
+      -1.7,
+      5.9
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "y": [
+        "-1",
+        "2",
+        "5"
+      ]
+    },
+    "curves": [
+      {
+        "id": "wave",
+        "kind": "EXPRESSION",
+        "expression": "2+3*sin(pi*(x-1)/2)",
+        "domain": [
+          "0",
+          "5"
+        ],
+        "weight": "BOLD",
+        "color": "BLUE",
+        "hideLabel": true
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "-1",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "q",
+          "from": "Q",
+          "axis": "BOTH"
+        },
+        {
+          "id": "r",
+          "from": "R",
+          "axis": "BOTH"
+        },
+        {
+          "id": "p",
+          "from": "P",
+          "axis": "y"
+        }
+      ]
+    }
+  },
+  "caption": "주어진 사인 곡선과 세 점을 나타낸 좌표평면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원 그림의 최대 높이 5와 최소 높이 −1, 표시된 x 눈금 및 세 점",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "c2",
+      "condition": "그래프 개형과 축 눈금만 표시하고 구하는 값과 함수 계수는 쓰지 않음",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "sourceQuote": "의 그래프가 다음 그림과 같을 때",
+  "newVisualInformation": [],
+  "accessibilityDescription": "주어진 사인 곡선과 세 점을 나타낸 좌표평면",
+  "assetPath": "assets/images/22_팔마고_1학기_기말_고2_수학I_유사3/q07-problem.svg"
+}
