@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import {checkCycloidPlan,composeCycloidFigure,cycloidFigureSize,cycloidGeometry} from '../production/cycloid-figure-v1.mjs';
 import {splitRoleFields} from '../production/problem-mono.mjs';
 import {auditCycloid} from '../production/cycloid-observer-v1.mjs';
-const base=new URL('../production/plans/',import.meta.url);
-const paths=['미적분II_148_사이클로이드_고2_유형은행1/q04-problem.plan.json','미적분II_287_사이클로이드_고2_유형은행1/q01-problem.plan.json'];
+const base=new URL('../ops/golden/',import.meta.url);
+const paths=['item165cycloidq04/plan.json','item166cycloidlevelq01/plan.json'];
 const load=i=>splitRoleFields(JSON.parse(fs.readFileSync(new URL(paths[i],base),'utf8').replace(/^\uFEFF/,''))).plan;
 test('cycloid rejects invalid physical conditions',()=>{
  const a=load(0),b=load(1);
