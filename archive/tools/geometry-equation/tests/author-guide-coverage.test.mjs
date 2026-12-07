@@ -20,9 +20,11 @@ const read=file=>fs.readFileSync(path.join(prod,file),'utf8');
 
 // ---- 엔진이 받는 종류(capability)를 코드에서 읽는다 -----------------------------------------------------------------------------------
 const [contracts,comp,chain,nlf,sol,scf,sdg,ell,cfv,lpf]=await Promise.all(['contracts.mjs','composite-candidate-svg-v1.mjs','quadratic-inequality-chain-v1.mjs','number-line-v1.mjs','solid-figure-v1.mjs','stat-chart-v1.mjs','set-diagram-v1.mjs','ellipse-figure-v1.mjs','container-fill-v1.mjs','lattice-path-v1.mjs'].map(imp));
+const {STANDALONE_KINDS}=await imp('standalone-kinds.mjs');
+const publishedStandaloneKinds=STANDALONE_KINDS.filter(kind=>kind.name!=='clock').map(kind=>kind.capability);
 const graphKinds=[...read('construction-candidate-svg-v1.mjs').match(/const GRAPH_CAPABILITIES=new Set\(\[([^\]]*)\]\)/)[1].matchAll(/'([a-z0-9-]+)'/g)].map(m=>m[1]);
 const renderPlanKinds=[...read('render-plan.mjs').matchAll(/capability===['"]([a-z0-9-]+-v1)['"]/g)].map(m=>m[1]);
-const KINDS=[...new Set([...graphKinds,...Object.keys(contracts.CAPABILITIES),...renderPlanKinds,comp.COMPOSITE_CAPABILITY,chain.CHAIN_CAPABILITY,chain.NUMBER_LINE_CAPABILITY,nlf.FIGURE_CAPABILITY,sol.SOLID_CAPABILITY,scf.FIGURE_CAPABILITY,sdg.FIGURE_CAPABILITY,ell.FIGURE_CAPABILITY,cfv.FIGURE_CAPABILITY,lpf.FIGURE_CAPABILITY])].sort();
+const KINDS=[...new Set([...graphKinds,...Object.keys(contracts.CAPABILITIES),...renderPlanKinds,comp.COMPOSITE_CAPABILITY,chain.CHAIN_CAPABILITY,chain.NUMBER_LINE_CAPABILITY,nlf.FIGURE_CAPABILITY,sol.SOLID_CAPABILITY,scf.FIGURE_CAPABILITY,sdg.FIGURE_CAPABILITY,ell.FIGURE_CAPABILITY,cfv.FIGURE_CAPABILITY,lpf.FIGURE_CAPABILITY,...publishedStandaloneKinds])].sort();
 
 // ---- 안내(AUTHOR_GUIDE.md)의 절 ---------------------------------------------------------------------------------------------------------
 const guideLines=fs.readFileSync(path.join(prod,'AUTHOR_GUIDE.md'),'utf8').split('\n');

@@ -570,6 +570,9 @@ construction candidate 경로의 plan 최상위 선택 필드 `accessibilityDesc
 
 ### 3-입체. 중학교 입체도형·전개도: 숨은 모서리 점선, 이름·길이 라벨, 전개도 (`solid-figure-v1`)
 
+- **공간의 원·타원·구 외곽:** `space.curves`는 최대 16개의 `{id,center,u,v,from?,to?,style?,fill?}`를 받는다. `center`는 기존 공간점의 ID이고 `u`와 `v`는 3차원 벡터다. 각 성분은 `space.points`와 같은 정확수 형식이다. 곡선은 `center + u cos(t) + v sin(t)`이고 `from`·`to`는 ¼회전 단위 정수로 기본 0, 4를 쓴다. `SOLID`가 기본이고 `DASHED`로 가려진 원호를 그린다. 전체 곡선만 `LIGHT` 또는 `MEDIUM`으로 칠할 수 있다. `space.spheres`는 최대 4개의 `{id,center,radius}`를 받으며 양의 정확한 반지름으로 구의 정사영 외곽 원을 그린다. 중심점을 숨길 때는 `hideDot:true,hideName:true`를 쓰고 관측 기준이 되는 다른 점, 선분 또는 평면을 그림에 둔다. 관측기는 최종 SVG의 곡선·원 투영 좌표를 별도로 대조한다. 기본 입체가 캔버스에 맞춰 이동하는 경우에는 공간점 좌표의 기준도 함께 확인한다. 원과 꼭짓점을 같은 공간 좌표계에 정의하거나 입체의 점을 참조한다. 원과 선분을 모두 공간 좌표계에 두는 경우에는 `view:{yawDeg:-35}`처럼 방위각을 바꿀 수 있다. 정수 −60~60을 받으며, 생략하면 28°다. 이를 통해 거의 옆에서 보이는 단면의 폭을 확보한다.
+
+
 - **공간점 이름 자동 배치:** 이름을 원래 위치 후보에서 놓지 못하면 해당 점 주변 48px 안에서만 빈 곳을 추가로 찾는다. 이름은 다른 보이는 점보다 해당 점에 더 가까워야 하며 기존 선·점·라벨 충돌 기준을 그대로 지킨다. 자리가 없으면 `SOLID_LABELS_NO_ROOM`으로 멈춘다.
 - **원기둥을 한 바퀴 감는 경로:** 원기둥 하나에 `helix:{direction:"FRONT_FIRST",start:"A",end:"B",heightPi:8}`을 쓰고 `radius:3`을 주면 높이 8π인 원기둥의 같은 오른쪽 모선 아래 A에서 위 B까지 정확히 한 바퀴 도는 예를 그린다. `FRONT_FIRST`는 앞쪽 절반 실선·뒤쪽 절반 점선, `BACK_FIRST`는 반대 방향의 또 다른 예다. `heightPi`는 1~100의 양의 정수이며 `height`와 동시에 쓰지 않는다. `heightPi` 없이 양의 수 `height`를 쓸 수도 있다. A/B는 서로 다른 대문자 한 글자. `solidCaption.text`와 제공된 `caption`·`accessibilityDescription`에는 방향이 유일하게 주어진 것처럼 보이지 않도록 각각 `한 예`를 포함한다. 반지름·높이는 발문/캡션에서 제시하며 그림 안에 계산 결과나 최단 길이는 자동 표시하지 않는다. 하나의 원기둥만, 주석·치수·단면·회전·안쪽 입체는 미지원이고 배경은 흰색이다. 잘못된 필드는 `SOLID_HELIX_INVALID`, 다른 조합은 `SOLID_HELIX_CONTEXT_UNSUPPORTED`로 거절한다. 관측기는 수학적 한 회전, 동일 모선, 표면법선에 따른 보임·숨음, 두 끝 이름의 실제 글리프와 화면 경계를 검증한다. 펼친 직사각형은 별도 평면도형으로 만든다.
 
@@ -838,6 +841,8 @@ construction candidate 경로의 plan 최상위 선택 필드 `accessibilityDesc
 공통 x축 교점을 지나는 두 곡선 sin(x)+a와 −cos(x)+b를 함께 그리는 문제 그림은 `trigonometric-spike-v1`에 `graphPlan.family:"trigonometric"`, `sourceDomain:{kind:"ALL_REALS"}`, `pairedAxisCrossing:{xPi:"7/4",windowPi:["-1/6","12/5"],guidesPi:["1/3","2/3","1","4/3","5/3","2"]}`, `axisTickPi:true`, `axisTickValues:{x:["1","7/4","2"],y:[]}`를 쓴다. 교점을 기준으로 두 평행이동을 정하며, 숫자로 계산한 이동량이나 식은 그림에 적지 않는다. 가이드는 지정한 x 좌표에만 그린다. x축 눈금에 붙는 가이드는 그 축에서 끝난다. 두 곡선은 굵은 실선과 얇은 점선으로 구별한다.
 
 ### 3-14. 그래프 위 보조 요소: `overlays` (직선·세로선·점·선분·축 보조선·다각형)
+
+- **기호로 표시하는 세로선:** `multi-curve-figure-v1`의 `overlays.lines`에서 `{"id":"cut","x":"1-1/e","label":"x=k","style":"DASHED"}`처럼 계산에 쓰는 상수식과 화면에 쓰는 문자 라벨을 함께 줄 수 있다. `x`에는 변수 없는 EXPRESSION 상수식을 쓰고 `label`은 `x=k`처럼 한 글자 값으로 적는다. 다른 종류의 보조 요소, 점근선 및 `labelValues`를 함께 쓰는 계획은 거절한다. 그림에 계산된 숫자를 쓰지 않는다.
 
 로그 그래프(`logarithmic-affine`)의 `{"id":"P","curveX":"1/2"}`는 y값이 `ln(4)`처럼 초월수여도 정확히 계산해 이름 있는 점으로 그린다. 그 점을 선분이나 직각 표시에서 참조할 수 있으며 각 표시가 있으면 두 축을 같은 배율로 잡는다. `coordinates:true`의 출력 가능 범위는 기존 유리수·한 겹 근호 그대로다. 예시값을 눈금이나 좌표로 쓰지 않으려면 `coordinates`를 생략한다.
 
@@ -1134,6 +1139,22 @@ construction candidate 경로의 plan 최상위 선택 필드 `accessibilityDesc
 - **관측기.** `plane-marks-observer-worker.py` → `plane_regions_observer.py`가 Cindy 점에서 각 호의 중심·반지름·sweep을 다시 계산해 `<path>`의 `A` 명령과 맞추고, 모든 변이 실제 획으로 그려졌는지, 칠이 모든 획·라벨 아래인지, 라벨이 영역 안인지 확인한다(`REGION_ARC_SIDE_MISMATCH`, `REGION_ARC_RADIUS_MISMATCH`, `REGION_BOUNDARY_NOT_DRAWN`, `REGION_LABEL_OUTSIDE`). `highlight:false`인 호는 강조 표식으로 세지 않고 경계 획으로만 검사한다.
 - **한계.** 넓이 자체는 원문·해설과 독립 대조한다. `(가)`·`(나)` 같은 한글 영역 표지와 빗금(해칭)은 3-46절의 `labelKind`·`pattern`으로 그린다.
 
+
+### 3-51. 사이클로이드 한 마디 (`cycloid-figure-v1`)
+
+- `cycloid.radius`는 0보다 크고 100 이하인 반지름이다. 엔진이 `0≤t≤2π`에서 `x=r(t-sin t), y=r(1-cos t)`를 계산하고 두 좌표축에 같은 배율을 사용한다.
+- `mode:"ROLLING_CIRCLE"`에서는 `anglePi:[분자,분모]`로 0과 2π 사이의 주어진 각을 쓴다. 원과 자취 위 점 P를 그린다. 접선, 절편, 계산한 좌표는 표시하지 않는다.
+- `mode:"HORIZONTAL_INTERSECTIONS"`에서는 `height`에 주어진 수평선의 높이(0보다 크고 2r 미만)를 쓴다. 왼쪽 교점 A, 오른쪽 교점 B와 둘 사이의 호를 그린다. `keepProblemColor:true`로 원·수평선과 곡선의 대비를 유지할 수 있다.
+- 예제 plan(단독): `{"capability":"cycloid-figure-v1","cycloid":{"radius":2,"mode":"HORIZONTAL_INTERSECTIONS","height":3},"caption":"사이클로이드와 수평선"}`
+- cycloid.radius와 mode를 바탕으로 관측기는 최종 SVG의 곡선, 원 또는 수평선, 교점과 강조 구간을 다시 계산한다. `render-plan.mjs`에서 아카이브에 묶인 그림을 얻는다.
+
+### 3-52. 밑면과 가변 단면 (`cross-section-figure-v1`)
+
+- `section.axis:"X"`는 x축에 수직인 단면으로 `SQUARE` 또는 `EQUILATERAL`을 쓴다. `axis:"Z"`는 수평 단면으로 `SQUARE` 또는 `RIGHT_ISOSCELES`를 쓴다. 수평 단면의 높이는 발문과 같이 식에서 `x`로 나타낸다.
+- `domain:[시작,끝]`, `side`, `sample`은 정확한 식 문자열이다. `side`는 각 위치에서 밑변의 길이이고 `sample`은 구간 내부에서 단면을 펼쳐 보일 위치다. `sqrt(6*sin(x))`, `pi/2`처럼 곱셈 기호를 명시한다. `names:{axis:"Q",curve:"P"}`는 발문에 이미 있는 경우에만 쓴다.
+- `parameter:{k:"1"}`은 양의 계수가 미정인 경우의 대표 개형을 그린다. 발문의 계수 문자와 구간은 그대로 조판하고 대표값이나 대표 단면 위치의 숫자는 학생에게 표시하지 않는다.
+- 예제 plan(단독): `{"capability":"cross-section-figure-v1","section":{"axis":"X","shape":"EQUILATERAL","domain":["0","2"],"side":"sqrt(k*x/(x^2+1))","sample":"2/3","parameter":{"k":"1"}},"caption":"곡선과 정삼각형 단면 한 예"}`
+- section.side는 닫힌 구간 전체에서 정의되어야 하고 음수가 될 수 없다. 관측기는 경계와 단면에서 밑변 길이, 단면 모양, 배치를 재계산해 최종 SVG와 대조한다.
 
 ## 4. 이름과 표기 규칙 (자주 걸리는 것)
 

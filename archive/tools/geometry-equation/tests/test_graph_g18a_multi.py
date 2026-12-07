@@ -1,6 +1,7 @@
 """G18a-2: multi-curve-figure-v1 with a LINE, RATIONAL and SQRT curve, two curves, per-curve colour / weight / style / label, and inverse pairs (inverseOf).
 Framing, the model figure and the independent observer run without Chrome; tamper cases (a moved curve, a missing asymptote, a lost dash ...) must fail."""
 import copy
+import math
 import re
 import sys
 import unittest
@@ -68,6 +69,21 @@ class Framing(unittest.TestCase):
     def test_a_tex_label_is_written_as_the_ascii_formula(self):
         graph=copy.deepcopy(PAIR);graph['curves'][0]['label']='-\\frac{8}{x-1}-4'
         self.assertEqual(framed(graph)['curves'][0]['label'],'-8/(x-1)-4')
+
+    def test_symbolic_vertical_line_can_use_an_exact_expression(self):
+        graph = {
+            'family': 'multi-curve',
+            'viewport': [-0.2, 1.2, -0.2, 3.1],
+            'curves': [{'id': 'f', 'kind': 'EXPRESSION', 'expression': 'x*exp(x)', 'domain': ['0', '1']}],
+            'overlays': {'lines': [{'id': 'cut', 'x': '1-1/e', 'label': 'x=k', 'style': 'DASHED'}]},
+        }
+        plan = framed(graph)
+        line, = plan['overlaysFeatures']['lines']
+        self.assertAlmostEqual(line['xValue'], 1 - 1/math.e)
+        self.assertEqual(line['text'], 'x=k')
+
+        graph['overlays']['lines'][0]['x'] = '1/(e-e)'
+        self.assertEqual(refused(graph), 'OVERLAY_VALUE_INVALID:cut')
 
     def test_refusals(self):
         def mutated(change):

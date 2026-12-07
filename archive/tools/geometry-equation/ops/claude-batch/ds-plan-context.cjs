@@ -81,6 +81,8 @@ const KEYWORD_CAP = [
   [/벤다이어그램|벤 다이어그램|합집합|교집합|여집합|배반|포함관계|대응도|함수의 대응/, 'set-diagram-figure-v1'],
   [/정규분포|수형도|도수분포|히스토그램|상자그림|줄기와 잎|산점도|이산확률|확률분포|주사위|막대/, 'stat-chart-figure-v1'],
   [/수직선|해집합|구간의 교집합/, 'number-line-figure-v1'],
+  [/사이클로이드/, 'cycloid-figure-v1'],
+  [/단면.{0,16}(정삼각형|정사각형|직각이등변)|수직인 평면.{0,16}단면/, 'cross-section-figure-v1'],
   [/입체|각뿔|각기둥|원뿔|원기둥|구의|정사면체|정육면체|전개도/, 'solid-figure-v1'],
   [/최단경로|도로망|격자/, 'lattice-path-figure-v1'],
   [/타원|쌍곡선|포물선의 초점/, 'ellipse-figure-v1'],
@@ -148,6 +150,8 @@ const SECTIONS = {
   'ellipse-figure-v1': ['3-45'],
   'lattice-path-figure-v1': ['3-17'],
   'container-fill-figure-v1': ['3-50'],
+  'cycloid-figure-v1': ['3-51'],
+  'cross-section-figure-v1': ['3-52'],
   'number-line-figure-v1': ['3-수직선'],
   'number-line-v1': ['3-수직선'],                       // composite-panels-v1 의 수직선 패널이 쓰는 이름(엔진 안쪽 capability)
   'quadratic-inequality-chain-v1': ['3-이차부등식'],

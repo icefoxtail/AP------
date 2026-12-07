@@ -1005,7 +1005,7 @@ const spaceVector=(list,code)=>{if(!Array.isArray(list)||list.length!==3)bad(cod
 const r6v=p=>p.map(r6);
 function solveSpace(raw,solids,named,vref){
   if(!isPlain(raw))bad('SPACE_POINT_INVALID');
-  onlyKeys(raw,['points','planes','lines','segments'],'SPACE_POINT_INVALID');
+  onlyKeys(raw,['points','planes','lines','segments','curves','spheres'],'SPACE_POINT_INVALID');
   const pointSpecs=raw.points,planeSpecs=raw.planes??[],lineSpecs=raw.lines??[],segSpecs=raw.segments??[];
   if(!Array.isArray(pointSpecs)||pointSpecs.length<1||!Array.isArray(segSpecs))bad('SPACE_POINT_INVALID');
   if(!Array.isArray(planeSpecs))bad('SPACE_PLANE_INVALID');
@@ -1252,13 +1252,42 @@ function solveSpace(raw,solids,named,vref){
     const runs=style==='AUTO'?runsAlong(t=>occluded(occluders,lerp(A,B,t),new Set())):[{t0:0,t1:1,hidden:style==='DASHED'}];
     segments.push({from,to,style,role,runs});
   }
+  const curves=(raw.curves??[]);
+  if(!Array.isArray(curves)||curves.length>16)bad('SPACE_CURVE_INVALID');
+  const curveIds=new Set();
+  const curveModels=curves.map(c=>{
+    if(!isPlain(c))bad('SPACE_CURVE_INVALID');
+    onlyKeys(c,['id','center','u','v','from','to','style','fill'],'SPACE_CURVE_INVALID');
+    if(typeof c.id!=='string'||!SPACE_ID.test(c.id)||curveIds.has(c.id))bad('SPACE_CURVE_INVALID');
+    curveIds.add(c.id);
+    const center=lookup(c.center,'SPACE_CURVE_INVALID'),u=spaceVector(c.u,'SPACE_CURVE_INVALID'),v=spaceVector(c.v,'SPACE_CURVE_INVALID');
+    if(len(cross(u,v))<1e-9)bad('SPACE_CURVE_DEGENERATE');
+    const pu=project(u),pv=project(v);
+    if(Math.abs(pu[0]*pv[1]-pu[1]*pv[0])<1e-9)bad('SPACE_CURVE_DEGENERATE');
+    const from=c.from??0,to=c.to??4,style=c.style??'SOLID';
+    if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to>4||from>=to||!['SOLID','DASHED'].includes(style)||
+       (c.fill!==undefined&&(!['LIGHT','MEDIUM'].includes(c.fill)||from!==0||to!==4)))bad('SPACE_CURVE_INVALID');
+    return {id:c.id,center:r6v(center),u:r6v(u),v:r6v(v),from,to,style,...(c.fill?{fill:c.fill}:{})};
+  });
+  const sphereSpecs=raw.spheres??[];
+  if(!Array.isArray(sphereSpecs)||sphereSpecs.length>4)bad('SPACE_SPHERE_INVALID');
+  const sphereIds=new Set();
+  const sphereModels=sphereSpecs.map(q=>{
+    if(!isPlain(q))bad('SPACE_SPHERE_INVALID');
+    onlyKeys(q,['id','center','radius'],'SPACE_SPHERE_INVALID');
+    if(typeof q.id!=='string'||!SPACE_ID.test(q.id)||sphereIds.has(q.id))bad('SPACE_SPHERE_INVALID');
+    sphereIds.add(q.id);
+    const center=lookup(q.center,'SPACE_SPHERE_INVALID'),radius=spaceCoord(q.radius,'SPACE_SPHERE_INVALID');
+    if(!(radius>0))bad('SPACE_SPHERE_INVALID');
+    return {id:q.id,center:r6v(center),radius:r6(radius)};
+  });
   const drawn=(a,b)=>segments.some(s=>(s.from===a&&s.to===b)||(s.from===b&&s.to===a))||lines.some(l=>l.points.includes(a)&&l.points.includes(b));
-  return {model:{points:points.map(q=>({...q,p:r6v(q.p)})),...(planes.length?{planes:planes.map(pl=>({id:pl.id,...(pl.name!==undefined?{name:pl.name}:{}),fill:pl.fill,nameAt:pl.nameAt,n:r6v(pl.n),verts:pl.verts.map(r6v)}))}:{}),...(lines.length?{lines:lines.map(l=>({...l,a:r6v(l.a),b:r6v(l.b)}))}:{}),segments},drawn};
+  return {model:{points:points.map(q=>({...q,p:r6v(q.p)})),...(planes.length?{planes:planes.map(pl=>({id:pl.id,...(pl.name!==undefined?{name:pl.name}:{}),fill:pl.fill,nameAt:pl.nameAt,n:r6v(pl.n),verts:pl.verts.map(r6v)}))}:{}),...(lines.length?{lines:lines.map(l=>({...l,a:r6v(l.a),b:r6v(l.b)}))}:{}),segments,...(curveModels.length?{curves:curveModels}:{}),...(sphereModels.length?{spheres:sphereModels}:{})},drawn};
 }
 const spaceNames=space=>space?space.points.filter(q=>!q.hideName).length:0;
 const spaceStress=space=>space?space.segments.length+(space.planes?.length??0)+(space.lines?.length??0):0;
 /** The screen points (screen units) a space figure occupies: its points and the corners of its planes. */
-const spaceScreenPoints=space=>space?[...space.points.map(q=>project(q.p)),...(space.planes??[]).flatMap(pl=>pl.verts.map(project)),...(space.lines??[]).flatMap(l=>[project(l.a),project(l.b)])]:[];
+const spaceScreenPoints=space=>space?[...space.points.map(q=>project(q.p)),...(space.planes??[]).flatMap(pl=>pl.verts.map(project)),...(space.lines??[]).flatMap(l=>[project(l.a),project(l.b)]),...(space.spheres??[]).flatMap(s=>{const q=project(s.center);return [[q[0]-s.radius,q[1]-s.radius],[q[0]+s.radius,q[1]+s.radius]];}),...(space.curves??[]).flatMap(c=>Array.from({length:65},(_,i)=>project(add(c.center,add(mulv(c.u,Math.cos(i*Math.PI/32)),mulv(c.v,Math.sin(i*Math.PI/32)))))))]:[];
 
 // --- solving the figure ---------------------------------------------------------------------------------------------------------------------
 const MAX_SEGMENTS=10;
@@ -1292,14 +1321,15 @@ const HIGHLIGHT_FILLS={LIGHT:['#7fa6e8',0.32],MEDIUM:['#7fa6e8',0.55],WARM:['#f2
 const POLY_KINDS=['PRISM','PYRAMID','FRUSTUM','REGULAR_POLYHEDRON','BIPYRAMID',PRISM_UNION_KIND],ROUND_KINDS=['CYLINDER','CONE','CONE_FRUSTUM','SPHERE','HEMISPHERE'];
 const UNIT=/^(cm|mm|m|km)$/;
 // plan.view:{yawDeg}: the azimuth of the view in whole degrees, -60..60 (28 is the default and may be written). A polyhedron figure (solids of PRISM, PYRAMID, FRUSTUM,
-// REGULAR_POLYHEDRON, BIPYRAMID or ORTHOGONAL_SQUARE_PRISM_UNION) may be turned; nets, round solids and a free space keep the fixed view.
+// REGULAR_POLYHEDRON, BIPYRAMID or ORTHOGONAL_SQUARE_PRISM_UNION) or a free space without solids may be turned; nets, round solids and mixed solid/space figures keep the fixed view.
 const VIEW_YAW_MAX=60;
 function planYaw(plan){
   if(plan.view===undefined)return DEFAULT_YAW_DEG;
   onlyKeys(plan.view,['yawDeg'],'SOLID_VIEW_INVALID');
   const yaw=plan.view.yawDeg;
   if(!Number.isInteger(yaw)||Math.abs(yaw)>VIEW_YAW_MAX)bad('SOLID_VIEW_INVALID');
-  if(plan.net!==undefined||plan.space!==undefined||!Array.isArray(plan.solids)||plan.solids.some(x=>!isPlain(x)||!POLY_KINDS.includes(x.kind)))bad('SOLID_VIEW_UNSUPPORTED');
+  const spaceOnly=plan.space!==undefined&&plan.solids===undefined&&plan.net===undefined;
+  if(!spaceOnly&&(plan.net!==undefined||plan.space!==undefined||!Array.isArray(plan.solids)||plan.solids.some(x=>!isPlain(x)||!POLY_KINDS.includes(x.kind))))bad('SOLID_VIEW_UNSUPPORTED');
   return yaw;
 }
 // a turned view must not show a face edge-on: its edges would lie on top of each other and the depth test could not tell front from back
@@ -2630,6 +2660,16 @@ function spec3d(plan,model,ctx){
       if(Math.hypot(p1[0]-p0[0],p1[1]-p0[1])<0.4)return;
       line(`space-line-${ln.id}-${k+1}`,'space-line',p0,p1,{lineId:ln.id,vis:run.hidden?'hidden':'solid',t0:run.t0,t1:run.t1,style:ln.style,space:true});
     });
+    for(const ball of model.space.spheres??[]){
+      const c=pt(project(ball.center));
+      prims.push({t:'space-sphere',id:'space-sphere-'+ball.id,role:'space-sphere',sphere:ball.id,cx:c[0],cy:c[1],r:r6(S*ball.radius)});
+    }
+    for(const c of model.space.curves??[]){
+      const at=t=>pt(project(add(c.center,add(mulv(c.u,Math.cos(t)),mulv(c.v,Math.sin(t))))));
+      const points=Array.from({length:(c.to-c.from)*32+1},(_,i)=>at((c.from+i/32)*Math.PI/2));
+      if(c.fill)prims.push({t:'poly',id:'space-curve-fill-'+c.id,role:'space-curve-fill',curve:c.id,fill:c.fill,points});
+      prims.push({t:'polyline',id:'space-curve-'+c.id,role:'space-curve',curve:c.id,vis:c.style==='DASHED'?'hidden':'solid',points});
+    }
     for(const q of model.space.points)if(!q.hideDot){const c=pt(project(q.p));prims.push({t:'dot',id:'space-'+q.id,role:'space-point',point:q.id,cx:c[0],cy:c[1],r:2.4,space:true});}
   }
   // the axis of a rotation solid: a dash-dot line a little longer than the solid
@@ -3397,7 +3437,7 @@ function obstacleSegments(spec){
   for(const p of spec.prims){
     if(p.t==='line')segs.push([[p.x1,p.y1],[p.x2,p.y2]]);
     else if(p.t==='arc')poly(arcPoints(p),false);
-    else if(p.t==='circle'){const pts=[];for(let k=0;k<ELL_SAMPLES;k++){const u=2*Math.PI*k/ELL_SAMPLES;pts.push([p.cx+p.r*Math.cos(u),p.cy-p.r*Math.sin(u)]);}poly(pts,true);}
+    else if(p.t==='circle'||p.t==='space-sphere'){const pts=[];for(let k=0;k<ELL_SAMPLES;k++){const u=2*Math.PI*k/ELL_SAMPLES;pts.push([p.cx+p.r*Math.cos(u),p.cy-p.r*Math.sin(u)]);}poly(pts,true);}
     else if(p.t==='poly'&&(p.role==='net-face'||p.role==='liquid-region'||p.role==='body-fill'||p.role==='space-plane'))poly(p.points,true);
     else if(p.t==='polyline')poly(p.points,false);
     // the dot of a point of the space is geometry a name keeps off (the polygon of its disc and a little air; a leader may still end on its centre)
@@ -3593,6 +3633,10 @@ export function renderPrims(spec,model){
   for(const p of spec.prims.filter(p=>p.t==='ring'))body+=`<g data-layer="10"><path id="${p.id}" data-role="net-face" data-face="side" data-angle="${p.angleDeg}" data-outer-px="${p.outer}" data-inner-px="${p.inner}"${p.fill?` data-fill="${p.fill}"`:''} fill="${p.fill?HIGHLIGHT_FILLS[p.fill][0]:'#f4f6fa'}"${p.fill?` fill-opacity="${HIGHLIGHT_FILLS[p.fill][1]}"`:''} stroke="#111" stroke-width="1.6" d="M ${p.i1.join(' ')} L ${p.o1.join(' ')} A ${p.outer} ${p.outer} 0 ${p.large} 0 ${p.o2.join(' ')} L ${p.i2.join(' ')} A ${p.inner} ${p.inner} 0 ${p.large} 1 ${p.i1.join(' ')} Z"/></g>`;
   for(const p of spec.prims.filter(p=>p.t==='circle'))body+=`<g data-layer="12"><circle id="${p.id}" data-role="net-circle" data-part="${p.part}"${p.excluded?' data-excluded="1"':''}${p.fill?` data-fill="${p.fill}"`:''} fill="${p.fill?HIGHLIGHT_FILLS[p.fill][0]:p.excluded?'#fff':'#f4f6fa'}"${p.fill?` fill-opacity="${HIGHLIGHT_FILLS[p.fill][1]}"`:''} stroke="${p.excluded?'#888':'#111'}" stroke-width="1.6"${p.excluded?' stroke-dasharray="5 4"':''} cx="${p.cx}" cy="${p.cy}" r="${p.r}"/></g>`;
   for(const p of spec.prims.filter(p=>p.t==='poly'&&p.role==='net-highlight'))body+=`<g data-layer="20"><polygon id="${p.id}" data-role="net-highlight" data-face="${p.face}" data-fill="${p.fill}" fill="${HIGHLIGHT_FILLS[p.fill][0]}" fill-opacity="${HIGHLIGHT_FILLS[p.fill][1]}" stroke="none" points="${p.points.map(q=>q.join(',')).join(' ')}"/></g>`;
+  for(const p of spec.prims.filter(p=>p.t==='poly'&&p.role==='space-curve-fill')){
+    const [color,opacity]=HIGHLIGHT_FILLS[p.fill];
+    body+=`<g data-layer="20"><polygon id="${p.id}" data-role="space-curve-fill" data-curve="${p.curve}" data-space="1" data-fill="${p.fill}" fill="${color}" fill-opacity="${opacity}" stroke="none" points="${p.points.map(q=>q.join(',')).join(' ')}"/></g>`;
+  }
   for(const p of spec.prims.filter(p=>p.t==='poly'&&p.role==='space-plane')){
     const [color,opacity]=HIGHLIGHT_FILLS[p.fill];
     body+=`<g data-layer="20"><polygon id="${p.id}" data-role="space-plane" data-plane="${p.plane}" data-space="1" data-fill="${p.fill}" fill="${color}" fill-opacity="${opacity}" stroke="#555" stroke-width="1.2" points="${p.points.map(q=>q.join(',')).join(' ')}"/></g>`;
@@ -3628,11 +3672,13 @@ export function renderPrims(spec,model){
       body+=`<g data-layer="40"><path id="${p.id}" data-role="${p.role}" data-solid="${p.solid}" ${p.circle?`data-circle="${p.circle}" data-half="${p.half}"`:`data-part="${p.part}"`} data-vis="${p.vis}"${p.octant?` data-octant="${p.octant}"`:''} stroke="#111" stroke-width="1.6"${strokeFor(p)} fill="none" d="M ${A.join(' ')} A ${p.rx} ${p.ry} 0 ${large} 0 ${B.join(' ')}"/></g>`;
     }else if(p.t==='earc'){
       body+=`<g data-layer="40"><path id="${p.id}" data-role="${p.role}" data-solid="${p.solid}" data-arc="${p.arc}" data-t0="${p.t0}" data-t1="${p.t1}" data-vis="${p.vis}" stroke="#111" stroke-width="1.6"${strokeFor(p)} fill="none" d="M ${p.p0.join(' ')} A ${p.rx} ${p.ry} ${p.rot} 0 ${p.sweep} ${p.p1.join(' ')}"/></g>`;
+    }else if(p.t==='space-sphere'){
+      body+=`<g data-layer="40"><circle id="${p.id}" data-role="space-sphere" data-sphere="${p.sphere}" data-space="1" stroke="#111" stroke-width="1.6" fill="none" cx="${p.cx}" cy="${p.cy}" r="${p.r}"/></g>`;
     }else if(p.t==='dot'){
       body+=`<g data-layer="45"><circle id="${p.id}" data-role="${p.role}"${p.solid!==undefined?` data-solid="${p.solid}"`:''}${p.space?' data-space="1"':''}${p.point?` data-point="${p.point}"`:''} fill="#111" cx="${p.cx}" cy="${p.cy}" r="${p.r}"/></g>`;
     }else if(p.t==='polyline'){
-      const attrs=[`id="${p.id}"`,`data-role="${p.role}"`,p.solid&&(p.role==='cut-right-angle'||p.role==='foot-right-angle'||p.role==='cylinder-helix')?`data-solid="${p.solid}"`:'',p.role==='foot-right-angle'?`data-dim="${p.dim}"`:'',p.mark?`data-mark="${p.mark}"`:'',p.at?`data-at="${p.at}"`:'',p.refs?`data-refs="${p.refs}"`:'',p.role==='cylinder-helix'?`data-part="${p.part}" data-vis="${p.vis}"`:'',p.role==='net-right-angle'?`data-face="${p.face}" data-corner="${p.corner}"`:'',p.index!==undefined?`data-mark-index="${p.index}" data-mark-count="${p.count}"`:''].filter(Boolean).join(' ');
-      body+=`<g data-layer="55"><polyline ${attrs} stroke="#111" stroke-width="${p.role==='cylinder-helix'?'1.8':'1.2'}"${strokeFor(p)} fill="none" points="${p.points.map(q=>q.join(',')).join(' ')}"/></g>`;
+      const attrs=[`id="${p.id}"`,`data-role="${p.role}"`,p.solid&&(p.role==='cut-right-angle'||p.role==='foot-right-angle'||p.role==='cylinder-helix')?`data-solid="${p.solid}"`:'',p.role==='foot-right-angle'?`data-dim="${p.dim}"`:'',p.mark?`data-mark="${p.mark}"`:'',p.at?`data-at="${p.at}"`:'',p.refs?`data-refs="${p.refs}"`:'',p.role==='space-curve'?`data-curve="${p.curve}" data-space="1" data-vis="${p.vis}"`:'',p.role==='cylinder-helix'?`data-part="${p.part}" data-vis="${p.vis}"`:'',p.role==='net-right-angle'?`data-face="${p.face}" data-corner="${p.corner}"`:'',p.index!==undefined?`data-mark-index="${p.index}" data-mark-count="${p.count}"`:''].filter(Boolean).join(' ');
+      body+=`<g data-layer="55"><polyline ${attrs} stroke="#111" stroke-width="${p.role==='cylinder-helix'?'1.8':p.role==='space-curve'?'1.6':'1.2'}"${strokeFor(p)} fill="none" points="${p.points.map(q=>q.join(',')).join(' ')}"/></g>`;
     }
   }
   void f;void model;

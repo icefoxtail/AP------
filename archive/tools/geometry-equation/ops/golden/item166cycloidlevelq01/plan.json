@@ -1,0 +1,24 @@
+{
+  "capability": "cycloid-figure-v1",
+  "cycloid": {
+    "radius": 2,
+    "mode": "HORIZONTAL_INTERSECTIONS",
+    "height": 3
+  },
+  "caption": "사이클로이드와 두 점",
+  "accessibilityDescription": "좌표평면의 사이클로이드와 직선 y=3의 교점 A, B 및 그 사이의 곡선 부분을 나타낸 그림.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반지름이 2인 원이 그리는 사이클로이드 한 마디",
+      "mappedTo": "cycloid.radius"
+    },
+    {
+      "id": "c2",
+      "condition": "직선 y=3과 두 교점 A, B, 그 사이의 곡선",
+      "mappedTo": "cycloid.mode, cycloid.height"
+    }
+  ],
+  "newVisualInformation": [],
+  "keepProblemColor": true
+}

@@ -3159,7 +3159,7 @@ def _ov_math_name_problem(plan,name):
     problem=_ov_label_problem({'label':name['text'],'labelValues':name.get('labelValues'),'kind':'LINE','slope':c1,'intercept':c0})
     return {'OVERLAY_LABEL_NOT_THE_LINE':'OVERLAY_NAME_NOT_THE_CURVE','OVERLAY_LABEL_NOT_LINEAR':'OVERLAY_NAME_NOT_LINEAR'}.get(problem)
 
-def _ov_line(entry):
+def _ov_line(entry,plan=None):
     if not isinstance(entry,dict):raise ValueError('OVERLAY_LINE_INVALID')
     # labelAt (E31): START / END / a fraction 0..1 of the drawn line from its left (lower) end, read from the raw field here.
     at=entry.get('labelAt')
@@ -3176,7 +3176,12 @@ def _ov_line(entry):
     if 'ownership' in entry and entry['ownership'] not in ('STRICT','NEAREST'):raise ValueError('OVERLAY_LINE_OWNERSHIP_INVALID')
     if 'x' in entry:
         if 'slope' in entry or 'intercept' in entry:raise ValueError('OVERLAY_LINE_INVALID')
-        return {'id':entry.get('id'),'kind':'VERTICAL','x':_ov_reader(entry.get('x')),**extra}
+        try:x=_ov_reader(entry.get('x'))
+        except (ValueError,ZeroDivisionError):
+            if not plan or plan.get('family')!='multi-curve' or set(plan.get('overlays') or {})-{'lines'} or 'labelValues' in entry or not re.fullmatch(r'x=[a-wzA-Z]',str(entry.get('label',''))):raise
+            x,_=_mc_obs_expression(entry.get('x'),'OVERLAY_VALUE_INVALID',False)
+            if x.is_real is not True or x.is_finite is not True or abs(float(x.evalf(30)))>10**6:raise ValueError('OVERLAY_VALUE_INVALID')
+        return {'id':entry.get('id'),'kind':'VERTICAL','x':x,**extra}
     if 'slope' not in entry or 'intercept' not in entry:raise ValueError('OVERLAY_LINE_INVALID')
     return {'id':entry.get('id'),'kind':'LINE','slope':_ov_reader(entry.get('slope')),'intercept':_ov_reader(entry.get('intercept')),**extra}
 
@@ -3488,7 +3493,7 @@ def _ov_expected(plan):
     raw=plan.get('overlays')
     if raw is None:return None
     if not isinstance(raw,dict):raise ValueError('OVERLAY_PLAN_INVALID')
-    lines=[_ov_line(entry) for entry in raw.get('lines',[])]
+    lines=[_ov_line(entry,plan) for entry in raw.get('lines',[])]
     _ov_mark_asymptote_lines(plan,lines)
     by_line={line['id']:line for line in lines}
     circles={};circle_fills={}

@@ -1,0 +1,27 @@
+{
+  "capability": "cycloid-figure-v1",
+  "cycloid": {
+    "radius": 6,
+    "mode": "ROLLING_CIRCLE",
+    "anglePi": [
+      2,
+      3
+    ]
+  },
+  "caption": "사이클로이드와 구르는 원",
+  "accessibilityDescription": "좌표평면 위의 사이클로이드 한 마디와 구르는 원, 원 위의 점 P를 나타낸 그림.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반지름이 6인 원이 그리는 사이클로이드 한 마디",
+      "mappedTo": "cycloid.radius"
+    },
+    {
+      "id": "c2",
+      "condition": "구르는 원과 θ=2π/3일 때 점 P",
+      "mappedTo": "cycloid.mode, cycloid.anglePi"
+    }
+  ],
+  "newVisualInformation": [],
+  "keepProblemColor": true
+}

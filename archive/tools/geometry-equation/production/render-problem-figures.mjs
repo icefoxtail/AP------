@@ -8,12 +8,14 @@ import { captionText, compositePanels, composeCompositeCandidate, isSetPanel, is
 import { composeEllipseFigure, solveEllipseFigure } from './ellipse-figure-v1.mjs';
 import { composeSolidFigurePanel, solveSolidFigure } from './solid-figure-v1.mjs';
 import { FIGURE_CAPABILITY as CLOCK_CAPABILITY, checkClockPlan, composeClockFigure } from './clock-figure-v1.mjs';
+import { standaloneKindFor } from './standalone-kinds.mjs';
 import { composeProblemPresentation } from './problem-figure-presentation.mjs';
 import { splitRoleFields, monoComposed } from './problem-mono.mjs';
 import { isSourceSchematicCapability, composeSourceSchematic } from './source-schematic-figure.mjs';
 import { loadBank } from '../build-visual-render-matrix.mjs';
 import { repoRoot, launchBrowser } from '../visual-browser-runtime.mjs';
 
+const checkedStandalone = new Set([CLOCK_CAPABILITY, 'cycloid-figure-v1', 'cross-section-figure-v1']);
 const presentationCapabilities = new Set(['problem-stroke-profile-v1', 'problem-point-label-profile-v1']);
 const [configPath, outputPath] = process.argv.slice(2);
 if (!configPath || !outputPath) throw Error('Usage: node render-problem-figures.mjs <plan.json> <new output directory>');
@@ -31,13 +33,15 @@ for (const { slot, plan, typography } of config.figures) {
   seen.add(slot);
   if (!plan?.capability) throw Error('Missing figure plan: ' + slot);
   if (presentationCapabilities.has(plan.capability)) continue;
-  if (!['set-diagram-figure-v1', 'composite-panels-v1', 'ellipse-figure-v1', 'solid-figure-v1', CLOCK_CAPABILITY].includes(plan.capability)
+  if (!['set-diagram-figure-v1', 'composite-panels-v1', 'ellipse-figure-v1', 'solid-figure-v1'].includes(plan.capability) && !checkedStandalone.has(plan.capability)
     && !isSourceSchematicCapability(plan.capability) && !plan.graphPlan && !plan.mathPlan) throw Error('Unsupported problem figure plan: ' + plan.capability);
   if (plan.capability === 'set-diagram-figure-v1') checkSetDiagramPlan(plan);
-  if (plan.capability === CLOCK_CAPABILITY) {
-    const { plan: clockPlan, role } = splitRoleFields(plan);
-    if (role.figureRole !== undefined && role.figureRole !== 'problem') throw Error('CLOCK_PROBLEM_ROLE_INVALID');
-    checkClockPlan(clockPlan);
+  if (checkedStandalone.has(plan.capability)) {
+    const { plan: visual, role } = splitRoleFields(plan);
+    if (role.figureRole !== undefined && role.figureRole !== 'problem') {
+      throw Error(plan.capability === CLOCK_CAPABILITY ? 'CLOCK_PROBLEM_ROLE_INVALID' : 'STANDALONE_PROBLEM_ROLE_INVALID');
+    }
+    await standaloneKindFor(plan.capability).check(visual);
   }
   if (isSourceSchematicCapability(plan.capability) && !['body', 'image'].includes(slot)) throw Error('Schematic requires a body image slot');
   if (typeof typography?.baseFontPx !== 'number' || typeof typography?.displayScale !== 'number') throw Error('Typography is required: ' + slot);
@@ -72,8 +76,9 @@ async function composeProblem(plan, identity, typographyPolicy, browser) {
   if (plan.capability === 'solid-figure-v1') {
     return composeSolidFigurePanel({ ...context, plan, model: solveSolidFigure(plan) });
   }
-  if (plan.capability === CLOCK_CAPABILITY) {
-    return composeClockFigure({ ...context, plan, model: checkClockPlan(plan) });
+  if (checkedStandalone.has(plan.capability)) {
+    const kind = standaloneKindFor(plan.capability);
+    return kind.compose({ ...context, plan, model: await kind.check(plan) });
   }
   if (plan.capability === 'composite-panels-v1') {
     const panels = [];

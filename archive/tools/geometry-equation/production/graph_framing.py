@@ -3866,7 +3866,7 @@ def _overlay_line_at_valid(value):
 
 def _overlay_label_anchor(viewport,line):
     xmin,xmax,ymin,ymax=viewport;spanx=xmax-xmin;spany=ymax-ymin
-    if line['kind']=='VERTICAL':return [_overlay_number(line['x']),ymax-spany*.08]
+    if line['kind']=='VERTICAL':return [line['xValue'],ymax-spany*.08]
     m=_overlay_number(line['slope']);q=_overlay_number(line['intercept'])
     for fraction in (.85,.15,.5):
         x=xmin+spanx*fraction;y=m*x+q
@@ -3878,7 +3878,7 @@ def _overlay_label_anchor(viewport,line):
 
 def _overlay_line_crosses_view(viewport,line):
     xmin,xmax,ymin,ymax=viewport
-    if line['kind']=='VERTICAL':return xmin<_overlay_number(pp_exact_value(line['x']))<xmax
+    if line['kind']=='VERTICAL':return xmin<line['xValue']<xmax
     m=_overlay_number(pp_exact_value(line['slope']));q=_overlay_number(pp_exact_value(line['intercept']))
     y_left=m*xmin+q;y_right=m*xmax+q
     if ymin<=y_left<=ymax or ymin<=y_right<=ymax:return True
@@ -4282,7 +4282,11 @@ def _overlay_asymptote_values(plan):
 
 def _overlay_line_is_asymptote(plan,line):
     wanted=_overlay_asymptote_values(plan)
-    if line['kind']=='VERTICAL':return any(axis=='v' and value==_overlay_exact(line['x'],line['id']) for axis,value in wanted)
+    if line['kind']=='VERTICAL':
+        if line.get('expressionX'):
+            if wanted:_overlay_fail('OVERLAY_VALUE_INVALID',line['id'])
+            return False
+        return any(axis=='v' and value==_overlay_exact(line['x'],line['id']) for axis,value in wanted)
     return _overlay_exact(line['slope'],line['id'])==0 and any(axis=='h' and value==_overlay_exact(line['intercept'],line['id']) for axis,value in wanted)
 
 def _overlay_open_endpoints(plan):
@@ -4318,8 +4322,16 @@ def _overlay_features(plan):
         ident=_overlay_id(entry.get('id'),'line');claim('line:'+ident)
         if 'x' in entry:
             if 'slope' in entry or 'intercept' in entry:_overlay_fail('OVERLAY_LINE_INVALID',ident)
-            x=_overlay_exact(entry['x'],ident)
-            line={'id':ident,'kind':'VERTICAL','x':pp_surd_text(x),'xValue':_overlay_number(x),'label':entry.get('label')}
+            try:
+                x=_overlay_exact(entry['x'],ident)
+                line={'id':ident,'kind':'VERTICAL','x':pp_surd_text(x),'xValue':_overlay_number(x),'label':entry.get('label')}
+            except ValueError:
+                # Expression constants are limited to isolated multi-curve vertical
+                # lines with a symbolic label; other overlay geometry remains exact.
+                if plan.get('family')!='multi-curve' or set(raw)-{'lines'} or 'labelValues' in entry or not re.fullmatch(r'x=[a-wzA-Z]',str(entry.get('label',''))):raise
+                value=_mc_expression_eval(_mc_expression_tree(entry['x'],'OVERLAY_VALUE_INVALID:'+ident,False),0)
+                if value is None or abs(value)>MULTI_CURVE_EXPRESSION_LIMIT:_overlay_fail('OVERLAY_VALUE_INVALID',ident)
+                line={'id':ident,'kind':'VERTICAL','x':entry['x'],'xValue':value,'label':entry['label'],'expressionX':True}
             if 'labelValues' in entry:line['labelValues']=entry['labelValues']
         else:
             if 'slope' not in entry or 'intercept' not in entry:_overlay_fail('OVERLAY_LINE_INVALID',ident)
